@@ -4105,7 +4105,9 @@ it, without repeating any text the client already has:
   (`TextKeyTests`) fails if two keys ever share a hash;
 - the arguments. An argument has a kind (`TextArgKind`: `Raw` never translated, `Name` an atom's bare name with
   its gender, `Number` with its value as a single, `Nested` a text of the game with its own record, at most
-  `TextRecords.MaxDepth` (3) deep) and its English text.
+  `TextRecords.MaxDepth` (3) deep) and its English text. A `Name` argument ends with 8 bytes more, `TextArg.Key`: the `TextKey.Hash` of the name's
+  own key when the atom still has the name its type gives it (the nearest type, itself included, whose generated code
+  names it), else 0. It tells types of one English name apart.
 
 The server records while a connected client asks (`I18n.SetRecording` on the world, off again when the last one leaves); while it does, `I18n.T` remembers each text it
 makes by a key with that key and its arguments, found again by the text's value, so the code that wraps a text in spans needs no
@@ -4115,6 +4117,6 @@ English client pays nothing. Only chat lines, `Output` lines and balloon alerts 
 tooltips and runechat do not.
 
 The client (`Loc.Html`) renders its language's text of the key with the arguments, a name in the form
-the text asks for, and falls back to whole-text lookup and then to English for a part it has no translation of.
+the text asks for (from the entry of the argument's key, else from the entry of a name with that English text), and falls back to whole-text lookup and then to English for a part it has no translation of.
 
 Tests: `Protocol/ProtocolV125Tests`, `Integration/KeyedTextGameplayTests`, `Locale/I18nRecordTests` and `Locale/TextKeyTests` (core).

@@ -6,13 +6,14 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_map_template;
 
 namespace Anomaly.Core.Tg;
 
 // tg: code/modules/mapping/map_template.dm:2 (the var block of a hand-written class)
 public partial class datum_map_template
 {
-    public string name = "Default Template Name"; // tg: code/modules/mapping/map_template.dm:2
+    public string name = Tt.datum_map_template.Text; // tg: code/modules/mapping/map_template.dm:2
     public float width = 0; // tg: code/modules/mapping/map_template.dm:3
     public float height = 0; // tg: code/modules/mapping/map_template.dm:4
     public object mappath; // tg: code/modules/mapping/map_template.dm:5
@@ -87,7 +88,7 @@ public partial class datum_map_template_ruin_icemoon_gas : datum_map_template_ru
     // tg: code/datums/ruins/icemoon.dm:16
     public datum_map_template_ruin_icemoon_gas()
     {
-        name = "Ice-Ruin Lizard Gas Station";
+        name = Tt.datum_map_template_ruin_icemoon_gas.Text;
         id = "lizgasruin";
         description = "A gas station. It appears to have been recently open and is in mint condition.";
         suffix = "icemoon_surface_gas.dmm";
@@ -101,7 +102,7 @@ public partial class datum_map_template_ruin_icemoon_lust : datum_map_template_r
     // tg: code/datums/ruins/icemoon.dm:22
     public datum_map_template_ruin_icemoon_lust()
     {
-        name = "Ice-Ruin Ruin of Lust";
+        name = Tt.datum_map_template_ruin_icemoon_lust.Text;
         id = "lust";
         description = "Not exactly what you expected.";
         suffix = "icemoon_surface_lust.dmm";
@@ -116,7 +117,7 @@ public partial class datum_map_template_ruin_icemoon_asteroid : datum_map_templa
     // tg: code/datums/ruins/icemoon.dm:29
     public datum_map_template_ruin_icemoon_asteroid()
     {
-        name = "Ice-Ruin Asteroid Site";
+        name = Tt.datum_map_template_ruin_icemoon_asteroid.Text;
         id = "asteroidsite";
         description = "Surprised to see us here?";
         suffix = "icemoon_surface_asteroid.dmm";
@@ -130,7 +131,7 @@ public partial class datum_map_template_ruin_icemoon_engioutpost : datum_map_tem
     // tg: code/datums/ruins/icemoon.dm:35
     public datum_map_template_ruin_icemoon_engioutpost()
     {
-        name = "Ice-Ruin Engineer Outpost";
+        name = Tt.datum_map_template_ruin_icemoon_engioutpost.Text;
         id = "engioutpost";
         description = "Blown up by an unfortunate accident.";
         suffix = "icemoon_surface_engioutpost.dmm";
@@ -144,7 +145,7 @@ public partial class datum_map_template_ruin_icemoon_fountain : datum_map_templa
     // tg: code/datums/ruins/icemoon.dm:41
     public datum_map_template_ruin_icemoon_fountain()
     {
-        name = "Ice-Ruin Fountain Hall";
+        name = Tt.datum_map_template_ruin_icemoon_fountain.Text;
         id = "ice_fountain";
         description = "The fountain has a warning on the side. DANGER: May have undeclared side effects that only become obvious when implemented.";
         prefix = "_maps/RandomRuins/AnywhereRuins/";
@@ -159,7 +160,7 @@ public partial class datum_map_template_ruin_icemoon_abandoned_homestead : datum
     // tg: code/datums/ruins/icemoon.dm:48
     public datum_map_template_ruin_icemoon_abandoned_homestead()
     {
-        name = "Ice-Ruin Abandoned Homestead";
+        name = Tt.datum_map_template_ruin_icemoon_abandoned_homestead.Text;
         id = "abandoned_homestead";
         description = "This homestead was once host to a happy homesteading family. It's now host to hungry bears.";
         suffix = "icemoon_underground_abandoned_homestead.dmm";
@@ -173,7 +174,7 @@ public partial class datum_map_template_ruin_icemoon_entemology : datum_map_temp
     // tg: code/datums/ruins/icemoon.dm:54
     public datum_map_template_ruin_icemoon_entemology()
     {
-        name = "Ice-Ruin Insect Research Station";
+        name = Tt.datum_map_template_ruin_icemoon_entemology.Text;
         id = "bug_habitat";
         description = "An independently funded research outpost, long abandoned. Their mission, to boldly go where no insect life would ever live, ever, and look for bugs.";
         suffix = "icemoon_surface_bughabitat.dmm";
@@ -187,7 +188,7 @@ public partial class datum_map_template_ruin_icemoon_pizza : datum_map_template_
     // tg: code/datums/ruins/icemoon.dm:60
     public datum_map_template_ruin_icemoon_pizza()
     {
-        name = "Ice-Ruin Moffuchi's Pizzeria";
+        name = Tt.datum_map_template_ruin_icemoon_pizza.Text;
         id = "pizzeria";
         description = "Moffuchi's Family Pizzeria chain has a reputation for providing affordable artisanal meals of questionable edibility. This particular pizzeria seems to have been abandoned for some time.";
         suffix = "icemoon_surface_pizza.dmm";
@@ -201,7 +202,7 @@ public partial class datum_map_template_ruin_icemoon_Lodge : datum_map_template_
     // tg: code/datums/ruins/icemoon.dm:66
     public datum_map_template_ruin_icemoon_Lodge()
     {
-        name = "Ice-Ruin Hunters Lodge";
+        name = Tt.datum_map_template_ruin_icemoon_Lodge.Text;
         id = "lodge";
         description = "An old hunting lodge. I wonder if anyone is still home?";
         suffix = "icemoon_surface_lodge.dmm";
@@ -215,7 +216,7 @@ public partial class datum_map_template_ruin_icemoon_frozen_phonebooth : datum_m
     // tg: code/datums/ruins/icemoon.dm:72
     public datum_map_template_ruin_icemoon_frozen_phonebooth()
     {
-        name = "Ice-Ruin Frozen Phonebooth";
+        name = Tt.datum_map_template_ruin_icemoon_frozen_phonebooth.Text;
         id = "frozen_phonebooth";
         description = "A venture by Nanotrasen to help popularize the use of holopads. This one was sent to an ice moon.";
         suffix = "icemoon_surface_phonebooth.dmm";
@@ -229,7 +230,7 @@ public partial class datum_map_template_ruin_icemoon_smoking_room : datum_map_te
     // tg: code/datums/ruins/icemoon.dm:78
     public datum_map_template_ruin_icemoon_smoking_room()
     {
-        name = "Ice-Ruin Smoking Room";
+        name = Tt.datum_map_template_ruin_icemoon_smoking_room.Text;
         id = "smoking_room";
         description = "Here lies Charles Morlbaro. He died the way he lived.";
         suffix = "icemoon_surface_smoking_room.dmm";
@@ -243,7 +244,7 @@ public partial class datum_map_template_ruin_icemoon_roro : datum_map_template_r
     // tg: code/datums/ruins/icemoon.dm:84
     public datum_map_template_ruin_icemoon_roro()
     {
-        name = "Ice-Ruin RoroCo Factory";
+        name = Tt.datum_map_template_ruin_icemoon_roro.Text;
         id = "gloves";
         description = "A manufacturing and packaging facility producing insulated gloves.";
         suffix = "icemoon_surface_gloves.dmm";
@@ -257,7 +258,7 @@ public partial class datum_map_template_ruin_icemoon_shoe_facotry : datum_map_te
     // tg: code/datums/ruins/icemoon.dm:90
     public datum_map_template_ruin_icemoon_shoe_facotry()
     {
-        name = "Ice-Ruin Shoe Factory";
+        name = Tt.datum_map_template_ruin_icemoon_shoe_facotry.Text;
         id = "shoe_factory";
         description = "An abandoned shoe factory.";
         prefix = "_maps/RandomRuins/AnywhereRuins/";
@@ -274,7 +275,7 @@ public partial class datum_map_template_ruin_icemoon_mining_site : datum_map_tem
     // tg: code/datums/ruins/icemoon.dm:101
     public datum_map_template_ruin_icemoon_mining_site()
     {
-        name = "Ice-Ruin Mining Site";
+        name = Tt.datum_map_template_ruin_icemoon_mining_site.Text;
         id = "miningsite";
         description = "Ruins of a site where people once mined with primitive tools for ore.";
         suffix = "icemoon_surface_mining_site.dmm";
@@ -297,7 +298,7 @@ public partial class datum_map_template_ruin_icemoon_underground : datum_map_tem
     // tg: code/datums/ruins/icemoon.dm:121
     public datum_map_template_ruin_icemoon_underground()
     {
-        name = "Ice-Ruin underground ruin";
+        name = Tt.datum_map_template_ruin_icemoon_underground.Text;
         ruin_type = "Ice Ruins Underground";
         default_area = typeof(area_icemoon_underground_unexplored);
     }
@@ -310,7 +311,7 @@ public partial class datum_map_template_ruin_icemoon_underground_mining_site_bel
     // tg: code/datums/ruins/icemoon.dm:110
     public datum_map_template_ruin_icemoon_underground_mining_site_below()
     {
-        name = "Ice-Ruin Mining Site Underground";
+        name = Tt.datum_map_template_ruin_icemoon_underground_mining_site_below.Text;
         id = "miningsite-underground";
         description = "Who knew ladders could be so useful?";
         suffix = "icemoon_underground_mining_site.dmm";
@@ -327,7 +328,7 @@ public partial class datum_map_template_ruin_icemoon_underground_abandonedvillag
     // tg: code/datums/ruins/icemoon.dm:126
     public datum_map_template_ruin_icemoon_underground_abandonedvillage()
     {
-        name = "Ice-Ruin Abandoned Village";
+        name = Tt.datum_map_template_ruin_icemoon_underground_abandonedvillage.Text;
         id = "abandonedvillage";
         description = "Who knows what lies within?";
         suffix = "icemoon_underground_abandoned_village.dmm";
@@ -342,7 +343,7 @@ public partial class datum_map_template_ruin_icemoon_underground_library : datum
     // tg: code/datums/ruins/icemoon.dm:133
     public datum_map_template_ruin_icemoon_underground_library()
     {
-        name = "Ice-Ruin Buried Library";
+        name = Tt.datum_map_template_ruin_icemoon_underground_library.Text;
         id = "buriedlibrary";
         description = "A once grand library, now lost to the confines of the Ice Moon.";
         suffix = "icemoon_underground_library.dmm";
@@ -357,7 +358,7 @@ public partial class datum_map_template_ruin_icemoon_underground_wrath : datum_m
     // tg: code/datums/ruins/icemoon.dm:140
     public datum_map_template_ruin_icemoon_underground_wrath()
     {
-        name = "Ice-Ruin Ruin of Wrath";
+        name = Tt.datum_map_template_ruin_icemoon_underground_wrath.Text;
         id = "wrath";
         description = "You'll fight and fight and just keep fighting.";
         suffix = "icemoon_underground_wrath.dmm";
@@ -372,7 +373,7 @@ public partial class datum_map_template_ruin_icemoon_underground_hermit : datum_
     // tg: code/datums/ruins/icemoon.dm:147
     public datum_map_template_ruin_icemoon_underground_hermit()
     {
-        name = "Ice-Ruin Frozen Shack";
+        name = Tt.datum_map_template_ruin_icemoon_underground_hermit.Text;
         id = "hermitshack";
         description = "A place of shelter for a lone hermit, scraping by to live another day.";
         suffix = "icemoon_underground_hermit.dmm";
@@ -386,7 +387,7 @@ public partial class datum_map_template_ruin_icemoon_underground_lavaland : datu
     // tg: code/datums/ruins/icemoon.dm:153
     public datum_map_template_ruin_icemoon_underground_lavaland()
     {
-        name = "Ice-Ruin Lavaland Incursion";
+        name = Tt.datum_map_template_ruin_icemoon_underground_lavaland.Text;
         id = "lavalandsite";
         description = "I guess we never really left you huh?";
         suffix = "icemoon_underground_lavaland.dmm";
@@ -401,7 +402,7 @@ public partial class datum_map_template_ruin_icemoon_underground_puzzle : datum_
     // tg: code/datums/ruins/icemoon.dm:160
     public datum_map_template_ruin_icemoon_underground_puzzle()
     {
-        name = "Ice-Ruin Ancient Puzzle";
+        name = Tt.datum_map_template_ruin_icemoon_underground_puzzle.Text;
         id = "puzzle";
         description = "Mystery to be solved.";
         suffix = "icemoon_underground_puzzle.dmm";
@@ -415,7 +416,7 @@ public partial class datum_map_template_ruin_icemoon_underground_bathhouse : dat
     // tg: code/datums/ruins/icemoon.dm:166
     public datum_map_template_ruin_icemoon_underground_bathhouse()
     {
-        name = "Ice-Ruin Bath House";
+        name = Tt.datum_map_template_ruin_icemoon_underground_bathhouse.Text;
         id = "bathhouse";
         description = "A warm, safe place.";
         suffix = "icemoon_underground_bathhouse.dmm";
@@ -429,7 +430,7 @@ public partial class datum_map_template_ruin_icemoon_underground_wendigo_cave : 
     // tg: code/datums/ruins/icemoon.dm:172
     public datum_map_template_ruin_icemoon_underground_wendigo_cave()
     {
-        name = "Ice-Ruin Wendigo Cave";
+        name = Tt.datum_map_template_ruin_icemoon_underground_wendigo_cave.Text;
         id = "wendigocave";
         description = "Into the jaws of the beast.";
         suffix = "icemoon_underground_wendigo_cave.dmm";
@@ -443,7 +444,7 @@ public partial class datum_map_template_ruin_icemoon_underground_free_golem : da
     // tg: code/datums/ruins/icemoon.dm:178
     public datum_map_template_ruin_icemoon_underground_free_golem()
     {
-        name = "Ice-Ruin Free Golem Ship";
+        name = Tt.datum_map_template_ruin_icemoon_underground_free_golem.Text;
         id = "golem-ship";
         description = "Lumbering humanoids, made out of precious metals, move inside this ship. They frequently leave to mine more minerals, which they somehow turn into more of them. Seem very intent on research and individual liberty, and also geology-based naming?";
         prefix = "_maps/RandomRuins/AnywhereRuins/";
@@ -458,7 +459,7 @@ public partial class datum_map_template_ruin_icemoon_underground_mailroom : datu
     // tg: code/datums/ruins/icemoon.dm:186
     public datum_map_template_ruin_icemoon_underground_mailroom()
     {
-        name = "Ice-Ruin Frozen-over Post Office";
+        name = Tt.datum_map_template_ruin_icemoon_underground_mailroom.Text;
         id = "mailroom";
         description = "This is where all of your paychecks went. Signed, the management.";
         suffix = "icemoon_underground_mailroom.dmm";
@@ -473,7 +474,7 @@ public partial class datum_map_template_ruin_icemoon_underground_biodome : datum
     // tg: code/datums/ruins/icemoon.dm:193
     public datum_map_template_ruin_icemoon_underground_biodome()
     {
-        name = "Ice-Ruin Syndicate Bio-Dome";
+        name = Tt.datum_map_template_ruin_icemoon_underground_biodome.Text;
         id = "biodome";
         description = "Unchecked experimentation gone awry.";
         suffix = "icemoon_underground_syndidome.dmm";
@@ -487,7 +488,7 @@ public partial class datum_map_template_ruin_icemoon_underground_frozen_comms : 
     // tg: code/datums/ruins/icemoon.dm:199
     public datum_map_template_ruin_icemoon_underground_frozen_comms()
     {
-        name = "Ice-Ruin Frozen Communicatons Outpost";
+        name = Tt.datum_map_template_ruin_icemoon_underground_frozen_comms.Text;
         id = "frozen_comms";
         description = "3 Peaks Radio, where the 2000's live forever.";
         suffix = "icemoon_underground_frozen_comms.dmm";
@@ -501,7 +502,7 @@ public partial class datum_map_template_ruin_icemoon_underground_comms_agent : d
     // tg: code/datums/ruins/icemoon.dm:205
     public datum_map_template_ruin_icemoon_underground_comms_agent()
     {
-        name = "Ice-Ruin Listening Post";
+        name = Tt.datum_map_template_ruin_icemoon_underground_comms_agent.Text;
         id = "icemoon_comms_agent";
         description = "Radio signals are being detected and the source is this completely innocent pile of snow.";
         suffix = "icemoon_underground_comms_agent.dmm";
@@ -515,7 +516,7 @@ public partial class datum_map_template_ruin_icemoon_underground_syndie_lab : da
     // tg: code/datums/ruins/icemoon.dm:211
     public datum_map_template_ruin_icemoon_underground_syndie_lab()
     {
-        name = "Ice-Ruin Syndicate Lab";
+        name = Tt.datum_map_template_ruin_icemoon_underground_syndie_lab.Text;
         id = "syndie_lab";
         description = "A small laboratory and living space for Syndicate agents.";
         suffix = "icemoon_underground_syndielab.dmm";
@@ -530,7 +531,7 @@ public partial class datum_map_template_ruin_icemoon_underground_o31 : datum_map
     // tg: code/datums/ruins/icemoon.dm:218
     public datum_map_template_ruin_icemoon_underground_o31()
     {
-        name = "Ice-Ruin Outpost 31";
+        name = Tt.datum_map_template_ruin_icemoon_underground_o31.Text;
         id = "o31";
         description = "Suspiciously dead silent. May or may not contain megafauna";
         suffix = "icemoon_underground_outpost31.dmm";
@@ -544,7 +545,7 @@ public partial class datum_map_template_ruin_icemoon_underground_plasma_facility
     // tg: code/datums/ruins/icemoon.dm:225
     public datum_map_template_ruin_icemoon_underground_plasma_facility()
     {
-        name = "Ice-Ruin Abandoned Plasma Facility";
+        name = Tt.datum_map_template_ruin_icemoon_underground_plasma_facility.Text;
         id = "plasma_facility";
         description = "Rumors have developed over the many years of Freyja plasma mining. These rumors suggest that the ghosts of dead mistreated excavation staff have returned to exact revenge on their (now former) employers. Coorperate reminds all staff that rumors are just that: Old Housewife tales meant to scare misbehaving kids to bed.";
         suffix = "icemoon_underground_abandoned_plasma_facility.dmm";
@@ -558,7 +559,7 @@ public partial class datum_map_template_ruin_icemoon_underground_hotsprings : da
     // tg: code/datums/ruins/icemoon.dm:232
     public datum_map_template_ruin_icemoon_underground_hotsprings()
     {
-        name = "Ice-Ruin Hot Springs";
+        name = Tt.datum_map_template_ruin_icemoon_underground_hotsprings.Text;
         id = "hotsprings";
         description = "Just relax and take a dip, nothing will go wrong, I swear!";
         suffix = "icemoon_underground_hotsprings.dmm";
@@ -573,7 +574,7 @@ public partial class datum_map_template_ruin_icemoon_underground_vent : datum_ma
     // tg: code/datums/ruins/icemoon.dm:239
     public datum_map_template_ruin_icemoon_underground_vent()
     {
-        name = "Ice-Ruin Icemoon Ore Vent";
+        name = Tt.datum_map_template_ruin_icemoon_underground_vent.Text;
         id = "ore_vent_i";
         description = "A vent that spews out ore. Seems to be a natural phenomenon.";
         suffix = "icemoon_underground_ore_vent.dmm";
@@ -595,7 +596,7 @@ public partial class datum_map_template_ruin_icemoon_ruin_vent : datum_map_templ
     // tg: code/datums/ruins/icemoon.dm:249
     public datum_map_template_ruin_icemoon_ruin_vent()
     {
-        name = "Ice-Ruin Surface Icemoon Ore Vent";
+        name = Tt.datum_map_template_ruin_icemoon_ruin_vent.Text;
         id = "ore_vent_i";
         description = "A vent that spews out ore. Seems to be a natural phenomenon. Smaller than the underground ones.";
         suffix = "icemoon_surface_ore_vent.dmm";
@@ -638,7 +639,7 @@ public partial class datum_map_template_ruin_lavaland_biodome_beach : datum_map_
     // tg: code/datums/ruins/lavaland.dm:13
     public datum_map_template_ruin_lavaland_biodome_beach()
     {
-        name = "Lava-Ruin Biodome Beach";
+        name = Tt.datum_map_template_ruin_lavaland_biodome_beach.Text;
         id = "biodome-beach";
         description = "Seemingly plucked from a tropical destination, this beach is calm and cool, with the salty waves roaring softly in the background. Comes with a rustic wooden bar and suicidal bartender.";
         suffix = "lavaland_biodome_beach.dmm";
@@ -653,7 +654,7 @@ public partial class datum_map_template_ruin_lavaland_biodome_winter : datum_map
     // tg: code/datums/ruins/lavaland.dm:21
     public datum_map_template_ruin_lavaland_biodome_winter()
     {
-        name = "Lava-Ruin Biodome Winter";
+        name = Tt.datum_map_template_ruin_lavaland_biodome_winter.Text;
         id = "biodome-winter";
         description = "For those getaways where you want to get back to nature, but you don't want to leave the fortified military compound where you spend your days. Includes a unique(*) laser pistol display case, and the recently introduced I.C.E(tm).";
         suffix = "lavaland_surface_biodome_winter.dmm";
@@ -667,7 +668,7 @@ public partial class datum_map_template_ruin_lavaland_biodome_clown : datum_map_
     // tg: code/datums/ruins/lavaland.dm:28
     public datum_map_template_ruin_lavaland_biodome_clown()
     {
-        name = "Lava-Ruin Biodome Clown Planet";
+        name = Tt.datum_map_template_ruin_lavaland_biodome_clown.Text;
         id = "biodome-clown";
         description = "WELCOME TO CLOWN PLANET! HONK HONK HONK etc.!";
         suffix = "lavaland_biodome_clown_planet.dmm";
@@ -681,7 +682,7 @@ public partial class datum_map_template_ruin_lavaland_lizgas : datum_map_templat
     // tg: code/datums/ruins/lavaland.dm:34
     public datum_map_template_ruin_lavaland_lizgas()
     {
-        name = "Lava-Ruin The Lizard's Gas";
+        name = Tt.datum_map_template_ruin_lavaland_lizgas.Text;
         id = "lizgas2";
         description = "A recently opened gas station from the Lizard's Gas franchise.";
         suffix = "lavaland_surface_gas.dmm";
@@ -696,7 +697,7 @@ public partial class datum_map_template_ruin_lavaland_cube : datum_map_template_
     // tg: code/datums/ruins/lavaland.dm:41
     public datum_map_template_ruin_lavaland_cube()
     {
-        name = "Lava-Ruin The Wishgranter Cube";
+        name = Tt.datum_map_template_ruin_lavaland_cube.Text;
         id = "wishgranter-cube";
         description = "Nothing good can come from this. Learn from their mistakes and turn around.";
         suffix = "lavaland_surface_cube.dmm";
@@ -713,7 +714,7 @@ public partial class datum_map_template_ruin_lavaland_seed_vault : datum_map_tem
     // tg: code/datums/ruins/lavaland.dm:50
     public datum_map_template_ruin_lavaland_seed_vault()
     {
-        name = "Lava-Ruin Seed Vault";
+        name = Tt.datum_map_template_ruin_lavaland_seed_vault.Text;
         id = "seed-vault";
         description = "The creators of these vaults were a highly advanced and benevolent race, and launched many into the stars, hoping to aid fledgling civilizations. However, all the inhabitants seem to do is grow drugs and guns.";
         suffix = "lavaland_surface_seed_vault.dmm";
@@ -730,7 +731,7 @@ public partial class datum_map_template_ruin_lavaland_ash_walker : datum_map_tem
     // tg: code/datums/ruins/lavaland.dm:60
     public datum_map_template_ruin_lavaland_ash_walker()
     {
-        name = "Lava-Ruin Ash Walker Nest";
+        name = Tt.datum_map_template_ruin_lavaland_ash_walker.Text;
         id = "ash-walker";
         description = "A race of unbreathing lizards live here, that run faster than a human can, worship a broken dead city, and are capable of reproducing by something involving tentacles? Probably best to stay clear.";
         suffix = "lavaland_surface_ash_walker1.dmm";
@@ -747,7 +748,7 @@ public partial class datum_map_template_ruin_lavaland_syndicate_base : datum_map
     // tg: code/datums/ruins/lavaland.dm:70
     public datum_map_template_ruin_lavaland_syndicate_base()
     {
-        name = "Lava-Ruin Syndicate Lava Base";
+        name = Tt.datum_map_template_ruin_lavaland_syndicate_base.Text;
         id = "lava-base";
         description = "A secret base researching illegal bioweapons, it is closely guarded by an elite team of syndicate agents.";
         suffix = "lavaland_surface_syndicate_base1.dmm";
@@ -763,7 +764,7 @@ public partial class datum_map_template_ruin_lavaland_free_golem : datum_map_tem
     // tg: code/datums/ruins/lavaland.dm:78
     public datum_map_template_ruin_lavaland_free_golem()
     {
-        name = "Lava-Ruin Free Golem Ship";
+        name = Tt.datum_map_template_ruin_lavaland_free_golem.Text;
         id = "golem-ship";
         description = "Lumbering humanoids, made out of precious metals, move inside this ship. They frequently leave to mine more minerals, which they somehow turn into more of them. Seem very intent on research and individual liberty, and also geology-based naming?";
         cost = 20;
@@ -780,7 +781,7 @@ public partial class datum_map_template_ruin_lavaland_gaia : datum_map_template_
     // tg: code/datums/ruins/lavaland.dm:88
     public datum_map_template_ruin_lavaland_gaia()
     {
-        name = "Lava-Ruin Patch of Eden";
+        name = Tt.datum_map_template_ruin_lavaland_gaia.Text;
         id = "gaia";
         description = "Who would have thought that such a peaceful place could be on such a horrific planet?";
         cost = 5;
@@ -809,7 +810,7 @@ public partial class datum_map_template_ruin_lavaland_sin_envy : datum_map_templ
     // tg: code/datums/ruins/lavaland.dm:101
     public datum_map_template_ruin_lavaland_sin_envy()
     {
-        name = "Lava-Ruin Ruin of Envy";
+        name = Tt.datum_map_template_ruin_lavaland_sin_envy.Text;
         id = "envy";
         description = "When you get what they have, then you'll finally be happy.";
         suffix = "lavaland_surface_envy.dmm";
@@ -823,7 +824,7 @@ public partial class datum_map_template_ruin_lavaland_sin_gluttony : datum_map_t
     // tg: code/datums/ruins/lavaland.dm:107
     public datum_map_template_ruin_lavaland_sin_gluttony()
     {
-        name = "Lava-Ruin Ruin of Gluttony";
+        name = Tt.datum_map_template_ruin_lavaland_sin_gluttony.Text;
         id = "gluttony";
         description = "If you eat enough, then eating will be all that you do.";
         suffix = "lavaland_surface_gluttony.dmm";
@@ -837,7 +838,7 @@ public partial class datum_map_template_ruin_lavaland_sin_greed : datum_map_temp
     // tg: code/datums/ruins/lavaland.dm:113
     public datum_map_template_ruin_lavaland_sin_greed()
     {
-        name = "Lava-Ruin Ruin of Greed";
+        name = Tt.datum_map_template_ruin_lavaland_sin_greed.Text;
         id = "greed";
         description = "Sure you don't need magical powers, but you WANT them, and that's what's important.";
         suffix = "lavaland_surface_greed.dmm";
@@ -851,7 +852,7 @@ public partial class datum_map_template_ruin_lavaland_sin_pride : datum_map_temp
     // tg: code/datums/ruins/lavaland.dm:120
     public datum_map_template_ruin_lavaland_sin_pride()
     {
-        name = "Lava-Ruin Ruin of Pride";
+        name = Tt.datum_map_template_ruin_lavaland_sin_pride.Text;
         id = "pride";
         description = "Wormhole lifebelts are for LOSERS, whom you are better than.";
         suffix = "lavaland_surface_pride.dmm";
@@ -865,7 +866,7 @@ public partial class datum_map_template_ruin_lavaland_sin_sloth : datum_map_temp
     // tg: code/datums/ruins/lavaland.dm:126
     public datum_map_template_ruin_lavaland_sin_sloth()
     {
-        name = "Lava-Ruin Ruin of Sloth";
+        name = Tt.datum_map_template_ruin_lavaland_sin_sloth.Text;
         id = "sloth";
         description = "...";
         suffix = "lavaland_surface_sloth.dmm";
@@ -881,7 +882,7 @@ public partial class datum_map_template_ruin_lavaland_ratvar : datum_map_templat
     // tg: code/datums/ruins/lavaland.dm:135
     public datum_map_template_ruin_lavaland_ratvar()
     {
-        name = "Lava-Ruin Dead God";
+        name = Tt.datum_map_template_ruin_lavaland_ratvar.Text;
         id = "ratvar";
         description = "Ratvar's final resting place.";
         suffix = "lavaland_surface_dead_ratvar.dmm";
@@ -897,7 +898,7 @@ public partial class datum_map_template_ruin_lavaland_hierophant : datum_map_tem
     // tg: code/datums/ruins/lavaland.dm:143
     public datum_map_template_ruin_lavaland_hierophant()
     {
-        name = "Lava-Ruin Hierophant's Arena";
+        name = Tt.datum_map_template_ruin_lavaland_hierophant.Text;
         id = "hierophant";
         description = "A strange, square chunk of metal of massive size. Inside awaits only death and many, many squares.";
         suffix = "lavaland_surface_hierophant.dmm";
@@ -914,7 +915,7 @@ public partial class datum_map_template_ruin_lavaland_blood_drunk_miner : datum_
     // tg: code/datums/ruins/lavaland.dm:152
     public datum_map_template_ruin_lavaland_blood_drunk_miner()
     {
-        name = "Lava-Ruin Blood-Drunk Miner";
+        name = Tt.datum_map_template_ruin_lavaland_blood_drunk_miner.Text;
         id = "blooddrunk";
         description = "A strange arrangement of stone tiles and an insane, beastly miner contemplating them.";
         suffix = "lavaland_surface_blooddrunk1.dmm";
@@ -931,7 +932,7 @@ public partial class datum_map_template_ruin_lavaland_blood_drunk_miner_guidance
     // tg: code/datums/ruins/lavaland.dm:161
     public datum_map_template_ruin_lavaland_blood_drunk_miner_guidance()
     {
-        name = "Lava-Ruin Blood-Drunk Miner (Guidance)";
+        name = Tt.datum_map_template_ruin_lavaland_blood_drunk_miner_guidance.Text;
         suffix = "lavaland_surface_blooddrunk2.dmm";
         enclosed_for_terrain = 1;
     }
@@ -944,7 +945,7 @@ public partial class datum_map_template_ruin_lavaland_blood_drunk_miner_hunter :
     // tg: code/datums/ruins/lavaland.dm:166
     public datum_map_template_ruin_lavaland_blood_drunk_miner_hunter()
     {
-        name = "Lava-Ruin Blood-Drunk Miner (Hunter)";
+        name = Tt.datum_map_template_ruin_lavaland_blood_drunk_miner_hunter.Text;
         suffix = "lavaland_surface_blooddrunk3.dmm";
         enclosed_for_terrain = 1;
     }
@@ -957,7 +958,7 @@ public partial class datum_map_template_ruin_lavaland_blood_drunk_miner_random
     // tg: code/datums/ruins/lavaland.dm:171
     public datum_map_template_ruin_lavaland_blood_drunk_miner_random()
     {
-        name = "Lava-Ruin Blood-Drunk Miner (Random)";
+        name = Tt.datum_map_template_ruin_lavaland_blood_drunk_miner_random.Text;
         suffix = null;
         always_place = 1;
     }
@@ -970,7 +971,7 @@ public partial class datum_map_template_ruin_lavaland_ufo_crash : datum_map_temp
     // tg: code/datums/ruins/lavaland.dm:180
     public datum_map_template_ruin_lavaland_ufo_crash()
     {
-        name = "Lava-Ruin UFO Crash";
+        name = Tt.datum_map_template_ruin_lavaland_ufo_crash.Text;
         id = "ufo-crash";
         description = "Turns out that keeping your abductees unconscious is really important. Who knew?";
         suffix = "lavaland_surface_ufo_crash.dmm";
@@ -986,7 +987,7 @@ public partial class datum_map_template_ruin_lavaland_xeno_nest : datum_map_temp
     // tg: code/datums/ruins/lavaland.dm:188
     public datum_map_template_ruin_lavaland_xeno_nest()
     {
-        name = "Lava-Ruin Xenomorph Nest";
+        name = Tt.datum_map_template_ruin_lavaland_xeno_nest.Text;
         id = "xeno-nest";
         description = "These xenomorphs got bored of horrifically slaughtering people on space stations, and have settled down on a nice lava-filled hellscape to focus on what's really important in life. Quality memes.";
         suffix = "lavaland_surface_xeno_nest.dmm";
@@ -1002,7 +1003,7 @@ public partial class datum_map_template_ruin_lavaland_fountain : datum_map_templ
     // tg: code/datums/ruins/lavaland.dm:197
     public datum_map_template_ruin_lavaland_fountain()
     {
-        name = "Lava-Ruin Fountain Hall";
+        name = Tt.datum_map_template_ruin_lavaland_fountain.Text;
         id = "lava_fountain";
         description = "The fountain has a warning on the side. DANGER: May have undeclared side effects that only become obvious when implemented.";
         prefix = "_maps/RandomRuins/AnywhereRuins/";
@@ -1018,7 +1019,7 @@ public partial class datum_map_template_ruin_lavaland_survivalcapsule : datum_ma
     // tg: code/datums/ruins/lavaland.dm:205
     public datum_map_template_ruin_lavaland_survivalcapsule()
     {
-        name = "Lava-Ruin Survival Capsule Ruins";
+        name = Tt.datum_map_template_ruin_lavaland_survivalcapsule.Text;
         id = "survivalcapsule";
         description = "What was once sanctuary to the common miner, is now their tomb.";
         suffix = "lavaland_surface_survivalpod.dmm";
@@ -1033,7 +1034,7 @@ public partial class datum_map_template_ruin_lavaland_pizza : datum_map_template
     // tg: code/datums/ruins/lavaland.dm:212
     public datum_map_template_ruin_lavaland_pizza()
     {
-        name = "Lava-Ruin Ruined Pizza Party";
+        name = Tt.datum_map_template_ruin_lavaland_pizza.Text;
         id = "pizza";
         description = "Little Timmy's birthday pizza bash took a turn for the worse when a bluespace anomaly passed by.";
         suffix = "lavaland_surface_pizzaparty.dmm";
@@ -1049,7 +1050,7 @@ public partial class datum_map_template_ruin_lavaland_cultaltar : datum_map_temp
     // tg: code/datums/ruins/lavaland.dm:220
     public datum_map_template_ruin_lavaland_cultaltar()
     {
-        name = "Lava-Ruin Summoning Ritual";
+        name = Tt.datum_map_template_ruin_lavaland_cultaltar.Text;
         id = "cultaltar";
         description = "A place of vile worship, the scrawling of blood in the middle glowing eerily. A demonic laugh echoes throughout the caverns.";
         suffix = "lavaland_surface_cultaltar.dmm";
@@ -1065,7 +1066,7 @@ public partial class datum_map_template_ruin_lavaland_hermit : datum_map_templat
     // tg: code/datums/ruins/lavaland.dm:228
     public datum_map_template_ruin_lavaland_hermit()
     {
-        name = "Lava-Ruin Makeshift Shelter";
+        name = Tt.datum_map_template_ruin_lavaland_hermit.Text;
         id = "hermitcave";
         description = "A place of shelter for a lone hermit, scraping by to live another day.";
         suffix = "lavaland_surface_hermit.dmm";
@@ -1081,7 +1082,7 @@ public partial class datum_map_template_ruin_lavaland_miningripley : datum_map_t
     // tg: code/datums/ruins/lavaland.dm:236
     public datum_map_template_ruin_lavaland_miningripley()
     {
-        name = "Lava-Ruin Ripley";
+        name = Tt.datum_map_template_ruin_lavaland_miningripley.Text;
         id = "ripley";
         description = "A heavily-damaged mining ripley, property of a very unfortunate miner. You might have to do a bit of work to fix this thing up.";
         suffix = "lavaland_surface_random_ripley.dmm";
@@ -1098,7 +1099,7 @@ public partial class datum_map_template_ruin_lavaland_dark_wizards : datum_map_t
     // tg: code/datums/ruins/lavaland.dm:245
     public datum_map_template_ruin_lavaland_dark_wizards()
     {
-        name = "Lava-Ruin Dark Wizard Altar";
+        name = Tt.datum_map_template_ruin_lavaland_dark_wizards.Text;
         id = "dark_wizards";
         description = "A ruin with dark wizards. What secret do they guard?";
         suffix = "lavaland_surface_wizard.dmm";
@@ -1114,7 +1115,7 @@ public partial class datum_map_template_ruin_lavaland_strong_stone : datum_map_t
     // tg: code/datums/ruins/lavaland.dm:253
     public datum_map_template_ruin_lavaland_strong_stone()
     {
-        name = "Lava-Ruin Strong Stone";
+        name = Tt.datum_map_template_ruin_lavaland_strong_stone.Text;
         id = "strong_stone";
         description = "A stone that seems particularly powerful.";
         suffix = "lavaland_strong_rock.dmm";
@@ -1130,7 +1131,7 @@ public partial class datum_map_template_ruin_lavaland_puzzle : datum_map_templat
     // tg: code/datums/ruins/lavaland.dm:261
     public datum_map_template_ruin_lavaland_puzzle()
     {
-        name = "Lava-Ruin Ancient Puzzle";
+        name = Tt.datum_map_template_ruin_lavaland_puzzle.Text;
         id = "puzzle";
         description = "Mystery to be solved.";
         suffix = "lavaland_surface_puzzle.dmm";
@@ -1145,7 +1146,7 @@ public partial class datum_map_template_ruin_lavaland_elite_tumor : datum_map_te
     // tg: code/datums/ruins/lavaland.dm:268
     public datum_map_template_ruin_lavaland_elite_tumor()
     {
-        name = "Lava-Ruin Pulsating Tumor";
+        name = Tt.datum_map_template_ruin_lavaland_elite_tumor.Text;
         id = "tumor";
         description = "A strange tumor which houses a powerful beast...";
         suffix = "lavaland_surface_elite_tumor.dmm";
@@ -1162,7 +1163,7 @@ public partial class datum_map_template_ruin_lavaland_elephant_graveyard : datum
     // tg: code/datums/ruins/lavaland.dm:277
     public datum_map_template_ruin_lavaland_elephant_graveyard()
     {
-        name = "Lava-Ruin Elephant Graveyard";
+        name = Tt.datum_map_template_ruin_lavaland_elephant_graveyard.Text;
         id = "Graveyard";
         description = "An abandoned graveyard, calling to those unable to continue.";
         suffix = "lavaland_surface_elephant_graveyard.dmm";
@@ -1179,7 +1180,7 @@ public partial class datum_map_template_ruin_lavaland_bileworm_nest : datum_map_
     // tg: code/datums/ruins/lavaland.dm:286
     public datum_map_template_ruin_lavaland_bileworm_nest()
     {
-        name = "Lava-Ruin Bileworm Nest";
+        name = Tt.datum_map_template_ruin_lavaland_bileworm_nest.Text;
         id = "bileworm_nest";
         description = "A small sanctuary from the harsh wilderness... if you're a bileworm, that is.";
         cost = 5;
@@ -1196,7 +1197,7 @@ public partial class datum_map_template_ruin_lavaland_lava_phonebooth : datum_ma
     // tg: code/datums/ruins/lavaland.dm:295
     public datum_map_template_ruin_lavaland_lava_phonebooth()
     {
-        name = "Lava-Ruin Phonebooth";
+        name = Tt.datum_map_template_ruin_lavaland_lava_phonebooth.Text;
         id = "lava_phonebooth";
         description = "A venture by Nanotrasen to help popularize the use of holopads. This one somehow made its way here.";
         suffix = "lavaland_surface_phonebooth.dmm";
@@ -1212,7 +1213,7 @@ public partial class datum_map_template_ruin_lavaland_battle_site : datum_map_te
     // tg: code/datums/ruins/lavaland.dm:303
     public datum_map_template_ruin_lavaland_battle_site()
     {
-        name = "Lava-Ruin Battle Site";
+        name = Tt.datum_map_template_ruin_lavaland_battle_site.Text;
         id = "battle_site";
         description = "The long past site of a battle between beast and humanoids. The victor is unknown, but the losers are clear.";
         suffix = "lavaland_battle_site.dmm";
@@ -1228,7 +1229,7 @@ public partial class datum_map_template_ruin_lavaland_vent : datum_map_template_
     // tg: code/datums/ruins/lavaland.dm:311
     public datum_map_template_ruin_lavaland_vent()
     {
-        name = "Lava-Ruin Ore Vent";
+        name = Tt.datum_map_template_ruin_lavaland_vent.Text;
         id = "ore_vent";
         description = "A vent that spews out ore. Seems to be a natural phenomenon.";
         suffix = "lavaland_surface_ore_vent.dmm";
@@ -1246,7 +1247,7 @@ public partial class datum_map_template_ruin_lavaland_watcher_grave : datum_map_
     // tg: code/datums/ruins/lavaland.dm:321
     public datum_map_template_ruin_lavaland_watcher_grave()
     {
-        name = "Lava-Ruin Watchers' Grave";
+        name = Tt.datum_map_template_ruin_lavaland_watcher_grave.Text;
         id = "watcher-grave";
         description = "A lonely cave where an orphaned child awaits a new parent.";
         suffix = "lavaland_surface_watcher_grave.dmm";
@@ -1262,7 +1263,7 @@ public partial class datum_map_template_ruin_lavaland_mook_village : datum_map_t
     // tg: code/datums/ruins/lavaland.dm:329
     public datum_map_template_ruin_lavaland_mook_village()
     {
-        name = "Lava-Ruin Mook Village";
+        name = Tt.datum_map_template_ruin_lavaland_mook_village.Text;
         id = "mook_village";
         description = "A village hosting a community of friendly mooks!";
         suffix = "lavaland_surface_mookvillage.dmm";
@@ -1278,7 +1279,7 @@ public partial class datum_map_template_ruin_lavaland_shuttle_wreckage : datum_m
     // tg: code/datums/ruins/lavaland.dm:337
     public datum_map_template_ruin_lavaland_shuttle_wreckage()
     {
-        name = "Lava-Ruin Shuttle Wreckage";
+        name = Tt.datum_map_template_ruin_lavaland_shuttle_wreckage.Text;
         id = "shuttle_wreckage";
         description = "Not every shuttle makes it back to CentCom.";
         suffix = "lavaland_surface_shuttle_wreckage.dmm";
@@ -1294,7 +1295,7 @@ public partial class datum_map_template_ruin_lavaland_crashsite : datum_map_temp
     // tg: code/datums/ruins/lavaland.dm:346
     public datum_map_template_ruin_lavaland_crashsite()
     {
-        name = "Lava-Ruin Pod Crashsite";
+        name = Tt.datum_map_template_ruin_lavaland_crashsite.Text;
         id = "crashsite";
         description = "They launched too early";
         suffix = "lavaland_surface_crashsite.dmm";
@@ -1310,7 +1311,7 @@ public partial class datum_map_template_ruin_lavaland_shoe_facotry : datum_map_t
     // tg: code/datums/ruins/lavaland.dm:354
     public datum_map_template_ruin_lavaland_shoe_facotry()
     {
-        name = "Lava-Ruin Shoe Factory";
+        name = Tt.datum_map_template_ruin_lavaland_shoe_facotry.Text;
         id = "shoe_factory";
         description = "An abandoned shoe factory.";
         prefix = "_maps/RandomRuins/AnywhereRuins/";
@@ -1344,7 +1345,7 @@ public partial class datum_map_template_ruin_space_zoo : datum_map_template_ruin
     {
         id = "zoo";
         suffix = "abandonedzoo.dmm";
-        name = "Space-Ruin Biological Storage Facility";
+        name = Tt.datum_map_template_ruin_space_zoo.Text;
         description = "In case society crumbles, we will be able to restore our zoos to working order with the breeding stock kept in these 100% secure and unbreachable storage facilities. At no point has anything escaped. That's our story, and we're sticking to it.";
     }
 }
@@ -1358,7 +1359,7 @@ public partial class datum_map_template_ruin_space_asteroid1 : datum_map_templat
     {
         id = "asteroid1";
         suffix = "asteroid1.dmm";
-        name = "Space-Ruin Asteroid 1";
+        name = Tt.datum_map_template_ruin_space_asteroid1.Text;
         description = "I-spy with my little eye, something beginning with R.";
     }
 }
@@ -1372,7 +1373,7 @@ public partial class datum_map_template_ruin_space_asteroid2 : datum_map_templat
     {
         id = "asteroid2";
         suffix = "asteroid2.dmm";
-        name = "Space-Ruin Asteroid 2";
+        name = Tt.datum_map_template_ruin_space_asteroid2.Text;
         description = "Oh my god, a giant rock!";
     }
 }
@@ -1386,7 +1387,7 @@ public partial class datum_map_template_ruin_space_asteroid3 : datum_map_templat
     {
         id = "asteroid3";
         suffix = "asteroid3.dmm";
-        name = "Space-Ruin Asteroid 3";
+        name = Tt.datum_map_template_ruin_space_asteroid3.Text;
         description = "This asteroid floating in space has no official designation, because the scientist that discovered it deemed it 'super dull'.";
     }
 }
@@ -1400,7 +1401,7 @@ public partial class datum_map_template_ruin_space_asteroid4 : datum_map_templat
     {
         id = "asteroid4";
         suffix = "asteroid4.dmm";
-        name = "Space-Ruin Asteroid 4";
+        name = Tt.datum_map_template_ruin_space_asteroid4.Text;
         description = "Nanotrasen Escape Pods have a 100%* success rate, and a 99%* customer satisfaction rate. *Please note that these statistics are taken from pods that have successfully docked with a recovery vessel.";
     }
 }
@@ -1414,7 +1415,7 @@ public partial class datum_map_template_ruin_space_asteroid5 : datum_map_templat
     {
         id = "asteroid5";
         suffix = "asteroid5.dmm";
-        name = "Space-Ruin Asteroid 5";
+        name = Tt.datum_map_template_ruin_space_asteroid5.Text;
         description = "Oh my god, another giant rock!";
     }
 }
@@ -1428,7 +1429,7 @@ public partial class datum_map_template_ruin_space_asteroid6 : datum_map_templat
     {
         id = "asteroid6";
         suffix = "asteroid6.dmm";
-        name = "Space-Ruin Asteroid 6";
+        name = Tt.datum_map_template_ruin_space_asteroid6.Text;
         description = "This asteroid has brittle bone disease, so it is fortunate asteroids don't have bones.";
     }
 }
@@ -1442,7 +1443,7 @@ public partial class datum_map_template_ruin_space_deep_storage : datum_map_temp
     {
         id = "deep-storage";
         suffix = "deepstorage.dmm";
-        name = "Space-Ruin Survivalist Bunker";
+        name = Tt.datum_map_template_ruin_space_deep_storage.Text;
         description = "Assume the best, prepare for the worst. Generally, you should do so by digging a three-man heavily fortified bunker into a giant unused asteroid. Then make it self sufficient, mask any evidence of construction, hook it covertly into the telecommunications network and hope for the best.";
     }
 }
@@ -1456,7 +1457,7 @@ public partial class datum_map_template_ruin_space_bigderelict1 : datum_map_temp
     {
         id = "bigderelict1";
         suffix = "bigderelict1.dmm";
-        name = "Space-Ruin Derelict Tradepost";
+        name = Tt.datum_map_template_ruin_space_bigderelict1.Text;
         description = "A once-bustling tradestation that handled imports and exports from nearby stations now lays eerily dormant. The last received message was a distress call from one of the on-board officers, but we had no success in making contact again.";
     }
 }
@@ -1470,7 +1471,7 @@ public partial class datum_map_template_ruin_space_derelict_construction : datum
     {
         id = "derelict_construction";
         suffix = "derelict_construction.dmm";
-        name = "Space-Ruin Derelict Construction";
+        name = Tt.datum_map_template_ruin_space_derelict_construction.Text;
         description = "Construction supplies are in high demand due to non-trivial damage routinely sustained by most space stations in this sector. Space pirates who don't attempt to rob corporate research stations with only 3 collaborators live long enough to sell captured construction equipment back to the highest bidder.";
     }
 }
@@ -1484,7 +1485,7 @@ public partial class datum_map_template_ruin_space_derelict_sulaco : datum_map_t
     {
         id = "derelict_sulaco";
         suffix = "derelict_sulaco.dmm";
-        name = "Space-Ruin Derelict Sulaco";
+        name = Tt.datum_map_template_ruin_space_derelict_sulaco.Text;
         description = "Nothing to see here citizen, move along, certainly no xeno outbreaks here. That purple stuff? It's uh... space nectar... but don't eat it! It's the bridge of a top secret military ship.";
     }
 }
@@ -1498,7 +1499,7 @@ public partial class datum_map_template_ruin_space_derelict2 : datum_map_templat
     {
         id = "derelict2";
         suffix = "derelict2.dmm";
-        name = "Space-Ruin Dinner for Two";
+        name = Tt.datum_map_template_ruin_space_derelict2.Text;
         description = "Oh this is the night\nIt's a beautiful night\nAnd we call it bella notte";
     }
 }
@@ -1512,7 +1513,7 @@ public partial class datum_map_template_ruin_space_derelict3 : datum_map_templat
     {
         id = "derelict3";
         suffix = "derelict3.dmm";
-        name = "Space-Ruin Derelict 3";
+        name = Tt.datum_map_template_ruin_space_derelict3.Text;
         description = "These hulks were once part of a larger structure, where the three great [REDACTED] were forged.";
     }
 }
@@ -1526,7 +1527,7 @@ public partial class datum_map_template_ruin_space_derelict4 : datum_map_templat
     {
         id = "derelict4";
         suffix = "derelict4.dmm";
-        name = "Space-Ruin Derelict 4";
+        name = Tt.datum_map_template_ruin_space_derelict4.Text;
         description = "CentCom ferries have never crashed, will never crash, there is no current investigation into a crashed ferry, and we will not let Internal Affairs trample over high security information in the name of this baseless witchhunt.";
     }
 }
@@ -1540,7 +1541,7 @@ public partial class datum_map_template_ruin_space_derelict5 : datum_map_templat
     {
         id = "derelict5";
         suffix = "derelict5.dmm";
-        name = "Space-Ruin Derelict 5";
+        name = Tt.datum_map_template_ruin_space_derelict5.Text;
         description = "The plan is, we put a whole bunch of crates full of treasure in this disused warehouse, launch it into space, and then ignore it. Forever.";
     }
 }
@@ -1554,7 +1555,7 @@ public partial class datum_map_template_ruin_space_derelict6 : datum_map_templat
     {
         id = "derelict6";
         suffix = "derelict6.dmm";
-        name = "Space-Ruin Derelict 6";
+        name = Tt.datum_map_template_ruin_space_derelict6.Text;
         description = "The hush-hush of Nanotrasen when it comes to stations seemingly vanishing off the radar is an interesting topic, theories of nuclear destruction float about while Nanotrasen flat-out denies said stations ever existing.";
     }
 }
@@ -1568,7 +1569,7 @@ public partial class datum_map_template_ruin_space_derelict7 : datum_map_templat
     {
         id = "derelict7";
         suffix = "derelict7.dmm";
-        name = "Space-Ruin Derelict 7";
+        name = Tt.datum_map_template_ruin_space_derelict7.Text;
         description = "The official report says there was a 'huge explosion' which was 'radical' and 'tubular'. Nothing is said about the explosion's cause.";
     }
 }
@@ -1582,7 +1583,7 @@ public partial class datum_map_template_ruin_space_derelict8 : datum_map_templat
     {
         id = "derelict8";
         suffix = "derelict8.dmm";
-        name = "Space-Ruin Derelict 8";
+        name = Tt.datum_map_template_ruin_space_derelict8.Text;
         description = "An auxiliary storage bay might be the least respected room on any functional station, but studies show they are the least likely to be hit in an artillery strike.";
     }
 }
@@ -1596,7 +1597,7 @@ public partial class datum_map_template_ruin_space_derelict9 : datum_map_templat
     {
         id = "derelict9";
         suffix = "derelict9.dmm";
-        name = "Space-Ruin Derelict 9";
+        name = Tt.datum_map_template_ruin_space_derelict9.Text;
         description = "Someone already found this high-security supply cache already, but were unable to get inside. Perhaps the next visitor will have more luck.";
     }
 }
@@ -1610,7 +1611,7 @@ public partial class datum_map_template_ruin_space_empty_shell : datum_map_templ
     {
         id = "empty-shell";
         suffix = "emptyshell.dmm";
-        name = "Space-Ruin Empty Shell";
+        name = Tt.datum_map_template_ruin_space_empty_shell.Text;
         description = "Cosy, rural property available for young professional couple. Only twelve parsecs from the nearest hyperspace lane!";
     }
 }
@@ -1624,7 +1625,7 @@ public partial class datum_map_template_ruin_space_the_lizards_gas : datum_map_t
     {
         id = "the-lizards-gas";
         suffix = "thelizardsgas.dmm";
-        name = "Space-Ruin The Lizard's Gas";
+        name = Tt.datum_map_template_ruin_space_the_lizards_gas.Text;
         description = "A refueling station stocked with enough plasma for any space-worthy vessel. Well, maybe if it weren't 50 years ago.";
     }
 }
@@ -1638,7 +1639,7 @@ public partial class datum_map_template_ruin_space_intact_empty_ship : datum_map
     {
         id = "intact-empty-ship";
         suffix = "intactemptyship.dmm";
-        name = "Space-Ruin Authorship";
+        name = Tt.datum_map_template_ruin_space_intact_empty_ship.Text;
         description = "Just somewhere quiet, where I can focus on my work with no interruptions.";
     }
 }
@@ -1652,7 +1653,7 @@ public partial class datum_map_template_ruin_space_caravanambush : datum_map_tem
     {
         id = "caravanambush";
         suffix = "caravanambush.dmm";
-        name = "Space-Ruin Syndicate Ambush";
+        name = Tt.datum_map_template_ruin_space_caravanambush.Text;
         description = "A caravan route used by passing cargo freights has been ambushed by a salvage team manned by the syndicate. The caravan managed to send off a distress message before being surrounded, their video feed cutting off as the sound of gunfire and a parrot was heard.";
     }
 }
@@ -1666,7 +1667,7 @@ public partial class datum_map_template_ruin_space_originalcontent : datum_map_t
     {
         id = "paperwizard";
         suffix = "originalcontent.dmm";
-        name = "Space-Ruin A Giant Ball of Paper in Space";
+        name = Tt.datum_map_template_ruin_space_originalcontent.Text;
         description = "Sightings of a giant wad of paper hurling through the depths of space have been recently reported by multiple outposts near this sector. A giant wad of paper, really? Damn prank callers.";
     }
 }
@@ -1680,7 +1681,7 @@ public partial class datum_map_template_ruin_space_mech_transport : datum_map_te
     {
         id = "mech-transport";
         suffix = "mechtransport.dmm";
-        name = "Space-Ruin CF Corsair";
+        name = Tt.datum_map_template_ruin_space_mech_transport.Text;
         description = "Well, when is it getting here? I have bills to pay; very well-armed clients who want their shipments as soon as possible! I don't care, just find it!";
     }
 }
@@ -1694,7 +1695,7 @@ public partial class datum_map_template_ruin_space_onehalf : datum_map_template_
     {
         id = "onehalf";
         suffix = "onehalf.dmm";
-        name = "Space-Ruin DK Excavator 453";
+        name = Tt.datum_map_template_ruin_space_onehalf.Text;
         description = "Based on the trace elements we've detected on the gutted asteroids, we suspect that a mining ship using a restricted engine is somewhere in the area. We'd like to request a patrol vessel to investigate.";
     }
 }
@@ -1708,7 +1709,7 @@ public partial class datum_map_template_ruin_space_spacehotel : datum_map_templa
     {
         id = "spacehotel";
         suffix = "spacehotel.dmm";
-        name = "Space-Ruin The Twin-Nexus Hotel";
+        name = Tt.datum_map_template_ruin_space_spacehotel.Text;
         description = "An interstellar hotel, where the weary spaceman can rest their head and relax, assured that the residential staff will not murder them in their sleep. Probably.";
     }
 }
@@ -1722,7 +1723,7 @@ public partial class datum_map_template_ruin_space_turreted_outpost : datum_map_
     {
         id = "turreted-outpost";
         suffix = "turretedoutpost.dmm";
-        name = "Space-Ruin Unnamed Turreted Outpost";
+        name = Tt.datum_map_template_ruin_space_turreted_outpost.Text;
         description = "We'd ask them to stop blaring that ruskiepop music, but none of us are brave enough to go near those death turrets they have.";
     }
 }
@@ -1736,7 +1737,7 @@ public partial class datum_map_template_ruin_space_oldshuttle : datum_map_templa
     {
         id = "spaceman-origins";
         suffix = "shuttlerelic.dmm";
-        name = "Space-Ruin Strange Ship";
+        name = Tt.datum_map_template_ruin_space_oldshuttle.Text;
         description = "A ship seemingly lost, drifting along the stars. This thing looks like it belongs in ancient times.";
     }
 }
@@ -1750,7 +1751,7 @@ public partial class datum_map_template_ruin_space_way_home : datum_map_template
     {
         id = "way-home";
         suffix = "way_home.dmm";
-        name = "Space-Ruin Salvation";
+        name = Tt.datum_map_template_ruin_space_way_home.Text;
         description = "In the darkest times, we will find our way home.";
     }
 }
@@ -1764,7 +1765,7 @@ public partial class datum_map_template_ruin_space_djstation : datum_map_templat
     {
         id = "djstation";
         suffix = "dj_station.dmm";
-        name = "Space-Ruin DJ Station";
+        name = Tt.datum_map_template_ruin_space_djstation.Text;
         description = "Until very recently this pirate radio station was used to harangue local space stations over a variety of perceived \"ethics violations\". It seems like someone finally got sick of it, but the equipment still works.";
     }
 }
@@ -1778,7 +1779,7 @@ public partial class datum_map_template_ruin_space_thederelict : datum_map_templ
     {
         id = "thederelict";
         suffix = "russian_derelict.dmm";
-        name = "Space-Ruin Kosmicheskaya Stantsiya 13";
+        name = Tt.datum_map_template_ruin_space_thederelict.Text;
         description = "The true fate of Kosmicheskaya Stantsiya 13 is an open question to this day. Most corporations deny its existence, for fear of questioning on what became of its crew.";
     }
 }
@@ -1792,7 +1793,7 @@ public partial class datum_map_template_ruin_space_abandonedteleporter : datum_m
     {
         id = "abandonedteleporter";
         suffix = "abandonedteleporter.dmm";
-        name = "Space-Ruin Abandoned Teleporter";
+        name = Tt.datum_map_template_ruin_space_abandonedteleporter.Text;
         description = "In space construction the teleporter is often the first system brought online. This lonely, half-built teleporter is a sign of a proposed structure that for one reason or another just never got built.";
     }
 }
@@ -1806,7 +1807,7 @@ public partial class datum_map_template_ruin_space_crashedclownship : datum_map_
     {
         id = "crashedclownship";
         suffix = "crashedclownship.dmm";
-        name = "Space-Ruin Crashed Clown Ship";
+        name = Tt.datum_map_template_ruin_space_crashedclownship.Text;
         description = "For centuries the promise of a new clown homeworld has been the siren call for countless clown vessels. Alas, the clown's lust for shenanigans means that successful voyages are almost unheard of, with most vessels falling to hilarious consequences almost immediately.";
     }
 }
@@ -1820,7 +1821,7 @@ public partial class datum_map_template_ruin_space_crashedship : datum_map_templ
     {
         id = "crashedship";
         suffix = "crashedship.dmm";
-        name = "Space-Ruin Crashed Ship";
+        name = Tt.datum_map_template_ruin_space_crashedship.Text;
         description = "The SSCV Atrus was chartered to survey over 600 planets in its maiden voyage. Hopefully the SSC is content with an indepth analysis of just this asteroid.";
     }
 }
@@ -1834,7 +1835,7 @@ public partial class datum_map_template_ruin_space_listeningstation : datum_map_
     {
         id = "listeningstation";
         suffix = "listeningstation.dmm";
-        name = "Space-Ruin Syndicate Listening Station";
+        name = Tt.datum_map_template_ruin_space_listeningstation.Text;
         description = "Listening stations form the backbone of the syndicate's information-gathering operations. Assignment to these stations is dreaded by most agents, as it entails long and lonely shifts listening to nearby stations chatter incessantly about the most meaningless things.";
     }
 }
@@ -1848,7 +1849,7 @@ public partial class datum_map_template_ruin_space_old_ai_sat : datum_map_templa
     {
         id = "oldAIsat";
         suffix = "oldAIsat.dmm";
-        name = "Space-Ruin Abandoned Telecommunications Satellite";
+        name = Tt.datum_map_template_ruin_space_old_ai_sat.Text;
         description = "When the inspector told the employees that they were all fired, and that their jobs \"could be done by trained lizards anyway\", they reacted badly. This event and others is the reason why Central always sends an ERT squad with their competent inspectors. Incompetent inspectors are told they can \"do it alone\" because they're \"that pro\". Incompetent inspectors believe this.";
     }
 }
@@ -1862,7 +1863,7 @@ public partial class datum_map_template_ruin_space_oldteleporter : datum_map_tem
     {
         id = "oldteleporter";
         suffix = "oldteleporter.dmm";
-        name = "Space-Ruin Detached Teleporter";
+        name = Tt.datum_map_template_ruin_space_oldteleporter.Text;
         description = "The structure of this surprisingly intact teleporter suggests that it was once part of a larger structure, but what remains of said structure, if anything, can only be guessed at.";
     }
 }
@@ -1876,7 +1877,7 @@ public partial class datum_map_template_ruin_space_vaporwave : datum_map_templat
     {
         id = "vaporwave";
         suffix = "vaporwave.dmm";
-        name = "Space-Ruin Aesthetic Outpost";
+        name = Tt.datum_map_template_ruin_space_vaporwave.Text;
         description = "Pause and remember-- You are unique.You are special. Every mistake, trial, and hardship has helped to sculpt your real beauty. Stop hating yourself and start appreciating and loving yourself!";
     }
 }
@@ -1890,7 +1891,7 @@ public partial class datum_map_template_ruin_space_bus : datum_map_template_ruin
     {
         id = "bus";
         suffix = "bus.dmm";
-        name = "Space-Ruin Waylaid Buses";
+        name = Tt.datum_map_template_ruin_space_bus.Text;
         description = "There seems to be a pair of buses that pulled over for repairs. What were they doing...? Their shipment sure  seems to be filled with a strange mix. Anyway, it looks like some people tried to fix it up for a long time but didn't really get anywhere...";
     }
 }
@@ -1904,7 +1905,7 @@ public partial class datum_map_template_ruin_space_oldstation : datum_map_templa
     {
         id = "oldstation";
         suffix = "oldstation.dmm";
-        name = "Space-Ruin Ancient Space Station";
+        name = Tt.datum_map_template_ruin_space_oldstation.Text;
         description = "The crew of a space station awaken one hundred years after a crisis. Awaking to a derelict space station on the verge of collapse, and a hostile force of invading hivebots. Can the surviving crew overcome the odds and survive and rebuild, or will the cold embrace of the stars become their new home?";
     }
 }
@@ -1918,7 +1919,7 @@ public partial class datum_map_template_ruin_space_gondoland : datum_map_templat
     {
         id = "gondolaasteroid";
         suffix = "gondolaasteroid.dmm";
-        name = "Space-Ruin Gondoland";
+        name = Tt.datum_map_template_ruin_space_gondoland.Text;
         description = "Just an ordinary rock- wait, what's that thing?";
     }
 }
@@ -1932,7 +1933,7 @@ public partial class datum_map_template_ruin_space_whiteshipruin_box : datum_map
     {
         id = "whiteshipruin_box";
         suffix = "whiteshipruin_box.dmm";
-        name = "Space-Ruin NT Medical Ship";
+        name = Tt.datum_map_template_ruin_space_whiteshipruin_box.Text;
         description = "An ancient ship, said to be among the first discovered derelicts near Space Station 13 that was still in working order. Aged and deprecated by time, this relic of a vessel is now broken beyond repair.";
     }
 }
@@ -1946,7 +1947,7 @@ public partial class datum_map_template_ruin_space_whiteshipdock : datum_map_tem
     {
         id = "whiteshipdock";
         suffix = "whiteshipdock.dmm";
-        name = "Space-Ruin Whiteship Dock";
+        name = Tt.datum_map_template_ruin_space_whiteshipdock.Text;
         description = "An abandoned but functional vessel parked in deep space, ripe for the taking.";
     }
 }
@@ -1960,7 +1961,7 @@ public partial class datum_map_template_ruin_space_cat_experiments : datum_map_t
     {
         id = "meow";
         suffix = "mrow_thats_right.dmm";
-        name = "Space-Ruin Feline-Human Combination Den";
+        name = Tt.datum_map_template_ruin_space_cat_experiments.Text;
         description = "With heated debates over the legality of the catperson and their status in the workforce, there's always a place for the blackmarket to slip in for some cash. Whether the results are morally sound or not is another issue entirely.";
     }
 }
@@ -1974,7 +1975,7 @@ public partial class datum_map_template_ruin_space_hilbertresearchfacility : dat
     {
         id = "hilbert_facility";
         suffix = "hilbertresearchfacility.dmm";
-        name = "Space-Ruin Hilbert Research Facility";
+        name = Tt.datum_map_template_ruin_space_hilbertresearchfacility.Text;
         description = "A research facility of great bluespace discoveries. Long since abandoned, willingly or not...";
     }
 }
@@ -1988,7 +1989,7 @@ public partial class datum_map_template_ruin_space_clownplanet : datum_map_templ
     {
         id = "clownplanet";
         suffix = "clownplanet.dmm";
-        name = "Space-Ruin Clown Planet";
+        name = Tt.datum_map_template_ruin_space_clownplanet.Text;
         description = "Thought lost in 2552, this minor planet has recently been rediscovered.";
     }
 }
@@ -2002,7 +2003,7 @@ public partial class datum_map_template_ruin_space_clericden : datum_map_templat
     {
         id = "clericden";
         suffix = "clericden.dmm";
-        name = "Space-Ruin Cleric's Den";
+        name = Tt.datum_map_template_ruin_space_clericden.Text;
         description = "Once part of a larger monastery, this holy order of long dead clerics practiced far less non-violence than they preached. Appears to have been untouched by looters, however. Odd.";
     }
 }
@@ -2016,7 +2017,7 @@ public partial class datum_map_template_ruin_space_forgottenship : datum_map_tem
     {
         id = "forgottenship";
         suffix = "forgottenship.dmm";
-        name = "Space-Ruin Syndicate Forgotten Ship";
+        name = Tt.datum_map_template_ruin_space_forgottenship.Text;
         description = "Seemingly abandoned ship went of course right into NT controlled space. It seems that malfunction caused most systems to turn off, except for sleepers.";
     }
 }
@@ -2030,7 +2031,7 @@ public partial class datum_map_template_ruin_space_old_syndie_infiltrator : datu
     {
         id = "old_infiltrator";
         suffix = "old_infiltrator.dmm";
-        name = "Space-Ruin Abandoned Infiltrator";
+        name = Tt.datum_map_template_ruin_space_old_syndie_infiltrator.Text;
         description = "Only one in five Gorlex Marauder strike forces return from their regular raids into Nanotrasen space. For the other four... well, their ship doesn't just disappear when their target evacuates.";
     }
 }
@@ -2044,7 +2045,7 @@ public partial class datum_map_template_ruin_space_hellfactory : datum_map_templ
     {
         id = "hellfactory";
         suffix = "hellfactory.dmm";
-        name = "Space-Ruin Heck Brewery";
+        name = Tt.datum_map_template_ruin_space_hellfactory.Text;
         description = "An abandoned warehouse and brewing facility, which has been recently rediscovered. Reports claim that the security system entered an ultra-hard lockdown, but these reports are inconclusive.";
     }
 }
@@ -2058,7 +2059,7 @@ public partial class datum_map_template_ruin_space_space_billboard : datum_map_t
     {
         id = "space_billboard";
         suffix = "space_billboard.dmm";
-        name = "Space-Ruin Space Billboard";
+        name = Tt.datum_map_template_ruin_space_space_billboard.Text;
         description = "Frequently found alongside well-traversed sublight routes, space billboards have fallen out of favour in recent years as advertisers finally realised that people are incapable of reading billboards going by at over 2/3rds the speed of light.";
     }
 }
@@ -2072,7 +2073,7 @@ public partial class datum_map_template_ruin_space_spinwardsmoothies : datum_map
     {
         id = "spinwardsmoothies";
         suffix = "spinwardsmoothies.dmm";
-        name = "Space-Ruin Spinward Smoothies";
+        name = Tt.datum_map_template_ruin_space_spinwardsmoothies.Text;
         description = "A branch of the beloved Spinward Smoothies chain of smoothie bars.";
     }
 }
@@ -2086,7 +2087,7 @@ public partial class datum_map_template_ruin_space_cyborg_mothership : datum_map
     {
         id = "cyborg_mothership";
         suffix = "cyborg_mothership.dmm";
-        name = "Space-Ruin Cyborg Mothership";
+        name = Tt.datum_map_template_ruin_space_cyborg_mothership.Text;
         description = "An abandoned cyborg mothership that was overtaken by space vines and hivebots. It appears that it hosted an experimental AI focused on mining before it was depowered.";
     }
 }
@@ -2100,7 +2101,7 @@ public partial class datum_map_template_ruin_space_dangerous_research : datum_ma
     {
         id = "dangerous_research";
         suffix = "dangerous_research.dmm";
-        name = "Space-Ruin Alternate Sciences Research Center";
+        name = Tt.datum_map_template_ruin_space_dangerous_research.Text;
         description = "When you're messing with the occult, who knows what you're going to get?";
     }
 }
@@ -2114,7 +2115,7 @@ public partial class datum_map_template_ruin_space_anomaly_research : datum_map_
     {
         id = "anomaly_research";
         suffix = "anomaly_research.dmm";
-        name = "Space-Ruin Anomaly Research";
+        name = Tt.datum_map_template_ruin_space_anomaly_research.Text;
         description = "A secret research lab embedded in arctic rock, belonging to a Dr Anna Molly. What could she have been researching?";
     }
 }
@@ -2128,7 +2129,7 @@ public partial class datum_map_template_ruin_space_meateor : datum_map_template_
     {
         id = "meateor";
         suffix = "meateor.dmm";
-        name = "Space-Ruin Meateor";
+        name = Tt.datum_map_template_ruin_space_meateor.Text;
         description = "A big chunk of meat floating in space. How did it get there?";
     }
 }
@@ -2142,7 +2143,7 @@ public partial class datum_map_template_ruin_space_the_faceoff : datum_map_templ
     {
         id = "the_faceoff";
         suffix = "the_faceoff.dmm";
-        name = "Space-Ruin The Faceoff";
+        name = Tt.datum_map_template_ruin_space_the_faceoff.Text;
         description = "What do you get when a meeting of the enemy corporations get crashed?";
     }
 }
@@ -2156,7 +2157,7 @@ public partial class datum_map_template_ruin_space_meatstation : datum_map_templ
     {
         id = "meatderelict";
         suffix = "meatderelict.dmm";
-        name = "Space-Ruin Bioresearch Outpost";
+        name = Tt.datum_map_template_ruin_space_meatstation.Text;
         description = "A bioresearch experiment gone wrong.";
     }
 }
@@ -2170,7 +2171,7 @@ public partial class datum_map_template_ruin_space_ghost_restaurant : datum_map_
     {
         id = "space_ghost_restaurant.dmm";
         suffix = "space_ghost_restaurant.dmm";
-        name = "Space-Ruin Space Ghost Restaurant";
+        name = Tt.datum_map_template_ruin_space_ghost_restaurant.Text;
         description = "Ever wondered where the restaurant robots come from? On this ruined station, NTgrub interns dressed up robots in clothes, and sent them to stations to cook their meal orders for them.";
     }
 }
@@ -2184,7 +2185,7 @@ public partial class datum_map_template_ruin_space_atmosasteroidruin : datum_map
     {
         id = "atmosasteroidruin";
         suffix = "atmosasteroidruin.dmm";
-        name = "Space-Ruin Atmos Asteroid";
+        name = Tt.datum_map_template_ruin_space_atmosasteroidruin.Text;
         description = "A dead atmos tech in a continuously pressurizing ruin.";
     }
 }
@@ -2198,7 +2199,7 @@ public partial class datum_map_template_ruin_space_massdriverrouter : datum_map_
     {
         id = "fasttravel";
         suffix = "fasttravel.dmm";
-        name = "Space-Ruin Mass driver Router";
+        name = Tt.datum_map_template_ruin_space_massdriverrouter.Text;
         description = "An old, still functional router for some long destroyed system.";
     }
 }
@@ -2212,7 +2213,7 @@ public partial class datum_map_template_ruin_space_prey_pod : datum_map_template
     {
         id = "prey";
         suffix = "prey_pod.dmm";
-        name = "Space-Ruin Crashed Mimic Escape Pod";
+        name = Tt.datum_map_template_ruin_space_prey_pod.Text;
         description = "A pod with a person who has died to a mimic.";
     }
 }
@@ -2226,7 +2227,7 @@ public partial class datum_map_template_ruin_space_travelers_rest : datum_map_te
     {
         id = "travelers_rest";
         suffix = "travelers_rest.dmm";
-        name = "Space-Ruin Traveler's Rest";
+        name = Tt.datum_map_template_ruin_space_travelers_rest.Text;
         description = "An abandoned capsule floating through space. It seems as if somebody was in here not too long ago.";
     }
 }
@@ -2240,7 +2241,7 @@ public partial class datum_map_template_ruin_space_prison_shuttle : datum_map_te
     {
         id = "prison_shuttle";
         suffix = "prison_shuttle.dmm";
-        name = "Space-Ruin Crashed Prisoner Shuttle";
+        name = Tt.datum_map_template_ruin_space_prison_shuttle.Text;
         description = "A prisoner transport shuttle that had crashed into a stray asteroid long ago.";
     }
 }
@@ -2254,7 +2255,7 @@ public partial class datum_map_template_ruin_space_botanical_haven : datum_map_t
     {
         id = "botanical_haven";
         suffix = "botanical_haven.dmm";
-        name = "Space-Ruin Botanical Haven";
+        name = Tt.datum_map_template_ruin_space_botanical_haven.Text;
         description = "A small sanctuary for plants and botanists, hidden away in a rusted structure.";
     }
 }
@@ -2268,7 +2269,7 @@ public partial class datum_map_template_ruin_space_pod_crash : datum_map_templat
     {
         id = "pod_crash";
         suffix = "pod_crash.dmm";
-        name = "Space-Ruin Pod Crash";
+        name = Tt.datum_map_template_ruin_space_pod_crash.Text;
         description = "A tragic display of what happens to drivers who pda and pod.";
     }
 }
@@ -2282,7 +2283,7 @@ public partial class datum_map_template_ruin_space_interdyne : datum_map_templat
     {
         id = "interdyne";
         suffix = "interdyne.dmm";
-        name = "Space-Ruin Interdyne Spinward Research Base";
+        name = Tt.datum_map_template_ruin_space_interdyne.Text;
         description = "An Interdyne facility abandoned due to the accidental discovery of Romerol";
     }
 }
@@ -2296,7 +2297,7 @@ public partial class datum_map_template_ruin_space_waystation : datum_map_templa
     {
         id = "waystation";
         suffix = "waystation.dmm";
-        name = "Space-Ruin Waystation";
+        name = Tt.datum_map_template_ruin_space_waystation.Text;
         description = "A waystation for a backwater subsector of Spinward gets attacked by the syndicate due to bad luck.";
     }
 }
@@ -2310,7 +2311,7 @@ public partial class datum_map_template_ruin_space_allamericandiner : datum_map_
     {
         id = "allamericandiner";
         suffix = "allamericandiner.dmm";
-        name = "Space-Ruin The All-American Diner";
+        name = Tt.datum_map_template_ruin_space_allamericandiner.Text;
         description = "A mothballed \"Restaurant\" station of the popular \"The All-American Diner\" franchise.";
     }
 }
@@ -2324,7 +2325,7 @@ public partial class datum_map_template_ruin_space_mimesvclowns : datum_map_temp
     {
         id = "mimesvclowns";
         suffix = "mimesvsclowns.dmm";
-        name = "Space-Ruin Abandoned Mime Outpost";
+        name = Tt.datum_map_template_ruin_space_mimesvclowns.Text;
         description = "When you fight mimes, you better bring more than slips.";
     }
 }
@@ -2338,7 +2339,7 @@ public partial class datum_map_template_ruin_space_transit_booth : datum_map_tem
     {
         id = "transit_booth";
         suffix = "transit_booth.dmm";
-        name = "Space-Ruin Transit Booth";
+        name = Tt.datum_map_template_ruin_space_transit_booth.Text;
         description = "Make sure to check out the duty-free store!";
     }
 }
@@ -2352,7 +2353,7 @@ public partial class datum_map_template_ruin_space_space_phonebooth : datum_map_
     {
         id = "Space_phonebooth";
         suffix = "phonebooth.dmm";
-        name = "Space-Ruin Phonebooth";
+        name = Tt.datum_map_template_ruin_space_space_phonebooth.Text;
         description = "A venture by Nanotrasen to help popularize the use of holopads.";
     }
 }
@@ -2366,7 +2367,7 @@ public partial class datum_map_template_ruin_space_the_outlet : datum_map_templa
     {
         id = "the_outlet";
         suffix = "the_outlet.dmm";
-        name = "Space-Ruin calebs krazy clothing outlet";
+        name = Tt.datum_map_template_ruin_space_the_outlet.Text;
         description = "A decrepit clothing store built into an asteroid. It appears long since abandoned and has fallen into disrepair.";
     }
 }
@@ -2380,7 +2381,7 @@ public partial class datum_map_template_ruin_space_infested_frigate : datum_map_
     {
         id = "infested_frigate";
         suffix = "infested_frigate.dmm";
-        name = "Space-Ruin SYN-C Brutus";
+        name = Tt.datum_map_template_ruin_space_infested_frigate.Text;
         description = "This wasn't an outbreak, this was a repelled attack.";
     }
 }
@@ -2394,7 +2395,7 @@ public partial class datum_map_template_ruin_space_garbagetruck1 : datum_map_tem
     {
         id = "garbagetruck1";
         suffix = "garbagetruck1.dmm";
-        name = "Space-Ruin Decommissioned Garbage Truck NX1";
+        name = Tt.datum_map_template_ruin_space_garbagetruck1.Text;
         description = "An NX-760 interstellar transport barge. At the end of their life cycle, they are often filled with trash and launched into unexplored space to become someone else's problem. This one is full of kitchen waste, and rodents.";
     }
 }
@@ -2408,7 +2409,7 @@ public partial class datum_map_template_ruin_space_garbagetruck2 : datum_map_tem
     {
         id = "garbagetruck2";
         suffix = "garbagetruck2.dmm";
-        name = "Space-Ruin Decommissioned Garbage Truck NX2";
+        name = Tt.datum_map_template_ruin_space_garbagetruck2.Text;
         description = "An NX-760 interstellar transport barge. At the end of their life cycle, they are often filled with trash and launched into unexplored space to become someone else's problem. This one is full of medical waste, and a syndicate agent.";
     }
 }
@@ -2422,7 +2423,7 @@ public partial class datum_map_template_ruin_space_garbagetruck3 : datum_map_tem
     {
         id = "garbagetruck3";
         suffix = "garbagetruck3.dmm";
-        name = "Space-Ruin Decommissioned Garbage Truck NX3";
+        name = Tt.datum_map_template_ruin_space_garbagetruck3.Text;
         description = "An NX-760 interstellar transport barge. At the end of their life cycle, they are often filled with trash and launched into unexplored space to become someone else's problem. This one is full of industrial garbage, and a Russian drug den.";
     }
 }
@@ -2436,7 +2437,7 @@ public partial class datum_map_template_ruin_space_garbagetruck4 : datum_map_tem
     {
         id = "garbagetruck4";
         suffix = "garbagetruck4.dmm";
-        name = "Space-Ruin Decommissioned Garbage Truck NX4";
+        name = Tt.datum_map_template_ruin_space_garbagetruck4.Text;
         description = "An NX-760 interstellar transport barge. At the end of their life cycle, they are often filled with trash and launched into unexplored space to become someone else's problem. This one is full of commercial trash, and spiders.";
     }
 }
@@ -2450,7 +2451,7 @@ public partial class datum_map_template_ruin_space_hauntedtradingpost : datum_ma
     {
         id = "hauntedtradingpost";
         suffix = "hauntedtradingpost.dmm";
-        name = "Space-Ruin Donk Co. Interstellar Trading Post 6016";
+        name = Tt.datum_map_template_ruin_space_hauntedtradingpost.Text;
         description = "A small station for trading ships to dock at. It's been abandoned for some time, but its security systems have kept looters away. Rumored to be haunted.";
     }
 }
@@ -2464,7 +2465,7 @@ public partial class datum_map_template_ruin_space_commsbuoy : datum_map_templat
     {
         id = "commsbuoy";
         suffix = "commsbuoy_lowtech.dmm";
-        name = "Space-Ruin Kosmokomm Communications Buoy";
+        name = Tt.datum_map_template_ruin_space_commsbuoy.Text;
         description = "One of the SSC's many Comms Buoys, acting as a broadcaster, receiver and relay for interstellar communications. Due to the shoddy tech available, it does not enable local communications.";
     }
 }
@@ -2478,7 +2479,7 @@ public partial class datum_map_template_ruin_space_commsbuoy_pirate : datum_map_
     {
         id = "commsbuoy_pirate";
         suffix = "commsbuoy_pirate.dmm";
-        name = "Space-Ruin Pirated Communications Buoy";
+        name = Tt.datum_map_template_ruin_space_commsbuoy_pirate.Text;
         description = "A Comms Buoy satellite that has been hijacked by local criminal elements, acting as a broadcaster, receiver and relay for evil interstellar communications. Due to the shoddy tech available, it does not enable local communications.";
     }
 }
@@ -2492,7 +2493,7 @@ public partial class datum_map_template_ruin_space_commsbuoy_nt : datum_map_temp
     {
         id = "commsbuoy_nt";
         suffix = "commsbuoy_nt.dmm";
-        name = "Space-Ruin Nanotrasen Model-7 Communications Buoy";
+        name = Tt.datum_map_template_ruin_space_commsbuoy_nt.Text;
         description = "One of Nanotrasen's highly advanced Communication Buoys. Besides acting as a broadcaster, receiver and relay for interstellar communications, the satellite also includes a Local-Network array and two multi-function satellite dishes, providing the local sector with connectivity - as long as you have your Employee ID handy. Though, this one has been reported to have some recent malfunctions.";
     }
 }
@@ -2506,7 +2507,7 @@ public partial class datum_map_template_ruin_space_film_studio : datum_map_templ
     {
         id = "film_studio";
         suffix = "film_studio.dmm";
-        name = "Space-Ruin Space Sector 13 Local Channel";
+        name = Tt.datum_map_template_ruin_space_film_studio.Text;
         description = "A local TV station serving areas surrounding Space Sector 13, shows including but not limited to: talk shows, operas, stage plays and more!";
     }
 }
@@ -2520,7 +2521,7 @@ public partial class datum_map_template_ruin_space_dragoon : datum_map_template_
     {
         id = "dragoon";
         suffix = "dragoontomb.dmm";
-        name = "Sky Bulge Tomb";
+        name = Tt.datum_map_template_ruin_space_dragoon.Text;
         description = "A tomb of a dice-loving dragoon in space. Turns out he got too good and jumped too high. Contains the Sky Bulge, which allows the user to jump onto targets.";
     }
 }
@@ -2534,7 +2535,7 @@ public partial class datum_map_template_ruin_space_experimental_cloning : datum_
     {
         id = "cloning_facility";
         suffix = "cloning_facility.dmm";
-        name = "Space-Ruin Experimental Cloning Facility";
+        name = Tt.datum_map_template_ruin_space_experimental_cloning.Text;
         description = "A fragment of a research station containing a somewhat functional cloning device.";
     }
 }
@@ -2561,7 +2562,7 @@ public partial class datum_map_template_shuttle
     // tg: code/datums/shuttles/_shuttle.dm:2
     public datum_map_template_shuttle()
     {
-        name = "Base Shuttle Template";
+        name = Tt.datum_map_template_shuttle.Text;
     }
 
     // tg: code/datums/shuttles/_shuttle.dm:24
@@ -2599,7 +2600,7 @@ public partial class datum_map_template_shuttle_arrival_box : datum_map_template
     public datum_map_template_shuttle_arrival_box()
     {
         suffix = "box";
-        name = "arrival shuttle (Box)";
+        name = Tt.datum_map_template_shuttle_arrival_box.Text;
     }
 }
 
@@ -2611,7 +2612,7 @@ public partial class datum_map_template_shuttle_arrival_donut : datum_map_templa
     public datum_map_template_shuttle_arrival_donut()
     {
         suffix = "donut";
-        name = "arrival shuttle (Donut)";
+        name = Tt.datum_map_template_shuttle_arrival_donut.Text;
     }
 }
 
@@ -2623,7 +2624,7 @@ public partial class datum_map_template_shuttle_arrival_birdshot : datum_map_tem
     public datum_map_template_shuttle_arrival_birdshot()
     {
         suffix = "birdshot";
-        name = "arrival shuttle (Birdshot)";
+        name = Tt.datum_map_template_shuttle_arrival_birdshot.Text;
     }
 }
 
@@ -2635,7 +2636,7 @@ public partial class datum_map_template_shuttle_arrival_delta : datum_map_templa
     public datum_map_template_shuttle_arrival_delta()
     {
         suffix = "delta";
-        name = "arrival shuttle (Delta)";
+        name = Tt.datum_map_template_shuttle_arrival_delta.Text;
     }
 }
 
@@ -2647,7 +2648,7 @@ public partial class datum_map_template_shuttle_arrival_kilo : datum_map_templat
     public datum_map_template_shuttle_arrival_kilo()
     {
         suffix = "kilo";
-        name = "arrival shuttle (Kilo)";
+        name = Tt.datum_map_template_shuttle_arrival_kilo.Text;
     }
 }
 
@@ -2659,7 +2660,7 @@ public partial class datum_map_template_shuttle_arrival_pubby : datum_map_templa
     public datum_map_template_shuttle_arrival_pubby()
     {
         suffix = "pubby";
-        name = "arrival shuttle (Pubby)";
+        name = Tt.datum_map_template_shuttle_arrival_pubby.Text;
     }
 }
 
@@ -2671,7 +2672,7 @@ public partial class datum_map_template_shuttle_arrival_northstar : datum_map_te
     public datum_map_template_shuttle_arrival_northstar()
     {
         suffix = "northstar";
-        name = "arrival shuttle (North Star)";
+        name = Tt.datum_map_template_shuttle_arrival_northstar.Text;
     }
 }
 
@@ -2683,7 +2684,7 @@ public partial class datum_map_template_shuttle_arrival_catwalk : datum_map_temp
     public datum_map_template_shuttle_arrival_catwalk()
     {
         suffix = "catwalk";
-        name = "arrival shuttle (Catwalk)";
+        name = Tt.datum_map_template_shuttle_arrival_catwalk.Text;
     }
 }
 
@@ -2695,7 +2696,7 @@ public partial class datum_map_template_shuttle_arrival_nebula : datum_map_templ
     public datum_map_template_shuttle_arrival_nebula()
     {
         suffix = "nebula";
-        name = "arrival shuttle (Nebula)";
+        name = Tt.datum_map_template_shuttle_arrival_nebula.Text;
     }
 }
 
@@ -2725,7 +2726,7 @@ public partial class datum_map_template_shuttle_assault_pod_default : datum_map_
     public datum_map_template_shuttle_assault_pod_default()
     {
         suffix = "default";
-        name = "assault pod (Default)";
+        name = Tt.datum_map_template_shuttle_assault_pod_default.Text;
     }
 }
 
@@ -2756,7 +2757,7 @@ public partial class datum_map_template_shuttle_aux_base_default : datum_map_tem
     public datum_map_template_shuttle_aux_base_default()
     {
         suffix = "default";
-        name = "auxilliary base (Default)";
+        name = Tt.datum_map_template_shuttle_aux_base_default.Text;
     }
 }
 
@@ -2768,7 +2769,7 @@ public partial class datum_map_template_shuttle_aux_base_small : datum_map_templ
     public datum_map_template_shuttle_aux_base_small()
     {
         suffix = "small";
-        name = "auxilliary base (Small)";
+        name = Tt.datum_map_template_shuttle_aux_base_small.Text;
     }
 }
 
@@ -2781,7 +2782,7 @@ public partial class datum_map_template_shuttle_cargo : datum_map_template_shutt
     {
         port_id = "cargo";
         prefix = "_maps/shuttles/cargo/";
-        name = "Base Shuttle Template (Cargo)";
+        name = Tt.datum_map_template_shuttle_cargo.Text;
     }
 
     // tg: code/datums/shuttles/cargo.dm:5
@@ -2800,7 +2801,7 @@ public partial class datum_map_template_shuttle_cargo_mini : datum_map_template_
     public datum_map_template_shuttle_cargo_mini()
     {
         suffix = "mini";
-        name = "supply shuttle (Mini)";
+        name = Tt.datum_map_template_shuttle_cargo_mini.Text;
     }
 }
 
@@ -2812,7 +2813,7 @@ public partial class datum_map_template_shuttle_cargo_kilo : datum_map_template_
     public datum_map_template_shuttle_cargo_kilo()
     {
         suffix = "kilo";
-        name = "supply shuttle (Kilo)";
+        name = Tt.datum_map_template_shuttle_cargo_kilo.Text;
     }
 }
 
@@ -2824,7 +2825,7 @@ public partial class datum_map_template_shuttle_cargo_birdboat : datum_map_templ
     public datum_map_template_shuttle_cargo_birdboat()
     {
         suffix = "birdboat";
-        name = "supply shuttle (Birdboat)";
+        name = Tt.datum_map_template_shuttle_cargo_birdboat.Text;
     }
 }
 
@@ -2836,7 +2837,7 @@ public partial class datum_map_template_shuttle_cargo_pubby : datum_map_template
     public datum_map_template_shuttle_cargo_pubby()
     {
         suffix = "pubby";
-        name = "supply shuttle (Pubby)";
+        name = Tt.datum_map_template_shuttle_cargo_pubby.Text;
     }
 }
 
@@ -2848,7 +2849,7 @@ public partial class datum_map_template_shuttle_cargo_birdshot : datum_map_templ
     public datum_map_template_shuttle_cargo_birdshot()
     {
         suffix = "birdshot";
-        name = "supply shuttle (Birdshot)";
+        name = Tt.datum_map_template_shuttle_cargo_birdshot.Text;
     }
 }
 
@@ -2860,7 +2861,7 @@ public partial class datum_map_template_shuttle_cargo_box : datum_map_template_s
     public datum_map_template_shuttle_cargo_box()
     {
         suffix = "box";
-        name = "cargo ferry (Box)";
+        name = Tt.datum_map_template_shuttle_cargo_box.Text;
     }
 }
 
@@ -2872,7 +2873,7 @@ public partial class datum_map_template_shuttle_cargo_delta : datum_map_template
     public datum_map_template_shuttle_cargo_delta()
     {
         suffix = "delta";
-        name = "cargo ferry (Delta)";
+        name = Tt.datum_map_template_shuttle_cargo_delta.Text;
     }
 }
 
@@ -2884,7 +2885,7 @@ public partial class datum_map_template_shuttle_cargo_northstar : datum_map_temp
     public datum_map_template_shuttle_cargo_northstar()
     {
         suffix = "northstar";
-        name = "cargo ferry (North Star)";
+        name = Tt.datum_map_template_shuttle_cargo_northstar.Text;
     }
 }
 
@@ -2896,7 +2897,7 @@ public partial class datum_map_template_shuttle_cargo_catwalk : datum_map_templa
     public datum_map_template_shuttle_cargo_catwalk()
     {
         suffix = "catwalk";
-        name = "cargo ferry (Catwalk)";
+        name = Tt.datum_map_template_shuttle_cargo_catwalk.Text;
     }
 }
 
@@ -2908,7 +2909,7 @@ public partial class datum_map_template_shuttle_cargo_nebula : datum_map_templat
     public datum_map_template_shuttle_cargo_nebula()
     {
         suffix = "nebula";
-        name = "supply shuttle (Nebula)";
+        name = Tt.datum_map_template_shuttle_cargo_nebula.Text;
     }
 }
 
@@ -2925,7 +2926,7 @@ public partial class datum_map_template_shuttle_emergency
     public datum_map_template_shuttle_emergency()
     {
         port_id = "emergency";
-        name = "Base Shuttle Template (Emergency)";
+        name = Tt.datum_map_template_shuttle_emergency.Text;
         prefix = "_maps/shuttles/emergency/";
     }
 }
@@ -2938,7 +2939,7 @@ public partial class datum_map_template_shuttle_emergency_backup : datum_map_tem
     public datum_map_template_shuttle_emergency_backup()
     {
         suffix = "backup";
-        name = "Backup Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_backup.Text;
     }
 
     // tg: code/datums/shuttles/emergency.dm:46
@@ -2957,7 +2958,7 @@ public partial class datum_map_template_shuttle_emergency_construction : datum_m
     public datum_map_template_shuttle_emergency_construction()
     {
         suffix = "construction";
-        name = "Build your own shuttle kit";
+        name = Tt.datum_map_template_shuttle_emergency_construction.Text;
         description = "For the enterprising shuttle engineer! The chassis will dock upon purchase, but launch will have to be authorized as usual via shuttle call. Comes stocked with construction materials.";
         admin_notes = "No brig, no medical facilities.";
         credit_cost = 1000;
@@ -2980,7 +2981,7 @@ public partial class datum_map_template_shuttle_emergency_constructionbig : datu
     public datum_map_template_shuttle_emergency_constructionbig()
     {
         suffix = "constructionbig";
-        name = "Build your own CRUISER kit";
+        name = Tt.datum_map_template_shuttle_emergency_constructionbig.Text;
         description = "This is the big brother of the construction kit, with more space for your shuttle-building ideas! The chassis will dock upon purchase, but launch will have to be authorized as usual via shuttle call. Comes stocked with construction materials.";
         admin_notes = "No brig, no medical facilities.";
         credit_cost = 6000;
@@ -3003,7 +3004,7 @@ public partial class datum_map_template_shuttle_emergency_asteroid : datum_map_t
     public datum_map_template_shuttle_emergency_asteroid()
     {
         suffix = "asteroid";
-        name = "Asteroid Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_asteroid.Text;
         description = "A respectable mid-sized shuttle that first saw service shuttling Nanotrasen crew to and from their asteroid belt embedded facilities.";
         credit_cost = 1200;
         occupancy_limit = "50";
@@ -3018,7 +3019,7 @@ public partial class datum_map_template_shuttle_emergency_venture : datum_map_te
     public datum_map_template_shuttle_emergency_venture()
     {
         suffix = "venture";
-        name = "Venture Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_venture.Text;
         description = "A mid-sized shuttle for those who like a lot of space for their legs.";
         credit_cost = 2000;
         occupancy_limit = "45";
@@ -3033,7 +3034,7 @@ public partial class datum_map_template_shuttle_emergency_humpback : datum_map_t
     public datum_map_template_shuttle_emergency_humpback()
     {
         suffix = "humpback";
-        name = "Humpback Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_humpback.Text;
         description = "A repurposed cargo hauling and salvaging ship, for sightseeing and tourism. Has a bar. Complete with a 2 minute vacation plan to carp territory.";
         credit_cost = 2400;
         occupancy_limit = "30";
@@ -3055,7 +3056,7 @@ public partial class datum_map_template_shuttle_emergency_bar : datum_map_templa
     public datum_map_template_shuttle_emergency_bar()
     {
         suffix = "bar";
-        name = "The Emergency Escape Bar";
+        name = Tt.datum_map_template_shuttle_emergency_bar.Text;
         description = "Features include sentient bar staff (a Bardrone and a Barmaid), bathroom, a quality lounge for the heads, and a large gathering table.";
         admin_notes = "Bardrone and Barmaid have TRAIT_GODMODE (basically invincibility), will be automatically sentienced by the fun balloon at 60 seconds before arrival. Has medical facilities.";
         credit_cost = 2000;
@@ -3071,7 +3072,7 @@ public partial class datum_map_template_shuttle_emergency_pod : datum_map_templa
     public datum_map_template_shuttle_emergency_pod()
     {
         suffix = "pod";
-        name = "Emergency Pods";
+        name = Tt.datum_map_template_shuttle_emergency_pod.Text;
         description = "We did not expect an evacuation this quickly. All we have available is two escape pods.";
         admin_notes = "For player punishment.";
         occupancy_limit = "10";
@@ -3093,7 +3094,7 @@ public partial class datum_map_template_shuttle_emergency_russiafightpit : datum
     public datum_map_template_shuttle_emergency_russiafightpit()
     {
         suffix = "russiafightpit";
-        name = "Mother Russia Bleeds";
+        name = Tt.datum_map_template_shuttle_emergency_russiafightpit.Text;
         description = "Dis is a high-quality shuttle, da. Many seats, lots of space, all equipment! Even includes entertainment! Such as lots to drink, and a fighting arena for drunk crew to have fun! If arena not fun enough, simply press button of releasing bears. Do not worry, bears trained not to break out of fighting pit, so totally safe so long as nobody stupid or drunk enough to leave door open. Try not to let asimov babycons ruin fun!";
         admin_notes = "Includes a small variety of weapons. And bears. Only captain-access can release the bears. Bears won't smash the windows themselves, but they can escape if someone lets them.";
         credit_cost = 2000;
@@ -3109,7 +3110,7 @@ public partial class datum_map_template_shuttle_emergency_meteor : datum_map_tem
     public datum_map_template_shuttle_emergency_meteor()
     {
         suffix = "meteor";
-        name = "Asteroid With Engines Strapped To It";
+        name = Tt.datum_map_template_shuttle_emergency_meteor.Text;
         description = "A hollowed out asteroid with engines strapped to it, the hollowing procedure makes it very difficult to hijack but is very expensive. Due to its size and difficulty in steering it, this shuttle may damage the docking area.";
         admin_notes = "This shuttle will likely crush escape, killing anyone there.";
         credit_cost = 6000;
@@ -3132,7 +3133,7 @@ public partial class datum_map_template_shuttle_emergency_monastery : datum_map_
     public datum_map_template_shuttle_emergency_monastery()
     {
         suffix = "monastery";
-        name = "Grand Corporate Monastery";
+        name = Tt.datum_map_template_shuttle_emergency_monastery.Text;
         description = "Originally built for a public station, this grand edifice to religion, due to budget cuts, is now available as an escape shuttle for the right... donation. Due to its large size and callous owners, this shuttle may cause collateral damage.";
         admin_notes = "WARNING: This shuttle WILL destroy a fourth of the station, likely picking up a lot of objects with it.";
         emag_only = 1;
@@ -3156,7 +3157,7 @@ public partial class datum_map_template_shuttle_emergency_luxury : datum_map_tem
     public datum_map_template_shuttle_emergency_luxury()
     {
         suffix = "luxury";
-        name = "Luxury Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_luxury.Text;
         description = "A luxurious golden shuttle complete with an indoor swimming pool. Each crewmember wishing to board must bring 500 credits, payable in cash and mineral coin.";
         extra_desc = "This shuttle costs 500 credits to board.";
         admin_notes = "Due to the limited space for non paying crew, this shuttle may cause a riot.";
@@ -3174,7 +3175,7 @@ public partial class datum_map_template_shuttle_emergency_medisim
     public datum_map_template_shuttle_emergency_medisim()
     {
         suffix = "medisim";
-        name = "Medieval Reality Simulation Dome";
+        name = Tt.datum_map_template_shuttle_emergency_medisim.Text;
         description = "A state of the art simulation dome, loaded onto your shuttle! Watch and laugh at how petty humanity used to be before it reached the stars. Guaranteed to be at least 40% historically accurate.";
         prerequisites = "A special holodeck simulation must be loaded before this shuttle can be purchased.";
         admin_notes = "Ghosts can spawn in and fight as knights or archers. The CTF auto restarts, so no admin intervention necessary.";
@@ -3191,7 +3192,7 @@ public partial class datum_map_template_shuttle_emergency_discoinferno : datum_m
     public datum_map_template_shuttle_emergency_discoinferno()
     {
         suffix = "discoinferno";
-        name = "Disco Inferno";
+        name = Tt.datum_map_template_shuttle_emergency_discoinferno.Text;
         description = "The glorious results of centuries of plasma research done by Nanotrasen employees. This is the reason why you are here. Get on and dance like you're on fire, burn baby burn!";
         admin_notes = "Flaming hot. The main area has a dance machine as well as plasma floor tiles that will be ignited by players every single time.";
         emag_only = 1;
@@ -3210,7 +3211,7 @@ public partial class datum_map_template_shuttle_emergency_arena
     public datum_map_template_shuttle_emergency_arena()
     {
         suffix = "arena";
-        name = "The Arena";
+        name = Tt.datum_map_template_shuttle_emergency_arena.Text;
         description = "The crew must pass through an otherworldly arena to board this shuttle. Expect massive casualties.";
         prerequisites = "The source of the Bloody Signal must be tracked down and eliminated to unlock this shuttle.";
         admin_notes = "RIP AND TEAR.";
@@ -3227,7 +3228,7 @@ public partial class datum_map_template_shuttle_emergency_birdboat : datum_map_t
     public datum_map_template_shuttle_emergency_birdboat()
     {
         suffix = "birdboat";
-        name = "Birdboat Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_birdboat.Text;
         description = "Though a little on the small side, this shuttle is feature complete, which is more than can be said for the pattern of station it was commissioned for.";
         credit_cost = 400;
         occupancy_limit = "25";
@@ -3242,7 +3243,7 @@ public partial class datum_map_template_shuttle_emergency_box : datum_map_templa
     public datum_map_template_shuttle_emergency_box()
     {
         suffix = "box";
-        name = "Box Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_box.Text;
         credit_cost = 800;
         description = "The gold standard in emergency exfiltration, this tried and true design is equipped with everything the crew needs for a safe flight home.";
         occupancy_limit = "45";
@@ -3257,7 +3258,7 @@ public partial class datum_map_template_shuttle_emergency_donut : datum_map_temp
     public datum_map_template_shuttle_emergency_donut()
     {
         suffix = "donut";
-        name = "Donutstation Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_donut.Text;
         description = "The perfect spearhead for any crude joke involving the station's shape, this shuttle supports a separate containment cell for prisoners and a compact medical wing.";
         admin_notes = "Has airlocks on both sides of the shuttle and will probably intersect near the front on some stations that build past departures.";
         credit_cost = 1000;
@@ -3273,7 +3274,7 @@ public partial class datum_map_template_shuttle_emergency_clown : datum_map_temp
     public datum_map_template_shuttle_emergency_clown()
     {
         suffix = "clown";
-        name = "Snappop(tm)!";
+        name = Tt.datum_map_template_shuttle_emergency_clown.Text;
         description = "Hey kids and grownups! Are you bored of DULL and TEDIOUS shuttle journeys after you're evacuating for probably BORING reasons. Well then order the Snappop(tm) today! We've got fun activities for everyone, an all access cockpit, and no boring security brig! Boo! Play dress up with your friends! Collect all the bedsheets before your neighbour does! Check if the AI is watching you with our patent pending \"Peeping Tom AI Multitool Detector\" or PEEEEEETUR for short. Have a fun ride!";
         admin_notes = "Brig is replaced by anchored greentext book surrounded by lavaland chasms, stationside door has been removed to prevent accidental dropping. No brig.";
         credit_cost = 3200;
@@ -3289,7 +3290,7 @@ public partial class datum_map_template_shuttle_emergency_cramped : datum_map_te
     public datum_map_template_shuttle_emergency_cramped()
     {
         suffix = "cramped";
-        name = "Secure Transport Vessel 5 (STV5)";
+        name = Tt.datum_map_template_shuttle_emergency_cramped.Text;
         description = "Well, looks like CentCom only had this ship in the area, they probably weren't expecting you to need evac for a while. Probably best if you don't rifle around in whatever equipment they were transporting. I hope you're friendly with your coworkers, because there is very little space in this thing.\n\nContains contraband armory guns, maintenance loot, and abandoned crates!";
         admin_notes = "Due to origin as a solo piloted secure vessel, has an active GPS onboard labeled STV5. Has roughly as much space as Hi Daniel, except with explosive crates.";
         occupancy_limit = "5";
@@ -3304,7 +3305,7 @@ public partial class datum_map_template_shuttle_emergency_meta : datum_map_templ
     public datum_map_template_shuttle_emergency_meta()
     {
         suffix = "meta";
-        name = "Meta Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_meta.Text;
         credit_cost = 1600;
         description = "A fairly standard shuttle, though larger and slightly better equipped than the Box Station variant.";
         occupancy_limit = "45";
@@ -3319,7 +3320,7 @@ public partial class datum_map_template_shuttle_emergency_kilo : datum_map_templ
     public datum_map_template_shuttle_emergency_kilo()
     {
         suffix = "kilo";
-        name = "Kilo Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_kilo.Text;
         credit_cost = 2000;
         description = "A fully functional shuttle including a complete infirmary, storage facilities and regular amenities.";
         occupancy_limit = "55";
@@ -3334,7 +3335,7 @@ public partial class datum_map_template_shuttle_emergency_mini : datum_map_templ
     public datum_map_template_shuttle_emergency_mini()
     {
         suffix = "mini";
-        name = "Ministation emergency shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_mini.Text;
         credit_cost = 400;
         description = "Despite its namesake, this shuttle is actually only slightly smaller than standard, and still complete with a brig and medbay.";
         occupancy_limit = "35";
@@ -3349,7 +3350,7 @@ public partial class datum_map_template_shuttle_emergency_tram : datum_map_templ
     public datum_map_template_shuttle_emergency_tram()
     {
         suffix = "tram";
-        name = "Tram Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_tram.Text;
         credit_cost = 800;
         description = "A train but in space, choo choo!";
         occupancy_limit = "35";
@@ -3364,7 +3365,7 @@ public partial class datum_map_template_shuttle_emergency_birdshot : datum_map_t
     public datum_map_template_shuttle_emergency_birdshot()
     {
         suffix = "birdshot";
-        name = "Birdshot Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_birdshot.Text;
         credit_cost = 400;
         description = "We pulled this one out of Mothball just for you!";
         occupancy_limit = "40";
@@ -3379,7 +3380,7 @@ public partial class datum_map_template_shuttle_emergency_emergency_catwalk : da
     public datum_map_template_shuttle_emergency_emergency_catwalk()
     {
         suffix = "catwalk";
-        name = "Catwalk Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_emergency_catwalk.Text;
         credit_cost = 1000;
         description = "A standard sized shuttle, featuring a medbay and brig, along with an elevated bridge.";
         occupancy_limit = "40";
@@ -3394,7 +3395,7 @@ public partial class datum_map_template_shuttle_emergency_wawa : datum_map_templ
     public datum_map_template_shuttle_emergency_wawa()
     {
         suffix = "wawa";
-        name = "Wawa Stand-in Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_wawa.Text;
         description = "Due to a recent clerical error in the funding department, a lot of funding went to lizard plushies. Due to the costs, Nanotrasen has supplied a nearby garbage truck as a stand-in. Better learn how to share spots.";
         credit_cost = 1200;
         occupancy_limit = "25";
@@ -3409,7 +3410,7 @@ public partial class datum_map_template_shuttle_emergency_scrapheap
     public datum_map_template_shuttle_emergency_scrapheap()
     {
         suffix = "scrapheap";
-        name = "Standby Evacuation Vessel \"Scrapheap Challenge\"";
+        name = Tt.datum_map_template_shuttle_emergency_scrapheap.Text;
         credit_cost = -3600;
         description = "Comrade! We see you are having trouble with money, yes? If you have money issue, very little money, we are looking for good shuttle, emergency shuttle. You take best in sector shuttle, we take yours, you get money, da? Please do not lean on window, fragile like fina china. -Ivan";
         admin_notes = "A randomly assembled, modular abomination. May have no functional medbay, sections missing, and some very fragile windows. Surprisingly airtight. When bought, gives a good influx of money, but can only be bought if the budget is literally 0 credits.";
@@ -3433,7 +3434,7 @@ public partial class datum_map_template_shuttle_emergency_narnar
     public datum_map_template_shuttle_emergency_narnar()
     {
         suffix = "narnar";
-        name = "Shuttle 667";
+        name = Tt.datum_map_template_shuttle_emergency_narnar.Text;
         description = "Looks like this shuttle may have wandered into the darkness between the stars on route to the station. Let's not think too hard about where all the bodies came from.";
         admin_notes = "Contains real cult ruins, mob eyeballs, and inactive constructs. Cult mobs will automatically be sentienced by fun balloon. Cloning pods in 'medbay' area are showcases and nonfunctional.";
         prerequisites = "A mysterious cult rune will need to be banished before this shuttle can be summoned.";
@@ -3450,7 +3451,7 @@ public partial class datum_map_template_shuttle_emergency_pubby : datum_map_temp
     public datum_map_template_shuttle_emergency_pubby()
     {
         suffix = "pubby";
-        name = "Pubby Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_pubby.Text;
         description = "A train but in space! Complete with a first, second class, brig and storage area.";
         admin_notes = "Choo choo motherfucker!";
         credit_cost = 400;
@@ -3466,7 +3467,7 @@ public partial class datum_map_template_shuttle_emergency_cere : datum_map_templ
     public datum_map_template_shuttle_emergency_cere()
     {
         suffix = "cere";
-        name = "Cere Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_cere.Text;
         description = "The large, beefed-up version of the box-standard shuttle. Includes an expanded brig, fully stocked medbay, enhanced cargo storage with mech chargers, an engine room stocked with various supplies, and a crew capacity of 80+ to top it all off. Live large, live Cere.";
         admin_notes = "Seriously big, even larger than the Delta shuttle.";
         credit_cost = 4000;
@@ -3482,7 +3483,7 @@ public partial class datum_map_template_shuttle_emergency_supermatter : datum_ma
     public datum_map_template_shuttle_emergency_supermatter()
     {
         suffix = "supermatter";
-        name = "Hyperfractal Gigashuttle";
+        name = Tt.datum_map_template_shuttle_emergency_supermatter.Text;
         description = "\"I dunno, this seems kinda needlessly complicated.\"\n\"This shuttle has very a very high safety record, according to CentCom Officer Cadet Yins.\"\n\"Are you sure?\"\n\"Yes, it has a safety record of N-A-N, which is apparently larger than 100%.\"";
         admin_notes = "Supermatter that spawns on shuttle is special anchored 'hugbox' supermatter that cannot take damage and does not take in or emit gas. Outside of admin intervention, it cannot explode. It does, however, still dust anything on contact, emits high levels of radiation, and induce hallucinations in anyone looking at it without protective goggles. Emitters spawn powered on, expect admin notices, they are harmless.";
         emag_only = 1;
@@ -3506,7 +3507,7 @@ public partial class datum_map_template_shuttle_emergency_imfedupwiththisworld :
     public datum_map_template_shuttle_emergency_imfedupwiththisworld()
     {
         suffix = "imfedupwiththisworld";
-        name = "Oh, Hi Daniel";
+        name = Tt.datum_map_template_shuttle_emergency_imfedupwiththisworld.Text;
         description = "How was space work today? Oh, pretty good. We got a new space station and the company will make a lot of money. What space station? I cannot tell you; it's space confidential. Aw, come space on. Why not? No, I can't. Anyway, how is your space roleplay life?";
         admin_notes = "Tiny, with a single airlock and wooden walls. What could go wrong?";
         emag_only = 1;
@@ -3530,7 +3531,7 @@ public partial class datum_map_template_shuttle_emergency_goon : datum_map_templ
     public datum_map_template_shuttle_emergency_goon()
     {
         suffix = "goon";
-        name = "NES Port";
+        name = Tt.datum_map_template_shuttle_emergency_goon.Text;
         description = "The Nanotrasen Emergency Shuttle Port(NES Port for short) is a shuttle used at other less known Nanotrasen facilities and has a more open inside for larger crowds, but fewer onboard shuttle facilities.";
         credit_cost = 200;
         occupancy_limit = "40";
@@ -3545,7 +3546,7 @@ public partial class datum_map_template_shuttle_emergency_rollerdome : datum_map
     public datum_map_template_shuttle_emergency_rollerdome()
     {
         suffix = "rollerdome";
-        name = "Uncle Pete's Rollerdome";
+        name = Tt.datum_map_template_shuttle_emergency_rollerdome.Text;
         description = "Developed by a member of Nanotrasen's R&D crew that claims to have travelled from the year 2028. He says this shuttle is based off an old entertainment complex from the 1990s, though our database has no records on anything pertaining to that decade.";
         admin_notes = "ONLY NINETIES KIDS REMEMBER. Uses the fun balloon and drone from the Emergency Bar.";
         credit_cost = 6000;
@@ -3561,7 +3562,7 @@ public partial class datum_map_template_shuttle_emergency_basketball : datum_map
     public datum_map_template_shuttle_emergency_basketball()
     {
         suffix = "bballhooper";
-        name = "Basketballer's Stadium";
+        name = Tt.datum_map_template_shuttle_emergency_basketball.Text;
         description = "Hoop, man, hoop! Get your shooting game on with this sleek new basketball stadium! Do keep in mind that several other features that you may expect to find common-place on other shuttles aren't present to give you this sleek stadium at an affordable cost. It also wasn't manufactured to deal with the form-factor of some of your stations... good luck with that.";
         admin_notes = "A larger shuttle built around a basketball stadium: entirely impractical but just a complete blast!";
         credit_cost = 2000;
@@ -3577,7 +3578,7 @@ public partial class datum_map_template_shuttle_emergency_wabbajack
     public datum_map_template_shuttle_emergency_wabbajack()
     {
         suffix = "wabbajack";
-        name = "NT Lepton Violet";
+        name = Tt.datum_map_template_shuttle_emergency_wabbajack.Text;
         description = "The research team based on this vessel went missing one day, and no amount of investigation could discover what happened to them. The only occupants were a number of dead rodents, who appeared to have clawed each other to death. Needless to say, no engineering team wanted to go near the thing, and it's only being used as an Emergency Escape Shuttle because there is literally nothing else available.";
         admin_notes = "If the crew can solve the puzzle, they will wake the wabbajack statue. It will likely not end well. There's a reason it's boarded up. Maybe they should have just left it alone.";
         credit_cost = 6000;
@@ -3594,7 +3595,7 @@ public partial class datum_map_template_shuttle_emergency_omega : datum_map_temp
     public datum_map_template_shuttle_emergency_omega()
     {
         suffix = "omega";
-        name = "Omegastation Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_omega.Text;
         description = "On the smaller size with a modern design, this shuttle is for the crew who like the cosier things, while still being able to stretch their legs.";
         credit_cost = 400;
         occupancy_limit = "30";
@@ -3609,7 +3610,7 @@ public partial class datum_map_template_shuttle_emergency_cruise : datum_map_tem
     public datum_map_template_shuttle_emergency_cruise()
     {
         suffix = "cruise";
-        name = "The NTSS Independence";
+        name = Tt.datum_map_template_shuttle_emergency_cruise.Text;
         description = "Ordinarily reserved for special functions and events, the Cruise Shuttle Independence can bring a summery cheer to your next station evacuation for a 'modest' fee!";
         admin_notes = "This motherfucker is BIG. You might need to force dock it.";
         credit_cost = 20000;
@@ -3625,7 +3626,7 @@ public partial class datum_map_template_shuttle_emergency_monkey : datum_map_tem
     public datum_map_template_shuttle_emergency_monkey()
     {
         suffix = "nature";
-        name = "Dynamic Environmental Interaction Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_monkey.Text;
         description = "A large shuttle with a center biodome that is flourishing with life. Frolic with the monkeys! (Extra monkeys are stored on the bridge.)";
         admin_notes = "Pretty freakin' large, almost as big as Raven or Cere. Exercise caution with it.";
         credit_cost = 3200;
@@ -3641,7 +3642,7 @@ public partial class datum_map_template_shuttle_emergency_casino : datum_map_tem
     public datum_map_template_shuttle_emergency_casino()
     {
         suffix = "casino";
-        name = "Lucky Jackpot Casino Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_casino.Text;
         description = "A luxurious casino packed to the brim with everything you need to start new gambling addictions!";
         admin_notes = "The ship is a bit chunky, so watch where you park it.";
         credit_cost = 7777;
@@ -3657,7 +3658,7 @@ public partial class datum_map_template_shuttle_emergency_shadow : datum_map_tem
     public datum_map_template_shuttle_emergency_shadow()
     {
         suffix = "shadow";
-        name = "The NTSS Shadow";
+        name = Tt.datum_map_template_shuttle_emergency_shadow.Text;
         description = "Guaranteed to get you somewhere FAST. With a custom-built plasma engine, this bad boy will put more distance between you and certain danger than any other!";
         admin_notes = "The aft of the ship has a plasma tank that starts ignited. May get released by crew. The plasma windows next to the engine heaters will also erupt into flame, and also risk getting released by crew.";
         credit_cost = 10000;
@@ -3673,7 +3674,7 @@ public partial class datum_map_template_shuttle_emergency_fish : datum_map_templ
     public datum_map_template_shuttle_emergency_fish()
     {
         suffix = "fish";
-        name = "Angler's Choice Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_fish.Text;
         description = "Trades such amenities as 'storage space' and 'sufficient seating' for an artificial environment ideal for fishing, plus ample supplies (also for fishing).";
         admin_notes = "There's a chasm in it, it has railings but that won't stop determined players.";
         credit_cost = 2000;
@@ -3689,7 +3690,7 @@ public partial class datum_map_template_shuttle_emergency_lance : datum_map_temp
     public datum_map_template_shuttle_emergency_lance()
     {
         suffix = "lance";
-        name = "The Lance Crew Evacuation System";
+        name = Tt.datum_map_template_shuttle_emergency_lance.Text;
         description = "A brand new shuttle by Nanotrasen's finest in shuttle-engineering, it's designed to tactically slam into a destroyed station, dispatching threats and saving crew at the same time! Be careful to stay out of its path.";
         admin_notes = "WARNING: This shuttle is designed to crash into the station. It has turrets, similar to the raven.";
         credit_cost = 14000;
@@ -3705,7 +3706,7 @@ public partial class datum_map_template_shuttle_emergency_tranquility : datum_ma
     public datum_map_template_shuttle_emergency_tranquility()
     {
         suffix = "tranquility";
-        name = "The Tranquility Relocation Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_tranquility.Text;
         description = "A large shuttle, covered in flora and comfortable resting areas. The perfect way to end a peaceful shift";
         admin_notes = "it's pretty big, and comfy. Be careful when placing it down!";
         credit_cost = 5000;
@@ -3721,7 +3722,7 @@ public partial class datum_map_template_shuttle_emergency_hugcage : datum_map_te
     public datum_map_template_shuttle_emergency_hugcage()
     {
         suffix = "hugcage";
-        name = "Hug Relaxation Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_hugcage.Text;
         description = "A small cozy shuttle with plenty of beds for tired or sensitive spacemen, and a box for pillow-fights.";
         admin_notes = "Has a sentience fun balloon for pets.";
         credit_cost = 3200;
@@ -3737,7 +3738,7 @@ public partial class datum_map_template_shuttle_emergency_fame : datum_map_templ
     public datum_map_template_shuttle_emergency_fame()
     {
         suffix = "fame";
-        name = "Hall of Fame Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_fame.Text;
         description = "A grandiose shuttle that has a red carpet leading to the hall of fame. Are you worthy to stand among the best spessmen in existence?";
         admin_notes = "Designed around persistence from memories, trophies, photos, and statues.";
         credit_cost = 5000;
@@ -3753,7 +3754,7 @@ public partial class datum_map_template_shuttle_emergency_delta : datum_map_temp
     public datum_map_template_shuttle_emergency_delta()
     {
         suffix = "delta";
-        name = "Delta Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_delta.Text;
         description = "A large shuttle for a large station, this shuttle can comfortably fit all your overpopulation and crowding needs. Complete with all facilities plus additional equipment.";
         admin_notes = "Go big or go home.";
         credit_cost = 3000;
@@ -3769,7 +3770,7 @@ public partial class datum_map_template_shuttle_emergency_northstar : datum_map_
     public datum_map_template_shuttle_emergency_northstar()
     {
         suffix = "northstar";
-        name = "North Star Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_northstar.Text;
         description = "A rugged shuttle meant for long-distance transit from the tips of the frontier to Central Command and back. moderately comfortable and large, but cramped.";
         credit_cost = 2800;
         occupancy_limit = "55";
@@ -3784,7 +3785,7 @@ public partial class datum_map_template_shuttle_emergency_nebula : datum_map_tem
     public datum_map_template_shuttle_emergency_nebula()
     {
         suffix = "nebula";
-        name = "Nebula Station Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_nebula.Text;
         description = "AAn excellent luxury shuttle for transporting a large number of passengers. It is richly equipped with bushes and free oxygen";
         credit_cost = 3600;
         occupancy_limit = "80";
@@ -3799,7 +3800,7 @@ public partial class datum_map_template_shuttle_emergency_raven : datum_map_temp
     public datum_map_template_shuttle_emergency_raven()
     {
         suffix = "raven";
-        name = "CentCom Raven Cruiser";
+        name = Tt.datum_map_template_shuttle_emergency_raven.Text;
         description = "The CentCom Raven Cruiser is a former high-risk salvage vessel, now repurposed into an emergency escape shuttle. Once first to the scene to pick through warzones for valuable remains, it now serves as an excellent escape option for stations under heavy fire from outside forces. This escape shuttle boasts shields and numerous anti-personnel turrets guarding its perimeter to fend off meteors and enemy boarding attempts.";
         admin_notes = "Comes with turrets that will target anything without the neutral faction (nuke ops, xenos etc, but not pets).";
         credit_cost = 12000;
@@ -3815,7 +3816,7 @@ public partial class datum_map_template_shuttle_emergency_zeta
     public datum_map_template_shuttle_emergency_zeta()
     {
         suffix = "zeta";
-        name = "Tr%nPo2r& Z3TA";
+        name = Tt.datum_map_template_shuttle_emergency_zeta.Text;
         description = "A glitch appears on your monitor, flickering in and out of the options laid before you. It seems strange and alien...";
         prerequisites = "You will need to research special alien technology to access the signal.";
         admin_notes = "Has alien surgery tools, and a void core that provides unlimited power.";
@@ -3832,7 +3833,7 @@ public partial class datum_map_template_shuttle_emergency_tombstone
     public datum_map_template_shuttle_emergency_tombstone()
     {
         suffix = "tombstone";
-        name = "The NTSS Tombstone";
+        name = Tt.datum_map_template_shuttle_emergency_tombstone.Text;
         description = "Specifically commissioned for cleanups involving bio hazards, zombie outbreaks, or flesh-eating plagues. Features burial plots, reinforced morgue trays, and a crematorium. It's safe, airtight, and ensures you won't bite your coworkers during transit!";
         admin_notes = "The aft of the ship has a miasma tank behind the curator room. May get released by crew. There are also random spawners in the crypt graves that has a chance to spawn a one use spectral musical instrument.";
         credit_cost = 3000;
@@ -3849,7 +3850,7 @@ public partial class datum_map_template_shuttle_emergency_ark
     public datum_map_template_shuttle_emergency_ark()
     {
         suffix = "ark";
-        name = "The Ark";
+        name = Tt.datum_map_template_shuttle_emergency_ark.Text;
         description = "A specialized mobile zoo and research transport. The main passenger lounges are built directly alongside containment cells housing various friendly, exotic, and hostile alien specimens.";
         prerequisites = "You will need to obtain all samples for the station's DNA Vault goal.";
         admin_notes = "Packed with various fauna, including hostile and passive exotic mobs in enclosures.";
@@ -3888,7 +3889,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_command :
     public datum_map_template_shuttle_emergency_departmental_command()
     {
         suffix = "dep_cap";
-        name = "Command Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_command.Text;
         description = "It could have been some oligarch's personal shuttle, but the union wouldn't let us make a deal, so this shuttle is being put into operation as an elite shuttle.";
         admin_notes = "Has Shutters and an Axe in bridge area.";
         credit_cost = 3500;
@@ -3913,7 +3914,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_civil : d
     public datum_map_template_shuttle_emergency_departmental_civil()
     {
         suffix = "dep_civ";
-        name = "Assistants Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_civil.Text;
         description = "A shuttle designed to satisfy assistants' wishes. Converted into Maintenance Rooms.";
         admin_notes = "Maintenance Shuttle.";
         credit_cost = 1100;
@@ -3938,7 +3939,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_engineeri
     public datum_map_template_shuttle_emergency_departmental_engineering()
     {
         suffix = "dep_eng";
-        name = "Engineering Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_engineering.Text;
         description = "According to the engineers, the laws of physics reports that the shuttle cannot fly without energy, so we installed supermatter shard and atmos shuttle with turbine and mixing chamber.";
         admin_notes = "Has inactive supermatter shard, axe, insuls, free engi vending machines and electrified grilles, if engineers powers the shuttle.";
         credit_cost = 3100;
@@ -3963,7 +3964,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_medical :
     public datum_map_template_shuttle_emergency_departmental_medical()
     {
         suffix = "dep_med";
-        name = "Medical Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_medical.Text;
         description = "Someone decided that driving a shuttle and treating people is very convenient, so they decided to please the surgeons who perform heart operations and launched medical shuttle with a treating center, virology and chemistry lab.";
         admin_notes = "Has functioning pharmacy and virology.";
         credit_cost = 2400;
@@ -3988,7 +3989,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_science :
     public datum_map_template_shuttle_emergency_departmental_science()
     {
         suffix = "dep_sci";
-        name = "Science Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_science.Text;
         description = "We're so fed up with scientists that we built a separate shuttle for them. We took real asteroid to build up ordnance lab and extension to xenobiology.";
         admin_notes = "Has functional R&D.";
         credit_cost = 2000;
@@ -4013,7 +4014,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_security 
     public datum_map_template_shuttle_emergency_departmental_security()
     {
         suffix = "dep_sec";
-        name = "Security Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_security.Text;
         description = "Created in honor of the Security Officer, who saved head of CC Representative. He was a very good man, until he died at the hands of a traitor.";
         admin_notes = "Has 2 prison cells, 1 holding cell and permabrig instead of seating area.";
         credit_cost = 3200;
@@ -4038,7 +4039,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_service :
     public datum_map_template_shuttle_emergency_departmental_service()
     {
         suffix = "dep_srv";
-        name = "Service Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_service.Text;
         description = "Shuttle is built solely for bar hopping and has no tool storage or medbay.";
         admin_notes = "Shuttle is spacious, but many important things for a shuttle are missing.";
         credit_cost = 1600;
@@ -4063,7 +4064,7 @@ public partial class datum_map_template_shuttle_emergency_departmental_cargo : d
     public datum_map_template_shuttle_emergency_departmental_cargo()
     {
         suffix = "dep_sup";
-        name = "Cargo Emergency Shuttle";
+        name = Tt.datum_map_template_shuttle_emergency_departmental_cargo.Text;
         description = "It was built by order of the Cargotic separatists. Don't worry, every single one of the separatists has already been jailed. Project was that good, that we made that for public sale.";
         admin_notes = "Has unloaded rocket launcher and express suply console.";
         credit_cost = 1900;
@@ -4106,7 +4107,7 @@ public partial class datum_map_template_shuttle_ert_bounty : datum_map_template_
     public datum_map_template_shuttle_ert_bounty()
     {
         suffix = "bounty";
-        name = "Bounty Hunter ERT Shuttle";
+        name = Tt.datum_map_template_shuttle_ert_bounty.Text;
     }
 }
 
@@ -4137,7 +4138,7 @@ public partial class datum_map_template_shuttle_escape_pod_default : datum_map_t
     public datum_map_template_shuttle_escape_pod_default()
     {
         suffix = "default";
-        name = "escape pod (Default)";
+        name = Tt.datum_map_template_shuttle_escape_pod_default.Text;
         description = "Base escape pod with 2 tiles of interior space.";
     }
 }
@@ -4150,7 +4151,7 @@ public partial class datum_map_template_shuttle_escape_pod_large : datum_map_tem
     public datum_map_template_shuttle_escape_pod_large()
     {
         suffix = "large";
-        name = "escape pod (Large)";
+        name = Tt.datum_map_template_shuttle_escape_pod_large.Text;
         description = "Actually the old Pubbystation monastery shuttle.";
     }
 }
@@ -4163,7 +4164,7 @@ public partial class datum_map_template_shuttle_escape_pod_luxury : datum_map_te
     public datum_map_template_shuttle_escape_pod_luxury()
     {
         suffix = "luxury";
-        name = "escape pod (Luxury)";
+        name = Tt.datum_map_template_shuttle_escape_pod_luxury.Text;
         description = "Upgraded escape pod with 3 tiles of interior space.";
     }
 }
@@ -4176,7 +4177,7 @@ public partial class datum_map_template_shuttle_escape_pod_cramped : datum_map_t
     public datum_map_template_shuttle_escape_pod_cramped()
     {
         suffix = "cramped";
-        name = "escape pod (Cramped)";
+        name = Tt.datum_map_template_shuttle_escape_pod_cramped.Text;
         description = "Downgraded escape pod that lacks a window and only has one seat, alongside lacking an emergency safe.";
     }
 }
@@ -4190,7 +4191,7 @@ public partial class datum_map_template_shuttle_ferry : datum_map_template_shutt
     {
         port_id = "ferry";
         prefix = "_maps/shuttles/ferry/";
-        name = "Base Shuttle Template (Ferry)";
+        name = Tt.datum_map_template_shuttle_ferry.Text;
     }
 }
 
@@ -4202,7 +4203,7 @@ public partial class datum_map_template_shuttle_ferry_base : datum_map_template_
     public datum_map_template_shuttle_ferry_base()
     {
         suffix = "base";
-        name = "transport ferry";
+        name = Tt.datum_map_template_shuttle_ferry_base.Text;
         description = "Standard issue Box/Metastation CentCom ferry.";
     }
 }
@@ -4215,7 +4216,7 @@ public partial class datum_map_template_shuttle_ferry_meat : datum_map_template_
     public datum_map_template_shuttle_ferry_meat()
     {
         suffix = "meat";
-        name = "\"meat\" ferry";
+        name = Tt.datum_map_template_shuttle_ferry_meat.Text;
         description = "Ahoy! We got all kinds o' meat aft here. Meat from plant people, people who be dark, not in a racist way, just they're dark black. Oh and lizard meat too,mighty popular that is. Definitely 100% fresh, just ask this guy here. *person on meatspike moans* See? Definitely high quality meat, nothin' wrong with it, nothin' added, definitely no zombifyin' reagents!";
         admin_notes = "Meat currently contains no zombifying reagents, lizard on meatspike must be spawned in.";
     }
@@ -4229,7 +4230,7 @@ public partial class datum_map_template_shuttle_ferry_lighthouse : datum_map_tem
     public datum_map_template_shuttle_ferry_lighthouse()
     {
         suffix = "lighthouse";
-        name = "The Lighthouse(?)";
+        name = Tt.datum_map_template_shuttle_ferry_lighthouse.Text;
         description = "*static*... part of a much larger vessel, possibly military in origin. The weapon markings aren't anything we've seen ...static... by almost never the same person twice, possible use of unknown storage ...static... seeing ERT officers onboard, but no missions are on file for ...static...static...annoying jingle... only at The LIGHTHOUSE! Fulfilling needs you didn't even know you had. We've got EVERYTHING, and something else!";
         admin_notes = "Currently larger than ferry docking port on Box, will not hit anything, but must be force docked. Trader and ERT bodyguards are not included.";
     }
@@ -4243,7 +4244,7 @@ public partial class datum_map_template_shuttle_ferry_fancy : datum_map_template
     public datum_map_template_shuttle_ferry_fancy()
     {
         suffix = "fancy";
-        name = "fancy transport ferry";
+        name = Tt.datum_map_template_shuttle_ferry_fancy.Text;
         description = "At some point, someone upgraded the ferry to have fancier flooring... and fewer seats.";
     }
 }
@@ -4256,7 +4257,7 @@ public partial class datum_map_template_shuttle_ferry_kilo : datum_map_template_
     public datum_map_template_shuttle_ferry_kilo()
     {
         suffix = "kilo";
-        name = "kilo transport ferry";
+        name = Tt.datum_map_template_shuttle_ferry_kilo.Text;
         description = "Standard issue CentCom Ferry for Kilo pattern stations. Includes additional equipment and rechargers.";
     }
 }
@@ -4269,7 +4270,7 @@ public partial class datum_map_template_shuttle_ferry_northstar : datum_map_temp
     public datum_map_template_shuttle_ferry_northstar()
     {
         suffix = "northstar";
-        name = "north star transport ferry";
+        name = Tt.datum_map_template_shuttle_ferry_northstar.Text;
         description = "In the very depths of the frontier, you'll need a rugged shuttle capable of delivering crew, this is that.";
     }
 }
@@ -4282,7 +4283,7 @@ public partial class datum_map_template_shuttle_ferry_nebula : datum_map_templat
     public datum_map_template_shuttle_ferry_nebula()
     {
         suffix = "nebula";
-        name = "nebula transport ferry";
+        name = Tt.datum_map_template_shuttle_ferry_nebula.Text;
         description = "A good ferry for a graceful trip with a breeze. Comes with rechargers.";
     }
 }
@@ -4314,7 +4315,7 @@ public partial class datum_map_template_shuttle_hunter_space_cop : datum_map_tem
     public datum_map_template_shuttle_hunter_space_cop()
     {
         suffix = "space_cop";
-        name = "Police Spacevan";
+        name = Tt.datum_map_template_shuttle_hunter_space_cop.Text;
     }
 }
 
@@ -4326,7 +4327,7 @@ public partial class datum_map_template_shuttle_hunter_russian : datum_map_templ
     public datum_map_template_shuttle_hunter_russian()
     {
         suffix = "russian";
-        name = "Russian Cargo Ship";
+        name = Tt.datum_map_template_shuttle_hunter_russian.Text;
     }
 }
 
@@ -4338,7 +4339,7 @@ public partial class datum_map_template_shuttle_hunter_bounty : datum_map_templa
     public datum_map_template_shuttle_hunter_bounty()
     {
         suffix = "bounty";
-        name = "Bounty Hunter Ship";
+        name = Tt.datum_map_template_shuttle_hunter_bounty.Text;
     }
 }
 
@@ -4350,7 +4351,7 @@ public partial class datum_map_template_shuttle_hunter_psyker : datum_map_templa
     public datum_map_template_shuttle_hunter_psyker()
     {
         suffix = "psyker";
-        name = "Psyker Fortune-Telling Ship";
+        name = Tt.datum_map_template_shuttle_hunter_psyker.Text;
     }
 }
 
@@ -4362,7 +4363,7 @@ public partial class datum_map_template_shuttle_hunter_mi13_foodtruck : datum_ma
     public datum_map_template_shuttle_hunter_mi13_foodtruck()
     {
         suffix = "mi13_foodtruck";
-        name = "Perfectly Ordinary Food Truck";
+        name = Tt.datum_map_template_shuttle_hunter_mi13_foodtruck.Text;
     }
 }
 
@@ -4393,7 +4394,7 @@ public partial class datum_map_template_shuttle_infiltrator_basic : datum_map_te
     public datum_map_template_shuttle_infiltrator_basic()
     {
         suffix = "basic";
-        name = "basic syndicate infiltrator";
+        name = Tt.datum_map_template_shuttle_infiltrator_basic.Text;
         description = "Base Syndicate infiltrator, spawned by default for nukeops to use.";
     }
 }
@@ -4406,7 +4407,7 @@ public partial class datum_map_template_shuttle_infiltrator_advanced : datum_map
     public datum_map_template_shuttle_infiltrator_advanced()
     {
         suffix = "advanced";
-        name = "advanced syndicate infiltrator";
+        name = Tt.datum_map_template_shuttle_infiltrator_advanced.Text;
         description = "A much larger version of the standard Syndicate infiltrator that feels more like Kilostation. Has APCs, but power is not a concern for nuclear operatives. Also comes with atmos!";
     }
 }
@@ -4419,7 +4420,7 @@ public partial class datum_map_template_shuttle_infiltrator_clown : datum_map_te
     public datum_map_template_shuttle_infiltrator_clown()
     {
         suffix = "clown";
-        name = "clown syndicate infiltrator";
+        name = Tt.datum_map_template_shuttle_infiltrator_clown.Text;
         description = "A version of the base infiltrator that spawns with a bananiumbomb";
     }
 }
@@ -4451,7 +4452,7 @@ public partial class datum_map_template_shuttle_labour_box : datum_map_template_
     public datum_map_template_shuttle_labour_box()
     {
         suffix = "box";
-        name = "labour shuttle (Box)";
+        name = Tt.datum_map_template_shuttle_labour_box.Text;
     }
 }
 
@@ -4463,7 +4464,7 @@ public partial class datum_map_template_shuttle_labour_generic : datum_map_templ
     public datum_map_template_shuttle_labour_generic()
     {
         suffix = "generic";
-        name = "labour shuttle (Generic)";
+        name = Tt.datum_map_template_shuttle_labour_generic.Text;
     }
 }
 
@@ -4475,7 +4476,7 @@ public partial class datum_map_template_shuttle_labour_delta : datum_map_templat
     public datum_map_template_shuttle_labour_delta()
     {
         suffix = "delta";
-        name = "labour shuttle (Delta)";
+        name = Tt.datum_map_template_shuttle_labour_delta.Text;
     }
 }
 
@@ -4487,7 +4488,7 @@ public partial class datum_map_template_shuttle_labour_kilo : datum_map_template
     public datum_map_template_shuttle_labour_kilo()
     {
         suffix = "kilo";
-        name = "labour shuttle (Kilo)";
+        name = Tt.datum_map_template_shuttle_labour_kilo.Text;
     }
 }
 
@@ -4499,7 +4500,7 @@ public partial class datum_map_template_shuttle_labour_nebula : datum_map_templa
     public datum_map_template_shuttle_labour_nebula()
     {
         suffix = "nebula";
-        name = "labour shuttle (Nebula)";
+        name = Tt.datum_map_template_shuttle_labour_nebula.Text;
     }
 }
 
@@ -4530,7 +4531,7 @@ public partial class datum_map_template_shuttle_mining_box : datum_map_template_
     public datum_map_template_shuttle_mining_box()
     {
         suffix = "box";
-        name = "mining shuttle (Box)";
+        name = Tt.datum_map_template_shuttle_mining_box.Text;
     }
 }
 
@@ -4542,7 +4543,7 @@ public partial class datum_map_template_shuttle_mining_delta : datum_map_templat
     public datum_map_template_shuttle_mining_delta()
     {
         suffix = "delta";
-        name = "mining shuttle (Delta)";
+        name = Tt.datum_map_template_shuttle_mining_delta.Text;
     }
 }
 
@@ -4554,7 +4555,7 @@ public partial class datum_map_template_shuttle_mining_kilo : datum_map_template
     public datum_map_template_shuttle_mining_kilo()
     {
         suffix = "kilo";
-        name = "mining shuttle (Kilo)";
+        name = Tt.datum_map_template_shuttle_mining_kilo.Text;
     }
 }
 
@@ -4566,7 +4567,7 @@ public partial class datum_map_template_shuttle_mining_large : datum_map_templat
     public datum_map_template_shuttle_mining_large()
     {
         suffix = "large";
-        name = "mining shuttle (Large)";
+        name = Tt.datum_map_template_shuttle_mining_large.Text;
     }
 }
 
@@ -4578,7 +4579,7 @@ public partial class datum_map_template_shuttle_mining_northstar : datum_map_tem
     public datum_map_template_shuttle_mining_northstar()
     {
         suffix = "northstar";
-        name = "mining shuttle (North Star)";
+        name = Tt.datum_map_template_shuttle_mining_northstar.Text;
     }
 }
 
@@ -4590,7 +4591,7 @@ public partial class datum_map_template_shuttle_mining_nebula : datum_map_templa
     public datum_map_template_shuttle_mining_nebula()
     {
         suffix = "nebula";
-        name = "mining shuttle (Nebula)";
+        name = Tt.datum_map_template_shuttle_mining_nebula.Text;
     }
 }
 
@@ -4621,7 +4622,7 @@ public partial class datum_map_template_shuttle_mining_common_meta : datum_map_t
     public datum_map_template_shuttle_mining_common_meta()
     {
         suffix = "meta";
-        name = "lavaland shuttle (Meta)";
+        name = Tt.datum_map_template_shuttle_mining_common_meta.Text;
     }
 }
 
@@ -4633,7 +4634,7 @@ public partial class datum_map_template_shuttle_mining_common_kilo : datum_map_t
     public datum_map_template_shuttle_mining_common_kilo()
     {
         suffix = "kilo";
-        name = "lavaland shuttle (Kilo)";
+        name = Tt.datum_map_template_shuttle_mining_common_kilo.Text;
     }
 }
 
@@ -4645,7 +4646,7 @@ public partial class datum_map_template_shuttle_mining_common_northstar : datum_
     public datum_map_template_shuttle_mining_common_northstar()
     {
         suffix = "northstar";
-        name = "lavaland shuttle (North Star)";
+        name = Tt.datum_map_template_shuttle_mining_common_northstar.Text;
     }
 }
 
@@ -4676,7 +4677,7 @@ public partial class datum_map_template_shuttle_pirate_default : datum_map_templ
     public datum_map_template_shuttle_pirate_default()
     {
         suffix = "default";
-        name = "pirate ship (Default)";
+        name = Tt.datum_map_template_shuttle_pirate_default.Text;
     }
 }
 
@@ -4688,7 +4689,7 @@ public partial class datum_map_template_shuttle_pirate_silverscale : datum_map_t
     public datum_map_template_shuttle_pirate_silverscale()
     {
         suffix = "silverscale";
-        name = "pirate ship (Silver Scales)";
+        name = Tt.datum_map_template_shuttle_pirate_silverscale.Text;
     }
 }
 
@@ -4700,7 +4701,7 @@ public partial class datum_map_template_shuttle_pirate_dutchman : datum_map_temp
     public datum_map_template_shuttle_pirate_dutchman()
     {
         suffix = "dutchman";
-        name = "pirate ship (Flying Dutchman)";
+        name = Tt.datum_map_template_shuttle_pirate_dutchman.Text;
     }
 }
 
@@ -4712,7 +4713,7 @@ public partial class datum_map_template_shuttle_pirate_interdyne : datum_map_tem
     public datum_map_template_shuttle_pirate_interdyne()
     {
         suffix = "ex_interdyne";
-        name = "pirate ship (Pharmaceutics Biocraft)";
+        name = Tt.datum_map_template_shuttle_pirate_interdyne.Text;
     }
 }
 
@@ -4724,7 +4725,7 @@ public partial class datum_map_template_shuttle_pirate_grey : datum_map_template
     public datum_map_template_shuttle_pirate_grey()
     {
         suffix = "grey";
-        name = "pirate ship (The Space Toolbox)";
+        name = Tt.datum_map_template_shuttle_pirate_grey.Text;
     }
 }
 
@@ -4736,7 +4737,7 @@ public partial class datum_map_template_shuttle_pirate_irs : datum_map_template_
     public datum_map_template_shuttle_pirate_irs()
     {
         suffix = "irs";
-        name = "pirate ship (Space IRS)";
+        name = Tt.datum_map_template_shuttle_pirate_irs.Text;
     }
 }
 
@@ -4748,7 +4749,7 @@ public partial class datum_map_template_shuttle_pirate_geode : datum_map_templat
     public datum_map_template_shuttle_pirate_geode()
     {
         suffix = "geode";
-        name = "pirate ship (Lustrous Geode)";
+        name = Tt.datum_map_template_shuttle_pirate_geode.Text;
     }
 }
 
@@ -4760,7 +4761,7 @@ public partial class datum_map_template_shuttle_pirate_medieval : datum_map_temp
     public datum_map_template_shuttle_pirate_medieval()
     {
         suffix = "medieval";
-        name = "pirate ship (Siege Pod)";
+        name = Tt.datum_map_template_shuttle_pirate_medieval.Text;
     }
 }
 
@@ -4772,7 +4773,7 @@ public partial class datum_map_template_shuttle_pirate_siren : datum_map_templat
     public datum_map_template_shuttle_pirate_siren()
     {
         suffix = "siren";
-        name = "pirate ship (Siren Shimai)";
+        name = Tt.datum_map_template_shuttle_pirate_siren.Text;
     }
 }
 
@@ -4803,7 +4804,7 @@ public partial class datum_map_template_shuttle_ruin_cyborg_mothership : datum_m
     public datum_map_template_shuttle_ruin_cyborg_mothership()
     {
         suffix = "cyborg_mothership";
-        name = "Cyborg Mothership";
+        name = Tt.datum_map_template_shuttle_ruin_cyborg_mothership.Text;
         description = "A highly industrialised vessel designed for silicon operation infested with hivebots and space vines.";
     }
 }
@@ -4816,7 +4817,7 @@ public partial class datum_map_template_shuttle_ruin_caravan_victim : datum_map_
     public datum_map_template_shuttle_ruin_caravan_victim()
     {
         suffix = "caravan_victim";
-        name = "Small Freighter";
+        name = Tt.datum_map_template_shuttle_ruin_caravan_victim.Text;
         description = "Small freight vessel, starts near blacked-out with 3 Syndicate Commandos and 1 Syndicate Stormtrooper, alongside a large hull breach.";
     }
 }
@@ -4829,7 +4830,7 @@ public partial class datum_map_template_shuttle_ruin_pirate_cutter : datum_map_t
     public datum_map_template_shuttle_ruin_pirate_cutter()
     {
         suffix = "pirate_cutter";
-        name = "Pirate Cutter";
+        name = Tt.datum_map_template_shuttle_ruin_pirate_cutter.Text;
         description = "Small pirate vessel with ballistic turrets. Spawns with 3 pirate mobs, one of which drops an energy cutlass.";
     }
 }
@@ -4842,7 +4843,7 @@ public partial class datum_map_template_shuttle_ruin_syndicate_dropship : datum_
     public datum_map_template_shuttle_ruin_syndicate_dropship()
     {
         suffix = "syndicate_dropship";
-        name = "Syndicate Dropship";
+        name = Tt.datum_map_template_shuttle_ruin_syndicate_dropship.Text;
         description = "Light Syndicate vessel with laser turrets. Spawns with a Syndicate mob in the bridge.";
     }
 }
@@ -4855,7 +4856,7 @@ public partial class datum_map_template_shuttle_ruin_syndicate_fighter_shiv : da
     public datum_map_template_shuttle_ruin_syndicate_fighter_shiv()
     {
         suffix = "syndicate_fighter_shiv";
-        name = "Syndicate Fighter";
+        name = Tt.datum_map_template_shuttle_ruin_syndicate_fighter_shiv.Text;
         description = "A small Syndicate vessel with exactly one tile of useful interior space and 4 laser turrets. Starts with a Syndicate mob in the pilot's seat, and extremely cramped.";
     }
 }
@@ -4887,7 +4888,7 @@ public partial class datum_map_template_shuttle_starfury_fighter_one : datum_map
     public datum_map_template_shuttle_starfury_fighter_one()
     {
         suffix = "fighter1";
-        name = "SBC Starfury Fighter (1)";
+        name = Tt.datum_map_template_shuttle_starfury_fighter_one.Text;
     }
 }
 
@@ -4899,7 +4900,7 @@ public partial class datum_map_template_shuttle_starfury_fighter_two : datum_map
     public datum_map_template_shuttle_starfury_fighter_two()
     {
         suffix = "fighter2";
-        name = "SBC Starfury Fighter (2)";
+        name = Tt.datum_map_template_shuttle_starfury_fighter_two.Text;
     }
 }
 
@@ -4911,7 +4912,7 @@ public partial class datum_map_template_shuttle_starfury_fighter_three : datum_m
     public datum_map_template_shuttle_starfury_fighter_three()
     {
         suffix = "fighter3";
-        name = "SBC Starfury Fighter (3)";
+        name = Tt.datum_map_template_shuttle_starfury_fighter_three.Text;
     }
 }
 
@@ -4923,7 +4924,7 @@ public partial class datum_map_template_shuttle_starfury_corvette : datum_map_te
     public datum_map_template_shuttle_starfury_corvette()
     {
         suffix = "corvette";
-        name = "SBC Starfury Corvette";
+        name = Tt.datum_map_template_shuttle_starfury_corvette.Text;
     }
 }
 
@@ -4947,7 +4948,7 @@ public partial class datum_map_template_shuttle_whiteship_box : datum_map_templa
     public datum_map_template_shuttle_whiteship_box()
     {
         suffix = "box";
-        name = "Hospital Ship";
+        name = Tt.datum_map_template_shuttle_whiteship_box.Text;
         description = "Whiteship with medical supplies. Zombies do not currently spawn corpses, and are not infectious.";
     }
 }
@@ -4960,7 +4961,7 @@ public partial class datum_map_template_shuttle_whiteship_meta : datum_map_templ
     public datum_map_template_shuttle_whiteship_meta()
     {
         suffix = "meta";
-        name = "Salvage Ship";
+        name = Tt.datum_map_template_shuttle_whiteship_meta.Text;
         description = "Whiteship that focuses on a large cargo bay that players can build in. Spawns with Syndicate mobs who do not drop corpses and are highly aggressive.";
     }
 }
@@ -4973,7 +4974,7 @@ public partial class datum_map_template_shuttle_whiteship_pubby : datum_map_temp
     public datum_map_template_shuttle_whiteship_pubby()
     {
         suffix = "pubby";
-        name = "NT Science Vessel";
+        name = Tt.datum_map_template_shuttle_whiteship_pubby.Text;
         description = "A small science vessel that uses just one area and is full of angry ants.";
     }
 }
@@ -4986,7 +4987,7 @@ public partial class datum_map_template_shuttle_whiteship_cere : datum_map_templ
     public datum_map_template_shuttle_whiteship_cere()
     {
         suffix = "cere";
-        name = "NT Heavy Salvage Vessel";
+        name = Tt.datum_map_template_shuttle_whiteship_cere.Text;
         description = "A beefy, well-rounded salvage vessel with a pair of corpses (miner and engineer) and a Captain's hat. Equipped with solar sails and a PACMAN generator.";
     }
 }
@@ -4999,7 +5000,7 @@ public partial class datum_map_template_shuttle_whiteship_birdshot : datum_map_t
     public datum_map_template_shuttle_whiteship_birdshot()
     {
         suffix = "birdshot";
-        name = "NT Patrol Bee";
+        name = Tt.datum_map_template_shuttle_whiteship_birdshot.Text;
         description = "A small patrol vessel with a central corridor connecting all rooms. Features 2 small cargo bays and a brig. Spawns with an aggressive and deadly Gelatinous Cube";
     }
 }
@@ -5012,7 +5013,7 @@ public partial class datum_map_template_shuttle_whiteship_kilo : datum_map_templ
     public datum_map_template_shuttle_whiteship_kilo()
     {
         suffix = "kilo";
-        name = "NT Mining Shuttle";
+        name = Tt.datum_map_template_shuttle_whiteship_kilo.Text;
         description = "A mining vessel with a curious shape starting with a few angry netherworld mobs.";
     }
 }
@@ -5025,7 +5026,7 @@ public partial class datum_map_template_shuttle_whiteship_donut : datum_map_temp
     public datum_map_template_shuttle_whiteship_donut()
     {
         suffix = "donut";
-        name = "NT Long-Distance Bluespace Jumper";
+        name = Tt.datum_map_template_shuttle_whiteship_donut.Text;
         description = "A ship hit with an engine blowout, leaving it as a depressurised husk. Has infinite power, although likely to bait people into removing that property. Also the most open out of all the whiteships, and starts with a 25% ripley chance.";
     }
 }
@@ -5038,7 +5039,7 @@ public partial class datum_map_template_shuttle_whiteship_tram : datum_map_templ
     public datum_map_template_shuttle_whiteship_tram()
     {
         suffix = "tram";
-        name = "NT Long-Distance Bluespace Freighter";
+        name = Tt.datum_map_template_shuttle_whiteship_tram.Text;
         description = "A long shuttle that starts with Nanotrasen private security corpses. DOES NOT FIT IN THE BASE DOCKS! Does fit in Deep Space's dock though.";
     }
 }
@@ -5051,7 +5052,7 @@ public partial class datum_map_template_shuttle_whiteship_delta : datum_map_temp
     public datum_map_template_shuttle_whiteship_delta()
     {
         suffix = "delta";
-        name = "NT Frigate";
+        name = Tt.datum_map_template_shuttle_whiteship_delta.Text;
         description = "A standard whiteship with big spiders onboard. PACMAN generator is not wired and next to main grid cabling, so it requires some work.";
     }
 }
@@ -5064,7 +5065,7 @@ public partial class datum_map_template_shuttle_whiteship_personalshuttle : datu
     public datum_map_template_shuttle_whiteship_personalshuttle()
     {
         suffix = "personalshuttle";
-        name = "Personal Travel Shuttle";
+        name = Tt.datum_map_template_shuttle_whiteship_personalshuttle.Text;
         description = "A small vessel with a few zombies and an engineer's corpse that can be looted.";
     }
 }
@@ -5077,7 +5078,7 @@ public partial class datum_map_template_shuttle_whiteship_obelisk : datum_map_te
     public datum_map_template_shuttle_whiteship_obelisk()
     {
         suffix = "obelisk";
-        name = "Obelisk";
+        name = Tt.datum_map_template_shuttle_whiteship_obelisk.Text;
         description = "A large research vessel affected by the Cult of Nar'Sie. PACMAN generator is not wired and next to main grid cabling, so it requires some work.";
         admin_notes = "Not actually an obelisk, has nonsentient cult constructs.";
     }
@@ -5090,7 +5091,7 @@ public partial class datum_map_template_arena : datum_map_template
     // tg: code/datums/shuttles/emergency.dm:190
     public datum_map_template_arena()
     {
-        name = "The Arena";
+        name = Tt.datum_map_template_arena.Text;
         mappath = "_maps/templates/the_arena.dmm";
     }
 }
@@ -5102,7 +5103,7 @@ public partial class datum_map_template_masus_backdoor : datum_map_template
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:304
     public datum_map_template_masus_backdoor()
     {
-        name = "The Mansus";
+        name = Tt.datum_map_template_masus_backdoor.Text;
         mappath = "_maps/templates/mansus_backdoor.dmm";
         width = 59;
         height = 51;
@@ -5131,7 +5132,7 @@ public partial class datum_map_template_ctf_classic : datum_map_template_ctf
     // tg: code/modules/capture_the_flag/ctf_map_loading.dm:68
     public datum_map_template_ctf_classic()
     {
-        name = "Classic";
+        name = Tt.datum_map_template_ctf_classic.Text;
         description = "The original CTF map.";
         mappath = "_maps/minigame/CTF/classic.dmm";
     }
@@ -5144,7 +5145,7 @@ public partial class datum_map_template_ctf_four_side : datum_map_template_ctf
     // tg: code/modules/capture_the_flag/ctf_map_loading.dm:73
     public datum_map_template_ctf_four_side()
     {
-        name = "Four Side";
+        name = Tt.datum_map_template_ctf_four_side.Text;
         description = "A CTF map created to demonstrate 4 team CTF, features a single centred flag rather than one per team.";
         mappath = "_maps/minigame/CTF/fourSide.dmm";
     }
@@ -5157,7 +5158,7 @@ public partial class datum_map_template_ctf_downtown : datum_map_template_ctf
     // tg: code/modules/capture_the_flag/ctf_map_loading.dm:78
     public datum_map_template_ctf_downtown()
     {
-        name = "Downtown";
+        name = Tt.datum_map_template_ctf_downtown.Text;
         description = "A CTF map that takes place in a terrestrial city.";
         mappath = "_maps/minigame/CTF/downtown.dmm";
     }
@@ -5170,7 +5171,7 @@ public partial class datum_map_template_ctf_limbo : datum_map_template_ctf
     // tg: code/modules/capture_the_flag/ctf_map_loading.dm:83
     public datum_map_template_ctf_limbo()
     {
-        name = "Limbo";
+        name = Tt.datum_map_template_ctf_limbo.Text;
         description = "A KOTH map that takes place in a wizard den with looping hallways";
         mappath = "_maps/minigame/CTF/limbo.dmm";
         points_to_win = 180;
@@ -5184,7 +5185,7 @@ public partial class datum_map_template_ctf_cruiser : datum_map_template_ctf
     // tg: code/modules/capture_the_flag/ctf_map_loading.dm:89
     public datum_map_template_ctf_cruiser()
     {
-        name = "Crusier";
+        name = Tt.datum_map_template_ctf_cruiser.Text;
         description = "A CTF map that takes place across multiple space ships, one carrying a powerful device that can accelerate those who obtain it";
         mappath = "_maps/minigame/CTF/cruiser.dmm";
     }
@@ -5197,7 +5198,7 @@ public partial class datum_map_template_ctf_turbine : datum_map_template_ctf
     // tg: code/modules/capture_the_flag/ctf_map_loading.dm:94
     public datum_map_template_ctf_turbine()
     {
-        name = "Turbine";
+        name = Tt.datum_map_template_ctf_turbine.Text;
         description = "A CTF map that takes place in a familiar facility. Don't try to hold out mid- There's no sentries in this version.";
         mappath = "_maps/minigame/CTF/turbine.dmm";
     }
@@ -5226,7 +5227,7 @@ public partial class datum_map_template_holodeck_offline : datum_map_template_ho
     // tg: code/modules/holodeck/holodeck_map_templates.dm:13
     public datum_map_template_holodeck_offline()
     {
-        name = "Holodeck - Offline";
+        name = Tt.datum_map_template_holodeck_offline.Text;
         template_id = "holodeck_offline";
         mappath = "_maps/templates/holodeck_offline.dmm";
     }
@@ -5239,7 +5240,7 @@ public partial class datum_map_template_holodeck_emptycourt : datum_map_template
     // tg: code/modules/holodeck/holodeck_map_templates.dm:18
     public datum_map_template_holodeck_emptycourt()
     {
-        name = "Holodeck - Empty Court";
+        name = Tt.datum_map_template_holodeck_emptycourt.Text;
         template_id = "holodeck_emptycourt";
         mappath = "_maps/templates/holodeck_emptycourt.dmm";
     }
@@ -5252,7 +5253,7 @@ public partial class datum_map_template_holodeck_dodgeball : datum_map_template_
     // tg: code/modules/holodeck/holodeck_map_templates.dm:23
     public datum_map_template_holodeck_dodgeball()
     {
-        name = "Holodeck - Dodgeball Court";
+        name = Tt.datum_map_template_holodeck_dodgeball.Text;
         template_id = "holodeck_dodgeball";
         mappath = "_maps/templates/holodeck_dodgeball.dmm";
     }
@@ -5265,7 +5266,7 @@ public partial class datum_map_template_holodeck_basketball : datum_map_template
     // tg: code/modules/holodeck/holodeck_map_templates.dm:28
     public datum_map_template_holodeck_basketball()
     {
-        name = "Holodeck - Basketball Court";
+        name = Tt.datum_map_template_holodeck_basketball.Text;
         template_id = "holodeck_basketball";
         mappath = "_maps/templates/holodeck_basketball.dmm";
     }
@@ -5278,7 +5279,7 @@ public partial class datum_map_template_holodeck_thunderdome : datum_map_templat
     // tg: code/modules/holodeck/holodeck_map_templates.dm:33
     public datum_map_template_holodeck_thunderdome()
     {
-        name = "Holodeck - Thunderdome Arena";
+        name = Tt.datum_map_template_holodeck_thunderdome.Text;
         template_id = "holodeck_thunderdome";
         mappath = "_maps/templates/holodeck_thunderdome.dmm";
     }
@@ -5291,7 +5292,7 @@ public partial class datum_map_template_holodeck_beach : datum_map_template_holo
     // tg: code/modules/holodeck/holodeck_map_templates.dm:38
     public datum_map_template_holodeck_beach()
     {
-        name = "Holodeck - Beach";
+        name = Tt.datum_map_template_holodeck_beach.Text;
         template_id = "holodeck_beach";
         mappath = "_maps/templates/holodeck_beach.dmm";
     }
@@ -5304,7 +5305,7 @@ public partial class datum_map_template_holodeck_lounge : datum_map_template_hol
     // tg: code/modules/holodeck/holodeck_map_templates.dm:43
     public datum_map_template_holodeck_lounge()
     {
-        name = "Holodeck - Lounge";
+        name = Tt.datum_map_template_holodeck_lounge.Text;
         template_id = "holodeck_lounge";
         mappath = "_maps/templates/holodeck_lounge.dmm";
     }
@@ -5317,7 +5318,7 @@ public partial class datum_map_template_holodeck_petpark : datum_map_template_ho
     // tg: code/modules/holodeck/holodeck_map_templates.dm:48
     public datum_map_template_holodeck_petpark()
     {
-        name = "Holodeck - Pet Park";
+        name = Tt.datum_map_template_holodeck_petpark.Text;
         template_id = "holodeck_petpark";
         mappath = "_maps/templates/holodeck_petpark.dmm";
     }
@@ -5330,7 +5331,7 @@ public partial class datum_map_template_holodeck_firingrange : datum_map_templat
     // tg: code/modules/holodeck/holodeck_map_templates.dm:53
     public datum_map_template_holodeck_firingrange()
     {
-        name = "Holodeck - Firing Range";
+        name = Tt.datum_map_template_holodeck_firingrange.Text;
         template_id = "holodeck_firingrange";
         mappath = "_maps/templates/holodeck_firingrange.dmm";
     }
@@ -5343,7 +5344,7 @@ public partial class datum_map_template_holodeck_anime_school : datum_map_templa
     // tg: code/modules/holodeck/holodeck_map_templates.dm:58
     public datum_map_template_holodeck_anime_school()
     {
-        name = "Holodeck - Anime School";
+        name = Tt.datum_map_template_holodeck_anime_school.Text;
         template_id = "holodeck_animeschool";
         mappath = "_maps/templates/holodeck_animeschool.dmm";
     }
@@ -5356,7 +5357,7 @@ public partial class datum_map_template_holodeck_chapelcourt : datum_map_templat
     // tg: code/modules/holodeck/holodeck_map_templates.dm:63
     public datum_map_template_holodeck_chapelcourt()
     {
-        name = "Holodeck - Chapel Courtroom";
+        name = Tt.datum_map_template_holodeck_chapelcourt.Text;
         template_id = "holodeck_chapelcourt";
         mappath = "_maps/templates/holodeck_chapelcourt.dmm";
     }
@@ -5369,7 +5370,7 @@ public partial class datum_map_template_holodeck_spacechess : datum_map_template
     // tg: code/modules/holodeck/holodeck_map_templates.dm:68
     public datum_map_template_holodeck_spacechess()
     {
-        name = "Holodeck - Space Chess";
+        name = Tt.datum_map_template_holodeck_spacechess.Text;
         template_id = "holodeck_spacechess";
         mappath = "_maps/templates/holodeck_spacechess.dmm";
     }
@@ -5382,7 +5383,7 @@ public partial class datum_map_template_holodeck_spacecheckers : datum_map_templ
     // tg: code/modules/holodeck/holodeck_map_templates.dm:73
     public datum_map_template_holodeck_spacecheckers()
     {
-        name = "Holodeck - Space Checkers";
+        name = Tt.datum_map_template_holodeck_spacecheckers.Text;
         template_id = "holodeck_spacecheckers";
         mappath = "_maps/templates/holodeck_spacecheckers.dmm";
     }
@@ -5395,7 +5396,7 @@ public partial class datum_map_template_holodeck_kobayashi : datum_map_template_
     // tg: code/modules/holodeck/holodeck_map_templates.dm:78
     public datum_map_template_holodeck_kobayashi()
     {
-        name = "Holodeck - Kobayashi Maru";
+        name = Tt.datum_map_template_holodeck_kobayashi.Text;
         template_id = "holodeck_kobayashi";
         mappath = "_maps/templates/holodeck_kobayashi.dmm";
     }
@@ -5408,7 +5409,7 @@ public partial class datum_map_template_holodeck_winterwonderland : datum_map_te
     // tg: code/modules/holodeck/holodeck_map_templates.dm:83
     public datum_map_template_holodeck_winterwonderland()
     {
-        name = "Holodeck - Winter Wonderland";
+        name = Tt.datum_map_template_holodeck_winterwonderland.Text;
         template_id = "holodeck_winterwonderland";
         mappath = "_maps/templates/holodeck_winterwonderland.dmm";
     }
@@ -5421,7 +5422,7 @@ public partial class datum_map_template_holodeck_photobooth : datum_map_template
     // tg: code/modules/holodeck/holodeck_map_templates.dm:88
     public datum_map_template_holodeck_photobooth()
     {
-        name = "Holodeck - Photobooth";
+        name = Tt.datum_map_template_holodeck_photobooth.Text;
         template_id = "holodeck_photobooth";
         mappath = "_maps/templates/holodeck_photobooth.dmm";
     }
@@ -5434,7 +5435,7 @@ public partial class datum_map_template_holodeck_skatepark : datum_map_template_
     // tg: code/modules/holodeck/holodeck_map_templates.dm:93
     public datum_map_template_holodeck_skatepark()
     {
-        name = "Holodeck - Skatepark";
+        name = Tt.datum_map_template_holodeck_skatepark.Text;
         template_id = "holodeck_skatepark";
         mappath = "_maps/templates/holodeck_skatepark.dmm";
     }
@@ -5447,7 +5448,7 @@ public partial class datum_map_template_holodeck_microwave : datum_map_template_
     // tg: code/modules/holodeck/holodeck_map_templates.dm:98
     public datum_map_template_holodeck_microwave()
     {
-        name = "Holodeck - Microwave Paradise";
+        name = Tt.datum_map_template_holodeck_microwave.Text;
         template_id = "holodeck_microwave";
         mappath = "_maps/templates/holodeck_microwave.dmm";
     }
@@ -5460,7 +5461,7 @@ public partial class datum_map_template_holodeck_baseball : datum_map_template_h
     // tg: code/modules/holodeck/holodeck_map_templates.dm:103
     public datum_map_template_holodeck_baseball()
     {
-        name = "Holodeck - Baseball Field";
+        name = Tt.datum_map_template_holodeck_baseball.Text;
         template_id = "holodeck_baseball";
         mappath = "_maps/templates/holodeck_baseball.dmm";
     }
@@ -5473,7 +5474,7 @@ public partial class datum_map_template_holodeck_card_battle : datum_map_templat
     // tg: code/modules/holodeck/holodeck_map_templates.dm:108
     public datum_map_template_holodeck_card_battle()
     {
-        name = "Holodeck - TGC Battle Arena";
+        name = Tt.datum_map_template_holodeck_card_battle.Text;
         template_id = "holodeck_card_battle";
         mappath = "_maps/templates/holodeck_card_battle.dmm";
     }
@@ -5486,7 +5487,7 @@ public partial class datum_map_template_holodeck_fitness : datum_map_template_ho
     // tg: code/modules/holodeck/holodeck_map_templates.dm:113
     public datum_map_template_holodeck_fitness()
     {
-        name = "Holodeck - Gymnasium";
+        name = Tt.datum_map_template_holodeck_fitness.Text;
         template_id = "holodeck_fitness";
         mappath = "_maps/templates/holodeck_fitness.dmm";
     }
@@ -5499,7 +5500,7 @@ public partial class datum_map_template_holodeck_medicalsim : datum_map_template
     // tg: code/modules/holodeck/holodeck_map_templates.dm:120
     public datum_map_template_holodeck_medicalsim()
     {
-        name = "Holodeck - Emergency Medical";
+        name = Tt.datum_map_template_holodeck_medicalsim.Text;
         template_id = "holodeck_medicalsim";
         mappath = "_maps/templates/holodeck_medicalsim.dmm";
         restricted = 1;
@@ -5513,7 +5514,7 @@ public partial class datum_map_template_holodeck_thunderdome1218 : datum_map_tem
     // tg: code/modules/holodeck/holodeck_map_templates.dm:126
     public datum_map_template_holodeck_thunderdome1218()
     {
-        name = "Holodeck - 1218 AD";
+        name = Tt.datum_map_template_holodeck_thunderdome1218.Text;
         template_id = "holodeck_thunderdome1218";
         mappath = "_maps/templates/holodeck_thunderdome1218.dmm";
         restricted = 1;
@@ -5527,7 +5528,7 @@ public partial class datum_map_template_holodeck_burntest : datum_map_template_h
     // tg: code/modules/holodeck/holodeck_map_templates.dm:132
     public datum_map_template_holodeck_burntest()
     {
-        name = "Holodeck - Atmospheric Burn Test";
+        name = Tt.datum_map_template_holodeck_burntest.Text;
         template_id = "holodeck_burntest";
         mappath = "_maps/templates/holodeck_burntest.dmm";
         restricted = 1;
@@ -5541,7 +5542,7 @@ public partial class datum_map_template_holodeck_wildlifesim : datum_map_templat
     // tg: code/modules/holodeck/holodeck_map_templates.dm:138
     public datum_map_template_holodeck_wildlifesim()
     {
-        name = "Holodeck - Wildlife Simulation";
+        name = Tt.datum_map_template_holodeck_wildlifesim.Text;
         template_id = "holodeck_wildlifesim";
         mappath = "_maps/templates/holodeck_wildlifesim.dmm";
         restricted = 1;
@@ -5555,7 +5556,7 @@ public partial class datum_map_template_holodeck_holdoutbunker : datum_map_templ
     // tg: code/modules/holodeck/holodeck_map_templates.dm:144
     public datum_map_template_holodeck_holdoutbunker()
     {
-        name = "Holodeck - Holdout Bunker";
+        name = Tt.datum_map_template_holodeck_holdoutbunker.Text;
         template_id = "holodeck_holdoutbunker";
         mappath = "_maps/templates/holodeck_holdoutbunker.dmm";
         restricted = 1;
@@ -5569,7 +5570,7 @@ public partial class datum_map_template_holodeck_anthophillia : datum_map_templa
     // tg: code/modules/holodeck/holodeck_map_templates.dm:150
     public datum_map_template_holodeck_anthophillia()
     {
-        name = "Holodeck - Anthophillia";
+        name = Tt.datum_map_template_holodeck_anthophillia.Text;
         template_id = "holodeck_anthophillia";
         mappath = "_maps/templates/holodeck_anthophillia.dmm";
         restricted = 1;
@@ -5583,7 +5584,7 @@ public partial class datum_map_template_holodeck_refuelingstation : datum_map_te
     // tg: code/modules/holodeck/holodeck_map_templates.dm:156
     public datum_map_template_holodeck_refuelingstation()
     {
-        name = "Holodeck - Refueling Station";
+        name = Tt.datum_map_template_holodeck_refuelingstation.Text;
         template_id = "holodeck_refuelingstation";
         mappath = "_maps/templates/holodeck_refuelingstation.dmm";
         restricted = 1;
@@ -5597,7 +5598,7 @@ public partial class datum_map_template_holodeck_prison : datum_map_template_hol
     // tg: code/modules/holodeck/holodeck_map_templates.dm:162
     public datum_map_template_holodeck_prison()
     {
-        name = "Holodeck - Prison Block";
+        name = Tt.datum_map_template_holodeck_prison.Text;
         template_id = "holodeck_prison";
         mappath = "_maps/templates/holodeck_prison.dmm";
         restricted = 1;
@@ -5626,7 +5627,7 @@ public partial class datum_map_template_mafia_summerball : datum_map_template_ma
     // tg: code/modules/mafia/map_pieces.dm:49
     public datum_map_template_mafia_summerball()
     {
-        name = "Summerball 2020";
+        name = Tt.datum_map_template_mafia_summerball.Text;
         description = "The original, the OG. The 2020 Summer ball was where mafia came from, with this map.";
         map_suffix = "mafia_ball.dmm";
     }
@@ -5639,7 +5640,7 @@ public partial class datum_map_template_mafia_ufo : datum_map_template_mafia
     // tg: code/modules/mafia/map_pieces.dm:54
     public datum_map_template_mafia_ufo()
     {
-        name = "Alien Mothership";
+        name = Tt.datum_map_template_mafia_ufo.Text;
         description = "The haunted ghost UFO tour has gone south and now it's up to our fine townies and scare seekers to kill the actual real alien changelings...";
         map_suffix = "mafia_ayylmao.dmm";
         custom_outfit = typeof(datum_outfit_mafia_abductee);
@@ -5653,7 +5654,7 @@ public partial class datum_map_template_mafia_spider_clan : datum_map_template_m
     // tg: code/modules/mafia/map_pieces.dm:60
     public datum_map_template_mafia_spider_clan()
     {
-        name = "Spider Clan Kidnapping";
+        name = Tt.datum_map_template_mafia_spider_clan.Text;
         description = "New and improved spider clan kidnappings are a lot less boring and have a lot more lynching. Damn westaboos!";
         map_suffix = "mafia_spiderclan.dmm";
         custom_outfit = typeof(datum_outfit_mafia_ninja);
@@ -5667,7 +5668,7 @@ public partial class datum_map_template_mafia_gothic : datum_map_template_mafia
     // tg: code/modules/mafia/map_pieces.dm:66
     public datum_map_template_mafia_gothic()
     {
-        name = "Vampire's Castle";
+        name = Tt.datum_map_template_mafia_gothic.Text;
         description = "Vampires and changelings clash to find out who's the superior bloodsucking monster in this creepy castle map.";
         map_suffix = "mafia_gothic.dmm";
         custom_outfit = typeof(datum_outfit_mafia_gothic);
@@ -5681,7 +5682,7 @@ public partial class datum_map_template_mafia_syndicate : datum_map_template_maf
     // tg: code/modules/mafia/map_pieces.dm:72
     public datum_map_template_mafia_syndicate()
     {
-        name = "Syndicate Megastation";
+        name = Tt.datum_map_template_mafia_syndicate.Text;
         description = "Yes, it's a very confusing day at the Megastation. Will the syndicate conflict resolution operatives succeed?";
         map_suffix = "mafia_syndie.dmm";
         custom_outfit = typeof(datum_outfit_mafia_syndie);
@@ -5695,7 +5696,7 @@ public partial class datum_map_template_mafia_snowy : datum_map_template_mafia
     // tg: code/modules/mafia/map_pieces.dm:78
     public datum_map_template_mafia_snowy()
     {
-        name = "Snowdin";
+        name = Tt.datum_map_template_mafia_snowy.Text;
         description = "Based off of the icy moon map of the same name, the guy who reworked it did a good enough job to receive a derivative piece of work based on it. Cool!";
         map_suffix = "mafia_snow.dmm";
         custom_outfit = typeof(datum_outfit_mafia_snowy);
@@ -5709,7 +5710,7 @@ public partial class datum_map_template_mafia_lavaland : datum_map_template_mafi
     // tg: code/modules/mafia/map_pieces.dm:84
     public datum_map_template_mafia_lavaland()
     {
-        name = "Lavaland Excursion";
+        name = Tt.datum_map_template_mafia_lavaland.Text;
         description = "The station has no idea what's going down on lavaland right now, we got changelings... traitors, and worst of all... lawyers roleblocking you every night.";
         map_suffix = "mafia_lavaland.dmm";
         custom_outfit = typeof(datum_outfit_mafia_lavaland);
@@ -5726,7 +5727,7 @@ public partial class datum_map_template_hilbertshotel : datum_map_template
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:245
     public datum_map_template_hilbertshotel()
     {
-        name = "Hilbert's Hotel Room";
+        name = Tt.datum_map_template_hilbertshotel.Text;
         mappath = "_maps/templates/hilbertshotel.dmm";
     }
 }
@@ -5738,7 +5739,7 @@ public partial class datum_map_template_hilbertshotel_empty : datum_map_template
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:251
     public datum_map_template_hilbertshotel_empty()
     {
-        name = "Empty Hilbert's Hotel Room";
+        name = Tt.datum_map_template_hilbertshotel_empty.Text;
         mappath = "_maps/templates/hilbertshotelempty.dmm";
     }
 }
@@ -5750,7 +5751,7 @@ public partial class datum_map_template_hilbertshotel_lore : datum_map_template_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:255
     public datum_map_template_hilbertshotel_lore()
     {
-        name = "Doctor Hilbert's Deathbed";
+        name = Tt.datum_map_template_hilbertshotel_lore.Text;
         mappath = "_maps/templates/hilbertshotellore.dmm";
     }
 }
@@ -5762,7 +5763,7 @@ public partial class datum_map_template_hilbertshotelstorage : datum_map_templat
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:259
     public datum_map_template_hilbertshotelstorage()
     {
-        name = "Hilbert's Hotel Storage";
+        name = Tt.datum_map_template_hilbertshotelstorage.Text;
         mappath = "_maps/templates/hilbertshotelstorage.dmm";
     }
 }
@@ -5777,7 +5778,7 @@ public partial class datum_map_template_map_module
     // tg: code/modules/mapping/modular_map_loader/modular_map_loader.dm:41
     public datum_map_template_map_module()
     {
-        name = "Base Map Module Template";
+        name = Tt.datum_map_template_map_module.Text;
     }
 }
 
@@ -5814,7 +5815,7 @@ public partial class datum_map_template_shelter_alpha
     // tg: code/modules/mining/shelters.dm:49
     public datum_map_template_shelter_alpha()
     {
-        name = "Shelter Alpha";
+        name = Tt.datum_map_template_shelter_alpha.Text;
         shelter_id = "shelter_alpha";
         description = "A cosy self-contained pressurized shelter, with built-in navigation, entertainment, medical facilities and a sleeping area! Order now, and we'll throw in a TINY FAN, absolutely free!";
         mappath = "_maps/templates/shelter_1.dmm";
@@ -5828,7 +5829,7 @@ public partial class datum_map_template_shelter_beta
     // tg: code/modules/mining/shelters.dm:63
     public datum_map_template_shelter_beta()
     {
-        name = "Shelter Beta";
+        name = Tt.datum_map_template_shelter_beta.Text;
         shelter_id = "shelter_beta";
         description = "An extremely luxurious shelter, containing all the amenities of home, including carpeted floors, hot and cold running water, a gourmet three course meal, cooking facilities, and a deluxe companion to keep you from getting lonely during an ash storm.";
         mappath = "_maps/templates/shelter_2.dmm";
@@ -5842,7 +5843,7 @@ public partial class datum_map_template_shelter_charlie
     // tg: code/modules/mining/shelters.dm:78
     public datum_map_template_shelter_charlie()
     {
-        name = "Shelter Charlie";
+        name = Tt.datum_map_template_shelter_charlie.Text;
         shelter_id = "shelter_charlie";
         description = "A luxury elite bar which holds an entire bar along with two vending machines, tables, and a restroom that also has a sink. This isn't a survival capsule and so you can expect that this won't save you if you're bleeding out to death.";
         mappath = "_maps/templates/shelter_3.dmm";
@@ -5856,7 +5857,7 @@ public partial class datum_map_template_shelter_toilet
     // tg: code/modules/mining/shelters.dm:93
     public datum_map_template_shelter_toilet()
     {
-        name = "Emergency Relief Shelter";
+        name = Tt.datum_map_template_shelter_toilet.Text;
         shelter_id = "shelter_toilet";
         description = "A stripped-down emergency shelter focused on providing only the most essential amenities to unfortunate employees who find themselves in need far from home.";
         mappath = "_maps/templates/shelter_t.dmm";
@@ -5873,7 +5874,7 @@ public partial class datum_map_template_shelter_fishing
     // tg: code/modules/mining/shelters.dm:107
     public datum_map_template_shelter_fishing()
     {
-        name = "Freshwater Spring";
+        name = Tt.datum_map_template_shelter_fishing.Text;
         shelter_id = "fishing_default";
         description = "A spring from which you can fish several freshwater fish, including goldfish, catfish and pikes.";
         mappath = "_maps/templates/fishing_freshwater.dmm";
@@ -5888,7 +5889,7 @@ public partial class datum_map_template_shelter_fishing_beach : datum_map_templa
     // tg: code/modules/mining/shelters.dm:133
     public datum_map_template_shelter_fishing_beach()
     {
-        name = "Saltwater Spring";
+        name = Tt.datum_map_template_shelter_fishing_beach.Text;
         shelter_id = "fishing_beach";
         mappath = "_maps/templates/fishing_saltwater.dmm";
         description = "A spring from which you can fish several saltwater fish, including clownfish, pufferfish and stingrays.";
@@ -5903,7 +5904,7 @@ public partial class datum_map_template_shelter_fishing_tizira : datum_map_templ
     // tg: code/modules/mining/shelters.dm:140
     public datum_map_template_shelter_fishing_tizira()
     {
-        name = "Tiziran Spring";
+        name = Tt.datum_map_template_shelter_fishing_tizira.Text;
         shelter_id = "fishing_tizira";
         mappath = "_maps/templates/fishing_tizira.dmm";
         description = "A spring from which you can fish several fish native to the lizardfolk's native planet, Tizira.";
@@ -5918,7 +5919,7 @@ public partial class datum_map_template_shelter_fishing_hot_spring : datum_map_t
     // tg: code/modules/mining/shelters.dm:147
     public datum_map_template_shelter_fishing_hot_spring()
     {
-        name = "Hot Spring";
+        name = Tt.datum_map_template_shelter_fishing_hot_spring.Text;
         shelter_id = "fishing_hot_spring";
         mappath = "_maps/templates/fishing_hot_spring.dmm";
         description = "A hot spring. Its purposes as a fishing spot is limited, but at least you get to have a relaxing bath.";
@@ -5933,7 +5934,7 @@ public partial class datum_map_template_shelter_fishing_ice : datum_map_template
     // tg: code/modules/mining/shelters.dm:154
     public datum_map_template_shelter_fishing_ice()
     {
-        name = "Ice Fishing Spot";
+        name = Tt.datum_map_template_shelter_fishing_ice.Text;
         shelter_id = "fishing_ice";
         mappath = "_maps/templates/fishing_ice.dmm";
         description = "A small, already dug ice hole surrounded by snow. You can catch salmon and arctic char here.";
@@ -5948,7 +5949,7 @@ public partial class datum_map_template_shelter_fishing_lava : datum_map_templat
     // tg: code/modules/mining/shelters.dm:161
     public datum_map_template_shelter_fishing_lava()
     {
-        name = "Lava Fishing Spot";
+        name = Tt.datum_map_template_shelter_fishing_lava.Text;
         shelter_id = "fishing_lava";
         mappath = "_maps/templates/fishing_lava.dmm";
         description = "A small 2x2 puddle of not-safe-for-live lava. You can catch lava loops here, and maybe a chest.";
@@ -5964,7 +5965,7 @@ public partial class datum_map_template_shelter_fishing_plasma : datum_map_templ
     // tg: code/modules/mining/shelters.dm:169
     public datum_map_template_shelter_fishing_plasma()
     {
-        name = "Plasma Fishing Spot";
+        name = Tt.datum_map_template_shelter_fishing_plasma.Text;
         shelter_id = "fishing_plasma";
         mappath = "_maps/templates/fishing_plasma.dmm";
         description = "A small 2x2 puddle of not-safe-for-live plasma. You can catch lava loops and arctic chrabs here.";
@@ -5980,7 +5981,7 @@ public partial class datum_map_template_shelter_fishing_depths : datum_map_templ
     // tg: code/modules/mining/shelters.dm:177
     public datum_map_template_shelter_fishing_depths()
     {
-        name = "Deep Ocean Fishing Spot";
+        name = Tt.datum_map_template_shelter_fishing_depths.Text;
         shelter_id = "fishing_depths";
         mappath = "_maps/templates/fishing_depths.dmm";
         description = "A 3x3 pool of deep water, enough that it's tiring to wade across. You can catch ocean fish here.";
@@ -5996,7 +5997,7 @@ public partial class datum_map_template_battlecruiser_starfury : datum_map_templ
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:4
     public datum_map_template_battlecruiser_starfury()
     {
-        name = "SBC Starfury";
+        name = Tt.datum_map_template_battlecruiser_starfury.Text;
         mappath = "_maps/templates/battlecruiser_starfury.dmm";
     }
 }

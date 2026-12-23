@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_melee;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,8 +31,8 @@ public partial class obj_item_melee_touch_attack
     // tg: code/modules/spells/spell_types/touch/_touch.dm:332
     public obj_item_melee_touch_attack()
     {
-        name = Dm.text("\\improper outstretched hand");
-        desc = "High Five?";
+        name = Tt.obj_item_melee_touch_attack.Text;
+        desc = Tt.obj_item_melee_touch_attack__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/items/touchspell_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/touchspell_righthand.dmi");
@@ -53,8 +54,8 @@ public partial class obj_item_melee_touch_attack_shock : obj_item_melee_touch_at
     // tg: code/datums/mutations/touch.dm:79
     public obj_item_melee_touch_attack_shock()
     {
-        name = Dm.text("\\improper shock touch");
-        desc = "This is kind of like when you rub your feet on a shag rug so you can zap your friends, only a lot less safe.";
+        name = Tt.obj_item_melee_touch_attack_shock.Text;
+        desc = Tt.obj_item_melee_touch_attack_shock__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         icon_state = "zapper";
         inhand_icon_state = "zapper";
@@ -68,8 +69,8 @@ public partial class obj_item_melee_touch_attack_lay_on_hands : obj_item_melee_t
     // tg: code/datums/mutations/touch.dm:429
     public obj_item_melee_touch_attack_lay_on_hands()
     {
-        name = "mending touch";
-        desc = "Unlike in your favorite tabletop games, you sadly can't cast this on yourself, so you can't use that as a Scapegoat.";
+        name = Tt.obj_item_melee_touch_attack_lay_on_hands.Text;
+        desc = Tt.obj_item_melee_touch_attack_lay_on_hands__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         icon_state = "greyscale";
         color = "#DDFFD3";
@@ -85,8 +86,8 @@ public partial class obj_item_melee_touch_attack_flesh_surgery : obj_item_melee_
     // tg: code/modules/antagonists/heretic/magic/flesh_surgery.dm:393
     public obj_item_melee_touch_attack_flesh_surgery()
     {
-        name = Dm.text("\\improper knit flesh");
-        desc = "Let's go practice medicine.";
+        name = Tt.obj_item_melee_touch_attack_flesh_surgery.Text;
+        desc = Tt.obj_item_melee_touch_attack_flesh_surgery__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         icon_state = "disintegrate";
         inhand_icon_state = "disintegrate";
@@ -100,8 +101,8 @@ public partial class obj_item_melee_touch_attack_mansus_fist
     // tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:82
     public obj_item_melee_touch_attack_mansus_fist()
     {
-        name = "Mansus Grasp";
-        desc = "A sinister looking aura that distorts the flow of reality around it. Causes knockdown, minor bruises, and major stamina damage. It gains additional beneficial effects as you expand your knowledge of the Mansus.";
+        name = Tt.obj_item_melee_touch_attack_mansus_fist.Text;
+        desc = Tt.obj_item_melee_touch_attack_mansus_fist__desc.Text;
         icon_state = "mansus";
         inhand_icon_state = "mansus";
     }
@@ -114,8 +115,8 @@ public partial class obj_item_melee_touch_attack_star_touch
     // tg: code/modules/antagonists/heretic/magic/star_touch.dm:68
     public obj_item_melee_touch_attack_star_touch()
     {
-        name = "Star Touch";
-        desc = "A sinister looking aura that distorts the flow of reality around it. Causes people with a star mark to sleep for 4 seconds, and causes people without a star mark to get one.";
+        name = Tt.obj_item_melee_touch_attack_star_touch.Text;
+        desc = Tt.obj_item_melee_touch_attack_star_touch__desc.Text;
         icon_state = "star";
         inhand_icon_state = "star";
     }
@@ -128,8 +129,8 @@ public partial class obj_item_melee_touch_attack_duffelbag : obj_item_melee_touc
     // tg: code/modules/spells/spell_types/touch/duffelbag_curse.dm:83
     public obj_item_melee_touch_attack_duffelbag()
     {
-        name = Dm.text("\\improper burdening touch");
-        desc = "Where is the bar from here?";
+        name = Tt.obj_item_melee_touch_attack_duffelbag.Text;
+        desc = Tt.obj_item_melee_touch_attack_duffelbag__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         icon_state = "duffelcurse";
         inhand_icon_state = "duffelcurse";
@@ -143,8 +144,8 @@ public partial class obj_item_melee_touch_attack_flesh_to_stone : obj_item_melee
     // tg: code/modules/spells/spell_types/touch/flesh_to_stone.dm:29
     public obj_item_melee_touch_attack_flesh_to_stone()
     {
-        name = Dm.text("\\improper petrifying touch");
-        desc = "That's the bottom line, because flesh to stone said so!";
+        name = Tt.obj_item_melee_touch_attack_flesh_to_stone.Text;
+        desc = Tt.obj_item_melee_touch_attack_flesh_to_stone__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         icon_state = "fleshtostone";
         inhand_icon_state = "fleshtostone";
@@ -158,8 +159,8 @@ public partial class obj_item_melee_touch_attack_scream_for_me : obj_item_melee_
     // tg: code/modules/spells/spell_types/touch/scream_for_me.dm:36
     public obj_item_melee_touch_attack_scream_for_me()
     {
-        name = Dm.text("\\improper bloody touch");
-        desc = "Guaranteed to make your victims scream, or your money back!";
+        name = Tt.obj_item_melee_touch_attack_scream_for_me.Text;
+        desc = Tt.obj_item_melee_touch_attack_scream_for_me__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         icon_state = "scream_for_me";
         inhand_icon_state = "disintegrate";
@@ -173,8 +174,8 @@ public partial class obj_item_melee_touch_attack_smite
     // tg: code/modules/spells/spell_types/touch/smite.dm:55
     public obj_item_melee_touch_attack_smite()
     {
-        name = Dm.text("\\improper smiting touch");
-        desc = "This hand of mine glows with an awesome power!";
+        name = Tt.obj_item_melee_touch_attack_smite.Text;
+        desc = Tt.obj_item_melee_touch_attack_smite__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         icon_state = "disintegrate";
         inhand_icon_state = "disintegrate";
@@ -213,8 +214,8 @@ public partial class obj_item_melee_baton
     // tg: code/game/objects/items/weaponry/melee/baton.dm:2
     public obj_item_melee_baton()
     {
-        name = "police baton";
-        desc = "A wooden truncheon for beating criminal scum.";
+        name = Tt.obj_item_melee_baton.Text;
+        desc = Tt.obj_item_melee_baton__desc.Text;
         desc_controls = "Left click to stun, right click to harm.";
         icon = Dm.resource("icons/obj/weapons/baton.dmi");
         icon_state = "classic_baton";
@@ -246,8 +247,8 @@ public partial class obj_item_melee_baton_telescopic
     // tg: code/game/objects/items/weaponry/melee/baton.dm:317
     public obj_item_melee_baton_telescopic()
     {
-        name = "telescopic baton";
-        desc = "A compact yet robust personal defense weapon. Can be concealed when folded.";
+        name = Tt.obj_item_melee_baton_telescopic.Text;
+        desc = Tt.obj_item_melee_baton_telescopic__desc.Text;
         icon = Dm.resource("icons/obj/weapons/baton.dmi");
         icon_state = "telebaton";
         icon_angle = -45;
@@ -284,8 +285,8 @@ public partial class obj_item_melee_baton_telescopic_bronze : obj_item_melee_bat
     // tg: code/game/objects/items/weaponry/melee/baton.dm:408
     public obj_item_melee_baton_telescopic_bronze()
     {
-        name = "bronze-capped telescopic baton";
-        desc = "A compact yet robust personal defense weapon. Can be concealed when folded. This one is ranked BRONZE, and thus has mediocre penetrative power.";
+        name = Tt.obj_item_melee_baton_telescopic_bronze.Text;
+        desc = Tt.obj_item_melee_baton_telescopic_bronze__desc.Text;
         icon_state = "telebaton_bronze";
     }
 }
@@ -297,8 +298,8 @@ public partial class obj_item_melee_baton_telescopic_silver : obj_item_melee_bat
     // tg: code/game/objects/items/weaponry/melee/baton.dm:413
     public obj_item_melee_baton_telescopic_silver()
     {
-        name = "silver-capped telescopic baton";
-        desc = "A compact yet robust personal defense weapon. Can be concealed when folded. This one is ranked SILVER, and thus has decent penetrative power.";
+        name = Tt.obj_item_melee_baton_telescopic_silver.Text;
+        desc = Tt.obj_item_melee_baton_telescopic_silver__desc.Text;
         icon_state = "telebaton_silver";
         stun_armour_penetration = 30;
     }
@@ -311,8 +312,8 @@ public partial class obj_item_melee_baton_telescopic_gold : obj_item_melee_baton
     // tg: code/game/objects/items/weaponry/melee/baton.dm:419
     public obj_item_melee_baton_telescopic_gold()
     {
-        name = "gold-capped telescopic baton";
-        desc = "A compact yet robust personal defense weapon. Can be concealed when folded. This one is ranked GOLD, and thus has exceptional penetrative power.";
+        name = Tt.obj_item_melee_baton_telescopic_gold.Text;
+        desc = Tt.obj_item_melee_baton_telescopic_gold__desc.Text;
         icon_state = "telebaton_gold";
         stun_armour_penetration = 50;
     }
@@ -325,8 +326,8 @@ public partial class obj_item_melee_baton_telescopic_contractor_baton
     // tg: code/game/objects/items/weaponry/melee/baton.dm:425
     public obj_item_melee_baton_telescopic_contractor_baton()
     {
-        name = "contractor baton";
-        desc = "A high tech telescopic stun baton, as developed by Cybersun Industries. Delivers a precise shock to a target's central nervous system to incapacitate them.";
+        name = Tt.obj_item_melee_baton_telescopic_contractor_baton.Text;
+        desc = Tt.obj_item_melee_baton_telescopic_contractor_baton__desc.Text;
         icon = Dm.resource("icons/obj/weapons/baton.dmi");
         icon_state = "contractor_baton";
         worn_icon_state = "contractor_baton";
@@ -373,8 +374,8 @@ public partial class obj_item_melee_baton_security
     // tg: code/game/objects/items/weaponry/melee/baton.dm:458
     public obj_item_melee_baton_security()
     {
-        name = "stun baton";
-        desc = "The Secure Apprehension Device, as developed by Nanotrasen. Delivers a precise shock to a target's central nervous system to incapacitate them.";
+        name = Tt.obj_item_melee_baton_security.Text;
+        desc = Tt.obj_item_melee_baton_security__desc.Text;
         desc_controls = "Left click to stun, right click to harm.";
         icon = Dm.resource("icons/obj/weapons/baton.dmi");
         icon_state = "stunbaton";
@@ -447,8 +448,8 @@ public partial class obj_item_melee_baton_security_stunsword
     // tg: code/game/objects/items/weaponry/melee/baton.dm:775
     public obj_item_melee_baton_security_stunsword()
     {
-        name = Dm.text("\\improper NT-20 'Excalibur' Stunsword");
-        desc = "It's a sword. It stuns. What more could you want?";
+        name = Tt.obj_item_melee_baton_security_stunsword.Text;
+        desc = Tt.obj_item_melee_baton_security_stunsword__desc.Text;
         icon_state = "stunsword";
         inhand_icon_state = "stunsword";
         base_icon_state = "stunsword";
@@ -499,8 +500,8 @@ public partial class obj_item_melee_baton_security_cattleprod
     // tg: code/game/objects/items/weaponry/melee/baton.dm:810
     public obj_item_melee_baton_security_cattleprod()
     {
-        name = "stunprod";
-        desc = "An improvised stun baton.";
+        name = Tt.obj_item_melee_baton_security_cattleprod.Text;
+        desc = Tt.obj_item_melee_baton_security_cattleprod__desc.Text;
         desc_controls = "Left click to stun, right click to harm.";
         icon = Dm.resource("icons/obj/weapons/spear.dmi");
         icon_state = "stunprod";
@@ -547,8 +548,8 @@ public partial class obj_item_melee_baton_security_cattleprod_teleprod
     // tg: code/game/objects/items/weaponry/melee/baton.dm:913
     public obj_item_melee_baton_security_cattleprod_teleprod()
     {
-        name = "teleprod";
-        desc = "A prod with a bluespace crystal on the end. The crystal doesn't look too fun to touch.";
+        name = Tt.obj_item_melee_baton_security_cattleprod_teleprod.Text;
+        desc = Tt.obj_item_melee_baton_security_cattleprod_teleprod__desc.Text;
         w_class = 3;
         icon_state = "teleprod";
         base_icon_state = "teleprod";
@@ -572,8 +573,8 @@ public partial class obj_item_melee_baton_security_cattleprod_telecrystalprod
     // tg: code/game/objects/items/weaponry/melee/baton.dm:930
     public obj_item_melee_baton_security_cattleprod_telecrystalprod()
     {
-        name = "snatcherprod";
-        desc = "A prod with a telecrystal on the end. It sparks with a desire for theft and subversion.";
+        name = Tt.obj_item_melee_baton_security_cattleprod_telecrystalprod.Text;
+        desc = Tt.obj_item_melee_baton_security_cattleprod_telecrystalprod__desc.Text;
         w_class = 3;
         icon_state = "telecrystalprod";
         base_icon_state = "telecrystalprod";
@@ -598,8 +599,8 @@ public partial class obj_item_melee_baton_security_boomerang
     // tg: code/game/objects/items/weaponry/melee/baton.dm:886
     public obj_item_melee_baton_security_boomerang()
     {
-        name = Dm.text("\\improper OZtek Boomerang");
-        desc = "A device invented in 2486 for the great Space Emu War by the confederacy of Australicus, these high-tech boomerangs also work exceptionally well at stunning crewmembers. Just be careful to catch it when thrown!";
+        name = Tt.obj_item_melee_baton_security_boomerang.Text;
+        desc = Tt.obj_item_melee_baton_security_boomerang__desc.Text;
         throw_speed = 1;
         icon = Dm.resource("icons/obj/weapons/thrown.dmi");
         icon_state = "boomerang";
@@ -640,8 +641,8 @@ public partial class obj_item_melee_baton_nunchaku
     // tg: code/game/objects/items/weaponry/melee/baton.dm:958
     public obj_item_melee_baton_nunchaku()
     {
-        name = "Syndie Fitness Nunchuks";
-        desc = "The most common fitness equipment in the entire syndicate, titanium rods weigh strictly 13 pounds";
+        name = Tt.obj_item_melee_baton_nunchaku.Text;
+        desc = Tt.obj_item_melee_baton_nunchaku__desc.Text;
         desc_controls = "Left click to stun, right click to harm. Throw mode counterattack any melee/throwable attacks.";
         icon_state = "nunchaku";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/melee_lefthand.dmi");
@@ -680,8 +681,8 @@ public partial class obj_item_melee_baton_abductor
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:322
     public obj_item_melee_baton_abductor()
     {
-        name = "advanced baton";
-        desc = "A quad-mode baton used for incapacitation and restraining of specimens.";
+        name = Tt.obj_item_melee_baton_abductor.Text;
+        desc = Tt.obj_item_melee_baton_abductor__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/antag/abductor_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/antag/abductor_righthand.dmi");
@@ -715,8 +716,8 @@ public partial class obj_item_melee_skateboard
     // tg: code/game/objects/items/skateboards.dm:3
     public obj_item_melee_skateboard()
     {
-        name = "skateboard";
-        desc = "A skateboard. It can be placed on its wheels and ridden, or used as a radical weapon.";
+        name = Tt.obj_item_melee_skateboard.Text;
+        desc = Tt.obj_item_melee_skateboard__desc.Text;
         icon = Dm.resource("icons/mob/rideables/vehicles.dmi");
         icon_state = "skateboard_held";
         inhand_icon_state = "skateboard";
@@ -742,8 +743,8 @@ public partial class obj_item_melee_skateboard_improvised : obj_item_melee_skate
     // tg: code/game/objects/items/skateboards.dm:23
     public obj_item_melee_skateboard_improvised()
     {
-        name = "improvised skateboard";
-        desc = "A jury-rigged skateboard. It can be placed on its wheels and ridden, or used as a radical weapon.";
+        name = Tt.obj_item_melee_skateboard_improvised.Text;
+        desc = Tt.obj_item_melee_skateboard_improvised__desc.Text;
         board_item_type = typeof(obj_vehicle_ridden_scooter_skateboard_improvised);
     }
 }
@@ -755,8 +756,8 @@ public partial class obj_item_melee_skateboard_pro : obj_item_melee_skateboard
     // tg: code/game/objects/items/skateboards.dm:28
     public obj_item_melee_skateboard_pro()
     {
-        name = "skateboard";
-        desc = "An EightO brand professional skateboard. It looks sturdy and well made.";
+        name = Tt.obj_item_melee_skateboard_pro.Text;
+        desc = Tt.obj_item_melee_skateboard_pro__desc.Text;
         icon_state = "skateboard2_held";
         inhand_icon_state = "skateboard2";
         board_item_type = typeof(obj_vehicle_ridden_scooter_skateboard_pro);
@@ -771,8 +772,8 @@ public partial class obj_item_melee_skateboard_hoverboard : obj_item_melee_skate
     // tg: code/game/objects/items/skateboards.dm:36
     public obj_item_melee_skateboard_hoverboard()
     {
-        name = "hoverboard";
-        desc = "A blast from the past, so retro!";
+        name = Tt.obj_item_melee_skateboard_hoverboard.Text;
+        desc = Tt.obj_item_melee_skateboard_hoverboard__desc.Text;
         icon_state = "hoverboard_red_held";
         inhand_icon_state = "hoverboard_red";
         board_item_type = typeof(obj_vehicle_ridden_scooter_skateboard_hoverboard);
@@ -787,8 +788,8 @@ public partial class obj_item_melee_skateboard_hoverboard_admin : obj_item_melee
     // tg: code/game/objects/items/skateboards.dm:44
     public obj_item_melee_skateboard_hoverboard_admin()
     {
-        name = "Board Of Directors";
-        desc = "The engineering complexity of a spaceship concentrated inside of a board. Just as expensive, too.";
+        name = Tt.obj_item_melee_skateboard_hoverboard_admin.Text;
+        desc = Tt.obj_item_melee_skateboard_hoverboard_admin__desc.Text;
         icon_state = "hoverboard_nt_held";
         inhand_icon_state = "hoverboard_nt";
         board_item_type = typeof(obj_vehicle_ridden_scooter_skateboard_hoverboard_admin);
@@ -802,8 +803,8 @@ public partial class obj_item_melee_skateboard_holyboard
     // tg: code/game/objects/items/skateboards.dm:51
     public obj_item_melee_skateboard_holyboard()
     {
-        name = "holy skateboard";
-        desc = "A board blessed by the gods with the power to grind for our sins. Has the initials 'J.C.' on the underside.";
+        name = Tt.obj_item_melee_skateboard_holyboard.Text;
+        desc = Tt.obj_item_melee_skateboard_holyboard__desc.Text;
         icon_state = "hoverboard_holy_held";
         inhand_icon_state = "hoverboard_holy";
         force = 18;
@@ -834,8 +835,8 @@ public partial class obj_item_melee_baseball_bat
     // tg: code/game/objects/items/weaponry/melee/baseball_bat.dm:2
     public obj_item_melee_baseball_bat()
     {
-        name = "baseball bat";
-        desc = "There ain't a skull in the league that can withstand a swatter.";
+        name = Tt.obj_item_melee_baseball_bat.Text;
+        desc = Tt.obj_item_melee_baseball_bat__desc.Text;
         icon = Dm.resource("icons/obj/weapons/bat.dmi");
         icon_state = "baseball_bat";
         worn_icon_state = "bostaff0";
@@ -870,8 +871,8 @@ public partial class obj_item_melee_baseball_bat_homerun : obj_item_melee_baseba
     // tg: code/game/objects/items/weaponry/melee/baseball_bat.dm:137
     public obj_item_melee_baseball_bat_homerun()
     {
-        name = "home run bat";
-        desc = "This thing looks dangerous... Dangerously good at baseball, that is.";
+        name = Tt.obj_item_melee_baseball_bat_homerun.Text;
+        desc = Tt.obj_item_melee_baseball_bat_homerun__desc.Text;
         icon_state = "baseball_bat_home";
         inhand_icon_state = "baseball_bat_home";
         homerun_able = 1;
@@ -886,8 +887,8 @@ public partial class obj_item_melee_baseball_bat_ablative
     // tg: code/game/objects/items/weaponry/melee/baseball_bat.dm:145
     public obj_item_melee_baseball_bat_ablative()
     {
-        name = "metal baseball bat";
-        desc = "This bat is made of highly reflective, highly armored material.";
+        name = Tt.obj_item_melee_baseball_bat_ablative.Text;
+        desc = Tt.obj_item_melee_baseball_bat_ablative__desc.Text;
         icon_state = "baseball_bat_metal";
         inhand_icon_state = "baseball_bat_metal";
         resistance_flags = 0;
@@ -916,8 +917,8 @@ public partial class obj_item_melee_chainofcommand
     // tg: code/game/objects/items/weaponry/melee/chainofcommand.dm:2
     public obj_item_melee_chainofcommand()
     {
-        name = "chain of command";
-        desc = "A tool used by great men to placate the frothing masses. Can be used to hasten allies with right-click.";
+        name = Tt.obj_item_melee_chainofcommand.Text;
+        desc = Tt.obj_item_melee_chainofcommand__desc.Text;
         icon = Dm.resource("icons/obj/weapons/whip.dmi");
         icon_state = "chain";
         inhand_icon_state = "chain";
@@ -953,8 +954,8 @@ public partial class obj_item_melee_chainofcommand_tailwhip : obj_item_melee_cha
     // tg: code/game/objects/items/weaponry/melee/chainofcommand.dm:73
     public obj_item_melee_chainofcommand_tailwhip()
     {
-        name = "liz o' nine tails";
-        desc = "A whip fashioned from the severed tails of lizards.";
+        name = Tt.obj_item_melee_chainofcommand_tailwhip.Text;
+        desc = Tt.obj_item_melee_chainofcommand_tailwhip__desc.Text;
         icon_state = "tailwhip";
         inhand_icon_state = "tailwhip";
         item_flags = 0;
@@ -975,8 +976,8 @@ public partial class obj_item_melee_chainofcommand_tailwhip_kitty : obj_item_mel
     // tg: code/game/objects/items/weaponry/melee/chainofcommand.dm:81
     public obj_item_melee_chainofcommand_tailwhip_kitty()
     {
-        name = "cat o' nine tails";
-        desc = "A whip fashioned from the severed tails of cats.";
+        name = Tt.obj_item_melee_chainofcommand_tailwhip_kitty.Text;
+        desc = Tt.obj_item_melee_chainofcommand_tailwhip_kitty__desc.Text;
         icon_state = "catwhip";
         inhand_icon_state = "catwhip";
     }
@@ -1031,8 +1032,8 @@ public partial class obj_item_melee_energy_axe
     // tg: code/game/objects/items/weaponry/melee/energy.dm:136
     public obj_item_melee_energy_axe()
     {
-        name = "energy axe";
-        desc = "An energized battle axe.";
+        name = Tt.obj_item_melee_energy_axe.Text;
+        desc = Tt.obj_item_melee_energy_axe__desc.Text;
         icon_state = "axe";
         inhand_icon_state = "axe";
         base_icon_state = "axe";
@@ -1076,8 +1077,8 @@ public partial class obj_item_melee_energy_sword
     // tg: code/game/objects/items/weaponry/melee/energy.dm:182
     public obj_item_melee_energy_sword()
     {
-        name = "energy sword";
-        desc = "May the force be within you.";
+        name = Tt.obj_item_melee_energy_sword.Text;
+        desc = Tt.obj_item_melee_energy_sword__desc.Text;
         icon_state = "e_sword";
         base_icon_state = "e_sword";
         inhand_icon_state = "e_sword";
@@ -1172,7 +1173,7 @@ public partial class obj_item_melee_energy_sword_saber_cyborg
     // tg: code/game/objects/items/weaponry/melee/energy.dm:284
     public obj_item_melee_energy_sword_saber_cyborg()
     {
-        name = "cyborg energy sword";
+        name = Tt.obj_item_melee_energy_sword_saber_cyborg.Text;
         hacked = 1;
         sword_color_icon = "rainbow";
     }
@@ -1185,8 +1186,8 @@ public partial class obj_item_melee_energy_sword_saber_cyborg_saw : obj_item_mel
     // tg: code/game/objects/items/weaponry/melee/energy.dm:311
     public obj_item_melee_energy_sword_saber_cyborg_saw()
     {
-        name = "energy saw";
-        desc = "For heavy duty cutting. It has a carbon-fiber blade in addition to a toggleable hard-light edge to dramatically increase sharpness.";
+        name = Tt.obj_item_melee_energy_sword_saber_cyborg_saw.Text;
+        desc = Tt.obj_item_melee_energy_sword_saber_cyborg_saw__desc.Text;
         icon = Dm.resource("icons/obj/medical/surgery_tools.dmi");
         icon_state = "esaw";
         hitsound = Dm.resource("sound/items/weapons/circsawhit.ogg");
@@ -1211,8 +1212,8 @@ public partial class obj_item_melee_energy_sword_pirate
     // tg: code/game/objects/items/weaponry/melee/energy.dm:329
     public obj_item_melee_energy_sword_pirate()
     {
-        name = "energy cutlass";
-        desc = "Arrrr matey.";
+        name = Tt.obj_item_melee_energy_sword_pirate.Text;
+        desc = Tt.obj_item_melee_energy_sword_pirate__desc.Text;
         icon_state = "e_cutlass";
         inhand_icon_state = "e_cutlass";
         base_icon_state = "e_cutlass";
@@ -1234,8 +1235,8 @@ public partial class obj_item_melee_energy_sword_surplus
     // tg: code/game/objects/items/weaponry/melee/energy.dm:393
     public obj_item_melee_energy_sword_surplus()
     {
-        name = Dm.text("\\improper Pattern I 'Iaito' energy sword");
-        desc = "Oversized, overengineered, and somehow still mass-produced. The twin energy blades, theoretically, help make up for the poor cutting plane the emitter generates. When there are no more heroes in a desperate struggle, it's kill or be killed.";
+        name = Tt.obj_item_melee_energy_sword_surplus.Text;
+        desc = Tt.obj_item_melee_energy_sword_surplus__desc.Text;
         icon_state = "surplus_e_sword";
         inhand_icon_state = "surplus_e_sword";
         base_icon_state = "surplus_e_sword";
@@ -1270,8 +1271,8 @@ public partial class obj_item_melee_energy_sword_nullrod
     // tg: code/game/objects/items/weaponry/melee/energy.dm:562
     public obj_item_melee_energy_sword_nullrod()
     {
-        name = "light energy sword";
-        desc = "If you strike me down, I shall become more robust than you can possibly imagine.";
+        name = Tt.obj_item_melee_energy_sword_nullrod.Text;
+        desc = Tt.obj_item_melee_energy_sword_nullrod__desc.Text;
         throw_speed = 3;
         throw_range = 4;
         block_chance = 30;
@@ -1295,8 +1296,8 @@ public partial class obj_item_melee_energy_sword_nullrod_red : obj_item_melee_en
     // tg: code/game/objects/items/weaponry/melee/energy.dm:592
     public obj_item_melee_energy_sword_nullrod_red()
     {
-        name = "dark energy sword";
-        desc = "Woefully ineffective when used on steep terrain.";
+        name = Tt.obj_item_melee_energy_sword_nullrod_red.Text;
+        desc = Tt.obj_item_melee_energy_sword_nullrod_red__desc.Text;
         sword_color_icon = "red";
         light_color = "#FA8282";
     }
@@ -1309,8 +1310,8 @@ public partial class obj_item_melee_energy_sword_nullrod_pirate : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/energy.dm:598
     public obj_item_melee_energy_sword_nullrod_pirate()
     {
-        name = "nautical energy cutlass";
-        desc = "Convincing HR that your religion involved piracy was no mean feat.";
+        name = Tt.obj_item_melee_energy_sword_nullrod_pirate.Text;
+        desc = Tt.obj_item_melee_energy_sword_nullrod_pirate__desc.Text;
         icon_state = "e_cutlass";
         inhand_icon_state = "e_cutlass";
         base_icon_state = "e_cutlass";
@@ -1328,7 +1329,7 @@ public partial class obj_item_melee_energy_sword_bananium
     // tg: code/modules/antagonists/clown_ops/clown_weapons.dm:19
     public obj_item_melee_energy_sword_bananium()
     {
-        name = "bananium sword";
+        name = Tt.obj_item_melee_energy_sword_bananium.Text;
         icon_state = "e_sword";
         force = 0;
         throwforce = 0;
@@ -1355,8 +1356,8 @@ public partial class obj_item_melee_energy_sword_holographic
     // tg: code/modules/holodeck/items.dm:11
     public obj_item_melee_energy_sword_holographic()
     {
-        name = "holographic energy sword";
-        desc = "May the force be with you. Sorta.";
+        name = Tt.obj_item_melee_energy_sword_holographic.Text;
+        desc = Tt.obj_item_melee_energy_sword_holographic__desc.Text;
         damtype = "stamina";
         throw_speed = 2;
         block_chance = 0;
@@ -1402,8 +1403,8 @@ public partial class obj_item_melee_energy_blade
     // tg: code/game/objects/items/weaponry/melee/energy.dm:344
     public obj_item_melee_energy_blade()
     {
-        name = "energy blade";
-        desc = "A concentrated beam of energy in the shape of a blade. Very stylish... and lethal.";
+        name = Tt.obj_item_melee_energy_blade.Text;
+        desc = Tt.obj_item_melee_energy_blade__desc.Text;
         icon_state = "blade";
         inhand_icon_state = "blade";
         base_icon_state = "blade";
@@ -1437,8 +1438,8 @@ public partial class obj_item_melee_energy_blade_hardlight : obj_item_melee_ener
     // tg: code/game/objects/items/weaponry/melee/energy.dm:385
     public obj_item_melee_energy_blade_hardlight()
     {
-        name = "hardlight blade";
-        desc = "An extremely sharp blade made out of hard light. Packs quite a punch.";
+        name = Tt.obj_item_melee_energy_blade_hardlight.Text;
+        desc = Tt.obj_item_melee_energy_blade_hardlight__desc.Text;
         icon_state = "lightblade";
         inhand_icon_state = "lightblade";
         base_icon_state = "lightblade";
@@ -1456,8 +1457,8 @@ public partial class obj_item_melee_synthetic_arm_blade
     // tg: code/game/objects/items/weaponry/melee/misc.dm:7
     public obj_item_melee_synthetic_arm_blade()
     {
-        name = "synthetic arm blade";
-        desc = "A grotesque blade that on closer inspection seems to be made out of synthetic flesh, it still feels like it would hurt very badly as a weapon.";
+        name = Tt.obj_item_melee_synthetic_arm_blade.Text;
+        desc = Tt.obj_item_melee_synthetic_arm_blade__desc.Text;
         icon = Dm.resource("icons/obj/weapons/changeling_items.dmi");
         icon_state = "arm_blade";
         inhand_icon_state = "arm_blade";
@@ -1489,8 +1490,8 @@ public partial class obj_item_melee_beesword
     // tg: code/game/objects/items/weaponry/melee/misc.dm:37
     public obj_item_melee_beesword()
     {
-        name = "The Stinger";
-        desc = "Taken from a giant bee and folded over one thousand times in pure honey. Can sting through anything.";
+        name = Tt.obj_item_melee_beesword.Text;
+        desc = Tt.obj_item_melee_beesword__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "beesword";
         inhand_icon_state = "stinger";
@@ -1526,8 +1527,8 @@ public partial class obj_item_melee_curator_whip
     // tg: code/game/objects/items/weaponry/melee/misc.dm:75
     public obj_item_melee_curator_whip()
     {
-        name = "curator's whip";
-        desc = "Somewhat eccentric and outdated, it still stings like hell to be hit by.";
+        name = Tt.obj_item_melee_curator_whip.Text;
+        desc = Tt.obj_item_melee_curator_whip__desc.Text;
         icon = Dm.resource("icons/obj/weapons/whip.dmi");
         icon_state = "whip";
         inhand_icon_state = "chain";
@@ -1561,8 +1562,8 @@ public partial class obj_item_melee_roastingstick
     // tg: code/game/objects/items/weaponry/melee/misc.dm:99
     public obj_item_melee_roastingstick()
     {
-        name = "advanced roasting stick";
-        desc = "A telescopic roasting stick with a miniature shield generator designed to ensure entry into various high-tech shielded cooking ovens and firepits.";
+        name = Tt.obj_item_melee_roastingstick.Text;
+        desc = Tt.obj_item_melee_roastingstick__desc.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "roastingstick";
         inhand_icon_state = null;
@@ -1591,8 +1592,8 @@ public partial class obj_item_melee_cleric_mace
     // tg: code/game/objects/items/weaponry/melee/misc.dm:232
     public obj_item_melee_cleric_mace()
     {
-        name = "cleric mace";
-        desc = "The grandson of the club, yet the grandfather of the baseball bat. Most notably used by holy orders in days past.";
+        name = Tt.obj_item_melee_cleric_mace.Text;
+        desc = Tt.obj_item_melee_cleric_mace__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/melee/cleric_mace";
         post_init_icon_state = "default";
@@ -1632,8 +1633,8 @@ public partial class obj_item_melee_flyswatter
     // tg: code/game/objects/items/weaponry/melee/misc.dm:472
     public obj_item_melee_flyswatter()
     {
-        name = "flyswatter";
-        desc = "Useful for killing pests of all sizes.";
+        name = Tt.obj_item_melee_flyswatter.Text;
+        desc = Tt.obj_item_melee_flyswatter__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "flyswatter";
         inhand_icon_state = "flyswatter";
@@ -1665,8 +1666,8 @@ public partial class obj_item_melee_moonlight_greatsword
     // tg: code/game/objects/items/weaponry/melee/misc.dm:550
     public obj_item_melee_moonlight_greatsword()
     {
-        name = "moonlight greatsword";
-        desc = "Don't tell anyone you put any points into dex, though.";
+        name = Tt.obj_item_melee_moonlight_greatsword.Text;
+        desc = Tt.obj_item_melee_moonlight_greatsword__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "swordon";
         inhand_icon_state = "swordon";
@@ -1711,8 +1712,8 @@ public partial class obj_item_melee_sabre
     // tg: code/game/objects/items/weaponry/melee/sabre.dm:2
     public obj_item_melee_sabre()
     {
-        name = "officer's sabre";
-        desc = "An elegant weapon, its monomolecular edge is capable of cutting through flesh and bone with ease.";
+        name = Tt.obj_item_melee_sabre.Text;
+        desc = Tt.obj_item_melee_sabre__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "sabre";
         inhand_icon_state = "sabre";
@@ -1750,8 +1751,8 @@ public partial class obj_item_melee_parsnip_sabre
     // tg: code/game/objects/items/weaponry/melee/sabre.dm:111
     public obj_item_melee_parsnip_sabre()
     {
-        name = "parsnip sabre";
-        desc = "A weird, yet elegant weapon. Surprisingly sharp for something made from a parsnip.";
+        name = Tt.obj_item_melee_parsnip_sabre.Text;
+        desc = Tt.obj_item_melee_parsnip_sabre__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "parsnip_sabre";
         inhand_icon_state = "parsnip_sabre";
@@ -1791,8 +1792,8 @@ public partial class obj_item_melee_supermatter_sword
     // tg: code/game/objects/items/weaponry/melee/supermatter_sword.dm:2
     public obj_item_melee_supermatter_sword()
     {
-        name = "supermatter sword";
-        desc = "In a station full of bad ideas, this might just be the worst.";
+        name = Tt.obj_item_melee_supermatter_sword.Text;
+        desc = Tt.obj_item_melee_supermatter_sword__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "supermatter_sword_balanced";
         inhand_icon_state = "supermatter_sword";
@@ -1827,8 +1828,8 @@ public partial class obj_item_melee_arm_blade
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:189
     public obj_item_melee_arm_blade()
     {
-        name = "arm blade";
-        desc = "A grotesque blade made out of bone and flesh that cleaves through people as a hot knife through butter.";
+        name = Tt.obj_item_melee_arm_blade.Text;
+        desc = Tt.obj_item_melee_arm_blade__desc.Text;
         icon = Dm.resource("icons/obj/weapons/changeling_items.dmi");
         icon_state = "arm_blade";
         inhand_icon_state = "arm_blade";
@@ -1866,7 +1867,7 @@ public partial class obj_item_melee_arm_blade_false : obj_item_melee_arm_blade
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:158
     public obj_item_melee_arm_blade_false()
     {
-        desc = "A grotesque mass of flesh that used to be your arm. Although it looks dangerous at first, you can tell it's actually quite dull and useless.";
+        desc = Tt.obj_item_melee_arm_blade_false__desc.Text;
         force = 5;
         fake = 1;
     }
@@ -1879,8 +1880,8 @@ public partial class obj_item_melee_arm_blade_slime
     // tg: code/modules/research/xenobiology/crossbreeding/_weapons.dm:9
     public obj_item_melee_arm_blade_slime()
     {
-        name = "slimy boneblade";
-        desc = "What remains of the bones in your arm. Incredibly sharp, and painful for both you and your opponents.";
+        name = Tt.obj_item_melee_arm_blade_slime.Text;
+        desc = Tt.obj_item_melee_arm_blade_slime__desc.Text;
         force = 15;
         force_string = "painful";
     }
@@ -1898,8 +1899,8 @@ public partial class obj_item_melee_blood_magic
     // tg: code/modules/antagonists/cult/blood_magic.dm:347
     public obj_item_melee_blood_magic()
     {
-        name = Dm.text("\\improper magical aura");
-        desc = "A sinister looking aura that distorts the flow of reality around it.";
+        name = Tt.obj_item_melee_blood_magic.Text;
+        desc = Tt.obj_item_melee_blood_magic__desc.Text;
         icon = Dm.resource("icons/obj/weapons/hand.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/items/touchspell_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/touchspell_righthand.dmi");
@@ -1920,8 +1921,8 @@ public partial class obj_item_melee_blood_magic_stun
     // tg: code/modules/antagonists/cult/blood_magic.dm:435
     public obj_item_melee_blood_magic_stun()
     {
-        name = "Stunning Aura";
-        desc = "Will stun and mute a weak-minded victim on contact.";
+        name = Tt.obj_item_melee_blood_magic_stun.Text;
+        desc = Tt.obj_item_melee_blood_magic_stun__desc.Text;
         color = "#FF0000";
         invocation = "Fuu ma'jin!";
     }
@@ -1934,9 +1935,9 @@ public partial class obj_item_melee_blood_magic_teleport
     // tg: code/modules/antagonists/cult/blood_magic.dm:499
     public obj_item_melee_blood_magic_teleport()
     {
-        name = "Teleporting Aura";
+        name = Tt.obj_item_melee_blood_magic_teleport.Text;
         color = "#551a8b";
-        desc = "Will teleport a cultist to a teleport rune on contact.";
+        desc = Tt.obj_item_melee_blood_magic_teleport__desc.Text;
         invocation = "Sas'so c'arta forbici!";
     }
 }
@@ -1948,8 +1949,8 @@ public partial class obj_item_melee_blood_magic_shackles
     // tg: code/modules/antagonists/cult/blood_magic.dm:553
     public obj_item_melee_blood_magic_shackles()
     {
-        name = "Shackling Aura";
-        desc = "Will start handcuffing a victim on contact, and mute them if successful.";
+        name = Tt.obj_item_melee_blood_magic_shackles.Text;
+        desc = Tt.obj_item_melee_blood_magic_shackles__desc.Text;
         invocation = "In'totum Lig'abis!";
         color = "#000000";
     }
@@ -1964,8 +1965,8 @@ public partial class obj_item_melee_blood_magic_construction
     // tg: code/modules/antagonists/cult/blood_magic.dm:591
     public obj_item_melee_blood_magic_construction()
     {
-        name = "Twisting Aura";
-        desc = "Corrupts certain metallic objects on contact.";
+        name = Tt.obj_item_melee_blood_magic_construction.Text;
+        desc = Tt.obj_item_melee_blood_magic_construction__desc.Text;
         invocation = "Ethra p'ni dedol!";
         color = "#000000";
     }
@@ -1978,8 +1979,8 @@ public partial class obj_item_melee_blood_magic_armor
     // tg: code/modules/antagonists/cult/blood_magic.dm:707
     public obj_item_melee_blood_magic_armor()
     {
-        name = "Arming Aura";
-        desc = "Will equip cult combat gear onto a cultist on contact.";
+        name = Tt.obj_item_melee_blood_magic_armor.Text;
+        desc = Tt.obj_item_melee_blood_magic_armor__desc.Text;
         color = "#33cc33";
     }
 }
@@ -1991,8 +1992,8 @@ public partial class obj_item_melee_blood_magic_manipulator
     // tg: code/modules/antagonists/cult/blood_magic.dm:728
     public obj_item_melee_blood_magic_manipulator()
     {
-        name = "Blood Rite Aura";
-        desc = "Absorbs blood from anything you touch. Touching cultists and constructs can heal them. Use in-hand to cast an advanced rite.";
+        name = Tt.obj_item_melee_blood_magic_manipulator.Text;
+        desc = Tt.obj_item_melee_blood_magic_manipulator__desc.Text;
         color = "#7D1717";
     }
 }
@@ -2008,8 +2009,8 @@ public partial class obj_item_melee_cultblade
     // tg: code/modules/antagonists/cult/cult_items.dm:87
     public obj_item_melee_cultblade()
     {
-        name = "eldritch longsword";
-        desc = "A sword humming with unholy energy. It glows with a dim red light.";
+        name = Tt.obj_item_melee_cultblade.Text;
+        desc = Tt.obj_item_melee_cultblade__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "cultblade";
         inhand_icon_state = "cultblade";
@@ -2052,8 +2053,8 @@ public partial class obj_item_melee_cultblade_dagger
     // tg: code/modules/antagonists/cult/cult_items.dm:11
     public obj_item_melee_cultblade_dagger()
     {
-        name = "ritual dagger";
-        desc = "A strange dagger said to be used by sinister groups for \"preparing\" a corpse before sacrificing it to their dark gods.";
+        name = Tt.obj_item_melee_cultblade_dagger.Text;
+        desc = Tt.obj_item_melee_cultblade_dagger__desc.Text;
         icon = Dm.resource("icons/obj/weapons/khopesh.dmi");
         icon_state = "render";
         inhand_icon_state = "cultdagger";
@@ -2089,8 +2090,8 @@ public partial class obj_item_melee_cultblade_haunted
     // tg: code/modules/antagonists/cult/cult_items.dm:157
     public obj_item_melee_cultblade_haunted()
     {
-        name = "haunted longsword";
-        desc = "An eerie sword with a blade that is less 'black' than it is 'absolute nothingness'. It glows with furious, restrained green energy.";
+        name = Tt.obj_item_melee_cultblade_haunted.Text;
+        desc = Tt.obj_item_melee_cultblade_haunted__desc.Text;
         icon_state = "hauntedblade";
         inhand_icon_state = "hauntedblade";
         worn_icon_state = "hauntedblade";
@@ -2120,7 +2121,7 @@ public partial class obj_item_melee_cultblade_ghost
     // tg: code/modules/antagonists/cult/cult_items.dm:502
     public obj_item_melee_cultblade_ghost()
     {
-        name = "eldritch sword";
+        name = Tt.obj_item_melee_cultblade_ghost.Text;
         force = 19;
         item_flags = 36;
         flags_1 = 0;
@@ -2138,8 +2139,8 @@ public partial class obj_item_melee_cultblade_halberd
     // tg: code/modules/antagonists/cult/cult_items.dm:806
     public obj_item_melee_cultblade_halberd()
     {
-        name = "bloody halberd";
-        desc = "A halberd with a volatile axehead made from crystallized blood. It seems linked to its creator. And, admittedly, more of a poleaxe than a halberd.";
+        name = Tt.obj_item_melee_cultblade_halberd.Text;
+        desc = Tt.obj_item_melee_cultblade_halberd__desc.Text;
         icon = Dm.resource("icons/obj/weapons/spear.dmi");
         icon_state = "occultpoleaxe0";
         base_icon_state = "occultpoleaxe";
@@ -2177,8 +2178,8 @@ public partial class obj_item_melee_sickly_blade
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:3
     public obj_item_melee_sickly_blade()
     {
-        name = Dm.text("\\improper sickly blade");
-        desc = "A sickly green crescent blade, decorated with an ornamental eye. You feel like you're being watched...";
+        name = Tt.obj_item_melee_sickly_blade.Text;
+        desc = Tt.obj_item_melee_sickly_blade__desc.Text;
         icon = Dm.resource("icons/obj/weapons/khopesh.dmi");
         icon_state = "eldritch_blade";
         inhand_icon_state = "eldritch_blade";
@@ -2217,8 +2218,8 @@ public partial class obj_item_melee_sickly_blade_rust : obj_item_melee_sickly_bl
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:106
     public obj_item_melee_sickly_blade_rust()
     {
-        name = Dm.text("\\improper rusted blade");
-        desc = "This crescent blade is decrepit, wasting to rust. Yet still it bites, ripping flesh and bone with jagged, rotten teeth.";
+        name = Tt.obj_item_melee_sickly_blade_rust.Text;
+        desc = Tt.obj_item_melee_sickly_blade_rust__desc.Text;
         icon_state = "rust_blade";
         inhand_icon_state = "rust_blade";
         after_use_message = "The Rusted Hills hear your call...";
@@ -2232,8 +2233,8 @@ public partial class obj_item_melee_sickly_blade_ash : obj_item_melee_sickly_bla
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:115
     public obj_item_melee_sickly_blade_ash()
     {
-        name = Dm.text("\\improper ashen blade");
-        desc = "Molten and unwrought, a hunk of metal warped to cinders and slag. Unmade, it aspires to be more than it is, and shears soot-filled wounds with a blunt edge.";
+        name = Tt.obj_item_melee_sickly_blade_ash.Text;
+        desc = Tt.obj_item_melee_sickly_blade_ash__desc.Text;
         icon_state = "ash_blade";
         inhand_icon_state = "ash_blade";
         after_use_message = "The Nightwatcher hears your call...";
@@ -2248,8 +2249,8 @@ public partial class obj_item_melee_sickly_blade_flesh
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:125
     public obj_item_melee_sickly_blade_flesh()
     {
-        name = Dm.text("\\improper bloody blade");
-        desc = "A crescent blade born from a fleshwarped creature. Keenly aware, it seeks to spread to others the suffering it has endured from its dreadful origins.";
+        name = Tt.obj_item_melee_sickly_blade_flesh.Text;
+        desc = Tt.obj_item_melee_sickly_blade_flesh__desc.Text;
         icon_state = "flesh_blade";
         inhand_icon_state = "flesh_blade";
         after_use_message = "The Marshal hears your call...";
@@ -2263,8 +2264,8 @@ public partial class obj_item_melee_sickly_blade_void : obj_item_melee_sickly_bl
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:149
     public obj_item_melee_sickly_blade_void()
     {
-        name = Dm.text("\\improper void blade");
-        desc = "Devoid of any substance, this blade reflects nothingness. It is a real depiction of purity, and chaos that ensues after its implementation.";
+        name = Tt.obj_item_melee_sickly_blade_void.Text;
+        desc = Tt.obj_item_melee_sickly_blade_void__desc.Text;
         icon_state = "void_blade";
         inhand_icon_state = "void_blade";
         after_use_message = "The Aristocrat hears your call...";
@@ -2280,8 +2281,8 @@ public partial class obj_item_melee_sickly_blade_dark
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:159
     public obj_item_melee_sickly_blade_dark()
     {
-        name = Dm.text("\\improper sundered blade");
-        desc = "A galliant blade, sundered and torn. Furiously, the blade cuts. Silver scars bind it forever to its dark purpose.";
+        name = Tt.obj_item_melee_sickly_blade_dark.Text;
+        desc = Tt.obj_item_melee_sickly_blade_dark__desc.Text;
         icon_state = "dark_blade";
         base_icon_state = "dark_blade";
         inhand_icon_state = "dark_blade";
@@ -2296,8 +2297,8 @@ public partial class obj_item_melee_sickly_blade_cosmic : obj_item_melee_sickly_
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:212
     public obj_item_melee_sickly_blade_cosmic()
     {
-        name = Dm.text("\\improper cosmic blade");
-        desc = "A mote of celestial resonance, shaped into a star-woven blade. An iridescent exile, carving radiant trails, desperately seeking unification.";
+        name = Tt.obj_item_melee_sickly_blade_cosmic.Text;
+        desc = Tt.obj_item_melee_sickly_blade_cosmic__desc.Text;
         icon_state = "cosmic_blade";
         inhand_icon_state = "cosmic_blade";
         after_use_message = "The Stargazer hears your call...";
@@ -2311,8 +2312,8 @@ public partial class obj_item_melee_sickly_blade_lock : obj_item_melee_sickly_bl
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:221
     public obj_item_melee_sickly_blade_lock()
     {
-        name = Dm.text("\\improper key blade");
-        desc = "A blade and a key, a key to what? What grand gates does it open?";
+        name = Tt.obj_item_melee_sickly_blade_lock.Text;
+        desc = Tt.obj_item_melee_sickly_blade_lock__desc.Text;
         icon_state = "key_blade";
         inhand_icon_state = "key_blade";
         after_use_message = "The Stewards hear your call...";
@@ -2328,8 +2329,8 @@ public partial class obj_item_melee_sickly_blade_moon : obj_item_melee_sickly_bl
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:232
     public obj_item_melee_sickly_blade_moon()
     {
-        name = Dm.text("\\improper moon blade");
-        desc = "A blade of iron, reflecting the truth of the earth: All join the troupe one day. A troupe bringing joy, carving smiles on their faces if they want one or not.";
+        name = Tt.obj_item_melee_sickly_blade_moon.Text;
+        desc = Tt.obj_item_melee_sickly_blade_moon__desc.Text;
         icon_state = "moon_blade";
         inhand_icon_state = "moon_blade";
         after_use_message = "The Moon hears your call...";
@@ -2343,8 +2344,8 @@ public partial class obj_item_melee_sickly_blade_cursed
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:243
     public obj_item_melee_sickly_blade_cursed()
     {
-        name = Dm.text("\\improper cursed blade");
-        desc = "A dark blade, cursed to bleed forever. In constant struggle between the eldritch and the dark, it is forced to accept any wielder as its master. Its eye's cornea drips blood endlessly into the ground, yet its piercing gaze remains on you.";
+        name = Tt.obj_item_melee_sickly_blade_cursed.Text;
+        desc = Tt.obj_item_melee_sickly_blade_cursed__desc.Text;
         force = 25;
         throwforce = 15;
         block_chance = 35;
@@ -2363,8 +2364,8 @@ public partial class obj_item_melee_sickly_blade_training
     // tg: code/modules/antagonists/heretic/items/heretic_blades.dm:316
     public obj_item_melee_sickly_blade_training()
     {
-        name = Dm.text("\\improper imperfect blade");
-        desc = "A blade given to those who cannot accept the truth, out of pity. May it act as a blessing in the short time it remains alongside you.";
+        name = Tt.obj_item_melee_sickly_blade_training.Text;
+        desc = Tt.obj_item_melee_sickly_blade_training__desc.Text;
         force = 17;
         armour_penetration = 0;
     }
@@ -2383,8 +2384,8 @@ public partial class obj_item_melee_rune_carver
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:3
     public obj_item_melee_rune_carver()
     {
-        name = "carving knife";
-        desc = "A small knife made of cold steel, pure and perfect. Its sharpness can carve into titanium itself - but only few can evoke the dangers that lurk beneath reality.";
+        name = Tt.obj_item_melee_rune_carver.Text;
+        desc = Tt.obj_item_melee_rune_carver__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         icon_state = "rune_carver";
         icon_angle = -45;
@@ -2423,8 +2424,8 @@ public partial class obj_item_melee_ghost_sword
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/ash_drake.dm:70
     public obj_item_melee_ghost_sword()
     {
-        name = Dm.text("\\improper spectral blade");
-        desc = "A rusted and dulled blade. It doesn't look like it'd do much damage. It glows weakly.";
+        name = Tt.obj_item_melee_ghost_sword.Text;
+        desc = Tt.obj_item_melee_ghost_sword__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "spectral";
         inhand_icon_state = "spectral";
@@ -2466,8 +2467,8 @@ public partial class obj_item_melee_cleaving_saw
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/blood_drunk.dm:4
     public obj_item_melee_cleaving_saw()
     {
-        name = "cleaving saw";
-        desc = "This saw, effective at drawing the blood of beasts, transforms into a long cleaver that makes use of centrifugal force.";
+        name = Tt.obj_item_melee_cleaving_saw.Text;
+        desc = Tt.obj_item_melee_cleaving_saw__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/64x64_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/64x64_righthand.dmi");

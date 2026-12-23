@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_sprite_accessory;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_sprite_accessory_blank : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/_sprite_accessory.dm:54
     public datum_sprite_accessory_blank()
     {
-        name = "None";
+        name = Tt.datum_sprite_accessory_blank.Text;
         icon_state = "None";
     }
 }
@@ -66,7 +67,7 @@ public partial class datum_sprite_accessory_caps_round : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/_sprite_accessory.dm:67
     public datum_sprite_accessory_caps_round()
     {
-        name = "Round";
+        name = Tt.datum_sprite_accessory_caps_round.Text;
         icon_state = "round";
     }
 }
@@ -107,7 +108,7 @@ public partial class datum_sprite_accessory_clothing_underwear_nude
     // tg: code/datums/sprite_accessories/clothing.dm:74
     public datum_sprite_accessory_clothing_underwear_nude()
     {
-        name = "Nude";
+        name = Tt.datum_sprite_accessory_clothing_underwear_nude.Text;
         icon_state = null;
         gender = "neuter";
     }
@@ -120,7 +121,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_briefs : dat
     // tg: code/datums/sprite_accessories/clothing.dm:82
     public datum_sprite_accessory_clothing_underwear_male_briefs()
     {
-        name = "Briefs";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_briefs.Text;
         icon_state = "male_briefs";
         gender = "male";
     }
@@ -133,7 +134,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_boxers : dat
     // tg: code/datums/sprite_accessories/clothing.dm:87
     public datum_sprite_accessory_clothing_underwear_male_boxers()
     {
-        name = "Boxers";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_boxers.Text;
         icon_state = "male_boxers";
         gender = "male";
         digi_icon_state = "boxers";
@@ -147,7 +148,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_stripe : dat
     // tg: code/datums/sprite_accessories/clothing.dm:93
     public datum_sprite_accessory_clothing_underwear_male_stripe()
     {
-        name = "Striped Boxers";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_stripe.Text;
         icon_state = "male_stripe";
         gender = "male";
         digi_icon_state = "boxers_stripe";
@@ -161,7 +162,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_midway : dat
     // tg: code/datums/sprite_accessories/clothing.dm:99
     public datum_sprite_accessory_clothing_underwear_male_midway()
     {
-        name = "Midway Boxers";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_midway.Text;
         icon_state = "male_midway";
         gender = "male";
         digi_icon_state = "midway";
@@ -175,7 +176,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_longjohns : 
     // tg: code/datums/sprite_accessories/clothing.dm:105
     public datum_sprite_accessory_clothing_underwear_male_longjohns()
     {
-        name = "Long Johns";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_longjohns.Text;
         icon_state = "male_longjohns";
         gender = "male";
         digi_icon_state = "longjohns";
@@ -189,7 +190,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_kinky : datu
     // tg: code/datums/sprite_accessories/clothing.dm:111
     public datum_sprite_accessory_clothing_underwear_male_kinky()
     {
-        name = "Jockstrap";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_kinky.Text;
         icon_state = "male_kinky";
         gender = "male";
     }
@@ -202,7 +203,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_mankini : da
     // tg: code/datums/sprite_accessories/clothing.dm:116
     public datum_sprite_accessory_clothing_underwear_male_mankini()
     {
-        name = "Mankini";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_mankini.Text;
         icon_state = "male_mankini";
         gender = "male";
     }
@@ -215,7 +216,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_hearts : dat
     // tg: code/datums/sprite_accessories/clothing.dm:121
     public datum_sprite_accessory_clothing_underwear_male_hearts()
     {
-        name = "Hearts Boxers";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_hearts.Text;
         icon_state = "male_hearts";
         gender = "male";
         use_static = 1;
@@ -231,7 +232,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_commie : dat
     // tg: code/datums/sprite_accessories/clothing.dm:129
     public datum_sprite_accessory_clothing_underwear_male_commie()
     {
-        name = "Commie Boxers";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_commie.Text;
         icon_state = "male_commie";
         gender = "male";
         use_static = 1;
@@ -247,7 +248,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_usastripe : 
     // tg: code/datums/sprite_accessories/clothing.dm:137
     public datum_sprite_accessory_clothing_underwear_male_usastripe()
     {
-        name = "Freedom Boxers";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_usastripe.Text;
         icon_state = "male_assblastusa";
         gender = "male";
         use_static = 1;
@@ -263,7 +264,7 @@ public partial class datum_sprite_accessory_clothing_underwear_male_uk : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:145
     public datum_sprite_accessory_clothing_underwear_male_uk()
     {
-        name = "UK Boxers";
+        name = Tt.datum_sprite_accessory_clothing_underwear_male_uk.Text;
         icon_state = "male_uk";
         gender = "male";
         use_static = 1;
@@ -279,7 +280,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_bikini : d
     // tg: code/datums/sprite_accessories/clothing.dm:154
     public datum_sprite_accessory_clothing_underwear_female_bikini()
     {
-        name = "Bikini";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_bikini.Text;
         icon_state = "female_bikini";
         gender = "female";
     }
@@ -292,7 +293,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_lace : dat
     // tg: code/datums/sprite_accessories/clothing.dm:159
     public datum_sprite_accessory_clothing_underwear_female_lace()
     {
-        name = "Lace Bikini";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_lace.Text;
         icon_state = "female_lace";
         gender = "female";
     }
@@ -305,7 +306,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_bralette :
     // tg: code/datums/sprite_accessories/clothing.dm:164
     public datum_sprite_accessory_clothing_underwear_female_bralette()
     {
-        name = "Bralette w/ Boyshorts";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_bralette.Text;
         icon_state = "female_bralette";
         gender = "female";
         digi_icon_state = "short_short";
@@ -319,7 +320,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_sport : da
     // tg: code/datums/sprite_accessories/clothing.dm:170
     public datum_sprite_accessory_clothing_underwear_female_sport()
     {
-        name = "Sports Bra w/ Boyshorts";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_sport.Text;
         icon_state = "female_sport";
         gender = "female";
         digi_icon_state = "short";
@@ -333,7 +334,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_thong : da
     // tg: code/datums/sprite_accessories/clothing.dm:176
     public datum_sprite_accessory_clothing_underwear_female_thong()
     {
-        name = "Thong";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_thong.Text;
         icon_state = "female_thong";
         gender = "female";
     }
@@ -346,7 +347,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_strapless 
     // tg: code/datums/sprite_accessories/clothing.dm:181
     public datum_sprite_accessory_clothing_underwear_female_strapless()
     {
-        name = "Strapless Bikini";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_strapless.Text;
         icon_state = "female_strapless";
         gender = "female";
     }
@@ -359,7 +360,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_babydoll :
     // tg: code/datums/sprite_accessories/clothing.dm:186
     public datum_sprite_accessory_clothing_underwear_female_babydoll()
     {
-        name = "Babydoll";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_babydoll.Text;
         icon_state = "female_babydoll";
         gender = "female";
     }
@@ -372,7 +373,7 @@ public partial class datum_sprite_accessory_clothing_underwear_swimsuit_onepiece
     // tg: code/datums/sprite_accessories/clothing.dm:191
     public datum_sprite_accessory_clothing_underwear_swimsuit_onepiece()
     {
-        name = "One-Piece Swimsuit";
+        name = Tt.datum_sprite_accessory_clothing_underwear_swimsuit_onepiece.Text;
         icon_state = "swim_onepiece";
         gender = "female";
     }
@@ -385,7 +386,7 @@ public partial class datum_sprite_accessory_clothing_underwear_swimsuit_straples
     // tg: code/datums/sprite_accessories/clothing.dm:196
     public datum_sprite_accessory_clothing_underwear_swimsuit_strapless_onepiece()
     {
-        name = "Strapless One-Piece Swimsuit";
+        name = Tt.datum_sprite_accessory_clothing_underwear_swimsuit_strapless_onepiece.Text;
         icon_state = "swim_strapless_onepiece";
         gender = "female";
     }
@@ -398,7 +399,7 @@ public partial class datum_sprite_accessory_clothing_underwear_swimsuit_twopiece
     // tg: code/datums/sprite_accessories/clothing.dm:201
     public datum_sprite_accessory_clothing_underwear_swimsuit_twopiece()
     {
-        name = "Two-Piece Swimsuit";
+        name = Tt.datum_sprite_accessory_clothing_underwear_swimsuit_twopiece.Text;
         icon_state = "swim_twopiece";
         gender = "female";
         digi_icon_state = "short_short";
@@ -412,7 +413,7 @@ public partial class datum_sprite_accessory_clothing_underwear_swimsuit_straples
     // tg: code/datums/sprite_accessories/clothing.dm:207
     public datum_sprite_accessory_clothing_underwear_swimsuit_strapless_twopiece()
     {
-        name = "Strapless Two-Piece Swimsuit";
+        name = Tt.datum_sprite_accessory_clothing_underwear_swimsuit_strapless_twopiece.Text;
         icon_state = "swim_strapless_twopiece";
         gender = "female";
         digi_icon_state = "short_short";
@@ -426,7 +427,7 @@ public partial class datum_sprite_accessory_clothing_underwear_swimsuit_stripe :
     // tg: code/datums/sprite_accessories/clothing.dm:213
     public datum_sprite_accessory_clothing_underwear_swimsuit_stripe()
     {
-        name = "Strapless Striped Swimsuit";
+        name = Tt.datum_sprite_accessory_clothing_underwear_swimsuit_stripe.Text;
         icon_state = "swim_stripe";
         gender = "female";
     }
@@ -439,7 +440,7 @@ public partial class datum_sprite_accessory_clothing_underwear_swimsuit_halter :
     // tg: code/datums/sprite_accessories/clothing.dm:218
     public datum_sprite_accessory_clothing_underwear_swimsuit_halter()
     {
-        name = "Halter Swimsuit";
+        name = Tt.datum_sprite_accessory_clothing_underwear_swimsuit_halter.Text;
         icon_state = "swim_halter";
         gender = "female";
     }
@@ -452,7 +453,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_white_neko
     // tg: code/datums/sprite_accessories/clothing.dm:223
     public datum_sprite_accessory_clothing_underwear_female_white_neko()
     {
-        name = "Neko Bikini (White)";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_white_neko.Text;
         icon_state = "female_neko_white";
         gender = "female";
         use_static = 1;
@@ -466,7 +467,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_black_neko
     // tg: code/datums/sprite_accessories/clothing.dm:229
     public datum_sprite_accessory_clothing_underwear_female_black_neko()
     {
-        name = "Neko Bikini (Black)";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_black_neko.Text;
         icon_state = "female_neko_black";
         gender = "female";
         use_static = 1;
@@ -480,7 +481,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_commie : d
     // tg: code/datums/sprite_accessories/clothing.dm:235
     public datum_sprite_accessory_clothing_underwear_female_commie()
     {
-        name = "Commie Bikini";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_commie.Text;
         icon_state = "female_commie";
         gender = "female";
         use_static = 1;
@@ -494,7 +495,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_usastripe 
     // tg: code/datums/sprite_accessories/clothing.dm:241
     public datum_sprite_accessory_clothing_underwear_female_usastripe()
     {
-        name = "Freedom Bikini";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_usastripe.Text;
         icon_state = "female_assblastusa";
         gender = "female";
         use_static = 1;
@@ -508,7 +509,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_uk : datum
     // tg: code/datums/sprite_accessories/clothing.dm:247
     public datum_sprite_accessory_clothing_underwear_female_uk()
     {
-        name = "UK Bikini";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_uk.Text;
         icon_state = "female_uk";
         gender = "female";
         use_static = 1;
@@ -522,7 +523,7 @@ public partial class datum_sprite_accessory_clothing_underwear_female_kinky : da
     // tg: code/datums/sprite_accessories/clothing.dm:253
     public datum_sprite_accessory_clothing_underwear_female_kinky()
     {
-        name = "Lingerie";
+        name = Tt.datum_sprite_accessory_clothing_underwear_female_kinky.Text;
         icon_state = "female_kinky";
         gender = "female";
         use_static = 1;
@@ -548,7 +549,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_nude
     // tg: code/datums/sprite_accessories/clothing.dm:268
     public datum_sprite_accessory_clothing_undershirt_nude()
     {
-        name = "Nude";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_nude.Text;
         icon_state = null;
         gender = "neuter";
     }
@@ -561,7 +562,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_bluejersey : dat
     // tg: code/datums/sprite_accessories/clothing.dm:278
     public datum_sprite_accessory_clothing_undershirt_bluejersey()
     {
-        name = "Jersey (Blue)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_bluejersey.Text;
         icon_state = "shirt_bluejersey";
         gender = "neuter";
     }
@@ -574,7 +575,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_redjersey : datu
     // tg: code/datums/sprite_accessories/clothing.dm:283
     public datum_sprite_accessory_clothing_undershirt_redjersey()
     {
-        name = "Jersey (Red)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_redjersey.Text;
         icon_state = "shirt_redjersey";
         gender = "neuter";
     }
@@ -587,7 +588,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_bluepolo : datum
     // tg: code/datums/sprite_accessories/clothing.dm:288
     public datum_sprite_accessory_clothing_undershirt_bluepolo()
     {
-        name = "Polo Shirt (Blue)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_bluepolo.Text;
         icon_state = "bluepolo";
         gender = "neuter";
     }
@@ -600,7 +601,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_grayyellowpolo :
     // tg: code/datums/sprite_accessories/clothing.dm:293
     public datum_sprite_accessory_clothing_undershirt_grayyellowpolo()
     {
-        name = "Polo Shirt (Gray-Yellow)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_grayyellowpolo.Text;
         icon_state = "grayyellowpolo";
         gender = "neuter";
     }
@@ -613,7 +614,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_redpolo : datum_
     // tg: code/datums/sprite_accessories/clothing.dm:298
     public datum_sprite_accessory_clothing_undershirt_redpolo()
     {
-        name = "Polo Shirt (Red)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_redpolo.Text;
         icon_state = "redpolo";
         gender = "neuter";
     }
@@ -626,7 +627,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_whitepolo : datu
     // tg: code/datums/sprite_accessories/clothing.dm:303
     public datum_sprite_accessory_clothing_undershirt_whitepolo()
     {
-        name = "Polo Shirt (White)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_whitepolo.Text;
         icon_state = "whitepolo";
         gender = "neuter";
     }
@@ -639,7 +640,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_alienshirt : dat
     // tg: code/datums/sprite_accessories/clothing.dm:308
     public datum_sprite_accessory_clothing_undershirt_alienshirt()
     {
-        name = "Shirt (Alien)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_alienshirt.Text;
         icon_state = "shirt_alien";
         gender = "neuter";
     }
@@ -652,7 +653,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_mondmondjaja : d
     // tg: code/datums/sprite_accessories/clothing.dm:313
     public datum_sprite_accessory_clothing_undershirt_mondmondjaja()
     {
-        name = "Shirt (Band)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_mondmondjaja.Text;
         icon_state = "band";
         gender = "neuter";
     }
@@ -665,7 +666,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_shirt_black : da
     // tg: code/datums/sprite_accessories/clothing.dm:318
     public datum_sprite_accessory_clothing_undershirt_shirt_black()
     {
-        name = "Shirt (Black)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_shirt_black.Text;
         icon_state = "shirt_black";
         gender = "neuter";
     }
@@ -678,7 +679,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_blueshirt : datu
     // tg: code/datums/sprite_accessories/clothing.dm:323
     public datum_sprite_accessory_clothing_undershirt_blueshirt()
     {
-        name = "Shirt (Blue)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_blueshirt.Text;
         icon_state = "shirt_blue";
         gender = "neuter";
     }
@@ -691,7 +692,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_clownshirt : dat
     // tg: code/datums/sprite_accessories/clothing.dm:328
     public datum_sprite_accessory_clothing_undershirt_clownshirt()
     {
-        name = "Shirt (Clown)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_clownshirt.Text;
         icon_state = "shirt_clown";
         gender = "neuter";
     }
@@ -704,7 +705,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_commie : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:333
     public datum_sprite_accessory_clothing_undershirt_commie()
     {
-        name = "Shirt (Commie)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_commie.Text;
         icon_state = "shirt_commie";
         gender = "neuter";
     }
@@ -717,7 +718,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_greenshirt : dat
     // tg: code/datums/sprite_accessories/clothing.dm:338
     public datum_sprite_accessory_clothing_undershirt_greenshirt()
     {
-        name = "Shirt (Green)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_greenshirt.Text;
         icon_state = "shirt_green";
         gender = "neuter";
     }
@@ -730,7 +731,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_shirt_grey : dat
     // tg: code/datums/sprite_accessories/clothing.dm:343
     public datum_sprite_accessory_clothing_undershirt_shirt_grey()
     {
-        name = "Shirt (Grey)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_shirt_grey.Text;
         icon_state = "shirt_grey";
         gender = "neuter";
     }
@@ -743,7 +744,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_ian : datum_spri
     // tg: code/datums/sprite_accessories/clothing.dm:348
     public datum_sprite_accessory_clothing_undershirt_ian()
     {
-        name = "Shirt (Ian)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_ian.Text;
         icon_state = "ian";
         gender = "neuter";
     }
@@ -756,7 +757,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_ilovent : datum_
     // tg: code/datums/sprite_accessories/clothing.dm:353
     public datum_sprite_accessory_clothing_undershirt_ilovent()
     {
-        name = "Shirt (I Love NT)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_ilovent.Text;
         icon_state = "ilovent";
         gender = "neuter";
     }
@@ -769,7 +770,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_lover : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:358
     public datum_sprite_accessory_clothing_undershirt_lover()
     {
-        name = "Shirt (Lover)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_lover.Text;
         icon_state = "lover";
         gender = "neuter";
     }
@@ -782,7 +783,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_matroska : datum
     // tg: code/datums/sprite_accessories/clothing.dm:363
     public datum_sprite_accessory_clothing_undershirt_matroska()
     {
-        name = "Shirt (Matroska)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_matroska.Text;
         icon_state = "matroska";
         gender = "neuter";
     }
@@ -795,7 +796,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_meat : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:368
     public datum_sprite_accessory_clothing_undershirt_meat()
     {
-        name = "Shirt (Meat)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_meat.Text;
         icon_state = "shirt_meat";
         gender = "neuter";
     }
@@ -808,7 +809,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_nano : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:373
     public datum_sprite_accessory_clothing_undershirt_nano()
     {
-        name = "Shirt (Nanotrasen)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_nano.Text;
         icon_state = "shirt_nano";
         gender = "neuter";
     }
@@ -821,7 +822,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_peace : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:378
     public datum_sprite_accessory_clothing_undershirt_peace()
     {
-        name = "Shirt (Peace)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_peace.Text;
         icon_state = "peace";
         gender = "neuter";
     }
@@ -834,7 +835,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_pacman : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:383
     public datum_sprite_accessory_clothing_undershirt_pacman()
     {
-        name = "Shirt (Pogoman)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_pacman.Text;
         icon_state = "pogoman";
         gender = "neuter";
     }
@@ -847,7 +848,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_question : datum
     // tg: code/datums/sprite_accessories/clothing.dm:388
     public datum_sprite_accessory_clothing_undershirt_question()
     {
-        name = "Shirt (Question)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_question.Text;
         icon_state = "shirt_question";
         gender = "neuter";
     }
@@ -860,7 +861,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_redshirt : datum
     // tg: code/datums/sprite_accessories/clothing.dm:393
     public datum_sprite_accessory_clothing_undershirt_redshirt()
     {
-        name = "Shirt (Red)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_redshirt.Text;
         icon_state = "shirt_red";
         gender = "neuter";
     }
@@ -873,7 +874,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_skull : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:398
     public datum_sprite_accessory_clothing_undershirt_skull()
     {
-        name = "Shirt (Skull)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_skull.Text;
         icon_state = "shirt_skull";
         gender = "neuter";
     }
@@ -886,7 +887,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_ss13 : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:403
     public datum_sprite_accessory_clothing_undershirt_ss13()
     {
-        name = "Shirt (SS13)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_ss13.Text;
         icon_state = "shirt_ss13";
         gender = "neuter";
     }
@@ -899,7 +900,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_stripe : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:408
     public datum_sprite_accessory_clothing_undershirt_stripe()
     {
-        name = "Shirt (Striped)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_stripe.Text;
         icon_state = "shirt_stripes";
         gender = "neuter";
     }
@@ -912,7 +913,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tiedye : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:413
     public datum_sprite_accessory_clothing_undershirt_tiedye()
     {
-        name = "Shirt (Tie-dye)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tiedye.Text;
         icon_state = "shirt_tiedye";
         gender = "neuter";
     }
@@ -925,7 +926,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_uk : datum_sprit
     // tg: code/datums/sprite_accessories/clothing.dm:418
     public datum_sprite_accessory_clothing_undershirt_uk()
     {
-        name = "Shirt (UK)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_uk.Text;
         icon_state = "uk";
         gender = "neuter";
     }
@@ -938,7 +939,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_usa : datum_spri
     // tg: code/datums/sprite_accessories/clothing.dm:423
     public datum_sprite_accessory_clothing_undershirt_usa()
     {
-        name = "Shirt (USA)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_usa.Text;
         icon_state = "shirt_assblastusa";
         gender = "neuter";
     }
@@ -951,7 +952,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_shirt_white : da
     // tg: code/datums/sprite_accessories/clothing.dm:428
     public datum_sprite_accessory_clothing_undershirt_shirt_white()
     {
-        name = "Shirt (White)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_shirt_white.Text;
         icon_state = "shirt_white";
         gender = "neuter";
     }
@@ -964,7 +965,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_blackshortsleeve
     // tg: code/datums/sprite_accessories/clothing.dm:433
     public datum_sprite_accessory_clothing_undershirt_blackshortsleeve()
     {
-        name = "Short-sleeved Shirt (Black)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_blackshortsleeve.Text;
         icon_state = "blackshortsleeve";
         gender = "neuter";
     }
@@ -977,7 +978,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_blueshortsleeve 
     // tg: code/datums/sprite_accessories/clothing.dm:438
     public datum_sprite_accessory_clothing_undershirt_blueshortsleeve()
     {
-        name = "Short-sleeved Shirt (Blue)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_blueshortsleeve.Text;
         icon_state = "blueshortsleeve";
         gender = "neuter";
     }
@@ -990,7 +991,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_greenshortsleeve
     // tg: code/datums/sprite_accessories/clothing.dm:443
     public datum_sprite_accessory_clothing_undershirt_greenshortsleeve()
     {
-        name = "Short-sleeved Shirt (Green)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_greenshortsleeve.Text;
         icon_state = "greenshortsleeve";
         gender = "neuter";
     }
@@ -1003,7 +1004,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_purpleshortsleev
     // tg: code/datums/sprite_accessories/clothing.dm:448
     public datum_sprite_accessory_clothing_undershirt_purpleshortsleeve()
     {
-        name = "Short-sleeved Shirt (Purple)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_purpleshortsleeve.Text;
         icon_state = "purpleshortsleeve";
         gender = "neuter";
     }
@@ -1016,7 +1017,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_whiteshortsleeve
     // tg: code/datums/sprite_accessories/clothing.dm:453
     public datum_sprite_accessory_clothing_undershirt_whiteshortsleeve()
     {
-        name = "Short-sleeved Shirt (White)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_whiteshortsleeve.Text;
         icon_state = "whiteshortsleeve";
         gender = "neuter";
     }
@@ -1029,7 +1030,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_sports_bra : dat
     // tg: code/datums/sprite_accessories/clothing.dm:458
     public datum_sprite_accessory_clothing_undershirt_sports_bra()
     {
-        name = "Sports Bra";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_sports_bra.Text;
         icon_state = "sports_bra";
         gender = "neuter";
     }
@@ -1042,7 +1043,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_sports_bra2 : da
     // tg: code/datums/sprite_accessories/clothing.dm:463
     public datum_sprite_accessory_clothing_undershirt_sports_bra2()
     {
-        name = "Sports Bra (Alt)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_sports_bra2.Text;
         icon_state = "sports_bra_alt";
         gender = "neuter";
     }
@@ -1055,7 +1056,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_blueshirtsport :
     // tg: code/datums/sprite_accessories/clothing.dm:468
     public datum_sprite_accessory_clothing_undershirt_blueshirtsport()
     {
-        name = "Sports Shirt (Blue)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_blueshirtsport.Text;
         icon_state = "blueshirtsport";
         gender = "neuter";
     }
@@ -1068,7 +1069,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_greenshirtsport 
     // tg: code/datums/sprite_accessories/clothing.dm:473
     public datum_sprite_accessory_clothing_undershirt_greenshirtsport()
     {
-        name = "Sports Shirt (Green)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_greenshirtsport.Text;
         icon_state = "greenshirtsport";
         gender = "neuter";
     }
@@ -1081,7 +1082,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_redshirtsport : 
     // tg: code/datums/sprite_accessories/clothing.dm:478
     public datum_sprite_accessory_clothing_undershirt_redshirtsport()
     {
-        name = "Sports Shirt (Red)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_redshirtsport.Text;
         icon_state = "redshirtsport";
         gender = "neuter";
     }
@@ -1094,7 +1095,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tank_black : dat
     // tg: code/datums/sprite_accessories/clothing.dm:483
     public datum_sprite_accessory_clothing_undershirt_tank_black()
     {
-        name = "Tank Top (Black)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tank_black.Text;
         icon_state = "tank_black";
         gender = "neuter";
     }
@@ -1107,7 +1108,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tankfire : datum
     // tg: code/datums/sprite_accessories/clothing.dm:488
     public datum_sprite_accessory_clothing_undershirt_tankfire()
     {
-        name = "Tank Top (Fire)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tankfire.Text;
         icon_state = "tank_fire";
         gender = "neuter";
     }
@@ -1120,7 +1121,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tank_grey : datu
     // tg: code/datums/sprite_accessories/clothing.dm:493
     public datum_sprite_accessory_clothing_undershirt_tank_grey()
     {
-        name = "Tank Top (Grey)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tank_grey.Text;
         icon_state = "tank_grey";
         gender = "neuter";
     }
@@ -1133,7 +1134,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_female_midriff :
     // tg: code/datums/sprite_accessories/clothing.dm:498
     public datum_sprite_accessory_clothing_undershirt_female_midriff()
     {
-        name = "Tank Top (Midriff)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_female_midriff.Text;
         icon_state = "tank_midriff";
         gender = "female";
     }
@@ -1146,7 +1147,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tank_red : datum
     // tg: code/datums/sprite_accessories/clothing.dm:503
     public datum_sprite_accessory_clothing_undershirt_tank_red()
     {
-        name = "Tank Top (Red)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tank_red.Text;
         icon_state = "tank_red";
         gender = "neuter";
     }
@@ -1159,7 +1160,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tankstripe : dat
     // tg: code/datums/sprite_accessories/clothing.dm:508
     public datum_sprite_accessory_clothing_undershirt_tankstripe()
     {
-        name = "Tank Top (Striped)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tankstripe.Text;
         icon_state = "tank_stripes";
         gender = "neuter";
     }
@@ -1172,7 +1173,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tank_white : dat
     // tg: code/datums/sprite_accessories/clothing.dm:513
     public datum_sprite_accessory_clothing_undershirt_tank_white()
     {
-        name = "Tank Top (White)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tank_white.Text;
         icon_state = "tank_white";
         gender = "neuter";
     }
@@ -1185,7 +1186,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_redtop : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:518
     public datum_sprite_accessory_clothing_undershirt_redtop()
     {
-        name = "Top (Red)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_redtop.Text;
         icon_state = "redtop";
         gender = "female";
     }
@@ -1198,7 +1199,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_whitetop : datum
     // tg: code/datums/sprite_accessories/clothing.dm:523
     public datum_sprite_accessory_clothing_undershirt_whitetop()
     {
-        name = "Top (White)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_whitetop.Text;
         icon_state = "whitetop";
         gender = "female";
     }
@@ -1211,7 +1212,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tshirt_blue : da
     // tg: code/datums/sprite_accessories/clothing.dm:528
     public datum_sprite_accessory_clothing_undershirt_tshirt_blue()
     {
-        name = "T-Shirt (Blue)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tshirt_blue.Text;
         icon_state = "blueshirt";
         gender = "neuter";
     }
@@ -1224,7 +1225,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tshirt_green : d
     // tg: code/datums/sprite_accessories/clothing.dm:533
     public datum_sprite_accessory_clothing_undershirt_tshirt_green()
     {
-        name = "T-Shirt (Green)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tshirt_green.Text;
         icon_state = "greenshirt";
         gender = "neuter";
     }
@@ -1237,7 +1238,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_tshirt_red : dat
     // tg: code/datums/sprite_accessories/clothing.dm:538
     public datum_sprite_accessory_clothing_undershirt_tshirt_red()
     {
-        name = "T-Shirt (Red)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_tshirt_red.Text;
         icon_state = "redshirt";
         gender = "neuter";
     }
@@ -1250,7 +1251,7 @@ public partial class datum_sprite_accessory_clothing_undershirt_yellowshirt : da
     // tg: code/datums/sprite_accessories/clothing.dm:543
     public datum_sprite_accessory_clothing_undershirt_yellowshirt()
     {
-        name = "T-Shirt (Yellow)";
+        name = Tt.datum_sprite_accessory_clothing_undershirt_yellowshirt.Text;
         icon_state = "yellowshirt";
         gender = "neuter";
     }
@@ -1275,7 +1276,7 @@ public partial class datum_sprite_accessory_clothing_socks_nude
     // tg: code/datums/sprite_accessories/clothing.dm:557
     public datum_sprite_accessory_clothing_socks_nude()
     {
-        name = "Nude";
+        name = Tt.datum_sprite_accessory_clothing_socks_nude.Text;
         icon_state = null;
     }
 }
@@ -1287,7 +1288,7 @@ public partial class datum_sprite_accessory_clothing_socks_ace_knee : datum_spri
     // tg: code/datums/sprite_accessories/clothing.dm:566
     public datum_sprite_accessory_clothing_socks_ace_knee()
     {
-        name = "Knee-high (Ace)";
+        name = Tt.datum_sprite_accessory_clothing_socks_ace_knee.Text;
         icon_state = "ace_knee";
     }
 }
@@ -1299,7 +1300,7 @@ public partial class datum_sprite_accessory_clothing_socks_bee_knee : datum_spri
     // tg: code/datums/sprite_accessories/clothing.dm:570
     public datum_sprite_accessory_clothing_socks_bee_knee()
     {
-        name = "Knee-high (Bee)";
+        name = Tt.datum_sprite_accessory_clothing_socks_bee_knee.Text;
         icon_state = "bee_knee";
     }
 }
@@ -1311,7 +1312,7 @@ public partial class datum_sprite_accessory_clothing_socks_black_knee : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:574
     public datum_sprite_accessory_clothing_socks_black_knee()
     {
-        name = "Knee-high (Black)";
+        name = Tt.datum_sprite_accessory_clothing_socks_black_knee.Text;
         icon_state = "black_knee";
     }
 }
@@ -1323,7 +1324,7 @@ public partial class datum_sprite_accessory_clothing_socks_commie_knee : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:578
     public datum_sprite_accessory_clothing_socks_commie_knee()
     {
-        name = "Knee-High (Commie)";
+        name = Tt.datum_sprite_accessory_clothing_socks_commie_knee.Text;
         icon_state = "commie_knee";
     }
 }
@@ -1335,7 +1336,7 @@ public partial class datum_sprite_accessory_clothing_socks_usa_knee : datum_spri
     // tg: code/datums/sprite_accessories/clothing.dm:582
     public datum_sprite_accessory_clothing_socks_usa_knee()
     {
-        name = "Knee-High (Freedom)";
+        name = Tt.datum_sprite_accessory_clothing_socks_usa_knee.Text;
         icon_state = "assblastusa_knee";
     }
 }
@@ -1347,7 +1348,7 @@ public partial class datum_sprite_accessory_clothing_socks_rainbow_knee : datum_
     // tg: code/datums/sprite_accessories/clothing.dm:586
     public datum_sprite_accessory_clothing_socks_rainbow_knee()
     {
-        name = "Knee-high (Rainbow)";
+        name = Tt.datum_sprite_accessory_clothing_socks_rainbow_knee.Text;
         icon_state = "rainbow_knee";
     }
 }
@@ -1359,7 +1360,7 @@ public partial class datum_sprite_accessory_clothing_socks_striped_knee : datum_
     // tg: code/datums/sprite_accessories/clothing.dm:590
     public datum_sprite_accessory_clothing_socks_striped_knee()
     {
-        name = "Knee-high (Striped)";
+        name = Tt.datum_sprite_accessory_clothing_socks_striped_knee.Text;
         icon_state = "striped_knee";
     }
 }
@@ -1371,7 +1372,7 @@ public partial class datum_sprite_accessory_clothing_socks_thin_knee : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:594
     public datum_sprite_accessory_clothing_socks_thin_knee()
     {
-        name = "Knee-high (Thin)";
+        name = Tt.datum_sprite_accessory_clothing_socks_thin_knee.Text;
         icon_state = "thin_knee";
     }
 }
@@ -1383,7 +1384,7 @@ public partial class datum_sprite_accessory_clothing_socks_trans_knee : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:598
     public datum_sprite_accessory_clothing_socks_trans_knee()
     {
-        name = "Knee-high (Trans)";
+        name = Tt.datum_sprite_accessory_clothing_socks_trans_knee.Text;
         icon_state = "trans_knee";
     }
 }
@@ -1395,7 +1396,7 @@ public partial class datum_sprite_accessory_clothing_socks_uk_knee : datum_sprit
     // tg: code/datums/sprite_accessories/clothing.dm:602
     public datum_sprite_accessory_clothing_socks_uk_knee()
     {
-        name = "Knee-High (UK)";
+        name = Tt.datum_sprite_accessory_clothing_socks_uk_knee.Text;
         icon_state = "uk_knee";
     }
 }
@@ -1407,7 +1408,7 @@ public partial class datum_sprite_accessory_clothing_socks_white_knee : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:606
     public datum_sprite_accessory_clothing_socks_white_knee()
     {
-        name = "Knee-high (White)";
+        name = Tt.datum_sprite_accessory_clothing_socks_white_knee.Text;
         icon_state = "white_knee";
     }
 }
@@ -1419,7 +1420,7 @@ public partial class datum_sprite_accessory_clothing_socks_fishnet_knee : datum_
     // tg: code/datums/sprite_accessories/clothing.dm:610
     public datum_sprite_accessory_clothing_socks_fishnet_knee()
     {
-        name = "Knee-high (Fishnet)";
+        name = Tt.datum_sprite_accessory_clothing_socks_fishnet_knee.Text;
         icon_state = "fishnet_knee";
     }
 }
@@ -1431,7 +1432,7 @@ public partial class datum_sprite_accessory_clothing_socks_black_norm : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:614
     public datum_sprite_accessory_clothing_socks_black_norm()
     {
-        name = "Normal (Black)";
+        name = Tt.datum_sprite_accessory_clothing_socks_black_norm.Text;
         icon_state = "black_norm";
     }
 }
@@ -1443,7 +1444,7 @@ public partial class datum_sprite_accessory_clothing_socks_white_norm : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:618
     public datum_sprite_accessory_clothing_socks_white_norm()
     {
-        name = "Normal (White)";
+        name = Tt.datum_sprite_accessory_clothing_socks_white_norm.Text;
         icon_state = "white_norm";
     }
 }
@@ -1455,7 +1456,7 @@ public partial class datum_sprite_accessory_clothing_socks_pantyhose : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:622
     public datum_sprite_accessory_clothing_socks_pantyhose()
     {
-        name = "Pantyhose";
+        name = Tt.datum_sprite_accessory_clothing_socks_pantyhose.Text;
         icon_state = "pantyhose";
     }
 }
@@ -1467,7 +1468,7 @@ public partial class datum_sprite_accessory_clothing_socks_black_short : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:626
     public datum_sprite_accessory_clothing_socks_black_short()
     {
-        name = "Short (Black)";
+        name = Tt.datum_sprite_accessory_clothing_socks_black_short.Text;
         icon_state = "black_short";
     }
 }
@@ -1479,7 +1480,7 @@ public partial class datum_sprite_accessory_clothing_socks_white_short : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:630
     public datum_sprite_accessory_clothing_socks_white_short()
     {
-        name = "Short (White)";
+        name = Tt.datum_sprite_accessory_clothing_socks_white_short.Text;
         icon_state = "white_short";
     }
 }
@@ -1491,7 +1492,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_blue : datu
     // tg: code/datums/sprite_accessories/clothing.dm:634
     public datum_sprite_accessory_clothing_socks_stockings_blue()
     {
-        name = "Stockings (Blue)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_blue.Text;
         icon_state = "stockings_blue";
     }
 }
@@ -1503,7 +1504,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_cyan : datu
     // tg: code/datums/sprite_accessories/clothing.dm:638
     public datum_sprite_accessory_clothing_socks_stockings_cyan()
     {
-        name = "Stockings (Cyan)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_cyan.Text;
         icon_state = "stockings_cyan";
     }
 }
@@ -1515,7 +1516,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_dpink : dat
     // tg: code/datums/sprite_accessories/clothing.dm:642
     public datum_sprite_accessory_clothing_socks_stockings_dpink()
     {
-        name = "Stockings (Dark Pink)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_dpink.Text;
         icon_state = "stockings_dpink";
     }
 }
@@ -1527,7 +1528,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_green : dat
     // tg: code/datums/sprite_accessories/clothing.dm:646
     public datum_sprite_accessory_clothing_socks_stockings_green()
     {
-        name = "Stockings (Green)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_green.Text;
         icon_state = "stockings_green";
     }
 }
@@ -1539,7 +1540,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_orange : da
     // tg: code/datums/sprite_accessories/clothing.dm:650
     public datum_sprite_accessory_clothing_socks_stockings_orange()
     {
-        name = "Stockings (Orange)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_orange.Text;
         icon_state = "stockings_orange";
     }
 }
@@ -1551,7 +1552,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_programmer 
     // tg: code/datums/sprite_accessories/clothing.dm:654
     public datum_sprite_accessory_clothing_socks_stockings_programmer()
     {
-        name = "Stockings (Programmer)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_programmer.Text;
         icon_state = "stockings_lpink";
     }
 }
@@ -1563,7 +1564,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_purple : da
     // tg: code/datums/sprite_accessories/clothing.dm:658
     public datum_sprite_accessory_clothing_socks_stockings_purple()
     {
-        name = "Stockings (Purple)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_purple.Text;
         icon_state = "stockings_purple";
     }
 }
@@ -1575,7 +1576,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_yellow : da
     // tg: code/datums/sprite_accessories/clothing.dm:662
     public datum_sprite_accessory_clothing_socks_stockings_yellow()
     {
-        name = "Stockings (Yellow)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_yellow.Text;
         icon_state = "stockings_yellow";
     }
 }
@@ -1587,7 +1588,7 @@ public partial class datum_sprite_accessory_clothing_socks_stockings_fishnet : d
     // tg: code/datums/sprite_accessories/clothing.dm:666
     public datum_sprite_accessory_clothing_socks_stockings_fishnet()
     {
-        name = "Stockings (Fishnet)";
+        name = Tt.datum_sprite_accessory_clothing_socks_stockings_fishnet.Text;
         icon_state = "fishnet_full";
     }
 }
@@ -1599,7 +1600,7 @@ public partial class datum_sprite_accessory_clothing_socks_ace_thigh : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:670
     public datum_sprite_accessory_clothing_socks_ace_thigh()
     {
-        name = "Thigh-high (Ace)";
+        name = Tt.datum_sprite_accessory_clothing_socks_ace_thigh.Text;
         icon_state = "ace_thigh";
     }
 }
@@ -1611,7 +1612,7 @@ public partial class datum_sprite_accessory_clothing_socks_bee_thigh : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:674
     public datum_sprite_accessory_clothing_socks_bee_thigh()
     {
-        name = "Thigh-high (Bee)";
+        name = Tt.datum_sprite_accessory_clothing_socks_bee_thigh.Text;
         icon_state = "bee_thigh";
     }
 }
@@ -1623,7 +1624,7 @@ public partial class datum_sprite_accessory_clothing_socks_black_thigh : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:678
     public datum_sprite_accessory_clothing_socks_black_thigh()
     {
-        name = "Thigh-high (Black)";
+        name = Tt.datum_sprite_accessory_clothing_socks_black_thigh.Text;
         icon_state = "black_thigh";
     }
 }
@@ -1635,7 +1636,7 @@ public partial class datum_sprite_accessory_clothing_socks_commie_thigh : datum_
     // tg: code/datums/sprite_accessories/clothing.dm:682
     public datum_sprite_accessory_clothing_socks_commie_thigh()
     {
-        name = "Thigh-high (Commie)";
+        name = Tt.datum_sprite_accessory_clothing_socks_commie_thigh.Text;
         icon_state = "commie_thigh";
     }
 }
@@ -1647,7 +1648,7 @@ public partial class datum_sprite_accessory_clothing_socks_usa_thigh : datum_spr
     // tg: code/datums/sprite_accessories/clothing.dm:686
     public datum_sprite_accessory_clothing_socks_usa_thigh()
     {
-        name = "Thigh-high (Freedom)";
+        name = Tt.datum_sprite_accessory_clothing_socks_usa_thigh.Text;
         icon_state = "assblastusa_thigh";
     }
 }
@@ -1659,7 +1660,7 @@ public partial class datum_sprite_accessory_clothing_socks_rainbow_thigh : datum
     // tg: code/datums/sprite_accessories/clothing.dm:690
     public datum_sprite_accessory_clothing_socks_rainbow_thigh()
     {
-        name = "Thigh-high (Rainbow)";
+        name = Tt.datum_sprite_accessory_clothing_socks_rainbow_thigh.Text;
         icon_state = "rainbow_thigh";
     }
 }
@@ -1671,7 +1672,7 @@ public partial class datum_sprite_accessory_clothing_socks_striped_thigh : datum
     // tg: code/datums/sprite_accessories/clothing.dm:694
     public datum_sprite_accessory_clothing_socks_striped_thigh()
     {
-        name = "Thigh-high (Striped)";
+        name = Tt.datum_sprite_accessory_clothing_socks_striped_thigh.Text;
         icon_state = "striped_thigh";
     }
 }
@@ -1683,7 +1684,7 @@ public partial class datum_sprite_accessory_clothing_socks_thin_thigh : datum_sp
     // tg: code/datums/sprite_accessories/clothing.dm:698
     public datum_sprite_accessory_clothing_socks_thin_thigh()
     {
-        name = "Thigh-high (Thin)";
+        name = Tt.datum_sprite_accessory_clothing_socks_thin_thigh.Text;
         icon_state = "thin_thigh";
     }
 }
@@ -1695,7 +1696,7 @@ public partial class datum_sprite_accessory_clothing_socks_trans_thigh : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:702
     public datum_sprite_accessory_clothing_socks_trans_thigh()
     {
-        name = "Thigh-high (Trans)";
+        name = Tt.datum_sprite_accessory_clothing_socks_trans_thigh.Text;
         icon_state = "trans_thigh";
     }
 }
@@ -1707,7 +1708,7 @@ public partial class datum_sprite_accessory_clothing_socks_uk_thigh : datum_spri
     // tg: code/datums/sprite_accessories/clothing.dm:706
     public datum_sprite_accessory_clothing_socks_uk_thigh()
     {
-        name = "Thigh-high (UK)";
+        name = Tt.datum_sprite_accessory_clothing_socks_uk_thigh.Text;
         icon_state = "uk_thigh";
     }
 }
@@ -1719,7 +1720,7 @@ public partial class datum_sprite_accessory_clothing_socks_white_thigh : datum_s
     // tg: code/datums/sprite_accessories/clothing.dm:710
     public datum_sprite_accessory_clothing_socks_white_thigh()
     {
-        name = "Thigh-high (White)";
+        name = Tt.datum_sprite_accessory_clothing_socks_white_thigh.Text;
         icon_state = "white_thigh";
     }
 }
@@ -1731,7 +1732,7 @@ public partial class datum_sprite_accessory_clothing_socks_fishnet_thigh : datum
     // tg: code/datums/sprite_accessories/clothing.dm:714
     public datum_sprite_accessory_clothing_socks_fishnet_thigh()
     {
-        name = "Thigh-high (Fishnet)";
+        name = Tt.datum_sprite_accessory_clothing_socks_fishnet_thigh.Text;
         icon_state = "fishnet_thigh";
     }
 }
@@ -1743,7 +1744,7 @@ public partial class datum_sprite_accessory_clothing_socks_thocks : datum_sprite
     // tg: code/datums/sprite_accessories/clothing.dm:718
     public datum_sprite_accessory_clothing_socks_thocks()
     {
-        name = "Thocks";
+        name = Tt.datum_sprite_accessory_clothing_socks_thocks.Text;
         icon_state = "thocks";
     }
 }
@@ -1767,7 +1768,7 @@ public partial class datum_sprite_accessory_ears_cat : datum_sprite_accessory_ea
     // tg: code/datums/sprite_accessories/ears.dm:6
     public datum_sprite_accessory_ears_cat()
     {
-        name = "Cat";
+        name = Tt.datum_sprite_accessory_ears_cat.Text;
         icon_state = "cat";
         color_src = "hair_color";
     }
@@ -1780,7 +1781,7 @@ public partial class datum_sprite_accessory_ears_cat_big : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/ears.dm:11
     public datum_sprite_accessory_ears_cat_big()
     {
-        name = "Big";
+        name = Tt.datum_sprite_accessory_ears_cat_big.Text;
         icon_state = "big";
     }
 }
@@ -1792,7 +1793,7 @@ public partial class datum_sprite_accessory_ears_cat_miqo : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/ears.dm:15
     public datum_sprite_accessory_ears_cat_miqo()
     {
-        name = "Coeurl";
+        name = Tt.datum_sprite_accessory_ears_cat_miqo.Text;
         icon_state = "miqo";
     }
 }
@@ -1804,7 +1805,7 @@ public partial class datum_sprite_accessory_ears_cat_fold : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/ears.dm:19
     public datum_sprite_accessory_ears_cat_fold()
     {
-        name = "Fold";
+        name = Tt.datum_sprite_accessory_ears_cat_fold.Text;
         icon_state = "fold";
     }
 }
@@ -1816,7 +1817,7 @@ public partial class datum_sprite_accessory_ears_cat_lynx : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/ears.dm:23
     public datum_sprite_accessory_ears_cat_lynx()
     {
-        name = "Lynx";
+        name = Tt.datum_sprite_accessory_ears_cat_lynx.Text;
         icon_state = "lynx";
     }
 }
@@ -1828,7 +1829,7 @@ public partial class datum_sprite_accessory_ears_cat_round : datum_sprite_access
     // tg: code/datums/sprite_accessories/ears.dm:27
     public datum_sprite_accessory_ears_cat_round()
     {
-        name = "Round";
+        name = Tt.datum_sprite_accessory_ears_cat_round.Text;
         icon_state = "round";
     }
 }
@@ -1840,7 +1841,7 @@ public partial class datum_sprite_accessory_ears_cat_cybernetic : datum_sprite_a
     // tg: code/datums/sprite_accessories/ears.dm:31
     public datum_sprite_accessory_ears_cat_cybernetic()
     {
-        name = "Cybernetic";
+        name = Tt.datum_sprite_accessory_ears_cat_cybernetic.Text;
         icon_state = "cyber";
         locked = 1;
     }
@@ -1854,7 +1855,7 @@ public partial class datum_sprite_accessory_ears_fox : datum_sprite_accessory_ea
     public datum_sprite_accessory_ears_fox()
     {
         icon = Dm.resource("icons/mob/human/fox_features.dmi");
-        name = "Fox";
+        name = Tt.datum_sprite_accessory_ears_fox.Text;
         icon_state = "fox";
         color_src = "hair_color";
         locked = 1;
@@ -1881,7 +1882,7 @@ public partial class datum_sprite_accessory_facial_hair_abe : datum_sprite_acces
     // tg: code/datums/sprite_accessories/facial_hair.dm:9
     public datum_sprite_accessory_facial_hair_abe()
     {
-        name = "Beard (Abraham Lincoln)";
+        name = Tt.datum_sprite_accessory_facial_hair_abe.Text;
         icon_state = "facial_abe";
     }
 }
@@ -1893,7 +1894,7 @@ public partial class datum_sprite_accessory_facial_hair_brokenman : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:13
     public datum_sprite_accessory_facial_hair_brokenman()
     {
-        name = "Beard (Broken Man)";
+        name = Tt.datum_sprite_accessory_facial_hair_brokenman.Text;
         icon_state = "facial_brokenman";
         natural_spawn = 0;
     }
@@ -1906,7 +1907,7 @@ public partial class datum_sprite_accessory_facial_hair_chinstrap : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:18
     public datum_sprite_accessory_facial_hair_chinstrap()
     {
-        name = "Beard (Chinstrap)";
+        name = Tt.datum_sprite_accessory_facial_hair_chinstrap.Text;
         icon_state = "facial_chin";
     }
 }
@@ -1918,7 +1919,7 @@ public partial class datum_sprite_accessory_facial_hair_dwarf : datum_sprite_acc
     // tg: code/datums/sprite_accessories/facial_hair.dm:22
     public datum_sprite_accessory_facial_hair_dwarf()
     {
-        name = "Beard (Dwarf)";
+        name = Tt.datum_sprite_accessory_facial_hair_dwarf.Text;
         icon_state = "facial_dwarf";
     }
 }
@@ -1930,7 +1931,7 @@ public partial class datum_sprite_accessory_facial_hair_fullbeard : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:26
     public datum_sprite_accessory_facial_hair_fullbeard()
     {
-        name = "Beard (Full)";
+        name = Tt.datum_sprite_accessory_facial_hair_fullbeard.Text;
         icon_state = "facial_fullbeard";
     }
 }
@@ -1942,7 +1943,7 @@ public partial class datum_sprite_accessory_facial_hair_croppedfullbeard : datum
     // tg: code/datums/sprite_accessories/facial_hair.dm:30
     public datum_sprite_accessory_facial_hair_croppedfullbeard()
     {
-        name = "Beard (Cropped Fullbeard)";
+        name = Tt.datum_sprite_accessory_facial_hair_croppedfullbeard.Text;
         icon_state = "facial_croppedfullbeard";
     }
 }
@@ -1954,7 +1955,7 @@ public partial class datum_sprite_accessory_facial_hair_gt : datum_sprite_access
     // tg: code/datums/sprite_accessories/facial_hair.dm:34
     public datum_sprite_accessory_facial_hair_gt()
     {
-        name = "Beard (Goatee)";
+        name = Tt.datum_sprite_accessory_facial_hair_gt.Text;
         icon_state = "facial_gt";
     }
 }
@@ -1966,7 +1967,7 @@ public partial class datum_sprite_accessory_facial_hair_hip : datum_sprite_acces
     // tg: code/datums/sprite_accessories/facial_hair.dm:38
     public datum_sprite_accessory_facial_hair_hip()
     {
-        name = "Beard (Hipster)";
+        name = Tt.datum_sprite_accessory_facial_hair_hip.Text;
         icon_state = "facial_hip";
     }
 }
@@ -1978,7 +1979,7 @@ public partial class datum_sprite_accessory_facial_hair_jensen : datum_sprite_ac
     // tg: code/datums/sprite_accessories/facial_hair.dm:42
     public datum_sprite_accessory_facial_hair_jensen()
     {
-        name = "Beard (Jensen)";
+        name = Tt.datum_sprite_accessory_facial_hair_jensen.Text;
         icon_state = "facial_jensen";
     }
 }
@@ -1990,7 +1991,7 @@ public partial class datum_sprite_accessory_facial_hair_neckbeard : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:46
     public datum_sprite_accessory_facial_hair_neckbeard()
     {
-        name = "Beard (Neckbeard)";
+        name = Tt.datum_sprite_accessory_facial_hair_neckbeard.Text;
         icon_state = "facial_neckbeard";
     }
 }
@@ -2002,7 +2003,7 @@ public partial class datum_sprite_accessory_facial_hair_vlongbeard : datum_sprit
     // tg: code/datums/sprite_accessories/facial_hair.dm:50
     public datum_sprite_accessory_facial_hair_vlongbeard()
     {
-        name = "Beard (Very Long)";
+        name = Tt.datum_sprite_accessory_facial_hair_vlongbeard.Text;
         icon_state = "facial_wise";
     }
 }
@@ -2014,7 +2015,7 @@ public partial class datum_sprite_accessory_facial_hair_muttonmus : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:54
     public datum_sprite_accessory_facial_hair_muttonmus()
     {
-        name = "Beard (Muttonmus)";
+        name = Tt.datum_sprite_accessory_facial_hair_muttonmus.Text;
         icon_state = "facial_muttonmus";
     }
 }
@@ -2026,7 +2027,7 @@ public partial class datum_sprite_accessory_facial_hair_martialartist : datum_sp
     // tg: code/datums/sprite_accessories/facial_hair.dm:58
     public datum_sprite_accessory_facial_hair_martialartist()
     {
-        name = "Beard (Martial Artist)";
+        name = Tt.datum_sprite_accessory_facial_hair_martialartist.Text;
         icon_state = "facial_martialartist";
         natural_spawn = 0;
     }
@@ -2039,7 +2040,7 @@ public partial class datum_sprite_accessory_facial_hair_chinlessbeard : datum_sp
     // tg: code/datums/sprite_accessories/facial_hair.dm:63
     public datum_sprite_accessory_facial_hair_chinlessbeard()
     {
-        name = "Beard (Chinless Beard)";
+        name = Tt.datum_sprite_accessory_facial_hair_chinlessbeard.Text;
         icon_state = "facial_chinlessbeard";
     }
 }
@@ -2051,7 +2052,7 @@ public partial class datum_sprite_accessory_facial_hair_moonshiner : datum_sprit
     // tg: code/datums/sprite_accessories/facial_hair.dm:67
     public datum_sprite_accessory_facial_hair_moonshiner()
     {
-        name = "Beard (Moonshiner)";
+        name = Tt.datum_sprite_accessory_facial_hair_moonshiner.Text;
         icon_state = "facial_moonshiner";
     }
 }
@@ -2063,7 +2064,7 @@ public partial class datum_sprite_accessory_facial_hair_longbeard : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:71
     public datum_sprite_accessory_facial_hair_longbeard()
     {
-        name = "Beard (Long)";
+        name = Tt.datum_sprite_accessory_facial_hair_longbeard.Text;
         icon_state = "facial_longbeard";
     }
 }
@@ -2075,7 +2076,7 @@ public partial class datum_sprite_accessory_facial_hair_volaju : datum_sprite_ac
     // tg: code/datums/sprite_accessories/facial_hair.dm:75
     public datum_sprite_accessory_facial_hair_volaju()
     {
-        name = "Beard (Volaju)";
+        name = Tt.datum_sprite_accessory_facial_hair_volaju.Text;
         icon_state = "facial_volaju";
     }
 }
@@ -2087,7 +2088,7 @@ public partial class datum_sprite_accessory_facial_hair_threeoclock : datum_spri
     // tg: code/datums/sprite_accessories/facial_hair.dm:79
     public datum_sprite_accessory_facial_hair_threeoclock()
     {
-        name = "Beard (Three o Clock Shadow)";
+        name = Tt.datum_sprite_accessory_facial_hair_threeoclock.Text;
         icon_state = "facial_3oclock";
     }
 }
@@ -2099,7 +2100,7 @@ public partial class datum_sprite_accessory_facial_hair_fiveoclock : datum_sprit
     // tg: code/datums/sprite_accessories/facial_hair.dm:83
     public datum_sprite_accessory_facial_hair_fiveoclock()
     {
-        name = "Beard (Five o Clock Shadow)";
+        name = Tt.datum_sprite_accessory_facial_hair_fiveoclock.Text;
         icon_state = "facial_fiveoclock";
     }
 }
@@ -2111,7 +2112,7 @@ public partial class datum_sprite_accessory_facial_hair_fiveoclockm : datum_spri
     // tg: code/datums/sprite_accessories/facial_hair.dm:87
     public datum_sprite_accessory_facial_hair_fiveoclockm()
     {
-        name = "Beard (Five o Clock Moustache)";
+        name = Tt.datum_sprite_accessory_facial_hair_fiveoclockm.Text;
         icon_state = "facial_5oclockmoustache";
     }
 }
@@ -2123,7 +2124,7 @@ public partial class datum_sprite_accessory_facial_hair_sevenoclock : datum_spri
     // tg: code/datums/sprite_accessories/facial_hair.dm:91
     public datum_sprite_accessory_facial_hair_sevenoclock()
     {
-        name = "Beard (Seven o Clock Shadow)";
+        name = Tt.datum_sprite_accessory_facial_hair_sevenoclock.Text;
         icon_state = "facial_7oclock";
     }
 }
@@ -2135,7 +2136,7 @@ public partial class datum_sprite_accessory_facial_hair_sevenoclockm : datum_spr
     // tg: code/datums/sprite_accessories/facial_hair.dm:95
     public datum_sprite_accessory_facial_hair_sevenoclockm()
     {
-        name = "Beard (Seven o Clock Moustache)";
+        name = Tt.datum_sprite_accessory_facial_hair_sevenoclockm.Text;
         icon_state = "facial_7oclockmoustache";
     }
 }
@@ -2147,7 +2148,7 @@ public partial class datum_sprite_accessory_facial_hair_moustache : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:99
     public datum_sprite_accessory_facial_hair_moustache()
     {
-        name = "Moustache";
+        name = Tt.datum_sprite_accessory_facial_hair_moustache.Text;
         icon_state = "facial_moustache";
     }
 }
@@ -2159,7 +2160,7 @@ public partial class datum_sprite_accessory_facial_hair_pencilstache : datum_spr
     // tg: code/datums/sprite_accessories/facial_hair.dm:103
     public datum_sprite_accessory_facial_hair_pencilstache()
     {
-        name = "Moustache (Pencilstache)";
+        name = Tt.datum_sprite_accessory_facial_hair_pencilstache.Text;
         icon_state = "facial_pencilstache";
     }
 }
@@ -2171,7 +2172,7 @@ public partial class datum_sprite_accessory_facial_hair_smallstache : datum_spri
     // tg: code/datums/sprite_accessories/facial_hair.dm:107
     public datum_sprite_accessory_facial_hair_smallstache()
     {
-        name = "Moustache (Smallstache)";
+        name = Tt.datum_sprite_accessory_facial_hair_smallstache.Text;
         icon_state = "facial_smallstache";
     }
 }
@@ -2183,7 +2184,7 @@ public partial class datum_sprite_accessory_facial_hair_walrus : datum_sprite_ac
     // tg: code/datums/sprite_accessories/facial_hair.dm:111
     public datum_sprite_accessory_facial_hair_walrus()
     {
-        name = "Moustache (Walrus)";
+        name = Tt.datum_sprite_accessory_facial_hair_walrus.Text;
         icon_state = "facial_walrus";
     }
 }
@@ -2195,7 +2196,7 @@ public partial class datum_sprite_accessory_facial_hair_fu : datum_sprite_access
     // tg: code/datums/sprite_accessories/facial_hair.dm:115
     public datum_sprite_accessory_facial_hair_fu()
     {
-        name = "Moustache (Fu Manchu)";
+        name = Tt.datum_sprite_accessory_facial_hair_fu.Text;
         icon_state = "facial_fumanchu";
     }
 }
@@ -2207,7 +2208,7 @@ public partial class datum_sprite_accessory_facial_hair_hogan : datum_sprite_acc
     // tg: code/datums/sprite_accessories/facial_hair.dm:119
     public datum_sprite_accessory_facial_hair_hogan()
     {
-        name = "Moustache (Hulk Hogan)";
+        name = Tt.datum_sprite_accessory_facial_hair_hogan.Text;
         icon_state = "facial_hogan";
     }
 }
@@ -2219,7 +2220,7 @@ public partial class datum_sprite_accessory_facial_hair_selleck : datum_sprite_a
     // tg: code/datums/sprite_accessories/facial_hair.dm:123
     public datum_sprite_accessory_facial_hair_selleck()
     {
-        name = "Moustache (Selleck)";
+        name = Tt.datum_sprite_accessory_facial_hair_selleck.Text;
         icon_state = "facial_selleck";
     }
 }
@@ -2231,7 +2232,7 @@ public partial class datum_sprite_accessory_facial_hair_chaplin : datum_sprite_a
     // tg: code/datums/sprite_accessories/facial_hair.dm:127
     public datum_sprite_accessory_facial_hair_chaplin()
     {
-        name = "Moustache (Square)";
+        name = Tt.datum_sprite_accessory_facial_hair_chaplin.Text;
         icon_state = "facial_chaplin";
     }
 }
@@ -2243,7 +2244,7 @@ public partial class datum_sprite_accessory_facial_hair_vandyke : datum_sprite_a
     // tg: code/datums/sprite_accessories/facial_hair.dm:131
     public datum_sprite_accessory_facial_hair_vandyke()
     {
-        name = "Moustache (Van Dyke)";
+        name = Tt.datum_sprite_accessory_facial_hair_vandyke.Text;
         icon_state = "facial_vandyke";
     }
 }
@@ -2255,7 +2256,7 @@ public partial class datum_sprite_accessory_facial_hair_watson : datum_sprite_ac
     // tg: code/datums/sprite_accessories/facial_hair.dm:135
     public datum_sprite_accessory_facial_hair_watson()
     {
-        name = "Moustache (Watson)";
+        name = Tt.datum_sprite_accessory_facial_hair_watson.Text;
         icon_state = "facial_watson";
     }
 }
@@ -2267,7 +2268,7 @@ public partial class datum_sprite_accessory_facial_hair_handlebar : datum_sprite
     // tg: code/datums/sprite_accessories/facial_hair.dm:139
     public datum_sprite_accessory_facial_hair_handlebar()
     {
-        name = "Moustache (Handlebar)";
+        name = Tt.datum_sprite_accessory_facial_hair_handlebar.Text;
         icon_state = "facial_handlebar";
     }
 }
@@ -2279,7 +2280,7 @@ public partial class datum_sprite_accessory_facial_hair_handlebar2 : datum_sprit
     // tg: code/datums/sprite_accessories/facial_hair.dm:143
     public datum_sprite_accessory_facial_hair_handlebar2()
     {
-        name = "Moustache (Handlebar 2)";
+        name = Tt.datum_sprite_accessory_facial_hair_handlebar2.Text;
         icon_state = "facial_handlebar2";
     }
 }
@@ -2291,7 +2292,7 @@ public partial class datum_sprite_accessory_facial_hair_elvis : datum_sprite_acc
     // tg: code/datums/sprite_accessories/facial_hair.dm:147
     public datum_sprite_accessory_facial_hair_elvis()
     {
-        name = "Sideburns (Elvis)";
+        name = Tt.datum_sprite_accessory_facial_hair_elvis.Text;
         icon_state = "facial_elvis";
     }
 }
@@ -2303,7 +2304,7 @@ public partial class datum_sprite_accessory_facial_hair_mutton : datum_sprite_ac
     // tg: code/datums/sprite_accessories/facial_hair.dm:151
     public datum_sprite_accessory_facial_hair_mutton()
     {
-        name = "Sideburns (Mutton Chops)";
+        name = Tt.datum_sprite_accessory_facial_hair_mutton.Text;
         icon_state = "facial_mutton";
     }
 }
@@ -2315,7 +2316,7 @@ public partial class datum_sprite_accessory_facial_hair_sideburn : datum_sprite_
     // tg: code/datums/sprite_accessories/facial_hair.dm:155
     public datum_sprite_accessory_facial_hair_sideburn()
     {
-        name = "Sideburns";
+        name = Tt.datum_sprite_accessory_facial_hair_sideburn.Text;
         icon_state = "facial_sideburn";
     }
 }
@@ -2327,7 +2328,7 @@ public partial class datum_sprite_accessory_facial_hair_shaved : datum_sprite_ac
     // tg: code/datums/sprite_accessories/facial_hair.dm:159
     public datum_sprite_accessory_facial_hair_shaved()
     {
-        name = "Shaved";
+        name = Tt.datum_sprite_accessory_facial_hair_shaved.Text;
         icon_state = "None";
         gender = "neuter";
     }
@@ -2351,7 +2352,7 @@ public partial class datum_sprite_accessory_frills_simple : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/frills.dm:5
     public datum_sprite_accessory_frills_simple()
     {
-        name = "Simple";
+        name = Tt.datum_sprite_accessory_frills_simple.Text;
         icon_state = "simple";
     }
 }
@@ -2363,7 +2364,7 @@ public partial class datum_sprite_accessory_frills_short : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/frills.dm:9
     public datum_sprite_accessory_frills_short()
     {
-        name = "Short";
+        name = Tt.datum_sprite_accessory_frills_short.Text;
         icon_state = "short";
     }
 }
@@ -2375,7 +2376,7 @@ public partial class datum_sprite_accessory_frills_aquatic : datum_sprite_access
     // tg: code/datums/sprite_accessories/frills.dm:13
     public datum_sprite_accessory_frills_aquatic()
     {
-        name = "Aquatic";
+        name = Tt.datum_sprite_accessory_frills_aquatic.Text;
         icon_state = "aqua";
     }
 }
@@ -2401,7 +2402,7 @@ public partial class datum_sprite_accessory_hair_afro : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:113
     public datum_sprite_accessory_hair_afro()
     {
-        name = "Afro";
+        name = Tt.datum_sprite_accessory_hair_afro.Text;
         icon_state = "hair_afro";
     }
 }
@@ -2413,7 +2414,7 @@ public partial class datum_sprite_accessory_hair_afro2 : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:117
     public datum_sprite_accessory_hair_afro2()
     {
-        name = "Afro 2";
+        name = Tt.datum_sprite_accessory_hair_afro2.Text;
         icon_state = "hair_afro2";
     }
 }
@@ -2425,7 +2426,7 @@ public partial class datum_sprite_accessory_hair_afro_large : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:121
     public datum_sprite_accessory_hair_afro_large()
     {
-        name = "Afro (Large)";
+        name = Tt.datum_sprite_accessory_hair_afro_large.Text;
         icon_state = "hair_bigafro";
         natural_spawn = 0;
     }
@@ -2438,7 +2439,7 @@ public partial class datum_sprite_accessory_hair_afro_over_eyes : datum_sprite_a
     // tg: code/datums/sprite_accessories/hair.dm:126
     public datum_sprite_accessory_hair_afro_over_eyes()
     {
-        name = "Afro (Over Eyes)";
+        name = Tt.datum_sprite_accessory_hair_afro_over_eyes.Text;
         icon_state = "hair_afro_over_eyes";
     }
 }
@@ -2450,7 +2451,7 @@ public partial class datum_sprite_accessory_hair_afrothreequarters : datum_sprit
     // tg: code/datums/sprite_accessories/hair.dm:130
     public datum_sprite_accessory_hair_afrothreequarters()
     {
-        name = "Afro (Three Quarters)";
+        name = Tt.datum_sprite_accessory_hair_afrothreequarters.Text;
         icon_state = "hair_afro_three_quarters";
     }
 }
@@ -2462,7 +2463,7 @@ public partial class datum_sprite_accessory_hair_afro_huge : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:134
     public datum_sprite_accessory_hair_afro_huge()
     {
-        name = "Afro (Huge)";
+        name = Tt.datum_sprite_accessory_hair_afro_huge.Text;
         icon_state = "hair_hugeafro";
         y_offset = 6;
         natural_spawn = 0;
@@ -2476,7 +2477,7 @@ public partial class datum_sprite_accessory_hair_allthefuzz : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:140
     public datum_sprite_accessory_hair_allthefuzz()
     {
-        name = "All The Fuzz";
+        name = Tt.datum_sprite_accessory_hair_allthefuzz.Text;
         icon_state = "hair_allthefuzz";
     }
 }
@@ -2488,7 +2489,7 @@ public partial class datum_sprite_accessory_hair_antenna : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:144
     public datum_sprite_accessory_hair_antenna()
     {
-        name = "Ahoge";
+        name = Tt.datum_sprite_accessory_hair_antenna.Text;
         icon_state = "hair_antenna";
     }
 
@@ -2507,7 +2508,7 @@ public partial class datum_sprite_accessory_hair_animeprotag : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:149
     public datum_sprite_accessory_hair_animeprotag()
     {
-        name = "Anime Protagonist";
+        name = Tt.datum_sprite_accessory_hair_animeprotag.Text;
         icon_state = "hair_anime_protag";
     }
 }
@@ -2519,7 +2520,7 @@ public partial class datum_sprite_accessory_hair_bald : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:153
     public datum_sprite_accessory_hair_bald()
     {
-        name = "Bald";
+        name = Tt.datum_sprite_accessory_hair_bald.Text;
         icon_state = null;
     }
 }
@@ -2531,7 +2532,7 @@ public partial class datum_sprite_accessory_hair_balding : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:157
     public datum_sprite_accessory_hair_balding()
     {
-        name = "Balding Hair";
+        name = Tt.datum_sprite_accessory_hair_balding.Text;
         icon_state = "hair_e";
     }
 }
@@ -2543,7 +2544,7 @@ public partial class datum_sprite_accessory_hair_bedhead : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:161
     public datum_sprite_accessory_hair_bedhead()
     {
-        name = "Bedhead";
+        name = Tt.datum_sprite_accessory_hair_bedhead.Text;
         icon_state = "hair_bedhead";
     }
 }
@@ -2555,7 +2556,7 @@ public partial class datum_sprite_accessory_hair_bedhead2 : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:165
     public datum_sprite_accessory_hair_bedhead2()
     {
-        name = "Bedhead 2";
+        name = Tt.datum_sprite_accessory_hair_bedhead2.Text;
         icon_state = "hair_bedheadv2";
     }
 }
@@ -2567,7 +2568,7 @@ public partial class datum_sprite_accessory_hair_bedhead3 : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:169
     public datum_sprite_accessory_hair_bedhead3()
     {
-        name = "Bedhead 3";
+        name = Tt.datum_sprite_accessory_hair_bedhead3.Text;
         icon_state = "hair_bedheadv3";
     }
 }
@@ -2579,7 +2580,7 @@ public partial class datum_sprite_accessory_hair_bedheadv4 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:173
     public datum_sprite_accessory_hair_bedheadv4()
     {
-        name = "Bedhead 4x";
+        name = Tt.datum_sprite_accessory_hair_bedheadv4.Text;
         icon_state = "hair_bedheadv4";
     }
 }
@@ -2591,7 +2592,7 @@ public partial class datum_sprite_accessory_hair_bedheadlong : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:177
     public datum_sprite_accessory_hair_bedheadlong()
     {
-        name = "Long Bedhead";
+        name = Tt.datum_sprite_accessory_hair_bedheadlong.Text;
         icon_state = "hair_long_bedhead";
     }
 }
@@ -2603,7 +2604,7 @@ public partial class datum_sprite_accessory_hair_bedheadfloorlength : datum_spri
     // tg: code/datums/sprite_accessories/hair.dm:181
     public datum_sprite_accessory_hair_bedheadfloorlength()
     {
-        name = "Floorlength Bedhead";
+        name = Tt.datum_sprite_accessory_hair_bedheadfloorlength.Text;
         icon_state = "hair_floorlength_bedhead";
         natural_spawn = 0;
     }
@@ -2616,7 +2617,7 @@ public partial class datum_sprite_accessory_hair_badlycut : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:186
     public datum_sprite_accessory_hair_badlycut()
     {
-        name = "Shorter Long Bedhead";
+        name = Tt.datum_sprite_accessory_hair_badlycut.Text;
         icon_state = "hair_verybadlycut";
     }
 }
@@ -2628,7 +2629,7 @@ public partial class datum_sprite_accessory_hair_beehive : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:190
     public datum_sprite_accessory_hair_beehive()
     {
-        name = "Beehive";
+        name = Tt.datum_sprite_accessory_hair_beehive.Text;
         icon_state = "hair_beehive";
     }
 }
@@ -2640,7 +2641,7 @@ public partial class datum_sprite_accessory_hair_beehive2 : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:194
     public datum_sprite_accessory_hair_beehive2()
     {
-        name = "Beehive 2";
+        name = Tt.datum_sprite_accessory_hair_beehive2.Text;
         icon_state = "hair_beehivev2";
     }
 }
@@ -2652,7 +2653,7 @@ public partial class datum_sprite_accessory_hair_bob : datum_sprite_accessory_ha
     // tg: code/datums/sprite_accessories/hair.dm:198
     public datum_sprite_accessory_hair_bob()
     {
-        name = "Bob Hair";
+        name = Tt.datum_sprite_accessory_hair_bob.Text;
         icon_state = "hair_bob";
     }
 }
@@ -2664,7 +2665,7 @@ public partial class datum_sprite_accessory_hair_bob2 : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:202
     public datum_sprite_accessory_hair_bob2()
     {
-        name = "Bob Hair 2";
+        name = Tt.datum_sprite_accessory_hair_bob2.Text;
         icon_state = "hair_bob2";
     }
 }
@@ -2676,7 +2677,7 @@ public partial class datum_sprite_accessory_hair_bob3 : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:206
     public datum_sprite_accessory_hair_bob3()
     {
-        name = "Bob Hair 3";
+        name = Tt.datum_sprite_accessory_hair_bob3.Text;
         icon_state = "hair_bobcut";
     }
 }
@@ -2688,7 +2689,7 @@ public partial class datum_sprite_accessory_hair_bob4 : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:210
     public datum_sprite_accessory_hair_bob4()
     {
-        name = "Bob Hair 4";
+        name = Tt.datum_sprite_accessory_hair_bob4.Text;
         icon_state = "hair_bob4";
     }
 }
@@ -2700,7 +2701,7 @@ public partial class datum_sprite_accessory_hair_bobcurl : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:214
     public datum_sprite_accessory_hair_bobcurl()
     {
-        name = "Bobcurl";
+        name = Tt.datum_sprite_accessory_hair_bobcurl.Text;
         icon_state = "hair_bobcurl";
     }
 }
@@ -2712,7 +2713,7 @@ public partial class datum_sprite_accessory_hair_boddicker : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:218
     public datum_sprite_accessory_hair_boddicker()
     {
-        name = "Boddicker";
+        name = Tt.datum_sprite_accessory_hair_boddicker.Text;
         icon_state = "hair_boddicker";
     }
 }
@@ -2724,7 +2725,7 @@ public partial class datum_sprite_accessory_hair_bowlcut : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:222
     public datum_sprite_accessory_hair_bowlcut()
     {
-        name = "Bowlcut";
+        name = Tt.datum_sprite_accessory_hair_bowlcut.Text;
         icon_state = "hair_bowlcut";
     }
 }
@@ -2736,7 +2737,7 @@ public partial class datum_sprite_accessory_hair_bowlcut2 : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:226
     public datum_sprite_accessory_hair_bowlcut2()
     {
-        name = "Bowlcut 2";
+        name = Tt.datum_sprite_accessory_hair_bowlcut2.Text;
         icon_state = "hair_bowlcut2";
     }
 }
@@ -2748,7 +2749,7 @@ public partial class datum_sprite_accessory_hair_bowlcutovereyes : datum_sprite_
     // tg: code/datums/sprite_accessories/hair.dm:230
     public datum_sprite_accessory_hair_bowlcutovereyes()
     {
-        name = "Bowl Cut Over Eyes";
+        name = Tt.datum_sprite_accessory_hair_bowlcutovereyes.Text;
         icon_state = "hair_bowlcut_over_eyes";
     }
 }
@@ -2760,7 +2761,7 @@ public partial class datum_sprite_accessory_hair_braid : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:234
     public datum_sprite_accessory_hair_braid()
     {
-        name = "Braid (Floorlength)";
+        name = Tt.datum_sprite_accessory_hair_braid.Text;
         icon_state = "hair_braid";
     }
 
@@ -2780,7 +2781,7 @@ public partial class datum_sprite_accessory_hair_braided : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:240
     public datum_sprite_accessory_hair_braided()
     {
-        name = "Braided";
+        name = Tt.datum_sprite_accessory_hair_braided.Text;
         icon_state = "hair_braided";
     }
 }
@@ -2792,7 +2793,7 @@ public partial class datum_sprite_accessory_hair_front_braid : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:244
     public datum_sprite_accessory_hair_front_braid()
     {
-        name = "Braided Front";
+        name = Tt.datum_sprite_accessory_hair_front_braid.Text;
         icon_state = "hair_braidfront";
     }
 
@@ -2812,7 +2813,7 @@ public partial class datum_sprite_accessory_hair_not_floorlength_braid : datum_s
     // tg: code/datums/sprite_accessories/hair.dm:250
     public datum_sprite_accessory_hair_not_floorlength_braid()
     {
-        name = "Braid (High)";
+        name = Tt.datum_sprite_accessory_hair_not_floorlength_braid.Text;
         icon_state = "hair_braid2";
     }
 
@@ -2832,7 +2833,7 @@ public partial class datum_sprite_accessory_hair_lowbraid : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:256
     public datum_sprite_accessory_hair_lowbraid()
     {
-        name = "Braid (Low)";
+        name = Tt.datum_sprite_accessory_hair_lowbraid.Text;
         icon_state = "hair_hbraid";
     }
 }
@@ -2844,7 +2845,7 @@ public partial class datum_sprite_accessory_hair_shortbraid : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:260
     public datum_sprite_accessory_hair_shortbraid()
     {
-        name = "Braid (Short)";
+        name = Tt.datum_sprite_accessory_hair_shortbraid.Text;
         icon_state = "hair_shortbraid";
     }
 
@@ -2864,7 +2865,7 @@ public partial class datum_sprite_accessory_hair_braidtail : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:266
     public datum_sprite_accessory_hair_braidtail()
     {
-        name = "Braided Tail";
+        name = Tt.datum_sprite_accessory_hair_braidtail.Text;
         icon_state = "hair_braidtail";
     }
 
@@ -2884,7 +2885,7 @@ public partial class datum_sprite_accessory_hair_bun : datum_sprite_accessory_ha
     // tg: code/datums/sprite_accessories/hair.dm:272
     public datum_sprite_accessory_hair_bun()
     {
-        name = "Bun Head";
+        name = Tt.datum_sprite_accessory_hair_bun.Text;
         icon_state = "hair_bun";
     }
 }
@@ -2896,7 +2897,7 @@ public partial class datum_sprite_accessory_hair_bun2 : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:276
     public datum_sprite_accessory_hair_bun2()
     {
-        name = "Bun Head 2";
+        name = Tt.datum_sprite_accessory_hair_bun2.Text;
         icon_state = "hair_bunhead2";
     }
 
@@ -2916,7 +2917,7 @@ public partial class datum_sprite_accessory_hair_bun3 : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:282
     public datum_sprite_accessory_hair_bun3()
     {
-        name = "Bun Head 3";
+        name = Tt.datum_sprite_accessory_hair_bun3.Text;
         icon_state = "hair_bun3";
     }
 }
@@ -2928,7 +2929,7 @@ public partial class datum_sprite_accessory_hair_largebun : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:286
     public datum_sprite_accessory_hair_largebun()
     {
-        name = "Bun (Large)";
+        name = Tt.datum_sprite_accessory_hair_largebun.Text;
         icon_state = "hair_largebun";
     }
 }
@@ -2940,7 +2941,7 @@ public partial class datum_sprite_accessory_hair_manbun : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:290
     public datum_sprite_accessory_hair_manbun()
     {
-        name = "Bun (Manbun)";
+        name = Tt.datum_sprite_accessory_hair_manbun.Text;
         icon_state = "hair_manbun";
     }
 
@@ -2960,7 +2961,7 @@ public partial class datum_sprite_accessory_hair_tightbun : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:296
     public datum_sprite_accessory_hair_tightbun()
     {
-        name = "Bun (Tight)";
+        name = Tt.datum_sprite_accessory_hair_tightbun.Text;
         icon_state = "hair_tightbun";
     }
 }
@@ -2972,7 +2973,7 @@ public partial class datum_sprite_accessory_hair_business : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:300
     public datum_sprite_accessory_hair_business()
     {
-        name = "Business Hair";
+        name = Tt.datum_sprite_accessory_hair_business.Text;
         icon_state = "hair_business";
     }
 }
@@ -2984,7 +2985,7 @@ public partial class datum_sprite_accessory_hair_business2 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:304
     public datum_sprite_accessory_hair_business2()
     {
-        name = "Business Hair 2";
+        name = Tt.datum_sprite_accessory_hair_business2.Text;
         icon_state = "hair_business2";
     }
 }
@@ -2996,7 +2997,7 @@ public partial class datum_sprite_accessory_hair_business3 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:308
     public datum_sprite_accessory_hair_business3()
     {
-        name = "Business Hair 3";
+        name = Tt.datum_sprite_accessory_hair_business3.Text;
         icon_state = "hair_business3";
     }
 }
@@ -3008,7 +3009,7 @@ public partial class datum_sprite_accessory_hair_business4 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:312
     public datum_sprite_accessory_hair_business4()
     {
-        name = "Business Hair 4";
+        name = Tt.datum_sprite_accessory_hair_business4.Text;
         icon_state = "hair_business4";
     }
 }
@@ -3020,7 +3021,7 @@ public partial class datum_sprite_accessory_hair_buzz : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:316
     public datum_sprite_accessory_hair_buzz()
     {
-        name = "Buzzcut";
+        name = Tt.datum_sprite_accessory_hair_buzz.Text;
         icon_state = "hair_buzzcut";
     }
 }
@@ -3032,7 +3033,7 @@ public partial class datum_sprite_accessory_hair_chinbob : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:320
     public datum_sprite_accessory_hair_chinbob()
     {
-        name = "Chin-Length Bob Cut";
+        name = Tt.datum_sprite_accessory_hair_chinbob.Text;
         icon_state = "hair_chinbob";
     }
 }
@@ -3044,7 +3045,7 @@ public partial class datum_sprite_accessory_hair_comet : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:324
     public datum_sprite_accessory_hair_comet()
     {
-        name = "Comet";
+        name = Tt.datum_sprite_accessory_hair_comet.Text;
         icon_state = "hair_comet";
     }
 }
@@ -3056,7 +3057,7 @@ public partial class datum_sprite_accessory_hair_cia : datum_sprite_accessory_ha
     // tg: code/datums/sprite_accessories/hair.dm:328
     public datum_sprite_accessory_hair_cia()
     {
-        name = "CIA";
+        name = Tt.datum_sprite_accessory_hair_cia.Text;
         icon_state = "hair_cia";
     }
 }
@@ -3068,7 +3069,7 @@ public partial class datum_sprite_accessory_hair_coffeehouse : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:332
     public datum_sprite_accessory_hair_coffeehouse()
     {
-        name = "Coffee House";
+        name = Tt.datum_sprite_accessory_hair_coffeehouse.Text;
         icon_state = "hair_coffeehouse";
     }
 }
@@ -3080,7 +3081,7 @@ public partial class datum_sprite_accessory_hair_coily : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:336
     public datum_sprite_accessory_hair_coily()
     {
-        name = "Coily";
+        name = Tt.datum_sprite_accessory_hair_coily.Text;
         icon_state = "hair_coily";
     }
 }
@@ -3092,7 +3093,7 @@ public partial class datum_sprite_accessory_hair_combover : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:340
     public datum_sprite_accessory_hair_combover()
     {
-        name = "Combover";
+        name = Tt.datum_sprite_accessory_hair_combover.Text;
         icon_state = "hair_combover";
     }
 }
@@ -3104,7 +3105,7 @@ public partial class datum_sprite_accessory_hair_cornrows1 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:344
     public datum_sprite_accessory_hair_cornrows1()
     {
-        name = "Cornrows";
+        name = Tt.datum_sprite_accessory_hair_cornrows1.Text;
         icon_state = "hair_cornrows";
     }
 }
@@ -3116,7 +3117,7 @@ public partial class datum_sprite_accessory_hair_cornrows2 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:348
     public datum_sprite_accessory_hair_cornrows2()
     {
-        name = "Cornrows 2";
+        name = Tt.datum_sprite_accessory_hair_cornrows2.Text;
         icon_state = "hair_cornrows2";
     }
 }
@@ -3128,7 +3129,7 @@ public partial class datum_sprite_accessory_hair_cornrowbun : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:352
     public datum_sprite_accessory_hair_cornrowbun()
     {
-        name = "Cornrow Bun";
+        name = Tt.datum_sprite_accessory_hair_cornrowbun.Text;
         icon_state = "hair_cornrowbun";
     }
 }
@@ -3140,7 +3141,7 @@ public partial class datum_sprite_accessory_hair_cornrowbraid : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:356
     public datum_sprite_accessory_hair_cornrowbraid()
     {
-        name = "Cornrow Braid";
+        name = Tt.datum_sprite_accessory_hair_cornrowbraid.Text;
         icon_state = "hair_cornrowbraid";
     }
 }
@@ -3152,7 +3153,7 @@ public partial class datum_sprite_accessory_hair_cornrowdualtail : datum_sprite_
     // tg: code/datums/sprite_accessories/hair.dm:360
     public datum_sprite_accessory_hair_cornrowdualtail()
     {
-        name = "Cornrow Tail";
+        name = Tt.datum_sprite_accessory_hair_cornrowdualtail.Text;
         icon_state = "hair_cornrowtail";
     }
 
@@ -3172,7 +3173,7 @@ public partial class datum_sprite_accessory_hair_crew : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:366
     public datum_sprite_accessory_hair_crew()
     {
-        name = "Crewcut";
+        name = Tt.datum_sprite_accessory_hair_crew.Text;
         icon_state = "hair_crewcut";
     }
 }
@@ -3184,7 +3185,7 @@ public partial class datum_sprite_accessory_hair_curls : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:370
     public datum_sprite_accessory_hair_curls()
     {
-        name = "Curls";
+        name = Tt.datum_sprite_accessory_hair_curls.Text;
         icon_state = "hair_curls";
     }
 }
@@ -3196,7 +3197,7 @@ public partial class datum_sprite_accessory_hair_curtains : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:374
     public datum_sprite_accessory_hair_curtains()
     {
-        name = "Curtains";
+        name = Tt.datum_sprite_accessory_hair_curtains.Text;
         icon_state = "hair_curtains";
     }
 }
@@ -3208,7 +3209,7 @@ public partial class datum_sprite_accessory_hair_cut : datum_sprite_accessory_ha
     // tg: code/datums/sprite_accessories/hair.dm:378
     public datum_sprite_accessory_hair_cut()
     {
-        name = "Cut Hair";
+        name = Tt.datum_sprite_accessory_hair_cut.Text;
         icon_state = "hair_c";
     }
 }
@@ -3220,7 +3221,7 @@ public partial class datum_sprite_accessory_hair_dandpompadour : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:382
     public datum_sprite_accessory_hair_dandpompadour()
     {
-        name = "Dandy Pompadour";
+        name = Tt.datum_sprite_accessory_hair_dandpompadour.Text;
         icon_state = "hair_dandypompadour";
     }
 }
@@ -3232,7 +3233,7 @@ public partial class datum_sprite_accessory_hair_devillock : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:386
     public datum_sprite_accessory_hair_devillock()
     {
-        name = "Devil Lock";
+        name = Tt.datum_sprite_accessory_hair_devillock.Text;
         icon_state = "hair_devilock";
     }
 }
@@ -3244,7 +3245,7 @@ public partial class datum_sprite_accessory_hair_doublebun : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:390
     public datum_sprite_accessory_hair_doublebun()
     {
-        name = "Double Bun";
+        name = Tt.datum_sprite_accessory_hair_doublebun.Text;
         icon_state = "hair_doublebun";
     }
 
@@ -3264,7 +3265,7 @@ public partial class datum_sprite_accessory_hair_doubledrills : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:396
     public datum_sprite_accessory_hair_doubledrills()
     {
-        name = "Double Drills";
+        name = Tt.datum_sprite_accessory_hair_doubledrills.Text;
         icon_state = "hair_double_drills";
     }
 
@@ -3284,7 +3285,7 @@ public partial class datum_sprite_accessory_hair_dreadlocks : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:402
     public datum_sprite_accessory_hair_dreadlocks()
     {
-        name = "Dreadlocks";
+        name = Tt.datum_sprite_accessory_hair_dreadlocks.Text;
         icon_state = "hair_dreads";
     }
 }
@@ -3296,7 +3297,7 @@ public partial class datum_sprite_accessory_hair_drillhair : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:406
     public datum_sprite_accessory_hair_drillhair()
     {
-        name = "Drillruru";
+        name = Tt.datum_sprite_accessory_hair_drillhair.Text;
         icon_state = "hair_drillruru";
     }
 
@@ -3316,7 +3317,7 @@ public partial class datum_sprite_accessory_hair_drillhairextended : datum_sprit
     // tg: code/datums/sprite_accessories/hair.dm:412
     public datum_sprite_accessory_hair_drillhairextended()
     {
-        name = "Drill Hair (Extended)";
+        name = Tt.datum_sprite_accessory_hair_drillhairextended.Text;
         icon_state = "hair_drillhairextended";
     }
 
@@ -3336,7 +3337,7 @@ public partial class datum_sprite_accessory_hair_emo : datum_sprite_accessory_ha
     // tg: code/datums/sprite_accessories/hair.dm:418
     public datum_sprite_accessory_hair_emo()
     {
-        name = "Emo";
+        name = Tt.datum_sprite_accessory_hair_emo.Text;
         icon_state = "hair_emo";
     }
 }
@@ -3348,7 +3349,7 @@ public partial class datum_sprite_accessory_hair_emofrine : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:422
     public datum_sprite_accessory_hair_emofrine()
     {
-        name = "Emo Fringe";
+        name = Tt.datum_sprite_accessory_hair_emofrine.Text;
         icon_state = "hair_emofringe";
     }
 }
@@ -3360,7 +3361,7 @@ public partial class datum_sprite_accessory_hair_nofade : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:426
     public datum_sprite_accessory_hair_nofade()
     {
-        name = "Fade (None)";
+        name = Tt.datum_sprite_accessory_hair_nofade.Text;
         icon_state = "hair_nofade";
     }
 }
@@ -3372,7 +3373,7 @@ public partial class datum_sprite_accessory_hair_highfade : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:430
     public datum_sprite_accessory_hair_highfade()
     {
-        name = "Fade (High)";
+        name = Tt.datum_sprite_accessory_hair_highfade.Text;
         icon_state = "hair_highfade";
     }
 }
@@ -3384,7 +3385,7 @@ public partial class datum_sprite_accessory_hair_medfade : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:434
     public datum_sprite_accessory_hair_medfade()
     {
-        name = "Fade (Medium)";
+        name = Tt.datum_sprite_accessory_hair_medfade.Text;
         icon_state = "hair_medfade";
     }
 }
@@ -3396,7 +3397,7 @@ public partial class datum_sprite_accessory_hair_lowfade : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:438
     public datum_sprite_accessory_hair_lowfade()
     {
-        name = "Fade (Low)";
+        name = Tt.datum_sprite_accessory_hair_lowfade.Text;
         icon_state = "hair_lowfade";
     }
 }
@@ -3408,7 +3409,7 @@ public partial class datum_sprite_accessory_hair_baldfade : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:442
     public datum_sprite_accessory_hair_baldfade()
     {
-        name = "Fade (Bald)";
+        name = Tt.datum_sprite_accessory_hair_baldfade.Text;
         icon_state = "hair_baldfade";
     }
 }
@@ -3420,7 +3421,7 @@ public partial class datum_sprite_accessory_hair_feather : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:446
     public datum_sprite_accessory_hair_feather()
     {
-        name = "Feather";
+        name = Tt.datum_sprite_accessory_hair_feather.Text;
         icon_state = "hair_feather";
     }
 }
@@ -3432,7 +3433,7 @@ public partial class datum_sprite_accessory_hair_father : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:450
     public datum_sprite_accessory_hair_father()
     {
-        name = "Father";
+        name = Tt.datum_sprite_accessory_hair_father.Text;
         icon_state = "hair_father";
     }
 }
@@ -3444,7 +3445,7 @@ public partial class datum_sprite_accessory_hair_sargeant : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:454
     public datum_sprite_accessory_hair_sargeant()
     {
-        name = "Flat Top";
+        name = Tt.datum_sprite_accessory_hair_sargeant.Text;
         icon_state = "hair_sargeant";
     }
 }
@@ -3456,7 +3457,7 @@ public partial class datum_sprite_accessory_hair_flair : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:458
     public datum_sprite_accessory_hair_flair()
     {
-        name = "Flair";
+        name = Tt.datum_sprite_accessory_hair_flair.Text;
         icon_state = "hair_flair";
     }
 }
@@ -3468,7 +3469,7 @@ public partial class datum_sprite_accessory_hair_bigflattop : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:462
     public datum_sprite_accessory_hair_bigflattop()
     {
-        name = "Flat Top (Big)";
+        name = Tt.datum_sprite_accessory_hair_bigflattop.Text;
         icon_state = "hair_bigflattop";
         natural_spawn = 0;
     }
@@ -3481,7 +3482,7 @@ public partial class datum_sprite_accessory_hair_flow_hair : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:467
     public datum_sprite_accessory_hair_flow_hair()
     {
-        name = "Flow Hair";
+        name = Tt.datum_sprite_accessory_hair_flow_hair.Text;
         icon_state = "hair_f";
     }
 }
@@ -3493,7 +3494,7 @@ public partial class datum_sprite_accessory_hair_fluffymess : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:471
     public datum_sprite_accessory_hair_fluffymess()
     {
-        name = "Fluffy Mess";
+        name = Tt.datum_sprite_accessory_hair_fluffymess.Text;
         icon_state = "hair_fluffy_mess";
     }
 }
@@ -3505,7 +3506,7 @@ public partial class datum_sprite_accessory_hair_frizzysidecut : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:475
     public datum_sprite_accessory_hair_frizzysidecut()
     {
-        name = "Frizzy Sidecut";
+        name = Tt.datum_sprite_accessory_hair_frizzysidecut.Text;
         icon_state = "hair_frizzy_sidecut";
     }
 }
@@ -3517,7 +3518,7 @@ public partial class datum_sprite_accessory_hair_gelled : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:479
     public datum_sprite_accessory_hair_gelled()
     {
-        name = "Gelled Back";
+        name = Tt.datum_sprite_accessory_hair_gelled.Text;
         icon_state = "hair_gelled";
     }
 }
@@ -3529,7 +3530,7 @@ public partial class datum_sprite_accessory_hair_gentle : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:483
     public datum_sprite_accessory_hair_gentle()
     {
-        name = "Gentle";
+        name = Tt.datum_sprite_accessory_hair_gentle.Text;
         icon_state = "hair_gentle";
     }
 }
@@ -3541,7 +3542,7 @@ public partial class datum_sprite_accessory_hair_halfbang : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:487
     public datum_sprite_accessory_hair_halfbang()
     {
-        name = "Half-banged Hair";
+        name = Tt.datum_sprite_accessory_hair_halfbang.Text;
         icon_state = "hair_halfbang";
     }
 }
@@ -3553,7 +3554,7 @@ public partial class datum_sprite_accessory_hair_halfbang2 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:491
     public datum_sprite_accessory_hair_halfbang2()
     {
-        name = "Half-banged Hair 2";
+        name = Tt.datum_sprite_accessory_hair_halfbang2.Text;
         icon_state = "hair_halfbang2";
     }
 }
@@ -3565,7 +3566,7 @@ public partial class datum_sprite_accessory_hair_halfshaved : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:495
     public datum_sprite_accessory_hair_halfshaved()
     {
-        name = "Half-shaved";
+        name = Tt.datum_sprite_accessory_hair_halfshaved.Text;
         icon_state = "hair_halfshaved";
     }
 }
@@ -3577,7 +3578,7 @@ public partial class datum_sprite_accessory_hair_hedgehog : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:499
     public datum_sprite_accessory_hair_hedgehog()
     {
-        name = "Hedgehog Hair";
+        name = Tt.datum_sprite_accessory_hair_hedgehog.Text;
         icon_state = "hair_hedgehog";
     }
 }
@@ -3589,7 +3590,7 @@ public partial class datum_sprite_accessory_hair_hightopslant : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:503
     public datum_sprite_accessory_hair_hightopslant()
     {
-        name = "Hightop Slant";
+        name = Tt.datum_sprite_accessory_hair_hightopslant.Text;
         icon_state = "hair_hightop_slant";
     }
 }
@@ -3601,7 +3602,7 @@ public partial class datum_sprite_accessory_hair_himecut : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:507
     public datum_sprite_accessory_hair_himecut()
     {
-        name = "Hime Cut";
+        name = Tt.datum_sprite_accessory_hair_himecut.Text;
         icon_state = "hair_himecut";
     }
 }
@@ -3613,7 +3614,7 @@ public partial class datum_sprite_accessory_hair_himecut2 : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:511
     public datum_sprite_accessory_hair_himecut2()
     {
-        name = "Hime Cut 2";
+        name = Tt.datum_sprite_accessory_hair_himecut2.Text;
         icon_state = "hair_himecut2";
     }
 }
@@ -3625,7 +3626,7 @@ public partial class datum_sprite_accessory_hair_shorthime : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:515
     public datum_sprite_accessory_hair_shorthime()
     {
-        name = "Hime Cut (Short)";
+        name = Tt.datum_sprite_accessory_hair_shorthime.Text;
         icon_state = "hair_shorthime";
     }
 }
@@ -3637,7 +3638,7 @@ public partial class datum_sprite_accessory_hair_himeup : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:519
     public datum_sprite_accessory_hair_himeup()
     {
-        name = "Hime Updo";
+        name = Tt.datum_sprite_accessory_hair_himeup.Text;
         icon_state = "hair_himeup";
     }
 }
@@ -3649,7 +3650,7 @@ public partial class datum_sprite_accessory_hair_hitop : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:523
     public datum_sprite_accessory_hair_hitop()
     {
-        name = "Hitop";
+        name = Tt.datum_sprite_accessory_hair_hitop.Text;
         icon_state = "hair_hitop";
     }
 }
@@ -3661,7 +3662,7 @@ public partial class datum_sprite_accessory_hair_jade : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:527
     public datum_sprite_accessory_hair_jade()
     {
-        name = "Jade";
+        name = Tt.datum_sprite_accessory_hair_jade.Text;
         icon_state = "hair_jade";
     }
 }
@@ -3673,7 +3674,7 @@ public partial class datum_sprite_accessory_hair_jensen : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:531
     public datum_sprite_accessory_hair_jensen()
     {
-        name = "Jensen Hair";
+        name = Tt.datum_sprite_accessory_hair_jensen.Text;
         icon_state = "hair_jensen";
     }
 }
@@ -3685,7 +3686,7 @@ public partial class datum_sprite_accessory_hair_joestar : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:535
     public datum_sprite_accessory_hair_joestar()
     {
-        name = "Joestar";
+        name = Tt.datum_sprite_accessory_hair_joestar.Text;
         icon_state = "hair_joestar";
         natural_spawn = 0;
     }
@@ -3698,7 +3699,7 @@ public partial class datum_sprite_accessory_hair_keanu : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:540
     public datum_sprite_accessory_hair_keanu()
     {
-        name = "Keanu Hair";
+        name = Tt.datum_sprite_accessory_hair_keanu.Text;
         icon_state = "hair_keanu";
     }
 }
@@ -3710,7 +3711,7 @@ public partial class datum_sprite_accessory_hair_killmonger : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:544
     public datum_sprite_accessory_hair_killmonger()
     {
-        name = "Killmonger";
+        name = Tt.datum_sprite_accessory_hair_killmonger.Text;
         icon_state = "hair_killmonger";
     }
 }
@@ -3722,7 +3723,7 @@ public partial class datum_sprite_accessory_hair_kusangi : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:548
     public datum_sprite_accessory_hair_kusangi()
     {
-        name = "Kusanagi Hair";
+        name = Tt.datum_sprite_accessory_hair_kusangi.Text;
         icon_state = "hair_kusanagi";
     }
 }
@@ -3734,7 +3735,7 @@ public partial class datum_sprite_accessory_hair_longdreads : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:552
     public datum_sprite_accessory_hair_longdreads()
     {
-        name = "Long Dreadlocks";
+        name = Tt.datum_sprite_accessory_hair_longdreads.Text;
         icon_state = "hair_long_dreads";
     }
 }
@@ -3746,7 +3747,7 @@ public partial class datum_sprite_accessory_hair_long : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:556
     public datum_sprite_accessory_hair_long()
     {
-        name = "Long Hair 1";
+        name = Tt.datum_sprite_accessory_hair_long.Text;
         icon_state = "hair_long";
     }
 
@@ -3765,7 +3766,7 @@ public partial class datum_sprite_accessory_hair_long2 : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:561
     public datum_sprite_accessory_hair_long2()
     {
-        name = "Long Hair 2";
+        name = Tt.datum_sprite_accessory_hair_long2.Text;
         icon_state = "hair_long2";
     }
 
@@ -3784,7 +3785,7 @@ public partial class datum_sprite_accessory_hair_long3 : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:566
     public datum_sprite_accessory_hair_long3()
     {
-        name = "Long Hair 3";
+        name = Tt.datum_sprite_accessory_hair_long3.Text;
         icon_state = "hair_long3";
     }
 
@@ -3803,7 +3804,7 @@ public partial class datum_sprite_accessory_hair_long_over_eye : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:571
     public datum_sprite_accessory_hair_long_over_eye()
     {
-        name = "Long Over Eye";
+        name = Tt.datum_sprite_accessory_hair_long_over_eye.Text;
         icon_state = "hair_longovereye";
     }
 }
@@ -3815,7 +3816,7 @@ public partial class datum_sprite_accessory_hair_longbangs : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:575
     public datum_sprite_accessory_hair_longbangs()
     {
-        name = "Long Bangs";
+        name = Tt.datum_sprite_accessory_hair_longbangs.Text;
         icon_state = "hair_lbangs";
     }
 }
@@ -3827,7 +3828,7 @@ public partial class datum_sprite_accessory_hair_longdreadsup : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:579
     public datum_sprite_accessory_hair_longdreadsup()
     {
-        name = "Long Dreads Up";
+        name = Tt.datum_sprite_accessory_hair_longdreadsup.Text;
         icon_state = "hair_long_dreads_up";
     }
 
@@ -3847,7 +3848,7 @@ public partial class datum_sprite_accessory_hair_longemo : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:585
     public datum_sprite_accessory_hair_longemo()
     {
-        name = "Long Emo";
+        name = Tt.datum_sprite_accessory_hair_longemo.Text;
         icon_state = "hair_longemo";
     }
 }
@@ -3859,7 +3860,7 @@ public partial class datum_sprite_accessory_hair_longfringe : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:589
     public datum_sprite_accessory_hair_longfringe()
     {
-        name = "Long Fringe";
+        name = Tt.datum_sprite_accessory_hair_longfringe.Text;
         icon_state = "hair_longfringe";
     }
 }
@@ -3871,7 +3872,7 @@ public partial class datum_sprite_accessory_hair_longsidecut : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:593
     public datum_sprite_accessory_hair_longsidecut()
     {
-        name = "Long Sidecut";
+        name = Tt.datum_sprite_accessory_hair_longsidecut.Text;
         icon_state = "hair_long_sidecut";
     }
 }
@@ -3883,7 +3884,7 @@ public partial class datum_sprite_accessory_hair_sidepartlongalt : datum_sprite_
     // tg: code/datums/sprite_accessories/hair.dm:597
     public datum_sprite_accessory_hair_sidepartlongalt()
     {
-        name = "Long Side Part";
+        name = Tt.datum_sprite_accessory_hair_sidepartlongalt.Text;
         icon_state = "hair_longsidepart";
     }
 
@@ -3903,7 +3904,7 @@ public partial class datum_sprite_accessory_hair_longwavy : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:603
     public datum_sprite_accessory_hair_longwavy()
     {
-        name = "Long Wavy";
+        name = Tt.datum_sprite_accessory_hair_longwavy.Text;
         icon_state = "hair_long_wavy";
     }
 }
@@ -3915,7 +3916,7 @@ public partial class datum_sprite_accessory_hair_megaeyebrows : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:607
     public datum_sprite_accessory_hair_megaeyebrows()
     {
-        name = "Mega Eyebrows";
+        name = Tt.datum_sprite_accessory_hair_megaeyebrows.Text;
         icon_state = "hair_megaeyebrows";
     }
 }
@@ -3927,7 +3928,7 @@ public partial class datum_sprite_accessory_hair_messy : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:611
     public datum_sprite_accessory_hair_messy()
     {
-        name = "Messy";
+        name = Tt.datum_sprite_accessory_hair_messy.Text;
         icon_state = "hair_messy";
     }
 }
@@ -3939,7 +3940,7 @@ public partial class datum_sprite_accessory_hair_modern : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:615
     public datum_sprite_accessory_hair_modern()
     {
-        name = "Modern";
+        name = Tt.datum_sprite_accessory_hair_modern.Text;
         icon_state = "hair_modern";
     }
 }
@@ -3951,7 +3952,7 @@ public partial class datum_sprite_accessory_hair_mohawk : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:619
     public datum_sprite_accessory_hair_mohawk()
     {
-        name = "Mohawk";
+        name = Tt.datum_sprite_accessory_hair_mohawk.Text;
         icon_state = "hair_d";
         natural_spawn = 0;
     }
@@ -3964,7 +3965,7 @@ public partial class datum_sprite_accessory_hair_nitori : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:624
     public datum_sprite_accessory_hair_nitori()
     {
-        name = "Nitori";
+        name = Tt.datum_sprite_accessory_hair_nitori.Text;
         icon_state = "hair_nitori";
         natural_spawn = 0;
     }
@@ -3977,7 +3978,7 @@ public partial class datum_sprite_accessory_hair_reversemohawk : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:629
     public datum_sprite_accessory_hair_reversemohawk()
     {
-        name = "Mohawk (Reverse)";
+        name = Tt.datum_sprite_accessory_hair_reversemohawk.Text;
         icon_state = "hair_reversemohawk";
         natural_spawn = 0;
     }
@@ -3990,7 +3991,7 @@ public partial class datum_sprite_accessory_hair_shavedmohawk : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:634
     public datum_sprite_accessory_hair_shavedmohawk()
     {
-        name = "Mohawk (Shaved)";
+        name = Tt.datum_sprite_accessory_hair_shavedmohawk.Text;
         icon_state = "hair_shavedmohawk";
         natural_spawn = 0;
     }
@@ -4003,7 +4004,7 @@ public partial class datum_sprite_accessory_hair_unshavenmohawk : datum_sprite_a
     // tg: code/datums/sprite_accessories/hair.dm:639
     public datum_sprite_accessory_hair_unshavenmohawk()
     {
-        name = "Mohawk (Unshaven)";
+        name = Tt.datum_sprite_accessory_hair_unshavenmohawk.Text;
         icon_state = "hair_unshaven_mohawk";
         natural_spawn = 0;
     }
@@ -4016,7 +4017,7 @@ public partial class datum_sprite_accessory_hair_tallmohawk : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:644
     public datum_sprite_accessory_hair_tallmohawk()
     {
-        name = "Mohawk (Tall)";
+        name = Tt.datum_sprite_accessory_hair_tallmohawk.Text;
         icon_state = "hair_tall_mohawk";
         y_offset = 2;
     }
@@ -4036,7 +4037,7 @@ public partial class datum_sprite_accessory_hair_moneypiece : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:650
     public datum_sprite_accessory_hair_moneypiece()
     {
-        name = "Money Piece";
+        name = Tt.datum_sprite_accessory_hair_moneypiece.Text;
         icon_state = "hair_money_piece";
     }
 }
@@ -4048,7 +4049,7 @@ public partial class datum_sprite_accessory_hair_mulder : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:654
     public datum_sprite_accessory_hair_mulder()
     {
-        name = "Mulder";
+        name = Tt.datum_sprite_accessory_hair_mulder.Text;
         icon_state = "hair_mulder";
     }
 }
@@ -4060,7 +4061,7 @@ public partial class datum_sprite_accessory_hair_mullet : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:658
     public datum_sprite_accessory_hair_mullet()
     {
-        name = "Mullet";
+        name = Tt.datum_sprite_accessory_hair_mullet.Text;
         icon_state = "hair_mullet";
     }
 }
@@ -4072,7 +4073,7 @@ public partial class datum_sprite_accessory_hair_mulletwrattail : datum_sprite_a
     // tg: code/datums/sprite_accessories/hair.dm:662
     public datum_sprite_accessory_hair_mulletwrattail()
     {
-        name = "Mullet with Rat Tail";
+        name = Tt.datum_sprite_accessory_hair_mulletwrattail.Text;
         icon_state = "hair_mullet_with_rat_tail";
     }
 }
@@ -4084,7 +4085,7 @@ public partial class datum_sprite_accessory_hair_odango : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:666
     public datum_sprite_accessory_hair_odango()
     {
-        name = "Odango";
+        name = Tt.datum_sprite_accessory_hair_odango.Text;
         icon_state = "hair_odango";
         natural_spawn = 0;
     }
@@ -4097,7 +4098,7 @@ public partial class datum_sprite_accessory_hair_ombre : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:671
     public datum_sprite_accessory_hair_ombre()
     {
-        name = "Ombre";
+        name = Tt.datum_sprite_accessory_hair_ombre.Text;
         icon_state = "hair_ombre";
     }
 }
@@ -4109,7 +4110,7 @@ public partial class datum_sprite_accessory_hair_oneshoulder : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:675
     public datum_sprite_accessory_hair_oneshoulder()
     {
-        name = "One Shoulder";
+        name = Tt.datum_sprite_accessory_hair_oneshoulder.Text;
         icon_state = "hair_oneshoulder";
     }
 }
@@ -4121,7 +4122,7 @@ public partial class datum_sprite_accessory_hair_over_eye : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:679
     public datum_sprite_accessory_hair_over_eye()
     {
-        name = "Over Eye";
+        name = Tt.datum_sprite_accessory_hair_over_eye.Text;
         icon_state = "hair_shortovereye";
     }
 }
@@ -4133,7 +4134,7 @@ public partial class datum_sprite_accessory_hair_hair_overeyetwo : datum_sprite_
     // tg: code/datums/sprite_accessories/hair.dm:683
     public datum_sprite_accessory_hair_hair_overeyetwo()
     {
-        name = "Over Eye 2";
+        name = Tt.datum_sprite_accessory_hair_hair_overeyetwo.Text;
         icon_state = "hair_overeyetwo";
     }
 }
@@ -4145,7 +4146,7 @@ public partial class datum_sprite_accessory_hair_oxton : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:687
     public datum_sprite_accessory_hair_oxton()
     {
-        name = "Oxton";
+        name = Tt.datum_sprite_accessory_hair_oxton.Text;
         icon_state = "hair_oxton";
     }
 }
@@ -4157,7 +4158,7 @@ public partial class datum_sprite_accessory_hair_parted : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:691
     public datum_sprite_accessory_hair_parted()
     {
-        name = "Parted";
+        name = Tt.datum_sprite_accessory_hair_parted.Text;
         icon_state = "hair_parted";
     }
 }
@@ -4169,7 +4170,7 @@ public partial class datum_sprite_accessory_hair_partedside : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:695
     public datum_sprite_accessory_hair_partedside()
     {
-        name = "Parted (Side)";
+        name = Tt.datum_sprite_accessory_hair_partedside.Text;
         icon_state = "hair_part";
     }
 }
@@ -4181,7 +4182,7 @@ public partial class datum_sprite_accessory_hair_kagami : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:699
     public datum_sprite_accessory_hair_kagami()
     {
-        name = "Pigtails";
+        name = Tt.datum_sprite_accessory_hair_kagami.Text;
         icon_state = "hair_kagami";
         natural_spawn = 0;
     }
@@ -4194,7 +4195,7 @@ public partial class datum_sprite_accessory_hair_pigtail : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:704
     public datum_sprite_accessory_hair_pigtail()
     {
-        name = "Pigtails 2";
+        name = Tt.datum_sprite_accessory_hair_pigtail.Text;
         icon_state = "hair_pigtails";
         natural_spawn = 0;
     }
@@ -4207,7 +4208,7 @@ public partial class datum_sprite_accessory_hair_pigtail2 : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:709
     public datum_sprite_accessory_hair_pigtail2()
     {
-        name = "Pigtails 3";
+        name = Tt.datum_sprite_accessory_hair_pigtail2.Text;
         icon_state = "hair_pigtails2";
         natural_spawn = 0;
     }
@@ -4227,7 +4228,7 @@ public partial class datum_sprite_accessory_hair_pigtails4 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:715
     public datum_sprite_accessory_hair_pigtails4()
     {
-        name = "Pigtails 4";
+        name = Tt.datum_sprite_accessory_hair_pigtails4.Text;
         icon_state = "hair_pigtails_4";
     }
 
@@ -4247,7 +4248,7 @@ public partial class datum_sprite_accessory_hair_pigtails5 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:721
     public datum_sprite_accessory_hair_pigtails5()
     {
-        name = "Pigtails 5";
+        name = Tt.datum_sprite_accessory_hair_pigtails5.Text;
         icon_state = "hair_pigtails_5";
     }
 }
@@ -4259,7 +4260,7 @@ public partial class datum_sprite_accessory_hair_pigtailsantenna : datum_sprite_
     // tg: code/datums/sprite_accessories/hair.dm:725
     public datum_sprite_accessory_hair_pigtailsantenna()
     {
-        name = "Pigtails (Antenna)";
+        name = Tt.datum_sprite_accessory_hair_pigtailsantenna.Text;
         icon_state = "hair_pigtails_antenna";
     }
 
@@ -4279,7 +4280,7 @@ public partial class datum_sprite_accessory_hair_pigtailscupid : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:731
     public datum_sprite_accessory_hair_pigtailscupid()
     {
-        name = "Pigtails (Cupid)";
+        name = Tt.datum_sprite_accessory_hair_pigtailscupid.Text;
         icon_state = "hair_pigtails_cupid";
     }
 
@@ -4299,7 +4300,7 @@ public partial class datum_sprite_accessory_hair_pixie : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:737
     public datum_sprite_accessory_hair_pixie()
     {
-        name = "Pixie Cut";
+        name = Tt.datum_sprite_accessory_hair_pixie.Text;
         icon_state = "hair_pixie";
     }
 }
@@ -4311,7 +4312,7 @@ public partial class datum_sprite_accessory_hair_pompadour : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:741
     public datum_sprite_accessory_hair_pompadour()
     {
-        name = "Pompadour";
+        name = Tt.datum_sprite_accessory_hair_pompadour.Text;
         icon_state = "hair_pompadour";
     }
 }
@@ -4323,7 +4324,7 @@ public partial class datum_sprite_accessory_hair_bigpompadour : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:745
     public datum_sprite_accessory_hair_bigpompadour()
     {
-        name = "Pompadour (Big)";
+        name = Tt.datum_sprite_accessory_hair_bigpompadour.Text;
         icon_state = "hair_bigpompadour";
     }
 }
@@ -4335,7 +4336,7 @@ public partial class datum_sprite_accessory_hair_ponytail1 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:749
     public datum_sprite_accessory_hair_ponytail1()
     {
-        name = "Ponytail";
+        name = Tt.datum_sprite_accessory_hair_ponytail1.Text;
         icon_state = "hair_ponytail";
     }
 }
@@ -4347,7 +4348,7 @@ public partial class datum_sprite_accessory_hair_ponytail2 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:753
     public datum_sprite_accessory_hair_ponytail2()
     {
-        name = "Ponytail 2";
+        name = Tt.datum_sprite_accessory_hair_ponytail2.Text;
         icon_state = "hair_ponytail2";
     }
 }
@@ -4359,7 +4360,7 @@ public partial class datum_sprite_accessory_hair_ponytail3 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:757
     public datum_sprite_accessory_hair_ponytail3()
     {
-        name = "Ponytail 3";
+        name = Tt.datum_sprite_accessory_hair_ponytail3.Text;
         icon_state = "hair_ponytail3";
     }
 }
@@ -4371,7 +4372,7 @@ public partial class datum_sprite_accessory_hair_ponytail4 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:761
     public datum_sprite_accessory_hair_ponytail4()
     {
-        name = "Ponytail 4";
+        name = Tt.datum_sprite_accessory_hair_ponytail4.Text;
         icon_state = "hair_ponytail4";
     }
 
@@ -4391,7 +4392,7 @@ public partial class datum_sprite_accessory_hair_ponytail5 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:767
     public datum_sprite_accessory_hair_ponytail5()
     {
-        name = "Ponytail 5";
+        name = Tt.datum_sprite_accessory_hair_ponytail5.Text;
         icon_state = "hair_ponytail5";
     }
 
@@ -4411,7 +4412,7 @@ public partial class datum_sprite_accessory_hair_ponytail6 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:773
     public datum_sprite_accessory_hair_ponytail6()
     {
-        name = "Ponytail 6";
+        name = Tt.datum_sprite_accessory_hair_ponytail6.Text;
         icon_state = "hair_ponytail6";
     }
 
@@ -4431,7 +4432,7 @@ public partial class datum_sprite_accessory_hair_ponytail7 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:779
     public datum_sprite_accessory_hair_ponytail7()
     {
-        name = "Ponytail 7";
+        name = Tt.datum_sprite_accessory_hair_ponytail7.Text;
         icon_state = "hair_ponytail7";
     }
 
@@ -4451,7 +4452,7 @@ public partial class datum_sprite_accessory_hair_highponytail : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:785
     public datum_sprite_accessory_hair_highponytail()
     {
-        name = "Ponytail (High)";
+        name = Tt.datum_sprite_accessory_hair_highponytail.Text;
         icon_state = "hair_highponytail";
     }
 
@@ -4471,7 +4472,7 @@ public partial class datum_sprite_accessory_hair_stail : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:791
     public datum_sprite_accessory_hair_stail()
     {
-        name = "Ponytail (Short)";
+        name = Tt.datum_sprite_accessory_hair_stail.Text;
         icon_state = "hair_stail";
     }
 
@@ -4491,7 +4492,7 @@ public partial class datum_sprite_accessory_hair_longponytail : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:797
     public datum_sprite_accessory_hair_longponytail()
     {
-        name = "Ponytail (Long)";
+        name = Tt.datum_sprite_accessory_hair_longponytail.Text;
         icon_state = "hair_longstraightponytail";
     }
 
@@ -4511,7 +4512,7 @@ public partial class datum_sprite_accessory_hair_countryponytail : datum_sprite_
     // tg: code/datums/sprite_accessories/hair.dm:803
     public datum_sprite_accessory_hair_countryponytail()
     {
-        name = "Ponytail (Country)";
+        name = Tt.datum_sprite_accessory_hair_countryponytail.Text;
         icon_state = "hair_country";
     }
 
@@ -4531,7 +4532,7 @@ public partial class datum_sprite_accessory_hair_fringetail : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:809
     public datum_sprite_accessory_hair_fringetail()
     {
-        name = "Ponytail (Fringe)";
+        name = Tt.datum_sprite_accessory_hair_fringetail.Text;
         icon_state = "hair_fringetail";
     }
 }
@@ -4543,7 +4544,7 @@ public partial class datum_sprite_accessory_hair_sidetail : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:813
     public datum_sprite_accessory_hair_sidetail()
     {
-        name = "Ponytail (Side)";
+        name = Tt.datum_sprite_accessory_hair_sidetail.Text;
         icon_state = "hair_sidetail";
     }
 }
@@ -4555,7 +4556,7 @@ public partial class datum_sprite_accessory_hair_sidetail2 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:817
     public datum_sprite_accessory_hair_sidetail2()
     {
-        name = "Ponytail (Side) 2";
+        name = Tt.datum_sprite_accessory_hair_sidetail2.Text;
         icon_state = "hair_sidetail2";
     }
 }
@@ -4567,7 +4568,7 @@ public partial class datum_sprite_accessory_hair_sidetail3 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:821
     public datum_sprite_accessory_hair_sidetail3()
     {
-        name = "Ponytail (Side) 3";
+        name = Tt.datum_sprite_accessory_hair_sidetail3.Text;
         icon_state = "hair_sidetail3";
     }
 
@@ -4587,7 +4588,7 @@ public partial class datum_sprite_accessory_hair_sidetail4 : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:827
     public datum_sprite_accessory_hair_sidetail4()
     {
-        name = "Ponytail (Side) 4";
+        name = Tt.datum_sprite_accessory_hair_sidetail4.Text;
         icon_state = "hair_sidetail4";
     }
 
@@ -4607,7 +4608,7 @@ public partial class datum_sprite_accessory_hair_spikyponytail : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:833
     public datum_sprite_accessory_hair_spikyponytail()
     {
-        name = "Ponytail (Spiky)";
+        name = Tt.datum_sprite_accessory_hair_spikyponytail.Text;
         icon_state = "hair_spikyponytail";
     }
 
@@ -4627,7 +4628,7 @@ public partial class datum_sprite_accessory_hair_ponytailfro : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:839
     public datum_sprite_accessory_hair_ponytailfro()
     {
-        name = "Ponytail (Fro)";
+        name = Tt.datum_sprite_accessory_hair_ponytailfro.Text;
         icon_state = "hair_ponytail_fro";
     }
 
@@ -4646,7 +4647,7 @@ public partial class datum_sprite_accessory_hair_ponytailwavy : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:844
     public datum_sprite_accessory_hair_ponytailwavy()
     {
-        name = "Ponytail (Wavy)";
+        name = Tt.datum_sprite_accessory_hair_ponytailwavy.Text;
         icon_state = "hair_ponytail_wavy";
     }
 
@@ -4666,7 +4667,7 @@ public partial class datum_sprite_accessory_hair_poofy : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:850
     public datum_sprite_accessory_hair_poofy()
     {
-        name = "Poofy";
+        name = Tt.datum_sprite_accessory_hair_poofy.Text;
         icon_state = "hair_poofy";
     }
 }
@@ -4678,7 +4679,7 @@ public partial class datum_sprite_accessory_hair_quiff : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:854
     public datum_sprite_accessory_hair_quiff()
     {
-        name = "Quiff";
+        name = Tt.datum_sprite_accessory_hair_quiff.Text;
         icon_state = "hair_quiff";
     }
 }
@@ -4690,7 +4691,7 @@ public partial class datum_sprite_accessory_hair_ronin : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:858
     public datum_sprite_accessory_hair_ronin()
     {
-        name = "Ronin";
+        name = Tt.datum_sprite_accessory_hair_ronin.Text;
         icon_state = "hair_ronin";
     }
 }
@@ -4702,7 +4703,7 @@ public partial class datum_sprite_accessory_hair_sadako : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:862
     public datum_sprite_accessory_hair_sadako()
     {
-        name = "Sadako";
+        name = Tt.datum_sprite_accessory_hair_sadako.Text;
         icon_state = "hair_sadako";
     }
 }
@@ -4714,7 +4715,7 @@ public partial class datum_sprite_accessory_hair_shaved : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:866
     public datum_sprite_accessory_hair_shaved()
     {
-        name = "Shaved";
+        name = Tt.datum_sprite_accessory_hair_shaved.Text;
         icon_state = "hair_shaved";
     }
 }
@@ -4726,7 +4727,7 @@ public partial class datum_sprite_accessory_hair_shavedpart : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:870
     public datum_sprite_accessory_hair_shavedpart()
     {
-        name = "Shaved Part";
+        name = Tt.datum_sprite_accessory_hair_shavedpart.Text;
         icon_state = "hair_shavedpart";
     }
 }
@@ -4738,7 +4739,7 @@ public partial class datum_sprite_accessory_hair_shortbangs : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:874
     public datum_sprite_accessory_hair_shortbangs()
     {
-        name = "Short Bangs";
+        name = Tt.datum_sprite_accessory_hair_shortbangs.Text;
         icon_state = "hair_shortbangs";
     }
 }
@@ -4750,7 +4751,7 @@ public partial class datum_sprite_accessory_hair_shortbangs2 : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:878
     public datum_sprite_accessory_hair_shortbangs2()
     {
-        name = "Short Bangs 2";
+        name = Tt.datum_sprite_accessory_hair_shortbangs2.Text;
         icon_state = "hair_shortbangs2";
     }
 }
@@ -4762,7 +4763,7 @@ public partial class datum_sprite_accessory_hair_shorterbangs : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:882
     public datum_sprite_accessory_hair_shorterbangs()
     {
-        name = "Shorter Bangs";
+        name = Tt.datum_sprite_accessory_hair_shorterbangs.Text;
         icon_state = "hair_shorter_bangs";
     }
 }
@@ -4774,7 +4775,7 @@ public partial class datum_sprite_accessory_hair_short : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:886
     public datum_sprite_accessory_hair_short()
     {
-        name = "Short Hair";
+        name = Tt.datum_sprite_accessory_hair_short.Text;
         icon_state = "hair_a";
     }
 }
@@ -4786,7 +4787,7 @@ public partial class datum_sprite_accessory_hair_shorthair2 : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:890
     public datum_sprite_accessory_hair_shorthair2()
     {
-        name = "Short Hair 2";
+        name = Tt.datum_sprite_accessory_hair_shorthair2.Text;
         icon_state = "hair_shorthair2";
     }
 }
@@ -4798,7 +4799,7 @@ public partial class datum_sprite_accessory_hair_shorthair3 : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:894
     public datum_sprite_accessory_hair_shorthair3()
     {
-        name = "Short Hair 3";
+        name = Tt.datum_sprite_accessory_hair_shorthair3.Text;
         icon_state = "hair_shorthair3";
     }
 }
@@ -4810,7 +4811,7 @@ public partial class datum_sprite_accessory_hair_shorthair4 : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:898
     public datum_sprite_accessory_hair_shorthair4()
     {
-        name = "Short Hair 4";
+        name = Tt.datum_sprite_accessory_hair_shorthair4.Text;
         icon_state = "hair_d";
     }
 }
@@ -4822,7 +4823,7 @@ public partial class datum_sprite_accessory_hair_shorthair5 : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:902
     public datum_sprite_accessory_hair_shorthair5()
     {
-        name = "Short Hair 5";
+        name = Tt.datum_sprite_accessory_hair_shorthair5.Text;
         icon_state = "hair_e";
     }
 }
@@ -4834,7 +4835,7 @@ public partial class datum_sprite_accessory_hair_shorthair6 : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:906
     public datum_sprite_accessory_hair_shorthair6()
     {
-        name = "Short Hair 6";
+        name = Tt.datum_sprite_accessory_hair_shorthair6.Text;
         icon_state = "hair_f";
     }
 }
@@ -4846,7 +4847,7 @@ public partial class datum_sprite_accessory_hair_shorthair7 : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:910
     public datum_sprite_accessory_hair_shorthair7()
     {
-        name = "Short Hair 7";
+        name = Tt.datum_sprite_accessory_hair_shorthair7.Text;
         icon_state = "hair_shorthairg";
     }
 }
@@ -4858,7 +4859,7 @@ public partial class datum_sprite_accessory_hair_shorthaireighties : datum_sprit
     // tg: code/datums/sprite_accessories/hair.dm:914
     public datum_sprite_accessory_hair_shorthaireighties()
     {
-        name = "Short Hair 80s";
+        name = Tt.datum_sprite_accessory_hair_shorthaireighties.Text;
         icon_state = "hair_80s";
     }
 }
@@ -4870,7 +4871,7 @@ public partial class datum_sprite_accessory_hair_rosa : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:918
     public datum_sprite_accessory_hair_rosa()
     {
-        name = "Short Hair Rosa";
+        name = Tt.datum_sprite_accessory_hair_rosa.Text;
         icon_state = "hair_rosa";
     }
 }
@@ -4882,7 +4883,7 @@ public partial class datum_sprite_accessory_hair_shortwavy : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:922
     public datum_sprite_accessory_hair_shortwavy()
     {
-        name = "Short Wavy";
+        name = Tt.datum_sprite_accessory_hair_shortwavy.Text;
         icon_state = "hair_short_wavy";
     }
 }
@@ -4894,7 +4895,7 @@ public partial class datum_sprite_accessory_hair_shoulderlength : datum_sprite_a
     // tg: code/datums/sprite_accessories/hair.dm:926
     public datum_sprite_accessory_hair_shoulderlength()
     {
-        name = "Shoulder-length Hair";
+        name = Tt.datum_sprite_accessory_hair_shoulderlength.Text;
         icon_state = "hair_b";
     }
 }
@@ -4906,7 +4907,7 @@ public partial class datum_sprite_accessory_hair_sidecut : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:930
     public datum_sprite_accessory_hair_sidecut()
     {
-        name = "Sidecut";
+        name = Tt.datum_sprite_accessory_hair_sidecut.Text;
         icon_state = "hair_sidecut";
     }
 }
@@ -4918,7 +4919,7 @@ public partial class datum_sprite_accessory_hair_sidecutbang : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:934
     public datum_sprite_accessory_hair_sidecutbang()
     {
-        name = "Sidecut Bang";
+        name = Tt.datum_sprite_accessory_hair_sidecutbang.Text;
         icon_state = "hair_sidecut_bang";
     }
 }
@@ -4930,7 +4931,7 @@ public partial class datum_sprite_accessory_hair_singedblownback : datum_sprite_
     // tg: code/datums/sprite_accessories/hair.dm:938
     public datum_sprite_accessory_hair_singedblownback()
     {
-        name = "Singed Blown Back";
+        name = Tt.datum_sprite_accessory_hair_singedblownback.Text;
         icon_state = "hair_singed_blown_back";
     }
 }
@@ -4942,7 +4943,7 @@ public partial class datum_sprite_accessory_hair_singedpigtails : datum_sprite_a
     // tg: code/datums/sprite_accessories/hair.dm:942
     public datum_sprite_accessory_hair_singedpigtails()
     {
-        name = "Singed Pigtails";
+        name = Tt.datum_sprite_accessory_hair_singedpigtails.Text;
         icon_state = "hair_singed_pigtails";
     }
 
@@ -4962,7 +4963,7 @@ public partial class datum_sprite_accessory_hair_skinhead : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:948
     public datum_sprite_accessory_hair_skinhead()
     {
-        name = "Skinhead";
+        name = Tt.datum_sprite_accessory_hair_skinhead.Text;
         icon_state = "hair_skinhead";
     }
 }
@@ -4974,7 +4975,7 @@ public partial class datum_sprite_accessory_hair_protagonist : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:952
     public datum_sprite_accessory_hair_protagonist()
     {
-        name = "Slightly Long Hair";
+        name = Tt.datum_sprite_accessory_hair_protagonist.Text;
         icon_state = "hair_protagonist";
     }
 }
@@ -4986,7 +4987,7 @@ public partial class datum_sprite_accessory_hair_spiky : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:956
     public datum_sprite_accessory_hair_spiky()
     {
-        name = "Spiky";
+        name = Tt.datum_sprite_accessory_hair_spiky.Text;
         icon_state = "hair_spikey";
     }
 }
@@ -4998,7 +4999,7 @@ public partial class datum_sprite_accessory_hair_spiky2 : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:960
     public datum_sprite_accessory_hair_spiky2()
     {
-        name = "Spiky 2";
+        name = Tt.datum_sprite_accessory_hair_spiky2.Text;
         icon_state = "hair_spiky";
     }
 }
@@ -5010,7 +5011,7 @@ public partial class datum_sprite_accessory_hair_spiky3 : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:964
     public datum_sprite_accessory_hair_spiky3()
     {
-        name = "Spiky 3";
+        name = Tt.datum_sprite_accessory_hair_spiky3.Text;
         icon_state = "hair_spiky2";
     }
 }
@@ -5022,7 +5023,7 @@ public partial class datum_sprite_accessory_hair_swept : datum_sprite_accessory_
     // tg: code/datums/sprite_accessories/hair.dm:968
     public datum_sprite_accessory_hair_swept()
     {
-        name = "Swept Back Hair";
+        name = Tt.datum_sprite_accessory_hair_swept.Text;
         icon_state = "hair_swept";
     }
 }
@@ -5034,7 +5035,7 @@ public partial class datum_sprite_accessory_hair_swept2 : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:972
     public datum_sprite_accessory_hair_swept2()
     {
-        name = "Swept Back Hair 2";
+        name = Tt.datum_sprite_accessory_hair_swept2.Text;
         icon_state = "hair_swept2";
     }
 }
@@ -5046,7 +5047,7 @@ public partial class datum_sprite_accessory_hair_swirlycurls : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:976
     public datum_sprite_accessory_hair_swirlycurls()
     {
-        name = "Swirly Curls";
+        name = Tt.datum_sprite_accessory_hair_swirlycurls.Text;
         icon_state = "hair_swirly_curls";
     }
 }
@@ -5058,7 +5059,7 @@ public partial class datum_sprite_accessory_hair_swirlycurlsalt : datum_sprite_a
     // tg: code/datums/sprite_accessories/hair.dm:980
     public datum_sprite_accessory_hair_swirlycurlsalt()
     {
-        name = "Swirl Curls Alt";
+        name = Tt.datum_sprite_accessory_hair_swirlycurlsalt.Text;
         icon_state = "hair_swirly_curls_alt";
     }
 }
@@ -5070,7 +5071,7 @@ public partial class datum_sprite_accessory_hair_tayama : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:984
     public datum_sprite_accessory_hair_tayama()
     {
-        name = "Tayama";
+        name = Tt.datum_sprite_accessory_hair_tayama.Text;
         icon_state = "hair_tayama";
     }
 }
@@ -5082,7 +5083,7 @@ public partial class datum_sprite_accessory_hair_thinning : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:988
     public datum_sprite_accessory_hair_thinning()
     {
-        name = "Thinning";
+        name = Tt.datum_sprite_accessory_hair_thinning.Text;
         icon_state = "hair_thinning";
     }
 }
@@ -5094,7 +5095,7 @@ public partial class datum_sprite_accessory_hair_thinningfront : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:992
     public datum_sprite_accessory_hair_thinningfront()
     {
-        name = "Thinning (Front)";
+        name = Tt.datum_sprite_accessory_hair_thinningfront.Text;
         icon_state = "hair_thinningfront";
     }
 }
@@ -5106,7 +5107,7 @@ public partial class datum_sprite_accessory_hair_thinningrear : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:996
     public datum_sprite_accessory_hair_thinningrear()
     {
-        name = "Thinning (Rear)";
+        name = Tt.datum_sprite_accessory_hair_thinningrear.Text;
         icon_state = "hair_thinningrear";
     }
 }
@@ -5118,7 +5119,7 @@ public partial class datum_sprite_accessory_hair_topknot : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:1000
     public datum_sprite_accessory_hair_topknot()
     {
-        name = "Topknot";
+        name = Tt.datum_sprite_accessory_hair_topknot.Text;
         icon_state = "hair_topknot";
     }
 }
@@ -5130,7 +5131,7 @@ public partial class datum_sprite_accessory_hair_tressshoulder : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:1004
     public datum_sprite_accessory_hair_tressshoulder()
     {
-        name = "Tress Shoulder";
+        name = Tt.datum_sprite_accessory_hair_tressshoulder.Text;
         icon_state = "hair_tressshoulder";
     }
 
@@ -5150,7 +5151,7 @@ public partial class datum_sprite_accessory_hair_trimmed : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:1010
     public datum_sprite_accessory_hair_trimmed()
     {
-        name = "Trimmed";
+        name = Tt.datum_sprite_accessory_hair_trimmed.Text;
         icon_state = "hair_trimmed";
     }
 }
@@ -5162,7 +5163,7 @@ public partial class datum_sprite_accessory_hair_trimflat : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:1014
     public datum_sprite_accessory_hair_trimflat()
     {
-        name = "Trim Flat";
+        name = Tt.datum_sprite_accessory_hair_trimflat.Text;
         icon_state = "hair_trimflat";
     }
 }
@@ -5174,7 +5175,7 @@ public partial class datum_sprite_accessory_hair_twintails : datum_sprite_access
     // tg: code/datums/sprite_accessories/hair.dm:1018
     public datum_sprite_accessory_hair_twintails()
     {
-        name = "Twintails";
+        name = Tt.datum_sprite_accessory_hair_twintails.Text;
         icon_state = "hair_twintail";
     }
 }
@@ -5186,7 +5187,7 @@ public partial class datum_sprite_accessory_hair_twintailswavy : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:1022
     public datum_sprite_accessory_hair_twintailswavy()
     {
-        name = "Twintails (Wavy)";
+        name = Tt.datum_sprite_accessory_hair_twintailswavy.Text;
         icon_state = "hair_twintails_wavy";
     }
 
@@ -5206,7 +5207,7 @@ public partial class datum_sprite_accessory_hair_undercut : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:1028
     public datum_sprite_accessory_hair_undercut()
     {
-        name = "Undercut";
+        name = Tt.datum_sprite_accessory_hair_undercut.Text;
         icon_state = "hair_undercut";
     }
 }
@@ -5218,7 +5219,7 @@ public partial class datum_sprite_accessory_hair_undercutleft : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:1032
     public datum_sprite_accessory_hair_undercutleft()
     {
-        name = "Undercut Left";
+        name = Tt.datum_sprite_accessory_hair_undercutleft.Text;
         icon_state = "hair_undercutleft";
     }
 }
@@ -5230,7 +5231,7 @@ public partial class datum_sprite_accessory_hair_undercutright : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:1036
     public datum_sprite_accessory_hair_undercutright()
     {
-        name = "Undercut Right";
+        name = Tt.datum_sprite_accessory_hair_undercutright.Text;
         icon_state = "hair_undercutright";
     }
 }
@@ -5242,7 +5243,7 @@ public partial class datum_sprite_accessory_hair_unkept : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:1040
     public datum_sprite_accessory_hair_unkept()
     {
-        name = "Unkept";
+        name = Tt.datum_sprite_accessory_hair_unkept.Text;
         icon_state = "hair_unkept";
     }
 }
@@ -5254,7 +5255,7 @@ public partial class datum_sprite_accessory_hair_updo : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:1044
     public datum_sprite_accessory_hair_updo()
     {
-        name = "Updo";
+        name = Tt.datum_sprite_accessory_hair_updo.Text;
         icon_state = "hair_updo";
     }
 
@@ -5273,7 +5274,7 @@ public partial class datum_sprite_accessory_hair_longer : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:1049
     public datum_sprite_accessory_hair_longer()
     {
-        name = "Very Long Hair";
+        name = Tt.datum_sprite_accessory_hair_longer.Text;
         icon_state = "hair_vlong";
     }
 }
@@ -5285,7 +5286,7 @@ public partial class datum_sprite_accessory_hair_longest : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:1053
     public datum_sprite_accessory_hair_longest()
     {
-        name = "Very Long Hair 2";
+        name = Tt.datum_sprite_accessory_hair_longest.Text;
         icon_state = "hair_longest";
     }
 }
@@ -5297,7 +5298,7 @@ public partial class datum_sprite_accessory_hair_longest2 : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:1057
     public datum_sprite_accessory_hair_longest2()
     {
-        name = "Very Long Over Eye";
+        name = Tt.datum_sprite_accessory_hair_longest2.Text;
         icon_state = "hair_longest2";
     }
 }
@@ -5309,7 +5310,7 @@ public partial class datum_sprite_accessory_hair_veryshortovereye : datum_sprite
     // tg: code/datums/sprite_accessories/hair.dm:1061
     public datum_sprite_accessory_hair_veryshortovereye()
     {
-        name = "Very Short Over Eye";
+        name = Tt.datum_sprite_accessory_hair_veryshortovereye.Text;
         icon_state = "hair_veryshortovereyealternate";
     }
 }
@@ -5321,7 +5322,7 @@ public partial class datum_sprite_accessory_hair_longestalt : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:1065
     public datum_sprite_accessory_hair_longestalt()
     {
-        name = "Very Long with Fringe";
+        name = Tt.datum_sprite_accessory_hair_longestalt.Text;
         icon_state = "hair_vlongfringe";
     }
 }
@@ -5333,7 +5334,7 @@ public partial class datum_sprite_accessory_hair_volaju : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/hair.dm:1069
     public datum_sprite_accessory_hair_volaju()
     {
-        name = "Volaju";
+        name = Tt.datum_sprite_accessory_hair_volaju.Text;
         icon_state = "hair_volaju";
     }
 }
@@ -5345,7 +5346,7 @@ public partial class datum_sprite_accessory_hair_wisp : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/hair.dm:1073
     public datum_sprite_accessory_hair_wisp()
     {
-        name = "Wisp";
+        name = Tt.datum_sprite_accessory_hair_wisp.Text;
         icon_state = "hair_wisp";
     }
 
@@ -5365,7 +5366,7 @@ public partial class datum_sprite_accessory_hair_wolfcut : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:1079
     public datum_sprite_accessory_hair_wolfcut()
     {
-        name = "Wolfcut";
+        name = Tt.datum_sprite_accessory_hair_wolfcut.Text;
         icon_state = "hair_wolfcut";
     }
 }
@@ -5377,7 +5378,7 @@ public partial class datum_sprite_accessory_hair_ziegler : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/hair.dm:1083
     public datum_sprite_accessory_hair_ziegler()
     {
-        name = "Ziegler";
+        name = Tt.datum_sprite_accessory_hair_ziegler.Text;
         icon_state = "hair_ziegler";
     }
 
@@ -5410,7 +5411,7 @@ public partial class datum_sprite_accessory_gradient_none : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:1102
     public datum_sprite_accessory_gradient_none()
     {
-        name = "None";
+        name = Tt.datum_sprite_accessory_gradient_none.Text;
         icon_state = "None";
     }
 }
@@ -5422,7 +5423,7 @@ public partial class datum_sprite_accessory_gradient_full : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:1106
     public datum_sprite_accessory_gradient_full()
     {
-        name = "Full";
+        name = Tt.datum_sprite_accessory_gradient_full.Text;
         icon_state = "full";
     }
 }
@@ -5434,7 +5435,7 @@ public partial class datum_sprite_accessory_gradient_fadeup : datum_sprite_acces
     // tg: code/datums/sprite_accessories/hair.dm:1110
     public datum_sprite_accessory_gradient_fadeup()
     {
-        name = "Fade Up";
+        name = Tt.datum_sprite_accessory_gradient_fadeup.Text;
         icon_state = "fadeup";
     }
 }
@@ -5446,7 +5447,7 @@ public partial class datum_sprite_accessory_gradient_fadedown : datum_sprite_acc
     // tg: code/datums/sprite_accessories/hair.dm:1114
     public datum_sprite_accessory_gradient_fadedown()
     {
-        name = "Fade Down";
+        name = Tt.datum_sprite_accessory_gradient_fadedown.Text;
         icon_state = "fadedown";
     }
 }
@@ -5458,7 +5459,7 @@ public partial class datum_sprite_accessory_gradient_vertical_split : datum_spri
     // tg: code/datums/sprite_accessories/hair.dm:1118
     public datum_sprite_accessory_gradient_vertical_split()
     {
-        name = "Vertical Split";
+        name = Tt.datum_sprite_accessory_gradient_vertical_split.Text;
         icon_state = "vsplit";
     }
 }
@@ -5470,7 +5471,7 @@ public partial class datum_sprite_accessory_gradient_horizontal_split : datum_sp
     // tg: code/datums/sprite_accessories/hair.dm:1122
     public datum_sprite_accessory_gradient_horizontal_split()
     {
-        name = "Horizontal Split";
+        name = Tt.datum_sprite_accessory_gradient_horizontal_split.Text;
         icon_state = "bottomflat";
     }
 }
@@ -5482,7 +5483,7 @@ public partial class datum_sprite_accessory_gradient_reflected : datum_sprite_ac
     // tg: code/datums/sprite_accessories/hair.dm:1126
     public datum_sprite_accessory_gradient_reflected()
     {
-        name = "Reflected";
+        name = Tt.datum_sprite_accessory_gradient_reflected.Text;
         icon_state = "reflected_high";
         gradient_category = 1;
     }
@@ -5507,7 +5508,7 @@ public partial class datum_sprite_accessory_gradient_reflected_inverse : datum_s
     // tg: code/datums/sprite_accessories/hair.dm:1135
     public datum_sprite_accessory_gradient_reflected_inverse()
     {
-        name = "Reflected Inverse";
+        name = Tt.datum_sprite_accessory_gradient_reflected_inverse.Text;
         icon_state = "reflected_inverse_high";
         gradient_category = 1;
     }
@@ -5532,7 +5533,7 @@ public partial class datum_sprite_accessory_gradient_wavy : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/hair.dm:1144
     public datum_sprite_accessory_gradient_wavy()
     {
-        name = "Wavy";
+        name = Tt.datum_sprite_accessory_gradient_wavy.Text;
         icon_state = "wavy";
         gradient_category = 1;
     }
@@ -5545,7 +5546,7 @@ public partial class datum_sprite_accessory_gradient_long_fade_up : datum_sprite
     // tg: code/datums/sprite_accessories/hair.dm:1149
     public datum_sprite_accessory_gradient_long_fade_up()
     {
-        name = "Long Fade Up";
+        name = Tt.datum_sprite_accessory_gradient_long_fade_up.Text;
         icon_state = "long_fade_up";
     }
 }
@@ -5557,7 +5558,7 @@ public partial class datum_sprite_accessory_gradient_long_fade_down : datum_spri
     // tg: code/datums/sprite_accessories/hair.dm:1153
     public datum_sprite_accessory_gradient_long_fade_down()
     {
-        name = "Long Fade Down";
+        name = Tt.datum_sprite_accessory_gradient_long_fade_down.Text;
         icon_state = "long_fade_down";
     }
 }
@@ -5569,7 +5570,7 @@ public partial class datum_sprite_accessory_gradient_short_fade_up : datum_sprit
     // tg: code/datums/sprite_accessories/hair.dm:1157
     public datum_sprite_accessory_gradient_short_fade_up()
     {
-        name = "Short Fade Up";
+        name = Tt.datum_sprite_accessory_gradient_short_fade_up.Text;
         icon_state = "short_fade_up";
         gradient_category = 1;
     }
@@ -5594,7 +5595,7 @@ public partial class datum_sprite_accessory_gradient_short_fade_down : datum_spr
     // tg: code/datums/sprite_accessories/hair.dm:1166
     public datum_sprite_accessory_gradient_short_fade_down()
     {
-        name = "Short Fade Down";
+        name = Tt.datum_sprite_accessory_gradient_short_fade_down.Text;
         icon_state = "short_fade_down_beard";
         gradient_category = 1;
     }
@@ -5619,7 +5620,7 @@ public partial class datum_sprite_accessory_gradient_wavy_spike : datum_sprite_a
     // tg: code/datums/sprite_accessories/hair.dm:1175
     public datum_sprite_accessory_gradient_wavy_spike()
     {
-        name = "Spiked Wavy";
+        name = Tt.datum_sprite_accessory_gradient_wavy_spike.Text;
         icon_state = "wavy_spiked";
         gradient_category = 1;
     }
@@ -5632,7 +5633,7 @@ public partial class datum_sprite_accessory_gradient_striped : datum_sprite_acce
     // tg: code/datums/sprite_accessories/hair.dm:1180
     public datum_sprite_accessory_gradient_striped()
     {
-        name = "striped";
+        name = Tt.datum_sprite_accessory_gradient_striped.Text;
         icon_state = "striped";
     }
 }
@@ -5644,7 +5645,7 @@ public partial class datum_sprite_accessory_gradient_striped_vertical : datum_sp
     // tg: code/datums/sprite_accessories/hair.dm:1184
     public datum_sprite_accessory_gradient_striped_vertical()
     {
-        name = "Striped Vertical";
+        name = Tt.datum_sprite_accessory_gradient_striped_vertical.Text;
         icon_state = "striped_vertical";
     }
 }
@@ -5668,7 +5669,7 @@ public partial class datum_sprite_accessory_horns_simple : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/horns.dm:6
     public datum_sprite_accessory_horns_simple()
     {
-        name = "Simple";
+        name = Tt.datum_sprite_accessory_horns_simple.Text;
         icon_state = "simple";
     }
 }
@@ -5680,7 +5681,7 @@ public partial class datum_sprite_accessory_horns_short : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/horns.dm:10
     public datum_sprite_accessory_horns_short()
     {
-        name = "Short";
+        name = Tt.datum_sprite_accessory_horns_short.Text;
         icon_state = "short";
     }
 }
@@ -5692,7 +5693,7 @@ public partial class datum_sprite_accessory_horns_curled : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/horns.dm:14
     public datum_sprite_accessory_horns_curled()
     {
-        name = "Curled";
+        name = Tt.datum_sprite_accessory_horns_curled.Text;
         icon_state = "curled";
     }
 }
@@ -5704,7 +5705,7 @@ public partial class datum_sprite_accessory_horns_ram : datum_sprite_accessory_h
     // tg: code/datums/sprite_accessories/horns.dm:18
     public datum_sprite_accessory_horns_ram()
     {
-        name = "Ram";
+        name = Tt.datum_sprite_accessory_horns_ram.Text;
         icon_state = "ram";
     }
 }
@@ -5716,7 +5717,7 @@ public partial class datum_sprite_accessory_horns_angler : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/horns.dm:22
     public datum_sprite_accessory_horns_angler()
     {
-        name = "Angeler";
+        name = Tt.datum_sprite_accessory_horns_angler.Text;
         icon_state = "angler";
     }
 
@@ -5746,7 +5747,7 @@ public partial class datum_sprite_accessory_lizard_markings_dtiger : datum_sprit
     // tg: code/datums/sprite_accessories/markings.dm:5
     public datum_sprite_accessory_lizard_markings_dtiger()
     {
-        name = "Dark Tiger Body";
+        name = Tt.datum_sprite_accessory_lizard_markings_dtiger.Text;
         icon_state = "dtiger";
         gender_specific = 1;
     }
@@ -5759,7 +5760,7 @@ public partial class datum_sprite_accessory_lizard_markings_ltiger : datum_sprit
     // tg: code/datums/sprite_accessories/markings.dm:10
     public datum_sprite_accessory_lizard_markings_ltiger()
     {
-        name = "Light Tiger Body";
+        name = Tt.datum_sprite_accessory_lizard_markings_ltiger.Text;
         icon_state = "ltiger";
         gender_specific = 1;
     }
@@ -5772,7 +5773,7 @@ public partial class datum_sprite_accessory_lizard_markings_lbelly : datum_sprit
     // tg: code/datums/sprite_accessories/markings.dm:15
     public datum_sprite_accessory_lizard_markings_lbelly()
     {
-        name = "Light Belly";
+        name = Tt.datum_sprite_accessory_lizard_markings_lbelly.Text;
         icon_state = "lbelly";
         gender_specific = 1;
     }
@@ -5797,7 +5798,7 @@ public partial class datum_sprite_accessory_moth_markings_reddish : datum_sprite
     // tg: code/datums/sprite_accessories/markings.dm:24
     public datum_sprite_accessory_moth_markings_reddish()
     {
-        name = "Reddish";
+        name = Tt.datum_sprite_accessory_moth_markings_reddish.Text;
         icon_state = "reddish";
     }
 }
@@ -5809,7 +5810,7 @@ public partial class datum_sprite_accessory_moth_markings_royal : datum_sprite_a
     // tg: code/datums/sprite_accessories/markings.dm:28
     public datum_sprite_accessory_moth_markings_royal()
     {
-        name = "Royal";
+        name = Tt.datum_sprite_accessory_moth_markings_royal.Text;
         icon_state = "royal";
     }
 }
@@ -5821,7 +5822,7 @@ public partial class datum_sprite_accessory_moth_markings_gothic : datum_sprite_
     // tg: code/datums/sprite_accessories/markings.dm:32
     public datum_sprite_accessory_moth_markings_gothic()
     {
-        name = "Gothic";
+        name = Tt.datum_sprite_accessory_moth_markings_gothic.Text;
         icon_state = "gothic";
     }
 }
@@ -5833,7 +5834,7 @@ public partial class datum_sprite_accessory_moth_markings_whitefly : datum_sprit
     // tg: code/datums/sprite_accessories/markings.dm:36
     public datum_sprite_accessory_moth_markings_whitefly()
     {
-        name = "White Fly";
+        name = Tt.datum_sprite_accessory_moth_markings_whitefly.Text;
         icon_state = "whitefly";
     }
 }
@@ -5845,7 +5846,7 @@ public partial class datum_sprite_accessory_moth_markings_lovers : datum_sprite_
     // tg: code/datums/sprite_accessories/markings.dm:40
     public datum_sprite_accessory_moth_markings_lovers()
     {
-        name = "Lovers";
+        name = Tt.datum_sprite_accessory_moth_markings_lovers.Text;
         icon_state = "lovers";
     }
 }
@@ -5857,7 +5858,7 @@ public partial class datum_sprite_accessory_moth_markings_burnt_off : datum_spri
     // tg: code/datums/sprite_accessories/markings.dm:44
     public datum_sprite_accessory_moth_markings_burnt_off()
     {
-        name = "Burnt Off";
+        name = Tt.datum_sprite_accessory_moth_markings_burnt_off.Text;
         icon_state = "burnt_off";
     }
 }
@@ -5869,7 +5870,7 @@ public partial class datum_sprite_accessory_moth_markings_firewatch : datum_spri
     // tg: code/datums/sprite_accessories/markings.dm:48
     public datum_sprite_accessory_moth_markings_firewatch()
     {
-        name = "Firewatch";
+        name = Tt.datum_sprite_accessory_moth_markings_firewatch.Text;
         icon_state = "firewatch";
     }
 }
@@ -5881,7 +5882,7 @@ public partial class datum_sprite_accessory_moth_markings_deathhead : datum_spri
     // tg: code/datums/sprite_accessories/markings.dm:52
     public datum_sprite_accessory_moth_markings_deathhead()
     {
-        name = "Deathshead";
+        name = Tt.datum_sprite_accessory_moth_markings_deathhead.Text;
         icon_state = "deathhead";
     }
 }
@@ -5893,7 +5894,7 @@ public partial class datum_sprite_accessory_moth_markings_poison : datum_sprite_
     // tg: code/datums/sprite_accessories/markings.dm:56
     public datum_sprite_accessory_moth_markings_poison()
     {
-        name = "Poison";
+        name = Tt.datum_sprite_accessory_moth_markings_poison.Text;
         icon_state = "poison";
     }
 }
@@ -5905,7 +5906,7 @@ public partial class datum_sprite_accessory_moth_markings_ragged : datum_sprite_
     // tg: code/datums/sprite_accessories/markings.dm:60
     public datum_sprite_accessory_moth_markings_ragged()
     {
-        name = "Ragged";
+        name = Tt.datum_sprite_accessory_moth_markings_ragged.Text;
         icon_state = "ragged";
     }
 }
@@ -5917,7 +5918,7 @@ public partial class datum_sprite_accessory_moth_markings_moonfly : datum_sprite
     // tg: code/datums/sprite_accessories/markings.dm:64
     public datum_sprite_accessory_moth_markings_moonfly()
     {
-        name = "Moon Fly";
+        name = Tt.datum_sprite_accessory_moth_markings_moonfly.Text;
         icon_state = "moonfly";
     }
 }
@@ -5929,7 +5930,7 @@ public partial class datum_sprite_accessory_moth_markings_oakworm : datum_sprite
     // tg: code/datums/sprite_accessories/markings.dm:68
     public datum_sprite_accessory_moth_markings_oakworm()
     {
-        name = "Oak Worm";
+        name = Tt.datum_sprite_accessory_moth_markings_oakworm.Text;
         icon_state = "oakworm";
     }
 }
@@ -5941,7 +5942,7 @@ public partial class datum_sprite_accessory_moth_markings_jungle : datum_sprite_
     // tg: code/datums/sprite_accessories/markings.dm:72
     public datum_sprite_accessory_moth_markings_jungle()
     {
-        name = "Jungle";
+        name = Tt.datum_sprite_accessory_moth_markings_jungle.Text;
         icon_state = "jungle";
     }
 }
@@ -5953,7 +5954,7 @@ public partial class datum_sprite_accessory_moth_markings_witchwing : datum_spri
     // tg: code/datums/sprite_accessories/markings.dm:76
     public datum_sprite_accessory_moth_markings_witchwing()
     {
-        name = "Witch Wing";
+        name = Tt.datum_sprite_accessory_moth_markings_witchwing.Text;
         icon_state = "witchwing";
     }
 }
@@ -5965,7 +5966,7 @@ public partial class datum_sprite_accessory_moth_markings_lightbearer : datum_sp
     // tg: code/datums/sprite_accessories/markings.dm:80
     public datum_sprite_accessory_moth_markings_lightbearer()
     {
-        name = "Lightbearer";
+        name = Tt.datum_sprite_accessory_moth_markings_lightbearer.Text;
         icon_state = "lightbearer";
     }
 }
@@ -5977,7 +5978,7 @@ public partial class datum_sprite_accessory_moth_markings_dipped : datum_sprite_
     // tg: code/datums/sprite_accessories/markings.dm:84
     public datum_sprite_accessory_moth_markings_dipped()
     {
-        name = "Dipped";
+        name = Tt.datum_sprite_accessory_moth_markings_dipped.Text;
         icon_state = "dipped";
     }
 }
@@ -6001,7 +6002,7 @@ public partial class datum_sprite_accessory_moth_antennae_plain : datum_sprite_a
     // tg: code/datums/sprite_accessories/moth_antennae.dm:6
     public datum_sprite_accessory_moth_antennae_plain()
     {
-        name = "Plain";
+        name = Tt.datum_sprite_accessory_moth_antennae_plain.Text;
         icon_state = "plain";
     }
 }
@@ -6013,7 +6014,7 @@ public partial class datum_sprite_accessory_moth_antennae_reddish : datum_sprite
     // tg: code/datums/sprite_accessories/moth_antennae.dm:10
     public datum_sprite_accessory_moth_antennae_reddish()
     {
-        name = "Reddish";
+        name = Tt.datum_sprite_accessory_moth_antennae_reddish.Text;
         icon_state = "reddish";
     }
 }
@@ -6025,7 +6026,7 @@ public partial class datum_sprite_accessory_moth_antennae_royal : datum_sprite_a
     // tg: code/datums/sprite_accessories/moth_antennae.dm:14
     public datum_sprite_accessory_moth_antennae_royal()
     {
-        name = "Royal";
+        name = Tt.datum_sprite_accessory_moth_antennae_royal.Text;
         icon_state = "royal";
     }
 }
@@ -6037,7 +6038,7 @@ public partial class datum_sprite_accessory_moth_antennae_gothic : datum_sprite_
     // tg: code/datums/sprite_accessories/moth_antennae.dm:18
     public datum_sprite_accessory_moth_antennae_gothic()
     {
-        name = "Gothic";
+        name = Tt.datum_sprite_accessory_moth_antennae_gothic.Text;
         icon_state = "gothic";
     }
 }
@@ -6049,7 +6050,7 @@ public partial class datum_sprite_accessory_moth_antennae_whitefly : datum_sprit
     // tg: code/datums/sprite_accessories/moth_antennae.dm:22
     public datum_sprite_accessory_moth_antennae_whitefly()
     {
-        name = "White Fly";
+        name = Tt.datum_sprite_accessory_moth_antennae_whitefly.Text;
         icon_state = "whitefly";
     }
 }
@@ -6061,7 +6062,7 @@ public partial class datum_sprite_accessory_moth_antennae_lovers : datum_sprite_
     // tg: code/datums/sprite_accessories/moth_antennae.dm:26
     public datum_sprite_accessory_moth_antennae_lovers()
     {
-        name = "Lovers";
+        name = Tt.datum_sprite_accessory_moth_antennae_lovers.Text;
         icon_state = "lovers";
     }
 }
@@ -6073,7 +6074,7 @@ public partial class datum_sprite_accessory_moth_antennae_burnt_off : datum_spri
     // tg: code/datums/sprite_accessories/moth_antennae.dm:30
     public datum_sprite_accessory_moth_antennae_burnt_off()
     {
-        name = "Burnt Off";
+        name = Tt.datum_sprite_accessory_moth_antennae_burnt_off.Text;
         icon_state = "burnt_off";
     }
 }
@@ -6085,7 +6086,7 @@ public partial class datum_sprite_accessory_moth_antennae_firewatch : datum_spri
     // tg: code/datums/sprite_accessories/moth_antennae.dm:34
     public datum_sprite_accessory_moth_antennae_firewatch()
     {
-        name = "Firewatch";
+        name = Tt.datum_sprite_accessory_moth_antennae_firewatch.Text;
         icon_state = "firewatch";
     }
 }
@@ -6097,7 +6098,7 @@ public partial class datum_sprite_accessory_moth_antennae_deathhead : datum_spri
     // tg: code/datums/sprite_accessories/moth_antennae.dm:38
     public datum_sprite_accessory_moth_antennae_deathhead()
     {
-        name = "Deathshead";
+        name = Tt.datum_sprite_accessory_moth_antennae_deathhead.Text;
         icon_state = "deathhead";
     }
 }
@@ -6109,7 +6110,7 @@ public partial class datum_sprite_accessory_moth_antennae_poison : datum_sprite_
     // tg: code/datums/sprite_accessories/moth_antennae.dm:42
     public datum_sprite_accessory_moth_antennae_poison()
     {
-        name = "Poison";
+        name = Tt.datum_sprite_accessory_moth_antennae_poison.Text;
         icon_state = "poison";
     }
 }
@@ -6121,7 +6122,7 @@ public partial class datum_sprite_accessory_moth_antennae_ragged : datum_sprite_
     // tg: code/datums/sprite_accessories/moth_antennae.dm:46
     public datum_sprite_accessory_moth_antennae_ragged()
     {
-        name = "Ragged";
+        name = Tt.datum_sprite_accessory_moth_antennae_ragged.Text;
         icon_state = "ragged";
     }
 }
@@ -6133,7 +6134,7 @@ public partial class datum_sprite_accessory_moth_antennae_moonfly : datum_sprite
     // tg: code/datums/sprite_accessories/moth_antennae.dm:50
     public datum_sprite_accessory_moth_antennae_moonfly()
     {
-        name = "Moon Fly";
+        name = Tt.datum_sprite_accessory_moth_antennae_moonfly.Text;
         icon_state = "moonfly";
     }
 }
@@ -6145,7 +6146,7 @@ public partial class datum_sprite_accessory_moth_antennae_oakworm : datum_sprite
     // tg: code/datums/sprite_accessories/moth_antennae.dm:54
     public datum_sprite_accessory_moth_antennae_oakworm()
     {
-        name = "Oak Worm";
+        name = Tt.datum_sprite_accessory_moth_antennae_oakworm.Text;
         icon_state = "oakworm";
     }
 }
@@ -6157,7 +6158,7 @@ public partial class datum_sprite_accessory_moth_antennae_jungle : datum_sprite_
     // tg: code/datums/sprite_accessories/moth_antennae.dm:58
     public datum_sprite_accessory_moth_antennae_jungle()
     {
-        name = "Jungle";
+        name = Tt.datum_sprite_accessory_moth_antennae_jungle.Text;
         icon_state = "jungle";
     }
 }
@@ -6169,7 +6170,7 @@ public partial class datum_sprite_accessory_moth_antennae_witchwing : datum_spri
     // tg: code/datums/sprite_accessories/moth_antennae.dm:62
     public datum_sprite_accessory_moth_antennae_witchwing()
     {
-        name = "Witch Wing";
+        name = Tt.datum_sprite_accessory_moth_antennae_witchwing.Text;
         icon_state = "witchwing";
     }
 }
@@ -6181,7 +6182,7 @@ public partial class datum_sprite_accessory_moth_antennae_regal : datum_sprite_a
     // tg: code/datums/sprite_accessories/moth_antennae.dm:66
     public datum_sprite_accessory_moth_antennae_regal()
     {
-        name = "Regal";
+        name = Tt.datum_sprite_accessory_moth_antennae_regal.Text;
         icon_state = "regal";
     }
 }
@@ -6193,7 +6194,7 @@ public partial class datum_sprite_accessory_moth_antennae_rosy : datum_sprite_ac
     // tg: code/datums/sprite_accessories/moth_antennae.dm:69
     public datum_sprite_accessory_moth_antennae_rosy()
     {
-        name = "Rosy";
+        name = Tt.datum_sprite_accessory_moth_antennae_rosy.Text;
         icon_state = "rosy";
     }
 }
@@ -6205,7 +6206,7 @@ public partial class datum_sprite_accessory_moth_antennae_feathery : datum_sprit
     // tg: code/datums/sprite_accessories/moth_antennae.dm:73
     public datum_sprite_accessory_moth_antennae_feathery()
     {
-        name = "Feathery";
+        name = Tt.datum_sprite_accessory_moth_antennae_feathery.Text;
         icon_state = "feathery";
     }
 }
@@ -6217,7 +6218,7 @@ public partial class datum_sprite_accessory_moth_antennae_brown : datum_sprite_a
     // tg: code/datums/sprite_accessories/moth_antennae.dm:77
     public datum_sprite_accessory_moth_antennae_brown()
     {
-        name = "Brown";
+        name = Tt.datum_sprite_accessory_moth_antennae_brown.Text;
         icon_state = "brown";
     }
 }
@@ -6229,7 +6230,7 @@ public partial class datum_sprite_accessory_moth_antennae_plasmafire : datum_spr
     // tg: code/datums/sprite_accessories/moth_antennae.dm:81
     public datum_sprite_accessory_moth_antennae_plasmafire()
     {
-        name = "Plasmafire";
+        name = Tt.datum_sprite_accessory_moth_antennae_plasmafire.Text;
         icon_state = "plasmafire";
     }
 }
@@ -6241,7 +6242,7 @@ public partial class datum_sprite_accessory_moth_antennae_moffra : datum_sprite_
     // tg: code/datums/sprite_accessories/moth_antennae.dm:85
     public datum_sprite_accessory_moth_antennae_moffra()
     {
-        name = "Moffra";
+        name = Tt.datum_sprite_accessory_moth_antennae_moffra.Text;
         icon_state = "moffra";
     }
 }
@@ -6253,7 +6254,7 @@ public partial class datum_sprite_accessory_moth_antennae_lightbearer : datum_sp
     // tg: code/datums/sprite_accessories/moth_antennae.dm:89
     public datum_sprite_accessory_moth_antennae_lightbearer()
     {
-        name = "Lightbearer";
+        name = Tt.datum_sprite_accessory_moth_antennae_lightbearer.Text;
         icon_state = "lightbearer";
     }
 }
@@ -6265,7 +6266,7 @@ public partial class datum_sprite_accessory_moth_antennae_dipped : datum_sprite_
     // tg: code/datums/sprite_accessories/moth_antennae.dm:93
     public datum_sprite_accessory_moth_antennae_dipped()
     {
-        name = "Dipped";
+        name = Tt.datum_sprite_accessory_moth_antennae_dipped.Text;
         icon_state = "dipped";
     }
 }
@@ -6289,7 +6290,7 @@ public partial class datum_sprite_accessory_pod_hair_ivy : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/pod_hair.dm:6
     public datum_sprite_accessory_pod_hair_ivy()
     {
-        name = "Ivy";
+        name = Tt.datum_sprite_accessory_pod_hair_ivy.Text;
         icon_state = "ivy";
     }
 }
@@ -6301,7 +6302,7 @@ public partial class datum_sprite_accessory_pod_hair_cabbage : datum_sprite_acce
     // tg: code/datums/sprite_accessories/pod_hair.dm:10
     public datum_sprite_accessory_pod_hair_cabbage()
     {
-        name = "Cabbage";
+        name = Tt.datum_sprite_accessory_pod_hair_cabbage.Text;
         icon_state = "cabbage";
     }
 }
@@ -6313,7 +6314,7 @@ public partial class datum_sprite_accessory_pod_hair_spinach : datum_sprite_acce
     // tg: code/datums/sprite_accessories/pod_hair.dm:14
     public datum_sprite_accessory_pod_hair_spinach()
     {
-        name = "Spinach";
+        name = Tt.datum_sprite_accessory_pod_hair_spinach.Text;
         icon_state = "spinach";
     }
 }
@@ -6325,7 +6326,7 @@ public partial class datum_sprite_accessory_pod_hair_prayer : datum_sprite_acces
     // tg: code/datums/sprite_accessories/pod_hair.dm:18
     public datum_sprite_accessory_pod_hair_prayer()
     {
-        name = "Prayer";
+        name = Tt.datum_sprite_accessory_pod_hair_prayer.Text;
         icon_state = "prayer";
     }
 }
@@ -6337,7 +6338,7 @@ public partial class datum_sprite_accessory_pod_hair_vine : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/pod_hair.dm:22
     public datum_sprite_accessory_pod_hair_vine()
     {
-        name = "Vine";
+        name = Tt.datum_sprite_accessory_pod_hair_vine.Text;
         icon_state = "vine";
     }
 }
@@ -6349,7 +6350,7 @@ public partial class datum_sprite_accessory_pod_hair_shrub : datum_sprite_access
     // tg: code/datums/sprite_accessories/pod_hair.dm:26
     public datum_sprite_accessory_pod_hair_shrub()
     {
-        name = "Shrub";
+        name = Tt.datum_sprite_accessory_pod_hair_shrub.Text;
         icon_state = "shrub";
     }
 }
@@ -6361,7 +6362,7 @@ public partial class datum_sprite_accessory_pod_hair_rose : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/pod_hair.dm:30
     public datum_sprite_accessory_pod_hair_rose()
     {
-        name = "Rose";
+        name = Tt.datum_sprite_accessory_pod_hair_rose.Text;
         icon_state = "rose";
     }
 }
@@ -6373,7 +6374,7 @@ public partial class datum_sprite_accessory_pod_hair_orchid : datum_sprite_acces
     // tg: code/datums/sprite_accessories/pod_hair.dm:34
     public datum_sprite_accessory_pod_hair_orchid()
     {
-        name = "Orchid";
+        name = Tt.datum_sprite_accessory_pod_hair_orchid.Text;
         icon_state = "orchid";
     }
 }
@@ -6385,7 +6386,7 @@ public partial class datum_sprite_accessory_pod_hair_fig : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/pod_hair.dm:38
     public datum_sprite_accessory_pod_hair_fig()
     {
-        name = "Fig";
+        name = Tt.datum_sprite_accessory_pod_hair_fig.Text;
         icon_state = "fig";
     }
 }
@@ -6397,7 +6398,7 @@ public partial class datum_sprite_accessory_pod_hair_hibiscus : datum_sprite_acc
     // tg: code/datums/sprite_accessories/pod_hair.dm:42
     public datum_sprite_accessory_pod_hair_hibiscus()
     {
-        name = "Hibiscus";
+        name = Tt.datum_sprite_accessory_pod_hair_hibiscus.Text;
         icon_state = "hibiscus";
     }
 }
@@ -6421,7 +6422,7 @@ public partial class datum_sprite_accessory_snouts_sharp : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/snouts.dm:6
     public datum_sprite_accessory_snouts_sharp()
     {
-        name = "Sharp";
+        name = Tt.datum_sprite_accessory_snouts_sharp.Text;
         icon_state = "sharp";
     }
 }
@@ -6433,7 +6434,7 @@ public partial class datum_sprite_accessory_snouts_round : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/snouts.dm:10
     public datum_sprite_accessory_snouts_round()
     {
-        name = "Round";
+        name = Tt.datum_sprite_accessory_snouts_round.Text;
         icon_state = "round";
     }
 }
@@ -6445,7 +6446,7 @@ public partial class datum_sprite_accessory_snouts_sharplight : datum_sprite_acc
     // tg: code/datums/sprite_accessories/snouts.dm:14
     public datum_sprite_accessory_snouts_sharplight()
     {
-        name = "Sharp + Light";
+        name = Tt.datum_sprite_accessory_snouts_sharplight.Text;
         icon_state = "sharplight";
     }
 }
@@ -6457,7 +6458,7 @@ public partial class datum_sprite_accessory_snouts_roundlight : datum_sprite_acc
     // tg: code/datums/sprite_accessories/snouts.dm:18
     public datum_sprite_accessory_snouts_roundlight()
     {
-        name = "Round + Light";
+        name = Tt.datum_sprite_accessory_snouts_roundlight.Text;
         icon_state = "roundlight";
     }
 }
@@ -6481,7 +6482,7 @@ public partial class datum_sprite_accessory_spines_short : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/spines.dm:10
     public datum_sprite_accessory_spines_short()
     {
-        name = "Short";
+        name = Tt.datum_sprite_accessory_spines_short.Text;
         icon_state = "short";
     }
 }
@@ -6493,7 +6494,7 @@ public partial class datum_sprite_accessory_spines_shortmeme : datum_sprite_acce
     // tg: code/datums/sprite_accessories/spines.dm:18
     public datum_sprite_accessory_spines_shortmeme()
     {
-        name = "Short + Membrane";
+        name = Tt.datum_sprite_accessory_spines_shortmeme.Text;
         icon_state = "shortmeme";
     }
 }
@@ -6505,7 +6506,7 @@ public partial class datum_sprite_accessory_spines_long : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/spines.dm:26
     public datum_sprite_accessory_spines_long()
     {
-        name = "Long";
+        name = Tt.datum_sprite_accessory_spines_long.Text;
         icon_state = "long";
     }
 }
@@ -6517,7 +6518,7 @@ public partial class datum_sprite_accessory_spines_longmeme : datum_sprite_acces
     // tg: code/datums/sprite_accessories/spines.dm:34
     public datum_sprite_accessory_spines_longmeme()
     {
-        name = "Long + Membrane";
+        name = Tt.datum_sprite_accessory_spines_longmeme.Text;
         icon_state = "longmeme";
     }
 }
@@ -6529,7 +6530,7 @@ public partial class datum_sprite_accessory_spines_aquatic : datum_sprite_access
     // tg: code/datums/sprite_accessories/spines.dm:42
     public datum_sprite_accessory_spines_aquatic()
     {
-        name = "Aquatic";
+        name = Tt.datum_sprite_accessory_spines_aquatic.Text;
         icon_state = "aqua";
     }
 }
@@ -6553,7 +6554,7 @@ public partial class datum_sprite_accessory_tail_spines_short : datum_sprite_acc
     // tg: code/datums/sprite_accessories/spines.dm:14
     public datum_sprite_accessory_tail_spines_short()
     {
-        name = "Short";
+        name = Tt.datum_sprite_accessory_tail_spines_short.Text;
         icon_state = "short";
     }
 }
@@ -6565,7 +6566,7 @@ public partial class datum_sprite_accessory_tail_spines_shortmeme : datum_sprite
     // tg: code/datums/sprite_accessories/spines.dm:22
     public datum_sprite_accessory_tail_spines_shortmeme()
     {
-        name = "Short + Membrane";
+        name = Tt.datum_sprite_accessory_tail_spines_shortmeme.Text;
         icon_state = "shortmeme";
     }
 }
@@ -6577,7 +6578,7 @@ public partial class datum_sprite_accessory_tail_spines_long : datum_sprite_acce
     // tg: code/datums/sprite_accessories/spines.dm:30
     public datum_sprite_accessory_tail_spines_long()
     {
-        name = "Long";
+        name = Tt.datum_sprite_accessory_tail_spines_long.Text;
         icon_state = "long";
     }
 }
@@ -6589,7 +6590,7 @@ public partial class datum_sprite_accessory_tail_spines_longmeme : datum_sprite_
     // tg: code/datums/sprite_accessories/spines.dm:38
     public datum_sprite_accessory_tail_spines_longmeme()
     {
-        name = "Long + Membrane";
+        name = Tt.datum_sprite_accessory_tail_spines_longmeme.Text;
         icon_state = "longmeme";
     }
 }
@@ -6601,7 +6602,7 @@ public partial class datum_sprite_accessory_tail_spines_aquatic : datum_sprite_a
     // tg: code/datums/sprite_accessories/spines.dm:46
     public datum_sprite_accessory_tail_spines_aquatic()
     {
-        name = "Aquatic";
+        name = Tt.datum_sprite_accessory_tail_spines_aquatic.Text;
         icon_state = "aqua";
     }
 }
@@ -6638,7 +6639,7 @@ public partial class datum_sprite_accessory_tails_fish_simple : datum_sprite_acc
     // tg: code/datums/sprite_accessories/tails.dm:12
     public datum_sprite_accessory_tails_fish_simple()
     {
-        name = "Simple";
+        name = Tt.datum_sprite_accessory_tails_fish_simple.Text;
         icon_state = "simple";
     }
 }
@@ -6650,7 +6651,7 @@ public partial class datum_sprite_accessory_tails_fish_crescent : datum_sprite_a
     // tg: code/datums/sprite_accessories/tails.dm:16
     public datum_sprite_accessory_tails_fish_crescent()
     {
-        name = "Crescent";
+        name = Tt.datum_sprite_accessory_tails_fish_crescent.Text;
         icon_state = "crescent";
     }
 }
@@ -6662,7 +6663,7 @@ public partial class datum_sprite_accessory_tails_fish_long : datum_sprite_acces
     // tg: code/datums/sprite_accessories/tails.dm:20
     public datum_sprite_accessory_tails_fish_long()
     {
-        name = "Long";
+        name = Tt.datum_sprite_accessory_tails_fish_long.Text;
         icon_state = "long";
         center = 1;
         dimension_x = 38;
@@ -6676,7 +6677,7 @@ public partial class datum_sprite_accessory_tails_fish_shark : datum_sprite_acce
     // tg: code/datums/sprite_accessories/tails.dm:26
     public datum_sprite_accessory_tails_fish_shark()
     {
-        name = "Shark";
+        name = Tt.datum_sprite_accessory_tails_fish_shark.Text;
         icon_state = "shark";
     }
 }
@@ -6688,7 +6689,7 @@ public partial class datum_sprite_accessory_tails_fish_chonky : datum_sprite_acc
     // tg: code/datums/sprite_accessories/tails.dm:30
     public datum_sprite_accessory_tails_fish_chonky()
     {
-        name = "Chonky";
+        name = Tt.datum_sprite_accessory_tails_fish_chonky.Text;
         icon_state = "chonky";
         center = 1;
         dimension_x = 36;
@@ -6702,7 +6703,7 @@ public partial class datum_sprite_accessory_tails_fish_cerulean : datum_sprite_a
     // tg: code/datums/sprite_accessories/tails.dm:37
     public datum_sprite_accessory_tails_fish_cerulean()
     {
-        name = "Cerulean";
+        name = Tt.datum_sprite_accessory_tails_fish_cerulean.Text;
         icon = Dm.resource("icons/mob/human/species/cerulean/cerulean_tails.dmi");
         icon_state = "default";
         gender_specific = 1;
@@ -6717,7 +6718,7 @@ public partial class datum_sprite_accessory_tails_fish_cerulean_skeleton : datum
     // tg: code/datums/sprite_accessories/tails.dm:44
     public datum_sprite_accessory_tails_fish_cerulean_skeleton()
     {
-        name = "Cerulean Skeleton";
+        name = Tt.datum_sprite_accessory_tails_fish_cerulean_skeleton.Text;
         icon_state = "skeleton";
         color_src = 0;
     }
@@ -6742,7 +6743,7 @@ public partial class datum_sprite_accessory_tails_lizard_none : datum_sprite_acc
     // tg: code/datums/sprite_accessories/tails.dm:53
     public datum_sprite_accessory_tails_lizard_none()
     {
-        name = "None";
+        name = Tt.datum_sprite_accessory_tails_lizard_none.Text;
         icon_state = "none";
         natural_spawn = 0;
     }
@@ -6755,7 +6756,7 @@ public partial class datum_sprite_accessory_tails_lizard_smooth : datum_sprite_a
     // tg: code/datums/sprite_accessories/tails.dm:58
     public datum_sprite_accessory_tails_lizard_smooth()
     {
-        name = "Smooth";
+        name = Tt.datum_sprite_accessory_tails_lizard_smooth.Text;
         icon_state = "smooth";
     }
 }
@@ -6767,7 +6768,7 @@ public partial class datum_sprite_accessory_tails_lizard_dtiger : datum_sprite_a
     // tg: code/datums/sprite_accessories/tails.dm:62
     public datum_sprite_accessory_tails_lizard_dtiger()
     {
-        name = "Dark Tiger";
+        name = Tt.datum_sprite_accessory_tails_lizard_dtiger.Text;
         icon_state = "dtiger";
     }
 }
@@ -6779,7 +6780,7 @@ public partial class datum_sprite_accessory_tails_lizard_ltiger : datum_sprite_a
     // tg: code/datums/sprite_accessories/tails.dm:66
     public datum_sprite_accessory_tails_lizard_ltiger()
     {
-        name = "Light Tiger";
+        name = Tt.datum_sprite_accessory_tails_lizard_ltiger.Text;
         icon_state = "ltiger";
     }
 }
@@ -6791,7 +6792,7 @@ public partial class datum_sprite_accessory_tails_lizard_spikes : datum_sprite_a
     // tg: code/datums/sprite_accessories/tails.dm:70
     public datum_sprite_accessory_tails_lizard_spikes()
     {
-        name = "Spikes";
+        name = Tt.datum_sprite_accessory_tails_lizard_spikes.Text;
         icon_state = "spikes";
     }
 }
@@ -6803,7 +6804,7 @@ public partial class datum_sprite_accessory_tails_lizard_short : datum_sprite_ac
     // tg: code/datums/sprite_accessories/tails.dm:74
     public datum_sprite_accessory_tails_lizard_short()
     {
-        name = "Short";
+        name = Tt.datum_sprite_accessory_tails_lizard_short.Text;
         icon_state = "short";
         spine_key = 0;
     }
@@ -6820,7 +6821,7 @@ public partial class datum_sprite_accessory_tails_felinid_cat : datum_sprite_acc
     // tg: code/datums/sprite_accessories/tails.dm:79
     public datum_sprite_accessory_tails_felinid_cat()
     {
-        name = "Cat";
+        name = Tt.datum_sprite_accessory_tails_felinid_cat.Text;
         icon = Dm.resource("icons/mob/human/cat_features.dmi");
         icon_state = "default";
         color_src = "hair_color";
@@ -6838,7 +6839,7 @@ public partial class datum_sprite_accessory_tails_monkey_none : datum_sprite_acc
     // tg: code/datums/sprite_accessories/tails.dm:87
     public datum_sprite_accessory_tails_monkey_none()
     {
-        name = "None";
+        name = Tt.datum_sprite_accessory_tails_monkey_none.Text;
         icon_state = "none";
         natural_spawn = 0;
     }
@@ -6851,7 +6852,7 @@ public partial class datum_sprite_accessory_tails_monkey_default : datum_sprite_
     // tg: code/datums/sprite_accessories/tails.dm:92
     public datum_sprite_accessory_tails_monkey_default()
     {
-        name = "Monkey";
+        name = Tt.datum_sprite_accessory_tails_monkey_default.Text;
         icon = Dm.resource("icons/mob/human/species/monkey/monkey_tail.dmi");
         icon_state = "default";
         color_src = 0;
@@ -6878,7 +6879,7 @@ public partial class datum_sprite_accessory_tails_xeno_default : datum_sprite_ac
     // tg: code/datums/sprite_accessories/tails.dm:103
     public datum_sprite_accessory_tails_xeno_default()
     {
-        name = "Xeno";
+        name = Tt.datum_sprite_accessory_tails_xeno_default.Text;
         icon = Dm.resource("icons/mob/human/species/alien/tail_xenomorph.dmi");
         dimension_x = 40;
     }
@@ -6891,7 +6892,7 @@ public partial class datum_sprite_accessory_tails_xeno_queen : datum_sprite_acce
     // tg: code/datums/sprite_accessories/tails.dm:108
     public datum_sprite_accessory_tails_xeno_queen()
     {
-        name = "Xeno Queen";
+        name = Tt.datum_sprite_accessory_tails_xeno_queen.Text;
         icon = Dm.resource("icons/mob/human/species/alien/tail_xenomorph_queen.dmi");
         dimension_x = 64;
     }
@@ -6917,7 +6918,7 @@ public partial class datum_sprite_accessory_moth_wings_plain : datum_sprite_acce
     // tg: code/datums/sprite_accessories/wings.dm:7
     public datum_sprite_accessory_moth_wings_plain()
     {
-        name = "Plain";
+        name = Tt.datum_sprite_accessory_moth_wings_plain.Text;
         icon_state = "plain";
     }
 }
@@ -6929,7 +6930,7 @@ public partial class datum_sprite_accessory_moth_wings_monarch : datum_sprite_ac
     // tg: code/datums/sprite_accessories/wings.dm:11
     public datum_sprite_accessory_moth_wings_monarch()
     {
-        name = "Monarch";
+        name = Tt.datum_sprite_accessory_moth_wings_monarch.Text;
         icon_state = "monarch";
     }
 }
@@ -6941,7 +6942,7 @@ public partial class datum_sprite_accessory_moth_wings_luna : datum_sprite_acces
     // tg: code/datums/sprite_accessories/wings.dm:15
     public datum_sprite_accessory_moth_wings_luna()
     {
-        name = "Luna";
+        name = Tt.datum_sprite_accessory_moth_wings_luna.Text;
         icon_state = "luna";
     }
 }
@@ -6953,7 +6954,7 @@ public partial class datum_sprite_accessory_moth_wings_atlas : datum_sprite_acce
     // tg: code/datums/sprite_accessories/wings.dm:19
     public datum_sprite_accessory_moth_wings_atlas()
     {
-        name = "Atlas";
+        name = Tt.datum_sprite_accessory_moth_wings_atlas.Text;
         icon_state = "atlas";
     }
 }
@@ -6965,7 +6966,7 @@ public partial class datum_sprite_accessory_moth_wings_reddish : datum_sprite_ac
     // tg: code/datums/sprite_accessories/wings.dm:23
     public datum_sprite_accessory_moth_wings_reddish()
     {
-        name = "Reddish";
+        name = Tt.datum_sprite_accessory_moth_wings_reddish.Text;
         icon_state = "redish";
     }
 }
@@ -6977,7 +6978,7 @@ public partial class datum_sprite_accessory_moth_wings_royal : datum_sprite_acce
     // tg: code/datums/sprite_accessories/wings.dm:27
     public datum_sprite_accessory_moth_wings_royal()
     {
-        name = "Royal";
+        name = Tt.datum_sprite_accessory_moth_wings_royal.Text;
         icon_state = "royal";
     }
 }
@@ -6989,7 +6990,7 @@ public partial class datum_sprite_accessory_moth_wings_gothic : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:31
     public datum_sprite_accessory_moth_wings_gothic()
     {
-        name = "Gothic";
+        name = Tt.datum_sprite_accessory_moth_wings_gothic.Text;
         icon_state = "gothic";
     }
 }
@@ -7001,7 +7002,7 @@ public partial class datum_sprite_accessory_moth_wings_lovers : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:35
     public datum_sprite_accessory_moth_wings_lovers()
     {
-        name = "Lovers";
+        name = Tt.datum_sprite_accessory_moth_wings_lovers.Text;
         icon_state = "lovers";
     }
 }
@@ -7013,7 +7014,7 @@ public partial class datum_sprite_accessory_moth_wings_whitefly : datum_sprite_a
     // tg: code/datums/sprite_accessories/wings.dm:39
     public datum_sprite_accessory_moth_wings_whitefly()
     {
-        name = "White Fly";
+        name = Tt.datum_sprite_accessory_moth_wings_whitefly.Text;
         icon_state = "whitefly";
     }
 }
@@ -7025,7 +7026,7 @@ public partial class datum_sprite_accessory_moth_wings_burnt_off : datum_sprite_
     // tg: code/datums/sprite_accessories/wings.dm:43
     public datum_sprite_accessory_moth_wings_burnt_off()
     {
-        name = "Burnt Off";
+        name = Tt.datum_sprite_accessory_moth_wings_burnt_off.Text;
         icon_state = "burnt_off";
         locked = 1;
     }
@@ -7038,7 +7039,7 @@ public partial class datum_sprite_accessory_moth_wings_firewatch : datum_sprite_
     // tg: code/datums/sprite_accessories/wings.dm:48
     public datum_sprite_accessory_moth_wings_firewatch()
     {
-        name = "Firewatch";
+        name = Tt.datum_sprite_accessory_moth_wings_firewatch.Text;
         icon_state = "firewatch";
     }
 }
@@ -7050,7 +7051,7 @@ public partial class datum_sprite_accessory_moth_wings_deathhead : datum_sprite_
     // tg: code/datums/sprite_accessories/wings.dm:52
     public datum_sprite_accessory_moth_wings_deathhead()
     {
-        name = "Deathshead";
+        name = Tt.datum_sprite_accessory_moth_wings_deathhead.Text;
         icon_state = "deathhead";
     }
 }
@@ -7062,7 +7063,7 @@ public partial class datum_sprite_accessory_moth_wings_poison : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:56
     public datum_sprite_accessory_moth_wings_poison()
     {
-        name = "Poison";
+        name = Tt.datum_sprite_accessory_moth_wings_poison.Text;
         icon_state = "poison";
     }
 }
@@ -7074,7 +7075,7 @@ public partial class datum_sprite_accessory_moth_wings_ragged : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:60
     public datum_sprite_accessory_moth_wings_ragged()
     {
-        name = "Ragged";
+        name = Tt.datum_sprite_accessory_moth_wings_ragged.Text;
         icon_state = "ragged";
     }
 }
@@ -7086,7 +7087,7 @@ public partial class datum_sprite_accessory_moth_wings_moonfly : datum_sprite_ac
     // tg: code/datums/sprite_accessories/wings.dm:64
     public datum_sprite_accessory_moth_wings_moonfly()
     {
-        name = "Moon Fly";
+        name = Tt.datum_sprite_accessory_moth_wings_moonfly.Text;
         icon_state = "moonfly";
     }
 }
@@ -7098,7 +7099,7 @@ public partial class datum_sprite_accessory_moth_wings_snow : datum_sprite_acces
     // tg: code/datums/sprite_accessories/wings.dm:68
     public datum_sprite_accessory_moth_wings_snow()
     {
-        name = "Snow";
+        name = Tt.datum_sprite_accessory_moth_wings_snow.Text;
         icon_state = "snow";
     }
 }
@@ -7110,7 +7111,7 @@ public partial class datum_sprite_accessory_moth_wings_oakworm : datum_sprite_ac
     // tg: code/datums/sprite_accessories/wings.dm:72
     public datum_sprite_accessory_moth_wings_oakworm()
     {
-        name = "Oak Worm";
+        name = Tt.datum_sprite_accessory_moth_wings_oakworm.Text;
         icon_state = "oakworm";
     }
 }
@@ -7122,7 +7123,7 @@ public partial class datum_sprite_accessory_moth_wings_jungle : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:76
     public datum_sprite_accessory_moth_wings_jungle()
     {
-        name = "Jungle";
+        name = Tt.datum_sprite_accessory_moth_wings_jungle.Text;
         icon_state = "jungle";
     }
 }
@@ -7134,7 +7135,7 @@ public partial class datum_sprite_accessory_moth_wings_witchwing : datum_sprite_
     // tg: code/datums/sprite_accessories/wings.dm:80
     public datum_sprite_accessory_moth_wings_witchwing()
     {
-        name = "Witch Wing";
+        name = Tt.datum_sprite_accessory_moth_wings_witchwing.Text;
         icon_state = "witchwing";
     }
 }
@@ -7146,7 +7147,7 @@ public partial class datum_sprite_accessory_moth_wings_rosy : datum_sprite_acces
     // tg: code/datums/sprite_accessories/wings.dm:84
     public datum_sprite_accessory_moth_wings_rosy()
     {
-        name = "Rosy";
+        name = Tt.datum_sprite_accessory_moth_wings_rosy.Text;
         icon_state = "rosy";
     }
 }
@@ -7158,7 +7159,7 @@ public partial class datum_sprite_accessory_moth_wings_feathery : datum_sprite_a
     // tg: code/datums/sprite_accessories/wings.dm:88
     public datum_sprite_accessory_moth_wings_feathery()
     {
-        name = "Feathery";
+        name = Tt.datum_sprite_accessory_moth_wings_feathery.Text;
         icon_state = "feathery";
     }
 }
@@ -7170,7 +7171,7 @@ public partial class datum_sprite_accessory_moth_wings_brown : datum_sprite_acce
     // tg: code/datums/sprite_accessories/wings.dm:92
     public datum_sprite_accessory_moth_wings_brown()
     {
-        name = "Brown";
+        name = Tt.datum_sprite_accessory_moth_wings_brown.Text;
         icon_state = "brown";
     }
 }
@@ -7182,7 +7183,7 @@ public partial class datum_sprite_accessory_moth_wings_plasmafire : datum_sprite
     // tg: code/datums/sprite_accessories/wings.dm:96
     public datum_sprite_accessory_moth_wings_plasmafire()
     {
-        name = "Plasmafire";
+        name = Tt.datum_sprite_accessory_moth_wings_plasmafire.Text;
         icon_state = "plasmafire";
     }
 }
@@ -7194,7 +7195,7 @@ public partial class datum_sprite_accessory_moth_wings_moffra : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:100
     public datum_sprite_accessory_moth_wings_moffra()
     {
-        name = "Moffra";
+        name = Tt.datum_sprite_accessory_moth_wings_moffra.Text;
         icon_state = "moffra";
     }
 }
@@ -7206,7 +7207,7 @@ public partial class datum_sprite_accessory_moth_wings_lightbearer : datum_sprit
     // tg: code/datums/sprite_accessories/wings.dm:104
     public datum_sprite_accessory_moth_wings_lightbearer()
     {
-        name = "Lightbearer";
+        name = Tt.datum_sprite_accessory_moth_wings_lightbearer.Text;
         icon_state = "lightbearer";
     }
 }
@@ -7218,7 +7219,7 @@ public partial class datum_sprite_accessory_moth_wings_dipped : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:108
     public datum_sprite_accessory_moth_wings_dipped()
     {
-        name = "Dipped";
+        name = Tt.datum_sprite_accessory_moth_wings_dipped.Text;
         icon_state = "dipped";
     }
 }
@@ -7242,7 +7243,7 @@ public partial class datum_sprite_accessory_wings_angel : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/wings.dm:120
     public datum_sprite_accessory_wings_angel()
     {
-        name = "Angel";
+        name = Tt.datum_sprite_accessory_wings_angel.Text;
         icon_state = "angel";
         color_src = 0;
         dimension_x = 46;
@@ -7259,7 +7260,7 @@ public partial class datum_sprite_accessory_wings_dragon : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/wings.dm:137
     public datum_sprite_accessory_wings_dragon()
     {
-        name = "Dragon";
+        name = Tt.datum_sprite_accessory_wings_dragon.Text;
         icon_state = "dragon";
         dimension_x = 96;
         center = 1;
@@ -7275,7 +7276,7 @@ public partial class datum_sprite_accessory_wings_megamoth : datum_sprite_access
     // tg: code/datums/sprite_accessories/wings.dm:152
     public datum_sprite_accessory_wings_megamoth()
     {
-        name = "Megamoth";
+        name = Tt.datum_sprite_accessory_wings_megamoth.Text;
         icon_state = "megamoth";
         color_src = 0;
         dimension_x = 96;
@@ -7292,7 +7293,7 @@ public partial class datum_sprite_accessory_wings_mothra : datum_sprite_accessor
     // tg: code/datums/sprite_accessories/wings.dm:169
     public datum_sprite_accessory_wings_mothra()
     {
-        name = "Mothra";
+        name = Tt.datum_sprite_accessory_wings_mothra.Text;
         icon_state = "mothra";
         color_src = 0;
         dimension_x = 96;
@@ -7309,7 +7310,7 @@ public partial class datum_sprite_accessory_wings_skeleton : datum_sprite_access
     // tg: code/datums/sprite_accessories/wings.dm:186
     public datum_sprite_accessory_wings_skeleton()
     {
-        name = "Skeleton";
+        name = Tt.datum_sprite_accessory_wings_skeleton.Text;
         icon_state = "skele";
         color_src = 0;
         dimension_x = 96;
@@ -7326,7 +7327,7 @@ public partial class datum_sprite_accessory_wings_robotic : datum_sprite_accesso
     // tg: code/datums/sprite_accessories/wings.dm:203
     public datum_sprite_accessory_wings_robotic()
     {
-        name = "Robotic";
+        name = Tt.datum_sprite_accessory_wings_robotic.Text;
         icon_state = "robotic";
         color_src = 0;
         dimension_x = 96;
@@ -7343,7 +7344,7 @@ public partial class datum_sprite_accessory_wings_fly : datum_sprite_accessory_w
     // tg: code/datums/sprite_accessories/wings.dm:220
     public datum_sprite_accessory_wings_fly()
     {
-        name = "Fly";
+        name = Tt.datum_sprite_accessory_wings_fly.Text;
         icon_state = "fly";
         color_src = 0;
         dimension_x = 96;
@@ -7360,7 +7361,7 @@ public partial class datum_sprite_accessory_wings_slime : datum_sprite_accessory
     // tg: code/datums/sprite_accessories/wings.dm:237
     public datum_sprite_accessory_wings_slime()
     {
-        name = "Slime";
+        name = Tt.datum_sprite_accessory_wings_slime.Text;
         icon_state = "slime";
         dimension_x = 96;
         center = 1;
@@ -7388,7 +7389,7 @@ public partial class datum_sprite_accessory_wings_open_angel : datum_sprite_acce
     // tg: code/datums/sprite_accessories/wings.dm:129
     public datum_sprite_accessory_wings_open_angel()
     {
-        name = "Angel";
+        name = Tt.datum_sprite_accessory_wings_open_angel.Text;
         icon_state = "angel";
         color_src = 0;
         dimension_x = 46;
@@ -7404,7 +7405,7 @@ public partial class datum_sprite_accessory_wings_open_dragon : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:145
     public datum_sprite_accessory_wings_open_dragon()
     {
-        name = "Dragon";
+        name = Tt.datum_sprite_accessory_wings_open_dragon.Text;
         icon_state = "dragon";
         dimension_x = 96;
         center = 1;
@@ -7419,7 +7420,7 @@ public partial class datum_sprite_accessory_wings_open_megamoth : datum_sprite_a
     // tg: code/datums/sprite_accessories/wings.dm:161
     public datum_sprite_accessory_wings_open_megamoth()
     {
-        name = "Megamoth";
+        name = Tt.datum_sprite_accessory_wings_open_megamoth.Text;
         icon_state = "megamoth";
         color_src = 0;
         dimension_x = 96;
@@ -7435,7 +7436,7 @@ public partial class datum_sprite_accessory_wings_open_mothra : datum_sprite_acc
     // tg: code/datums/sprite_accessories/wings.dm:178
     public datum_sprite_accessory_wings_open_mothra()
     {
-        name = "Mothra";
+        name = Tt.datum_sprite_accessory_wings_open_mothra.Text;
         icon_state = "mothra";
         color_src = 0;
         dimension_x = 96;
@@ -7451,7 +7452,7 @@ public partial class datum_sprite_accessory_wings_open_skeleton : datum_sprite_a
     // tg: code/datums/sprite_accessories/wings.dm:195
     public datum_sprite_accessory_wings_open_skeleton()
     {
-        name = "Skeleton";
+        name = Tt.datum_sprite_accessory_wings_open_skeleton.Text;
         icon_state = "skele";
         color_src = 0;
         dimension_x = 96;
@@ -7467,7 +7468,7 @@ public partial class datum_sprite_accessory_wings_open_robotic : datum_sprite_ac
     // tg: code/datums/sprite_accessories/wings.dm:212
     public datum_sprite_accessory_wings_open_robotic()
     {
-        name = "Robotic";
+        name = Tt.datum_sprite_accessory_wings_open_robotic.Text;
         icon_state = "robotic";
         color_src = 0;
         dimension_x = 96;
@@ -7483,7 +7484,7 @@ public partial class datum_sprite_accessory_wings_open_fly : datum_sprite_access
     // tg: code/datums/sprite_accessories/wings.dm:229
     public datum_sprite_accessory_wings_open_fly()
     {
-        name = "Fly";
+        name = Tt.datum_sprite_accessory_wings_open_fly.Text;
         icon_state = "fly";
         color_src = 0;
         dimension_x = 96;
@@ -7499,7 +7500,7 @@ public partial class datum_sprite_accessory_wings_open_slime : datum_sprite_acce
     // tg: code/datums/sprite_accessories/wings.dm:245
     public datum_sprite_accessory_wings_open_slime()
     {
-        name = "Slime";
+        name = Tt.datum_sprite_accessory_wings_open_slime.Text;
         icon_state = "slime";
         dimension_x = 96;
         center = 1;

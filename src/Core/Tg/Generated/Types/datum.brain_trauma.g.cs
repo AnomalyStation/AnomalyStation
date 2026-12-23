@@ -6,14 +6,15 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_brain_trauma;
 
 namespace Anomaly.Core.Tg;
 
 // tg: code/datums/brain_damage/brain_trauma.dm:8 (the vars the hand-written class does not declare)
 public partial class datum_brain_trauma
 {
-    public string name = "Brain Trauma"; // tg: code/datums/brain_damage/brain_trauma.dm:9
-    public string desc = "A trauma caused by brain damage, which causes issues to the patient."; // tg: code/datums/brain_damage/brain_trauma.dm:10
+    public string name = Tt.datum_brain_trauma.Text; // tg: code/datums/brain_damage/brain_trauma.dm:9
+    public string desc = Tt.datum_brain_trauma__desc.Text; // tg: code/datums/brain_damage/brain_trauma.dm:10
     public string scan_desc = "generic brain trauma"; // tg: code/datums/brain_damage/brain_trauma.dm:12
     public string symptoms = ""; // tg: code/datums/brain_damage/brain_trauma.dm:14
     public mob_living_carbon owner; // tg: code/datums/brain_damage/brain_trauma.dm:16
@@ -50,8 +51,8 @@ public partial class datum_brain_trauma_special_obsessed
     // tg: code/datums/brain_damage/creepy_trauma.dm:2
     public datum_brain_trauma_special_obsessed()
     {
-        name = "Psychotic Schizophrenia";
-        desc = "Patient has a subtype of delusional disorder, becoming irrationally attached to someone.";
+        name = Tt.datum_brain_trauma_special_obsessed.Text;
+        desc = Tt.datum_brain_trauma_special_obsessed__desc.Text;
         scan_desc = "psychotic schizophrenic delusions";
         symptoms = "Exhibits obsessive behaviors towards a specific individual, including frequent staring, intrusive thoughts, and an overwhelming desire to be near them. This obsession can lead to social withdrawal, anxiety, and impaired daily functioning.";
         gain_text = "If you see this message, make a github issue report. The trauma initialized wrong.";
@@ -72,8 +73,8 @@ public partial class datum_brain_trauma_special_imaginary_friend
     // tg: code/datums/brain_damage/imaginary_friend.dm:7
     public datum_brain_trauma_special_imaginary_friend()
     {
-        name = "Imaginary Friend";
-        desc = "Patient can see and hear an imaginary person.";
+        name = Tt.datum_brain_trauma_special_imaginary_friend.Text;
+        desc = Tt.datum_brain_trauma_special_imaginary_friend__desc.Text;
         scan_desc = "partial schizophrenia";
         symptoms = "Exhibits signs of interacting with an unseen individual, including talking to themselves, responding to unheard stimuli, and displaying behaviors that suggest the presence of a companion. This \"imaginary friend\" may influence the patient's actions and emotional state, leading to social withdrawal, altered perceptions of reality, or atypical activities.";
         gain_text = "<span class='notice'>You feel in good company, for some reason.</span>";
@@ -88,8 +89,8 @@ public partial class datum_brain_trauma_special_imaginary_friend_trapped_owner
     // tg: code/datums/brain_damage/imaginary_friend.dm:513
     public datum_brain_trauma_special_imaginary_friend_trapped_owner()
     {
-        name = "Trapped Victim";
-        desc = "Patient appears to be targeted by an invisible entity.";
+        name = Tt.datum_brain_trauma_special_imaginary_friend_trapped_owner.Text;
+        desc = Tt.datum_brain_trauma_special_imaginary_friend_trapped_owner__desc.Text;
         gain_text = "";
         lose_text = "";
         random_gain = 0;
@@ -104,8 +105,8 @@ public partial class datum_brain_trauma_special_godwoken
     // tg: code/datums/brain_damage/special.dm:8
     public datum_brain_trauma_special_godwoken()
     {
-        name = "Godwoken Syndrome";
-        desc = "Patient occasionally and uncontrollably channels an eldritch god when speaking.";
+        name = Tt.datum_brain_trauma_special_godwoken.Text;
+        desc = Tt.datum_brain_trauma_special_godwoken__desc.Text;
         scan_desc = "god delusion";
         symptoms = "Occasionally utters phrases or commands in a commanding tone, often accompanied by a sense of divine authority. These utterances can influence the behavior of others, compelling them to act in accordance with the spoken words.";
         gain_text = "<span class='notice'>You feel a higher power inside your mind...</span>";
@@ -122,8 +123,8 @@ public partial class datum_brain_trauma_special_bluespace_prophet
     // tg: code/datums/brain_damage/special.dm:54
     public datum_brain_trauma_special_bluespace_prophet()
     {
-        name = "Bluespace Prophecy";
-        desc = "Patient can sense the bob and weave of bluespace around them, showing them passageways no one else can see.";
+        name = Tt.datum_brain_trauma_special_bluespace_prophet.Text;
+        desc = Tt.datum_brain_trauma_special_bluespace_prophet__desc.Text;
         scan_desc = "bluespace attunement";
         symptoms = "Gains the ability to perceive hidden pathways through bluespace, allowing for spontaneous creation of temporary portals that connect two distant locations. To the average eye, the patient appears to disappear into thin air, only to reappear elsewhere nearby.";
         gain_text = "<span class='notice'>You feel the bluespace pulsing around you...</span>";
@@ -143,8 +144,8 @@ public partial class datum_brain_trauma_special_quantum_alignment
     // tg: code/datums/brain_damage/special.dm:160
     public datum_brain_trauma_special_quantum_alignment()
     {
-        name = "Quantum Alignment";
-        desc = "Patient is prone to frequent spontaneous quantum entanglement, against all odds, causing spatial anomalies.";
+        name = Tt.datum_brain_trauma_special_quantum_alignment.Text;
+        desc = Tt.datum_brain_trauma_special_quantum_alignment__desc.Text;
         scan_desc = "quantum alignment";
         symptoms = "Frequently experiences spontaneous quantum entanglement with nearby objects or beings, resulting in sudden and unpredictable teleportation events that connect the patient to the entangled target.";
         gain_text = "<span class='notice'>You feel faintly connected to everything around you...</span>";
@@ -161,8 +162,8 @@ public partial class datum_brain_trauma_special_psychotic_brawling
     // tg: code/datums/brain_damage/special.dm:245
     public datum_brain_trauma_special_psychotic_brawling()
     {
-        name = "Violent Psychosis";
-        desc = "Patient fights in unpredictable ways, ranging from helping his target to hitting them with brutal strength.";
+        name = Tt.datum_brain_trauma_special_psychotic_brawling.Text;
+        desc = Tt.datum_brain_trauma_special_psychotic_brawling__desc.Text;
         scan_desc = "violent psychosis";
         symptoms = "Exhibits erratic and potentially violent behavior when in physical contact with others, often accidentally attacking those they intend to offer a hand, or hugging those who they mean to strike.";
         gain_text = "<span class='warning'>You feel unhinged...</span>";
@@ -177,7 +178,7 @@ public partial class datum_brain_trauma_special_psychotic_brawling_bath_salts : 
     // tg: code/datums/brain_damage/special.dm:266
     public datum_brain_trauma_special_psychotic_brawling_bath_salts()
     {
-        name = "Chemical Violent Psychosis";
+        name = Tt.datum_brain_trauma_special_psychotic_brawling_bath_salts.Text;
         known_trauma = 0;
     }
 }
@@ -189,8 +190,8 @@ public partial class datum_brain_trauma_special_tenacity
     // tg: code/datums/brain_damage/special.dm:270
     public datum_brain_trauma_special_tenacity()
     {
-        name = "Tenacity";
-        desc = "Patient is psychologically unaffected by pain and injuries, and can remain standing far longer than a normal person.";
+        name = Tt.datum_brain_trauma_special_tenacity.Text;
+        desc = Tt.datum_brain_trauma_special_tenacity__desc.Text;
         scan_desc = "traumatic neuropathy";
         symptoms = "Exhibits a remarkable resistance to pain and physical trauma, allowing them to sustain severe injuries that would incapacitate an otherwise normal individual.";
         gain_text = "<span class='warning'>You suddenly stop feeling pain.</span>";
@@ -207,8 +208,8 @@ public partial class datum_brain_trauma_special_death_whispers
     // tg: code/datums/brain_damage/special.dm:287
     public datum_brain_trauma_special_death_whispers()
     {
-        name = "Functional Cerebral Necrosis";
-        desc = "Patient's brain is stuck in a functional near-death state, causing occasional moments of lucid hallucinations, which are often interpreted as the voices of the dead.";
+        name = Tt.datum_brain_trauma_special_death_whispers.Text;
+        desc = Tt.datum_brain_trauma_special_death_whispers__desc.Text;
         scan_desc = "chronic functional necrosis";
         symptoms = "Experiences intermittent auditory hallucinations characterized by whispering voices, which are often perceived as communications from the deceased.";
         gain_text = "<span class='warning'>You feel dead inside.</span>";
@@ -226,8 +227,8 @@ public partial class datum_brain_trauma_special_existential_crisis
     // tg: code/datums/brain_damage/special.dm:316
     public datum_brain_trauma_special_existential_crisis()
     {
-        name = "Existential Crisis";
-        desc = "Patient's hold on reality becomes faint, causing occasional bouts of non-existence.";
+        name = Tt.datum_brain_trauma_special_existential_crisis.Text;
+        desc = Tt.datum_brain_trauma_special_existential_crisis__desc.Text;
         scan_desc = "existential crisis";
         symptoms = "Experiences sporadic episodes of \"non-existence\", during which the patient temporarily fades out of reality, becoming intangible and invisible to others. Often accompanied by feelings of detachment, depression, and disorientation.";
         gain_text = "<span class='warning'>You feel less real.</span>";
@@ -244,8 +245,8 @@ public partial class datum_brain_trauma_special_beepsky
     // tg: code/datums/brain_damage/special.dm:366
     public datum_brain_trauma_special_beepsky()
     {
-        name = "Criminal";
-        desc = "Patient seems to be a criminal.";
+        name = Tt.datum_brain_trauma_special_beepsky.Text;
+        desc = Tt.datum_brain_trauma_special_beepsky__desc.Text;
         scan_desc = "criminal mind";
         gain_text = "<span class='warning'>Justice is coming for you.</span>";
         lose_text = "<span class='notice'>You were absolved for your crimes.</span>";
@@ -264,8 +265,8 @@ public partial class datum_brain_trauma_special_ptsd
     // tg: code/datums/brain_damage/special.dm:446
     public datum_brain_trauma_special_ptsd()
     {
-        name = "Combat PTSD";
-        desc = "The patient is experiencing PTSD stemming from past combat exposure, resulting in a lack of emotions. Additionally, they are experiencing mild hallucinations.";
+        name = Tt.datum_brain_trauma_special_ptsd.Text;
+        desc = Tt.datum_brain_trauma_special_ptsd__desc.Text;
         scan_desc = "PTSD";
         symptoms = "Witnessed or experienced a traumatic, horrific, or potentially life threatening event, resulting in avoidance, intrusive thoughts, flashbacks, auditory hallucinations, emotional numbness, detachment from others, and heightened reactivity to stimuli - particularly in situations reminiscent of the traumatic event.";
         gain_text = "<span class='warning'>You're thrust back into the chaos of past! Explosions! Gunfire! Emotions, gone AWOL!</span>";
@@ -292,8 +293,8 @@ public partial class datum_brain_trauma_special_primal_instincts
     // tg: code/datums/brain_damage/special.dm:498
     public datum_brain_trauma_special_primal_instincts()
     {
-        name = "Feral Instincts";
-        desc = "Patient's mind is stuck in a primal state, causing them to act on instinct rather than reason.";
+        name = Tt.datum_brain_trauma_special_primal_instincts.Text;
+        desc = Tt.datum_brain_trauma_special_primal_instincts__desc.Text;
         scan_desc = "ferality";
         symptoms = "Rarely experiences episodes where higher cognitive functions are suppressed, resulting in behavior driven primarily by primal instincts. During these episodes, the patient may exhibit increased aggression, territoriality, and a focus on basic survival needs.";
         gain_text = "<span class='warning'>Your pupils dilate, and it becomes harder to think straight.</span>";
@@ -309,8 +310,8 @@ public partial class datum_brain_trauma_special_axedoration
     // tg: code/datums/brain_damage/special.dm:554
     public datum_brain_trauma_special_axedoration()
     {
-        name = "Axe Delusions";
-        desc = "Patient feels an immense sense of duty towards protecting an axe and has hallucinations regarding it.";
+        name = Tt.datum_brain_trauma_special_axedoration.Text;
+        desc = Tt.datum_brain_trauma_special_axedoration__desc.Text;
         scan_desc = "object attachment";
         gain_text = "<span class='notice'>You feel like protecting the fire axe is one of your greatest duties.</span>";
         lose_text = "<span class='warning'>You feel like you lost your sense of duty.</span>";
@@ -329,8 +330,8 @@ public partial class datum_brain_trauma_special_burdened
     // tg: code/modules/religion/burdened/burdened_trauma.dm:3
     public datum_brain_trauma_special_burdened()
     {
-        name = "Flagellating Compulsions";
-        desc = "Patient feels compelled to injure themselves in various incapacitating and horrific ways. There seems to be an odd genetic \"sequence\" gradually expressed upon following these compulsions.";
+        name = Tt.datum_brain_trauma_special_burdened.Text;
+        desc = Tt.datum_brain_trauma_special_burdened__desc.Text;
         scan_desc = "damaged frontal lobe";
         symptoms = "Experiences an overwhelming compulsion to self-harm, often engaging in behaviors that lead to significant physical injury. This compulsion is driven by an intense psychological need to feel pain and suffering, believing that through this self-inflicted harm, they can achieve a deeper understanding of universal truths and the nature of existence.";
         gain_text = "<span class='notice'>You feel burdened!</span>";
@@ -348,8 +349,8 @@ public partial class datum_brain_trauma_special_honorbound
     // tg: code/modules/religion/honorbound/honorbound_trauma.dm:6
     public datum_brain_trauma_special_honorbound()
     {
-        name = "Dogmatic Compulsions";
-        desc = "Patient feels compelled to follow supposed \"rules of combat\".";
+        name = Tt.datum_brain_trauma_special_honorbound.Text;
+        desc = Tt.datum_brain_trauma_special_honorbound__desc.Text;
         scan_desc = "damaged frontal lobe";
         symptoms = "Gains a strict code of honor that governs their behavior, forbidding them from attacking those who are unready, just, or innocent. This code often leads to strife, both external and internal, as the patient struggles to reconcile their beliefs with the realities of combat and survival.";
         gain_text = "<span class='notice'>You feel honorbound!</span>";
@@ -376,8 +377,8 @@ public partial class datum_brain_trauma_hypnosis
     // tg: code/datums/brain_damage/hypnosis.dm:2
     public datum_brain_trauma_hypnosis()
     {
-        name = "Hypnosis";
-        desc = "Patient's unconscious is completely enthralled by a word or sentence, focusing their thoughts and actions on it.";
+        name = Tt.datum_brain_trauma_hypnosis.Text;
+        desc = Tt.datum_brain_trauma_hypnosis__desc.Text;
         scan_desc = "looping thought pattern";
         symptoms = "Fixates on a specific word or phrase. This fixation can lead to altered behavior, such as prioritizing actions related to the phrase over other tasks while neglecting work, needs, or social interactions.";
         gain_text = "";
@@ -408,8 +409,8 @@ public partial class datum_brain_trauma_magic_lumiphobia
     // tg: code/datums/brain_damage/magic.dm:10
     public datum_brain_trauma_magic_lumiphobia()
     {
-        name = "Lumiphobia";
-        desc = "Patient has an inexplicable adverse reaction to light.";
+        name = Tt.datum_brain_trauma_magic_lumiphobia.Text;
+        desc = Tt.datum_brain_trauma_magic_lumiphobia__desc.Text;
         scan_desc = "light hypersensitivity";
         symptoms = "Exhibits extreme discomfort and adverse reactions when exposed to bright light sources, and will go to great lengths to avoid illuminated areas. This sensitivity can lead to skin irritation, similar to that of a severe sunburn.";
         gain_text = "<span class='warning'>You feel a craving for darkness.</span>";
@@ -424,8 +425,8 @@ public partial class datum_brain_trauma_magic_poltergeist
     // tg: code/datums/brain_damage/magic.dm:37
     public datum_brain_trauma_magic_poltergeist()
     {
-        name = "Poltergeist";
-        desc = "Patient appears to be targeted by a violent invisible entity.";
+        name = Tt.datum_brain_trauma_magic_poltergeist.Text;
+        desc = Tt.datum_brain_trauma_magic_poltergeist__desc.Text;
         scan_desc = "paranormal activity";
         symptoms = "Experiences frequent and unprovoked physical disturbances in their immediate vicinity, such as objects being thrown or moved without any apparent cause.";
         gain_text = "<span class='warning'>You feel a hateful presence close to you.</span>";
@@ -440,8 +441,8 @@ public partial class datum_brain_trauma_magic_antimagic
     // tg: code/datums/brain_damage/magic.dm:62
     public datum_brain_trauma_magic_antimagic()
     {
-        name = "Athaumasia";
-        desc = "Patient is completely inert to magical forces.";
+        name = Tt.datum_brain_trauma_magic_antimagic.Text;
+        desc = Tt.datum_brain_trauma_magic_antimagic__desc.Text;
         scan_desc = "thaumic blank";
         symptoms = "Exhibits a complete immunity to effects unexplainable by conventional science, such as the abilities demonstrated by members of the Wizard Federation.";
         gain_text = "<span class='notice'>You realize that magic cannot be real.</span>";
@@ -460,8 +461,8 @@ public partial class datum_brain_trauma_magic_stalker
     // tg: code/datums/brain_damage/magic.dm:79
     public datum_brain_trauma_magic_stalker()
     {
-        name = "Stalking Phantom";
-        desc = "Patient is stalked by a phantom only they can see.";
+        name = Tt.datum_brain_trauma_magic_stalker.Text;
+        desc = Tt.datum_brain_trauma_magic_stalker__desc.Text;
         scan_desc = "extra-sensory paranoia";
         symptoms = "Feels an unshakable sensation of being watched or pursued by an unseen entity, leading to heightened anxiety, paranoia, and occasional hallucinations of a ghostly figure in their vicinity. Extreme cases may even result in physical harm inflicted upon the patient by a seemingly invisible force.";
         gain_text = "<span class='warning'>You feel like something wants to kill you...</span>";
@@ -501,8 +502,8 @@ public partial class datum_brain_trauma_mild_hallucinations
     // tg: code/datums/brain_damage/mild.dm:9
     public datum_brain_trauma_mild_hallucinations()
     {
-        name = "Hallucinations";
-        desc = "Patient suffers constant hallucinations.";
+        name = Tt.datum_brain_trauma_mild_hallucinations.Text;
+        desc = Tt.datum_brain_trauma_mild_hallucinations__desc.Text;
         scan_desc = "schizophrenia";
         symptoms = "Experiences frequent hallucinations (either visual or auditory) or delusions which subside on being administered Mindbreaker Toxin.";
         gain_text = "<span class='warning'>You feel your grip on reality slipping...</span>";
@@ -517,8 +518,8 @@ public partial class datum_brain_trauma_mild_stuttering
     // tg: code/datums/brain_damage/mild.dm:37
     public datum_brain_trauma_mild_stuttering()
     {
-        name = "Stuttering";
-        desc = "Patient can't speak properly.";
+        name = Tt.datum_brain_trauma_mild_stuttering.Text;
+        desc = Tt.datum_brain_trauma_mild_stuttering__desc.Text;
         scan_desc = "reduced mouth coordination";
         symptoms = "Has difficulty speaking fluently, often repeating or prolonging sounds or syllables.";
         gain_text = "<span class='warning'>Speaking clearly is getting harder.</span>";
@@ -533,8 +534,8 @@ public partial class datum_brain_trauma_mild_dumbness
     // tg: code/datums/brain_damage/mild.dm:52
     public datum_brain_trauma_mild_dumbness()
     {
-        name = "Dumbness";
-        desc = "Patient has reduced brain activity, making them less intelligent.";
+        name = Tt.datum_brain_trauma_mild_dumbness.Text;
+        desc = Tt.datum_brain_trauma_mild_dumbness__desc.Text;
         symptoms = "Exhibits a noticeable decline in cognitive functions, including speech, memory, motorics, and problem-solving abilities.";
         scan_desc = "reduced brain activity";
         gain_text = "<span class='warning'>You feel dumber.</span>";
@@ -549,8 +550,8 @@ public partial class datum_brain_trauma_mild_speech_impediment
     // tg: code/datums/brain_damage/mild.dm:78
     public datum_brain_trauma_mild_speech_impediment()
     {
-        name = "Speech Impediment";
-        desc = "Patient is unable to form coherent sentences.";
+        name = Tt.datum_brain_trauma_mild_speech_impediment.Text;
+        desc = Tt.datum_brain_trauma_mild_speech_impediment__desc.Text;
         scan_desc = "communication disorder";
         symptoms = "Struggles to articulate thoughts into coherent speech, often resulting in jumbled or nonsensical sentences.";
         gain_text = "<span class='danger'>You can't seem to form any coherent thoughts!</span>";
@@ -565,8 +566,8 @@ public partial class datum_brain_trauma_mild_concussion
     // tg: code/datums/brain_damage/mild.dm:94
     public datum_brain_trauma_mild_concussion()
     {
-        name = "Concussion";
-        desc = "Patient's brain is concussed.";
+        name = Tt.datum_brain_trauma_mild_concussion.Text;
+        desc = Tt.datum_brain_trauma_mild_concussion__desc.Text;
         symptoms = "Experiences headaches, dizziness, nausea, confusion, and occasional loss of consciousness.";
         scan_desc = "concussion";
         gain_text = "<span class='warning'>Your head hurts!</span>";
@@ -581,8 +582,8 @@ public partial class datum_brain_trauma_mild_healthy
     // tg: code/datums/brain_damage/mild.dm:123
     public datum_brain_trauma_mild_healthy()
     {
-        name = "Anosognosia";
-        desc = "Patient always feels healthy, regardless of their condition.";
+        name = Tt.datum_brain_trauma_mild_healthy.Text;
+        desc = Tt.datum_brain_trauma_mild_healthy__desc.Text;
         scan_desc = "self-awareness deficit";
         symptoms = "Exhibits a lack of awareness or denial of their own medical conditions, often insisting they are perfectly healthy despite clear evidence to the contrary.";
         gain_text = "<span class='notice'>You feel great!</span>";
@@ -597,8 +598,8 @@ public partial class datum_brain_trauma_mild_muscle_weakness
     // tg: code/datums/brain_damage/mild.dm:143
     public datum_brain_trauma_mild_muscle_weakness()
     {
-        name = "Muscle Weakness";
-        desc = "Patient experiences occasional bouts of muscle weakness.";
+        name = Tt.datum_brain_trauma_mild_muscle_weakness.Text;
+        desc = Tt.datum_brain_trauma_mild_muscle_weakness__desc.Text;
         scan_desc = "weak motor nerve signal";
         symptoms = "Experiences sudden episodes of muscle weakness, resulting in weak grip strength, difficulty moving, and occasional falls.";
         gain_text = "<span class='warning'>Your muscles feel oddly faint.</span>";
@@ -613,8 +614,8 @@ public partial class datum_brain_trauma_mild_muscle_spasms
     // tg: code/datums/brain_damage/mild.dm:171
     public datum_brain_trauma_mild_muscle_spasms()
     {
-        name = "Muscle Spasms";
-        desc = "Patient has occasional muscle spasms, causing them to move unintentionally.";
+        name = Tt.datum_brain_trauma_mild_muscle_spasms.Text;
+        desc = Tt.datum_brain_trauma_mild_muscle_spasms__desc.Text;
         scan_desc = "nervous fits";
         symptoms = "Experiences involuntary muscle contractions leading to sudden, brief movements or twitches, which can interfere with normal motor functions.";
         gain_text = "<span class='warning'>Your muscles feel oddly faint.</span>";
@@ -629,8 +630,8 @@ public partial class datum_brain_trauma_mild_nervous_cough
     // tg: code/datums/brain_damage/mild.dm:187
     public datum_brain_trauma_mild_nervous_cough()
     {
-        name = "Nervous Cough";
-        desc = "Patient feels a constant need to cough.";
+        name = Tt.datum_brain_trauma_mild_nervous_cough.Text;
+        desc = Tt.datum_brain_trauma_mild_nervous_cough__desc.Text;
         scan_desc = "nervous cough";
         symptoms = "Experiences a persistent, uncontrollable urge to cough, which may disrupt normal activities and social interactions.";
         gain_text = "<span class='warning'>Your throat itches incessantly...</span>";
@@ -645,8 +646,8 @@ public partial class datum_brain_trauma_mild_expressive_aphasia
     // tg: code/datums/brain_damage/mild.dm:206
     public datum_brain_trauma_mild_expressive_aphasia()
     {
-        name = "Expressive Aphasia";
-        desc = "Patient is affected by partial loss of speech leading to a reduced vocabulary.";
+        name = Tt.datum_brain_trauma_mild_expressive_aphasia.Text;
+        desc = Tt.datum_brain_trauma_mild_expressive_aphasia__desc.Text;
         scan_desc = "inability to form complex sentences";
         symptoms = "Struggles to express thoughts verbally, often substituting complex words with simpler alternatives or nonsensical sounds.";
         gain_text = "<span class='warning'>You lose your grasp on complex words.</span>";
@@ -664,8 +665,8 @@ public partial class datum_brain_trauma_mild_mind_echo
     // tg: code/datums/brain_damage/mild.dm:249
     public datum_brain_trauma_mild_mind_echo()
     {
-        name = "Mind Echo";
-        desc = "Patient's language neurons do not terminate properly, causing previous speech patterns to occasionally resurface spontaneously.";
+        name = Tt.datum_brain_trauma_mild_mind_echo.Text;
+        desc = Tt.datum_brain_trauma_mild_mind_echo__desc.Text;
         scan_desc = "looping neural pattern";
         symptoms = "Experiences involuntary repetition of previously heard or spoken phrases, leading to persistent moments of déjà vu in both hearing and speech.";
         gain_text = "<span class='warning'>You feel a faint echo of your thoughts...</span>";
@@ -688,8 +689,8 @@ public partial class datum_brain_trauma_mild_color_blindness
     // tg: code/datums/brain_damage/mild.dm:289
     public datum_brain_trauma_mild_color_blindness()
     {
-        name = "Achromatopsia";
-        desc = "Patient's occipital lobe is unable to recognize and interpret color, rendering the patient completely colorblind.";
+        name = Tt.datum_brain_trauma_mild_color_blindness.Text;
+        desc = Tt.datum_brain_trauma_mild_color_blindness__desc.Text;
         scan_desc = "colorblindness";
         symptoms = "Exhibits a complete inability to perceive colors, seeing the world in shades of gray, black, and white.";
         gain_text = "<span class='warning'>The world around you seems to lose its color.</span>";
@@ -704,8 +705,8 @@ public partial class datum_brain_trauma_mild_possessive
     // tg: code/datums/brain_damage/mild.dm:305
     public datum_brain_trauma_mild_possessive()
     {
-        name = "Possessive";
-        desc = "Patient is extremely possessive of their belongings.";
+        name = Tt.datum_brain_trauma_mild_possessive.Text;
+        desc = Tt.datum_brain_trauma_mild_possessive__desc.Text;
         scan_desc = "possessiveness";
         symptoms = "Exhibits an overwhelming need to keep personal belongings close, often resulting in an intense grip on held items that persists even when forced to let go.";
         gain_text = "<span class='warning'>You start to worry about your belongings.</span>";
@@ -724,8 +725,8 @@ public partial class datum_brain_trauma_mild_phobia
     // tg: code/datums/brain_damage/phobia.dm:2
     public datum_brain_trauma_mild_phobia()
     {
-        name = "Phobia";
-        desc = "Patient is unreasonably afraid of something.";
+        name = Tt.datum_brain_trauma_mild_phobia.Text;
+        desc = Tt.datum_brain_trauma_mild_phobia__desc.Text;
         scan_desc = "phobia";
         symptoms = "When exposed to a specific stimulus, experiences an immediate anxiety or fear response far greater than typically expected, leading to panic attacks or impaired social and occupational functioning. Physical contact such as hugging, or medication such as Psicodine may lessen the severity of the reaction.";
         gain_text = "<span class='warning'>You start finding default values very unnerving...</span>";
@@ -1029,8 +1030,8 @@ public partial class datum_brain_trauma_severe_mute
     // tg: code/datums/brain_damage/severe.dm:10
     public datum_brain_trauma_severe_mute()
     {
-        name = "Mutism";
-        desc = "Patient is completely unable to speak.";
+        name = Tt.datum_brain_trauma_severe_mute.Text;
+        desc = Tt.datum_brain_trauma_severe_mute__desc.Text;
         scan_desc = "extensive damage to the brain's speech center";
         symptoms = "Completley incapable of producing sound or speech verbally.";
         gain_text = "<span class='warning'>You forget how to speak!</span>";
@@ -1045,8 +1046,8 @@ public partial class datum_brain_trauma_severe_aphasia
     // tg: code/datums/brain_damage/severe.dm:26
     public datum_brain_trauma_severe_aphasia()
     {
-        name = "Aphasia";
-        desc = "Patient is unable to speak or understand any language.";
+        name = Tt.datum_brain_trauma_severe_aphasia.Text;
+        desc = Tt.datum_brain_trauma_severe_aphasia__desc.Text;
         scan_desc = "extensive damage to the brain's language center";
         symptoms = "Completely incapable of understanding or producing language besides incomprehensible utterances.";
         gain_text = "<span class='warning'>You have trouble forming words in your head...</span>";
@@ -1061,8 +1062,8 @@ public partial class datum_brain_trauma_severe_blindness
     // tg: code/datums/brain_damage/severe.dm:46
     public datum_brain_trauma_severe_blindness()
     {
-        name = "Cerebral Blindness";
-        desc = "Patient's brain is no longer connected to its eyes.";
+        name = Tt.datum_brain_trauma_severe_blindness.Text;
+        desc = Tt.datum_brain_trauma_severe_blindness__desc.Text;
         scan_desc = "extensive damage to the brain's occipital lobe";
         symptoms = "Exhibits a complete loss of vision despite having fully functional eyes.";
         gain_text = "<span class='warning'>You can't see!</span>";
@@ -1080,8 +1081,8 @@ public partial class datum_brain_trauma_severe_paralysis
     // tg: code/datums/brain_damage/severe.dm:62
     public datum_brain_trauma_severe_paralysis()
     {
-        name = "Paralysis";
-        desc = "Patient's brain can no longer control part of its motor functions.";
+        name = Tt.datum_brain_trauma_severe_paralysis.Text;
+        desc = Tt.datum_brain_trauma_severe_paralysis__desc.Text;
         scan_desc = "cerebral paralysis";
         symptoms = "Experience a complete loss of voluntary movement in specific body parts.";
         gain_text = "";
@@ -1160,8 +1161,8 @@ public partial class datum_brain_trauma_severe_narcolepsy
     // tg: code/datums/brain_damage/severe.dm:140
     public datum_brain_trauma_severe_narcolepsy()
     {
-        name = "Narcolepsy";
-        desc = "Patient may involuntarily fall asleep during normal activities.";
+        name = Tt.datum_brain_trauma_severe_narcolepsy.Text;
+        desc = Tt.datum_brain_trauma_severe_narcolepsy__desc.Text;
         scan_desc = "traumatic narcolepsy";
         symptoms = "Experiences sudden and uncontrollable episodes of drowsiness or sleepiness during regular activities.";
         gain_text = "<span class='warning'>You have a constant feeling of drowsiness...</span>";
@@ -1193,8 +1194,8 @@ public partial class datum_brain_trauma_severe_monophobia
     // tg: code/datums/brain_damage/severe.dm:210
     public datum_brain_trauma_severe_monophobia()
     {
-        name = "Monophobia";
-        desc = "Patient feels sick and distressed when not around other people, leading to potentially lethal levels of stress.";
+        name = Tt.datum_brain_trauma_severe_monophobia.Text;
+        desc = Tt.datum_brain_trauma_severe_monophobia__desc.Text;
         scan_desc = "monophobia";
         symptoms = "Experiences intense fear and anxiety when alone, often leading to panic attacks, nausea, rapid heartbeat, and in severe cases, fainting, vomiting, or heart failure.";
         gain_text = "<span class='warning'>You feel really lonely...</span>";
@@ -1209,8 +1210,8 @@ public partial class datum_brain_trauma_severe_discoordination
     // tg: code/datums/brain_damage/severe.dm:227
     public datum_brain_trauma_severe_discoordination()
     {
-        name = "Discoordination";
-        desc = "Patient is unable to use complex tools or machinery.";
+        name = Tt.datum_brain_trauma_severe_discoordination.Text;
+        desc = Tt.datum_brain_trauma_severe_discoordination__desc.Text;
         scan_desc = "extreme discoordination";
         symptoms = "Completely incapable of performing tasks that require fine motor skills or coordination, such as using tools or operating machinery.";
         gain_text = "<span class='warning'>You can barely control your hands!</span>";
@@ -1225,8 +1226,8 @@ public partial class datum_brain_trauma_severe_pacifism
     // tg: code/datums/brain_damage/severe.dm:243
     public datum_brain_trauma_severe_pacifism()
     {
-        name = "Traumatic Non-Violence";
-        desc = "Patient is extremely unwilling to harm others in violent ways.";
+        name = Tt.datum_brain_trauma_severe_pacifism.Text;
+        desc = Tt.datum_brain_trauma_severe_pacifism__desc.Text;
         scan_desc = "pacific syndrome";
         symptoms = "Completely incapable of willing themselves to commit acts of violence or harm towards others, often going to great lengths to avoid confrontations or situations that may lead to violence.";
         gain_text = "<span class='notice'>You feel oddly peaceful.</span>";
@@ -1241,8 +1242,8 @@ public partial class datum_brain_trauma_severe_hypnotic_stupor
     // tg: code/datums/brain_damage/severe.dm:260
     public datum_brain_trauma_severe_hypnotic_stupor()
     {
-        name = "Hypnotic Stupor";
-        desc = "Patient is prone to episodes of extreme stupor that leaves them extremely suggestible.";
+        name = Tt.datum_brain_trauma_severe_hypnotic_stupor.Text;
+        desc = Tt.datum_brain_trauma_severe_hypnotic_stupor__desc.Text;
         scan_desc = "oneiric feedback loop";
         symptoms = "Experiences sudden episodes of deep stupor or trance-like states, during which the patient becomes highly suggestible to external influences, often leading to altered perceptions or behaviors, memories imposed by others, or in severe cases, danger to self or others.";
         gain_text = "<span class='warning'>You feel somewhat dazed.</span>";
@@ -1259,8 +1260,8 @@ public partial class datum_brain_trauma_severe_hypnotic_trigger
     // tg: code/datums/brain_damage/severe.dm:278
     public datum_brain_trauma_severe_hypnotic_trigger()
     {
-        name = "Hypnotic Trigger";
-        desc = "Patient has a trigger phrase set in their subconscious that will trigger a suggestible trance-like state.";
+        name = Tt.datum_brain_trauma_severe_hypnotic_trigger.Text;
+        desc = Tt.datum_brain_trauma_severe_hypnotic_trigger__desc.Text;
         scan_desc = "oneiric feedback loop";
         gain_text = "<span class='warning'>You feel odd, like you just forgot something important.</span>";
         lose_text = "<span class='notice'>You feel like a weight was lifted from your mind.</span>";
@@ -1276,8 +1277,8 @@ public partial class datum_brain_trauma_severe_dyslexia
     // tg: code/datums/brain_damage/severe.dm:311
     public datum_brain_trauma_severe_dyslexia()
     {
-        name = "Dyslexia";
-        desc = "Patient is unable to read or write.";
+        name = Tt.datum_brain_trauma_severe_dyslexia.Text;
+        desc = Tt.datum_brain_trauma_severe_dyslexia__desc.Text;
         scan_desc = "dyslexia";
         symptoms = "Experiences significant difficulties in reading and writing, often confusing letters and words, leading to challenges in literacy-related tasks such as reading scanners or completing paperwork.";
         gain_text = "<span class='warning'>You have trouble reading or writing...</span>";
@@ -1294,8 +1295,8 @@ public partial class datum_brain_trauma_severe_kleptomaniac
     // tg: code/datums/brain_damage/severe.dm:328
     public datum_brain_trauma_severe_kleptomaniac()
     {
-        name = "Kleptomania";
-        desc = "Patient is prone to stealing things.";
+        name = Tt.datum_brain_trauma_severe_kleptomaniac.Text;
+        desc = Tt.datum_brain_trauma_severe_kleptomaniac__desc.Text;
         scan_desc = "kleptomania";
         symptoms = "Experiences an uncontrollable urge to steal nearby items, often without need or reason, leading to compulsive theft behaviors that can interfere with daily life and social interactions.";
         gain_text = "<span class='warning'>You feel a sudden urge to take that. Surely no one will notice.</span>";
@@ -1317,8 +1318,8 @@ public partial class datum_brain_trauma_severe_split_personality
     // tg: code/datums/brain_damage/split_personality.dm:5
     public datum_brain_trauma_severe_split_personality()
     {
-        name = "Split Personality";
-        desc = "Patient's brain is split into two personalities, which randomly switch control of the body.";
+        name = Tt.datum_brain_trauma_severe_split_personality.Text;
+        desc = Tt.datum_brain_trauma_severe_split_personality__desc.Text;
         scan_desc = "complete lobe separation";
         symptoms = "Exhibits two distinct personalities that alternate control over the same body, each with its own memories, behaviors, and preferences. While both personalities are aware of each other, they may have conflicting desires and actions, leading to confusion and disorientation for the host.";
         gain_text = "<span class='warning'>You feel like your mind was split in two.</span>";
@@ -1336,8 +1337,8 @@ public partial class datum_brain_trauma_severe_split_personality_brainwashing
     // tg: code/datums/brain_damage/split_personality.dm:194
     public datum_brain_trauma_severe_split_personality_brainwashing()
     {
-        name = "Split Personality";
-        desc = "Patient's brain is split into two personalities, which randomly switch control of the body.";
+        name = Tt.datum_brain_trauma_severe_split_personality_brainwashing.Text;
+        desc = Tt.datum_brain_trauma_severe_split_personality_brainwashing__desc.Text;
         scan_desc = "complete lobe separation";
         gain_text = "";
         lose_text = "<span class='notice'>You are free of your brainwashing.</span>";
@@ -1355,8 +1356,8 @@ public partial class datum_brain_trauma_severe_split_personality_blackout
     // tg: code/datums/brain_damage/split_personality.dm:266
     public datum_brain_trauma_severe_split_personality_blackout()
     {
-        name = "Alcohol-Induced CNS Impairment";
-        desc = "Patient's CNS has been temporarily impaired by imbibed alcohol, blocking memory formation, and causing reduced cognition and stupefaction.";
+        name = Tt.datum_brain_trauma_severe_split_personality_blackout.Text;
+        desc = Tt.datum_brain_trauma_severe_split_personality_blackout__desc.Text;
         scan_desc = "alcohol-induced CNS impairment";
         symptoms = "Excessive alcohol consumption leading to a temporary blackout, followed by confusion, disorientation, and an almost completely altered state of consciousness upon waking for several minutes - during which the individual may exhibit impaired fine motor skills, an incredible resistance to pain, and a complete lack of memory.";
         gain_text = "<span class='warning'>Crap, that was one drink too many. You black out...</span>";
@@ -1382,8 +1383,8 @@ public partial class datum_brain_trauma_voided
     // tg: code/modules/antagonists/voidwalker/voidwalker_traumas.dm:3
     public datum_brain_trauma_voided()
     {
-        name = "Voided";
-        desc = "They've seen the secrets of the cosmos, in exchange for a curse that keeps them chained.";
+        name = Tt.datum_brain_trauma_voided.Text;
+        desc = Tt.datum_brain_trauma_voided__desc.Text;
         scan_desc = "cosmic neural pattern";
         gain_text = "";
         lose_text = "";

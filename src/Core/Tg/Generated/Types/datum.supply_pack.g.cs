@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_supply_pack;
 
 namespace Anomaly.Core.Tg;
 
@@ -13,7 +14,7 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/supply_pack")]
 public partial class datum_supply_pack
 {
-    public string name = "Crate"; // tg: code/modules/cargo/packs/_packs.dm:3
+    public string name = Tt.datum_supply_pack.Text; // tg: code/modules/cargo/packs/_packs.dm:3
     public string group = ""; // tg: code/modules/cargo/packs/_packs.dm:5
     public float cost = 280; // tg: code/modules/cargo/packs/_packs.dm:7
     public object access = 0; // tg: code/modules/cargo/packs/_packs.dm:9
@@ -22,7 +23,7 @@ public partial class datum_supply_pack
     public DmList contains; // tg: code/modules/cargo/packs/_packs.dm:15
     public string crate_name = "crate"; // tg: code/modules/cargo/packs/_packs.dm:17
     public object id; // tg: code/modules/cargo/packs/_packs.dm:19
-    public string desc = ""; // tg: code/modules/cargo/packs/_packs.dm:21
+    public string desc = Tt.datum_supply_pack__desc.Text; // tg: code/modules/cargo/packs/_packs.dm:21
     public Type crate_type = typeof(obj_structure_closet_crate); // tg: code/modules/cargo/packs/_packs.dm:23
     public Type storage_override; // tg: code/modules/cargo/packs/_packs.dm:25
     public Type special_pod; // tg: code/modules/cargo/packs/_packs.dm:27
@@ -38,7 +39,7 @@ public partial class datum_supply_pack_bitrunning
     // tg: code/modules/bitrunning/objects/vendor.dm:75
     public datum_supply_pack_bitrunning()
     {
-        name = "bitrunning order";
+        name = Tt.datum_supply_pack_bitrunning.Text;
         order_flags = 1;
         crate_name = "bitrunning delivery crate";
         test_ignored = 1;
@@ -74,8 +75,8 @@ public partial class datum_supply_pack_goody_clear_pda : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:10
     public datum_supply_pack_goody_clear_pda()
     {
-        name = "Mint Condition Nanotrasen Clear PDA";
-        desc = "Mint condition, freshly repackaged! A valuable collector's item normally valued at over 2.5 million credits, now available for a steal!";
+        name = Tt.datum_supply_pack_goody_clear_pda.Text;
+        desc = Tt.datum_supply_pack_goody_clear_pda__desc.Text;
         cost = 100000;
     }
 
@@ -94,8 +95,8 @@ public partial class datum_supply_pack_goody_dumdum38 : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:16
     public datum_supply_pack_goody_dumdum38()
     {
-        name = ".38 DumDum Speedloader Single-Pack";
-        desc = "Contains one speedloader of .38 DumDum ammunition, good for embedding in soft targets.";
+        name = Tt.datum_supply_pack_goody_dumdum38.Text;
+        desc = Tt.datum_supply_pack_goody_dumdum38__desc.Text;
         cost = 100;
         access_view = "weapons";
     }
@@ -115,8 +116,8 @@ public partial class datum_supply_pack_goody_match38 : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:23
     public datum_supply_pack_goody_match38()
     {
-        name = ".38 Match Grade Speedloader Single-Pack";
-        desc = "Contains one speedloader of match grade .38 ammunition, perfect for showing off trickshots.";
+        name = Tt.datum_supply_pack_goody_match38.Text;
+        desc = Tt.datum_supply_pack_goody_match38__desc.Text;
         cost = 100;
         access_view = "weapons";
     }
@@ -136,8 +137,8 @@ public partial class datum_supply_pack_goody_rubber : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:51
     public datum_supply_pack_goody_rubber()
     {
-        name = ".38 Rubber Magazine Single-Pack";
-        desc = "Contains one magazine of bouncy rubber .38 ammunition, for when you want to bounce your shots off anything and everything.";
+        name = Tt.datum_supply_pack_goody_rubber.Text;
+        desc = Tt.datum_supply_pack_goody_rubber__desc.Text;
         cost = 75;
         access_view = "weapons";
     }
@@ -157,8 +158,8 @@ public partial class datum_supply_pack_goody_dumdum38br : datum_supply_pack_good
     // tg: code/modules/cargo/goodies.dm:37
     public datum_supply_pack_goody_dumdum38br()
     {
-        name = ".38 DumDum Magazine Single-Pack";
-        desc = "Contains one magazine of .38 DumDum ammunition, good for embedding in soft targets.";
+        name = Tt.datum_supply_pack_goody_dumdum38br.Text;
+        desc = Tt.datum_supply_pack_goody_dumdum38br__desc.Text;
         cost = 100;
         access_view = "weapons";
     }
@@ -178,8 +179,8 @@ public partial class datum_supply_pack_goody_match38br : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:44
     public datum_supply_pack_goody_match38br()
     {
-        name = ".38 Match Grade Magazine Single-Pack";
-        desc = "Contains one magazine of match grade .38 ammunition, perfect for showing off trickshots.";
+        name = Tt.datum_supply_pack_goody_match38br.Text;
+        desc = Tt.datum_supply_pack_goody_match38br__desc.Text;
         cost = 100;
         access_view = "weapons";
     }
@@ -199,8 +200,8 @@ public partial class datum_supply_pack_goody_mars_single : datum_supply_pack_goo
     // tg: code/modules/cargo/goodies.dm:58
     public datum_supply_pack_goody_mars_single()
     {
-        name = "Colt Detective Special Single-Pack";
-        desc = "The HoS took your gun and your badge? No problem! Just pay the absurd taxation fee and you too can be reunited with the lethal power of a .38!";
+        name = Tt.datum_supply_pack_goody_mars_single.Text;
+        desc = Tt.datum_supply_pack_goody_mars_single__desc.Text;
         cost = 2000;
         access_view = "weapons";
     }
@@ -220,8 +221,8 @@ public partial class datum_supply_pack_goody_stingbang : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:65
     public datum_supply_pack_goody_stingbang()
     {
-        name = "Stingbang Single-Pack";
-        desc = "Contains one \"Stingbang\" grenade, perfect for playing meanhearted pranks.";
+        name = Tt.datum_supply_pack_goody_stingbang.Text;
+        desc = Tt.datum_supply_pack_goody_stingbang__desc.Text;
         cost = 250;
         access_view = "weapons";
     }
@@ -241,8 +242,8 @@ public partial class datum_supply_pack_goody_Survivalknives_single : datum_suppl
     // tg: code/modules/cargo/goodies.dm:72
     public datum_supply_pack_goody_Survivalknives_single()
     {
-        name = "Survival Knife Single-Pack";
-        desc = "Contains one sharpened survival knife. Guaranteed to fit snugly inside any Nanotrasen-standard boot.";
+        name = Tt.datum_supply_pack_goody_Survivalknives_single.Text;
+        desc = Tt.datum_supply_pack_goody_Survivalknives_single__desc.Text;
         cost = 175;
     }
 
@@ -261,8 +262,8 @@ public partial class datum_supply_pack_goody_ballistic_single : datum_supply_pac
     // tg: code/modules/cargo/goodies.dm:78
     public datum_supply_pack_goody_ballistic_single()
     {
-        name = "Combat Shotgun Single-Pack";
-        desc = "For when the enemy absolutely needs to be replaced with lead. Contains one Aussec-designed Combat Shotgun, and one Shotgun Bandolier.";
+        name = Tt.datum_supply_pack_goody_ballistic_single.Text;
+        desc = Tt.datum_supply_pack_goody_ballistic_single__desc.Text;
         cost = 1500;
         access_view = "armory";
     }
@@ -282,8 +283,8 @@ public partial class datum_supply_pack_goody_disabler_single : datum_supply_pack
     // tg: code/modules/cargo/goodies.dm:88
     public datum_supply_pack_goody_disabler_single()
     {
-        name = "Disabler Single-Pack";
-        desc = "Contains one disabler, the non-lethal workhorse of Nanotrasen security everywhere. Comes in an energy holster, just in case you happen to have an extra disabler.";
+        name = Tt.datum_supply_pack_goody_disabler_single.Text;
+        desc = Tt.datum_supply_pack_goody_disabler_single__desc.Text;
         cost = 300;
         access_view = "weapons";
     }
@@ -303,8 +304,8 @@ public partial class datum_supply_pack_goody_energy_single : datum_supply_pack_g
     // tg: code/modules/cargo/goodies.dm:95
     public datum_supply_pack_goody_energy_single()
     {
-        name = "Energy Gun Single-Pack";
-        desc = "Contains one energy gun, capable of firing both non-lethal and lethal blasts of light.";
+        name = Tt.datum_supply_pack_goody_energy_single.Text;
+        desc = Tt.datum_supply_pack_goody_energy_single__desc.Text;
         cost = 1200;
         access_view = "weapons";
     }
@@ -324,8 +325,8 @@ public partial class datum_supply_pack_goody_laser_single : datum_supply_pack_go
     // tg: code/modules/cargo/goodies.dm:102
     public datum_supply_pack_goody_laser_single()
     {
-        name = "Type 5 Laser Gun Single-Pack";
-        desc = "Contains one Type 5 laser gun, the lethal workhorse of Nanotrasen security everywhere.";
+        name = Tt.datum_supply_pack_goody_laser_single.Text;
+        desc = Tt.datum_supply_pack_goody_laser_single__desc.Text;
         cost = 600;
         access_view = "weapons";
     }
@@ -345,8 +346,8 @@ public partial class datum_supply_pack_goody_carbine_single : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:109
     public datum_supply_pack_goody_carbine_single()
     {
-        name = "Type 5/R Laser Carbine Single-Pack";
-        desc = "Contains one laser carbine. Fires a rapid burst of slightly weaker laser projectiles.";
+        name = Tt.datum_supply_pack_goody_carbine_single.Text;
+        desc = Tt.datum_supply_pack_goody_carbine_single__desc.Text;
         cost = 800;
         access_view = "weapons";
     }
@@ -366,8 +367,8 @@ public partial class datum_supply_pack_goody_laser_pistol_single : datum_supply_
     // tg: code/modules/cargo/goodies.dm:116
     public datum_supply_pack_goody_laser_pistol_single()
     {
-        name = "Type 5/C Laser Pistol Single-Pack";
-        desc = "Contains one Type 5C laser pistol in an energy shoulder holster. Groovy.";
+        name = Tt.datum_supply_pack_goody_laser_pistol_single.Text;
+        desc = Tt.datum_supply_pack_goody_laser_pistol_single__desc.Text;
         cost = 200;
         access_view = "weapons";
     }
@@ -387,8 +388,8 @@ public partial class datum_supply_pack_goody_laser_single_soul : datum_supply_pa
     // tg: code/modules/cargo/goodies.dm:123
     public datum_supply_pack_goody_laser_single_soul()
     {
-        name = "Type 3 Laser Gun Single-Pack";
-        desc = "Contains one Type 3 laser gun. They don't make 'em like they used to.";
+        name = Tt.datum_supply_pack_goody_laser_single_soul.Text;
+        desc = Tt.datum_supply_pack_goody_laser_single_soul__desc.Text;
         cost = 600;
         access_view = "weapons";
     }
@@ -408,8 +409,8 @@ public partial class datum_supply_pack_goody_smg_single : datum_supply_pack_good
     // tg: code/modules/cargo/goodies.dm:130
     public datum_supply_pack_goody_smg_single()
     {
-        name = "Disabler SMG Single Pack";
-        desc = "Contains one disabler SMG, capable of rapidly firing weak disabler beams.";
+        name = Tt.datum_supply_pack_goody_smg_single.Text;
+        desc = Tt.datum_supply_pack_goody_smg_single__desc.Text;
         cost = 600;
         access_view = "weapons";
     }
@@ -429,8 +430,8 @@ public partial class datum_supply_pack_goody_hell_single : datum_supply_pack_goo
     // tg: code/modules/cargo/goodies.dm:137
     public datum_supply_pack_goody_hell_single()
     {
-        name = "Hellgun Kit Single-Pack";
-        desc = "Contains one hellgun degradation kit, to convert regular laser guns into an older pattern of laser gun, infamous for its ability to horribly disfigure targets with burns. Technically violates the Space Geneva Convention when used on humanoids.";
+        name = Tt.datum_supply_pack_goody_hell_single.Text;
+        desc = Tt.datum_supply_pack_goody_hell_single__desc.Text;
         cost = 100;
         access_view = "weapons";
     }
@@ -450,8 +451,8 @@ public partial class datum_supply_pack_goody_thermal_single : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:146
     public datum_supply_pack_goody_thermal_single()
     {
-        name = "Thermal Pistol Holster Single-Pack";
-        desc = "Contains twinned thermal pistols in a holster, ready for use in the field.";
+        name = Tt.datum_supply_pack_goody_thermal_single.Text;
+        desc = Tt.datum_supply_pack_goody_thermal_single__desc.Text;
         cost = 1500;
         access_view = "weapons";
     }
@@ -471,8 +472,8 @@ public partial class datum_supply_pack_goody_syringegun_single : datum_supply_pa
     // tg: code/modules/cargo/goodies.dm:153
     public datum_supply_pack_goody_syringegun_single()
     {
-        name = "Syringe Gun Single-Pack";
-        desc = "Contains a single syringe gun.";
+        name = Tt.datum_supply_pack_goody_syringegun_single.Text;
+        desc = Tt.datum_supply_pack_goody_syringegun_single__desc.Text;
         cost = 500;
         access_view = "medical";
     }
@@ -492,8 +493,8 @@ public partial class datum_supply_pack_goody_sologamermitts : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:160
     public datum_supply_pack_goody_sologamermitts()
     {
-        name = "Insulated Gloves Single-Pack";
-        desc = "The backbone of modern society. Barely ever ordered for actual engineering.";
+        name = Tt.datum_supply_pack_goody_sologamermitts.Text;
+        desc = Tt.datum_supply_pack_goody_sologamermitts__desc.Text;
         cost = 400;
     }
 
@@ -512,8 +513,8 @@ public partial class datum_supply_pack_goody_gorilla_single : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:166
     public datum_supply_pack_goody_gorilla_single()
     {
-        name = "Gorilla Gloves Single-Pack";
-        desc = "A spare pair of gorilla gloves. Better for tackles than grippers from the security vendor.";
+        name = Tt.datum_supply_pack_goody_gorilla_single.Text;
+        desc = Tt.datum_supply_pack_goody_gorilla_single__desc.Text;
         cost = 600;
     }
 
@@ -532,8 +533,8 @@ public partial class datum_supply_pack_goody_firstaidbruises_single : datum_supp
     // tg: code/modules/cargo/goodies.dm:172
     public datum_supply_pack_goody_firstaidbruises_single()
     {
-        name = "Bruise Treatment Kit Single-Pack";
-        desc = "A single brute medkit, perfect for recovering from being crushed in an airlock. Did you know people get crushed in airlocks all the time? Interesting...";
+        name = Tt.datum_supply_pack_goody_firstaidbruises_single.Text;
+        desc = Tt.datum_supply_pack_goody_firstaidbruises_single__desc.Text;
         cost = 200;
     }
 
@@ -552,8 +553,8 @@ public partial class datum_supply_pack_goody_firstaidburns_single : datum_supply
     // tg: code/modules/cargo/goodies.dm:178
     public datum_supply_pack_goody_firstaidburns_single()
     {
-        name = "Burn Treatment Kit Single-Pack";
-        desc = "A single burn medkit. The advertisement displays a winking atmospheric technician giving a thumbs up, saying \"Mistakes happen!\"";
+        name = Tt.datum_supply_pack_goody_firstaidburns_single.Text;
+        desc = Tt.datum_supply_pack_goody_firstaidburns_single__desc.Text;
         cost = 200;
     }
 
@@ -572,8 +573,8 @@ public partial class datum_supply_pack_goody_firstaid_single : datum_supply_pack
     // tg: code/modules/cargo/goodies.dm:184
     public datum_supply_pack_goody_firstaid_single()
     {
-        name = "First Aid Kit Single-Pack";
-        desc = "A single medkit, fit for healing most types of bodily harm.";
+        name = Tt.datum_supply_pack_goody_firstaid_single.Text;
+        desc = Tt.datum_supply_pack_goody_firstaid_single__desc.Text;
         cost = 150;
     }
 
@@ -592,8 +593,8 @@ public partial class datum_supply_pack_goody_firstaidoxygen_single : datum_suppl
     // tg: code/modules/cargo/goodies.dm:190
     public datum_supply_pack_goody_firstaidoxygen_single()
     {
-        name = "Oxygen Deprivation Kit Single-Pack";
-        desc = "A single oxygen deprivation medkit, marketed heavily to those with crippling fears of asphyxiation.";
+        name = Tt.datum_supply_pack_goody_firstaidoxygen_single.Text;
+        desc = Tt.datum_supply_pack_goody_firstaidoxygen_single__desc.Text;
         cost = 200;
     }
 
@@ -612,8 +613,8 @@ public partial class datum_supply_pack_goody_firstaidtoxins_single : datum_suppl
     // tg: code/modules/cargo/goodies.dm:196
     public datum_supply_pack_goody_firstaidtoxins_single()
     {
-        name = "Toxin Treatment Kit Single-Pack";
-        desc = "A single first aid kit focused on healing damage dealt by heavy toxins.";
+        name = Tt.datum_supply_pack_goody_firstaidtoxins_single.Text;
+        desc = Tt.datum_supply_pack_goody_firstaidtoxins_single__desc.Text;
         cost = 200;
     }
 
@@ -632,8 +633,8 @@ public partial class datum_supply_pack_goody_bandagebox_singlepack : datum_suppl
     // tg: code/modules/cargo/goodies.dm:202
     public datum_supply_pack_goody_bandagebox_singlepack()
     {
-        name = "Box of Bandages Single-Pack";
-        desc = "A single box of DeForest brand bandages. For when you don't want to see your doctor.";
+        name = Tt.datum_supply_pack_goody_bandagebox_singlepack.Text;
+        desc = Tt.datum_supply_pack_goody_bandagebox_singlepack__desc.Text;
         cost = 150;
     }
 
@@ -652,8 +653,8 @@ public partial class datum_supply_pack_goody_toolbox : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:208
     public datum_supply_pack_goody_toolbox()
     {
-        name = "Mechanical Toolbox";
-        desc = "A fully stocked mechanical toolbox, for when you're too lazy to just print them out.";
+        name = Tt.datum_supply_pack_goody_toolbox.Text;
+        desc = Tt.datum_supply_pack_goody_toolbox__desc.Text;
         cost = 150;
     }
 
@@ -672,8 +673,8 @@ public partial class datum_supply_pack_goody_autolatheboard : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:214
     public datum_supply_pack_goody_autolatheboard()
     {
-        name = "Autolathe Circuit Board";
-        desc = "A single autolathe circuit board for your construction needs.";
+        name = Tt.datum_supply_pack_goody_autolatheboard.Text;
+        desc = Tt.datum_supply_pack_goody_autolatheboard__desc.Text;
         cost = 100;
     }
 
@@ -692,8 +693,8 @@ public partial class datum_supply_pack_goody_valentine : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:220
     public datum_supply_pack_goody_valentine()
     {
-        name = "Valentine Card";
-        desc = "Make an impression on that special someone! Comes with one valentine card and a free candy heart!";
+        name = Tt.datum_supply_pack_goody_valentine.Text;
+        desc = Tt.datum_supply_pack_goody_valentine__desc.Text;
         cost = 100;
     }
 
@@ -712,8 +713,8 @@ public partial class datum_supply_pack_goody_beeplush : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:226
     public datum_supply_pack_goody_beeplush()
     {
-        name = "Bee Plushie";
-        desc = "The most important thing you could possibly spend your hard-earned money on.";
+        name = Tt.datum_supply_pack_goody_beeplush.Text;
+        desc = Tt.datum_supply_pack_goody_beeplush__desc.Text;
         cost = 200;
     }
 
@@ -732,8 +733,8 @@ public partial class datum_supply_pack_goody_blahaj : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:232
     public datum_supply_pack_goody_blahaj()
     {
-        name = "Shark Plushie";
-        desc = "A soft, warm companion for midday naps.";
+        name = Tt.datum_supply_pack_goody_blahaj.Text;
+        desc = Tt.datum_supply_pack_goody_blahaj__desc.Text;
         cost = 250;
     }
 
@@ -752,8 +753,8 @@ public partial class datum_supply_pack_goody_horseplush : datum_supply_pack_good
     // tg: code/modules/cargo/goodies.dm:238
     public datum_supply_pack_goody_horseplush()
     {
-        name = "Horse Plushie";
-        desc = "A horse friend to keep you company. You're basically a cowboy now.";
+        name = Tt.datum_supply_pack_goody_horseplush.Text;
+        desc = Tt.datum_supply_pack_goody_horseplush__desc.Text;
         cost = 200;
     }
 
@@ -772,8 +773,8 @@ public partial class datum_supply_pack_goody_unicornplush : datum_supply_pack_go
     // tg: code/modules/cargo/goodies.dm:244
     public datum_supply_pack_goody_unicornplush()
     {
-        name = "Unicorn Plushie";
-        desc = "Good for someone who likes unicorns. Wait, that's everybody!";
+        name = Tt.datum_supply_pack_goody_unicornplush.Text;
+        desc = Tt.datum_supply_pack_goody_unicornplush__desc.Text;
         cost = 250;
     }
 
@@ -792,8 +793,8 @@ public partial class datum_supply_pack_goody_dog_bone : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:250
     public datum_supply_pack_goody_dog_bone()
     {
-        name = "Jumbo Dog Bone";
-        desc = "The best dog bone money can have exported to a space station. A perfect gift for a dog.";
+        name = Tt.datum_supply_pack_goody_dog_bone.Text;
+        desc = Tt.datum_supply_pack_goody_dog_bone__desc.Text;
         cost = 400;
     }
 
@@ -812,8 +813,8 @@ public partial class datum_supply_pack_goody_dyespray : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:256
     public datum_supply_pack_goody_dyespray()
     {
-        name = "Hair Dye Spray";
-        desc = "A cool spray to dye your hair with awesome colors!";
+        name = Tt.datum_supply_pack_goody_dyespray.Text;
+        desc = Tt.datum_supply_pack_goody_dyespray__desc.Text;
         cost = 100;
     }
 
@@ -832,8 +833,8 @@ public partial class datum_supply_pack_goody_pilotsuit : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:262
     public datum_supply_pack_goody_pilotsuit()
     {
-        name = "Mech Pilot Suit";
-        desc = "For when you need to look the part during your pre-battle checks. Can be reskinned with alt-click.";
+        name = Tt.datum_supply_pack_goody_pilotsuit.Text;
+        desc = Tt.datum_supply_pack_goody_pilotsuit__desc.Text;
         cost = 100;
     }
 
@@ -852,7 +853,7 @@ public partial class datum_supply_pack_goody_beach_ball
     // tg: code/modules/cargo/goodies.dm:268
     public datum_supply_pack_goody_beach_ball()
     {
-        name = "Beach Ball Single-Pack";
+        name = Tt.datum_supply_pack_goody_beach_ball.Text;
         cost = 50;
     }
 
@@ -871,8 +872,8 @@ public partial class datum_supply_pack_goody_medipen_twopak : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:279
     public datum_supply_pack_goody_medipen_twopak()
     {
-        name = "Medipen Two-Pak";
-        desc = "Contains one standard epinephrine medipen and one standard emergency medkit medipen. For when you want to prepare for the worst.";
+        name = Tt.datum_supply_pack_goody_medipen_twopak.Text;
+        desc = Tt.datum_supply_pack_goody_medipen_twopak__desc.Text;
         cost = 100;
     }
 
@@ -891,8 +892,8 @@ public partial class datum_supply_pack_goody_mothic_rations : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:288
     public datum_supply_pack_goody_mothic_rations()
     {
-        name = "Surplus Mothic Ration Pack";
-        desc = "A single surplus ration pack from the Mothic Fleet. Comes with 3 random sustenance bars, and a package of Activin chewing gum.";
+        name = Tt.datum_supply_pack_goody_mothic_rations.Text;
+        desc = Tt.datum_supply_pack_goody_mothic_rations__desc.Text;
         cost = 200;
     }
 
@@ -911,8 +912,8 @@ public partial class datum_supply_pack_goody_ready_donk : datum_supply_pack_good
     // tg: code/modules/cargo/goodies.dm:294
     public datum_supply_pack_goody_ready_donk()
     {
-        name = "Ready-Donk Single Meal";
-        desc = "A complete meal package for the terminally lazy. Contains one Ready-Donk meal.";
+        name = Tt.datum_supply_pack_goody_ready_donk.Text;
+        desc = Tt.datum_supply_pack_goody_ready_donk__desc.Text;
         cost = 100;
     }
 
@@ -931,8 +932,8 @@ public partial class datum_supply_pack_goody_pill_mutadone : datum_supply_pack_g
     // tg: code/modules/cargo/goodies.dm:300
     public datum_supply_pack_goody_pill_mutadone()
     {
-        name = "Emergency Mutadone Pill Single-Pack";
-        desc = "A single pill for curing genetic defects. Useful for when you can't procure one from medbay.";
+        name = Tt.datum_supply_pack_goody_pill_mutadone.Text;
+        desc = Tt.datum_supply_pack_goody_pill_mutadone__desc.Text;
         cost = 125;
     }
 
@@ -951,8 +952,8 @@ public partial class datum_supply_pack_goody_rapid_lighting_device : datum_suppl
     // tg: code/modules/cargo/goodies.dm:306
     public datum_supply_pack_goody_rapid_lighting_device()
     {
-        name = "Rapid Lighting Device (RLD) Single-Pack";
-        desc = "A device used to rapidly provide lighting sources to an area. Reload with iron, plasteel, glass or compressed matter cartridges.";
+        name = Tt.datum_supply_pack_goody_rapid_lighting_device.Text;
+        desc = Tt.datum_supply_pack_goody_rapid_lighting_device__desc.Text;
         cost = 500;
     }
 
@@ -971,8 +972,8 @@ public partial class datum_supply_pack_goody_fishing_toolbox : datum_supply_pack
     // tg: code/modules/cargo/goodies.dm:312
     public datum_supply_pack_goody_fishing_toolbox()
     {
-        name = "Fishing Toolbox";
-        desc = "Complete toolbox set for your fishing adventure. Contains a valuable tip. Advanced hooks and lines sold separately.";
+        name = Tt.datum_supply_pack_goody_fishing_toolbox.Text;
+        desc = Tt.datum_supply_pack_goody_fishing_toolbox__desc.Text;
         cost = 100;
     }
 
@@ -991,8 +992,8 @@ public partial class datum_supply_pack_goody_fishing_hook_set : datum_supply_pac
     // tg: code/modules/cargo/goodies.dm:318
     public datum_supply_pack_goody_fishing_hook_set()
     {
-        name = "Fishing Hooks Set";
-        desc = "Set of various fishing hooks.";
+        name = Tt.datum_supply_pack_goody_fishing_hook_set.Text;
+        desc = Tt.datum_supply_pack_goody_fishing_hook_set__desc.Text;
         cost = 50;
     }
 
@@ -1011,8 +1012,8 @@ public partial class datum_supply_pack_goody_fishing_line_set : datum_supply_pac
     // tg: code/modules/cargo/goodies.dm:324
     public datum_supply_pack_goody_fishing_line_set()
     {
-        name = "Fishing Lines Set";
-        desc = "Set of various fishing lines.";
+        name = Tt.datum_supply_pack_goody_fishing_line_set.Text;
+        desc = Tt.datum_supply_pack_goody_fishing_line_set__desc.Text;
         cost = 50;
     }
 
@@ -1031,8 +1032,8 @@ public partial class datum_supply_pack_goody_fishing_lure_set : datum_supply_pac
     // tg: code/modules/cargo/goodies.dm:330
     public datum_supply_pack_goody_fishing_lure_set()
     {
-        name = "Fishing Lures Set";
-        desc = "A set of bite-resistant fishing lures to fish all (most) sort of fish. Beat randomness to a curb today!";
+        name = Tt.datum_supply_pack_goody_fishing_lure_set.Text;
+        desc = Tt.datum_supply_pack_goody_fishing_lure_set__desc.Text;
         cost = 400;
     }
 
@@ -1051,8 +1052,8 @@ public partial class datum_supply_pack_goody_fishing_hook_rescue : datum_supply_
     // tg: code/modules/cargo/goodies.dm:336
     public datum_supply_pack_goody_fishing_hook_rescue()
     {
-        name = "Rescue Fishing Hook Single-Pack";
-        desc = "For when your fellow miner has inevitably fallen into a chasm, and it's up to you to save them.";
+        name = Tt.datum_supply_pack_goody_fishing_hook_rescue.Text;
+        desc = Tt.datum_supply_pack_goody_fishing_hook_rescue__desc.Text;
         cost = 600;
     }
 
@@ -1071,8 +1072,8 @@ public partial class datum_supply_pack_goody_premium_bait : datum_supply_pack_go
     // tg: code/modules/cargo/goodies.dm:342
     public datum_supply_pack_goody_premium_bait()
     {
-        name = "Deluxe Fishing Bait Single-Pack";
-        desc = "When the standard variety is not good enough for you.";
+        name = Tt.datum_supply_pack_goody_premium_bait.Text;
+        desc = Tt.datum_supply_pack_goody_premium_bait__desc.Text;
         cost = 50;
     }
 
@@ -1091,8 +1092,8 @@ public partial class datum_supply_pack_goody_fish_feed : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:348
     public datum_supply_pack_goody_fish_feed()
     {
-        name = "Can of Fish Food Single-Pack";
-        desc = "For keeping your little friends fed and alive.";
+        name = Tt.datum_supply_pack_goody_fish_feed.Text;
+        desc = Tt.datum_supply_pack_goody_fish_feed__desc.Text;
         cost = 50;
     }
 
@@ -1111,8 +1112,8 @@ public partial class datum_supply_pack_goody_naturalbait : datum_supply_pack_goo
     // tg: code/modules/cargo/goodies.dm:354
     public datum_supply_pack_goody_naturalbait()
     {
-        name = "Freshness Jars full of Natural Bait Single-Pack";
-        desc = "Homemade in the Spinward Sector.";
+        name = Tt.datum_supply_pack_goody_naturalbait.Text;
+        desc = Tt.datum_supply_pack_goody_naturalbait__desc.Text;
         cost = 200;
     }
 
@@ -1131,8 +1132,8 @@ public partial class datum_supply_pack_goody_telescopic_fishing_rod : datum_supp
     // tg: code/modules/cargo/goodies.dm:360
     public datum_supply_pack_goody_telescopic_fishing_rod()
     {
-        name = "Telescopic Fishing Rod Single-Pack";
-        desc = "A collapsible fishing rod that can fit within a backpack.";
+        name = Tt.datum_supply_pack_goody_telescopic_fishing_rod.Text;
+        desc = Tt.datum_supply_pack_goody_telescopic_fishing_rod__desc.Text;
         cost = 400;
     }
 
@@ -1151,8 +1152,8 @@ public partial class datum_supply_pack_goody_fish_analyzer : datum_supply_pack_g
     // tg: code/modules/cargo/goodies.dm:366
     public datum_supply_pack_goody_fish_analyzer()
     {
-        name = "Fish Analyzer Single-Pack";
-        desc = "A single analyzer to monitor fish's status and traits with, in case you don't have the technology to print one.";
+        name = Tt.datum_supply_pack_goody_fish_analyzer.Text;
+        desc = Tt.datum_supply_pack_goody_fish_analyzer__desc.Text;
         cost = 125;
     }
 
@@ -1171,8 +1172,8 @@ public partial class datum_supply_pack_goody_fish_catalog : datum_supply_pack_go
     // tg: code/modules/cargo/goodies.dm:372
     public datum_supply_pack_goody_fish_catalog()
     {
-        name = "Fishing Catalog Single-Pack";
-        desc = "A catalog containing all the fishy info you'll ever need.";
+        name = Tt.datum_supply_pack_goody_fish_catalog.Text;
+        desc = Tt.datum_supply_pack_goody_fish_catalog__desc.Text;
         cost = 25;
     }
 
@@ -1191,8 +1192,8 @@ public partial class datum_supply_pack_goody_aquarium_props : datum_supply_pack_
     // tg: code/modules/cargo/goodies.dm:378
     public datum_supply_pack_goody_aquarium_props()
     {
-        name = "Aquarium Props Single-Pack";
-        desc = "A box containing generic aquarium props. You'll still need an aquarium or fish tank for these.";
+        name = Tt.datum_supply_pack_goody_aquarium_props.Text;
+        desc = Tt.datum_supply_pack_goody_aquarium_props__desc.Text;
         cost = 25;
     }
 
@@ -1211,8 +1212,8 @@ public partial class datum_supply_pack_goody_coffee_mug : datum_supply_pack_good
     // tg: code/modules/cargo/goodies.dm:384
     public datum_supply_pack_goody_coffee_mug()
     {
-        name = "Coffee Mug Single-Pack";
-        desc = "A bog standard coffee mug, for drinking coffee.";
+        name = Tt.datum_supply_pack_goody_coffee_mug.Text;
+        desc = Tt.datum_supply_pack_goody_coffee_mug__desc.Text;
         cost = 25;
     }
 
@@ -1231,8 +1232,8 @@ public partial class datum_supply_pack_goody_nt_mug : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:390
     public datum_supply_pack_goody_nt_mug()
     {
-        name = "Nanotrasen Coffee Mug Single-Pack";
-        desc = "A blue mug bearing the logo of your corporate masters. Usually given out at inductions or events, we'll send one out special for a nominal fee.";
+        name = Tt.datum_supply_pack_goody_nt_mug.Text;
+        desc = Tt.datum_supply_pack_goody_nt_mug__desc.Text;
         cost = 25;
     }
 
@@ -1251,8 +1252,8 @@ public partial class datum_supply_pack_goody_coffee_cartridge : datum_supply_pac
     // tg: code/modules/cargo/goodies.dm:396
     public datum_supply_pack_goody_coffee_cartridge()
     {
-        name = "Coffee Cartridge Single-Pack";
-        desc = "A basic cartridge for a coffeemaker. Makes 4 pots.";
+        name = Tt.datum_supply_pack_goody_coffee_cartridge.Text;
+        desc = Tt.datum_supply_pack_goody_coffee_cartridge__desc.Text;
         cost = 25;
     }
 
@@ -1271,8 +1272,8 @@ public partial class datum_supply_pack_goody_coffee_cartridge_fancy : datum_supp
     // tg: code/modules/cargo/goodies.dm:402
     public datum_supply_pack_goody_coffee_cartridge_fancy()
     {
-        name = "Fancy Coffee Cartridge Single-Pack";
-        desc = "A fancy cartridge for a coffeemaker. Makes 4 pots.";
+        name = Tt.datum_supply_pack_goody_coffee_cartridge_fancy.Text;
+        desc = Tt.datum_supply_pack_goody_coffee_cartridge_fancy__desc.Text;
         cost = 50;
     }
 
@@ -1291,8 +1292,8 @@ public partial class datum_supply_pack_goody_coffeepot : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:408
     public datum_supply_pack_goody_coffeepot()
     {
-        name = "Coffeepot Single-Pack";
-        desc = "A standard-sized coffeepot, for use with a coffeemaker.";
+        name = Tt.datum_supply_pack_goody_coffeepot.Text;
+        desc = Tt.datum_supply_pack_goody_coffeepot__desc.Text;
         cost = 50;
     }
 
@@ -1311,8 +1312,8 @@ public partial class datum_supply_pack_goody_climbing_hook : datum_supply_pack_g
     // tg: code/modules/cargo/goodies.dm:414
     public datum_supply_pack_goody_climbing_hook()
     {
-        name = "Climbing Hook Single-Pack";
-        desc = "A less cheap imported climbing hook. Absolutely no use outside of multi-floor stations.";
+        name = Tt.datum_supply_pack_goody_climbing_hook.Text;
+        desc = Tt.datum_supply_pack_goody_climbing_hook__desc.Text;
         cost = 250;
     }
 
@@ -1331,8 +1332,8 @@ public partial class datum_supply_pack_goody_double_barrel : datum_supply_pack_g
     // tg: code/modules/cargo/goodies.dm:420
     public datum_supply_pack_goody_double_barrel()
     {
-        name = "Double-barreled Shotgun Single-Pack";
-        desc = "Lost your beloved bunny to a demonic invasion? Clown broke in and stole your beloved gun? No worries! Get a new gun as long as you can pay the absurd fees.";
+        name = Tt.datum_supply_pack_goody_double_barrel.Text;
+        desc = Tt.datum_supply_pack_goody_double_barrel__desc.Text;
         cost = 1800;
         access_view = "weapons";
     }
@@ -1352,8 +1353,8 @@ public partial class datum_supply_pack_goody_experimental_medication : datum_sup
     // tg: code/modules/cargo/goodies.dm:427
     public datum_supply_pack_goody_experimental_medication()
     {
-        name = "Experimental Medication Single-Pack";
-        desc = "A single bottle of Interdyne brand experimental medication, used for treating people suffering from hereditary manifold disease.";
+        name = Tt.datum_supply_pack_goody_experimental_medication.Text;
+        desc = Tt.datum_supply_pack_goody_experimental_medication__desc.Text;
         cost = 325;
     }
 
@@ -1372,8 +1373,8 @@ public partial class datum_supply_pack_goody_pet_mouse : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:433
     public datum_supply_pack_goody_pet_mouse()
     {
-        name = "Pet Mouse";
-        desc = "Many people consider mice to be vermin, or dirty lab animals for experimentation, or a culinary delicacy. That's why we're not asking any questions, here.";
+        name = Tt.datum_supply_pack_goody_pet_mouse.Text;
+        desc = Tt.datum_supply_pack_goody_pet_mouse__desc.Text;
         cost = 75;
     }
 
@@ -1392,8 +1393,8 @@ public partial class datum_supply_pack_goody_shuttle_construction_kit : datum_su
     // tg: code/modules/cargo/goodies.dm:439
     public datum_supply_pack_goody_shuttle_construction_kit()
     {
-        name = "Shuttle Construction Starter Kit";
-        desc = "Contains a set of shuttle blueprints, and the circuitboards necessary for constructing your own shuttle. Well at least the ones you can't source yourself without Science's help.";
+        name = Tt.datum_supply_pack_goody_shuttle_construction_kit.Text;
+        desc = Tt.datum_supply_pack_goody_shuttle_construction_kit__desc.Text;
         cost = 1200;
         access_view = "aux_base";
     }
@@ -1413,8 +1414,8 @@ public partial class datum_supply_pack_goody_golfcart_key : datum_supply_pack_go
     // tg: code/modules/cargo/goodies.dm:452
     public datum_supply_pack_goody_golfcart_key()
     {
-        name = "Spare Golf Cart Key";
-        desc = "If you in your carelessness lost the key to your golfcart you can purchase one. Unfortunately not covered by warranty.";
+        name = Tt.datum_supply_pack_goody_golfcart_key.Text;
+        desc = Tt.datum_supply_pack_goody_golfcart_key__desc.Text;
         cost = 250;
     }
 
@@ -1433,8 +1434,8 @@ public partial class datum_supply_pack_goody_handheld_crew_monitor : datum_suppl
     // tg: code/modules/cargo/goodies.dm:458
     public datum_supply_pack_goody_handheld_crew_monitor()
     {
-        name = "Handheld Crew Monitor";
-        desc = "A crate containing a handheld crew monitor.";
+        name = Tt.datum_supply_pack_goody_handheld_crew_monitor.Text;
+        desc = Tt.datum_supply_pack_goody_handheld_crew_monitor__desc.Text;
         cost = 375;
         crate_name = "handheld crew monitor crate";
     }
@@ -1454,8 +1455,8 @@ public partial class datum_supply_pack_goody_camera : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:467
     public datum_supply_pack_goody_camera()
     {
-        name = "Broadcast Camera";
-        desc = "A single broadcast camera which broadcasts to the station's entertainment monitors, for all your theatrical needs.";
+        name = Tt.datum_supply_pack_goody_camera.Text;
+        desc = Tt.datum_supply_pack_goody_camera__desc.Text;
         cost = 800;
     }
 
@@ -1474,8 +1475,8 @@ public partial class datum_supply_pack_goody_rock_tape : datum_supply_pack_goody
     // tg: code/modules/cargo/goodies.dm:473
     public datum_supply_pack_goody_rock_tape()
     {
-        name = "Boombox tape (Rock)";
-        desc = "A classic rock track by George Patel, 'Bainrock'. Requires a boombox to play.";
+        name = Tt.datum_supply_pack_goody_rock_tape.Text;
+        desc = Tt.datum_supply_pack_goody_rock_tape__desc.Text;
         cost = 200;
     }
 
@@ -1494,8 +1495,8 @@ public partial class datum_supply_pack_goody_hiphop_tape : datum_supply_pack_goo
     // tg: code/modules/cargo/goodies.dm:479
     public datum_supply_pack_goody_hiphop_tape()
     {
-        name = "Boombox tape (HipHop)";
-        desc = "A trendy hiphop track by F'norkiz Gamma, 'Groovepad'. Requires a boombox to play.";
+        name = Tt.datum_supply_pack_goody_hiphop_tape.Text;
+        desc = Tt.datum_supply_pack_goody_hiphop_tape__desc.Text;
         cost = 200;
     }
 
@@ -1514,7 +1515,7 @@ public partial class datum_supply_pack_custom
     // tg: code/modules/cargo/packs/_packs.dm:127
     public datum_supply_pack_custom()
     {
-        name = "mining order";
+        name = Tt.datum_supply_pack_custom.Text;
         order_flags = 1;
         crate_name = "shaft mining delivery crate";
         access = "mining";
@@ -1529,7 +1530,7 @@ public partial class datum_supply_pack_custom_minerals
     // tg: code/modules/cargo/packs/_packs.dm:140
     public datum_supply_pack_custom_minerals()
     {
-        name = "materials order";
+        name = Tt.datum_supply_pack_custom_minerals.Text;
         crate_name = "galactic materials market delivery crate";
         access = 0;
         crate_type = typeof(obj_structure_closet_crate_cargo_mining);
@@ -1556,8 +1557,8 @@ public partial class datum_supply_pack_costumes_toys_randomised
     // tg: code/modules/cargo/packs/costumes_toys.dm:5
     public datum_supply_pack_costumes_toys_randomised()
     {
-        name = "Collectable Hats Crate";
-        desc = "Flaunt your status with three unique, highly-collectable hats!";
+        name = Tt.datum_supply_pack_costumes_toys_randomised.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_randomised__desc.Text;
         cost = 8000;
         crate_name = "collectable hats crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1580,8 +1581,8 @@ public partial class datum_supply_pack_costumes_toys_randomised_toys
     // tg: code/modules/cargo/packs/costumes_toys.dm:177
     public datum_supply_pack_costumes_toys_randomised_toys()
     {
-        name = "Toy Crate";
-        desc = "Who cares about pride and accomplishment? Skip the gaming and get straight to the sweet rewards with this product! Contains five random toys. Warranty void if used to prank research directors.";
+        name = Tt.datum_supply_pack_costumes_toys_randomised_toys.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_randomised_toys__desc.Text;
         cost = 1600;
         num_contained = 5;
         crate_name = "toy crate";
@@ -1603,8 +1604,8 @@ public partial class datum_supply_pack_costumes_toys_randomised_tcg
     // tg: code/modules/cargo/packs/costumes_toys.dm:233
     public datum_supply_pack_costumes_toys_randomised_tcg()
     {
-        name = "Big-Ass Booster Pack Pack";
-        desc = "A bumper load of NT TCG Booster Packs of varying series. Collect them all!";
+        name = Tt.datum_supply_pack_costumes_toys_randomised_tcg.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_randomised_tcg__desc.Text;
         cost = 1000;
         crate_name = "booster pack pack";
         discountable = "standard_discount";
@@ -1625,8 +1626,8 @@ public partial class datum_supply_pack_costumes_toys_formalwear : datum_supply_p
     // tg: code/modules/cargo/packs/costumes_toys.dm:43
     public datum_supply_pack_costumes_toys_formalwear()
     {
-        name = "Formalwear Crate";
-        desc = "You're gonna like the way you look, I guaranteed it. Contains an asston of fancy clothing.";
+        name = Tt.datum_supply_pack_costumes_toys_formalwear.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_formalwear__desc.Text;
         cost = 800;
         crate_name = "formalwear crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1647,8 +1648,8 @@ public partial class datum_supply_pack_costumes_toys_clownpin : datum_supply_pac
     // tg: code/modules/cargo/packs/costumes_toys.dm:74
     public datum_supply_pack_costumes_toys_clownpin()
     {
-        name = "Hilarious Firing Pin Crate";
-        desc = "I uh... I'm not really sure what this does. Wanna buy it?";
+        name = Tt.datum_supply_pack_costumes_toys_clownpin.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_clownpin__desc.Text;
         cost = 2000;
         order_flags = 4;
         crate_name = "toy crate";
@@ -1671,8 +1672,8 @@ public partial class datum_supply_pack_costumes_toys_lasertag : datum_supply_pac
     // tg: code/modules/cargo/packs/costumes_toys.dm:84
     public datum_supply_pack_costumes_toys_lasertag()
     {
-        name = "Laser Tag Crate";
-        desc = "Foam Force is for boys. Laser Tag is for men. Contains three sets of red suits, blue suits, matching helmets, and matching laser tag guns.";
+        name = Tt.datum_supply_pack_costumes_toys_lasertag.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_lasertag__desc.Text;
         cost = 400;
         crate_name = "laser tag crate";
     }
@@ -1692,8 +1693,8 @@ public partial class datum_supply_pack_costumes_toys_lasertag_pins : datum_suppl
     // tg: code/modules/cargo/packs/costumes_toys.dm:110
     public datum_supply_pack_costumes_toys_lasertag_pins()
     {
-        name = "Laser Tag Firing Pins Crate";
-        desc = "Three laser tag firing pins used in laser-tag units to ensure users are wearing their vests.";
+        name = Tt.datum_supply_pack_costumes_toys_lasertag_pins.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_lasertag_pins__desc.Text;
         cost = 700;
         order_flags = 4;
         crate_name = "laser tag crate";
@@ -1714,8 +1715,8 @@ public partial class datum_supply_pack_costumes_toys_knucklebones : datum_supply
     // tg: code/modules/cargo/packs/costumes_toys.dm:98
     public datum_supply_pack_costumes_toys_knucklebones()
     {
-        name = "Knucklebones Game Crate";
-        desc = "A fun dice game definitely not invented by a cult. Consult your local chaplain regarding approved religious activity. Contains eighteen d6, one stick of chalk, and instructions on how to play.";
+        name = Tt.datum_supply_pack_costumes_toys_knucklebones.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_knucklebones__desc.Text;
         cost = 400;
         crate_name = "knucklebones game crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1736,8 +1737,8 @@ public partial class datum_supply_pack_costumes_toys_mech_suits : datum_supply_p
     // tg: code/modules/cargo/packs/costumes_toys.dm:118
     public datum_supply_pack_costumes_toys_mech_suits()
     {
-        name = "Mech Pilot's Suit Crate";
-        desc = "Suits for piloting big robots. Contains four of those!";
+        name = Tt.datum_supply_pack_costumes_toys_mech_suits.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_mech_suits__desc.Text;
         cost = 600;
         crate_name = "mech pilot's suit crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1758,8 +1759,8 @@ public partial class datum_supply_pack_costumes_toys_costume_original : datum_su
     // tg: code/modules/cargo/packs/costumes_toys.dm:126
     public datum_supply_pack_costumes_toys_costume_original()
     {
-        name = "Original Costume Crate";
-        desc = "Reenact Shakespearean plays with this assortment of outfits. Contains eight different costumes!";
+        name = Tt.datum_supply_pack_costumes_toys_costume_original.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_costume_original__desc.Text;
         cost = 400;
         crate_name = "original costume crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1780,8 +1781,8 @@ public partial class datum_supply_pack_costumes_toys_costume
     // tg: code/modules/cargo/packs/costumes_toys.dm:147
     public datum_supply_pack_costumes_toys_costume()
     {
-        name = "Standard Costume Crate";
-        desc = "Supply the station's entertainers with the equipment of their trade with these Nanotrasen-approved costumes! Contains a full clown and mime outfit, along with a bike horn and a bottle of nothing.";
+        name = Tt.datum_supply_pack_costumes_toys_costume.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_costume__desc.Text;
         cost = 400;
         access = "theatre";
         crate_name = "standard costume crate";
@@ -1803,8 +1804,8 @@ public partial class datum_supply_pack_costumes_toys_wizard : datum_supply_pack_
     // tg: code/modules/cargo/packs/costumes_toys.dm:197
     public datum_supply_pack_costumes_toys_wizard()
     {
-        name = "Wizard Costume Crate";
-        desc = "Pretend to join the Wizard Federation with this full wizard outfit! Nanotrasen would like to remind its employees that actually joining the Wizard Federation is subject to termination of job and life.";
+        name = Tt.datum_supply_pack_costumes_toys_wizard.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_wizard__desc.Text;
         cost = 800;
         crate_name = "wizard costume crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1825,8 +1826,8 @@ public partial class datum_supply_pack_costumes_toys_trekkie : datum_supply_pack
     // tg: code/modules/cargo/packs/costumes_toys.dm:210
     public datum_supply_pack_costumes_toys_trekkie()
     {
-        name = "Trekkie Costume Crate";
-        desc = "Wear the scrapped concepts for twelve of Nanotrasen's jumpsuits, based off popular late-20th century Earth media! While they couldn't be used for the official jumpsuits due to copyright infringement, it's been assured that they can still legally be sold under the label of being 'failed designs'.";
+        name = Tt.datum_supply_pack_costumes_toys_trekkie.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_trekkie__desc.Text;
         cost = 400;
         crate_type = typeof(obj_structure_closet_crate_wooden);
     }
@@ -1846,8 +1847,8 @@ public partial class datum_supply_pack_costumes_toys_stickers
     // tg: code/modules/cargo/packs/costumes_toys.dm:247
     public datum_supply_pack_costumes_toys_stickers()
     {
-        name = "Sticker Pack Crate";
-        desc = "This crate contains a random assortment of stickers.";
+        name = Tt.datum_supply_pack_costumes_toys_stickers.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_stickers__desc.Text;
         cost = 600;
         discountable = "standard_discount";
     }
@@ -1867,8 +1868,8 @@ public partial class datum_supply_pack_costumes_toys_pinata : datum_supply_pack_
     // tg: code/modules/cargo/packs/costumes_toys.dm:261
     public datum_supply_pack_costumes_toys_pinata()
     {
-        name = "Corgi Pinata Kit";
-        desc = "This crate contains a pinata full of candy, a blindfold and a bat for smashing it.";
+        name = Tt.datum_supply_pack_costumes_toys_pinata.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_pinata__desc.Text;
         cost = 800;
         crate_name = "corgi pinata kit";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1890,8 +1891,8 @@ public partial class datum_supply_pack_costumes_toys_balloons : datum_supply_pac
     // tg: code/modules/cargo/packs/costumes_toys.dm:274
     public datum_supply_pack_costumes_toys_balloons()
     {
-        name = "Long Balloons Kit";
-        desc = "This crate contains a box of long balloons, plus a skillchip for non-clowns to join the fun! Extra layer of safety so clowns at CentCom won't get to them.";
+        name = Tt.datum_supply_pack_costumes_toys_balloons.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_balloons__desc.Text;
         cost = 800;
         crate_name = "long balloons kit";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -1913,8 +1914,8 @@ public partial class datum_supply_pack_costumes_toys_christmas
     // tg: code/modules/cargo/packs/costumes_toys.dm:286
     public datum_supply_pack_costumes_toys_christmas()
     {
-        name = "Surplus Christmas Gifts";
-        desc = "This crate contains pre-wrapped gifts addressed to station employees, sourced at random from Nanotrasen surplus as part of a morale boosting initiative.";
+        name = Tt.datum_supply_pack_costumes_toys_christmas.Text;
+        desc = Tt.datum_supply_pack_costumes_toys_christmas__desc.Text;
         cost = 6000;
         order_flags = 32;
         crate_type = typeof(obj_structure_closet_crate_mail);
@@ -1948,8 +1949,8 @@ public partial class datum_supply_pack_emergency_bio : datum_supply_pack_emergen
     // tg: code/modules/cargo/packs/emergency.dm:6
     public datum_supply_pack_emergency_bio()
     {
-        name = "Biological Emergency Crate";
-        desc = "This crate includes 2 complete bio suits, along with a box containing sterile masks and latex gloves, providing effective protection against viruses.";
+        name = Tt.datum_supply_pack_emergency_bio.Text;
+        desc = Tt.datum_supply_pack_emergency_bio__desc.Text;
         cost = 400;
         crate_name = "bio suit crate";
     }
@@ -1969,8 +1970,8 @@ public partial class datum_supply_pack_emergency_equipment : datum_supply_pack_e
     // tg: code/modules/cargo/packs/emergency.dm:20
     public datum_supply_pack_emergency_equipment()
     {
-        name = "Emergency Bot/Internals Crate";
-        desc = "Explosions got you down? These supplies are guaranteed to patch up holes, in stations and people alike! Comes with two floorbots, two medbots, five oxygen masks and five small oxygen tanks.";
+        name = Tt.datum_supply_pack_emergency_equipment.Text;
+        desc = Tt.datum_supply_pack_emergency_equipment__desc.Text;
         cost = 800;
         crate_name = "emergency crate";
         crate_type = typeof(obj_structure_closet_crate_internals);
@@ -1991,8 +1992,8 @@ public partial class datum_supply_pack_emergency_bomb : datum_supply_pack_emerge
     // tg: code/modules/cargo/packs/emergency.dm:35
     public datum_supply_pack_emergency_bomb()
     {
-        name = "Explosive Emergency Crate";
-        desc = "Science gone bonkers? Beeping behind the airlock? Buy now and be the hero the station des... I mean needs! (time not included). Contains one bomb suit and hood, gas mask, and bomb defusal tools.";
+        name = Tt.datum_supply_pack_emergency_bomb.Text;
+        desc = Tt.datum_supply_pack_emergency_bomb__desc.Text;
         cost = 400;
         crate_name = "bomb suit crate";
     }
@@ -2012,8 +2013,8 @@ public partial class datum_supply_pack_emergency_firefighting : datum_supply_pac
     // tg: code/modules/cargo/packs/emergency.dm:49
     public datum_supply_pack_emergency_firefighting()
     {
-        name = "Firefighting Crate";
-        desc = "Only you can prevent station fires. Partner up with two firefighter suits, gas masks, flashlights, large oxygen tanks, extinguishers, and hardhats!";
+        name = Tt.datum_supply_pack_emergency_firefighting.Text;
+        desc = Tt.datum_supply_pack_emergency_firefighting__desc.Text;
         cost = 400;
         crate_name = "firefighting crate";
     }
@@ -2033,8 +2034,8 @@ public partial class datum_supply_pack_emergency_atmostank : datum_supply_pack_e
     // tg: code/modules/cargo/packs/emergency.dm:63
     public datum_supply_pack_emergency_atmostank()
     {
-        name = "Firefighting Tank Backpack";
-        desc = "Mow down fires with this high-capacity fire fighting tank backpack.";
+        name = Tt.datum_supply_pack_emergency_atmostank.Text;
+        desc = Tt.datum_supply_pack_emergency_atmostank__desc.Text;
         cost = 360;
         access = "atmospherics";
         crate_name = "firefighting backpack crate";
@@ -2056,8 +2057,8 @@ public partial class datum_supply_pack_emergency_internals : datum_supply_pack_e
     // tg: code/modules/cargo/packs/emergency.dm:72
     public datum_supply_pack_emergency_internals()
     {
-        name = "Internals Crate";
-        desc = "Master your life energy and control your breathing with three breath masks, three emergency oxygen tanks and three large air tanks.";
+        name = Tt.datum_supply_pack_emergency_internals.Text;
+        desc = Tt.datum_supply_pack_emergency_internals__desc.Text;
         cost = 400;
         crate_name = "internals crate";
         crate_type = typeof(obj_structure_closet_crate_internals);
@@ -2078,8 +2079,8 @@ public partial class datum_supply_pack_emergency_metalfoam : datum_supply_pack_e
     // tg: code/modules/cargo/packs/emergency.dm:85
     public datum_supply_pack_emergency_metalfoam()
     {
-        name = "Metal Foam Grenade Crate";
-        desc = "Seal up those pesky hull breaches with seven metal foam grenades.";
+        name = Tt.datum_supply_pack_emergency_metalfoam.Text;
+        desc = Tt.datum_supply_pack_emergency_metalfoam__desc.Text;
         cost = 480.00003f;
         crate_name = "metal foam grenade crate";
     }
@@ -2099,8 +2100,8 @@ public partial class datum_supply_pack_emergency_plasma_spacesuit : datum_supply
     // tg: code/modules/cargo/packs/emergency.dm:92
     public datum_supply_pack_emergency_plasma_spacesuit()
     {
-        name = "Plasmaman Space Envirosuits";
-        desc = "Contains two space-worthy envirosuits for Plasmamen. Order now and we'll throw in two free helmets!";
+        name = Tt.datum_supply_pack_emergency_plasma_spacesuit.Text;
+        desc = Tt.datum_supply_pack_emergency_plasma_spacesuit__desc.Text;
         cost = 700;
         access = "eva";
         crate_name = "plasmaman EVA crate";
@@ -2122,8 +2123,8 @@ public partial class datum_supply_pack_emergency_plasmaman : datum_supply_pack_e
     // tg: code/modules/cargo/packs/emergency.dm:104
     public datum_supply_pack_emergency_plasmaman()
     {
-        name = "Plasmaman Supply Kit";
-        desc = "Keep those Plasmamen alive with two sets of Plasmaman outfits. Each set contains a plasmaman jumpsuit, gloves, internals tank, and helmet.";
+        name = Tt.datum_supply_pack_emergency_plasmaman.Text;
+        desc = Tt.datum_supply_pack_emergency_plasmaman__desc.Text;
         cost = 600;
         crate_name = "plasmaman supply kit";
     }
@@ -2143,8 +2144,8 @@ public partial class datum_supply_pack_emergency_radiation : datum_supply_pack_e
     // tg: code/modules/cargo/packs/emergency.dm:116
     public datum_supply_pack_emergency_radiation()
     {
-        name = "Radiation Protection Crate";
-        desc = "Survive the Nuclear Apocalypse and Supermatter Engine alike with two sets of radiation suits. Each set contains a helmet, suit, and Geiger counter. We'll even throw in a bottle of vodka and some glasses too, considering the life-expectancy of people who order this.";
+        name = Tt.datum_supply_pack_emergency_radiation.Text;
+        desc = Tt.datum_supply_pack_emergency_radiation__desc.Text;
         cost = 400;
         crate_name = "radiation protection crate";
         crate_type = typeof(obj_structure_closet_crate_radiation);
@@ -2165,8 +2166,8 @@ public partial class datum_supply_pack_emergency_spacesuit : datum_supply_pack_e
     // tg: code/modules/cargo/packs/emergency.dm:131
     public datum_supply_pack_emergency_spacesuit()
     {
-        name = "Space Suit Crate";
-        desc = "Contains one aging suit from Space-Goodwill and a jetpack.";
+        name = Tt.datum_supply_pack_emergency_spacesuit.Text;
+        desc = Tt.datum_supply_pack_emergency_spacesuit__desc.Text;
         cost = 600;
         access = "eva";
         crate_name = "space suit crate";
@@ -2188,8 +2189,8 @@ public partial class datum_supply_pack_emergency_weedcontrol : datum_supply_pack
     // tg: code/modules/cargo/packs/emergency.dm:144
     public datum_supply_pack_emergency_weedcontrol()
     {
-        name = "Weed Control Crate";
-        desc = "Keep those invasive species OUT. Contains a scythe, leather gloves, gasmask, and two anti-weed chemical grenades. Warranty void if used on ambrosia.";
+        name = Tt.datum_supply_pack_emergency_weedcontrol.Text;
+        desc = Tt.datum_supply_pack_emergency_weedcontrol__desc.Text;
         cost = 500;
         access = "hydroponics";
         crate_name = "weed control crate";
@@ -2211,8 +2212,8 @@ public partial class datum_supply_pack_emergency_mothic_rations : datum_supply_p
     // tg: code/modules/cargo/packs/emergency.dm:158
     public datum_supply_pack_emergency_mothic_rations()
     {
-        name = "Surplus Mothic Rations Triple-Pak";
-        desc = "Crew starving? Chef slacking off? Keep everyone fed on the barest minimum of what can be considered food with surplus ration packs, directly from the Mothic Fleet! Pack includes 3 packs of 3 bars each.";
+        name = Tt.datum_supply_pack_emergency_mothic_rations.Text;
+        desc = Tt.datum_supply_pack_emergency_mothic_rations__desc.Text;
         cost = 600;
         crate_name = "surplus rations box";
         crate_type = typeof(obj_structure_closet_crate_cardboard_mothic);
@@ -2245,8 +2246,8 @@ public partial class datum_supply_pack_engineering_shieldgen : datum_supply_pack
     // tg: code/modules/cargo/packs/engineering.dm:6
     public datum_supply_pack_engineering_shieldgen()
     {
-        name = "Anti-breach Shield Projector Crate";
-        desc = "Hull breaches again? Say no more with the Nanotrasen Anti-Breach Shield Projector! Uses forcefield technology to keep the air in, and the space out. Contains two shield projectors.";
+        name = Tt.datum_supply_pack_engineering_shieldgen.Text;
+        desc = Tt.datum_supply_pack_engineering_shieldgen__desc.Text;
         cost = 600;
         access_view = "engine_equip";
         crate_name = "anti-breach shield projector crate";
@@ -2267,8 +2268,8 @@ public partial class datum_supply_pack_engineering_ripley : datum_supply_pack_en
     // tg: code/modules/cargo/packs/engineering.dm:15
     public datum_supply_pack_engineering_ripley()
     {
-        name = "APLU MK-I Crate";
-        desc = "A do-it-yourself kit for building an ALPU MK-I \"Ripley\", designed for lifting, carrying heavy equipment, and other station tasks. Batteries not included.";
+        name = Tt.datum_supply_pack_engineering_ripley.Text;
+        desc = Tt.datum_supply_pack_engineering_ripley__desc.Text;
         cost = 2000;
         access_view = "robotics";
         crate_name = Dm.text("\\improper APLU MK-I kit");
@@ -2290,8 +2291,8 @@ public partial class datum_supply_pack_engineering_conveyor : datum_supply_pack_
     // tg: code/modules/cargo/packs/engineering.dm:38
     public datum_supply_pack_engineering_conveyor()
     {
-        name = "Conveyor Assembly Crate";
-        desc = "Keep production moving along with thirty conveyor belts. Conveyor switch included. If you have any questions, check out the enclosed instruction book.";
+        name = Tt.datum_supply_pack_engineering_conveyor.Text;
+        desc = Tt.datum_supply_pack_engineering_conveyor__desc.Text;
         cost = 700;
         crate_name = "conveyor assembly crate";
     }
@@ -2311,8 +2312,8 @@ public partial class datum_supply_pack_engineering_engiequipment : datum_supply_
     // tg: code/modules/cargo/packs/engineering.dm:49
     public datum_supply_pack_engineering_engiequipment()
     {
-        name = "Engineering Gear Crate";
-        desc = "Gear up with three toolbelts, high-visibility vests, welding helmets, hardhats, and two pairs of meson goggles!";
+        name = Tt.datum_supply_pack_engineering_engiequipment.Text;
+        desc = Tt.datum_supply_pack_engineering_engiequipment__desc.Text;
         cost = 800;
         access_view = "engineering";
         crate_name = "engineering gear crate";
@@ -2333,8 +2334,8 @@ public partial class datum_supply_pack_engineering_powergamermitts : datum_suppl
     // tg: code/modules/cargo/packs/engineering.dm:63
     public datum_supply_pack_engineering_powergamermitts()
     {
-        name = "Insulated Gloves Crate";
-        desc = "The backbone of modern society. Barely ever ordered for actual engineering. Contains three insulated gloves.";
+        name = Tt.datum_supply_pack_engineering_powergamermitts.Text;
+        desc = Tt.datum_supply_pack_engineering_powergamermitts__desc.Text;
         cost = 1600;
         access_view = "engine_equip";
         crate_name = "insulated gloves crate";
@@ -2356,8 +2357,8 @@ public partial class datum_supply_pack_engineering_inducers : datum_supply_pack_
     // tg: code/modules/cargo/packs/engineering.dm:73
     public datum_supply_pack_engineering_inducers()
     {
-        name = "NT-75 Electromagnetic Power Inducers Crate";
-        desc = "No rechargers? No problem, with the NT-75 EPI, you can recharge any standard cell-based equipment anytime, anywhere. Contains two Inducers.";
+        name = Tt.datum_supply_pack_engineering_inducers.Text;
+        desc = Tt.datum_supply_pack_engineering_inducers__desc.Text;
         cost = 800;
         crate_name = "inducer crate";
         crate_type = typeof(obj_structure_closet_crate_nakamura);
@@ -2378,8 +2379,8 @@ public partial class datum_supply_pack_engineering_pacman : datum_supply_pack_en
     // tg: code/modules/cargo/packs/engineering.dm:82
     public datum_supply_pack_engineering_pacman()
     {
-        name = "P.A.C.M.A.N Generator Crate";
-        desc = "Engineers can't set up the engine? Not an issue for you, once you get your hands on this P.A.C.M.A.N. Generator! Takes in plasma and spits out sweet sweet energy.";
+        name = Tt.datum_supply_pack_engineering_pacman.Text;
+        desc = Tt.datum_supply_pack_engineering_pacman__desc.Text;
         cost = 1000;
         access_view = "engineering";
         crate_name = Dm.text("\\improper PACMAN generator crate");
@@ -2401,8 +2402,8 @@ public partial class datum_supply_pack_engineering_power : datum_supply_pack_eng
     // tg: code/modules/cargo/packs/engineering.dm:92
     public datum_supply_pack_engineering_power()
     {
-        name = "Power Cell Crate";
-        desc = "Looking for power overwhelming? Look no further. Contains three high-voltage power cells.";
+        name = Tt.datum_supply_pack_engineering_power.Text;
+        desc = Tt.datum_supply_pack_engineering_power__desc.Text;
         cost = 600;
         crate_name = "power cell crate";
         crate_type = typeof(obj_structure_closet_crate_engineering_electrical);
@@ -2423,8 +2424,8 @@ public partial class datum_supply_pack_engineering_shuttle_engine : datum_supply
     // tg: code/modules/cargo/packs/engineering.dm:100
     public datum_supply_pack_engineering_shuttle_engine()
     {
-        name = "Shuttle Engine Crate";
-        desc = "Through advanced bluespace-shenanigans, our engineers have managed to fit an entire shuttle engine into one tiny little box.";
+        name = Tt.datum_supply_pack_engineering_shuttle_engine.Text;
+        desc = Tt.datum_supply_pack_engineering_shuttle_engine__desc.Text;
         cost = 1200;
         access = "engineering";
         access_view = "engineering";
@@ -2447,8 +2448,8 @@ public partial class datum_supply_pack_engineering_tools : datum_supply_pack_eng
     // tg: code/modules/cargo/packs/engineering.dm:111
     public datum_supply_pack_engineering_tools()
     {
-        name = "Toolbox Crate";
-        desc = "Any robust spaceman is never far from their trusty toolbox. Contains three electrical toolboxes and three mechanical toolboxes.";
+        name = Tt.datum_supply_pack_engineering_tools.Text;
+        desc = Tt.datum_supply_pack_engineering_tools__desc.Text;
         access_view = "engine_equip";
         cost = 1000;
         crate_name = "toolbox crate";
@@ -2469,8 +2470,8 @@ public partial class datum_supply_pack_engineering_portapump : datum_supply_pack
     // tg: code/modules/cargo/packs/engineering.dm:122
     public datum_supply_pack_engineering_portapump()
     {
-        name = "Portable Air Pump Crate";
-        desc = "Did someone let the air out of the shuttle again? We've got you covered. Contains two portable air pumps.";
+        name = Tt.datum_supply_pack_engineering_portapump.Text;
+        desc = Tt.datum_supply_pack_engineering_portapump__desc.Text;
         cost = 900;
         access_view = "atmospherics";
         crate_name = "portable air pump crate";
@@ -2492,8 +2493,8 @@ public partial class datum_supply_pack_engineering_portascrubber : datum_supply_
     // tg: code/modules/cargo/packs/engineering.dm:132
     public datum_supply_pack_engineering_portascrubber()
     {
-        name = "Portable Scrubber Crate";
-        desc = "Clean up that pesky plasma leak with your very own set of two portable scrubbers.";
+        name = Tt.datum_supply_pack_engineering_portascrubber.Text;
+        desc = Tt.datum_supply_pack_engineering_portascrubber__desc.Text;
         cost = 900;
         access_view = "atmospherics";
         crate_name = "portable scrubber crate";
@@ -2515,8 +2516,8 @@ public partial class datum_supply_pack_engineering_hugescrubber : datum_supply_p
     // tg: code/modules/cargo/packs/engineering.dm:141
     public datum_supply_pack_engineering_hugescrubber()
     {
-        name = "Huge Portable Scrubber Crate";
-        desc = "A huge portable scrubber for huge atmospherics mistakes.";
+        name = Tt.datum_supply_pack_engineering_hugescrubber.Text;
+        desc = Tt.datum_supply_pack_engineering_hugescrubber__desc.Text;
         cost = 1500;
         access_view = "atmospherics";
         crate_name = "huge portable scrubber crate";
@@ -2538,8 +2539,8 @@ public partial class datum_supply_pack_engineering_space_heater : datum_supply_p
     // tg: code/modules/cargo/packs/engineering.dm:150
     public datum_supply_pack_engineering_space_heater()
     {
-        name = "Space Heater Crate";
-        desc = "A dual purpose heater/cooler for when things are too chilly/toasty.";
+        name = Tt.datum_supply_pack_engineering_space_heater.Text;
+        desc = Tt.datum_supply_pack_engineering_space_heater__desc.Text;
         cost = 400;
         crate_name = "space heater crate";
         crate_type = typeof(obj_structure_closet_crate_secure_engineering_atmos);
@@ -2560,8 +2561,8 @@ public partial class datum_supply_pack_engineering_bsa : datum_supply_pack_engin
     // tg: code/modules/cargo/packs/engineering.dm:158
     public datum_supply_pack_engineering_bsa()
     {
-        name = "Bluespace Artillery Parts";
-        desc = "The pride of Nanotrasen Naval Command. The legendary Bluespace Artillery Cannon is a devastating feat of human engineering and testament to wartime determination. Highly advanced research is required for proper construction.";
+        name = Tt.datum_supply_pack_engineering_bsa.Text;
+        desc = Tt.datum_supply_pack_engineering_bsa__desc.Text;
         cost = 6000;
         order_flags = 32;
         access_view = "command";
@@ -2583,8 +2584,8 @@ public partial class datum_supply_pack_engineering_dna_vault : datum_supply_pack
     // tg: code/modules/cargo/packs/engineering.dm:174
     public datum_supply_pack_engineering_dna_vault()
     {
-        name = "DNA Vault Parts";
-        desc = "Secure the longevity of the current state of humanity within this massive library of scientific knowledge, capable of granting superhuman powers and abilities. Highly advanced research is required for proper construction. Also contains five DNA probes.";
+        name = Tt.datum_supply_pack_engineering_dna_vault.Text;
+        desc = Tt.datum_supply_pack_engineering_dna_vault__desc.Text;
         cost = 4800;
         order_flags = 32;
         access_view = "command";
@@ -2606,8 +2607,8 @@ public partial class datum_supply_pack_engineering_dna_probes : datum_supply_pac
     // tg: code/modules/cargo/packs/engineering.dm:187
     public datum_supply_pack_engineering_dna_probes()
     {
-        name = "DNA Vault Samplers";
-        desc = "Contains five DNA probes for use in the DNA vault.";
+        name = Tt.datum_supply_pack_engineering_dna_probes.Text;
+        desc = Tt.datum_supply_pack_engineering_dna_probes__desc.Text;
         cost = 1200;
         order_flags = 32;
         access_view = "command";
@@ -2629,8 +2630,8 @@ public partial class datum_supply_pack_engineering_shield_sat : datum_supply_pac
     // tg: code/modules/cargo/packs/engineering.dm:197
     public datum_supply_pack_engineering_shield_sat()
     {
-        name = "Shield Generator Satellite";
-        desc = "Protect the very existence of this station with these Anti-Meteor defenses. Contains three Shield Generator Satellites.";
+        name = Tt.datum_supply_pack_engineering_shield_sat.Text;
+        desc = Tt.datum_supply_pack_engineering_shield_sat__desc.Text;
         cost = 1200;
         access_view = "command";
         crate_name = "shield sat crate";
@@ -2651,8 +2652,8 @@ public partial class datum_supply_pack_engineering_shield_sat_control : datum_su
     // tg: code/modules/cargo/packs/engineering.dm:207
     public datum_supply_pack_engineering_shield_sat_control()
     {
-        name = "Shield System Control Board";
-        desc = "A control system for the Shield Generator Satellite system.";
+        name = Tt.datum_supply_pack_engineering_shield_sat_control.Text;
+        desc = Tt.datum_supply_pack_engineering_shield_sat_control__desc.Text;
         cost = 2000;
         access_view = "command";
         crate_name = "shield control board crate";
@@ -2673,8 +2674,8 @@ public partial class datum_supply_pack_engineering_ceturtlenecks : datum_supply_
     // tg: code/modules/cargo/packs/engineering.dm:215
     public datum_supply_pack_engineering_ceturtlenecks()
     {
-        name = "Chief Engineer Turtlenecks";
-        desc = "Contains the CE's turtleneck and turtleneck skirt.";
+        name = Tt.datum_supply_pack_engineering_ceturtlenecks.Text;
+        desc = Tt.datum_supply_pack_engineering_ceturtlenecks__desc.Text;
         cost = 400;
         access = "ce";
     }
@@ -2694,8 +2695,8 @@ public partial class datum_supply_pack_engineering_rad_protection_modules : datu
     // tg: code/modules/cargo/packs/engineering.dm:308
     public datum_supply_pack_engineering_rad_protection_modules()
     {
-        name = "Radiation Protection Modules";
-        desc = "Contains multiple radiation protections modules for MODsuits.";
+        name = Tt.datum_supply_pack_engineering_rad_protection_modules.Text;
+        desc = Tt.datum_supply_pack_engineering_rad_protection_modules__desc.Text;
         order_flags = 1;
         crate_name = "modsuit radiation modules";
         crate_type = typeof(obj_structure_closet_crate_engineering);
@@ -2716,8 +2717,8 @@ public partial class datum_supply_pack_engineering_rad_nebula_shielding_kit : da
     // tg: code/modules/cargo/packs/engineering.dm:316
     public datum_supply_pack_engineering_rad_nebula_shielding_kit()
     {
-        name = "Radioactive Nebula Shielding";
-        desc = "Contains circuitboards and radiation modules for constructing radioactive nebula shielding.";
+        name = Tt.datum_supply_pack_engineering_rad_nebula_shielding_kit.Text;
+        desc = Tt.datum_supply_pack_engineering_rad_nebula_shielding_kit__desc.Text;
         cost = 400;
         order_flags = 32;
         crate_name = "radioactive nebula shielding (IMPORTANT)";
@@ -2739,8 +2740,8 @@ public partial class datum_supply_pack_engineering_portagrav : datum_supply_pack
     // tg: code/modules/cargo/packs/engineering.dm:330
     public datum_supply_pack_engineering_portagrav()
     {
-        name = "Portable Gravity Unit Crate";
-        desc = "Contains a portable gravity unit, to make the clown float into the ceiling.";
+        name = Tt.datum_supply_pack_engineering_portagrav.Text;
+        desc = Tt.datum_supply_pack_engineering_portagrav__desc.Text;
         cost = 800;
         access_view = "engineering";
         crate_name = "portable gravity unit crate";
@@ -2762,8 +2763,8 @@ public partial class datum_supply_pack_engineering_golfcart : datum_supply_pack_
     // tg: code/modules/cargo/packs/engineering.dm:339
     public datum_supply_pack_engineering_golfcart()
     {
-        name = "Golf Cart Parts Kit Crate";
-        desc = "Contains the parts to build a cart intended for moving heavy machinery and cargo across the station. Nanotrasen assumes no liability for carts operated as 'party wagons'.";
+        name = Tt.datum_supply_pack_engineering_golfcart.Text;
+        desc = Tt.datum_supply_pack_engineering_golfcart__desc.Text;
         cost = 2200;
         access_view = "engineering";
         crate_name = "golf cart parts kit";
@@ -2785,8 +2786,8 @@ public partial class datum_supply_pack_engineering_concrete_mix : datum_supply_p
     // tg: code/modules/cargo/packs/engineering.dm:349
     public datum_supply_pack_engineering_concrete_mix()
     {
-        name = "Concrete Mix";
-        desc = "Feeling lazy? Need a structure and quick? Use near-instant concrete mix! Just add water.";
+        name = Tt.datum_supply_pack_engineering_concrete_mix.Text;
+        desc = Tt.datum_supply_pack_engineering_concrete_mix__desc.Text;
         cost = 1000;
         access_view = "engineering";
         crate_name = "concrete mix crate";
@@ -2821,8 +2822,8 @@ public partial class datum_supply_pack_engine_emitter : datum_supply_pack_engine
     // tg: code/modules/cargo/packs/engineering.dm:231
     public datum_supply_pack_engine_emitter()
     {
-        name = "Emitter Crate";
-        desc = "Useful for powering forcefield generators while destroying locked crates and intruders alike. Contains two high-powered energy emitters.";
+        name = Tt.datum_supply_pack_engine_emitter.Text;
+        desc = Tt.datum_supply_pack_engine_emitter__desc.Text;
         cost = 1400;
         access = "ce";
         crate_name = "emitter crate";
@@ -2845,8 +2846,8 @@ public partial class datum_supply_pack_engine_field_gen : datum_supply_pack_engi
     // tg: code/modules/cargo/packs/engineering.dm:242
     public datum_supply_pack_engine_field_gen()
     {
-        name = "Field Generator Crate";
-        desc = "Typically the only thing standing between the station and a messy death. Powered by emitters. Contains two field generators.";
+        name = Tt.datum_supply_pack_engine_field_gen.Text;
+        desc = Tt.datum_supply_pack_engine_field_gen__desc.Text;
         cost = 1400;
         crate_name = "field generator crate";
     }
@@ -2866,8 +2867,8 @@ public partial class datum_supply_pack_engine_grounding_rods : datum_supply_pack
     // tg: code/modules/cargo/packs/engineering.dm:250
     public datum_supply_pack_engine_grounding_rods()
     {
-        name = "Grounding Rod Crate";
-        desc = "Four grounding rods guaranteed to keep any uppity tesla coil's lightning under control.";
+        name = Tt.datum_supply_pack_engine_grounding_rods.Text;
+        desc = Tt.datum_supply_pack_engine_grounding_rods__desc.Text;
         cost = 1600;
         crate_name = "grounding rod crate";
         crate_type = typeof(obj_structure_closet_crate_engineering_electrical);
@@ -2888,8 +2889,8 @@ public partial class datum_supply_pack_engine_solar : datum_supply_pack_engine
     // tg: code/modules/cargo/packs/engineering.dm:258
     public datum_supply_pack_engine_solar()
     {
-        name = "Solar Panel Crate";
-        desc = "Go green with this DIY advanced solar array. Contains twenty one solar assemblies, a solar-control circuit board, and tracker. If you have any questions, please check out the enclosed instruction book.";
+        name = Tt.datum_supply_pack_engine_solar.Text;
+        desc = Tt.datum_supply_pack_engine_solar__desc.Text;
         cost = 1600;
         crate_name = "solar panel crate";
         crate_type = typeof(obj_structure_closet_crate_engineering_electrical);
@@ -2910,8 +2911,8 @@ public partial class datum_supply_pack_engine_supermatter_shard : datum_supply_p
     // tg: code/modules/cargo/packs/engineering.dm:272
     public datum_supply_pack_engine_supermatter_shard()
     {
-        name = "Supermatter Shard Crate";
-        desc = "The power of the heavens condensed into a single crystal.";
+        name = Tt.datum_supply_pack_engine_supermatter_shard.Text;
+        desc = Tt.datum_supply_pack_engine_supermatter_shard__desc.Text;
         cost = 4000;
         access = "ce";
         crate_name = "supermatter shard crate";
@@ -2935,8 +2936,8 @@ public partial class datum_supply_pack_engine_tesla_coils : datum_supply_pack_en
     // tg: code/modules/cargo/packs/engineering.dm:283
     public datum_supply_pack_engine_tesla_coils()
     {
-        name = "Tesla Coil Crate";
-        desc = "Whether it's high-voltage executions, creating research points, or just plain old assistant electrofrying: this pack of four Tesla coils can do it all!";
+        name = Tt.datum_supply_pack_engine_tesla_coils.Text;
+        desc = Tt.datum_supply_pack_engine_tesla_coils__desc.Text;
         cost = 2000;
         crate_name = "tesla coil crate";
         crate_type = typeof(obj_structure_closet_crate_engineering_electrical);
@@ -2957,8 +2958,8 @@ public partial class datum_supply_pack_engine_hypertorus_fusion_reactor : datum_
     // tg: code/modules/cargo/packs/engineering.dm:292
     public datum_supply_pack_engine_hypertorus_fusion_reactor()
     {
-        name = "HFR Crate";
-        desc = "The new and improved fusion reactor.";
+        name = Tt.datum_supply_pack_engine_hypertorus_fusion_reactor.Text;
+        desc = Tt.datum_supply_pack_engine_hypertorus_fusion_reactor__desc.Text;
         cost = 4600;
         access = "ce";
         crate_name = "HFR crate";
@@ -2993,8 +2994,8 @@ public partial class datum_supply_pack_exploration_scrapyard : datum_supply_pack
     // tg: code/modules/cargo/packs/exploration.dm:8
     public datum_supply_pack_exploration_scrapyard()
     {
-        name = "Scrapyard Crate";
-        desc = "Outsourced crate containing various junk.";
+        name = Tt.datum_supply_pack_exploration_scrapyard.Text;
+        desc = Tt.datum_supply_pack_exploration_scrapyard__desc.Text;
         cost = 1000;
         crate_name = "scrapyard crate";
     }
@@ -3014,8 +3015,8 @@ public partial class datum_supply_pack_exploration_catering
     // tg: code/modules/cargo/packs/exploration.dm:17
     public datum_supply_pack_exploration_catering()
     {
-        name = "Catering Crate";
-        desc = "No cook? No problem! Food quality may vary depending on provider.";
+        name = Tt.datum_supply_pack_exploration_catering.Text;
+        desc = Tt.datum_supply_pack_exploration_catering__desc.Text;
         cost = 1000;
         crate_name = "outsourced food crate";
     }
@@ -3035,8 +3036,8 @@ public partial class datum_supply_pack_exploration_shrubbery : datum_supply_pack
     // tg: code/modules/cargo/packs/exploration.dm:34
     public datum_supply_pack_exploration_shrubbery()
     {
-        name = "Shrubbery Crate";
-        desc = "Crate full of hedge shrubs.";
+        name = Tt.datum_supply_pack_exploration_shrubbery.Text;
+        desc = Tt.datum_supply_pack_exploration_shrubbery__desc.Text;
         cost = 1000;
         crate_name = "shrubbery crate";
     }
@@ -3067,8 +3068,8 @@ public partial class datum_supply_pack_misc_artsupply : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:5
     public datum_supply_pack_misc_artsupply()
     {
-        name = "Art Supplies";
-        desc = "Make some happy little accidents with a rapid pipe cleaner layer, three spraycans, and lots of crayons!";
+        name = Tt.datum_supply_pack_misc_artsupply.Text;
+        desc = Tt.datum_supply_pack_misc_artsupply__desc.Text;
         cost = 360;
         crate_name = "art supply crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -3089,8 +3090,8 @@ public partial class datum_supply_pack_misc_tattoo_kit : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:21
     public datum_supply_pack_misc_tattoo_kit()
     {
-        name = "Tattoo Kit";
-        desc = "A tattoo kit with some extra starting ink.";
+        name = Tt.datum_supply_pack_misc_tattoo_kit.Text;
+        desc = Tt.datum_supply_pack_misc_tattoo_kit__desc.Text;
         cost = 360;
         crate_name = "tattoo crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -3112,8 +3113,8 @@ public partial class datum_supply_pack_misc_bicycle : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:32
     public datum_supply_pack_misc_bicycle()
     {
-        name = "Bicycle";
-        desc = "Nanotrasen reminds all employees to never toy with powers outside their control.";
+        name = Tt.datum_supply_pack_misc_bicycle.Text;
+        desc = Tt.datum_supply_pack_misc_bicycle__desc.Text;
         cost = 1000000;
         crate_name = "bicycle crate";
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -3135,8 +3136,8 @@ public partial class datum_supply_pack_misc_bigband : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:41
     public datum_supply_pack_misc_bigband()
     {
-        name = "Big Band Instrument Collection";
-        desc = "Get your sad station movin' and groovin' with this fine collection! Contains nine different instruments!";
+        name = Tt.datum_supply_pack_misc_bigband.Text;
+        desc = Tt.datum_supply_pack_misc_bigband__desc.Text;
         cost = 2000;
         crate_name = "Big band musical instruments collection";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -3157,8 +3158,8 @@ public partial class datum_supply_pack_misc_book_crate : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:59
     public datum_supply_pack_misc_book_crate()
     {
-        name = "Book Crate";
-        desc = "Surplus from the Nanotrasen Archives, these seven books are sure to be good reads.";
+        name = Tt.datum_supply_pack_misc_book_crate.Text;
+        desc = Tt.datum_supply_pack_misc_book_crate__desc.Text;
         cost = 600;
         access_view = "library";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -3179,8 +3180,8 @@ public partial class datum_supply_pack_misc_commandkeys : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:70
     public datum_supply_pack_misc_commandkeys()
     {
-        name = "Command Encryption Key Crate";
-        desc = "A pack of encryption keys that give access to the command radio network. Nanotrasen reminds unauthorized employees not to eavesdrop in on secure communications channels, or at least to keep heckling of the command staff to a minimum.";
+        name = Tt.datum_supply_pack_misc_commandkeys.Text;
+        desc = Tt.datum_supply_pack_misc_commandkeys__desc.Text;
         access_view = "command";
         access = "command";
         cost = 800;
@@ -3203,8 +3204,8 @@ public partial class datum_supply_pack_misc_exploration_drone : datum_supply_pac
     // tg: code/modules/cargo/packs/general.dm:82
     public datum_supply_pack_misc_exploration_drone()
     {
-        name = "Exploration Drone";
-        desc = "A replacement long-range exploration drone.";
+        name = Tt.datum_supply_pack_misc_exploration_drone.Text;
+        desc = Tt.datum_supply_pack_misc_exploration_drone__desc.Text;
         cost = 1000;
         crate_name = "exodrone crate";
     }
@@ -3224,8 +3225,8 @@ public partial class datum_supply_pack_misc_exploration_fuel : datum_supply_pack
     // tg: code/modules/cargo/packs/general.dm:89
     public datum_supply_pack_misc_exploration_fuel()
     {
-        name = "Drone Fuel Pellet";
-        desc = "A fresh tank of exploration drone fuel.";
+        name = Tt.datum_supply_pack_misc_exploration_fuel.Text;
+        desc = Tt.datum_supply_pack_misc_exploration_fuel__desc.Text;
         cost = 600;
         crate_name = "exodrone fuel crate";
     }
@@ -3245,8 +3246,8 @@ public partial class datum_supply_pack_misc_paper : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:96
     public datum_supply_pack_misc_paper()
     {
-        name = "Bureaucracy Crate";
-        desc = "High stacks of papers on your desk are a big problem - make it pea-sized with these bureaucratic supplies! Contains six pens, some camera film, hand labeler supplies, a paper bin, a carbon paper bin, three folders, a laser pointer, two clipboards and two stamps.";
+        name = Tt.datum_supply_pack_misc_paper.Text;
+        desc = Tt.datum_supply_pack_misc_paper__desc.Text;
         cost = 640;
         crate_name = "bureaucracy crate";
     }
@@ -3266,8 +3267,8 @@ public partial class datum_supply_pack_misc_fountainpens : datum_supply_pack_mis
     // tg: code/modules/cargo/packs/general.dm:122
     public datum_supply_pack_misc_fountainpens()
     {
-        name = "Calligraphy Crate";
-        desc = "Sign death warrants in style with these seven executive fountain pens.";
+        name = Tt.datum_supply_pack_misc_fountainpens.Text;
+        desc = Tt.datum_supply_pack_misc_fountainpens__desc.Text;
         cost = 290;
         crate_type = typeof(obj_structure_closet_crate_wooden);
         crate_name = "calligraphy crate";
@@ -3288,8 +3289,8 @@ public partial class datum_supply_pack_misc_wrapping_paper : datum_supply_pack_m
     // tg: code/modules/cargo/packs/general.dm:130
     public datum_supply_pack_misc_wrapping_paper()
     {
-        name = "Festive Wrapping Paper Crate";
-        desc = "Want to mail your loved ones gift-wrapped chocolates, stuffed animals, the Clown's severed head? You can do all that, with this crate full of wrapping paper.";
+        name = Tt.datum_supply_pack_misc_wrapping_paper.Text;
+        desc = Tt.datum_supply_pack_misc_wrapping_paper__desc.Text;
         cost = 360;
         crate_type = typeof(obj_structure_closet_crate_wooden);
         crate_name = "festive wrapping paper crate";
@@ -3310,8 +3311,8 @@ public partial class datum_supply_pack_misc_funeral : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:140
     public datum_supply_pack_misc_funeral()
     {
-        name = "Funeral Supplies Crate";
-        desc = "At the end of the day, someone's gonna want someone dead. Give them a proper send-off with these funeral supplies! Contains a coffin with burial garments and flowers.";
+        name = Tt.datum_supply_pack_misc_funeral.Text;
+        desc = Tt.datum_supply_pack_misc_funeral__desc.Text;
         cost = 320;
         access_view = "chapel_office";
         crate_name = "coffin";
@@ -3333,8 +3334,8 @@ public partial class datum_supply_pack_misc_empty
     // tg: code/modules/cargo/packs/general.dm:153
     public datum_supply_pack_misc_empty()
     {
-        name = "Empty Supplypod";
-        desc = "Presenting the New Nanotrasen-Brand Bluespace Supplypod! Transport cargo with grace and ease! Call today and we'll shoot over a demo unit for just 300 credits!";
+        name = Tt.datum_supply_pack_misc_empty.Text;
+        desc = Tt.datum_supply_pack_misc_empty__desc.Text;
         cost = 120.00001f;
         order_flags = 16;
         crate_type = null;
@@ -3356,8 +3357,8 @@ public partial class datum_supply_pack_misc_religious_supplies : datum_supply_pa
     // tg: code/modules/cargo/packs/general.dm:166
     public datum_supply_pack_misc_religious_supplies()
     {
-        name = "Religious Supplies Crate";
-        desc = "Keep your local chaplain happy and well-supplied, lest they call down judgement upon your cargo bay. Contains two bottles of holy water, bibles, chaplain robes, and burial garments.";
+        name = Tt.datum_supply_pack_misc_religious_supplies.Text;
+        desc = Tt.datum_supply_pack_misc_religious_supplies__desc.Text;
         cost = 1200;
         access_view = "chapel_office";
         crate_name = "religious supplies crate";
@@ -3378,8 +3379,8 @@ public partial class datum_supply_pack_misc_candles_bulk : datum_supply_pack_mis
     // tg: code/modules/cargo/packs/general.dm:179
     public datum_supply_pack_misc_candles_bulk()
     {
-        name = "Candle Box Crate";
-        desc = "Keep your local chapel lit with three candle boxes!";
+        name = Tt.datum_supply_pack_misc_candles_bulk.Text;
+        desc = Tt.datum_supply_pack_misc_candles_bulk__desc.Text;
         cost = 400;
         crate_name = "candle box crate";
     }
@@ -3399,8 +3400,8 @@ public partial class datum_supply_pack_misc_toner : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:186
     public datum_supply_pack_misc_toner()
     {
-        name = "Toner Crate";
-        desc = "Spent too much ink printing butt pictures? Fret not, with these six toner refills, you'll be printing butts 'till the cows come home!'";
+        name = Tt.datum_supply_pack_misc_toner.Text;
+        desc = Tt.datum_supply_pack_misc_toner__desc.Text;
         cost = 400;
         crate_name = "toner crate";
     }
@@ -3420,8 +3421,8 @@ public partial class datum_supply_pack_misc_toner_large : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:194
     public datum_supply_pack_misc_toner_large()
     {
-        name = "Toner Crate (Large)";
-        desc = "Tired of changing toner cartridges? These six extra heavy duty refills contain roughly five times as much toner as the base model!";
+        name = Tt.datum_supply_pack_misc_toner_large.Text;
+        desc = Tt.datum_supply_pack_misc_toner_large__desc.Text;
         cost = 1200;
         crate_name = "large toner crate";
     }
@@ -3441,8 +3442,8 @@ public partial class datum_supply_pack_misc_training_toolbox : datum_supply_pack
     // tg: code/modules/cargo/packs/general.dm:202
     public datum_supply_pack_misc_training_toolbox()
     {
-        name = "Training Toolbox Crate";
-        desc = "Hone your combat abiltities with two AURUMILL-Brand Training Toolboxes! Guarenteed to count hits made against living beings!";
+        name = Tt.datum_supply_pack_misc_training_toolbox.Text;
+        desc = Tt.datum_supply_pack_misc_training_toolbox__desc.Text;
         cost = 400;
         crate_name = "training toolbox crate";
     }
@@ -3465,8 +3466,8 @@ public partial class datum_supply_pack_misc_syndicate
     // tg: code/modules/cargo/packs/general.dm:211
     public datum_supply_pack_misc_syndicate()
     {
-        name = "Assorted Syndicate Gear";
-        desc = "Contains a random assortment of syndicate gear.";
+        name = Tt.datum_supply_pack_misc_syndicate.Text;
+        desc = Tt.datum_supply_pack_misc_syndicate__desc.Text;
         order_flags = 32;
         crate_name = "syndicate gear crate";
         crate_type = typeof(obj_structure_closet_crate);
@@ -3492,8 +3493,8 @@ public partial class datum_supply_pack_misc_papercutter : datum_supply_pack_misc
     // tg: code/modules/cargo/packs/general.dm:249
     public datum_supply_pack_misc_papercutter()
     {
-        name = "Paper Cutters Crate";
-        desc = "Contains 3 office-grade paper cutters, equipped with sharp blades that can cut any paper into two thin slips.Comes with one replacement blade.";
+        name = Tt.datum_supply_pack_misc_papercutter.Text;
+        desc = Tt.datum_supply_pack_misc_papercutter__desc.Text;
         cost = 700;
         crate_name = "paper cutters crate";
     }
@@ -3513,8 +3514,8 @@ public partial class datum_supply_pack_misc_water_cooler : datum_supply_pack_mis
     // tg: code/modules/cargo/packs/general.dm:260
     public datum_supply_pack_misc_water_cooler()
     {
-        name = "Liquid Cooler - Water";
-        desc = "A liquid cooler, stocked with the freshest water in all the Periphery. Perfect for wasting time at the office!";
+        name = Tt.datum_supply_pack_misc_water_cooler.Text;
+        desc = Tt.datum_supply_pack_misc_water_cooler__desc.Text;
         cost = 400;
         crate_name = "water cooler crate";
     }
@@ -3534,8 +3535,8 @@ public partial class datum_supply_pack_misc_punch_cooler : datum_supply_pack_mis
     // tg: code/modules/cargo/packs/general.dm:267
     public datum_supply_pack_misc_punch_cooler()
     {
-        name = "Liquid Cooler - Fruit Punch";
-        desc = "A liquid cooler, stocked with exotic fruit punch that can heal injuries! Be sure to remain near the liquid cooler while drinking, for your own health and safety. Seriously, do NOT drink this stuff away from the cooler.";
+        name = Tt.datum_supply_pack_misc_punch_cooler.Text;
+        desc = Tt.datum_supply_pack_misc_punch_cooler__desc.Text;
         cost = 1200;
         crate_name = "punch cooler crate";
     }
@@ -3568,8 +3569,8 @@ public partial class datum_supply_pack_imports_foamforce : datum_supply_pack_imp
     // tg: code/modules/cargo/packs/imports.dm:15
     public datum_supply_pack_imports_foamforce()
     {
-        name = "Foam Force Crate";
-        desc = "Break out the big guns with eight Foam Force shotguns!";
+        name = Tt.datum_supply_pack_imports_foamforce.Text;
+        desc = Tt.datum_supply_pack_imports_foamforce__desc.Text;
         cost = 400;
         crate_name = "foam force crate";
         crate_type = typeof(obj_structure_closet_crate_freezer_donk);
@@ -3591,8 +3592,8 @@ public partial class datum_supply_pack_imports_foamforce_bonus : datum_supply_pa
     // tg: code/modules/cargo/packs/imports.dm:24
     public datum_supply_pack_imports_foamforce_bonus()
     {
-        name = "Foam Force Pistols Crate";
-        desc = "Psst.. hey bud... remember those old foam force pistols that got discontinued for being too cool? Well I got two of those right here with your name on em. I'll even throw in a spare mag for each, waddya say?";
+        name = Tt.datum_supply_pack_imports_foamforce_bonus.Text;
+        desc = Tt.datum_supply_pack_imports_foamforce_bonus__desc.Text;
         order_flags = 4;
         cost = 600;
         crate_name = "foam force crate";
@@ -3614,8 +3615,8 @@ public partial class datum_supply_pack_imports_meatmeatmeatmeat : datum_supply_p
     // tg: code/modules/cargo/packs/imports.dm:37
     public datum_supply_pack_imports_meatmeatmeatmeat()
     {
-        name = "MEAT MEAT MEAT MEAT MEAT";
-        desc = "MEAT MEAT MEAT MEAT MEAT MEAT";
+        name = Tt.datum_supply_pack_imports_meatmeatmeatmeat.Text;
+        desc = Tt.datum_supply_pack_imports_meatmeatmeatmeat__desc.Text;
         cost = 1200;
         crate_name = "MEAT MEAT MEAT MEAT MEAT";
         crate_type = typeof(obj_structure_closet_crate_necropolis);
@@ -3637,8 +3638,8 @@ public partial class datum_supply_pack_imports_duct_spider : datum_supply_pack_i
     // tg: code/modules/cargo/packs/imports.dm:46
     public datum_supply_pack_imports_duct_spider()
     {
-        name = "Duct Spider Crate";
-        desc = "Awww! Straight from the Australicus sector to your station's ventilation system!";
+        name = Tt.datum_supply_pack_imports_duct_spider.Text;
+        desc = Tt.datum_supply_pack_imports_duct_spider__desc.Text;
         cost = 800;
         crate_name = "duct spider crate";
         crate_type = typeof(obj_structure_closet_crate_critter);
@@ -3660,8 +3661,8 @@ public partial class datum_supply_pack_imports_duct_spider_dangerous : datum_sup
     // tg: code/modules/cargo/packs/imports.dm:55
     public datum_supply_pack_imports_duct_spider_dangerous()
     {
-        name = "Duct Spider Crate?";
-        desc = "Wait, is this the right crate? It has a frowny face, what does that mean?";
+        name = Tt.datum_supply_pack_imports_duct_spider_dangerous.Text;
+        desc = Tt.datum_supply_pack_imports_duct_spider_dangerous__desc.Text;
         cost = 800;
         order_flags = 4;
     }
@@ -3681,8 +3682,8 @@ public partial class datum_supply_pack_imports_bamboo50 : datum_supply_pack_impo
     // tg: code/modules/cargo/packs/imports.dm:62
     public datum_supply_pack_imports_bamboo50()
     {
-        name = "50 Bamboo Cuttings";
-        desc = "You have no idea how many pandas we had to kill to get this bamboo.";
+        name = Tt.datum_supply_pack_imports_bamboo50.Text;
+        desc = Tt.datum_supply_pack_imports_bamboo50__desc.Text;
         cost = 3000;
         crate_name = "bamboo cuttings crate";
     }
@@ -3702,8 +3703,8 @@ public partial class datum_supply_pack_imports_wind_turbine : datum_supply_pack_
     // tg: code/modules/cargo/packs/imports.dm:69
     public datum_supply_pack_imports_wind_turbine()
     {
-        name = "Wind Turbine Crate";
-        desc = "Includes a portable wind turbine for charging small devices and appliances. Considered obsolete in the frontier, but perfect for officers who think walking laps around the station is 'innovative engineering'.";
+        name = Tt.datum_supply_pack_imports_wind_turbine.Text;
+        desc = Tt.datum_supply_pack_imports_wind_turbine__desc.Text;
         cost = 400;
         crate_name = "wind turbine crate";
     }
@@ -3723,8 +3724,8 @@ public partial class datum_supply_pack_imports_bananium : datum_supply_pack_impo
     // tg: code/modules/cargo/packs/imports.dm:77
     public datum_supply_pack_imports_bananium()
     {
-        name = "A Single Sheet of Bananium";
-        desc = "Don't let the clown know that he can order this. It costs a fortune even for this much.";
+        name = Tt.datum_supply_pack_imports_bananium.Text;
+        desc = Tt.datum_supply_pack_imports_bananium__desc.Text;
         cost = 20000;
         crate_name = "bananium sheet crate";
         discountable = "rare_discount";
@@ -3745,8 +3746,8 @@ public partial class datum_supply_pack_imports_dumpstercorpse
     // tg: code/modules/cargo/packs/imports.dm:85
     public datum_supply_pack_imports_dumpstercorpse()
     {
-        name = "A....Dumpster?";
-        desc = "Why does it smell so bad....";
+        name = Tt.datum_supply_pack_imports_dumpstercorpse.Text;
+        desc = Tt.datum_supply_pack_imports_dumpstercorpse__desc.Text;
         cost = 1000;
         crate_name = "putrid dumpster";
         crate_type = typeof(obj_structure_closet_crate_trashcart);
@@ -3767,8 +3768,8 @@ public partial class datum_supply_pack_imports_dumpsterloot : datum_supply_pack_
     // tg: code/modules/cargo/packs/imports.dm:98
     public datum_supply_pack_imports_dumpsterloot()
     {
-        name = "A....Dumpster";
-        desc = "I'm not sure why you bothered to buy this...and why does it cost so much?";
+        name = Tt.datum_supply_pack_imports_dumpsterloot.Text;
+        desc = Tt.datum_supply_pack_imports_dumpsterloot__desc.Text;
         cost = 1000;
         crate_name = "putrid dumpster";
         crate_type = typeof(obj_structure_closet_crate_trashcart);
@@ -3790,8 +3791,8 @@ public partial class datum_supply_pack_imports_shells : datum_supply_pack_import
     // tg: code/modules/cargo/packs/imports.dm:110
     public datum_supply_pack_imports_shells()
     {
-        name = "Lethal Shotgun Shell Box Crate";
-        desc = "Contains three boxes of buckshot shotgun shells. Due to Nanotrasen's failure to secure exclusive manufacturing rights during the Spinward Hunting and Shooting policy hearings, this import is heavily taxed, despite being 'legal'. I hope the price tag is worth it.";
+        name = Tt.datum_supply_pack_imports_shells.Text;
+        desc = Tt.datum_supply_pack_imports_shells__desc.Text;
         cost = 2000;
         access = "armory";
         access_view = "armory";
@@ -3814,8 +3815,8 @@ public partial class datum_supply_pack_imports_error : datum_supply_pack_imports
     // tg: code/modules/cargo/packs/imports.dm:125
     public datum_supply_pack_imports_error()
     {
-        name = "NULL_ENTRY";
-        desc = "(*!&@#OKAY, OPERATIVE, WE SEE HOW MUCH MONEY YOU'RE FLAUNTING. FINE. HAVE THIS, AND GOOD LUCK PUTTING IT TOGETHER!#@*$";
+        name = Tt.datum_supply_pack_imports_error.Text;
+        desc = Tt.datum_supply_pack_imports_error__desc.Text;
         cost = 20000;
         order_flags = 2;
     }
@@ -3835,8 +3836,8 @@ public partial class datum_supply_pack_imports_mafia
     // tg: code/modules/cargo/packs/imports.dm:132
     public datum_supply_pack_imports_mafia()
     {
-        name = "Cosa Nostra Starter Pack";
-        desc = "This crate contains everything you need to set up your own ethnicity-based racketeering operation.";
+        name = Tt.datum_supply_pack_imports_mafia.Text;
+        desc = Tt.datum_supply_pack_imports_mafia__desc.Text;
         cost = 800;
         order_flags = 4;
     }
@@ -3856,8 +3857,8 @@ public partial class datum_supply_pack_imports_contraband : datum_supply_pack_im
     // tg: code/modules/cargo/packs/imports.dm:148
     public datum_supply_pack_imports_contraband()
     {
-        name = "'Contraband' Crate";
-        desc = "Psst.. bud... want some contraband? I can get you a poster, some nice cigs, dank, even some sponsored items...you know, the good stuff. Just keep it away from the cops, kay?";
+        name = Tt.datum_supply_pack_imports_contraband.Text;
+        desc = Tt.datum_supply_pack_imports_contraband__desc.Text;
         order_flags = 4;
         cost = 4000;
         crate_name = "crate";
@@ -3879,8 +3880,8 @@ public partial class datum_supply_pack_imports_wt550 : datum_supply_pack_imports
     // tg: code/modules/cargo/packs/imports.dm:160
     public datum_supply_pack_imports_wt550()
     {
-        name = "Smuggled WT-550 Autorifle Crate";
-        desc = "(*!&@#GOOD NEWS, OPERATIVE! WE CAN'T GET YOU THE BIG LEAGUE AUTOMATIC WEAPONS. BUT, BY SMUGGLING THIS CRATE THROUGH A FEW OUTDATED CUSTOMS CHECKPOINTS, WE'VE THE NEXT BEST THING! SERVICE AUTORIFLES. DON'T WORRY, THE RUMORS ABOUT THE GUN MELTING YOU ARE JUST THAT! RUMORS! THESE THINGS WORK FINE! MIGHT BE SLIGHTLY DIRTY.!#@*$";
+        name = Tt.datum_supply_pack_imports_wt550.Text;
+        desc = Tt.datum_supply_pack_imports_wt550__desc.Text;
         order_flags = 2;
         cost = 1400;
         crate_type = typeof(obj_structure_closet_crate_secure_syndicate_gorlex_weapons_bustedlock);
@@ -3901,8 +3902,8 @@ public partial class datum_supply_pack_imports_wt550ammo : datum_supply_pack_imp
     // tg: code/modules/cargo/packs/imports.dm:174
     public datum_supply_pack_imports_wt550ammo()
     {
-        name = "Smuggled WT-550 Ammo Crate";
-        desc = "(*!&@#OPERATIVE, YOU LIKE THAT WT-550? THEN WHY NOT EQUIP YOURSELF WITH SOME MORE AMMO!!#@*$";
+        name = Tt.datum_supply_pack_imports_wt550ammo.Text;
+        desc = Tt.datum_supply_pack_imports_wt550ammo__desc.Text;
         order_flags = 2;
         cost = 800;
         crate_name = "emergency crate";
@@ -3924,8 +3925,8 @@ public partial class datum_supply_pack_imports_shocktrooper : datum_supply_pack_
     // tg: code/modules/cargo/packs/imports.dm:187
     public datum_supply_pack_imports_shocktrooper()
     {
-        name = "Shocktrooper Crate";
-        desc = "(*!&@#WANT TO PUT THE FEAR OF DEATH INTO YOUR ENEMIES? THIS CRATE OF GOODIES CAN HELP MAKE THAT A REALITY. CONTAINS AN ARMOR VEST AND HELMET, A BOX OF FIVE EMP GRENADES, THREE SMOKEBOMBS, TWO GLUON GRENADES AND TWO FRAG GRENADES!#@*$";
+        name = Tt.datum_supply_pack_imports_shocktrooper.Text;
+        desc = Tt.datum_supply_pack_imports_shocktrooper__desc.Text;
         order_flags = 2;
         cost = 2000;
         crate_type = typeof(obj_structure_closet_crate_secure_syndicate_gorlex_weapons_bustedlock);
@@ -3946,8 +3947,8 @@ public partial class datum_supply_pack_imports_specialops : datum_supply_pack_im
     // tg: code/modules/cargo/packs/imports.dm:203
     public datum_supply_pack_imports_specialops()
     {
-        name = "Special Ops Crate";
-        desc = "(*!&@#THE PIGS ON YOUR TAIL? MAYBE YOU CAN BUY SOME TIME WITH THIS CRATE! CONTAINS A CHAMELEON MASK, BELT AND JUMPSUIT, MIRAGE GRENADES AND AN AGENT CARD! AND A KNIFE!!#@*$";
+        name = Tt.datum_supply_pack_imports_specialops.Text;
+        desc = Tt.datum_supply_pack_imports_specialops__desc.Text;
         order_flags = 2;
         cost = 2000;
         crate_type = typeof(obj_structure_closet_crate_secure_syndicate_gorlex_weapons_bustedlock);
@@ -3968,8 +3969,8 @@ public partial class datum_supply_pack_imports_russian
     // tg: code/modules/cargo/packs/imports.dm:219
     public datum_supply_pack_imports_russian()
     {
-        name = "Russian Surplus Military Gear Crate";
-        desc = "Hello <;~insert appropriate greeting here: 'Comrade'|'Imperalist Scum'|'Quartermaster of Reputable Station'~;>, we have the most modern russian military equipment the black market can offer, for the right price of course. No lock, best price.";
+        name = Tt.datum_supply_pack_imports_russian.Text;
+        desc = Tt.datum_supply_pack_imports_russian__desc.Text;
         order_flags = 4;
         cost = 2400;
         discountable = "rare_discount";
@@ -3990,8 +3991,8 @@ public partial class datum_supply_pack_imports_moistnuggets : datum_supply_pack_
     // tg: code/modules/cargo/packs/imports.dm:250
     public datum_supply_pack_imports_moistnuggets()
     {
-        name = "Refurbished Sakhno Precision Rifle Crate";
-        desc = "Hello Comrade Operative. You need gun? You hate garbage we sell to station normally? Then we have the perfect weapon for you! Special price for good friends! We don't have enough spare ammo, so you'll have to pick up the weapon of dead comrade when you run out.";
+        name = Tt.datum_supply_pack_imports_moistnuggets.Text;
+        desc = Tt.datum_supply_pack_imports_moistnuggets__desc.Text;
         order_flags = 2;
         cost = 1200;
     }
@@ -4011,8 +4012,8 @@ public partial class datum_supply_pack_imports_vehicle : datum_supply_pack_impor
     // tg: code/modules/cargo/packs/imports.dm:260
     public datum_supply_pack_imports_vehicle()
     {
-        name = "Biker Gang Kit";
-        desc = "TUNNEL SNAKES OWN THIS TOWN. Contains an unbranded All Terrain Vehicle, and a complete gang outfit -- consists of black gloves, a menacing skull bandanna, and a SWEET leather overcoat!";
+        name = Tt.datum_supply_pack_imports_vehicle.Text;
+        desc = Tt.datum_supply_pack_imports_vehicle__desc.Text;
         cost = 800;
         order_flags = 4;
         crate_name = "biker kit";
@@ -4034,8 +4035,8 @@ public partial class datum_supply_pack_imports_abandoned : datum_supply_pack_imp
     // tg: code/modules/cargo/packs/imports.dm:277
     public datum_supply_pack_imports_abandoned()
     {
-        name = "Abandoned Crate";
-        desc = "...wait, how did this get here?";
+        name = Tt.datum_supply_pack_imports_abandoned.Text;
+        desc = Tt.datum_supply_pack_imports_abandoned__desc.Text;
         cost = 10000;
         crate_type = typeof(obj_structure_closet_crate_secure_loot);
         crate_name = "abandoned crate";
@@ -4058,8 +4059,8 @@ public partial class datum_supply_pack_imports_shambler_evil : datum_supply_pack
     // tg: code/modules/cargo/packs/imports.dm:287
     public datum_supply_pack_imports_shambler_evil()
     {
-        name = "Shamber's Juice Eldritch Energy! Crate";
-        desc = "~J'I'CE!~";
+        name = Tt.datum_supply_pack_imports_shambler_evil.Text;
+        desc = Tt.datum_supply_pack_imports_shambler_evil__desc.Text;
         cost = 10000;
         crate_name = "illegal shambler's juice crate";
         order_flags = 4;
@@ -4080,8 +4081,8 @@ public partial class datum_supply_pack_imports_hide : datum_supply_pack_imports
     // tg: code/modules/cargo/packs/imports.dm:295
     public datum_supply_pack_imports_hide()
     {
-        name = "Animal Hide Crate";
-        desc = "Want to not bother slaughtering a bunch of innocent creatures? Here, have some animal pelts! Just don't ask where they came from...";
+        name = Tt.datum_supply_pack_imports_hide.Text;
+        desc = Tt.datum_supply_pack_imports_hide__desc.Text;
         cost = 6000;
         crate_name = "animal hide crate";
         test_ignored = 1;
@@ -4102,8 +4103,8 @@ public partial class datum_supply_pack_imports_dreadnog : datum_supply_pack_impo
     // tg: code/modules/cargo/packs/imports.dm:304
     public datum_supply_pack_imports_dreadnog()
     {
-        name = "Dreadnog Carton Crate";
-        desc = "I have eggnog and I must soda.";
+        name = Tt.datum_supply_pack_imports_dreadnog.Text;
+        desc = Tt.datum_supply_pack_imports_dreadnog__desc.Text;
         cost = 1000;
         crate_name = "dreadnog crate";
     }
@@ -4123,8 +4124,8 @@ public partial class datum_supply_pack_imports_giant_wrench_parts : datum_supply
     // tg: code/modules/cargo/packs/imports.dm:311
     public datum_supply_pack_imports_giant_wrench_parts()
     {
-        name = "Big Slappy parts";
-        desc = "Illegal Big Slappy parts. The fastest and statistically most dangerous wrench.";
+        name = Tt.datum_supply_pack_imports_giant_wrench_parts.Text;
+        desc = Tt.datum_supply_pack_imports_giant_wrench_parts__desc.Text;
         cost = 4400;
         order_flags = 4;
         crate_name = "unknown parts crate";
@@ -4145,8 +4146,8 @@ public partial class datum_supply_pack_imports_materials_market : datum_supply_p
     // tg: code/modules/cargo/packs/imports.dm:319
     public datum_supply_pack_imports_materials_market()
     {
-        name = "Galactic Materials Market Crate";
-        desc = "A circuit board to build your own materials market for use by certified market traders. Warning: Losses are not covered by insurance.";
+        name = Tt.datum_supply_pack_imports_materials_market.Text;
+        desc = Tt.datum_supply_pack_imports_materials_market__desc.Text;
         cost = 600;
         crate_name = "materials market crate";
         crate_type = typeof(obj_structure_closet_crate_cargo);
@@ -4167,8 +4168,8 @@ public partial class datum_supply_pack_imports_floortilecamo : datum_supply_pack
     // tg: code/modules/cargo/packs/imports.dm:333
     public datum_supply_pack_imports_floortilecamo()
     {
-        name = "Floor-tile Camouflage Uniform";
-        desc = "Hey there, looking to surprise somebody? Spy? Steal? Then you're lucky, meet our newest floor-tile 'NT SCUM' styled camouflage fatigues. This is the ultimate espionage uniform used by the very best. Providing the best flexibility, with our latest Camo-tech threads. Perfect for risky espionage hallway operations. Enjoy our product!";
+        name = Tt.datum_supply_pack_imports_floortilecamo.Text;
+        desc = Tt.datum_supply_pack_imports_floortilecamo__desc.Text;
         order_flags = 4;
         cost = 1200;
         crate_name = "floortile camouflauge crate";
@@ -4190,8 +4191,8 @@ public partial class datum_supply_pack_imports_blackmarket_telepad : datum_suppl
     // tg: code/modules/cargo/packs/imports.dm:356
     public datum_supply_pack_imports_blackmarket_telepad()
     {
-        name = "Black Market LTSRBT";
-        desc = "Need a faster and better way of transporting your illegal goods from and to the station? Fear not, the Long-To-Short-Range-Bluespace-Transceiver (LTSRBT for short) is here to help. Contains a LTSRBT circuit, two bluespace crystals, and one ansible.";
+        name = Tt.datum_supply_pack_imports_blackmarket_telepad.Text;
+        desc = Tt.datum_supply_pack_imports_blackmarket_telepad__desc.Text;
         cost = 2000;
         order_flags = 4;
     }
@@ -4211,8 +4212,8 @@ public partial class datum_supply_pack_imports_fan_upgrade
     // tg: code/modules/cargo/packs/imports.dm:369
     public datum_supply_pack_imports_fan_upgrade()
     {
-        name = "Cargo Shuttle Upgrade: Air Renewal";
-        desc = "Do you or your coworkers have a bad habit of leaving your cargo shuttle shutter doors open to the cold, cold, vaccuum of space? With this handy engineering retrofit, your shuttle will now be equip with a few handy plastic flaps and a subscription for air refills.";
+        name = Tt.datum_supply_pack_imports_fan_upgrade.Text;
+        desc = Tt.datum_supply_pack_imports_fan_upgrade__desc.Text;
         cost = 8000;
         order_flags = 128;
         access_view = "cargo";
@@ -4234,8 +4235,8 @@ public partial class datum_supply_pack_imports_jet_boots : datum_supply_pack_imp
     // tg: code/modules/cargo/packs/imports.dm:399
     public datum_supply_pack_imports_jet_boots()
     {
-        name = "Jet Boots";
-        desc = "These days, it's hard enough to get yourself access to a personal cruiser, let alone your own personal hyperspace tunnel.Why not travel in style? Introducing the all new, nuVoid Jet Boots. Sleek, off white finish. Self-propelling mini-ion thrusters.Genuine carbo-fuel microjets for that old-world finish. Don't just arrive, arrive in style. No financing required or available.";
+        name = Tt.datum_supply_pack_imports_jet_boots.Text;
+        desc = Tt.datum_supply_pack_imports_jet_boots__desc.Text;
         order_flags = 128;
         access_view = "cargo";
         cost = 40000;
@@ -4258,8 +4259,8 @@ public partial class datum_supply_pack_imports_angry_mob : datum_supply_pack_imp
     // tg: code/modules/cargo/packs/imports.dm:411
     public datum_supply_pack_imports_angry_mob()
     {
-        name = "Pitchfork and Torches Gardening Crate";
-        desc = "Sometimes, you need to help organize some \"gardening\" enthusiasts, and you just need some extra tools!Load up on \"gardening\" gear this this helpful supply crate.";
+        name = Tt.datum_supply_pack_imports_angry_mob.Text;
+        desc = Tt.datum_supply_pack_imports_angry_mob__desc.Text;
         cost = 1000;
         order_flags = 4;
         crate_name = "gardening kit";
@@ -4281,8 +4282,8 @@ public partial class datum_supply_pack_imports_hydro_vaporizers : datum_supply_p
     // tg: code/modules/cargo/packs/imports.dm:424
     public datum_supply_pack_imports_hydro_vaporizers()
     {
-        name = "Hydro-Vaporizers";
-        desc = "Cerulean vaporizer devices, for all your liquid respiration needs.";
+        name = Tt.datum_supply_pack_imports_hydro_vaporizers.Text;
+        desc = Tt.datum_supply_pack_imports_hydro_vaporizers__desc.Text;
         cost = 1000;
         crate_name = "hydro-vaporizer crate";
         crate_type = typeof(obj_structure_closet_crate_internals);
@@ -4326,8 +4327,8 @@ public partial class datum_supply_pack_critter_stasis_turtle : datum_supply_pack
     // tg: code/modules/cargo/packs/livestock.dm:272
     public datum_supply_pack_critter_stasis_turtle()
     {
-        name = "Turtle Crate";
-        desc = "Cute flora turtles that'll emit good vibes to nearby plants!";
+        name = Tt.datum_supply_pack_critter_stasis_turtle.Text;
+        desc = Tt.datum_supply_pack_critter_stasis_turtle__desc.Text;
         cost = 400;
         crate_name = "flora-turtle stasis crate";
     }
@@ -4347,8 +4348,8 @@ public partial class datum_supply_pack_critter_parrot
     // tg: code/modules/cargo/packs/livestock.dm:14
     public datum_supply_pack_critter_parrot()
     {
-        name = "Bird Crate";
-        desc = "Contains five expert telecommunication birds.";
+        name = Tt.datum_supply_pack_critter_parrot.Text;
+        desc = Tt.datum_supply_pack_critter_parrot__desc.Text;
         cost = 800;
         crate_name = "parrot crate";
     }
@@ -4368,8 +4369,8 @@ public partial class datum_supply_pack_critter_butterfly
     // tg: code/modules/cargo/packs/livestock.dm:26
     public datum_supply_pack_critter_butterfly()
     {
-        name = "Butterflies Crate";
-        desc = "Not a very dangerous insect, but they do give off a better image than, say, flies or cockroaches.";
+        name = Tt.datum_supply_pack_critter_butterfly.Text;
+        desc = Tt.datum_supply_pack_critter_butterfly__desc.Text;
         order_flags = 4;
         cost = 1000;
         crate_name = "entomology samples crate";
@@ -4390,8 +4391,8 @@ public partial class datum_supply_pack_critter_cat
     // tg: code/modules/cargo/packs/livestock.dm:39
     public datum_supply_pack_critter_cat()
     {
-        name = "Cat Crate";
-        desc = "The cat goes meow! Comes with a collar and a nice cat toy! Cheeseburger not included.";
+        name = Tt.datum_supply_pack_critter_cat.Text;
+        desc = Tt.datum_supply_pack_critter_cat__desc.Text;
         cost = 800;
         crate_name = "cat crate";
     }
@@ -4411,8 +4412,8 @@ public partial class datum_supply_pack_critter_chick : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:60
     public datum_supply_pack_critter_chick()
     {
-        name = "Chicken Crate";
-        desc = "The chicken goes bwaak!";
+        name = Tt.datum_supply_pack_critter_chick.Text;
+        desc = Tt.datum_supply_pack_critter_chick__desc.Text;
         cost = 400;
         crate_name = "chicken crate";
     }
@@ -4432,8 +4433,8 @@ public partial class datum_supply_pack_critter_corgi
     // tg: code/modules/cargo/packs/livestock.dm:67
     public datum_supply_pack_critter_corgi()
     {
-        name = "Corgi Crate";
-        desc = "Considered the optimal dog breed by thousands of research scientists, this Corgi is but one dog from the millions of Ian's noble bloodline. Comes with a cute collar!";
+        name = Tt.datum_supply_pack_critter_corgi.Text;
+        desc = Tt.datum_supply_pack_critter_corgi__desc.Text;
         cost = 800;
         crate_name = "corgi crate";
     }
@@ -4453,8 +4454,8 @@ public partial class datum_supply_pack_critter_cow : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:85
     public datum_supply_pack_critter_cow()
     {
-        name = "Cow Crate";
-        desc = "The cow goes moo! Contains one cow.";
+        name = Tt.datum_supply_pack_critter_cow.Text;
+        desc = Tt.datum_supply_pack_critter_cow__desc.Text;
         cost = 600;
         crate_name = "cow crate";
     }
@@ -4474,8 +4475,8 @@ public partial class datum_supply_pack_critter_sheep : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:92
     public datum_supply_pack_critter_sheep()
     {
-        name = "Sheep Crate";
-        desc = "The sheep goes BAAAA! Contains one sheep.";
+        name = Tt.datum_supply_pack_critter_sheep.Text;
+        desc = Tt.datum_supply_pack_critter_sheep__desc.Text;
         cost = 600;
         crate_name = "sheep crate";
     }
@@ -4495,8 +4496,8 @@ public partial class datum_supply_pack_critter_pig : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:99
     public datum_supply_pack_critter_pig()
     {
-        name = "Pig Crate";
-        desc = "The pig goes oink! Contains one pig.";
+        name = Tt.datum_supply_pack_critter_pig.Text;
+        desc = Tt.datum_supply_pack_critter_pig__desc.Text;
         cost = 600;
         crate_name = "pig crate";
     }
@@ -4516,8 +4517,8 @@ public partial class datum_supply_pack_critter_pony : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:106
     public datum_supply_pack_critter_pony()
     {
-        name = "Pony Crate";
-        desc = "Ponies, yay! (Just the one.)";
+        name = Tt.datum_supply_pack_critter_pony.Text;
+        desc = Tt.datum_supply_pack_critter_pony__desc.Text;
         cost = 1000;
         crate_name = "pony crate";
     }
@@ -4537,8 +4538,8 @@ public partial class datum_supply_pack_critter_crab
     // tg: code/modules/cargo/packs/livestock.dm:113
     public datum_supply_pack_critter_crab()
     {
-        name = "Crab Rocket";
-        desc = "CRAAAAAAB ROCKET. CRAB ROCKET. CRAB ROCKET. CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB ROCKET. CRAFT. ROCKET. BUY. CRAFT ROCKET. CRAB ROOOCKET. CRAB ROOOOCKET. CRAB CRAB CRAB CRAB CRAB CRAB CRAB CRAB ROOOOOOOOOOOOOOOOOOOOOOCK EEEEEEEEEEEEEEEEEEEEEEEEE EEEETTTTTTTTTTTTAAAAAAAAA AAAHHHHHHHHHHHHH. CRAB ROCKET. CRAAAB ROCKEEEEEEEEEGGGGHHHHTT CRAB CRAB CRAABROCKET CRAB ROCKEEEET.";
+        name = Tt.datum_supply_pack_critter_crab.Text;
+        desc = Tt.datum_supply_pack_critter_crab__desc.Text;
         cost = 1600;
         crate_name = "look sir free crabs";
         order_flags = 16;
@@ -4563,8 +4564,8 @@ public partial class datum_supply_pack_critter_corgis_exotic : datum_supply_pack
     // tg: code/modules/cargo/packs/livestock.dm:132
     public datum_supply_pack_critter_corgis_exotic()
     {
-        name = "Exotic Corgi Crate";
-        desc = "Corgi fit for a king, this corgi comes in a unique color to signify their superiority. Comes with a cute collar!";
+        name = Tt.datum_supply_pack_critter_corgis_exotic.Text;
+        desc = Tt.datum_supply_pack_critter_corgis_exotic__desc.Text;
         cost = 1400;
         crate_name = "exotic corgi crate";
     }
@@ -4584,8 +4585,8 @@ public partial class datum_supply_pack_critter_fox : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:142
     public datum_supply_pack_critter_fox()
     {
-        name = "Fox Crate";
-        desc = "The fox goes...? Contains one fox. Comes with a collar!";
+        name = Tt.datum_supply_pack_critter_fox.Text;
+        desc = Tt.datum_supply_pack_critter_fox__desc.Text;
         cost = 800;
         crate_name = "fox crate";
     }
@@ -4605,8 +4606,8 @@ public partial class datum_supply_pack_critter_goat : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:152
     public datum_supply_pack_critter_goat()
     {
-        name = "Goat Crate";
-        desc = "The goat goes baa! Contains one goat. Warranty void if used as a replacement for Pete.";
+        name = Tt.datum_supply_pack_critter_goat.Text;
+        desc = Tt.datum_supply_pack_critter_goat__desc.Text;
         cost = 600;
         crate_name = "goat crate";
     }
@@ -4626,8 +4627,8 @@ public partial class datum_supply_pack_critter_rabbit : datum_supply_pack_critte
     // tg: code/modules/cargo/packs/livestock.dm:159
     public datum_supply_pack_critter_rabbit()
     {
-        name = "Rabbit Crate";
-        desc = "What noise do rabbits even make? Contains one rabbit.";
+        name = Tt.datum_supply_pack_critter_rabbit.Text;
+        desc = Tt.datum_supply_pack_critter_rabbit__desc.Text;
         cost = 400;
         crate_name = "rabbit crate";
     }
@@ -4647,8 +4648,8 @@ public partial class datum_supply_pack_critter_mothroach : datum_supply_pack_cri
     // tg: code/modules/cargo/packs/livestock.dm:166
     public datum_supply_pack_critter_mothroach()
     {
-        name = "Mothroach Crate";
-        desc = "Put the mothroach on your head and find out what true cuteness looks like. Contains one mothroach.";
+        name = Tt.datum_supply_pack_critter_mothroach.Text;
+        desc = Tt.datum_supply_pack_critter_mothroach__desc.Text;
         cost = 400;
         crate_name = "mothroach crate";
     }
@@ -4668,8 +4669,8 @@ public partial class datum_supply_pack_critter_monkey : datum_supply_pack_critte
     // tg: code/modules/cargo/packs/livestock.dm:174
     public datum_supply_pack_critter_monkey()
     {
-        name = "Monkey Cube Crate";
-        desc = "Stop monkeying around! Contains seven monkey cubes. Just add water!";
+        name = Tt.datum_supply_pack_critter_monkey.Text;
+        desc = Tt.datum_supply_pack_critter_monkey__desc.Text;
         cost = 800;
         crate_type = typeof(obj_structure_closet_crate);
         crate_name = "monkey cube crate";
@@ -4690,8 +4691,8 @@ public partial class datum_supply_pack_critter_pug : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:182
     public datum_supply_pack_critter_pug()
     {
-        name = "Pug Crate";
-        desc = "Like a normal dog, but... squished. Contains one pug. Comes with a nice collar!";
+        name = Tt.datum_supply_pack_critter_pug.Text;
+        desc = Tt.datum_supply_pack_critter_pug__desc.Text;
         cost = 800;
         crate_name = "pug crate";
     }
@@ -4711,8 +4712,8 @@ public partial class datum_supply_pack_critter_bullterrier : datum_supply_pack_c
     // tg: code/modules/cargo/packs/livestock.dm:191
     public datum_supply_pack_critter_bullterrier()
     {
-        name = "Bull Terrier Crate";
-        desc = "Like a normal dog, but with a head the shape of an egg. Contains one bull terrier. Comes with a nice collar!";
+        name = Tt.datum_supply_pack_critter_bullterrier.Text;
+        desc = Tt.datum_supply_pack_critter_bullterrier__desc.Text;
         cost = 800;
         crate_name = "bull terrier crate";
     }
@@ -4732,8 +4733,8 @@ public partial class datum_supply_pack_critter_snake : datum_supply_pack_critter
     // tg: code/modules/cargo/packs/livestock.dm:201
     public datum_supply_pack_critter_snake()
     {
-        name = "Snake Crate";
-        desc = "Tired of these MOTHER FUCKING snakes on this MOTHER FUCKING space station? Then this isn't the crate for you. Contains three venomous snakes.";
+        name = Tt.datum_supply_pack_critter_snake.Text;
+        desc = Tt.datum_supply_pack_critter_snake__desc.Text;
         cost = 600;
         crate_name = "snake crate";
     }
@@ -4753,8 +4754,8 @@ public partial class datum_supply_pack_critter_amphibians : datum_supply_pack_cr
     // tg: code/modules/cargo/packs/livestock.dm:209
     public datum_supply_pack_critter_amphibians()
     {
-        name = "Amphibian Friends Crate";
-        desc = "Two disgustingly cute slimey friends. Cytologists love them! Contains one frog and one axolotl. Warning: Frog may have hallucinogenic properties.";
+        name = Tt.datum_supply_pack_critter_amphibians.Text;
+        desc = Tt.datum_supply_pack_critter_amphibians__desc.Text;
         cost = 400;
         crate_name = "amphibian crate";
     }
@@ -4774,8 +4775,8 @@ public partial class datum_supply_pack_critter_lizard : datum_supply_pack_critte
     // tg: code/modules/cargo/packs/livestock.dm:220
     public datum_supply_pack_critter_lizard()
     {
-        name = "Lizard Crate";
-        desc = "Hisss! Containssss a friendly lizard. Not to be confusssed with a lizardperssson.";
+        name = Tt.datum_supply_pack_critter_lizard.Text;
+        desc = Tt.datum_supply_pack_critter_lizard__desc.Text;
         cost = 400;
         crate_name = "lizard crate";
     }
@@ -4795,8 +4796,8 @@ public partial class datum_supply_pack_critter_garden_gnome
     // tg: code/modules/cargo/packs/livestock.dm:227
     public datum_supply_pack_critter_garden_gnome()
     {
-        name = "Garden Gnome Crate";
-        desc = "Collect them all for your garden. Comes with three!";
+        name = Tt.datum_supply_pack_critter_garden_gnome.Text;
+        desc = Tt.datum_supply_pack_critter_garden_gnome__desc.Text;
         order_flags = 2;
         cost = 3000;
         crate_name = "garden gnome crate";
@@ -4829,8 +4830,8 @@ public partial class datum_supply_pack_critter_fish_aquarium_fish : datum_supply
     // tg: code/modules/cargo/packs/livestock.dm:244
     public datum_supply_pack_critter_fish_aquarium_fish()
     {
-        name = "Aquarium Fish Case";
-        desc = "An aquarium fish bundle handpicked by monkeys from our collection. Contains two random fish.";
+        name = Tt.datum_supply_pack_critter_fish_aquarium_fish.Text;
+        desc = Tt.datum_supply_pack_critter_fish_aquarium_fish__desc.Text;
         cost = 400;
         crate_name = "aquarium fish crate";
     }
@@ -4850,8 +4851,8 @@ public partial class datum_supply_pack_critter_fish_freshwater_fish : datum_supp
     // tg: code/modules/cargo/packs/livestock.dm:251
     public datum_supply_pack_critter_fish_freshwater_fish()
     {
-        name = "Freshwater Fish Case";
-        desc = "Aquarium fish that have had most of their mud cleaned off.";
+        name = Tt.datum_supply_pack_critter_fish_freshwater_fish.Text;
+        desc = Tt.datum_supply_pack_critter_fish_freshwater_fish__desc.Text;
         cost = 400;
         crate_name = "freshwater fish crate";
     }
@@ -4871,8 +4872,8 @@ public partial class datum_supply_pack_critter_fish_saltwater_fish : datum_suppl
     // tg: code/modules/cargo/packs/livestock.dm:258
     public datum_supply_pack_critter_fish_saltwater_fish()
     {
-        name = "Saltwater Fish Case";
-        desc = "Aquarium fish that fill the room with the smell of salt.";
+        name = Tt.datum_supply_pack_critter_fish_saltwater_fish.Text;
+        desc = Tt.datum_supply_pack_critter_fish_saltwater_fish__desc.Text;
         cost = 400;
         crate_name = "saltwater fish crate";
     }
@@ -4892,8 +4893,8 @@ public partial class datum_supply_pack_critter_fish_tiziran_fish : datum_supply_
     // tg: code/modules/cargo/packs/livestock.dm:265
     public datum_supply_pack_critter_fish_tiziran_fish()
     {
-        name = "Tiziran Fish Case";
-        desc = "Tiziran saltwater fish imported from the Zagos Sea.";
+        name = Tt.datum_supply_pack_critter_fish_tiziran_fish.Text;
+        desc = Tt.datum_supply_pack_critter_fish_tiziran_fish__desc.Text;
         cost = 400;
         crate_name = "tiziran fish crate";
     }
@@ -4924,8 +4925,8 @@ public partial class datum_supply_pack_materials_cardboard50 : datum_supply_pack
     // tg: code/modules/cargo/packs/materials.dm:5
     public datum_supply_pack_materials_cardboard50()
     {
-        name = "50 Cardboard Sheets";
-        desc = "Create a bunch of boxes.";
+        name = Tt.datum_supply_pack_materials_cardboard50.Text;
+        desc = Tt.datum_supply_pack_materials_cardboard50__desc.Text;
         cost = 400;
         crate_name = "cardboard sheets crate";
     }
@@ -4945,8 +4946,8 @@ public partial class datum_supply_pack_materials_license50 : datum_supply_pack_m
     // tg: code/modules/cargo/packs/materials.dm:12
     public datum_supply_pack_materials_license50()
     {
-        name = "50 Empty License Plates";
-        desc = "Create a bunch of license plates.";
+        name = Tt.datum_supply_pack_materials_license50.Text;
+        desc = Tt.datum_supply_pack_materials_license50__desc.Text;
         cost = 400;
         access_view = "brig_entrance";
         crate_name = "empty license plate crate";
@@ -4967,8 +4968,8 @@ public partial class datum_supply_pack_materials_plastic50 : datum_supply_pack_m
     // tg: code/modules/cargo/packs/materials.dm:20
     public datum_supply_pack_materials_plastic50()
     {
-        name = "50 Plastic Sheets";
-        desc = "Build a limitless amount of toys with fifty plastic sheets!";
+        name = Tt.datum_supply_pack_materials_plastic50.Text;
+        desc = Tt.datum_supply_pack_materials_plastic50__desc.Text;
         cost = 400;
         crate_name = "plastic sheets crate";
     }
@@ -4988,8 +4989,8 @@ public partial class datum_supply_pack_materials_sandstone30 : datum_supply_pack
     // tg: code/modules/cargo/packs/materials.dm:27
     public datum_supply_pack_materials_sandstone30()
     {
-        name = "30 Sandstone Blocks";
-        desc = "Neither sandy nor stony, these thirty blocks will still get the job done.";
+        name = Tt.datum_supply_pack_materials_sandstone30.Text;
+        desc = Tt.datum_supply_pack_materials_sandstone30__desc.Text;
         cost = 400;
         crate_name = "sandstone blocks crate";
     }
@@ -5009,8 +5010,8 @@ public partial class datum_supply_pack_materials_wood50 : datum_supply_pack_mate
     // tg: code/modules/cargo/packs/materials.dm:34
     public datum_supply_pack_materials_wood50()
     {
-        name = "50 Wood Planks";
-        desc = "Turn cargo's boring metal groundwork into beautiful panelled flooring and much more with fifty wooden planks!";
+        name = Tt.datum_supply_pack_materials_wood50.Text;
+        desc = Tt.datum_supply_pack_materials_wood50__desc.Text;
         cost = 800;
         crate_name = "wood planks crate";
     }
@@ -5030,8 +5031,8 @@ public partial class datum_supply_pack_materials_foamtank : datum_supply_pack_ma
     // tg: code/modules/cargo/packs/materials.dm:42
     public datum_supply_pack_materials_foamtank()
     {
-        name = "Firefighting Foam Tank Crate";
-        desc = "Contains a tank of firefighting foam. Also known as \"plasmaman's bane.\"";
+        name = Tt.datum_supply_pack_materials_foamtank.Text;
+        desc = Tt.datum_supply_pack_materials_foamtank__desc.Text;
         cost = 600;
         crate_name = "foam tank crate";
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -5052,8 +5053,8 @@ public partial class datum_supply_pack_materials_fueltank : datum_supply_pack_ma
     // tg: code/modules/cargo/packs/materials.dm:50
     public datum_supply_pack_materials_fueltank()
     {
-        name = "Fuel Tank Crate";
-        desc = "Contains a welding fuel tank. Caution, highly flammable.";
+        name = Tt.datum_supply_pack_materials_fueltank.Text;
+        desc = Tt.datum_supply_pack_materials_fueltank__desc.Text;
         cost = 320;
         crate_name = "fuel tank crate";
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -5074,8 +5075,8 @@ public partial class datum_supply_pack_materials_hightankfuel : datum_supply_pac
     // tg: code/modules/cargo/packs/materials.dm:58
     public datum_supply_pack_materials_hightankfuel()
     {
-        name = "Large Fuel Tank Crate";
-        desc = "Contains a high-capacity fuel tank. Keep contents away from open flame.";
+        name = Tt.datum_supply_pack_materials_hightankfuel.Text;
+        desc = Tt.datum_supply_pack_materials_hightankfuel__desc.Text;
         cost = 800;
         access_view = "engineering";
         crate_name = "high-capacity fuel tank crate";
@@ -5097,8 +5098,8 @@ public partial class datum_supply_pack_materials_watertank : datum_supply_pack_m
     // tg: code/modules/cargo/packs/materials.dm:67
     public datum_supply_pack_materials_watertank()
     {
-        name = "Water Tank Crate";
-        desc = "Contains a tank of dihydrogen monoxide... sounds dangerous.";
+        name = Tt.datum_supply_pack_materials_watertank.Text;
+        desc = Tt.datum_supply_pack_materials_watertank__desc.Text;
         cost = 240.00002f;
         crate_name = "water tank crate";
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -5152,8 +5153,8 @@ public partial class datum_supply_pack_medical_bloodpacks : datum_supply_pack_me
     // tg: code/modules/cargo/packs/medical.dm:7
     public datum_supply_pack_medical_bloodpacks()
     {
-        name = "Blood Pack Variety Crate";
-        desc = "Contains ten different blood packs for reintroducing blood to patients.";
+        name = Tt.datum_supply_pack_medical_bloodpacks.Text;
+        desc = Tt.datum_supply_pack_medical_bloodpacks__desc.Text;
         cost = 1400;
         crate_name = "blood freezer";
         crate_type = typeof(obj_structure_closet_crate_freezer);
@@ -5174,8 +5175,8 @@ public partial class datum_supply_pack_medical_medipen_variety : datum_supply_pa
     // tg: code/modules/cargo/packs/medical.dm:26
     public datum_supply_pack_medical_medipen_variety()
     {
-        name = "Medipen Variety-Pak";
-        desc = "Contains eight different medipens in three different varieties, to assist in quickly treating seriously injured patients.";
+        name = Tt.datum_supply_pack_medical_medipen_variety.Text;
+        desc = Tt.datum_supply_pack_medical_medipen_variety__desc.Text;
         cost = 700;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_deforest);
@@ -5196,8 +5197,8 @@ public partial class datum_supply_pack_medical_coroner_crate : datum_supply_pack
     // tg: code/modules/cargo/packs/medical.dm:37
     public datum_supply_pack_medical_coroner_crate()
     {
-        name = "Autopsy Kit";
-        desc = "Contains an autopsy scanner, when you lose your own and really need to complete your dissection experiments.";
+        name = Tt.datum_supply_pack_medical_coroner_crate.Text;
+        desc = Tt.datum_supply_pack_medical_coroner_crate__desc.Text;
         cost = 500;
         crate_name = "autopsy kit crate";
     }
@@ -5217,8 +5218,8 @@ public partial class datum_supply_pack_medical_chemical : datum_supply_pack_medi
     // tg: code/modules/cargo/packs/medical.dm:48
     public datum_supply_pack_medical_chemical()
     {
-        name = "Chemical Starter Kit Crate";
-        desc = "Contains thirteen different chemicals, for all the fun experiments you can make.";
+        name = Tt.datum_supply_pack_medical_chemical.Text;
+        desc = Tt.datum_supply_pack_medical_chemical__desc.Text;
         cost = 520;
         crate_name = "chemical crate";
     }
@@ -5238,8 +5239,8 @@ public partial class datum_supply_pack_medical_defibs : datum_supply_pack_medica
     // tg: code/modules/cargo/packs/medical.dm:72
     public datum_supply_pack_medical_defibs()
     {
-        name = "Defibrillator Crate";
-        desc = "Contains two defibrillators for bringing the recently deceased back to life.";
+        name = Tt.datum_supply_pack_medical_defibs.Text;
+        desc = Tt.datum_supply_pack_medical_defibs__desc.Text;
         cost = 1000;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_deforest);
@@ -5260,8 +5261,8 @@ public partial class datum_supply_pack_medical_iv_drip : datum_supply_pack_medic
     // tg: code/modules/cargo/packs/medical.dm:80
     public datum_supply_pack_medical_iv_drip()
     {
-        name = "IV Drip Crate";
-        desc = "Contains a single IV drip for administering blood to patients.";
+        name = Tt.datum_supply_pack_medical_iv_drip.Text;
+        desc = Tt.datum_supply_pack_medical_iv_drip__desc.Text;
         cost = 400;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_deforest);
@@ -5282,8 +5283,8 @@ public partial class datum_supply_pack_medical_supplies
     // tg: code/modules/cargo/packs/medical.dm:88
     public datum_supply_pack_medical_supplies()
     {
-        name = "Medical Supplies Crate";
-        desc = "Contains a random assortment of medical supplies. German doctor not included.";
+        name = Tt.datum_supply_pack_medical_supplies.Text;
+        desc = Tt.datum_supply_pack_medical_supplies__desc.Text;
         cost = 800;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_deforest);
@@ -5305,8 +5306,8 @@ public partial class datum_supply_pack_medical_experimentalmedicine : datum_supp
     // tg: code/modules/cargo/packs/medical.dm:127
     public datum_supply_pack_medical_experimentalmedicine()
     {
-        name = "Experimental Medicine Crate";
-        desc = "A crate containing the medication required for living with Hereditary Manifold Sickness, Sansufentanyl.";
+        name = Tt.datum_supply_pack_medical_experimentalmedicine.Text;
+        desc = Tt.datum_supply_pack_medical_experimentalmedicine__desc.Text;
         cost = 600;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_interdyne_normal);
@@ -5327,8 +5328,8 @@ public partial class datum_supply_pack_medical_surgery : datum_supply_pack_medic
     // tg: code/modules/cargo/packs/medical.dm:135
     public datum_supply_pack_medical_surgery()
     {
-        name = "Surgical Supplies Crate";
-        desc = "Do you want to perform surgery, but don't have one of those fancy shmancy degrees? Just get started with this crate containing a DeForest surgery tray, Sterilizine spray and collapsible roller bed.";
+        name = Tt.datum_supply_pack_medical_surgery.Text;
+        desc = Tt.datum_supply_pack_medical_surgery__desc.Text;
         cost = 1200;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_deforest);
@@ -5349,8 +5350,8 @@ public partial class datum_supply_pack_medical_salglucanister : datum_supply_pac
     // tg: code/modules/cargo/packs/medical.dm:149
     public datum_supply_pack_medical_salglucanister()
     {
-        name = "Heavy-Duty Saline Canister";
-        desc = "Contains a bulk supply of saline-glucose condensed into a single canister that should last several days, with a large pump to fill containers with. Direct injection of saline should be left to medical professionals as the pump is capable of overdosing patients.";
+        name = Tt.datum_supply_pack_medical_salglucanister.Text;
+        desc = Tt.datum_supply_pack_medical_salglucanister__desc.Text;
         cost = 1200;
         access = "medical";
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -5371,8 +5372,8 @@ public partial class datum_supply_pack_medical_virus : datum_supply_pack_medical
     // tg: code/modules/cargo/packs/medical.dm:160
     public datum_supply_pack_medical_virus()
     {
-        name = "Virus Crate";
-        desc = "Contains twelve different bottles of several viral samples for virology research. Also includes seven beakers and syringes. Balled-up jeans not included.";
+        name = Tt.datum_supply_pack_medical_virus.Text;
+        desc = Tt.datum_supply_pack_medical_virus__desc.Text;
         cost = 1000;
         access = "cmo";
         access_view = "virology";
@@ -5396,8 +5397,8 @@ public partial class datum_supply_pack_medical_cmoturtlenecks : datum_supply_pac
     // tg: code/modules/cargo/packs/medical.dm:185
     public datum_supply_pack_medical_cmoturtlenecks()
     {
-        name = "Chief Medical Officer Turtlenecks";
-        desc = "Contains the CMO's turtleneck and turtleneck skirt.";
+        name = Tt.datum_supply_pack_medical_cmoturtlenecks.Text;
+        desc = Tt.datum_supply_pack_medical_cmoturtlenecks__desc.Text;
         cost = 400;
         access = "cmo";
     }
@@ -5417,8 +5418,8 @@ public partial class datum_supply_pack_medical_arm_implants : datum_supply_pack_
     // tg: code/modules/cargo/packs/medical.dm:195
     public datum_supply_pack_medical_arm_implants()
     {
-        name = "Strong-Arm Implant Set";
-        desc = "A crate containing two implants, which can be surgically implanted to empower the strength of humanoid arms. Warranty void if exposed to electromagnetic pulses.";
+        name = Tt.datum_supply_pack_medical_arm_implants.Text;
+        desc = Tt.datum_supply_pack_medical_arm_implants__desc.Text;
         cost = 1200;
         crate_name = Dm.text("\\improper Strong-Arm implant crate");
         discountable = "rare_discount";
@@ -5439,8 +5440,8 @@ public partial class datum_supply_pack_medical_paperwork_implants : datum_supply
     // tg: code/modules/cargo/packs/medical.dm:203
     public datum_supply_pack_medical_paperwork_implants()
     {
-        name = "Paperwork Implant Set";
-        desc = "A crate containing two implants, which can be surgically implanted to effectivize crewmembers at paperwork. Warranty void if exposed to electromagnetic pulses.";
+        name = Tt.datum_supply_pack_medical_paperwork_implants.Text;
+        desc = Tt.datum_supply_pack_medical_paperwork_implants__desc.Text;
         cost = 600;
         crate_name = "Paperwork implant crate";
         discountable = "rare_discount";
@@ -5461,8 +5462,8 @@ public partial class datum_supply_pack_medical_lost_crew : datum_supply_pack_med
     // tg: code/modules/cargo/packs/medical.dm:211
     public datum_supply_pack_medical_lost_crew()
     {
-        name = "Recovered NT Employee corpse";
-        desc = "We don't have the accomodations to bring them back, could we send them to you? Please revive and employ them. The price is a downpayment, we will reimburse the medical budget once our employee has been alive again for a bit.";
+        name = Tt.datum_supply_pack_medical_lost_crew.Text;
+        desc = Tt.datum_supply_pack_medical_lost_crew__desc.Text;
         cost = 1000;
         crate_name = "body freezer";
         crate_type = typeof(obj_structure_closet_crate_secure_freezer);
@@ -5483,8 +5484,8 @@ public partial class datum_supply_pack_medical_organ_growing : datum_supply_pack
     // tg: code/modules/cargo/packs/medical.dm:220
     public datum_supply_pack_medical_organ_growing()
     {
-        name = "Organ Growing Kit";
-        desc = "All the tools you need to grow organs at home! Besides letting you grow standard organs from tissue samples, you might find mutant cells which can be further proliferated to grow strange properties.";
+        name = Tt.datum_supply_pack_medical_organ_growing.Text;
+        desc = Tt.datum_supply_pack_medical_organ_growing__desc.Text;
         cost = 1000;
         crate_name = "organ growing kit";
     }
@@ -5504,8 +5505,8 @@ public partial class datum_supply_pack_medical_chiral_inversing_buffer : datum_s
     // tg: code/modules/cargo/packs/medical.dm:235
     public datum_supply_pack_medical_chiral_inversing_buffer()
     {
-        name = "Chiral Inversing Buffer Crate";
-        desc = "A crate containing a rare sample of an inversing buffer. It can transform impure reagents into their inverse counterparts when the right conditions are met.";
+        name = Tt.datum_supply_pack_medical_chiral_inversing_buffer.Text;
+        desc = Tt.datum_supply_pack_medical_chiral_inversing_buffer__desc.Text;
         cost = 600;
         crate_name = "chiral inversing buffer crate";
     }
@@ -5525,8 +5526,8 @@ public partial class datum_supply_pack_medical_handheld_crew_monitor : datum_sup
     // tg: code/modules/cargo/packs/medical.dm:243
     public datum_supply_pack_medical_handheld_crew_monitor()
     {
-        name = "Handheld Crew Monitor Crate";
-        desc = "A crate containing three handheld crew monitors";
+        name = Tt.datum_supply_pack_medical_handheld_crew_monitor.Text;
+        desc = Tt.datum_supply_pack_medical_handheld_crew_monitor__desc.Text;
         cost = 514.2857f;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_deforest);
@@ -5547,8 +5548,8 @@ public partial class datum_supply_pack_medical_first_aid_board : datum_supply_pa
     // tg: code/modules/cargo/packs/medical.dm:255
     public datum_supply_pack_medical_first_aid_board()
     {
-        name = "DeForest First Aid Station";
-        desc = "A crate containing a circuit board used to construct a DeForest First Aid Station - a machine designed to treat minor injuries and ailments. Components not included.";
+        name = Tt.datum_supply_pack_medical_first_aid_board.Text;
+        desc = Tt.datum_supply_pack_medical_first_aid_board__desc.Text;
         cost = 1200;
         crate_name = null;
         crate_type = typeof(obj_structure_closet_crate_deforest);
@@ -5593,8 +5594,8 @@ public partial class datum_supply_pack_organic_hydroponics_beekeeping_suits : da
     // tg: code/modules/cargo/packs/organic.dm:10
     public datum_supply_pack_organic_hydroponics_beekeeping_suits()
     {
-        name = "Beekeeper Suit Crate";
-        desc = "Bee business booming? Better be benevolent and boost botany by bestowing bi-Beekeeper-suits! Contains two beekeeper suits and matching headwear.";
+        name = Tt.datum_supply_pack_organic_hydroponics_beekeeping_suits.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_beekeeping_suits__desc.Text;
         cost = 400;
         crate_name = "beekeeper suits";
         crate_type = typeof(obj_structure_closet_crate_hydroponics);
@@ -5615,8 +5616,8 @@ public partial class datum_supply_pack_organic_hydroponics_beekeeping_fullkit : 
     // tg: code/modules/cargo/packs/organic.dm:21
     public datum_supply_pack_organic_hydroponics_beekeeping_fullkit()
     {
-        name = "Beekeeping Starter Crate";
-        desc = "BEES BEES BEES. Contains three honey frames, a beekeeper suit and helmet, flyswatter, bee house, and, of course, a pure-bred Nanotrasen-Standardized Queen Bee!";
+        name = Tt.datum_supply_pack_organic_hydroponics_beekeeping_fullkit.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_beekeeping_fullkit__desc.Text;
         cost = 600;
         crate_name = "beekeeping starter crate";
         crate_type = typeof(obj_structure_closet_crate_hydroponics);
@@ -5637,8 +5638,8 @@ public partial class datum_supply_pack_organic_hydroponics_supplies : datum_supp
     // tg: code/modules/cargo/packs/organic.dm:149
     public datum_supply_pack_organic_hydroponics_supplies()
     {
-        name = "Hydroponics Crate";
-        desc = "Supplies for growing a great garden! Contains two bottles of ammonia, two Plant-B-Gone spray bottles, a hatchet, cultivator, plant analyzer, as well as a pair of leather gloves and a botanist's apron.";
+        name = Tt.datum_supply_pack_organic_hydroponics_supplies.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_supplies__desc.Text;
         cost = 600;
         crate_name = "hydroponics crate";
     }
@@ -5658,8 +5659,8 @@ public partial class datum_supply_pack_organic_hydroponics_hydrotank : datum_sup
     // tg: code/modules/cargo/packs/organic.dm:165
     public datum_supply_pack_organic_hydroponics_hydrotank()
     {
-        name = "Hydroponics Backpack Crate";
-        desc = "Bring on the flood with this high-capacity backpack crate. Contains 500 units of life-giving H2O.";
+        name = Tt.datum_supply_pack_organic_hydroponics_hydrotank.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_hydrotank__desc.Text;
         cost = 400;
         access = "hydroponics";
         crate_name = "hydroponics backpack crate";
@@ -5681,8 +5682,8 @@ public partial class datum_supply_pack_organic_hydroponics_soil_normal : datum_s
     // tg: code/modules/cargo/packs/organic.dm:413
     public datum_supply_pack_organic_hydroponics_soil_normal()
     {
-        name = "NT-Ag Potting Soil Crate";
-        desc = "A crate containing sacks of regular, commercial soil.";
+        name = Tt.datum_supply_pack_organic_hydroponics_soil_normal.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_soil_normal__desc.Text;
         cost = 400;
         crate_name = "potting soil crate";
     }
@@ -5702,8 +5703,8 @@ public partial class datum_supply_pack_organic_hydroponics_soil_vermaculite : da
     // tg: code/modules/cargo/packs/organic.dm:422
     public datum_supply_pack_organic_hydroponics_soil_vermaculite()
     {
-        name = "NT-Ag Vermaculite Crate";
-        desc = "A crate containing sacks of NT-Ag vermaculite. Your favorite expanded mineral!";
+        name = Tt.datum_supply_pack_organic_hydroponics_soil_vermaculite.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_soil_vermaculite__desc.Text;
         cost = 400;
         crate_name = "vermaculite crate";
     }
@@ -5723,8 +5724,8 @@ public partial class datum_supply_pack_organic_hydroponics_soil_gel : datum_supp
     // tg: code/modules/cargo/packs/organic.dm:431
     public datum_supply_pack_organic_hydroponics_soil_gel()
     {
-        name = "NT-Ag Hydrogel Beads Crate";
-        desc = "A crate containing sacks of prehydrated superabsorbent gel beads. Everyone likes some nice beads.";
+        name = Tt.datum_supply_pack_organic_hydroponics_soil_gel.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_soil_gel__desc.Text;
         cost = 400;
         crate_name = "hydrogel beads crate";
     }
@@ -5744,8 +5745,8 @@ public partial class datum_supply_pack_organic_hydroponics_soil_coir : datum_sup
     // tg: code/modules/cargo/packs/organic.dm:441
     public datum_supply_pack_organic_hydroponics_soil_coir()
     {
-        name = "NT-Ag Korta Coir Crate";
-        desc = "A crate containing sacks of korta root coir. Good for starting a mushroom farm!";
+        name = Tt.datum_supply_pack_organic_hydroponics_soil_coir.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_soil_coir__desc.Text;
         cost = 600;
         crate_name = "korta coir crate";
     }
@@ -5765,8 +5766,8 @@ public partial class datum_supply_pack_organic_hydroponics_soil_worm : datum_sup
     // tg: code/modules/cargo/packs/organic.dm:450
     public datum_supply_pack_organic_hydroponics_soil_worm()
     {
-        name = "NT-Ag Worm Castings Crate";
-        desc = "A crate containing sacks of vermicompost. Worms not included! Or?..";
+        name = Tt.datum_supply_pack_organic_hydroponics_soil_worm.Text;
+        desc = Tt.datum_supply_pack_organic_hydroponics_soil_worm__desc.Text;
         cost = 800;
         crate_name = "worm castings crate";
     }
@@ -5798,8 +5799,8 @@ public partial class datum_supply_pack_organic_randomized_chef : datum_supply_pa
     // tg: code/modules/cargo/packs/organic.dm:45
     public datum_supply_pack_organic_randomized_chef()
     {
-        name = "Excellent Meat Crate";
-        desc = "The best cuts in the whole galaxy. Contains a random assortment of exotic meats.";
+        name = Tt.datum_supply_pack_organic_randomized_chef.Text;
+        desc = Tt.datum_supply_pack_organic_randomized_chef__desc.Text;
         cost = 800;
     }
 
@@ -5818,8 +5819,8 @@ public partial class datum_supply_pack_organic_randomized_fruits : datum_supply_
     // tg: code/modules/cargo/packs/organic.dm:63
     public datum_supply_pack_organic_randomized_fruits()
     {
-        name = "Fruit Crate";
-        desc = "Rich in vitamins. Contains a lime, orange, watermelon, apple, berries and a lemon.";
+        name = Tt.datum_supply_pack_organic_randomized_fruits.Text;
+        desc = Tt.datum_supply_pack_organic_randomized_fruits__desc.Text;
         cost = 600;
     }
 
@@ -5838,8 +5839,8 @@ public partial class datum_supply_pack_organic_randomized_vegetables : datum_sup
     // tg: code/modules/cargo/packs/organic.dm:76
     public datum_supply_pack_organic_randomized_vegetables()
     {
-        name = "Vegetables Crate";
-        desc = "Grown in vats. Contains a chili, corn, tomato, potato, carrot, chanterelle, onion, pumpkin, and cucumber.";
+        name = Tt.datum_supply_pack_organic_randomized_vegetables.Text;
+        desc = Tt.datum_supply_pack_organic_randomized_vegetables__desc.Text;
         cost = 360;
     }
 
@@ -5858,8 +5859,8 @@ public partial class datum_supply_pack_organic_exoticseeds : datum_supply_pack_o
     // tg: code/modules/cargo/packs/organic.dm:92
     public datum_supply_pack_organic_exoticseeds()
     {
-        name = "Exotic Seeds Crate";
-        desc = "Any entrepreneuring botanist's dream. Contains twelve different seeds, including one replica-pod seed and two mystery seeds!";
+        name = Tt.datum_supply_pack_organic_exoticseeds.Text;
+        desc = Tt.datum_supply_pack_organic_exoticseeds__desc.Text;
         cost = 600;
         access_view = "hydroponics";
         crate_name = "exotic seeds crate";
@@ -5881,8 +5882,8 @@ public partial class datum_supply_pack_organic_food : datum_supply_pack_organic
     // tg: code/modules/cargo/packs/organic.dm:115
     public datum_supply_pack_organic_food()
     {
-        name = "Food Crate";
-        desc = "Get things cooking with this crate full of useful ingredients! Contains a dozen eggs, three bananas, and some flour, rice, milk, soymilk, salt, pepper, enzyme, sugar, and monkeymeat.";
+        name = Tt.datum_supply_pack_organic_food.Text;
+        desc = Tt.datum_supply_pack_organic_food__desc.Text;
         cost = 400;
         crate_name = "food crate";
     }
@@ -5902,8 +5903,8 @@ public partial class datum_supply_pack_organic_cream_piee : datum_supply_pack_or
     // tg: code/modules/cargo/packs/organic.dm:135
     public datum_supply_pack_organic_cream_piee()
     {
-        name = "High-yield Clown-grade Cream Pie Crate";
-        desc = "Designed by Aussec's Advanced Warfare Research Division, these high-yield, Clown-grade cream pies are powered by a synergy of performance and efficiency. Guaranteed to provide maximum results.";
+        name = Tt.datum_supply_pack_organic_cream_piee.Text;
+        desc = Tt.datum_supply_pack_organic_cream_piee__desc.Text;
         cost = 2400;
         crate_name = "party equipment crate";
         order_flags = 4;
@@ -5936,8 +5937,8 @@ public partial class datum_supply_pack_organic_pizza
     // tg: code/modules/cargo/packs/organic.dm:175
     public datum_supply_pack_organic_pizza()
     {
-        name = "Pizza Crate";
-        desc = "Why visit the kitchen when you can have five random pizzas in a fraction of the time? Best prices this side of the galaxy! All deliveries are guaranteed to be 99% anomaly-free.";
+        name = Tt.datum_supply_pack_organic_pizza.Text;
+        desc = Tt.datum_supply_pack_organic_pizza__desc.Text;
         cost = 2000;
         crate_name = "pizza crate";
     }
@@ -5958,8 +5959,8 @@ public partial class datum_supply_pack_organic_potted_plants : datum_supply_pack
     // tg: code/modules/cargo/packs/organic.dm:274
     public datum_supply_pack_organic_potted_plants()
     {
-        name = "Potted Plants Crate";
-        desc = "Spruce up the station with these lovely plants! Contains a random assortment of five potted plants from Nanotrasen's potted plant research division. Warranty void if thrown.";
+        name = Tt.datum_supply_pack_organic_potted_plants.Text;
+        desc = Tt.datum_supply_pack_organic_potted_plants__desc.Text;
         cost = 300;
         crate_name = "potted plants crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -5980,8 +5981,8 @@ public partial class datum_supply_pack_organic_seeds : datum_supply_pack_organic
     // tg: code/modules/cargo/packs/organic.dm:284
     public datum_supply_pack_organic_seeds()
     {
-        name = "Seeds Crate";
-        desc = "Big things have small beginnings. Contains fifteen different seeds.";
+        name = Tt.datum_supply_pack_organic_seeds.Text;
+        desc = Tt.datum_supply_pack_organic_seeds__desc.Text;
         cost = 400;
         crate_name = "seeds crate";
         crate_type = typeof(obj_structure_closet_crate_hydroponics);
@@ -6002,8 +6003,8 @@ public partial class datum_supply_pack_organic_grill : datum_supply_pack_organic
     // tg: code/modules/cargo/packs/organic.dm:308
     public datum_supply_pack_organic_grill()
     {
-        name = "Grilling Starter Kit";
-        desc = "Hey dad I'm Hungry. Hi Hungry I'm THE NEW GRILLING STARTER KIT ONLY 5000 BUX GET NOW! Contains a grill and fuel.";
+        name = Tt.datum_supply_pack_organic_grill.Text;
+        desc = Tt.datum_supply_pack_organic_grill__desc.Text;
         cost = 800;
         crate_type = typeof(obj_structure_closet_crate);
         crate_name = "grilling starter kit crate";
@@ -6025,8 +6026,8 @@ public partial class datum_supply_pack_organic_grillfuel : datum_supply_pack_org
     // tg: code/modules/cargo/packs/organic.dm:323
     public datum_supply_pack_organic_grillfuel()
     {
-        name = "Grilling Fuel Kit";
-        desc = "Contains propane and propane accessories. (Note: doesn't contain any actual propane.)";
+        name = Tt.datum_supply_pack_organic_grillfuel.Text;
+        desc = Tt.datum_supply_pack_organic_grillfuel__desc.Text;
         cost = 800;
         crate_type = typeof(obj_structure_closet_crate);
         crate_name = "grilling fuel kit crate";
@@ -6048,8 +6049,8 @@ public partial class datum_supply_pack_organic_tiziran_supply : datum_supply_pac
     // tg: code/modules/cargo/packs/organic.dm:335
     public datum_supply_pack_organic_tiziran_supply()
     {
-        name = "Tiziran Supply Box";
-        desc = "A packaged box of supplies from the heart of the Lizard Empire. Contains a selection of Tiziran ingredients and basic foods.";
+        name = Tt.datum_supply_pack_organic_tiziran_supply.Text;
+        desc = Tt.datum_supply_pack_organic_tiziran_supply__desc.Text;
         cost = 600;
         crate_name = Dm.text("\\improper Tiziran Supply box");
         crate_type = typeof(obj_structure_closet_crate_cardboard_tiziran);
@@ -6071,8 +6072,8 @@ public partial class datum_supply_pack_organic_mothic_supply : datum_supply_pack
     // tg: code/modules/cargo/packs/organic.dm:348
     public datum_supply_pack_organic_mothic_supply()
     {
-        name = "Mothic Supply Box";
-        desc = "A packaged box of surplus supplies from the Mothic Fleet. Contains a selection of Mothic ingredients and basic foods.";
+        name = Tt.datum_supply_pack_organic_mothic_supply.Text;
+        desc = Tt.datum_supply_pack_organic_mothic_supply__desc.Text;
         cost = 600;
         crate_name = Dm.text("\\improper Mothic Supply box");
         crate_type = typeof(obj_structure_closet_crate_cardboard_mothic);
@@ -6093,8 +6094,8 @@ public partial class datum_supply_pack_organic_syrup : datum_supply_pack_organic
     // tg: code/modules/cargo/packs/organic.dm:360
     public datum_supply_pack_organic_syrup()
     {
-        name = "Coffee Syrups Box";
-        desc = "A packaged box of various syrups, perfect for making your delicious coffee even more diabetic.";
+        name = Tt.datum_supply_pack_organic_syrup.Text;
+        desc = Tt.datum_supply_pack_organic_syrup__desc.Text;
         cost = 800;
         crate_name = "coffee syrups box";
         crate_type = typeof(obj_structure_closet_crate_cardboard);
@@ -6116,8 +6117,8 @@ public partial class datum_supply_pack_organic_syrup_contraband : datum_supply_p
     public datum_supply_pack_organic_syrup_contraband()
     {
         order_flags = 4;
-        name = "Contraband Syrups Box";
-        desc = "A packaged box containing illegal coffee syrups. Possession of these carries a penalty established in the galactic penal code.";
+        name = Tt.datum_supply_pack_organic_syrup_contraband.Text;
+        desc = Tt.datum_supply_pack_organic_syrup_contraband__desc.Text;
         cost = 1200;
         crate_name = "illegal syrups box";
         crate_type = typeof(obj_structure_closet_crate_cardboard);
@@ -6138,8 +6139,8 @@ public partial class datum_supply_pack_organic_cooking_oil : datum_supply_pack_o
     // tg: code/modules/cargo/packs/organic.dm:383
     public datum_supply_pack_organic_cooking_oil()
     {
-        name = "Cooking Oil Vat";
-        desc = "This high-grade cooking oil can make almost anything edible. From a plasma cutter to a Syndicate bomb, if it fits in the fryer, it's a snack. Contains a vat of cooking oil.";
+        name = Tt.datum_supply_pack_organic_cooking_oil.Text;
+        desc = Tt.datum_supply_pack_organic_cooking_oil__desc.Text;
         cost = 950;
         crate_name = "cooking oil crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -6160,8 +6161,8 @@ public partial class datum_supply_pack_organic_beer_keg : datum_supply_pack_orga
     // tg: code/modules/cargo/packs/organic.dm:393
     public datum_supply_pack_organic_beer_keg()
     {
-        name = "Beer Keg";
-        desc = "The perfect way to start your shift... or end it. Contains a full barrel of Nanotrasen brewed, low-grade alcoholic beverage, perfect for getting loose after a hard day of not dying.";
+        name = Tt.datum_supply_pack_organic_beer_keg.Text;
+        desc = Tt.datum_supply_pack_organic_beer_keg__desc.Text;
         cost = 1250;
         crate_name = "beer keg crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -6182,8 +6183,8 @@ public partial class datum_supply_pack_organic_nutraslop : datum_supply_pack_org
     // tg: code/modules/cargo/packs/organic.dm:403
     public datum_supply_pack_organic_nutraslop()
     {
-        name = "Nutraslop Serving Dish";
-        desc = "A culinary masterpiece created from all of Nanotrasen's previous culinary... innovations. A single bite will transport you back to the taste of yesterday's prison rations. Contains a serving dish filled with Nutraslop.";
+        name = Tt.datum_supply_pack_organic_nutraslop.Text;
+        desc = Tt.datum_supply_pack_organic_nutraslop__desc.Text;
         cost = 800;
         crate_name = "nutraslop serving dish crate";
     }
@@ -6216,8 +6217,8 @@ public partial class datum_supply_pack_science_plasma : datum_supply_pack_scienc
     // tg: code/modules/cargo/packs/science.dm:7
     public datum_supply_pack_science_plasma()
     {
-        name = "Plasma Assembly Crate";
-        desc = "Everything you need to burn something to the ground, this contains three plasma assembly sets. Each set contains a plasma tank, igniter, proximity sensor, and timer! Warranty void if exposed to high temperatures.";
+        name = Tt.datum_supply_pack_science_plasma.Text;
+        desc = Tt.datum_supply_pack_science_plasma__desc.Text;
         cost = 400;
         access = "ordnance";
         access_view = "ordnance";
@@ -6254,8 +6255,8 @@ public partial class datum_supply_pack_science_robotics : datum_supply_pack_scie
     // tg: code/modules/cargo/packs/science.dm:45
     public datum_supply_pack_science_robotics()
     {
-        name = "Robotics Assembly Crate";
-        desc = "The tools you need to replace those finicky humans with a loyal robot army! Contains four proximity sensors, two empty first aid kits, two health analyzers, two red hardhats, two toolboxes, and two cleanbot assemblies!";
+        name = Tt.datum_supply_pack_science_robotics.Text;
+        desc = Tt.datum_supply_pack_science_robotics__desc.Text;
         cost = 600;
         access = "robotics";
         access_view = "robotics";
@@ -6278,8 +6279,8 @@ public partial class datum_supply_pack_science_rped : datum_supply_pack_science
     // tg: code/modules/cargo/packs/science.dm:62
     public datum_supply_pack_science_rped()
     {
-        name = "RPED crate";
-        desc = "Need to rebuild the ORM but science got annihilated after a bomb test? Buy this for the most advanced parts NT can give you.";
+        name = Tt.datum_supply_pack_science_rped.Text;
+        desc = Tt.datum_supply_pack_science_rped__desc.Text;
         cost = 600;
         crate_name = Dm.text("\\improper RPED crate");
     }
@@ -6299,8 +6300,8 @@ public partial class datum_supply_pack_science_shieldwalls : datum_supply_pack_s
     // tg: code/modules/cargo/packs/science.dm:70
     public datum_supply_pack_science_shieldwalls()
     {
-        name = "Shield Generator Crate";
-        desc = "These high powered Shield Wall Generators are guaranteed to keep any unwanted lifeforms on the outside, where they belong! Contains four shield wall generators.";
+        name = Tt.datum_supply_pack_science_shieldwalls.Text;
+        desc = Tt.datum_supply_pack_science_shieldwalls__desc.Text;
         cost = 800;
         access = "teleporter";
         access_view = "teleporter";
@@ -6323,8 +6324,8 @@ public partial class datum_supply_pack_science_transfer_valves : datum_supply_pa
     // tg: code/modules/cargo/packs/science.dm:81
     public datum_supply_pack_science_transfer_valves()
     {
-        name = "Tank Transfer Valves Crate";
-        desc = "The key ingredient for making a lot of people very angry very fast. Contains two tank transfer valves.";
+        name = Tt.datum_supply_pack_science_transfer_valves.Text;
+        desc = Tt.datum_supply_pack_science_transfer_valves__desc.Text;
         cost = 2400;
         access = "rd";
         crate_name = "tank transfer valves crate";
@@ -6347,8 +6348,8 @@ public partial class datum_supply_pack_science_monkey_helmets : datum_supply_pac
     // tg: code/modules/cargo/packs/science.dm:92
     public datum_supply_pack_science_monkey_helmets()
     {
-        name = "Monkey Mind Magnification Helmet crate";
-        desc = "Some research is best done with monkeys, yet sometimes they're just too dumb to complete more complicated tasks. These two helmets should help.";
+        name = Tt.datum_supply_pack_science_monkey_helmets.Text;
+        desc = Tt.datum_supply_pack_science_monkey_helmets__desc.Text;
         cost = 600;
         crate_name = "monkey mind magnification crate";
     }
@@ -6368,8 +6369,8 @@ public partial class datum_supply_pack_science_cytology : datum_supply_pack_scie
     // tg: code/modules/cargo/packs/science.dm:100
     public datum_supply_pack_science_cytology()
     {
-        name = "Cytology supplies crate";
-        desc = "Did out-of-control specimens pulverize xenobiology? Here's some more supplies for further testing. Contains a microscope, biopsy tool, two petri dishes, and a box of swabs.";
+        name = Tt.datum_supply_pack_science_cytology.Text;
+        desc = Tt.datum_supply_pack_science_cytology__desc.Text;
         cost = 600;
         access_view = "xenobiology";
         crate_name = "cytology supplies crate";
@@ -6390,8 +6391,8 @@ public partial class datum_supply_pack_science_mod_core : datum_supply_pack_scie
     // tg: code/modules/cargo/packs/science.dm:116
     public datum_supply_pack_science_mod_core()
     {
-        name = "MOD core Crate";
-        desc = "Three cores, perfect for any MODsuit construction! Naturally Harvested™, of course.";
+        name = Tt.datum_supply_pack_science_mod_core.Text;
+        desc = Tt.datum_supply_pack_science_mod_core__desc.Text;
         cost = 600;
         access = "robotics";
         access_view = "robotics";
@@ -6414,8 +6415,8 @@ public partial class datum_supply_pack_science_gizmo : datum_supply_pack_science
     // tg: code/modules/cargo/packs/science.dm:126
     public datum_supply_pack_science_gizmo()
     {
-        name = "Gizmo research crate";
-        desc = "Three weird science gizmo thinga-majiggers? We don't know what they do.";
+        name = Tt.datum_supply_pack_science_gizmo.Text;
+        desc = Tt.datum_supply_pack_science_gizmo__desc.Text;
         cost = 1000;
         access = "science";
         access_view = "science";
@@ -6450,8 +6451,8 @@ public partial class datum_supply_pack_security_ammo : datum_supply_pack_securit
     // tg: code/modules/cargo/packs/security.dm:7
     public datum_supply_pack_security_ammo()
     {
-        name = "Ammo Crate";
-        desc = "Contains three boxes of beanbag shotgun shells, three boxes of rubbershot shotgun shells and one of each special .38 speedloaders.";
+        name = Tt.datum_supply_pack_security_ammo.Text;
+        desc = Tt.datum_supply_pack_security_ammo__desc.Text;
         cost = 1600;
         access_view = "armory";
         crate_name = "ammo crate";
@@ -6472,8 +6473,8 @@ public partial class datum_supply_pack_security_armor : datum_supply_pack_securi
     // tg: code/modules/cargo/packs/security.dm:21
     public datum_supply_pack_security_armor()
     {
-        name = "Armor Crate";
-        desc = "Three vests of well-rounded, decently-protective armor.";
+        name = Tt.datum_supply_pack_security_armor.Text;
+        desc = Tt.datum_supply_pack_security_armor__desc.Text;
         cost = 600;
         access_view = "security";
         crate_name = "armor crate";
@@ -6494,8 +6495,8 @@ public partial class datum_supply_pack_security_modsuit_plating : datum_supply_p
     // tg: code/modules/cargo/packs/security.dm:29
     public datum_supply_pack_security_modsuit_plating()
     {
-        name = "Security MOD plating";
-        desc = "A single security MOD suit plating";
+        name = Tt.datum_supply_pack_security_modsuit_plating.Text;
+        desc = Tt.datum_supply_pack_security_modsuit_plating__desc.Text;
         cost = 200;
         access_view = "security";
         crate_name = Dm.text("\\improper MOD plating crate");
@@ -6516,8 +6517,8 @@ public partial class datum_supply_pack_security_disabler : datum_supply_pack_sec
     // tg: code/modules/cargo/packs/security.dm:37
     public datum_supply_pack_security_disabler()
     {
-        name = "Disabler Crate";
-        desc = "Three stamina-draining disabler weapons.";
+        name = Tt.datum_supply_pack_security_disabler.Text;
+        desc = Tt.datum_supply_pack_security_disabler__desc.Text;
         cost = 600;
         access_view = "security";
         crate_name = "disabler crate";
@@ -6538,8 +6539,8 @@ public partial class datum_supply_pack_security_forensics : datum_supply_pack_se
     // tg: code/modules/cargo/packs/security.dm:45
     public datum_supply_pack_security_forensics()
     {
-        name = "Forensics Crate";
-        desc = "Stay hot on the criminal's heels with Nanotrasen's Detective Essentials™. Contains a forensics scanner, six evidence bags, camera, special board for evidences, tape recorder, stick of chalk, and of course, a fedora.";
+        name = Tt.datum_supply_pack_security_forensics.Text;
+        desc = Tt.datum_supply_pack_security_forensics__desc.Text;
         cost = 500;
         access_view = "morgue";
         crate_name = "forensics crate";
@@ -6560,8 +6561,8 @@ public partial class datum_supply_pack_security_helmets : datum_supply_pack_secu
     // tg: code/modules/cargo/packs/security.dm:62
     public datum_supply_pack_security_helmets()
     {
-        name = "Helmets Crate";
-        desc = "Contains three standard-issue brain buckets.";
+        name = Tt.datum_supply_pack_security_helmets.Text;
+        desc = Tt.datum_supply_pack_security_helmets__desc.Text;
         cost = 600;
         crate_name = "helmet crate";
     }
@@ -6581,8 +6582,8 @@ public partial class datum_supply_pack_security_securitybarriers : datum_supply_
     // tg: code/modules/cargo/packs/security.dm:69
     public datum_supply_pack_security_securitybarriers()
     {
-        name = "Security Barrier Grenades";
-        desc = "Stem the tide with four Security Barrier grenades.";
+        name = Tt.datum_supply_pack_security_securitybarriers.Text;
+        desc = Tt.datum_supply_pack_security_securitybarriers__desc.Text;
         access_view = "brig";
         cost = 400;
         crate_name = "security barriers crate";
@@ -6603,8 +6604,8 @@ public partial class datum_supply_pack_security_securityclothes : datum_supply_p
     // tg: code/modules/cargo/packs/security.dm:77
     public datum_supply_pack_security_securityclothes()
     {
-        name = "Security Clothing Crate";
-        desc = "Contains appropriate outfits for the station's private security force. Contains outfits for the Warden, Head of Security, and two Security Officers. Each outfit comes with a rank-appropriate jumpsuit, suit, and beret.";
+        name = Tt.datum_supply_pack_security_securityclothes.Text;
+        desc = Tt.datum_supply_pack_security_securityclothes__desc.Text;
         cost = 600;
         access_view = "security";
         crate_name = "security clothing crate";
@@ -6625,8 +6626,8 @@ public partial class datum_supply_pack_security_stingpack : datum_supply_pack_se
     // tg: code/modules/cargo/packs/security.dm:96
     public datum_supply_pack_security_stingpack()
     {
-        name = "Stingbang Grenade Pack";
-        desc = "Contains five \"stingbang\" grenades, perfect for stopping riots and playing morally unthinkable pranks.";
+        name = Tt.datum_supply_pack_security_stingpack.Text;
+        desc = Tt.datum_supply_pack_security_stingpack__desc.Text;
         cost = 1000;
         access_view = "armory";
         crate_name = "stingbang grenade pack crate";
@@ -6647,8 +6648,8 @@ public partial class datum_supply_pack_security_supplies : datum_supply_pack_sec
     // tg: code/modules/cargo/packs/security.dm:105
     public datum_supply_pack_security_supplies()
     {
-        name = "Security Supplies Crate";
-        desc = "Contains seven flashbangs, seven teargas grenades, six flashes, and seven handcuffs.";
+        name = Tt.datum_supply_pack_security_supplies.Text;
+        desc = Tt.datum_supply_pack_security_supplies__desc.Text;
         cost = 700;
         access_view = "armory";
         crate_name = "security supply crate";
@@ -6669,8 +6670,8 @@ public partial class datum_supply_pack_security_maintenance_kits : datum_supply_
     // tg: code/modules/cargo/packs/security.dm:117
     public datum_supply_pack_security_maintenance_kits()
     {
-        name = "Gun Maintenance Kits";
-        desc = "Three gun maintenance kits for the repair and maintenance of a firearm.";
+        name = Tt.datum_supply_pack_security_maintenance_kits.Text;
+        desc = Tt.datum_supply_pack_security_maintenance_kits__desc.Text;
         access_view = "brig";
         cost = 400;
         crate_name = "gun maintenance kit crate";
@@ -6691,8 +6692,8 @@ public partial class datum_supply_pack_security_firingpins : datum_supply_pack_s
     // tg: code/modules/cargo/packs/security.dm:125
     public datum_supply_pack_security_firingpins()
     {
-        name = "Standard Firing Pins Crate";
-        desc = "Upgrade your arsenal with 10 standard firing pins.";
+        name = Tt.datum_supply_pack_security_firingpins.Text;
+        desc = Tt.datum_supply_pack_security_firingpins__desc.Text;
         cost = 800;
         access_view = "armory";
         crate_name = "firing pins crate";
@@ -6713,8 +6714,8 @@ public partial class datum_supply_pack_security_firingpins_paywall : datum_suppl
     // tg: code/modules/cargo/packs/security.dm:133
     public datum_supply_pack_security_firingpins_paywall()
     {
-        name = "Paywall Firing Pins Crate";
-        desc = "Specialized firing pins with a built-in configurable paywall.";
+        name = Tt.datum_supply_pack_security_firingpins_paywall.Text;
+        desc = Tt.datum_supply_pack_security_firingpins_paywall__desc.Text;
         cost = 400;
         access_view = "armory";
         crate_name = "paywall firing pins crate";
@@ -6735,8 +6736,8 @@ public partial class datum_supply_pack_security_justiceinbound : datum_supply_pa
     // tg: code/modules/cargo/packs/security.dm:141
     public datum_supply_pack_security_justiceinbound()
     {
-        name = "Standard Justice Enforcer Crate";
-        desc = "This is it. The Bee's Knees. The Creme of the Crop. The Pick of the Litter. The best of the best of the best. The Crown Jewel of Nanotrasen. The Alpha and the Omega of security headwear. Guaranteed to strike fear into the hearts of each and every criminal aboard the station. Also comes with a security gasmask.";
+        name = Tt.datum_supply_pack_security_justiceinbound.Text;
+        desc = Tt.datum_supply_pack_security_justiceinbound__desc.Text;
         cost = 1200;
         order_flags = 4;
         crate_name = "security clothing crate";
@@ -6758,8 +6759,8 @@ public partial class datum_supply_pack_security_baton : datum_supply_pack_securi
     // tg: code/modules/cargo/packs/security.dm:155
     public datum_supply_pack_security_baton()
     {
-        name = "Stun Batons Crate";
-        desc = "Arm the Civil Protection Forces with three stun batons. Batteries included.";
+        name = Tt.datum_supply_pack_security_baton.Text;
+        desc = Tt.datum_supply_pack_security_baton__desc.Text;
         cost = 600;
         access_view = "security";
         crate_name = "stun baton crate";
@@ -6780,8 +6781,8 @@ public partial class datum_supply_pack_security_wall_flash : datum_supply_pack_s
     // tg: code/modules/cargo/packs/security.dm:163
     public datum_supply_pack_security_wall_flash()
     {
-        name = "Wall-Mounted Flash Crate";
-        desc = "Contains four wall-mounted flashes.";
+        name = Tt.datum_supply_pack_security_wall_flash.Text;
+        desc = Tt.datum_supply_pack_security_wall_flash__desc.Text;
         cost = 400;
         crate_name = "wall-mounted flash crate";
     }
@@ -6801,8 +6802,8 @@ public partial class datum_supply_pack_security_constable : datum_supply_pack_se
     // tg: code/modules/cargo/packs/security.dm:170
     public datum_supply_pack_security_constable()
     {
-        name = "Traditional Equipment Crate";
-        desc = "Spare equipment found in a warehouse. Contains a constable's outfit, whistle, and conversion kit.";
+        name = Tt.datum_supply_pack_security_constable.Text;
+        desc = Tt.datum_supply_pack_security_constable__desc.Text;
         cost = 440;
         order_flags = 4;
         crate_name = "traditional equipment crate";
@@ -6838,8 +6839,8 @@ public partial class datum_supply_pack_security_armory_bulletarmor : datum_suppl
     // tg: code/modules/cargo/packs/security.dm:193
     public datum_supply_pack_security_armory_bulletarmor()
     {
-        name = "Bulletproof Armor Crate";
-        desc = "Contains three sets of bulletproof armor. Guaranteed to reduce a bullet's stopping power by over half.";
+        name = Tt.datum_supply_pack_security_armory_bulletarmor.Text;
+        desc = Tt.datum_supply_pack_security_armory_bulletarmor__desc.Text;
         cost = 600;
         crate_name = "bulletproof armor crate";
     }
@@ -6859,8 +6860,8 @@ public partial class datum_supply_pack_security_armory_bullethelmets : datum_sup
     // tg: code/modules/cargo/packs/security.dm:201
     public datum_supply_pack_security_armory_bullethelmets()
     {
-        name = "Bulletproof Helmets Crate";
-        desc = "Contains three bulletproof helmets.";
+        name = Tt.datum_supply_pack_security_armory_bullethelmets.Text;
+        desc = Tt.datum_supply_pack_security_armory_bullethelmets__desc.Text;
         cost = 600;
         crate_name = "bulletproof helmets crate";
     }
@@ -6880,8 +6881,8 @@ public partial class datum_supply_pack_security_armory_chemimp : datum_supply_pa
     // tg: code/modules/cargo/packs/security.dm:208
     public datum_supply_pack_security_armory_chemimp()
     {
-        name = "Chemical Implants Crate";
-        desc = "Contains five Remote Chemical implants.";
+        name = Tt.datum_supply_pack_security_armory_chemimp.Text;
+        desc = Tt.datum_supply_pack_security_armory_chemimp__desc.Text;
         cost = 700;
         crate_name = "chemical implant crate";
     }
@@ -6901,8 +6902,8 @@ public partial class datum_supply_pack_security_armory_ballistic : datum_supply_
     // tg: code/modules/cargo/packs/security.dm:215
     public datum_supply_pack_security_armory_ballistic()
     {
-        name = "Combat Shotguns Crate";
-        desc = "For when the enemy absolutely needs to be replaced with lead. Contains three Aussec-designed Combat Shotguns, and three Shotgun Bandoliers.";
+        name = Tt.datum_supply_pack_security_armory_ballistic.Text;
+        desc = Tt.datum_supply_pack_security_armory_ballistic__desc.Text;
         cost = 3500;
         crate_name = "combat shotguns crate";
     }
@@ -6922,8 +6923,8 @@ public partial class datum_supply_pack_security_armory_dragnet : datum_supply_pa
     // tg: code/modules/cargo/packs/security.dm:224
     public datum_supply_pack_security_armory_dragnet()
     {
-        name = "DRAGnet Translocation Shotgun Crate";
-        desc = "Contains two \"Dynamic Rapid-Apprehension of the Guilty Network\" translocation shotguns, a recent breakthrough in law enforcement prisoner management technology. Includes a DRAGnet beacon.";
+        name = Tt.datum_supply_pack_security_armory_dragnet.Text;
+        desc = Tt.datum_supply_pack_security_armory_dragnet__desc.Text;
         cost = 3600;
         crate_name = Dm.text("\\improper DRAGnet crate");
     }
@@ -6943,8 +6944,8 @@ public partial class datum_supply_pack_security_armory_energy : datum_supply_pac
     // tg: code/modules/cargo/packs/security.dm:235
     public datum_supply_pack_security_armory_energy()
     {
-        name = "Energy Guns Crate";
-        desc = "Contains three Energy Guns, capable of firing both nonlethal and lethal blasts of light.";
+        name = Tt.datum_supply_pack_security_armory_energy.Text;
+        desc = Tt.datum_supply_pack_security_armory_energy__desc.Text;
         cost = 3600;
         crate_name = "energy gun crate";
         crate_type = typeof(obj_structure_closet_crate_secure_plasma);
@@ -6965,8 +6966,8 @@ public partial class datum_supply_pack_security_armory_laser : datum_supply_pack
     // tg: code/modules/cargo/packs/security.dm:244
     public datum_supply_pack_security_armory_laser()
     {
-        name = "Type 5 Laser Gun Crate";
-        desc = "Contains three Type 5 laser guns, developed by Nanotrasen. For when the going gets tough, you get going with the Type 5 Heat Delivery System. As developed by Nanotrasen.";
+        name = Tt.datum_supply_pack_security_armory_laser.Text;
+        desc = Tt.datum_supply_pack_security_armory_laser__desc.Text;
         cost = 800;
         crate_name = Dm.text("\\improper Type 5 laser crate");
         crate_type = typeof(obj_structure_closet_crate_secure_plasma);
@@ -6987,8 +6988,8 @@ public partial class datum_supply_pack_security_armory_laser_carbine : datum_sup
     // tg: code/modules/cargo/packs/security.dm:253
     public datum_supply_pack_security_armory_laser_carbine()
     {
-        name = "Type 5/R Laser Carbine Crate";
-        desc = "Contains three Type 5R laser carbines, developed by Nanotrasen. Fires a rapid burst of slightly weaker laser projectiles.";
+        name = Tt.datum_supply_pack_security_armory_laser_carbine.Text;
+        desc = Tt.datum_supply_pack_security_armory_laser_carbine__desc.Text;
         cost = 1800;
         crate_name = Dm.text("\\improper Type 5R laser carbine crate");
         crate_type = typeof(obj_structure_closet_crate_secure_plasma);
@@ -7009,8 +7010,8 @@ public partial class datum_supply_pack_security_armory_disabler_smg : datum_supp
     // tg: code/modules/cargo/packs/security.dm:261
     public datum_supply_pack_security_armory_disabler_smg()
     {
-        name = "Disabler SMG Crate";
-        desc = "Contains three disabler SMGs, capable of rapidly firing weak disabler beams.";
+        name = Tt.datum_supply_pack_security_armory_disabler_smg.Text;
+        desc = Tt.datum_supply_pack_security_armory_disabler_smg__desc.Text;
         cost = 1400;
         crate_name = "disabler smg crate";
         crate_type = typeof(obj_structure_closet_crate_secure_plasma);
@@ -7031,8 +7032,8 @@ public partial class datum_supply_pack_security_armory_battle_rifle : datum_supp
     // tg: code/modules/cargo/packs/security.dm:269
     public datum_supply_pack_security_armory_battle_rifle()
     {
-        name = "NT BR-38 Crate";
-        desc = "An experimental energy-based ballistic battle rifle, as developed by Nanotrasen. Only available to Nanotrasen stations for security purposes. DO NOT RESELL TO OUTSIDE COMPANIES. Contains three NT BR-38 rifles and 6 magazines containing .38 Standard.";
+        name = Tt.datum_supply_pack_security_armory_battle_rifle.Text;
+        desc = Tt.datum_supply_pack_security_armory_battle_rifle__desc.Text;
         cost = 20000;
         crate_name = "battle rifle crate";
     }
@@ -7052,8 +7053,8 @@ public partial class datum_supply_pack_security_armory_br_mag : datum_supply_pac
     // tg: code/modules/cargo/packs/security.dm:281
     public datum_supply_pack_security_armory_br_mag()
     {
-        name = "NT BR-38 Magazine Crate";
-        desc = "Six .38 magazines, able to fit into the NT BR-38. Contains two standard magazines, two Hot Shot magazines and two Iceblox magazines.";
+        name = Tt.datum_supply_pack_security_armory_br_mag.Text;
+        desc = Tt.datum_supply_pack_security_armory_br_mag__desc.Text;
         cost = 1400;
         crate_name = ".38 magazine crate";
     }
@@ -7073,8 +7074,8 @@ public partial class datum_supply_pack_security_armory_exileimp : datum_supply_p
     // tg: code/modules/cargo/packs/security.dm:293
     public datum_supply_pack_security_armory_exileimp()
     {
-        name = "Exile Implants Crate";
-        desc = "Contains five Exile implants.";
+        name = Tt.datum_supply_pack_security_armory_exileimp.Text;
+        desc = Tt.datum_supply_pack_security_armory_exileimp__desc.Text;
         cost = 700;
         crate_name = "exile implant crate";
     }
@@ -7094,8 +7095,8 @@ public partial class datum_supply_pack_security_armory_fire : datum_supply_pack_
     // tg: code/modules/cargo/packs/security.dm:300
     public datum_supply_pack_security_armory_fire()
     {
-        name = "Incendiary Weapons Crate";
-        desc = "Burn, baby burn. Contains three incendiary grenades, three plasma canisters, and a flamethrower.";
+        name = Tt.datum_supply_pack_security_armory_fire.Text;
+        desc = Tt.datum_supply_pack_security_armory_fire__desc.Text;
         cost = 1400;
         access = "command";
         crate_name = "incendiary weapons crate";
@@ -7118,8 +7119,8 @@ public partial class datum_supply_pack_security_armory_mindshield : datum_supply
     // tg: code/modules/cargo/packs/security.dm:314
     public datum_supply_pack_security_armory_mindshield()
     {
-        name = "Mindshield Implants Crate";
-        desc = "Prevent against radical thoughts with three Mindshield implants.";
+        name = Tt.datum_supply_pack_security_armory_mindshield.Text;
+        desc = Tt.datum_supply_pack_security_armory_mindshield__desc.Text;
         cost = 1200;
         crate_name = "mindshield implant crate";
     }
@@ -7139,8 +7140,8 @@ public partial class datum_supply_pack_security_armory_trackingimp : datum_suppl
     // tg: code/modules/cargo/packs/security.dm:321
     public datum_supply_pack_security_armory_trackingimp()
     {
-        name = "Tracking Implants Crate";
-        desc = "Contains four tracking implants and three tracking speedloaders of tracing .38 ammo.";
+        name = Tt.datum_supply_pack_security_armory_trackingimp.Text;
+        desc = Tt.datum_supply_pack_security_armory_trackingimp__desc.Text;
         cost = 900;
         crate_name = "tracking implant crate";
     }
@@ -7160,8 +7161,8 @@ public partial class datum_supply_pack_security_armory_laserarmor : datum_supply
     // tg: code/modules/cargo/packs/security.dm:330
     public datum_supply_pack_security_armory_laserarmor()
     {
-        name = "Reflector Vest Crate";
-        desc = "Contains two vests of highly reflective material. Each armor piece diffuses a laser's energy by over half, as well as offering a good chance to reflect the laser entirely.";
+        name = Tt.datum_supply_pack_security_armory_laserarmor.Text;
+        desc = Tt.datum_supply_pack_security_armory_laserarmor__desc.Text;
         cost = 1000;
         crate_name = "reflector vest crate";
         crate_type = typeof(obj_structure_closet_crate_secure_plasma);
@@ -7182,8 +7183,8 @@ public partial class datum_supply_pack_security_armory_riotarmor : datum_supply_
     // tg: code/modules/cargo/packs/security.dm:340
     public datum_supply_pack_security_armory_riotarmor()
     {
-        name = "Riot Armor Crate";
-        desc = "Contains three sets of heavy body armor. Advanced padding protects against close-ranged weaponry, making melee attacks feel only half as potent to the user.";
+        name = Tt.datum_supply_pack_security_armory_riotarmor.Text;
+        desc = Tt.datum_supply_pack_security_armory_riotarmor__desc.Text;
         cost = 1200;
         crate_name = "riot armor crate";
     }
@@ -7203,8 +7204,8 @@ public partial class datum_supply_pack_security_armory_riothelmets : datum_suppl
     // tg: code/modules/cargo/packs/security.dm:349
     public datum_supply_pack_security_armory_riothelmets()
     {
-        name = "Riot Helmets Crate";
-        desc = "Contains three riot helmets.";
+        name = Tt.datum_supply_pack_security_armory_riothelmets.Text;
+        desc = Tt.datum_supply_pack_security_armory_riothelmets__desc.Text;
         cost = 800;
         crate_name = "riot helmets crate";
     }
@@ -7224,8 +7225,8 @@ public partial class datum_supply_pack_security_armory_riotshields : datum_suppl
     // tg: code/modules/cargo/packs/security.dm:356
     public datum_supply_pack_security_armory_riotshields()
     {
-        name = "Riot Shields Crate";
-        desc = "For when the greytide gets really uppity. Contains three riot shields.";
+        name = Tt.datum_supply_pack_security_armory_riotshields.Text;
+        desc = Tt.datum_supply_pack_security_armory_riotshields__desc.Text;
         cost = 1000;
         crate_name = "riot shields crate";
     }
@@ -7245,8 +7246,8 @@ public partial class datum_supply_pack_security_armory_swat : datum_supply_pack_
     // tg: code/modules/cargo/packs/security.dm:363
     public datum_supply_pack_security_armory_swat()
     {
-        name = "SWAT Crate";
-        desc = "Contains two fullbody sets of tough, fireproof suits designed in a joint effort by IS-ERI and Nanotrasen. Each set contains a suit, helmet, mask, combat belt, and gorilla gloves.";
+        name = Tt.datum_supply_pack_security_armory_swat.Text;
+        desc = Tt.datum_supply_pack_security_armory_swat__desc.Text;
         cost = 1400;
         crate_name = "swat crate";
     }
@@ -7266,8 +7267,8 @@ public partial class datum_supply_pack_security_armory_thermal : datum_supply_pa
     // tg: code/modules/cargo/packs/security.dm:377
     public datum_supply_pack_security_armory_thermal()
     {
-        name = "Thermal Pistol Crate";
-        desc = "Contains a pair of holsters each with two experimental thermal pistols, using nanites as the basis for their ammo. Can be shaken to reload.";
+        name = Tt.datum_supply_pack_security_armory_thermal.Text;
+        desc = Tt.datum_supply_pack_security_armory_thermal__desc.Text;
         cost = 2000;
         crate_name = "thermal pistol crate";
     }
@@ -7287,8 +7288,8 @@ public partial class datum_supply_pack_security_armory_mechthermal : datum_suppl
     // tg: code/modules/cargo/packs/security.dm:393
     public datum_supply_pack_security_armory_mechthermal()
     {
-        name = "Heavy Thermal Guns Crate";
-        desc = "Contains two experimental thermal cannons for use by mechs. When used simultaneously, their excess power used to heat and cool the opposing weapon, increasing the reload speed.";
+        name = Tt.datum_supply_pack_security_armory_mechthermal.Text;
+        desc = Tt.datum_supply_pack_security_armory_mechthermal__desc.Text;
         cost = 5000;
         crate_name = "thermal cannons crate";
     }
@@ -7308,8 +7309,8 @@ public partial class datum_supply_pack_security_sunglasses : datum_supply_pack_s
     // tg: code/modules/cargo/packs/security.dm:385
     public datum_supply_pack_security_sunglasses()
     {
-        name = "Sunglasses Crate";
-        desc = "A single pair of flash-proof sunglasses.";
+        name = Tt.datum_supply_pack_security_sunglasses.Text;
+        desc = Tt.datum_supply_pack_security_sunglasses__desc.Text;
         cost = 400;
         access_view = "security";
         crate_name = "sunglasses crate";
@@ -7330,8 +7331,8 @@ public partial class datum_supply_pack_security_blood_worm_testers : datum_suppl
     // tg: code/modules/cargo/packs/security.dm:405
     public datum_supply_pack_security_blood_worm_testers()
     {
-        name = "Hemoparasite Testing Crate";
-        desc = "Contains four single-use hemoparasite testing tools. These devices accurately report whether a patient is inhabited by a hemoparasite, such as the infamous space-faring blood worm. The DeForest Medical Corporation claims no liability for any mental and/or physical trauma caused to patients from the improper use of these devices.";
+        name = Tt.datum_supply_pack_security_blood_worm_testers.Text;
+        desc = Tt.datum_supply_pack_security_blood_worm_testers__desc.Text;
         cost = 10000;
         access_view = "security";
         crate_name = "hemoparasite testing crate";
@@ -7363,8 +7364,8 @@ public partial class datum_supply_pack_service_cargo_supples : datum_supply_pack
     // tg: code/modules/cargo/packs/service.dm:5
     public datum_supply_pack_service_cargo_supples()
     {
-        name = "Cargo Supplies Crate";
-        desc = "Sold everything that wasn't bolted down? You can get right back to work with this crate containing stamps, an export scanner, destination tagger, hand labeler and some package wrapping.";
+        name = Tt.datum_supply_pack_service_cargo_supples.Text;
+        desc = Tt.datum_supply_pack_service_cargo_supples__desc.Text;
         cost = 350;
         crate_name = "cargo supplies crate";
     }
@@ -7384,8 +7385,8 @@ public partial class datum_supply_pack_service_noslipfloor : datum_supply_pack_s
     // tg: code/modules/cargo/packs/service.dm:20
     public datum_supply_pack_service_noslipfloor()
     {
-        name = "High-traction Floor Tiles";
-        desc = "Make slipping a thing of the past with thirty industrial-grade anti-slip floor tiles!";
+        name = Tt.datum_supply_pack_service_noslipfloor.Text;
+        desc = Tt.datum_supply_pack_service_noslipfloor__desc.Text;
         cost = 800;
         access_view = "janitor";
         crate_name = "high-traction floor tiles crate";
@@ -7406,8 +7407,8 @@ public partial class datum_supply_pack_service_janitor : datum_supply_pack_servi
     // tg: code/modules/cargo/packs/service.dm:28
     public datum_supply_pack_service_janitor()
     {
-        name = "Janitorial Supplies Crate";
-        desc = "Fight back against dirt and grime with Nanotrasen's Janitorial Essentials™! Contains three buckets, caution signs, and cleaner grenades. Also has a single mop, broom, spray cleaner, rag, and trash bag.";
+        name = Tt.datum_supply_pack_service_janitor.Text;
+        desc = Tt.datum_supply_pack_service_janitor__desc.Text;
         cost = 400;
         access_view = "janitor";
         crate_name = "janitorial supplies crate";
@@ -7428,8 +7429,8 @@ public partial class datum_supply_pack_service_janitor_janicart : datum_supply_p
     // tg: code/modules/cargo/packs/service.dm:46
     public datum_supply_pack_service_janitor_janicart()
     {
-        name = "Janitorial Cart and Galoshes Crate";
-        desc = "The keystone to any successful janitor. As long as you have feet, this pair of galoshes will keep them firmly planted on the ground. Also contains a janitorial cart.";
+        name = Tt.datum_supply_pack_service_janitor_janicart.Text;
+        desc = Tt.datum_supply_pack_service_janitor_janicart__desc.Text;
         cost = 800;
         crate_name = "janitorial cart crate";
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -7450,8 +7451,8 @@ public partial class datum_supply_pack_service_janitor_janitank : datum_supply_p
     // tg: code/modules/cargo/packs/service.dm:57
     public datum_supply_pack_service_janitor_janitank()
     {
-        name = "Janitor Backpack Crate";
-        desc = "Call forth divine judgement upon dirt and grime with this high capacity janitor backpack. Contains 500 units of station-cleansing cleaner.";
+        name = Tt.datum_supply_pack_service_janitor_janitank.Text;
+        desc = Tt.datum_supply_pack_service_janitor_janitank__desc.Text;
         cost = 400;
         access = "janitor";
         crate_name = "janitor backpack crate";
@@ -7473,8 +7474,8 @@ public partial class datum_supply_pack_service_mule : datum_supply_pack_service
     // tg: code/modules/cargo/packs/service.dm:67
     public datum_supply_pack_service_mule()
     {
-        name = "MULEbot Crate";
-        desc = "Pink-haired Quartermaster not doing her job? Replace her with this tireless worker, today! Contains one MULEbot.";
+        name = Tt.datum_supply_pack_service_mule.Text;
+        desc = Tt.datum_supply_pack_service_mule__desc.Text;
         cost = 800;
         crate_name = Dm.text("\\improper MULEbot Crate");
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -7495,8 +7496,8 @@ public partial class datum_supply_pack_service_party : datum_supply_pack_service
     // tg: code/modules/cargo/packs/service.dm:76
     public datum_supply_pack_service_party()
     {
-        name = "Party Equipment";
-        desc = "Celebrate both life and death on the station with Nanotrasen's Party Essentials™! Contains seven colored glowsticks, six beers, six sodas, two ales, and a bottle of patron, goldschlager, and shaker!";
+        name = Tt.datum_supply_pack_service_party.Text;
+        desc = Tt.datum_supply_pack_service_party__desc.Text;
         cost = 1000;
         crate_name = "party equipment crate";
     }
@@ -7516,8 +7517,8 @@ public partial class datum_supply_pack_service_carpet : datum_supply_pack_servic
     // tg: code/modules/cargo/packs/service.dm:99
     public datum_supply_pack_service_carpet()
     {
-        name = "Premium Carpet Crate";
-        desc = "Iron floor tiles getting on your nerves? These stacks of extra soft carpet will tie any room together. Contains 100 tiles each of regular and black carpet.";
+        name = Tt.datum_supply_pack_service_carpet.Text;
+        desc = Tt.datum_supply_pack_service_carpet__desc.Text;
         cost = 400;
         crate_name = "premium carpet crate";
         discountable = "uncommon_discount";
@@ -7538,8 +7539,8 @@ public partial class datum_supply_pack_service_carpet_exotic : datum_supply_pack
     // tg: code/modules/cargo/packs/service.dm:109
     public datum_supply_pack_service_carpet_exotic()
     {
-        name = "Exotic Carpet Crate";
-        desc = "Exotic carpets straight from Space Russia, for all your decorating needs. Contains 100 tiles each of 8 different flooring patterns.";
+        name = Tt.datum_supply_pack_service_carpet_exotic.Text;
+        desc = Tt.datum_supply_pack_service_carpet_exotic__desc.Text;
         cost = 1600;
         crate_name = "exotic carpet crate";
         discountable = "uncommon_discount";
@@ -7560,8 +7561,8 @@ public partial class datum_supply_pack_service_carpet_neon : datum_supply_pack_s
     // tg: code/modules/cargo/packs/service.dm:126
     public datum_supply_pack_service_carpet_neon()
     {
-        name = "Simple Neon Carpet Crate";
-        desc = "Simple rubbery mats with phosphorescent lining. Contains 120 tiles each of 13 color variants. Limited edition release.";
+        name = Tt.datum_supply_pack_service_carpet_neon.Text;
+        desc = Tt.datum_supply_pack_service_carpet_neon__desc.Text;
         cost = 3000;
         crate_name = "neon carpet crate";
         discountable = "uncommon_discount";
@@ -7582,8 +7583,8 @@ public partial class datum_supply_pack_service_lightbulbs : datum_supply_pack_se
     // tg: code/modules/cargo/packs/service.dm:148
     public datum_supply_pack_service_lightbulbs()
     {
-        name = "Replacement Lights";
-        desc = "May the light of Aether shine upon this station! Or at least, the light of forty-two light tubes and twenty one light bulbs.";
+        name = Tt.datum_supply_pack_service_lightbulbs.Text;
+        desc = Tt.datum_supply_pack_service_lightbulbs__desc.Text;
         cost = 400;
         crate_name = "replacement lights";
     }
@@ -7603,8 +7604,8 @@ public partial class datum_supply_pack_service_minerkit : datum_supply_pack_serv
     // tg: code/modules/cargo/packs/service.dm:156
     public datum_supply_pack_service_minerkit()
     {
-        name = "Shaft Miner Starter Kit";
-        desc = "All the miners died too fast? Assistant wants to get a taste of life off-station? Either way, this kit is the best way to turn a regular crewman into an ore-producing, monster-slaying machine. Contains meson goggles, a pickaxe, advanced mining scanner, cargo headset, ore bag, gasmask, an explorer suit and a miner ID upgrade.";
+        name = Tt.datum_supply_pack_service_minerkit.Text;
+        desc = Tt.datum_supply_pack_service_minerkit__desc.Text;
         cost = 800;
         access = "qm";
         access_view = "mining_station";
@@ -7627,8 +7628,8 @@ public partial class datum_supply_pack_service_survivalknives : datum_supply_pac
     // tg: code/modules/cargo/packs/service.dm:169
     public datum_supply_pack_service_survivalknives()
     {
-        name = "Survival Knives Crate";
-        desc = "Contains three sharpened survival knives. Each knife guaranteed to fit snugly inside any Nanotrasen-standard boot.";
+        name = Tt.datum_supply_pack_service_survivalknives.Text;
+        desc = Tt.datum_supply_pack_service_survivalknives__desc.Text;
         cost = 600;
         crate_name = "survival knife crate";
         crate_type = typeof(obj_structure_closet_crate_cargo_mining);
@@ -7649,8 +7650,8 @@ public partial class datum_supply_pack_service_wedding : datum_supply_pack_servi
     // tg: code/modules/cargo/packs/service.dm:178
     public datum_supply_pack_service_wedding()
     {
-        name = "Wedding Crate";
-        desc = "Everything you need to host a wedding! Now you just need an officiant. Contains a wedding dress, tuxedo, cummerbund, wedding veil, three bouquets, and a bottle of champagne.";
+        name = Tt.datum_supply_pack_service_wedding.Text;
+        desc = Tt.datum_supply_pack_service_wedding__desc.Text;
         cost = 600;
         crate_name = "wedding crate";
     }
@@ -7670,8 +7671,8 @@ public partial class datum_supply_pack_service_greyidbox : datum_supply_pack_ser
     // tg: code/modules/cargo/packs/service.dm:196
     public datum_supply_pack_service_greyidbox()
     {
-        name = "Grey ID Card Multipack Crate";
-        desc = "A convenient crate containing a box of seven cheap ID cards in a handy wallet-sized form factor. Cards come in every colour you can imagine, as long as it's grey.";
+        name = Tt.datum_supply_pack_service_greyidbox.Text;
+        desc = Tt.datum_supply_pack_service_greyidbox__desc.Text;
         cost = 600;
         crate_name = "basic id card crate";
     }
@@ -7691,8 +7692,8 @@ public partial class datum_supply_pack_service_silverid : datum_supply_pack_serv
     // tg: code/modules/cargo/packs/service.dm:205
     public datum_supply_pack_service_silverid()
     {
-        name = "Silver ID Card Crate";
-        desc = "Did we forget to hire any Heads of Staff? Recruit your own with this high value ID card capable of holding advanced levels of access in a handy wallet-sized form factor.";
+        name = Tt.datum_supply_pack_service_silverid.Text;
+        desc = Tt.datum_supply_pack_service_silverid__desc.Text;
         cost = 1400;
         crate_name = "silver id card crate";
     }
@@ -7712,8 +7713,8 @@ public partial class datum_supply_pack_service_emptycrate : datum_supply_pack_se
     // tg: code/modules/cargo/packs/service.dm:213
     public datum_supply_pack_service_emptycrate()
     {
-        name = "Empty Crate";
-        desc = "It's an empty crate, for all your storage needs.";
+        name = Tt.datum_supply_pack_service_emptycrate.Text;
+        desc = Tt.datum_supply_pack_service_emptycrate__desc.Text;
         cost = 280;
         crate_name = "crate";
     }
@@ -7737,8 +7738,8 @@ public partial class datum_supply_pack_service_randomized_donkpockets
     // tg: code/modules/cargo/packs/service.dm:220
     public datum_supply_pack_service_randomized_donkpockets()
     {
-        name = "Donk Pocket Variety Crate";
-        desc = "Featuring a line up of Donk Co.'s most popular pastry! Contains a random assortment of Donk Pocket boxes.";
+        name = Tt.datum_supply_pack_service_randomized_donkpockets.Text;
+        desc = Tt.datum_supply_pack_service_randomized_donkpockets__desc.Text;
         cost = 800;
         crate_name = "donk pocket crate";
         crate_type = typeof(obj_structure_closet_crate_freezer_food);
@@ -7759,8 +7760,8 @@ public partial class datum_supply_pack_service_randomized_ready_donk
     // tg: code/modules/cargo/packs/service.dm:239
     public datum_supply_pack_service_randomized_ready_donk()
     {
-        name = "Ready-Donk Variety Crate";
-        desc = "Featuring a line up of Donk Co.'s fan-favourite microwave meal! Contains a random assortment of Ready Donk products.";
+        name = Tt.datum_supply_pack_service_randomized_ready_donk.Text;
+        desc = Tt.datum_supply_pack_service_randomized_ready_donk__desc.Text;
         cost = 600;
         crate_name = Dm.text("\\improper Ready-Donk crate");
         crate_type = typeof(obj_structure_closet_crate_freezer_donk);
@@ -7782,8 +7783,8 @@ public partial class datum_supply_pack_service_coffeekit : datum_supply_pack_ser
     // tg: code/modules/cargo/packs/service.dm:261
     public datum_supply_pack_service_coffeekit()
     {
-        name = "Coffee Equipment Crate";
-        desc = "A complete kit to setup your own cozy coffee shop, the coffeemaker is for some reason not included.";
+        name = Tt.datum_supply_pack_service_coffeekit.Text;
+        desc = Tt.datum_supply_pack_service_coffeekit__desc.Text;
         cost = 800;
         crate_name = "coffee equipment crate";
         crate_type = typeof(obj_structure_closet_crate_robust);
@@ -7805,8 +7806,8 @@ public partial class datum_supply_pack_service_coffeemaker : datum_supply_pack_s
     // tg: code/modules/cargo/packs/service.dm:280
     public datum_supply_pack_service_coffeemaker()
     {
-        name = "Impressa Coffeemaker Crate";
-        desc = "An assembled Impressa model coffeemaker.";
+        name = Tt.datum_supply_pack_service_coffeemaker.Text;
+        desc = Tt.datum_supply_pack_service_coffeemaker__desc.Text;
         cost = 800;
         crate_name = "coffeemaker crate";
         crate_type = typeof(obj_structure_closet_crate_large);
@@ -7828,8 +7829,8 @@ public partial class datum_supply_pack_service_bar_sign : datum_supply_pack_serv
     // tg: code/modules/cargo/packs/service.dm:290
     public datum_supply_pack_service_bar_sign()
     {
-        name = "Bar Sign Replacement Kit";
-        desc = "A replacement bar sign, perfect for drawing in customers to your bar, tavern, inn, nightclub, or even coffeehouse!";
+        name = Tt.datum_supply_pack_service_bar_sign.Text;
+        desc = Tt.datum_supply_pack_service_bar_sign__desc.Text;
         cost = 2800;
         crate_name = "bar sign crate";
         discountable = "rare_discount";
@@ -7850,8 +7851,8 @@ public partial class datum_supply_pack_service_bowmaking : datum_supply_pack_ser
     // tg: code/modules/cargo/packs/service.dm:298
     public datum_supply_pack_service_bowmaking()
     {
-        name = "Fletching and Bow-Making Starter Kit";
-        desc = "A fairly outdated copy of 'Whittle Me This: Fletching for the Modern Spacer', along with some useful materials. For those looking to get into bow-making, or give their LARPing a little more edge, you can't go wrong. Also has instructions for making violins.";
+        name = Tt.datum_supply_pack_service_bowmaking.Text;
+        desc = Tt.datum_supply_pack_service_bowmaking__desc.Text;
         cost = 1000;
         crate_name = "bowmaking starter kit crate";
         crate_type = typeof(obj_structure_closet_crate_wooden);
@@ -7872,8 +7873,8 @@ public partial class datum_supply_pack_service_mousetraps : datum_supply_pack_se
     // tg: code/modules/cargo/packs/service.dm:312
     public datum_supply_pack_service_mousetraps()
     {
-        name = "Pest-B-Gon Mousetraps";
-        desc = "Three boxes of handy little spring-loaded traps for catching pesty rodents. Keep out of reach of children!";
+        name = Tt.datum_supply_pack_service_mousetraps.Text;
+        desc = Tt.datum_supply_pack_service_mousetraps__desc.Text;
         cost = 400;
         crate_name = "mousetraps crate";
     }
@@ -7893,8 +7894,8 @@ public partial class datum_supply_pack_service_boombox : datum_supply_pack_servi
     // tg: code/modules/cargo/packs/service.dm:319
     public datum_supply_pack_service_boombox()
     {
-        name = "MC Starter Kit & Boombox";
-        desc = "A top of the line, Nanomusic boombox. Can play specialized music tapedecks for you, and possibly even your coworkers, to enjoy. Comes with a free demo tape.";
+        name = Tt.datum_supply_pack_service_boombox.Text;
+        desc = Tt.datum_supply_pack_service_boombox__desc.Text;
         cost = 600;
         crate_name = "boombox crate";
     }
@@ -7925,8 +7926,8 @@ public partial class datum_supply_pack_vending_bartending : datum_supply_pack_ve
     // tg: code/modules/cargo/packs/vending_restock.dm:5
     public datum_supply_pack_vending_bartending()
     {
-        name = "Booze-o-mat and Coffee Supply Crate";
-        desc = "Bring on the booze and coffee vending machine refills.";
+        name = Tt.datum_supply_pack_vending_bartending.Text;
+        desc = Tt.datum_supply_pack_vending_bartending__desc.Text;
         cost = 400;
         crate_name = "bartending supply crate";
     }
@@ -7946,8 +7947,8 @@ public partial class datum_supply_pack_vending_cigarette : datum_supply_pack_ven
     // tg: code/modules/cargo/packs/vending_restock.dm:14
     public datum_supply_pack_vending_cigarette()
     {
-        name = "Cigarette Supply Crate";
-        desc = "Don't believe the reports - smoke today! Contains a cigarette vending machine refill.";
+        name = Tt.datum_supply_pack_vending_cigarette.Text;
+        desc = Tt.datum_supply_pack_vending_cigarette__desc.Text;
         cost = 400;
         crate_name = "cigarette supply crate";
         crate_type = typeof(obj_structure_closet_crate_robust);
@@ -7972,8 +7973,8 @@ public partial class datum_supply_pack_vending_science_cytopro : datum_supply_pa
     // tg: code/modules/cargo/packs/vending_restock.dm:23
     public datum_supply_pack_vending_science_cytopro()
     {
-        name = "Cytology Vendor Supply Crate";
-        desc = "For all your vat-growing needs! Contains a CytoPro machine refill.";
+        name = Tt.datum_supply_pack_vending_science_cytopro.Text;
+        desc = Tt.datum_supply_pack_vending_science_cytopro__desc.Text;
         cost = 600;
         crate_name = "cytopro supply crate";
     }
@@ -7993,8 +7994,8 @@ public partial class datum_supply_pack_vending_science_modularpc : datum_supply_
     // tg: code/modules/cargo/packs/vending_restock.dm:37
     public datum_supply_pack_vending_science_modularpc()
     {
-        name = "Deluxe Silicate Selections Restock";
-        desc = "What's a computer? Contains a Deluxe Silicate Selections restocking unit.";
+        name = Tt.datum_supply_pack_vending_science_modularpc.Text;
+        desc = Tt.datum_supply_pack_vending_science_modularpc__desc.Text;
         cost = 600;
         crate_name = "computer supply crate";
     }
@@ -8014,8 +8015,8 @@ public partial class datum_supply_pack_vending_dinnerware : datum_supply_pack_ve
     // tg: code/modules/cargo/packs/vending_restock.dm:30
     public datum_supply_pack_vending_dinnerware()
     {
-        name = "Dinnerware Supply Crate";
-        desc = "More knives for the chef.";
+        name = Tt.datum_supply_pack_vending_dinnerware.Text;
+        desc = Tt.datum_supply_pack_vending_dinnerware__desc.Text;
         cost = 400;
         crate_name = "dinnerware supply crate";
     }
@@ -8035,8 +8036,8 @@ public partial class datum_supply_pack_vending_engivend : datum_supply_pack_vend
     // tg: code/modules/cargo/packs/vending_restock.dm:44
     public datum_supply_pack_vending_engivend()
     {
-        name = "EngiVend Supply Crate";
-        desc = "The engineers are out of metal foam grenades? This should help.";
+        name = Tt.datum_supply_pack_vending_engivend.Text;
+        desc = Tt.datum_supply_pack_vending_engivend__desc.Text;
         cost = 600;
         crate_name = "engineering supply crate";
     }
@@ -8056,8 +8057,8 @@ public partial class datum_supply_pack_vending_games : datum_supply_pack_vending
     // tg: code/modules/cargo/packs/vending_restock.dm:51
     public datum_supply_pack_vending_games()
     {
-        name = "Games Supply Crate";
-        desc = "Get your game on with this game vending machine refill.";
+        name = Tt.datum_supply_pack_vending_games.Text;
+        desc = Tt.datum_supply_pack_vending_games__desc.Text;
         cost = 400;
         crate_name = "games supply crate";
         crate_type = typeof(obj_structure_closet_crate);
@@ -8078,8 +8079,8 @@ public partial class datum_supply_pack_vending_hydro_refills : datum_supply_pack
     // tg: code/modules/cargo/packs/vending_restock.dm:59
     public datum_supply_pack_vending_hydro_refills()
     {
-        name = "Hydroponics Vending Machines Refills";
-        desc = "When the clown takes all the banana seeds. Contains a NutriMax refill and a MegaSeed Servitor refill.";
+        name = Tt.datum_supply_pack_vending_hydro_refills.Text;
+        desc = Tt.datum_supply_pack_vending_hydro_refills__desc.Text;
         cost = 800;
         crate_type = typeof(obj_structure_closet_crate);
         crate_name = "hydroponics supply crate";
@@ -8100,8 +8101,8 @@ public partial class datum_supply_pack_vending_imported : datum_supply_pack_vend
     // tg: code/modules/cargo/packs/vending_restock.dm:70
     public datum_supply_pack_vending_imported()
     {
-        name = "Imported Vending Machines";
-        desc = "Vending machines famous in other parts of the galaxy.";
+        name = Tt.datum_supply_pack_vending_imported.Text;
+        desc = Tt.datum_supply_pack_vending_imported__desc.Text;
         cost = 1000;
         crate_name = "unlabeled supply crate";
     }
@@ -8121,8 +8122,8 @@ public partial class datum_supply_pack_vending_medical : datum_supply_pack_vendi
     // tg: code/modules/cargo/packs/vending_restock.dm:81
     public datum_supply_pack_vending_medical()
     {
-        name = "Medical Vending Crate";
-        desc = "Contains one NanoMed Plus refill, one NanoDrug Plus refill, and one wall-mounted NanoMed refill.";
+        name = Tt.datum_supply_pack_vending_medical.Text;
+        desc = Tt.datum_supply_pack_vending_medical__desc.Text;
         cost = 700;
         crate_name = "medical vending crate";
     }
@@ -8142,8 +8143,8 @@ public partial class datum_supply_pack_vending_ptech : datum_supply_pack_vending
     // tg: code/modules/cargo/packs/vending_restock.dm:92
     public datum_supply_pack_vending_ptech()
     {
-        name = "PTech Supply Crate";
-        desc = "Not enough cartridges after half the crew lost their PDA to explosions? This may fix it.";
+        name = Tt.datum_supply_pack_vending_ptech.Text;
+        desc = Tt.datum_supply_pack_vending_ptech__desc.Text;
         cost = 500;
         crate_name = Dm.text("\\improper PTech supply crate");
     }
@@ -8163,8 +8164,8 @@ public partial class datum_supply_pack_vending_sectech : datum_supply_pack_vendi
     // tg: code/modules/cargo/packs/vending_restock.dm:100
     public datum_supply_pack_vending_sectech()
     {
-        name = "SecTech Supply Crate";
-        desc = "Officer Paul bought all the donuts? Then refill the security vendor with this crate.";
+        name = Tt.datum_supply_pack_vending_sectech.Text;
+        desc = Tt.datum_supply_pack_vending_sectech__desc.Text;
         cost = 600;
         access = "security";
         crate_name = Dm.text("\\improper SecTech supply crate");
@@ -8186,8 +8187,8 @@ public partial class datum_supply_pack_vending_snack : datum_supply_pack_vending
     // tg: code/modules/cargo/packs/vending_restock.dm:110
     public datum_supply_pack_vending_snack()
     {
-        name = "Snack Supply Crate";
-        desc = "One vending machine refill of cavity-bringin' goodness! The number one dentist recommended order!";
+        name = Tt.datum_supply_pack_vending_snack.Text;
+        desc = Tt.datum_supply_pack_vending_snack__desc.Text;
         cost = 400;
         crate_name = "snacks supply crate";
         crate_type = typeof(obj_structure_closet_crate_robust);
@@ -8208,8 +8209,8 @@ public partial class datum_supply_pack_vending_cola : datum_supply_pack_vending
     // tg: code/modules/cargo/packs/vending_restock.dm:119
     public datum_supply_pack_vending_cola()
     {
-        name = "Softdrinks Supply Crate";
-        desc = "Got whacked by a toolbox, but you still have those pesky teeth? Get rid of those pearly whites with this soda machine refill, today!";
+        name = Tt.datum_supply_pack_vending_cola.Text;
+        desc = Tt.datum_supply_pack_vending_cola__desc.Text;
         cost = 400;
         crate_name = "soft drinks supply crate";
     }
@@ -8229,8 +8230,8 @@ public partial class datum_supply_pack_vending_vendomat : datum_supply_pack_vend
     // tg: code/modules/cargo/packs/vending_restock.dm:127
     public datum_supply_pack_vending_vendomat()
     {
-        name = "Part-Mart & YouTool Supply Crate";
-        desc = "More tools for your IED testing facility.";
+        name = Tt.datum_supply_pack_vending_vendomat.Text;
+        desc = Tt.datum_supply_pack_vending_vendomat__desc.Text;
         cost = 600;
         crate_name = Dm.text("\\improper Part-Mart & YouTool supply crate");
     }
@@ -8250,8 +8251,8 @@ public partial class datum_supply_pack_vending_clothesmate : datum_supply_pack_v
     // tg: code/modules/cargo/packs/vending_restock.dm:136
     public datum_supply_pack_vending_clothesmate()
     {
-        name = "ClothesMate Supply Crate";
-        desc = "Out of cowboy boots? Buy this crate.";
+        name = Tt.datum_supply_pack_vending_clothesmate.Text;
+        desc = Tt.datum_supply_pack_vending_clothesmate__desc.Text;
         cost = 400;
         crate_name = Dm.text("\\improper ClothesMate supply crate");
     }
@@ -8275,8 +8276,8 @@ public partial class datum_supply_pack_vending_wardrobes_autodrobe : datum_suppl
     // tg: code/modules/cargo/packs/vending_restock.dm:146
     public datum_supply_pack_vending_wardrobes_autodrobe()
     {
-        name = "Autodrobe Supply Crate";
-        desc = "Autodrobe missing your favorite dress? Solve that issue today with this autodrobe refill.";
+        name = Tt.datum_supply_pack_vending_wardrobes_autodrobe.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_autodrobe__desc.Text;
         cost = 400;
         crate_name = "autodrobe supply crate";
     }
@@ -8296,8 +8297,8 @@ public partial class datum_supply_pack_vending_wardrobes_cargo : datum_supply_pa
     // tg: code/modules/cargo/packs/vending_restock.dm:154
     public datum_supply_pack_vending_wardrobes_cargo()
     {
-        name = "Cargo Wardrobe Supply Crate";
-        desc = "This crate contains a refill for the CargoDrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_cargo.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_cargo__desc.Text;
         cost = 300;
         crate_name = "cargo department supply crate";
     }
@@ -8317,8 +8318,8 @@ public partial class datum_supply_pack_vending_wardrobes_engineering : datum_sup
     // tg: code/modules/cargo/packs/vending_restock.dm:161
     public datum_supply_pack_vending_wardrobes_engineering()
     {
-        name = "Engineering Wardrobe Supply Crate";
-        desc = "This crate contains refills for the EngiDrobe and AtmosDrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_engineering.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_engineering__desc.Text;
         cost = 600;
         crate_name = "engineering department wardrobe supply crate";
     }
@@ -8338,8 +8339,8 @@ public partial class datum_supply_pack_vending_wardrobes_general : datum_supply_
     // tg: code/modules/cargo/packs/vending_restock.dm:170
     public datum_supply_pack_vending_wardrobes_general()
     {
-        name = "General Wardrobes Supply Crate";
-        desc = "This crate contains refills for the CuraDrobe, BarDrobe, ChefDrobe and ChapDrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_general.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_general__desc.Text;
         cost = 1200;
         crate_name = "general wardrobes vendor refills";
     }
@@ -8359,8 +8360,8 @@ public partial class datum_supply_pack_vending_wardrobes_hydroponics : datum_sup
     // tg: code/modules/cargo/packs/vending_restock.dm:182
     public datum_supply_pack_vending_wardrobes_hydroponics()
     {
-        name = "Hydrobe Supply Crate";
-        desc = "This crate contains a refill for the Hydrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_hydroponics.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_hydroponics__desc.Text;
         cost = 300;
         crate_name = "hydrobe supply crate";
     }
@@ -8380,8 +8381,8 @@ public partial class datum_supply_pack_vending_wardrobes_janitor : datum_supply_
     // tg: code/modules/cargo/packs/vending_restock.dm:189
     public datum_supply_pack_vending_wardrobes_janitor()
     {
-        name = "JaniDrobe Supply Crate";
-        desc = "This crate contains a refill for the JaniDrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_janitor.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_janitor__desc.Text;
         cost = 300;
         crate_name = "janidrobe supply crate";
     }
@@ -8401,8 +8402,8 @@ public partial class datum_supply_pack_vending_wardrobes_medical : datum_supply_
     // tg: code/modules/cargo/packs/vending_restock.dm:196
     public datum_supply_pack_vending_wardrobes_medical()
     {
-        name = "Medical Wardrobe Supply Crate";
-        desc = "This crate contains refills for the MediDrobe, ChemDrobe, ViroDrobe, and MortiDrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_medical.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_medical__desc.Text;
         cost = 1200;
         crate_name = "medical department wardrobe supply crate";
     }
@@ -8422,8 +8423,8 @@ public partial class datum_supply_pack_vending_wardrobes_science : datum_supply_
     // tg: code/modules/cargo/packs/vending_restock.dm:208
     public datum_supply_pack_vending_wardrobes_science()
     {
-        name = "Science Wardrobe Supply Crate";
-        desc = "This crate contains refills for the SciDrobe, GeneDrobe, and RoboDrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_science.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_science__desc.Text;
         cost = 900;
         crate_name = "science department wardrobe supply crate";
     }
@@ -8443,8 +8444,8 @@ public partial class datum_supply_pack_vending_wardrobes_security : datum_supply
     // tg: code/modules/cargo/packs/vending_restock.dm:219
     public datum_supply_pack_vending_wardrobes_security()
     {
-        name = "Security Wardrobe Supply Crate";
-        desc = "This crate contains refills for the SecDrobe, DetDrobe and LawDrobe.";
+        name = Tt.datum_supply_pack_vending_wardrobes_security.Text;
+        desc = Tt.datum_supply_pack_vending_wardrobes_security__desc.Text;
         cost = 800;
         crate_name = "security department supply crate";
     }

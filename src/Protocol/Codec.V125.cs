@@ -50,6 +50,8 @@ public static partial class Codec
                 w.WriteString(arg.Gender, TextRecords.MaxGenderBytes);
             if (arg.Kind == TextArgKind.Nested)
                 WriteRecord(ref w, arg.Nested, depth + 1);
+            if (arg.Kind == TextArgKind.Name)
+                w.WriteUInt64(arg.Key);
         }
     }
 
@@ -100,7 +102,8 @@ public static partial class Codec
             float number = kind == TextArgKind.Number ? r.ReadSingle() : 0;
             string gender = kind is TextArgKind.Name or TextArgKind.Nested ? r.ReadString(TextRecords.MaxGenderBytes) : null;
             TextRecord nested = kind == TextArgKind.Nested ? ReadRecord(ref r, depth + 1) : null;
-            args[i] = new TextArg(kind, text, number, string.IsNullOrEmpty(gender) ? null : gender, nested);
+            ulong nameKey = kind == TextArgKind.Name ? r.ReadUInt64() : 0;
+            args[i] = new TextArg(kind, text, number, string.IsNullOrEmpty(gender) ? null : gender, nested, nameKey);
         }
         return new TextRecord(key, args);
     }

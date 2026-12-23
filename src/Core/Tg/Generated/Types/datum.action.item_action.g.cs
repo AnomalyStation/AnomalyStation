@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_action_item_action;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class datum_action_item_action
     // tg: code/datums/actions/item_action.dm:3
     public datum_action_item_action()
     {
-        name = "Item Action";
+        name = Tt.datum_action_item_action.Text;
         check_flags = 25;
         button_icon_state = null;
     }
@@ -29,7 +30,7 @@ public partial class datum_action_item_action_adjust
     // tg: code/datums/actions/items/adjust.dm:2
     public datum_action_item_action_adjust()
     {
-        name = "Adjust Item";
+        name = Tt.datum_action_item_action_adjust.Text;
     }
 }
 
@@ -40,7 +41,7 @@ public partial class datum_action_item_action_adjust_style
     // tg: code/datums/actions/items/adjust.dm:17
     public datum_action_item_action_adjust_style()
     {
-        name = "Adjust Item Style";
+        name = Tt.datum_action_item_action_adjust_style.Text;
     }
 }
 
@@ -51,7 +52,7 @@ public partial class datum_action_item_action_adjust_visor
     // tg: code/datums/actions/items/adjust.dm:25
     public datum_action_item_action_adjust_visor()
     {
-        name = "Adjust Visor";
+        name = Tt.datum_action_item_action_adjust_visor.Text;
     }
 }
 
@@ -62,7 +63,7 @@ public partial class datum_action_item_action_zoom_speed_action : datum_action_i
     // tg: code/datums/actions/items/beam_rifle.dm:3
     public datum_action_item_action_zoom_speed_action()
     {
-        name = "Toggle Zooming Speed";
+        name = Tt.datum_action_item_action_zoom_speed_action.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "projectile";
         background_icon_state = "bg_tech";
@@ -77,7 +78,7 @@ public partial class datum_action_item_action_zoom_lock_action : datum_action_it
     // tg: code/datums/actions/items/beam_rifle.dm:10
     public datum_action_item_action_zoom_lock_action()
     {
-        name = "Switch Zoom Mode";
+        name = Tt.datum_action_item_action_zoom_lock_action.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "zoom_mode";
         background_icon_state = "bg_tech";
@@ -92,8 +93,8 @@ public partial class datum_action_item_action_berserk_mode
     // tg: code/datums/actions/items/beserk.dm:2
     public datum_action_item_action_berserk_mode()
     {
-        name = "Berserk";
-        desc = "Increase your movement and melee speed while also increasing your melee armor for a short amount of time.";
+        name = Tt.datum_action_item_action_berserk_mode.Text;
+        desc = Tt.datum_action_item_action_berserk_mode__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "berserk_mode";
         background_icon_state = "bg_demon";
@@ -108,8 +109,8 @@ public partial class datum_action_item_action_bhop : datum_action_item_action
     // tg: code/datums/actions/items/boot_dash.dm:3
     public datum_action_item_action_bhop()
     {
-        name = "Activate Jump Boots";
-        desc = "Activates the jump boot's internal propulsion system, allowing the user to dash over 4-wide gaps.";
+        name = Tt.datum_action_item_action_bhop.Text;
+        desc = Tt.datum_action_item_action_bhop__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "jetboot";
     }
@@ -122,8 +123,8 @@ public partial class datum_action_item_action_bhop_brocket : datum_action_item_a
     // tg: code/datums/actions/items/boot_dash.dm:9
     public datum_action_item_action_bhop_brocket()
     {
-        name = "Activate Rocket Boots";
-        desc = "Activates the boot's rocket propulsion system, allowing the user to hurl themselves great distances.";
+        name = Tt.datum_action_item_action_bhop_brocket.Text;
+        desc = Tt.datum_action_item_action_bhop_brocket__desc.Text;
     }
 }
 
@@ -134,8 +135,8 @@ public partial class datum_action_item_action_cult_dagger
     // tg: code/datums/actions/items/cult_dagger.dm:3
     public datum_action_item_action_cult_dagger()
     {
-        name = "Draw Blood Rune";
-        desc = "Use the ritual dagger to create a powerful blood rune";
+        name = Tt.datum_action_item_action_cult_dagger.Text;
+        desc = Tt.datum_action_item_action_cult_dagger__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
         button_icon_state = "draw";
         buttontooltipstyle = "cult";
@@ -155,8 +156,8 @@ public partial class datum_action_item_action_toggle_flight
     // tg: code/datums/actions/items/flight.dm:3
     public datum_action_item_action_toggle_flight()
     {
-        name = "Activate Flight Jets";
-        desc = "Activates the jet boot's miniturized rocket thrusters, allowing for sustained flight.";
+        name = Tt.datum_action_item_action_toggle_flight.Text;
+        desc = Tt.datum_action_item_action_toggle_flight__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "jet_boot_toggle";
     }
@@ -180,7 +181,7 @@ public partial class datum_action_item_action_hands_free_activate : datum_action
     // tg: code/datums/actions/items/hands_free.dm:5
     public datum_action_item_action_hands_free_activate()
     {
-        name = "Activate";
+        name = Tt.datum_action_item_action_hands_free_activate.Text;
     }
 }
 
@@ -191,7 +192,7 @@ public partial class datum_action_item_action_hands_free_shift_nerves : datum_ac
     // tg: code/datums/actions/items/hands_free.dm:8
     public datum_action_item_action_hands_free_shift_nerves()
     {
-        name = "Shift Nerves";
+        name = Tt.datum_action_item_action_hands_free_shift_nerves.Text;
     }
 }
 
@@ -202,8 +203,8 @@ public partial class datum_action_item_action_hands_free_moth_googles : datum_ac
     // tg: code/datums/actions/items/hands_free.dm:11
     public datum_action_item_action_hands_free_moth_googles()
     {
-        name = "Toggle Zoom";
-        desc = "Look further out with the help of your mothic googles.";
+        name = Tt.datum_action_item_action_hands_free_moth_googles.Text;
+        desc = Tt.datum_action_item_action_hands_free_moth_googles__desc.Text;
     }
 }
 
@@ -215,8 +216,8 @@ public partial class datum_action_item_action_hands_free_memento_mori
     public datum_action_item_action_hands_free_memento_mori()
     {
         check_flags = 0;
-        name = "Memento Mori";
-        desc = "Bind your life to the pendant.";
+        name = Tt.datum_action_item_action_hands_free_memento_mori.Text;
+        desc = Tt.datum_action_item_action_hands_free_memento_mori__desc.Text;
     }
 }
 
@@ -227,7 +228,7 @@ public partial class datum_action_item_action_organ_action
     // tg: code/datums/actions/items/organ_action.dm:2
     public datum_action_item_action_organ_action()
     {
-        name = "Organ Action";
+        name = Tt.datum_action_item_action_organ_action.Text;
         check_flags = 8;
     }
 }
@@ -239,7 +240,7 @@ public partial class datum_action_item_action_organ_action_toggle
     // tg: code/datums/actions/items/organ_action.dm:12
     public datum_action_item_action_organ_action_toggle()
     {
-        name = "Toggle Organ";
+        name = Tt.datum_action_item_action_organ_action_toggle.Text;
     }
 }
 
@@ -250,7 +251,7 @@ public partial class datum_action_item_action_organ_action_toggle_toolkit : datu
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:97
     public datum_action_item_action_organ_action_toggle_toolkit()
     {
-        desc = "You can also activate your empty hand or the tool in your hand to open the tools radial menu.";
+        desc = Tt.datum_action_item_action_organ_action_toggle_toolkit__desc.Text;
     }
 }
 
@@ -261,7 +262,7 @@ public partial class datum_action_item_action_organ_action_use
     // tg: code/datums/actions/items/organ_action.dm:20
     public datum_action_item_action_organ_action_use()
     {
-        name = "Use Organ";
+        name = Tt.datum_action_item_action_organ_action_use.Text;
     }
 }
 
@@ -278,7 +279,7 @@ public partial class datum_action_item_action_organ_action_go_feral
     // tg: code/datums/actions/items/organ_action.dm:28
     public datum_action_item_action_organ_action_go_feral()
     {
-        name = "Go Feral";
+        name = Tt.datum_action_item_action_organ_action_go_feral.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "feral_mode_off";
     }
@@ -298,8 +299,8 @@ public partial class datum_action_item_action_organ_action_toggle_hud
     // tg: code/datums/actions/items/toggles.dm:81
     public datum_action_item_action_organ_action_toggle_hud()
     {
-        name = "Toggle Implant HUD";
-        desc = "Disables your HUD implant's visuals. You can still access examine information.";
+        name = Tt.datum_action_item_action_organ_action_toggle_hud.Text;
+        desc = Tt.datum_action_item_action_organ_action_toggle_hud__desc.Text;
     }
 }
 
@@ -312,7 +313,7 @@ public partial class datum_action_item_action_organ_action_colossus
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:14
     public datum_action_item_action_organ_action_colossus()
     {
-        name = "Voice of God";
+        name = Tt.datum_action_item_action_organ_action_colossus.Text;
     }
 }
 
@@ -323,8 +324,8 @@ public partial class datum_action_item_action_organ_action_dullahan
     // tg: code/modules/mob/living/carbon/human/species_types/dullahan.dm:224
     public datum_action_item_action_organ_action_dullahan()
     {
-        name = "Toggle Perspective";
-        desc = "Switch between seeing normally from your head, or blindly from your body.";
+        name = Tt.datum_action_item_action_organ_action_dullahan.Text;
+        desc = Tt.datum_action_item_action_organ_action_dullahan__desc.Text;
     }
 }
 
@@ -335,7 +336,7 @@ public partial class datum_action_item_action_organ_action_toggle_trip
     // tg: code/modules/mob/living/carbon/human/species_types/monkeys.dm:128
     public datum_action_item_action_organ_action_toggle_trip()
     {
-        name = "Toggle Tripping";
+        name = Tt.datum_action_item_action_organ_action_toggle_trip.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_changeling.dmi");
         button_icon_state = "lesser_form";
         background_icon_state = "bg_default_on";
@@ -350,8 +351,8 @@ public partial class datum_action_item_action_organ_action_vampire
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:205
     public datum_action_item_action_organ_action_vampire()
     {
-        name = "Drain Victim";
-        desc = "Leech blood from any carbon victim you are passively grabbing.";
+        name = Tt.datum_action_item_action_organ_action_vampire.Text;
+        desc = Tt.datum_action_item_action_organ_action_vampire__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "drain_victim";
         background_icon_state = "bg_vampire";
@@ -365,8 +366,8 @@ public partial class datum_action_item_action_fortify : datum_action_item_action
     // tg: code/datums/actions/items/pillow_weapons.dm:3
     public datum_action_item_action_fortify()
     {
-        name = "Juggernaut mode";
-        desc = "Enter a defensive stance, decreasing your speed, but countering any incoming shoves.";
+        name = Tt.datum_action_item_action_fortify.Text;
+        desc = Tt.datum_action_item_action_fortify__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "pillow_fortify";
     }
@@ -379,8 +380,8 @@ public partial class datum_action_item_action_reload_rebar : datum_action_item_a
     // tg: code/datums/actions/items/reload_rebar.dm:2
     public datum_action_item_action_reload_rebar()
     {
-        name = "Reload Rebar";
-        desc = "Reloads a held crossbow";
+        name = Tt.datum_action_item_action_reload_rebar.Text;
+        desc = Tt.datum_action_item_action_reload_rebar__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "bolts";
     }
@@ -393,7 +394,7 @@ public partial class datum_action_item_action_set_internals
     // tg: code/datums/actions/items/set_internals.dm:2
     public datum_action_item_action_set_internals()
     {
-        name = "Set Internals";
+        name = Tt.datum_action_item_action_set_internals.Text;
         default_button_position = "first";
         overlay_icon_state = "ab_goldborder";
     }
@@ -409,8 +410,8 @@ public partial class datum_action_item_action_agent_box
     // tg: code/datums/actions/items/stealth_box.dm:3
     public datum_action_item_action_agent_box()
     {
-        name = "Deploy Box";
-        desc = "Find inner peace, here, in the box.";
+        name = Tt.datum_action_item_action_agent_box.Text;
+        desc = Tt.datum_action_item_action_agent_box__desc.Text;
         check_flags = 27;
         background_icon_state = "bg_agent";
         overlay_icon_state = "bg_agent_border";
@@ -426,8 +427,8 @@ public partial class datum_action_item_action_stickmen : datum_action_item_actio
     // tg: code/datums/actions/items/summon_stickmen.dm:3
     public datum_action_item_action_stickmen()
     {
-        name = "Summon Stick Minions";
-        desc = "Allows you to summon faithful stickmen allies to aide you in battle.";
+        name = Tt.datum_action_item_action_stickmen.Text;
+        desc = Tt.datum_action_item_action_stickmen__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "art_summon";
     }
@@ -468,7 +469,7 @@ public partial class datum_action_item_action_toggle_light : datum_action_item_a
     // tg: code/datums/actions/items/toggles.dm:9
     public datum_action_item_action_toggle_light()
     {
-        name = "Toggle Light";
+        name = Tt.datum_action_item_action_toggle_light.Text;
     }
 }
 
@@ -479,7 +480,7 @@ public partial class datum_action_item_action_toggle_computer_light : datum_acti
     // tg: code/datums/actions/items/toggles.dm:12
     public datum_action_item_action_toggle_computer_light()
     {
-        name = "Toggle Flashlight";
+        name = Tt.datum_action_item_action_toggle_computer_light.Text;
     }
 }
 
@@ -490,7 +491,7 @@ public partial class datum_action_item_action_toggle_hood : datum_action_item_ac
     // tg: code/datums/actions/items/toggles.dm:15
     public datum_action_item_action_toggle_hood()
     {
-        name = "Toggle Hood";
+        name = Tt.datum_action_item_action_toggle_hood.Text;
     }
 }
 
@@ -501,7 +502,7 @@ public partial class datum_action_item_action_toggle_firemode : datum_action_ite
     // tg: code/datums/actions/items/toggles.dm:18
     public datum_action_item_action_toggle_firemode()
     {
-        name = "Toggle Firemode";
+        name = Tt.datum_action_item_action_toggle_firemode.Text;
     }
 }
 
@@ -512,7 +513,7 @@ public partial class datum_action_item_action_toggle_gunlight : datum_action_ite
     // tg: code/datums/actions/items/toggles.dm:21
     public datum_action_item_action_toggle_gunlight()
     {
-        name = "Toggle Gunlight";
+        name = Tt.datum_action_item_action_toggle_gunlight.Text;
     }
 }
 
@@ -523,7 +524,7 @@ public partial class datum_action_item_action_toggle_mode : datum_action_item_ac
     // tg: code/datums/actions/items/toggles.dm:24
     public datum_action_item_action_toggle_mode()
     {
-        name = "Toggle Mode";
+        name = Tt.datum_action_item_action_toggle_mode.Text;
     }
 }
 
@@ -534,7 +535,7 @@ public partial class datum_action_item_action_toggle_barrier_spread : datum_acti
     // tg: code/datums/actions/items/toggles.dm:27
     public datum_action_item_action_toggle_barrier_spread()
     {
-        name = "Toggle Barrier Spread";
+        name = Tt.datum_action_item_action_toggle_barrier_spread.Text;
     }
 }
 
@@ -545,7 +546,7 @@ public partial class datum_action_item_action_toggle_paddles : datum_action_item
     // tg: code/datums/actions/items/toggles.dm:30
     public datum_action_item_action_toggle_paddles()
     {
-        name = "Toggle Paddles";
+        name = Tt.datum_action_item_action_toggle_paddles.Text;
     }
 }
 
@@ -556,7 +557,7 @@ public partial class datum_action_item_action_toggle_mister : datum_action_item_
     // tg: code/datums/actions/items/toggles.dm:33
     public datum_action_item_action_toggle_mister()
     {
-        name = "Toggle Mister";
+        name = Tt.datum_action_item_action_toggle_mister.Text;
     }
 }
 
@@ -567,7 +568,7 @@ public partial class datum_action_item_action_toggle_helmet_light : datum_action
     // tg: code/datums/actions/items/toggles.dm:36
     public datum_action_item_action_toggle_helmet_light()
     {
-        name = "Toggle Helmet Light";
+        name = Tt.datum_action_item_action_toggle_helmet_light.Text;
     }
 }
 
@@ -578,7 +579,7 @@ public partial class datum_action_item_action_toggle_welding_screen : datum_acti
     // tg: code/datums/actions/items/toggles.dm:39
     public datum_action_item_action_toggle_welding_screen()
     {
-        name = "Toggle Welding Screen";
+        name = Tt.datum_action_item_action_toggle_welding_screen.Text;
     }
 }
 
@@ -589,7 +590,7 @@ public partial class datum_action_item_action_toggle_spacesuit
     // tg: code/datums/actions/items/toggles.dm:42
     public datum_action_item_action_toggle_spacesuit()
     {
-        name = "Toggle Suit Thermal Regulator";
+        name = Tt.datum_action_item_action_toggle_spacesuit.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spacesuit.dmi");
         button_icon_state = "thermal_off";
     }
@@ -602,7 +603,7 @@ public partial class datum_action_item_action_toggle_helmet_flashlight : datum_a
     // tg: code/datums/actions/items/toggles.dm:54
     public datum_action_item_action_toggle_helmet_flashlight()
     {
-        name = "Toggle Helmet Flashlight";
+        name = Tt.datum_action_item_action_toggle_helmet_flashlight.Text;
     }
 }
 
@@ -613,7 +614,7 @@ public partial class datum_action_item_action_toggle_helmet_mode : datum_action_
     // tg: code/datums/actions/items/toggles.dm:57
     public datum_action_item_action_toggle_helmet_mode()
     {
-        name = "Toggle Helmet Mode";
+        name = Tt.datum_action_item_action_toggle_helmet_mode.Text;
     }
 }
 
@@ -624,7 +625,7 @@ public partial class datum_action_item_action_toggle_voice_box : datum_action_it
     // tg: code/datums/actions/items/toggles.dm:60
     public datum_action_item_action_toggle_voice_box()
     {
-        name = "Toggle Voice Box";
+        name = Tt.datum_action_item_action_toggle_voice_box.Text;
     }
 }
 
@@ -635,7 +636,7 @@ public partial class datum_action_item_action_toggle_helmet : datum_action_item_
     // tg: code/datums/actions/items/toggles.dm:63
     public datum_action_item_action_toggle_helmet()
     {
-        name = "Toggle Helmet";
+        name = Tt.datum_action_item_action_toggle_helmet.Text;
     }
 }
 
@@ -646,7 +647,7 @@ public partial class datum_action_item_action_toggle_seclight : datum_action_ite
     // tg: code/datums/actions/items/toggles.dm:66
     public datum_action_item_action_toggle_seclight()
     {
-        name = "Toggle Seclight";
+        name = Tt.datum_action_item_action_toggle_seclight.Text;
     }
 }
 
@@ -657,7 +658,7 @@ public partial class datum_action_item_action_toggle_jetpack : datum_action_item
     // tg: code/datums/actions/items/toggles.dm:69
     public datum_action_item_action_toggle_jetpack()
     {
-        name = "Toggle Jetpack";
+        name = Tt.datum_action_item_action_toggle_jetpack.Text;
     }
 }
 
@@ -668,7 +669,7 @@ public partial class datum_action_item_action_jetpack_stabilization
     // tg: code/datums/actions/items/toggles.dm:72
     public datum_action_item_action_jetpack_stabilization()
     {
-        name = "Toggle Jetpack Stabilization";
+        name = Tt.datum_action_item_action_jetpack_stabilization.Text;
     }
 }
 
@@ -679,8 +680,8 @@ public partial class datum_action_item_action_wheelys : datum_action_item_action
     // tg: code/datums/actions/items/toggles.dm:90
     public datum_action_item_action_wheelys()
     {
-        name = "Toggle Wheels";
-        desc = "Pops out or in your shoes' wheels.";
+        name = Tt.datum_action_item_action_wheelys.Text;
+        desc = Tt.datum_action_item_action_wheelys__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "wheelys";
     }
@@ -693,8 +694,8 @@ public partial class datum_action_item_action_kindle_kicks : datum_action_item_a
     // tg: code/datums/actions/items/toggles.dm:96
     public datum_action_item_action_kindle_kicks()
     {
-        name = "Activate Kindle Kicks";
-        desc = "Kick you feet together, activating the lights in your Kindle Kicks.";
+        name = Tt.datum_action_item_action_kindle_kicks.Text;
+        desc = Tt.datum_action_item_action_kindle_kicks__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "kindleKicks";
     }
@@ -707,8 +708,8 @@ public partial class datum_action_item_action_storage_gather_mode : datum_action
     // tg: code/datums/actions/items/toggles.dm:102
     public datum_action_item_action_storage_gather_mode()
     {
-        name = "Switch gathering mode";
-        desc = "Switches the gathering mode of a storage object.";
+        name = Tt.datum_action_item_action_storage_gather_mode.Text;
+        desc = Tt.datum_action_item_action_storage_gather_mode__desc.Text;
         background_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         background_icon_state = "storage_gather_switch";
         overlay_icon_state = "bg_tech_border";
@@ -722,7 +723,7 @@ public partial class datum_action_item_action_flip : datum_action_item_action
     // tg: code/datums/actions/items/toggles.dm:109
     public datum_action_item_action_flip()
     {
-        name = "Flip";
+        name = Tt.datum_action_item_action_flip.Text;
     }
 }
 
@@ -733,7 +734,7 @@ public partial class datum_action_item_action_call_link : datum_action_item_acti
     // tg: code/datums/actions/items/toggles.dm:112
     public datum_action_item_action_call_link()
     {
-        name = "Call MODlink";
+        name = Tt.datum_action_item_action_call_link.Text;
     }
 }
 
@@ -744,8 +745,8 @@ public partial class datum_action_item_action_toggle_wearable_hud
     // tg: code/datums/actions/items/toggles.dm:115
     public datum_action_item_action_toggle_wearable_hud()
     {
-        name = "Toggle Wearable HUD";
-        desc = "Toggles your wearable HUD. You can still access examine information while it's off.";
+        name = Tt.datum_action_item_action_toggle_wearable_hud.Text;
+        desc = Tt.datum_action_item_action_toggle_wearable_hud__desc.Text;
     }
 }
 
@@ -759,7 +760,7 @@ public partial class datum_action_item_action_toggle_nv
     // tg: code/datums/actions/items/toggles.dm:124
     public datum_action_item_action_toggle_nv()
     {
-        name = "Toggle Night Vision";
+        name = Tt.datum_action_item_action_toggle_nv.Text;
     }
 }
 
@@ -770,8 +771,8 @@ public partial class datum_action_item_action_zipper
     // tg: code/datums/actions/items/unzip.dm:2
     public datum_action_item_action_zipper()
     {
-        name = "Unzip Duffel";
-        desc = "Unzip your equipped duffelbag so you can access its contents.";
+        name = Tt.datum_action_item_action_zipper.Text;
+        desc = Tt.datum_action_item_action_zipper__desc.Text;
     }
 }
 
@@ -782,8 +783,8 @@ public partial class datum_action_item_action_vortex_recall
     // tg: code/datums/actions/items/vortex_recall.dm:2
     public datum_action_item_action_vortex_recall()
     {
-        name = "Vortex Recall";
-        desc = "Recall yourself, and anyone nearby, to an attuned hierophant beacon at any time.<br>If the beacon is still attached, will detach it.";
+        name = Tt.datum_action_item_action_vortex_recall.Text;
+        desc = Tt.datum_action_item_action_vortex_recall__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "vortex_recall";
     }
@@ -796,7 +797,7 @@ public partial class datum_action_item_action_nano_picket_sign
     // tg: code/game/objects/items/signs.dm:57
     public datum_action_item_action_nano_picket_sign()
     {
-        name = "Retext Nano Picket Sign";
+        name = Tt.datum_action_item_action_nano_picket_sign.Text;
     }
 }
 
@@ -807,8 +808,8 @@ public partial class datum_action_item_action_lightreplacer_scan : datum_action_
     // tg: code/game/objects/items/devices/lightreplacer.dm:366
     public datum_action_item_action_lightreplacer_scan()
     {
-        name = "Scan for broken lamps";
-        desc = "Scans the surrounding area for fixtures with broken light bulbs and marks them.";
+        name = Tt.datum_action_item_action_lightreplacer_scan.Text;
+        desc = Tt.datum_action_item_action_lightreplacer_scan__desc.Text;
     }
 }
 
@@ -819,8 +820,8 @@ public partial class datum_action_item_action_activate_remote_view : datum_actio
     // tg: code/game/objects/items/devices/spyglasses.dm:45
     public datum_action_item_action_activate_remote_view()
     {
-        name = "Activate Remote View";
-        desc = "Activates the Remote View of your spy sunglasses.";
+        name = Tt.datum_action_item_action_activate_remote_view.Text;
+        desc = Tt.datum_action_item_action_activate_remote_view__desc.Text;
     }
 }
 
@@ -837,8 +838,8 @@ public partial class datum_action_item_action_stealth_mode
     // tg: code/game/objects/items/devices/traitordevices.dm:206
     public datum_action_item_action_stealth_mode()
     {
-        name = "Toggle Stealth";
-        desc = "Makes you invisible to the naked eye.";
+        name = Tt.datum_action_item_action_stealth_mode.Text;
+        desc = Tt.datum_action_item_action_stealth_mode__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "ninja_cloak";
     }
@@ -866,7 +867,7 @@ public partial class datum_action_item_action_explosive_implant : datum_action_i
     public datum_action_item_action_explosive_implant()
     {
         check_flags = 0;
-        name = "Activate Explosive Implant";
+        name = Tt.datum_action_item_action_explosive_implant.Text;
     }
 }
 
@@ -877,7 +878,7 @@ public partial class datum_action_item_action_rcl_col : datum_action_item_action
     // tg: code/game/objects/items/rcd/RCL.dm:348
     public datum_action_item_action_rcl_col()
     {
-        name = "Change Cable Color";
+        name = Tt.datum_action_item_action_rcl_col.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "rcl_rainbow";
     }
@@ -890,7 +891,7 @@ public partial class datum_action_item_action_rcl_gui : datum_action_item_action
     // tg: code/game/objects/items/rcd/RCL.dm:353
     public datum_action_item_action_rcl_gui()
     {
-        name = "Toggle Fast Wiring Gui";
+        name = Tt.datum_action_item_action_rcl_gui.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "rcl_gui";
     }
@@ -903,8 +904,8 @@ public partial class datum_action_item_action_rcd_scan : datum_action_item_actio
     // tg: code/game/objects/items/rcd/RHD.dm:341
     public datum_action_item_action_rcd_scan()
     {
-        name = "Destruction Scan";
-        desc = "Scans the surrounding area for destruction. Scanned structures will rebuild significantly faster.";
+        name = Tt.datum_action_item_action_rcd_scan.Text;
+        desc = Tt.datum_action_item_action_rcd_scan__desc.Text;
     }
 }
 
@@ -915,7 +916,7 @@ public partial class datum_action_item_action_crew_monitor : datum_action_item_a
     // tg: code/game/objects/items/robot/robot_upgrades.dm:727
     public datum_action_item_action_crew_monitor()
     {
-        name = "Interface With Crew Monitor";
+        name = Tt.datum_action_item_action_crew_monitor.Text;
     }
 }
 
@@ -926,7 +927,7 @@ public partial class datum_action_item_action_activate_injector : datum_action_i
     // tg: code/game/objects/items/tanks/watertank.dm:461
     public datum_action_item_action_activate_injector()
     {
-        name = "Activate Injector";
+        name = Tt.datum_action_item_action_activate_injector.Text;
     }
 }
 
@@ -937,7 +938,7 @@ public partial class datum_action_item_action_startchainsaw : datum_action_item_
     // tg: code/game/objects/items/weaponry/melee/chainsaw.dm:237
     public datum_action_item_action_startchainsaw()
     {
-        name = "Pull The Starting Cord";
+        name = Tt.datum_action_item_action_startchainsaw.Text;
     }
 }
 
@@ -952,8 +953,8 @@ public partial class datum_action_item_action_skybulge
     // tg: code/game/objects/items/weaponry/melee/spear.dm:555
     public datum_action_item_action_skybulge()
     {
-        name = "Dragoon Strike";
-        desc = "Jump up into the skies and fall down upon your opponents to deal double damage.";
+        name = Tt.datum_action_item_action_skybulge.Text;
+        desc = Tt.datum_action_item_action_skybulge__desc.Text;
         check_flags = 59;
     }
 }
@@ -965,7 +966,7 @@ public partial class datum_action_item_action_haunted_blade
     // tg: code/modules/antagonists/cult/cult_items.dm:251
     public datum_action_item_action_haunted_blade()
     {
-        name = "Unseal Spirit";
+        name = Tt.datum_action_item_action_haunted_blade.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
         button_icon_state = "spirit_sealed";
     }
@@ -981,8 +982,8 @@ public partial class datum_action_item_action_camouflage
     // tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:15
     public datum_action_item_action_camouflage()
     {
-        name = "Activate Camouflage";
-        desc = "Activate your camouflage implant, and blend into your surroundings...";
+        name = Tt.datum_action_item_action_camouflage.Text;
+        desc = Tt.datum_action_item_action_camouflage__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "deploy_box";
     }
@@ -995,8 +996,8 @@ public partial class datum_action_item_action_rune_shatter
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:130
     public datum_action_item_action_rune_shatter()
     {
-        name = "Rune Break";
-        desc = "Destroys all runes carved by this blade.";
+        name = Tt.datum_action_item_action_rune_shatter.Text;
+        desc = Tt.datum_action_item_action_rune_shatter__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon_state = "rune_break";
@@ -1023,7 +1024,7 @@ public partial class datum_action_item_action_chameleon_change
     // tg: code/modules/clothing/chameleon/_chameleon_action.dm:7
     public datum_action_item_action_chameleon_change()
     {
-        name = "Chameleon Change";
+        name = Tt.datum_action_item_action_chameleon_change.Text;
         check_flags = 25;
     }
 }
@@ -1278,7 +1279,7 @@ public partial class datum_action_item_action_chameleon_drone_randomise
     // tg: code/modules/clothing/chameleon/chameleon_drone.dm:2
     public datum_action_item_action_chameleon_drone_randomise()
     {
-        name = "Randomise Headgear";
+        name = Tt.datum_action_item_action_chameleon_drone_randomise.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "random";
     }
@@ -1291,7 +1292,7 @@ public partial class datum_action_item_action_chameleon_drone_togglehatmask
     // tg: code/modules/clothing/chameleon/chameleon_drone.dm:14
     public datum_action_item_action_chameleon_drone_togglehatmask()
     {
-        name = "Toggle Headgear Mode";
+        name = Tt.datum_action_item_action_chameleon_drone_togglehatmask.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "drone_camogear_helm";
     }
@@ -1304,7 +1305,7 @@ public partial class datum_action_item_action_switch_hud : datum_action_item_act
     // tg: code/modules/clothing/glasses/hud.dm:270
     public datum_action_item_action_switch_hud()
     {
-        name = "Switch HUD";
+        name = Tt.datum_action_item_action_switch_hud.Text;
     }
 }
 
@@ -1315,7 +1316,7 @@ public partial class datum_action_item_action_halt : datum_action_item_action
     // tg: code/modules/clothing/masks/hailer.dm:212
     public datum_action_item_action_halt()
     {
-        name = "HALT!";
+        name = Tt.datum_action_item_action_halt.Text;
     }
 }
 
@@ -1326,7 +1327,7 @@ public partial class datum_action_item_action_toot : datum_action_item_action
     // tg: code/modules/clothing/masks/hailer.dm:231
     public datum_action_item_action_toot()
     {
-        name = "TOOT!";
+        name = Tt.datum_action_item_action_toot.Text;
     }
 }
 
@@ -1337,8 +1338,8 @@ public partial class datum_action_item_action_instrument
     // tg: code/modules/instruments/items.dm:234
     public datum_action_item_action_instrument()
     {
-        name = "Use Instrument";
-        desc = "Use the instrument specified";
+        name = Tt.datum_action_item_action_instrument.Text;
+        desc = Tt.datum_action_item_action_instrument__desc.Text;
     }
 }
 
@@ -1349,7 +1350,7 @@ public partial class datum_action_item_action_immortality : datum_action_item_ac
     // tg: code/modules/mining/lavaland/mining_loot/equipment.dm:157
     public datum_action_item_action_immortality()
     {
-        name = "Immortality";
+        name = Tt.datum_action_item_action_immortality.Text;
     }
 }
 
@@ -1376,8 +1377,8 @@ public partial class datum_action_item_action_mod_deploy
     // tg: code/modules/mod/mod_actions.dm:41
     public datum_action_item_action_mod_deploy()
     {
-        name = "Deploy MODsuit";
-        desc = "LMB: Deploy/Undeploy part. RMB: Deploy/Undeploy full suit.";
+        name = Tt.datum_action_item_action_mod_deploy.Text;
+        desc = Tt.datum_action_item_action_mod_deploy__desc.Text;
         button_icon_state = "deploy";
     }
 }
@@ -1402,8 +1403,8 @@ public partial class datum_action_item_action_mod_activate
     // tg: code/modules/mod/mod_actions.dm:59
     public datum_action_item_action_mod_activate()
     {
-        name = "Activate MODsuit";
-        desc = "LMB: Activate/Deactivate suit with prompt. RMB: Activate/Deactivate suit skipping prompt.";
+        name = Tt.datum_action_item_action_mod_activate.Text;
+        desc = Tt.datum_action_item_action_mod_activate__desc.Text;
         button_icon_state = "activate";
     }
 }
@@ -1426,8 +1427,8 @@ public partial class datum_action_item_action_mod_module
     // tg: code/modules/mod/mod_actions.dm:89
     public datum_action_item_action_mod_module()
     {
-        name = "Toggle Module";
-        desc = "Toggle a MODsuit module.";
+        name = Tt.datum_action_item_action_mod_module.Text;
+        desc = Tt.datum_action_item_action_mod_module__desc.Text;
         button_icon_state = "module";
     }
 }
@@ -1450,8 +1451,8 @@ public partial class datum_action_item_action_mod_panel
     // tg: code/modules/mod/mod_actions.dm:104
     public datum_action_item_action_mod_panel()
     {
-        name = "MODsuit Panel";
-        desc = "Open the MODsuit's panel.";
+        name = Tt.datum_action_item_action_mod_panel.Text;
+        desc = Tt.datum_action_item_action_mod_panel__desc.Text;
         button_icon_state = "panel";
     }
 }
@@ -1485,7 +1486,7 @@ public partial class datum_action_item_action_mod_pinnable_module
     // tg: code/modules/mod/mod_actions.dm:142
     public datum_action_item_action_mod_pinnable_module()
     {
-        desc = "Activate the module.";
+        desc = Tt.datum_action_item_action_mod_pinnable_module__desc.Text;
     }
 }
 
@@ -1513,8 +1514,8 @@ public partial class datum_action_item_action_mod_recall
     // tg: code/modules/mod/modules/module_pathfinder.dm:220
     public datum_action_item_action_mod_recall()
     {
-        name = "Recall MOD";
-        desc = "Recall a MODsuit anyplace, anytime.";
+        name = Tt.datum_action_item_action_mod_recall.Text;
+        desc = Tt.datum_action_item_action_mod_recall__desc.Text;
         check_flags = 8;
         background_icon_state = "bg_mod";
         overlay_icon_state = "bg_mod_border";
@@ -1530,8 +1531,8 @@ public partial class datum_action_item_action_pray_refill : datum_action_item_ac
     // tg: code/modules/religion/burdened/psyker.dm:214
     public datum_action_item_action_pray_refill()
     {
-        name = "Refill";
-        desc = "Perform a prayer, to refill your weapon.";
+        name = Tt.datum_action_item_action_pray_refill.Text;
+        desc = Tt.datum_action_item_action_pray_refill__desc.Text;
     }
 }
 
@@ -1542,7 +1543,7 @@ public partial class datum_action_item_action_change_prism_colour
     // tg: code/modules/research/xenobiology/crossbreeding/_clothing.dm:70
     public datum_action_item_action_change_prism_colour()
     {
-        name = "Adjust Prismatic Lens";
+        name = Tt.datum_action_item_action_change_prism_colour.Text;
         button_icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         button_icon_state = "prismcolor";
     }
@@ -1555,7 +1556,7 @@ public partial class datum_action_item_action_place_light_prism
     // tg: code/modules/research/xenobiology/crossbreeding/_clothing.dm:84
     public datum_action_item_action_place_light_prism()
     {
-        name = "Fabricate Light Prism";
+        name = Tt.datum_action_item_action_place_light_prism.Text;
         button_icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         button_icon_state = "lightprism";
     }
@@ -1568,7 +1569,7 @@ public partial class datum_action_item_action_activate_pill
     // tg: code/modules/surgery/operations/operation_dental.dm:128
     public datum_action_item_action_activate_pill()
     {
-        name = "Activate Pill";
+        name = Tt.datum_action_item_action_activate_pill.Text;
         check_flags = 0;
     }
 }

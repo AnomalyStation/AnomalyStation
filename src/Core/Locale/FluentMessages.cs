@@ -21,7 +21,7 @@ public sealed class FluentMessages
 {
     private readonly string _folder;
     private readonly CultureInfo _culture;
-    private readonly LocaleData _names;
+    private readonly Func<string, (string Group, string Name)?> _nameEntry;
     private readonly Dictionary<string, FluentBundle> _groups = new(StringComparer.Ordinal);
 
     /// <summary>What went wrong while reading or rendering, each problem once: a file's syntax errors, a message's failures.</summary>
@@ -29,12 +29,15 @@ public sealed class FluentMessages
 
     /// <param name="folder">The language's folder (<c>locale/ru</c>).</param>
     /// <param name="code">The language's code, which chooses the plural rules.</param>
-    /// <param name="names">Where a name's forms and gender are found; null when the language has none.</param>
-    public FluentMessages(string folder, string code, LocaleData names)
+    /// <param name="nameEntry">
+    /// Finds the entry of a name by its English text: its value is the name's plain form, its attributes
+    /// (<c>.gen</c>, <c>.acc</c>...) the other forms and <c>.gender</c>. Null, or a null answer: the name is shown as it is.
+    /// </param>
+    public FluentMessages(string folder, string code, Func<string, (string Group, string Name)?> nameEntry)
     {
         _folder = folder;
         _culture = new NamedCulture(code);
-        _names = names;
+        _nameEntry = nameEntry;
     }
 
     /// <summary>
@@ -43,12 +46,7 @@ public sealed class FluentMessages
     /// </summary>
     public string Render(string group, string name, IReadOnlyList<LocaleArg> args)
     {
-        FluentBundle bundle;
-        lock (_groups)
-        {
-            if (!_groups.TryGetValue(group, out bundle)) _groups[group] = bundle = Load(group);
-        }
-        if (bundle == null || !bundle.HasMessage(name)) return null;
+        if (!Has(group, name)) return null;
         var values = new Dictionary<string, IFluentType>(args?.Count ?? 0);
         for (int i = 0; i < (args?.Count ?? 0); i++)
         {
@@ -56,12 +54,32 @@ public sealed class FluentMessages
             values["a" + (i + 1).ToString(CultureInfo.InvariantCulture)] =
                 arg.Number is double number ? (FluentNumber)number
                 : arg.Raw && arg.Gender == null ? (FluentString)(arg.Text ?? "")
-                : new NameValue(arg, _names);
+                : new NameValue(arg, this);
         }
+        return Format(group, name, null, values);
+    }
+
+    /// <summary>True when the language has the message <paramref name="name"/> of <paramref name="group"/>.</summary>
+    public bool Has(string group, string name) => BundleOf(group)?.HasMessage(name) == true;
+
+    private FluentBundle BundleOf(string group)
+    {
+        lock (_groups)
+        {
+            if (!_groups.TryGetValue(group, out FluentBundle bundle)) _groups[group] = bundle = Load(group);
+            return bundle;
+        }
+    }
+
+    // A message of the language, or one of its attributes; null when there is none.
+    private string Format(string group, string name, string attribute, Dictionary<string, IFluentType> values)
+    {
+        FluentBundle bundle = BundleOf(group);
+        if (bundle == null || (attribute != null && !bundle.HasAttrMessage(name + "." + attribute))) return null;
         bool ok;
         string text;
         IList<FluentError> errors;
-        lock (bundle) ok = bundle.TryGetMessage(name, values, out errors, out text);
+        lock (bundle) ok = bundle.TryGetMessage(name, attribute, values, out errors, out text);
         if (errors is { Count: > 0 }) lock (Problems) Problems.Add(group + "/" + name + ": " + errors[0]);
         return ok ? text : null;
     }
@@ -101,19 +119,22 @@ public sealed class FluentMessages
     private sealed class NameValue : IFluentType
     {
         private readonly LocaleArg _arg;
-        private readonly NameForms _forms;
-        private readonly LocaleData _lang;
+        private readonly FluentMessages _lang;
+        private readonly (string Group, string Name)? _entry;
 
-        public NameValue(LocaleArg arg, LocaleData lang)
+        public NameValue(LocaleArg arg, FluentMessages lang)
         {
             _arg = arg;
             _lang = lang;
-            _forms = arg.Raw ? null : lang?.NameOf(arg.Text ?? "");
+            _entry = arg.Raw ? null : arg.Entry ?? lang._nameEntry?.Invoke(arg.Text ?? "");
         }
 
-        public string Gender => _forms?.Gender ?? _arg.Gender ?? "other";
-        public string Form(string form) => _forms?.Form(form) ?? AsString();
-        public string AsString() => _forms?.Plain ?? (_arg.Raw ? null : _lang?.Text(_arg.Text ?? "")) ?? _arg.Text ?? "";
+        private string Read(string attribute) => _entry is var (group, name) ? _lang.Format(group, name, attribute, null) : null;
+
+        public string Gender => Read("gender") ?? _arg.Gender ?? "other";
+        // a form is named by its first three letters: "accusative" is .acc
+        public string Form(string form) => (form.Length < 3 ? null : Read(form.Substring(0, 3).ToLowerInvariant())) ?? AsString();
+        public string AsString() => Read(null) ?? _arg.Text ?? "";
         public IFluentType Copy() => this;
         public bool IsError() => false;
         public bool Matches(IFluentType other, IScope scope) => other.AsString() == AsString();

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_storage_backpack;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,8 +16,8 @@ public partial class obj_item_storage_backpack
     // tg: code/game/objects/items/storage/backpack.dm:13
     public obj_item_storage_backpack()
     {
-        name = "backpack";
-        desc = "You wear this on your back and put items into it.";
+        name = Tt.obj_item_storage_backpack.Text;
+        desc = Tt.obj_item_storage_backpack__desc.Text;
         icon = Dm.resource("icons/obj/storage/backpack.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/back/backpack.dmi");
         icon_state = "backpack";
@@ -42,8 +43,8 @@ public partial class obj_item_storage_backpack_bannerpack
     // tg: code/game/objects/items/religion.dm:249
     public obj_item_storage_backpack_bannerpack()
     {
-        name = Dm.text("\\improper Nanotrasen banner backpack");
-        desc = "It's a backpack with lots of extra room.  A banner with Nanotrasen's logo is attached, that can't be removed.";
+        name = Tt.obj_item_storage_backpack_bannerpack.Text;
+        desc = Tt.obj_item_storage_backpack_bannerpack__desc.Text;
         icon_state = "backpack-banner";
     }
 }
@@ -55,8 +56,8 @@ public partial class obj_item_storage_backpack_bannerpack_red : obj_item_storage
     // tg: code/game/objects/items/religion.dm:258
     public obj_item_storage_backpack_bannerpack_red()
     {
-        name = "red banner backpack";
-        desc = "It's a backpack with lots of extra room.  A red banner is attached, that can't be removed.";
+        name = Tt.obj_item_storage_backpack_bannerpack_red.Text;
+        desc = Tt.obj_item_storage_backpack_bannerpack_red__desc.Text;
         icon_state = "backpack-banner_red";
     }
 }
@@ -68,8 +69,8 @@ public partial class obj_item_storage_backpack_bannerpack_blue : obj_item_storag
     // tg: code/game/objects/items/religion.dm:263
     public obj_item_storage_backpack_bannerpack_blue()
     {
-        name = "blue banner backpack";
-        desc = "It's a backpack with lots of extra room.  A blue banner is attached, that can't be removed.";
+        name = Tt.obj_item_storage_backpack_bannerpack_blue.Text;
+        desc = Tt.obj_item_storage_backpack_bannerpack_blue__desc.Text;
         icon_state = "backpack-banner_blue";
     }
 }
@@ -81,8 +82,8 @@ public partial class obj_item_storage_backpack_holding
     // tg: code/game/objects/items/storage/backpack.dm:60
     public obj_item_storage_backpack_holding()
     {
-        name = "bag of holding";
-        desc = "A backpack that opens into a localized pocket of bluespace.";
+        name = Tt.obj_item_storage_backpack_holding.Text;
+        desc = Tt.obj_item_storage_backpack_holding__desc.Text;
         icon_state = "bag_of_holding";
         inhand_icon_state = "holdingpack";
         resistance_flags = 2;
@@ -108,8 +109,8 @@ public partial class obj_item_storage_backpack_santabag
     // tg: code/game/objects/items/storage/backpack.dm:91
     public obj_item_storage_backpack_santabag()
     {
-        name = "Santa's Gift Bag";
-        desc = "Space Santa uses this to deliver presents to all the nice children in space in Christmas! Wow, it's pretty big!";
+        name = Tt.obj_item_storage_backpack_santabag.Text;
+        desc = Tt.obj_item_storage_backpack_santabag__desc.Text;
         icon_state = "giftbag0";
         inhand_icon_state = "giftbag";
         w_class = 4;
@@ -124,8 +125,8 @@ public partial class obj_item_storage_backpack_cultpack : obj_item_storage_backp
     // tg: code/game/objects/items/storage/backpack.dm:120
     public obj_item_storage_backpack_cultpack()
     {
-        name = "trophy rack";
-        desc = "It's useful for both carrying extra gear and proudly declaring your insanity.";
+        name = Tt.obj_item_storage_backpack_cultpack.Text;
+        desc = Tt.obj_item_storage_backpack_cultpack__desc.Text;
         icon_state = "backpack-cult";
         inhand_icon_state = "backpack";
         alternate_worn_layer = 2.3f;
@@ -139,8 +140,8 @@ public partial class obj_item_storage_backpack_clown : obj_item_storage_backpack
     // tg: code/game/objects/items/storage/backpack.dm:127
     public obj_item_storage_backpack_clown()
     {
-        name = "Giggles von Honkerton";
-        desc = "It's a backpack made by Honk! Co.";
+        name = Tt.obj_item_storage_backpack_clown.Text;
+        desc = Tt.obj_item_storage_backpack_clown__desc.Text;
         icon_state = "backpack-clown";
         inhand_icon_state = "clownpack";
     }
@@ -153,8 +154,8 @@ public partial class obj_item_storage_backpack_explorer : obj_item_storage_backp
     // tg: code/game/objects/items/storage/backpack.dm:133
     public obj_item_storage_backpack_explorer()
     {
-        name = "explorer bag";
-        desc = "A robust backpack for stashing your loot.";
+        name = Tt.obj_item_storage_backpack_explorer.Text;
+        desc = Tt.obj_item_storage_backpack_explorer__desc.Text;
         icon_state = "backpack-explorer";
         inhand_icon_state = "explorerpack";
     }
@@ -167,8 +168,8 @@ public partial class obj_item_storage_backpack_mime : obj_item_storage_backpack
     // tg: code/game/objects/items/storage/backpack.dm:139
     public obj_item_storage_backpack_mime()
     {
-        name = "Parcel Parceaux";
-        desc = "A silent backpack made for those silent workers. Silence Co.";
+        name = Tt.obj_item_storage_backpack_mime.Text;
+        desc = Tt.obj_item_storage_backpack_mime__desc.Text;
         icon_state = "backpack-mime";
         inhand_icon_state = "mimepack";
     }
@@ -181,8 +182,8 @@ public partial class obj_item_storage_backpack_medic : obj_item_storage_backpack
     // tg: code/game/objects/items/storage/backpack.dm:145
     public obj_item_storage_backpack_medic()
     {
-        name = "medical backpack";
-        desc = "It's a backpack especially designed for use in a sterile environment.";
+        name = Tt.obj_item_storage_backpack_medic.Text;
+        desc = Tt.obj_item_storage_backpack_medic__desc.Text;
         icon_state = "backpack-medical";
         inhand_icon_state = "medicalpack";
     }
@@ -195,8 +196,8 @@ public partial class obj_item_storage_backpack_chief_medic : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:151
     public obj_item_storage_backpack_chief_medic()
     {
-        name = "chief medical officer's backpack";
-        desc = "A backpack with just enough pockets to carry the chief medical officer's equipment.";
+        name = Tt.obj_item_storage_backpack_chief_medic.Text;
+        desc = Tt.obj_item_storage_backpack_chief_medic__desc.Text;
         icon_state = "backpack-chiefmedical";
         inhand_icon_state = "medicalpack";
     }
@@ -209,8 +210,8 @@ public partial class obj_item_storage_backpack_coroner : obj_item_storage_backpa
     // tg: code/game/objects/items/storage/backpack.dm:157
     public obj_item_storage_backpack_coroner()
     {
-        name = "coroner backpack";
-        desc = "It's a backpack especially designed for use in an undead environment.";
+        name = Tt.obj_item_storage_backpack_coroner.Text;
+        desc = Tt.obj_item_storage_backpack_coroner__desc.Text;
         icon_state = "backpack-coroner";
         inhand_icon_state = "coronerpack";
     }
@@ -223,8 +224,8 @@ public partial class obj_item_storage_backpack_security : obj_item_storage_backp
     // tg: code/game/objects/items/storage/backpack.dm:163
     public obj_item_storage_backpack_security()
     {
-        name = "security backpack";
-        desc = "It's a very robust backpack.";
+        name = Tt.obj_item_storage_backpack_security.Text;
+        desc = Tt.obj_item_storage_backpack_security__desc.Text;
         icon_state = "backpack-security";
         inhand_icon_state = "securitypack";
     }
@@ -237,8 +238,8 @@ public partial class obj_item_storage_backpack_captain : obj_item_storage_backpa
     // tg: code/game/objects/items/storage/backpack.dm:169
     public obj_item_storage_backpack_captain()
     {
-        name = "captain's backpack";
-        desc = "It's a special backpack made exclusively for Nanotrasen officers.";
+        name = Tt.obj_item_storage_backpack_captain.Text;
+        desc = Tt.obj_item_storage_backpack_captain__desc.Text;
         icon_state = "backpack-captain";
         inhand_icon_state = "captainpack";
     }
@@ -251,8 +252,8 @@ public partial class obj_item_storage_backpack_industrial : obj_item_storage_bac
     // tg: code/game/objects/items/storage/backpack.dm:175
     public obj_item_storage_backpack_industrial()
     {
-        name = "industrial backpack";
-        desc = "It's a tough backpack for the daily grind of station life.";
+        name = Tt.obj_item_storage_backpack_industrial.Text;
+        desc = Tt.obj_item_storage_backpack_industrial__desc.Text;
         icon_state = "backpack-engineering";
         inhand_icon_state = "engiepack";
         resistance_flags = 2;
@@ -266,8 +267,8 @@ public partial class obj_item_storage_backpack_botany : obj_item_storage_backpac
     // tg: code/game/objects/items/storage/backpack.dm:182
     public obj_item_storage_backpack_botany()
     {
-        name = "botany backpack";
-        desc = "It's a backpack made of all-natural fibers.";
+        name = Tt.obj_item_storage_backpack_botany.Text;
+        desc = Tt.obj_item_storage_backpack_botany__desc.Text;
         icon_state = "backpack-hydroponics";
         inhand_icon_state = "botpack";
     }
@@ -280,8 +281,8 @@ public partial class obj_item_storage_backpack_chemistry : obj_item_storage_back
     // tg: code/game/objects/items/storage/backpack.dm:188
     public obj_item_storage_backpack_chemistry()
     {
-        name = "chemistry backpack";
-        desc = "A backpack specially designed to repel stains and hazardous liquids.";
+        name = Tt.obj_item_storage_backpack_chemistry.Text;
+        desc = Tt.obj_item_storage_backpack_chemistry__desc.Text;
         icon_state = "backpack-chemistry";
         inhand_icon_state = "chempack";
     }
@@ -294,8 +295,8 @@ public partial class obj_item_storage_backpack_genetics : obj_item_storage_backp
     // tg: code/game/objects/items/storage/backpack.dm:194
     public obj_item_storage_backpack_genetics()
     {
-        name = "genetics backpack";
-        desc = "A bag designed to be super tough, just in case someone hulks out on you.";
+        name = Tt.obj_item_storage_backpack_genetics.Text;
+        desc = Tt.obj_item_storage_backpack_genetics__desc.Text;
         icon_state = "backpack-genetics";
         inhand_icon_state = "genepack";
     }
@@ -308,8 +309,8 @@ public partial class obj_item_storage_backpack_science : obj_item_storage_backpa
     // tg: code/game/objects/items/storage/backpack.dm:200
     public obj_item_storage_backpack_science()
     {
-        name = "science backpack";
-        desc = "A specially designed backpack. It's fire resistant and smells vaguely of plasma.";
+        name = Tt.obj_item_storage_backpack_science.Text;
+        desc = Tt.obj_item_storage_backpack_science__desc.Text;
         icon_state = "backpack-science";
         inhand_icon_state = "scipack";
     }
@@ -322,8 +323,8 @@ public partial class obj_item_storage_backpack_virology : obj_item_storage_backp
     // tg: code/game/objects/items/storage/backpack.dm:206
     public obj_item_storage_backpack_virology()
     {
-        name = "virology backpack";
-        desc = "A backpack made of hypo-allergenic fibers. It's designed to help prevent the spread of disease. Smells like monkey.";
+        name = Tt.obj_item_storage_backpack_virology.Text;
+        desc = Tt.obj_item_storage_backpack_virology__desc.Text;
         icon_state = "backpack-virology";
         inhand_icon_state = "viropack";
     }
@@ -336,8 +337,8 @@ public partial class obj_item_storage_backpack_floortile : obj_item_storage_back
     // tg: code/game/objects/items/storage/backpack.dm:212
     public obj_item_storage_backpack_floortile()
     {
-        name = "floortile backpack";
-        desc = "It's a backpack especially designed for use in floortiles...";
+        name = Tt.obj_item_storage_backpack_floortile.Text;
+        desc = Tt.obj_item_storage_backpack_floortile__desc.Text;
         icon_state = "floortile_backpack";
         inhand_icon_state = "backpack";
     }
@@ -350,8 +351,8 @@ public partial class obj_item_storage_backpack_ert : obj_item_storage_backpack
     // tg: code/game/objects/items/storage/backpack.dm:218
     public obj_item_storage_backpack_ert()
     {
-        name = "emergency response team commander backpack";
-        desc = "A spacious backpack with lots of pockets, worn by the Commander of an Emergency Response Team.";
+        name = Tt.obj_item_storage_backpack_ert.Text;
+        desc = Tt.obj_item_storage_backpack_ert__desc.Text;
         icon_state = "ert_commander";
         inhand_icon_state = "securitypack";
         resistance_flags = 2;
@@ -365,8 +366,8 @@ public partial class obj_item_storage_backpack_ert_security : obj_item_storage_b
     // tg: code/game/objects/items/storage/backpack.dm:225
     public obj_item_storage_backpack_ert_security()
     {
-        name = "emergency response team security backpack";
-        desc = "A spacious backpack with lots of pockets, worn by Security Officers of an Emergency Response Team.";
+        name = Tt.obj_item_storage_backpack_ert_security.Text;
+        desc = Tt.obj_item_storage_backpack_ert_security__desc.Text;
         icon_state = "ert_security";
     }
 }
@@ -378,8 +379,8 @@ public partial class obj_item_storage_backpack_ert_medical : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:230
     public obj_item_storage_backpack_ert_medical()
     {
-        name = "emergency response team medical backpack";
-        desc = "A spacious backpack with lots of pockets, worn by Medical Officers of an Emergency Response Team.";
+        name = Tt.obj_item_storage_backpack_ert_medical.Text;
+        desc = Tt.obj_item_storage_backpack_ert_medical__desc.Text;
         icon_state = "ert_medical";
     }
 }
@@ -391,8 +392,8 @@ public partial class obj_item_storage_backpack_ert_engineer : obj_item_storage_b
     // tg: code/game/objects/items/storage/backpack.dm:235
     public obj_item_storage_backpack_ert_engineer()
     {
-        name = "emergency response team engineer backpack";
-        desc = "A spacious backpack with lots of pockets, worn by Engineers of an Emergency Response Team.";
+        name = Tt.obj_item_storage_backpack_ert_engineer.Text;
+        desc = Tt.obj_item_storage_backpack_ert_engineer__desc.Text;
         icon_state = "ert_engineering";
     }
 }
@@ -404,8 +405,8 @@ public partial class obj_item_storage_backpack_ert_janitor : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:240
     public obj_item_storage_backpack_ert_janitor()
     {
-        name = "emergency response team janitor backpack";
-        desc = "A spacious backpack with lots of pockets, worn by Janitors of an Emergency Response Team.";
+        name = Tt.obj_item_storage_backpack_ert_janitor.Text;
+        desc = Tt.obj_item_storage_backpack_ert_janitor__desc.Text;
         icon_state = "ert_janitor";
     }
 }
@@ -417,8 +418,8 @@ public partial class obj_item_storage_backpack_ert_clown : obj_item_storage_back
     // tg: code/game/objects/items/storage/backpack.dm:245
     public obj_item_storage_backpack_ert_clown()
     {
-        name = "emergency response team clown backpack";
-        desc = "A spacious backpack with lots of pockets, worn by Clowns of an Emergency Response Team.";
+        name = Tt.obj_item_storage_backpack_ert_clown.Text;
+        desc = Tt.obj_item_storage_backpack_ert_clown__desc.Text;
         icon_state = "ert_clown";
     }
 }
@@ -430,8 +431,8 @@ public partial class obj_item_storage_backpack_saddlepack : obj_item_storage_bac
     // tg: code/game/objects/items/storage/backpack.dm:250
     public obj_item_storage_backpack_saddlepack()
     {
-        name = "saddlepack";
-        desc = "A backpack designed to be saddled on a mount or carried on your back, and switch between the two on the fly. It's quite spacious, at the cost of making you feel like a literal pack mule.";
+        name = Tt.obj_item_storage_backpack_saddlepack.Text;
+        desc = Tt.obj_item_storage_backpack_saddlepack__desc.Text;
         icon = Dm.resource("icons/obj/storage/ethereal.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/back/ethereal.dmi");
         icon_state = "saddlepack";
@@ -450,8 +451,8 @@ public partial class obj_item_storage_backpack_meat
     // tg: code/game/objects/items/storage/backpack.dm:260
     public obj_item_storage_backpack_meat()
     {
-        name = Dm.text("\\improper MEAT");
-        desc = "MEAT MEAT MEAT MEAT MEAT MEAT";
+        name = Tt.obj_item_storage_backpack_meat.Text;
+        desc = Tt.obj_item_storage_backpack_meat__desc.Text;
         icon_state = "meatmeatmeat";
         inhand_icon_state = "meatmeatmeat";
         force = 15;
@@ -478,8 +479,8 @@ public partial class obj_item_storage_backpack_satchel
     // tg: code/game/objects/items/storage/backpack.dm:301
     public obj_item_storage_backpack_satchel()
     {
-        name = "satchel";
-        desc = "A trendy looking satchel.";
+        name = Tt.obj_item_storage_backpack_satchel.Text;
+        desc = Tt.obj_item_storage_backpack_satchel__desc.Text;
         icon_state = "satchel-norm";
         inhand_icon_state = "satchel-norm";
     }
@@ -491,8 +492,8 @@ public partial class obj_item_storage_backpack_satchel_leather
     // tg: code/game/objects/items/storage/backpack.dm:307
     public obj_item_storage_backpack_satchel_leather()
     {
-        name = "leather satchel";
-        desc = "It's a very fancy satchel made with fine leather.";
+        name = Tt.obj_item_storage_backpack_satchel_leather.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_leather__desc.Text;
         icon_state = "satchel-leather";
         inhand_icon_state = "satchel";
     }
@@ -520,8 +521,8 @@ public partial class obj_item_storage_backpack_satchel_eng : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:319
     public obj_item_storage_backpack_satchel_eng()
     {
-        name = "industrial satchel";
-        desc = "A tough satchel with extra pockets.";
+        name = Tt.obj_item_storage_backpack_satchel_eng.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_eng__desc.Text;
         icon_state = "satchel-engineering";
         inhand_icon_state = "satchel-eng";
         resistance_flags = 2;
@@ -535,8 +536,8 @@ public partial class obj_item_storage_backpack_satchel_med : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:326
     public obj_item_storage_backpack_satchel_med()
     {
-        name = "medical satchel";
-        desc = "A sterile satchel used in medical departments.";
+        name = Tt.obj_item_storage_backpack_satchel_med.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_med__desc.Text;
         icon_state = "satchel-medical";
         inhand_icon_state = "satchel-med";
     }
@@ -549,8 +550,8 @@ public partial class obj_item_storage_backpack_satchel_chief_medic : obj_item_st
     // tg: code/game/objects/items/storage/backpack.dm:332
     public obj_item_storage_backpack_satchel_chief_medic()
     {
-        name = "chief medical officer's satchel";
-        desc = "A satchel with barely enough pockets to carry the chief medical officer's equipment.";
+        name = Tt.obj_item_storage_backpack_satchel_chief_medic.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_chief_medic__desc.Text;
         icon_state = "satchel-chiefmedical";
         inhand_icon_state = "satchel-med";
     }
@@ -563,8 +564,8 @@ public partial class obj_item_storage_backpack_satchel_vir : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:338
     public obj_item_storage_backpack_satchel_vir()
     {
-        name = "virologist satchel";
-        desc = "A sterile satchel with virologist colours.";
+        name = Tt.obj_item_storage_backpack_satchel_vir.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_vir__desc.Text;
         icon_state = "satchel-virology";
         inhand_icon_state = "satchel-vir";
     }
@@ -577,8 +578,8 @@ public partial class obj_item_storage_backpack_satchel_chem : obj_item_storage_b
     // tg: code/game/objects/items/storage/backpack.dm:344
     public obj_item_storage_backpack_satchel_chem()
     {
-        name = "chemist satchel";
-        desc = "A sterile satchel with chemist colours.";
+        name = Tt.obj_item_storage_backpack_satchel_chem.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_chem__desc.Text;
         icon_state = "satchel-chemistry";
         inhand_icon_state = "satchel-chem";
     }
@@ -591,8 +592,8 @@ public partial class obj_item_storage_backpack_satchel_coroner : obj_item_storag
     // tg: code/game/objects/items/storage/backpack.dm:350
     public obj_item_storage_backpack_satchel_coroner()
     {
-        name = "coroner satchel";
-        desc = "A satchel used to carry whatever's left of human bodies.";
+        name = Tt.obj_item_storage_backpack_satchel_coroner.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_coroner__desc.Text;
         icon_state = "satchel-coroner";
         inhand_icon_state = "satchel-coroner";
     }
@@ -605,8 +606,8 @@ public partial class obj_item_storage_backpack_satchel_gen : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:356
     public obj_item_storage_backpack_satchel_gen()
     {
-        name = "geneticist satchel";
-        desc = "A sterile satchel with geneticist colours.";
+        name = Tt.obj_item_storage_backpack_satchel_gen.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_gen__desc.Text;
         icon_state = "satchel-genetics";
         inhand_icon_state = "satchel-gen";
     }
@@ -619,8 +620,8 @@ public partial class obj_item_storage_backpack_satchel_science : obj_item_storag
     // tg: code/game/objects/items/storage/backpack.dm:362
     public obj_item_storage_backpack_satchel_science()
     {
-        name = "scientist satchel";
-        desc = "Useful for holding research materials.";
+        name = Tt.obj_item_storage_backpack_satchel_science.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_science__desc.Text;
         icon_state = "satchel-science";
         inhand_icon_state = "satchel-sci";
     }
@@ -633,8 +634,8 @@ public partial class obj_item_storage_backpack_satchel_hyd : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:368
     public obj_item_storage_backpack_satchel_hyd()
     {
-        name = "botanist satchel";
-        desc = "A satchel made of all natural fibers.";
+        name = Tt.obj_item_storage_backpack_satchel_hyd.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_hyd__desc.Text;
         icon_state = "satchel-hydroponics";
         inhand_icon_state = "satchel-hyd";
     }
@@ -647,8 +648,8 @@ public partial class obj_item_storage_backpack_satchel_sec : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:374
     public obj_item_storage_backpack_satchel_sec()
     {
-        name = "security satchel";
-        desc = "A robust satchel for security related needs.";
+        name = Tt.obj_item_storage_backpack_satchel_sec.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_sec__desc.Text;
         icon_state = "satchel-security";
         inhand_icon_state = "satchel-sec";
     }
@@ -661,8 +662,8 @@ public partial class obj_item_storage_backpack_satchel_explorer : obj_item_stora
     // tg: code/game/objects/items/storage/backpack.dm:380
     public obj_item_storage_backpack_satchel_explorer()
     {
-        name = "explorer satchel";
-        desc = "A robust satchel for stashing your loot.";
+        name = Tt.obj_item_storage_backpack_satchel_explorer.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_explorer__desc.Text;
         icon_state = "satchel-explorer";
         inhand_icon_state = "satchel-explorer";
     }
@@ -675,8 +676,8 @@ public partial class obj_item_storage_backpack_satchel_cap : obj_item_storage_ba
     // tg: code/game/objects/items/storage/backpack.dm:386
     public obj_item_storage_backpack_satchel_cap()
     {
-        name = "captain's satchel";
-        desc = "An exclusive satchel for Nanotrasen officers.";
+        name = Tt.obj_item_storage_backpack_satchel_cap.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_cap__desc.Text;
         icon_state = "satchel-captain";
         inhand_icon_state = "satchel-cap";
     }
@@ -689,8 +690,8 @@ public partial class obj_item_storage_backpack_satchel_flat
     // tg: code/game/objects/items/storage/backpack.dm:392
     public obj_item_storage_backpack_satchel_flat()
     {
-        name = "smuggler's satchel";
-        desc = "A very slim satchel that can easily fit into tight spaces. Its contents cannot be detected by contraband scanners.";
+        name = Tt.obj_item_storage_backpack_satchel_flat.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_flat__desc.Text;
         icon_state = "satchel-flat";
         inhand_icon_state = "satchel-flat";
         w_class = 3;
@@ -713,8 +714,8 @@ public partial class obj_item_storage_backpack_satchel_bunnysatchel : obj_item_s
     // tg: code/modules/events/holiday/easter.dm:75
     public obj_item_storage_backpack_satchel_bunnysatchel()
     {
-        name = "easter bunny satchel";
-        desc = "Good for your eyes.";
+        name = Tt.obj_item_storage_backpack_satchel_bunnysatchel.Text;
+        desc = Tt.obj_item_storage_backpack_satchel_bunnysatchel__desc.Text;
         icon_state = "satchel_carrot";
         inhand_icon_state = null;
     }
@@ -726,8 +727,8 @@ public partial class obj_item_storage_backpack_messenger
     // tg: code/game/objects/items/storage/backpack.dm:420
     public obj_item_storage_backpack_messenger()
     {
-        name = "messenger bag";
-        desc = "A trendy looking messenger bag; sometimes known as a courier bag. Fashionable and portable.";
+        name = Tt.obj_item_storage_backpack_messenger.Text;
+        desc = Tt.obj_item_storage_backpack_messenger__desc.Text;
         icon_state = "messenger";
         inhand_icon_state = "messenger";
         icon = Dm.resource("icons/obj/storage/backpack.dmi");
@@ -744,8 +745,8 @@ public partial class obj_item_storage_backpack_messenger_eng : obj_item_storage_
     // tg: code/game/objects/items/storage/backpack.dm:430
     public obj_item_storage_backpack_messenger_eng()
     {
-        name = "industrial messenger bag";
-        desc = "A tough messenger bag made of advanced treated leather for fireproofing. It also has more pockets than usual.";
+        name = Tt.obj_item_storage_backpack_messenger_eng.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_eng__desc.Text;
         icon_state = "messenger_engineering";
         inhand_icon_state = "messenger_engineering";
         resistance_flags = 2;
@@ -759,8 +760,8 @@ public partial class obj_item_storage_backpack_messenger_med : obj_item_storage_
     // tg: code/game/objects/items/storage/backpack.dm:437
     public obj_item_storage_backpack_messenger_med()
     {
-        name = "medical messenger bag";
-        desc = "A sterile messenger bag well loved by medics for its portability and sleek profile.";
+        name = Tt.obj_item_storage_backpack_messenger_med.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_med__desc.Text;
         icon_state = "messenger_medical";
         inhand_icon_state = "messenger_medical";
     }
@@ -773,8 +774,8 @@ public partial class obj_item_storage_backpack_messenger_chief_medic : obj_item_
     // tg: code/game/objects/items/storage/backpack.dm:443
     public obj_item_storage_backpack_messenger_chief_medic()
     {
-        name = "chief medical officer's messenger bag";
-        desc = "A slim messenger bag appreciated by chief medical officers for staying out of their way while working - unlike their chemists.";
+        name = Tt.obj_item_storage_backpack_messenger_chief_medic.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_chief_medic__desc.Text;
         icon_state = "messenger_chiefmedical";
         inhand_icon_state = "messenger_medical";
     }
@@ -787,8 +788,8 @@ public partial class obj_item_storage_backpack_messenger_vir : obj_item_storage_
     // tg: code/game/objects/items/storage/backpack.dm:449
     public obj_item_storage_backpack_messenger_vir()
     {
-        name = "virologist messenger bag";
-        desc = "A sterile messenger bag with virologist colours, useful for deploying biohazards in record times.";
+        name = Tt.obj_item_storage_backpack_messenger_vir.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_vir__desc.Text;
         icon_state = "messenger_virology";
         inhand_icon_state = "messenger_virology";
     }
@@ -801,8 +802,8 @@ public partial class obj_item_storage_backpack_messenger_chem : obj_item_storage
     // tg: code/game/objects/items/storage/backpack.dm:455
     public obj_item_storage_backpack_messenger_chem()
     {
-        name = "chemist messenger bag";
-        desc = "A sterile messenger bag with chemist colours, good for getting to your alleyway deals on time.";
+        name = Tt.obj_item_storage_backpack_messenger_chem.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_chem__desc.Text;
         icon_state = "messenger_chemistry";
         inhand_icon_state = "messenger_chemistry";
     }
@@ -815,8 +816,8 @@ public partial class obj_item_storage_backpack_messenger_coroner : obj_item_stor
     // tg: code/game/objects/items/storage/backpack.dm:461
     public obj_item_storage_backpack_messenger_coroner()
     {
-        name = "coroner messenger bag";
-        desc = "A messenger bag used to sneak your way out of graveyards at a good pace.";
+        name = Tt.obj_item_storage_backpack_messenger_coroner.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_coroner__desc.Text;
         icon_state = "messenger_coroner";
         inhand_icon_state = "messenger_coroner";
     }
@@ -829,8 +830,8 @@ public partial class obj_item_storage_backpack_messenger_gen : obj_item_storage_
     // tg: code/game/objects/items/storage/backpack.dm:467
     public obj_item_storage_backpack_messenger_gen()
     {
-        name = "geneticist messenger bag";
-        desc = "A sterile messenger bag with geneticist colours, making a remarkably cute accessory for hulks.";
+        name = Tt.obj_item_storage_backpack_messenger_gen.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_gen__desc.Text;
         icon_state = "messenger_genetics";
         inhand_icon_state = "messenger_genetics";
     }
@@ -843,8 +844,8 @@ public partial class obj_item_storage_backpack_messenger_science : obj_item_stor
     // tg: code/game/objects/items/storage/backpack.dm:473
     public obj_item_storage_backpack_messenger_science()
     {
-        name = "scientist messenger bag";
-        desc = "Useful for holding research materials, and for speeding your way to different scan objectives.";
+        name = Tt.obj_item_storage_backpack_messenger_science.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_science__desc.Text;
         icon_state = "messenger_science";
         inhand_icon_state = "messenger_science";
     }
@@ -857,8 +858,8 @@ public partial class obj_item_storage_backpack_messenger_hyd : obj_item_storage_
     // tg: code/game/objects/items/storage/backpack.dm:479
     public obj_item_storage_backpack_messenger_hyd()
     {
-        name = "botanist messenger bag";
-        desc = "A messenger bag made of all natural fibers, great for getting to the sesh in time.";
+        name = Tt.obj_item_storage_backpack_messenger_hyd.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_hyd__desc.Text;
         icon_state = "messenger_hydroponics";
         inhand_icon_state = "messenger_hydroponics";
     }
@@ -871,8 +872,8 @@ public partial class obj_item_storage_backpack_messenger_sec : obj_item_storage_
     // tg: code/game/objects/items/storage/backpack.dm:485
     public obj_item_storage_backpack_messenger_sec()
     {
-        name = "security messenger bag";
-        desc = "A robust messenger bag for security related needs.";
+        name = Tt.obj_item_storage_backpack_messenger_sec.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_sec__desc.Text;
         icon_state = "messenger_security";
         inhand_icon_state = "messenger_security";
     }
@@ -885,8 +886,8 @@ public partial class obj_item_storage_backpack_messenger_explorer : obj_item_sto
     // tg: code/game/objects/items/storage/backpack.dm:491
     public obj_item_storage_backpack_messenger_explorer()
     {
-        name = "explorer messenger bag";
-        desc = "A robust messenger bag for stashing your loot, as well as making a remarkably cute accessory for your drakebone armor.";
+        name = Tt.obj_item_storage_backpack_messenger_explorer.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_explorer__desc.Text;
         icon_state = "messenger_explorer";
         inhand_icon_state = "messenger_explorer";
     }
@@ -899,8 +900,8 @@ public partial class obj_item_storage_backpack_messenger_cap : obj_item_storage_
     // tg: code/game/objects/items/storage/backpack.dm:497
     public obj_item_storage_backpack_messenger_cap()
     {
-        name = "captain's messenger bag";
-        desc = "An exclusive messenger bag for Nanotrasen officers, made of real whale leather.";
+        name = Tt.obj_item_storage_backpack_messenger_cap.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_cap__desc.Text;
         icon_state = "messenger_captain";
         inhand_icon_state = "messenger_captain";
     }
@@ -913,8 +914,8 @@ public partial class obj_item_storage_backpack_messenger_clown : obj_item_storag
     // tg: code/game/objects/items/storage/backpack.dm:503
     public obj_item_storage_backpack_messenger_clown()
     {
-        name = "Giggles von Honkerton Jr.";
-        desc = "The latest in storage 'technology' from Honk Co. Hey, how does this fit so much with such a small profile anyway? The wearer will definitely never tell you.";
+        name = Tt.obj_item_storage_backpack_messenger_clown.Text;
+        desc = Tt.obj_item_storage_backpack_messenger_clown__desc.Text;
         icon_state = "messenger_clown";
         inhand_icon_state = "messenger_clown";
     }
@@ -933,8 +934,8 @@ public partial class obj_item_storage_backpack_duffelbag
     // tg: code/game/objects/items/storage/dufflebags.dm:2
     public obj_item_storage_backpack_duffelbag()
     {
-        name = "duffel bag";
-        desc = "A large duffel bag for holding extra things.";
+        name = Tt.obj_item_storage_backpack_duffelbag.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag__desc.Text;
         icon_state = "duffel";
         inhand_icon_state = "duffel";
         storage_type = typeof(datum_storage_duffel);
@@ -955,8 +956,8 @@ public partial class obj_item_storage_backpack_duffelbag_cursed
     // tg: code/game/objects/items/storage/dufflebags.dm:110
     public obj_item_storage_backpack_duffelbag_cursed()
     {
-        name = "living duffel bag";
-        desc = "A cursed clown duffel bag that hungers for food of any kind. A warning label suggests that it eats food inside. If that food happens to be a horribly ruined mess or the chef scrapped out of the microwave, or poisoned in some way, then it might have negative effects on the bag...";
+        name = Tt.obj_item_storage_backpack_duffelbag_cursed.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_cursed__desc.Text;
         icon_state = "duffel-curse";
         inhand_icon_state = "duffel-curse";
         zip_slowdown = 2;
@@ -971,8 +972,8 @@ public partial class obj_item_storage_backpack_duffelbag_captain : obj_item_stor
     // tg: code/game/objects/items/storage/dufflebags.dm:124
     public obj_item_storage_backpack_duffelbag_captain()
     {
-        name = "captain's duffel bag";
-        desc = "A large duffel bag for holding extra captainly goods.";
+        name = Tt.obj_item_storage_backpack_duffelbag_captain.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_captain__desc.Text;
         icon_state = "duffel-captain";
         inhand_icon_state = "duffel-captain";
     }
@@ -985,8 +986,8 @@ public partial class obj_item_storage_backpack_duffelbag_med : obj_item_storage_
     // tg: code/game/objects/items/storage/dufflebags.dm:130
     public obj_item_storage_backpack_duffelbag_med()
     {
-        name = "medical duffel bag";
-        desc = "A large duffel bag for holding extra medical supplies.";
+        name = Tt.obj_item_storage_backpack_duffelbag_med.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_med__desc.Text;
         icon_state = "duffel-medical";
         inhand_icon_state = "duffel-med";
     }
@@ -999,8 +1000,8 @@ public partial class obj_item_storage_backpack_duffelbag_chief_medic : obj_item_
     // tg: code/game/objects/items/storage/dufflebags.dm:136
     public obj_item_storage_backpack_duffelbag_chief_medic()
     {
-        name = "chief medical officer's duffel bag";
-        desc = "A large duffel bag for handling the duties of the entire medical department at once.";
+        name = Tt.obj_item_storage_backpack_duffelbag_chief_medic.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_chief_medic__desc.Text;
         icon_state = "duffel-chiefmedical";
         inhand_icon_state = "duffel-med";
     }
@@ -1013,8 +1014,8 @@ public partial class obj_item_storage_backpack_duffelbag_coroner : obj_item_stor
     // tg: code/game/objects/items/storage/dufflebags.dm:142
     public obj_item_storage_backpack_duffelbag_coroner()
     {
-        name = "coroner duffel bag";
-        desc = "A large duffel bag for holding large amounts of organs at once.";
+        name = Tt.obj_item_storage_backpack_duffelbag_coroner.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_coroner__desc.Text;
         icon_state = "duffel-coroner";
         inhand_icon_state = "duffel-coroner";
     }
@@ -1027,8 +1028,8 @@ public partial class obj_item_storage_backpack_duffelbag_explorer : obj_item_sto
     // tg: code/game/objects/items/storage/dufflebags.dm:148
     public obj_item_storage_backpack_duffelbag_explorer()
     {
-        name = "explorer duffel bag";
-        desc = "A large duffel bag for holding extra exotic treasures.";
+        name = Tt.obj_item_storage_backpack_duffelbag_explorer.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_explorer__desc.Text;
         icon_state = "duffel-explorer";
         inhand_icon_state = "duffel-explorer";
     }
@@ -1041,8 +1042,8 @@ public partial class obj_item_storage_backpack_duffelbag_hydroponics : obj_item_
     // tg: code/game/objects/items/storage/dufflebags.dm:154
     public obj_item_storage_backpack_duffelbag_hydroponics()
     {
-        name = "hydroponic's duffel bag";
-        desc = "A large duffel bag for holding extra gardening tools.";
+        name = Tt.obj_item_storage_backpack_duffelbag_hydroponics.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_hydroponics__desc.Text;
         icon_state = "duffel-hydroponics";
         inhand_icon_state = "duffel-hydroponics";
     }
@@ -1055,8 +1056,8 @@ public partial class obj_item_storage_backpack_duffelbag_chemistry : obj_item_st
     // tg: code/game/objects/items/storage/dufflebags.dm:160
     public obj_item_storage_backpack_duffelbag_chemistry()
     {
-        name = "chemistry duffel bag";
-        desc = "A large duffel bag for holding extra chemical substances.";
+        name = Tt.obj_item_storage_backpack_duffelbag_chemistry.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_chemistry__desc.Text;
         icon_state = "duffel-chemistry";
         inhand_icon_state = "duffel-chemistry";
     }
@@ -1069,8 +1070,8 @@ public partial class obj_item_storage_backpack_duffelbag_genetics : obj_item_sto
     // tg: code/game/objects/items/storage/dufflebags.dm:166
     public obj_item_storage_backpack_duffelbag_genetics()
     {
-        name = "geneticist's duffel bag";
-        desc = "A large duffel bag for holding extra genetic mutations.";
+        name = Tt.obj_item_storage_backpack_duffelbag_genetics.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_genetics__desc.Text;
         icon_state = "duffel-genetics";
         inhand_icon_state = "duffel-genetics";
     }
@@ -1083,8 +1084,8 @@ public partial class obj_item_storage_backpack_duffelbag_science : obj_item_stor
     // tg: code/game/objects/items/storage/dufflebags.dm:172
     public obj_item_storage_backpack_duffelbag_science()
     {
-        name = "scientist's duffel bag";
-        desc = "A large duffel bag for holding extra scientific components.";
+        name = Tt.obj_item_storage_backpack_duffelbag_science.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_science__desc.Text;
         icon_state = "duffel-science";
         inhand_icon_state = "duffel-sci";
     }
@@ -1097,8 +1098,8 @@ public partial class obj_item_storage_backpack_duffelbag_virology : obj_item_sto
     // tg: code/game/objects/items/storage/dufflebags.dm:178
     public obj_item_storage_backpack_duffelbag_virology()
     {
-        name = "virologist's duffel bag";
-        desc = "A large duffel bag for holding extra viral bottles.";
+        name = Tt.obj_item_storage_backpack_duffelbag_virology.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_virology__desc.Text;
         icon_state = "duffel-virology";
         inhand_icon_state = "duffel-virology";
     }
@@ -1111,8 +1112,8 @@ public partial class obj_item_storage_backpack_duffelbag_sec : obj_item_storage_
     // tg: code/game/objects/items/storage/dufflebags.dm:184
     public obj_item_storage_backpack_duffelbag_sec()
     {
-        name = "security duffel bag";
-        desc = "A large duffel bag for holding extra security supplies and ammunition.";
+        name = Tt.obj_item_storage_backpack_duffelbag_sec.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_sec__desc.Text;
         icon_state = "duffel-security";
         inhand_icon_state = "duffel-sec";
     }
@@ -1125,8 +1126,8 @@ public partial class obj_item_storage_backpack_duffelbag_sec_surgery
     // tg: code/game/objects/items/storage/dufflebags.dm:190
     public obj_item_storage_backpack_duffelbag_sec_surgery()
     {
-        name = "surgical duffel bag";
-        desc = "A large duffel bag for holding extra supplies - this one has a material inlay with space for various sharp-looking tools.";
+        name = Tt.obj_item_storage_backpack_duffelbag_sec_surgery.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_sec_surgery__desc.Text;
     }
 }
 
@@ -1137,8 +1138,8 @@ public partial class obj_item_storage_backpack_duffelbag_engineering : obj_item_
     // tg: code/game/objects/items/storage/dufflebags.dm:206
     public obj_item_storage_backpack_duffelbag_engineering()
     {
-        name = "industrial duffel bag";
-        desc = "A large duffel bag for holding extra tools and supplies.";
+        name = Tt.obj_item_storage_backpack_duffelbag_engineering.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_engineering__desc.Text;
         icon_state = "duffel-engineering";
         inhand_icon_state = "duffel-eng";
         resistance_flags = 2;
@@ -1152,8 +1153,8 @@ public partial class obj_item_storage_backpack_duffelbag_drone
     // tg: code/game/objects/items/storage/dufflebags.dm:213
     public obj_item_storage_backpack_duffelbag_drone()
     {
-        name = "drone duffel bag";
-        desc = "A large duffel bag for holding tools and hats.";
+        name = Tt.obj_item_storage_backpack_duffelbag_drone.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_drone__desc.Text;
         icon_state = "duffel-drone";
         inhand_icon_state = "duffel-drone";
         resistance_flags = 2;
@@ -1167,8 +1168,8 @@ public partial class obj_item_storage_backpack_duffelbag_clown : obj_item_storag
     // tg: code/game/objects/items/storage/dufflebags.dm:229
     public obj_item_storage_backpack_duffelbag_clown()
     {
-        name = "clown's duffel bag";
-        desc = "A large duffel bag for holding lots of funny gags!";
+        name = Tt.obj_item_storage_backpack_duffelbag_clown.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_clown__desc.Text;
         icon_state = "duffel-clown";
         inhand_icon_state = "duffel-clown";
     }
@@ -1196,8 +1197,8 @@ public partial class obj_item_storage_backpack_duffelbag_syndie : obj_item_stora
     // tg: code/game/objects/items/storage/dufflebags.dm:242
     public obj_item_storage_backpack_duffelbag_syndie()
     {
-        name = "suspicious looking duffel bag";
-        desc = "A large duffel bag for holding extra tactical supplies. It contains an oiled plastitanium zipper for maximum speed tactical zipping, and is better balanced on your back than an average duffelbag. Can hold two bulky items!";
+        name = Tt.obj_item_storage_backpack_duffelbag_syndie.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie__desc.Text;
         icon_state = "duffel-syndie";
         inhand_icon_state = "duffel-syndieammo";
         storage_type = typeof(datum_storage_duffel_syndicate);
@@ -1215,7 +1216,7 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_hitman
     // tg: code/game/objects/items/storage/dufflebags.dm:255
     public obj_item_storage_backpack_duffelbag_syndie_hitman()
     {
-        desc = "A large duffel bag for holding extra things. There is a Nanotrasen logo on the back.";
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_hitman__desc.Text;
         icon_state = "duffel-syndieammo";
         inhand_icon_state = "duffel-syndieammo";
     }
@@ -1228,8 +1229,8 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_med : obj_item_s
     // tg: code/game/objects/items/storage/dufflebags.dm:270
     public obj_item_storage_backpack_duffelbag_syndie_med()
     {
-        name = "medical duffel bag";
-        desc = "A large duffel bag for holding extra tactical medical supplies.";
+        name = Tt.obj_item_storage_backpack_duffelbag_syndie_med.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_med__desc.Text;
         icon_state = "duffel-syndiemed";
         inhand_icon_state = "duffel-syndiemed";
     }
@@ -1242,7 +1243,7 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_med_medicalbundl
     // tg: code/game/objects/items/storage/dufflebags.dm:329
     public obj_item_storage_backpack_duffelbag_syndie_med_medicalbundle()
     {
-        desc = "A large duffel bag containing a medical equipment, a Donksoft LMG, a big jumbo box of riot darts, and a magboot MODsuit module.";
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_med_medicalbundle__desc.Text;
     }
 }
 
@@ -1253,7 +1254,7 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_med_bioterrorbun
     // tg: code/game/objects/items/storage/dufflebags.dm:338
     public obj_item_storage_backpack_duffelbag_syndie_med_bioterrorbundle()
     {
-        desc = "A large duffel bag containing deadly chemicals, a handheld chem sprayer, Bioterror foam grenade, a Donksoft assault rifle, box of riot grade darts, a dart pistol, and a box of syringes.";
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_med_bioterrorbundle__desc.Text;
     }
 }
 
@@ -1264,8 +1265,8 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_surgery
     // tg: code/game/objects/items/storage/dufflebags.dm:276
     public obj_item_storage_backpack_duffelbag_syndie_surgery()
     {
-        name = "surgery duffel bag";
-        desc = "A suspicious looking duffel bag for holding surgery tools.";
+        name = Tt.obj_item_storage_backpack_duffelbag_syndie_surgery.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_surgery__desc.Text;
         icon_state = "duffel-syndiemed";
         inhand_icon_state = "duffel-syndiemed";
     }
@@ -1278,8 +1279,8 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_ammo : obj_item_
     // tg: code/game/objects/items/storage/dufflebags.dm:297
     public obj_item_storage_backpack_duffelbag_syndie_ammo()
     {
-        name = "ammunition duffel bag";
-        desc = "A large duffel bag for holding extra weapons ammunition and supplies.";
+        name = Tt.obj_item_storage_backpack_duffelbag_syndie_ammo.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_ammo__desc.Text;
         icon_state = "duffel-syndieammo";
         inhand_icon_state = "duffel-syndieammo";
     }
@@ -1292,8 +1293,8 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_ammo_darkgygax
     // tg: code/game/objects/items/storage/dufflebags.dm:303
     public obj_item_storage_backpack_duffelbag_syndie_ammo_darkgygax()
     {
-        name = Dm.text("\\improper Dark Gygax ammunition duffel bag");
-        desc = "A large duffel bag, packed to the brim with ammunition for the scattershot exosuit weapon. Suited to equipping the standard loadout of a Dark Gygax.";
+        name = Tt.obj_item_storage_backpack_duffelbag_syndie_ammo_darkgygax.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_ammo_darkgygax__desc.Text;
     }
 }
 
@@ -1304,8 +1305,8 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_ammo_mauler
     // tg: code/game/objects/items/storage/dufflebags.dm:316
     public obj_item_storage_backpack_duffelbag_syndie_ammo_mauler()
     {
-        name = Dm.text("\\improper Mauler ammunition duffel bag");
-        desc = "A large duffel bag, packed to the brim with various exosuit ammo. Suited to equipping the standard loadout of a Dark Gygax.";
+        name = Tt.obj_item_storage_backpack_duffelbag_syndie_ammo_mauler.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_ammo_mauler__desc.Text;
     }
 }
 
@@ -1324,7 +1325,7 @@ public partial class obj_item_storage_backpack_duffelbag_syndie_firestarter
     // tg: code/game/objects/items/storage/dufflebags.dm:360
     public obj_item_storage_backpack_duffelbag_syndie_firestarter()
     {
-        desc = "A large duffel bag containing a New Russian pyro backpack sprayer, Elite MODsuit, a Stechkin APS pistol, minibomb, ammo, and other equipment.";
+        desc = Tt.obj_item_storage_backpack_duffelbag_syndie_firestarter__desc.Text;
     }
 }
 
@@ -1339,8 +1340,8 @@ public partial class obj_item_storage_backpack_duffelbag_cops : obj_item_storage
     // tg: code/game/objects/items/storage/dufflebags.dm:391
     public obj_item_storage_backpack_duffelbag_cops()
     {
-        name = "police bag";
-        desc = "A large duffel bag for holding extra police gear.";
+        name = Tt.obj_item_storage_backpack_duffelbag_cops.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_cops__desc.Text;
     }
 }
 
@@ -1351,8 +1352,8 @@ public partial class obj_item_storage_backpack_duffelbag_mining_conscript
     // tg: code/game/objects/items/storage/dufflebags.dm:395
     public obj_item_storage_backpack_duffelbag_mining_conscript()
     {
-        name = "mining conscription kit";
-        desc = "A duffel bag containing everything a crewmember needs to support a shaft miner in the field.";
+        name = Tt.obj_item_storage_backpack_duffelbag_mining_conscript.Text;
+        desc = Tt.obj_item_storage_backpack_duffelbag_mining_conscript__desc.Text;
         icon_state = "duffel-explorer";
         inhand_icon_state = "duffel-explorer";
     }
@@ -1376,8 +1377,8 @@ public partial class obj_item_storage_backpack_henchmen : obj_item_storage_backp
     // tg: code/game/objects/items/storage/dufflebags.dm:385
     public obj_item_storage_backpack_henchmen()
     {
-        name = "wings";
-        desc = "Granted to the henchmen who deserve it. This probably doesn't include you.";
+        name = Tt.obj_item_storage_backpack_henchmen.Text;
+        desc = Tt.obj_item_storage_backpack_henchmen__desc.Text;
         icon_state = "henchmen";
         inhand_icon_state = null;
     }
@@ -1390,7 +1391,7 @@ public partial class obj_item_storage_backpack_chameleon
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:318
     public obj_item_storage_backpack_chameleon()
     {
-        name = "backpack";
+        name = Tt.obj_item_storage_backpack_chameleon.Text;
     }
 
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:319
@@ -1419,8 +1420,8 @@ public partial class obj_item_storage_backpack_snail
     // tg: code/modules/mob/living/carbon/human/species_types/snail.dm:91
     public obj_item_storage_backpack_snail()
     {
-        name = "snail shell";
-        desc = "Worn by snails as armor and storage compartment.";
+        name = Tt.obj_item_storage_backpack_snail.Text;
+        desc = Tt.obj_item_storage_backpack_snail__desc.Text;
         icon_state = "snailshell";
         inhand_icon_state = null;
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/backpack_lefthand.dmi");

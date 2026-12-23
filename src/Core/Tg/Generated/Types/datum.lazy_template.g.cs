@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_lazy_template;
 
 namespace Anomaly.Core.Tg;
 
@@ -138,7 +139,7 @@ public partial class datum_lazy_template_basketball_stadium : datum_lazy_templat
     // tg: code/modules/basketball/basketball_map_loading.dm:49
     public datum_lazy_template_basketball_stadium()
     {
-        name = "Stadium";
+        name = Tt.datum_lazy_template_basketball_stadium.Text;
         description = "The homecourt for the Nanotrasen Basketball Department.";
         map_name = "stadium";
         key = "stadium";
@@ -154,7 +155,7 @@ public partial class datum_lazy_template_basketball_lusty_xenomorphs : datum_laz
     // tg: code/modules/basketball/basketball_map_loading.dm:57
     public datum_lazy_template_basketball_lusty_xenomorphs()
     {
-        name = "Lusty Xenomorphs Stadium";
+        name = Tt.datum_lazy_template_basketball_lusty_xenomorphs.Text;
         description = "The homecourt of the Lusty Xenomorphs.";
         map_name = "lusty_xenomorphs";
         key = "lusty_xenomorphs";
@@ -170,7 +171,7 @@ public partial class datum_lazy_template_basketball_space_surfers : datum_lazy_t
     // tg: code/modules/basketball/basketball_map_loading.dm:65
     public datum_lazy_template_basketball_space_surfers()
     {
-        name = "Space Surfers Stadium";
+        name = Tt.datum_lazy_template_basketball_space_surfers.Text;
         description = "The homecourt of the Space Surfers.";
         map_name = "space_surfers";
         key = "space_surfers";
@@ -186,7 +187,7 @@ public partial class datum_lazy_template_basketball_greytide_worldwide : datum_l
     // tg: code/modules/basketball/basketball_map_loading.dm:73
     public datum_lazy_template_basketball_greytide_worldwide()
     {
-        name = "Greytide Worldwide Stadium";
+        name = Tt.datum_lazy_template_basketball_greytide_worldwide.Text;
         description = "The homecourt of the Greytide Worldwide.";
         map_name = "greytide_worldwide";
         key = "greytide_worldwide";
@@ -202,7 +203,7 @@ public partial class datum_lazy_template_basketball_ass_blast_usa : datum_lazy_t
     // tg: code/modules/basketball/basketball_map_loading.dm:81
     public datum_lazy_template_basketball_ass_blast_usa()
     {
-        name = "Ass Blast USA Stadium";
+        name = Tt.datum_lazy_template_basketball_ass_blast_usa.Text;
         description = "The homecourt of the Ass Blast USA.";
         map_name = "ass_blast_usa";
         key = "ass_blast_usa";
@@ -218,7 +219,7 @@ public partial class datum_lazy_template_basketball_soviet_bears : datum_lazy_te
     // tg: code/modules/basketball/basketball_map_loading.dm:89
     public datum_lazy_template_basketball_soviet_bears()
     {
-        name = "Soviet Bears Stadium";
+        name = Tt.datum_lazy_template_basketball_soviet_bears.Text;
         description = "The homecourt of the Soviet Bears.";
         map_name = "soviet_bear";
         key = "soviet_bear";
@@ -234,7 +235,7 @@ public partial class datum_lazy_template_basketball_ash_gladiators : datum_lazy_
     // tg: code/modules/basketball/basketball_map_loading.dm:97
     public datum_lazy_template_basketball_ash_gladiators()
     {
-        name = "Ash Gladiators Stadium";
+        name = Tt.datum_lazy_template_basketball_ash_gladiators.Text;
         description = "The homecourt of the Ash Gladiators.";
         map_name = "ash_gladiators";
         key = "ash_gladiators";
@@ -250,7 +251,7 @@ public partial class datum_lazy_template_basketball_beach_bums : datum_lazy_temp
     // tg: code/modules/basketball/basketball_map_loading.dm:105
     public datum_lazy_template_basketball_beach_bums()
     {
-        name = "Beach Bums Stadium";
+        name = Tt.datum_lazy_template_basketball_beach_bums.Text;
         description = "The homecourt of the Beach Bums.";
         map_name = "beach_bums";
         key = "beach_bums";
@@ -267,10 +268,10 @@ public partial class datum_lazy_template_virtual_domain
     public string filename = "virtual_domain.dmm"; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:13
     public object start_time; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:15
     public float cost = 0; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:22
-    public string desc = "A map."; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:24
+    public string desc = Tt.datum_lazy_template_virtual_domain__desc.Text; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:24
     public float difficulty = 0; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:26
     public object help_text; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:28
-    public string name = "Virtual Domain"; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:30
+    public string name = Tt.datum_lazy_template_virtual_domain.Text; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:30
     public float reward_points = 1; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:32
     public float domain_flags = 0; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:34
     public Type forced_outfit; // tg: code/modules/bitrunning/virtual_domain/virtual_domain.dm:41
@@ -320,9 +321,9 @@ public partial class datum_lazy_template_virtual_domain_abductor_ship : datum_la
     // tg: code/modules/bitrunning/virtual_domain/domains/abductor_ship.dm:2
     public datum_lazy_template_virtual_domain_abductor_ship()
     {
-        name = "Abductor Ship";
+        name = Tt.datum_lazy_template_virtual_domain_abductor_ship.Text;
         cost = 2;
-        desc = "Board an abductor ship and take their goodies.";
+        desc = Tt.datum_lazy_template_virtual_domain_abductor_ship__desc.Text;
         difficulty = 2;
         help_text = "An abductor mothership unknowingly entered a hostile environment. They are currently preparing to escape the area with their gear and loot including the crate. \tBe careful, they are known for their advanced weaponry.";
         is_modular = 1;
@@ -348,9 +349,9 @@ public partial class datum_lazy_template_virtual_domain_ash_drake : datum_lazy_t
     // tg: code/modules/bitrunning/virtual_domain/domains/ash_drake.dm:2
     public datum_lazy_template_virtual_domain_ash_drake()
     {
-        name = "Ashen Inferno";
+        name = Tt.datum_lazy_template_virtual_domain_ash_drake.Text;
         cost = 2;
-        desc = "Home of the ash drake, a powerful dragon that scours the surface of Lavaland.";
+        desc = Tt.datum_lazy_template_virtual_domain_ash_drake__desc.Text;
         difficulty = 2;
         forced_outfit = typeof(datum_outfit_job_miner);
         key = "ash_drake";
@@ -366,8 +367,8 @@ public partial class datum_lazy_template_virtual_domain_beach_bar
     // tg: code/modules/bitrunning/virtual_domain/domains/beach_bar.dm:2
     public datum_lazy_template_virtual_domain_beach_bar()
     {
-        name = "Beach Bar";
-        desc = "A cheerful seaside haven where friendly skeletons serve up drinks. Say, how'd you guys get so dead?";
+        name = Tt.datum_lazy_template_virtual_domain_beach_bar.Text;
+        desc = Tt.datum_lazy_template_virtual_domain_beach_bar__desc.Text;
         help_text = "This place is running on a skeleton crew, and they don't seem to be too keen to share details. Maybe a few drinks of liquid charm will get the spirits up. As the saying goes, if you can't beat 'em, join 'em.";
         key = "beach_bar";
         map_name = "beach_bar";
@@ -389,9 +390,9 @@ public partial class datum_lazy_template_virtual_domain_blood_drunk_miner : datu
     // tg: code/modules/bitrunning/virtual_domain/domains/blood_drunk_miner.dm:2
     public datum_lazy_template_virtual_domain_blood_drunk_miner()
     {
-        name = "Sanguine Excavation";
+        name = Tt.datum_lazy_template_virtual_domain_blood_drunk_miner.Text;
         cost = 2;
-        desc = "Few escape the surface of Lavaland without a few scars. Some remain, maddened by the hunt.";
+        desc = Tt.datum_lazy_template_virtual_domain_blood_drunk_miner__desc.Text;
         difficulty = 2;
         forced_outfit = typeof(datum_outfit_job_miner);
         key = "blood_drunk_miner";
@@ -407,8 +408,8 @@ public partial class datum_lazy_template_virtual_domain_breeze_bay
     // tg: code/modules/bitrunning/virtual_domain/domains/breeze_bay.dm:2
     public datum_lazy_template_virtual_domain_breeze_bay()
     {
-        name = "Breeze Bay";
-        desc = "A beach front town with a large forest to the north.";
+        name = Tt.datum_lazy_template_virtual_domain_breeze_bay.Text;
+        desc = Tt.datum_lazy_template_virtual_domain_breeze_bay__desc.Text;
         help_text = "It's simple! Enjoy some rays, catch some fish, and have a good time! Don't get bit by the crabs, though.";
         key = "breeze_bay";
         map_name = "breeze_bay";
@@ -424,9 +425,9 @@ public partial class datum_lazy_template_virtual_domain_bubblegum : datum_lazy_t
     // tg: code/modules/bitrunning/virtual_domain/domains/bubblegum.dm:2
     public datum_lazy_template_virtual_domain_bubblegum()
     {
-        name = "Blood-Soaked Lair";
+        name = Tt.datum_lazy_template_virtual_domain_bubblegum.Text;
         cost = 3;
-        desc = "King of the slaughter demons. Bubblegum is a massive, hulking beast with a penchant for violence.";
+        desc = Tt.datum_lazy_template_virtual_domain_bubblegum__desc.Text;
         difficulty = 3;
         forced_outfit = typeof(datum_outfit_job_miner);
         key = "bubblegum";
@@ -449,9 +450,9 @@ public partial class datum_lazy_template_virtual_domain_clown_planet : datum_laz
     // tg: code/modules/bitrunning/virtual_domain/domains/clown_planet.dm:2
     public datum_lazy_template_virtual_domain_clown_planet()
     {
-        name = "Clown Planet";
+        name = Tt.datum_lazy_template_virtual_domain_clown_planet.Text;
         cost = 1;
-        desc = "In the deep, dark reaches of space, there is only Honk.";
+        desc = Tt.datum_lazy_template_virtual_domain_clown_planet__desc.Text;
         difficulty = 1;
         forced_outfit = typeof(datum_outfit_job_clown);
         help_text = "The trials of the Honkitude have begun. The sound of bike horns wailing in the distance. this realm- some sort of puzzle, has existed in legend as the final test of just how silly you are.";
@@ -475,9 +476,9 @@ public partial class datum_lazy_template_virtual_domain_colossus : datum_lazy_te
     // tg: code/modules/bitrunning/virtual_domain/domains/colossus.dm:2
     public datum_lazy_template_virtual_domain_colossus()
     {
-        name = "Celestial Trial";
+        name = Tt.datum_lazy_template_virtual_domain_colossus.Text;
         cost = 3;
-        desc = "A massive, ancient beast named the Colossus. Judgment comes.";
+        desc = Tt.datum_lazy_template_virtual_domain_colossus__desc.Text;
         difficulty = 3;
         forced_outfit = typeof(datum_outfit_job_miner);
         key = "colossus";
@@ -493,9 +494,9 @@ public partial class datum_lazy_template_virtual_domain_fredingtonfastingbear : 
     // tg: code/modules/bitrunning/virtual_domain/domains/fredingtonfastingbear.dm:2
     public datum_lazy_template_virtual_domain_fredingtonfastingbear()
     {
-        name = "Pizza Party";
+        name = Tt.datum_lazy_template_virtual_domain_fredingtonfastingbear.Text;
         cost = 2;
-        desc = "A famous pizzeria that got ruined by what it had to offer.";
+        desc = Tt.datum_lazy_template_virtual_domain_fredingtonfastingbear__desc.Text;
         difficulty = 2;
         help_text = "Pick up a flashlight and get going. Your favourite bear has been waiting for you...";
         key = "fredingtonfastingbear";
@@ -519,8 +520,8 @@ public partial class datum_lazy_template_virtual_domain_gondola_asteroid : datum
     // tg: code/modules/bitrunning/virtual_domain/domains/gondola_asteroid.dm:2
     public datum_lazy_template_virtual_domain_gondola_asteroid()
     {
-        name = "Gondola Asteroid";
-        desc = "An asteroid home to a bountiful forest of gondolas. Peaceful.";
+        name = Tt.datum_lazy_template_virtual_domain_gondola_asteroid.Text;
+        desc = Tt.datum_lazy_template_virtual_domain_gondola_asteroid__desc.Text;
         help_text = "What a lovely forest. There's a loot crate here in the middle of the map. Hmm... It doesn't budge. The gondolas don't seem to have any trouble moving it, though. I bet there's a way to move it myself.";
         key = "gondola_asteroid";
         map_name = "gondola_asteroid";
@@ -535,8 +536,8 @@ public partial class datum_lazy_template_virtual_domain_grasslands_hunt
     // tg: code/modules/bitrunning/virtual_domain/domains/grassland_hunt.dm:2
     public datum_lazy_template_virtual_domain_grasslands_hunt()
     {
-        name = "Grasslands Hunt";
-        desc = "A peaceful hunt in the wilderness.";
+        name = Tt.datum_lazy_template_virtual_domain_grasslands_hunt.Text;
+        desc = Tt.datum_lazy_template_virtual_domain_grasslands_hunt__desc.Text;
         help_text = "As a hunter, you must be able to track and kill your prey. Prove yourself.";
         is_modular = 1;
         key = "grasslands_hunt";
@@ -559,9 +560,9 @@ public partial class datum_lazy_template_virtual_domain_heretic_hunt
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:2
     public datum_lazy_template_virtual_domain_heretic_hunt()
     {
-        name = "Heretical Hunt";
+        name = Tt.datum_lazy_template_virtual_domain_heretic_hunt.Text;
         cost = 1;
-        desc = "Betray your fellow man to achieve ultimate power.";
+        desc = Tt.datum_lazy_template_virtual_domain_heretic_hunt__desc.Text;
         difficulty = 1;
         help_text = "Heretics require sacrifice to fuel their dark rituals - bring corpses back to the ritual site! Corpses of higher ranking crew members are more valuable and may be holding useful equipment.";
         forced_outfit = typeof(datum_outfit_virtual_domain_heretic);
@@ -578,9 +579,9 @@ public partial class datum_lazy_template_virtual_domain_hierophant : datum_lazy_
     // tg: code/modules/bitrunning/virtual_domain/domains/hierophant.dm:2
     public datum_lazy_template_virtual_domain_hierophant()
     {
-        name = "Zealot Arena";
+        name = Tt.datum_lazy_template_virtual_domain_hierophant.Text;
         cost = 3;
-        desc = "Dance, puppets, dance!";
+        desc = Tt.datum_lazy_template_virtual_domain_hierophant__desc.Text;
         difficulty = 3;
         forced_outfit = typeof(datum_outfit_job_miner);
         key = "hierophant";
@@ -596,10 +597,10 @@ public partial class datum_lazy_template_virtual_domain_island_brawl
     // tg: code/modules/bitrunning/virtual_domain/domains/island_brawl.dm:2
     public datum_lazy_template_virtual_domain_island_brawl()
     {
-        name = "Island Brawl";
+        name = Tt.datum_lazy_template_virtual_domain_island_brawl.Text;
         announce_to_ghosts = 1;
         cost = 3;
-        desc = "A 'peaceful' island tucked away in the middle of nowhere. This map will auto-complete after a number of deaths have occurred.";
+        desc = Tt.datum_lazy_template_virtual_domain_island_brawl__desc.Text;
         difficulty = 3;
         forced_outfit = typeof(datum_outfit_beachbum_combat);
         help_text = "There may be bounties laid out across the island, but the primary objective is to survive. Deaths on the island will count towards the final score.";
@@ -623,9 +624,9 @@ public partial class datum_lazy_template_virtual_domain_meta_central : datum_laz
     // tg: code/modules/bitrunning/virtual_domain/domains/meta_central.dm:2
     public datum_lazy_template_virtual_domain_meta_central()
     {
-        name = "Meta Central";
+        name = Tt.datum_lazy_template_virtual_domain_meta_central.Text;
         cost = 1;
-        desc = "Every so often, workers demand rights from Nanotrasen. This is unprofitable.";
+        desc = Tt.datum_lazy_template_virtual_domain_meta_central__desc.Text;
         difficulty = 1;
         forced_outfit = typeof(datum_outfit_job_security_mod);
         help_text = "Respond to the worker's demands with sanctioned violence. Recover valuable materials that may be scattered around. Just remember your training: Always assume guilt, they can confess in medbay... Or something like that.";
@@ -651,9 +652,9 @@ public partial class datum_lazy_template_virtual_domain_pipedream : datum_lazy_t
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:2
     public datum_lazy_template_virtual_domain_pipedream()
     {
-        name = "Disposal Pipe Factory";
+        name = Tt.datum_lazy_template_virtual_domain_pipedream.Text;
         cost = 1;
-        desc = "An abandoned and infested factory manufacturing disposal pipes.";
+        desc = Tt.datum_lazy_template_virtual_domain_pipedream__desc.Text;
         difficulty = 1;
         help_text = "Not long ago, this place was thriving with activity. The workers seemed to have left in a hurry, and now productivity is in the bin. Something must have trashed the place, but what?";
         is_modular = 1;
@@ -678,10 +679,10 @@ public partial class datum_lazy_template_virtual_domain_pirates : datum_lazy_tem
     // tg: code/modules/bitrunning/virtual_domain/domains/pirates.dm:2
     public datum_lazy_template_virtual_domain_pirates()
     {
-        name = "Corsair Cove";
+        name = Tt.datum_lazy_template_virtual_domain_pirates.Text;
         announce_to_ghosts = 1;
         cost = 2;
-        desc = "Battle your way to the hidden treasure, seize the booty, and make a swift escape before the pirates turn the tide.";
+        desc = Tt.datum_lazy_template_virtual_domain_pirates__desc.Text;
         difficulty = 2;
         help_text = "Put on the provided outfits to blend in, then battle your way through the hostile pirates. Grab the treasure and get out before you're overwhelmed!";
         key = "pirates";
@@ -697,9 +698,9 @@ public partial class datum_lazy_template_virtual_domain_psyker_shuffle : datum_l
     // tg: code/modules/bitrunning/virtual_domain/domains/psyker_shuffle.dm:2
     public datum_lazy_template_virtual_domain_psyker_shuffle()
     {
-        name = "Crate Chaos";
+        name = Tt.datum_lazy_template_virtual_domain_psyker_shuffle.Text;
         cost = 1;
-        desc = "Sneak into an abandoned corner of the virtual world, where they store all of the crates. Warning -- Virtual domain does not support visual display. This mission must be completed using echolocation.";
+        desc = Tt.datum_lazy_template_virtual_domain_psyker_shuffle__desc.Text;
         difficulty = 2;
         forced_outfit = typeof(datum_outfit_echolocator);
         help_text = "Getting used to echolocation may be difficult. Remember to walk slowly, and carefully inspect every crate you come across.";
@@ -716,9 +717,9 @@ public partial class datum_lazy_template_virtual_domain_psyker_zombies : datum_l
     // tg: code/modules/bitrunning/virtual_domain/domains/psyker_zombies.dm:2
     public datum_lazy_template_virtual_domain_psyker_zombies()
     {
-        name = "Infected Domain";
+        name = Tt.datum_lazy_template_virtual_domain_psyker_zombies.Text;
         cost = 2;
-        desc = "Another neglected corner of the virtual world. This one had to be abandoned due to zombie virus. Warning -- Virtual domain does not support visual display. This mission must be completed using echolocation.";
+        desc = Tt.datum_lazy_template_virtual_domain_psyker_zombies__desc.Text;
         difficulty = 2;
         forced_outfit = typeof(datum_outfit_echolocator);
         help_text = "This once-beloved virtual domain has been corrupted by a virus, rendering it unstable, full of holes, and full of ZOMBIES! There should be a Mystery Box nearby to help get you armed. Get armed, and finish what the cyber-police started!";
@@ -742,9 +743,9 @@ public partial class datum_lazy_template_virtual_domain_stairs_and_cliffs : datu
     // tg: code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:2
     public datum_lazy_template_virtual_domain_stairs_and_cliffs()
     {
-        name = "Glacier Grind";
+        name = Tt.datum_lazy_template_virtual_domain_stairs_and_cliffs.Text;
         cost = 1;
-        desc = "A treacherous climb few calves can survive. Great cardio though.";
+        desc = Tt.datum_lazy_template_virtual_domain_stairs_and_cliffs__desc.Text;
         help_text = "Ever heard of 'Snakes and Ladders'? It's like that, but with instead of ladders its stairs and instead of snakes its a steep drop down a cliff into rough rocks or liquid plasma.";
         difficulty = 1;
         forced_outfit = typeof(datum_outfit_job_virtual_domain_iceclimber);
@@ -770,10 +771,10 @@ public partial class datum_lazy_template_virtual_domain_syndicate_assault : datu
     // tg: code/modules/bitrunning/virtual_domain/domains/syndicate_assault.dm:2
     public datum_lazy_template_virtual_domain_syndicate_assault()
     {
-        name = "Syndicate Assault";
+        name = Tt.datum_lazy_template_virtual_domain_syndicate_assault.Text;
         announce_to_ghosts = 1;
         cost = 2;
-        desc = "Board the enemy ship and recover the stolen cargo.";
+        desc = Tt.datum_lazy_template_virtual_domain_syndicate_assault__desc.Text;
         difficulty = 2;
         help_text = "A group of Syndicate operatives have stolen valuable cargo from the station. They have boarded their ship and are attempting to escape. Infiltrate their ship and recover the crate. \tBe careful, they are extremely armed.";
         is_modular = 1;
@@ -798,7 +799,7 @@ public partial class datum_lazy_template_virtual_domain_test_only : datum_lazy_t
     // tg: code/modules/bitrunning/virtual_domain/domains/test_only.dm:3
     public datum_lazy_template_virtual_domain_test_only()
     {
-        name = "Test Only";
+        name = Tt.datum_lazy_template_virtual_domain_test_only.Text;
         key = "test_only";
         map_name = "test_only";
         domain_flags = 8;
@@ -824,9 +825,9 @@ public partial class datum_lazy_template_virtual_domain_vaporwave : datum_lazy_t
     // tg: code/modules/bitrunning/virtual_domain/domains/vaporwave.dm:2
     public datum_lazy_template_virtual_domain_vaporwave()
     {
-        name = "Cosmic Vestige";
+        name = Tt.datum_lazy_template_virtual_domain_vaporwave.Text;
         cost = 20;
-        desc = "Suspended in the silent void of space, the Neon Relic is a haunting echo of a retro-futuristic era. Hang out, enjoy the view.";
+        desc = Tt.datum_lazy_template_virtual_domain_vaporwave__desc.Text;
         difficulty = 0;
         key = "vaporwave";
         map_name = "vaporwave";
@@ -849,9 +850,9 @@ public partial class datum_lazy_template_virtual_domain_wendigo : datum_lazy_tem
     // tg: code/modules/bitrunning/virtual_domain/domains/wendigo.dm:2
     public datum_lazy_template_virtual_domain_wendigo()
     {
-        name = "Glacial Devourer";
+        name = Tt.datum_lazy_template_virtual_domain_wendigo.Text;
         cost = 3;
-        desc = "Legends speak of the ravenous Wendigo hidden deep within the caves of Icemoon.";
+        desc = Tt.datum_lazy_template_virtual_domain_wendigo__desc.Text;
         difficulty = 3;
         forced_outfit = typeof(datum_outfit_job_miner);
         key = "wendigo";
@@ -867,9 +868,9 @@ public partial class datum_lazy_template_virtual_domain_xeno_nest : datum_lazy_t
     // tg: code/modules/bitrunning/virtual_domain/domains/xeno_nest.dm:2
     public datum_lazy_template_virtual_domain_xeno_nest()
     {
-        name = "Xeno Infestation";
+        name = Tt.datum_lazy_template_virtual_domain_xeno_nest.Text;
         cost = 1;
-        desc = "Our ship scanners have detected lifeforms of unknown origin. Friendly attempts to contact them have failed.";
+        desc = Tt.datum_lazy_template_virtual_domain_xeno_nest__desc.Text;
         difficulty = 1;
         help_text = "You are on a barren planet filled with hostile creatures. There is a crate here, not hidden, simply protected. Expect resistance.";
         is_modular = 1;
@@ -892,7 +893,7 @@ public partial class datum_lazy_template_virtual_domain_xeno_nest : datum_lazy_t
 public partial class datum_lazy_template_deathmatch : datum_lazy_template
 {
     public object name; // tg: code/modules/deathmatch/deathmatch_maps.dm:6
-    public string desc = ""; // tg: code/modules/deathmatch/deathmatch_maps.dm:8
+    public string desc = Tt.datum_lazy_template_deathmatch__desc.Text; // tg: code/modules/deathmatch/deathmatch_maps.dm:8
     public float min_players = 2; // tg: code/modules/deathmatch/deathmatch_maps.dm:10
     public float max_players = 2; // tg: code/modules/deathmatch/deathmatch_maps.dm:12
     public float automatic_gameend_time = 4800; // tg: code/modules/deathmatch/deathmatch_maps.dm:14
@@ -922,8 +923,8 @@ public partial class datum_lazy_template_deathmatch_ragecage : datum_lazy_templa
     // tg: code/modules/deathmatch/deathmatch_maps.dm:21
     public datum_lazy_template_deathmatch_ragecage()
     {
-        name = "Ragecage";
-        desc = "Fun for the whole family, the classic ragecage.";
+        name = Tt.datum_lazy_template_deathmatch_ragecage.Text;
+        desc = Tt.datum_lazy_template_deathmatch_ragecage__desc.Text;
         max_players = 4;
         automatic_gameend_time = 2400;
         map_name = "ragecage";
@@ -945,8 +946,8 @@ public partial class datum_lazy_template_deathmatch_maintenance : datum_lazy_tem
     // tg: code/modules/deathmatch/deathmatch_maps.dm:30
     public datum_lazy_template_deathmatch_maintenance()
     {
-        name = "Maint Mania";
-        desc = "Dark maintenance tunnels, floor pills, improvised weaponry and a bloody beatdown. Welcome to assistant utopia.";
+        name = Tt.datum_lazy_template_deathmatch_maintenance.Text;
+        desc = Tt.datum_lazy_template_deathmatch_maintenance__desc.Text;
         max_players = 8;
         map_name = "maint_mania";
         key = "maint_mania";
@@ -967,8 +968,8 @@ public partial class datum_lazy_template_deathmatch_osha_violator : datum_lazy_t
     // tg: code/modules/deathmatch/deathmatch_maps.dm:38
     public datum_lazy_template_deathmatch_osha_violator()
     {
-        name = "OSHA Violator";
-        desc = "What would Engineering be without an overly complicated engine, with conveyor belts, emitters and shield generators sprinkled about? That's right, not Engineering.";
+        name = Tt.datum_lazy_template_deathmatch_osha_violator.Text;
+        desc = Tt.datum_lazy_template_deathmatch_osha_violator__desc.Text;
         max_players = 10;
         map_name = "OSHA_violator";
         key = "OSHA_violator";
@@ -989,8 +990,8 @@ public partial class datum_lazy_template_deathmatch_the_brig : datum_lazy_templa
     // tg: code/modules/deathmatch/deathmatch_maps.dm:46
     public datum_lazy_template_deathmatch_the_brig()
     {
-        name = "The Brig";
-        desc = "A recreation of MetaStation Brig.";
+        name = Tt.datum_lazy_template_deathmatch_the_brig.Text;
+        desc = Tt.datum_lazy_template_deathmatch_the_brig__desc.Text;
         max_players = 12;
         map_name = "meta_brig";
         key = "meta_brig";
@@ -1011,8 +1012,8 @@ public partial class datum_lazy_template_deathmatch_shooting_range : datum_lazy_
     // tg: code/modules/deathmatch/deathmatch_maps.dm:54
     public datum_lazy_template_deathmatch_shooting_range()
     {
-        name = "Shooting Range";
-        desc = "A simple room with a bunch of wooden barricades.";
+        name = Tt.datum_lazy_template_deathmatch_shooting_range.Text;
+        desc = Tt.datum_lazy_template_deathmatch_shooting_range__desc.Text;
         max_players = 6;
         map_name = "shooting_range";
         key = "shooting_range";
@@ -1033,8 +1034,8 @@ public partial class datum_lazy_template_deathmatch_securing : datum_lazy_templa
     // tg: code/modules/deathmatch/deathmatch_maps.dm:65
     public datum_lazy_template_deathmatch_securing()
     {
-        name = "SecuRing";
-        desc = "Presenting the Security Ring, ever wanted to shoot people with disablers? Well now you can.";
+        name = Tt.datum_lazy_template_deathmatch_securing.Text;
+        desc = Tt.datum_lazy_template_deathmatch_securing__desc.Text;
         max_players = 4;
         map_name = "secu_ring";
         key = "secu_ring";
@@ -1055,8 +1056,8 @@ public partial class datum_lazy_template_deathmatch_instagib : datum_lazy_templa
     // tg: code/modules/deathmatch/deathmatch_maps.dm:73
     public datum_lazy_template_deathmatch_instagib()
     {
-        name = "Instagib";
-        desc = "EVERYONE GETS AN INSTAKILL RIFLE!";
+        name = Tt.datum_lazy_template_deathmatch_instagib.Text;
+        desc = Tt.datum_lazy_template_deathmatch_instagib__desc.Text;
         max_players = 8;
         map_name = "instagib";
         key = "instagib";
@@ -1077,8 +1078,8 @@ public partial class datum_lazy_template_deathmatch_mech_madness : datum_lazy_te
     // tg: code/modules/deathmatch/deathmatch_maps.dm:81
     public datum_lazy_template_deathmatch_mech_madness()
     {
-        name = "Mech Madness";
-        desc = "Do you hate mechs? Yeah? Don't care! Go fight each other!";
+        name = Tt.datum_lazy_template_deathmatch_mech_madness.Text;
+        desc = Tt.datum_lazy_template_deathmatch_mech_madness__desc.Text;
         max_players = 4;
         map_name = "mech_madness";
         key = "mech_madness";
@@ -1099,8 +1100,8 @@ public partial class datum_lazy_template_deathmatch_sniper_elite : datum_lazy_te
     // tg: code/modules/deathmatch/deathmatch_maps.dm:89
     public datum_lazy_template_deathmatch_sniper_elite()
     {
-        name = "Sniper Elite";
-        desc = "Sound of gunfire and screaming people make my day";
+        name = Tt.datum_lazy_template_deathmatch_sniper_elite.Text;
+        desc = Tt.datum_lazy_template_deathmatch_sniper_elite__desc.Text;
         max_players = 8;
         map_name = "sniper_elite";
         key = "sniper_elite";
@@ -1121,8 +1122,8 @@ public partial class datum_lazy_template_deathmatch_meatower : datum_lazy_templa
     // tg: code/modules/deathmatch/deathmatch_maps.dm:97
     public datum_lazy_template_deathmatch_meatower()
     {
-        name = "Meat Tower";
-        desc = "There can only be one chef in this kitchen";
+        name = Tt.datum_lazy_template_deathmatch_meatower.Text;
+        desc = Tt.datum_lazy_template_deathmatch_meatower__desc.Text;
         max_players = 8;
         map_name = "meat_tower";
         key = "meat_tower";
@@ -1143,8 +1144,8 @@ public partial class datum_lazy_template_deathmatch_sunrise : datum_lazy_templat
     // tg: code/modules/deathmatch/deathmatch_maps.dm:105
     public datum_lazy_template_deathmatch_sunrise()
     {
-        name = "Sunrise";
-        desc = "DEHUMANIZE YOURSELF AND FACE TO BLOODSHED DEHUMANIZE YOURSELF AND FACE TO BLOODSHED DEHUMANIZE YOURSELF AND FACE TO BLOODSHED DEHUMANIZE YOURSELF AND FACE TO BLOODSHED";
+        name = Tt.datum_lazy_template_deathmatch_sunrise.Text;
+        desc = Tt.datum_lazy_template_deathmatch_sunrise__desc.Text;
         max_players = 8;
         map_name = "sunrise";
         key = "sunrise";
@@ -1165,8 +1166,8 @@ public partial class datum_lazy_template_deathmatch_starwars : datum_lazy_templa
     // tg: code/modules/deathmatch/deathmatch_maps.dm:113
     public datum_lazy_template_deathmatch_starwars()
     {
-        name = "Arena Station";
-        desc = "Choose your battler!";
+        name = Tt.datum_lazy_template_deathmatch_starwars.Text;
+        desc = Tt.datum_lazy_template_deathmatch_starwars__desc.Text;
         max_players = 10;
         map_name = "arena_station";
         key = "arena_station";
@@ -1187,8 +1188,8 @@ public partial class datum_lazy_template_deathmatch_underground_thunderdome : da
     // tg: code/modules/deathmatch/deathmatch_maps.dm:136
     public datum_lazy_template_deathmatch_underground_thunderdome()
     {
-        name = "Underground Thunderdome";
-        desc = "An illegal underground thunderdome, for larger amounts of murder.";
+        name = Tt.datum_lazy_template_deathmatch_underground_thunderdome.Text;
+        desc = Tt.datum_lazy_template_deathmatch_underground_thunderdome__desc.Text;
         max_players = 15;
         map_name = "underground_arena";
         key = "underground_arena";
@@ -1209,8 +1210,8 @@ public partial class datum_lazy_template_deathmatch_backalley : datum_lazy_templ
     // tg: code/modules/deathmatch/deathmatch_maps.dm:147
     public datum_lazy_template_deathmatch_backalley()
     {
-        name = "Backalley";
-        desc = "You are not built for these streets.";
+        name = Tt.datum_lazy_template_deathmatch_backalley.Text;
+        desc = Tt.datum_lazy_template_deathmatch_backalley__desc.Text;
         max_players = 8;
         map_name = "backalley";
         key = "backalley";
@@ -1231,8 +1232,8 @@ public partial class datum_lazy_template_deathmatch_raginmages : datum_lazy_temp
     // tg: code/modules/deathmatch/deathmatch_maps.dm:158
     public datum_lazy_template_deathmatch_raginmages()
     {
-        name = "Ragin' Mages";
-        desc = "Greetings! We're the wizards of the wizard federation!";
+        name = Tt.datum_lazy_template_deathmatch_raginmages.Text;
+        desc = Tt.datum_lazy_template_deathmatch_raginmages__desc.Text;
         max_players = 8;
         automatic_gameend_time = 2400;
         map_name = "ragin_mages";
@@ -1254,8 +1255,8 @@ public partial class datum_lazy_template_deathmatch_train : datum_lazy_template_
     // tg: code/modules/deathmatch/deathmatch_maps.dm:180
     public datum_lazy_template_deathmatch_train()
     {
-        name = "Trainship Hijack";
-        desc = "Trouble stirs in Tizira...";
+        name = Tt.datum_lazy_template_deathmatch_train.Text;
+        desc = Tt.datum_lazy_template_deathmatch_train__desc.Text;
         max_players = 8;
         map_name = "train";
         key = "train";
@@ -1277,8 +1278,8 @@ public partial class datum_lazy_template_deathmatch_finaldestination : datum_laz
     // tg: code/modules/deathmatch/deathmatch_maps.dm:189
     public datum_lazy_template_deathmatch_finaldestination()
     {
-        name = "Final Destination";
-        desc = "1v1v1v1, 1 Stock, Final Destination.";
+        name = Tt.datum_lazy_template_deathmatch_finaldestination.Text;
+        desc = Tt.datum_lazy_template_deathmatch_finaldestination__desc.Text;
         max_players = 8;
         map_name = "finaldestination";
         key = "finaldestination";
@@ -1299,8 +1300,8 @@ public partial class datum_lazy_template_deathmatch_species_warfare : datum_lazy
     // tg: code/modules/deathmatch/deathmatch_maps.dm:208
     public datum_lazy_template_deathmatch_species_warfare()
     {
-        name = "Species Warfare";
-        desc = "Choose your favorite species and prove its superiority against all the other, lamer species. And also anyone else of your own.";
+        name = Tt.datum_lazy_template_deathmatch_species_warfare.Text;
+        desc = Tt.datum_lazy_template_deathmatch_species_warfare__desc.Text;
         max_players = 8;
         map_name = "species_warfare";
         key = "species_warfare";
@@ -1321,8 +1322,8 @@ public partial class datum_lazy_template_deathmatch_lattice_battles : datum_lazy
     // tg: code/modules/deathmatch/deathmatch_maps.dm:223
     public datum_lazy_template_deathmatch_lattice_battles()
     {
-        name = "Lattice Battles";
-        desc = "Tired of fisticuffs all the time? Just snip the catwalk underneath instead!";
+        name = Tt.datum_lazy_template_deathmatch_lattice_battles.Text;
+        desc = Tt.datum_lazy_template_deathmatch_lattice_battles__desc.Text;
         max_players = 8;
         map_name = "lattice_battles";
         key = "lattice_battles";
@@ -1343,8 +1344,8 @@ public partial class datum_lazy_template_deathmatch_ragnarok : datum_lazy_templa
     // tg: code/modules/deathmatch/deathmatch_maps.dm:233
     public datum_lazy_template_deathmatch_ragnarok()
     {
-        name = "Ragnarok";
-        desc = "Cultists, heretics, and chaplains all duking it out in the jungle to retrieve the McGuffin.";
+        name = Tt.datum_lazy_template_deathmatch_ragnarok.Text;
+        desc = Tt.datum_lazy_template_deathmatch_ragnarok__desc.Text;
         max_players = 8;
         map_name = "ragnarok";
         key = "ragnarok";
@@ -1365,8 +1366,8 @@ public partial class datum_lazy_template_deathmatch_deep_space : datum_lazy_temp
     // tg: code/modules/deathmatch/deathmatch_maps.dm:251
     public datum_lazy_template_deathmatch_deep_space()
     {
-        name = "Deep Space";
-        desc = "A deep-space cargo shipping station has fallen under attack by a Syndicate boarding party.";
+        name = Tt.datum_lazy_template_deathmatch_deep_space.Text;
+        desc = Tt.datum_lazy_template_deathmatch_deep_space__desc.Text;
         max_players = 8;
         automatic_gameend_time = 9000;
         map_name = "deep_space";

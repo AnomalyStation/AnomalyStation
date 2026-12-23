@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_turf;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,8 +17,8 @@ public partial class turf_baseturf_skipover
     // tg: code/game/turfs/baseturf_skipover.dm:3
     public turf_baseturf_skipover()
     {
-        name = "Baseturf skipover placeholder";
-        desc = "This shouldn't exist";
+        name = Tt.turf_baseturf_skipover.Text;
+        desc = Tt.turf_baseturf_skipover__desc.Text;
     }
 }
 
@@ -28,8 +29,8 @@ public partial class turf_baseturf_skipover_shuttle
     // tg: code/game/turfs/baseturf_skipover.dm:12
     public turf_baseturf_skipover_shuttle()
     {
-        name = "Shuttle baseturf skipover";
-        desc = "Acts as the bottom of the shuttle, if this isn't here the shuttle floor is broken through.";
+        name = Tt.turf_baseturf_skipover_shuttle.Text;
+        desc = Tt.turf_baseturf_skipover_shuttle__desc.Text;
     }
 }
 
@@ -40,8 +41,8 @@ public partial class turf_baseturf_skipover_trapdoor
     // tg: code/game/turfs/baseturf_skipover.dm:16
     public turf_baseturf_skipover_trapdoor()
     {
-        name = "Trapdoor baseturf skipover";
-        desc = "Acts as the bottom of a stack of baseturfs affected by a trapdoor.";
+        name = Tt.turf_baseturf_skipover_trapdoor.Text;
+        desc = Tt.turf_baseturf_skipover_trapdoor__desc.Text;
     }
 }
 
@@ -51,8 +52,8 @@ public partial class turf_baseturf_bottom
     // tg: code/game/turfs/baseturf_skipover.dm:20
     public turf_baseturf_bottom()
     {
-        name = "Z-level baseturf placeholder";
-        desc = "Marker for z-level baseturf, usually resolves to space.";
+        name = Tt.turf_baseturf_bottom.Text;
+        desc = Tt.turf_baseturf_bottom__desc.Text;
         baseturfs = typeof(turf_baseturf_bottom);
     }
 }
@@ -63,7 +64,7 @@ public partial class turf_cordon
     // tg: code/modules/awaymissions/cordon.dm:3
     public turf_cordon()
     {
-        name = "cordon";
+        name = Tt.turf_cordon.Text;
         icon = Dm.resource("icons/turf/walls.dmi");
         icon_state = "cordon";
         invisibility = 101;
@@ -87,6 +88,6 @@ public partial class turf_cordon_secret
     // tg: code/modules/awaymissions/cordon.dm:72
     public turf_cordon_secret()
     {
-        name = "secret cordon (ghost blocking)";
+        name = Tt.turf_cordon_secret.Text;
     }
 }

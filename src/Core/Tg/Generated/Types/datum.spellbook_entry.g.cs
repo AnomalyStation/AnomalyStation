@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_spellbook_entry;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,8 +49,8 @@ public partial class datum_spellbook_entry_item_staffanimation : datum_spellbook
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:32
     public datum_spellbook_entry_item_staffanimation()
     {
-        name = "Staff of Animation";
-        desc = "An arcane staff capable of shooting bolts of eldritch energy which cause inanimate objects to come to life. This magic doesn't affect machines.";
+        name = Tt.datum_spellbook_entry_item_staffanimation.Text;
+        desc = Tt.datum_spellbook_entry_item_staffanimation__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_animate);
         category = "Assistance";
     }
@@ -62,8 +63,8 @@ public partial class datum_spellbook_entry_item_soulstones
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:38
     public datum_spellbook_entry_item_soulstones()
     {
-        name = "Soulstone Shard Kit";
-        desc = "Soul Stone Shards are ancient tools capable of capturing and harnessing the spirits of the dead and dying. The spell Artificer allows you to create arcane machines for the captured souls to pilot.";
+        name = Tt.datum_spellbook_entry_item_soulstones.Text;
+        desc = Tt.datum_spellbook_entry_item_soulstones__desc.Text;
         item_path = typeof(obj_item_storage_belt_soulstone_full);
         category = "Assistance";
     }
@@ -76,8 +77,8 @@ public partial class datum_spellbook_entry_item_necrostone : datum_spellbook_ent
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:57
     public datum_spellbook_entry_item_necrostone()
     {
-        name = "A Necromantic Stone";
-        desc = "A Necromantic stone is able to resurrect three dead individuals as skeletal thralls for you to command.";
+        name = Tt.datum_spellbook_entry_item_necrostone.Text;
+        desc = Tt.datum_spellbook_entry_item_necrostone__desc.Text;
         item_path = typeof(obj_item_necromantic_stone);
         category = "Assistance";
     }
@@ -90,8 +91,8 @@ public partial class datum_spellbook_entry_item_contract : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:63
     public datum_spellbook_entry_item_contract()
     {
-        name = "Contract of Apprenticeship";
-        desc = "A magical contract binding an apprentice wizard to your service, using it will summon them to your side.";
+        name = Tt.datum_spellbook_entry_item_contract.Text;
+        desc = Tt.datum_spellbook_entry_item_contract__desc.Text;
         item_path = typeof(obj_item_antag_spawner_contract);
         category = "Assistance";
     }
@@ -104,8 +105,8 @@ public partial class datum_spellbook_entry_item_guardian : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:69
     public datum_spellbook_entry_item_guardian()
     {
-        name = "Guardian Deck";
-        desc = "A deck of guardian tarot cards, capable of binding a personal guardian to your body. There are multiple types of guardian available, but all of them will transfer some amount of damage to you. It would be wise to avoid buying these with anything capable of causing you to swap bodies with others.";
+        name = Tt.datum_spellbook_entry_item_guardian.Text;
+        desc = Tt.datum_spellbook_entry_item_guardian__desc.Text;
         item_path = typeof(obj_item_guardian_creator_wizard);
         category = "Assistance";
     }
@@ -118,8 +119,8 @@ public partial class datum_spellbook_entry_item_bloodbottle : datum_spellbook_en
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:76
     public datum_spellbook_entry_item_bloodbottle()
     {
-        name = "Bottle of Blood";
-        desc = "A bottle of magically infused blood, the smell of which will attract extradimensional beings when broken. Be careful though, the kinds of creatures summoned by blood magic are indiscriminate in their killing, and you yourself may become a victim.";
+        name = Tt.datum_spellbook_entry_item_bloodbottle.Text;
+        desc = Tt.datum_spellbook_entry_item_bloodbottle__desc.Text;
         item_path = typeof(obj_item_antag_spawner_slaughter_demon);
         limit = 3;
         category = "Assistance";
@@ -133,8 +134,8 @@ public partial class datum_spellbook_entry_item_hugbottle : datum_spellbook_entr
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:86
     public datum_spellbook_entry_item_hugbottle()
     {
-        name = "Bottle of Tickles";
-        desc = "A bottle of magically infused fun, the smell of which will attract adorable extradimensional beings when broken. These beings are similar to slaughter demons, but they do not permanently kill their victims, instead putting them in an extradimensional hugspace, to be released on the demon's death. Chaotic, but not ultimately damaging. The crew's reaction to the other hand could be very destructive.";
+        name = Tt.datum_spellbook_entry_item_hugbottle.Text;
+        desc = Tt.datum_spellbook_entry_item_hugbottle__desc.Text;
         item_path = typeof(obj_item_antag_spawner_slaughter_demon_laughter);
         cost = 1;
         limit = 3;
@@ -149,8 +150,8 @@ public partial class datum_spellbook_entry_item_vendormancer : datum_spellbook_e
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:100
     public datum_spellbook_entry_item_vendormancer()
     {
-        name = "Scepter of Vendormancy";
-        desc = "A scepter containing the power of Runic Vendormancy.It can summon up to 3 Runic Vendors that decay over time, but can be throw around to squash oponents or be directly detonated. When out of charges a long channel will restore the charges.";
+        name = Tt.datum_spellbook_entry_item_vendormancer.Text;
+        desc = Tt.datum_spellbook_entry_item_vendormancer__desc.Text;
         item_path = typeof(obj_item_runic_vendor_scepter);
         category = "Assistance";
     }
@@ -163,8 +164,8 @@ public partial class datum_spellbook_entry_item_staffhealing : datum_spellbook_e
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:99
     public datum_spellbook_entry_item_staffhealing()
     {
-        name = "Staff of Healing";
-        desc = "An altruistic staff that can heal the lame and raise the dead.";
+        name = Tt.datum_spellbook_entry_item_staffhealing.Text;
+        desc = Tt.datum_spellbook_entry_item_staffhealing__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_healing);
         cost = 1;
         category = "Defensive";
@@ -178,8 +179,8 @@ public partial class datum_spellbook_entry_item_lockerstaff : datum_spellbook_en
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:106
     public datum_spellbook_entry_item_lockerstaff()
     {
-        name = "Staff of the Locker";
-        desc = "A staff that shoots lockers. It eats anyone it hits on its way, leaving a welded locker with your victims behind.";
+        name = Tt.datum_spellbook_entry_item_lockerstaff.Text;
+        desc = Tt.datum_spellbook_entry_item_lockerstaff__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_locker);
         category = "Defensive";
     }
@@ -192,8 +193,8 @@ public partial class datum_spellbook_entry_item_scryingorb : datum_spellbook_ent
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:112
     public datum_spellbook_entry_item_scryingorb()
     {
-        name = "Scrying Orb";
-        desc = "An incandescent orb of crackling energy. Using it will allow you to release your ghost while alive, allowing you to spy upon the station and talk to the deceased. In addition, buying it will permanently grant you X-ray vision.";
+        name = Tt.datum_spellbook_entry_item_scryingorb.Text;
+        desc = Tt.datum_spellbook_entry_item_scryingorb__desc.Text;
         item_path = typeof(obj_item_scrying);
         category = "Defensive";
     }
@@ -206,8 +207,8 @@ public partial class datum_spellbook_entry_item_wands
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:118
     public datum_spellbook_entry_item_wands()
     {
-        name = "Wand Assortment";
-        desc = "A collection of wands that allow for a wide variety of utility. Wands have a limited number of charges, so be conservative with their use. Comes in a handy belt, or a fancy bandolier if you are already wearing one.";
+        name = Tt.datum_spellbook_entry_item_wands.Text;
+        desc = Tt.datum_spellbook_entry_item_wands__desc.Text;
         item_path = typeof(obj_item_storage_belt_wands_full);
         category = "Defensive";
     }
@@ -220,8 +221,8 @@ public partial class datum_spellbook_entry_item_wands_discount : datum_spellbook
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:143
     public datum_spellbook_entry_item_wands_discount()
     {
-        name = "Wand Assortment (Bargain Bin)";
-        desc = "A random collection of wands sourced from apprentice wandmaking studies. You're never quite sure what you're going to get. Comes in a handy belt, or a fancy bandolier if you are already wearing one.";
+        name = Tt.datum_spellbook_entry_item_wands_discount.Text;
+        desc = Tt.datum_spellbook_entry_item_wands_discount__desc.Text;
         cost = 1;
         item_path = typeof(obj_item_storage_belt_wands_full_discount);
         category = "Defensive";
@@ -235,8 +236,8 @@ public partial class datum_spellbook_entry_item_armor
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:152
     public datum_spellbook_entry_item_armor()
     {
-        name = "Mastercrafted Armor Set";
-        desc = "An artefact suit of armor that allows you to cast spells while providing more protection against attacks and the void of space. Also grants a battlemage shield.";
+        name = Tt.datum_spellbook_entry_item_armor.Text;
+        desc = Tt.datum_spellbook_entry_item_armor__desc.Text;
         item_path = typeof(obj_item_mod_control_pre_equipped_enchanted);
         category = "Defensive";
     }
@@ -249,8 +250,8 @@ public partial class datum_spellbook_entry_item_warpwhistle : datum_spellbook_en
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:42
     public datum_spellbook_entry_item_warpwhistle()
     {
-        name = "Warp Whistle";
-        desc = "A strange whistle that will transport you to a distant safe place on the station. There is a window of vulnerability at the beginning of every use.";
+        name = Tt.datum_spellbook_entry_item_warpwhistle.Text;
+        desc = Tt.datum_spellbook_entry_item_warpwhistle__desc.Text;
         item_path = typeof(obj_item_warp_whistle);
         category = "Mobility";
         cost = 1;
@@ -264,8 +265,8 @@ public partial class datum_spellbook_entry_item_staffdoor : datum_spellbook_entr
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:49
     public datum_spellbook_entry_item_staffdoor()
     {
-        name = "Staff of Door Creation";
-        desc = "A particular staff that can mold solid walls into ornate doors. Useful for getting around in the absence of other transportation. Does not work on glass.";
+        name = Tt.datum_spellbook_entry_item_staffdoor.Text;
+        desc = Tt.datum_spellbook_entry_item_staffdoor__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_door);
         cost = 1;
         category = "Mobility";
@@ -279,8 +280,8 @@ public partial class datum_spellbook_entry_item_teleport_rod : datum_spellbook_e
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:56
     public datum_spellbook_entry_item_teleport_rod()
     {
-        name = "Telegram Scepter";
-        desc = "A magical rod that teleports you to the location you point it. Using it puts you in a state of flux, removing some of your reagents and causing you to take damage from further uses until you stabilize once more.";
+        name = Tt.datum_spellbook_entry_item_teleport_rod.Text;
+        desc = Tt.datum_spellbook_entry_item_teleport_rod__desc.Text;
         item_path = typeof(obj_item_teleport_rod);
         cost = 2;
         category = "Mobility";
@@ -294,8 +295,8 @@ public partial class datum_spellbook_entry_item_staffchaos : datum_spellbook_ent
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:118
     public datum_spellbook_entry_item_staffchaos()
     {
-        name = "Staff of Chaos";
-        desc = "A capricious tool that can fire all sorts of magic without any rhyme or reason. Using it on people you care about is not recommended.";
+        name = Tt.datum_spellbook_entry_item_staffchaos.Text;
+        desc = Tt.datum_spellbook_entry_item_staffchaos__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_chaos);
         category = "Offensive";
     }
@@ -308,8 +309,8 @@ public partial class datum_spellbook_entry_item_staffchange : datum_spellbook_en
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:124
     public datum_spellbook_entry_item_staffchange()
     {
-        name = "Staff of Change";
-        desc = "An artefact that spits bolts of coruscating energy which cause the target's very form to reshape itself.";
+        name = Tt.datum_spellbook_entry_item_staffchange.Text;
+        desc = Tt.datum_spellbook_entry_item_staffchange__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_change);
         category = "Offensive";
     }
@@ -322,8 +323,8 @@ public partial class datum_spellbook_entry_item_mjolnir : datum_spellbook_entry_
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:130
     public datum_spellbook_entry_item_mjolnir()
     {
-        name = "Mjolnir";
-        desc = "A mighty hammer on loan from Thor, God of Thunder. It crackles with barely contained power. Requires wielding it in both hands to unleash its true potential.";
+        name = Tt.datum_spellbook_entry_item_mjolnir.Text;
+        desc = Tt.datum_spellbook_entry_item_mjolnir__desc.Text;
         item_path = typeof(obj_item_mjollnir);
         category = "Offensive";
     }
@@ -336,8 +337,8 @@ public partial class datum_spellbook_entry_item_singularity_hammer : datum_spell
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:136
     public datum_spellbook_entry_item_singularity_hammer()
     {
-        name = "Singularity Hammer";
-        desc = "A hammer that creates an intensely powerful field of gravity where it strikes, pulling everything nearby to the point of impact. Requires wielding it in both hands to unleash its true potential.";
+        name = Tt.datum_spellbook_entry_item_singularity_hammer.Text;
+        desc = Tt.datum_spellbook_entry_item_singularity_hammer__desc.Text;
         item_path = typeof(obj_item_singularityhammer);
         category = "Offensive";
     }
@@ -350,8 +351,8 @@ public partial class datum_spellbook_entry_item_spellblade : datum_spellbook_ent
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:142
     public datum_spellbook_entry_item_spellblade()
     {
-        name = "Spellblade";
-        desc = "A sword capable of firing blasts of energy which rip targets limb from limb.";
+        name = Tt.datum_spellbook_entry_item_spellblade.Text;
+        desc = Tt.datum_spellbook_entry_item_spellblade__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_spellblade);
         category = "Offensive";
     }
@@ -364,8 +365,8 @@ public partial class datum_spellbook_entry_item_highfrequencyblade : datum_spell
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:148
     public datum_spellbook_entry_item_highfrequencyblade()
     {
-        name = "High Frequency Blade";
-        desc = "An incredibly swift enchanted blade resonating at a frequency high enough to be able to slice through anything.";
+        name = Tt.datum_spellbook_entry_item_highfrequencyblade.Text;
+        desc = Tt.datum_spellbook_entry_item_highfrequencyblade__desc.Text;
         item_path = typeof(obj_item_highfrequencyblade_wizard);
         category = "Offensive";
         cost = 3;
@@ -379,8 +380,8 @@ public partial class datum_spellbook_entry_item_frog_contract : datum_spellbook_
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:155
     public datum_spellbook_entry_item_frog_contract()
     {
-        name = "Frog Contract";
-        desc = "Sign a pact with the frogs to have your own destructive pet guardian!";
+        name = Tt.datum_spellbook_entry_item_frog_contract.Text;
+        desc = Tt.datum_spellbook_entry_item_frog_contract__desc.Text;
         item_path = typeof(obj_item_frog_contract);
         category = "Offensive";
     }
@@ -393,8 +394,8 @@ public partial class datum_spellbook_entry_item_staffshrink : datum_spellbook_en
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:161
     public datum_spellbook_entry_item_staffshrink()
     {
-        name = "Staff of Shrinking";
-        desc = "An artefact that can shrink anything for a reasonable duration. Small structures can be walked over, and small people are very vulnerable (often because their armour no longer fits).";
+        name = Tt.datum_spellbook_entry_item_staffshrink.Text;
+        desc = Tt.datum_spellbook_entry_item_staffshrink__desc.Text;
         item_path = typeof(obj_item_gun_magic_staff_shrink);
         category = "Offensive";
     }
@@ -421,8 +422,8 @@ public partial class datum_spellbook_entry_summon_ghosts : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:6
     public datum_spellbook_entry_summon_ghosts()
     {
-        name = "Summon Ghosts";
-        desc = "Spook the crew out by making them see dead people. Be warned, ghosts are capricious and occasionally vindicative, and some will use their incredibly minor abilities to frustrate you.";
+        name = Tt.datum_spellbook_entry_summon_ghosts.Text;
+        desc = Tt.datum_spellbook_entry_summon_ghosts__desc.Text;
         cost = 0;
     }
 }
@@ -434,8 +435,8 @@ public partial class datum_spellbook_entry_summon_guns : datum_spellbook_entry_s
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:18
     public datum_spellbook_entry_summon_guns()
     {
-        name = "Summon Guns";
-        desc = "Nothing could possibly go wrong with arming a crew of lunatics just itching for an excuse to kill you. There is a good chance that they will shoot each other first.";
+        name = Tt.datum_spellbook_entry_summon_guns.Text;
+        desc = Tt.datum_spellbook_entry_summon_guns__desc.Text;
     }
 }
 
@@ -446,8 +447,8 @@ public partial class datum_spellbook_entry_summon_magic : datum_spellbook_entry_
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:32
     public datum_spellbook_entry_summon_magic()
     {
-        name = "Summon Magic";
-        desc = "Share the wonders of magic with the crew and show them why they aren't to be trusted with it at the same time.";
+        name = Tt.datum_spellbook_entry_summon_magic.Text;
+        desc = Tt.datum_spellbook_entry_summon_magic__desc.Text;
     }
 }
 
@@ -458,8 +459,8 @@ public partial class datum_spellbook_entry_summon_events : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:46
     public datum_spellbook_entry_summon_events()
     {
-        name = "Summon Events";
-        desc = "Give Murphy's law a little push and replace all events with special wizard ones that will confound and confuse everyone. Multiple castings increase the rate of these events.";
+        name = Tt.datum_spellbook_entry_summon_events.Text;
+        desc = Tt.datum_spellbook_entry_summon_events__desc.Text;
         cost = 2;
         limit = 5;
     }
@@ -472,8 +473,8 @@ public partial class datum_spellbook_entry_summon_curse_of_madness : datum_spell
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:63
     public datum_spellbook_entry_summon_curse_of_madness()
     {
-        name = "Curse of Madness";
-        desc = "Curses the station, warping the minds of everyone inside, causing lasting traumas. Warning: this spell can affect you if not cast from a safe distance.";
+        name = Tt.datum_spellbook_entry_summon_curse_of_madness.Text;
+        desc = Tt.datum_spellbook_entry_summon_curse_of_madness__desc.Text;
         cost = 4;
     }
 }
@@ -485,8 +486,8 @@ public partial class datum_spellbook_entry_summon_specific_spell : datum_spellbo
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:78
     public datum_spellbook_entry_summon_specific_spell()
     {
-        name = "Mass Wizard Teaching";
-        desc = "Teach a specific spell (or give a specific item) to everyone on the station. The cost of this is increased by the cost of the spell you choose. And don't worry - you, too, will learn the spell!";
+        name = Tt.datum_spellbook_entry_summon_specific_spell.Text;
+        desc = Tt.datum_spellbook_entry_summon_specific_spell__desc.Text;
         cost = 3;
         limit = 1;
     }
@@ -499,7 +500,7 @@ public partial class datum_spellbook_entry_challenge
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:258
     public datum_spellbook_entry_challenge()
     {
-        name = "Take the Challenge";
+        name = Tt.datum_spellbook_entry_challenge.Text;
         category = "Challenges";
         refundable = 0;
         buy_word = "Accept";
@@ -513,8 +514,8 @@ public partial class datum_spellbook_entry_challenge_multiverse : datum_spellboo
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/challenges.dm:5
     public datum_spellbook_entry_challenge_multiverse()
     {
-        name = "Multiverse Sword";
-        desc = "The Station gets a multiverse sword to stop you. Can you withstand the hordes of multiverse realities?";
+        name = Tt.datum_spellbook_entry_challenge_multiverse.Text;
+        desc = Tt.datum_spellbook_entry_challenge_multiverse__desc.Text;
     }
 }
 
@@ -525,8 +526,8 @@ public partial class datum_spellbook_entry_challenge_antiwizard : datum_spellboo
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/challenges.dm:9
     public datum_spellbook_entry_challenge_antiwizard()
     {
-        name = "Friendly Wizard Scum";
-        desc = "A \"Friendly\" Wizard will protect the station, and try to kill you. They get a spellbook much like you, but will use it for \"GOOD\".";
+        name = Tt.datum_spellbook_entry_challenge_antiwizard.Text;
+        desc = Tt.datum_spellbook_entry_challenge_antiwizard__desc.Text;
     }
 }
 
@@ -537,8 +538,8 @@ public partial class datum_spellbook_entry_summonitem : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:4
     public datum_spellbook_entry_summonitem()
     {
-        name = "Summon Item";
-        desc = "Recalls a previously marked item to your hand from anywhere in the universe.";
+        name = Tt.datum_spellbook_entry_summonitem.Text;
+        desc = Tt.datum_spellbook_entry_summonitem__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_summonitem);
         category = "Assistance";
         cost = 1;
@@ -552,8 +553,8 @@ public partial class datum_spellbook_entry_charge : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:11
     public datum_spellbook_entry_charge()
     {
-        name = "Charge";
-        desc = "This spell can be used to recharge a variety of things in your hands, from magical artifacts to electrical components. A creative wizard can even use it to grant magical power to a fellow magic user.";
+        name = Tt.datum_spellbook_entry_charge.Text;
+        desc = Tt.datum_spellbook_entry_charge__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_charge);
         category = "Assistance";
         cost = 1;
@@ -567,8 +568,8 @@ public partial class datum_spellbook_entry_shapeshift : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:18
     public datum_spellbook_entry_shapeshift()
     {
-        name = "Wild Shapeshift";
-        desc = "Take on the shape of another for a time to use their natural abilities. Once you've made your choice it cannot be changed.";
+        name = Tt.datum_spellbook_entry_shapeshift.Text;
+        desc = Tt.datum_spellbook_entry_shapeshift__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_shapeshift_wizard);
         category = "Assistance";
         cost = 1;
@@ -582,8 +583,8 @@ public partial class datum_spellbook_entry_tap : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:25
     public datum_spellbook_entry_tap()
     {
-        name = "Soul Tap";
-        desc = "Fuel your spells using your own soul!";
+        name = Tt.datum_spellbook_entry_tap.Text;
+        desc = Tt.datum_spellbook_entry_tap__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_tap);
         category = "Assistance";
         cost = 1;
@@ -597,8 +598,8 @@ public partial class datum_spellbook_entry_magicm : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:4
     public datum_spellbook_entry_magicm()
     {
-        name = "Magic Missile";
-        desc = "Fires several, slow moving, magic projectiles at nearby targets.";
+        name = Tt.datum_spellbook_entry_magicm.Text;
+        desc = Tt.datum_spellbook_entry_magicm__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_aoe_magic_missile);
         category = "Defensive";
     }
@@ -611,8 +612,8 @@ public partial class datum_spellbook_entry_disabletech : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:10
     public datum_spellbook_entry_disabletech()
     {
-        name = "Disable Tech";
-        desc = "Disables all weapons, cameras and most other technology in range.";
+        name = Tt.datum_spellbook_entry_disabletech.Text;
+        desc = Tt.datum_spellbook_entry_disabletech__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_emp_disable_tech);
         category = "Defensive";
         cost = 1;
@@ -626,8 +627,8 @@ public partial class datum_spellbook_entry_repulse : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:17
     public datum_spellbook_entry_repulse()
     {
-        name = "Repulse";
-        desc = "Throws everything around the user away.";
+        name = Tt.datum_spellbook_entry_repulse.Text;
+        desc = Tt.datum_spellbook_entry_repulse__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_aoe_repulse_wizard);
         category = "Defensive";
     }
@@ -640,8 +641,8 @@ public partial class datum_spellbook_entry_lightning_packet : datum_spellbook_en
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:23
     public datum_spellbook_entry_lightning_packet()
     {
-        name = "Thrown Lightning";
-        desc = "Forged from eldrich energies, a packet of pure power, known as a spell packet will appear in your hand, that when thrown will stun the target.";
+        name = Tt.datum_spellbook_entry_lightning_packet.Text;
+        desc = Tt.datum_spellbook_entry_lightning_packet__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_conjure_item_spellpacket);
         category = "Defensive";
     }
@@ -654,8 +655,8 @@ public partial class datum_spellbook_entry_timestop : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:30
     public datum_spellbook_entry_timestop()
     {
-        name = "Time Stop";
-        desc = "Stops time for everyone except for you, allowing you to move freely while your enemies and even projectiles are frozen.";
+        name = Tt.datum_spellbook_entry_timestop.Text;
+        desc = Tt.datum_spellbook_entry_timestop__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_timestop);
         category = "Defensive";
     }
@@ -668,8 +669,8 @@ public partial class datum_spellbook_entry_smoke : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:37
     public datum_spellbook_entry_smoke()
     {
-        name = "Smoke";
-        desc = "Spawns a cloud of choking smoke at your location.";
+        name = Tt.datum_spellbook_entry_smoke.Text;
+        desc = Tt.datum_spellbook_entry_smoke__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_smoke);
         category = "Defensive";
         cost = 1;
@@ -683,8 +684,8 @@ public partial class datum_spellbook_entry_forcewall : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:44
     public datum_spellbook_entry_forcewall()
     {
-        name = "Force Wall";
-        desc = "Create a magical barrier that only you can pass through.";
+        name = Tt.datum_spellbook_entry_forcewall.Text;
+        desc = Tt.datum_spellbook_entry_forcewall__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_forcewall);
         category = "Defensive";
         cost = 1;
@@ -698,8 +699,8 @@ public partial class datum_spellbook_entry_lichdom : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:51
     public datum_spellbook_entry_lichdom()
     {
-        name = "Bind Soul";
-        desc = "A dark necromantic pact that can forever bind your soul to an item of your choosing, turning you into an immortal Lich. So long as the item remains intact, you will revive from death, no matter the circumstances. Be wary - with each revival, your body will become weaker, and it will become easier for others to find your item of power.";
+        name = Tt.datum_spellbook_entry_lichdom.Text;
+        desc = Tt.datum_spellbook_entry_lichdom__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_lichdom);
         category = "Defensive";
     }
@@ -719,8 +720,8 @@ public partial class datum_spellbook_entry_chuunibyou : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:61
     public datum_spellbook_entry_chuunibyou()
     {
-        name = "Chuuni Invocations";
-        desc = "Makes all your spells shout invocations, and the invocations become... stupid. You heal slightly after casting a spell.";
+        name = Tt.datum_spellbook_entry_chuunibyou.Text;
+        desc = Tt.datum_spellbook_entry_chuunibyou__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_chuuni_invocations);
         category = "Defensive";
     }
@@ -733,8 +734,8 @@ public partial class datum_spellbook_entry_spacetime_dist : datum_spellbook_entr
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:67
     public datum_spellbook_entry_spacetime_dist()
     {
-        name = "Spacetime Distortion";
-        desc = "Entangle the strings of space-time in an area around you, randomizing the layout and making proper movement impossible. The strings vibrate...";
+        name = Tt.datum_spellbook_entry_spacetime_dist.Text;
+        desc = Tt.datum_spellbook_entry_spacetime_dist__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_spacetime_dist);
         category = "Defensive";
         cost = 1;
@@ -748,8 +749,8 @@ public partial class datum_spellbook_entry_the_traps : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:75
     public datum_spellbook_entry_the_traps()
     {
-        name = "The Traps!";
-        desc = "Summon a number of traps around you. They will damage and enrage any enemies that step on them.";
+        name = Tt.datum_spellbook_entry_the_traps.Text;
+        desc = Tt.datum_spellbook_entry_the_traps__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_conjure_the_traps);
         category = "Defensive";
         cost = 1;
@@ -763,8 +764,8 @@ public partial class datum_spellbook_entry_bees : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:82
     public datum_spellbook_entry_bees()
     {
-        name = "Lesser Summon Bees";
-        desc = "This spell magically kicks a transdimensional beehive, instantly summoning a swarm of bees to your location. These bees are NOT friendly to anyone.";
+        name = Tt.datum_spellbook_entry_bees.Text;
+        desc = Tt.datum_spellbook_entry_bees__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_conjure_bee);
         category = "Defensive";
     }
@@ -777,8 +778,8 @@ public partial class datum_spellbook_entry_duffelbag : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:89
     public datum_spellbook_entry_duffelbag()
     {
-        name = "Bestow Cursed Duffel Bag";
-        desc = "A curse that firmly attaches a demonic duffel bag to the target's back. The duffel bag will make the person it's attached to take periodical damage if it is not fed regularly, and regardless of whether or not it's been fed, it will slow the person wearing it down significantly.";
+        name = Tt.datum_spellbook_entry_duffelbag.Text;
+        desc = Tt.datum_spellbook_entry_duffelbag__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_touch_duffelbag);
         category = "Defensive";
         cost = 1;
@@ -792,8 +793,8 @@ public partial class datum_spellbook_entry_mindswap : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:4
     public datum_spellbook_entry_mindswap()
     {
-        name = "Mindswap";
-        desc = "Allows you to switch bodies with a target next to you. You will both fall asleep when this happens, and it will be quite obvious that you are the target's body if someone watches you do it.";
+        name = Tt.datum_spellbook_entry_mindswap.Text;
+        desc = Tt.datum_spellbook_entry_mindswap__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_mind_transfer);
         category = "Mobility";
     }
@@ -806,8 +807,8 @@ public partial class datum_spellbook_entry_knock : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:10
     public datum_spellbook_entry_knock()
     {
-        name = "Knock";
-        desc = "Opens nearby doors and closets.";
+        name = Tt.datum_spellbook_entry_knock.Text;
+        desc = Tt.datum_spellbook_entry_knock__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_aoe_knock);
         category = "Mobility";
         cost = 1;
@@ -821,8 +822,8 @@ public partial class datum_spellbook_entry_blink : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:17
     public datum_spellbook_entry_blink()
     {
-        name = "Blink";
-        desc = "Randomly teleports you a short distance.";
+        name = Tt.datum_spellbook_entry_blink.Text;
+        desc = Tt.datum_spellbook_entry_blink__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_teleport_radius_turf_blink);
         category = "Mobility";
     }
@@ -835,8 +836,8 @@ public partial class datum_spellbook_entry_teleport : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:23
     public datum_spellbook_entry_teleport()
     {
-        name = "Teleport";
-        desc = "Teleports you to an area of your selection.";
+        name = Tt.datum_spellbook_entry_teleport.Text;
+        desc = Tt.datum_spellbook_entry_teleport__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_teleport_area_teleport_wizard);
         category = "Mobility";
     }
@@ -849,8 +850,8 @@ public partial class datum_spellbook_entry_jaunt : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:29
     public datum_spellbook_entry_jaunt()
     {
-        name = "Ethereal Jaunt";
-        desc = "Turns your form ethereal, temporarily making you invisible and able to pass through walls.";
+        name = Tt.datum_spellbook_entry_jaunt.Text;
+        desc = Tt.datum_spellbook_entry_jaunt__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_jaunt_ethereal_jaunt);
         category = "Mobility";
     }
@@ -863,8 +864,8 @@ public partial class datum_spellbook_entry_swap : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:35
     public datum_spellbook_entry_swap()
     {
-        name = "Swap";
-        desc = "Switch places with any living target within nine tiles. Right click to mark a secondary target. You will always swap to your primary target.";
+        name = Tt.datum_spellbook_entry_swap.Text;
+        desc = Tt.datum_spellbook_entry_swap__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_swap);
         category = "Mobility";
         cost = 1;
@@ -878,8 +879,8 @@ public partial class datum_spellbook_entry_ghostliness : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:63
     public datum_spellbook_entry_ghostliness()
     {
-        name = "Forsake Body";
-        desc = "A necromantic spell which permanently severs your soul from your body, and partially anchors it to the material plane. In this state, you can enter a state of incorporeality, allowing you to pass through solid matter. This, however, includes most such matter on or inside of you.";
+        name = Tt.datum_spellbook_entry_ghostliness.Text;
+        desc = Tt.datum_spellbook_entry_ghostliness__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_ghostliness);
         category = "Mobility";
     }
@@ -899,8 +900,8 @@ public partial class datum_spellbook_entry_fireball : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:4
     public datum_spellbook_entry_fireball()
     {
-        name = "Fireball";
-        desc = "Fires an explosive fireball at a target. Considered a classic among all wizards.";
+        name = Tt.datum_spellbook_entry_fireball.Text;
+        desc = Tt.datum_spellbook_entry_fireball__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_projectile_fireball);
         category = "Offensive";
     }
@@ -913,8 +914,8 @@ public partial class datum_spellbook_entry_spell_cards : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:10
     public datum_spellbook_entry_spell_cards()
     {
-        name = "Spell Cards";
-        desc = "Blazing hot rapid-fire homing cards. Send your foes to the shadow realm with their mystical power!";
+        name = Tt.datum_spellbook_entry_spell_cards.Text;
+        desc = Tt.datum_spellbook_entry_spell_cards__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_projectile_spell_cards);
         category = "Offensive";
     }
@@ -927,8 +928,8 @@ public partial class datum_spellbook_entry_rod_form : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:16
     public datum_spellbook_entry_rod_form()
     {
-        name = "Rod Form";
-        desc = "Take on the form of an immovable rod, destroying all in your path. Purchasing this spell multiple times will also increase the rod's damage and travel range.";
+        name = Tt.datum_spellbook_entry_rod_form.Text;
+        desc = Tt.datum_spellbook_entry_rod_form__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_rod_form);
         category = "Offensive";
     }
@@ -941,8 +942,8 @@ public partial class datum_spellbook_entry_disintegrate : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:22
     public datum_spellbook_entry_disintegrate()
     {
-        name = "Smite";
-        desc = "Charges your hand with an unholy energy that can be used to cause a touched victim to violently explode.";
+        name = Tt.datum_spellbook_entry_disintegrate.Text;
+        desc = Tt.datum_spellbook_entry_disintegrate__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_touch_smite);
         category = "Offensive";
     }
@@ -955,8 +956,8 @@ public partial class datum_spellbook_entry_summon_simians : datum_spellbook_entr
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:28
     public datum_spellbook_entry_summon_simians()
     {
-        name = "Summon Simians";
-        desc = "This spell reaches deep into the elemental plane of bananas (the monkey one, not the clown one), and summons primal monkeys and lesser gorillas that will promptly flip out and attack everything in sight. Fun! Their lesser, easily manipulable minds will be convinced you are one of their allies, but only for a minute. Unless you also are a monkey.";
+        name = Tt.datum_spellbook_entry_summon_simians.Text;
+        desc = Tt.datum_spellbook_entry_summon_simians__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_conjure_simian);
         category = "Offensive";
     }
@@ -969,8 +970,8 @@ public partial class datum_spellbook_entry_blind : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:36
     public datum_spellbook_entry_blind()
     {
-        name = "Blind";
-        desc = "Temporarily blinds a single target.";
+        name = Tt.datum_spellbook_entry_blind.Text;
+        desc = Tt.datum_spellbook_entry_blind__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_blind);
         category = "Offensive";
         cost = 1;
@@ -984,8 +985,8 @@ public partial class datum_spellbook_entry_tie_shoes : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:43
     public datum_spellbook_entry_tie_shoes()
     {
-        name = "Tie Shoes";
-        desc = "This unassuming spell first unties, then knots the target's shoes. While weak at first glance, each upgrade quietens the spell, allowing it to untie laceless footwear and even summon shoes to knot!";
+        name = Tt.datum_spellbook_entry_tie_shoes.Text;
+        desc = Tt.datum_spellbook_entry_tie_shoes__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_untie_shoes);
         category = "Offensive";
         cost = 1;
@@ -999,8 +1000,8 @@ public partial class datum_spellbook_entry_mutate : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:50
     public datum_spellbook_entry_mutate()
     {
-        name = "Mutate";
-        desc = "Causes you to turn into a hulk and gain laser vision for a short while.";
+        name = Tt.datum_spellbook_entry_mutate.Text;
+        desc = Tt.datum_spellbook_entry_mutate__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_apply_mutations_mutate);
         category = "Offensive";
     }
@@ -1013,8 +1014,8 @@ public partial class datum_spellbook_entry_fleshtostone : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:56
     public datum_spellbook_entry_fleshtostone()
     {
-        name = "Flesh to Stone";
-        desc = "Charges your hand with the power to turn victims into inert statues for a long period of time.";
+        name = Tt.datum_spellbook_entry_fleshtostone.Text;
+        desc = Tt.datum_spellbook_entry_fleshtostone__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_touch_flesh_to_stone);
         category = "Offensive";
     }
@@ -1027,8 +1028,8 @@ public partial class datum_spellbook_entry_teslablast : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:62
     public datum_spellbook_entry_teslablast()
     {
-        name = "Tesla Blast";
-        desc = "Charge up a tesla arc and release it at a random nearby target! You can move freely while it charges. The arc jumps between targets and can knock them down.";
+        name = Tt.datum_spellbook_entry_teslablast.Text;
+        desc = Tt.datum_spellbook_entry_teslablast__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_charged_beam_tesla);
         category = "Offensive";
     }
@@ -1041,8 +1042,8 @@ public partial class datum_spellbook_entry_lightningbolt : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:68
     public datum_spellbook_entry_lightningbolt()
     {
-        name = "Lightning Bolt";
-        desc = "Fire a lightning bolt at your foes! It will jump between targets, but can't knock them down.";
+        name = Tt.datum_spellbook_entry_lightningbolt.Text;
+        desc = Tt.datum_spellbook_entry_lightningbolt__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_projectile_lightningbolt);
         category = "Offensive";
         cost = 1;
@@ -1056,8 +1057,8 @@ public partial class datum_spellbook_entry_infinite_guns : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:75
     public datum_spellbook_entry_infinite_guns()
     {
-        name = "Lesser Summon Guns";
-        desc = "Why reload when you have infinite guns? Summons an unending stream of bolt action rifles that deal little damage, but will knock targets down. Requires both hands free to use. Learning this spell makes you unable to learn Arcane Barrage.";
+        name = Tt.datum_spellbook_entry_infinite_guns.Text;
+        desc = Tt.datum_spellbook_entry_infinite_guns__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_conjure_item_infinite_guns_gun);
         category = "Offensive";
         cost = 3;
@@ -1078,8 +1079,8 @@ public partial class datum_spellbook_entry_arcane_barrage : datum_spellbook_entr
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:83
     public datum_spellbook_entry_arcane_barrage()
     {
-        name = "Arcane Barrage";
-        desc = "Fire a torrent of arcane energy at your foes with this (powerful) spell. Deals much more damage than Lesser Summon Guns, but won't knock targets down. Requires both hands free to use. Learning this spell makes you unable to learn Lesser Summon Gun.";
+        name = Tt.datum_spellbook_entry_arcane_barrage.Text;
+        desc = Tt.datum_spellbook_entry_arcane_barrage__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_conjure_item_infinite_guns_arcane_barrage);
         category = "Offensive";
         cost = 3;
@@ -1100,8 +1101,8 @@ public partial class datum_spellbook_entry_barnyard : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:91
     public datum_spellbook_entry_barnyard()
     {
-        name = "Barnyard Curse";
-        desc = "This spell dooms an unlucky soul to possess the speech and facial attributes of a barnyard animal.";
+        name = Tt.datum_spellbook_entry_barnyard.Text;
+        desc = Tt.datum_spellbook_entry_barnyard__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_pointed_barnyardcurse);
         category = "Offensive";
     }
@@ -1114,8 +1115,8 @@ public partial class datum_spellbook_entry_splattercasting : datum_spellbook_ent
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:97
     public datum_spellbook_entry_splattercasting()
     {
-        name = "Splattercasting";
-        desc = "Dramatically lowers the cooldown on all spells, but each one will cost blood, as well as it naturally draining from you over time. You can replenish it from your victims, specifically their necks.";
+        name = Tt.datum_spellbook_entry_splattercasting.Text;
+        desc = Tt.datum_spellbook_entry_splattercasting__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_splattercasting);
         category = "Offensive";
     }
@@ -1135,8 +1136,8 @@ public partial class datum_spellbook_entry_sanguine_strike : datum_spellbook_ent
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:105
     public datum_spellbook_entry_sanguine_strike()
     {
-        name = "Exsanguinating Strike";
-        desc = "Sanguine spell that enchants your next weapon strike to deal more damage, heal you for damage dealt, and refill blood.";
+        name = Tt.datum_spellbook_entry_sanguine_strike.Text;
+        desc = Tt.datum_spellbook_entry_sanguine_strike__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_sanguine_strike);
         category = "Offensive";
     }
@@ -1149,8 +1150,8 @@ public partial class datum_spellbook_entry_scream_for_me : datum_spellbook_entry
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:111
     public datum_spellbook_entry_scream_for_me()
     {
-        name = "Scream For Me";
-        desc = "Sadistic sanguine spell that inflicts numerous severe blood wounds all over the victim's body.";
+        name = Tt.datum_spellbook_entry_scream_for_me.Text;
+        desc = Tt.datum_spellbook_entry_scream_for_me__desc.Text;
         spell_type = typeof(datum_action_cooldown_spell_touch_scream_for_me);
         cost = 1;
         category = "Offensive";
@@ -1166,7 +1167,7 @@ public partial class datum_spellbook_entry_perks
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:4
     public datum_spellbook_entry_perks()
     {
-        desc = "Main node of perks";
+        desc = Tt.datum_spellbook_entry_perks__desc.Text;
         category = "Perks";
         refundable = 0;
         requires_wizard_garb = 0;
@@ -1180,8 +1181,8 @@ public partial class datum_spellbook_entry_perks_fourhands
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:35
     public datum_spellbook_entry_perks_fourhands()
     {
-        name = "Four Hands";
-        desc = "Gives you even more hands to perform magic";
+        name = Tt.datum_spellbook_entry_perks_fourhands.Text;
+        desc = Tt.datum_spellbook_entry_perks_fourhands__desc.Text;
         hud_icon = "fourhands";
     }
 }
@@ -1193,8 +1194,8 @@ public partial class datum_spellbook_entry_perks_wormborn
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:44
     public datum_spellbook_entry_perks_wormborn()
     {
-        name = "Worm Born";
-        desc = "Your soul is infested with mana worms. When you die, you will be reborn as a large worm. When the worm dies, it has no such luck. Parasitic infection prevents you from binding your soul to objects.";
+        name = Tt.datum_spellbook_entry_perks_wormborn.Text;
+        desc = Tt.datum_spellbook_entry_perks_wormborn__desc.Text;
         hud_icon = "wormborn";
     }
 
@@ -1213,8 +1214,8 @@ public partial class datum_spellbook_entry_perks_dejavu
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:55
     public datum_spellbook_entry_perks_dejavu()
     {
-        name = "Déjà vu";
-        desc = "Every 60 seconds returns you to the place where you were 60 seconds ago with the same amount of health as you had 60 seconds ago.";
+        name = Tt.datum_spellbook_entry_perks_dejavu.Text;
+        desc = Tt.datum_spellbook_entry_perks_dejavu__desc.Text;
         hud_icon = "dejavu";
     }
 }
@@ -1226,8 +1227,8 @@ public partial class datum_spellbook_entry_perks_spell_lottery
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:72
     public datum_spellbook_entry_perks_spell_lottery()
     {
-        name = "Spells Lottery";
-        desc = "Spells Lottery gives you the chance to get something from the book absolutely free, but you can no longer refund any purchases.";
+        name = Tt.datum_spellbook_entry_perks_spell_lottery.Text;
+        desc = Tt.datum_spellbook_entry_perks_spell_lottery__desc.Text;
         hud_icon = "spellottery";
     }
 }
@@ -1239,8 +1240,8 @@ public partial class datum_spellbook_entry_perks_gamble
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:81
     public datum_spellbook_entry_perks_gamble()
     {
-        name = "Gamble";
-        desc = "You get 2 random perks.";
+        name = Tt.datum_spellbook_entry_perks_gamble.Text;
+        desc = Tt.datum_spellbook_entry_perks_gamble__desc.Text;
         hud_icon = "gamble";
     }
 }
@@ -1252,8 +1253,8 @@ public partial class datum_spellbook_entry_perks_heart_eater
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:107
     public datum_spellbook_entry_perks_heart_eater()
     {
-        name = "Heart Eater";
-        desc = "Gives you the ability to obtain a sentient being's life force by eating their heart. Additionally, you can tear a vulnerable being's heart out with your bare hands. By eating someone's heart you can increase your damage resistance or gain random mutation. Hearts also provide strong healing.";
+        name = Tt.datum_spellbook_entry_perks_heart_eater.Text;
+        desc = Tt.datum_spellbook_entry_perks_heart_eater__desc.Text;
         hud_icon = "hearteater";
     }
 }
@@ -1265,8 +1266,8 @@ public partial class datum_spellbook_entry_perks_slime_friends
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:119
     public datum_spellbook_entry_perks_slime_friends()
     {
-        name = "Slime Friends";
-        desc = "Slimes are your friends. Every 15 seconds you lose some nutriments and summon a random evil slime to fight on your side.";
+        name = Tt.datum_spellbook_entry_perks_slime_friends.Text;
+        desc = Tt.datum_spellbook_entry_perks_slime_friends__desc.Text;
         hud_icon = "slimefriends";
     }
 }
@@ -1278,8 +1279,8 @@ public partial class datum_spellbook_entry_perks_transparence
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:129
     public datum_spellbook_entry_perks_transparence()
     {
-        name = "Transparence";
-        desc = "You become a little closer to the world of the dead. Projectiles pass through you, but you lose 25% of your health and you are hunted by a terrible curse which wants to return you to the afterlife.";
+        name = Tt.datum_spellbook_entry_perks_transparence.Text;
+        desc = Tt.datum_spellbook_entry_perks_transparence__desc.Text;
         hud_icon = "transparence";
     }
 }
@@ -1291,8 +1292,8 @@ public partial class datum_spellbook_entry_perks_magnetism
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:150
     public datum_spellbook_entry_perks_magnetism()
     {
-        name = "Magnetism";
-        desc = "You get a small gravity anomaly that orbit around you. Nearby things will be attracted to you.";
+        name = Tt.datum_spellbook_entry_perks_magnetism.Text;
+        desc = Tt.datum_spellbook_entry_perks_magnetism__desc.Text;
         hud_icon = "magnetism";
     }
 }

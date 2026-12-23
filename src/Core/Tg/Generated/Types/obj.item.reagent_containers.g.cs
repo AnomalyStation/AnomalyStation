@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_reagent_containers;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,8 +39,8 @@ public partial class obj_item_reagent_containers
     // tg: code/modules/reagents/reagent_containers.dm:2
     public obj_item_reagent_containers()
     {
-        name = "Container";
-        desc = "...";
+        name = Tt.obj_item_reagent_containers.Text;
+        desc = Tt.obj_item_reagent_containers__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = null;
         abstract_type = typeof(obj_item_reagent_containers);
@@ -67,8 +68,8 @@ public partial class obj_item_reagent_containers_hypospray
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:2
     public obj_item_reagent_containers_hypospray()
     {
-        name = "hypospray";
-        desc = "The DeForest Medical Corporation hypospray is a sterile, air-needle autoinjector for rapid administration of drugs to patients.";
+        name = Tt.obj_item_reagent_containers_hypospray.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray__desc.Text;
         icon = Dm.resource("icons/obj/medical/syringe.dmi");
         inhand_icon_state = "hypo";
         worn_icon_state = "hypo";
@@ -120,8 +121,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:141
     public obj_item_reagent_containers_hypospray_medipen()
     {
-        name = "epinephrine medipen";
-        desc = "A rapid and safe way to stabilize patients in critical condition for personnel without advanced medical knowledge. Contains a powerful preservative that can delay decomposition when applied to a dead body, and stop the production of histamine during an allergic reaction.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen__desc.Text;
         icon_state = "medipen";
         inhand_icon_state = "medipen";
         worn_icon_state = "medipen";
@@ -153,8 +154,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_invisibility 
     // tg: code/modules/antagonists/fugitive/fugitive_equipment.dm:56
     public obj_item_reagent_containers_hypospray_medipen_invisibility()
     {
-        name = "invisibility autoinjector";
-        desc = "An autoinjector containing a stabilized Saturn-X compound. Produced for use in tactical stealth operations, by operatives who were presumably comfortable with nudity.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_invisibility.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_invisibility__desc.Text;
         icon_state = "invispen";
         base_icon_state = "invispen";
         volume = 20;
@@ -177,8 +178,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_gore : obj_it
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:91
     public obj_item_reagent_containers_hypospray_medipen_gore()
     {
-        name = "gore autoinjector";
-        desc = "A ghetto-looking autoinjector filled with gore, aka dirty kronkaine. You probably shouldn't take this while on the job, but it is a super-stimulant. Don't take two at once.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_gore.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_gore__desc.Text;
         volume = 15;
         amount_per_transfer_from_this = 15;
         icon_state = "maintenance";
@@ -201,8 +202,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_stimpack : ob
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:194
     public obj_item_reagent_containers_hypospray_medipen_stimpack()
     {
-        name = "stimpack medipen";
-        desc = "A rapid way to stimulate your body's adrenaline, allowing for freer movement in restrictive armor.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_stimpack.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_stimpack__desc.Text;
         icon_state = "stimpen";
         inhand_icon_state = "stimpen";
         base_icon_state = "stimpen";
@@ -225,7 +226,7 @@ public partial class obj_item_reagent_containers_hypospray_medipen_stimpack_trai
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:204
     public obj_item_reagent_containers_hypospray_medipen_stimpack_traitor()
     {
-        desc = "A modified stimulants autoinjector for use in combat situations. Has a mild healing effect.";
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_stimpack_traitor__desc.Text;
         volume = 20;
     }
 
@@ -244,8 +245,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_stimulants : 
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:209
     public obj_item_reagent_containers_hypospray_medipen_stimulants()
     {
-        name = "stimulant medipen";
-        desc = "Contains a very large amount of an incredibly powerful stimulant, vastly increasing your movement speed and reducing stuns by a very large amount for around five minutes. Do not take if pregnant.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_stimulants.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_stimulants__desc.Text;
         icon_state = "syndipen";
         inhand_icon_state = "tbpen";
         base_icon_state = "syndipen";
@@ -268,10 +269,10 @@ public partial class obj_item_reagent_containers_hypospray_medipen_methamphetami
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:219
     public obj_item_reagent_containers_hypospray_medipen_methamphetamine()
     {
-        name = "methamphetamine medipen";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_methamphetamine.Text;
         volume = 24;
         amount_per_transfer_from_this = 24;
-        desc = "Contains a relatively safe quantity of methamphetamine, along with mannitol to ensure that brain damage is kept at a minimum.";
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_methamphetamine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:223
@@ -289,8 +290,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_morphine : ob
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:226
     public obj_item_reagent_containers_hypospray_medipen_morphine()
     {
-        name = "morphine medipen";
-        desc = "A rapid way to get you out of a tight situation and fast! You'll feel rather drowsy, though.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_morphine.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_morphine__desc.Text;
         icon_state = "morphen";
         inhand_icon_state = "morphen";
         base_icon_state = "morphen";
@@ -312,8 +313,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_oxandrolone :
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:235
     public obj_item_reagent_containers_hypospray_medipen_oxandrolone()
     {
-        name = "oxandrolone medipen";
-        desc = "An autoinjector containing oxandrolone, used to treat severe burns.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_oxandrolone.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_oxandrolone__desc.Text;
         icon_state = "oxapen";
         inhand_icon_state = "oxapen";
         base_icon_state = "oxapen";
@@ -335,8 +336,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_penacid : obj
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:244
     public obj_item_reagent_containers_hypospray_medipen_penacid()
     {
-        name = "pentetic acid medipen";
-        desc = "An autoinjector containing pentetic acid, used to reduce high levels of radiations and moderate toxins.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_penacid.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_penacid__desc.Text;
         icon_state = "penacid";
         inhand_icon_state = "penacid";
         base_icon_state = "penacid";
@@ -358,8 +359,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_salacid : obj
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:253
     public obj_item_reagent_containers_hypospray_medipen_salacid()
     {
-        name = "salicylic acid medipen";
-        desc = "An autoinjector containing salicylic acid, used to treat severe brute damage.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_salacid.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_salacid__desc.Text;
         icon_state = "salacid";
         inhand_icon_state = "salacid";
         base_icon_state = "salacid";
@@ -381,8 +382,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_salbutamol : 
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:262
     public obj_item_reagent_containers_hypospray_medipen_salbutamol()
     {
-        name = "salbutamol medipen";
-        desc = "An autoinjector containing salbutamol, used to heal oxygen damage quickly.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_salbutamol.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_salbutamol__desc.Text;
         icon_state = "salpen";
         inhand_icon_state = "salpen";
         base_icon_state = "salpen";
@@ -404,8 +405,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_tuberculosisc
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:271
     public obj_item_reagent_containers_hypospray_medipen_tuberculosiscure()
     {
-        name = "BVAK autoinjector";
-        desc = "Bio Virus Antidote Kit autoinjector. Has a two use system for yourself, and someone else. Inject when infected.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_tuberculosiscure.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_tuberculosiscure__desc.Text;
         icon_state = "tbpen";
         inhand_icon_state = "tbpen";
         base_icon_state = "tbpen";
@@ -428,8 +429,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_survival
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:288
     public obj_item_reagent_containers_hypospray_medipen_survival()
     {
-        name = "survival emergency medipen";
-        desc = "A medipen for surviving in the harsh environments, heals most common damage sources. WARNING: May cause organ damage.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_survival.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_survival__desc.Text;
         icon_state = "stimpen";
         inhand_icon_state = "stimpen";
         base_icon_state = "stimpen";
@@ -452,8 +453,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_survival_luxu
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:315
     public obj_item_reagent_containers_hypospray_medipen_survival_luxury()
     {
-        name = "luxury medipen";
-        desc = "Cutting edge bluespace technology allowed Nanotrasen to compact 60u of volume into a single medipen. Contains rare and powerful chemicals used to aid in exploration of very hard environments. WARNING: DO NOT MIX WITH EPINEPHRINE OR ATROPINE.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_survival_luxury.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_survival_luxury__desc.Text;
         icon_state = "luxpen";
         inhand_icon_state = "atropen";
         base_icon_state = "luxpen";
@@ -476,8 +477,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_survival_luxu
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:325
     public obj_item_reagent_containers_hypospray_medipen_survival_luxury_purple()
     {
-        name = "luxury purple medipen";
-        desc = "Cutting edge bluespace technology allowed Nanotrasen to compact 60u of volume into a single medipen. Contains rare and powerful chemicals used to aid in exploration of very hard environments. This one is purple. WARNING: DO NOT MIX WITH EPINEPHRINE OR ATROPINE.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_survival_luxury_purple.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_survival_luxury_purple__desc.Text;
         icon_state = "slimepen";
         base_icon_state = "slimepen";
     }
@@ -497,8 +498,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_atropine : ob
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:338
     public obj_item_reagent_containers_hypospray_medipen_atropine()
     {
-        name = "atropine autoinjector";
-        desc = "A rapid way to save a person from a critical injury state! Additionally contains a powerful coagulant to prevent blood loss.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_atropine.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_atropine__desc.Text;
         icon_state = "atropen";
         inhand_icon_state = "atropen";
         base_icon_state = "atropen";
@@ -520,8 +521,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_snail : obj_i
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:347
     public obj_item_reagent_containers_hypospray_medipen_snail()
     {
-        name = "snail shot";
-        desc = "All-purpose snail medicine! Do not use on non-snails!";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_snail.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_snail__desc.Text;
         icon_state = "snail";
         inhand_icon_state = "snail";
         base_icon_state = "snail";
@@ -544,8 +545,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_magillitis : 
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:357
     public obj_item_reagent_containers_hypospray_medipen_magillitis()
     {
-        name = "experimental autoinjector";
-        desc = "A custom-frame needle injector with a small single-use reservoir, containing an experimental serum. Unlike the more common medipen frame, it cannot pierce through protective armor or space suits, nor can the chemical inside be extracted.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_magillitis.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_magillitis__desc.Text;
         icon_state = "gorillapen";
         inhand_icon_state = "gorillapen";
         base_icon_state = "gorillapen";
@@ -568,8 +569,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_pumpup : obj_
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:367
     public obj_item_reagent_containers_hypospray_medipen_pumpup()
     {
-        name = "maintenance pump-up";
-        desc = "A ghetto looking autoinjector filled with a cheap adrenaline shot... Great for shrugging off the effects of stunbatons.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_pumpup.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_pumpup__desc.Text;
         volume = 15;
         amount_per_transfer_from_this = 15;
         icon_state = "maintenance";
@@ -592,8 +593,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_ekit : obj_it
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:377
     public obj_item_reagent_containers_hypospray_medipen_ekit()
     {
-        name = "emergency first-aid autoinjector";
-        desc = "An epinephrine medipen with extra coagulant and antibiotics to help stabilize bad cuts and burns.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_ekit.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_ekit__desc.Text;
         icon_state = "firstaid";
         base_icon_state = "firstaid";
         volume = 15;
@@ -615,8 +616,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_blood_loss : 
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:386
     public obj_item_reagent_containers_hypospray_medipen_blood_loss()
     {
-        name = "hypovolemic-response autoinjector";
-        desc = "A medipen designed to stabilize and rapidly reverse severe bloodloss.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_blood_loss.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_blood_loss__desc.Text;
         icon_state = "hypovolemic";
         base_icon_state = "hypovolemic";
         volume = 15;
@@ -638,8 +639,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_mutadone : ob
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:395
     public obj_item_reagent_containers_hypospray_medipen_mutadone()
     {
-        name = "mutadone autoinjector";
-        desc = "A mutadone medipen to assist in curing genetic errors in one single injector.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_mutadone.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_mutadone__desc.Text;
         icon_state = "penacid";
         inhand_icon_state = "penacid";
         base_icon_state = "penacid";
@@ -662,8 +663,8 @@ public partial class obj_item_reagent_containers_hypospray_medipen_penthrite : o
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:405
     public obj_item_reagent_containers_hypospray_medipen_penthrite()
     {
-        name = "penthrite autoinjector";
-        desc = "Experimental heart medication.";
+        name = Tt.obj_item_reagent_containers_hypospray_medipen_penthrite.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_medipen_penthrite__desc.Text;
         icon_state = "atropen";
         inhand_icon_state = "atropen";
         base_icon_state = "atropen";
@@ -685,8 +686,8 @@ public partial class obj_item_reagent_containers_hypospray_combat : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:102
     public obj_item_reagent_containers_hypospray_combat()
     {
-        name = "combat stimulant injector";
-        desc = "A modified air-needle autoinjector, used by support operatives to quickly heal injuries in combat.";
+        name = Tt.obj_item_reagent_containers_hypospray_combat.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_combat__desc.Text;
         amount_per_transfer_from_this = 10;
         inhand_icon_state = "combat_hypo";
         icon_state = "combat_hypo";
@@ -722,8 +723,8 @@ public partial class obj_item_reagent_containers_hypospray_combat_nanites
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:116
     public obj_item_reagent_containers_hypospray_combat_nanites()
     {
-        name = "experimental combat stimulant injector";
-        desc = "A modified air-needle autoinjector for use in combat situations. Prefilled with experimental medical nanites and a stimulant for rapid healing and a combat boost.";
+        name = Tt.obj_item_reagent_containers_hypospray_combat_nanites.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_combat_nanites__desc.Text;
         inhand_icon_state = "nanite_hypo";
         icon_state = "nanite_hypo";
         base_icon_state = "nanite_hypo";
@@ -745,8 +746,8 @@ public partial class obj_item_reagent_containers_hypospray_combat_heresypurge : 
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:129
     public obj_item_reagent_containers_hypospray_combat_heresypurge()
     {
-        name = "holy water piercing injector";
-        desc = "A modified air-needle autoinjector for use in combat situations. Prefilled with 5 doses of a holy water and pacifier mixture. Not for use on your teammates.";
+        name = Tt.obj_item_reagent_containers_hypospray_combat_heresypurge.Text;
+        desc = Tt.obj_item_reagent_containers_hypospray_combat_heresypurge__desc.Text;
         inhand_icon_state = "holy_hypo";
         icon_state = "holy_hypo";
         volume = 250;
@@ -784,7 +785,7 @@ public partial class obj_item_reagent_containers_cup
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:2
     public obj_item_reagent_containers_cup()
     {
-        name = "open container";
+        name = Tt.obj_item_reagent_containers_cup.Text;
         abstract_type = typeof(obj_item_reagent_containers_cup);
         amount_per_transfer_from_this = 10;
         volume = 50;
@@ -816,7 +817,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:12
     public obj_item_reagent_containers_cup_soda_cans()
     {
-        name = "soda can";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans.Text;
         icon = Dm.resource("icons/obj/drinks/soda.dmi");
         icon_state = "cola";
         icon_state_preview = "cola";
@@ -843,8 +844,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_canned_laughter :
     // tg: code/game/objects/items/clown_items.dm:297
     public obj_item_reagent_containers_cup_soda_cans_canned_laughter()
     {
-        name = "Canned Laughter";
-        desc = "Just looking at this makes you want to giggle.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_canned_laughter.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_canned_laughter__desc.Text;
         icon_state = "laughter";
         volume = 50;
     }
@@ -868,8 +869,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_cola : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:322
     public obj_item_reagent_containers_cup_soda_cans_cola()
     {
-        name = "Space Cola";
-        desc = "Cola. in space.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_cola.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_cola__desc.Text;
         icon_state = "cola";
         inhand_icon_state = "cola";
         drink_type = 512;
@@ -890,8 +891,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_tonic : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:330
     public obj_item_reagent_containers_cup_soda_cans_tonic()
     {
-        name = "T-Borg's tonic water";
-        desc = "Quinine tastes funny, but at least it'll keep that Space Malaria away.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_tonic.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_tonic__desc.Text;
         icon_state = "tonic";
         inhand_icon_state = "tonic";
         volume = 50;
@@ -913,8 +914,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_sodawater : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:339
     public obj_item_reagent_containers_cup_soda_cans_sodawater()
     {
-        name = "soda water";
-        desc = "A can of soda water. Why not make a scotch and soda?";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_sodawater.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_sodawater__desc.Text;
         icon_state = "sodawater";
         inhand_icon_state = "sodawater";
         volume = 50;
@@ -935,8 +936,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_lemon_lime
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:347
     public obj_item_reagent_containers_cup_soda_cans_lemon_lime()
     {
-        name = "orange soda";
-        desc = "You wanted ORANGE. It gave you Lemon Lime.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_lemon_lime.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_lemon_lime__desc.Text;
         icon_state = "lemon-lime";
         inhand_icon_state = "lemon-lime";
         drink_type = 32;
@@ -957,8 +958,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_sol_dry : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:359
     public obj_item_reagent_containers_cup_soda_cans_sol_dry()
     {
-        name = "Sol Dry";
-        desc = "Maybe this will help your tummy feel better. Maybe not.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_sol_dry.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_sol_dry__desc.Text;
         icon_state = "sol_dry";
         drink_type = 512;
     }
@@ -978,8 +979,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_space_up : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:366
     public obj_item_reagent_containers_cup_soda_cans_space_up()
     {
-        name = "Space-Up!";
-        desc = "Tastes like a hull breach in your mouth.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_space_up.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_space_up__desc.Text;
         icon_state = "space-up";
         inhand_icon_state = "space-up";
         drink_type = 520;
@@ -1000,8 +1001,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_starkist : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:374
     public obj_item_reagent_containers_cup_soda_cans_starkist()
     {
-        name = "Star-kist";
-        desc = "The taste of a star in liquid form. And, a bit of tuna...?";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_starkist.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_starkist__desc.Text;
         icon_state = "starkist";
         inhand_icon_state = "starkist";
         drink_type = 552;
@@ -1022,8 +1023,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_space_mountain_wi
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:382
     public obj_item_reagent_containers_cup_soda_cans_space_mountain_wind()
     {
-        name = "Space Mountain Wind";
-        desc = "Blows right through you like a space wind.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_space_mountain_wind.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_space_mountain_wind__desc.Text;
         icon_state = "space_mountain_wind";
         inhand_icon_state = "space_mountain_wind";
         drink_type = 520;
@@ -1044,8 +1045,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_thirteenloko : ob
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:390
     public obj_item_reagent_containers_cup_soda_cans_thirteenloko()
     {
-        name = "Thirteen Loko";
-        desc = "The CMO has advised crew members that consumption of Thirteen Loko may result in seizures, blindness, drunkenness, or even death. Please Drink Responsibly.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_thirteenloko.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_thirteenloko__desc.Text;
         icon_state = "thirteen_loko";
         inhand_icon_state = "thirteen_loko";
         drink_type = 520;
@@ -1066,8 +1067,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_dr_gibb : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:398
     public obj_item_reagent_containers_cup_soda_cans_dr_gibb()
     {
-        name = "Dr. Gibb";
-        desc = "A delicious mixture of 42 different flavors.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_dr_gibb.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_dr_gibb__desc.Text;
         icon_state = "dr_gibb";
         inhand_icon_state = "dr_gibb";
         drink_type = 520;
@@ -1088,8 +1089,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_pwr_game : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:406
     public obj_item_reagent_containers_cup_soda_cans_pwr_game()
     {
-        name = "Pwr Game";
-        desc = "The only drink with the PWR that true gamers crave. When a gamer talks about gamerfuel, this is what they're literally referring to.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_pwr_game.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_pwr_game__desc.Text;
         icon_state = "purple_can";
         inhand_icon_state = "purple_can";
     }
@@ -1109,8 +1110,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_shamblers : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:413
     public obj_item_reagent_containers_cup_soda_cans_shamblers()
     {
-        name = "Shambler's juice";
-        desc = "~Shake me up some of that Shambler's Juice!~";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_shamblers.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_shamblers__desc.Text;
         icon_state = "shamblers";
         drink_type = 520;
     }
@@ -1130,8 +1131,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_shamblers_eldritc
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:420
     public obj_item_reagent_containers_cup_soda_cans_shamblers_eldritch()
     {
-        name = "Shambler's juice Eldritch Energy!";
-        desc = "~J'I'CE!~";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_shamblers_eldritch.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_shamblers_eldritch__desc.Text;
         icon_state = "shamblerseldritch";
         volume = 40;
         drink_type = 520;
@@ -1152,8 +1153,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_wellcheers : obj_
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:428
     public obj_item_reagent_containers_cup_soda_cans_wellcheers()
     {
-        name = "Wellcheers Juice";
-        desc = "A strange purple drink, smelling of saltwater. Somewhere in the distance, you hear seagulls.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_wellcheers.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_wellcheers__desc.Text;
         icon_state = "wellcheers";
         inhand_icon_state = "wellcheers";
         drink_type = 520;
@@ -1174,8 +1175,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_grey_bull : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:436
     public obj_item_reagent_containers_cup_soda_cans_grey_bull()
     {
-        name = "Grey Bull";
-        desc = "Grey Bull, it gives you gloves!";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_grey_bull.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_grey_bull__desc.Text;
         icon_state = "energy_drink";
         drink_type = 520;
     }
@@ -1195,8 +1196,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_monkey_energy : o
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:443
     public obj_item_reagent_containers_cup_soda_cans_monkey_energy()
     {
-        name = "Monkey Energy";
-        desc = "Unleash the ape!";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_monkey_energy.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_monkey_energy__desc.Text;
         icon_state = "monkey_energy";
         inhand_icon_state = "monkey_energy";
         volume = 50;
@@ -1218,8 +1219,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_volt_energy : obj
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:452
     public obj_item_reagent_containers_cup_soda_cans_volt_energy()
     {
-        name = "24-Volt Energy";
-        desc = "Recharge, with 24-Volt Energy!";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_volt_energy.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_volt_energy__desc.Text;
         icon_state = "volt_energy";
         inhand_icon_state = "volt_energy";
         drink_type = 520;
@@ -1240,8 +1241,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_melon_soda : obj_
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:460
     public obj_item_reagent_containers_cup_soda_cans_melon_soda()
     {
-        name = "Kansumi Melon Soda";
-        desc = "Japan's favourite melon soda, now available in can form!";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_melon_soda.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_melon_soda__desc.Text;
         icon_state = "melon_soda";
         inhand_icon_state = "melon_soda";
         drink_type = 520;
@@ -1262,8 +1263,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_air : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:468
     public obj_item_reagent_containers_cup_soda_cans_air()
     {
-        name = "canned air";
-        desc = "There is no air shortage. Do not drink.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_air.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_air__desc.Text;
         icon_state = "air";
     }
 
@@ -1282,8 +1283,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_beer : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:474
     public obj_item_reagent_containers_cup_soda_cans_beer()
     {
-        name = "space beer";
-        desc = "Canned beer. In space.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_beer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_beer__desc.Text;
         icon_state = "space_beer";
         inhand_icon_state = "space_beer";
         volume = 40;
@@ -1305,8 +1306,8 @@ public partial class obj_item_reagent_containers_cup_soda_cans_beer_rice
     // tg: code/modules/reagents/reagent_containers/cups/soda.dm:483
     public obj_item_reagent_containers_cup_soda_cans_beer_rice()
     {
-        name = "rice beer";
-        desc = "A light, rice-based lagered beer popular on Mars. Considered a hate crime against Bavarians under the Reinheitsgebot Act of 1516.";
+        name = Tt.obj_item_reagent_containers_cup_soda_cans_beer_rice.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soda_cans_beer_rice__desc.Text;
         icon_state = "ebisu";
         inhand_icon_state = "ebisu";
     }
@@ -1326,8 +1327,8 @@ public partial class obj_item_reagent_containers_cup_blastoff_ampoule
     // tg: code/game/objects/items/drug_items.dm:39
     public obj_item_reagent_containers_cup_blastoff_ampoule()
     {
-        name = "bLaSToFF ampoule";
-        desc = "A small ampoule. The liquid inside appears to be boiling violently.\nYou suspect it contains bLasSToFF; the drug thought to be the cause of the infamous Luna nightclub mass casualty incident.";
+        name = Tt.obj_item_reagent_containers_cup_blastoff_ampoule.Text;
+        desc = Tt.obj_item_reagent_containers_cup_blastoff_ampoule__desc.Text;
         icon = Dm.resource("icons/obj/medical/drugs.dmi");
         icon_state = "blastoff_ampoule";
         base_icon_state = "blastoff_ampoule";
@@ -1352,8 +1353,8 @@ public partial class obj_item_reagent_containers_cup_beaker
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:443
     public obj_item_reagent_containers_cup_beaker()
     {
-        name = "beaker";
-        desc = "A beaker. It can hold up to 50 units.";
+        name = Tt.obj_item_reagent_containers_cup_beaker.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "beaker";
         inhand_icon_state = "beaker";
@@ -1383,8 +1384,8 @@ public partial class obj_item_reagent_containers_cup_beaker_unholywater
     // tg: code/modules/antagonists/cult/cult_items.dm:582
     public obj_item_reagent_containers_cup_beaker_unholywater()
     {
-        name = "flask of unholy water";
-        desc = "Toxic to nonbelievers; reinvigorating to the faithful - this flask may be sipped or thrown.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_unholywater.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_unholywater__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "unholyflask";
         inhand_icon_state = "holyflask";
@@ -1408,8 +1409,8 @@ public partial class obj_item_reagent_containers_cup_beaker_eldritch : obj_item_
     // tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:4
     public obj_item_reagent_containers_cup_beaker_eldritch()
     {
-        name = "flask of eldritch essence";
-        desc = "Toxic to the closed minded, yet refreshing to those with knowledge of the beyond.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_eldritch.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_eldritch__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         icon_state = "eldritch_flask";
         can_lid = 0;
@@ -1430,7 +1431,7 @@ public partial class obj_item_reagent_containers_cup_beaker_oldstation : obj_ite
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_cytology.dm:16
     public obj_item_reagent_containers_cup_beaker_oldstation()
     {
-        name = "cultivation broth";
+        name = Tt.obj_item_reagent_containers_cup_beaker_oldstation.Text;
         amount_per_transfer_from_this = 50;
     }
 
@@ -1449,8 +1450,8 @@ public partial class obj_item_reagent_containers_cup_beaker_jar : obj_item_reage
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:467
     public obj_item_reagent_containers_cup_beaker_jar()
     {
-        name = "honey jar";
-        desc = "A jar for honey. It can hold up to 50 units of sweet delight.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_jar.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_jar__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "vapour";
         can_lid = 0;
@@ -1464,8 +1465,8 @@ public partial class obj_item_reagent_containers_cup_beaker_large : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:474
     public obj_item_reagent_containers_cup_beaker_large()
     {
-        name = "large beaker";
-        desc = "A large beaker. Can hold up to 100 units.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_large.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_large__desc.Text;
         icon_state = "beakerlarge";
         volume = 100;
         amount_per_transfer_from_this = 10;
@@ -1489,7 +1490,7 @@ public partial class obj_item_reagent_containers_cup_beaker_large_libital : obj_
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:564
     public obj_item_reagent_containers_cup_beaker_large_libital()
     {
-        name = "libital reserve tank (diluted)";
+        name = Tt.obj_item_reagent_containers_cup_beaker_large_libital.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:565
@@ -1507,7 +1508,7 @@ public partial class obj_item_reagent_containers_cup_beaker_large_aiuri : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:568
     public obj_item_reagent_containers_cup_beaker_large_aiuri()
     {
-        name = "aiuri reserve tank (diluted)";
+        name = Tt.obj_item_reagent_containers_cup_beaker_large_aiuri.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:569
@@ -1525,7 +1526,7 @@ public partial class obj_item_reagent_containers_cup_beaker_large_multiver : obj
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:572
     public obj_item_reagent_containers_cup_beaker_large_multiver()
     {
-        name = "multiver reserve tank (diluted)";
+        name = Tt.obj_item_reagent_containers_cup_beaker_large_multiver.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:573
@@ -1543,7 +1544,7 @@ public partial class obj_item_reagent_containers_cup_beaker_large_epinephrine : 
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:576
     public obj_item_reagent_containers_cup_beaker_large_epinephrine()
     {
-        name = "epinephrine reserve tank (diluted)";
+        name = Tt.obj_item_reagent_containers_cup_beaker_large_epinephrine.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:577
@@ -1561,8 +1562,8 @@ public partial class obj_item_reagent_containers_cup_beaker_plastic : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:485
     public obj_item_reagent_containers_cup_beaker_plastic()
     {
-        name = "x-large beaker";
-        desc = "An extra-large beaker. Can hold up to 120 units.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_plastic.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_plastic__desc.Text;
         icon_state = "beakerwhite";
         inhand_icon_state = "beaker_white";
         volume = 120;
@@ -1587,8 +1588,8 @@ public partial class obj_item_reagent_containers_cup_beaker_meta : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:497
     public obj_item_reagent_containers_cup_beaker_meta()
     {
-        name = "metamaterial beaker";
-        desc = "A large beaker. Can hold up to 180 units.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_meta.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_meta__desc.Text;
         icon_state = "beakergold";
         inhand_icon_state = "beaker_gold";
         volume = 180;
@@ -1697,8 +1698,8 @@ public partial class obj_item_reagent_containers_cup_beaker_noreact : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:509
     public obj_item_reagent_containers_cup_beaker_noreact()
     {
-        name = "cryostasis beaker";
-        desc = "A cryostasis beaker that allows for chemical storage without reactions. Can hold up to 50 units.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_noreact.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_noreact__desc.Text;
         icon_state = "beakernoreact";
         inhand_icon_state = "beaker_cryo";
         initial_reagent_flags = 172;
@@ -1722,8 +1723,8 @@ public partial class obj_item_reagent_containers_cup_beaker_bluespace : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:521
     public obj_item_reagent_containers_cup_beaker_bluespace()
     {
-        name = "bluespace beaker";
-        desc = "A bluespace beaker, powered by experimental bluespace technology and Element Cuban combined with the Compound Pete. Can hold up to 300 units.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_bluespace.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_bluespace__desc.Text;
         icon_state = "beakerbluespace";
         inhand_icon_state = "beaker_bluespace";
         volume = 300;
@@ -1795,7 +1796,7 @@ public partial class obj_item_reagent_containers_cup_beaker_synthflesh_named : o
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:583
     public obj_item_reagent_containers_cup_beaker_synthflesh_named()
     {
-        name = "synthflesh beaker";
+        name = Tt.obj_item_reagent_containers_cup_beaker_synthflesh_named.Text;
     }
 }
 
@@ -1809,8 +1810,8 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar
     // tg: code/modules/reagents/reagent_containers/cups/organ_jar.dm:3
     public obj_item_reagent_containers_cup_beaker_organ_jar()
     {
-        name = "organ jar";
-        desc = "A large shatter-resistant jar, unwieldy for the sake of chemistry, but big enough to put an organ inside of.";
+        name = Tt.obj_item_reagent_containers_cup_beaker_organ_jar.Text;
+        desc = Tt.obj_item_reagent_containers_cup_beaker_organ_jar__desc.Text;
         icon_state = "organ_jar";
         fill_icon_state = "organ_jar";
         volume = 120;
@@ -1845,8 +1846,8 @@ public partial class obj_item_reagent_containers_cup_phylactery
     // tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:13
     public obj_item_reagent_containers_cup_phylactery()
     {
-        name = "phylactery of damnation";
-        desc = "Used to steal blood from soon-to-be victims.";
+        name = Tt.obj_item_reagent_containers_cup_phylactery.Text;
+        desc = Tt.obj_item_reagent_containers_cup_phylactery__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         icon_state = "phylactery";
         base_icon_state = "phylactery";
@@ -1863,8 +1864,8 @@ public partial class obj_item_reagent_containers_cup_bottle
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:4
     public obj_item_reagent_containers_cup_bottle()
     {
-        name = "bottle";
-        desc = "A small bottle.";
+        name = Tt.obj_item_reagent_containers_cup_bottle.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle__desc.Text;
         icon_state = "bottle";
         fill_icon_state = "bottle";
         inhand_icon_state = "atoxinbottle";
@@ -1891,8 +1892,8 @@ public partial class obj_item_reagent_containers_cup_bottle_alchemist_basic
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:30
     public obj_item_reagent_containers_cup_bottle_alchemist_basic()
     {
-        name = "unlabeled bottle";
-        desc = "A small bottle. You don't remember what you put in it.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_alchemist_basic.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_alchemist_basic__desc.Text;
     }
 }
 
@@ -1903,8 +1904,8 @@ public partial class obj_item_reagent_containers_cup_bottle_alchemist_random
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:71
     public obj_item_reagent_containers_cup_bottle_alchemist_random()
     {
-        name = "skull-labeled bottle";
-        desc = "A small bottle. You don't remember what you put in it.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_alchemist_random.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_alchemist_random__desc.Text;
     }
 }
 
@@ -1915,7 +1916,7 @@ public partial class obj_item_reagent_containers_cup_bottle_nutrient
     // tg: code/modules/hydroponics/hydroponics_items.dm:297
     public obj_item_reagent_containers_cup_bottle_nutrient()
     {
-        name = "bottle of nutrient";
+        name = Tt.obj_item_reagent_containers_cup_bottle_nutrient.Text;
         volume = 50;
         amount_per_transfer_from_this = 10;
     }
@@ -1935,8 +1936,8 @@ public partial class obj_item_reagent_containers_cup_bottle_nutrient_ez : obj_it
     // tg: code/modules/hydroponics/hydroponics_items.dm:309
     public obj_item_reagent_containers_cup_bottle_nutrient_ez()
     {
-        name = "bottle of E-Z-Nutrient";
-        desc = "Contains a fertilizer that causes mild mutations and gradual plant growth with each harvest.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_nutrient_ez.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_nutrient_ez__desc.Text;
     }
 
     // tg: code/modules/hydroponics/hydroponics_items.dm:311
@@ -1954,8 +1955,8 @@ public partial class obj_item_reagent_containers_cup_bottle_nutrient_l4z : obj_i
     // tg: code/modules/hydroponics/hydroponics_items.dm:314
     public obj_item_reagent_containers_cup_bottle_nutrient_l4z()
     {
-        name = "bottle of Left 4 Zed";
-        desc = "Contains a fertilizer that lightly heals the plant but causes significant mutations in plants over generations.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_nutrient_l4z.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_nutrient_l4z__desc.Text;
     }
 
     // tg: code/modules/hydroponics/hydroponics_items.dm:316
@@ -1973,8 +1974,8 @@ public partial class obj_item_reagent_containers_cup_bottle_nutrient_rh : obj_it
     // tg: code/modules/hydroponics/hydroponics_items.dm:319
     public obj_item_reagent_containers_cup_bottle_nutrient_rh()
     {
-        name = "bottle of Robust Harvest";
-        desc = "Contains a fertilizer that increases the yield of a plant while gradually preventing mutations.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_nutrient_rh.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_nutrient_rh__desc.Text;
     }
 
     // tg: code/modules/hydroponics/hydroponics_items.dm:321
@@ -1992,7 +1993,7 @@ public partial class obj_item_reagent_containers_cup_bottle_nutrient_empty : obj
     // tg: code/modules/hydroponics/hydroponics_items.dm:324
     public obj_item_reagent_containers_cup_bottle_nutrient_empty()
     {
-        name = "bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_nutrient_empty.Text;
     }
 }
 
@@ -2022,8 +2023,8 @@ public partial class obj_item_reagent_containers_cup_bottle_killer_weedkiller : 
     // tg: code/modules/hydroponics/hydroponics_items.dm:332
     public obj_item_reagent_containers_cup_bottle_killer_weedkiller()
     {
-        name = "bottle of weed killer";
-        desc = "Contains a herbicide.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_killer_weedkiller.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_killer_weedkiller__desc.Text;
     }
 
     // tg: code/modules/hydroponics/hydroponics_items.dm:334
@@ -2041,8 +2042,8 @@ public partial class obj_item_reagent_containers_cup_bottle_killer_pestkiller : 
     // tg: code/modules/hydroponics/hydroponics_items.dm:337
     public obj_item_reagent_containers_cup_bottle_killer_pestkiller()
     {
-        name = "bottle of pest spray";
-        desc = "Contains a pesticide.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_killer_pestkiller.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_killer_pestkiller__desc.Text;
     }
 
     // tg: code/modules/hydroponics/hydroponics_items.dm:339
@@ -2060,7 +2061,7 @@ public partial class obj_item_reagent_containers_cup_bottle_wittel : obj_item_re
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:82
     public obj_item_reagent_containers_cup_bottle_wittel()
     {
-        name = "wittel bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_wittel.Text;
     }
 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:83
@@ -2099,8 +2100,8 @@ public partial class obj_item_reagent_containers_cup_bottle_potion_flight : obj_
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:173
     public obj_item_reagent_containers_cup_bottle_potion_flight()
     {
-        name = "strange elixir";
-        desc = "A flask with an almost-holy aura emitting from it. The label on the bottle says: 'erqo'hyy tvi'rf lbh jv'atf'.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_potion_flight.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_potion_flight__desc.Text;
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:175
@@ -2118,8 +2119,8 @@ public partial class obj_item_reagent_containers_cup_bottle_epinephrine : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:24
     public obj_item_reagent_containers_cup_bottle_epinephrine()
     {
-        name = "epinephrine bottle";
-        desc = "A small bottle. Contains epinephrine - used to stabilize patients.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_epinephrine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_epinephrine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:26
@@ -2137,8 +2138,8 @@ public partial class obj_item_reagent_containers_cup_bottle_toxin : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:29
     public obj_item_reagent_containers_cup_bottle_toxin()
     {
-        name = "toxin bottle";
-        desc = "A small bottle of toxins. Do not drink, it is poisonous.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_toxin.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_toxin__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:31
@@ -2156,8 +2157,8 @@ public partial class obj_item_reagent_containers_cup_bottle_cyanide : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:34
     public obj_item_reagent_containers_cup_bottle_cyanide()
     {
-        name = "cyanide bottle";
-        desc = "A small bottle of cyanide. Bitter almonds?";
+        name = Tt.obj_item_reagent_containers_cup_bottle_cyanide.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_cyanide__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:36
@@ -2175,8 +2176,8 @@ public partial class obj_item_reagent_containers_cup_bottle_anacea : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:39
     public obj_item_reagent_containers_cup_bottle_anacea()
     {
-        name = "anacea bottle";
-        desc = "A small bottle of anacea.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_anacea.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_anacea__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:41
@@ -2194,8 +2195,8 @@ public partial class obj_item_reagent_containers_cup_bottle_spewium : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:44
     public obj_item_reagent_containers_cup_bottle_spewium()
     {
-        name = "spewium bottle";
-        desc = "A small bottle of spewium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_spewium.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_spewium__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:46
@@ -2213,8 +2214,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syndol : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:49
     public obj_item_reagent_containers_cup_bottle_syndol()
     {
-        name = "syndol bottle";
-        desc = "A small bottle of syndol.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_syndol.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_syndol__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:51
@@ -2232,8 +2233,8 @@ public partial class obj_item_reagent_containers_cup_bottle_morphine : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:54
     public obj_item_reagent_containers_cup_bottle_morphine()
     {
-        name = "morphine bottle";
-        desc = "A small bottle of morphine.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_morphine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_morphine__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
     }
 
@@ -2252,8 +2253,8 @@ public partial class obj_item_reagent_containers_cup_bottle_chloralhydrate : obj
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:60
     public obj_item_reagent_containers_cup_bottle_chloralhydrate()
     {
-        name = "chloral hydrate bottle";
-        desc = "A small bottle of Choral Hydrate. Mickey's Favorite!";
+        name = Tt.obj_item_reagent_containers_cup_bottle_chloralhydrate.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_chloralhydrate__desc.Text;
         icon_state = "bottle20";
     }
 
@@ -2272,8 +2273,8 @@ public partial class obj_item_reagent_containers_cup_bottle_mannitol : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:66
     public obj_item_reagent_containers_cup_bottle_mannitol()
     {
-        name = "mannitol bottle";
-        desc = "A small bottle of Mannitol. Useful for healing brain damage.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_mannitol.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_mannitol__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:68
@@ -2291,8 +2292,8 @@ public partial class obj_item_reagent_containers_cup_bottle_multiver : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:71
     public obj_item_reagent_containers_cup_bottle_multiver()
     {
-        name = "multiver bottle";
-        desc = "A small bottle of multiver, which removes toxins and other chemicals from the bloodstream but causes shortness of breath. All effects scale with the amount of reagents in the patient.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_multiver.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_multiver__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:73
@@ -2310,8 +2311,8 @@ public partial class obj_item_reagent_containers_cup_bottle_calomel : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:76
     public obj_item_reagent_containers_cup_bottle_calomel()
     {
-        name = "calomel bottle";
-        desc = "A small bottle of calomel, a toxic drug which quickly removes chemicals from the bloodstream. Does not cause additional harm in heavily-injured people.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_calomel.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_calomel__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:78
@@ -2329,8 +2330,8 @@ public partial class obj_item_reagent_containers_cup_bottle_phlogiston : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:81
     public obj_item_reagent_containers_cup_bottle_phlogiston()
     {
-        name = "Phlogiston bottle";
-        desc = "A small bottle of Phlogiston, that will set you on fire if used.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_phlogiston.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_phlogiston__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:83
@@ -2348,8 +2349,8 @@ public partial class obj_item_reagent_containers_cup_bottle_ammoniated_mercury :
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:86
     public obj_item_reagent_containers_cup_bottle_ammoniated_mercury()
     {
-        name = "ammoniated mercury bottle";
-        desc = "Quickly purges the body of toxic chemicals. Heals toxin damage when in a good condition someone has no brute and fire damage. When hurt with brute or fire damage, it can deal a great amount of toxin damage. When there are no toxins present, it starts slowly purging itself.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_ammoniated_mercury.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_ammoniated_mercury__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:90
@@ -2367,8 +2368,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syriniver : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:93
     public obj_item_reagent_containers_cup_bottle_syriniver()
     {
-        name = "syriniver bottle";
-        desc = "A small bottle of syriniver.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_syriniver.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_syriniver__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:95
@@ -2386,8 +2387,8 @@ public partial class obj_item_reagent_containers_cup_bottle_mutagen : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:98
     public obj_item_reagent_containers_cup_bottle_mutagen()
     {
-        name = "unstable mutagen bottle";
-        desc = "A small bottle of unstable mutagen. Randomly changes the DNA structure of whoever comes in contact.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_mutagen.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_mutagen__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:100
@@ -2405,8 +2406,8 @@ public partial class obj_item_reagent_containers_cup_bottle_plasma : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:103
     public obj_item_reagent_containers_cup_bottle_plasma()
     {
-        name = "liquid plasma bottle";
-        desc = "A small bottle of liquid plasma. Extremely toxic and reacts with micro-organisms inside blood.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_plasma.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_plasma__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:105
@@ -2424,8 +2425,8 @@ public partial class obj_item_reagent_containers_cup_bottle_synaptizine : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:108
     public obj_item_reagent_containers_cup_bottle_synaptizine()
     {
-        name = "synaptizine bottle";
-        desc = "A small bottle of synaptizine.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_synaptizine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_synaptizine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:110
@@ -2443,8 +2444,8 @@ public partial class obj_item_reagent_containers_cup_bottle_ammonia : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:113
     public obj_item_reagent_containers_cup_bottle_ammonia()
     {
-        name = "ammonia bottle";
-        desc = "A small bottle of ammonia.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_ammonia.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_ammonia__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:115
@@ -2462,8 +2463,8 @@ public partial class obj_item_reagent_containers_cup_bottle_diethylamine : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:118
     public obj_item_reagent_containers_cup_bottle_diethylamine()
     {
-        name = "diethylamine bottle";
-        desc = "A small bottle of diethylamine.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_diethylamine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_diethylamine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:120
@@ -2481,8 +2482,8 @@ public partial class obj_item_reagent_containers_cup_bottle_facid : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:123
     public obj_item_reagent_containers_cup_bottle_facid()
     {
-        name = "Fluorosulfuric Acid Bottle";
-        desc = "A small bottle. Contains a small amount of fluorosulfuric acid.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_facid.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_facid__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:125
@@ -2500,8 +2501,8 @@ public partial class obj_item_reagent_containers_cup_bottle_adminordrazine : obj
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:128
     public obj_item_reagent_containers_cup_bottle_adminordrazine()
     {
-        name = "Adminordrazine Bottle";
-        desc = "A small bottle. Contains the liquid essence of the gods.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_adminordrazine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_adminordrazine__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "holyflask";
         worn_icon_state = "holyflask";
@@ -2523,8 +2524,8 @@ public partial class obj_item_reagent_containers_cup_bottle_capsaicin : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:137
     public obj_item_reagent_containers_cup_bottle_capsaicin()
     {
-        name = "Capsaicin Bottle";
-        desc = "A small bottle. Contains hot sauce.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_capsaicin.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_capsaicin__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:139
@@ -2542,8 +2543,8 @@ public partial class obj_item_reagent_containers_cup_bottle_frostoil : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:142
     public obj_item_reagent_containers_cup_bottle_frostoil()
     {
-        name = "Frost Oil Bottle";
-        desc = "A small bottle. Contains cold sauce.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_frostoil.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_frostoil__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:144
@@ -2561,8 +2562,8 @@ public partial class obj_item_reagent_containers_cup_bottle_strange_reagent : ob
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:147
     public obj_item_reagent_containers_cup_bottle_strange_reagent()
     {
-        name = "Strange Reagent Bottle";
-        desc = "A small bottle. May be used to revive people.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_strange_reagent.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_strange_reagent__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:149
@@ -2580,8 +2581,8 @@ public partial class obj_item_reagent_containers_cup_bottle_fishy_reagent : obj_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:152
     public obj_item_reagent_containers_cup_bottle_fishy_reagent()
     {
-        name = "Fishy Reagent Bottle";
-        desc = "A small bottle. May be used to revive fish.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_fishy_reagent.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_fishy_reagent__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:154
@@ -2601,8 +2602,8 @@ public partial class obj_item_reagent_containers_cup_bottle_traitor
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:157
     public obj_item_reagent_containers_cup_bottle_traitor()
     {
-        name = "syndicate bottle";
-        desc = "A small bottle. Contains a random nasty chemical.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_traitor.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_traitor__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
     }
 }
@@ -2614,8 +2615,8 @@ public partial class obj_item_reagent_containers_cup_bottle_polonium : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:168
     public obj_item_reagent_containers_cup_bottle_polonium()
     {
-        name = "polonium bottle";
-        desc = "A small bottle. Contains Polonium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_polonium.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_polonium__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:170
@@ -2633,8 +2634,8 @@ public partial class obj_item_reagent_containers_cup_bottle_magillitis : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:173
     public obj_item_reagent_containers_cup_bottle_magillitis()
     {
-        name = "magillitis bottle";
-        desc = "A small bottle. Contains a serum known only as 'magillitis'.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_magillitis.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_magillitis__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:175
@@ -2652,8 +2653,8 @@ public partial class obj_item_reagent_containers_cup_bottle_venom : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:178
     public obj_item_reagent_containers_cup_bottle_venom()
     {
-        name = "venom bottle";
-        desc = "A small bottle. Contains Venom.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_venom.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_venom__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:180
@@ -2671,8 +2672,8 @@ public partial class obj_item_reagent_containers_cup_bottle_fentanyl : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:183
     public obj_item_reagent_containers_cup_bottle_fentanyl()
     {
-        name = "fentanyl bottle";
-        desc = "A small bottle. Contains Fentanyl.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_fentanyl.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_fentanyl__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:185
@@ -2690,8 +2691,8 @@ public partial class obj_item_reagent_containers_cup_bottle_formaldehyde : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:188
     public obj_item_reagent_containers_cup_bottle_formaldehyde()
     {
-        name = "formaldehyde bottle";
-        desc = "A small bottle. Contains formaldehyde, a chemical that prevents organs from decaying.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_formaldehyde.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_formaldehyde__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:190
@@ -2709,8 +2710,8 @@ public partial class obj_item_reagent_containers_cup_bottle_initropidril : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:193
     public obj_item_reagent_containers_cup_bottle_initropidril()
     {
-        name = "initropidril bottle";
-        desc = "A small bottle. Contains initropidril.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_initropidril.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_initropidril__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:195
@@ -2728,8 +2729,8 @@ public partial class obj_item_reagent_containers_cup_bottle_pancuronium : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:198
     public obj_item_reagent_containers_cup_bottle_pancuronium()
     {
-        name = "pancuronium bottle";
-        desc = "A small bottle. Contains pancuronium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_pancuronium.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_pancuronium__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:200
@@ -2747,8 +2748,8 @@ public partial class obj_item_reagent_containers_cup_bottle_sodium_thiopental : 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:203
     public obj_item_reagent_containers_cup_bottle_sodium_thiopental()
     {
-        name = "sodium thiopental bottle";
-        desc = "A small bottle. Contains sodium thiopental.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_sodium_thiopental.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_sodium_thiopental__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:205
@@ -2766,8 +2767,8 @@ public partial class obj_item_reagent_containers_cup_bottle_coniine : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:208
     public obj_item_reagent_containers_cup_bottle_coniine()
     {
-        name = "coniine bottle";
-        desc = "A small bottle. Contains coniine.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_coniine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_coniine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:210
@@ -2785,8 +2786,8 @@ public partial class obj_item_reagent_containers_cup_bottle_curare : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:213
     public obj_item_reagent_containers_cup_bottle_curare()
     {
-        name = "curare bottle";
-        desc = "A small bottle. Contains curare.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_curare.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_curare__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:215
@@ -2804,8 +2805,8 @@ public partial class obj_item_reagent_containers_cup_bottle_amanitin : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:218
     public obj_item_reagent_containers_cup_bottle_amanitin()
     {
-        name = "amanitin bottle";
-        desc = "A small bottle. Contains amanitin.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_amanitin.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_amanitin__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:220
@@ -2823,8 +2824,8 @@ public partial class obj_item_reagent_containers_cup_bottle_histamine : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:223
     public obj_item_reagent_containers_cup_bottle_histamine()
     {
-        name = "histamine bottle";
-        desc = "A small bottle. Contains Histamine.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_histamine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_histamine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:225
@@ -2842,8 +2843,8 @@ public partial class obj_item_reagent_containers_cup_bottle_carnivorous_blood : 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:228
     public obj_item_reagent_containers_cup_bottle_carnivorous_blood()
     {
-        name = "carnivorous blood bottle";
-        desc = "A small bottle. Contains carnivorous blood.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_carnivorous_blood.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_carnivorous_blood__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:230
@@ -2861,8 +2862,8 @@ public partial class obj_item_reagent_containers_cup_bottle_diphenhydramine : ob
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:233
     public obj_item_reagent_containers_cup_bottle_diphenhydramine()
     {
-        name = "antihistamine bottle";
-        desc = "A small bottle of diphenhydramine.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_diphenhydramine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_diphenhydramine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:235
@@ -2880,8 +2881,8 @@ public partial class obj_item_reagent_containers_cup_bottle_potass_iodide : obj_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:238
     public obj_item_reagent_containers_cup_bottle_potass_iodide()
     {
-        name = "anti-radiation bottle";
-        desc = "A small bottle of potassium iodide.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_potass_iodide.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_potass_iodide__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:240
@@ -2899,8 +2900,8 @@ public partial class obj_item_reagent_containers_cup_bottle_salglu_solution : ob
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:243
     public obj_item_reagent_containers_cup_bottle_salglu_solution()
     {
-        name = "saline-glucose solution bottle";
-        desc = "A small bottle of saline-glucose solution.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_salglu_solution.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_salglu_solution__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:245
@@ -2918,8 +2919,8 @@ public partial class obj_item_reagent_containers_cup_bottle_atropine : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:248
     public obj_item_reagent_containers_cup_bottle_atropine()
     {
-        name = "atropine bottle";
-        desc = "A small bottle of atropine.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_atropine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_atropine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:250
@@ -2937,8 +2938,8 @@ public partial class obj_item_reagent_containers_cup_bottle_random_buffer
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:253
     public obj_item_reagent_containers_cup_bottle_random_buffer()
     {
-        name = "Buffer bottle";
-        desc = "A small bottle of chemical buffer.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_random_buffer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_random_buffer__desc.Text;
     }
 }
 
@@ -2949,8 +2950,8 @@ public partial class obj_item_reagent_containers_cup_bottle_acidic_buffer : obj_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:268
     public obj_item_reagent_containers_cup_bottle_acidic_buffer()
     {
-        name = "Acidic buffer bottle";
-        desc = "A small bottle of acidic buffer.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_acidic_buffer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_acidic_buffer__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:270
@@ -2968,8 +2969,8 @@ public partial class obj_item_reagent_containers_cup_bottle_basic_buffer : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:273
     public obj_item_reagent_containers_cup_bottle_basic_buffer()
     {
-        name = "Basic buffer bottle";
-        desc = "A small bottle of basic buffer.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_basic_buffer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_basic_buffer__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:275
@@ -2987,8 +2988,8 @@ public partial class obj_item_reagent_containers_cup_bottle_inversing_buffer : o
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:278
     public obj_item_reagent_containers_cup_bottle_inversing_buffer()
     {
-        name = "Chiral inversing buffer bottle";
-        desc = "A small bottle of chiral inversing buffer.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_inversing_buffer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_inversing_buffer__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:280
@@ -3006,8 +3007,8 @@ public partial class obj_item_reagent_containers_cup_bottle_romerol : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:283
     public obj_item_reagent_containers_cup_bottle_romerol()
     {
-        name = "romerol bottle";
-        desc = "A small bottle of Romerol. The REAL zombie powder.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_romerol.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_romerol__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:285
@@ -3025,8 +3026,8 @@ public partial class obj_item_reagent_containers_cup_bottle_moltobeso : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:288
     public obj_item_reagent_containers_cup_bottle_moltobeso()
     {
-        name = "Molt'Obeso bottle";
-        desc = "The revolutionary new sauce from Syndicate's culinary experts, designed to instantly reshape your figure! The key to the effectiveness of this product lies in its unique formulation, which combines carefully selected ingredients to stimulate appetite and enhance the absorption of calories.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_moltobeso.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_moltobeso__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:291
@@ -3044,8 +3045,8 @@ public partial class obj_item_reagent_containers_cup_bottle_random_virus : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:294
     public obj_item_reagent_containers_cup_bottle_random_virus()
     {
-        name = "Experimental disease culture bottle";
-        desc = "A small bottle. Contains an untested viral culture in synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_random_virus.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_random_virus__desc.Text;
         spawned_disease = typeof(datum_disease_advance_random);
     }
 }
@@ -3057,8 +3058,8 @@ public partial class obj_item_reagent_containers_cup_bottle_pierrot_throat : obj
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:299
     public obj_item_reagent_containers_cup_bottle_pierrot_throat()
     {
-        name = "Pierrot's Throat culture bottle";
-        desc = "A small bottle. Contains H0NI<42 virion culture in synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_pierrot_throat.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_pierrot_throat__desc.Text;
         spawned_disease = typeof(datum_disease_pierrot_throat);
     }
 }
@@ -3070,8 +3071,8 @@ public partial class obj_item_reagent_containers_cup_bottle_cold : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:304
     public obj_item_reagent_containers_cup_bottle_cold()
     {
-        name = "Rhinovirus culture bottle";
-        desc = "A small bottle. Contains XY-rhinovirus culture in synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_cold.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_cold__desc.Text;
         spawned_disease = typeof(datum_disease_advance_cold);
     }
 }
@@ -3083,8 +3084,8 @@ public partial class obj_item_reagent_containers_cup_bottle_flu_virion : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:309
     public obj_item_reagent_containers_cup_bottle_flu_virion()
     {
-        name = "Flu virion culture bottle";
-        desc = "A small bottle. Contains H13N1 flu virion culture in synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_flu_virion.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_flu_virion__desc.Text;
         spawned_disease = typeof(datum_disease_advance_flu);
     }
 }
@@ -3096,8 +3097,8 @@ public partial class obj_item_reagent_containers_cup_bottle_retrovirus : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:314
     public obj_item_reagent_containers_cup_bottle_retrovirus()
     {
-        name = "Retrovirus culture bottle";
-        desc = "A small bottle. Contains a retrovirus culture in a synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_retrovirus.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_retrovirus__desc.Text;
         spawned_disease = typeof(datum_disease_dna_retrovirus);
     }
 }
@@ -3109,8 +3110,8 @@ public partial class obj_item_reagent_containers_cup_bottle_gbs : obj_item_reage
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:319
     public obj_item_reagent_containers_cup_bottle_gbs()
     {
-        name = "GBS culture bottle";
-        desc = "A small bottle. Contains Gravitokinetic Bipotential SADS+ culture in synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_gbs.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_gbs__desc.Text;
         amount_per_transfer_from_this = 5;
         spawned_disease = typeof(datum_disease_gbs);
     }
@@ -3123,8 +3124,8 @@ public partial class obj_item_reagent_containers_cup_bottle_fake_gbs : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:325
     public obj_item_reagent_containers_cup_bottle_fake_gbs()
     {
-        name = "GBS culture bottle";
-        desc = "A small bottle. Contains Gravitokinetic Bipotential SADS- culture in synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_fake_gbs.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_fake_gbs__desc.Text;
         spawned_disease = typeof(datum_disease_fake_gbs);
     }
 }
@@ -3136,8 +3137,8 @@ public partial class obj_item_reagent_containers_cup_bottle_brainrot : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:330
     public obj_item_reagent_containers_cup_bottle_brainrot()
     {
-        name = "Brainrot culture bottle";
-        desc = "A small bottle. Contains Cryptococcus Cosmosis culture in synthblood medium.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_brainrot.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_brainrot__desc.Text;
         icon_state = "bottle3";
         spawned_disease = typeof(datum_disease_brainrot);
     }
@@ -3150,8 +3151,8 @@ public partial class obj_item_reagent_containers_cup_bottle_magnitis : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:336
     public obj_item_reagent_containers_cup_bottle_magnitis()
     {
-        name = "Magnitis culture bottle";
-        desc = "A small bottle. Contains a small dosage of Fukkos Miracos.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_magnitis.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_magnitis__desc.Text;
         spawned_disease = typeof(datum_disease_magnitis);
     }
 }
@@ -3163,8 +3164,8 @@ public partial class obj_item_reagent_containers_cup_bottle_wizarditis : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:341
     public obj_item_reagent_containers_cup_bottle_wizarditis()
     {
-        name = "Wizarditis culture bottle";
-        desc = "A small bottle. Contains a sample of Rincewindus Vulgaris.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_wizarditis.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_wizarditis__desc.Text;
         spawned_disease = typeof(datum_disease_wizarditis);
     }
 }
@@ -3176,8 +3177,8 @@ public partial class obj_item_reagent_containers_cup_bottle_anxiety : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:346
     public obj_item_reagent_containers_cup_bottle_anxiety()
     {
-        name = "Severe Anxiety culture bottle";
-        desc = "A small bottle. Contains a sample of Lepidopticides.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_anxiety.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_anxiety__desc.Text;
         spawned_disease = typeof(datum_disease_anxiety);
     }
 }
@@ -3189,8 +3190,8 @@ public partial class obj_item_reagent_containers_cup_bottle_beesease : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:351
     public obj_item_reagent_containers_cup_bottle_beesease()
     {
-        name = "Beesease culture bottle";
-        desc = "A small bottle. Contains a sample of invasive Apidae.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_beesease.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_beesease__desc.Text;
         spawned_disease = typeof(datum_disease_beesease);
     }
 }
@@ -3202,8 +3203,8 @@ public partial class obj_item_reagent_containers_cup_bottle_fluspanish : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:356
     public obj_item_reagent_containers_cup_bottle_fluspanish()
     {
-        name = "Spanish flu culture bottle";
-        desc = "A small bottle. Contains a sample of Inquisitius.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_fluspanish.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_fluspanish__desc.Text;
         spawned_disease = typeof(datum_disease_fluspanish);
     }
 }
@@ -3215,8 +3216,8 @@ public partial class obj_item_reagent_containers_cup_bottle_tuberculosis : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:361
     public obj_item_reagent_containers_cup_bottle_tuberculosis()
     {
-        name = "Fungal Tuberculosis culture bottle";
-        desc = "A small bottle. Contains a sample of Fungal Tubercle bacillus.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_tuberculosis.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_tuberculosis__desc.Text;
         spawned_disease = typeof(datum_disease_tuberculosis);
     }
 }
@@ -3228,8 +3229,8 @@ public partial class obj_item_reagent_containers_cup_bottle_tuberculosiscure : o
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:366
     public obj_item_reagent_containers_cup_bottle_tuberculosiscure()
     {
-        name = "BVAK bottle";
-        desc = "A small bottle containing Bio Virus Antidote Kit.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_tuberculosiscure.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_tuberculosiscure__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:368
@@ -3247,7 +3248,7 @@ public partial class obj_item_reagent_containers_cup_bottle_hydrogen : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:373
     public obj_item_reagent_containers_cup_bottle_hydrogen()
     {
-        name = "hydrogen bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_hydrogen.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:374
@@ -3265,7 +3266,7 @@ public partial class obj_item_reagent_containers_cup_bottle_lithium : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:377
     public obj_item_reagent_containers_cup_bottle_lithium()
     {
-        name = "lithium bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_lithium.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:378
@@ -3283,7 +3284,7 @@ public partial class obj_item_reagent_containers_cup_bottle_carbon : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:381
     public obj_item_reagent_containers_cup_bottle_carbon()
     {
-        name = "carbon bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_carbon.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:382
@@ -3301,7 +3302,7 @@ public partial class obj_item_reagent_containers_cup_bottle_nitrogen : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:385
     public obj_item_reagent_containers_cup_bottle_nitrogen()
     {
-        name = "nitrogen bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_nitrogen.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:386
@@ -3319,7 +3320,7 @@ public partial class obj_item_reagent_containers_cup_bottle_oxygen : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:389
     public obj_item_reagent_containers_cup_bottle_oxygen()
     {
-        name = "oxygen bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_oxygen.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:390
@@ -3337,7 +3338,7 @@ public partial class obj_item_reagent_containers_cup_bottle_fluorine : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:393
     public obj_item_reagent_containers_cup_bottle_fluorine()
     {
-        name = "fluorine bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_fluorine.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:394
@@ -3355,7 +3356,7 @@ public partial class obj_item_reagent_containers_cup_bottle_sodium : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:397
     public obj_item_reagent_containers_cup_bottle_sodium()
     {
-        name = "sodium bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_sodium.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:398
@@ -3373,7 +3374,7 @@ public partial class obj_item_reagent_containers_cup_bottle_aluminium : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:401
     public obj_item_reagent_containers_cup_bottle_aluminium()
     {
-        name = "aluminium bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_aluminium.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:402
@@ -3391,7 +3392,7 @@ public partial class obj_item_reagent_containers_cup_bottle_silicon : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:405
     public obj_item_reagent_containers_cup_bottle_silicon()
     {
-        name = "silicon bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_silicon.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:406
@@ -3409,7 +3410,7 @@ public partial class obj_item_reagent_containers_cup_bottle_phosphorus : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:409
     public obj_item_reagent_containers_cup_bottle_phosphorus()
     {
-        name = "phosphorus bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_phosphorus.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:410
@@ -3427,7 +3428,7 @@ public partial class obj_item_reagent_containers_cup_bottle_sulfur : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:413
     public obj_item_reagent_containers_cup_bottle_sulfur()
     {
-        name = "sulfur bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_sulfur.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:414
@@ -3445,7 +3446,7 @@ public partial class obj_item_reagent_containers_cup_bottle_chlorine : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:417
     public obj_item_reagent_containers_cup_bottle_chlorine()
     {
-        name = "chlorine bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_chlorine.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:418
@@ -3463,7 +3464,7 @@ public partial class obj_item_reagent_containers_cup_bottle_potassium : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:421
     public obj_item_reagent_containers_cup_bottle_potassium()
     {
-        name = "potassium bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_potassium.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:422
@@ -3481,7 +3482,7 @@ public partial class obj_item_reagent_containers_cup_bottle_iron : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:425
     public obj_item_reagent_containers_cup_bottle_iron()
     {
-        name = "iron bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_iron.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:426
@@ -3499,7 +3500,7 @@ public partial class obj_item_reagent_containers_cup_bottle_copper : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:429
     public obj_item_reagent_containers_cup_bottle_copper()
     {
-        name = "copper bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_copper.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:430
@@ -3517,7 +3518,7 @@ public partial class obj_item_reagent_containers_cup_bottle_mercury : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:433
     public obj_item_reagent_containers_cup_bottle_mercury()
     {
-        name = "mercury bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_mercury.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:434
@@ -3535,7 +3536,7 @@ public partial class obj_item_reagent_containers_cup_bottle_radium : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:437
     public obj_item_reagent_containers_cup_bottle_radium()
     {
-        name = "radium bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_radium.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:438
@@ -3553,7 +3554,7 @@ public partial class obj_item_reagent_containers_cup_bottle_water : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:441
     public obj_item_reagent_containers_cup_bottle_water()
     {
-        name = "water bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_water.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:442
@@ -3571,7 +3572,7 @@ public partial class obj_item_reagent_containers_cup_bottle_ethanol : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:445
     public obj_item_reagent_containers_cup_bottle_ethanol()
     {
-        name = "ethanol bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_ethanol.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:446
@@ -3589,7 +3590,7 @@ public partial class obj_item_reagent_containers_cup_bottle_sugar : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:449
     public obj_item_reagent_containers_cup_bottle_sugar()
     {
-        name = "sugar bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_sugar.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:450
@@ -3607,7 +3608,7 @@ public partial class obj_item_reagent_containers_cup_bottle_sacid : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:453
     public obj_item_reagent_containers_cup_bottle_sacid()
     {
-        name = "sulfuric acid bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_sacid.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:454
@@ -3625,7 +3626,7 @@ public partial class obj_item_reagent_containers_cup_bottle_welding_fuel : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:457
     public obj_item_reagent_containers_cup_bottle_welding_fuel()
     {
-        name = "welding fuel bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_welding_fuel.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:458
@@ -3643,7 +3644,7 @@ public partial class obj_item_reagent_containers_cup_bottle_silver : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:461
     public obj_item_reagent_containers_cup_bottle_silver()
     {
-        name = "silver bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_silver.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:462
@@ -3661,7 +3662,7 @@ public partial class obj_item_reagent_containers_cup_bottle_iodine : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:465
     public obj_item_reagent_containers_cup_bottle_iodine()
     {
-        name = "iodine bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_iodine.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:466
@@ -3679,7 +3680,7 @@ public partial class obj_item_reagent_containers_cup_bottle_bromine : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:469
     public obj_item_reagent_containers_cup_bottle_bromine()
     {
-        name = "bromine bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_bromine.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:470
@@ -3697,7 +3698,7 @@ public partial class obj_item_reagent_containers_cup_bottle_thermite : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:473
     public obj_item_reagent_containers_cup_bottle_thermite()
     {
-        name = "thermite bottle";
+        name = Tt.obj_item_reagent_containers_cup_bottle_thermite.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:474
@@ -3715,8 +3716,8 @@ public partial class obj_item_reagent_containers_cup_bottle_clownstears : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:479
     public obj_item_reagent_containers_cup_bottle_clownstears()
     {
-        name = "bottle of distilled clown misery";
-        desc = "A small bottle. Contains a mythical liquid used by sublime bartenders; made from the unhappiness of clowns.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_clownstears.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_clownstears__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:481
@@ -3734,8 +3735,8 @@ public partial class obj_item_reagent_containers_cup_bottle_saltpetre : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:484
     public obj_item_reagent_containers_cup_bottle_saltpetre()
     {
-        name = "saltpetre bottle";
-        desc = "A small bottle. Contains saltpetre.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_saltpetre.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_saltpetre__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:486
@@ -3753,8 +3754,8 @@ public partial class obj_item_reagent_containers_cup_bottle_flash_powder : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:489
     public obj_item_reagent_containers_cup_bottle_flash_powder()
     {
-        name = "flash powder bottle";
-        desc = "A small bottle. Contains flash powder.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_flash_powder.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_flash_powder__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:491
@@ -3772,8 +3773,8 @@ public partial class obj_item_reagent_containers_cup_bottle_exotic_stabilizer : 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:494
     public obj_item_reagent_containers_cup_bottle_exotic_stabilizer()
     {
-        name = "exotic stabilizer bottle";
-        desc = "A small bottle. Contains exotic stabilizer.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_exotic_stabilizer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_exotic_stabilizer__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:496
@@ -3791,8 +3792,8 @@ public partial class obj_item_reagent_containers_cup_bottle_leadacetate : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:499
     public obj_item_reagent_containers_cup_bottle_leadacetate()
     {
-        name = "lead acetate bottle";
-        desc = "A small bottle. Contains lead acetate.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_leadacetate.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_leadacetate__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:501
@@ -3810,8 +3811,8 @@ public partial class obj_item_reagent_containers_cup_bottle_caramel : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:504
     public obj_item_reagent_containers_cup_bottle_caramel()
     {
-        name = "bottle of caramel";
-        desc = "A bottle containing caramelized sugar, also known as caramel. Do not lick.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_caramel.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_caramel__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:506
@@ -3829,8 +3830,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:513
     public obj_item_reagent_containers_cup_bottle_syrup_bottle()
     {
-        name = "syrup bottle";
-        desc = "A bottle with a syrup pump to dispense the delicious substance directly into your coffee cup.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "syrup";
         fill_icon_state = "syrup";
@@ -3855,8 +3856,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle_caramel
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:593
     public obj_item_reagent_containers_cup_bottle_syrup_bottle_caramel()
     {
-        name = "bottle of caramel syrup";
-        desc = "A pump bottle containing caramelized sugar, also known as caramel. Do not lick.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_caramel.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_caramel__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:595
@@ -3874,8 +3875,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle_liqueur
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:598
     public obj_item_reagent_containers_cup_bottle_syrup_bottle_liqueur()
     {
-        name = "bottle of coffee liqueur syrup";
-        desc = "A pump bottle containing mexican coffee-flavoured liqueur syrup. In production since 1936, HONK.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_liqueur.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_liqueur__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:600
@@ -3893,8 +3894,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle_korta_n
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:603
     public obj_item_reagent_containers_cup_bottle_syrup_bottle_korta_nectar()
     {
-        name = "bottle of korta syrup";
-        desc = "A pump bottle containing korta syrup. A sweet, sugary substance made from crushed sweet korta nuts.";
+        name = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_korta_nectar.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_korta_nectar__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:605
@@ -3912,8 +3913,8 @@ public partial class obj_item_reagent_containers_cup_bottle_syrup_bottle_laughsy
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:609
     public obj_item_reagent_containers_cup_bottle_syrup_bottle_laughsyrup()
     {
-        name = "bottle of laugh syrup";
-        desc = "A pump bottle containing laugh syrup. The product of juicing Laughin' Peas. Fizzy, and seems to change flavour based on what it's used with!";
+        name = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_laughsyrup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bottle_syrup_bottle_laughsyrup__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/bottle.dm:611
@@ -3931,8 +3932,8 @@ public partial class obj_item_reagent_containers_cup_glass
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:5
     public obj_item_reagent_containers_cup_glass()
     {
-        name = "drink";
-        desc = "yummy";
+        name = Tt.obj_item_reagent_containers_cup_glass.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "glass_empty";
         abstract_type = typeof(obj_item_reagent_containers_cup_glass);
@@ -3959,8 +3960,8 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:2
     public obj_item_reagent_containers_cup_glass_drinkingglass()
     {
-        name = "drinking glass";
-        desc = "Your standard drinking glass.";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_drinkingglass__desc.Text;
         icon_state = "glass_empty";
         worn_icon_state = "bottle";
         base_icon_state = "glass_empty";
@@ -4004,7 +4005,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:28
     public obj_item_reagent_containers_cup_glass_drinkingglass_filled_protein_blend()
     {
-        name = "Protein Blend";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_protein_blend.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:29
@@ -4022,7 +4023,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:113
     public obj_item_reagent_containers_cup_glass_drinkingglass_filled_soda()
     {
-        name = "Soda Water";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_soda.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:114
@@ -4040,7 +4041,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:117
     public obj_item_reagent_containers_cup_glass_drinkingglass_filled_cola()
     {
-        name = "Space Cola";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_cola.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:118
@@ -4058,7 +4059,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:121
     public obj_item_reagent_containers_cup_glass_drinkingglass_filled_nuka_cola()
     {
-        name = "Nuka Cola";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_nuka_cola.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:122
@@ -4076,7 +4077,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:125
     public obj_item_reagent_containers_cup_glass_drinkingglass_filled_pina_colada()
     {
-        name = "Pina Colada";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_pina_colada.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:126
@@ -4094,8 +4095,8 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:129
     public obj_item_reagent_containers_cup_glass_drinkingglass_filled_half_full()
     {
-        name = "half full glass of water";
-        desc = "It's a glass of water. It seems half full. Or is it half empty? You're pretty sure it's full of shit.";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_half_full.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_half_full__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:131
@@ -4113,7 +4114,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:138
     public obj_item_reagent_containers_cup_glass_drinkingglass_filled_irish_cream()
     {
-        name = "Irish Cream";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_filled_irish_cream.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:139
@@ -4131,8 +4132,8 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_shotgla
     // tg: code/modules/reagents/reagent_containers/cups/drinkingglass.dm:77
     public obj_item_reagent_containers_cup_glass_drinkingglass_shotglass()
     {
-        name = "shot glass";
-        desc = "A shot glass - the universal symbol for bad decisions.";
+        name = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_shotglass.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_drinkingglass_shotglass__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shot_glasses.dmi");
         icon_state = "shotglass";
         base_icon_state = "shotglass";
@@ -4163,8 +4164,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:8
     public obj_item_reagent_containers_cup_glass_bottle()
     {
-        name = "glass bottle";
-        desc = "This blank bottle is unyieldingly anonymous, offering no clues to its contents.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "glassbottle";
         worn_icon_state = "bottle";
@@ -4198,8 +4199,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_ritual_wine : 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:25
     public obj_item_reagent_containers_cup_glass_bottle_ritual_wine()
     {
-        name = "ritual wine";
-        desc = "A bottle filled with liquids of a dubious nature, often enjoyed by members of the Tiger Cooperative.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_ritual_wine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_ritual_wine__desc.Text;
         icon_state = "winebottle";
         age_restricted = 0;
     }
@@ -4242,8 +4243,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_smallcar
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:363
     public obj_item_reagent_containers_cup_glass_bottle_juice_smallcarton()
     {
-        name = "small carton";
-        desc = "A small carton, intended for holding drinks.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_smallcarton.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_smallcarton__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "juicebox";
         volume = 15;
@@ -4265,8 +4266,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_orangeju
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1042
     public obj_item_reagent_containers_cup_glass_bottle_juice_orangejuice()
     {
-        name = "orange juice";
-        desc = "Full of vitamins and deliciousness!";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_orangejuice.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_orangejuice__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "orangejuice";
         drink_type = 8224;
@@ -4287,8 +4288,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_lemonjui
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1050
     public obj_item_reagent_containers_cup_glass_bottle_juice_lemonjuice()
     {
-        name = "lemon juice";
-        desc = "Some like to pour a few drops of this over their fish.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_lemonjuice.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_lemonjuice__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "lemonjuice";
         drink_type = 32;
@@ -4309,8 +4310,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_cream : 
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1058
     public obj_item_reagent_containers_cup_glass_bottle_juice_cream()
     {
-        name = "milk cream";
-        desc = "It's cream. Made from milk. What else did you think you'd find in there?";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_cream.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_cream__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "cream";
         drink_type = 64;
@@ -4331,8 +4332,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_eggnog :
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1066
     public obj_item_reagent_containers_cup_glass_bottle_juice_eggnog()
     {
-        name = "eggnog";
-        desc = "For enjoying the most wonderful time of the year.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_eggnog.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_eggnog__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "nog2";
         drink_type = 32;
@@ -4353,8 +4354,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_dreadnog
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1074
     public obj_item_reagent_containers_cup_glass_bottle_juice_dreadnog()
     {
-        name = "eggnog";
-        desc = "For when you want some nondescript soda inside of your eggnog!";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_dreadnog.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_dreadnog__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "dreadnog";
         drink_type = 1056;
@@ -4375,8 +4376,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_tomatoju
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1082
     public obj_item_reagent_containers_cup_glass_bottle_juice_tomatojuice()
     {
-        name = "tomato juice";
-        desc = "Well, at least it LOOKS like tomato juice. You can't tell with all that redness.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_tomatojuice.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_tomatojuice__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "tomatojuice";
         drink_type = 2;
@@ -4397,8 +4398,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_limejuic
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1090
     public obj_item_reagent_containers_cup_glass_bottle_juice_limejuice()
     {
-        name = "lime juice";
-        desc = "Sweet-sour goodness.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_limejuice.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_limejuice__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "limejuice";
         drink_type = 32;
@@ -4419,8 +4420,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_pineappl
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1098
     public obj_item_reagent_containers_cup_glass_bottle_juice_pineapplejuice()
     {
-        name = "pineapple juice";
-        desc = "Extremely tart, yellow juice.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_pineapplejuice.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_pineapplejuice__desc.Text;
         icon = Dm.resource("icons/obj/drinks/boxes.dmi");
         icon_state = "pineapplejuice";
         drink_type = 4128;
@@ -4441,8 +4442,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_juice_menthol 
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:1106
     public obj_item_reagent_containers_cup_glass_bottle_juice_menthol()
     {
-        name = "menthol";
-        desc = "Tastes naturally minty, and imparts a very mild numbing sensation.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_menthol.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_juice_menthol__desc.Text;
         age_restricted = 1;
     }
 
@@ -4461,8 +4462,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_small : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:122
     public obj_item_reagent_containers_cup_glass_bottle_small()
     {
-        name = "small glass bottle";
-        desc = "This blank bottle is unyieldingly anonymous, offering no clues to its contents.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_small.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_small__desc.Text;
         icon_state = "glassbottlesmall";
         volume = 50;
         custom_price = 45;
@@ -4476,8 +4477,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_beer : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:261
     public obj_item_reagent_containers_cup_glass_bottle_beer()
     {
-        name = "space beer";
-        desc = "Beer. In space.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_beer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_beer__desc.Text;
         icon_state = "beer";
         volume = 30;
         drink_type = 272;
@@ -4511,8 +4512,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_beer_light : o
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:273
     public obj_item_reagent_containers_cup_glass_bottle_beer_light()
     {
-        name = "Carp Lite";
-        desc = "Brewed with \"Pure Ice Asteroid Spring Water\".";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_beer_light.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_beer_light__desc.Text;
         icon_state = "litebeer";
         drink_type = 256;
     }
@@ -4532,8 +4533,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_rootbeer : obj
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:280
     public obj_item_reagent_containers_cup_glass_bottle_rootbeer()
     {
-        name = "Two-Time root beer";
-        desc = "A popular, old-fashioned brand of root beer, known for its extremely sugary formula. Might make you want a nap afterwards.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_rootbeer.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_rootbeer__desc.Text;
         icon_state = "twotime";
         volume = 30;
         drink_type = 520;
@@ -4556,8 +4557,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_ale : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:290
     public obj_item_reagent_containers_cup_glass_bottle_ale()
     {
-        name = "Magm-Ale";
-        desc = "A true dorf's drink of choice.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_ale.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_ale__desc.Text;
         icon_state = "alebottle";
         volume = 30;
         drink_type = 272;
@@ -4579,8 +4580,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_gin : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:299
     public obj_item_reagent_containers_cup_glass_bottle_gin()
     {
-        name = "Griffeater gin";
-        desc = "A bottle of high quality gin, produced in the New London Space Station.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_gin.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_gin__desc.Text;
         icon_state = "ginbottle";
         drink_type = 256;
     }
@@ -4600,8 +4601,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_whiskey : obj_
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:306
     public obj_item_reagent_containers_cup_glass_bottle_whiskey()
     {
-        name = "Uncle Git's special reserve";
-        desc = "A premium single-malt whiskey, gently matured inside the tunnels of a nuclear shelter. TUNNEL WHISKEY RULES.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_whiskey.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_whiskey__desc.Text;
         icon_state = "whiskeybottle";
         drink_type = 256;
     }
@@ -4621,8 +4622,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_kong : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:313
     public obj_item_reagent_containers_cup_glass_bottle_kong()
     {
-        name = "Kong";
-        desc = "Makes You Go Ape!&#174;";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_kong.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_kong__desc.Text;
         drink_type = 256;
     }
 
@@ -4641,8 +4642,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_candycornliquo
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:319
     public obj_item_reagent_containers_cup_glass_bottle_candycornliquor()
     {
-        name = "candy corn liquor";
-        desc = "Like they drank in 2D speakeasies.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_candycornliquor.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_candycornliquor__desc.Text;
         drink_type = 256;
     }
 
@@ -4661,8 +4662,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_vodka : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:325
     public obj_item_reagent_containers_cup_glass_bottle_vodka()
     {
-        name = "Tunguska triple distilled";
-        desc = "Aah, vodka. Prime choice of drink AND fuel by Russians worldwide.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_vodka.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_vodka__desc.Text;
         icon_state = "vodkabottle";
         drink_type = 256;
     }
@@ -4682,8 +4683,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_vodka_badminka
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:332
     public obj_item_reagent_containers_cup_glass_bottle_vodka_badminka()
     {
-        name = "Badminka vodka";
-        desc = "The label's written in Cyrillic. All you can make out is the name and a word that looks vaguely like 'Vodka'.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_vodka_badminka.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_vodka_badminka__desc.Text;
         icon_state = "badminka";
         drink_type = 256;
     }
@@ -4703,8 +4704,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_tequila : obj_
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:339
     public obj_item_reagent_containers_cup_glass_bottle_tequila()
     {
-        name = "Caccavo guaranteed quality tequila";
-        desc = "Made from premium petroleum distillates, pure thalidomide and other fine quality ingredients!";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_tequila.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_tequila__desc.Text;
         icon_state = "tequilabottle";
         drink_type = 256;
     }
@@ -4724,8 +4725,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_bottleofnothin
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:346
     public obj_item_reagent_containers_cup_glass_bottle_bottleofnothing()
     {
-        name = "bottle of nothing";
-        desc = "A bottle filled with nothing.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_bottleofnothing.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_bottleofnothing__desc.Text;
         icon_state = "bottleofnothing";
         age_restricted = 0;
     }
@@ -4745,8 +4746,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_patron : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:353
     public obj_item_reagent_containers_cup_glass_bottle_patron()
     {
-        name = "Wrapp Artiste Patron";
-        desc = "Silver laced tequila, served in space night clubs across the galaxy.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_patron.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_patron__desc.Text;
         icon_state = "patronbottle";
         drink_type = 256;
     }
@@ -4766,8 +4767,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_rum : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:360
     public obj_item_reagent_containers_cup_glass_bottle_rum()
     {
-        name = "Captain Pete's Cuban spiced rum";
-        desc = "This isn't just rum, oh no. It's practically GRIFF in a bottle.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_rum.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_rum__desc.Text;
         icon_state = "rumbottle";
         drink_type = 256;
     }
@@ -4787,8 +4788,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_rum_aged : obj
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:367
     public obj_item_reagent_containers_cup_glass_bottle_rum_aged()
     {
-        name = "Captain Pete's Vintage spiced rum";
-        desc = "Shiver me timbers, a vintage edition of Captain Pete's rum. It's pratically GRIFF in a bottle from over 50 years ago.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_rum_aged.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_rum_aged__desc.Text;
         icon_state = "rumbottle_gold";
         drink_type = 256;
     }
@@ -4808,8 +4809,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_maltliquor : o
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:374
     public obj_item_reagent_containers_cup_glass_bottle_maltliquor()
     {
-        name = Dm.text("\\improper Rabid Bear malt liquor");
-        desc = "A 40 full of malt liquor. Kicks stronger than, well, a rabid bear.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_maltliquor.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_maltliquor__desc.Text;
         icon_state = "maltliquorbottle";
         custom_price = 50;
         drink_type = 256;
@@ -4830,8 +4831,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_holywater
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:382
     public obj_item_reagent_containers_cup_glass_bottle_holywater()
     {
-        name = "flask of holy water";
-        desc = "A flask of the chaplain's holy water.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_holywater.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_holywater__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "holyflask";
         worn_icon_state = "holyflask";
@@ -4854,7 +4855,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_holywater_hell
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:395
     public obj_item_reagent_containers_cup_glass_bottle_holywater_hell()
     {
-        desc = "A flask of holy water...it's been sitting in the Necropolis a while though.";
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_holywater_hell__desc.Text;
         icon_state = "unholyflask";
     }
 
@@ -4873,8 +4874,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_vermouth : obj
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:400
     public obj_item_reagent_containers_cup_glass_bottle_vermouth()
     {
-        name = "Goldeneye vermouth";
-        desc = "Sweet, sweet dryness~";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_vermouth.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_vermouth__desc.Text;
         icon_state = "vermouthbottle";
         drink_type = 256;
     }
@@ -4894,8 +4895,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_kahlua : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:407
     public obj_item_reagent_containers_cup_glass_bottle_kahlua()
     {
-        name = "Robert Robust's coffee liqueur";
-        desc = "A widely known, Mexican coffee-flavoured liqueur. In production since 1936, HONK.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_kahlua.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_kahlua__desc.Text;
         icon_state = "kahluabottle";
         drink_type = 2;
     }
@@ -4915,8 +4916,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_goldschlager :
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:414
     public obj_item_reagent_containers_cup_glass_bottle_goldschlager()
     {
-        name = "College Girl goldschlager";
-        desc = "Because they are the only ones who will drink 100 proof cinnamon schnapps.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_goldschlager.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_goldschlager__desc.Text;
         icon_state = "goldschlagerbottle";
         drink_type = 256;
     }
@@ -4936,8 +4937,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_cognac : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:421
     public obj_item_reagent_containers_cup_glass_bottle_cognac()
     {
-        name = "Chateau de Baton premium cognac";
-        desc = "A sweet and strongly alchoholic drink, made after numerous distillations and years of maturing. You might as well not scream 'SHITCURITY' this time.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_cognac.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_cognac__desc.Text;
         icon_state = "cognacbottle";
         drink_type = 256;
     }
@@ -4957,8 +4958,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_wine
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:428
     public obj_item_reagent_containers_cup_glass_bottle_wine()
     {
-        name = "Doublebeard's bearded special wine";
-        desc = "A faint aura of unease and asspainery surrounds the bottle.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_wine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_wine__desc.Text;
         icon_state = "winebottle";
         drink_type = 288;
     }
@@ -4978,8 +4979,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_wine_unlabeled
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:445
     public obj_item_reagent_containers_cup_glass_bottle_wine_unlabeled()
     {
-        name = "unlabeled wine bottle";
-        desc = "There's no label on this wine bottle.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_wine_unlabeled.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_wine_unlabeled__desc.Text;
     }
 }
 
@@ -4990,8 +4991,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_absinthe
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:469
     public obj_item_reagent_containers_cup_glass_bottle_absinthe()
     {
-        name = "Extra-strong absinthe";
-        desc = "A strong alcoholic drink brewed and distributed by";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_absinthe.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_absinthe__desc.Text;
         icon_state = "absinthebottle";
         drink_type = 256;
     }
@@ -5011,8 +5012,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_absinthe_premi
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:520
     public obj_item_reagent_containers_cup_glass_bottle_absinthe_premium()
     {
-        name = "Gwyn's premium absinthe";
-        desc = "A potent alcoholic beverage, almost makes you forget the ash in your lungs.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_absinthe_premium.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_absinthe_premium__desc.Text;
         icon_state = "absinthepremium";
         drink_type = 256;
     }
@@ -5025,8 +5026,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_lizardwine : o
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:529
     public obj_item_reagent_containers_cup_glass_bottle_lizardwine()
     {
-        name = "bottle of lizard wine";
-        desc = "An alcoholic beverage from Space China, made by infusing lizard tails in ethanol. Inexplicably popular among command staff.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_lizardwine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_lizardwine__desc.Text;
         icon_state = "lizardwine";
         drink_type = 288;
     }
@@ -5046,8 +5047,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_hcider : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:536
     public obj_item_reagent_containers_cup_glass_bottle_hcider()
     {
-        name = "Jian Hard Cider";
-        desc = "Apple juice for adults.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_hcider.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_hcider__desc.Text;
         icon_state = "hcider";
         volume = 50;
         drink_type = 256;
@@ -5068,8 +5069,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_amaretto : obj
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:544
     public obj_item_reagent_containers_cup_glass_bottle_amaretto()
     {
-        name = "Luini Amaretto";
-        desc = "A gentle, syrupy drink that tastes of almonds and apricots.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_amaretto.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_amaretto__desc.Text;
         icon_state = "disaronno";
         drink_type = 256;
     }
@@ -5089,8 +5090,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_grappa : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:551
     public obj_item_reagent_containers_cup_glass_bottle_grappa()
     {
-        name = "Phillipes well-aged Grappa";
-        desc = "Bottle of Grappa.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_grappa.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_grappa__desc.Text;
         icon_state = "grappabottle";
         drink_type = 256;
     }
@@ -5110,8 +5111,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_sake
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:558
     public obj_item_reagent_containers_cup_glass_bottle_sake()
     {
-        name = "Ryo's traditional sake";
-        desc = "Sweet as can be, and burns like fire going down.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_sake.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_sake__desc.Text;
         icon_state = "sakebottle";
         drink_type = 256;
     }
@@ -5131,8 +5132,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_fernet : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:581
     public obj_item_reagent_containers_cup_glass_bottle_fernet()
     {
-        name = "Fernet Bronca";
-        desc = "A bottle of pure Fernet Bronca, produced in Cordoba Space Station";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_fernet.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_fernet__desc.Text;
         icon_state = "fernetbottle";
         drink_type = 256;
     }
@@ -5152,8 +5153,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_bitters : obj_
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:588
     public obj_item_reagent_containers_cup_glass_bottle_bitters()
     {
-        name = "Andromeda Bitters";
-        desc = "An aromatic addition to any drink. Made in New Trinidad, now and forever.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_bitters.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_bitters__desc.Text;
         icon_state = "bitters_bottle";
         volume = 30;
         drink_type = 256;
@@ -5176,8 +5177,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_curacao
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:599
     public obj_item_reagent_containers_cup_glass_bottle_curacao()
     {
-        name = "Beekhof Blauw Curaçao";
-        desc = "Still produced on the island of Curaçao, after all these years.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_curacao.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_curacao__desc.Text;
         icon_state = "curacao_bottle";
         drink_type = 256;
     }
@@ -5197,8 +5198,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_navy_rum : obj
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:609
     public obj_item_reagent_containers_cup_glass_bottle_navy_rum()
     {
-        name = "Pride of the Union Navy-Strength Rum";
-        desc = "Ironically named, given it's made in Bermuda.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_navy_rum.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_navy_rum__desc.Text;
         icon_state = "navy_rum_bottle";
         drink_type = 256;
     }
@@ -5218,8 +5219,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_grenadine : ob
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:616
     public obj_item_reagent_containers_cup_glass_bottle_grenadine()
     {
-        name = "Jester Grenadine";
-        desc = "Contains 0% real cherries!";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_grenadine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_grenadine__desc.Text;
         custom_price = 50;
         icon_state = "grenadine";
         drink_type = 32;
@@ -5241,8 +5242,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_applejack : ob
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:625
     public obj_item_reagent_containers_cup_glass_bottle_applejack()
     {
-        name = "Buckin' Bronco's Applejack";
-        desc = "Kicks like a horse, tastes like an apple!";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_applejack.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_applejack__desc.Text;
         custom_price = 50;
         icon_state = "applejack_bottle";
         drink_type = 32;
@@ -5263,8 +5264,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_wine_voltaic :
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:633
     public obj_item_reagent_containers_cup_glass_bottle_wine_voltaic()
     {
-        name = "Voltaic Yellow Wine";
-        desc = "Electrically infused wine! Recharges ethereals, safe for consumption.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_wine_voltaic.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_wine_voltaic__desc.Text;
         custom_price = 50;
         icon_state = "wine_voltaic_bottle";
         drink_type = 32;
@@ -5288,8 +5289,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_champagne
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:641
     public obj_item_reagent_containers_cup_glass_bottle_champagne()
     {
-        name = "Eau d' Dandy Brut Champagne";
-        desc = "Finely sourced from only the most pretentious French vineyards.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_champagne.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_champagne__desc.Text;
         icon_state = "champagne_bottle";
         base_icon_state = "champagne_bottle";
         initial_reagent_flags = 32;
@@ -5322,8 +5323,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_blazaam : obj_
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:798
     public obj_item_reagent_containers_cup_glass_bottle_blazaam()
     {
-        name = "Ginbad's Blazaam";
-        desc = "You feel like you should give the bottle a good rub before opening.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_blazaam.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_blazaam__desc.Text;
         icon_state = "blazaambottle";
         drink_type = 256;
     }
@@ -5343,8 +5344,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_trappist : obj
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:805
     public obj_item_reagent_containers_cup_glass_bottle_trappist()
     {
-        name = "Mont de Requin Trappistes Bleu";
-        desc = "Brewed in space-Belgium. Fancy!";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_trappist.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_trappist__desc.Text;
         icon_state = "trappistbottle";
         volume = 50;
         drink_type = 256;
@@ -5365,8 +5366,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_hooch
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:813
     public obj_item_reagent_containers_cup_glass_bottle_hooch()
     {
-        name = "hooch bottle";
-        desc = "A bottle of rotgut. Its owner has applied some street wisdom to cleverly disguise it as a brown paper bag.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_hooch.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_hooch__desc.Text;
         icon_state = "hoochbottle";
         drink_type = 256;
     }
@@ -5386,8 +5387,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_moonshine
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:823
     public obj_item_reagent_containers_cup_glass_bottle_moonshine()
     {
-        name = "moonshine jug";
-        desc = "It is said that the ancient Appalachians used these stoneware jugs to capture lightning in a bottle.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_moonshine.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_moonshine__desc.Text;
         icon_state = "moonshinebottle";
         drink_type = 256;
     }
@@ -5407,8 +5408,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_mushi_kombucha
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:833
     public obj_item_reagent_containers_cup_glass_bottle_mushi_kombucha()
     {
-        name = "Solzara Brewing Company Mushi Kombucha";
-        desc = "Best drunk over ice to savour the mushroomy flavour.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_mushi_kombucha.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_mushi_kombucha__desc.Text;
         icon_state = "shroomy_bottle";
         volume = 30;
         isGlass = 0;
@@ -5430,8 +5431,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_hakka_mate : o
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:842
     public obj_item_reagent_containers_cup_glass_bottle_hakka_mate()
     {
-        name = "Hakka-Mate";
-        desc = "Hakka-Mate: it's an acquired taste.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_hakka_mate.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_hakka_mate__desc.Text;
         icon_state = "hakka_mate_bottle";
     }
 
@@ -5450,8 +5451,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_shochu : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:848
     public obj_item_reagent_containers_cup_glass_bottle_shochu()
     {
-        name = "Shu-Kouba Straight Shochu";
-        desc = "A boozier form of shochu designed for mixing. Comes straight from Mars' Dusty City itself, Shu-Kouba.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_shochu.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_shochu__desc.Text;
         icon_state = "shochu_bottle";
         drink_type = 256;
     }
@@ -5471,8 +5472,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_yuyake : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:855
     public obj_item_reagent_containers_cup_glass_bottle_yuyake()
     {
-        name = "Moonlabor Yūyake";
-        desc = "The distilled essence of disco and flared pants, captured like lightning in a bottle.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_yuyake.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_yuyake__desc.Text;
         icon_state = "yuyake_bottle";
         drink_type = 256;
     }
@@ -5492,8 +5493,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_coconut_rum : 
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:862
     public obj_item_reagent_containers_cup_glass_bottle_coconut_rum()
     {
-        name = "Breezy Shoals Coconut Rum";
-        desc = "Live the breezy life with Breezy Shoals, made with only the *finest Caribbean rum.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_coconut_rum.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_coconut_rum__desc.Text;
         icon_state = "coconut_rum_bottle";
         drink_type = 256;
     }
@@ -5513,8 +5514,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_aperitivo : ob
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:869
     public obj_item_reagent_containers_cup_glass_bottle_aperitivo()
     {
-        name = "Camillo Aperitivo Rosso";
-        desc = "The bottle that led to the creation of the modern Camillo Group beverage conglomerate. Despite what you might expect, there's a good chance that whoever makes your favorite liquor is at least in part owned by Camillo.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_aperitivo.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_aperitivo__desc.Text;
         icon_state = "aperitivo_bottle";
         drink_type = 256;
     }
@@ -5534,8 +5535,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_herbal_liqueur
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:876
     public obj_item_reagent_containers_cup_glass_bottle_herbal_liqueur()
     {
-        name = "Bellarmine D.O.P Herbal Liqueur";
-        desc = "An almost millenia old herbal liqueur made from a secret recipe passed down over generations of monks. It's not great to know that the herbs and spices used in this are a better-kept secret than the codes to Nanotrasen's nuclear arsenal.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_herbal_liqueur.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_herbal_liqueur__desc.Text;
         icon_state = "herbal_liqueur_bottle";
         drink_type = 256;
     }
@@ -5555,8 +5556,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_maraschino : o
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:883
     public obj_item_reagent_containers_cup_glass_bottle_maraschino()
     {
-        name = "Dalmazia Originale Maraschino Liqueur";
-        desc = "A small note on the back of the bottle instructs all customers who complain about a lack of cherry flavor to direct their concerns to what appears to be a defunct phone number.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_maraschino.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_maraschino__desc.Text;
         icon_state = "maraschino_bottle";
         drink_type = 256;
     }
@@ -5579,8 +5580,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_molotov
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:891
     public obj_item_reagent_containers_cup_glass_bottle_molotov()
     {
-        name = "molotov cocktail";
-        desc = "A throwing weapon used to ignite things, typically filled with an accelerant. Recommended highly by rioters and revolutionaries. Light and toss.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_molotov.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_molotov__desc.Text;
         icon_state = "vodkabottle";
         heatable = 0;
     }
@@ -5605,8 +5606,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_pruno
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:972
     public obj_item_reagent_containers_cup_glass_bottle_pruno()
     {
-        name = "pruno mix";
-        desc = "A trash bag filled with fruit, sugar, yeast, and water, pulped together into a pungent slurry to be fermented in an enclosed space, traditionally the toilet. Security would love to confiscate this, one of the many things wrong with them.";
+        name = Tt.obj_item_reagent_containers_cup_glass_bottle_pruno.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_bottle_pruno__desc.Text;
         icon = Dm.resource("icons/obj/service/janitor.dmi");
         icon_state = "trashbag";
     }
@@ -5627,8 +5628,8 @@ public partial class obj_item_reagent_containers_cup_glass_trophy : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:51
     public obj_item_reagent_containers_cup_glass_trophy()
     {
-        name = "pewter cup";
-        desc = "Everyone gets a trophy.";
+        name = Tt.obj_item_reagent_containers_cup_glass_trophy.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_trophy__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "pewter_cup";
         w_class = 1;
@@ -5657,8 +5658,8 @@ public partial class obj_item_reagent_containers_cup_glass_trophy_gold_cup
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:67
     public obj_item_reagent_containers_cup_glass_trophy_gold_cup()
     {
-        name = "gold cup";
-        desc = "You're winner!";
+        name = Tt.obj_item_reagent_containers_cup_glass_trophy_gold_cup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_trophy_gold_cup__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "golden_cup";
         inhand_icon_state = "golden_cup";
@@ -5684,8 +5685,8 @@ public partial class obj_item_reagent_containers_cup_glass_trophy_silver_cup
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:84
     public obj_item_reagent_containers_cup_glass_trophy_silver_cup()
     {
-        name = "silver cup";
-        desc = "Best loser!";
+        name = Tt.obj_item_reagent_containers_cup_glass_trophy_silver_cup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_trophy_silver_cup__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "silver_cup";
         w_class = 3;
@@ -5710,8 +5711,8 @@ public partial class obj_item_reagent_containers_cup_glass_trophy_bronze_cup : o
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:100
     public obj_item_reagent_containers_cup_glass_trophy_bronze_cup()
     {
-        name = "bronze cup";
-        desc = "At least you ranked!";
+        name = Tt.obj_item_reagent_containers_cup_glass_trophy_bronze_cup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_trophy_bronze_cup__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "bronze_cup";
         w_class = 2;
@@ -5738,8 +5739,8 @@ public partial class obj_item_reagent_containers_cup_glass_coffee
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:117
     public obj_item_reagent_containers_cup_glass_coffee()
     {
-        name = "robust coffee";
-        desc = "Careful, the beverage you're about to enjoy is extremely hot.";
+        name = Tt.obj_item_reagent_containers_cup_glass_coffee.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_coffee__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "coffee";
         inhand_icon_state = "coffee";
@@ -5783,8 +5784,8 @@ public partial class obj_item_reagent_containers_cup_glass_ice : obj_item_reagen
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:159
     public obj_item_reagent_containers_cup_glass_ice()
     {
-        name = "ice cup";
-        desc = "Careful, cold ice, do not chew.";
+        name = Tt.obj_item_reagent_containers_cup_glass_ice.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_ice__desc.Text;
         custom_price = 15.000001f;
         icon_state = "icecup";
         isGlass = 0;
@@ -5805,8 +5806,8 @@ public partial class obj_item_reagent_containers_cup_glass_ice_prison : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:167
     public obj_item_reagent_containers_cup_glass_ice_prison()
     {
-        name = "dirty ice cup";
-        desc = "Either Nanotrasen's water supply is contaminated, or this machine actually vends lemon, chocolate, and cherry snow cones.";
+        name = Tt.obj_item_reagent_containers_cup_glass_ice_prison.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_ice_prison__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:169
@@ -5824,8 +5825,8 @@ public partial class obj_item_reagent_containers_cup_glass_mug
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:172
     public obj_item_reagent_containers_cup_glass_mug()
     {
-        name = "mug";
-        desc = "A drink served in a classy mug.";
+        name = Tt.obj_item_reagent_containers_cup_glass_mug.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_mug__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "tea_empty";
         base_icon_state = "tea";
@@ -5840,8 +5841,8 @@ public partial class obj_item_reagent_containers_cup_glass_mug_tea : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:188
     public obj_item_reagent_containers_cup_glass_mug_tea()
     {
-        name = "Duke Purple tea";
-        desc = "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea.";
+        name = Tt.obj_item_reagent_containers_cup_glass_mug_tea.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_mug_tea__desc.Text;
         icon_state = "tea";
     }
 
@@ -5860,8 +5861,8 @@ public partial class obj_item_reagent_containers_cup_glass_mug_coco : obj_item_r
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:194
     public obj_item_reagent_containers_cup_glass_mug_coco()
     {
-        name = "Dutch hot coco";
-        desc = "Made in Space South America.";
+        name = Tt.obj_item_reagent_containers_cup_glass_mug_coco.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_mug_coco__desc.Text;
         icon_state = "tea";
         drink_type = 512;
         resistance_flags = 128;
@@ -5883,8 +5884,8 @@ public partial class obj_item_reagent_containers_cup_glass_mug_nanotrasen : obj_
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:203
     public obj_item_reagent_containers_cup_glass_mug_nanotrasen()
     {
-        name = Dm.text("\\improper Nanotrasen mug");
-        desc = "A mug to display your corporate pride.";
+        name = Tt.obj_item_reagent_containers_cup_glass_mug_nanotrasen.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_mug_nanotrasen__desc.Text;
         icon_state = "mug_nt_empty";
         base_icon_state = "mug_nt";
     }
@@ -5897,8 +5898,8 @@ public partial class obj_item_reagent_containers_cup_glass_mug_britcup : obj_ite
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:532
     public obj_item_reagent_containers_cup_glass_mug_britcup()
     {
-        name = "cup";
-        desc = "A cup with the British flag emblazoned on it.";
+        name = Tt.obj_item_reagent_containers_cup_glass_mug_britcup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_mug_britcup__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "britcup_empty";
         base_icon_state = "britcup";
@@ -5913,8 +5914,8 @@ public partial class obj_item_reagent_containers_cup_glass_coffee_cup
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:209
     public obj_item_reagent_containers_cup_glass_coffee_cup()
     {
-        name = "coffee cup";
-        desc = "A heat-formed plastic coffee cup. Can theoretically be used for other hot drinks, if you're feeling adventurous.";
+        name = Tt.obj_item_reagent_containers_cup_glass_coffee_cup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_coffee_cup__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "coffee_cup_e";
         base_icon_state = "coffee_cup";
@@ -5937,8 +5938,8 @@ public partial class obj_item_reagent_containers_cup_glass_dry_ramen : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:223
     public obj_item_reagent_containers_cup_glass_dry_ramen()
     {
-        name = "cup ramen";
-        desc = "Just add 5ml of water, self heats! A taste that reminds you of your school years. Now new with salty flavour!";
+        name = Tt.obj_item_reagent_containers_cup_glass_dry_ramen.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_dry_ramen__desc.Text;
         icon_state = "ramen";
         drink_type = 16;
         isGlass = 0;
@@ -5967,8 +5968,8 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:232
     public obj_item_reagent_containers_cup_glass_waterbottle()
     {
-        name = "bottle of water";
-        desc = "A bottle of water filled at an old Earth bottling facility.";
+        name = Tt.obj_item_reagent_containers_cup_glass_waterbottle.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_waterbottle__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "smallbottle";
         inhand_icon_state = null;
@@ -6014,7 +6015,7 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle_large : o
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:321
     public obj_item_reagent_containers_cup_glass_waterbottle_large()
     {
-        desc = "A fresh commercial-sized bottle of water.";
+        desc = Tt.obj_item_reagent_containers_cup_glass_waterbottle_large__desc.Text;
         icon_state = "largebottle";
         volume = 100;
         amount_per_transfer_from_this = 10;
@@ -6056,8 +6057,8 @@ public partial class obj_item_reagent_containers_cup_glass_waterbottle_relic
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:336
     public obj_item_reagent_containers_cup_glass_waterbottle_relic()
     {
-        name = "mysterious bottle";
-        desc = "A bottle quite similar to a water bottle, but with some words scribbled on with a marker. It seems to be radiating some kind of energy.";
+        name = Tt.obj_item_reagent_containers_cup_glass_waterbottle_relic.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_waterbottle_relic__desc.Text;
         flip_chance = 100;
     }
 }
@@ -6069,8 +6070,8 @@ public partial class obj_item_reagent_containers_cup_glass_sillycup
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:350
     public obj_item_reagent_containers_cup_glass_sillycup()
     {
-        name = "paper cup";
-        desc = "A paper water cup.";
+        name = Tt.obj_item_reagent_containers_cup_glass_sillycup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_sillycup__desc.Text;
         icon_state = "water_cup_e";
         volume = 10;
         isGlass = 0;
@@ -6094,8 +6095,8 @@ public partial class obj_item_reagent_containers_cup_glass_colocup
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:381
     public obj_item_reagent_containers_cup_glass_colocup()
     {
-        name = "colo cup";
-        desc = "A cheap, mass produced style of cup, typically used at parties. They never seem to come out red, for some reason...";
+        name = Tt.obj_item_reagent_containers_cup_glass_colocup.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_colocup__desc.Text;
         icon = Dm.resource("icons/obj/drinks/colo.dmi");
         icon_state = "colocup";
         inhand_icon_state = "colocup";
@@ -6120,8 +6121,8 @@ public partial class obj_item_reagent_containers_cup_glass_colocup_lean : obj_it
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:405
     public obj_item_reagent_containers_cup_glass_colocup_lean()
     {
-        name = "lean";
-        desc = "A cup of that purple drank, the stuff that makes you go WHEEZY BABY.";
+        name = Tt.obj_item_reagent_containers_cup_glass_colocup_lean.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_colocup_lean__desc.Text;
         icon_state = "lean";
         random_sprite = 0;
     }
@@ -6145,8 +6146,8 @@ public partial class obj_item_reagent_containers_cup_glass_shaker
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:418
     public obj_item_reagent_containers_cup_glass_shaker()
     {
-        name = "shaker";
-        desc = "A metal shaker to mix drinks in.";
+        name = Tt.obj_item_reagent_containers_cup_glass_shaker.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_shaker__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "shaker";
         amount_per_transfer_from_this = 10;
@@ -6170,8 +6171,8 @@ public partial class obj_item_reagent_containers_cup_glass_flask : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:504
     public obj_item_reagent_containers_cup_glass_flask()
     {
-        name = "flask";
-        desc = "Every good spaceman knows it's a good idea to bring along a couple of pints of whiskey wherever they go.";
+        name = Tt.obj_item_reagent_containers_cup_glass_flask.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_flask__desc.Text;
         custom_price = 200;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         worn_icon_state = "flask";
@@ -6195,8 +6196,8 @@ public partial class obj_item_reagent_containers_cup_glass_flask_gold : obj_item
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:515
     public obj_item_reagent_containers_cup_glass_flask_gold()
     {
-        name = "captain's flask";
-        desc = "A gold flask belonging to the captain.";
+        name = Tt.obj_item_reagent_containers_cup_glass_flask_gold.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_flask_gold__desc.Text;
         worn_icon_state = "flask_gold";
         icon_state = "flask_gold";
     }
@@ -6216,8 +6217,8 @@ public partial class obj_item_reagent_containers_cup_glass_flask_det : obj_item_
     // tg: code/modules/reagents/reagent_containers/cups/drinks.dm:522
     public obj_item_reagent_containers_cup_glass_flask_det()
     {
-        name = "detective's flask";
-        desc = "The detective's only true friend.";
+        name = Tt.obj_item_reagent_containers_cup_glass_flask_det.Text;
+        desc = Tt.obj_item_reagent_containers_cup_glass_flask_det__desc.Text;
         worn_icon_state = "detflask";
         icon_state = "detflask";
     }
@@ -6249,8 +6250,8 @@ public partial class obj_item_reagent_containers_cup_fish_feed : obj_item_reagen
     // tg: code/modules/fishing/aquarium/aquarium_kit.dm:3
     public obj_item_reagent_containers_cup_fish_feed()
     {
-        name = "fish feed can";
-        desc = "A refillable can that dispenses nutritious fish feed.";
+        name = Tt.obj_item_reagent_containers_cup_fish_feed.Text;
+        desc = Tt.obj_item_reagent_containers_cup_fish_feed__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/supplies.dmi");
         icon_state = "fish_feed";
         inhand_icon_state = "fish_feed";
@@ -6278,8 +6279,8 @@ public partial class obj_item_reagent_containers_cup_bowl
     // tg: code/modules/food_and_drinks/food/salad.dm:180
     public obj_item_reagent_containers_cup_bowl()
     {
-        name = "bowl";
-        desc = "A simple bowl, used for soups and salads.";
+        name = Tt.obj_item_reagent_containers_cup_bowl.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bowl__desc.Text;
         icon = Dm.resource("icons/obj/food/soupsalad.dmi");
         icon_state = "bowl";
         base_icon_state = "bowl";
@@ -6394,8 +6395,8 @@ public partial class obj_item_reagent_containers_cup_bowl_mushroom_bowl : obj_it
     // tg: code/modules/mining/lavaland/ash_flora.dm:730
     public obj_item_reagent_containers_cup_bowl_mushroom_bowl()
     {
-        name = "mushroom bowl";
-        desc = "A bowl made out of mushrooms. Not food, though it might have contained some at some point.";
+        name = Tt.obj_item_reagent_containers_cup_bowl_mushroom_bowl.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bowl_mushroom_bowl__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/ash_flora.dmi");
         base_icon_state = "mushroom_bowl";
         icon_state = "mushroom_bowl";
@@ -6421,8 +6422,8 @@ public partial class obj_item_reagent_containers_cup_soup_pot
     // tg: code/modules/food_and_drinks/machinery/stove.dm:29
     public obj_item_reagent_containers_cup_soup_pot()
     {
-        name = "soup pot";
-        desc = "A tall soup pot designed to mix and cook all kinds of soup.";
+        name = Tt.obj_item_reagent_containers_cup_soup_pot.Text;
+        desc = Tt.obj_item_reagent_containers_cup_soup_pot__desc.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "pot";
         base_icon_state = "pot";
@@ -6457,8 +6458,8 @@ public partial class obj_item_reagent_containers_cup_jerrycan
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:43
     public obj_item_reagent_containers_cup_jerrycan()
     {
-        name = "plastic jerrycan";
-        desc = "A voluminous container made from the finest HDPE.\n\nNow with integrated Smart Cap™ technology to prevent expensive spills when handling industrial liquids.";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan.Text;
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/chemistry_righthand.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/items/chemistry_lefthand.dmi");
@@ -6520,8 +6521,8 @@ public partial class obj_item_reagent_containers_cup_jerrycan_eznutriment : obj_
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:111
     public obj_item_reagent_containers_cup_jerrycan_eznutriment()
     {
-        name = "E-Z-Nutrient™ can";
-        desc = "A large container presumably filled to the brim with 'E-Z-Nutrient'-brand plant nutrient. It can't get easier than this.";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_eznutriment.Text;
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_eznutriment__desc.Text;
         label_type = "ez";
         custom_price = 50;
     }
@@ -6541,8 +6542,8 @@ public partial class obj_item_reagent_containers_cup_jerrycan_left4zed : obj_ite
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:118
     public obj_item_reagent_containers_cup_jerrycan_left4zed()
     {
-        name = "Left 4 Zed™ can";
-        desc = "A large container labled 'Left 4 Zed' plant nutrient. A good choice when the stronger stuff is unavailable.";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_left4zed.Text;
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_left4zed__desc.Text;
         label_type = "l4z";
         cap_type = "green";
         custom_price = 60.000004f;
@@ -6563,8 +6564,8 @@ public partial class obj_item_reagent_containers_cup_jerrycan_robustharvest : ob
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:126
     public obj_item_reagent_containers_cup_jerrycan_robustharvest()
     {
-        name = "Robust Harvest™ can";
-        desc = "A large container labled 'Robust Harvest' plant nutrient. Only trust 'Robust Harvest' for a robust yield.";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_robustharvest.Text;
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_robustharvest__desc.Text;
         label_type = "robust";
         custom_price = 75;
     }
@@ -6584,8 +6585,8 @@ public partial class obj_item_reagent_containers_cup_jerrycan_ammonia : obj_item
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:133
     public obj_item_reagent_containers_cup_jerrycan_ammonia()
     {
-        name = "NT-AG ammonia can";
-        desc = "A large container labled 'NT-AG' anhydrous ammonia. A warning label reads: Store separately from chlorine-based cleaning products!";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_ammonia.Text;
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_ammonia__desc.Text;
         label_type = "text";
         cap_type = "blue";
     }
@@ -6605,10 +6606,10 @@ public partial class obj_item_reagent_containers_cup_jerrycan_diethylamine : obj
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:140
     public obj_item_reagent_containers_cup_jerrycan_diethylamine()
     {
-        name = "NT-AG diethylamine can";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_diethylamine.Text;
         label_type = "old";
         cap_type = "green";
-        desc = "A large container labled 'NT-AG' diethylamine. A disclaimer written in bold letters reads: FOR AGRICULTURAL USE ONLY. RESALE PROHIBITED.";
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_diethylamine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:144
@@ -6626,9 +6627,9 @@ public partial class obj_item_reagent_containers_cup_jerrycan_sus : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:147
     public obj_item_reagent_containers_cup_jerrycan_sus()
     {
-        name = "DonkCo great value phlogiston can";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_sus.Text;
         label_type = "sus_black";
-        desc = "A large can of phlogiston, ostensibly for removing dried out Donk-pocket™ filling from the production line.";
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_sus__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:150
@@ -6646,10 +6647,10 @@ public partial class obj_item_reagent_containers_cup_jerrycan_oil : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:153
     public obj_item_reagent_containers_cup_jerrycan_oil()
     {
-        name = "oil can";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_oil.Text;
         label_type = "inflammable";
         cap_type = "red";
-        desc = "A large can full of synthetic lubricating oil.";
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_oil__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:157
@@ -6667,10 +6668,10 @@ public partial class obj_item_reagent_containers_cup_jerrycan_space_cleaner : ob
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:160
     public obj_item_reagent_containers_cup_jerrycan_space_cleaner()
     {
-        name = "BLAM!™-brand non-foaming space cleaner can";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_space_cleaner.Text;
         label_type = "space_cleaner";
         cap_type = "red";
-        desc = "Stubborn stains, grease and grime got you cornered? No duty to retreat when you got BLAM!™ on your side!\nBLAM!™ - A WaffleCo product.";
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_space_cleaner__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:164
@@ -6688,10 +6689,10 @@ public partial class obj_item_reagent_containers_cup_jerrycan_milk : obj_item_re
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:167
     public obj_item_reagent_containers_cup_jerrycan_milk()
     {
-        name = "milk jug";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_milk.Text;
         label_type = "nt_mini";
         cap_type = "blue";
-        desc = "A jug of most wholesome milk.";
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_milk__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:171
@@ -6709,10 +6710,10 @@ public partial class obj_item_reagent_containers_cup_jerrycan_concrete_mix : obj
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:174
     public obj_item_reagent_containers_cup_jerrycan_concrete_mix()
     {
-        name = "concrete mix can";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_concrete_mix.Text;
         label_type = "concrete";
         cap_type = "black";
-        desc = "A large can of ready-to-use concrete mix. Just add water.";
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_concrete_mix__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:178
@@ -6730,10 +6731,10 @@ public partial class obj_item_reagent_containers_cup_jerrycan_hexacrete : obj_it
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:181
     public obj_item_reagent_containers_cup_jerrycan_hexacrete()
     {
-        name = "hexacrete can";
+        name = Tt.obj_item_reagent_containers_cup_jerrycan_hexacrete.Text;
         label_type = "hexacrete";
         cap_type = "red";
-        desc = "A large canister of hexacrete.";
+        desc = Tt.obj_item_reagent_containers_cup_jerrycan_hexacrete__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/jerrycan.dm:185
@@ -6751,8 +6752,8 @@ public partial class obj_item_reagent_containers_cup_watering_can
     // tg: code/modules/reagents/reagent_containers/watering_can.dm:2
     public obj_item_reagent_containers_cup_watering_can()
     {
-        name = "watering can";
-        desc = "It's a watering can. It is scientifically proved that using a watering can to simulate rain increases plant happiness!";
+        name = Tt.obj_item_reagent_containers_cup_watering_can.Text;
+        desc = Tt.obj_item_reagent_containers_cup_watering_can__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "watering_can";
         inhand_icon_state = "watering_can";
@@ -6779,8 +6780,8 @@ public partial class obj_item_reagent_containers_cup_watering_can_wood : obj_ite
     // tg: code/modules/reagents/reagent_containers/watering_can.dm:21
     public obj_item_reagent_containers_cup_watering_can_wood()
     {
-        name = "wood watering can";
-        desc = "An old metal-made watering can but shoddily painted to look like it was made of wood for some dubious reason...";
+        name = Tt.obj_item_reagent_containers_cup_watering_can_wood.Text;
+        desc = Tt.obj_item_reagent_containers_cup_watering_can_wood__desc.Text;
         icon_state = "watering_can_wood";
         inhand_icon_state = "watering_can_wood";
         volume = 70;
@@ -6804,8 +6805,8 @@ public partial class obj_item_reagent_containers_cup_watering_can_advanced
     // tg: code/modules/reagents/reagent_containers/watering_can.dm:29
     public obj_item_reagent_containers_cup_watering_can_advanced()
     {
-        desc = "Everything a botanist would want in a watering can. This marvel of technology generates its own water!";
-        name = "advanced watering can";
+        desc = Tt.obj_item_reagent_containers_cup_watering_can_advanced__desc.Text;
+        name = Tt.obj_item_reagent_containers_cup_watering_can_advanced.Text;
         icon_state = "adv_watering_can";
         inhand_icon_state = "adv_watering_can";
     }
@@ -6826,8 +6827,8 @@ public partial class obj_item_reagent_containers_cup_bucket
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:586
     public obj_item_reagent_containers_cup_bucket()
     {
-        name = "bucket";
-        desc = "It's a bucket.";
+        name = Tt.obj_item_reagent_containers_cup_bucket.Text;
+        desc = Tt.obj_item_reagent_containers_cup_bucket__desc.Text;
         icon = Dm.resource("icons/obj/service/janitor.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/utility.dmi");
         icon_state = "bucket";
@@ -6862,7 +6863,7 @@ public partial class obj_item_reagent_containers_cup_bucket_wooden : obj_item_re
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:626
     public obj_item_reagent_containers_cup_bucket_wooden()
     {
-        name = "wooden bucket";
+        name = Tt.obj_item_reagent_containers_cup_bucket_wooden.Text;
         icon_state = "woodbucket";
         inhand_icon_state = "woodbucket";
         resistance_flags = 4;
@@ -6886,8 +6887,8 @@ public partial class obj_item_reagent_containers_cup_mortar
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:687
     public obj_item_reagent_containers_cup_mortar()
     {
-        name = "mortar";
-        desc = "A specially formed bowl of ancient design. It is possible to crush or juice items placed in it using a pestle; however the process, unlike modern methods, is slow and physically exhausting.";
+        name = Tt.obj_item_reagent_containers_cup_mortar.Text;
+        desc = Tt.obj_item_reagent_containers_cup_mortar__desc.Text;
         desc_controls = "Alt click to eject the item.";
         icon_state = "mortar";
         amount_per_transfer_from_this = 10;
@@ -6912,8 +6913,8 @@ public partial class obj_item_reagent_containers_cup_coffeepot : obj_item_reagen
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:780
     public obj_item_reagent_containers_cup_coffeepot()
     {
-        name = "coffeepot";
-        desc = "A large pot for dispensing that ambrosia of corporate life known to mortals only as coffee. Contains 4 standard cups.";
+        name = Tt.obj_item_reagent_containers_cup_coffeepot.Text;
+        desc = Tt.obj_item_reagent_containers_cup_coffeepot__desc.Text;
         volume = 120;
         icon_state = "coffeepot";
         fill_icon_state = "coffeepot";
@@ -6935,8 +6936,8 @@ public partial class obj_item_reagent_containers_cup_coffeepot_bluespace : obj_i
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:789
     public obj_item_reagent_containers_cup_coffeepot_bluespace()
     {
-        name = "bluespace coffeepot";
-        desc = "The most advanced coffeepot the eggheads could cook up: sleek design; graduated lines; connection to a pocket dimension for coffee containment; yep, it's got it all. Contains 8 standard cups.";
+        name = Tt.obj_item_reagent_containers_cup_coffeepot_bluespace.Text;
+        desc = Tt.obj_item_reagent_containers_cup_coffeepot_bluespace__desc.Text;
         volume = 240;
         icon_state = "coffeepot_bluespace";
     }
@@ -6957,8 +6958,8 @@ public partial class obj_item_reagent_containers_cup_tube
     // tg: code/modules/reagents/reagent_containers/cups/_cup.dm:798
     public obj_item_reagent_containers_cup_tube()
     {
-        name = "tube";
-        desc = "A small test tube.";
+        name = Tt.obj_item_reagent_containers_cup_tube.Text;
+        desc = Tt.obj_item_reagent_containers_cup_tube__desc.Text;
         icon_state = "test_tube";
         fill_icon_state = "tube";
         inhand_icon_state = "atoxinbottle";
@@ -6987,8 +6988,8 @@ public partial class obj_item_reagent_containers_cup_maunamug
     // tg: code/modules/reagents/reagent_containers/cups/mauna_mug.dm:2
     public obj_item_reagent_containers_cup_maunamug()
     {
-        name = "mauna mug";
-        desc = "A drink served in a classy mug. Now with built-in heating!";
+        name = Tt.obj_item_reagent_containers_cup_maunamug.Text;
+        desc = Tt.obj_item_reagent_containers_cup_maunamug__desc.Text;
         icon = Dm.resource("icons/obj/devices/mauna_mug.dmi");
         icon_state = "maunamug";
         base_icon_state = "maunamug";
@@ -7026,8 +7027,8 @@ public partial class obj_item_reagent_containers_borghypo
     // tg: code/game/objects/items/robot/items/hypo.dm:102
     public obj_item_reagent_containers_borghypo()
     {
-        name = "cyborg hypospray";
-        desc = "An advanced chemical synthesizer and injection system, designed for heavy-duty medical equipment.";
+        name = Tt.obj_item_reagent_containers_borghypo.Text;
+        desc = Tt.obj_item_reagent_containers_borghypo__desc.Text;
         icon = Dm.resource("icons/obj/medical/syringe.dmi");
         inhand_icon_state = "hypo";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/medical_lefthand.dmi");
@@ -7084,7 +7085,7 @@ public partial class obj_item_reagent_containers_borghypo_peace : obj_item_reage
     // tg: code/game/objects/items/robot/items/hypo.dm:292
     public obj_item_reagent_containers_borghypo_peace()
     {
-        name = "Peace Hypospray";
+        name = Tt.obj_item_reagent_containers_borghypo_peace.Text;
     }
 
     // tg: code/game/objects/items/robot/items/hypo.dm:293
@@ -7102,7 +7103,7 @@ public partial class obj_item_reagent_containers_borghypo_peace_hacked : obj_ite
     // tg: code/game/objects/items/robot/items/hypo.dm:296
     public obj_item_reagent_containers_borghypo_peace_hacked()
     {
-        desc = "Everything's peaceful in death!";
+        desc = Tt.obj_item_reagent_containers_borghypo_peace_hacked__desc.Text;
         icon_state = "borghypo_s";
         tgui_theme = "syndicate";
     }
@@ -7122,8 +7123,8 @@ public partial class obj_item_reagent_containers_borghypo_clown : obj_item_reage
     // tg: code/game/objects/items/robot/items/hypo.dm:303
     public obj_item_reagent_containers_borghypo_clown()
     {
-        name = "laughter injector";
-        desc = "Keeps the crew happy and productive!";
+        name = Tt.obj_item_reagent_containers_borghypo_clown.Text;
+        desc = Tt.obj_item_reagent_containers_borghypo_clown__desc.Text;
     }
 
     // tg: code/game/objects/items/robot/items/hypo.dm:305
@@ -7141,7 +7142,7 @@ public partial class obj_item_reagent_containers_borghypo_clown_hacked : obj_ite
     // tg: code/game/objects/items/robot/items/hypo.dm:308
     public obj_item_reagent_containers_borghypo_clown_hacked()
     {
-        desc = "Keeps the crew so happy they don't work!";
+        desc = Tt.obj_item_reagent_containers_borghypo_clown_hacked__desc.Text;
         icon_state = "borghypo_s";
         tgui_theme = "syndicate";
     }
@@ -7161,8 +7162,8 @@ public partial class obj_item_reagent_containers_borghypo_syndicate : obj_item_r
     // tg: code/game/objects/items/robot/items/hypo.dm:315
     public obj_item_reagent_containers_borghypo_syndicate()
     {
-        name = "syndicate cyborg hypospray";
-        desc = "An experimental piece of Syndicate technology used to produce powerful restorative nanites used to very quickly restore injuries of all types. Also metabolizes potassium iodide for radiation poisoning, inacusiate for ear damage and morphine for offense.";
+        name = Tt.obj_item_reagent_containers_borghypo_syndicate.Text;
+        desc = Tt.obj_item_reagent_containers_borghypo_syndicate__desc.Text;
         icon_state = "borghypo_s";
         tgui_theme = "syndicate";
         charge_cost = 200;
@@ -7187,8 +7188,8 @@ public partial class obj_item_reagent_containers_borghypo_borgshaker
     // tg: code/game/objects/items/robot/items/hypo.dm:327
     public obj_item_reagent_containers_borghypo_borgshaker()
     {
-        name = "cyborg shaker";
-        desc = "An advanced drink synthesizer and mixer.";
+        name = Tt.obj_item_reagent_containers_borghypo_borgshaker.Text;
+        desc = Tt.obj_item_reagent_containers_borghypo_borgshaker__desc.Text;
         icon = Dm.resource("icons/obj/drinks/bottles.dmi");
         icon_state = "shaker";
         charge_cost = 200;
@@ -7214,8 +7215,8 @@ public partial class obj_item_reagent_containers_borghypo_borgshaker_hacked : ob
     // tg: code/game/objects/items/robot/items/hypo.dm:485
     public obj_item_reagent_containers_borghypo_borgshaker_hacked()
     {
-        name = "cyborg shaker";
-        desc = "Will mix drinks that knock them dead.";
+        name = Tt.obj_item_reagent_containers_borghypo_borgshaker_hacked.Text;
+        desc = Tt.obj_item_reagent_containers_borghypo_borgshaker_hacked__desc.Text;
         icon_state = "threemileislandglass";
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         tgui_theme = "syndicate";
@@ -7237,8 +7238,8 @@ public partial class obj_item_reagent_containers_borghypo_condiment_synthesizer
     // tg: code/game/objects/items/robot/items/hypo.dm:428
     public obj_item_reagent_containers_borghypo_condiment_synthesizer()
     {
-        name = "Condiment Synthesizer";
-        desc = "An advanced condiment synthesizer";
+        name = Tt.obj_item_reagent_containers_borghypo_condiment_synthesizer.Text;
+        desc = Tt.obj_item_reagent_containers_borghypo_condiment_synthesizer__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "flour";
         charge_cost = 400;
@@ -7271,8 +7272,8 @@ public partial class obj_item_reagent_containers_spray
     // tg: code/modules/reagents/reagent_containers/spray.dm:2
     public obj_item_reagent_containers_spray()
     {
-        name = "spray bottle";
-        desc = "A spray bottle, with an unscrewable top.";
+        name = Tt.obj_item_reagent_containers_spray.Text;
+        desc = Tt.obj_item_reagent_containers_spray__desc.Text;
         icon = Dm.resource("icons/obj/service/janitor.dmi");
         icon_state = "sprayer_large";
         inhand_icon_state = "cleaner";
@@ -7307,8 +7308,8 @@ public partial class obj_item_reagent_containers_spray_mister
     // tg: code/game/objects/items/tanks/watertank.dm:107
     public obj_item_reagent_containers_spray_mister()
     {
-        name = "water mister";
-        desc = "A mister nozzle attached to a water tank.";
+        name = Tt.obj_item_reagent_containers_spray_mister.Text;
+        desc = Tt.obj_item_reagent_containers_spray_mister__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "mister";
         inhand_icon_state = "mister";
@@ -7337,8 +7338,8 @@ public partial class obj_item_reagent_containers_spray_mister_janitor
     // tg: code/game/objects/items/tanks/watertank.dm:146
     public obj_item_reagent_containers_spray_mister_janitor()
     {
-        name = "janitor spray nozzle";
-        desc = "A janitorial spray nozzle attached to a watertank, designed to clean up large messes.";
+        name = Tt.obj_item_reagent_containers_spray_mister_janitor.Text;
+        desc = Tt.obj_item_reagent_containers_spray_mister_janitor__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "misterjani";
         inhand_icon_state = "misterjani";
@@ -7363,8 +7364,8 @@ public partial class obj_item_reagent_containers_spray_mister_pepperspray
     // tg: code/game/objects/items/tanks/watertank.dm:178
     public obj_item_reagent_containers_spray_mister_pepperspray()
     {
-        name = "security spray nozzle";
-        desc = "A pacifying spray nozzle attached to a pepperspray tank, designed to silence perps.";
+        name = Tt.obj_item_reagent_containers_spray_mister_pepperspray.Text;
+        desc = Tt.obj_item_reagent_containers_spray_mister_pepperspray__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "mistersec";
         inhand_icon_state = "mistersec";
@@ -7389,8 +7390,8 @@ public partial class obj_item_reagent_containers_spray_waterflower
     // tg: code/modules/reagents/reagent_containers/spray.dm:241
     public obj_item_reagent_containers_spray_waterflower()
     {
-        name = "water flower";
-        desc = "A seemingly innocent sunflower...with a twist.";
+        name = Tt.obj_item_reagent_containers_spray_waterflower.Text;
+        desc = Tt.obj_item_reagent_containers_spray_waterflower__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "sunflower";
         inhand_icon_state = "sunflower";
@@ -7419,8 +7420,8 @@ public partial class obj_item_reagent_containers_spray_waterflower_lube : obj_it
     // tg: code/modules/antagonists/clown_ops/clown_weapons.dm:2
     public obj_item_reagent_containers_spray_waterflower_lube()
     {
-        name = "water flower";
-        desc = "A seemingly innocent sunflower...with a twist. A <i>slippery</i> twist.";
+        name = Tt.obj_item_reagent_containers_spray_waterflower_lube.Text;
+        desc = Tt.obj_item_reagent_containers_spray_waterflower_lube__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "sunflower";
         inhand_icon_state = "sunflower";
@@ -7457,8 +7458,8 @@ public partial class obj_item_reagent_containers_spray_waterflower_superlube : o
     // tg: code/modules/reagents/reagent_containers/spray.dm:261
     public obj_item_reagent_containers_spray_waterflower_superlube()
     {
-        name = "clown flower";
-        desc = "A delightfully devilish flower... you've got a feeling where this is going.";
+        name = Tt.obj_item_reagent_containers_spray_waterflower_superlube.Text;
+        desc = Tt.obj_item_reagent_containers_spray_waterflower_superlube__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "clownflower";
         volume = 30;
@@ -7504,8 +7505,8 @@ public partial class obj_item_reagent_containers_spray_waterflower_cyborg_hacked
     // tg: code/modules/reagents/reagent_containers/spray.dm:279
     public obj_item_reagent_containers_spray_waterflower_cyborg_hacked()
     {
-        name = "nova flower";
-        desc = "This doesn't look safe at all...";
+        name = Tt.obj_item_reagent_containers_spray_waterflower_cyborg_hacked.Text;
+        desc = Tt.obj_item_reagent_containers_spray_waterflower_cyborg_hacked__desc.Text;
         volume = 3;
         generate_type = typeof(datum_reagent_clf3);
         generate_amount = 1;
@@ -7527,9 +7528,9 @@ public partial class obj_item_reagent_containers_spray_weedspray
     // tg: code/modules/hydroponics/hydroponics_items.dm:6
     public obj_item_reagent_containers_spray_weedspray()
     {
-        desc = "It's a toxic mixture, in spray form, to kill small weeds.";
+        desc = Tt.obj_item_reagent_containers_spray_weedspray__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
-        name = "weed spray";
+        name = Tt.obj_item_reagent_containers_spray_weedspray.Text;
         icon_state = "weedspray";
         inhand_icon_state = "spraycan";
         worn_icon_state = "spraycan";
@@ -7553,9 +7554,9 @@ public partial class obj_item_reagent_containers_spray_pestspray
     // tg: code/modules/hydroponics/hydroponics_items.dm:22
     public obj_item_reagent_containers_spray_pestspray()
     {
-        desc = "It's some pest eliminator spray! <I>Do not inhale!</I>";
+        desc = Tt.obj_item_reagent_containers_spray_pestspray__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
-        name = "pest spray";
+        name = Tt.obj_item_reagent_containers_spray_pestspray.Text;
         icon_state = "pestspray";
         inhand_icon_state = "plantbgone";
         worn_icon_state = "spraycan";
@@ -7579,7 +7580,7 @@ public partial class obj_item_reagent_containers_spray_cyborg_drying : obj_item_
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:692
     public obj_item_reagent_containers_spray_cyborg_drying()
     {
-        name = "drying agent spray";
+        name = Tt.obj_item_reagent_containers_spray_cyborg_drying.Text;
         color = "#A000A0";
     }
 
@@ -7598,7 +7599,7 @@ public partial class obj_item_reagent_containers_spray_cyborg_lube : obj_item_re
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:697
     public obj_item_reagent_containers_spray_cyborg_lube()
     {
-        name = "lube spray";
+        name = Tt.obj_item_reagent_containers_spray_cyborg_lube.Text;
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:698
@@ -7616,8 +7617,8 @@ public partial class obj_item_reagent_containers_spray_cleaner
     // tg: code/modules/reagents/reagent_containers/spray.dm:185
     public obj_item_reagent_containers_spray_cleaner()
     {
-        name = "space cleaner";
-        desc = "BLAM!-brand non-foaming space cleaner!";
+        name = Tt.obj_item_reagent_containers_spray_cleaner.Text;
+        desc = Tt.obj_item_reagent_containers_spray_cleaner__desc.Text;
         icon_state = "cleaner";
         volume = 100;
         amount_per_transfer_from_this = 2;
@@ -7639,9 +7640,9 @@ public partial class obj_item_reagent_containers_spray_spraytan : obj_item_reage
     // tg: code/modules/reagents/reagent_containers/spray.dm:209
     public obj_item_reagent_containers_spray_spraytan()
     {
-        name = "spray tan";
+        name = Tt.obj_item_reagent_containers_spray_spraytan.Text;
         volume = 50;
-        desc = "Gyaro brand spray tan. Do not spray near eyes or other orifices.";
+        desc = Tt.obj_item_reagent_containers_spray_spraytan__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/spray.dm:212
@@ -7659,8 +7660,8 @@ public partial class obj_item_reagent_containers_spray_pepper
     // tg: code/modules/reagents/reagent_containers/spray.dm:217
     public obj_item_reagent_containers_spray_pepper()
     {
-        name = "pepperspray";
-        desc = "Manufactured by UhangInc, used to blind and down an opponent quickly.";
+        name = Tt.obj_item_reagent_containers_spray_pepper.Text;
+        desc = Tt.obj_item_reagent_containers_spray_pepper__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "pepperspray";
         inhand_icon_state = "pepperspray";
@@ -7701,8 +7702,8 @@ public partial class obj_item_reagent_containers_spray_chemsprayer
     // tg: code/modules/reagents/reagent_containers/spray.dm:310
     public obj_item_reagent_containers_spray_chemsprayer()
     {
-        name = "chem sprayer";
-        desc = "A utility used to spray large amounts of reagents in a given area.";
+        name = Tt.obj_item_reagent_containers_spray_chemsprayer.Text;
+        desc = Tt.obj_item_reagent_containers_spray_chemsprayer__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "chemsprayer";
         inhand_icon_state = "chemsprayer";
@@ -7743,8 +7744,8 @@ public partial class obj_item_reagent_containers_spray_chemsprayer_janitor
     // tg: code/modules/reagents/reagent_containers/spray.dm:343
     public obj_item_reagent_containers_spray_chemsprayer_janitor()
     {
-        name = "janitor chem sprayer";
-        desc = "A utility used to spray large amounts of cleaning reagents in a given area. It regenerates space cleaner by itself but it's unable to be fueled by normal means.";
+        name = Tt.obj_item_reagent_containers_spray_chemsprayer_janitor.Text;
+        desc = Tt.obj_item_reagent_containers_spray_chemsprayer_janitor__desc.Text;
         icon_state = "chemsprayer_janitor";
         inhand_icon_state = "chemsprayer_janitor";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
@@ -7769,8 +7770,8 @@ public partial class obj_item_reagent_containers_spray_chemsprayer_party
     // tg: code/modules/reagents/reagent_containers/spray.dm:373
     public obj_item_reagent_containers_spray_chemsprayer_party()
     {
-        name = "party popper";
-        desc = "A small device used for celebrations and annoying the janitor.";
+        name = Tt.obj_item_reagent_containers_spray_chemsprayer_party.Text;
+        desc = Tt.obj_item_reagent_containers_spray_chemsprayer_party__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "party_popper";
         inhand_icon_state = "party_popper";
@@ -7804,8 +7805,8 @@ public partial class obj_item_reagent_containers_spray_plantbgone : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/spray.dm:400
     public obj_item_reagent_containers_spray_plantbgone()
     {
-        name = "Plant-B-Gone";
-        desc = "Kills those pesky weeds!";
+        name = Tt.obj_item_reagent_containers_spray_plantbgone.Text;
+        desc = Tt.obj_item_reagent_containers_spray_plantbgone__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "plantbgone";
         inhand_icon_state = "plantbgone";
@@ -7829,8 +7830,8 @@ public partial class obj_item_reagent_containers_spray_syndicate
     // tg: code/modules/reagents/reagent_containers/spray.dm:411
     public obj_item_reagent_containers_spray_syndicate()
     {
-        name = "suspicious spray bottle";
-        desc = "A spray bottle, with a high performance plastic nozzle. The color scheme makes you feel slightly uneasy.";
+        name = Tt.obj_item_reagent_containers_spray_syndicate.Text;
+        desc = Tt.obj_item_reagent_containers_spray_syndicate__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "sprayer_sus_8";
         inhand_icon_state = "sprayer_sus";
@@ -7850,7 +7851,7 @@ public partial class obj_item_reagent_containers_spray_medical
     // tg: code/modules/reagents/reagent_containers/spray.dm:445
     public obj_item_reagent_containers_spray_medical()
     {
-        name = "medical spray bottle";
+        name = Tt.obj_item_reagent_containers_spray_medical.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "sprayer_med_red";
         inhand_icon_state = "sprayer_med_red";
@@ -7874,8 +7875,8 @@ public partial class obj_item_reagent_containers_spray_hercuri : obj_item_reagen
     // tg: code/modules/reagents/reagent_containers/spray.dm:458
     public obj_item_reagent_containers_spray_hercuri()
     {
-        name = "medical spray (hercuri)";
-        desc = "A medical spray bottle. This one contains hercuri, a medicine used to negate the effects of dangerous high-temperature environments. Careful not to freeze the patient!";
+        name = Tt.obj_item_reagent_containers_spray_hercuri.Text;
+        desc = Tt.obj_item_reagent_containers_spray_hercuri__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "sprayer_med_yellow";
     }
@@ -7899,8 +7900,8 @@ public partial class obj_item_reagent_containers_chemtank
     // tg: code/game/objects/items/tanks/watertank.dm:372
     public obj_item_reagent_containers_chemtank()
     {
-        name = "backpack chemical injector";
-        desc = "A chemical autoinjector that can be carried on your back.";
+        name = Tt.obj_item_reagent_containers_chemtank.Text;
+        desc = Tt.obj_item_reagent_containers_chemtank__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "waterbackpackchem";
         inhand_icon_state = "waterbackpackchem";
@@ -7935,8 +7936,8 @@ public partial class obj_item_reagent_containers_condiment
     // tg: code/modules/reagents/reagent_containers/condiment.dm:9
     public obj_item_reagent_containers_condiment()
     {
-        name = "condiment bottle";
-        desc = "Just your average condiment bottle.";
+        name = Tt.obj_item_reagent_containers_condiment.Text;
+        desc = Tt.obj_item_reagent_containers_condiment__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "bottle";
         inhand_icon_state = "beer";
@@ -7963,8 +7964,8 @@ public partial class obj_item_reagent_containers_condiment_protein : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:395
     public obj_item_reagent_containers_condiment_protein()
     {
-        name = "protein powder";
-        desc = "Fuel for your inner Hulk - because you can't spell 'swole' without 'whey'!";
+        name = Tt.obj_item_reagent_containers_condiment_protein.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_protein__desc.Text;
         icon_state = "protein";
     }
 
@@ -7984,8 +7985,8 @@ public partial class obj_item_reagent_containers_condiment_protein_wizbulk : obj
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:29
     public obj_item_reagent_containers_condiment_protein_wizbulk()
     {
-        name = "WIZ BULK, UNNATURAL GAIN FOR THE UNNATURALLY TALENTED";
-        desc = "It has a small part on the back that says 'doesnt work for the not magically attuned'";
+        name = Tt.obj_item_reagent_containers_condiment_protein_wizbulk.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_protein_wizbulk__desc.Text;
     }
 }
 
@@ -7996,8 +7997,8 @@ public partial class obj_item_reagent_containers_condiment_donksauce : obj_item_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:99
     public obj_item_reagent_containers_condiment_donksauce()
     {
-        name = Dm.text("\\improper Donk Co. Secret Sauce");
-        desc = "The famous ketchup with a highly classified recipe.";
+        name = Tt.obj_item_reagent_containers_condiment_donksauce.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_donksauce__desc.Text;
         icon_state = "ketchup";
     }
 
@@ -8017,8 +8018,8 @@ public partial class obj_item_reagent_containers_condiment_enzyme
     // tg: code/modules/reagents/reagent_containers/condiment.dm:101
     public obj_item_reagent_containers_condiment_enzyme()
     {
-        name = "universal enzyme";
-        desc = "Used in cooking various dishes.";
+        name = Tt.obj_item_reagent_containers_condiment_enzyme.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_enzyme__desc.Text;
         icon_state = "enzyme";
     }
 
@@ -8038,8 +8039,8 @@ public partial class obj_item_reagent_containers_condiment_sugar
     // tg: code/modules/reagents/reagent_containers/condiment.dm:116
     public obj_item_reagent_containers_condiment_sugar()
     {
-        name = "sugar sack";
-        desc = "Tasty spacey sugar!";
+        name = Tt.obj_item_reagent_containers_condiment_sugar.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_sugar__desc.Text;
         icon_state = "sugar";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8062,8 +8063,8 @@ public partial class obj_item_reagent_containers_condiment_saltshaker
     // tg: code/modules/reagents/reagent_containers/condiment.dm:137
     public obj_item_reagent_containers_condiment_saltshaker()
     {
-        name = "salt shaker";
-        desc = "Salt. From space oceans, presumably.";
+        name = Tt.obj_item_reagent_containers_condiment_saltshaker.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_saltshaker__desc.Text;
         icon_state = "saltshakersmall";
         icon_empty = "emptyshaker";
         inhand_icon_state = "";
@@ -8088,8 +8089,8 @@ public partial class obj_item_reagent_containers_condiment_peppermill : obj_item
     // tg: code/modules/reagents/reagent_containers/condiment.dm:172
     public obj_item_reagent_containers_condiment_peppermill()
     {
-        name = "pepper mill";
-        desc = "Often used to flavor food or make people sneeze.";
+        name = Tt.obj_item_reagent_containers_condiment_peppermill.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_peppermill__desc.Text;
         icon_state = "peppermillsmall";
         icon_empty = "emptyshaker";
         inhand_icon_state = "";
@@ -8114,8 +8115,8 @@ public partial class obj_item_reagent_containers_condiment_milk
     // tg: code/modules/reagents/reagent_containers/condiment.dm:184
     public obj_item_reagent_containers_condiment_milk()
     {
-        name = "space milk";
-        desc = "It's milk. White and nutritious goodness!";
+        name = Tt.obj_item_reagent_containers_condiment_milk.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_milk__desc.Text;
         icon_state = "milk";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8138,8 +8139,8 @@ public partial class obj_item_reagent_containers_condiment_flour
     // tg: code/modules/reagents/reagent_containers/condiment.dm:202
     public obj_item_reagent_containers_condiment_flour()
     {
-        name = "flour sack";
-        desc = "A big bag of flour. Good for baking!";
+        name = Tt.obj_item_reagent_containers_condiment_flour.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_flour__desc.Text;
         icon_state = "flour";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8162,8 +8163,8 @@ public partial class obj_item_reagent_containers_condiment_soymilk : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:225
     public obj_item_reagent_containers_condiment_soymilk()
     {
-        name = "soy milk";
-        desc = "It's soy milk. White and nutritious goodness!";
+        name = Tt.obj_item_reagent_containers_condiment_soymilk.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_soymilk__desc.Text;
         icon_state = "soymilk";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8186,8 +8187,8 @@ public partial class obj_item_reagent_containers_condiment_rice : obj_item_reage
     // tg: code/modules/reagents/reagent_containers/condiment.dm:235
     public obj_item_reagent_containers_condiment_rice()
     {
-        name = "rice sack";
-        desc = "A big bag of rice. Good for cooking!";
+        name = Tt.obj_item_reagent_containers_condiment_rice.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_rice__desc.Text;
         icon_state = "rice";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8210,8 +8211,8 @@ public partial class obj_item_reagent_containers_condiment_cornmeal : obj_item_r
     // tg: code/modules/reagents/reagent_containers/condiment.dm:245
     public obj_item_reagent_containers_condiment_cornmeal()
     {
-        name = "cornmeal box";
-        desc = "A big box of cornmeal. Great for southern style cooking.";
+        name = Tt.obj_item_reagent_containers_condiment_cornmeal.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_cornmeal__desc.Text;
         icon_state = "cornmeal";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8234,8 +8235,8 @@ public partial class obj_item_reagent_containers_condiment_korta_flour : obj_ite
     // tg: code/modules/reagents/reagent_containers/condiment.dm:255
     public obj_item_reagent_containers_condiment_korta_flour()
     {
-        name = "korta flour sack";
-        desc = "A big bag of lizards' favorite korta nut flour. Made in Tiriza!";
+        name = Tt.obj_item_reagent_containers_condiment_korta_flour.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_korta_flour__desc.Text;
         icon_state = "korta_flour";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8258,8 +8259,8 @@ public partial class obj_item_reagent_containers_condiment_bbqsauce : obj_item_r
     // tg: code/modules/reagents/reagent_containers/condiment.dm:265
     public obj_item_reagent_containers_condiment_bbqsauce()
     {
-        name = "bbq sauce";
-        desc = "Hand wipes not included.";
+        name = Tt.obj_item_reagent_containers_condiment_bbqsauce.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_bbqsauce__desc.Text;
         icon_state = "bbqsauce";
     }
 
@@ -8278,8 +8279,8 @@ public partial class obj_item_reagent_containers_condiment_soysauce : obj_item_r
     // tg: code/modules/reagents/reagent_containers/condiment.dm:271
     public obj_item_reagent_containers_condiment_soysauce()
     {
-        name = "soy sauce";
-        desc = "A salty soy-based flavoring.";
+        name = Tt.obj_item_reagent_containers_condiment_soysauce.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_soysauce__desc.Text;
         icon_state = "soysauce";
     }
 
@@ -8299,8 +8300,8 @@ public partial class obj_item_reagent_containers_condiment_mayonnaise : obj_item
     // tg: code/modules/reagents/reagent_containers/condiment.dm:278
     public obj_item_reagent_containers_condiment_mayonnaise()
     {
-        name = "mayonnaise";
-        desc = "An oily condiment made from egg yolks.";
+        name = Tt.obj_item_reagent_containers_condiment_mayonnaise.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_mayonnaise__desc.Text;
         icon_state = "mayonnaise";
     }
 
@@ -8320,8 +8321,8 @@ public partial class obj_item_reagent_containers_condiment_vinegar : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:285
     public obj_item_reagent_containers_condiment_vinegar()
     {
-        name = "vinegar";
-        desc = "Perfect for chips, if you're feeling Space British.";
+        name = Tt.obj_item_reagent_containers_condiment_vinegar.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_vinegar__desc.Text;
         icon_state = "vinegar";
     }
 
@@ -8341,8 +8342,8 @@ public partial class obj_item_reagent_containers_condiment_vegetable_oil : obj_i
     // tg: code/modules/reagents/reagent_containers/condiment.dm:292
     public obj_item_reagent_containers_condiment_vegetable_oil()
     {
-        name = "cooking oil";
-        desc = "For all your deep-frying needs.";
+        name = Tt.obj_item_reagent_containers_condiment_vegetable_oil.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_vegetable_oil__desc.Text;
         icon_state = "cooking_oil";
     }
 
@@ -8362,8 +8363,8 @@ public partial class obj_item_reagent_containers_condiment_olive_oil : obj_item_
     // tg: code/modules/reagents/reagent_containers/condiment.dm:299
     public obj_item_reagent_containers_condiment_olive_oil()
     {
-        name = "quality oil";
-        desc = "For the fancy chef inside everyone.";
+        name = Tt.obj_item_reagent_containers_condiment_olive_oil.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_olive_oil__desc.Text;
         icon_state = "oliveoil";
     }
 
@@ -8383,8 +8384,8 @@ public partial class obj_item_reagent_containers_condiment_yoghurt : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:306
     public obj_item_reagent_containers_condiment_yoghurt()
     {
-        name = "yoghurt carton";
-        desc = "Creamy and smooth.";
+        name = Tt.obj_item_reagent_containers_condiment_yoghurt.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_yoghurt__desc.Text;
         icon_state = "yoghurt";
     }
 
@@ -8404,8 +8405,8 @@ public partial class obj_item_reagent_containers_condiment_peanut_butter : obj_i
     // tg: code/modules/reagents/reagent_containers/condiment.dm:313
     public obj_item_reagent_containers_condiment_peanut_butter()
     {
-        name = "peanut butter";
-        desc = "Tasty, fattening processed peanuts in a jar.";
+        name = Tt.obj_item_reagent_containers_condiment_peanut_butter.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_peanut_butter__desc.Text;
         icon_state = "peanutbutter";
     }
 
@@ -8425,8 +8426,8 @@ public partial class obj_item_reagent_containers_condiment_cherryjelly : obj_ite
     // tg: code/modules/reagents/reagent_containers/condiment.dm:320
     public obj_item_reagent_containers_condiment_cherryjelly()
     {
-        name = "cherry jelly";
-        desc = "A jar of super-sweet cherry jelly.";
+        name = Tt.obj_item_reagent_containers_condiment_cherryjelly.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_cherryjelly__desc.Text;
         icon_state = "cherryjelly";
     }
 
@@ -8446,8 +8447,8 @@ public partial class obj_item_reagent_containers_condiment_honey : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/condiment.dm:327
     public obj_item_reagent_containers_condiment_honey()
     {
-        name = "honey";
-        desc = "A jar of sweet and viscous honey.";
+        name = Tt.obj_item_reagent_containers_condiment_honey.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_honey__desc.Text;
         icon_state = "honey";
     }
 
@@ -8467,8 +8468,8 @@ public partial class obj_item_reagent_containers_condiment_ketchup : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:334
     public obj_item_reagent_containers_condiment_ketchup()
     {
-        name = "ketchup";
-        desc = "A tomato slurry in a tall plastic bottle. Somehow still vaguely American.";
+        name = Tt.obj_item_reagent_containers_condiment_ketchup.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_ketchup__desc.Text;
         icon_state = "ketchup";
     }
 
@@ -8488,8 +8489,8 @@ public partial class obj_item_reagent_containers_condiment_mustard : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:343
     public obj_item_reagent_containers_condiment_mustard()
     {
-        name = "mustard";
-        desc = "A spicy and tangy sauce made out of the mustard plant. Great on hotdogs!";
+        name = Tt.obj_item_reagent_containers_condiment_mustard.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_mustard__desc.Text;
         icon_state = "mustard";
     }
 
@@ -8509,8 +8510,8 @@ public partial class obj_item_reagent_containers_condiment_worcestershire : obj_
     // tg: code/modules/reagents/reagent_containers/condiment.dm:350
     public obj_item_reagent_containers_condiment_worcestershire()
     {
-        name = "worcestershire sauce";
-        desc = "A fermented sauce of legend from old England. Makes almost anything better.";
+        name = Tt.obj_item_reagent_containers_condiment_worcestershire.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_worcestershire__desc.Text;
         icon_state = "worcestershire";
     }
 
@@ -8530,8 +8531,8 @@ public partial class obj_item_reagent_containers_condiment_red_bay : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:357
     public obj_item_reagent_containers_condiment_red_bay()
     {
-        name = Dm.text("\\improper Red Bay seasoning");
-        desc = "Mars' favourite seasoning.";
+        name = Tt.obj_item_reagent_containers_condiment_red_bay.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_red_bay__desc.Text;
         icon_state = "red_bay";
     }
 
@@ -8551,8 +8552,8 @@ public partial class obj_item_reagent_containers_condiment_curry_powder : obj_it
     // tg: code/modules/reagents/reagent_containers/condiment.dm:364
     public obj_item_reagent_containers_condiment_curry_powder()
     {
-        name = "curry powder";
-        desc = "It's this yellow magic that makes curry taste like curry.";
+        name = Tt.obj_item_reagent_containers_condiment_curry_powder.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_curry_powder__desc.Text;
         icon_state = "curry_powder";
     }
 
@@ -8572,8 +8573,8 @@ public partial class obj_item_reagent_containers_condiment_dashi_concentrate : o
     // tg: code/modules/reagents/reagent_containers/condiment.dm:371
     public obj_item_reagent_containers_condiment_dashi_concentrate()
     {
-        name = "dashi concentrate";
-        desc = "A bottle of Amagi brand dashi concentrate. Simmer with water in a 1:8 ratio for a perfect dashi broth.";
+        name = Tt.obj_item_reagent_containers_condiment_dashi_concentrate.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_dashi_concentrate__desc.Text;
         icon_state = "dashi_concentrate";
     }
 
@@ -8593,8 +8594,8 @@ public partial class obj_item_reagent_containers_condiment_coconut_milk : obj_it
     // tg: code/modules/reagents/reagent_containers/condiment.dm:378
     public obj_item_reagent_containers_condiment_coconut_milk()
     {
-        name = "coconut milk";
-        desc = "It's coconut milk. Toasty!";
+        name = Tt.obj_item_reagent_containers_condiment_coconut_milk.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_coconut_milk__desc.Text;
         icon_state = "coconut_milk";
         inhand_icon_state = "carton";
         lefthand_file = Dm.resource("icons/mob/inhands/items/drinks_lefthand.dmi");
@@ -8617,8 +8618,8 @@ public partial class obj_item_reagent_containers_condiment_grounding_solution : 
     // tg: code/modules/reagents/reagent_containers/condiment.dm:388
     public obj_item_reagent_containers_condiment_grounding_solution()
     {
-        name = "grounding solution";
-        desc = "A food-safe ionic solution designed to neutralise the enigmatic \"liquid electricity\" that is common to food from Sprout, forming harmless salt on contact.";
+        name = Tt.obj_item_reagent_containers_condiment_grounding_solution.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_grounding_solution__desc.Text;
         icon_state = "grounding_solution";
     }
 
@@ -8638,8 +8639,8 @@ public partial class obj_item_reagent_containers_condiment_creamer : obj_item_re
     // tg: code/modules/reagents/reagent_containers/condiment.dm:404
     public obj_item_reagent_containers_condiment_creamer()
     {
-        name = "coffee creamer pack";
-        desc = "Better not think about what they're making this from.";
+        name = Tt.obj_item_reagent_containers_condiment_creamer.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_creamer__desc.Text;
         icon_state = "condi_creamer";
         volume = 5;
     }
@@ -8660,8 +8661,8 @@ public partial class obj_item_reagent_containers_condiment_chocolate : obj_item_
     // tg: code/modules/reagents/reagent_containers/condiment.dm:412
     public obj_item_reagent_containers_condiment_chocolate()
     {
-        name = "chocolate sprinkle pack";
-        desc = "The amount of sugar that's already there wasn't enough for you?";
+        name = Tt.obj_item_reagent_containers_condiment_chocolate.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_chocolate__desc.Text;
         icon_state = "condi_chocolate";
     }
 
@@ -8680,8 +8681,8 @@ public partial class obj_item_reagent_containers_condiment_hotsauce : obj_item_r
     // tg: code/modules/reagents/reagent_containers/condiment.dm:419
     public obj_item_reagent_containers_condiment_hotsauce()
     {
-        name = "hotsauce bottle";
-        desc = "You can almost TASTE the stomach ulcers!";
+        name = Tt.obj_item_reagent_containers_condiment_hotsauce.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_hotsauce__desc.Text;
         icon_state = "hotsauce";
     }
 
@@ -8700,8 +8701,8 @@ public partial class obj_item_reagent_containers_condiment_coldsauce : obj_item_
     // tg: code/modules/reagents/reagent_containers/condiment.dm:425
     public obj_item_reagent_containers_condiment_coldsauce()
     {
-        name = "coldsauce bottle";
-        desc = "Leaves the tongue numb from its passage.";
+        name = Tt.obj_item_reagent_containers_condiment_coldsauce.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_coldsauce__desc.Text;
         icon_state = "coldsauce";
     }
 
@@ -8723,8 +8724,8 @@ public partial class obj_item_reagent_containers_condiment_pack
     // tg: code/modules/reagents/reagent_containers/condiment.dm:433
     public obj_item_reagent_containers_condiment_pack()
     {
-        name = "condiment pack";
-        desc = "A small plastic pack with condiments to put on your food.";
+        name = Tt.obj_item_reagent_containers_condiment_pack.Text;
+        desc = Tt.obj_item_reagent_containers_condiment_pack__desc.Text;
         icon_state = "condi_empty";
         initial_reagent_flags = 2092;
         volume = 10;
@@ -8747,7 +8748,7 @@ public partial class obj_item_reagent_containers_condiment_pack_ketchup : obj_it
     // tg: code/modules/reagents/reagent_containers/condiment.dm:510
     public obj_item_reagent_containers_condiment_pack_ketchup()
     {
-        name = "ketchup pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_ketchup.Text;
         originalname = "ketchup";
     }
 
@@ -8766,7 +8767,7 @@ public partial class obj_item_reagent_containers_condiment_pack_hotsauce : obj_i
     // tg: code/modules/reagents/reagent_containers/condiment.dm:516
     public obj_item_reagent_containers_condiment_pack_hotsauce()
     {
-        name = "hotsauce pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_hotsauce.Text;
         originalname = "hotsauce";
     }
 
@@ -8785,7 +8786,7 @@ public partial class obj_item_reagent_containers_condiment_pack_astrotame : obj_
     // tg: code/modules/reagents/reagent_containers/condiment.dm:521
     public obj_item_reagent_containers_condiment_pack_astrotame()
     {
-        name = "astrotame pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_astrotame.Text;
         originalname = "astrotame";
         volume = 5;
     }
@@ -8805,7 +8806,7 @@ public partial class obj_item_reagent_containers_condiment_pack_bbqsauce : obj_i
     // tg: code/modules/reagents/reagent_containers/condiment.dm:527
     public obj_item_reagent_containers_condiment_pack_bbqsauce()
     {
-        name = "bbq sauce pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_bbqsauce.Text;
         originalname = "bbq sauce";
     }
 
@@ -8824,7 +8825,7 @@ public partial class obj_item_reagent_containers_condiment_pack_creamer : obj_it
     // tg: code/modules/reagents/reagent_containers/condiment.dm:532
     public obj_item_reagent_containers_condiment_pack_creamer()
     {
-        name = "creamer pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_creamer.Text;
         originalname = "creamer";
         volume = 5;
     }
@@ -8844,7 +8845,7 @@ public partial class obj_item_reagent_containers_condiment_pack_sugar : obj_item
     // tg: code/modules/reagents/reagent_containers/condiment.dm:538
     public obj_item_reagent_containers_condiment_pack_sugar()
     {
-        name = "sugar pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_sugar.Text;
         originalname = "sugar";
         volume = 5;
     }
@@ -8864,7 +8865,7 @@ public partial class obj_item_reagent_containers_condiment_pack_soysauce : obj_i
     // tg: code/modules/reagents/reagent_containers/condiment.dm:544
     public obj_item_reagent_containers_condiment_pack_soysauce()
     {
-        name = "soy sauce pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_soysauce.Text;
         originalname = "soy sauce";
         volume = 5;
     }
@@ -8884,7 +8885,7 @@ public partial class obj_item_reagent_containers_condiment_pack_mayonnaise : obj
     // tg: code/modules/reagents/reagent_containers/condiment.dm:550
     public obj_item_reagent_containers_condiment_pack_mayonnaise()
     {
-        name = "mayonnaise pack";
+        name = Tt.obj_item_reagent_containers_condiment_pack_mayonnaise.Text;
         originalname = "mayonnaise";
         volume = 5;
     }
@@ -8904,7 +8905,7 @@ public partial class obj_item_reagent_containers_condiment_pack_beef_flavour : o
     // tg: code/modules/reagents/reagent_containers/condiment.dm:556
     public obj_item_reagent_containers_condiment_pack_beef_flavour()
     {
-        name = "beef space ramen flavouring";
+        name = Tt.obj_item_reagent_containers_condiment_pack_beef_flavour.Text;
         originalname = "beef flavour";
         volume = 5;
     }
@@ -8929,8 +8930,8 @@ public partial class obj_item_reagent_containers_syringe
     // tg: code/modules/reagents/reagent_containers/syringes.dm:2
     public obj_item_reagent_containers_syringe()
     {
-        name = "syringe";
-        desc = "A syringe that can hold up to 15 units.";
+        name = Tt.obj_item_reagent_containers_syringe.Text;
+        desc = Tt.obj_item_reagent_containers_syringe__desc.Text;
         icon = Dm.resource("icons/obj/medical/syringe.dmi");
         base_icon_state = "syringe";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/medical_lefthand.dmi");
@@ -8962,8 +8963,8 @@ public partial class obj_item_reagent_containers_syringe_mod
     // tg: code/modules/mod/modules/modules_medical.dm:113
     public obj_item_reagent_containers_syringe_mod()
     {
-        name = Dm.text("\\improper MOD injector syringe");
-        desc = "A high-capacity syringe, with a tip fine enough to locate the emergency injection ports on any suit of armor, penetrating it with ease. Even yours.";
+        name = Tt.obj_item_reagent_containers_syringe_mod.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_mod__desc.Text;
         icon_state = "mod_0";
         base_icon_state = "mod";
         amount_per_transfer_from_this = 30;
@@ -8987,8 +8988,8 @@ public partial class obj_item_reagent_containers_syringe_epinephrine : obj_item_
     // tg: code/modules/reagents/reagent_containers/syringes.dm:255
     public obj_item_reagent_containers_syringe_epinephrine()
     {
-        name = "syringe (epinephrine)";
-        desc = "Contains epinephrine - used to stabilize patients.";
+        name = Tt.obj_item_reagent_containers_syringe_epinephrine.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_epinephrine__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:257
@@ -9006,8 +9007,8 @@ public partial class obj_item_reagent_containers_syringe_multiver : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/syringes.dm:260
     public obj_item_reagent_containers_syringe_multiver()
     {
-        name = "syringe (multiver)";
-        desc = "Contains multiver. Diluted with granibitaluri.";
+        name = Tt.obj_item_reagent_containers_syringe_multiver.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_multiver__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:262
@@ -9025,8 +9026,8 @@ public partial class obj_item_reagent_containers_syringe_calomel : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/syringes.dm:285
     public obj_item_reagent_containers_syringe_calomel()
     {
-        name = "syringe (calomel)";
-        desc = "Contains calomel.";
+        name = Tt.obj_item_reagent_containers_syringe_calomel.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_calomel__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:287
@@ -9044,8 +9045,8 @@ public partial class obj_item_reagent_containers_syringe_convermol : obj_item_re
     // tg: code/modules/reagents/reagent_containers/syringes.dm:270
     public obj_item_reagent_containers_syringe_convermol()
     {
-        name = "syringe (convermol)";
-        desc = "Contains convermol. Diluted with granibitaluri.";
+        name = Tt.obj_item_reagent_containers_syringe_convermol.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_convermol__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:272
@@ -9063,8 +9064,8 @@ public partial class obj_item_reagent_containers_syringe_antiviral : obj_item_re
     // tg: code/modules/reagents/reagent_containers/syringes.dm:275
     public obj_item_reagent_containers_syringe_antiviral()
     {
-        name = "syringe (spaceacillin)";
-        desc = "Contains antiviral agents.";
+        name = Tt.obj_item_reagent_containers_syringe_antiviral.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_antiviral__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:277
@@ -9082,8 +9083,8 @@ public partial class obj_item_reagent_containers_syringe_bioterror : obj_item_re
     // tg: code/modules/reagents/reagent_containers/syringes.dm:280
     public obj_item_reagent_containers_syringe_bioterror()
     {
-        name = "bioterror syringe";
-        desc = "Contains several paralyzing reagents.";
+        name = Tt.obj_item_reagent_containers_syringe_bioterror.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_bioterror__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:282
@@ -9101,8 +9102,8 @@ public partial class obj_item_reagent_containers_syringe_plasma : obj_item_reage
     // tg: code/modules/reagents/reagent_containers/syringes.dm:290
     public obj_item_reagent_containers_syringe_plasma()
     {
-        name = "syringe (plasma)";
-        desc = "Contains plasma.";
+        name = Tt.obj_item_reagent_containers_syringe_plasma.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_plasma__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:292
@@ -9120,8 +9121,8 @@ public partial class obj_item_reagent_containers_syringe_lethal : obj_item_reage
     // tg: code/modules/reagents/reagent_containers/syringes.dm:295
     public obj_item_reagent_containers_syringe_lethal()
     {
-        name = "lethal injection syringe";
-        desc = "A syringe used for lethal injections. It can hold up to 50 units.";
+        name = Tt.obj_item_reagent_containers_syringe_lethal.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_lethal__desc.Text;
         amount_per_transfer_from_this = 50;
         has_variable_transfer_amount = 0;
         volume = 50;
@@ -9159,8 +9160,8 @@ public partial class obj_item_reagent_containers_syringe_mulligan : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/syringes.dm:308
     public obj_item_reagent_containers_syringe_mulligan()
     {
-        name = "Mulligan";
-        desc = "A syringe used to completely change the users identity.";
+        name = Tt.obj_item_reagent_containers_syringe_mulligan.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_mulligan__desc.Text;
         amount_per_transfer_from_this = 1;
         has_variable_transfer_amount = 0;
         volume = 1;
@@ -9181,8 +9182,8 @@ public partial class obj_item_reagent_containers_syringe_gluttony : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/syringes.dm:316
     public obj_item_reagent_containers_syringe_gluttony()
     {
-        name = "Gluttony's Blessing";
-        desc = "A syringe recovered from a dread place. It probably isn't wise to use.";
+        name = Tt.obj_item_reagent_containers_syringe_gluttony.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_gluttony__desc.Text;
         amount_per_transfer_from_this = 1;
         has_variable_transfer_amount = 0;
         volume = 1;
@@ -9203,8 +9204,8 @@ public partial class obj_item_reagent_containers_syringe_bluespace : obj_item_re
     // tg: code/modules/reagents/reagent_containers/syringes.dm:324
     public obj_item_reagent_containers_syringe_bluespace()
     {
-        name = "bluespace syringe";
-        desc = "An advanced syringe that can hold 60 units of chemicals.";
+        name = Tt.obj_item_reagent_containers_syringe_bluespace.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_bluespace__desc.Text;
         icon_state = "bluespace_0";
         inhand_icon_state = "bluespace_0";
         base_icon_state = "bluespace";
@@ -9230,8 +9231,8 @@ public partial class obj_item_reagent_containers_syringe_piercing : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/syringes.dm:337
     public obj_item_reagent_containers_syringe_piercing()
     {
-        name = "piercing syringe";
-        desc = "A diamond-tipped syringe that pierces armor when launched at high velocity. It can hold up to 10 units.";
+        name = Tt.obj_item_reagent_containers_syringe_piercing.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_piercing__desc.Text;
         icon_state = "piercing_0";
         inhand_icon_state = "piercing_0";
         base_icon_state = "piercing";
@@ -9259,8 +9260,8 @@ public partial class obj_item_reagent_containers_syringe_crude
     // tg: code/modules/reagents/reagent_containers/syringes.dm:358
     public obj_item_reagent_containers_syringe_crude()
     {
-        name = "crude syringe";
-        desc = "A crudely made syringe. The flimsy wooden construction makes it hold a minimal amounts of reagents, but its very disposable.";
+        name = Tt.obj_item_reagent_containers_syringe_crude.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_crude__desc.Text;
         icon_state = "crude_0";
         base_icon_state = "crude";
         volume = 5;
@@ -9285,8 +9286,8 @@ public partial class obj_item_reagent_containers_syringe_crude_tribal
     // tg: code/modules/reagents/reagent_containers/syringes.dm:384
     public obj_item_reagent_containers_syringe_crude_tribal()
     {
-        name = "tribal syringe";
-        desc = "A crudely made syringe. Smells like bananas.";
+        name = Tt.obj_item_reagent_containers_syringe_crude_tribal.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_crude_tribal__desc.Text;
     }
 }
 
@@ -9321,8 +9322,8 @@ public partial class obj_item_reagent_containers_syringe_spider_extract : obj_it
     // tg: code/modules/reagents/reagent_containers/syringes.dm:405
     public obj_item_reagent_containers_syringe_spider_extract()
     {
-        name = "spider extract syringe";
-        desc = "Contains crikey juice - makes any gold core create the most deadly companions in the world.";
+        name = Tt.obj_item_reagent_containers_syringe_spider_extract.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_spider_extract__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:407
@@ -9340,8 +9341,8 @@ public partial class obj_item_reagent_containers_syringe_oxandrolone : obj_item_
     // tg: code/modules/reagents/reagent_containers/syringes.dm:410
     public obj_item_reagent_containers_syringe_oxandrolone()
     {
-        name = "syringe (oxandrolone)";
-        desc = "Contains oxandrolone, used to treat severe burns.";
+        name = Tt.obj_item_reagent_containers_syringe_oxandrolone.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_oxandrolone__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:412
@@ -9359,8 +9360,8 @@ public partial class obj_item_reagent_containers_syringe_salacid : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/syringes.dm:415
     public obj_item_reagent_containers_syringe_salacid()
     {
-        name = "syringe (salicylic acid)";
-        desc = "Contains salicylic acid, used to treat severe brute damage.";
+        name = Tt.obj_item_reagent_containers_syringe_salacid.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_salacid__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:417
@@ -9378,8 +9379,8 @@ public partial class obj_item_reagent_containers_syringe_penacid : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/syringes.dm:420
     public obj_item_reagent_containers_syringe_penacid()
     {
-        name = "syringe (pentetic acid)";
-        desc = "Contains pentetic acid, used to reduce high levels of radiation and heal severe toxins.";
+        name = Tt.obj_item_reagent_containers_syringe_penacid.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_penacid__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:422
@@ -9397,8 +9398,8 @@ public partial class obj_item_reagent_containers_syringe_syriniver : obj_item_re
     // tg: code/modules/reagents/reagent_containers/syringes.dm:425
     public obj_item_reagent_containers_syringe_syriniver()
     {
-        name = "syringe (syriniver)";
-        desc = "Contains syriniver, used to treat toxins and purge chemicals.The tag on the syringe states 'Inject one time per minute'";
+        name = Tt.obj_item_reagent_containers_syringe_syriniver.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_syriniver__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/syringes.dm:427
@@ -9416,8 +9417,8 @@ public partial class obj_item_reagent_containers_syringe_contraband
     // tg: code/modules/reagents/reagent_containers/syringes.dm:430
     public obj_item_reagent_containers_syringe_contraband()
     {
-        name = "unlabeled syringe";
-        desc = "A syringe containing some sort of unknown chemical cocktail.";
+        name = Tt.obj_item_reagent_containers_syringe_contraband.Text;
+        desc = Tt.obj_item_reagent_containers_syringe_contraband__desc.Text;
     }
 }
 
@@ -9517,8 +9518,8 @@ public partial class obj_item_reagent_containers_applicator
     // tg: code/modules/reagents/reagent_containers/applicator.dm:3
     public obj_item_reagent_containers_applicator()
     {
-        name = "generic reagent applicator";
-        desc = "Report this please.";
+        name = Tt.obj_item_reagent_containers_applicator.Text;
+        desc = Tt.obj_item_reagent_containers_applicator__desc.Text;
         abstract_type = typeof(obj_item_reagent_containers_applicator);
         has_variable_transfer_amount = 0;
     }
@@ -9531,8 +9532,8 @@ public partial class obj_item_reagent_containers_applicator_patch
     // tg: code/modules/reagents/reagent_containers/patch.dm:2
     public obj_item_reagent_containers_applicator_patch()
     {
-        name = "patch";
-        desc = "A chemical patch for touch based applications.";
+        name = Tt.obj_item_reagent_containers_applicator_patch.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_patch__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "bandaid_blank";
         inhand_icon_state = null;
@@ -9558,8 +9559,8 @@ public partial class obj_item_reagent_containers_applicator_patch_libital : obj_
     // tg: code/modules/reagents/reagent_containers/patch.dm:178
     public obj_item_reagent_containers_applicator_patch_libital()
     {
-        name = "libital patch (brute)";
-        desc = "A pain reliever. Does minor liver damage. Diluted with Granibitaluri.";
+        name = Tt.obj_item_reagent_containers_applicator_patch_libital.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_patch_libital__desc.Text;
         icon_state = "bandaid_brute";
     }
 
@@ -9578,8 +9579,8 @@ public partial class obj_item_reagent_containers_applicator_patch_aiuri : obj_it
     // tg: code/modules/reagents/reagent_containers/patch.dm:184
     public obj_item_reagent_containers_applicator_patch_aiuri()
     {
-        name = "aiuri patch (burn)";
-        desc = "Helps with burn injuries. Does minor eye damage. Diluted with Granibitaluri.";
+        name = Tt.obj_item_reagent_containers_applicator_patch_aiuri.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_patch_aiuri__desc.Text;
         icon_state = "bandaid_burn";
     }
 
@@ -9598,8 +9599,8 @@ public partial class obj_item_reagent_containers_applicator_patch_fent : obj_ite
     // tg: code/modules/reagents/reagent_containers/patch.dm:190
     public obj_item_reagent_containers_applicator_patch_fent()
     {
-        name = "unmarked patch";
-        desc = "An unmarked, unlabeled transdermal patch for you to wear!";
+        name = Tt.obj_item_reagent_containers_applicator_patch_fent.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_patch_fent__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/patch.dm:192
@@ -9617,8 +9618,8 @@ public partial class obj_item_reagent_containers_applicator_patch_synthflesh
     // tg: code/modules/reagents/reagent_containers/patch.dm:195
     public obj_item_reagent_containers_applicator_patch_synthflesh()
     {
-        name = "synthflesh patch";
-        desc = "Helps with brute and burn injuries. Slightly toxic. Three patches applied can restore a corpse husked by burns.";
+        name = Tt.obj_item_reagent_containers_applicator_patch_synthflesh.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_patch_synthflesh__desc.Text;
         list_reagents_purity = 1;
         icon_state = "bandaid_both";
         embed_type = typeof(datum_embedding_med_patch_instant);
@@ -9639,8 +9640,8 @@ public partial class obj_item_reagent_containers_applicator_patch_ondansetron : 
     // tg: code/modules/reagents/reagent_containers/patch.dm:216
     public obj_item_reagent_containers_applicator_patch_ondansetron()
     {
-        name = "ondansetron patch";
-        desc = "Alleviates nausea. May cause drowsiness.";
+        name = Tt.obj_item_reagent_containers_applicator_patch_ondansetron.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_patch_ondansetron__desc.Text;
         icon_state = "bandaid_toxin";
     }
 
@@ -9881,8 +9882,8 @@ public partial class obj_item_reagent_containers_applicator_pill
     // tg: code/modules/reagents/reagent_containers/pill.dm:2
     public obj_item_reagent_containers_applicator_pill()
     {
-        name = "pill";
-        desc = "A tablet or capsule.";
+        name = Tt.obj_item_reagent_containers_applicator_pill.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "pill";
         inhand_icon_state = "pill";
@@ -9900,8 +9901,8 @@ public partial class obj_item_reagent_containers_applicator_pill_tox : obj_item_
     // tg: code/modules/reagents/reagent_containers/pill.dm:162
     public obj_item_reagent_containers_applicator_pill_tox()
     {
-        name = "toxins pill";
-        desc = "Highly toxic.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_tox.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_tox__desc.Text;
         icon_state = "pill5";
         rename_with_volume = 1;
     }
@@ -9921,8 +9922,8 @@ public partial class obj_item_reagent_containers_applicator_pill_cyanide : obj_i
     // tg: code/modules/reagents/reagent_containers/pill.dm:169
     public obj_item_reagent_containers_applicator_pill_cyanide()
     {
-        name = "cyanide pill";
-        desc = "Don't swallow this.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_cyanide.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_cyanide__desc.Text;
         icon_state = "pill5";
     }
 
@@ -9941,8 +9942,8 @@ public partial class obj_item_reagent_containers_applicator_pill_adminordrazine 
     // tg: code/modules/reagents/reagent_containers/pill.dm:175
     public obj_item_reagent_containers_applicator_pill_adminordrazine()
     {
-        name = "adminordrazine pill";
-        desc = "It's magic. We don't have to explain it.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_adminordrazine.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_adminordrazine__desc.Text;
         icon_state = "pill16";
     }
 
@@ -9961,8 +9962,8 @@ public partial class obj_item_reagent_containers_applicator_pill_morphine : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:181
     public obj_item_reagent_containers_applicator_pill_morphine()
     {
-        name = "morphine pill";
-        desc = "Commonly used to treat insomnia.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_morphine.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_morphine__desc.Text;
         icon_state = "pill8";
         rename_with_volume = 1;
     }
@@ -9982,8 +9983,8 @@ public partial class obj_item_reagent_containers_applicator_pill_spaceacillin : 
     // tg: code/modules/reagents/reagent_containers/pill.dm:188
     public obj_item_reagent_containers_applicator_pill_spaceacillin()
     {
-        name = "spaceacillin pill";
-        desc = "Increases resistance to viruses, bacteria, and parasites.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_spaceacillin.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_spaceacillin__desc.Text;
         icon_state = "pill17";
     }
 
@@ -10002,8 +10003,8 @@ public partial class obj_item_reagent_containers_applicator_pill_sepsisillin : o
     // tg: code/modules/reagents/reagent_containers/pill.dm:194
     public obj_item_reagent_containers_applicator_pill_sepsisillin()
     {
-        name = "sepsisillin pill";
-        desc = "Not to be confused with spaceacillin. Increases vulnerability to viruses, bacteria, and parasites.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_sepsisillin.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_sepsisillin__desc.Text;
         icon_state = "pill11";
     }
 
@@ -10022,8 +10023,8 @@ public partial class obj_item_reagent_containers_applicator_pill_stimulant : obj
     // tg: code/modules/reagents/reagent_containers/pill.dm:200
     public obj_item_reagent_containers_applicator_pill_stimulant()
     {
-        name = "stimulant pill";
-        desc = "Often taken by overworked employees, athletes, and the inebriated. You'll snap to attention immediately!";
+        name = Tt.obj_item_reagent_containers_applicator_pill_stimulant.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_stimulant__desc.Text;
         icon_state = "pill19";
     }
 
@@ -10042,8 +10043,8 @@ public partial class obj_item_reagent_containers_applicator_pill_prescription_st
     // tg: code/modules/reagents/reagent_containers/pill.dm:206
     public obj_item_reagent_containers_applicator_pill_prescription_stimulant()
     {
-        name = "prescription stimulant pill";
-        desc = "Used to treat symptoms of drowsiness and sudden loss of consciousness.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_prescription_stimulant.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_prescription_stimulant__desc.Text;
         icon_state = "pill15";
     }
 
@@ -10062,8 +10063,8 @@ public partial class obj_item_reagent_containers_applicator_pill_salbutamol : ob
     // tg: code/modules/reagents/reagent_containers/pill.dm:212
     public obj_item_reagent_containers_applicator_pill_salbutamol()
     {
-        name = "salbutamol pill";
-        desc = "Used to treat oxygen deprivation.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_salbutamol.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_salbutamol__desc.Text;
         icon_state = "pill16";
         rename_with_volume = 1;
     }
@@ -10083,8 +10084,8 @@ public partial class obj_item_reagent_containers_applicator_pill_multiver : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:219
     public obj_item_reagent_containers_applicator_pill_multiver()
     {
-        name = "multiver pill";
-        desc = "Neutralizes many common toxins and scales with unique medicine in the system. Diluted with granibitaluri.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_multiver.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_multiver__desc.Text;
         icon_state = "pill17";
         rename_with_volume = 1;
     }
@@ -10104,8 +10105,8 @@ public partial class obj_item_reagent_containers_applicator_pill_epinephrine : o
     // tg: code/modules/reagents/reagent_containers/pill.dm:226
     public obj_item_reagent_containers_applicator_pill_epinephrine()
     {
-        name = "epinephrine pill";
-        desc = "Used to stabilize patients.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_epinephrine.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_epinephrine__desc.Text;
         icon_state = "pill5";
         rename_with_volume = 1;
     }
@@ -10125,8 +10126,8 @@ public partial class obj_item_reagent_containers_applicator_pill_mannitol : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:233
     public obj_item_reagent_containers_applicator_pill_mannitol()
     {
-        name = "mannitol pill";
-        desc = "Used to treat brain damage.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_mannitol.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_mannitol__desc.Text;
         icon_state = "pill17";
         rename_with_volume = 1;
     }
@@ -10146,7 +10147,7 @@ public partial class obj_item_reagent_containers_applicator_pill_mannitol_braint
     // tg: code/modules/reagents/reagent_containers/pill.dm:247
     public obj_item_reagent_containers_applicator_pill_mannitol_braintumor()
     {
-        desc = "Used to treat symptoms for brain tumors.";
+        desc = Tt.obj_item_reagent_containers_applicator_pill_mannitol_braintumor__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/pill.dm:248
@@ -10164,8 +10165,8 @@ public partial class obj_item_reagent_containers_applicator_pill_sansufentanyl :
     // tg: code/modules/reagents/reagent_containers/pill.dm:240
     public obj_item_reagent_containers_applicator_pill_sansufentanyl()
     {
-        name = "sansufentanyl pill";
-        desc = "Used to treat Hereditary Manifold Sickness. Temporary side effects include - nausea, dizziness, impaired motor coordination.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_sansufentanyl.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_sansufentanyl__desc.Text;
         icon_state = "pill19";
     }
 
@@ -10184,8 +10185,8 @@ public partial class obj_item_reagent_containers_applicator_pill_mutadone : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:251
     public obj_item_reagent_containers_applicator_pill_mutadone()
     {
-        name = "mutadone pill";
-        desc = "Used to treat genetic damage.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_mutadone.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_mutadone__desc.Text;
         icon_state = "pill20";
         rename_with_volume = 1;
     }
@@ -10205,8 +10206,8 @@ public partial class obj_item_reagent_containers_applicator_pill_salicylic : obj
     // tg: code/modules/reagents/reagent_containers/pill.dm:258
     public obj_item_reagent_containers_applicator_pill_salicylic()
     {
-        name = "salicylic acid pill";
-        desc = "Used to dull pain.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_salicylic.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_salicylic__desc.Text;
         icon_state = "pill9";
         rename_with_volume = 1;
     }
@@ -10226,8 +10227,8 @@ public partial class obj_item_reagent_containers_applicator_pill_oxandrolone : o
     // tg: code/modules/reagents/reagent_containers/pill.dm:265
     public obj_item_reagent_containers_applicator_pill_oxandrolone()
     {
-        name = "oxandrolone pill";
-        desc = "Used to stimulate burn healing.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_oxandrolone.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_oxandrolone__desc.Text;
         icon_state = "pill11";
         rename_with_volume = 1;
     }
@@ -10247,8 +10248,8 @@ public partial class obj_item_reagent_containers_applicator_pill_insulin : obj_i
     // tg: code/modules/reagents/reagent_containers/pill.dm:272
     public obj_item_reagent_containers_applicator_pill_insulin()
     {
-        name = "insulin pill";
-        desc = "Handles hyperglycaemic coma.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_insulin.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_insulin__desc.Text;
         icon_state = "pill18";
         rename_with_volume = 1;
     }
@@ -10268,8 +10269,8 @@ public partial class obj_item_reagent_containers_applicator_pill_psicodine : obj
     // tg: code/modules/reagents/reagent_containers/pill.dm:279
     public obj_item_reagent_containers_applicator_pill_psicodine()
     {
-        name = "psicodine pill";
-        desc = "Used to treat mental instability and phobias.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_psicodine.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_psicodine__desc.Text;
         icon_state = "pill22";
         rename_with_volume = 1;
     }
@@ -10289,8 +10290,8 @@ public partial class obj_item_reagent_containers_applicator_pill_penacid : obj_i
     // tg: code/modules/reagents/reagent_containers/pill.dm:286
     public obj_item_reagent_containers_applicator_pill_penacid()
     {
-        name = "pentetic acid pill";
-        desc = "Used to expunge radiation and toxins.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_penacid.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_penacid__desc.Text;
         icon_state = "pill22";
         rename_with_volume = 1;
     }
@@ -10310,8 +10311,8 @@ public partial class obj_item_reagent_containers_applicator_pill_neurine : obj_i
     // tg: code/modules/reagents/reagent_containers/pill.dm:293
     public obj_item_reagent_containers_applicator_pill_neurine()
     {
-        name = "neurine pill";
-        desc = "Used to treat non-severe mental traumas.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_neurine.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_neurine__desc.Text;
         icon_state = "pill22";
         rename_with_volume = 1;
     }
@@ -10331,8 +10332,8 @@ public partial class obj_item_reagent_containers_applicator_pill_shadowtoxin : o
     // tg: code/modules/reagents/reagent_containers/pill.dm:301
     public obj_item_reagent_containers_applicator_pill_shadowtoxin()
     {
-        name = "black pill";
-        desc = "I wouldn't eat this if I were you.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_shadowtoxin.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_shadowtoxin__desc.Text;
         icon_state = "pill9";
         color = "#454545";
     }
@@ -10352,8 +10353,8 @@ public partial class obj_item_reagent_containers_applicator_pill_happinesspsych 
     // tg: code/modules/reagents/reagent_containers/pill.dm:309
     public obj_item_reagent_containers_applicator_pill_happinesspsych()
     {
-        name = "mood stabilizer pill";
-        desc = "Used to temporarily alleviate anxiety and depression, take only as prescribed.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_happinesspsych.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_happinesspsych__desc.Text;
         icon_state = "pill_happy";
         rename_with_volume = 1;
     }
@@ -10373,8 +10374,8 @@ public partial class obj_item_reagent_containers_applicator_pill_paxpsych : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:316
     public obj_item_reagent_containers_applicator_pill_paxpsych()
     {
-        name = "pacification pill";
-        desc = "Used to temporarily suppress violent, homicidal, or suicidal behavior in patients.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_paxpsych.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_paxpsych__desc.Text;
         icon_state = "pill12";
         rename_with_volume = 1;
     }
@@ -10394,8 +10395,8 @@ public partial class obj_item_reagent_containers_applicator_pill_lsdpsych : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:323
     public obj_item_reagent_containers_applicator_pill_lsdpsych()
     {
-        name = "antipsychotic pill";
-        desc = "Talk to your healthcare provider immediately if hallucinations worsen or new hallucinations emerge.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_lsdpsych.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_lsdpsych__desc.Text;
         icon_state = "pill14";
         rename_with_volume = 1;
     }
@@ -10415,8 +10416,8 @@ public partial class obj_item_reagent_containers_applicator_pill_zoom : obj_item
     // tg: code/modules/reagents/reagent_containers/pill.dm:331
     public obj_item_reagent_containers_applicator_pill_zoom()
     {
-        name = "yellow pill";
-        desc = "A poorly made canary-yellow pill; it is slightly crumbly.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_zoom.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_zoom__desc.Text;
         icon_state = "pill7";
     }
 
@@ -10435,8 +10436,8 @@ public partial class obj_item_reagent_containers_applicator_pill_happy : obj_ite
     // tg: code/modules/reagents/reagent_containers/pill.dm:338
     public obj_item_reagent_containers_applicator_pill_happy()
     {
-        name = "happy pill";
-        desc = "They have little happy faces on them, and they smell like marker pens.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_happy.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_happy__desc.Text;
         icon_state = "pill_happy";
     }
 
@@ -10455,8 +10456,8 @@ public partial class obj_item_reagent_containers_applicator_pill_lsd : obj_item_
     // tg: code/modules/reagents/reagent_containers/pill.dm:345
     public obj_item_reagent_containers_applicator_pill_lsd()
     {
-        name = "sunshine pill";
-        desc = "Engraved on this split-coloured pill is a half-sun, half-moon.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_lsd.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_lsd__desc.Text;
         icon_state = "pill14";
     }
 
@@ -10475,8 +10476,8 @@ public partial class obj_item_reagent_containers_applicator_pill_aranesp : obj_i
     // tg: code/modules/reagents/reagent_containers/pill.dm:352
     public obj_item_reagent_containers_applicator_pill_aranesp()
     {
-        name = "smooth pill";
-        desc = "This blue pill feels slightly moist.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_aranesp.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_aranesp__desc.Text;
         icon_state = "pill3";
     }
 
@@ -10497,8 +10498,8 @@ public partial class obj_item_reagent_containers_applicator_pill_maintenance
     // tg: code/modules/reagents/reagent_containers/pill.dm:359
     public obj_item_reagent_containers_applicator_pill_maintenance()
     {
-        name = "maintenance pill";
-        desc = "A strange pill found in the depths of maintenance.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_maintenance.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_maintenance__desc.Text;
         icon_state = "pill21";
     }
 }
@@ -10523,8 +10524,8 @@ public partial class obj_item_reagent_containers_applicator_pill_potassiodide : 
     // tg: code/modules/reagents/reagent_containers/pill.dm:409
     public obj_item_reagent_containers_applicator_pill_potassiodide()
     {
-        name = "potassium iodide pill";
-        desc = "Used to reduce low radiation damage very effectively.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_potassiodide.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_potassiodide__desc.Text;
         icon_state = "pill11";
         rename_with_volume = 1;
     }
@@ -10544,8 +10545,8 @@ public partial class obj_item_reagent_containers_applicator_pill_probital : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:416
     public obj_item_reagent_containers_applicator_pill_probital()
     {
-        name = "Probital pill";
-        desc = "Used to treat brute damage of minor and moderate severity.The carving in the pill says 'Eat before ingesting'. Causes fatigue and diluted with granibitaluri.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_probital.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_probital__desc.Text;
         icon_state = "pill12";
         rename_with_volume = 1;
     }
@@ -10565,8 +10566,8 @@ public partial class obj_item_reagent_containers_applicator_pill_iron : obj_item
     // tg: code/modules/reagents/reagent_containers/pill.dm:423
     public obj_item_reagent_containers_applicator_pill_iron()
     {
-        name = "iron pill";
-        desc = "Used to reduce bloodloss slowly.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_iron.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_iron__desc.Text;
         icon_state = "pill8";
         rename_with_volume = 1;
     }
@@ -10586,8 +10587,8 @@ public partial class obj_item_reagent_containers_applicator_pill_gravitum : obj_
     // tg: code/modules/reagents/reagent_containers/pill.dm:430
     public obj_item_reagent_containers_applicator_pill_gravitum()
     {
-        name = "gravitum pill";
-        desc = "Used in weight loss. In a way.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_gravitum.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_gravitum__desc.Text;
         icon_state = "pill8";
         rename_with_volume = 1;
     }
@@ -10607,8 +10608,8 @@ public partial class obj_item_reagent_containers_applicator_pill_ondansetron : o
     // tg: code/modules/reagents/reagent_containers/pill.dm:437
     public obj_item_reagent_containers_applicator_pill_ondansetron()
     {
-        name = "ondansetron pill";
-        desc = "Alleviates nausea. May cause drowsiness.";
+        name = Tt.obj_item_reagent_containers_applicator_pill_ondansetron.Text;
+        desc = Tt.obj_item_reagent_containers_applicator_pill_ondansetron__desc.Text;
         icon_state = "pill11";
     }
 
@@ -10894,8 +10895,8 @@ public partial class obj_item_reagent_containers_blood
     // tg: code/modules/reagents/reagent_containers/blood_pack.dm:2
     public obj_item_reagent_containers_blood()
     {
-        name = "blood pack";
-        desc = "Contains blood used for transfusion. Must be attached to an IV drip.";
+        name = Tt.obj_item_reagent_containers_blood.Text;
+        desc = Tt.obj_item_reagent_containers_blood__desc.Text;
         icon = Dm.resource("icons/obj/medical/bloodpack.dmi");
         icon_state = "bloodpack";
         volume = 200;
@@ -11061,8 +11062,8 @@ public partial class obj_item_reagent_containers_chem_pack
     // tg: code/modules/reagents/reagent_containers/chem_pack.dm:2
     public obj_item_reagent_containers_chem_pack()
     {
-        name = "intravenous medicine bag";
-        desc = "A plastic pressure bag, or 'chem pack', for IV administration of drugs. It is fitted with a thermosealing strip.";
+        name = Tt.obj_item_reagent_containers_chem_pack.Text;
+        desc = Tt.obj_item_reagent_containers_chem_pack__desc.Text;
         icon = Dm.resource("icons/obj/medical/bloodpack.dmi");
         icon_state = "chempack";
         volume = 100;
@@ -11089,8 +11090,8 @@ public partial class obj_item_reagent_containers_cooler_jug : obj_item_reagent_c
     // tg: code/modules/reagents/reagent_containers/cooler_jug.dm:2
     public obj_item_reagent_containers_cooler_jug()
     {
-        name = "cooler jug";
-        desc = "A huge, unwieldy jug. Serves as the life force for liquid coolers. It smells like freshly cooled plastic.";
+        name = Tt.obj_item_reagent_containers_cooler_jug.Text;
+        desc = Tt.obj_item_reagent_containers_cooler_jug__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical_tanks.dmi");
         icon_state = "cooler_jug";
         volume = 200;
@@ -11119,8 +11120,8 @@ public partial class obj_item_reagent_containers_cooler_jug_water : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cooler_jug.dm:18
     public obj_item_reagent_containers_cooler_jug_water()
     {
-        name = "water jug";
-        desc = "An elegant-looking water cooler jug. There's a water cooler out there, somewhere, waiting to be reunited with this. The jug's mouth smells intoxicatingly stale and metallic.";
+        name = Tt.obj_item_reagent_containers_cooler_jug_water.Text;
+        desc = Tt.obj_item_reagent_containers_cooler_jug_water__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cooler_jug.dm:20
@@ -11138,8 +11139,8 @@ public partial class obj_item_reagent_containers_cooler_jug_punch : obj_item_rea
     // tg: code/modules/reagents/reagent_containers/cooler_jug.dm:23
     public obj_item_reagent_containers_cooler_jug_punch()
     {
-        name = "punch jug";
-        desc = "A jug meant for storing fruit punch. It's covered in dozens of warning labels and scary-looking symbols you don't recognize. The smell of sweet punch sticks to the mouth of the jug.";
+        name = Tt.obj_item_reagent_containers_cooler_jug_punch.Text;
+        desc = Tt.obj_item_reagent_containers_cooler_jug_punch__desc.Text;
     }
 
     // tg: code/modules/reagents/reagent_containers/cooler_jug.dm:25
@@ -11157,8 +11158,8 @@ public partial class obj_item_reagent_containers_dropper
     // tg: code/modules/reagents/reagent_containers/dropper.dm:2
     public obj_item_reagent_containers_dropper()
     {
-        name = "dropper";
-        desc = "A dropper. Holds up to 5 units.";
+        name = Tt.obj_item_reagent_containers_dropper.Text;
+        desc = Tt.obj_item_reagent_containers_dropper__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "dropper0";
         inhand_icon_state = "dropper";
@@ -11196,8 +11197,8 @@ public partial class obj_item_reagent_containers_inhaler_canister
     // tg: code/modules/reagents/reagent_containers/inhaler.dm:213
     public obj_item_reagent_containers_inhaler_canister()
     {
-        name = "inhaler canister";
-        desc = "A small canister filled with aerosolized reagents for use in a inhaler.";
+        name = Tt.obj_item_reagent_containers_inhaler_canister.Text;
+        desc = Tt.obj_item_reagent_containers_inhaler_canister__desc.Text;
         w_class = 1;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "canister_generic";
@@ -11221,7 +11222,7 @@ public partial class obj_item_reagent_containers_inhaler_canister_salbutamol : o
     // tg: code/modules/reagents/reagent_containers/inhaler.dm:279
     public obj_item_reagent_containers_inhaler_canister_salbutamol()
     {
-        name = "salbutamol canister";
+        name = Tt.obj_item_reagent_containers_inhaler_canister_salbutamol.Text;
         icon_state = "canister_medical";
     }
 
@@ -11240,8 +11241,8 @@ public partial class obj_item_reagent_containers_inhaler_canister_albuterol : ob
     // tg: code/modules/reagents/reagent_containers/inhaler.dm:289
     public obj_item_reagent_containers_inhaler_canister_albuterol()
     {
-        name = "albuterol canister";
-        desc = "A small canister filled with aerosolized reagents for use in a inhaler. This one contains albuterol, a potent bronchodilator that can stop asthma attacks in their tracks.";
+        name = Tt.obj_item_reagent_containers_inhaler_canister_albuterol.Text;
+        desc = Tt.obj_item_reagent_containers_inhaler_canister_albuterol__desc.Text;
         icon_state = "canister_medical";
     }
 
@@ -11260,8 +11261,8 @@ public partial class obj_item_reagent_containers_inhaler_canister_albuterol_asth
     // tg: code/modules/reagents/reagent_containers/inhaler.dm:296
     public obj_item_reagent_containers_inhaler_canister_albuterol_asthma()
     {
-        name = "low-pressure albuterol canister";
-        desc = "A small canister filled with aerosolized reagents for use in a inhaler. This one contains albuterol, a potent bronchodilator that can stop asthma attacks in their tracks. It seems to be a lower-pressure variant, and can only hold 20u.";
+        name = Tt.obj_item_reagent_containers_inhaler_canister_albuterol_asthma.Text;
+        desc = Tt.obj_item_reagent_containers_inhaler_canister_albuterol_asthma__desc.Text;
         volume = 20;
     }
 
@@ -11285,8 +11286,8 @@ public partial class obj_item_reagent_containers_medigel
     // tg: code/modules/reagents/reagent_containers/medigel.dm:30
     public obj_item_reagent_containers_medigel()
     {
-        name = "medical gel";
-        desc = "A medical gel applicator bottle, designed for precision application, with an unscrewable cap.";
+        name = Tt.obj_item_reagent_containers_medigel.Text;
+        desc = Tt.obj_item_reagent_containers_medigel__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "medigel";
         inhand_icon_state = "spraycan";
@@ -11322,8 +11323,8 @@ public partial class obj_item_reagent_containers_medigel_libital : obj_item_reag
     // tg: code/modules/reagents/reagent_containers/medigel.dm:102
     public obj_item_reagent_containers_medigel_libital()
     {
-        name = "medical gel (libital)";
-        desc = "A medical gel applicator bottle, designed for precision application, with an unscrewable cap. This one contains libital, for treating cuts and bruises. Libital does minor liver damage. Diluted with granibitaluri.";
+        name = Tt.obj_item_reagent_containers_medigel_libital.Text;
+        desc = Tt.obj_item_reagent_containers_medigel_libital__desc.Text;
         icon_state = "brutegel";
     }
 
@@ -11342,8 +11343,8 @@ public partial class obj_item_reagent_containers_medigel_aiuri : obj_item_reagen
     // tg: code/modules/reagents/reagent_containers/medigel.dm:108
     public obj_item_reagent_containers_medigel_aiuri()
     {
-        name = "medical gel (aiuri)";
-        desc = "A medical gel applicator bottle, designed for precision application, with an unscrewable cap. This one contains aiuri, useful for treating burns. Aiuri does minor eye damage. Diluted with granibitaluri.";
+        name = Tt.obj_item_reagent_containers_medigel_aiuri.Text;
+        desc = Tt.obj_item_reagent_containers_medigel_aiuri__desc.Text;
         icon_state = "burngel";
     }
 
@@ -11362,8 +11363,8 @@ public partial class obj_item_reagent_containers_medigel_synthflesh
     // tg: code/modules/reagents/reagent_containers/medigel.dm:114
     public obj_item_reagent_containers_medigel_synthflesh()
     {
-        name = "medical gel (synthflesh)";
-        desc = "A medical gel applicator bottle, designed for precision application, with an unscrewable cap. This one contains synthflesh, a slightly toxic medicine capable of healing bruises, burns, and husks.";
+        name = Tt.obj_item_reagent_containers_medigel_synthflesh.Text;
+        desc = Tt.obj_item_reagent_containers_medigel_synthflesh__desc.Text;
         icon_state = "synthgel";
         list_reagents_purity = 1;
         amount_per_transfer_from_this = 60;
@@ -11386,8 +11387,8 @@ public partial class obj_item_reagent_containers_medigel_sterilizine : obj_item_
     // tg: code/modules/reagents/reagent_containers/medigel.dm:138
     public obj_item_reagent_containers_medigel_sterilizine()
     {
-        name = "sterilizer gel";
-        desc = "gel bottle loaded with non-toxic sterilizer. Useful in preparation for surgery.";
+        name = Tt.obj_item_reagent_containers_medigel_sterilizine.Text;
+        desc = Tt.obj_item_reagent_containers_medigel_sterilizine__desc.Text;
         icon_state = "medigel_blue";
         custom_price = 100;
     }

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_atmospherics_components;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,8 +60,8 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     public obj_machinery_atmospherics_components_unary_outlet_injector()
     {
         icon_state = "inje_map-3";
-        name = "air injector";
-        desc = "Has a valve and pump attached to it.";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_outlet_injector__desc.Text;
         use_power = 1;
         can_unwrench = 1;
         shift_underlay_only = 0;
@@ -116,7 +117,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:14
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_plasma_input()
     {
-        name = "plasma tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_plasma_input.Text;
     }
 }
 
@@ -127,7 +128,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:17
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_oxygen_input()
     {
-        name = "oxygen tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_oxygen_input.Text;
     }
 }
 
@@ -138,7 +139,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:20
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_nitrogen_input()
     {
-        name = "nitrogen tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_nitrogen_input.Text;
     }
 }
 
@@ -149,7 +150,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:23
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_mix_input()
     {
-        name = "mix tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_mix_input.Text;
     }
 }
 
@@ -160,7 +161,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:26
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_nitrous_input()
     {
-        name = "nitrous oxide tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_nitrous_input.Text;
     }
 }
 
@@ -171,7 +172,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:29
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_air_input()
     {
-        name = "air mix tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_air_input.Text;
     }
 }
 
@@ -182,7 +183,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:32
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_carbon_input()
     {
-        name = "carbon dioxide tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_carbon_input.Text;
     }
 }
 
@@ -193,7 +194,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:35
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_bz_input()
     {
-        name = "bz tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_bz_input.Text;
     }
 }
 
@@ -204,7 +205,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:38
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_freon_input()
     {
-        name = "freon tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_freon_input.Text;
     }
 }
 
@@ -215,7 +216,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:41
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_halon_input()
     {
-        name = "halon tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_halon_input.Text;
     }
 }
 
@@ -226,7 +227,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:44
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_healium_input()
     {
-        name = "healium tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_healium_input.Text;
     }
 }
 
@@ -237,7 +238,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:47
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_hydrogen_input()
     {
-        name = "hydrogen tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_hydrogen_input.Text;
     }
 }
 
@@ -248,7 +249,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:50
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_hypernoblium_input()
     {
-        name = "hypernoblium tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_hypernoblium_input.Text;
     }
 }
 
@@ -259,7 +260,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:53
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_miasma_input()
     {
-        name = "miasma tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_miasma_input.Text;
     }
 }
 
@@ -270,7 +271,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:56
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_nitrium_input()
     {
-        name = "nitrium tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_nitrium_input.Text;
     }
 }
 
@@ -281,7 +282,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:59
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_pluoxium_input()
     {
-        name = "pluoxium tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_pluoxium_input.Text;
     }
 }
 
@@ -292,7 +293,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:62
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_proto_nitrate_input()
     {
-        name = "proto-nitrate tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_proto_nitrate_input.Text;
     }
 }
 
@@ -303,7 +304,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:65
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_tritium_input()
     {
-        name = "tritium tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_tritium_input.Text;
     }
 }
 
@@ -314,7 +315,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:68
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_water_vapor_input()
     {
-        name = "water vapor tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_water_vapor_input.Text;
     }
 }
 
@@ -325,7 +326,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:71
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_zauker_input()
     {
-        name = "zauker tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_zauker_input.Text;
     }
 }
 
@@ -336,7 +337,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:74
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_helium_input()
     {
-        name = "helium tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_helium_input.Text;
     }
 }
 
@@ -347,7 +348,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:77
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_antinoblium_input()
     {
-        name = "antinoblium tank input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_antinoblium_input.Text;
     }
 }
 
@@ -358,7 +359,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     // tg: code/game/machinery/computer/atmos_computers/inlets.dm:80
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_incinerator_input()
     {
-        name = "incinerator chamber input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_incinerator_input.Text;
     }
 }
 
@@ -394,7 +395,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_ordnance_burn_chamber_input()
     {
         on = 0;
-        name = "ordnance burn chamber input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_ordnance_burn_chamber_input.Text;
     }
 }
 
@@ -406,7 +407,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     public obj_machinery_atmospherics_components_unary_outlet_injector_monitored_ordnance_freezer_chamber_input()
     {
         on = 0;
-        name = "ordnance freezer chamber input injector";
+        name = Tt.obj_machinery_atmospherics_components_unary_outlet_injector_monitored_ordnance_freezer_chamber_input.Text;
     }
 }
 
@@ -487,8 +488,8 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump
     public obj_machinery_atmospherics_components_unary_vent_pump()
     {
         icon_state = "vent_map-3";
-        name = "air vent";
-        desc = "Has a valve and pump attached to it.";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_vent_pump__desc.Text;
         construction_type = typeof(obj_item_pipe_directional_vent);
         use_power = 1;
         idle_power_usage = 15.000001f;
@@ -538,7 +539,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:11
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_plasma_output()
     {
-        name = "plasma tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_plasma_output.Text;
     }
 }
 
@@ -549,7 +550,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:14
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_oxygen_output()
     {
-        name = "oxygen tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_oxygen_output.Text;
     }
 }
 
@@ -560,7 +561,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:17
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_nitrogen_output()
     {
-        name = "nitrogen tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_nitrogen_output.Text;
     }
 }
 
@@ -571,7 +572,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:20
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_mix_output()
     {
-        name = "mix tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_mix_output.Text;
         on = 0;
     }
 }
@@ -583,7 +584,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:24
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_nitrous_output()
     {
-        name = "nitrous oxide tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_nitrous_output.Text;
     }
 }
 
@@ -594,7 +595,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:27
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_carbon_output()
     {
-        name = "carbon dioxide tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_carbon_output.Text;
     }
 }
 
@@ -605,7 +606,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:30
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_bz_output()
     {
-        name = "bz tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_bz_output.Text;
     }
 }
 
@@ -616,7 +617,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:33
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_freon_output()
     {
-        name = "freon tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_freon_output.Text;
     }
 }
 
@@ -627,7 +628,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:36
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_halon_output()
     {
-        name = "halon tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_halon_output.Text;
     }
 }
 
@@ -638,7 +639,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:39
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_healium_output()
     {
-        name = "healium tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_healium_output.Text;
     }
 }
 
@@ -649,7 +650,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:42
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_hydrogen_output()
     {
-        name = "hydrogen tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_hydrogen_output.Text;
     }
 }
 
@@ -660,7 +661,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:45
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_hypernoblium_output()
     {
-        name = "hypernoblium tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_hypernoblium_output.Text;
     }
 }
 
@@ -671,7 +672,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:48
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_miasma_output()
     {
-        name = "miasma tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_miasma_output.Text;
     }
 }
 
@@ -682,7 +683,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:51
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_nitrium_output()
     {
-        name = "nitrium tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_nitrium_output.Text;
     }
 }
 
@@ -693,7 +694,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:54
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_pluoxium_output()
     {
-        name = "pluoxium tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_pluoxium_output.Text;
     }
 }
 
@@ -704,7 +705,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:57
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_proto_nitrate_output()
     {
-        name = "proto-nitrate tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_proto_nitrate_output.Text;
     }
 }
 
@@ -715,7 +716,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:60
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_tritium_output()
     {
-        name = "tritium tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_tritium_output.Text;
     }
 }
 
@@ -726,7 +727,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:63
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_water_vapor_output()
     {
-        name = "water vapor tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_water_vapor_output.Text;
     }
 }
 
@@ -737,7 +738,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:66
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_zauker_output()
     {
-        name = "zauker tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_zauker_output.Text;
     }
 }
 
@@ -748,7 +749,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:69
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_helium_output()
     {
-        name = "helium tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_helium_output.Text;
     }
 }
 
@@ -759,7 +760,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:72
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_antinoblium_output()
     {
-        name = "antinoblium tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_antinoblium_output.Text;
     }
 }
 
@@ -770,7 +771,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:75
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_incinerator_output()
     {
-        name = "incinerator chamber output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_incinerator_output.Text;
     }
 }
 
@@ -781,7 +782,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:78
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_ordnance_burn_chamber_output()
     {
-        name = "ordnance burn chamber output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_ordnance_burn_chamber_output.Text;
     }
 }
 
@@ -792,7 +793,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_sipho
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:81
     public obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_ordnance_freezer_chamber_output()
     {
-        name = "ordnance freezer chamber output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_siphon_monitored_ordnance_freezer_chamber_output.Text;
     }
 }
 
@@ -863,7 +864,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_high_
     // tg: code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:363
     public obj_machinery_atmospherics_components_unary_vent_pump_high_volume()
     {
-        name = "large air vent";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_high_volume.Text;
         power_channel = 1;
     }
 }
@@ -901,7 +902,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump_high_
     // tg: code/game/machinery/computer/atmos_computers/outlets.dm:94
     public obj_machinery_atmospherics_components_unary_vent_pump_high_volume_siphon_monitored_air_output()
     {
-        name = "air mix tank output inlet";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_pump_high_volume_siphon_monitored_air_output.Text;
     }
 }
 
@@ -1099,8 +1100,8 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus
         icon = Dm.resource("icons/obj/machines/atmospherics/hypertorus.dmi");
         icon_state = "core";
         base_icon_state = "core";
-        name = "thermomachine";
-        desc = "Heats or cools gas in connected pipes.";
+        name = Tt.obj_machinery_atmospherics_components_unary_hypertorus.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_hypertorus__desc.Text;
         anchored = 1;
         density = 1;
         resistance_flags = 243;
@@ -1195,8 +1196,8 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_fuel
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:73
     public obj_machinery_atmospherics_components_unary_hypertorus_fuel_input()
     {
-        name = Dm.text("\\improper HFR fuel input port");
-        desc = "Input port for the Hypertorus Fusion Reactor, designed to take in fuels with the optimal fuel mix being a 50/50 split.";
+        name = Tt.obj_machinery_atmospherics_components_unary_hypertorus_fuel_input.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_hypertorus_fuel_input__desc.Text;
         icon_state = "fuel_input";
         base_icon_state = "fuel_input";
         circuit = typeof(obj_item_circuitboard_machine_HFR_fuel_input);
@@ -1210,8 +1211,8 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_wast
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:80
     public obj_machinery_atmospherics_components_unary_hypertorus_waste_output()
     {
-        name = Dm.text("\\improper HFR waste output port");
-        desc = "Waste port for the Hypertorus Fusion Reactor, designed to output the hot waste gases coming from the core of the machine.";
+        name = Tt.obj_machinery_atmospherics_components_unary_hypertorus_waste_output.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_hypertorus_waste_output__desc.Text;
         icon_state = "waste_output";
         base_icon_state = "waste_output";
         circuit = typeof(obj_item_circuitboard_machine_HFR_waste_output);
@@ -1225,8 +1226,8 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_mode
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:87
     public obj_machinery_atmospherics_components_unary_hypertorus_moderator_input()
     {
-        name = Dm.text("\\improper HFR moderator input port");
-        desc = "Moderator port for the Hypertorus Fusion Reactor, designed to move gases inside the machine to cool and control the flow of the reaction.";
+        name = Tt.obj_machinery_atmospherics_components_unary_hypertorus_moderator_input.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_hypertorus_moderator_input__desc.Text;
         icon_state = "moderator_input";
         base_icon_state = "moderator_input";
         circuit = typeof(obj_item_circuitboard_machine_HFR_moderator_input);
@@ -1262,8 +1263,8 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump
     // tg: code/modules/atmospherics/machinery/components/unary_devices/airlock_pump.dm:22
     public obj_machinery_atmospherics_components_unary_airlock_pump()
     {
-        name = "external airlock pump";
-        desc = "A pump for cycling an external airlock controlled by the connected doors.";
+        name = Tt.obj_machinery_atmospherics_components_unary_airlock_pump.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_airlock_pump__desc.Text;
         icon = Dm.resource("icons/obj/machines/atmospherics/unary_devices.dmi");
         icon_state = "airlock_pump";
         pipe_state = "airlock_pump";
@@ -1333,8 +1334,8 @@ public partial class obj_machinery_atmospherics_components_unary_heat_exchanger
     public obj_machinery_atmospherics_components_unary_heat_exchanger()
     {
         icon_state = "he1";
-        name = "heat exchanger";
-        desc = "Exchanges heat between two input gases. Set up for fast heat transfer.";
+        name = Tt.obj_machinery_atmospherics_components_unary_heat_exchanger.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_heat_exchanger__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         layer = 2.5f;
@@ -1374,8 +1375,8 @@ public partial class obj_machinery_atmospherics_components_unary_passive_vent
     public obj_machinery_atmospherics_components_unary_passive_vent()
     {
         icon_state = "passive_vent_map-3";
-        name = "passive vent";
-        desc = "It is an open vent.";
+        name = Tt.obj_machinery_atmospherics_components_unary_passive_vent.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_passive_vent__desc.Text;
         can_unwrench = 1;
         hide = 1;
         layer = 2.46f;
@@ -1421,8 +1422,8 @@ public partial class obj_machinery_atmospherics_components_unary_portables_conne
     public obj_machinery_atmospherics_components_unary_portables_connector()
     {
         icon_state = "connector_map-3";
-        name = "connector port";
-        desc = "For connecting portables devices related to atmospherics control.";
+        name = Tt.obj_machinery_atmospherics_components_unary_portables_connector.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_portables_connector__desc.Text;
         can_unwrench = 1;
         use_power = 0;
         layer = 2.48f;
@@ -1510,8 +1511,8 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine
     // tg: code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:4
     public obj_machinery_atmospherics_components_unary_thermomachine()
     {
-        name = "Temperature control unit";
-        desc = "Heats or cools gas in connected pipes.";
+        name = Tt.obj_machinery_atmospherics_components_unary_thermomachine.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_thermomachine__desc.Text;
         icon = Dm.resource("icons/map_icons/objects.dmi");
         icon_state = "/obj/machinery/atmospherics/components/unary/thermomachine";
         post_init_icon_state = "thermo_base";
@@ -1607,7 +1608,7 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine_f
     // tg: code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:368
     public obj_machinery_atmospherics_components_unary_thermomachine_freezer_on_coldroom()
     {
-        name = "Cold room temperature control unit";
+        name = Tt.obj_machinery_atmospherics_components_unary_thermomachine_freezer_on_coldroom.Text;
         icon_state = "/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/coldroom";
         greyscale_colors = "#00FFFF";
     }
@@ -1697,8 +1698,8 @@ public partial class obj_machinery_atmospherics_components_unary_vent_scrubber
     public obj_machinery_atmospherics_components_unary_vent_scrubber()
     {
         icon_state = "scrub_map-3";
-        name = "air scrubber";
-        desc = "Has a valve and pump attached to it.";
+        name = Tt.obj_machinery_atmospherics_components_unary_vent_scrubber.Text;
+        desc = Tt.obj_machinery_atmospherics_components_unary_vent_scrubber__desc.Text;
         construction_type = typeof(obj_item_pipe_directional_scrubber);
         use_power = 1;
         idle_power_usage = 10;
@@ -1804,8 +1805,8 @@ public partial class obj_machinery_atmospherics_components_tank
     // tg: code/modules/atmospherics/machinery/components/tank.dm:4
     public obj_machinery_atmospherics_components_tank()
     {
-        name = "pressure tank";
-        desc = "A large vessel containing pressurized gas.";
+        name = Tt.obj_machinery_atmospherics_components_tank.Text;
+        desc = Tt.obj_machinery_atmospherics_components_tank__desc.Text;
         icon = Dm.resource("icons/map_icons/objects.dmi");
         icon_state = "/obj/machinery/atmospherics/components/tank";
         post_init_icon_state = "canister-0";
@@ -1842,7 +1843,7 @@ public partial class obj_machinery_atmospherics_components_tank_air
     // tg: code/modules/atmospherics/machinery/components/tank.dm:456
     public obj_machinery_atmospherics_components_tank_air()
     {
-        name = "pressure tank (Air)";
+        name = Tt.obj_machinery_atmospherics_components_tank_air.Text;
         flags_1 = 262144;
     }
 }
@@ -2163,8 +2164,8 @@ public partial class obj_machinery_atmospherics_components_binary_circulator
     // tg: code/modules/atmospherics/machinery/components/binary_devices/circulator.dm:5
     public obj_machinery_atmospherics_components_binary_circulator()
     {
-        name = "circulator/heat exchanger";
-        desc = "A gas circulator pump and heat exchanger.";
+        name = Tt.obj_machinery_atmospherics_components_binary_circulator.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_circulator__desc.Text;
         icon_state = "circ_base";
         pipe_flags = 6;
         vent_movement = 4;
@@ -2199,8 +2200,8 @@ public partial class obj_machinery_atmospherics_components_binary_dp_vent_pump
     {
         icon = Dm.resource("icons/obj/machines/atmospherics/unary_devices.dmi");
         icon_state = "dpvent_map-3";
-        name = "dual-port air vent";
-        desc = "Has a valve and pump attached to it. There are two ports.";
+        name = Tt.obj_machinery_atmospherics_components_binary_dp_vent_pump.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_dp_vent_pump__desc.Text;
         hide = 1;
     }
 }
@@ -2212,7 +2213,7 @@ public partial class obj_machinery_atmospherics_components_binary_dp_vent_pump_h
     // tg: code/modules/atmospherics/machinery/components/binary_devices/dp_vent_pump.dm:103
     public obj_machinery_atmospherics_components_binary_dp_vent_pump_high_volume()
     {
-        name = "large dual-port air vent";
+        name = Tt.obj_machinery_atmospherics_components_binary_dp_vent_pump_high_volume.Text;
     }
 }
 
@@ -2379,8 +2380,8 @@ public partial class obj_machinery_atmospherics_components_binary_passive_gate
     public obj_machinery_atmospherics_components_binary_passive_gate()
     {
         icon_state = "passgate_map-3";
-        name = "passive gate";
-        desc = "A one-way air valve that does not require power. Passes gas when the output pressure is lower than the target pressure.";
+        name = Tt.obj_machinery_atmospherics_components_binary_passive_gate.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_passive_gate__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         interaction_flags_machine = 30;
@@ -2427,8 +2428,8 @@ public partial class obj_machinery_atmospherics_components_binary_pressure_valve
     public obj_machinery_atmospherics_components_binary_pressure_valve()
     {
         icon_state = "pvalve_map-3";
-        name = "pressure gate";
-        desc = "An activable one way valve that let gas pass through if the pressure on the input side is higher than the set pressure.";
+        name = Tt.obj_machinery_atmospherics_components_binary_pressure_valve.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_pressure_valve__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         construction_type = typeof(obj_item_pipe_directional);
@@ -2509,8 +2510,8 @@ public partial class obj_machinery_atmospherics_components_binary_pump
     public obj_machinery_atmospherics_components_binary_pump()
     {
         icon_state = "pump_map-3";
-        name = "pressure pump";
-        desc = "A pump that moves gas by pressure.";
+        name = Tt.obj_machinery_atmospherics_components_binary_pump.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_pump__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         construction_type = typeof(obj_item_pipe_directional);
@@ -3911,7 +3912,7 @@ public partial class obj_machinery_atmospherics_components_binary_pump_on_scrubb
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_components_binary_pump_on_scrubbers.Text;
     }
 }
 
@@ -4043,7 +4044,7 @@ public partial class obj_machinery_atmospherics_components_binary_pump_on_supply
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_components_binary_pump_on_supply.Text;
     }
 }
 
@@ -5489,7 +5490,7 @@ public partial class obj_machinery_atmospherics_components_binary_pump_off_scrub
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_components_binary_pump_off_scrubbers.Text;
     }
 }
 
@@ -5621,7 +5622,7 @@ public partial class obj_machinery_atmospherics_components_binary_pump_off_suppl
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_components_binary_pump_off_supply.Text;
     }
 }
 
@@ -5758,8 +5759,8 @@ public partial class obj_machinery_atmospherics_components_binary_temperature_ga
     public obj_machinery_atmospherics_components_binary_temperature_gate()
     {
         icon_state = "tgate_map-3";
-        name = "temperature gate";
-        desc = "An activable gate that compares the input temperature with the interface set temperature to check if the gas can flow from the input side to the output side or not.";
+        name = Tt.obj_machinery_atmospherics_components_binary_temperature_gate.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_temperature_gate__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         construction_type = typeof(obj_item_pipe_directional);
@@ -5803,8 +5804,8 @@ public partial class obj_machinery_atmospherics_components_binary_temperature_pu
     public obj_machinery_atmospherics_components_binary_temperature_pump()
     {
         icon_state = "tpump_map-3";
-        name = "temperature pump";
-        desc = "A pump that moves heat from one pipeline to another. The input will get cooler, and the output will get hotter.";
+        name = Tt.obj_machinery_atmospherics_components_binary_temperature_pump.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_temperature_pump__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         construction_type = typeof(obj_item_pipe_directional);
@@ -5885,8 +5886,8 @@ public partial class obj_machinery_atmospherics_components_binary_valve
     public obj_machinery_atmospherics_components_binary_valve()
     {
         icon_state = "mvalve_map-3";
-        name = "manual valve";
-        desc = "A pipe with a valve that can be used to disable flow of gas through it.";
+        name = Tt.obj_machinery_atmospherics_components_binary_valve.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_valve__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         interaction_flags_machine = 3;
@@ -5908,8 +5909,8 @@ public partial class obj_machinery_atmospherics_components_binary_valve_digital
     public obj_machinery_atmospherics_components_binary_valve_digital()
     {
         icon_state = "dvalve_map-3";
-        name = "digital valve";
-        desc = "A digitally controlled valve.";
+        name = Tt.obj_machinery_atmospherics_components_binary_valve_digital.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_valve_digital__desc.Text;
         valve_type = "d";
         pipe_state = "dvalve";
         interaction_flags_machine = 27;
@@ -6046,8 +6047,8 @@ public partial class obj_machinery_atmospherics_components_binary_volume_pump
     public obj_machinery_atmospherics_components_binary_volume_pump()
     {
         icon_state = "volpump_map-3";
-        name = "volume pump";
-        desc = "A pump that moves gas by volume.";
+        name = Tt.obj_machinery_atmospherics_components_binary_volume_pump.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_volume_pump__desc.Text;
         can_unwrench = 1;
         shift_underlay_only = 0;
         construction_type = typeof(obj_item_pipe_directional);
@@ -6134,8 +6135,8 @@ public partial class obj_machinery_atmospherics_components_binary_crystallizer
         icon = Dm.resource("icons/obj/machines/atmospherics/machines.dmi");
         icon_state = "crystallizer-off";
         base_icon_state = "crystallizer";
-        name = "crystallizer";
-        desc = "Used to crystallize or solidify gases.";
+        name = Tt.obj_machinery_atmospherics_components_binary_crystallizer.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_crystallizer__desc.Text;
         layer = 4.1f;
         density = 1;
         max_integrity = 300;
@@ -6162,8 +6163,8 @@ public partial class obj_machinery_atmospherics_components_binary_tank_compresso
     // tg: code/modules/research/ordnance/tank_compressor.dm:6
     public obj_machinery_atmospherics_components_binary_tank_compressor()
     {
-        name = "Tank Compressor";
-        desc = "Heavy duty shielded air compressor designed to pressurize tanks above the safe limit.";
+        name = Tt.obj_machinery_atmospherics_components_binary_tank_compressor.Text;
+        desc = Tt.obj_machinery_atmospherics_components_binary_tank_compressor__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_tank_compressor);
         icon = Dm.resource("icons/obj/machines/research.dmi");
         base_icon_state = "tank_compressor";
@@ -6213,8 +6214,8 @@ public partial class obj_machinery_atmospherics_components_trinary_filter
     {
         icon_state = "filter_off-0";
         density = 0;
-        name = "gas filter";
-        desc = "Very useful for filtering gasses.";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter.Text;
+        desc = Tt.obj_machinery_atmospherics_components_trinary_filter__desc.Text;
         can_unwrench = 1;
         construction_type = typeof(obj_item_pipe_trinary_flippable_filter);
         pipe_state = "filter";
@@ -6391,7 +6392,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:230
     public obj_machinery_atmospherics_components_trinary_filter_atmos_n2()
     {
-        name = "nitrogen filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_n2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:231
@@ -6409,7 +6410,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:234
     public obj_machinery_atmospherics_components_trinary_filter_atmos_o2()
     {
-        name = "oxygen filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_o2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:235
@@ -6427,7 +6428,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:238
     public obj_machinery_atmospherics_components_trinary_filter_atmos_co2()
     {
-        name = "carbon dioxide filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_co2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:239
@@ -6445,7 +6446,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:242
     public obj_machinery_atmospherics_components_trinary_filter_atmos_n2o()
     {
-        name = "nitrous oxide filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_n2o.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:243
@@ -6463,7 +6464,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:246
     public obj_machinery_atmospherics_components_trinary_filter_atmos_plasma()
     {
-        name = "plasma filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_plasma.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:247
@@ -6481,7 +6482,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:250
     public obj_machinery_atmospherics_components_trinary_filter_atmos_bz()
     {
-        name = "bz filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_bz.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:251
@@ -6499,7 +6500,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:254
     public obj_machinery_atmospherics_components_trinary_filter_atmos_freon()
     {
-        name = "freon filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_freon.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:255
@@ -6517,7 +6518,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:258
     public obj_machinery_atmospherics_components_trinary_filter_atmos_halon()
     {
-        name = "halon filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_halon.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:259
@@ -6535,7 +6536,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:262
     public obj_machinery_atmospherics_components_trinary_filter_atmos_healium()
     {
-        name = "healium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_healium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:263
@@ -6553,7 +6554,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:266
     public obj_machinery_atmospherics_components_trinary_filter_atmos_h2()
     {
-        name = "hydrogen filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_h2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:267
@@ -6571,7 +6572,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:270
     public obj_machinery_atmospherics_components_trinary_filter_atmos_hypernoblium()
     {
-        name = "hyper-noblium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_hypernoblium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:271
@@ -6589,7 +6590,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:274
     public obj_machinery_atmospherics_components_trinary_filter_atmos_miasma()
     {
-        name = "miasma filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_miasma.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:275
@@ -6607,7 +6608,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:278
     public obj_machinery_atmospherics_components_trinary_filter_atmos_no2()
     {
-        name = "nitrium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_no2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:279
@@ -6625,7 +6626,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:282
     public obj_machinery_atmospherics_components_trinary_filter_atmos_pluoxium()
     {
-        name = "pluoxium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_pluoxium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:283
@@ -6643,7 +6644,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:286
     public obj_machinery_atmospherics_components_trinary_filter_atmos_proto_nitrate()
     {
-        name = "proto-nitrate filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_proto_nitrate.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:287
@@ -6661,7 +6662,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:290
     public obj_machinery_atmospherics_components_trinary_filter_atmos_tritium()
     {
-        name = "tritium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_tritium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:291
@@ -6679,7 +6680,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:294
     public obj_machinery_atmospherics_components_trinary_filter_atmos_h2o()
     {
-        name = "water vapor filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_h2o.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:295
@@ -6697,7 +6698,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:298
     public obj_machinery_atmospherics_components_trinary_filter_atmos_zauker()
     {
-        name = "zauker filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_zauker.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:299
@@ -6715,7 +6716,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:302
     public obj_machinery_atmospherics_components_trinary_filter_atmos_helium()
     {
-        name = "helium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_helium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:303
@@ -6733,7 +6734,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:306
     public obj_machinery_atmospherics_components_trinary_filter_atmos_antinoblium()
     {
-        name = "anti-noblium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_antinoblium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:307
@@ -6763,7 +6764,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:314
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_n2()
     {
-        name = "nitrogen filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_n2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:315
@@ -6781,7 +6782,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:318
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_o2()
     {
-        name = "oxygen filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_o2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:319
@@ -6799,7 +6800,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:322
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_co2()
     {
-        name = "carbon dioxide filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_co2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:323
@@ -6817,7 +6818,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:326
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_n2o()
     {
-        name = "nitrous oxide filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_n2o.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:327
@@ -6835,7 +6836,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:330
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_plasma()
     {
-        name = "plasma filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_plasma.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:331
@@ -6853,7 +6854,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:334
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_bz()
     {
-        name = "bz filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_bz.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:335
@@ -6871,7 +6872,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:338
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_freon()
     {
-        name = "freon filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_freon.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:339
@@ -6889,7 +6890,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:342
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_halon()
     {
-        name = "halon filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_halon.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:343
@@ -6907,7 +6908,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:346
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_healium()
     {
-        name = "healium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_healium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:347
@@ -6925,7 +6926,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:350
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_h2()
     {
-        name = "hydrogen filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_h2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:351
@@ -6943,7 +6944,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:354
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_hypernoblium()
     {
-        name = "hyper-noblium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_hypernoblium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:355
@@ -6961,7 +6962,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:358
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_miasma()
     {
-        name = "miasma filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_miasma.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:359
@@ -6979,7 +6980,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:362
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_no2()
     {
-        name = "nitrium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_no2.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:363
@@ -6997,7 +6998,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:366
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_pluoxium()
     {
-        name = "pluoxium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_pluoxium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:367
@@ -7015,7 +7016,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:370
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_proto_nitrate()
     {
-        name = "proto-nitrate filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_proto_nitrate.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:371
@@ -7033,7 +7034,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:374
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_tritium()
     {
-        name = "tritium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_tritium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:375
@@ -7051,7 +7052,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:378
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_h2o()
     {
-        name = "water vapor filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_h2o.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:379
@@ -7069,7 +7070,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:382
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_zauker()
     {
-        name = "zauker filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_zauker.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:383
@@ -7087,7 +7088,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:386
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_helium()
     {
-        name = "helium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_helium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:387
@@ -7105,7 +7106,7 @@ public partial class obj_machinery_atmospherics_components_trinary_filter_atmos_
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:390
     public obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_antinoblium()
     {
-        name = "anti-noblium filter";
+        name = Tt.obj_machinery_atmospherics_components_trinary_filter_atmos_flipped_antinoblium.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:391
@@ -7140,8 +7141,8 @@ public partial class obj_machinery_atmospherics_components_trinary_mixer
     {
         icon_state = "mixer_off-0";
         density = 0;
-        name = "gas mixer";
-        desc = "Very useful for mixing gasses.";
+        name = Tt.obj_machinery_atmospherics_components_trinary_mixer.Text;
+        desc = Tt.obj_machinery_atmospherics_components_trinary_mixer__desc.Text;
         can_unwrench = 1;
         construction_type = typeof(obj_item_pipe_trinary_flippable);
         pipe_state = "mixer";
@@ -7288,7 +7289,7 @@ public partial class obj_machinery_atmospherics_components_trinary_mixer_airmix 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:236
     public obj_machinery_atmospherics_components_trinary_mixer_airmix()
     {
-        name = "air mixer";
+        name = Tt.obj_machinery_atmospherics_components_trinary_mixer_airmix.Text;
         icon_state = "mixer_on-0";
         node1_concentration = 0.79f;
         node2_concentration = 0.21f;

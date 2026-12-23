@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_organ;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,8 +17,8 @@ public partial class obj_item_organ_lungs_carp
     // tg: code/game/machinery/dna_infuser/organ_sets/carp_organs.dm:20
     public obj_item_organ_lungs_carp()
     {
-        name = "mutated carp-lungs";
-        desc = "Carp DNA infused into what was once some normal lungs.";
+        name = Tt.obj_item_organ_lungs_carp.Text;
+        desc = Tt.obj_item_organ_lungs_carp__desc.Text;
         safe_oxygen_min = 0;
         safe_oxygen_max = 15;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
@@ -46,8 +47,8 @@ public partial class obj_item_organ_lungs_fish
     // tg: code/game/machinery/dna_infuser/organ_sets/fish_organs.dm:286
     public obj_item_organ_lungs_fish()
     {
-        name = "mutated gills";
-        desc = "Fish DNA infused on what once was a normal pair of lungs that now require spacemen to breathe water vapor, or keep themselves covered in water.";
+        name = Tt.obj_item_organ_lungs_fish.Text;
+        desc = Tt.obj_item_organ_lungs_fish__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/infuser_organs.dmi");
         icon_state = "gills";
         breath_noise = "the dribbling of water";
@@ -73,8 +74,8 @@ public partial class obj_item_organ_lungs_fish_amphibious
     // tg: code/game/machinery/dna_infuser/organ_sets/fish_organs.dm:372
     public obj_item_organ_lungs_fish_amphibious()
     {
-        name = "mutated semi-aquatic lungs";
-        desc = "DNA from an amphibious or semi-aquatic creature infused on a pair lungs. Enjoy breathing underwater without drowning outside water.";
+        name = Tt.obj_item_organ_lungs_fish_amphibious.Text;
+        desc = Tt.obj_item_organ_lungs_fish_amphibious__desc.Text;
         safe_oxygen_min = 16;
         has_gills = 0;
     }
@@ -87,7 +88,7 @@ public partial class obj_item_organ_lungs_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:88
     public obj_item_organ_lungs_fly()
     {
-        desc = "You have no idea what the hell this is, or how it manages to keep something alive in any capacity.";
+        desc = Tt.obj_item_organ_lungs_fly__desc.Text;
     }
 }
 
@@ -98,8 +99,8 @@ public partial class obj_item_organ_lungs_lavaland
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1058
     public obj_item_organ_lungs_lavaland()
     {
-        name = "blackened frilled lungs";
-        desc = "Exposure to the necropolis has mutated these lungs to breathe the air of Indecipheres, the lava-covered moon.";
+        name = Tt.obj_item_organ_lungs_lavaland.Text;
+        desc = Tt.obj_item_organ_lungs_lavaland__desc.Text;
         icon_state = "lungs-ashwalker";
         breath_noise = "a throbbing smoke-like hiss";
     }
@@ -112,8 +113,8 @@ public partial class obj_item_organ_lungs_lavaland_goliath
     // tg: code/game/machinery/dna_infuser/organ_sets/goliath_organs.dm:40
     public obj_item_organ_lungs_lavaland_goliath()
     {
-        name = "mutated goliath-lungs";
-        desc = "goliath DNA infused into what was once some normal lungs.";
+        name = Tt.obj_item_organ_lungs_lavaland_goliath.Text;
+        desc = Tt.obj_item_organ_lungs_lavaland_goliath__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/lungs/lavaland/goliath";
         post_init_icon_state = "lungs";
@@ -133,8 +134,8 @@ public partial class obj_item_organ_lungs_corrupt
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:228
     public obj_item_organ_lungs_corrupt()
     {
-        name = "corrupt lungs";
-        desc = "Some things SHOULD be drowned in tar.";
+        name = Tt.obj_item_organ_lungs_corrupt.Text;
+        desc = Tt.obj_item_organ_lungs_corrupt__desc.Text;
         organ_flags = 4225;
         breath_noise = "SECRET SONGS OF THE BREAKING OF THE MAKING OF THE WAKING FROM THE-";
     }
@@ -154,8 +155,8 @@ public partial class obj_item_organ_lungs_plasmaman : obj_item_organ_lungs
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:950
     public obj_item_organ_lungs_plasmaman()
     {
-        name = "plasma filter";
-        desc = "A spongy rib-shaped mass for filtering plasma from the air.";
+        name = Tt.obj_item_organ_lungs_plasmaman.Text;
+        desc = Tt.obj_item_organ_lungs_plasmaman__desc.Text;
         icon_state = "lungs-plasma";
         breath_noise = "a crackle, like crushed foam";
         safe_oxygen_min = 0;
@@ -180,8 +181,8 @@ public partial class obj_item_organ_lungs_plasmaman_plasmaman_smoker : obj_item_
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:962
     public obj_item_organ_lungs_plasmaman_plasmaman_smoker()
     {
-        name = "smoker plasma filter";
-        desc = "A plasma filter that look discolored, a result from smoking a lot.";
+        name = Tt.obj_item_organ_lungs_plasmaman_plasmaman_smoker.Text;
+        desc = Tt.obj_item_organ_lungs_plasmaman_plasmaman_smoker__desc.Text;
         icon_state = "lungs_plasma_smoker";
         breath_noise = "a wheezing crackle, like crushed foam";
         maxHealth = 75;
@@ -196,8 +197,8 @@ public partial class obj_item_organ_lungs_slime
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:970
     public obj_item_organ_lungs_slime()
     {
-        name = "slime vacuole";
-        desc = "A large organelle designed to store oxygen and other important gasses.";
+        name = Tt.obj_item_organ_lungs_slime.Text;
+        desc = Tt.obj_item_organ_lungs_slime__desc.Text;
         breath_noise = "a low burbling";
         safe_plasma_max = 0;
     }
@@ -212,8 +213,8 @@ public partial class obj_item_organ_lungs_cybernetic
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:990
     public obj_item_organ_lungs_cybernetic()
     {
-        name = "basic cybernetic lungs";
-        desc = "A basic cybernetic version of the lungs found in traditional humanoid entities.";
+        name = Tt.obj_item_organ_lungs_cybernetic.Text;
+        desc = Tt.obj_item_organ_lungs_cybernetic__desc.Text;
         failing_desc = "seems to be broken.";
         icon_state = "lungs-c";
         breath_noise = "a steady whirr";
@@ -236,8 +237,8 @@ public partial class obj_item_organ_lungs_cybernetic_tier2 : obj_item_organ_lung
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1011
     public obj_item_organ_lungs_cybernetic_tier2()
     {
-        name = "cybernetic lungs";
-        desc = "A cybernetic version of the lungs found in traditional humanoid entities. Allows for greater intakes of oxygen than organic lungs, requiring slightly less pressure.";
+        name = Tt.obj_item_organ_lungs_cybernetic_tier2.Text;
+        desc = Tt.obj_item_organ_lungs_cybernetic_tier2__desc.Text;
         icon_state = "lungs-c-u";
         maxHealth = 150;
         safe_oxygen_min = 13;
@@ -252,8 +253,8 @@ public partial class obj_item_organ_lungs_cybernetic_tier3 : obj_item_organ_lung
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1019
     public obj_item_organ_lungs_cybernetic_tier3()
     {
-        name = "upgraded cybernetic lungs";
-        desc = "A more advanced version of the stock cybernetic lungs. Features the ability to filter out lower levels of plasma and carbon dioxide.";
+        name = Tt.obj_item_organ_lungs_cybernetic_tier3.Text;
+        desc = Tt.obj_item_organ_lungs_cybernetic_tier3__desc.Text;
         icon_state = "lungs-c-u2";
         safe_plasma_max = 20;
         safe_co2_max = 20;
@@ -280,8 +281,8 @@ public partial class obj_item_organ_lungs_cybernetic_surplus
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1034
     public obj_item_organ_lungs_cybernetic_surplus()
     {
-        name = "surplus prosthetic lungs";
-        desc = "Two fragile, inflatable sacks of air that only barely mimic the function of human lungs. Offer no protection against EMPs.";
+        name = Tt.obj_item_organ_lungs_cybernetic_surplus.Text;
+        desc = Tt.obj_item_organ_lungs_cybernetic_surplus__desc.Text;
         breath_noise = "a concerningly unstable scratchy whirr. You <b>shouldn't touch this</b> while it's running";
         icon_state = "lungs-c-s";
         maxHealth = 35;
@@ -296,8 +297,8 @@ public partial class obj_item_organ_lungs_ghost : obj_item_organ_lungs
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1051
     public obj_item_organ_lungs_ghost()
     {
-        name = "ghost lungs";
-        desc = "No one knows what this is even supposed to breathe.";
+        name = Tt.obj_item_organ_lungs_ghost.Text;
+        desc = Tt.obj_item_organ_lungs_ghost__desc.Text;
         icon_state = "lungs-ghost";
         movement_type = 16;
         organ_flags = 16513;
@@ -311,8 +312,8 @@ public partial class obj_item_organ_lungs_ethereal
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1151
     public obj_item_organ_lungs_ethereal()
     {
-        name = "aeration reticulum";
-        desc = "These exotic lungs seem crunchier than most.";
+        name = Tt.obj_item_organ_lungs_ethereal.Text;
+        desc = Tt.obj_item_organ_lungs_ethereal__desc.Text;
         icon_state = "lungs_ethereal";
         breath_noise = "a low fluorescent hum";
         heat_level_1_threshold = 423.15f;
@@ -328,8 +329,8 @@ public partial class obj_item_organ_lungs_ethereal_ethereal_smoker : obj_item_or
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1160
     public obj_item_organ_lungs_ethereal_ethereal_smoker()
     {
-        name = "smoker aeration reticulum";
-        desc = "A pair of exotic lungs that look pale and sickly, a result from smoking a lot.";
+        name = Tt.obj_item_organ_lungs_ethereal_ethereal_smoker.Text;
+        desc = Tt.obj_item_organ_lungs_ethereal_ethereal_smoker__desc.Text;
         icon_state = "lungs_ethereal_smoker";
         breath_noise = "a spotty hum, like a broken lightbulb";
         maxHealth = 75;
@@ -344,8 +345,8 @@ public partial class obj_item_organ_lungs_pod : obj_item_organ_lungs
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1179
     public obj_item_organ_lungs_pod()
     {
-        name = "pod vacuole";
-        desc = "A large organelle designed to store oxygen and other important gasses.";
+        name = Tt.obj_item_organ_lungs_pod.Text;
+        desc = Tt.obj_item_organ_lungs_pod__desc.Text;
         breath_noise = "a humid hiss";
         foodtype_flags = 524294;
         color = "#32CD32";
@@ -359,8 +360,8 @@ public partial class obj_item_organ_lungs_evolved : obj_item_organ_lungs
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1186
     public obj_item_organ_lungs_evolved()
     {
-        name = "evolved lungs";
-        desc = "A pair of lungs, with an organic filtering system and a stronger musculature.";
+        name = Tt.obj_item_organ_lungs_evolved.Text;
+        desc = Tt.obj_item_organ_lungs_evolved__desc.Text;
         icon_state = "lungs-evolved";
         safe_plasma_max = 8;
         safe_co2_max = 20;
@@ -383,8 +384,8 @@ public partial class obj_item_organ_fangs
     // tg: code/modules/surgery/organs/internal/fangs/_fangs.dm:2
     public obj_item_organ_fangs()
     {
-        name = "fangs";
-        desc = "Big pointy fangs. Used for biting.";
+        name = Tt.obj_item_organ_fangs.Text;
+        desc = Tt.obj_item_organ_fangs__desc.Text;
         icon_state = "fangs";
         zone = "mouth";
         slot = "fangs";
@@ -407,8 +408,8 @@ public partial class obj_item_organ_fangs_carp
     // tg: code/game/machinery/dna_infuser/organ_sets/carp_organs.dm:40
     public obj_item_organ_fangs_carp()
     {
-        name = "mutated carp-jaws";
-        desc = "Carp DNA infused into what was once some normal teeth.";
+        name = Tt.obj_item_organ_fangs_carp.Text;
+        desc = Tt.obj_item_organ_fangs_carp__desc.Text;
         icon_state = "fangs_lizard";
         bite_low = 10;
         bite_high = 15;
@@ -432,7 +433,7 @@ public partial class obj_item_organ_fangs_stoat
     // tg: code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:136
     public obj_item_organ_fangs_stoat()
     {
-        desc = "Stoat DNA infused into what was once some normal teeth.";
+        desc = Tt.obj_item_organ_fangs_stoat__desc.Text;
         bite_low = 7;
         bite_high = 7;
         bite_effectiveness = 20;
@@ -458,8 +459,8 @@ public partial class obj_item_organ_fangs_vampire
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:153
     public obj_item_organ_fangs_vampire()
     {
-        name = "vampire fangs";
-        desc = "The only thing with which it's acceptable to say \"I will suck you dry!\"";
+        name = Tt.obj_item_organ_fangs_vampire.Text;
+        desc = Tt.obj_item_organ_fangs_vampire__desc.Text;
         icon_state = "fangs_vampire";
     }
 
@@ -481,7 +482,7 @@ public partial class obj_item_organ_fangs_cat
     // tg: code/modules/surgery/organs/internal/fangs/_fangs.dm:43
     public obj_item_organ_fangs_cat()
     {
-        name = "cat fangs";
+        name = Tt.obj_item_organ_fangs_cat.Text;
     }
 
     // tg: code/modules/surgery/organs/internal/fangs/_fangs.dm:44
@@ -500,8 +501,8 @@ public partial class obj_item_organ_fangs_cat_cybernetic
     // tg: code/modules/surgery/organs/internal/fangs/_fangs.dm:107
     public obj_item_organ_fangs_cat_cybernetic()
     {
-        name = "cybernetic cat fangs";
-        desc = "A set of fangs made from plastitanium. Extremely lethal. These ones look suited to a felinid. Might leave you feeling a little... feral.";
+        name = Tt.obj_item_organ_fangs_cat_cybernetic.Text;
+        desc = Tt.obj_item_organ_fangs_cat_cybernetic__desc.Text;
         icon_state = "fangs_cyber_cat";
         organ_flags = 2;
         bite_low = 9;
@@ -525,7 +526,7 @@ public partial class obj_item_organ_fangs_lizard : obj_item_organ_fangs
     // tg: code/modules/surgery/organs/internal/fangs/_fangs.dm:87
     public obj_item_organ_fangs_lizard()
     {
-        name = "lizard fangs";
+        name = Tt.obj_item_organ_fangs_lizard.Text;
     }
 }
 
@@ -536,7 +537,7 @@ public partial class obj_item_organ_fangs_lizard_ash : obj_item_organ_fangs_liza
     // tg: code/modules/surgery/organs/internal/fangs/_fangs.dm:90
     public obj_item_organ_fangs_lizard_ash()
     {
-        name = "corrupted lizard fangs";
+        name = Tt.obj_item_organ_fangs_lizard_ash.Text;
         bite_high = 12;
         bite_effectiveness = 15;
         bite_pummeling_bonus = 0.5f;
@@ -550,8 +551,8 @@ public partial class obj_item_organ_fangs_cybernetic : obj_item_organ_fangs
     // tg: code/modules/surgery/organs/internal/fangs/_fangs.dm:96
     public obj_item_organ_fangs_cybernetic()
     {
-        name = "cybernetic fangs";
-        desc = "A set of fangs made from plastitanium. Extremely lethal.";
+        name = Tt.obj_item_organ_fangs_cybernetic.Text;
+        desc = Tt.obj_item_organ_fangs_cybernetic__desc.Text;
         icon_state = "fangs_cyber";
         organ_flags = 2;
         bite_low = 9;
@@ -575,8 +576,8 @@ public partial class obj_item_organ_tongue_carp
     // tg: code/game/machinery/dna_infuser/organ_sets/carp_organs.dm:85
     public obj_item_organ_tongue_carp()
     {
-        name = "mutated carp-tongue";
-        desc = "Carp DNA infused into what was once a normal tongue.";
+        name = Tt.obj_item_organ_tongue_carp.Text;
+        desc = Tt.obj_item_organ_tongue_carp__desc.Text;
         say_mod = "gnashes";
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/tongue/carp";
@@ -593,8 +594,8 @@ public partial class obj_item_organ_tongue_fish
     // tg: code/game/machinery/dna_infuser/organ_sets/fish_organs.dm:434
     public obj_item_organ_tongue_fish()
     {
-        name = "mutated fish-tongue";
-        desc = "Interestingly, a fish-tongue isn't much unlike the humanoid variety.";
+        name = Tt.obj_item_organ_tongue_fish.Text;
+        desc = Tt.obj_item_organ_tongue_fish__desc.Text;
         say_mod = "blubs";
         liked_foodtypes = 2162689;
         foodtype_flags = 589828;
@@ -616,8 +617,8 @@ public partial class obj_item_organ_tongue_fish_inky
     // tg: code/game/machinery/dna_infuser/organ_sets/fish_organs.dm:452
     public obj_item_organ_tongue_fish_inky()
     {
-        name = "ink-secreting tongue";
-        desc = "A black tongue linked to two swollen black sacs underneath the palate.";
+        name = Tt.obj_item_organ_tongue_fish_inky.Text;
+        desc = Tt.obj_item_organ_tongue_fish_inky__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/infuser_organs.dmi");
         icon_state = "inky_tongue";
         voice_filter = "rubberband=pitch='ifnot(%BLIPS%,2-(%PITCH%+if(%FEMALE%,4))/16,1)':formant=preserved,highpass=f=1000:t=s:w=24,equalizer=f=1200:g=15,equalizer=f=4350:g=-15,highshelf=f=870:g=1,afftfilt=real='st(0,(b+0.5)/nb*sr);st(1,3000+1500*sin(9.3*2*PI*pts));st(2,ld(0)/ld(1));re*(1-ld(2)^2+2*gauss(log(ld(2)+1)))':imag='st(0,(b+0.5)/nb*sr);st(1,3000+1500*sin(9.3*2*PI*pts));st(2,ld(0)/ld(1));im*(1-ld(2)^2+2*gauss(log(ld(2)+1)))':win_size=1024";
@@ -640,8 +641,8 @@ public partial class obj_item_organ_tongue_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:50
     public obj_item_organ_tongue_fly()
     {
-        name = "proboscis";
-        desc = "A freakish looking meat tube that apparently can take in liquids.";
+        name = Tt.obj_item_organ_tongue_fly.Text;
+        desc = Tt.obj_item_organ_tongue_fly__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/fly_organs.dmi");
         say_mod = "buzzes";
         taste_sensitivity = 25;
@@ -667,8 +668,8 @@ public partial class obj_item_organ_tongue_gondola
     // tg: code/game/machinery/dna_infuser/organ_sets/gondola_organs.dm:53
     public obj_item_organ_tongue_gondola()
     {
-        name = "mutated gondola-tongue";
-        desc = "Gondola DNA infused into what was once a normal tongue.";
+        name = Tt.obj_item_organ_tongue_gondola.Text;
+        desc = Tt.obj_item_organ_tongue_gondola__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/tongue/gondola";
         post_init_icon_state = "tongue";
@@ -692,8 +693,8 @@ public partial class obj_item_organ_tongue_rat
     // tg: code/game/machinery/dna_infuser/organ_sets/rat_organs.dm:83
     public obj_item_organ_tongue_rat()
     {
-        name = "mutated rat-tongue";
-        desc = "Rat DNA infused into what was once a normal tongue.";
+        name = Tt.obj_item_organ_tongue_rat.Text;
+        desc = Tt.obj_item_organ_tongue_rat__desc.Text;
         say_mod = "squeaks";
         modifies_speech = 1;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
@@ -714,8 +715,8 @@ public partial class obj_item_organ_tongue_stoat
     // tg: code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:150
     public obj_item_organ_tongue_stoat()
     {
-        name = "mutated stoat-tongue";
-        desc = "Stoat DNA infused into what was once a normal tongue.";
+        name = Tt.obj_item_organ_tongue_stoat.Text;
+        desc = Tt.obj_item_organ_tongue_stoat__desc.Text;
         say_mod = "chirps";
         modifies_speech = 1;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
@@ -736,8 +737,8 @@ public partial class obj_item_organ_tongue_corrupt
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:58
     public obj_item_organ_tongue_corrupt()
     {
-        name = "corrupt tongue";
-        desc = "This one tells only lies.";
+        name = Tt.obj_item_organ_tongue_corrupt.Text;
+        desc = Tt.obj_item_organ_tongue_corrupt__desc.Text;
         organ_flags = 4225;
     }
 }
@@ -762,8 +763,8 @@ public partial class obj_item_organ_tongue_lizard
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:190
     public obj_item_organ_tongue_lizard()
     {
-        name = "forked tongue";
-        desc = "A thin and long muscle typically found in reptilian races, apparently moonlights as a nose.";
+        name = Tt.obj_item_organ_tongue_lizard.Text;
+        desc = Tt.obj_item_organ_tongue_lizard__desc.Text;
         icon_state = "tonguelizard";
         say_mod = "hisses";
         taste_sensitivity = 10;
@@ -789,8 +790,8 @@ public partial class obj_item_organ_tongue_lizard_silver : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:224
     public obj_item_organ_tongue_lizard_silver()
     {
-        name = "silver tongue";
-        desc = "A genetic branch of the high society Silver Scales that gives them their silverizing properties. To them, it is everything, and society traitors have their tongue forcibly revoked. Oddly enough, it itself is just blue.";
+        name = Tt.obj_item_organ_tongue_lizard_silver.Text;
+        desc = Tt.obj_item_organ_tongue_lizard_silver__desc.Text;
         icon_state = "silvertongue";
     }
 
@@ -809,8 +810,8 @@ public partial class obj_item_organ_tongue_ghost : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:373
     public obj_item_organ_tongue_ghost()
     {
-        name = "ghost tongue";
-        desc = "You feel spooked even thinking about someone talking through this.";
+        name = Tt.obj_item_organ_tongue_ghost.Text;
+        desc = Tt.obj_item_organ_tongue_ghost__desc.Text;
         icon_state = "tongue-ghost";
         movement_type = 16;
         say_mod = "boos";
@@ -828,8 +829,8 @@ public partial class obj_item_organ_tongue_abductor
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:382
     public obj_item_organ_tongue_abductor()
     {
-        name = "superlingual matrix";
-        desc = "A mysterious structure that allows for instant communication between users. Pretty impressive until you need to eat something.";
+        name = Tt.obj_item_organ_tongue_abductor.Text;
+        desc = Tt.obj_item_organ_tongue_abductor__desc.Text;
         icon_state = "tongueayylmao";
         say_mod = "gibbers";
         sense_of_taste = 0;
@@ -851,8 +852,8 @@ public partial class obj_item_organ_tongue_zombie
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:436
     public obj_item_organ_tongue_zombie()
     {
-        name = "rotting tongue";
-        desc = "Between the decay and the fact that it's just lying there you doubt a tongue has ever seemed less sexy.";
+        name = Tt.obj_item_organ_tongue_zombie.Text;
+        desc = Tt.obj_item_organ_tongue_zombie__desc.Text;
         icon_state = "tonguezombie";
         say_mod = "moans";
         modifies_speech = 1;
@@ -876,8 +877,8 @@ public partial class obj_item_organ_tongue_alien
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:522
     public obj_item_organ_tongue_alien()
     {
-        name = "alien tongue";
-        desc = "According to leading xenobiologists the evolutionary benefit of having a second mouth in your mouth is \"that it looks badass\".";
+        name = Tt.obj_item_organ_tongue_alien.Text;
+        desc = Tt.obj_item_organ_tongue_alien__desc.Text;
         icon_state = "tonguexeno";
         say_mod = "hisses";
         taste_sensitivity = 10;
@@ -904,8 +905,8 @@ public partial class obj_item_organ_tongue_bone
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:553
     public obj_item_organ_tongue_bone()
     {
-        name = "bone \"tongue\"";
-        desc = "Apparently skeletons alter the sounds they produce through oscillation of their teeth, hence their characteristic rattling.";
+        name = Tt.obj_item_organ_tongue_bone.Text;
+        desc = Tt.obj_item_organ_tongue_bone__desc.Text;
         icon_state = "tonguebone";
         say_mod = "rattles";
         sense_of_taste = 0;
@@ -932,8 +933,8 @@ public partial class obj_item_organ_tongue_bone_plasmaman : obj_item_organ_tongu
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:586
     public obj_item_organ_tongue_bone_plasmaman()
     {
-        name = "plasma bone \"tongue\"";
-        desc = "Like animated skeletons, Plasmamen vibrate their teeth in order to produce speech.";
+        name = Tt.obj_item_organ_tongue_bone_plasmaman.Text;
+        desc = Tt.obj_item_organ_tongue_bone_plasmaman__desc.Text;
         icon_state = "tongueplasma";
         modifies_speech = 0;
         liked_foodtypes = 2;
@@ -957,8 +958,8 @@ public partial class obj_item_organ_tongue_robot
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:603
     public obj_item_organ_tongue_robot()
     {
-        name = "robotic voicebox";
-        desc = "A voice synthesizer that can interface with organic lifeforms.";
+        name = Tt.obj_item_organ_tongue_robot.Text;
+        desc = Tt.obj_item_organ_tongue_robot__desc.Text;
         failing_desc = "seems to be broken.";
         organ_flags = 2;
         icon_state = "tonguerobot";
@@ -986,8 +987,8 @@ public partial class obj_item_organ_tongue_snail
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:638
     public obj_item_organ_tongue_snail()
     {
-        name = "radula";
-        desc = "A minutely toothed, chitinous ribbon, which as a side effect, makes all snails talk IINNCCRREEDDIIBBLLYY SSLLOOWWLLYY.";
+        name = Tt.obj_item_organ_tongue_snail.Text;
+        desc = Tt.obj_item_organ_tongue_snail__desc.Text;
         color = "#96DB00";
         modifies_speech = 1;
         voice_filter = "atempo=0.5";
@@ -1001,8 +1002,8 @@ public partial class obj_item_organ_tongue_ethereal : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:655
     public obj_item_organ_tongue_ethereal()
     {
-        name = "electric discharger";
-        desc = "A sophisticated ethereal organ, capable of synthesising speech via electrical discharge.";
+        name = Tt.obj_item_organ_tongue_ethereal.Text;
+        desc = Tt.obj_item_organ_tongue_ethereal__desc.Text;
         icon_state = "electrotongue";
         say_mod = "crackles";
         taste_sensitivity = 10;
@@ -1042,8 +1043,8 @@ public partial class obj_item_organ_tongue_cat : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:688
     public obj_item_organ_tongue_cat()
     {
-        name = "felinid tongue";
-        desc = "A fleshy muscle mostly used for meowing. Or biting.";
+        name = Tt.obj_item_organ_tongue_cat.Text;
+        desc = Tt.obj_item_organ_tongue_cat__desc.Text;
         say_mod = "meows";
         liked_foodtypes = 983040;
         disliked_foodtypes = 17412;
@@ -1066,8 +1067,8 @@ public partial class obj_item_organ_tongue_jelly
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:700
     public obj_item_organ_tongue_jelly()
     {
-        name = "jelly tongue";
-        desc = "Ah... That's not the sound I expected it to make. Sounds like a Space Autumn Bird.";
+        name = Tt.obj_item_organ_tongue_jelly.Text;
+        desc = Tt.obj_item_organ_tongue_jelly__desc.Text;
         say_mod = "chirps";
         liked_foodtypes = 262145;
         disliked_foodtypes = 1024;
@@ -1089,8 +1090,8 @@ public partial class obj_item_organ_tongue_monkey : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:715
     public obj_item_organ_tongue_monkey()
     {
-        name = "primitive tongue";
-        desc = "For aggressively chimpering. And consuming bananas.";
+        name = Tt.obj_item_organ_tongue_monkey.Text;
+        desc = Tt.obj_item_organ_tongue_monkey__desc.Text;
         say_mod = "chimpers";
         liked_foodtypes = 262177;
         disliked_foodtypes = 16384;
@@ -1112,8 +1113,8 @@ public partial class obj_item_organ_tongue_moth : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:726
     public obj_item_organ_tongue_moth()
     {
-        name = "moth tongue";
-        desc = "Moths don't have tongues. Someone get god on the phone, tell them I'm not happy.";
+        name = Tt.obj_item_organ_tongue_moth.Text;
+        desc = Tt.obj_item_organ_tongue_moth__desc.Text;
         say_mod = "flutters";
         liked_foodtypes = 16450;
         disliked_foodtypes = 787488;
@@ -1137,8 +1138,8 @@ public partial class obj_item_organ_tongue_mush : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:741
     public obj_item_organ_tongue_mush()
     {
-        name = "mush-tongue-room";
-        desc = "You poof with this. Got it?";
+        name = Tt.obj_item_organ_tongue_mush.Text;
+        desc = Tt.obj_item_organ_tongue_mush__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/seeds.dmi");
         icon_state = "mycelium-angel";
         say_mod = "poofs";
@@ -1159,8 +1160,8 @@ public partial class obj_item_organ_tongue_pod : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:749
     public obj_item_organ_tongue_pod()
     {
-        name = "pod tongue";
-        desc = "A plant-like organ used for speaking and eating.";
+        name = Tt.obj_item_organ_tongue_pod.Text;
+        desc = Tt.obj_item_organ_tongue_pod__desc.Text;
         say_mod = "whistles";
         liked_foodtypes = 50;
         disliked_foodtypes = 852033;
@@ -1183,8 +1184,8 @@ public partial class obj_item_organ_tongue_golem : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:759
     public obj_item_organ_tongue_golem()
     {
-        name = "golem tongue";
-        desc = "This silicate plate doesn't seem particularly mobile, but golems use it to form sounds.";
+        name = Tt.obj_item_organ_tongue_golem.Text;
+        desc = Tt.obj_item_organ_tongue_golem__desc.Text;
         color = "#484848";
         organ_flags = 4;
         say_mod = "rumbles";
@@ -1209,7 +1210,7 @@ public partial class obj_item_organ_tongue_shadow : obj_item_organ_tongue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:771
     public obj_item_organ_tongue_shadow()
     {
-        name = "shadow tongue";
+        name = Tt.obj_item_organ_tongue_shadow.Text;
         color = "#333333";
         say_mod = "wails";
     }
@@ -1233,8 +1234,8 @@ public partial class obj_item_organ_brain_carp
     // tg: code/game/machinery/dna_infuser/organ_sets/carp_organs.dm:110
     public obj_item_organ_brain_carp()
     {
-        name = "mutated carp-brain";
-        desc = "Carp DNA infused into what was once a normal brain.";
+        name = Tt.obj_item_organ_brain_carp.Text;
+        desc = Tt.obj_item_organ_brain_carp__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/brain/carp";
         post_init_icon_state = "brain";
@@ -1261,8 +1262,8 @@ public partial class obj_item_organ_brain_goliath
     // tg: code/game/machinery/dna_infuser/organ_sets/goliath_organs.dm:56
     public obj_item_organ_brain_goliath()
     {
-        name = "mutated goliath-brain";
-        desc = "goliath DNA infused into what was once a normal brain.";
+        name = Tt.obj_item_organ_brain_goliath.Text;
+        desc = Tt.obj_item_organ_brain_goliath__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/brain/goliath";
         post_init_icon_state = "brain";
@@ -1280,8 +1281,8 @@ public partial class obj_item_organ_brain_shadow : obj_item_organ_brain
     // tg: code/modules/mob/living/carbon/human/species_types/shadowpeople.dm:112
     public obj_item_organ_brain_shadow()
     {
-        name = "shadowling tumor";
-        desc = "Something that was once a brain, before being remolded by a shadowling. It has adapted to the dark, irreversibly.";
+        name = Tt.obj_item_organ_brain_shadow.Text;
+        desc = Tt.obj_item_organ_brain_shadow__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/shadow_organs.dmi");
         shade_color = "grey-ish";
     }
@@ -1297,8 +1298,8 @@ public partial class obj_item_organ_brain_shadow_nightmare
     // tg: code/modules/antagonists/nightmare/nightmare_organs.dm:7
     public obj_item_organ_brain_shadow_nightmare()
     {
-        name = "tumorous mass";
-        desc = "A fleshy growth that was dug out of the skull of a Nightmare.";
+        name = Tt.obj_item_organ_brain_shadow_nightmare.Text;
+        desc = Tt.obj_item_organ_brain_shadow_nightmare__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
         icon_state = "brain-x-d";
         shade_color = "black, somehow";
@@ -1319,8 +1320,8 @@ public partial class obj_item_organ_brain_cybernetic
     // tg: code/modules/mob/living/brain/brain_cybernetic.dm:2
     public obj_item_organ_brain_cybernetic()
     {
-        name = "cybernetic brain";
-        desc = "A mechanical brain found inside of androids. Not to be confused with a positronic brain.";
+        name = Tt.obj_item_organ_brain_cybernetic.Text;
+        desc = Tt.obj_item_organ_brain_cybernetic__desc.Text;
         icon_state = "brain-c";
         organ_flags = 66;
         failing_desc = "seems to be broken, and will not work without repairs.";
@@ -1340,8 +1341,8 @@ public partial class obj_item_organ_brain_cybernetic_ai
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/the_thing.dm:16
     public obj_item_organ_brain_cybernetic_ai()
     {
-        name = "AI-uplink brain";
-        desc = "Can be inserted into a body with NO ORGANIC INTERNAL ORGANS (robotic organs only) to allow AIs to control it. Comes with its own health sensors beacon. MUST be a humanoid or bad things happen to the consciousness.";
+        name = Tt.obj_item_organ_brain_cybernetic_ai.Text;
+        desc = Tt.obj_item_organ_brain_cybernetic_ai__desc.Text;
         can_smoothen_out = 0;
     }
 
@@ -1360,8 +1361,8 @@ public partial class obj_item_organ_brain_alien : obj_item_organ_brain
     // tg: code/modules/mob/living/brain/brain_item.dm:497
     public obj_item_organ_brain_alien()
     {
-        name = "alien brain";
-        desc = "We barely understand the brains of terrestial animals. Who knows what we may find in the brain of such an advanced species?";
+        name = Tt.obj_item_organ_brain_alien.Text;
+        desc = Tt.obj_item_organ_brain_alien__desc.Text;
         icon_state = "brain-x";
         shade_color = "green";
     }
@@ -1381,8 +1382,8 @@ public partial class obj_item_organ_brain_primitive : obj_item_organ_brain
     // tg: code/modules/mob/living/brain/brain_item.dm:504
     public obj_item_organ_brain_primitive()
     {
-        name = "primitive brain";
-        desc = "This juicy piece of meat has a clearly underdeveloped frontal lobe.";
+        name = Tt.obj_item_organ_brain_primitive.Text;
+        desc = Tt.obj_item_organ_brain_primitive__desc.Text;
     }
 
     // tg: code/modules/mob/living/brain/brain_item.dm:506
@@ -1401,8 +1402,8 @@ public partial class obj_item_organ_brain_golem : obj_item_organ_brain
     // tg: code/modules/mob/living/brain/brain_item.dm:518
     public obj_item_organ_brain_golem()
     {
-        name = "crystalline matrix";
-        desc = "This collection of sparkling gems somehow allows a golem to think.";
+        name = Tt.obj_item_organ_brain_golem.Text;
+        desc = Tt.obj_item_organ_brain_golem__desc.Text;
         icon_state = "adamantine_resonator";
         can_smoothen_out = 0;
         color = "#8E8C81";
@@ -1425,8 +1426,8 @@ public partial class obj_item_organ_brain_lustrous
     // tg: code/modules/mob/living/brain/brain_item.dm:528
     public obj_item_organ_brain_lustrous()
     {
-        name = "lustrous brain";
-        desc = "This is your brain on bluespace dust. Not even once.";
+        name = Tt.obj_item_organ_brain_lustrous.Text;
+        desc = Tt.obj_item_organ_brain_lustrous__desc.Text;
         icon_state = "random_fly_4";
         can_smoothen_out = 0;
         shade_color = null;
@@ -1458,8 +1459,8 @@ public partial class obj_item_organ_brain_lizard : obj_item_organ_brain
     // tg: code/modules/mob/living/brain/brain_item.dm:568
     public obj_item_organ_brain_lizard()
     {
-        name = "lizard brain";
-        desc = "This juicy piece of meat has a oversized brain stem and cerebellum, with not much of a limbic system to speak of at all. You would expect its owner to be pretty cold blooded.";
+        name = Tt.obj_item_organ_brain_lizard.Text;
+        desc = Tt.obj_item_organ_brain_lizard__desc.Text;
     }
 
     // tg: code/modules/mob/living/brain/brain_item.dm:570
@@ -1477,8 +1478,8 @@ public partial class obj_item_organ_brain_ghost : obj_item_organ_brain
     // tg: code/modules/mob/living/brain/brain_item.dm:573
     public obj_item_organ_brain_ghost()
     {
-        name = "ghost brain";
-        desc = "How are you even able to hold this?";
+        name = Tt.obj_item_organ_brain_ghost.Text;
+        desc = Tt.obj_item_organ_brain_ghost__desc.Text;
         icon_state = "brain-ghost";
         movement_type = 16;
         organ_flags = 18497;
@@ -1493,8 +1494,8 @@ public partial class obj_item_organ_brain_abductor
     // tg: code/modules/mob/living/brain/brain_item.dm:581
     public obj_item_organ_brain_abductor()
     {
-        name = "grey brain";
-        desc = "A piece of juicy meat found in an ayy lmao's head.";
+        name = Tt.obj_item_organ_brain_abductor.Text;
+        desc = Tt.obj_item_organ_brain_abductor__desc.Text;
         icon_state = "brain-x";
         brain_size = 1.3f;
         shade_color = "grey";
@@ -1515,8 +1516,8 @@ public partial class obj_item_organ_brain_pod : obj_item_organ_brain
     // tg: code/modules/mob/living/brain/brain_item.dm:763
     public obj_item_organ_brain_pod()
     {
-        name = "pod nucleus";
-        desc = "The brain of a pod person, it's a bit more plant-like than a human brain.";
+        name = Tt.obj_item_organ_brain_pod.Text;
+        desc = Tt.obj_item_organ_brain_pod__desc.Text;
         foodtype_flags = 524294;
         color = "#32CD32";
         shade_color = "lime";
@@ -1544,8 +1545,8 @@ public partial class obj_item_organ_brain_primate
     // tg: code/modules/mob/living/carbon/human/species_types/monkeys.dm:114
     public obj_item_organ_brain_primate()
     {
-        name = "Primate Brain";
-        desc = "This wad of meat is small, but has enlarged occipital lobes for spotting bananas.";
+        name = Tt.obj_item_organ_brain_primate.Text;
+        desc = Tt.obj_item_organ_brain_primate__desc.Text;
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/monkeys.dm:116
@@ -1567,8 +1568,8 @@ public partial class obj_item_organ_brain_psyker
     // tg: code/modules/religion/burdened/psyker.dm:2
     public obj_item_organ_brain_psyker()
     {
-        name = "psyker brain";
-        desc = "This brain is blue, split into two hemispheres, and aflush with psychic power. What kind of monstrosity would use this?";
+        name = Tt.obj_item_organ_brain_psyker.Text;
+        desc = Tt.obj_item_organ_brain_psyker__desc.Text;
         icon_state = "brain-psyker";
         w_class = 3;
         shade_color = "blue";
@@ -1590,8 +1591,8 @@ public partial class obj_item_organ_heart_carp
     // tg: code/game/machinery/dna_infuser/organ_sets/carp_organs.dm:153
     public obj_item_organ_heart_carp()
     {
-        name = "mutated carp-heart";
-        desc = "Carp DNA infused into what was once a normal heart.";
+        name = Tt.obj_item_organ_heart_carp.Text;
+        desc = Tt.obj_item_organ_heart_carp__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/heart/carp";
         post_init_icon_state = "heart";
@@ -1614,7 +1615,7 @@ public partial class obj_item_organ_heart_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:78
     public obj_item_organ_heart_fly()
     {
-        desc = "You have no idea what the hell this is, or how it manages to keep something alive in any capacity.";
+        desc = Tt.obj_item_organ_heart_fly__desc.Text;
     }
 }
 
@@ -1625,8 +1626,8 @@ public partial class obj_item_organ_heart_goliath
     // tg: code/game/machinery/dna_infuser/organ_sets/goliath_organs.dm:168
     public obj_item_organ_heart_goliath()
     {
-        name = "mutated goliath-heart";
-        desc = "goliath DNA infused into what was once a normal heart.";
+        name = Tt.obj_item_organ_heart_goliath.Text;
+        desc = Tt.obj_item_organ_heart_goliath__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/heart/goliath";
         post_init_icon_state = "heart";
@@ -1651,8 +1652,8 @@ public partial class obj_item_organ_heart_gondola
     // tg: code/game/machinery/dna_infuser/organ_sets/gondola_organs.dm:20
     public obj_item_organ_heart_gondola()
     {
-        name = "mutated gondola-heart";
-        desc = "Gondola DNA infused into what was once a normal heart.";
+        name = Tt.obj_item_organ_heart_gondola.Text;
+        desc = Tt.obj_item_organ_heart_gondola__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/heart/gondola";
         post_init_icon_state = "heart";
@@ -1675,8 +1676,8 @@ public partial class obj_item_organ_heart_rat
     // tg: code/game/machinery/dna_infuser/organ_sets/rat_organs.dm:57
     public obj_item_organ_heart_rat()
     {
-        name = "mutated rat-heart";
-        desc = "Rat DNA infused into what was once a normal heart.";
+        name = Tt.obj_item_organ_heart_rat.Text;
+        desc = Tt.obj_item_organ_heart_rat__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/heart/rat";
         post_init_icon_state = "heart";
@@ -1703,8 +1704,8 @@ public partial class obj_item_organ_heart_roach
     // tg: code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:38
     public obj_item_organ_heart_roach()
     {
-        name = "mutated roach-heart";
-        desc = "Roach DNA infused into what was once a normal heart.";
+        name = Tt.obj_item_organ_heart_roach.Text;
+        desc = Tt.obj_item_organ_heart_roach__desc.Text;
         maxHealth = 200;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/heart/roach";
@@ -1721,8 +1722,8 @@ public partial class obj_item_organ_heart_stoat
     // tg: code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:119
     public obj_item_organ_heart_stoat()
     {
-        name = "mutated stoat-heart";
-        desc = "Stoat DNA infused into what was once a normal heart.";
+        name = Tt.obj_item_organ_heart_stoat.Text;
+        desc = Tt.obj_item_organ_heart_stoat__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/heart/stoat";
         post_init_icon_state = "heart";
@@ -1758,8 +1759,8 @@ public partial class obj_item_organ_heart_gland
     // tg: code/modules/antagonists/abductor/equipment/gland.dm:2
     public obj_item_organ_heart_gland()
     {
-        name = "fleshy mass";
-        desc = "A nausea-inducing hunk of twisting flesh and metal.";
+        name = Tt.obj_item_organ_heart_gland.Text;
+        desc = Tt.obj_item_organ_heart_gland__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "gland";
         organ_flags = 2050;
@@ -2049,8 +2050,8 @@ public partial class obj_item_organ_heart_corrupt
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:196
     public obj_item_organ_heart_corrupt()
     {
-        name = "corrupt heart";
-        desc = "What corruption is this spreading along with the blood?";
+        name = Tt.obj_item_organ_heart_corrupt.Text;
+        desc = Tt.obj_item_organ_heart_corrupt__desc.Text;
         beat_noise = "THE THUMPTHUMPTHUMPING OF THE CHISEL ON THE GLASS. OPEN THE FUTURE SHATTER THE-";
         organ_flags = 4225;
         cell_line = "cell_line_organ_heart_cursed";
@@ -2068,8 +2069,8 @@ public partial class obj_item_organ_heart_nightmare
     // tg: code/modules/antagonists/nightmare/nightmare_organs.dm:77
     public obj_item_organ_heart_nightmare()
     {
-        name = "heart of darkness";
-        desc = "An alien organ that twists and writhes when exposed to light.";
+        name = Tt.obj_item_organ_heart_nightmare.Text;
+        desc = Tt.obj_item_organ_heart_nightmare__desc.Text;
         visual = 1;
         icon = Dm.resource("icons/obj/medical/organs/shadow_organs.dmi");
         icon_state = "dark_heart-on";
@@ -2100,8 +2101,8 @@ public partial class obj_item_organ_heart_cursed
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:172
     public obj_item_organ_heart_cursed()
     {
-        name = "cursed heart";
-        desc = "A heart that, when inserted, will force you to pump it manually.";
+        name = Tt.obj_item_organ_heart_cursed.Text;
+        desc = Tt.obj_item_organ_heart_cursed__desc.Text;
         icon_state = "cursedheart-off";
         base_icon_state = "cursedheart";
         decay_factor = 0;
@@ -2130,8 +2131,8 @@ public partial class obj_item_organ_heart_demon
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:3
     public obj_item_organ_heart_demon()
     {
-        name = "demon heart";
-        desc = "Still it beats furiously, emanating an aura of utter hate.";
+        name = Tt.obj_item_organ_heart_demon.Text;
+        desc = Tt.obj_item_organ_heart_demon__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
         icon_state = "demon_heart-on";
         decay_factor = 0;
@@ -2145,9 +2146,9 @@ public partial class obj_item_organ_heart_vampire : obj_item_organ_heart
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:267
     public obj_item_organ_heart_vampire()
     {
-        name = "vampire heart";
+        name = Tt.obj_item_organ_heart_vampire.Text;
         icon_state = "heart_vampire";
-        desc = "Some guy stabbed his brother 6,000 years ago so now you have this.";
+        desc = Tt.obj_item_organ_heart_vampire__desc.Text;
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:270
@@ -2168,8 +2169,8 @@ public partial class obj_item_organ_heart_evolved
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:348
     public obj_item_organ_heart_evolved()
     {
-        name = "evolved heart";
-        desc = "It beats ever strong.";
+        name = Tt.obj_item_organ_heart_evolved.Text;
+        desc = Tt.obj_item_organ_heart_evolved__desc.Text;
         icon_state = "heart-evolved-on";
         base_icon_state = "heart-evolved";
         maxHealth = 120.00001f;
@@ -2185,8 +2186,8 @@ public partial class obj_item_organ_heart_evolved_sacred
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:370
     public obj_item_organ_heart_evolved_sacred()
     {
-        name = "sacred heart";
-        desc = "Your foul magics stand no chance against the power of LOVE!!!";
+        name = Tt.obj_item_organ_heart_evolved_sacred.Text;
+        desc = Tt.obj_item_organ_heart_evolved_sacred__desc.Text;
         icon_state = "heart-sacred-on";
         base_icon_state = "heart-sacred";
         healing_probability = 5;
@@ -2203,8 +2204,8 @@ public partial class obj_item_organ_heart_evolved_sacred_dreamer
     // tg: code/modules/religion/dreams/banish_nightmare.dm:77
     public obj_item_organ_heart_evolved_sacred_dreamer()
     {
-        name = "blessed sacred heart";
-        desc = "Banish the shadows!";
+        name = Tt.obj_item_organ_heart_evolved_sacred_dreamer.Text;
+        desc = Tt.obj_item_organ_heart_evolved_sacred_dreamer__desc.Text;
         maxHealth = 150;
     }
 }
@@ -2222,8 +2223,8 @@ public partial class obj_item_organ_heart_cybernetic
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:206
     public obj_item_organ_heart_cybernetic()
     {
-        name = "basic cybernetic heart";
-        desc = "A basic electronic device designed to mimic the functions of an organic human heart.";
+        name = Tt.obj_item_organ_heart_cybernetic.Text;
+        desc = Tt.obj_item_organ_heart_cybernetic__desc.Text;
         icon_state = "heart-c-on";
         base_icon_state = "heart-c";
         organ_flags = 2;
@@ -2247,8 +2248,8 @@ public partial class obj_item_organ_heart_cybernetic_tier2 : obj_item_organ_hear
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:281
     public obj_item_organ_heart_cybernetic_tier2()
     {
-        name = "cybernetic heart";
-        desc = "An electronic device designed to mimic the functions of an organic human heart. In case of lacerations or haemorrhaging, the heart rapidly begins self-replicating artificial blood. However, this can cause toxins to build up in the bloodstream to the imperfect replication process.";
+        name = Tt.obj_item_organ_heart_cybernetic_tier2.Text;
+        desc = Tt.obj_item_organ_heart_cybernetic_tier2__desc.Text;
         icon_state = "heart-c-u-on";
         base_icon_state = "heart-c-u";
         maxHealth = 150;
@@ -2265,8 +2266,8 @@ public partial class obj_item_organ_heart_cybernetic_tier3 : obj_item_organ_hear
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:292
     public obj_item_organ_heart_cybernetic_tier3()
     {
-        name = "upgraded cybernetic heart";
-        desc = "An electronic device designed to mimic the functions of an organic human heart. In case of physical trauma, the heart has temporary failsafes to maintain patient stability and mobility for a brief moment. In addition, the heart is able to safely self-replicate blood without risk of toxin buildup.";
+        name = Tt.obj_item_organ_heart_cybernetic_tier3.Text;
+        desc = Tt.obj_item_organ_heart_cybernetic_tier3__desc.Text;
         icon_state = "heart-c-u2-on";
         base_icon_state = "heart-c-u2";
         maxHealth = 200;
@@ -2291,8 +2292,8 @@ public partial class obj_item_organ_heart_cybernetic_surplus
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:305
     public obj_item_organ_heart_cybernetic_surplus()
     {
-        name = "surplus prosthetic heart";
-        desc = "A fragile mockery of a human heart that resembles a water pump more than an actual heart. Offers no protection against EMPs.";
+        name = Tt.obj_item_organ_heart_cybernetic_surplus.Text;
+        desc = Tt.obj_item_organ_heart_cybernetic_surplus__desc.Text;
         icon_state = "heart-c-s-on";
         base_icon_state = "heart-c-s";
         maxHealth = 50;
@@ -2316,8 +2317,8 @@ public partial class obj_item_organ_heart_cybernetic_anomalock
     // tg: code/modules/surgery/organs/internal/heart/heart_anomalock.dm:7
     public obj_item_organ_heart_cybernetic_anomalock()
     {
-        name = "voltaic combat cyberheart";
-        desc = "A cutting-edge cyberheart, originally designed for Nanotrasen killsquad usage but later declassified for normal research. Voltaic technology allows the heart to keep the body upright in dire circumstances, alongside redirecting anomalous flux energy to fully shield the user from shocks and the heart from electro-magnetic pulses. Requires a refined Flux core as a power source.";
+        name = Tt.obj_item_organ_heart_cybernetic_anomalock.Text;
+        desc = Tt.obj_item_organ_heart_cybernetic_anomalock__desc.Text;
         icon_state = "anomalock_heart";
         beat_noise = "an astonishing <b>BZZZ</b> of immense electrical power";
         bleed_prevention = 1;
@@ -2345,8 +2346,8 @@ public partial class obj_item_organ_heart_freedom
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:323
     public obj_item_organ_heart_freedom()
     {
-        name = "heart of freedom";
-        desc = "This heart pumps with the passion to give... something freedom.";
+        name = Tt.obj_item_organ_heart_freedom.Text;
+        desc = Tt.obj_item_organ_heart_freedom__desc.Text;
         organ_flags = 2;
         beat_noise = "<b>THE SOUND OF FREEDOM</b>";
     }
@@ -2359,8 +2360,8 @@ public partial class obj_item_organ_heart_pod : obj_item_organ_heart
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:340
     public obj_item_organ_heart_pod()
     {
-        name = "pod mitochondria";
-        desc = "This plant-like organ is the powerhouse of the podperson.";
+        name = Tt.obj_item_organ_heart_pod.Text;
+        desc = Tt.obj_item_organ_heart_pod__desc.Text;
         beat_noise = "the power of the podperson";
         foodtype_flags = 524294;
         color = "#32CD32";
@@ -2380,12 +2381,12 @@ public partial class obj_item_organ_heart_ethereal
     // tg: code/modules/surgery/organs/internal/heart/heart_ethereal.dm:2
     public obj_item_organ_heart_ethereal()
     {
-        name = "crystal core";
+        name = Tt.obj_item_organ_heart_ethereal.Text;
         icon_state = "ethereal_heart-on";
         base_icon_state = "ethereal_heart";
         beat_noise = "a pulsing crackle";
         visual = 1;
-        desc = "A crystal-like organ that functions similarly to a heart for Ethereals. It can revive its owner.";
+        desc = Tt.obj_item_organ_heart_ethereal__desc.Text;
     }
 }
 
@@ -2400,8 +2401,8 @@ public partial class obj_item_organ_tail
     // tg: code/modules/surgery/organs/external/tails.dm:3
     public obj_item_organ_tail()
     {
-        name = "tail";
-        desc = "A severed tail. What did you cut this off of?";
+        name = Tt.obj_item_organ_tail.Text;
+        desc = Tt.obj_item_organ_tail__desc.Text;
         icon_state = "severedtail";
         zone = "groin";
         slot = "tail";
@@ -2422,8 +2423,8 @@ public partial class obj_item_organ_tail_fish
     // tg: code/game/machinery/dna_infuser/organ_sets/fish_organs.dm:194
     public obj_item_organ_tail_fish()
     {
-        name = "fish tail";
-        desc = "A severed tail from some sort of marine creature... or a fish-infused spaceman. It's smooth, faintly wet and definitely not flopping.";
+        name = Tt.obj_item_organ_tail_fish.Text;
+        desc = Tt.obj_item_organ_tail_fish__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/tail/fish";
         post_init_icon_state = "fish_tail";
@@ -2453,8 +2454,8 @@ public partial class obj_item_organ_tail_fish_cerulean
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:158
     public obj_item_organ_tail_fish_cerulean()
     {
-        name = "oversized fish tail";
-        desc = "A hugely sized and scaled fish tail, clearly severed from something much larger than a mere space carp.";
+        name = Tt.obj_item_organ_tail_fish_cerulean.Text;
+        desc = Tt.obj_item_organ_tail_fish_cerulean__desc.Text;
         external_bodyshapes = 32;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_tail_fish_cerulean);
         w_class = 4;
@@ -2476,8 +2477,8 @@ public partial class obj_item_organ_tail_fish_cerulean_abyss
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:261
     public obj_item_organ_tail_fish_cerulean_abyss()
     {
-        name = "translucent oversized fish tail";
-        desc = "A hugely sized and scaled fish tail, it is partially translucent and shows the skeleton inside.";
+        name = Tt.obj_item_organ_tail_fish_cerulean_abyss.Text;
+        desc = Tt.obj_item_organ_tail_fish_cerulean_abyss__desc.Text;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_tail_fish_cerulean_abyss);
     }
 }
@@ -2489,8 +2490,8 @@ public partial class obj_item_organ_tail_fish_cerulean_skeletal
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:292
     public obj_item_organ_tail_fish_cerulean_skeletal()
     {
-        name = "skeletal oversized fish tail";
-        desc = "A hugely sized fish tail skeleton.";
+        name = Tt.obj_item_organ_tail_fish_cerulean_skeletal.Text;
+        desc = Tt.obj_item_organ_tail_fish_cerulean_skeletal__desc.Text;
         post_init_icon_state = null;
         greyscale_config = null;
         greyscale_colors = null;
@@ -2517,7 +2518,7 @@ public partial class obj_item_organ_tail_cat
     // tg: code/modules/surgery/organs/external/tails.dm:168
     public obj_item_organ_tail_cat()
     {
-        name = "tail";
+        name = Tt.obj_item_organ_tail_cat.Text;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_tail_cat);
         restyle_flags = 2;
         wag_flags = 1;
@@ -2531,7 +2532,7 @@ public partial class obj_item_organ_tail_monkey : obj_item_organ_tail
     // tg: code/modules/surgery/organs/external/tails.dm:184
     public obj_item_organ_tail_monkey()
     {
-        name = "monkey tail";
+        name = Tt.obj_item_organ_tail_monkey.Text;
         icon_state = "severedmonkeytail";
         dna_block = null;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_tail_monkey);
@@ -2545,8 +2546,8 @@ public partial class obj_item_organ_tail_xeno : obj_item_organ_tail
     // tg: code/modules/surgery/organs/external/tails.dm:195
     public obj_item_organ_tail_xeno()
     {
-        name = "alien tail";
-        desc = "A long and flexible tail slightly resembling a spine, used by its original owner as both weapon and balance aid.";
+        name = Tt.obj_item_organ_tail_xeno.Text;
+        desc = Tt.obj_item_organ_tail_xeno__desc.Text;
         icon_state = "severedxenotail";
         dna_block = null;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_tail_xeno);
@@ -2569,8 +2570,8 @@ public partial class obj_item_organ_tail_xeno_queen
     // tg: code/modules/surgery/organs/external/tails.dm:203
     public obj_item_organ_tail_xeno_queen()
     {
-        name = "alien queen's tail";
-        desc = "An enormous serrated tail, used to deadly effect by its original owner but perhaps too heavy for a human spine.";
+        name = Tt.obj_item_organ_tail_xeno_queen.Text;
+        desc = Tt.obj_item_organ_tail_xeno_queen__desc.Text;
         icon = Dm.resource("icons/mob/human/species/alien/tail_xenomorph_queen.dmi");
         icon_state = "severedqueentail";
         w_class = 4;
@@ -2588,8 +2589,8 @@ public partial class obj_item_organ_tail_lizard : obj_item_organ_tail
     // tg: code/modules/surgery/organs/external/tails.dm:249
     public obj_item_organ_tail_lizard()
     {
-        name = "lizard tail";
-        desc = "A severed lizard tail. Somewhere, no doubt, a lizard hater is very pleased with themselves.";
+        name = Tt.obj_item_organ_tail_lizard.Text;
+        desc = Tt.obj_item_organ_tail_lizard__desc.Text;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_tail_lizard);
         wag_flags = 1;
         dna_block = typeof(datum_dna_block_feature_accessory_tail_lizard);
@@ -2603,8 +2604,8 @@ public partial class obj_item_organ_tail_lizard_fake : obj_item_organ_tail_lizar
     // tg: code/modules/surgery/organs/external/tails.dm:264
     public obj_item_organ_tail_lizard_fake()
     {
-        name = "fabricated lizard tail";
-        desc = "A fabricated severed lizard tail. This one's made of synthflesh. Probably not usable for lizard wine.";
+        name = Tt.obj_item_organ_tail_lizard_fake.Text;
+        desc = Tt.obj_item_organ_tail_lizard_fake__desc.Text;
     }
 }
 
@@ -2615,8 +2616,8 @@ public partial class obj_item_organ_stomach_fish
     // tg: code/game/machinery/dna_infuser/organ_sets/fish_organs.dm:410
     public obj_item_organ_stomach_fish()
     {
-        name = "mutated fish-stomach";
-        desc = "Fish DNA infused into a stomach now permeated by the faint smell of salt and slightly putrefied fish.";
+        name = Tt.obj_item_organ_stomach_fish.Text;
+        desc = Tt.obj_item_organ_stomach_fish__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/stomach/fish";
         post_init_icon_state = "stomach";
@@ -2642,7 +2643,7 @@ public partial class obj_item_organ_stomach_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:107
     public obj_item_organ_stomach_fly()
     {
-        desc = "You have no idea what the hell this is, or how it manages to keep something alive in any capacity.";
+        desc = Tt.obj_item_organ_stomach_fly__desc.Text;
     }
 }
 
@@ -2653,8 +2654,8 @@ public partial class obj_item_organ_stomach_rat
     // tg: code/game/machinery/dna_infuser/organ_sets/rat_organs.dm:39
     public obj_item_organ_stomach_rat()
     {
-        name = "mutated rat-stomach";
-        desc = "Rat DNA infused into what was once a normal stomach.";
+        name = Tt.obj_item_organ_stomach_rat.Text;
+        desc = Tt.obj_item_organ_stomach_rat__desc.Text;
         disgust_metabolism = 3;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/stomach/rat";
@@ -2672,8 +2673,8 @@ public partial class obj_item_organ_stomach_roach
     // tg: code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:156
     public obj_item_organ_stomach_roach()
     {
-        name = "mutated roach-stomach";
-        desc = "Roach DNA infused into what was once a normal stomach.";
+        name = Tt.obj_item_organ_stomach_roach.Text;
+        desc = Tt.obj_item_organ_stomach_roach__desc.Text;
         maxHealth = 200;
         disgust_metabolism = 32;
         metabolism_efficiency = 0.033f;
@@ -2697,8 +2698,8 @@ public partial class obj_item_organ_stomach_corrupt
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:131
     public obj_item_organ_stomach_corrupt()
     {
-        name = "corrupt stomach";
-        desc = "This parasite demands an unwholesome diet in order to be satisfied.";
+        name = Tt.obj_item_organ_stomach_corrupt.Text;
+        desc = Tt.obj_item_organ_stomach_corrupt__desc.Text;
         organ_flags = 4225;
     }
 }
@@ -2710,7 +2711,7 @@ public partial class obj_item_organ_stomach_alien
     // tg: code/modules/mob/living/carbon/alien/organs.dm:193
     public obj_item_organ_stomach_alien()
     {
-        name = "alien stomach";
+        name = Tt.obj_item_organ_stomach_alien.Text;
         icon_state = "stomach-x";
         w_class = 4;
     }
@@ -2731,8 +2732,8 @@ public partial class obj_item_organ_stomach_bone : obj_item_organ_stomach
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:472
     public obj_item_organ_stomach_bone()
     {
-        name = "mass of bones";
-        desc = "You have no idea what this strange ball of bones does.";
+        name = Tt.obj_item_organ_stomach_bone.Text;
+        desc = Tt.obj_item_organ_stomach_bone__desc.Text;
         icon_state = "stomach-bone";
         metabolism_efficiency = 0.025f;
         organ_flags = 4;
@@ -2753,8 +2754,8 @@ public partial class obj_item_organ_stomach_bone_plasmaman : obj_item_organ_stom
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:480
     public obj_item_organ_stomach_bone_plasmaman()
     {
-        name = "digestive crystal";
-        desc = "A strange crystal that is responsible for metabolizing the unseen energy force that feeds plasmamen.";
+        name = Tt.obj_item_organ_stomach_bone_plasmaman.Text;
+        desc = Tt.obj_item_organ_stomach_bone_plasmaman__desc.Text;
         icon_state = "stomach-p";
         metabolism_efficiency = 0.06f;
         organ_flags = 5;
@@ -2775,8 +2776,8 @@ public partial class obj_item_organ_stomach_moth : obj_item_organ_stomach
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:488
     public obj_item_organ_stomach_moth()
     {
-        name = "moth stomach";
-        desc = "An insectoid stomach adapted to the digestion of textile fibers from the get go. It's estimated that a young mothperson will eat 30 times their body weight in cloth before their stomach can fully produce the enzymes required to digest other matter as well.";
+        name = Tt.obj_item_organ_stomach_moth.Text;
+        desc = Tt.obj_item_organ_stomach_moth__desc.Text;
         icon_state = "spinner-x";
     }
 
@@ -2797,8 +2798,8 @@ public partial class obj_item_organ_stomach_cybernetic
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:495
     public obj_item_organ_stomach_cybernetic()
     {
-        name = "basic cybernetic stomach";
-        desc = "A basic device designed to mimic the functions of a human stomach";
+        name = Tt.obj_item_organ_stomach_cybernetic.Text;
+        desc = Tt.obj_item_organ_stomach_cybernetic__desc.Text;
         failing_desc = "seems to be broken.";
         icon_state = "stomach-c";
         organ_flags = 2;
@@ -2821,8 +2822,8 @@ public partial class obj_item_organ_stomach_cybernetic_tier2
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:517
     public obj_item_organ_stomach_cybernetic_tier2()
     {
-        name = "cybernetic stomach";
-        desc = "An electronic device designed to mimic the functions of a human stomach. Handles disgusting food a bit better.";
+        name = Tt.obj_item_organ_stomach_cybernetic_tier2.Text;
+        desc = Tt.obj_item_organ_stomach_cybernetic_tier2__desc.Text;
         icon_state = "stomach-c-u";
         maxHealth = 150;
         disgust_metabolism = 2;
@@ -2838,8 +2839,8 @@ public partial class obj_item_organ_stomach_cybernetic_tier3
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:533
     public obj_item_organ_stomach_cybernetic_tier3()
     {
-        name = "upgraded cybernetic stomach";
-        desc = "An upgraded version of the cybernetic stomach, designed to improve further upon organic stomachs. Handles disgusting food very well.";
+        name = Tt.obj_item_organ_stomach_cybernetic_tier3.Text;
+        desc = Tt.obj_item_organ_stomach_cybernetic_tier3__desc.Text;
         icon_state = "stomach-c-u2";
         maxHealth = 200;
         disgust_metabolism = 3;
@@ -2862,8 +2863,8 @@ public partial class obj_item_organ_stomach_cybernetic_surplus
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:550
     public obj_item_organ_stomach_cybernetic_surplus()
     {
-        name = "surplus prosthetic stomach";
-        desc = "A mechanical plastic oval that utilizes sulfuric acid instead of stomach acid. Very fragile, with painfully slow metabolism.Offers no protection against EMPs.";
+        name = Tt.obj_item_organ_stomach_cybernetic_surplus.Text;
+        desc = Tt.obj_item_organ_stomach_cybernetic_surplus__desc.Text;
         icon_state = "stomach-c-s";
         maxHealth = 35;
         emp_vulnerability = 100;
@@ -2878,8 +2879,8 @@ public partial class obj_item_organ_stomach_pod : obj_item_organ_stomach
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:565
     public obj_item_organ_stomach_pod()
     {
-        name = "pod chloroplast";
-        desc = "A green plant-like organ that functions similarly to a human stomach.";
+        name = Tt.obj_item_organ_stomach_pod.Text;
+        desc = Tt.obj_item_organ_stomach_pod__desc.Text;
         foodtype_flags = 524294;
         color = "#32CD32";
     }
@@ -2892,8 +2893,8 @@ public partial class obj_item_organ_stomach_ghost : obj_item_organ_stomach
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:571
     public obj_item_organ_stomach_ghost()
     {
-        name = "ghost stomach";
-        desc = "Ghosts eat plenty, you know? And it's not just your life, I swear!";
+        name = Tt.obj_item_organ_stomach_ghost.Text;
+        desc = Tt.obj_item_organ_stomach_ghost__desc.Text;
         icon_state = "stomach-ghost";
         movement_type = 16;
         organ_flags = 16513;
@@ -2907,8 +2908,8 @@ public partial class obj_item_organ_stomach_evolved : obj_item_organ_stomach
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:578
     public obj_item_organ_stomach_evolved()
     {
-        name = "evolved stomach";
-        desc = "It can draw nutrients from your food even harder!";
+        name = Tt.obj_item_organ_stomach_evolved.Text;
+        desc = Tt.obj_item_organ_stomach_evolved__desc.Text;
         icon_state = "stomach-evolved";
         maxHealth = 120.00001f;
         disgust_metabolism = 2.5f;
@@ -2933,9 +2934,9 @@ public partial class obj_item_organ_stomach_golem
     // tg: code/modules/surgery/organs/internal/stomach/stomach_golem.dm:2
     public obj_item_organ_stomach_golem()
     {
-        name = "silicate grinder";
+        name = Tt.obj_item_organ_stomach_golem.Text;
         icon_state = "stomach-p";
-        desc = "A rocklike organ which grinds and processes nutrition from minerals.";
+        desc = Tt.obj_item_organ_stomach_golem__desc.Text;
         color = "#8E8C81";
         organ_flags = 4;
         hunger_modifier = 8;
@@ -2956,8 +2957,8 @@ public partial class obj_item_organ_liver_fish
     // tg: code/game/machinery/dna_infuser/organ_sets/fish_organs.dm:503
     public obj_item_organ_liver_fish()
     {
-        name = "mutated fish-liver";
-        desc = "Fish DNA infused into a stomach that now uses tetrodotoxin as regenerative material. It also processes alcohol quite well.";
+        name = Tt.obj_item_organ_liver_fish.Text;
+        desc = Tt.obj_item_organ_liver_fish__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/liver/fish";
         post_init_icon_state = "liver";
@@ -2984,7 +2985,7 @@ public partial class obj_item_organ_liver_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:97
     public obj_item_organ_liver_fly()
     {
-        desc = "You have no idea what the hell this is, or how it manages to keep something alive in any capacity.";
+        desc = Tt.obj_item_organ_liver_fly__desc.Text;
         alcohol_tolerance = 0.007f;
     }
 }
@@ -2996,8 +2997,8 @@ public partial class obj_item_organ_liver_gondola
     // tg: code/game/machinery/dna_infuser/organ_sets/gondola_organs.dm:78
     public obj_item_organ_liver_gondola()
     {
-        name = "mutated gondola-liver";
-        desc = "Gondola DNA infused into what was once a normal liver.";
+        name = Tt.obj_item_organ_liver_gondola.Text;
+        desc = Tt.obj_item_organ_liver_gondola__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/liver/gondola";
         post_init_icon_state = "liver";
@@ -3013,8 +3014,8 @@ public partial class obj_item_organ_liver_roach
     // tg: code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:176
     public obj_item_organ_liver_roach()
     {
-        name = "mutated roach-liver";
-        desc = "Roach DNA infused into what was once a normal liver.";
+        name = Tt.obj_item_organ_liver_roach.Text;
+        desc = Tt.obj_item_organ_liver_roach__desc.Text;
         maxHealth = 200;
         toxTolerance = 5;
         liver_resistance = 0.25f;
@@ -3036,8 +3037,8 @@ public partial class obj_item_organ_liver_corrupt
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:85
     public obj_item_organ_liver_corrupt()
     {
-        name = "corrupt liver";
-        desc = "After what you've seen you could really go for a drink.";
+        name = Tt.obj_item_organ_liver_corrupt.Text;
+        desc = Tt.obj_item_organ_liver_corrupt__desc.Text;
         organ_flags = 4225;
     }
 
@@ -3056,8 +3057,8 @@ public partial class obj_item_organ_liver_alien : obj_item_organ_liver
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:227
     public obj_item_organ_liver_alien()
     {
-        name = "alien liver";
-        desc = "A liver that used to belong to a killer alien, who knows what it used to eat.";
+        name = Tt.obj_item_organ_liver_alien.Text;
+        desc = Tt.obj_item_organ_liver_alien__desc.Text;
         icon_state = "liver-x";
         liver_resistance = 0.333f;
         toxTolerance = 15;
@@ -3071,8 +3072,8 @@ public partial class obj_item_organ_liver_ghost : obj_item_organ_liver
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:234
     public obj_item_organ_liver_ghost()
     {
-        name = "ghost liver";
-        desc = "Processes the last alcohol they drank in their time alive.";
+        name = Tt.obj_item_organ_liver_ghost.Text;
+        desc = Tt.obj_item_organ_liver_ghost__desc.Text;
         icon_state = "liver-ghost";
         movement_type = 16;
         organ_flags = 16513;
@@ -3088,8 +3089,8 @@ public partial class obj_item_organ_liver_cybernetic
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:241
     public obj_item_organ_liver_cybernetic()
     {
-        name = "basic cybernetic liver";
-        desc = "A very basic device designed to mimic the functions of a human liver. Handles toxins slightly worse than an organic liver.";
+        name = Tt.obj_item_organ_liver_cybernetic.Text;
+        desc = Tt.obj_item_organ_liver_cybernetic__desc.Text;
         failing_desc = "seems to be broken.";
         icon_state = "liver-c";
         organ_flags = 2;
@@ -3113,8 +3114,8 @@ public partial class obj_item_organ_liver_cybernetic_tier2 : obj_item_organ_live
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:263
     public obj_item_organ_liver_cybernetic_tier2()
     {
-        name = "cybernetic liver";
-        desc = "An electronic device designed to mimic the functions of a human liver. Handles toxins slightly better than an organic liver.";
+        name = Tt.obj_item_organ_liver_cybernetic_tier2.Text;
+        desc = Tt.obj_item_organ_liver_cybernetic_tier2__desc.Text;
         icon_state = "liver-c-u";
         maxHealth = 150;
         toxTolerance = 5;
@@ -3130,8 +3131,8 @@ public partial class obj_item_organ_liver_cybernetic_tier3 : obj_item_organ_live
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:272
     public obj_item_organ_liver_cybernetic_tier3()
     {
-        name = "upgraded cybernetic liver";
-        desc = "An upgraded version of the cybernetic liver, designed to improve further upon organic livers. It is resistant to alcohol poisoning and is very robust at filtering toxins.";
+        name = Tt.obj_item_organ_liver_cybernetic_tier3.Text;
+        desc = Tt.obj_item_organ_liver_cybernetic_tier3__desc.Text;
         icon_state = "liver-c-u2";
         alcohol_tolerance = 0.001f;
         maxHealth = 200;
@@ -3155,8 +3156,8 @@ public partial class obj_item_organ_liver_cybernetic_surplus
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:283
     public obj_item_organ_liver_cybernetic_surplus()
     {
-        name = "surplus prosthetic liver";
-        desc = "A very cheap prosthetic liver, mass produced for low-functioning alcoholics... It looks more like a water filter than an actual liver. Very fragile, absolutely terrible at filtering toxins and substantially weak to alcohol. Offers no protection against EMPs.";
+        name = Tt.obj_item_organ_liver_cybernetic_surplus.Text;
+        desc = Tt.obj_item_organ_liver_cybernetic_surplus__desc.Text;
         icon_state = "liver-c-s";
         maxHealth = 35;
         alcohol_tolerance = 0.01f;
@@ -3173,8 +3174,8 @@ public partial class obj_item_organ_liver_pod
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:301
     public obj_item_organ_liver_pod()
     {
-        name = "pod peroxisome";
-        desc = "A small plant-like organ found in podpeople responsible for filtering toxins while aiding in photosynthesis.";
+        name = Tt.obj_item_organ_liver_pod.Text;
+        desc = Tt.obj_item_organ_liver_pod__desc.Text;
         foodtype_flags = 524294;
         color = "#32CD32";
     }
@@ -3189,8 +3190,8 @@ public partial class obj_item_organ_liver_snail
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:316
     public obj_item_organ_liver_snail()
     {
-        name = "snail liver";
-        desc = "A slimy liver, constantly secreting impressive volumes of lube. Usually cooked with olive oil and cilantro, and traditionally eaten under a white flag.";
+        name = Tt.obj_item_organ_liver_snail.Text;
+        desc = Tt.obj_item_organ_liver_snail__desc.Text;
         icon_state = "liver-bone";
         color = "#96DB00";
     }
@@ -3203,8 +3204,8 @@ public partial class obj_item_organ_liver_evolved : obj_item_organ_liver
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:344
     public obj_item_organ_liver_evolved()
     {
-        name = "evolved liver";
-        desc = "A more robust liver, better at everything.";
+        name = Tt.obj_item_organ_liver_evolved.Text;
+        desc = Tt.obj_item_organ_liver_evolved__desc.Text;
         icon_state = "evolved-liver";
         alcohol_tolerance = 0.0025f;
         maxHealth = 120.00001f;
@@ -3220,8 +3221,8 @@ public partial class obj_item_organ_liver_bloody
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:355
     public obj_item_organ_liver_bloody()
     {
-        name = "leaky liver";
-        desc = "An extra spongy liver, only slightly better than a normal liver, but with an increased ability to replenish blood.";
+        name = Tt.obj_item_organ_liver_bloody.Text;
+        desc = Tt.obj_item_organ_liver_bloody__desc.Text;
         icon_state = "leaky-liver";
         maxHealth = 110;
         alcohol_tolerance = 0.004f;
@@ -3240,8 +3241,8 @@ public partial class obj_item_organ_liver_distillery
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:372
     public obj_item_organ_liver_distillery()
     {
-        name = "alcoholics delight";
-        desc = "The perfect liver, distilling non-alcoholic reagents into alcohol whenever possible.";
+        name = Tt.obj_item_organ_liver_distillery.Text;
+        desc = Tt.obj_item_organ_liver_distillery__desc.Text;
         icon_state = "liver-distillery";
         alcohol_tolerance = 0.0005f;
     }
@@ -3261,8 +3262,8 @@ public partial class obj_item_organ_liver_lizard : obj_item_organ_liver
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:397
     public obj_item_organ_liver_lizard()
     {
-        name = "saurian liver";
-        desc = "A liver that has mutated at some point in the past to allow the quasi-carnivore, proto-lizardfolk to metabolize plant nutrients from Tizira's xenoflora. Researchers believe this to be what ultimately allowed the lizardpeople to thrive as a species.";
+        name = Tt.obj_item_organ_liver_lizard.Text;
+        desc = Tt.obj_item_organ_liver_lizard__desc.Text;
     }
 
     // tg: code/modules/surgery/organs/internal/liver/_liver.dm:400
@@ -3280,8 +3281,8 @@ public partial class obj_item_organ_liver_golem
     // tg: code/modules/surgery/organs/internal/liver/liver_golem.dm:9
     public obj_item_organ_liver_golem()
     {
-        name = "porous rock";
-        desc = "A spongy rock capable of absorbing chemicals.";
+        name = Tt.obj_item_organ_liver_golem.Text;
+        desc = Tt.obj_item_organ_liver_golem__desc.Text;
         icon_state = "liver-p";
         organ_flags = 4;
         color = "#8E8C81";
@@ -3298,8 +3299,8 @@ public partial class obj_item_organ_liver_bone
     // tg: code/modules/surgery/organs/internal/liver/liver_skeleton.dm:7
     public obj_item_organ_liver_bone()
     {
-        name = "mass of bones";
-        desc = "You have no idea what this strange ball of bones does.";
+        name = Tt.obj_item_organ_liver_bone.Text;
+        desc = Tt.obj_item_organ_liver_bone__desc.Text;
         icon_state = "liver-bone";
         organ_flags = 4;
     }
@@ -3319,8 +3320,8 @@ public partial class obj_item_organ_liver_bone_plasmaman
     // tg: code/modules/surgery/organs/internal/liver/liver_plasmaman.dm:6
     public obj_item_organ_liver_bone_plasmaman()
     {
-        name = "reagent processing crystal";
-        desc = "A large crystal that is somehow capable of metabolizing chemicals, these are found in plasmamen.";
+        name = Tt.obj_item_organ_liver_bone_plasmaman.Text;
+        desc = Tt.obj_item_organ_liver_bone_plasmaman__desc.Text;
         icon_state = "liver-p";
         organ_flags = 5;
         milk_burn_healing = 0;
@@ -3341,8 +3342,8 @@ public partial class obj_item_organ_eyes_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:36
     public obj_item_organ_eyes_fly()
     {
-        name = "fly eyes";
-        desc = "These eyes seem to stare back no matter the direction you look at it from.";
+        name = Tt.obj_item_organ_eyes_fly.Text;
+        desc = Tt.obj_item_organ_eyes_fly__desc.Text;
         eye_icon_state = "flyeyes";
         icon_state = "eyes_fly";
         flash_protect = -2;
@@ -3382,8 +3383,8 @@ public partial class obj_item_organ_eyes_night_vision_goliath
     // tg: code/game/machinery/dna_infuser/organ_sets/goliath_organs.dm:15
     public obj_item_organ_eyes_night_vision_goliath()
     {
-        name = "goliath eyes";
-        desc = "goliath DNA infused into what was once some normal eyes.";
+        name = Tt.obj_item_organ_eyes_night_vision_goliath.Text;
+        desc = Tt.obj_item_organ_eyes_night_vision_goliath__desc.Text;
         iris_overlay = null;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/eyes/night_vision/goliath";
@@ -3412,8 +3413,8 @@ public partial class obj_item_organ_eyes_night_vision_rat
     // tg: code/game/machinery/dna_infuser/organ_sets/rat_organs.dm:16
     public obj_item_organ_eyes_night_vision_rat()
     {
-        name = "mutated rat-eyes";
-        desc = "Rat DNA infused into what was once a normal pair of eyes.";
+        name = Tt.obj_item_organ_eyes_night_vision_rat.Text;
+        desc = Tt.obj_item_organ_eyes_night_vision_rat__desc.Text;
         flash_protect = -2;
         eye_color_left = "#000000";
         eye_color_right = "#000000";
@@ -3442,8 +3443,8 @@ public partial class obj_item_organ_eyes_night_vision_maintenance_adapted
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:466
     public obj_item_organ_eyes_night_vision_maintenance_adapted()
     {
-        name = "adapted eyes";
-        desc = "These red eyes look like two foggy marbles. They give off a particularly worrying glow in the dark.";
+        name = Tt.obj_item_organ_eyes_night_vision_maintenance_adapted.Text;
+        desc = Tt.obj_item_organ_eyes_night_vision_maintenance_adapted__desc.Text;
         icon_state = "eyes_adapted";
         eye_color_left = "#f74a4d";
         eye_color_right = "#f74a4d";
@@ -3471,8 +3472,8 @@ public partial class obj_item_organ_eyes_night_vision_mushroom : obj_item_organ_
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:2
     public obj_item_organ_eyes_night_vision_mushroom()
     {
-        name = "fung-eye";
-        desc = "While on the outside they look inert and dead, the eyes of mushroom people are actually very advanced.";
+        name = Tt.obj_item_organ_eyes_night_vision_mushroom.Text;
+        desc = Tt.obj_item_organ_eyes_night_vision_mushroom__desc.Text;
         pupils_name = "photosensory openings";
         penlight_message = "are attached to fungal stalks";
     }
@@ -3494,8 +3495,8 @@ public partial class obj_item_organ_eyes_stoat
     // tg: code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:191
     public obj_item_organ_eyes_stoat()
     {
-        name = "mutated stoat-eyes";
-        desc = "Stoat DNA infused into what was once a normal pair of eyes.";
+        name = Tt.obj_item_organ_eyes_stoat.Text;
+        desc = Tt.obj_item_organ_eyes_stoat__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/eyes/stoat";
         post_init_icon_state = "eyes";
@@ -3518,8 +3519,8 @@ public partial class obj_item_organ_eyes_corrupt
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:3
     public obj_item_organ_eyes_corrupt()
     {
-        name = "corrupt orbs";
-        desc = "These eyes have seen something they shouldn't have.";
+        name = Tt.obj_item_organ_eyes_corrupt.Text;
+        desc = Tt.obj_item_organ_eyes_corrupt__desc.Text;
         icon_state = "eyes_voidwalker";
         iris_overlay = null;
         eye_color_left = "#53277E";
@@ -3537,8 +3538,8 @@ public partial class obj_item_organ_eyes_dullahan : obj_item_organ_eyes
     // tg: code/modules/mob/living/carbon/human/species_types/dullahan.dm:215
     public obj_item_organ_eyes_dullahan()
     {
-        name = "head vision";
-        desc = "An abstraction.";
+        name = Tt.obj_item_organ_eyes_dullahan.Text;
+        desc = Tt.obj_item_organ_eyes_dullahan__desc.Text;
         zone = "chest";
         organ_flags = 385;
         decay_factor = 0;
@@ -3560,8 +3561,8 @@ public partial class obj_item_organ_eyes_shadow : obj_item_organ_eyes
     // tg: code/modules/mob/living/carbon/human/species_types/shadowpeople.dm:102
     public obj_item_organ_eyes_shadow()
     {
-        name = "burning red eyes";
-        desc = "Even without their shadowy owner, looking at these eyes gives you a sense of dread.";
+        name = Tt.obj_item_organ_eyes_shadow.Text;
+        desc = Tt.obj_item_organ_eyes_shadow__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/shadow_organs.dmi");
         iris_overlay = null;
         pepperspray_protect = 1;
@@ -3583,8 +3584,8 @@ public partial class obj_item_organ_eyes_robotic
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:2
     public obj_item_organ_eyes_robotic()
     {
-        name = "robotic eyes";
-        desc = "Your vision is augmented.";
+        name = Tt.obj_item_organ_eyes_robotic.Text;
+        desc = Tt.obj_item_organ_eyes_robotic__desc.Text;
         icon_state = "eyes_cyber";
         organ_flags = 2;
         failing_desc = "seems to be broken.";
@@ -3607,8 +3608,8 @@ public partial class obj_item_organ_eyes_robotic_basic
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:21
     public obj_item_organ_eyes_robotic_basic()
     {
-        name = "basic robotic eyes";
-        desc = "A pair of basic cybernetic eyes that restore vision, but at some vulnerability to light.";
+        name = Tt.obj_item_organ_eyes_robotic_basic.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_basic__desc.Text;
         icon_state = "eyes_cyber_basic";
         iris_overlay = null;
         eye_color_left = "#2f3032";
@@ -3632,7 +3633,7 @@ public partial class obj_item_organ_eyes_robotic_basic_moth : obj_item_organ_eye
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:410
     public obj_item_organ_eyes_robotic_basic_moth()
     {
-        name = "basic robotic moth eyes";
+        name = Tt.obj_item_organ_eyes_robotic_basic_moth.Text;
         icon_state = "eyes_moth_cyber_basic";
         eye_icon_state = "motheyes_white";
         eye_color_left = "#65686f";
@@ -3651,8 +3652,8 @@ public partial class obj_item_organ_eyes_robotic_xray : obj_item_organ_eyes_robo
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:42
     public obj_item_organ_eyes_robotic_xray()
     {
-        name = "x-ray eyes";
-        desc = "These cybernetic eyes will give you X-ray vision. Blinking is futile.";
+        name = Tt.obj_item_organ_eyes_robotic_xray.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_xray__desc.Text;
         icon_state = "eyes_cyber_xray";
         iris_overlay = null;
         eye_color_left = "#3cb8a5";
@@ -3677,8 +3678,8 @@ public partial class obj_item_organ_eyes_robotic_xray_moth : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:421
     public obj_item_organ_eyes_robotic_xray_moth()
     {
-        name = "moth x-ray eyes";
-        desc = "These cybernetic imitation moth eyes will give you X-ray vision. Blinking is futile. Much like actual moth eyes, very sensitive to bright lights.";
+        name = Tt.obj_item_organ_eyes_robotic_xray_moth.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_xray_moth__desc.Text;
         icon_state = "eyes_moth_cyber_xray";
         eye_icon_state = "motheyes_white";
         eye_color_left = "#3c4e52";
@@ -3696,8 +3697,8 @@ public partial class obj_item_organ_eyes_robotic_thermals : obj_item_organ_eyes_
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:54
     public obj_item_organ_eyes_robotic_thermals()
     {
-        name = "thermal eyes";
-        desc = "These cybernetic eye implants will give you thermal vision. Vertical slit pupil included.";
+        name = Tt.obj_item_organ_eyes_robotic_thermals.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_thermals__desc.Text;
         icon_state = "eyes_cyber_thermal";
         iris_overlay = null;
         eye_color_left = "#ce2525";
@@ -3724,7 +3725,7 @@ public partial class obj_item_organ_eyes_robotic_thermals_moth : obj_item_organ_
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:454
     public obj_item_organ_eyes_robotic_thermals_moth()
     {
-        name = "thermal moth eyes";
+        name = Tt.obj_item_organ_eyes_robotic_thermals_moth.Text;
         icon_state = "eyes_moth_cyber_thermal";
         eye_icon_state = "motheyes_white";
         eye_color_left = "#901f38";
@@ -3745,8 +3746,8 @@ public partial class obj_item_organ_eyes_robotic_flashlight
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:69
     public obj_item_organ_eyes_robotic_flashlight()
     {
-        name = "flashlight eyes";
-        desc = "It's two flashlights rigged together with some wire. Why would you put these in someone's head?";
+        name = Tt.obj_item_organ_eyes_robotic_flashlight.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_flashlight__desc.Text;
         icon_state = "flashlight_eyes";
         eye_color_left = "#fee5a3";
         eye_color_right = "#fee5a3";
@@ -3773,8 +3774,8 @@ public partial class obj_item_organ_eyes_robotic_shield
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:105
     public obj_item_organ_eyes_robotic_shield()
     {
-        name = "shielded robotic eyes";
-        desc = "These reactive micro-shields will protect you from welders and flashes without obscuring your vision.";
+        name = Tt.obj_item_organ_eyes_robotic_shield.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_shield__desc.Text;
         icon_state = "eyes_cyber_shield";
         iris_overlay = null;
         eye_color_left = "#353845";
@@ -3799,7 +3800,7 @@ public partial class obj_item_organ_eyes_robotic_shield_moth : obj_item_organ_ey
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:432
     public obj_item_organ_eyes_robotic_shield_moth()
     {
-        name = "shielded robotic moth eyes";
+        name = Tt.obj_item_organ_eyes_robotic_shield_moth.Text;
         icon_state = "eyes_moth_cyber_shield";
         eye_icon_state = "motheyes_white";
         eye_color_left = "#353845";
@@ -3825,8 +3826,8 @@ public partial class obj_item_organ_eyes_robotic_glow
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:127
     public obj_item_organ_eyes_robotic_glow()
     {
-        name = "high luminosity eyes";
-        desc = "Special glowing eyes, used by snowflakes who want to be special.";
+        name = Tt.obj_item_organ_eyes_robotic_glow.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_glow__desc.Text;
         icon_state = "eyes_cyber_glow";
         iris_overlay = "eyes_cyber_glow_iris";
         eye_color_left = "#19191a";
@@ -3850,8 +3851,8 @@ public partial class obj_item_organ_eyes_robotic_glow_moth : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:442
     public obj_item_organ_eyes_robotic_glow_moth()
     {
-        name = "high luminosity moth eyes";
-        desc = "Special glowing eyes, to be one with the lamp. Much like actual moth eyes, very sensitive to bright lights.";
+        name = Tt.obj_item_organ_eyes_robotic_glow_moth.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_glow_moth__desc.Text;
         icon_state = "eyes_moth_cyber_glow";
         eye_icon_state = "motheyes_cyber";
         iris_overlay = "eyes_moth_cyber_glow_iris";
@@ -3870,8 +3871,8 @@ public partial class obj_item_organ_eyes_robotic_moth : obj_item_organ_eyes_robo
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:400
     public obj_item_organ_eyes_robotic_moth()
     {
-        name = "robotic moth eyes";
-        desc = "Your vision is augmented. Much like actual moth eyes, very sensitive to bright lights.";
+        name = Tt.obj_item_organ_eyes_robotic_moth.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_moth__desc.Text;
         icon_state = "eyes_moth_cyber";
         eye_icon_state = "motheyes_cyber";
         flash_protect = -1;
@@ -3903,8 +3904,8 @@ public partial class obj_item_organ_eyes_robotic_tacvisor
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:511
     public obj_item_organ_eyes_robotic_tacvisor()
     {
-        name = "tactical IFF visor";
-        desc = "A failed attempt at integrating IFF systems directly into soldiers' prefrontal cortex, this complex sensor array has proved to be impractical as the additional load impared the user's ability to recognize people's appearances or voices. The screen is there just for intimidation.";
+        name = Tt.obj_item_organ_eyes_robotic_tacvisor.Text;
+        desc = Tt.obj_item_organ_eyes_robotic_tacvisor__desc.Text;
         icon_state = "eyes_tacvisor";
         eye_icon_state = "eyes_tacvisor";
         blink_animation = 0;
@@ -3937,7 +3938,7 @@ public partial class obj_item_organ_eyes_robotic_tacvisor_deathsquad
     // tg: code/modules/surgery/organs/internal/eyes/eyes_augments.dm:951
     public obj_item_organ_eyes_robotic_tacvisor_deathsquad()
     {
-        name = "Deathsquad IFF Visor";
+        name = Tt.obj_item_organ_eyes_robotic_tacvisor_deathsquad.Text;
         friendly_faction = "CentCom";
         hostile_faction = "Non-Allies";
         user_controls = 0;
@@ -3959,8 +3960,8 @@ public partial class obj_item_organ_eyes_zombie
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:11
     public obj_item_organ_eyes_zombie()
     {
-        name = "undead eyes";
-        desc = "Somewhat counterintuitively, these half-rotten eyes actually have superior vision to those of a living human.";
+        name = Tt.obj_item_organ_eyes_zombie.Text;
+        desc = Tt.obj_item_organ_eyes_zombie__desc.Text;
         penlight_message = "are rotten and decayed!";
     }
 
@@ -3979,8 +3980,8 @@ public partial class obj_item_organ_eyes_alien : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:20
     public obj_item_organ_eyes_alien()
     {
-        name = "alien eyes";
-        desc = "It turned out they had them after all!";
+        name = Tt.obj_item_organ_eyes_alien.Text;
+        desc = Tt.obj_item_organ_eyes_alien__desc.Text;
     }
 
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:22
@@ -3999,8 +4000,8 @@ public partial class obj_item_organ_eyes_golem : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:26
     public obj_item_organ_eyes_golem()
     {
-        name = "resonating crystal";
-        desc = "Golems somehow measure external light levels and detect nearby ore using this sensitive mineral lattice.";
+        name = Tt.obj_item_organ_eyes_golem.Text;
+        desc = Tt.obj_item_organ_eyes_golem__desc.Text;
         icon_state = "adamantine_cords";
         eye_icon_state = null;
         blink_animation = 0;
@@ -4028,8 +4029,8 @@ public partial class obj_item_organ_eyes_moth : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:54
     public obj_item_organ_eyes_moth()
     {
-        name = "moth eyes";
-        desc = "These eyes seem to have increased sensitivity to bright light, with no improvement to low light vision.";
+        name = Tt.obj_item_organ_eyes_moth.Text;
+        desc = Tt.obj_item_organ_eyes_moth__desc.Text;
         icon_state = "eyes_moth";
         eye_icon_state = "motheyes";
         blink_animation = 0;
@@ -4047,8 +4048,8 @@ public partial class obj_item_organ_eyes_ghost : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:65
     public obj_item_organ_eyes_ghost()
     {
-        name = "ghost eyes";
-        desc = "Despite lacking pupils, these can see pretty well.";
+        name = Tt.obj_item_organ_eyes_ghost.Text;
+        desc = Tt.obj_item_organ_eyes_ghost__desc.Text;
         icon_state = "eyes-ghost";
         blink_animation = 0;
         movement_type = 16;
@@ -4063,8 +4064,8 @@ public partial class obj_item_organ_eyes_snail : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:73
     public obj_item_organ_eyes_snail()
     {
-        name = "snail eyes";
-        desc = "These eyes seem to have a large range, but might be cumbersome with glasses.";
+        name = Tt.obj_item_organ_eyes_snail.Text;
+        desc = Tt.obj_item_organ_eyes_snail__desc.Text;
         icon_state = "eyes_snail";
         eye_icon_state = "snail_eyes";
         blink_animation = 0;
@@ -4080,8 +4081,8 @@ public partial class obj_item_organ_eyes_jelly : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:82
     public obj_item_organ_eyes_jelly()
     {
-        name = "jelly eyes";
-        desc = "These eyes are made of a soft jelly. Unlike all other eyes, though, there are three of them.";
+        name = Tt.obj_item_organ_eyes_jelly.Text;
+        desc = Tt.obj_item_organ_eyes_jelly__desc.Text;
         icon_state = "eyes_jelly";
         eye_icon_state = "jelleyes";
         blink_animation = 0;
@@ -4098,8 +4099,8 @@ public partial class obj_item_organ_eyes_lizard : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:92
     public obj_item_organ_eyes_lizard()
     {
-        name = "reptile eyes";
-        desc = "A pair of reptile eyes with thin vertical slits for pupils.";
+        name = Tt.obj_item_organ_eyes_lizard.Text;
+        desc = Tt.obj_item_organ_eyes_lizard__desc.Text;
         icon_state = "lizard_eyes";
         synchronized_blinking = 0;
         pupils_name = "slit pupils";
@@ -4114,8 +4115,8 @@ public partial class obj_item_organ_eyes_pod : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:100
     public obj_item_organ_eyes_pod()
     {
-        name = "pod eyes";
-        desc = "Strangest salad you've ever seen.";
+        name = Tt.obj_item_organ_eyes_pod.Text;
+        desc = Tt.obj_item_organ_eyes_pod__desc.Text;
         icon_state = "eyes_pod";
         eye_color_left = "#375846";
         eye_color_right = "#375846";
@@ -4132,8 +4133,8 @@ public partial class obj_item_organ_eyes_felinid : obj_item_organ_eyes
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:110
     public obj_item_organ_eyes_felinid()
     {
-        name = "felinid eyes";
-        desc = "A pair of highly reflective eyes with slit pupils, like those of a cat.";
+        name = Tt.obj_item_organ_eyes_felinid.Text;
+        desc = Tt.obj_item_organ_eyes_felinid__desc.Text;
         pupils_name = "slit pupils";
         penlight_message = "shine under the pearly light";
     }
@@ -4146,7 +4147,7 @@ public partial class obj_item_organ_appendix_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:128
     public obj_item_organ_appendix_fly()
     {
-        desc = "You have no idea what the hell this is, or how it manages to keep something alive in any capacity.";
+        desc = Tt.obj_item_organ_appendix_fly__desc.Text;
     }
 }
 
@@ -4157,8 +4158,8 @@ public partial class obj_item_organ_appendix_roach
     // tg: code/game/machinery/dna_infuser/organ_sets/roach_organs.dm:206
     public obj_item_organ_appendix_roach()
     {
-        name = "mutated roach-appendix";
-        desc = "Roach DNA infused into what was once a normal appendix. It could get <i>worse</i>?";
+        name = Tt.obj_item_organ_appendix_roach.Text;
+        desc = Tt.obj_item_organ_appendix_roach__desc.Text;
         maxHealth = 200;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/appendix/roach";
@@ -4177,8 +4178,8 @@ public partial class obj_item_organ_appendix_corrupt
     // tg: code/modules/antagonists/heretic/items/corrupted_organs.dm:271
     public obj_item_organ_appendix_corrupt()
     {
-        name = "corrupt appendix";
-        desc = "What kind of dark, cosmic force is even going to bother to corrupt an appendix?";
+        name = Tt.obj_item_organ_appendix_corrupt.Text;
+        desc = Tt.obj_item_organ_appendix_corrupt__desc.Text;
         organ_flags = 4225;
     }
 }
@@ -4190,8 +4191,8 @@ public partial class obj_item_organ_appendix_pod
     // tg: code/modules/surgery/organs/internal/appendix/_appendix.dm:127
     public obj_item_organ_appendix_pod()
     {
-        name = "pod thingy";
-        desc = "Strangest salad you've ever seen.";
+        name = Tt.obj_item_organ_appendix_pod.Text;
+        desc = Tt.obj_item_organ_appendix_pod__desc.Text;
         foodtype_flags = 524294;
         color = "#32CD32";
     }
@@ -4206,8 +4207,8 @@ public partial class obj_item_organ_appendix_golem
     // tg: code/modules/surgery/organs/internal/appendix/appendix_golem.dm:3
     public obj_item_organ_appendix_golem()
     {
-        name = "internal forge";
-        desc = "This expanded digestive chamber allows golems to smelt minerals, provided that they are immersed in lava.";
+        name = Tt.obj_item_organ_appendix_golem.Text;
+        desc = Tt.obj_item_organ_appendix_golem__desc.Text;
         icon_state = "ethereal_heart-off";
         color = "#8E8C81";
         organ_flags = 4;
@@ -4221,7 +4222,7 @@ public partial class obj_item_organ_fly
     // tg: code/game/machinery/dna_infuser/organ_sets/fly_organs.dm:141
     public obj_item_organ_fly()
     {
-        desc = "You have no idea what the hell this is, or how it manages to keep something alive in any capacity.";
+        desc = Tt.obj_item_organ_fly__desc.Text;
     }
 }
 
@@ -4243,7 +4244,7 @@ public partial class obj_item_organ_ears_fox : obj_item_organ_ears
     // tg: code/game/machinery/dna_infuser/organ_sets/fox_organs.dm:2
     public obj_item_organ_ears_fox()
     {
-        name = "fox ears";
+        name = Tt.obj_item_organ_ears_fox.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "kitty";
@@ -4262,8 +4263,8 @@ public partial class obj_item_organ_ears_stoat
     // tg: code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:210
     public obj_item_organ_ears_stoat()
     {
-        name = "mutated stoat-ears";
-        desc = "Stoat DNA infused into what was once a normal pair of ears.";
+        name = Tt.obj_item_organ_ears_stoat.Text;
+        desc = Tt.obj_item_organ_ears_stoat__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/organ/ears/stoat";
         post_init_icon_state = "ears";
@@ -4285,9 +4286,9 @@ public partial class obj_item_organ_ears_babbelfish
     // tg: code/modules/fishing/fish/types/rift.dm:696
     public obj_item_organ_ears_babbelfish()
     {
-        name = "split babbelfish halves";
+        name = Tt.obj_item_organ_ears_babbelfish.Text;
         icon_state = "babbearfish";
-        desc = "Both halves of a babbelfish after being twisted apart. The legends claim inserting these can unlock your psychic potential. It probably wasn't worth hearing that wail, though.";
+        desc = Tt.obj_item_organ_ears_babbelfish__desc.Text;
         healing_factor = 0.0025000002f;
         decay_factor = 0;
         low_threshold_passed = "<span class='noticealien'>Psychic whispers make it a bit difficult to hear sometimes..</span>";
@@ -4338,7 +4339,7 @@ public partial class obj_item_organ_ears_cat : obj_item_organ_ears
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:146
     public obj_item_organ_ears_cat()
     {
-        name = "cat ears";
+        name = Tt.obj_item_organ_ears_cat.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "kitty";
@@ -4357,10 +4358,10 @@ public partial class obj_item_organ_ears_cat_cybernetic : obj_item_organ_ears_ca
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:197
     public obj_item_organ_ears_cat_cybernetic()
     {
-        name = "basic cybernetic cat ears";
+        name = Tt.obj_item_organ_ears_cat_cybernetic.Text;
         icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
         icon_state = "ears-c-cat";
-        desc = "A basic cybernetic organ designed to mimic the operation of ears.";
+        desc = Tt.obj_item_organ_ears_cat_cybernetic__desc.Text;
         damage_multiplier = 2.4f;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_cat_ears_cybernetic);
         sprite_accessory_override = typeof(datum_sprite_accessory_ears_cat_cybernetic);
@@ -4384,9 +4385,9 @@ public partial class obj_item_organ_ears_cat_cybernetic_volume : obj_item_organ_
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:210
     public obj_item_organ_ears_cat_cybernetic_volume()
     {
-        name = "volume-adjusting cybernetic cat ears";
+        name = Tt.obj_item_organ_ears_cat_cybernetic_volume.Text;
         icon_state = "ears-c-cat-u2";
-        desc = "Advanced cybernetic cat ears capable of dampening loud noises to protect their user.";
+        desc = Tt.obj_item_organ_ears_cat_cybernetic_volume__desc.Text;
         damage_multiplier = 1;
         bang_protect = 1;
     }
@@ -4406,9 +4407,9 @@ public partial class obj_item_organ_ears_cat_cybernetic_whisper : obj_item_organ
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:218
     public obj_item_organ_ears_cat_cybernetic_whisper()
     {
-        name = "whisper-sensiive cybernetic cat ears";
+        name = Tt.obj_item_organ_ears_cat_cybernetic_whisper.Text;
         icon_state = "ears-c-cat-green";
-        desc = "Allows the user to more easily hear whispers. The user becomes extremely vulnerable to loud noises, however.";
+        desc = Tt.obj_item_organ_ears_cat_cybernetic_whisper__desc.Text;
         damage_multiplier = 3;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_cat_ears_cybernetic_green);
     }
@@ -4429,9 +4430,9 @@ public partial class obj_item_organ_ears_cat_cybernetic_xray : obj_item_organ_ea
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:227
     public obj_item_organ_ears_cat_cybernetic_xray()
     {
-        name = "wall-penetrating cybernetic cat ears";
+        name = Tt.obj_item_organ_ears_cat_cybernetic_xray.Text;
         icon_state = "ears-c-cat-blue";
-        desc = "Through the power of modern feline engineering, allows the user to hear speech through walls. The user becomes extremely vulnerable to loud noises, however.";
+        desc = Tt.obj_item_organ_ears_cat_cybernetic_xray__desc.Text;
         damage_multiplier = 3;
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_cat_ears_cybernetic_blue);
     }
@@ -4452,9 +4453,9 @@ public partial class obj_item_organ_ears_cat_cybernetic_upgraded : obj_item_orga
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:267
     public obj_item_organ_ears_cat_cybernetic_upgraded()
     {
-        name = "cybernetic cat ears";
+        name = Tt.obj_item_organ_ears_cat_cybernetic_upgraded.Text;
         icon_state = "ears-c-cat-u";
-        desc = "A cybernetic cat ear, still less durable than human ears.";
+        desc = Tt.obj_item_organ_ears_cat_cybernetic_upgraded__desc.Text;
         damage_multiplier = 1.5f;
     }
 
@@ -4473,8 +4474,8 @@ public partial class obj_item_organ_ears_ghost : obj_item_organ_ears
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:274
     public obj_item_organ_ears_ghost()
     {
-        name = "ghost ears";
-        desc = "All the more to hear you... though it can't hear through walls.";
+        name = Tt.obj_item_organ_ears_ghost.Text;
+        desc = Tt.obj_item_organ_ears_ghost__desc.Text;
         icon_state = "ears-ghost";
         movement_type = 16;
         organ_flags = 16513;
@@ -4488,8 +4489,8 @@ public partial class obj_item_organ_ears_penguin
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:281
     public obj_item_organ_ears_penguin()
     {
-        name = "penguin ears";
-        desc = "The source of a penguin's happy feet.";
+        name = Tt.obj_item_organ_ears_penguin.Text;
+        desc = Tt.obj_item_organ_ears_penguin__desc.Text;
     }
 }
 
@@ -4500,9 +4501,9 @@ public partial class obj_item_organ_ears_cybernetic
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:295
     public obj_item_organ_ears_cybernetic()
     {
-        name = "basic cybernetic ears";
+        name = Tt.obj_item_organ_ears_cybernetic.Text;
         icon_state = "ears-c";
-        desc = "A basic cybernetic organ designed to mimic the operation of ears.";
+        desc = Tt.obj_item_organ_ears_cybernetic__desc.Text;
         damage_multiplier = 1.2f;
         organ_flags = 2;
         failing_desc = "seems to be broken.";
@@ -4523,9 +4524,9 @@ public partial class obj_item_organ_ears_cybernetic_upgraded : obj_item_organ_ea
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:304
     public obj_item_organ_ears_cybernetic_upgraded()
     {
-        name = "cybernetic ears";
+        name = Tt.obj_item_organ_ears_cybernetic_upgraded.Text;
         icon_state = "ears-c-u";
-        desc = "A cybernetic ear, surpassing the performance of organic ears.";
+        desc = Tt.obj_item_organ_ears_cybernetic_upgraded__desc.Text;
         damage_multiplier = 0.75f;
     }
 
@@ -4544,9 +4545,9 @@ public partial class obj_item_organ_ears_cybernetic_whisper : obj_item_organ_ear
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:311
     public obj_item_organ_ears_cybernetic_whisper()
     {
-        name = "whisper-sensitive cybernetic ears";
+        name = Tt.obj_item_organ_ears_cybernetic_whisper.Text;
         icon_state = "ears-c-u";
-        desc = "Allows the user to more easily hear whispers. The user becomes extra vulnerable to loud noises, however.";
+        desc = Tt.obj_item_organ_ears_cybernetic_whisper__desc.Text;
         damage_multiplier = 2;
     }
 
@@ -4566,9 +4567,9 @@ public partial class obj_item_organ_ears_cybernetic_volume : obj_item_organ_ears
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:322
     public obj_item_organ_ears_cybernetic_volume()
     {
-        name = "volume-adjusting cybernetic ears";
+        name = Tt.obj_item_organ_ears_cybernetic_volume.Text;
         icon_state = "ears-c-u";
-        desc = "Advanced cybernetic ears capable of dampening loud noises to protect their user.";
+        desc = Tt.obj_item_organ_ears_cybernetic_volume__desc.Text;
         bang_protect = 1;
         damage_multiplier = 0.5f;
     }
@@ -4588,9 +4589,9 @@ public partial class obj_item_organ_ears_cybernetic_xray : obj_item_organ_ears_c
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:331
     public obj_item_organ_ears_cybernetic_xray()
     {
-        name = "wall-penetrating cybernetic ears";
+        name = Tt.obj_item_organ_ears_cybernetic_xray.Text;
         icon_state = "ears-c-u";
-        desc = "Through the power of modern engineering, allows the user to hear speech through walls. The user becomes extra vulnerable to loud noises, however.";
+        desc = Tt.obj_item_organ_ears_cybernetic_xray__desc.Text;
         damage_multiplier = 2;
     }
 
@@ -4610,8 +4611,8 @@ public partial class obj_item_organ_ears_pod : obj_item_organ_ears
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:346
     public obj_item_organ_ears_pod()
     {
-        name = "pod ears";
-        desc = "Strangest salad you've ever seen.";
+        name = Tt.obj_item_organ_ears_pod.Text;
+        desc = Tt.obj_item_organ_ears_pod__desc.Text;
         foodtype_flags = 524294;
         color = "#32CD32";
     }
@@ -4626,8 +4627,8 @@ public partial class obj_item_organ_snout
     // tg: code/modules/surgery/organs/external/_visual_organs.dm:187
     public obj_item_organ_snout()
     {
-        name = "lizard snout";
-        desc = "Take a closer look at that snout!";
+        name = Tt.obj_item_organ_snout.Text;
+        desc = Tt.obj_item_organ_snout__desc.Text;
         icon_state = "snout";
         zone = "head";
         slot = "snout";
@@ -4646,7 +4647,7 @@ public partial class obj_item_organ_snout_stoat
     // tg: code/game/machinery/dna_infuser/organ_sets/stoat_organs.dm:234
     public obj_item_organ_snout_stoat()
     {
-        name = "stoat snout";
+        name = Tt.obj_item_organ_snout_stoat.Text;
     }
 }
 
@@ -4657,8 +4658,8 @@ public partial class obj_item_organ_body_egg
     // tg: code/game/objects/items/body_egg.dm:2
     public obj_item_organ_body_egg()
     {
-        name = "body egg";
-        desc = "All slimy and yuck.";
+        name = Tt.obj_item_organ_body_egg.Text;
+        desc = Tt.obj_item_organ_body_egg__desc.Text;
         icon_state = "innards";
         visual = 1;
         zone = "chest";
@@ -4678,8 +4679,8 @@ public partial class obj_item_organ_body_egg_changeling_egg
     // tg: code/modules/antagonists/changeling/headslug_eggs.dm:5
     public obj_item_organ_body_egg_changeling_egg()
     {
-        name = "changeling egg";
-        desc = "Twitching and disgusting.";
+        name = Tt.obj_item_organ_body_egg_changeling_egg.Text;
+        desc = Tt.obj_item_organ_body_egg_changeling_egg__desc.Text;
     }
 }
 
@@ -4694,7 +4695,7 @@ public partial class obj_item_organ_body_egg_alien_embryo
     // tg: code/modules/mob/living/carbon/alien/special/alien_embryo.dm:4
     public obj_item_organ_body_egg_alien_embryo()
     {
-        name = "alien embryo";
+        name = Tt.obj_item_organ_body_egg_alien_embryo.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/alien.dmi");
         icon_state = "larva0_dead";
     }
@@ -4720,8 +4721,8 @@ public partial class obj_item_organ_cyberimp
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:3
     public obj_item_organ_cyberimp()
     {
-        name = "cybernetic implant";
-        desc = "A state-of-the-art implant that improves a baseline's functionality.";
+        name = Tt.obj_item_organ_cyberimp.Text;
+        desc = Tt.obj_item_organ_cyberimp__desc.Text;
         abstract_type = typeof(obj_item_organ_cyberimp);
         organ_flags = 2;
         failing_desc = "seems to be broken.";
@@ -4738,8 +4739,8 @@ public partial class obj_item_organ_cyberimp_arm
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:2
     public obj_item_organ_cyberimp_arm()
     {
-        name = "arm-mounted implant";
-        desc = "An implant that goes in your arm to improve it.";
+        name = Tt.obj_item_organ_cyberimp_arm.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm__desc.Text;
         abstract_type = typeof(obj_item_organ_cyberimp_arm);
         zone = "r_arm";
         slot = "r_arm_device";
@@ -4768,8 +4769,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:52
     public obj_item_organ_cyberimp_arm_toolkit()
     {
-        name = "arm-mounted toolkit";
-        desc = "You shouldn't see this! Adminhelp and report this as an issue on github!";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit__desc.Text;
         icon_state = "toolkit_generic";
     }
 
@@ -4790,8 +4791,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_shard
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:9
     public obj_item_organ_cyberimp_arm_toolkit_shard()
     {
-        name = "dark spoon shard";
-        desc = "An eerie metal shard surrounded by dark energies...of soup drinking. You probably don't think you should have been able to find this.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_shard.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_shard__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         icon_state = "cursed_katana_organ";
         organ_flags = 265;
@@ -4814,8 +4815,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_shard_scythe
     // tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:9
     public obj_item_organ_cyberimp_arm_toolkit_shard_scythe()
     {
-        name = "sinister shard";
-        desc = "This shard seems to be directly linked to some sinister entity. It might be your god! It also gives you a really horrible rash when you hold onto it for too long.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_shard_scythe.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_shard_scythe__desc.Text;
     }
 
     // tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:11
@@ -4834,8 +4835,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_shard_katana
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:31
     public obj_item_organ_cyberimp_arm_toolkit_shard_katana()
     {
-        name = "dark shard";
-        desc = "An eerie metal shard surrounded by dark energies.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_shard_katana.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_shard_katana__desc.Text;
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/cursed_katana.dm:33
@@ -4857,8 +4858,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_gun_laser : obj_item_or
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:250
     public obj_item_organ_cyberimp_arm_toolkit_gun_laser()
     {
-        name = "arm-mounted laser implant";
-        desc = "A variant of the arm cannon implant that fires lethal laser beams. The cannon emerges from the subject's arm and remains inside when not in use.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_gun_laser.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_gun_laser__desc.Text;
         icon_state = "arm_laser";
     }
 
@@ -4877,8 +4878,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_gun_taser : obj_item_or
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:256
     public obj_item_organ_cyberimp_arm_toolkit_gun_taser()
     {
-        name = "arm-mounted taser implant";
-        desc = "A variant of the arm cannon implant that fires electrodes and disabler shots. The cannon emerges from the subject's arm and remains inside when not in use.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_gun_taser.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_gun_taser__desc.Text;
         icon_state = "arm_taser";
     }
 
@@ -4897,8 +4898,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_toolset
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:262
     public obj_item_organ_cyberimp_arm_toolkit_toolset()
     {
-        name = "integrated toolset implant";
-        desc = "A stripped-down version of the engineering cyborg toolset, designed to be installed on subject's arm. Contain advanced versions of every tool.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_toolset.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_toolset__desc.Text;
         icon_state = "toolkit_engineering";
         aug_overlay = "toolkit_engi";
     }
@@ -4920,8 +4921,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_paperwork
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:279
     public obj_item_organ_cyberimp_arm_toolkit_paperwork()
     {
-        name = "integrated paperwork implant";
-        desc = "A highly sought out implant among heads of personnel, and other high up command staff in Nanotrasen. This implant allows the user to always have the tools necessary for paperwork handy";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_paperwork.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_paperwork__desc.Text;
         icon_state = "toolkit_engineering";
         aug_overlay = "toolkit_engi";
     }
@@ -4942,8 +4943,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_esword : obj_item_organ
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:317
     public obj_item_organ_cyberimp_arm_toolkit_esword()
     {
-        name = "arm-mounted energy blade";
-        desc = "An illegal and highly dangerous cybernetic implant that can project a deadly blade of concentrated energy.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_esword.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_esword__desc.Text;
     }
 
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:319
@@ -4961,8 +4962,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_medibeam : obj_item_org
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:322
     public obj_item_organ_cyberimp_arm_toolkit_medibeam()
     {
-        name = "integrated medical beamgun";
-        desc = "A cybernetic implant that allows the user to project a healing beam from their hand.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_medibeam.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_medibeam__desc.Text;
         icon_state = "toolkit_surgical";
         aug_overlay = "toolkit_med";
     }
@@ -4982,8 +4983,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_flash
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:329
     public obj_item_organ_cyberimp_arm_toolkit_flash()
     {
-        name = "integrated high-intensity photon projector";
-        desc = "An integrated projector mounted onto a user's arm that is able to be used as a powerful flash.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_flash.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_flash__desc.Text;
         aug_overlay = "toolkit";
     }
 
@@ -5002,8 +5003,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_baton : obj_item_organ_
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:354
     public obj_item_organ_cyberimp_arm_toolkit_baton()
     {
-        name = "arm electrification implant";
-        desc = "An illegal combat implant that allows the user to administer disabling shocks from their arm.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_baton.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_baton__desc.Text;
         aug_overlay = "toolkit";
     }
 
@@ -5022,8 +5023,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_combat
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:360
     public obj_item_organ_cyberimp_arm_toolkit_combat()
     {
-        name = "combat cybernetics implant";
-        desc = "A powerful cybernetic implant that contains combat modules built into the user's arm.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_combat.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_combat__desc.Text;
         aug_overlay = "toolkit";
     }
 
@@ -5042,8 +5043,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_surgery : obj_item_orga
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:380
     public obj_item_organ_cyberimp_arm_toolkit_surgery()
     {
-        name = "surgical toolset implant";
-        desc = "A set of surgical tools hidden behind a concealed panel on the user's arm.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_surgery.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_surgery__desc.Text;
         icon_state = "toolkit_surgical";
         aug_overlay = "toolkit_med";
     }
@@ -5065,8 +5066,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_surgery_emagged : obj_i
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:397
     public obj_item_organ_cyberimp_arm_toolkit_surgery_emagged()
     {
-        name = "hacked surgical toolset implant";
-        desc = "A set of surgical tools hidden behind a concealed panel on the user's arm. This one seems to have been tampered with.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_surgery_emagged.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_surgery_emagged__desc.Text;
         aug_overlay = "toolkit_med";
     }
 
@@ -5085,8 +5086,8 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_surgery_cruel : obj_ite
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:412
     public obj_item_organ_cyberimp_arm_toolkit_surgery_cruel()
     {
-        name = "morbid surgical toolset implant";
-        desc = "A modified set of surgical tools hidden behind a concealed panel on the user's arm. These tools seem twisted and cruel, designed to maximize pain while operating with incredible precision.";
+        name = Tt.obj_item_organ_cyberimp_arm_toolkit_surgery_cruel.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_toolkit_surgery_cruel__desc.Text;
         icon_state = "toolkit_surgical_cruel";
         aug_overlay = "toolkit_med";
     }
@@ -5121,8 +5122,8 @@ public partial class obj_item_organ_cyberimp_arm_strongarm
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:432
     public obj_item_organ_cyberimp_arm_strongarm()
     {
-        name = Dm.text("\\proper Strong-Arm empowered musculature implant");
-        desc = "When implanted, this cybernetic implant will enhance the muscles of the arm to deliver more power-per-action. Install one in each arm to pry open doors with your bare hands!";
+        name = Tt.obj_item_organ_cyberimp_arm_strongarm.Text;
+        desc = Tt.obj_item_organ_cyberimp_arm_strongarm__desc.Text;
         icon_state = "muscle_implant";
         zone = "r_arm";
         slot = "r_arm_muscle";
@@ -5144,8 +5145,8 @@ public partial class obj_item_organ_cyberimp_chest : obj_item_organ_cyberimp
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:2
     public obj_item_organ_cyberimp_chest()
     {
-        name = "cybernetic torso implant";
-        desc = "Implants for the organs in your torso.";
+        name = Tt.obj_item_organ_cyberimp_chest.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest__desc.Text;
         abstract_type = typeof(obj_item_organ_cyberimp_chest);
         zone = "chest";
     }
@@ -5162,8 +5163,8 @@ public partial class obj_item_organ_cyberimp_chest_nutriment
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:8
     public obj_item_organ_cyberimp_chest_nutriment()
     {
-        name = "nutriment pump implant";
-        desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are starving.";
+        name = Tt.obj_item_organ_cyberimp_chest_nutriment.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest_nutriment__desc.Text;
         icon_state = "nutriment_implant";
         aug_overlay = "nutripump";
         slot = "stomach_aid";
@@ -5184,8 +5185,8 @@ public partial class obj_item_organ_cyberimp_chest_nutriment_plus : obj_item_org
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:45
     public obj_item_organ_cyberimp_chest_nutriment_plus()
     {
-        name = "nutriment pump implant PLUS";
-        desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are hungry.";
+        name = Tt.obj_item_organ_cyberimp_chest_nutriment_plus.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest_nutriment_plus__desc.Text;
         icon_state = "adv_nutriment_implant";
         aug_overlay = "nutripump_adv";
         hunger_threshold = 250;
@@ -5207,8 +5208,8 @@ public partial class obj_item_organ_cyberimp_chest_nutriment_black_market
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:54
     public obj_item_organ_cyberimp_chest_nutriment_black_market()
     {
-        name = "nutriment pump implant PLUS PLUS PLUS";
-        desc = "This implant will synthesize and pump into your bloodstream a large amount of nutriment basically whenever.";
+        name = Tt.obj_item_organ_cyberimp_chest_nutriment_black_market.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest_nutriment_black_market__desc.Text;
         icon_state = "bm_nutriment_implant";
         aug_overlay = "nutripump_bm";
         hunger_threshold = 600;
@@ -5228,8 +5229,8 @@ public partial class obj_item_organ_cyberimp_chest_reviver
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:67
     public obj_item_organ_cyberimp_chest_reviver()
     {
-        name = "reviver implant";
-        desc = "This implant will attempt to revive and heal you if you lose consciousness. For the faint of heart!";
+        name = Tt.obj_item_organ_cyberimp_chest_reviver.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest_reviver__desc.Text;
         icon_state = "reviver_implant";
         aug_overlay = "reviver";
         emissive_overlay = 1;
@@ -5253,8 +5254,8 @@ public partial class obj_item_organ_cyberimp_chest_thrusters
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:184
     public obj_item_organ_cyberimp_chest_thrusters()
     {
-        name = "implantable thrusters set";
-        desc = "An implantable set of thruster ports. They use the gas from environment or subject's internals for propulsion in zero-gravity areas. Unlike regular jetpacks, this device has no stabilization system.";
+        name = Tt.obj_item_organ_cyberimp_chest_thrusters.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest_thrusters__desc.Text;
         slot = "thrusters";
         icon_state = "imp_jetpack";
         base_icon_state = "imp_jetpack";
@@ -5287,8 +5288,8 @@ public partial class obj_item_organ_cyberimp_chest_spine
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:296
     public obj_item_organ_cyberimp_chest_spine()
     {
-        name = Dm.text("\\improper Herculean gravitronic spinal implant");
-        desc = "This gravitronic spinal interface is able to improve the athletics of a user, allowing them greater physical ability. Contains a slot which can be upgraded with a gravity anomaly core, improving its performance.";
+        name = Tt.obj_item_organ_cyberimp_chest_spine.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest_spine__desc.Text;
         icon_state = "herculean_implant";
         slot = "spine";
     }
@@ -5308,8 +5309,8 @@ public partial class obj_item_organ_cyberimp_chest_spine_atlas : obj_item_organ_
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:363
     public obj_item_organ_cyberimp_chest_spine_atlas()
     {
-        name = Dm.text("\\improper Atlas gravitonic spinal implant");
-        desc = "This gravitronic spinal interface is able to improve the athletics of a user, allowing them greater physical ability. This one has been improved through the installation of a gravity anomaly core, allowing for personal gravity manipulation. Not only can you walk with your feet planted firmly on the ground even during a loss of environmental gravity, but you also carry heavier loads with relative ease.";
+        name = Tt.obj_item_organ_cyberimp_chest_spine_atlas.Text;
+        desc = Tt.obj_item_organ_cyberimp_chest_spine_atlas__desc.Text;
         icon_state = "herculean_implant_core";
         athletics_boost_multiplier = 0.25f;
         added_throw_speed = 6;
@@ -5326,8 +5327,8 @@ public partial class obj_item_organ_cyberimp_eyes : obj_item_organ_cyberimp
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_eyes.dm:2
     public obj_item_organ_cyberimp_eyes()
     {
-        name = "cybernetic eye implant";
-        desc = "Implants for your eyes.";
+        name = Tt.obj_item_organ_cyberimp_eyes.Text;
+        desc = Tt.obj_item_organ_cyberimp_eyes__desc.Text;
         icon_state = "eye_implant";
         slot = "eye_sight";
         zone = "eyes";
@@ -5346,8 +5347,8 @@ public partial class obj_item_organ_cyberimp_eyes_hud
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_eyes.dm:11
     public obj_item_organ_cyberimp_eyes_hud()
     {
-        name = "HUD implant";
-        desc = "These cybernetic eyes will display a HUD over everything you see. Maybe.";
+        name = Tt.obj_item_organ_cyberimp_eyes_hud.Text;
+        desc = Tt.obj_item_organ_cyberimp_eyes_hud__desc.Text;
         slot = "eye_hud";
     }
 
@@ -5367,8 +5368,8 @@ public partial class obj_item_organ_cyberimp_eyes_hud_medical : obj_item_organ_c
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_eyes.dm:54
     public obj_item_organ_cyberimp_eyes_hud_medical()
     {
-        name = "medical HUD implant";
-        desc = "These cybernetic eye implants will display a medical HUD over everything you see.";
+        name = Tt.obj_item_organ_cyberimp_eyes_hud_medical.Text;
+        desc = Tt.obj_item_organ_cyberimp_eyes_hud_medical__desc.Text;
         icon_state = "eye_implant_medical";
         hud_color = "#1D8FEC";
     }
@@ -5389,8 +5390,8 @@ public partial class obj_item_organ_cyberimp_eyes_hud_security : obj_item_organ_
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_eyes.dm:62
     public obj_item_organ_cyberimp_eyes_hud_security()
     {
-        name = "security HUD implant";
-        desc = "These cybernetic eye implants will display a security HUD over everything you see.";
+        name = Tt.obj_item_organ_cyberimp_eyes_hud_security.Text;
+        desc = Tt.obj_item_organ_cyberimp_eyes_hud_security__desc.Text;
         icon_state = "eye_implant_security";
         hud_color = "#9A151E";
     }
@@ -5411,8 +5412,8 @@ public partial class obj_item_organ_cyberimp_eyes_hud_security_syndicate : obj_i
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_eyes.dm:78
     public obj_item_organ_cyberimp_eyes_hud_security_syndicate()
     {
-        name = "contraband security HUD implant";
-        desc = "A Cybersun Industries brand Security HUD Implant. These illicit cybernetic eye implants will display a security HUD over everything you see.";
+        name = Tt.obj_item_organ_cyberimp_eyes_hud_security_syndicate.Text;
+        desc = Tt.obj_item_organ_cyberimp_eyes_hud_security_syndicate__desc.Text;
         icon_state = "eye_implant_syndicate";
         organ_flags = 514;
         hud_color = null;
@@ -5426,8 +5427,8 @@ public partial class obj_item_organ_cyberimp_eyes_hud_diagnostic : obj_item_orga
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_eyes.dm:70
     public obj_item_organ_cyberimp_eyes_hud_diagnostic()
     {
-        name = "diagnostic HUD implant";
-        desc = "These cybernetic eye implants will display a diagnostic HUD over everything you see.";
+        name = Tt.obj_item_organ_cyberimp_eyes_hud_diagnostic.Text;
+        desc = Tt.obj_item_organ_cyberimp_eyes_hud_diagnostic__desc.Text;
         icon_state = "eye_implant_diagnostic";
         hud_color = "#CC6E33";
     }
@@ -5451,8 +5452,8 @@ public partial class obj_item_organ_cyberimp_brain
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:84
     public obj_item_organ_cyberimp_brain()
     {
-        name = "cybernetic brain implant";
-        desc = "Injectors of extra sub-routines for the brain.";
+        name = Tt.obj_item_organ_cyberimp_brain.Text;
+        desc = Tt.obj_item_organ_cyberimp_brain__desc.Text;
         zone = "head";
         w_class = 1;
     }
@@ -5468,8 +5469,8 @@ public partial class obj_item_organ_cyberimp_brain_anti_drop
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:104
     public obj_item_organ_cyberimp_brain_anti_drop()
     {
-        name = "anti-drop implant";
-        desc = "This cybernetic brain implant will allow you to force your hand muscles to contract, preventing item dropping. Twitch ear to toggle.";
+        name = Tt.obj_item_organ_cyberimp_brain_anti_drop.Text;
+        desc = Tt.obj_item_organ_cyberimp_brain_anti_drop__desc.Text;
         icon_state = "brain_implant_antidrop";
         slot = "brain_motorcontrol";
     }
@@ -5495,8 +5496,8 @@ public partial class obj_item_organ_cyberimp_brain_anti_stun
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:167
     public obj_item_organ_cyberimp_brain_anti_stun()
     {
-        name = "CNS rebooter implant";
-        desc = "This implant will automatically give you back control over your central nervous system, reducing downtime when stunned.";
+        name = Tt.obj_item_organ_cyberimp_brain_anti_stun.Text;
+        desc = Tt.obj_item_organ_cyberimp_brain_anti_stun__desc.Text;
         icon_state = "brain_implant_rebooter";
         slot = "brain_cns";
     }
@@ -5516,8 +5517,8 @@ public partial class obj_item_organ_cyberimp_brain_connector
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:249
     public obj_item_organ_cyberimp_brain_connector()
     {
-        name = "CNS skillchip connector implant";
-        desc = "This cybernetic adds a port to the back of your head, where you can remove or add skillchips at will.";
+        name = Tt.obj_item_organ_cyberimp_brain_connector.Text;
+        desc = Tt.obj_item_organ_cyberimp_brain_connector__desc.Text;
         icon_state = "brain_implant_connector";
         slot = "brain_cns";
     }
@@ -5540,8 +5541,8 @@ public partial class obj_item_organ_cyberimp_brain_surgical_processor
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:354
     public obj_item_organ_cyberimp_brain_surgical_processor()
     {
-        name = "surgical processor implant";
-        desc = "A cybernetic brain implant that allows you to perform advanced operations anywhere, anytime.";
+        name = Tt.obj_item_organ_cyberimp_brain_surgical_processor.Text;
+        desc = Tt.obj_item_organ_cyberimp_brain_surgical_processor__desc.Text;
         icon_state = "brain_implant_antidrop";
         slot = "brain_memory";
         emp_stun_duration = 0;
@@ -5586,8 +5587,8 @@ public partial class obj_item_organ_cyberimp_mouth_breathing_tube
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:482
     public obj_item_organ_cyberimp_mouth_breathing_tube()
     {
-        name = "breathing tube implant";
-        desc = "This simple implant adds an internals connector to your back, allowing you to use internals without a mask and protecting you from being choked.";
+        name = Tt.obj_item_organ_cyberimp_mouth_breathing_tube.Text;
+        desc = Tt.obj_item_organ_cyberimp_mouth_breathing_tube__desc.Text;
         icon_state = "implant_mask";
         slot = "breathing_tube";
         w_class = 1;
@@ -5609,8 +5610,8 @@ public partial class obj_item_organ_cyberimp_bci
     // tg: code/modules/wiremod/shell/brain_computer_interface.dm:2
     public obj_item_organ_cyberimp_bci()
     {
-        name = "brain-computer interface";
-        desc = "An implant that can be placed in a user's head to control circuits using their brain.";
+        name = Tt.obj_item_organ_cyberimp_bci.Text;
+        desc = Tt.obj_item_organ_cyberimp_bci__desc.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "bci";
         zone = "head";
@@ -5634,8 +5635,8 @@ public partial class obj_item_organ_monster_core
     // tg: code/modules/mining/equipment/monster_organs/monster_organ.dm:33
     public obj_item_organ_monster_core()
     {
-        name = "monster core";
-        desc = "All that remains of a monster. This abstract item should not spawn. It will rapidly decay into uselessness. but don't worry because it's already useless.";
+        name = Tt.obj_item_organ_monster_core.Text;
+        desc = Tt.obj_item_organ_monster_core__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/mining_organs.dmi");
         icon_state = "hivelord_core";
         item_flags = 64;
@@ -5661,8 +5662,8 @@ public partial class obj_item_organ_monster_core_brimdust_sac
     // tg: code/modules/mining/equipment/monster_organs/brimdust_sac.dm:17
     public obj_item_organ_monster_core_brimdust_sac()
     {
-        name = "brimdust sac";
-        desc = "A strange organ from a brimdemon. You can shake it out to coat yourself in explosive powder.";
+        name = Tt.obj_item_organ_monster_core_brimdust_sac.Text;
+        desc = Tt.obj_item_organ_monster_core_brimdust_sac__desc.Text;
         icon_state = "brim_sac";
         icon_state_preserved = "brim_sac_stable";
         icon_state_inert = "brim_sac_decayed";
@@ -5686,8 +5687,8 @@ public partial class obj_item_organ_monster_core_regenerative_core
     // tg: code/modules/mining/equipment/monster_organs/regenerative_core.dm:6
     public obj_item_organ_monster_core_regenerative_core()
     {
-        name = "regenerative core";
-        desc = "All that remains of a hivelord. It can be used to help keep your body going, but it will rapidly decay into uselessness.";
+        name = Tt.obj_item_organ_monster_core_regenerative_core.Text;
+        desc = Tt.obj_item_organ_monster_core_regenerative_core__desc.Text;
         desc_preserved = "All that remains of a hivelord. It is preserved, allowing you to use it to heal completely without danger of decay.";
         desc_inert = "All that remains of a hivelord. It has decayed, and is completely useless.";
         user_status = typeof(datum_status_effect_regenerative_core);
@@ -5710,7 +5711,7 @@ public partial class obj_item_organ_monster_core_regenerative_core_legion : obj_
     // tg: code/modules/mining/equipment/monster_organs/regenerative_core.dm:50
     public obj_item_organ_monster_core_regenerative_core_legion()
     {
-        desc = "A strange rock that crackles with power. It can be used to heal completely, but it will rapidly decay into uselessness.";
+        desc = Tt.obj_item_organ_monster_core_regenerative_core_legion__desc.Text;
         desc_preserved = "The core has been stabilized, allowing you to use it to heal completely without danger of decay.";
         desc_inert = "The core has decayed, and is completely useless.";
         icon_state = "legion_core";
@@ -5726,11 +5727,11 @@ public partial class obj_item_organ_monster_core_rush_gland
     // tg: code/modules/mining/equipment/monster_organs/rush_gland.dm:9
     public obj_item_organ_monster_core_rush_gland()
     {
-        name = "rush gland";
+        name = Tt.obj_item_organ_monster_core_rush_gland.Text;
         icon_state = "lobster_gland";
         icon_state_preserved = "lobster_gland_stable";
         icon_state_inert = "lobster_gland_decayed";
-        desc = "A lobstrosity's engorged adrenal gland. You can squeeze it to get a rush of energy on demand.";
+        desc = Tt.obj_item_organ_monster_core_rush_gland__desc.Text;
         desc_preserved = "A lobstrosity's engorged adrenal gland. It is preserved, allowing you to use it for a burst of speed whenever you need it.";
         desc_inert = "A lobstrosity's adrenal gland. It is all shrivelled up.";
         user_status = typeof(datum_status_effect_lobster_rush);
@@ -5753,7 +5754,7 @@ public partial class obj_item_organ_vocal_cords
     // tg: code/modules/surgery/organs/internal/vocal_cords/_vocal_cords.dm:2
     public obj_item_organ_vocal_cords()
     {
-        name = "vocal cords";
+        name = Tt.obj_item_organ_vocal_cords.Text;
         icon_state = "appendix";
         zone = "mouth";
         slot = "vocal_cords";
@@ -5775,8 +5776,8 @@ public partial class obj_item_organ_vocal_cords_colossus
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:4
     public obj_item_organ_vocal_cords_colossus()
     {
-        name = "divine vocal cords";
-        desc = "They carry the voice of an ancient god.";
+        name = Tt.obj_item_organ_vocal_cords_colossus.Text;
+        desc = Tt.obj_item_organ_vocal_cords_colossus__desc.Text;
         icon_state = "voice_of_god";
     }
 
@@ -5796,8 +5797,8 @@ public partial class obj_item_organ_vocal_cords_adamantine
     // tg: code/modules/surgery/organs/internal/vocal_cords/_vocal_cords.dm:29
     public obj_item_organ_vocal_cords_adamantine()
     {
-        name = "adamantine vocal cords";
-        desc = "When adamantine resonates, it causes all nearby pieces of adamantine to resonate as well. Golems containing these formations use this to broadcast messages to nearby golems.";
+        name = Tt.obj_item_organ_vocal_cords_adamantine.Text;
+        desc = Tt.obj_item_organ_vocal_cords_adamantine__desc.Text;
         icon_state = "adamantine_cords";
     }
 
@@ -5822,8 +5823,8 @@ public partial class obj_item_organ_legion_tumour
     // tg: code/modules/mob/living/basic/lavaland/legion/legion_tumour.dm:3
     public obj_item_organ_legion_tumour()
     {
-        name = "legion tumour";
-        desc = "A mass of pulsing flesh and dark tendrils, containing the power to regenerate flesh at a terrible cost.";
+        name = Tt.obj_item_organ_legion_tumour.Text;
+        desc = Tt.obj_item_organ_legion_tumour__desc.Text;
         failing_desc = "pulses and writhes with horrible life, reaching towards you with its tendrils!";
         icon = Dm.resource("icons/obj/medical/organs/mining_organs.dmi");
         icon_state = "legion_remains";
@@ -5864,7 +5865,7 @@ public partial class obj_item_organ_alien_plasmavessel
     // tg: code/modules/mob/living/carbon/alien/organs.dm:6
     public obj_item_organ_alien_plasmavessel()
     {
-        name = "plasma vessel";
+        name = Tt.obj_item_organ_alien_plasmavessel.Text;
         icon_state = "plasma";
         w_class = 3;
         zone = "chest";
@@ -5887,7 +5888,7 @@ public partial class obj_item_organ_alien_plasmavessel_large : obj_item_organ_al
     // tg: code/modules/mob/living/carbon/alien/organs.dm:27
     public obj_item_organ_alien_plasmavessel_large()
     {
-        name = "large plasma vessel";
+        name = Tt.obj_item_organ_alien_plasmavessel_large.Text;
         icon_state = "plasma_large";
         w_class = 4;
         stored_plasma = 200;
@@ -5914,7 +5915,7 @@ public partial class obj_item_organ_alien_plasmavessel_small : obj_item_organ_al
     // tg: code/modules/mob/living/carbon/alien/organs.dm:38
     public obj_item_organ_alien_plasmavessel_small()
     {
-        name = "small plasma vessel";
+        name = Tt.obj_item_organ_alien_plasmavessel_small.Text;
         icon_state = "plasma_small";
         w_class = 2;
         stored_plasma = 100;
@@ -5930,7 +5931,7 @@ public partial class obj_item_organ_alien_plasmavessel_small_tiny : obj_item_org
     // tg: code/modules/mob/living/carbon/alien/organs.dm:46
     public obj_item_organ_alien_plasmavessel_small_tiny()
     {
-        name = "tiny plasma vessel";
+        name = Tt.obj_item_organ_alien_plasmavessel_small_tiny.Text;
         icon_state = "plasma_tiny";
         w_class = 1;
         max_plasma = 100;
@@ -5953,7 +5954,7 @@ public partial class obj_item_organ_alien_hivenode
     // tg: code/modules/mob/living/carbon/alien/organs.dm:105
     public obj_item_organ_alien_hivenode()
     {
-        name = "hive node";
+        name = Tt.obj_item_organ_alien_hivenode.Text;
         icon_state = "hivenode";
         zone = "head";
         slot = "hive_node";
@@ -5976,7 +5977,7 @@ public partial class obj_item_organ_alien_resinspinner : obj_item_organ_alien
     // tg: code/modules/mob/living/carbon/alien/organs.dm:160
     public obj_item_organ_alien_resinspinner()
     {
-        name = "resin spinner";
+        name = Tt.obj_item_organ_alien_resinspinner.Text;
         icon_state = "spinner-x";
         zone = "mouth";
         slot = "resin_spinner";
@@ -5997,7 +5998,7 @@ public partial class obj_item_organ_alien_acid : obj_item_organ_alien
     // tg: code/modules/mob/living/carbon/alien/organs.dm:168
     public obj_item_organ_alien_acid()
     {
-        name = "acid gland";
+        name = Tt.obj_item_organ_alien_acid.Text;
         icon_state = "acid";
         zone = "mouth";
         slot = "acid_gland";
@@ -6018,7 +6019,7 @@ public partial class obj_item_organ_alien_neurotoxin : obj_item_organ_alien
     // tg: code/modules/mob/living/carbon/alien/organs.dm:176
     public obj_item_organ_alien_neurotoxin()
     {
-        name = "neurotoxin gland";
+        name = Tt.obj_item_organ_alien_neurotoxin.Text;
         icon_state = "neurotox";
         zone = "mouth";
         slot = "neurotoxin_gland";
@@ -6039,7 +6040,7 @@ public partial class obj_item_organ_alien_eggsac : obj_item_organ_alien
     // tg: code/modules/mob/living/carbon/alien/organs.dm:184
     public obj_item_organ_alien_eggsac()
     {
-        name = "egg sac";
+        name = Tt.obj_item_organ_alien_eggsac.Text;
         icon_state = "eggsac";
         zone = "groin";
         slot = "eggsac";
@@ -6061,8 +6062,8 @@ public partial class obj_item_organ_mushroom_cap
     // tg: code/modules/mob/living/carbon/human/species_types/mushpeople.dm:56
     public obj_item_organ_mushroom_cap()
     {
-        name = "mushroom cap";
-        desc = "These are yummie, no cap.";
+        name = Tt.obj_item_organ_mushroom_cap.Text;
+        desc = Tt.obj_item_organ_mushroom_cap__desc.Text;
         use_mob_sprite_as_obj_sprite = 1;
         zone = "head";
         slot = "pod_hair";
@@ -6080,8 +6081,8 @@ public partial class obj_item_organ_horns : obj_item_organ
     // tg: code/modules/surgery/organs/external/_visual_organs.dm:100
     public obj_item_organ_horns()
     {
-        name = "horns";
-        desc = "Why do lizards even have horns? Well, this one obviously doesn't.";
+        name = Tt.obj_item_organ_horns.Text;
+        desc = Tt.obj_item_organ_horns__desc.Text;
         icon_state = "horns";
         zone = "head";
         slot = "horns";
@@ -6099,8 +6100,8 @@ public partial class obj_item_organ_frills : obj_item_organ
     // tg: code/modules/surgery/organs/external/_visual_organs.dm:129
     public obj_item_organ_frills()
     {
-        name = "frills";
-        desc = "Ear-like external organs often seen on aquatic reptilians.";
+        name = Tt.obj_item_organ_frills.Text;
+        desc = Tt.obj_item_organ_frills__desc.Text;
         icon_state = "frills";
         zone = "head";
         slot = "frills";
@@ -6121,8 +6122,8 @@ public partial class obj_item_organ_antennae
     // tg: code/modules/surgery/organs/external/_visual_organs.dm:232
     public obj_item_organ_antennae()
     {
-        name = "moth antennae";
-        desc = "A moths antennae. What is it telling them? What are they sensing?";
+        name = Tt.obj_item_organ_antennae.Text;
+        desc = Tt.obj_item_organ_antennae__desc.Text;
         icon_state = "antennae";
         zone = "head";
         slot = "antennae";
@@ -6140,8 +6141,8 @@ public partial class obj_item_organ_pod_hair : obj_item_organ
     // tg: code/modules/surgery/organs/external/_visual_organs.dm:317
     public obj_item_organ_pod_hair()
     {
-        name = "podperson hair";
-        desc = "Base for many-o-salads.";
+        name = Tt.obj_item_organ_pod_hair.Text;
+        desc = Tt.obj_item_organ_pod_hair__desc.Text;
         zone = "head";
         slot = "pod_hair";
         use_mob_sprite_as_obj_sprite = 1;
@@ -6159,8 +6160,8 @@ public partial class obj_item_organ_spines
     // tg: code/modules/surgery/organs/external/spines.dm:3
     public obj_item_organ_spines()
     {
-        name = "lizard spines";
-        desc = "Not an actual spine, obviously.";
+        name = Tt.obj_item_organ_spines.Text;
+        desc = Tt.obj_item_organ_spines__desc.Text;
         icon_state = "spines";
         zone = "chest";
         slot = "spines";
@@ -6185,8 +6186,8 @@ public partial class obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/wings.dm:5
     public obj_item_organ_wings()
     {
-        name = "wings";
-        desc = "Spread your wings and FLLLLLLLLYYYYY!";
+        name = Tt.obj_item_organ_wings.Text;
+        desc = Tt.obj_item_organ_wings__desc.Text;
         gender = "plural";
         zone = "chest";
         slot = "wings";
@@ -6207,8 +6208,8 @@ public partial class obj_item_organ_wings_moth
     // tg: code/modules/surgery/organs/external/wings/moth_wings.dm:5
     public obj_item_organ_wings_moth()
     {
-        name = "moth wings";
-        desc = "Spread your wings and FLOOOOAAAAAT!";
+        name = Tt.obj_item_organ_wings_moth.Text;
+        desc = Tt.obj_item_organ_wings_moth__desc.Text;
         dna_block = typeof(datum_dna_block_feature_accessory_moth_wing);
         bodypart_overlay = typeof(datum_bodypart_overlay_mutant_wings_moth);
         restyle_flags = 2;
@@ -6226,8 +6227,8 @@ public partial class obj_item_organ_wings_mothra : obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/moth_wings.dm:105
     public obj_item_organ_wings_mothra()
     {
-        name = "mothra wings";
-        desc = "Fly like the mighty mothra of legend once did.";
+        name = Tt.obj_item_organ_wings_mothra.Text;
+        desc = Tt.obj_item_organ_wings_mothra__desc.Text;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_mothra);
         flap_sound = Dm.resource("sound/mobs/humanoids/moth/moth_flutter.ogg");
     }
@@ -6240,8 +6241,8 @@ public partial class obj_item_organ_wings_megamoth : obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/moth_wings.dm:112
     public obj_item_organ_wings_megamoth()
     {
-        name = "megamoth wings";
-        desc = "Don't get murderous.";
+        name = Tt.obj_item_organ_wings_megamoth.Text;
+        desc = Tt.obj_item_organ_wings_megamoth__desc.Text;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_megamoth);
         flap_sound = Dm.resource("sound/mobs/humanoids/moth/moth_flutter.ogg");
     }
@@ -6253,8 +6254,8 @@ public partial class obj_item_organ_wings_angel
     // tg: code/modules/surgery/organs/external/wings/wings.dm:328
     public obj_item_organ_wings_angel()
     {
-        name = "angel wings";
-        desc = "Holier-than-thou attitude not included.";
+        name = Tt.obj_item_organ_wings_angel.Text;
+        desc = Tt.obj_item_organ_wings_angel__desc.Text;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_open_angel);
     }
 
@@ -6273,8 +6274,8 @@ public partial class obj_item_organ_wings_dragon : obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/wings.dm:336
     public obj_item_organ_wings_dragon()
     {
-        name = "dragon wings";
-        desc = "Hey, HEY- NOT lizard wings. Dragon wings. Mighty dragon wings.";
+        name = Tt.obj_item_organ_wings_dragon.Text;
+        desc = Tt.obj_item_organ_wings_dragon__desc.Text;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_dragon);
     }
 }
@@ -6286,8 +6287,8 @@ public partial class obj_item_organ_wings_robotic : obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/wings.dm:342
     public obj_item_organ_wings_robotic()
     {
-        name = "robotic wings";
-        desc = "Using microscopic hover-engines, or \"microwings,\" as they're known in the trade, these tiny devices are able to lift a few grams at a time. Gather enough of them, and you can lift impressively large things.";
+        name = Tt.obj_item_organ_wings_robotic.Text;
+        desc = Tt.obj_item_organ_wings_robotic__desc.Text;
         organ_flags = 2;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_robotic);
     }
@@ -6300,8 +6301,8 @@ public partial class obj_item_organ_wings_skeleton : obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/wings.dm:349
     public obj_item_organ_wings_skeleton()
     {
-        name = "skeletal wings";
-        desc = "Powered by pure edgy-teenager-notebook-scribblings. Just kidding. But seriously, how do these keep you flying?!";
+        name = Tt.obj_item_organ_wings_skeleton.Text;
+        desc = Tt.obj_item_organ_wings_skeleton__desc.Text;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_skeleton);
     }
 }
@@ -6313,8 +6314,8 @@ public partial class obj_item_organ_wings_fly : obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/wings.dm:355
     public obj_item_organ_wings_fly()
     {
-        name = "fly wings";
-        desc = "Fly as a fly.";
+        name = Tt.obj_item_organ_wings_fly.Text;
+        desc = Tt.obj_item_organ_wings_fly__desc.Text;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_fly);
     }
 }
@@ -6326,8 +6327,8 @@ public partial class obj_item_organ_wings_slime : obj_item_organ_wings
     // tg: code/modules/surgery/organs/external/wings/wings.dm:361
     public obj_item_organ_wings_slime()
     {
-        name = "slime wings";
-        desc = "How does something so squishy even fly?";
+        name = Tt.obj_item_organ_wings_slime.Text;
+        desc = Tt.obj_item_organ_wings_slime__desc.Text;
         sprite_accessory_override = typeof(datum_sprite_accessory_wings_slime);
     }
 }
@@ -6339,8 +6340,8 @@ public partial class obj_item_organ_adamantine_resonator : obj_item_organ
     // tg: code/modules/surgery/organs/internal/vocal_cords/_vocal_cords.dm:22
     public obj_item_organ_adamantine_resonator()
     {
-        name = "adamantine resonator";
-        desc = "Fragments of adamantine exist in all golems, stemming from their origins as purely magical constructs. These are used to \"hear\" messages from their leaders.";
+        name = Tt.obj_item_organ_adamantine_resonator.Text;
+        desc = Tt.obj_item_organ_adamantine_resonator__desc.Text;
         zone = "head";
         slot = "adamantine_resonator";
         icon_state = "adamantine_resonator";
@@ -6362,8 +6363,8 @@ public partial class obj_item_organ_zombie_infection
     // tg: code/modules/zombie/organs.dm:2
     public obj_item_organ_zombie_infection()
     {
-        name = "festering ooze";
-        desc = "A black web of pus and viscera.";
+        name = Tt.obj_item_organ_zombie_infection.Text;
+        desc = Tt.obj_item_organ_zombie_infection__desc.Text;
         zone = "head";
         slot = "zombie_infection";
         icon_state = "blacktumor";

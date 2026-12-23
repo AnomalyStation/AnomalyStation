@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_power;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,7 +97,7 @@ public partial class obj_machinery_power_apc_worn_out : obj_machinery_power_apc
     // tg: code/modules/power/apc/apc_mapping.dm:3
     public obj_machinery_power_apc_worn_out()
     {
-        name = "Worn out APC";
+        name = Tt.obj_machinery_power_apc_worn_out.Text;
     }
 }
 
@@ -240,8 +241,8 @@ public partial class obj_machinery_power_shuttle_engine
     // tg: code/game/shuttle_engines.dm:8
     public obj_machinery_power_shuttle_engine()
     {
-        name = "engine";
-        desc = "A bluespace engine used to make shuttles move.";
+        name = Tt.obj_machinery_power_shuttle_engine.Text;
+        desc = Tt.obj_machinery_power_shuttle_engine__desc.Text;
         icon = Dm.resource("icons/turf/shuttle.dmi");
         resistance_flags = 35;
         smoothing_groups = "-67,";
@@ -262,8 +263,8 @@ public partial class obj_machinery_power_shuttle_engine_heater : obj_machinery_p
     // tg: code/game/shuttle_engines.dm:168
     public obj_machinery_power_shuttle_engine_heater()
     {
-        name = "engine heater";
-        desc = "Directs energy into compressed particles in order to power engines.";
+        name = Tt.obj_machinery_power_shuttle_engine_heater.Text;
+        desc = Tt.obj_machinery_power_shuttle_engine_heater__desc.Text;
         icon_state = "heater";
         circuit = typeof(obj_item_circuitboard_machine_engine_heater);
         engine_power = 0;
@@ -277,9 +278,9 @@ public partial class obj_machinery_power_shuttle_engine_propulsion : obj_machine
     // tg: code/game/shuttle_engines.dm:175
     public obj_machinery_power_shuttle_engine_propulsion()
     {
-        name = "propulsion engine";
+        name = Tt.obj_machinery_power_shuttle_engine_propulsion.Text;
         icon_state = "propulsion";
-        desc = "A standard reliable bluespace engine used by many forms of shuttles.";
+        desc = Tt.obj_machinery_power_shuttle_engine_propulsion__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_engine_propulsion);
         opacity = 1;
     }
@@ -292,7 +293,7 @@ public partial class obj_machinery_power_shuttle_engine_propulsion_left : obj_ma
     // tg: code/game/shuttle_engines.dm:182
     public obj_machinery_power_shuttle_engine_propulsion_left()
     {
-        name = "left propulsion engine";
+        name = Tt.obj_machinery_power_shuttle_engine_propulsion_left.Text;
         icon_state = "propulsion_l";
     }
 }
@@ -304,7 +305,7 @@ public partial class obj_machinery_power_shuttle_engine_propulsion_right : obj_m
     // tg: code/game/shuttle_engines.dm:186
     public obj_machinery_power_shuttle_engine_propulsion_right()
     {
-        name = "right propulsion engine";
+        name = Tt.obj_machinery_power_shuttle_engine_propulsion_right.Text;
         icon_state = "propulsion_r";
     }
 }
@@ -316,8 +317,8 @@ public partial class obj_machinery_power_shuttle_engine_propulsion_burst : obj_m
     // tg: code/game/shuttle_engines.dm:190
     public obj_machinery_power_shuttle_engine_propulsion_burst()
     {
-        name = "burst engine";
-        desc = "An engine that releases a large bluespace burst to propel it.";
+        name = Tt.obj_machinery_power_shuttle_engine_propulsion_burst.Text;
+        desc = Tt.obj_machinery_power_shuttle_engine_propulsion_burst__desc.Text;
     }
 }
 
@@ -328,7 +329,7 @@ public partial class obj_machinery_power_shuttle_engine_propulsion_burst_left : 
     // tg: code/game/shuttle_engines.dm:194
     public obj_machinery_power_shuttle_engine_propulsion_burst_left()
     {
-        name = "left burst engine";
+        name = Tt.obj_machinery_power_shuttle_engine_propulsion_burst_left.Text;
         icon_state = "burst_l";
     }
 }
@@ -340,7 +341,7 @@ public partial class obj_machinery_power_shuttle_engine_propulsion_burst_right :
     // tg: code/game/shuttle_engines.dm:198
     public obj_machinery_power_shuttle_engine_propulsion_burst_right()
     {
-        name = "right burst engine";
+        name = Tt.obj_machinery_power_shuttle_engine_propulsion_burst_right.Text;
         icon_state = "burst_r";
     }
 }
@@ -352,10 +353,10 @@ public partial class obj_machinery_power_shuttle_engine_large : obj_machinery_po
     // tg: code/game/shuttle_engines.dm:202
     public obj_machinery_power_shuttle_engine_large()
     {
-        name = "engine";
+        name = Tt.obj_machinery_power_shuttle_engine_large.Text;
         icon = Dm.resource("icons/obj/fluff/2x2.dmi");
         icon_state = "large_engine";
-        desc = "A very large bluespace engine used to propel very large ships.";
+        desc = Tt.obj_machinery_power_shuttle_engine_large__desc.Text;
         circuit = null;
         opacity = 1;
         bound_width = 64;
@@ -371,10 +372,10 @@ public partial class obj_machinery_power_shuttle_engine_huge : obj_machinery_pow
     // tg: code/game/shuttle_engines.dm:213
     public obj_machinery_power_shuttle_engine_huge()
     {
-        name = "engine";
+        name = Tt.obj_machinery_power_shuttle_engine_huge.Text;
         icon = Dm.resource("icons/obj/fluff/3x3.dmi");
         icon_state = "huge_engine";
-        desc = "An extremely large bluespace engine used to propel extremely large ships.";
+        desc = Tt.obj_machinery_power_shuttle_engine_huge__desc.Text;
         circuit = null;
         opacity = 1;
         bound_width = 96;
@@ -395,8 +396,8 @@ public partial class obj_machinery_power_weather_tower
     // tg: code/game/machinery/mining_weather_monitor.dm:46
     public obj_machinery_power_weather_tower()
     {
-        name = "doppler radar tower";
-        desc = "A tower that monitors atmospheric data from mining environments. Provides warnings about incoming weather fronts.";
+        name = Tt.obj_machinery_power_weather_tower.Text;
+        desc = Tt.obj_machinery_power_weather_tower__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/terrain.dmi");
         icon_state = "radar";
         base_icon_state = "radar";
@@ -470,8 +471,8 @@ public partial class obj_machinery_power_shieldwallgen
     // tg: code/game/machinery/shieldgen.dm:290
     public obj_machinery_power_shieldwallgen()
     {
-        name = "shield wall generator";
-        desc = "A shield generator.";
+        name = Tt.obj_machinery_power_shieldwallgen.Text;
+        desc = Tt.obj_machinery_power_shieldwallgen__desc.Text;
         icon = Dm.resource("icons/obj/machines/shield_generator.dmi");
         icon_state = "shield_wall_gen";
         base_icon_state = "shield_wall_gen";
@@ -503,8 +504,8 @@ public partial class obj_machinery_power_shieldwallgen_xenobiologyaccess : obj_m
     // tg: code/game/machinery/shieldgen.dm:317
     public obj_machinery_power_shieldwallgen_xenobiologyaccess()
     {
-        name = "xenobiology shield wall generator";
-        desc = "A shield generator meant for use in xenobiology.";
+        name = Tt.obj_machinery_power_shieldwallgen_xenobiologyaccess.Text;
+        desc = Tt.obj_machinery_power_shieldwallgen_xenobiologyaccess__desc.Text;
     }
 
     // tg: code/game/machinery/shieldgen.dm:319
@@ -567,8 +568,8 @@ public partial class obj_machinery_power_singularity_beacon
     // tg: code/game/machinery/syndicatebeacon.dm:5
     public obj_machinery_power_singularity_beacon()
     {
-        name = "ominous beacon";
-        desc = "This looks suspicious...";
+        name = Tt.obj_machinery_power_singularity_beacon.Text;
+        desc = Tt.obj_machinery_power_singularity_beacon__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
         icon_state = "beacon0";
         anchored = 0;
@@ -608,8 +609,8 @@ public partial class obj_machinery_power_manufacturing
     public obj_machinery_power_manufacturing()
     {
         icon = Dm.resource("icons/obj/machines/manufactorio.dmi");
-        name = "base manufacture receiving type";
-        desc = "this shouldnt exist";
+        name = Tt.obj_machinery_power_manufacturing.Text;
+        desc = Tt.obj_machinery_power_manufacturing__desc.Text;
         density = 1;
     }
 }
@@ -628,8 +629,8 @@ public partial class obj_machinery_power_manufacturing_crafter
     // tg: code/modules/manufactorio/machines/crafter.dm:2
     public obj_machinery_power_manufacturing_crafter()
     {
-        name = "manufacturing assembling machine";
-        desc = "Assembles (crafts) the set recipe until it runs out of resources. Only resources on it will be used.";
+        name = Tt.obj_machinery_power_manufacturing_crafter.Text;
+        desc = Tt.obj_machinery_power_manufacturing_crafter__desc.Text;
         icon_state = "crafter";
         density = 0;
         circuit = typeof(obj_item_circuitboard_machine_manucrafter);
@@ -650,8 +651,8 @@ public partial class obj_machinery_power_manufacturing_crafter_cooker : obj_mach
     // tg: code/modules/manufactorio/machines/crafter.dm:121
     public obj_machinery_power_manufacturing_crafter_cooker()
     {
-        name = "manufacturing cooking machine";
-        desc = "Cooks the set recipe until it runs out of resources. Inputs irrelevant to the recipe are ignored.";
+        name = Tt.obj_machinery_power_manufacturing_crafter_cooker.Text;
+        desc = Tt.obj_machinery_power_manufacturing_crafter_cooker__desc.Text;
         cooking = 1;
     }
 }
@@ -668,8 +669,8 @@ public partial class obj_machinery_power_manufacturing_crusher
     // tg: code/modules/manufactorio/machines/crusher.dm:2
     public obj_machinery_power_manufacturing_crusher()
     {
-        name = "manufacturing crusher";
-        desc = "Crushes any item put into it, boulders and such. Materials below a sheet are stored in the machine.";
+        name = Tt.obj_machinery_power_manufacturing_crusher.Text;
+        desc = Tt.obj_machinery_power_manufacturing_crusher__desc.Text;
         icon_state = "crusher";
         circuit = typeof(obj_item_circuitboard_machine_manucrusher);
     }
@@ -697,8 +698,8 @@ public partial class obj_machinery_power_manufacturing_lathe
     // tg: code/modules/manufactorio/machines/lathe.dm:2
     public obj_machinery_power_manufacturing_lathe()
     {
-        name = "manufacturing lathe";
-        desc = "Lathes the set recipe until it runs out of resources. Only accepts sheets or other kinds of material stacks.";
+        name = Tt.obj_machinery_power_manufacturing_lathe.Text;
+        desc = Tt.obj_machinery_power_manufacturing_lathe__desc.Text;
         icon_state = "lathe";
         circuit = typeof(obj_item_circuitboard_machine_manulathe);
     }
@@ -714,8 +715,8 @@ public partial class obj_machinery_power_manufacturing_router
     // tg: code/modules/manufactorio/machines/router.dm:2
     public obj_machinery_power_manufacturing_router()
     {
-        name = "manufacturing router";
-        desc = "Distributes input to 3 output directions equally. Stacks are split, and you may toggle outputs with a multitool. May not receive from other routers.";
+        name = Tt.obj_machinery_power_manufacturing_router.Text;
+        desc = Tt.obj_machinery_power_manufacturing_router__desc.Text;
         allow_mob_bump_intake = 1;
         icon_state = "splitter";
         circuit = typeof(obj_item_circuitboard_machine_manurouter);
@@ -739,8 +740,8 @@ public partial class obj_machinery_power_manufacturing_smelter
     // tg: code/modules/manufactorio/machines/smelter.dm:2
     public obj_machinery_power_manufacturing_smelter()
     {
-        name = "manufacturing smelter";
-        desc = "Pretty much incinerates whatever is put into it. Refines ore (not boulders).";
+        name = Tt.obj_machinery_power_manufacturing_smelter.Text;
+        desc = Tt.obj_machinery_power_manufacturing_smelter__desc.Text;
         icon_state = "smelter";
         circuit = typeof(obj_item_circuitboard_machine_manusmelter);
     }
@@ -759,8 +760,8 @@ public partial class obj_machinery_power_manufacturing_sorter
     public obj_machinery_power_manufacturing_sorter()
     {
         icon_state = "router";
-        name = "conveyor sort-router";
-        desc = "Pushes things on it to its sides following set criteria, set via multitool.";
+        name = Tt.obj_machinery_power_manufacturing_sorter.Text;
+        desc = Tt.obj_machinery_power_manufacturing_sorter__desc.Text;
         layer = 2.6f;
         density = 0;
         interaction_flags_atom = 2;
@@ -784,8 +785,8 @@ public partial class obj_machinery_power_manufacturing_storagebox
     // tg: code/modules/manufactorio/machines/storagebox.dm:2
     public obj_machinery_power_manufacturing_storagebox()
     {
-        name = "manufacturing storage unit";
-        desc = "Its basically a box. Receives resources (if anchored). Needs a machine to take stuff out of without dumping everything out.";
+        name = Tt.obj_machinery_power_manufacturing_storagebox.Text;
+        desc = Tt.obj_machinery_power_manufacturing_storagebox__desc.Text;
         icon_state = "box";
     }
 
@@ -807,8 +808,8 @@ public partial class obj_machinery_power_manufacturing_unloader
     // tg: code/modules/manufactorio/machines/unloader.dm:2
     public obj_machinery_power_manufacturing_unloader()
     {
-        name = "manufacturing crate unloader";
-        desc = "Unloads crates (and ore boxes) passed into it, ejecting the empty crate to the side and its contents forwards. Use a multitool to flip the crate output.";
+        name = Tt.obj_machinery_power_manufacturing_unloader.Text;
+        desc = Tt.obj_machinery_power_manufacturing_unloader__desc.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "unloader-corner";
         circuit = typeof(obj_item_circuitboard_machine_manuunloader);
@@ -900,8 +901,8 @@ public partial class obj_machinery_power_supermatter_crystal_shard
     // tg: code/modules/power/supermatter/supermatter_variants.dm:14
     public obj_machinery_power_supermatter_crystal_shard()
     {
-        name = "supermatter shard";
-        desc = "A strangely translucent and iridescent crystal that looks like it used to be part of a larger structure.";
+        name = Tt.obj_machinery_power_supermatter_crystal_shard.Text;
+        desc = Tt.obj_machinery_power_supermatter_crystal_shard__desc.Text;
         base_icon_state = "sm_shard";
         icon_state = "sm_shard";
         anchored = 0;
@@ -920,8 +921,8 @@ public partial class obj_machinery_power_supermatter_crystal_shard_syndicate
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/syndicate_base.dm:23
     public obj_machinery_power_supermatter_crystal_shard_syndicate()
     {
-        name = "syndicate supermatter shard";
-        desc = "Your benefactors conveniently neglected to mention it's already assembled.";
+        name = Tt.obj_machinery_power_supermatter_crystal_shard_syndicate.Text;
+        desc = Tt.obj_machinery_power_supermatter_crystal_shard_syndicate__desc.Text;
         anchored = 1;
         radio_key = typeof(obj_item_encryptionkey_syndicate);
         emergency_channel = "Syndicate";
@@ -937,7 +938,7 @@ public partial class obj_machinery_power_supermatter_crystal_shard_hugbox : obj_
     // tg: code/modules/power/supermatter/supermatter_variants.dm:41
     public obj_machinery_power_supermatter_crystal_shard_hugbox()
     {
-        name = "anchored supermatter shard";
+        name = Tt.obj_machinery_power_supermatter_crystal_shard_hugbox.Text;
         disable_damage = 1;
         disable_gas = 1;
         disable_power_change = 1;
@@ -954,7 +955,7 @@ public partial class obj_machinery_power_supermatter_crystal_shard_engine : obj_
     // tg: code/modules/power/supermatter/supermatter_variants.dm:51
     public obj_machinery_power_supermatter_crystal_shard_engine()
     {
-        name = "anchored supermatter shard";
+        name = Tt.obj_machinery_power_supermatter_crystal_shard_engine.Text;
         is_main_engine = 1;
         anchored = 1;
         moveable = 0;
@@ -993,8 +994,8 @@ public partial class obj_machinery_power_supermatter_crystal_small
     // tg: code/modules/power/supermatter/supermatter_variants.dm:58
     public obj_machinery_power_supermatter_crystal_small()
     {
-        name = "strangely small supermatter crystal";
-        desc = "A strangely translucent and iridescent crystal on an adamantine pedestal. It looks like it should be a bit bigger...";
+        name = Tt.obj_machinery_power_supermatter_crystal_small.Text;
+        desc = Tt.obj_machinery_power_supermatter_crystal_small__desc.Text;
         base_icon_state = "sm_small";
         icon_state = "sm_small";
         moveable = 1;
@@ -1033,8 +1034,8 @@ public partial class obj_machinery_power_smes
     // tg: code/modules/power/smes.dm:5
     public obj_machinery_power_smes()
     {
-        name = "power storage unit";
-        desc = "A high-capacity superconducting magnetic energy storage (SMES) unit.";
+        name = Tt.obj_machinery_power_smes.Text;
+        desc = Tt.obj_machinery_power_smes__desc.Text;
         icon_state = "smes";
         base_icon_state = "smes";
         density = 1;
@@ -1051,8 +1052,8 @@ public partial class obj_machinery_power_smes_magical
     // tg: code/modules/power/smes.dm:553
     public obj_machinery_power_smes_magical()
     {
-        name = "magical power storage unit";
-        desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. Magically produces power.";
+        name = Tt.obj_machinery_power_smes_magical.Text;
+        desc = Tt.obj_machinery_power_smes_magical__desc.Text;
     }
 }
 
@@ -1065,8 +1066,8 @@ public partial class obj_machinery_power_smes_magical_cybersun
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:128
     public obj_machinery_power_smes_magical_cybersun()
     {
-        name = "cybersun-brand power storage unit";
-        desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. It looks like any other SMES unit, except this one says 'Cybersun' on it.";
+        name = Tt.obj_machinery_power_smes_magical_cybersun.Text;
+        desc = Tt.obj_machinery_power_smes_magical_cybersun__desc.Text;
     }
 }
 
@@ -1077,8 +1078,8 @@ public partial class obj_machinery_power_smes_super : obj_machinery_power_smes
     // tg: code/modules/power/smes.dm:535
     public obj_machinery_power_smes_super()
     {
-        name = "super capacity power storage unit";
-        desc = "A super-capacity superconducting magnetic energy storage (SMES) unit. Relatively rare, and typically installed in long-range outposts where minimal maintenance is expected.";
+        name = Tt.obj_machinery_power_smes_super.Text;
+        desc = Tt.obj_machinery_power_smes_super__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_smes_super);
     }
 }
@@ -1137,8 +1138,8 @@ public partial class obj_machinery_power_smes_connector
     // tg: code/modules/power/smes_portable.dm:4
     public obj_machinery_power_smes_connector()
     {
-        name = "power connector";
-        desc = "A user-safe high-current contact port, used for connecting and interfacing with portable power storage units. Practically useless without one.";
+        name = Tt.obj_machinery_power_smes_connector.Text;
+        desc = Tt.obj_machinery_power_smes_connector__desc.Text;
         icon_state = "battery_port";
         base_icon_state = "battery_port";
         circuit = typeof(obj_item_circuitboard_machine_smes_connector);
@@ -1179,8 +1180,8 @@ public partial class obj_machinery_power_energy_accumulator_tesla_coil
     // tg: code/modules/power/tesla/coil.dm:2
     public obj_machinery_power_energy_accumulator_tesla_coil()
     {
-        name = "tesla coil";
-        desc = "For the union!";
+        name = Tt.obj_machinery_power_energy_accumulator_tesla_coil.Text;
+        desc = Tt.obj_machinery_power_energy_accumulator_tesla_coil__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/tesla_coil.dmi");
         icon_state = "coil0";
         base_icon_state = "coil";
@@ -1210,8 +1211,8 @@ public partial class obj_machinery_power_energy_accumulator_grounding_rod
     // tg: code/modules/power/tesla/coil.dm:115
     public obj_machinery_power_energy_accumulator_grounding_rod()
     {
-        name = "grounding rod";
-        desc = "Keeps an area from being fried by Edison's Bane.";
+        name = Tt.obj_machinery_power_energy_accumulator_grounding_rod.Text;
+        desc = Tt.obj_machinery_power_energy_accumulator_grounding_rod__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/tesla_coil.dmi");
         icon_state = "grounding_rod0";
         base_icon_state = "grounding_rod";
@@ -1247,8 +1248,8 @@ public partial class obj_machinery_power_floodlight
     // tg: code/modules/power/floodlight.dm:136
     public obj_machinery_power_floodlight()
     {
-        name = "floodlight";
-        desc = "A pole with powerful mounted lights on it. Due to its high power draw, it must be powered by a direct connection to a wire node.";
+        name = Tt.obj_machinery_power_floodlight.Text;
+        desc = Tt.obj_machinery_power_floodlight__desc.Text;
         icon = Dm.resource("icons/obj/lighting.dmi");
         icon_state = "floodlight";
         density = 1;
@@ -1283,8 +1284,8 @@ public partial class obj_machinery_power_port_gen
     // tg: code/modules/power/port_gen.dm:3
     public obj_machinery_power_port_gen()
     {
-        name = "portable generator";
-        desc = "A portable generator for emergency backup power.";
+        name = Tt.obj_machinery_power_port_gen.Text;
+        desc = Tt.obj_machinery_power_port_gen__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/other.dmi");
         icon_state = "portgen0_0";
         base_icon_state = "portgen0";
@@ -1310,7 +1311,7 @@ public partial class obj_machinery_power_port_gen_pacman
     // tg: code/modules/power/port_gen.dm:90
     public obj_machinery_power_port_gen_pacman()
     {
-        name = Dm.text("\\improper P.A.C.M.A.N.-type portable generator");
+        name = Tt.obj_machinery_power_port_gen_pacman.Text;
         circuit = typeof(obj_item_circuitboard_machine_pacman);
         power_gen = 10000;
     }
@@ -1339,8 +1340,8 @@ public partial class obj_machinery_power_port_gen_pacman_wood : obj_machinery_po
     // tg: code/modules/power/port_gen.dm:295
     public obj_machinery_power_port_gen_pacman_wood()
     {
-        name = Dm.text("\\improper P.L.A.N.K.M.A.N.-type portable generator");
-        desc = "Burns wood to generate some power. Do not touch when powered.";
+        name = Tt.obj_machinery_power_port_gen_pacman_wood.Text;
+        desc = Tt.obj_machinery_power_port_gen_pacman_wood__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_plankman);
         icon_state = "portgen3_0";
         base_icon_state = "portgen3";
@@ -1374,8 +1375,8 @@ public partial class obj_machinery_power_rtg
     // tg: code/modules/power/rtg.dm:5
     public obj_machinery_power_rtg()
     {
-        name = "radioisotope thermoelectric generator";
-        desc = "A simple nuclear power generator, used in small outposts to reliably provide power for decades.";
+        name = Tt.obj_machinery_power_rtg.Text;
+        desc = Tt.obj_machinery_power_rtg__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/other.dmi");
         icon_state = "rtg";
         base_icon_state = "rtg";
@@ -1395,7 +1396,7 @@ public partial class obj_machinery_power_rtg_advanced : obj_machinery_power_rtg
     // tg: code/modules/power/rtg.dm:71
     public obj_machinery_power_rtg_advanced()
     {
-        desc = "An advanced RTG capable of moderating isotope decay, increasing power output but reducing lifetime. It uses plasma-fueled radiation collectors to increase output even further.";
+        desc = Tt.obj_machinery_power_rtg_advanced__desc.Text;
         power_gen = 1250;
         circuit = typeof(obj_item_circuitboard_machine_rtg_advanced);
     }
@@ -1410,11 +1411,11 @@ public partial class obj_machinery_power_rtg_abductor
     // tg: code/modules/power/rtg.dm:79
     public obj_machinery_power_rtg_abductor()
     {
-        name = "void core";
+        name = Tt.obj_machinery_power_rtg_abductor.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "core";
         base_icon_state = "core";
-        desc = "An alien power source that produces energy seemingly out of nowhere.";
+        desc = Tt.obj_machinery_power_rtg_abductor__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_abductor_core);
         power_gen = 20000;
         can_buckle = 0;
@@ -1432,8 +1433,8 @@ public partial class obj_machinery_power_rtg_debug : obj_machinery_power_rtg
     // tg: code/modules/power/rtg.dm:129
     public obj_machinery_power_rtg_debug()
     {
-        name = "debug radioisotope thermoelectric generator";
-        desc = "You really shouldn't be seeing this if you're not a coder or jannie.";
+        name = Tt.obj_machinery_power_rtg_debug.Text;
+        desc = Tt.obj_machinery_power_rtg_debug__desc.Text;
         power_gen = 20000;
         circuit = null;
         affected_by_parts = 0;
@@ -1447,8 +1448,8 @@ public partial class obj_machinery_power_rtg_lavaland
     // tg: code/modules/power/rtg.dm:136
     public obj_machinery_power_rtg_lavaland()
     {
-        name = "lava powered radioisotope thermoelectric generator";
-        desc = "A power generator that uses the heat and atmosphere of Lavaland to generate power. Won't generate squat anywhere else.";
+        name = Tt.obj_machinery_power_rtg_lavaland.Text;
+        desc = Tt.obj_machinery_power_rtg_lavaland__desc.Text;
         circuit = null;
         power_gen = 20000;
         anchored = 1;
@@ -1463,8 +1464,8 @@ public partial class obj_machinery_power_rtg_old_station
     // tg: code/modules/power/rtg.dm:154
     public obj_machinery_power_rtg_old_station()
     {
-        name = "old radioisotope thermoelectric generator";
-        desc = "A very old radioisotope thermoelectric generator. It seems on the verge of being destroyed.";
+        name = Tt.obj_machinery_power_rtg_old_station.Text;
+        desc = Tt.obj_machinery_power_rtg_old_station__desc.Text;
         circuit = null;
         power_gen = 750;
         anchored = 1;
@@ -1491,8 +1492,8 @@ public partial class obj_machinery_power_solar
     // tg: code/modules/power/solar.dm:6
     public obj_machinery_power_solar()
     {
-        name = "solar panel";
-        desc = "A solar panel. Generates electricity when in contact with sunlight.";
+        name = Tt.obj_machinery_power_solar.Text;
+        desc = Tt.obj_machinery_power_solar__desc.Text;
         icon = Dm.resource("icons/obj/machines/solar.dmi");
         icon_state = "sp_base";
         density = 1;
@@ -1531,8 +1532,8 @@ public partial class obj_machinery_power_solar_control
     // tg: code/modules/power/solar.dm:411
     public obj_machinery_power_solar_control()
     {
-        name = "solar panel control";
-        desc = "A controller for solar panel arrays.";
+        name = Tt.obj_machinery_power_solar_control.Text;
+        desc = Tt.obj_machinery_power_solar_control__desc.Text;
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "computer";
         density = 1;
@@ -1560,10 +1561,10 @@ public partial class obj_machinery_power_terminal
     // tg: code/modules/power/terminal.dm:7
     public obj_machinery_power_terminal()
     {
-        name = "terminal";
+        name = Tt.obj_machinery_power_terminal.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/structures.dmi");
         icon_state = "term";
-        desc = "It's an underfloor wiring terminal, used to draw power from the grid.";
+        desc = Tt.obj_machinery_power_terminal__desc.Text;
         layer = 2.45f;
     }
 }
@@ -1581,8 +1582,8 @@ public partial class obj_machinery_power_thermoelectric_generator
     // tg: code/modules/power/thermoelectric_generator.dm:4
     public obj_machinery_power_thermoelectric_generator()
     {
-        name = "thermoelectric generator";
-        desc = "It's a high efficiency thermoelectric generator.";
+        name = Tt.obj_machinery_power_thermoelectric_generator.Text;
+        desc = Tt.obj_machinery_power_thermoelectric_generator__desc.Text;
         icon_state = "teg";
         base_icon_state = "teg";
         density = 1;
@@ -1604,8 +1605,8 @@ public partial class obj_machinery_power_tracker
     // tg: code/modules/power/tracker.dm:10
     public obj_machinery_power_tracker()
     {
-        name = "solar tracker";
-        desc = "A solar directional tracker.";
+        name = Tt.obj_machinery_power_tracker.Text;
+        desc = Tt.obj_machinery_power_tracker__desc.Text;
         icon = Dm.resource("icons/obj/machines/solar.dmi");
         icon_state = "tracker_base";
         density = 1;
@@ -1647,8 +1648,8 @@ public partial class obj_machinery_power_emitter
     // tg: code/modules/power/singularity/emitter.dm:2
     public obj_machinery_power_emitter()
     {
-        name = "emitter";
-        desc = "A heavy-duty industrial laser, often used in containment fields and power generation.";
+        name = Tt.obj_machinery_power_emitter.Text;
+        desc = Tt.obj_machinery_power_emitter__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
         icon_state = "emitter";
         base_icon_state = "emitter";
@@ -1681,7 +1682,7 @@ public partial class obj_machinery_power_emitter_prototype
     // tg: code/modules/power/singularity/emitter.dm:463
     public obj_machinery_power_emitter_prototype()
     {
-        name = "Prototype Emitter";
+        name = Tt.obj_machinery_power_emitter_prototype.Text;
         icon = Dm.resource("icons/obj/weapons/turrets.dmi");
         icon_state = "protoemitter";
         base_icon_state = "protoemitter";
@@ -1699,7 +1700,7 @@ public partial class obj_machinery_power_emitter_ctf : obj_machinery_power_emitt
     // tg: code/modules/power/singularity/emitter.dm:629
     public obj_machinery_power_emitter_ctf()
     {
-        name = "Energy Cannon";
+        name = Tt.obj_machinery_power_emitter_ctf.Text;
         active = 1;
         active_power_usage = 0;
         idle_power_usage = 0;
@@ -1723,8 +1724,8 @@ public partial class obj_machinery_power_emitter_energycannon
     // tg: code/modules/shuttle/misc/special.dm:7
     public obj_machinery_power_emitter_energycannon()
     {
-        name = "Energy Cannon";
-        desc = "A heavy duty industrial laser.";
+        name = Tt.obj_machinery_power_emitter_energycannon.Text;
+        desc = Tt.obj_machinery_power_emitter_energycannon__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
         anchored = 1;
         density = 1;
@@ -1748,8 +1749,8 @@ public partial class obj_machinery_power_emitter_energycannon_magical
     // tg: code/modules/shuttle/misc/special.dm:27
     public obj_machinery_power_emitter_energycannon_magical()
     {
-        name = "wabbajack statue";
-        desc = "Who am I? What is my purpose in life? What do I mean by who am I?";
+        name = Tt.obj_machinery_power_emitter_energycannon_magical.Text;
+        desc = Tt.obj_machinery_power_emitter_energycannon_magical__desc.Text;
         projectile_type = typeof(obj_projectile_magic_change);
         icon = Dm.resource("icons/obj/machines/magic_emitter.dmi");
         icon_state = "wabbajack_statue";
@@ -1801,8 +1802,8 @@ public partial class obj_machinery_power_turbine_inlet_compressor
     // tg: code/modules/power/turbine/turbine.dm:277
     public obj_machinery_power_turbine_inlet_compressor()
     {
-        name = "inlet compressor";
-        desc = "The input side of a turbine generator, contains the compressor.";
+        name = Tt.obj_machinery_power_turbine_inlet_compressor.Text;
+        desc = Tt.obj_machinery_power_turbine_inlet_compressor__desc.Text;
         icon_state = "inlet_compressor";
         base_icon_state = "inlet";
         circuit = typeof(obj_item_circuitboard_machine_turbine_compressor);
@@ -1820,8 +1821,8 @@ public partial class obj_machinery_power_turbine_turbine_outlet
     // tg: code/modules/power/turbine/turbine.dm:336
     public obj_machinery_power_turbine_turbine_outlet()
     {
-        name = "turbine outlet";
-        desc = "The output side of a turbine generator, contains the turbine and the stator.";
+        name = Tt.obj_machinery_power_turbine_turbine_outlet.Text;
+        desc = Tt.obj_machinery_power_turbine_turbine_outlet__desc.Text;
         icon_state = "turbine_outlet";
         base_icon_state = "outlet";
         circuit = typeof(obj_item_circuitboard_machine_turbine_stator);
@@ -1849,8 +1850,8 @@ public partial class obj_machinery_power_turbine_core_rotor
     // tg: code/modules/power/turbine/turbine.dm:383
     public obj_machinery_power_turbine_core_rotor()
     {
-        name = "core rotor";
-        desc = "The middle part of a turbine generator, contains the rotor and the main computer.";
+        name = Tt.obj_machinery_power_turbine_core_rotor.Text;
+        desc = Tt.obj_machinery_power_turbine_core_rotor__desc.Text;
         icon_state = "core_rotor";
         base_icon_state = "core";
         can_change_cable_layer = 1;

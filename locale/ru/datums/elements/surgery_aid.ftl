@@ -9,7 +9,7 @@ surgery-prepared = { $a1 } подготовлена для операции
 # BandaStation: code/datums/elements/surgery_aid.dm
 surgery-cleared = операция отменена
 # machine draft
-text = \a { $a1 }
+text = { $a1 }
 # machine draft
 adorning = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 }, украшающий { CASE($a4, "acc") } { CASE($a5, "acc") }.
 # BandaStation: code/datums/elements/surgery_aid.dm

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_slimecross;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,8 +21,8 @@ public partial class obj_item_slimecross
     // tg: code/modules/research/xenobiology/crossbreeding/__corecross.dm:28
     public obj_item_slimecross()
     {
-        name = "crossbred slime extract";
-        desc = "An extremely potent slime extract, formed through crossbreeding.";
+        name = Tt.obj_item_slimecross.Text;
+        desc = Tt.obj_item_slimecross__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "base";
         force = 0;
@@ -39,8 +40,8 @@ public partial class obj_item_slimecross_burning
     // tg: code/modules/research/xenobiology/crossbreeding/burning.dm:7
     public obj_item_slimecross_burning()
     {
-        name = "burning extract";
-        desc = "It's boiling over with barely-contained energy.";
+        name = Tt.obj_item_slimecross_burning.Text;
+        desc = Tt.obj_item_slimecross_burning__desc.Text;
         effect = "burning";
         icon_state = "burning";
     }
@@ -317,8 +318,8 @@ public partial class obj_item_slimecross_charged
     // tg: code/modules/research/xenobiology/crossbreeding/charged.dm:8
     public obj_item_slimecross_charged()
     {
-        name = "charged extract";
-        desc = "It sparks with electric power.";
+        name = Tt.obj_item_slimecross_charged.Text;
+        desc = Tt.obj_item_slimecross_charged__desc.Text;
         effect = "charged";
         icon_state = "charged";
     }
@@ -598,8 +599,8 @@ public partial class obj_item_slimecross_chilling
     // tg: code/modules/research/xenobiology/crossbreeding/chilling.dm:7
     public obj_item_slimecross_chilling()
     {
-        name = "chilling extract";
-        desc = "It's cold to the touch, as if frozen solid.";
+        name = Tt.obj_item_slimecross_chilling.Text;
+        desc = Tt.obj_item_slimecross_chilling__desc.Text;
         effect = "chilling";
         icon_state = "chilling";
     }
@@ -902,8 +903,8 @@ public partial class obj_item_slimecross_consuming
     // tg: code/modules/research/xenobiology/crossbreeding/consuming.dm:7
     public obj_item_slimecross_consuming()
     {
-        name = "consuming extract";
-        desc = "It hungers... for <i>more</i>.";
+        name = Tt.obj_item_slimecross_consuming.Text;
+        desc = Tt.obj_item_slimecross_consuming__desc.Text;
         icon_state = "consuming";
         effect = "consuming";
     }
@@ -1207,8 +1208,8 @@ public partial class obj_item_slimecross_industrial
     // tg: code/modules/research/xenobiology/crossbreeding/industrial.dm:6
     public obj_item_slimecross_industrial()
     {
-        name = "industrial extract";
-        desc = "A gel-like, sturdy extract, fond of plasma and industry.";
+        name = Tt.obj_item_slimecross_industrial.Text;
+        desc = Tt.obj_item_slimecross_industrial__desc.Text;
         effect = "industrial";
         icon_state = "industrial_still";
     }
@@ -1528,8 +1529,8 @@ public partial class obj_item_slimecross_prismatic
     // tg: code/modules/research/xenobiology/crossbreeding/prismatic.dm:6
     public obj_item_slimecross_prismatic()
     {
-        name = "prismatic extract";
-        desc = "It's constantly wet with a semi-transparent, colored goo.";
+        name = Tt.obj_item_slimecross_prismatic.Text;
+        desc = Tt.obj_item_slimecross_prismatic__desc.Text;
         effect = "prismatic";
         effect_desc = "When used it paints whatever it hits.";
         icon_state = "prismatic";
@@ -1544,7 +1545,7 @@ public partial class obj_item_slimecross_prismatic_grey
     public obj_item_slimecross_prismatic_grey()
     {
         colour = "grey";
-        desc = "It's constantly wet with a pungent-smelling, clear chemical.";
+        desc = Tt.obj_item_slimecross_prismatic_grey__desc.Text;
     }
 }
 
@@ -1812,8 +1813,8 @@ public partial class obj_item_slimecross_recurring
     // tg: code/modules/research/xenobiology/crossbreeding/recurring.dm:7
     public obj_item_slimecross_recurring()
     {
-        name = "recurring extract";
-        desc = "A tiny, glowing core, wrapped in several layers of goo.";
+        name = Tt.obj_item_slimecross_recurring.Text;
+        desc = Tt.obj_item_slimecross_recurring__desc.Text;
         effect = "recurring";
         icon_state = "recurring";
         abstract_type = typeof(obj_item_slimecross_recurring);
@@ -2098,8 +2099,8 @@ public partial class obj_item_slimecross_regenerative
     // tg: code/modules/research/xenobiology/crossbreeding/regenerative.dm:7
     public obj_item_slimecross_regenerative()
     {
-        name = "regenerative extract";
-        desc = "It's filled with a milky substance, and pulses like a heartbeat.";
+        name = Tt.obj_item_slimecross_regenerative.Text;
+        desc = Tt.obj_item_slimecross_regenerative__desc.Text;
         effect = "regenerative";
         icon_state = "regenerative";
         effect_desc = "Completely heals your injuries, with no extra effects.";
@@ -2383,8 +2384,8 @@ public partial class obj_item_slimecross_reproductive
     // tg: code/modules/research/xenobiology/crossbreeding/reproductive.dm:9
     public obj_item_slimecross_reproductive()
     {
-        name = "reproductive extract";
-        desc = "It pulses with a strange hunger.";
+        name = Tt.obj_item_slimecross_reproductive.Text;
+        desc = Tt.obj_item_slimecross_reproductive__desc.Text;
         icon_state = "reproductive";
         effect = "reproductive";
         effect_desc = "When fed monkey cubes it produces more extracts. Bio bag compatible as well.";
@@ -2664,7 +2665,7 @@ public partial class obj_item_slimecross_selfsustaining
     // tg: code/modules/research/xenobiology/crossbreeding/selfsustaining.dm:6
     public obj_item_slimecross_selfsustaining()
     {
-        name = "self-sustaining extract";
+        name = Tt.obj_item_slimecross_selfsustaining.Text;
         effect = "self-sustaining";
         icon_state = "selfsustaining";
     }
@@ -2943,8 +2944,8 @@ public partial class obj_item_slimecross_stabilized
     // tg: code/modules/research/xenobiology/crossbreeding/stabilized.dm:10
     public obj_item_slimecross_stabilized()
     {
-        name = "stabilized extract";
-        desc = "It seems inert, but anything it touches glows softly...";
+        name = Tt.obj_item_slimecross_stabilized.Text;
+        desc = Tt.obj_item_slimecross_stabilized__desc.Text;
         effect = "stabilized";
         icon_state = "stabilized";
     }

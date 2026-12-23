@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_mapping_helpers;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_effect_mapping_helpers_ztrait_injector
     // tg: code/modules/mapping/mapping_helpers.dm:1204
     public obj_effect_mapping_helpers_ztrait_injector()
     {
-        name = "ztrait injector";
+        name = Tt.obj_effect_mapping_helpers_ztrait_injector.Text;
         icon_state = "ztrait";
         late = 1;
     }
@@ -1040,7 +1041,7 @@ public partial class obj_effect_mapping_helpers_airlock_cyclelink_helper
     // tg: code/modules/mapping/mapping_helpers.dm:183
     public obj_effect_mapping_helpers_airlock_cyclelink_helper()
     {
-        name = "airlock cyclelink helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_cyclelink_helper.Text;
         icon_state = "airlock_cyclelink_helper";
     }
 }
@@ -1054,7 +1055,7 @@ public partial class obj_effect_mapping_helpers_airlock_cyclelink_helper_multi
     // tg: code/modules/mapping/mapping_helpers.dm:193
     public obj_effect_mapping_helpers_airlock_cyclelink_helper_multi()
     {
-        name = "airlock multi-cyclelink helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_cyclelink_helper_multi.Text;
         icon_state = "airlock_multicyclelink_helper";
     }
 }
@@ -1066,7 +1067,7 @@ public partial class obj_effect_mapping_helpers_airlock_locked
     // tg: code/modules/mapping/mapping_helpers.dm:206
     public obj_effect_mapping_helpers_airlock_locked()
     {
-        name = "airlock lock helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_locked.Text;
         icon_state = "airlock_locked_helper";
     }
 }
@@ -1078,7 +1079,7 @@ public partial class obj_effect_mapping_helpers_airlock_unres
     // tg: code/modules/mapping/mapping_helpers.dm:217
     public obj_effect_mapping_helpers_airlock_unres()
     {
-        name = "airlock unrestricted side helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_unres.Text;
         icon_state = "airlock_unres_helper";
     }
 }
@@ -1090,7 +1091,7 @@ public partial class obj_effect_mapping_helpers_airlock_unres_delayed
     // tg: code/modules/mapping/mapping_helpers.dm:225
     public obj_effect_mapping_helpers_airlock_unres_delayed()
     {
-        name = "airlock unrestricted side delayed helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_unres_delayed.Text;
         icon_state = "airlock_unres_delayed_helper";
     }
 }
@@ -1104,7 +1105,7 @@ public partial class obj_effect_mapping_helpers_airlock_abandoned
     // tg: code/modules/mapping/mapping_helpers.dm:241
     public obj_effect_mapping_helpers_airlock_abandoned()
     {
-        name = "airlock abandoned helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_abandoned.Text;
         icon_state = "airlock_abandoned";
     }
 
@@ -1123,7 +1124,7 @@ public partial class obj_effect_mapping_helpers_airlock_abandoned_nowall
     // tg: code/modules/mapping/mapping_helpers.dm:301
     public obj_effect_mapping_helpers_airlock_abandoned_nowall()
     {
-        name = "airlock abandoned helper (no wall)";
+        name = Tt.obj_effect_mapping_helpers_airlock_abandoned_nowall.Text;
     }
 }
 
@@ -1134,7 +1135,7 @@ public partial class obj_effect_mapping_helpers_airlock_welded
     // tg: code/modules/mapping/mapping_helpers.dm:316
     public obj_effect_mapping_helpers_airlock_welded()
     {
-        name = "airlock welded helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_welded.Text;
         icon_state = "airlock_welded";
     }
 }
@@ -1146,7 +1147,7 @@ public partial class obj_effect_mapping_helpers_airlock_cutaiwire
     // tg: code/modules/mapping/mapping_helpers.dm:325
     public obj_effect_mapping_helpers_airlock_cutaiwire()
     {
-        name = "airlock cut ai wire helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_cutaiwire.Text;
         icon_state = "airlock_cutaiwire";
     }
 }
@@ -1158,7 +1159,7 @@ public partial class obj_effect_mapping_helpers_airlock_autoname
     // tg: code/modules/mapping/mapping_helpers.dm:335
     public obj_effect_mapping_helpers_airlock_autoname()
     {
-        name = "airlock autoname helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_autoname.Text;
         icon_state = "airlock_autoname";
     }
 }
@@ -1170,7 +1171,7 @@ public partial class obj_effect_mapping_helpers_airlock_inaccessible
     // tg: code/modules/mapping/mapping_helpers.dm:345
     public obj_effect_mapping_helpers_airlock_inaccessible()
     {
-        name = "airlock inaccessible helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_inaccessible.Text;
         icon_state = "airlock_inaccessible";
     }
 }
@@ -1182,7 +1183,7 @@ public partial class obj_effect_mapping_helpers_airlock_red_alert_access
     // tg: code/modules/mapping/mapping_helpers.dm:355
     public obj_effect_mapping_helpers_airlock_red_alert_access()
     {
-        name = "airlock red alert access helper";
+        name = Tt.obj_effect_mapping_helpers_airlock_red_alert_access.Text;
         icon_state = "airlock_red_alert_access";
         apply_to_windoors = 1;
     }
@@ -1605,7 +1606,7 @@ public partial class obj_effect_mapping_helpers_airalarm
     // tg: code/modules/mapping/mapping_helpers.dm:364
     public obj_effect_mapping_helpers_airalarm()
     {
-        desc = "You shouldn't see this. Report it please.";
+        desc = Tt.obj_effect_mapping_helpers_airalarm__desc.Text;
         late = 1;
     }
 }
@@ -1617,7 +1618,7 @@ public partial class obj_effect_mapping_helpers_airalarm_unlocked
     // tg: code/modules/mapping/mapping_helpers.dm:420
     public obj_effect_mapping_helpers_airalarm_unlocked()
     {
-        name = "airalarm unlocked interface helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_unlocked.Text;
         icon_state = "airalarm_unlocked_interface_helper";
     }
 }
@@ -1629,7 +1630,7 @@ public partial class obj_effect_mapping_helpers_airalarm_syndicate_access
     // tg: code/modules/mapping/mapping_helpers.dm:430
     public obj_effect_mapping_helpers_airalarm_syndicate_access()
     {
-        name = "airalarm syndicate access helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_syndicate_access.Text;
         icon_state = "airalarm_syndicate_access_helper";
     }
 }
@@ -1641,7 +1642,7 @@ public partial class obj_effect_mapping_helpers_airalarm_away_general_access
     // tg: code/modules/mapping/mapping_helpers.dm:440
     public obj_effect_mapping_helpers_airalarm_away_general_access()
     {
-        name = "airalarm away access helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_away_general_access.Text;
         icon_state = "airalarm_away_general_access_helper";
     }
 }
@@ -1653,7 +1654,7 @@ public partial class obj_effect_mapping_helpers_airalarm_engine_access
     // tg: code/modules/mapping/mapping_helpers.dm:450
     public obj_effect_mapping_helpers_airalarm_engine_access()
     {
-        name = "airalarm engine access helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_engine_access.Text;
         icon_state = "airalarm_engine_access_helper";
     }
 }
@@ -1665,7 +1666,7 @@ public partial class obj_effect_mapping_helpers_airalarm_mixingchamber_access
     // tg: code/modules/mapping/mapping_helpers.dm:460
     public obj_effect_mapping_helpers_airalarm_mixingchamber_access()
     {
-        name = "airalarm mixingchamber access helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_mixingchamber_access.Text;
         icon_state = "airalarm_mixingchamber_access_helper";
     }
 }
@@ -1677,7 +1678,7 @@ public partial class obj_effect_mapping_helpers_airalarm_all_access
     // tg: code/modules/mapping/mapping_helpers.dm:470
     public obj_effect_mapping_helpers_airalarm_all_access()
     {
-        name = "airalarm all access helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_all_access.Text;
         icon_state = "airalarm_all_access_helper";
     }
 }
@@ -1689,7 +1690,7 @@ public partial class obj_effect_mapping_helpers_airalarm_tlv_cold_room
     // tg: code/modules/mapping/mapping_helpers.dm:480
     public obj_effect_mapping_helpers_airalarm_tlv_cold_room()
     {
-        name = "airalarm cold room tlv helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_tlv_cold_room.Text;
         icon_state = "airalarm_tlv_cold_room_helper";
     }
 }
@@ -1701,7 +1702,7 @@ public partial class obj_effect_mapping_helpers_airalarm_tlv_kitchen
     // tg: code/modules/mapping/mapping_helpers.dm:490
     public obj_effect_mapping_helpers_airalarm_tlv_kitchen()
     {
-        name = "airalarm kitchen tlv helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_tlv_kitchen.Text;
         icon_state = "airalarm_tlv_kitchen_helper";
     }
 }
@@ -1713,7 +1714,7 @@ public partial class obj_effect_mapping_helpers_airalarm_tlv_no_checks
     // tg: code/modules/mapping/mapping_helpers.dm:500
     public obj_effect_mapping_helpers_airalarm_tlv_no_checks()
     {
-        name = "airalarm no checks tlv helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_tlv_no_checks.Text;
         icon_state = "airalarm_tlv_no_checks_helper";
     }
 }
@@ -1728,7 +1729,7 @@ public partial class obj_effect_mapping_helpers_airalarm_link
     // tg: code/modules/mapping/mapping_helpers.dm:510
     public obj_effect_mapping_helpers_airalarm_link()
     {
-        name = "airalarm link helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_link.Text;
         icon_state = "airalarm_link_helper";
         late = 1;
     }
@@ -1741,7 +1742,7 @@ public partial class obj_effect_mapping_helpers_airalarm_surgery
     // tg: code/modules/mapping/mapping_helpers.dm:533
     public obj_effect_mapping_helpers_airalarm_surgery()
     {
-        name = "airalarm surgery helper";
+        name = Tt.obj_effect_mapping_helpers_airalarm_surgery.Text;
         icon_state = "airalarm_surgery_helper";
     }
 }
@@ -1753,7 +1754,7 @@ public partial class obj_effect_mapping_helpers_apc
     // tg: code/modules/mapping/mapping_helpers.dm:545
     public obj_effect_mapping_helpers_apc()
     {
-        desc = "You shouldn't see this. Report it please.";
+        desc = Tt.obj_effect_mapping_helpers_apc__desc.Text;
         late = 1;
     }
 }
@@ -1765,7 +1766,7 @@ public partial class obj_effect_mapping_helpers_apc_cut_AI_wire
     // tg: code/modules/mapping/mapping_helpers.dm:598
     public obj_effect_mapping_helpers_apc_cut_AI_wire()
     {
-        name = "apc AI wire mended helper";
+        name = Tt.obj_effect_mapping_helpers_apc_cut_AI_wire.Text;
         icon_state = "apc_cut_AIwire_helper";
     }
 }
@@ -1777,7 +1778,7 @@ public partial class obj_effect_mapping_helpers_apc_cell_5k
     // tg: code/modules/mapping/mapping_helpers.dm:608
     public obj_effect_mapping_helpers_apc_cell_5k()
     {
-        name = "apc 5k cell helper";
+        name = Tt.obj_effect_mapping_helpers_apc_cell_5k.Text;
         icon_state = "apc_5k_cell_helper";
     }
 }
@@ -1789,7 +1790,7 @@ public partial class obj_effect_mapping_helpers_apc_cell_10k
     // tg: code/modules/mapping/mapping_helpers.dm:618
     public obj_effect_mapping_helpers_apc_cell_10k()
     {
-        name = "apc 10k cell helper";
+        name = Tt.obj_effect_mapping_helpers_apc_cell_10k.Text;
         icon_state = "apc_10k_cell_helper";
     }
 }
@@ -1801,7 +1802,7 @@ public partial class obj_effect_mapping_helpers_apc_syndicate_access
     // tg: code/modules/mapping/mapping_helpers.dm:628
     public obj_effect_mapping_helpers_apc_syndicate_access()
     {
-        name = "apc syndicate access helper";
+        name = Tt.obj_effect_mapping_helpers_apc_syndicate_access.Text;
         icon_state = "apc_syndicate_access_helper";
     }
 }
@@ -1813,7 +1814,7 @@ public partial class obj_effect_mapping_helpers_apc_away_general_access
     // tg: code/modules/mapping/mapping_helpers.dm:638
     public obj_effect_mapping_helpers_apc_away_general_access()
     {
-        name = "apc away access helper";
+        name = Tt.obj_effect_mapping_helpers_apc_away_general_access.Text;
         icon_state = "apc_away_general_access_helper";
     }
 }
@@ -1825,7 +1826,7 @@ public partial class obj_effect_mapping_helpers_apc_unlocked
     // tg: code/modules/mapping/mapping_helpers.dm:648
     public obj_effect_mapping_helpers_apc_unlocked()
     {
-        name = "apc unlocked interface helper";
+        name = Tt.obj_effect_mapping_helpers_apc_unlocked.Text;
         icon_state = "apc_unlocked_interface_helper";
     }
 }
@@ -1837,7 +1838,7 @@ public partial class obj_effect_mapping_helpers_apc_no_charge
     // tg: code/modules/mapping/mapping_helpers.dm:658
     public obj_effect_mapping_helpers_apc_no_charge()
     {
-        name = "apc no charge helper";
+        name = Tt.obj_effect_mapping_helpers_apc_no_charge.Text;
         icon_state = "apc_no_charge_helper";
     }
 }
@@ -1849,7 +1850,7 @@ public partial class obj_effect_mapping_helpers_apc_full_charge
     // tg: code/modules/mapping/mapping_helpers.dm:668
     public obj_effect_mapping_helpers_apc_full_charge()
     {
-        name = "apc full charge helper";
+        name = Tt.obj_effect_mapping_helpers_apc_full_charge.Text;
         icon_state = "apc_full_charge_helper";
     }
 }
@@ -1861,7 +1862,7 @@ public partial class obj_effect_mapping_helpers_turn_off_lights_with_lightswitch
     // tg: code/modules/mapping/mapping_helpers.dm:679
     public obj_effect_mapping_helpers_turn_off_lights_with_lightswitch()
     {
-        name = "area turned off lights helper";
+        name = Tt.obj_effect_mapping_helpers_turn_off_lights_with_lightswitch.Text;
         icon_state = "lights_off";
     }
 }
@@ -1899,7 +1900,7 @@ public partial class obj_effect_mapping_helpers_atom_injector
     // tg: code/modules/mapping/mapping_helpers.dm:721
     public obj_effect_mapping_helpers_atom_injector()
     {
-        name = "Atom Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector.Text;
         icon_state = "injector";
         late = 1;
     }
@@ -1914,7 +1915,7 @@ public partial class obj_effect_mapping_helpers_atom_injector_obj_flag
     // tg: code/modules/mapping/mapping_helpers.dm:766
     public obj_effect_mapping_helpers_atom_injector_obj_flag()
     {
-        name = "Obj Flag Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector_obj_flag.Text;
         icon_state = "objflag_helper";
     }
 }
@@ -1929,7 +1930,7 @@ public partial class obj_effect_mapping_helpers_atom_injector_component_injector
     // tg: code/modules/mapping/mapping_helpers.dm:778
     public obj_effect_mapping_helpers_atom_injector_component_injector()
     {
-        name = "Component Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector_component_injector.Text;
         icon_state = "component";
     }
 
@@ -1951,7 +1952,7 @@ public partial class obj_effect_mapping_helpers_atom_injector_element_injector
     // tg: code/modules/mapping/mapping_helpers.dm:801
     public obj_effect_mapping_helpers_atom_injector_element_injector()
     {
-        name = "Element Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector_element_injector.Text;
         icon_state = "element";
     }
 
@@ -1972,7 +1973,7 @@ public partial class obj_effect_mapping_helpers_atom_injector_trait_injector
     // tg: code/modules/mapping/mapping_helpers.dm:824
     public obj_effect_mapping_helpers_atom_injector_trait_injector()
     {
-        name = "Trait Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector_trait_injector.Text;
         icon_state = "trait";
     }
 }
@@ -1992,7 +1993,7 @@ public partial class obj_effect_mapping_helpers_atom_injector_human_icon_injecto
     // tg: code/modules/mapping/mapping_helpers.dm:847
     public obj_effect_mapping_helpers_atom_injector_human_icon_injector()
     {
-        name = "Human Icon Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector_human_icon_injector.Text;
         icon_state = "icon";
     }
 }
@@ -2008,7 +2009,7 @@ public partial class obj_effect_mapping_helpers_atom_injector_custom_icon : obj_
     // tg: code/modules/mapping/mapping_helpers.dm:886
     public obj_effect_mapping_helpers_atom_injector_custom_icon()
     {
-        name = "Custom Icon Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector_custom_icon.Text;
         icon_state = "icon";
     }
 }
@@ -2024,7 +2025,7 @@ public partial class obj_effect_mapping_helpers_atom_injector_custom_sound : obj
     // tg: code/modules/mapping/mapping_helpers.dm:931
     public obj_effect_mapping_helpers_atom_injector_custom_sound()
     {
-        name = "Custom Sound Injector";
+        name = Tt.obj_effect_mapping_helpers_atom_injector_custom_sound.Text;
         icon_state = "sound";
     }
 }
@@ -2040,7 +2041,7 @@ public partial class obj_effect_mapping_helpers_dead_body_placer
     // tg: code/modules/mapping/mapping_helpers.dm:975
     public obj_effect_mapping_helpers_dead_body_placer()
     {
-        name = "Dead Body placer";
+        name = Tt.obj_effect_mapping_helpers_dead_body_placer.Text;
         late = 1;
         icon_state = "deadbodyplacer";
     }
@@ -2056,7 +2057,7 @@ public partial class obj_effect_mapping_helpers_ianbirthday
     // tg: code/modules/mapping/mapping_helpers.dm:1029
     public obj_effect_mapping_helpers_ianbirthday()
     {
-        name = "Ian's Bday Helper";
+        name = Tt.obj_effect_mapping_helpers_ianbirthday.Text;
         late = 1;
         icon_state = "iansbdayhelper";
     }
@@ -2069,7 +2070,7 @@ public partial class obj_effect_mapping_helpers_ianbirthday_admin
     // tg: code/modules/mapping/mapping_helpers.dm:1097
     public obj_effect_mapping_helpers_ianbirthday_admin()
     {
-        name = "generic birthday setup";
+        name = Tt.obj_effect_mapping_helpers_ianbirthday_admin.Text;
         icon_state = "bdayhelper";
         map_warning = 0;
     }
@@ -2082,7 +2083,7 @@ public partial class obj_effect_mapping_helpers_iannewyear
     // tg: code/modules/mapping/mapping_helpers.dm:1107
     public obj_effect_mapping_helpers_iannewyear()
     {
-        name = "Ian's New Years Helper";
+        name = Tt.obj_effect_mapping_helpers_iannewyear.Text;
         late = 1;
         icon_state = "iansnewyrshelper";
     }
@@ -2099,7 +2100,7 @@ public partial class obj_effect_mapping_helpers_airlock_note_placer
     // tg: code/modules/mapping/mapping_helpers.dm:1145
     public obj_effect_mapping_helpers_airlock_note_placer()
     {
-        name = "Airlock Note Placer";
+        name = Tt.obj_effect_mapping_helpers_airlock_note_placer.Text;
         late = 1;
         icon_state = "airlocknoteplacer";
     }
@@ -2112,7 +2113,7 @@ public partial class obj_effect_mapping_helpers_trapdoor_placer
     // tg: code/modules/mapping/mapping_helpers.dm:1194
     public obj_effect_mapping_helpers_trapdoor_placer()
     {
-        name = "trapdoor placer";
+        name = Tt.obj_effect_mapping_helpers_trapdoor_placer.Text;
         icon_state = "trapdoor";
         late = 1;
     }
@@ -2133,7 +2134,7 @@ public partial class obj_effect_mapping_helpers_broken_floor
     // tg: code/modules/mapping/mapping_helpers.dm:1273
     public obj_effect_mapping_helpers_broken_floor()
     {
-        name = "broken floor";
+        name = Tt.obj_effect_mapping_helpers_broken_floor.Text;
         icon = Dm.resource("icons/turf/damaged.dmi");
         icon_state = "damaged1";
         layer = 2.08f;
@@ -2148,7 +2149,7 @@ public partial class obj_effect_mapping_helpers_burnt_floor
     // tg: code/modules/mapping/mapping_helpers.dm:1285
     public obj_effect_mapping_helpers_burnt_floor()
     {
-        name = "burnt floor";
+        name = Tt.obj_effect_mapping_helpers_burnt_floor.Text;
         icon = Dm.resource("icons/turf/damaged.dmi");
         icon_state = "floorscorched1";
         layer = 2.08f;
@@ -2163,7 +2164,7 @@ public partial class obj_effect_mapping_helpers_broken_machine
     // tg: code/modules/mapping/mapping_helpers.dm:1298
     public obj_effect_mapping_helpers_broken_machine()
     {
-        name = "broken machine helper";
+        name = Tt.obj_effect_mapping_helpers_broken_machine.Text;
         icon_state = "broken_machine";
         late = 1;
     }
@@ -2179,7 +2180,7 @@ public partial class obj_effect_mapping_helpers_damaged_window
     // tg: code/modules/mapping/mapping_helpers.dm:1335
     public obj_effect_mapping_helpers_damaged_window()
     {
-        name = "damaged window helper";
+        name = Tt.obj_effect_mapping_helpers_damaged_window.Text;
         icon_state = "damaged_window";
         late = 1;
     }
@@ -2192,7 +2193,7 @@ public partial class obj_effect_mapping_helpers_requests_console
     // tg: code/modules/mapping/mapping_helpers.dm:1372
     public obj_effect_mapping_helpers_requests_console()
     {
-        desc = "You shouldn't see this. Report it please.";
+        desc = Tt.obj_effect_mapping_helpers_requests_console__desc.Text;
         late = 1;
     }
 }
@@ -2204,7 +2205,7 @@ public partial class obj_effect_mapping_helpers_requests_console_announcement
     // tg: code/modules/mapping/mapping_helpers.dm:1398
     public obj_effect_mapping_helpers_requests_console_announcement()
     {
-        name = "request console announcement helper";
+        name = Tt.obj_effect_mapping_helpers_requests_console_announcement.Text;
         icon_state = "requests_console_announcement_helper";
     }
 }
@@ -2216,7 +2217,7 @@ public partial class obj_effect_mapping_helpers_requests_console_assistance
     // tg: code/modules/mapping/mapping_helpers.dm:1405
     public obj_effect_mapping_helpers_requests_console_assistance()
     {
-        name = "request console assistance requestable helper";
+        name = Tt.obj_effect_mapping_helpers_requests_console_assistance.Text;
         icon_state = "requests_console_assistance_helper";
     }
 }
@@ -2228,7 +2229,7 @@ public partial class obj_effect_mapping_helpers_requests_console_supplies
     // tg: code/modules/mapping/mapping_helpers.dm:1412
     public obj_effect_mapping_helpers_requests_console_supplies()
     {
-        name = "request console supplies requestable helper";
+        name = Tt.obj_effect_mapping_helpers_requests_console_supplies.Text;
         icon_state = "requests_console_supplies_helper";
     }
 }
@@ -2240,7 +2241,7 @@ public partial class obj_effect_mapping_helpers_requests_console_information
     // tg: code/modules/mapping/mapping_helpers.dm:1419
     public obj_effect_mapping_helpers_requests_console_information()
     {
-        name = "request console information relayable helper";
+        name = Tt.obj_effect_mapping_helpers_requests_console_information.Text;
         icon_state = "requests_console_information_helper";
     }
 }
@@ -2252,7 +2253,7 @@ public partial class obj_effect_mapping_helpers_requests_console_ore_update
     // tg: code/modules/mapping/mapping_helpers.dm:1426
     public obj_effect_mapping_helpers_requests_console_ore_update()
     {
-        name = "request console ore update helper";
+        name = Tt.obj_effect_mapping_helpers_requests_console_ore_update.Text;
         icon_state = "requests_console_ore_update_helper";
     }
 }
@@ -2264,7 +2265,7 @@ public partial class obj_effect_mapping_helpers_engraving
     // tg: code/modules/mapping/mapping_helpers.dm:1433
     public obj_effect_mapping_helpers_engraving()
     {
-        name = "engraving helper";
+        name = Tt.obj_effect_mapping_helpers_engraving.Text;
         icon = Dm.resource("icons/turf/wall_overlays.dmi");
         icon_state = "engraving2";
         late = 1;
@@ -2279,7 +2280,7 @@ public partial class obj_effect_mapping_helpers_bombable_wall
     // tg: code/modules/mapping/mapping_helpers.dm:1461
     public obj_effect_mapping_helpers_bombable_wall()
     {
-        name = "bombable wall helper";
+        name = Tt.obj_effect_mapping_helpers_bombable_wall.Text;
         icon = Dm.resource("icons/turf/overlays.dmi");
         icon_state = "explodable";
     }
@@ -2294,7 +2295,7 @@ public partial class obj_effect_mapping_helpers_mob_buckler
     // tg: code/modules/mapping/mapping_helpers.dm:1477
     public obj_effect_mapping_helpers_mob_buckler()
     {
-        name = "Buckle Mob";
+        name = Tt.obj_effect_mapping_helpers_mob_buckler.Text;
         icon_state = "buckle";
         late = 1;
     }
@@ -2309,8 +2310,8 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags
     // tg: code/modules/mapping/mapping_helpers.dm:1514
     public obj_effect_mapping_helpers_basic_mob_flags()
     {
-        name = "Basic mob flags helper";
-        desc = "Used to apply basic_mob_flags to basic mobs on the same turf.";
+        name = Tt.obj_effect_mapping_helpers_basic_mob_flags.Text;
+        desc = Tt.obj_effect_mapping_helpers_basic_mob_flags__desc.Text;
         late = 1;
     }
 }
@@ -2322,7 +2323,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_del_on_death : o
     // tg: code/modules/mapping/mapping_helpers.dm:1537
     public obj_effect_mapping_helpers_basic_mob_flags_del_on_death()
     {
-        name = "Basic mob del on death flag helper";
+        name = Tt.obj_effect_mapping_helpers_basic_mob_flags_del_on_death.Text;
         icon_state = "basic_mob_del_on_death";
         flag_to_give = 1;
     }
@@ -2335,7 +2336,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_flip_on_death : 
     // tg: code/modules/mapping/mapping_helpers.dm:1542
     public obj_effect_mapping_helpers_basic_mob_flags_flip_on_death()
     {
-        name = "Basic mob flip on death flag helper";
+        name = Tt.obj_effect_mapping_helpers_basic_mob_flags_flip_on_death.Text;
         icon_state = "basic_mob_flip_on_death";
         flag_to_give = 2;
     }
@@ -2348,7 +2349,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_remain_dense_whi
     // tg: code/modules/mapping/mapping_helpers.dm:1547
     public obj_effect_mapping_helpers_basic_mob_flags_remain_dense_while_dead()
     {
-        name = "Basic mob remain dense while dead flag helper";
+        name = Tt.obj_effect_mapping_helpers_basic_mob_flags_remain_dense_while_dead.Text;
         icon_state = "basic_mob_remain_dense_while_dead";
         flag_to_give = 4;
     }
@@ -2361,7 +2362,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_flammable_mob : 
     // tg: code/modules/mapping/mapping_helpers.dm:1552
     public obj_effect_mapping_helpers_basic_mob_flags_flammable_mob()
     {
-        name = "Basic mob flammable flag helper";
+        name = Tt.obj_effect_mapping_helpers_basic_mob_flags_flammable_mob.Text;
         icon_state = "basic_mob_flammable";
         flag_to_give = 8;
     }
@@ -2374,7 +2375,7 @@ public partial class obj_effect_mapping_helpers_basic_mob_flags_immune_to_gettin
     // tg: code/modules/mapping/mapping_helpers.dm:1557
     public obj_effect_mapping_helpers_basic_mob_flags_immune_to_getting_wet()
     {
-        name = "Basic mob immune to getting wet flag helper";
+        name = Tt.obj_effect_mapping_helpers_basic_mob_flags_immune_to_getting_wet.Text;
         icon_state = "basic_mob_immune_to_getting_wet";
         flag_to_give = 16;
     }
@@ -2389,7 +2390,7 @@ public partial class obj_effect_mapping_helpers_wall_dent
     // tg: code/modules/mapping/mapping_helpers.dm:1562
     public obj_effect_mapping_helpers_wall_dent()
     {
-        name = "bullet impact dent";
+        name = Tt.obj_effect_mapping_helpers_wall_dent.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "bullet_hole";
     }
@@ -2402,7 +2403,7 @@ public partial class obj_effect_mapping_helpers_wall_dent_impact : obj_effect_ma
     // tg: code/modules/mapping/mapping_helpers.dm:1583
     public obj_effect_mapping_helpers_wall_dent_impact()
     {
-        name = "blunt impact dent";
+        name = Tt.obj_effect_mapping_helpers_wall_dent_impact.Text;
         icon_state = "impact1";
         dent_type = 1;
     }
@@ -2419,7 +2420,7 @@ public partial class obj_effect_mapping_helpers_sticker_placer
     // tg: code/modules/mapping/mapping_helpers.dm:1588
     public obj_effect_mapping_helpers_sticker_placer()
     {
-        name = "sticker placer";
+        name = Tt.obj_effect_mapping_helpers_sticker_placer.Text;
         icon = Dm.resource("icons/obj/toys/stickers.dmi");
         icon_state = "smile";
     }
@@ -2432,7 +2433,7 @@ public partial class obj_effect_mapping_helpers_no_tele_turf : obj_effect_mappin
     // tg: code/modules/mapping/mapping_helpers.dm:1626
     public obj_effect_mapping_helpers_no_tele_turf()
     {
-        name = "no teleport turf";
+        name = Tt.obj_effect_mapping_helpers_no_tele_turf.Text;
         icon_state = "no_teleport_turf";
     }
 }
@@ -2446,8 +2447,8 @@ public partial class obj_effect_mapping_helpers_blessing
     // tg: code/modules/mapping/mapping_helpers.dm:1636
     public obj_effect_mapping_helpers_blessing()
     {
-        name = "holy blessing";
-        desc = "Holy energies interfere with ethereal travel at this location.";
+        name = Tt.obj_effect_mapping_helpers_blessing.Text;
+        desc = Tt.obj_effect_mapping_helpers_blessing__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "blessed";
     }

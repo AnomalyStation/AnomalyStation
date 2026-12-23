@@ -3,7 +3,7 @@ youre-struggling-to-make-out-any-details = Вам сложно разгляде�
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 it-appears-that-brain-is-missing = Кажется, { $a1 } мозг отсутствует...
 # machine draft
-text = \a { $a1 }
+text = { $a1 }
 # machine draft
 text-3 = { $a1 } { $a2 } { $a3 } { $a4 } { $a5 } { $a6 } { $a7 }!
 # machine draft
@@ -193,10 +193,10 @@ important-notes = Важные заметки: { $a1 }
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 security-record-view = Записи охраны: <a href='byond://?src={ $a1 };hud=s;view=1;examine_time={ $a2 }'>[Показать]</a>
 # machine draft
-add-citation-add-crime-add-note = <a href='byond://?src={ $a1 };hud=s;add_citation=1;examine_time={ $a2 }'>[Добавить штраф\]</a><a href='byond://?src={ $a3 };hud=s;add_crime=1;examine_time={ $a4 }'>[Добавить преступление\]</a><a href='byond://?src={ $a5 };hud=s;add_note=1;examine_time={ $a6 }'>[Добавить заметку\]</a>
+add-citation-add-crime-add-note = <a href='byond://?src={ $a1 };hud=s;add_citation=1;examine_time={ $a2 }'>[Добавить штраф]</a><a href='byond://?src={ $a3 };hud=s;add_crime=1;examine_time={ $a4 }'>[Добавить преступление]</a><a href='byond://?src={ $a5 };hud=s;add_note=1;examine_time={ $a6 }'>[Добавить заметку]</a>
 # machine draft
 s-medical-sensors-are-sparking = Медицинские датчики { CASE($a1, "gen") } искрят.
 # machine draft
-text-11 = { $a1 } { $a2 } \a { $a3 }.
+text-11 = { $a1 } { $a2 } { $a3 }.
 # machine draft
 appear-to-be = { CAPITALIZE(CASE($a1, "nom")) } выглядит так: { $a3 }

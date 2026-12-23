@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_machinery_computer
     // tg: code/game/machinery/computer/_computer.dm:2
     public obj_machinery_computer()
     {
-        name = "computer";
+        name = Tt.obj_machinery_computer.Text;
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "computer";
         density = 1;
@@ -61,8 +62,8 @@ public partial class obj_machinery_computer_slot_machine
     // tg: code/game/machinery/slotmachine.dm:23
     public obj_machinery_computer_slot_machine()
     {
-        name = "slot machine";
-        desc = "Gambling for the antisocial.";
+        name = Tt.obj_machinery_computer_slot_machine.Text;
+        desc = Tt.obj_machinery_computer_slot_machine__desc.Text;
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "slots";
         icon_keyboard = null;
@@ -91,8 +92,8 @@ public partial class obj_machinery_computer_slot_machine_command
     // tg: code/game/machinery/slotmachine.dm:558
     public obj_machinery_computer_slot_machine_command()
     {
-        name = "command slot machine";
-        desc = "The handle is made of solid gold, and the screen is polished with the tears of overworked assistants.";
+        name = Tt.obj_machinery_computer_slot_machine_command.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_command__desc.Text;
         jackpot_path = typeof(obj_item_clothing_accessory_medal_gold);
         trap_path = typeof(obj_item_grenade_syndieminibomb);
     }
@@ -112,8 +113,8 @@ public partial class obj_machinery_computer_slot_machine_security
     // tg: code/game/machinery/slotmachine.dm:578
     public obj_machinery_computer_slot_machine_security()
     {
-        name = "security slot machine";
-        desc = "Repurposed from a confiscated syndicate gambling ring. Losing is a crime. Winning is also a crime.";
+        name = Tt.obj_machinery_computer_slot_machine_security.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_security__desc.Text;
         jackpot_path = typeof(obj_item_food_donut_berry);
         trap_path = typeof(obj_item_grown_bananapeel);
     }
@@ -133,8 +134,8 @@ public partial class obj_machinery_computer_slot_machine_medical
     // tg: code/game/machinery/slotmachine.dm:598
     public obj_machinery_computer_slot_machine_medical()
     {
-        name = "medical slot machine";
-        desc = "A miracle of modern medicine! It cures boredom, but causes acute financial necrosis.";
+        name = Tt.obj_machinery_computer_slot_machine_medical.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_medical__desc.Text;
         jackpot_path = typeof(obj_item_clothing_neck_stethoscope);
         trap_path = typeof(obj_machinery_syndicatebomb);
     }
@@ -154,8 +155,8 @@ public partial class obj_machinery_computer_slot_machine_engineering
     // tg: code/game/machinery/slotmachine.dm:618
     public obj_machinery_computer_slot_machine_engineering()
     {
-        name = "engineering slot machine";
-        desc = "Gambling for those who think wearing insulated gloves makes them invincible. Ground yourself before playing.";
+        name = Tt.obj_machinery_computer_slot_machine_engineering.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_engineering__desc.Text;
         jackpot_path = typeof(obj_item_blueprints);
         trap_path = typeof(obj_singularity);
     }
@@ -175,8 +176,8 @@ public partial class obj_machinery_computer_slot_machine_cargo
     // tg: code/game/machinery/slotmachine.dm:638
     public obj_machinery_computer_slot_machine_cargo()
     {
-        name = "cargo slot machine";
-        desc = "Every credit spent here is a credit that won't be spent on 'useless' things, like food or medicine.";
+        name = Tt.obj_machinery_computer_slot_machine_cargo.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_cargo__desc.Text;
         jackpot_path = typeof(obj_item_bounty_cube);
         trap_path = typeof(obj_item_suspiciousphone);
     }
@@ -196,8 +197,8 @@ public partial class obj_machinery_computer_slot_machine_service
     // tg: code/game/machinery/slotmachine.dm:658
     public obj_machinery_computer_slot_machine_service()
     {
-        name = "service slot machine";
-        desc = "The handle is a repurposed rolling pin. Every loss is just another ingredient for the daily special.";
+        name = Tt.obj_machinery_computer_slot_machine_service.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_service__desc.Text;
         jackpot_path = typeof(obj_item_seeds_random);
         trap_path = typeof(mob_living_basic_goat_pete);
     }
@@ -217,8 +218,8 @@ public partial class obj_machinery_computer_slot_machine_science
     // tg: code/game/machinery/slotmachine.dm:678
     public obj_machinery_computer_slot_machine_science()
     {
-        name = "research slot machine";
-        desc = "The reels seem to exist in multiple dimensions at once. It still takes your money in all of them.";
+        name = Tt.obj_machinery_computer_slot_machine_science.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_science__desc.Text;
         jackpot_path = typeof(obj_item_stack_sheet_mineral_runite);
         trap_path = typeof(obj_item_gibtonite);
     }
@@ -238,7 +239,7 @@ public partial class obj_machinery_computer_slot_machine_clown
     // tg: code/game/machinery/slotmachine.dm:698
     public obj_machinery_computer_slot_machine_clown()
     {
-        desc = "Gambling is fun! Smells like bananas, wet shoes, and regret. HONK!";
+        desc = Tt.obj_machinery_computer_slot_machine_clown__desc.Text;
         jackpot_path = typeof(obj_vehicle_sealed_mecha_honker);
         trap_path = typeof(obj_item_restraints_handcuffs);
     }
@@ -258,7 +259,7 @@ public partial class obj_machinery_computer_slot_machine_mime
     // tg: code/game/machinery/slotmachine.dm:717
     public obj_machinery_computer_slot_machine_mime()
     {
-        desc = "Gambling is a silent tragedy. The machine stares back at you with a cold indifference.";
+        desc = Tt.obj_machinery_computer_slot_machine_mime__desc.Text;
         jackpot_path = typeof(obj_item_book_granter_action_spell_mime_mimery);
         trap_path = typeof(obj_item_restraints_handcuffs);
     }
@@ -278,8 +279,8 @@ public partial class obj_machinery_computer_slot_machine_syndicate
     // tg: code/game/machinery/slotmachine.dm:736
     public obj_machinery_computer_slot_machine_syndicate()
     {
-        name = "syndicate slot machine";
-        desc = "Gambling for the operative who's already lost everything. Death to Nanotrasen, and death to your wallet.";
+        name = Tt.obj_machinery_computer_slot_machine_syndicate.Text;
+        desc = Tt.obj_machinery_computer_slot_machine_syndicate__desc.Text;
         jackpot_path = typeof(obj_machinery_nuclearbomb);
         trap_path = typeof(obj_item_restraints_handcuffs);
     }
@@ -311,7 +312,7 @@ public partial class obj_machinery_computer_piratepad_control
     public obj_machinery_computer_piratepad_control()
     {
         icon_state = "computer";
-        name = "cargo hold control terminal";
+        name = Tt.obj_machinery_computer_piratepad_control.Text;
     }
 }
 
@@ -325,8 +326,8 @@ public partial class obj_machinery_computer_piratepad_control_civilian
     // tg: code/game/machinery/civilian_bounty/bounty_machinery.dm:30
     public obj_machinery_computer_piratepad_control_civilian()
     {
-        name = "civilian bounty control terminal";
-        desc = "A console for assigning civilian bounties to inserted ID cards, and for controlling the bounty pad for export.";
+        name = Tt.obj_machinery_computer_piratepad_control_civilian.Text;
+        desc = Tt.obj_machinery_computer_piratepad_control_civilian__desc.Text;
         status_report = "Ready for delivery.";
         icon_state = "computer";
         icon_screen = "civ_bounty";
@@ -345,8 +346,8 @@ public partial class obj_machinery_computer_accounting
     // tg: code/game/machinery/computer/accounting.dm:6
     public obj_machinery_computer_accounting()
     {
-        name = "account lookup console";
-        desc = "Used to view crew member accounts and purchases.";
+        name = Tt.obj_machinery_computer_accounting.Text;
+        desc = Tt.obj_machinery_computer_accounting__desc.Text;
         icon_state = "computer";
         icon_screen = "accounts";
         icon_keyboard = "id_key";
@@ -365,8 +366,8 @@ public partial class obj_machinery_computer_aifixer
     // tg: code/game/machinery/computer/aifixer.dm:2
     public obj_machinery_computer_aifixer()
     {
-        name = Dm.text("\\improper AI system integrity restorer");
-        desc = "Used with intelliCards containing nonfunctional AIs to restore them to working order.";
+        name = Tt.obj_machinery_computer_aifixer.Text;
+        desc = Tt.obj_machinery_computer_aifixer__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_aifixer);
         icon_state = "computer";
         icon_keyboard = "tech_key";
@@ -396,8 +397,8 @@ public partial class obj_machinery_computer_apc_control
     // tg: code/game/machinery/computer/apc_control.dm:2
     public obj_machinery_computer_apc_control()
     {
-        name = "power flow control console";
-        desc = "Used to remotely control the flow of power to different parts of the station.";
+        name = Tt.obj_machinery_computer_apc_control.Text;
+        desc = Tt.obj_machinery_computer_apc_control__desc.Text;
         icon_state = "computer";
         icon_screen = "solar";
         icon_keyboard = "power_key";
@@ -436,8 +437,8 @@ public partial class obj_machinery_computer_atmos_alert
     // tg: code/game/machinery/computer/atmos_alert.dm:2
     public obj_machinery_computer_atmos_alert()
     {
-        name = "atmospheric alert console";
-        desc = "Used to monitor the station's air alarms.";
+        name = Tt.obj_machinery_computer_atmos_alert.Text;
+        desc = Tt.obj_machinery_computer_atmos_alert__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_alert);
         icon_state = "computer";
         icon_screen = "alert:0";
@@ -478,8 +479,8 @@ public partial class obj_machinery_computer_security
     // tg: code/game/machinery/computer/camera.dm:4
     public obj_machinery_computer_security()
     {
-        name = "security camera console";
-        desc = "Used to access the various cameras on the station.";
+        name = Tt.obj_machinery_computer_security.Text;
+        desc = Tt.obj_machinery_computer_security__desc.Text;
         icon_state = "computer";
         icon_screen = "cameras";
         icon_keyboard = "security_key";
@@ -504,8 +505,8 @@ public partial class obj_machinery_computer_security_wooden_tv : obj_machinery_c
     // tg: code/game/machinery/computer/camera.dm:194
     public obj_machinery_computer_security_wooden_tv()
     {
-        name = "security camera monitor";
-        desc = "An old TV hooked into the station's camera network.";
+        name = Tt.obj_machinery_computer_security_wooden_tv.Text;
+        desc = Tt.obj_machinery_computer_security_wooden_tv__desc.Text;
         icon_state = "television";
         icon_keyboard = null;
         icon_screen = "detective_tv";
@@ -520,8 +521,8 @@ public partial class obj_machinery_computer_security_mining : obj_machinery_comp
     // tg: code/game/machinery/computer/camera.dm:202
     public obj_machinery_computer_security_mining()
     {
-        name = "outpost camera console";
-        desc = "Used to access the various cameras on the outpost.";
+        name = Tt.obj_machinery_computer_security_mining.Text;
+        desc = Tt.obj_machinery_computer_security_mining__desc.Text;
         icon_state = "computer";
         icon_screen = "mining";
         icon_keyboard = "mining_key";
@@ -543,8 +544,8 @@ public partial class obj_machinery_computer_security_research : obj_machinery_co
     // tg: code/game/machinery/computer/camera.dm:211
     public obj_machinery_computer_security_research()
     {
-        name = "research camera console";
-        desc = "Used to access the various cameras in science.";
+        name = Tt.obj_machinery_computer_security_research.Text;
+        desc = Tt.obj_machinery_computer_security_research__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_research);
     }
 
@@ -563,8 +564,8 @@ public partial class obj_machinery_computer_security_hos : obj_machinery_compute
     // tg: code/game/machinery/computer/camera.dm:217
     public obj_machinery_computer_security_hos()
     {
-        name = Dm.text("\\improper Head of Security's camera console");
-        desc = "A custom security console with added access to the labor camp network.";
+        name = Tt.obj_machinery_computer_security_hos.Text;
+        desc = Tt.obj_machinery_computer_security_hos__desc.Text;
         circuit = null;
     }
 
@@ -583,8 +584,8 @@ public partial class obj_machinery_computer_security_labor : obj_machinery_compu
     // tg: code/game/machinery/computer/camera.dm:223
     public obj_machinery_computer_security_labor()
     {
-        name = "labor camp monitoring";
-        desc = "Used to access the various cameras on the labor camp.";
+        name = Tt.obj_machinery_computer_security_labor.Text;
+        desc = Tt.obj_machinery_computer_security_labor__desc.Text;
         circuit = null;
     }
 
@@ -603,8 +604,8 @@ public partial class obj_machinery_computer_security_qm : obj_machinery_computer
     // tg: code/game/machinery/computer/camera.dm:229
     public obj_machinery_computer_security_qm()
     {
-        name = Dm.text("\\improper Quartermaster's camera console");
-        desc = "A console with access to the mining, auxiliary base and vault camera networks.";
+        name = Tt.obj_machinery_computer_security_qm.Text;
+        desc = Tt.obj_machinery_computer_security_qm__desc.Text;
         circuit = null;
     }
 
@@ -625,8 +626,8 @@ public partial class obj_machinery_computer_security_telescreen
     // tg: code/game/machinery/computer/telescreen.dm:2
     public obj_machinery_computer_security_telescreen()
     {
-        name = Dm.text("\\improper Telescreen");
-        desc = "Used for watching an empty arena.";
+        name = Tt.obj_machinery_computer_security_telescreen.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "telescreen";
         icon_keyboard = null;
@@ -658,8 +659,8 @@ public partial class obj_machinery_computer_security_telescreen_entertainment
     // tg: code/game/machinery/computer/telescreen.dm:42
     public obj_machinery_computer_security_telescreen_entertainment()
     {
-        name = "entertainment monitor";
-        desc = "Damn, they better have the /tg/ channel on these things.";
+        name = Tt.obj_machinery_computer_security_telescreen_entertainment.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_entertainment__desc.Text;
         icon = Dm.resource("icons/obj/machines/status_display.dmi");
         icon_state = "entertainment_frame";
         icon_screen = "entertainment_blank";
@@ -743,8 +744,8 @@ public partial class obj_machinery_computer_security_telescreen_rd : obj_machine
     // tg: code/game/machinery/computer/telescreen.dm:205
     public obj_machinery_computer_security_telescreen_rd()
     {
-        name = Dm.text("\\improper Research Director's telescreen");
-        desc = "Used for watching the AI and the RD's goons from the safety of his office.";
+        name = Tt.obj_machinery_computer_security_telescreen_rd.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_rd__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_rd);
     }
 
@@ -822,8 +823,8 @@ public partial class obj_machinery_computer_security_telescreen_research : obj_m
     // tg: code/game/machinery/computer/telescreen.dm:225
     public obj_machinery_computer_security_telescreen_research()
     {
-        name = "research telescreen";
-        desc = "A telescreen with access to the research division's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_research.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_research__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_research);
     }
 
@@ -901,8 +902,8 @@ public partial class obj_machinery_computer_security_telescreen_ce : obj_machine
     // tg: code/game/machinery/computer/telescreen.dm:237
     public obj_machinery_computer_security_telescreen_ce()
     {
-        name = Dm.text("\\improper Chief Engineer's telescreen");
-        desc = "Used for watching the engine, telecommunications and the minisat.";
+        name = Tt.obj_machinery_computer_security_telescreen_ce.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_ce__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_ce);
     }
 
@@ -980,8 +981,8 @@ public partial class obj_machinery_computer_security_telescreen_cmo : obj_machin
     // tg: code/game/machinery/computer/telescreen.dm:249
     public obj_machinery_computer_security_telescreen_cmo()
     {
-        name = Dm.text("\\improper Chief Medical Officer's telescreen");
-        desc = "A telescreen with access to the medbay's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_cmo.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_cmo__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_cmo);
     }
 
@@ -1059,8 +1060,8 @@ public partial class obj_machinery_computer_security_telescreen_med_sec : obj_ma
     // tg: code/game/machinery/computer/telescreen.dm:261
     public obj_machinery_computer_security_telescreen_med_sec()
     {
-        name = Dm.text("\\improper medical telescreen");
-        desc = "A telescreen with access to the medbay's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_med_sec.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_med_sec__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_med_sec);
     }
 
@@ -1138,8 +1139,8 @@ public partial class obj_machinery_computer_security_telescreen_vault : obj_mach
     // tg: code/game/machinery/computer/telescreen.dm:273
     public obj_machinery_computer_security_telescreen_vault()
     {
-        name = "vault monitor";
-        desc = "A telescreen that connects to the vault's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_vault.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_vault__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_vault);
     }
 
@@ -1217,8 +1218,8 @@ public partial class obj_machinery_computer_security_telescreen_ordnance : obj_m
     // tg: code/game/machinery/computer/telescreen.dm:285
     public obj_machinery_computer_security_telescreen_ordnance()
     {
-        name = "bomb test site monitor";
-        desc = "A telescreen that connects to the bomb test site's camera.";
+        name = Tt.obj_machinery_computer_security_telescreen_ordnance.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_ordnance__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_ordnance);
     }
 
@@ -1296,8 +1297,8 @@ public partial class obj_machinery_computer_security_telescreen_engine : obj_mac
     // tg: code/game/machinery/computer/telescreen.dm:297
     public obj_machinery_computer_security_telescreen_engine()
     {
-        name = "engine monitor";
-        desc = "A telescreen that connects to the engine's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_engine.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_engine__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_engine);
     }
 
@@ -1375,8 +1376,8 @@ public partial class obj_machinery_computer_security_telescreen_turbine : obj_ma
     // tg: code/game/machinery/computer/telescreen.dm:310
     public obj_machinery_computer_security_telescreen_turbine()
     {
-        name = "turbine monitor";
-        desc = "A telescreen that connects to the turbine's camera.";
+        name = Tt.obj_machinery_computer_security_telescreen_turbine.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_turbine__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_turbine);
     }
 
@@ -1454,8 +1455,8 @@ public partial class obj_machinery_computer_security_telescreen_interrogation : 
     // tg: code/game/machinery/computer/telescreen.dm:323
     public obj_machinery_computer_security_telescreen_interrogation()
     {
-        name = "interrogation room monitor";
-        desc = "A telescreen that connects to the interrogation room's camera.";
+        name = Tt.obj_machinery_computer_security_telescreen_interrogation.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_interrogation__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_interrogation);
     }
 
@@ -1533,8 +1534,8 @@ public partial class obj_machinery_computer_security_telescreen_prison : obj_mac
     // tg: code/game/machinery/computer/telescreen.dm:335
     public obj_machinery_computer_security_telescreen_prison()
     {
-        name = "prison monitor";
-        desc = "A telescreen that connects to the permabrig's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_prison.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_prison__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_prison);
     }
 
@@ -1612,8 +1613,8 @@ public partial class obj_machinery_computer_security_telescreen_auxbase : obj_ma
     // tg: code/game/machinery/computer/telescreen.dm:347
     public obj_machinery_computer_security_telescreen_auxbase()
     {
-        name = "auxiliary base monitor";
-        desc = "A telescreen that connects to the auxiliary base's camera.";
+        name = Tt.obj_machinery_computer_security_telescreen_auxbase.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_auxbase__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_auxbase);
     }
 
@@ -1691,8 +1692,8 @@ public partial class obj_machinery_computer_security_telescreen_minisat : obj_ma
     // tg: code/game/machinery/computer/telescreen.dm:360
     public obj_machinery_computer_security_telescreen_minisat()
     {
-        name = "minisat monitor";
-        desc = "A telescreen that connects to the minisat's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_minisat.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_minisat__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_minisat);
     }
 
@@ -1770,8 +1771,8 @@ public partial class obj_machinery_computer_security_telescreen_aiupload : obj_m
     // tg: code/game/machinery/computer/telescreen.dm:372
     public obj_machinery_computer_security_telescreen_aiupload()
     {
-        name = Dm.text("\\improper AI upload monitor");
-        desc = "A telescreen that connects to the AI upload's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_aiupload.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_aiupload__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_aiupload);
     }
 
@@ -1849,8 +1850,8 @@ public partial class obj_machinery_computer_security_telescreen_bar : obj_machin
     // tg: code/game/machinery/computer/telescreen.dm:384
     public obj_machinery_computer_security_telescreen_bar()
     {
-        name = "bar monitor";
-        desc = "A telescreen that connects to the bar's camera network. Perfect for checking on customers.";
+        name = Tt.obj_machinery_computer_security_telescreen_bar.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_bar__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_bar);
     }
 
@@ -1928,8 +1929,8 @@ public partial class obj_machinery_computer_security_telescreen_isolation : obj_
     // tg: code/game/machinery/computer/telescreen.dm:396
     public obj_machinery_computer_security_telescreen_isolation()
     {
-        name = "isolation cell monitor";
-        desc = "A telescreen that connects to the isolation cells camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_isolation.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_isolation__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_bar);
     }
 
@@ -2007,8 +2008,8 @@ public partial class obj_machinery_computer_security_telescreen_normal : obj_mac
     // tg: code/game/machinery/computer/telescreen.dm:408
     public obj_machinery_computer_security_telescreen_normal()
     {
-        name = "security camera monitor";
-        desc = "A telescreen that connects to the stations camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_normal.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_normal__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_normal);
     }
 
@@ -2086,8 +2087,8 @@ public partial class obj_machinery_computer_security_telescreen_tcomms : obj_mac
     // tg: code/game/machinery/computer/telescreen.dm:420
     public obj_machinery_computer_security_telescreen_tcomms()
     {
-        name = "tcomms camera monitor";
-        desc = "A telescreen that connects to the tcomms camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_tcomms.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_tcomms__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_tcomms);
     }
 
@@ -2165,8 +2166,8 @@ public partial class obj_machinery_computer_security_telescreen_test_chamber : o
     // tg: code/game/machinery/computer/telescreen.dm:432
     public obj_machinery_computer_security_telescreen_test_chamber()
     {
-        name = "xenobiology test chamber camera monitor";
-        desc = "A telescreen that connects to the xenobiology test chamber camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_test_chamber.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_test_chamber__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_test_chamber);
     }
 
@@ -2244,8 +2245,8 @@ public partial class obj_machinery_computer_security_telescreen_engine_waste : o
     // tg: code/game/machinery/computer/telescreen.dm:444
     public obj_machinery_computer_security_telescreen_engine_waste()
     {
-        name = Dm.text("\\improper Engine Waste Monitor");
-        desc = "A telescreen that connects to the engine waste camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_engine_waste.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_engine_waste__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_engine_waste);
     }
 
@@ -2323,8 +2324,8 @@ public partial class obj_machinery_computer_security_telescreen_cargo_sec : obj_
     // tg: code/game/machinery/computer/telescreen.dm:456
     public obj_machinery_computer_security_telescreen_cargo_sec()
     {
-        name = "cargo camera monitor";
-        desc = "A telescreen that connects to the cargo and main station camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_cargo_sec.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_cargo_sec__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_cargo_sec);
     }
 
@@ -2406,8 +2407,8 @@ public partial class obj_machinery_computer_security_telescreen_moon_outpost_res
     // tg: code/game/machinery/computer/telescreen.dm:473
     public obj_machinery_computer_security_telescreen_moon_outpost_research()
     {
-        name = "research monitor";
-        desc = "Used for monitoring the research division and the labs within.";
+        name = Tt.obj_machinery_computer_security_telescreen_moon_outpost_research.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_moon_outpost_research__desc.Text;
     }
 
     // tg: code/game/machinery/computer/telescreen.dm:475
@@ -2484,8 +2485,8 @@ public partial class obj_machinery_computer_security_telescreen_moon_outpost_xen
     // tg: code/game/machinery/computer/telescreen.dm:482
     public obj_machinery_computer_security_telescreen_moon_outpost_xenobio()
     {
-        name = "xenobiology monitor";
-        desc = "Used for watching the contents of the xenobiology containment pen.";
+        name = Tt.obj_machinery_computer_security_telescreen_moon_outpost_xenobio.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_moon_outpost_xenobio__desc.Text;
     }
 
     // tg: code/game/machinery/computer/telescreen.dm:484
@@ -2566,8 +2567,8 @@ public partial class obj_machinery_computer_security_telescreen_underground_outp
     // tg: code/game/machinery/computer/telescreen.dm:492
     public obj_machinery_computer_security_telescreen_underground_outpost_research()
     {
-        name = "research monitor";
-        desc = "Used for monitoring the research division and the labs within.";
+        name = Tt.obj_machinery_computer_security_telescreen_underground_outpost_research.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_underground_outpost_research__desc.Text;
     }
 
     // tg: code/game/machinery/computer/telescreen.dm:494
@@ -2648,7 +2649,7 @@ public partial class obj_machinery_computer_security_telescreen_forgotten_ship_s
     // tg: code/game/machinery/computer/telescreen.dm:502
     public obj_machinery_computer_security_telescreen_forgotten_ship_sci()
     {
-        name = "Cameras monitor";
+        name = Tt.obj_machinery_computer_security_telescreen_forgotten_ship_sci.Text;
     }
 
     // tg: code/game/machinery/computer/telescreen.dm:503
@@ -2730,7 +2731,7 @@ public partial class obj_machinery_computer_security_telescreen_deep_storage_bun
     // tg: code/game/machinery/computer/telescreen.dm:512
     public obj_machinery_computer_security_telescreen_deep_storage_bunker()
     {
-        name = "Bunker Entrance monitor";
+        name = Tt.obj_machinery_computer_security_telescreen_deep_storage_bunker.Text;
     }
 
     // tg: code/game/machinery/computer/telescreen.dm:513
@@ -2807,8 +2808,8 @@ public partial class obj_machinery_computer_security_telescreen_monastery : obj_
     // tg: code/game/machinery/computer/telescreen.dm:562
     public obj_machinery_computer_security_telescreen_monastery()
     {
-        name = "monastery monitor";
-        desc = "A telescreen that connects to the monastery's camera network.";
+        name = Tt.obj_machinery_computer_security_telescreen_monastery.Text;
+        desc = Tt.obj_machinery_computer_security_telescreen_monastery__desc.Text;
         frame_type = typeof(obj_item_wallframe_telescreen_monastery);
     }
 
@@ -2886,8 +2887,8 @@ public partial class obj_machinery_computer_security_overwatch : obj_machinery_c
     // tg: code/modules/antagonists/nukeop/equipment/overwatch_tools.dm:20
     public obj_machinery_computer_security_overwatch()
     {
-        name = "overwatch camera console";
-        desc = "Allows you to view members of your operative team via their bodycam feeds. We call them 'bodycams', but they're actually a swarm of tiny, near-imperceptible camera drones that follow each target. It is believed that adversaries either don't notice the drones, or avoid attacking them in hopes that they'll capture footage of their combat prowess against our operatives.";
+        name = Tt.obj_machinery_computer_security_overwatch.Text;
+        desc = Tt.obj_machinery_computer_security_overwatch__desc.Text;
         icon_state = "computer";
         icon_screen = "commsyndie";
         icon_keyboard = "syndie_key";
@@ -2922,8 +2923,8 @@ public partial class obj_machinery_computer_camera_advanced
     // tg: code/game/machinery/computer/camera_advanced.dm:2
     public obj_machinery_computer_camera_advanced()
     {
-        name = "advanced camera console";
-        desc = "Used to access the various cameras on the station.";
+        name = Tt.obj_machinery_computer_camera_advanced.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced__desc.Text;
         icon_state = "computer";
         icon_screen = "cameras";
         icon_keyboard = "security_key";
@@ -2966,7 +2967,7 @@ public partial class obj_machinery_computer_camera_advanced_abductor
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:2
     public obj_machinery_computer_camera_advanced_abductor()
     {
-        name = "Human Observation Console";
+        name = Tt.obj_machinery_computer_camera_advanced_abductor.Text;
         lock_override = 1;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "camera";
@@ -2998,8 +2999,8 @@ public partial class obj_machinery_computer_camera_advanced_base_construction
     // tg: code/game/objects/structures/construction_console/construction_console.dm:11
     public obj_machinery_computer_camera_advanced_base_construction()
     {
-        name = "generic base construction console";
-        desc = "An industrial computer integrated with a camera-assisted rapid construction drone.";
+        name = Tt.obj_machinery_computer_camera_advanced_base_construction.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_base_construction__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_base_construction);
         off_action = typeof(datum_action_innate_camera_off_base_construction);
         jump_action = null;
@@ -3026,7 +3027,7 @@ public partial class obj_machinery_computer_camera_advanced_base_construction_au
     // tg: code/game/objects/structures/construction_console/construction_console_aux.dm:3
     public obj_machinery_computer_camera_advanced_base_construction_aux()
     {
-        name = "aux base construction console";
+        name = Tt.obj_machinery_computer_camera_advanced_base_construction_aux.Text;
         circuit = typeof(obj_item_circuitboard_computer_base_construction_aux);
         allowed_area = typeof(area_shuttle_auxiliary_base);
     }
@@ -3046,7 +3047,7 @@ public partial class obj_machinery_computer_camera_advanced_base_construction_ce
     // tg: code/game/objects/structures/construction_console/construction_console_centcom.dm:3
     public obj_machinery_computer_camera_advanced_base_construction_centcom()
     {
-        name = "centcom base construction console";
+        name = Tt.obj_machinery_computer_camera_advanced_base_construction_centcom.Text;
         circuit = typeof(obj_item_circuitboard_computer_base_construction_centcom);
     }
 }
@@ -3075,8 +3076,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker
     // tg: code/modules/shuttle/shuttle_consoles/navigation_computer.dm:2
     public obj_machinery_computer_camera_advanced_shuttle_docker()
     {
-        name = "navigation computer";
-        desc = "Used to designate a precise transit location for a spacecraft.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker__desc.Text;
         jump_action = null;
         should_supress_view_changes = 0;
         add_usb_port = 0;
@@ -3101,8 +3102,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_syndi
     // tg: code/modules/shuttle/shuttle_consoles/syndicate.dm:58
     public obj_machinery_computer_camera_advanced_shuttle_docker_syndicate()
     {
-        name = "syndicate shuttle navigation computer";
-        desc = "Used to designate a precise transit location for the syndicate shuttle.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate__desc.Text;
         icon_state = "computer";
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
@@ -3132,8 +3133,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_syndi
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:42
     public obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_hunter()
     {
-        name = "shuttle navigation computer";
-        desc = "Used to designate a precise transit location to travel to.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_hunter.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_hunter__desc.Text;
         shuttleId = "huntership";
         lock_override = 1;
         shuttlePortId = "huntership_custom";
@@ -3156,8 +3157,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_syndi
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:70
     public obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_hunter_psyker()
     {
-        name = "psyker navigation warper";
-        desc = "Uses amplified brainwaves to designate and map a precise transit location for the psyker shuttle.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_hunter_psyker.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_hunter_psyker__desc.Text;
         icon_state = "computer";
         icon_screen = "recharge_comp_on";
         interaction_flags_machine = 8;
@@ -3173,8 +3174,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_syndi
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:103
     public obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_pirate()
     {
-        name = "pirate shuttle navigation computer";
-        desc = "Used to designate a precise transit location for the pirate shuttle.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_pirate.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_pirate__desc.Text;
         shuttleId = "pirate";
         lock_override = 1;
         shuttlePortId = "pirate_custom";
@@ -3191,8 +3192,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_syndi
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:73
     public obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_fighter()
     {
-        name = "syndicate fighter navigation computer";
-        desc = "Used to pilot syndicate fighters to commence precision strikes.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_fighter.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_fighter__desc.Text;
         x_offset = 0;
         y_offset = 3;
     }
@@ -3265,8 +3266,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_syndi
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:97
     public obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_corvette()
     {
-        name = "syndicate corvette navigation computer";
-        desc = "Used to pilot the syndicate corvette to board enemy stations and ships.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_corvette.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_corvette__desc.Text;
         shuttleId = "SBC_corvette";
         shuttlePortId = "SBC_corvette_custom";
         y_offset = 3;
@@ -3292,8 +3293,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:75
     public obj_machinery_computer_camera_advanced_shuttle_docker_caravan_trade1()
     {
-        name = "Small Freighter Navigation Computer";
-        desc = "Used to designate a precise transit location for the Small Freighter.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_trade1.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_trade1__desc.Text;
         shuttleId = "caravantrade1";
         lock_override = 0;
         shuttlePortId = "caravantrade1_custom";
@@ -3318,8 +3319,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:97
     public obj_machinery_computer_camera_advanced_shuttle_docker_caravan_pirate()
     {
-        name = "Pirate Cutter Navigation Computer";
-        desc = "Used to designate a precise transit location for the Pirate Cutter.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_pirate.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_pirate__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         shuttleId = "caravanpirate";
@@ -3345,8 +3346,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:121
     public obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate1()
     {
-        name = "Syndicate Fighter Navigation Computer";
-        desc = "Used to designate a precise transit location for the Syndicate Fighter.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate1.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate1__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         shuttleId = "caravansyndicate1";
@@ -3372,8 +3373,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:145
     public obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate2()
     {
-        name = "Syndicate Fighter Navigation Computer";
-        desc = "Used to designate a precise transit location for the Syndicate Fighter.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate2.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate2__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         shuttleId = "caravansyndicate2";
@@ -3399,8 +3400,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:169
     public obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate3()
     {
-        name = "Syndicate Drop Ship Navigation Computer";
-        desc = "Used to designate a precise transit location for the Syndicate Drop Ship.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate3.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate3__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         shuttleId = "caravansyndicate3";
@@ -3426,8 +3427,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_cybor
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:49
     public obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership()
     {
-        name = "#101011 Navigation Computer";
-        desc = "Used to designate a precise transit location for the Cyborg Mothership.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership__desc.Text;
         shuttleId = "cyborg_mothership";
         lock_override = 0;
         shuttlePortId = "cyborg_mothership";
@@ -3451,8 +3452,8 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_white
     // tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:20
     public obj_machinery_computer_camera_advanced_shuttle_docker_whiteship()
     {
-        name = "White Ship Navigation Computer";
-        desc = "Used to designate a precise transit location for the White Ship.";
+        name = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_whiteship.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_shuttle_docker_whiteship__desc.Text;
         shuttleId = "whiteship";
         lock_override = 0;
         shuttlePortId = "whiteship_custom";
@@ -3515,8 +3516,8 @@ public partial class obj_machinery_computer_camera_advanced_xenobio
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:29
     public obj_machinery_computer_camera_advanced_xenobio()
     {
-        name = "Slime management console";
-        desc = "A computer used for remotely handling slimes.";
+        name = Tt.obj_machinery_computer_camera_advanced_xenobio.Text;
+        desc = Tt.obj_machinery_computer_camera_advanced_xenobio__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_xenobiology);
         icon_state = "computer";
         icon_screen = "slime_comp";
@@ -3551,8 +3552,8 @@ public partial class obj_machinery_computer_communications
     // tg: code/game/machinery/computer/communications.dm:11
     public obj_machinery_computer_communications()
     {
-        name = "communications console";
-        desc = "A console used for high-priority announcements and emergencies.";
+        name = Tt.obj_machinery_computer_communications.Text;
+        desc = Tt.obj_machinery_computer_communications__desc.Text;
         icon_state = "computer";
         icon_screen = "comm";
         icon_keyboard = "tech_key";
@@ -3597,8 +3598,8 @@ public partial class obj_machinery_computer_crew
     // tg: code/game/machinery/computer/crew.dm:7
     public obj_machinery_computer_crew()
     {
-        name = "crew monitoring console";
-        desc = "Used to monitor active health sensors built into most of the crew's uniforms.";
+        name = Tt.obj_machinery_computer_crew.Text;
+        desc = Tt.obj_machinery_computer_crew__desc.Text;
         icon_state = "computer";
         icon_screen = "crew";
         icon_keyboard = "med_key";
@@ -3667,8 +3668,8 @@ public partial class obj_machinery_computer_dna_console
     // tg: code/game/machinery/computer/dna_console.dm:75
     public obj_machinery_computer_dna_console()
     {
-        name = "DNA Console";
-        desc = "From here you can research mysteries of the DNA!";
+        name = Tt.obj_machinery_computer_dna_console.Text;
+        desc = Tt.obj_machinery_computer_dna_console__desc.Text;
         icon_state = "computer";
         icon_screen = "dna";
         icon_keyboard = "med_key";
@@ -3707,8 +3708,8 @@ public partial class obj_machinery_computer_launchpad
     // tg: code/game/machinery/computer/launchpad_control.dm:2
     public obj_machinery_computer_launchpad()
     {
-        name = "launchpad control console";
-        desc = "Used to teleport objects to and from a launchpad.";
+        name = Tt.obj_machinery_computer_launchpad.Text;
+        desc = Tt.obj_machinery_computer_launchpad__desc.Text;
         icon_state = "computer";
         icon_screen = "teleport";
         icon_keyboard = "teleport_key";
@@ -3729,8 +3730,8 @@ public partial class obj_machinery_computer_mechpad
     // tg: code/game/machinery/computer/mechlaunchpad.dm:2
     public obj_machinery_computer_mechpad()
     {
-        name = "orbital mech pad console";
-        desc = "A computer designed to handle the calculations and routing required for sending and receiving mechs from orbit. Requires a link to a nearby Orbital Mech Pad to function.";
+        name = Tt.obj_machinery_computer_mechpad.Text;
+        desc = Tt.obj_machinery_computer_mechpad__desc.Text;
         icon_state = "computer";
         icon_screen = "mechpad";
         icon_keyboard = "teleport_key";
@@ -3754,8 +3755,8 @@ public partial class obj_machinery_computer_modular_shield
     // tg: code/game/machinery/computer/modular_shield.dm:2
     public obj_machinery_computer_modular_shield()
     {
-        name = "modular shield control console";
-        desc = "Used to remotely monitor and toggle modular shield generators.";
+        name = Tt.obj_machinery_computer_modular_shield.Text;
+        desc = Tt.obj_machinery_computer_modular_shield__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_modular_shield_console);
         icon_state = "computer";
     }
@@ -3782,8 +3783,8 @@ public partial class obj_machinery_computer_operating
     // tg: code/game/machinery/computer/operating_computer.dm:5
     public obj_machinery_computer_operating()
     {
-        name = "operating computer";
-        desc = "Monitors patient vitals and displays surgery steps. Can be loaded with surgery disks to perform experimental procedures. Automatically syncs to operating tables within its line of sight for surgical tech advancement.";
+        name = Tt.obj_machinery_computer_operating.Text;
+        desc = Tt.obj_machinery_computer_operating__desc.Text;
         icon_state = "computer";
         icon_screen = "crew";
         icon_keyboard = "med_key";
@@ -3807,7 +3808,7 @@ public partial class obj_machinery_computer_operating_oldstation : obj_machinery
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:39
     public obj_machinery_computer_operating_oldstation()
     {
-        name = "ancient operating computer";
+        name = Tt.obj_machinery_computer_operating_oldstation.Text;
     }
 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:40
@@ -3832,8 +3833,8 @@ public partial class obj_machinery_computer_pod
     // tg: code/game/machinery/computer/pod.dm:2
     public obj_machinery_computer_pod()
     {
-        name = "mass driver launch control";
-        desc = "A combined blastdoor and mass driver control unit.";
+        name = Tt.obj_machinery_computer_pod.Text;
+        desc = Tt.obj_machinery_computer_pod__desc.Text;
         processing_flags = 2;
     }
 }
@@ -3845,7 +3846,7 @@ public partial class obj_machinery_computer_pod_old : obj_machinery_computer_pod
     // tg: code/game/machinery/computer/pod.dm:135
     public obj_machinery_computer_pod_old()
     {
-        name = Dm.text("\\improper DoorMex control console");
+        name = Tt.obj_machinery_computer_pod_old.Text;
         icon_state = "oldcomp";
         icon_screen = "library";
         icon_keyboard = null;
@@ -3859,7 +3860,7 @@ public partial class obj_machinery_computer_pod_old_mass_driver_controller : obj
     // tg: code/game/machinery/computer/pod.dm:141
     public obj_machinery_computer_pod_old_mass_driver_controller()
     {
-        name = Dm.text("\\improper Mass Driver Controller");
+        name = Tt.obj_machinery_computer_pod_old_mass_driver_controller.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "airlock_control_standby";
         icon_screen = null;
@@ -3940,8 +3941,8 @@ public partial class obj_machinery_computer_pod_old_syndicate : obj_machinery_co
     // tg: code/game/machinery/computer/pod.dm:164
     public obj_machinery_computer_pod_old_syndicate()
     {
-        name = Dm.text("\\improper ProComp Executive IIc");
-        desc = "The Syndicate operate on a tight budget. Operates external airlocks.";
+        name = Tt.obj_machinery_computer_pod_old_syndicate.Text;
+        desc = Tt.obj_machinery_computer_pod_old_syndicate__desc.Text;
     }
 
     // tg: code/game/machinery/computer/pod.dm:166
@@ -3959,8 +3960,8 @@ public partial class obj_machinery_computer_pod_old_swf : obj_machinery_computer
     // tg: code/game/machinery/computer/pod.dm:169
     public obj_machinery_computer_pod_old_swf()
     {
-        name = Dm.text("\\improper Magix System IV");
-        desc = "An arcane artifact that holds much magic. Running E-Knock 2.2: Sorcerer's Edition.";
+        name = Tt.obj_machinery_computer_pod_old_swf.Text;
+        desc = Tt.obj_machinery_computer_pod_old_swf__desc.Text;
     }
 }
 
@@ -3973,8 +3974,8 @@ public partial class obj_machinery_computer_robotics
     // tg: code/game/machinery/computer/robot.dm:2
     public obj_machinery_computer_robotics()
     {
-        name = "robotics control console";
-        desc = "Used to remotely lockdown linked Cyborgs and Drones.";
+        name = Tt.obj_machinery_computer_robotics.Text;
+        desc = Tt.obj_machinery_computer_robotics__desc.Text;
         icon_state = "computer";
         icon_screen = "robot";
         icon_keyboard = "rd_key";
@@ -4000,8 +4001,8 @@ public partial class obj_machinery_computer_station_alert
     // tg: code/game/machinery/computer/station_alert.dm:2
     public obj_machinery_computer_station_alert()
     {
-        name = "station alert console";
-        desc = "Used to access the station's automated alert system.";
+        name = Tt.obj_machinery_computer_station_alert.Text;
+        desc = Tt.obj_machinery_computer_station_alert__desc.Text;
         icon_state = "computer";
         icon_screen = "alert:0";
         icon_keyboard = "atmos_key";
@@ -4031,8 +4032,8 @@ public partial class obj_machinery_computer_terminal
     // tg: code/game/machinery/computer/terminal.dm:3
     public obj_machinery_computer_terminal()
     {
-        name = "terminal";
-        desc = "A relatively low-tech solution for internal computing, internal network mail, and logging. This model appears to be quite old.";
+        name = Tt.obj_machinery_computer_terminal.Text;
+        desc = Tt.obj_machinery_computer_terminal__desc.Text;
         icon_state = "computer";
         circuit = typeof(obj_item_circuitboard_computer_terminal);
     }
@@ -4052,8 +4053,8 @@ public partial class obj_machinery_computer_terminal_museum : obj_machinery_comp
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:2
     public obj_machinery_computer_terminal_museum()
     {
-        name = "exhibit info terminal";
-        desc = "A relatively low-tech info board. Not as low-tech as an actual sign though. Appears to be quite old.";
+        name = Tt.obj_machinery_computer_terminal_museum.Text;
+        desc = Tt.obj_machinery_computer_terminal_museum__desc.Text;
         upperinfo = "Nanotrasen Museum Exhibit Info";
         icon_state = "plaque";
         icon_screen = "plaque_screen";
@@ -4068,7 +4069,7 @@ public partial class obj_machinery_computer_terminal_nt_commsbuoy : obj_machiner
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:131
     public obj_machinery_computer_terminal_nt_commsbuoy()
     {
-        name = "satellite dish operations terminal";
+        name = Tt.obj_machinery_computer_terminal_nt_commsbuoy.Text;
         icon_state = "computer";
         icon_screen = "comm";
         tguitheme = "ntos";
@@ -4090,7 +4091,7 @@ public partial class obj_machinery_computer_terminal_nt_commsbuoy_blackbox : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:159
     public obj_machinery_computer_terminal_nt_commsbuoy_blackbox()
     {
-        name = "blackbox transcription terminal";
+        name = Tt.obj_machinery_computer_terminal_nt_commsbuoy_blackbox.Text;
         upperinfo = "BLACKBOX TRANSCRIPT - 13/08/2563";
     }
 
@@ -4109,7 +4110,7 @@ public partial class obj_machinery_computer_terminal_nt_commsbuoy_relay : obj_ma
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:201
     public obj_machinery_computer_terminal_nt_commsbuoy_relay()
     {
-        name = "long-range interstellar relay operations terminal";
+        name = Tt.obj_machinery_computer_terminal_nt_commsbuoy_relay.Text;
         upperinfo = "LONG-RANGE INTERSTELLAR RELAY OPERATIONS READOUT";
     }
 
@@ -4197,8 +4198,8 @@ public partial class obj_machinery_computer_terminal_sulaco_overwatch : obj_mach
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:39
     public obj_machinery_computer_terminal_sulaco_overwatch()
     {
-        name = "overwatch console";
-        desc = "State of the art machinery for general overwatch purposes.";
+        name = Tt.obj_machinery_computer_terminal_sulaco_overwatch.Text;
+        desc = Tt.obj_machinery_computer_terminal_sulaco_overwatch__desc.Text;
         upperinfo = "Bravo Overwatch Console";
         icon_state = "computer";
         icon_screen = "explosive";
@@ -4219,7 +4220,7 @@ public partial class obj_machinery_computer_terminal_sulaco_overwatch_main : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:47
     public obj_machinery_computer_terminal_sulaco_overwatch_main()
     {
-        name = "main overwatch console";
+        name = Tt.obj_machinery_computer_terminal_sulaco_overwatch_main.Text;
         upperinfo = "Main Overwatch Console";
         icon_screen = "commsyndie";
         icon_keyboard = "syndie_key";
@@ -4240,8 +4241,8 @@ public partial class obj_machinery_computer_terminal_sulaco_helm : obj_machinery
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:54
     public obj_machinery_computer_terminal_sulaco_helm()
     {
-        name = "helms computer";
-        desc = "The navigation console for the Sulaco.";
+        name = Tt.obj_machinery_computer_terminal_sulaco_helm.Text;
+        desc = Tt.obj_machinery_computer_terminal_sulaco_helm__desc.Text;
         icon_state = "computer";
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
@@ -4263,8 +4264,8 @@ public partial class obj_machinery_computer_terminal_sulaco_map : obj_machinery_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:63
     public obj_machinery_computer_terminal_sulaco_map()
     {
-        name = "map table";
-        desc = "A table that displays a map of the current target location.";
+        name = Tt.obj_machinery_computer_terminal_sulaco_map.Text;
+        desc = Tt.obj_machinery_computer_terminal_sulaco_map__desc.Text;
         icon_state = "computer";
         icon_screen = "mining";
         upperinfo = "LV-624";
@@ -4370,8 +4371,8 @@ public partial class obj_machinery_computer_warrant
     // tg: code/game/machinery/computer/warrant.dm:2
     public obj_machinery_computer_warrant()
     {
-        name = "security warrant console";
-        desc = "Used to view outstanding warrants.";
+        name = Tt.obj_machinery_computer_warrant.Text;
+        desc = Tt.obj_machinery_computer_warrant__desc.Text;
         icon_state = "computer";
         icon_screen = "security";
         icon_keyboard = "security_key";
@@ -4389,8 +4390,8 @@ public partial class obj_machinery_computer_arcade
     // tg: code/game/machinery/computer/arcade/_arcade.dm:2
     public obj_machinery_computer_arcade()
     {
-        name = Dm.text("\\proper the arcade cabinet which shouldn't exist");
-        desc = "This arcade cabinet has no games installed, and in fact, should not exist. Report the location of this machine to your local diety.";
+        name = Tt.obj_machinery_computer_arcade.Text;
+        desc = Tt.obj_machinery_computer_arcade__desc.Text;
         icon_state = "arcade";
         icon_keyboard = null;
         icon_screen = "invaders";
@@ -4407,8 +4408,8 @@ public partial class obj_machinery_computer_arcade_amputation
     // tg: code/game/machinery/computer/arcade/amputation.dm:2
     public obj_machinery_computer_arcade_amputation()
     {
-        name = "Mediborg's Amputation Adventure";
-        desc = "A picture of a blood-soaked medical cyborg flashes on the screen. The mediborg has a speech bubble that says, \"Put your hand in the machine if you aren't a <b>coward!</b>\"";
+        name = Tt.obj_machinery_computer_arcade_amputation.Text;
+        desc = Tt.obj_machinery_computer_arcade_amputation__desc.Text;
         icon_state = "arcade";
         circuit = typeof(obj_item_circuitboard_computer_arcade_amputation);
         interaction_flags_machine = 0;
@@ -4422,8 +4423,8 @@ public partial class obj_machinery_computer_arcade_amputation_festive : obj_mach
     // tg: code/game/machinery/computer/arcade/amputation.dm:43
     public obj_machinery_computer_arcade_amputation_festive()
     {
-        name = "Mediborg's Festive Amputation Adventure";
-        desc = "A picture of a blood-soaked medical cyborg wearing a Santa hat flashes on the screen. The mediborg has a speech bubble that says, \"Put your hand in the machine if you aren't a <b>coward!</b>\"";
+        name = Tt.obj_machinery_computer_arcade_amputation_festive.Text;
+        desc = Tt.obj_machinery_computer_arcade_amputation_festive__desc.Text;
     }
 
     // tg: code/game/machinery/computer/arcade/amputation.dm:45
@@ -4459,8 +4460,8 @@ public partial class obj_machinery_computer_arcade_battle
     // tg: code/game/machinery/computer/arcade/battle.dm:41
     public obj_machinery_computer_arcade_battle()
     {
-        name = "battle arcade";
-        desc = "Explore vast worlds and conquer.";
+        name = Tt.obj_machinery_computer_arcade_battle.Text;
+        desc = Tt.obj_machinery_computer_arcade_battle__desc.Text;
         icon_state = "arcade";
         icon_screen = "fighters";
         circuit = typeof(obj_item_circuitboard_computer_arcade_battle);
@@ -4501,8 +4502,8 @@ public partial class obj_machinery_computer_arcade_orion_trail
     // tg: code/game/machinery/computer/arcade/orion.dm:4
     public obj_machinery_computer_arcade_orion_trail()
     {
-        name = "The Orion Trail";
-        desc = "Learn how our ancestors got to Orion, and have fun in the process!";
+        name = Tt.obj_machinery_computer_arcade_orion_trail.Text;
+        desc = Tt.obj_machinery_computer_arcade_orion_trail__desc.Text;
         icon_state = "arcade";
         circuit = typeof(obj_item_circuitboard_computer_arcade_orion_trail);
     }
@@ -4526,8 +4527,8 @@ public partial class obj_machinery_computer_arcade_orion_trail_kobayashi
     // tg: code/game/machinery/computer/arcade/orion.dm:52
     public obj_machinery_computer_arcade_orion_trail_kobayashi()
     {
-        name = "Kobayashi Maru control computer";
-        desc = "A test for cadets.";
+        name = Tt.obj_machinery_computer_arcade_orion_trail_kobayashi.Text;
+        desc = Tt.obj_machinery_computer_arcade_orion_trail_kobayashi__desc.Text;
         icon = Dm.resource("icons/obj/machines/particle_accelerator.dmi");
         icon_state = "control_boxp";
         icon_keyboard = null;
@@ -4557,8 +4558,8 @@ public partial class obj_machinery_computer_atmos_control
     // tg: code/game/machinery/computer/atmos_computers/_atmos_control.dm:3
     public obj_machinery_computer_atmos_control()
     {
-        name = "atmospherics monitoring";
-        desc = "Used to monitor the station's atmospherics sensors.";
+        name = Tt.obj_machinery_computer_atmos_control.Text;
+        desc = Tt.obj_machinery_computer_atmos_control__desc.Text;
         icon_state = "computer";
         icon_screen = "tank";
         icon_keyboard = "atmos_key";
@@ -4594,7 +4595,7 @@ public partial class obj_machinery_computer_atmos_control_nocontrol_master : obj
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:2
     public obj_machinery_computer_atmos_control_nocontrol_master()
     {
-        name = "station atmospherics monitoring";
+        name = Tt.obj_machinery_computer_atmos_control_nocontrol_master.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_nocontrol_master);
     }
 
@@ -4613,7 +4614,7 @@ public partial class obj_machinery_computer_atmos_control_nocontrol_incinerator 
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:117
     public obj_machinery_computer_atmos_control_nocontrol_incinerator()
     {
-        name = "incinerator chamber monitor";
+        name = Tt.obj_machinery_computer_atmos_control_nocontrol_incinerator.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_nocontrol_incinerator);
     }
 
@@ -4657,7 +4658,7 @@ public partial class obj_machinery_computer_atmos_control_oxygen_tank : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:7
     public obj_machinery_computer_atmos_control_oxygen_tank()
     {
-        name = Dm.text("\\improper Oxygen supply control");
+        name = Tt.obj_machinery_computer_atmos_control_oxygen_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_oxygen_tank);
     }
 
@@ -4676,7 +4677,7 @@ public partial class obj_machinery_computer_atmos_control_plasma_tank : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:12
     public obj_machinery_computer_atmos_control_plasma_tank()
     {
-        name = Dm.text("\\improper Plasma supply control");
+        name = Tt.obj_machinery_computer_atmos_control_plasma_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_plasma_tank);
     }
 
@@ -4695,7 +4696,7 @@ public partial class obj_machinery_computer_atmos_control_air_tank : obj_machine
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:17
     public obj_machinery_computer_atmos_control_air_tank()
     {
-        name = Dm.text("\\improper mixed air supply control");
+        name = Tt.obj_machinery_computer_atmos_control_air_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_air_tank);
     }
 
@@ -4714,7 +4715,7 @@ public partial class obj_machinery_computer_atmos_control_nitrous_tank : obj_mac
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:22
     public obj_machinery_computer_atmos_control_nitrous_tank()
     {
-        name = Dm.text("\\improper Nitrous Oxide supply control");
+        name = Tt.obj_machinery_computer_atmos_control_nitrous_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_nitrous_tank);
     }
 
@@ -4733,7 +4734,7 @@ public partial class obj_machinery_computer_atmos_control_nitrogen_tank : obj_ma
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:27
     public obj_machinery_computer_atmos_control_nitrogen_tank()
     {
-        name = Dm.text("\\improper Nitrogen supply control");
+        name = Tt.obj_machinery_computer_atmos_control_nitrogen_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_nitrogen_tank);
     }
 
@@ -4752,7 +4753,7 @@ public partial class obj_machinery_computer_atmos_control_carbon_tank : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:32
     public obj_machinery_computer_atmos_control_carbon_tank()
     {
-        name = Dm.text("\\improper Carbon Dioxide supply control");
+        name = Tt.obj_machinery_computer_atmos_control_carbon_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_carbon_tank);
     }
 
@@ -4771,7 +4772,7 @@ public partial class obj_machinery_computer_atmos_control_bz_tank : obj_machiner
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:37
     public obj_machinery_computer_atmos_control_bz_tank()
     {
-        name = Dm.text("\\improper BZ supply control");
+        name = Tt.obj_machinery_computer_atmos_control_bz_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_bz_tank);
     }
 
@@ -4790,7 +4791,7 @@ public partial class obj_machinery_computer_atmos_control_freon_tank : obj_machi
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:42
     public obj_machinery_computer_atmos_control_freon_tank()
     {
-        name = Dm.text("\\improper Freon supply control");
+        name = Tt.obj_machinery_computer_atmos_control_freon_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_freon_tank);
     }
 
@@ -4809,7 +4810,7 @@ public partial class obj_machinery_computer_atmos_control_halon_tank : obj_machi
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:47
     public obj_machinery_computer_atmos_control_halon_tank()
     {
-        name = Dm.text("\\improper Halon supply control");
+        name = Tt.obj_machinery_computer_atmos_control_halon_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_halon_tank);
     }
 
@@ -4828,7 +4829,7 @@ public partial class obj_machinery_computer_atmos_control_healium_tank : obj_mac
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:52
     public obj_machinery_computer_atmos_control_healium_tank()
     {
-        name = Dm.text("\\improper Healium supply control");
+        name = Tt.obj_machinery_computer_atmos_control_healium_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_healium_tank);
     }
 
@@ -4847,7 +4848,7 @@ public partial class obj_machinery_computer_atmos_control_hydrogen_tank : obj_ma
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:57
     public obj_machinery_computer_atmos_control_hydrogen_tank()
     {
-        name = Dm.text("\\improper Hydrogen supply control");
+        name = Tt.obj_machinery_computer_atmos_control_hydrogen_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_hydrogen_tank);
     }
 
@@ -4866,7 +4867,7 @@ public partial class obj_machinery_computer_atmos_control_hypernoblium_tank : ob
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:62
     public obj_machinery_computer_atmos_control_hypernoblium_tank()
     {
-        name = Dm.text("\\improper Hyper-Noblium supply control");
+        name = Tt.obj_machinery_computer_atmos_control_hypernoblium_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_hypernoblium_tank);
     }
 
@@ -4885,7 +4886,7 @@ public partial class obj_machinery_computer_atmos_control_miasma_tank : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:67
     public obj_machinery_computer_atmos_control_miasma_tank()
     {
-        name = Dm.text("\\improper Miasma supply control");
+        name = Tt.obj_machinery_computer_atmos_control_miasma_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_miasma_tank);
     }
 
@@ -4904,7 +4905,7 @@ public partial class obj_machinery_computer_atmos_control_nitrium_tank : obj_mac
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:72
     public obj_machinery_computer_atmos_control_nitrium_tank()
     {
-        name = Dm.text("\\improper Nitrium supply control");
+        name = Tt.obj_machinery_computer_atmos_control_nitrium_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_nitrium_tank);
     }
 
@@ -4923,7 +4924,7 @@ public partial class obj_machinery_computer_atmos_control_pluoxium_tank : obj_ma
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:77
     public obj_machinery_computer_atmos_control_pluoxium_tank()
     {
-        name = Dm.text("\\improper Pluoxium supply control");
+        name = Tt.obj_machinery_computer_atmos_control_pluoxium_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_pluoxium_tank);
     }
 
@@ -4942,7 +4943,7 @@ public partial class obj_machinery_computer_atmos_control_proto_nitrate_tank : o
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:82
     public obj_machinery_computer_atmos_control_proto_nitrate_tank()
     {
-        name = Dm.text("\\improper Proto-Nitrate supply control");
+        name = Tt.obj_machinery_computer_atmos_control_proto_nitrate_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_proto_nitrate_tank);
     }
 
@@ -4961,7 +4962,7 @@ public partial class obj_machinery_computer_atmos_control_tritium_tank : obj_mac
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:87
     public obj_machinery_computer_atmos_control_tritium_tank()
     {
-        name = Dm.text("\\improper Tritium supply control");
+        name = Tt.obj_machinery_computer_atmos_control_tritium_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_tritium_tank);
     }
 
@@ -4980,7 +4981,7 @@ public partial class obj_machinery_computer_atmos_control_water_vapor : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:92
     public obj_machinery_computer_atmos_control_water_vapor()
     {
-        name = Dm.text("\\improper Water Vapor supply control");
+        name = Tt.obj_machinery_computer_atmos_control_water_vapor.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_water_vapor);
     }
 
@@ -4999,7 +5000,7 @@ public partial class obj_machinery_computer_atmos_control_zauker_tank : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:97
     public obj_machinery_computer_atmos_control_zauker_tank()
     {
-        name = Dm.text("\\improper Zauker supply control");
+        name = Tt.obj_machinery_computer_atmos_control_zauker_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_zauker_tank);
     }
 
@@ -5018,7 +5019,7 @@ public partial class obj_machinery_computer_atmos_control_helium_tank : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:102
     public obj_machinery_computer_atmos_control_helium_tank()
     {
-        name = Dm.text("\\improper Helium supply control");
+        name = Tt.obj_machinery_computer_atmos_control_helium_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_helium_tank);
     }
 
@@ -5037,7 +5038,7 @@ public partial class obj_machinery_computer_atmos_control_antinoblium_tank : obj
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:107
     public obj_machinery_computer_atmos_control_antinoblium_tank()
     {
-        name = Dm.text("\\improper Anti-Noblium supply control");
+        name = Tt.obj_machinery_computer_atmos_control_antinoblium_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_antinoblium_tank);
     }
 
@@ -5056,7 +5057,7 @@ public partial class obj_machinery_computer_atmos_control_mix_tank : obj_machine
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:112
     public obj_machinery_computer_atmos_control_mix_tank()
     {
-        name = "mix chamber control";
+        name = Tt.obj_machinery_computer_atmos_control_mix_tank.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_mix_tank);
     }
 
@@ -5075,7 +5076,7 @@ public partial class obj_machinery_computer_atmos_control_ordnancemix : obj_mach
     // tg: code/game/machinery/computer/atmos_computers/atmos_controls.dm:122
     public obj_machinery_computer_atmos_control_ordnancemix()
     {
-        name = "ordnance chamber control";
+        name = Tt.obj_machinery_computer_atmos_control_ordnancemix.Text;
         circuit = typeof(obj_item_circuitboard_computer_atmos_control_ordnancemix);
     }
 
@@ -5109,8 +5110,8 @@ public partial class obj_machinery_computer_order_console
     // tg: code/game/machinery/computer/orders/order_computer/order_computer.dm:5
     public obj_machinery_computer_order_console()
     {
-        name = "orders console";
-        desc = "An interface for ordering specific ingredients from Cargo, with an express option at the cost of more money.";
+        name = Tt.obj_machinery_computer_order_console.Text;
+        desc = Tt.obj_machinery_computer_order_console__desc.Text;
         icon_state = "computer";
         icon_screen = "request";
         icon_keyboard = "generic_key";
@@ -5133,8 +5134,8 @@ public partial class obj_machinery_computer_order_console_cook
     // tg: code/game/machinery/computer/orders/order_computer/cook_order.dm:2
     public obj_machinery_computer_order_console_cook()
     {
-        name = "produce orders console";
-        desc = "An interface for ordering fresh produce and other. A far more expensive option than the botanists, but oh well.";
+        name = Tt.obj_machinery_computer_order_console_cook.Text;
+        desc = Tt.obj_machinery_computer_order_console_cook__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_order_console);
         blackbox_key = "chef";
         announcement_line = "The kitchen has ordered groceries which will arrive on the cargo shuttle! Please make sure it gets to them as soon as possible!";
@@ -5156,8 +5157,8 @@ public partial class obj_machinery_computer_order_console_mining
     // tg: code/game/machinery/computer/orders/order_computer/mining_order.dm:4
     public obj_machinery_computer_order_console_mining()
     {
-        name = "mining equipment order console";
-        desc = "An equipment shop for miners, points collected at an ore redemption machine can be spent here.";
+        name = Tt.obj_machinery_computer_order_console_mining.Text;
+        desc = Tt.obj_machinery_computer_order_console_mining__desc.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "mining";
         icon_keyboard = null;
@@ -5189,7 +5190,7 @@ public partial class obj_machinery_computer_order_console_mining_golem : obj_mac
     // tg: code/game/machinery/computer/orders/order_computer/golem_order.dm:2
     public obj_machinery_computer_order_console_mining_golem()
     {
-        name = "golem ship equipment vendor";
+        name = Tt.obj_machinery_computer_order_console_mining_golem.Text;
         circuit = typeof(obj_item_circuitboard_computer_order_console_mining_golem);
         forced_express = 1;
         express_cost_multiplier = 1;
@@ -5211,8 +5212,8 @@ public partial class obj_machinery_computer_order_console_bitrunning
     // tg: code/modules/bitrunning/objects/vendor.dm:2
     public obj_machinery_computer_order_console_bitrunning()
     {
-        name = "bitrunning supplies order console";
-        desc = "NexaCache(tm)! Dubiously authentic gear for the digital daredevil.";
+        name = Tt.obj_machinery_computer_order_console_bitrunning.Text;
+        desc = Tt.obj_machinery_computer_order_console_bitrunning__desc.Text;
         icon = Dm.resource("icons/obj/machines/bitrunning.dmi");
         icon_state = "vendor";
         icon_keyboard = null;
@@ -5269,8 +5270,8 @@ public partial class obj_machinery_computer_prisoner_management
     // tg: code/game/machinery/computer/prisoner/management.dm:5
     public obj_machinery_computer_prisoner_management()
     {
-        name = "prisoner management console";
-        desc = "Used to modify prisoner IDs, as well as manage security implants placed inside convicts and parolees.";
+        name = Tt.obj_machinery_computer_prisoner_management.Text;
+        desc = Tt.obj_machinery_computer_prisoner_management__desc.Text;
         icon_screen = "explosive";
         icon_keyboard = "security_key";
         light_color = "#FA8282";
@@ -5299,8 +5300,8 @@ public partial class obj_machinery_computer_records_medical
     // tg: code/game/machinery/computer/records/medical.dm:2
     public obj_machinery_computer_records_medical()
     {
-        name = "medical records console";
-        desc = "This can be used to check medical records.";
+        name = Tt.obj_machinery_computer_records_medical.Text;
+        desc = Tt.obj_machinery_computer_records_medical__desc.Text;
         icon_state = "computer";
         icon_screen = "medcomp";
         icon_keyboard = "med_key";
@@ -5342,8 +5343,8 @@ public partial class obj_machinery_computer_records_medical_laptop : obj_machine
     // tg: code/game/machinery/computer/records/medical.dm:17
     public obj_machinery_computer_records_medical_laptop()
     {
-        name = "medical laptop";
-        desc = "A cheap Nanotrasen medical laptop, it functions as a medical records computer. It's bolted to the table.";
+        name = Tt.obj_machinery_computer_records_medical_laptop.Text;
+        desc = Tt.obj_machinery_computer_records_medical_laptop__desc.Text;
         icon_state = "laptop";
         icon_screen = "medlaptop";
         icon_keyboard = "laptop_key";
@@ -5361,8 +5362,8 @@ public partial class obj_machinery_computer_records_security
     // tg: code/game/machinery/computer/records/security.dm:9
     public obj_machinery_computer_records_security()
     {
-        name = "security records console";
-        desc = "Used to view and edit personnel's security records.";
+        name = Tt.obj_machinery_computer_records_security.Text;
+        desc = Tt.obj_machinery_computer_records_security__desc.Text;
         icon_state = "computer";
         icon_screen = "security";
         icon_keyboard = "security_key";
@@ -5404,8 +5405,8 @@ public partial class obj_machinery_computer_records_security_laptop : obj_machin
     // tg: code/game/machinery/computer/records/security.dm:26
     public obj_machinery_computer_records_security_laptop()
     {
-        name = "security laptop";
-        desc = "A cheap Nanotrasen security laptop, it functions as a security records console. It's bolted to the table.";
+        name = Tt.obj_machinery_computer_records_security_laptop.Text;
+        desc = Tt.obj_machinery_computer_records_security_laptop__desc.Text;
         icon_state = "laptop";
         icon_screen = "seclaptop";
         icon_keyboard = "laptop_key";
@@ -5421,7 +5422,7 @@ public partial class obj_machinery_computer_records_security_laptop_syndie : obj
     // tg: code/game/machinery/computer/records/security.dm:35
     public obj_machinery_computer_records_security_laptop_syndie()
     {
-        desc = "A cheap, jailbroken security laptop. It functions as a security records console. It's bolted to the table.";
+        desc = Tt.obj_machinery_computer_records_security_laptop_syndie__desc.Text;
     }
 
     // tg: code/game/machinery/computer/records/security.dm:36
@@ -5444,8 +5445,8 @@ public partial class obj_machinery_computer_experimental_cloner
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:3
     public obj_machinery_computer_experimental_cloner()
     {
-        name = "experimental cloner control console";
-        desc = "It scans DNA structures.";
+        name = Tt.obj_machinery_computer_experimental_cloner.Text;
+        desc = Tt.obj_machinery_computer_experimental_cloner__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_experimental_cloner);
         icon_state = "computer";
         icon_screen = "crew";
@@ -5465,8 +5466,8 @@ public partial class obj_machinery_computer_sat_control
     public obj_machinery_computer_sat_control()
     {
         icon_state = "computer";
-        name = "satellite control";
-        desc = "Used to control the satellite network.";
+        name = Tt.obj_machinery_computer_sat_control.Text;
+        desc = Tt.obj_machinery_computer_sat_control__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_sat_control);
     }
 }
@@ -5489,10 +5490,10 @@ public partial class obj_machinery_computer_telecomms_server
     // tg: code/game/machinery/telecomms/computers/logbrowser.dm:6
     public obj_machinery_computer_telecomms_server()
     {
-        name = "telecommunications server monitoring console";
+        name = Tt.obj_machinery_computer_telecomms_server.Text;
         icon_state = "computer";
         icon_screen = "comm_logs";
-        desc = "Has full access to all details and record of the telecommunications network it's monitoring.";
+        desc = Tt.obj_machinery_computer_telecomms_server__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_comm_server);
     }
 
@@ -5518,8 +5519,8 @@ public partial class obj_machinery_computer_telecomms_monitor
     // tg: code/game/machinery/telecomms/computers/telemonitor.dm:6
     public obj_machinery_computer_telecomms_monitor()
     {
-        name = "telecommunications monitoring console";
-        desc = "Monitors the details of the telecommunications network it's synced with.";
+        name = Tt.obj_machinery_computer_telecomms_monitor.Text;
+        desc = Tt.obj_machinery_computer_telecomms_monitor__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_comm_monitor);
         icon_state = "computer";
         icon_screen = "comm_monitor";
@@ -5541,8 +5542,8 @@ public partial class obj_machinery_computer_message_monitor
     // tg: code/game/machinery/telecomms/computers/message.dm:12
     public obj_machinery_computer_message_monitor()
     {
-        name = "message monitor console";
-        desc = "Used to monitor the crew's PDA messages, as well as request console messages.";
+        name = Tt.obj_machinery_computer_message_monitor.Text;
+        desc = Tt.obj_machinery_computer_message_monitor__desc.Text;
         icon_state = "computer";
         icon_screen = "comm_logs";
         circuit = typeof(obj_item_circuitboard_computer_message_monitor);
@@ -5567,8 +5568,8 @@ public partial class obj_machinery_computer_shuttle
     // tg: code/modules/shuttle/shuttle_consoles/shuttle_console.dm:10
     public obj_machinery_computer_shuttle()
     {
-        name = "shuttle console";
-        desc = "A shuttle control computer.";
+        name = Tt.obj_machinery_computer_shuttle.Text;
+        desc = Tt.obj_machinery_computer_shuttle__desc.Text;
         icon_state = "computer";
         icon_screen = "shuttle";
         icon_keyboard = "tech_key";
@@ -5591,7 +5592,7 @@ public partial class obj_machinery_computer_shuttle_hunter : obj_machinery_compu
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:36
     public obj_machinery_computer_shuttle_hunter()
     {
-        name = "shuttle console";
+        name = Tt.obj_machinery_computer_shuttle_hunter.Text;
         shuttleId = "huntership";
         possible_destinations = "huntership_home;huntership_custom;whiteship_home;syndicate_nw";
     }
@@ -5611,7 +5612,7 @@ public partial class obj_machinery_computer_shuttle_pirate : obj_machinery_compu
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:92
     public obj_machinery_computer_shuttle_pirate()
     {
-        name = "pirate shuttle console";
+        name = Tt.obj_machinery_computer_shuttle_pirate.Text;
         shuttleId = "pirate";
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
@@ -5649,8 +5650,8 @@ public partial class obj_machinery_computer_shuttle_caravan_trade1 : obj_machine
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:60
     public obj_machinery_computer_shuttle_caravan_trade1()
     {
-        name = "Small Freighter Shuttle Console";
-        desc = "Used to control the Small Freighter.";
+        name = Tt.obj_machinery_computer_shuttle_caravan_trade1.Text;
+        desc = Tt.obj_machinery_computer_shuttle_caravan_trade1__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_caravan_trade1);
         shuttleId = "caravantrade1";
         possible_destinations = "whiteship_away;whiteship_home;whiteship_z4;whiteship_lavaland;caravantrade1_custom;caravantrade1_ambush";
@@ -5664,8 +5665,8 @@ public partial class obj_machinery_computer_shuttle_caravan_pirate : obj_machine
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:87
     public obj_machinery_computer_shuttle_caravan_pirate()
     {
-        name = "Pirate Cutter Shuttle Console";
-        desc = "Used to control the Pirate Cutter.";
+        name = Tt.obj_machinery_computer_shuttle_caravan_pirate.Text;
+        desc = Tt.obj_machinery_computer_shuttle_caravan_pirate__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         light_color = "#FA8282";
@@ -5682,8 +5683,8 @@ public partial class obj_machinery_computer_shuttle_caravan_syndicate1 : obj_mac
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:110
     public obj_machinery_computer_shuttle_caravan_syndicate1()
     {
-        name = "Syndicate Fighter Shuttle Console";
-        desc = "Used to control the Syndicate Fighter.";
+        name = Tt.obj_machinery_computer_shuttle_caravan_syndicate1.Text;
+        desc = Tt.obj_machinery_computer_shuttle_caravan_syndicate1__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         light_color = "#FA8282";
@@ -5707,8 +5708,8 @@ public partial class obj_machinery_computer_shuttle_caravan_syndicate2 : obj_mac
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:134
     public obj_machinery_computer_shuttle_caravan_syndicate2()
     {
-        name = "Syndicate Fighter Shuttle Console";
-        desc = "Used to control the Syndicate Fighter.";
+        name = Tt.obj_machinery_computer_shuttle_caravan_syndicate2.Text;
+        desc = Tt.obj_machinery_computer_shuttle_caravan_syndicate2__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         light_color = "#FA8282";
@@ -5732,8 +5733,8 @@ public partial class obj_machinery_computer_shuttle_caravan_syndicate3 : obj_mac
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:158
     public obj_machinery_computer_shuttle_caravan_syndicate3()
     {
-        name = "Syndicate Drop Ship Console";
-        desc = "Used to control the Syndicate Drop Ship.";
+        name = Tt.obj_machinery_computer_shuttle_caravan_syndicate3.Text;
+        desc = Tt.obj_machinery_computer_shuttle_caravan_syndicate3__desc.Text;
         icon_screen = "syndishuttle";
         icon_keyboard = "syndie_key";
         light_color = "#FA8282";
@@ -5757,8 +5758,8 @@ public partial class obj_machinery_computer_shuttle_cyborg_mothership : obj_mach
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:32
     public obj_machinery_computer_shuttle_cyborg_mothership()
     {
-        name = "#101011 Console";
-        desc = "Used to control the Cyborg Mothership.";
+        name = Tt.obj_machinery_computer_shuttle_cyborg_mothership.Text;
+        desc = Tt.obj_machinery_computer_shuttle_cyborg_mothership__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_cyborg_mothership);
         shuttleId = "cyborg_mothership";
         possible_destinations = "whiteship_away;whiteship_home;whiteship_z4;whiteship_lavaland;cyborg_mothership";
@@ -5772,8 +5773,8 @@ public partial class obj_machinery_computer_shuttle_cyborg_mothership_bridge
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:40
     public obj_machinery_computer_shuttle_cyborg_mothership_bridge()
     {
-        name = "#101011 Bridge Console";
-        desc = "Used to control the Cyborg Mothership. Emits a faint GPS signal.";
+        name = Tt.obj_machinery_computer_shuttle_cyborg_mothership_bridge.Text;
+        desc = Tt.obj_machinery_computer_shuttle_cyborg_mothership_bridge__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_cyborg_mothership_bridge);
     }
 }
@@ -5785,8 +5786,8 @@ public partial class obj_machinery_computer_shuttle_white_ship : obj_machinery_c
     // tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:2
     public obj_machinery_computer_shuttle_white_ship()
     {
-        name = "White Ship Console";
-        desc = "Used to control the White Ship.";
+        name = Tt.obj_machinery_computer_shuttle_white_ship.Text;
+        desc = Tt.obj_machinery_computer_shuttle_white_ship__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_white_ship);
         shuttleId = "whiteship";
         possible_destinations = "whiteship_away;whiteship_home;whiteship_z4;whiteship_waystation;whiteship_lavaland;whiteship_custom";
@@ -5813,8 +5814,8 @@ public partial class obj_machinery_computer_shuttle_white_ship_bridge
     // tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:11
     public obj_machinery_computer_shuttle_white_ship_bridge()
     {
-        name = "White Ship Bridge Console";
-        desc = "Used to control the White Ship from the bridge. It appears to be emitting an emergency signal, and has been for some time...";
+        name = Tt.obj_machinery_computer_shuttle_white_ship_bridge.Text;
+        desc = Tt.obj_machinery_computer_shuttle_white_ship_bridge__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_white_ship_bridge);
     }
 }
@@ -5826,8 +5827,8 @@ public partial class obj_machinery_computer_shuttle_mining
     // tg: code/modules/mining/mine_items.dm:93
     public obj_machinery_computer_shuttle_mining()
     {
-        name = "mining shuttle console";
-        desc = "Used to call and send the mining shuttle.";
+        name = Tt.obj_machinery_computer_shuttle_mining.Text;
+        desc = Tt.obj_machinery_computer_shuttle_mining__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_mining_shuttle);
         shuttleId = "mining";
         possible_destinations = "mining_home;mining_away;landing_zone_dock;mining_public";
@@ -5842,8 +5843,8 @@ public partial class obj_machinery_computer_shuttle_mining_common : obj_machiner
     // tg: code/modules/mining/mine_items.dm:120
     public obj_machinery_computer_shuttle_mining_common()
     {
-        name = "lavaland shuttle console";
-        desc = "Used to call and send the lavaland shuttle.";
+        name = Tt.obj_machinery_computer_shuttle_mining_common.Text;
+        desc = Tt.obj_machinery_computer_shuttle_mining_common__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_mining_shuttle_common);
         shuttleId = "mining_common";
         possible_destinations = "commonmining_home;lavaland_common_away;landing_zone_dock;mining_public";
@@ -5857,8 +5858,8 @@ public partial class obj_machinery_computer_shuttle_labor : obj_machinery_comput
     // tg: code/modules/mining/laborcamp/laborshuttle.dm:2
     public obj_machinery_computer_shuttle_labor()
     {
-        name = "labor shuttle console";
-        desc = "Used to call and send the labor camp shuttle.";
+        name = Tt.obj_machinery_computer_shuttle_labor.Text;
+        desc = Tt.obj_machinery_computer_shuttle_labor__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_labor_shuttle);
         shuttleId = "laborcamp";
         possible_destinations = "laborcamp_home;laborcamp_away";
@@ -5879,8 +5880,8 @@ public partial class obj_machinery_computer_shuttle_labor_one_way
     // tg: code/modules/mining/laborcamp/laborshuttle.dm:10
     public obj_machinery_computer_shuttle_labor_one_way()
     {
-        name = "prisoner shuttle console";
-        desc = "A one-way shuttle console, used to summon the shuttle to the labor camp.";
+        name = Tt.obj_machinery_computer_shuttle_labor_one_way.Text;
+        desc = Tt.obj_machinery_computer_shuttle_labor_one_way__desc.Text;
         possible_destinations = "laborcamp_away";
         circuit = typeof(obj_item_circuitboard_computer_labor_shuttle_one_way);
     }
@@ -5904,8 +5905,8 @@ public partial class obj_machinery_computer_shuttle_starfury_fighter : obj_machi
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:106
     public obj_machinery_computer_shuttle_starfury_fighter()
     {
-        name = "syndicate fighter control console";
-        desc = "A control computer which controls a shuttle which operates from the SBC Starfury..";
+        name = Tt.obj_machinery_computer_shuttle_starfury_fighter.Text;
+        desc = Tt.obj_machinery_computer_shuttle_starfury_fighter__desc.Text;
     }
 
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:108
@@ -5980,8 +5981,8 @@ public partial class obj_machinery_computer_shuttle_starfury_corvette : obj_mach
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:126
     public obj_machinery_computer_shuttle_starfury_corvette()
     {
-        name = "syndicate corvette control console";
-        desc = "A control computer which controls a shuttle which operates from the SBC Starfury..";
+        name = Tt.obj_machinery_computer_shuttle_starfury_corvette.Text;
+        desc = Tt.obj_machinery_computer_shuttle_starfury_corvette__desc.Text;
         shuttleId = "SBC_corvette";
         possible_destinations = "SBC_corvette_custom;SBC_corvette_bay;syndicate_ne;syndicate_nw;syndicate_n;syndicate_se;syndicate_sw;syndicate_s";
     }
@@ -6004,8 +6005,8 @@ public partial class obj_machinery_computer_shuttle_ferry
     // tg: code/modules/shuttle/mobile_port/variants/ferry.dm:2
     public obj_machinery_computer_shuttle_ferry()
     {
-        name = "transport ferry console";
-        desc = "A console that controls the transport ferry.";
+        name = Tt.obj_machinery_computer_shuttle_ferry.Text;
+        desc = Tt.obj_machinery_computer_shuttle_ferry__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_ferry);
         shuttleId = "ferry";
         possible_destinations = "ferry_home;ferry_away";
@@ -6026,7 +6027,7 @@ public partial class obj_machinery_computer_shuttle_ferry_request : obj_machiner
     // tg: code/modules/shuttle/mobile_port/variants/ferry.dm:24
     public obj_machinery_computer_shuttle_ferry_request()
     {
-        name = "ferry console";
+        name = Tt.obj_machinery_computer_shuttle_ferry_request.Text;
         circuit = typeof(obj_item_circuitboard_computer_ferry_request);
         possible_destinations = "ferry_home;ferry_away";
         resistance_flags = 99;
@@ -6047,7 +6048,7 @@ public partial class obj_machinery_computer_shuttle_custom_shuttle
     // tg: code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:2
     public obj_machinery_computer_shuttle_custom_shuttle()
     {
-        desc = "A shuttle control computer.";
+        desc = Tt.obj_machinery_computer_shuttle_custom_shuttle__desc.Text;
         shuttleId = "";
         possible_destinations = "whiteship_home;";
         circuit = typeof(obj_item_circuitboard_computer_shuttle_flight_control);
@@ -6062,7 +6063,7 @@ public partial class obj_machinery_computer_shuttle_pod
     // tg: code/modules/shuttle/mobile_port/variants/emergency/pods.dm:23
     public obj_machinery_computer_shuttle_pod()
     {
-        name = "pod control computer";
+        name = Tt.obj_machinery_computer_shuttle_pod.Text;
         locked = 1;
         possible_destinations = "pod_asteroid";
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
@@ -6082,8 +6083,8 @@ public partial class obj_machinery_computer_shuttle_monastery_shuttle : obj_mach
     // tg: code/modules/shuttle/shuttle_consoles/monastery.dm:2
     public obj_machinery_computer_shuttle_monastery_shuttle()
     {
-        name = "monastery shuttle console";
-        desc = "Used to control the monastery shuttle.";
+        name = Tt.obj_machinery_computer_shuttle_monastery_shuttle.Text;
+        desc = Tt.obj_machinery_computer_shuttle_monastery_shuttle__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_monastery_shuttle);
         shuttleId = "mining_common";
         possible_destinations = "monastery_shuttle_asteroid;monastery_shuttle_station;lavaland_common_away;landing_zone_dock;mining_public";
@@ -6098,8 +6099,8 @@ public partial class obj_machinery_computer_shuttle_syndicate
     // tg: code/modules/shuttle/shuttle_consoles/syndicate.dm:4
     public obj_machinery_computer_shuttle_syndicate()
     {
-        name = "syndicate shuttle terminal";
-        desc = "The terminal used to control the syndicate transport shuttle.";
+        name = Tt.obj_machinery_computer_shuttle_syndicate.Text;
+        desc = Tt.obj_machinery_computer_shuttle_syndicate__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_syndicate_shuttle);
         icon_state = "computer";
         icon_screen = "syndishuttle";
@@ -6125,8 +6126,8 @@ public partial class obj_machinery_computer_shuttle_syndicate_recall
     // tg: code/modules/shuttle/shuttle_consoles/syndicate.dm:32
     public obj_machinery_computer_shuttle_syndicate_recall()
     {
-        name = "syndicate shuttle recall terminal";
-        desc = "Use this if your friends left you behind.";
+        name = Tt.obj_machinery_computer_shuttle_syndicate_recall.Text;
+        desc = Tt.obj_machinery_computer_shuttle_syndicate_recall__desc.Text;
         possible_destinations = "syndicate_away";
     }
 }
@@ -6138,8 +6139,8 @@ public partial class obj_machinery_computer_shuttle_syndicate_drop_pod
     // tg: code/modules/shuttle/shuttle_consoles/syndicate.dm:37
     public obj_machinery_computer_shuttle_syndicate_drop_pod()
     {
-        name = "syndicate assault pod control";
-        desc = "Controls the drop pod's launch system.";
+        name = Tt.obj_machinery_computer_shuttle_syndicate_drop_pod.Text;
+        desc = Tt.obj_machinery_computer_shuttle_syndicate_drop_pod__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "pod_off";
         icon_keyboard = null;
@@ -6166,8 +6167,8 @@ public partial class obj_machinery_computer_gateway_control
     // tg: code/modules/awaymissions/gateway.dm:332
     public obj_machinery_computer_gateway_control()
     {
-        name = "Gateway Control";
-        desc = "Human friendly interface to the mysterious gate next to it.";
+        name = Tt.obj_machinery_computer_gateway_control.Text;
+        desc = Tt.obj_machinery_computer_gateway_control__desc.Text;
         icon_state = "computer";
     }
 }
@@ -6184,8 +6185,8 @@ public partial class obj_machinery_computer_tram_controls
     // tg: code/modules/transport/tram/tram_controls.dm:2
     public obj_machinery_computer_tram_controls()
     {
-        name = "tram controls";
-        desc = "An interface for the tram that lets you tell the tram where to go and hopefully it makes it there. I'm here to describe the controls to you, not to inspire confidence.";
+        name = Tt.obj_machinery_computer_tram_controls.Text;
+        desc = Tt.obj_machinery_computer_tram_controls__desc.Text;
         icon_state = "tram_controls";
         base_icon_state = "tram";
         icon_screen = "tram_1";
@@ -6351,7 +6352,7 @@ public partial class obj_machinery_computer_quantum_console
     // tg: code/modules/bitrunning/objects/quantum_console.dm:2
     public obj_machinery_computer_quantum_console()
     {
-        name = "quantum console";
+        name = Tt.obj_machinery_computer_quantum_console.Text;
         circuit = typeof(obj_item_circuitboard_computer_quantum_console);
         icon_state = "computer";
         icon_keyboard = "mining";
@@ -6391,8 +6392,8 @@ public partial class obj_machinery_computer_cargo
     // tg: code/modules/cargo/orderconsole.dm:2
     public obj_machinery_computer_cargo()
     {
-        name = "supply console";
-        desc = "Used to order supplies, approve requests, and control the shuttle.";
+        name = Tt.obj_machinery_computer_cargo.Text;
+        desc = Tt.obj_machinery_computer_cargo__desc.Text;
         icon_state = "computer";
         icon_screen = "supply";
         circuit = typeof(obj_item_circuitboard_computer_cargo);
@@ -6411,8 +6412,8 @@ public partial class obj_machinery_computer_cargo_request : obj_machinery_comput
     // tg: code/modules/cargo/orderconsole.dm:40
     public obj_machinery_computer_cargo_request()
     {
-        name = "supply request console";
-        desc = "Used to request supplies from cargo.";
+        name = Tt.obj_machinery_computer_cargo_request.Text;
+        desc = Tt.obj_machinery_computer_cargo_request__desc.Text;
         icon_screen = "request";
         circuit = typeof(obj_item_circuitboard_computer_cargo_request);
         can_send = 0;
@@ -6431,8 +6432,8 @@ public partial class obj_machinery_computer_exodrone_control_console
     // tg: code/modules/explorer_drone/control_console.dm:2
     public obj_machinery_computer_exodrone_control_console()
     {
-        name = "exploration drone control console";
-        desc = "Control exploration drones from interstellar distances. Communication lag not included.";
+        name = Tt.obj_machinery_computer_exodrone_control_console.Text;
+        desc = Tt.obj_machinery_computer_exodrone_control_console__desc.Text;
         circuit = typeof(obj_item_circuitboard_computer_exodrone_console);
         icon_state = "computer";
     }
@@ -6448,8 +6449,8 @@ public partial class obj_machinery_computer_exoscanner_control
     // tg: code/modules/explorer_drone/scanner_array.dm:79
     public obj_machinery_computer_exoscanner_control()
     {
-        name = "scanner array control console";
-        desc = "Controls scanner arrays to initiate scans for exodrones.";
+        name = Tt.obj_machinery_computer_exoscanner_control.Text;
+        desc = Tt.obj_machinery_computer_exoscanner_control__desc.Text;
         icon_state = "computer";
         circuit = typeof(obj_item_circuitboard_computer_exoscanner_console);
     }
@@ -6480,8 +6481,8 @@ public partial class obj_machinery_computer_holodeck
     // tg: code/modules/holodeck/computer.dm:33
     public obj_machinery_computer_holodeck()
     {
-        name = "holodeck control console";
-        desc = "A computer used to control a nearby holodeck.";
+        name = Tt.obj_machinery_computer_holodeck.Text;
+        desc = Tt.obj_machinery_computer_holodeck__desc.Text;
         icon_state = "computer";
         icon_screen = "holocontrol";
     }
@@ -6517,12 +6518,12 @@ public partial class obj_machinery_computer_libraryconsole
     // tg: code/modules/library/lib_machines.dm:22
     public obj_machinery_computer_libraryconsole()
     {
-        name = "library visitor console";
+        name = Tt.obj_machinery_computer_libraryconsole.Text;
         icon_state = "oldcomp";
         icon_screen = "library";
         icon_keyboard = null;
         circuit = typeof(obj_item_circuitboard_computer_libraryconsole);
-        desc = "Checked out books MUST be returned on time.";
+        desc = Tt.obj_machinery_computer_libraryconsole__desc.Text;
         anchored_tabletop_offset = 8;
     }
 
@@ -6579,8 +6580,8 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement
     // tg: code/modules/library/lib_machines.dm:278
     public obj_machinery_computer_libraryconsole_bookmanagement()
     {
-        name = "book inventory management console";
-        desc = "Librarian's command station.";
+        name = Tt.obj_machinery_computer_libraryconsole_bookmanagement.Text;
+        desc = Tt.obj_machinery_computer_libraryconsole_bookmanagement__desc.Text;
         verb_say = "beeps";
         verb_ask = "beeps";
         verb_exclaim = "beeps";
@@ -6616,8 +6617,8 @@ public partial class obj_machinery_computer_vaultcontroller
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:46
     public obj_machinery_computer_vaultcontroller()
     {
-        name = "vault controller";
-        desc = "It seems to be powering and controlling the vault locks.";
+        name = Tt.obj_machinery_computer_vaultcontroller.Text;
+        desc = Tt.obj_machinery_computer_vaultcontroller__desc.Text;
         icon_state = "computer";
         icon_screen = "power";
         icon_keyboard = "power_key";
@@ -6641,8 +6642,8 @@ public partial class obj_machinery_computer_monitor
     // tg: code/modules/power/monitor.dm:4
     public obj_machinery_computer_monitor()
     {
-        name = "power monitoring console";
-        desc = "It monitors power levels across the station.";
+        name = Tt.obj_machinery_computer_monitor.Text;
+        desc = Tt.obj_machinery_computer_monitor__desc.Text;
         icon_screen = "power";
         icon_keyboard = "power_key";
         light_color = "#E1E17D";
@@ -6666,7 +6667,7 @@ public partial class obj_machinery_computer_old
     public obj_machinery_computer_old()
     {
         icon_state = "computer";
-        name = "old computer";
+        name = Tt.obj_machinery_computer_old.Text;
         circuit = typeof(obj_item_circuitboard_computer);
     }
 }
@@ -6751,8 +6752,8 @@ public partial class obj_machinery_computer_turbine_computer
     // tg: code/modules/power/turbine/turbine_computer.dm:2
     public obj_machinery_computer_turbine_computer()
     {
-        name = "gas turbine control computer";
-        desc = "A computer to remotely control a gas turbine.";
+        name = Tt.obj_machinery_computer_turbine_computer.Text;
+        desc = Tt.obj_machinery_computer_turbine_computer__desc.Text;
         icon_state = "computer";
         icon_screen = "turbinecomp";
         icon_keyboard = "tech_key";
@@ -6771,8 +6772,8 @@ public partial class obj_machinery_computer_pandemic
     // tg: code/modules/reagents/chemistry/machinery/pandemic.dm:3
     public obj_machinery_computer_pandemic()
     {
-        name = Dm.text("\\improper PanD.E.M.I.C 2200");
-        desc = "Used to work with viruses.";
+        name = Tt.obj_machinery_computer_pandemic.Text;
+        desc = Tt.obj_machinery_computer_pandemic__desc.Text;
         density = 1;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "pandemic0";
@@ -6799,8 +6800,8 @@ public partial class obj_machinery_computer_rdconsole
     // tg: code/modules/research/rdconsole.dm:20
     public obj_machinery_computer_rdconsole()
     {
-        name = "R&D Console";
-        desc = "A console used to interface with R&D tools.";
+        name = Tt.obj_machinery_computer_rdconsole.Text;
+        desc = Tt.obj_machinery_computer_rdconsole__desc.Text;
         icon_state = "computer";
         icon_screen = "rdcomp";
         icon_keyboard = "rd_key";
@@ -6836,8 +6837,8 @@ public partial class obj_machinery_computer_rdservercontrol
     // tg: code/modules/research/server_control.dm:2
     public obj_machinery_computer_rdservercontrol()
     {
-        name = Dm.text("\\improper R&D server control console");
-        desc = "Manages access to research databases and consoles.";
+        name = Tt.obj_machinery_computer_rdservercontrol.Text;
+        desc = Tt.obj_machinery_computer_rdservercontrol__desc.Text;
         icon_screen = "rdcomp";
         icon_keyboard = "rd_key";
         circuit = typeof(obj_item_circuitboard_computer_rdservercontrol);
@@ -6858,8 +6859,8 @@ public partial class obj_machinery_computer_reality_simulation : obj_machinery_c
     // tg: code/modules/shuttle/misc/medisim.dm:4
     public obj_machinery_computer_reality_simulation()
     {
-        name = "reality simulation computer";
-        desc = "A computer calculating the medieval times. Uh, wow. Is this bad boy quantum?";
+        name = Tt.obj_machinery_computer_reality_simulation.Text;
+        desc = Tt.obj_machinery_computer_reality_simulation__desc.Text;
     }
 }
 
@@ -6881,8 +6882,8 @@ public partial class obj_machinery_computer_emergency_shuttle
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency_console.dm:7
     public obj_machinery_computer_emergency_shuttle()
     {
-        name = "emergency shuttle console";
-        desc = "For shuttle control.";
+        name = Tt.obj_machinery_computer_emergency_shuttle.Text;
+        desc = Tt.obj_machinery_computer_emergency_shuttle__desc.Text;
         icon_state = "computer";
         icon_screen = "shuttle";
         icon_keyboard = "tech_key";
@@ -6915,7 +6916,7 @@ public partial class obj_machinery_computer_bsa_control
     // tg: code/modules/station_goals/bsa.dm:275
     public obj_machinery_computer_bsa_control()
     {
-        name = "bluespace artillery control";
+        name = Tt.obj_machinery_computer_bsa_control.Text;
         use_power = 0;
         circuit = typeof(obj_item_circuitboard_computer_bsa_control);
         icon = Dm.resource("icons/obj/machines/particle_accelerator.dmi");
@@ -6934,8 +6935,8 @@ public partial class obj_machinery_computer_mech_bay_power_console
     // tg: code/modules/vehicles/mecha/mech_bay.dm:95
     public obj_machinery_computer_mech_bay_power_console()
     {
-        name = "mech bay power control console";
-        desc = "Displays the status of mechs connected to the recharge station.";
+        name = Tt.obj_machinery_computer_mech_bay_power_console.Text;
+        desc = Tt.obj_machinery_computer_mech_bay_power_console__desc.Text;
         icon_state = "computer";
         icon_screen = "recharge_comp";
         icon_keyboard = "rd_key";
@@ -6951,8 +6952,8 @@ public partial class obj_machinery_computer_mecha
     // tg: code/modules/vehicles/mecha/mecha_control_console.dm:2
     public obj_machinery_computer_mecha()
     {
-        name = "exosuit control console";
-        desc = "Used to remotely locate or lockdown exosuits.";
+        name = Tt.obj_machinery_computer_mecha.Text;
+        desc = Tt.obj_machinery_computer_mecha__desc.Text;
         icon_state = "computer";
         icon_screen = "mecha";
         icon_keyboard = "tech_key";

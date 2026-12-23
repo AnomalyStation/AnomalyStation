@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_projectile;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_effect_projectile
     // tg: code/game/objects/effects/temporary_visuals/projectiles/projectile_effects.dm:2
     public obj_effect_projectile()
     {
-        name = "pew";
+        name = Tt.obj_effect_projectile.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "nothing";
         layer = 4.09f;
@@ -33,7 +34,7 @@ public partial class obj_effect_projectile_tracer : obj_effect_projectile
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:2
     public obj_effect_projectile_tracer()
     {
-        name = "beam";
+        name = Tt.obj_effect_projectile_tracer.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles_tracer.dmi");
     }
 }
@@ -57,7 +58,7 @@ public partial class obj_effect_projectile_tracer_laser : obj_effect_projectile_
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:6
     public obj_effect_projectile_tracer_laser()
     {
-        name = "laser";
+        name = Tt.obj_effect_projectile_tracer_laser.Text;
         icon_state = "beam";
     }
 }
@@ -80,7 +81,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter : obj_effect_pro
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:58
     public obj_effect_projectile_tracer_laser_emitter()
     {
-        name = "emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter.Text;
         icon_state = "emitter";
     }
 }
@@ -92,7 +93,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter_bluelens : obj_e
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:62
     public obj_effect_projectile_tracer_laser_emitter_bluelens()
     {
-        name = "electrodisruptive emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter_bluelens.Text;
         icon_state = "u_laser";
     }
 }
@@ -104,7 +105,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter_redlens : obj_ef
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:66
     public obj_effect_projectile_tracer_laser_emitter_redlens()
     {
-        name = "hyperenergetic emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter_redlens.Text;
         icon_state = "beam_heavy";
     }
 }
@@ -116,7 +117,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter_bioregen : obj_e
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:70
     public obj_effect_projectile_tracer_laser_emitter_bioregen()
     {
-        name = "bioregenerative emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter_bioregen.Text;
         icon_state = "solar";
     }
 }
@@ -128,7 +129,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter_psy : obj_effect
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:74
     public obj_effect_projectile_tracer_laser_emitter_psy()
     {
-        name = "psychosiphoning emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter_psy.Text;
         icon_state = "tracer_greyscale";
         color = "#FFC0CB";
     }
@@ -141,7 +142,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter_magnetic : obj_e
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:79
     public obj_effect_projectile_tracer_laser_emitter_magnetic()
     {
-        name = "magnetogenerative emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter_magnetic.Text;
         icon_state = "tracer_greyscale";
         color = "#C0C0C0";
     }
@@ -154,7 +155,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter_quake : obj_effe
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:84
     public obj_effect_projectile_tracer_laser_emitter_quake()
     {
-        name = "seismodisintegrating emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter_quake.Text;
         icon_state = "tracer_greyscale";
         color = "#663300";
     }
@@ -167,7 +168,7 @@ public partial class obj_effect_projectile_tracer_laser_emitter_blast : obj_effe
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:89
     public obj_effect_projectile_tracer_laser_emitter_blast()
     {
-        name = "hyperconcussive emitter beam";
+        name = Tt.obj_effect_projectile_tracer_laser_emitter_blast.Text;
         icon_state = "tracer_greyscale";
         color = "#FF9900";
     }
@@ -180,7 +181,7 @@ public partial class obj_effect_projectile_tracer_disabler : obj_effect_projecti
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:13
     public obj_effect_projectile_tracer_disabler()
     {
-        name = "disabler";
+        name = Tt.obj_effect_projectile_tracer_disabler.Text;
         icon_state = "beam_omni";
     }
 }
@@ -192,7 +193,7 @@ public partial class obj_effect_projectile_tracer_xray : obj_effect_projectile_t
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:17
     public obj_effect_projectile_tracer_xray()
     {
-        name = Dm.text("\\improper X-ray laser");
+        name = Tt.obj_effect_projectile_tracer_xray.Text;
         icon_state = "xray";
     }
 }
@@ -204,7 +205,7 @@ public partial class obj_effect_projectile_tracer_pulse : obj_effect_projectile_
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:21
     public obj_effect_projectile_tracer_pulse()
     {
-        name = "pulse laser";
+        name = Tt.obj_effect_projectile_tracer_pulse.Text;
         icon_state = "u_laser";
     }
 }
@@ -216,7 +217,7 @@ public partial class obj_effect_projectile_tracer_plasma_cutter : obj_effect_pro
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:25
     public obj_effect_projectile_tracer_plasma_cutter()
     {
-        name = "plasma blast";
+        name = Tt.obj_effect_projectile_tracer_plasma_cutter.Text;
         icon_state = "plasmacutter";
     }
 }
@@ -228,7 +229,7 @@ public partial class obj_effect_projectile_tracer_stun : obj_effect_projectile_t
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:29
     public obj_effect_projectile_tracer_stun()
     {
-        name = "stun beam";
+        name = Tt.obj_effect_projectile_tracer_stun.Text;
         icon_state = "stun";
     }
 }
@@ -240,7 +241,7 @@ public partial class obj_effect_projectile_tracer_heavy_laser : obj_effect_proje
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:33
     public obj_effect_projectile_tracer_heavy_laser()
     {
-        name = "heavy laser";
+        name = Tt.obj_effect_projectile_tracer_heavy_laser.Text;
         icon_state = "beam_heavy";
     }
 }
@@ -252,7 +253,7 @@ public partial class obj_effect_projectile_tracer_solar : obj_effect_projectile_
     // tg: code/game/objects/effects/temporary_visuals/projectiles/tracer.dm:37
     public obj_effect_projectile_tracer_solar()
     {
-        name = "solar beam";
+        name = Tt.obj_effect_projectile_tracer_solar.Text;
         icon_state = "solar";
     }
 }
@@ -335,7 +336,7 @@ public partial class obj_effect_projectile_impact : obj_effect_projectile
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:2
     public obj_effect_projectile_impact()
     {
-        name = "beam impact";
+        name = Tt.obj_effect_projectile_impact.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles_impact.dmi");
     }
 }
@@ -347,7 +348,7 @@ public partial class obj_effect_projectile_impact_laser : obj_effect_projectile_
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:6
     public obj_effect_projectile_impact_laser()
     {
-        name = "laser impact";
+        name = Tt.obj_effect_projectile_impact_laser.Text;
         icon_state = "impact_laser";
     }
 }
@@ -359,7 +360,7 @@ public partial class obj_effect_projectile_impact_laser_blue : obj_effect_projec
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:10
     public obj_effect_projectile_impact_laser_blue()
     {
-        name = "laser impact";
+        name = Tt.obj_effect_projectile_impact_laser_blue.Text;
         icon_state = "impact_blue";
     }
 }
@@ -371,7 +372,7 @@ public partial class obj_effect_projectile_impact_laser_emitter : obj_effect_pro
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:61
     public obj_effect_projectile_impact_laser_emitter()
     {
-        name = "emitter impact";
+        name = Tt.obj_effect_projectile_impact_laser_emitter.Text;
         icon_state = "impact_emitter";
     }
 }
@@ -383,7 +384,7 @@ public partial class obj_effect_projectile_impact_laser_emitter_psy : obj_effect
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:41
     public obj_effect_projectile_impact_laser_emitter_psy()
     {
-        name = "psychosiphoning impact";
+        name = Tt.obj_effect_projectile_impact_laser_emitter_psy.Text;
         icon_state = "impact_greyscale";
         color = "#FFC0CB";
     }
@@ -396,7 +397,7 @@ public partial class obj_effect_projectile_impact_laser_emitter_magnetic : obj_e
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:46
     public obj_effect_projectile_impact_laser_emitter_magnetic()
     {
-        name = "magnetogenerative impact";
+        name = Tt.obj_effect_projectile_impact_laser_emitter_magnetic.Text;
         icon_state = "impact_greyscale";
         color = "#C0C0C0";
     }
@@ -409,7 +410,7 @@ public partial class obj_effect_projectile_impact_laser_emitter_quake : obj_effe
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:51
     public obj_effect_projectile_impact_laser_emitter_quake()
     {
-        name = "seismodisintegrating impact";
+        name = Tt.obj_effect_projectile_impact_laser_emitter_quake.Text;
         icon_state = "impact_greyscale";
         color = "#663300";
     }
@@ -422,7 +423,7 @@ public partial class obj_effect_projectile_impact_laser_emitter_blast : obj_effe
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:56
     public obj_effect_projectile_impact_laser_emitter_blast()
     {
-        name = "hyperconcussive impact";
+        name = Tt.obj_effect_projectile_impact_laser_emitter_blast.Text;
         icon_state = "impact_greyscale";
         color = "#FF9900";
     }
@@ -435,7 +436,7 @@ public partial class obj_effect_projectile_impact_disabler : obj_effect_projecti
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:14
     public obj_effect_projectile_impact_disabler()
     {
-        name = "disabler impact";
+        name = Tt.obj_effect_projectile_impact_disabler.Text;
         icon_state = "impact_omni";
     }
 }
@@ -447,7 +448,7 @@ public partial class obj_effect_projectile_impact_xray : obj_effect_projectile_i
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:18
     public obj_effect_projectile_impact_xray()
     {
-        name = Dm.text("\\improper X-ray impact");
+        name = Tt.obj_effect_projectile_impact_xray.Text;
         icon_state = "impact_xray";
     }
 }
@@ -459,7 +460,7 @@ public partial class obj_effect_projectile_impact_pulse : obj_effect_projectile_
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:22
     public obj_effect_projectile_impact_pulse()
     {
-        name = "pulse impact";
+        name = Tt.obj_effect_projectile_impact_pulse.Text;
         icon_state = "impact_u_laser";
     }
 }
@@ -471,7 +472,7 @@ public partial class obj_effect_projectile_impact_plasma_cutter : obj_effect_pro
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:26
     public obj_effect_projectile_impact_plasma_cutter()
     {
-        name = "plasma impact";
+        name = Tt.obj_effect_projectile_impact_plasma_cutter.Text;
         icon_state = "impact_plasmacutter";
     }
 }
@@ -483,7 +484,7 @@ public partial class obj_effect_projectile_impact_stun : obj_effect_projectile_i
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:30
     public obj_effect_projectile_impact_stun()
     {
-        name = "stun impact";
+        name = Tt.obj_effect_projectile_impact_stun.Text;
         icon_state = "impact_stun";
     }
 }
@@ -495,7 +496,7 @@ public partial class obj_effect_projectile_impact_heavy_laser : obj_effect_proje
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:34
     public obj_effect_projectile_impact_heavy_laser()
     {
-        name = "heavy laser impact";
+        name = Tt.obj_effect_projectile_impact_heavy_laser.Text;
         icon_state = "impact_beam_heavy";
     }
 }
@@ -518,7 +519,7 @@ public partial class obj_effect_projectile_impact_solar : obj_effect_projectile_
     // tg: code/game/objects/effects/temporary_visuals/projectiles/impact.dm:65
     public obj_effect_projectile_impact_solar()
     {
-        name = "solar impact";
+        name = Tt.obj_effect_projectile_impact_solar.Text;
         icon_state = "impact_solar";
     }
 }
@@ -541,7 +542,7 @@ public partial class obj_effect_projectile_muzzle : obj_effect_projectile
     // tg: code/game/objects/effects/temporary_visuals/projectiles/muzzle.dm:2
     public obj_effect_projectile_muzzle()
     {
-        name = "muzzle flash";
+        name = Tt.obj_effect_projectile_muzzle.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles_muzzle.dmi");
     }
 }
@@ -575,7 +576,7 @@ public partial class obj_effect_projectile_muzzle_laser_emitter : obj_effect_pro
     // tg: code/game/objects/effects/temporary_visuals/projectiles/muzzle.dm:53
     public obj_effect_projectile_muzzle_laser_emitter()
     {
-        name = "emitter flash";
+        name = Tt.obj_effect_projectile_muzzle_laser_emitter.Text;
         icon_state = "muzzle_emitter";
     }
 }
@@ -587,7 +588,7 @@ public partial class obj_effect_projectile_muzzle_laser_emitter_psy : obj_effect
     // tg: code/game/objects/effects/temporary_visuals/projectiles/muzzle.dm:33
     public obj_effect_projectile_muzzle_laser_emitter_psy()
     {
-        name = "psychosiphoning flash";
+        name = Tt.obj_effect_projectile_muzzle_laser_emitter_psy.Text;
         icon_state = "muzzle_greyscale";
         color = "#FFC0CB";
     }
@@ -600,7 +601,7 @@ public partial class obj_effect_projectile_muzzle_laser_emitter_magnetic : obj_e
     // tg: code/game/objects/effects/temporary_visuals/projectiles/muzzle.dm:38
     public obj_effect_projectile_muzzle_laser_emitter_magnetic()
     {
-        name = "magnetogenerative flash";
+        name = Tt.obj_effect_projectile_muzzle_laser_emitter_magnetic.Text;
         icon_state = "muzzle_greyscale";
         color = "#C0C0C0";
     }
@@ -613,7 +614,7 @@ public partial class obj_effect_projectile_muzzle_laser_emitter_quake : obj_effe
     // tg: code/game/objects/effects/temporary_visuals/projectiles/muzzle.dm:43
     public obj_effect_projectile_muzzle_laser_emitter_quake()
     {
-        name = "seismodisintegrating flash";
+        name = Tt.obj_effect_projectile_muzzle_laser_emitter_quake.Text;
         icon_state = "muzzle_greyscale";
         color = "#663300";
     }
@@ -626,7 +627,7 @@ public partial class obj_effect_projectile_muzzle_laser_emitter_blast : obj_effe
     // tg: code/game/objects/effects/temporary_visuals/projectiles/muzzle.dm:48
     public obj_effect_projectile_muzzle_laser_emitter_blast()
     {
-        name = "hyperconcussive flash";
+        name = Tt.obj_effect_projectile_muzzle_laser_emitter_blast.Text;
         icon_state = "muzzle_greyscale";
         color = "#FF9900";
     }

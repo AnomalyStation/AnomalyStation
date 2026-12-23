@@ -6,13 +6,14 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_quirk;
 
 namespace Anomaly.Core.Tg;
 
 // tg: code/datums/quirks/_quirk.dm:4 (the vars the hand-written class does not declare)
 public partial class datum_quirk
 {
-    public string desc = "This is a test quirk."; // tg: code/datums/quirks/_quirk.dm:8
+    public string desc = Tt.datum_quirk__desc.Text; // tg: code/datums/quirks/_quirk.dm:8
     public float quirk_flags = 1; // tg: code/datums/quirks/_quirk.dm:12
     public mob_living quirk_holder; // tg: code/datums/quirks/_quirk.dm:14
     public object gain_text; // tg: code/datums/quirks/_quirk.dm:16
@@ -59,8 +60,8 @@ public partial class datum_quirk_item_quirk_addict
     // tg: code/datums/quirks/negative_quirks/addict.dm:2
     public datum_quirk_item_quirk_addict()
     {
-        name = "Addict";
-        desc = "You are addicted to something that doesn't exist. Suffer.";
+        name = Tt.datum_quirk_item_quirk_addict.Text;
+        desc = Tt.datum_quirk_item_quirk_addict__desc.Text;
         gain_text = "<span class='danger'>You suddenly feel the craving for... something? You're not sure what it is.</span>";
         medical_record_text = "Patient has a history with SOMETHING but he refuses to tell us what it is.";
         abstract_type = typeof(datum_quirk_item_quirk_addict);
@@ -82,8 +83,8 @@ public partial class datum_quirk_item_quirk_addict_junkie
     // tg: code/datums/quirks/negative_quirks/addict.dm:84
     public datum_quirk_item_quirk_addict_junkie()
     {
-        name = "Junkie";
-        desc = "You can't get enough of hard drugs.";
+        name = Tt.datum_quirk_item_quirk_addict_junkie.Text;
+        desc = Tt.datum_quirk_item_quirk_addict_junkie__desc.Text;
         icon = "fa-pills";
         value = -6;
         gain_text = "<span class='danger'>You suddenly feel the craving for drugs.</span>";
@@ -107,8 +108,8 @@ public partial class datum_quirk_item_quirk_addict_smoker
     // tg: code/datums/quirks/negative_quirks/addict.dm:111
     public datum_quirk_item_quirk_addict_smoker()
     {
-        name = "Smoker";
-        desc = "Sometimes you just really want a smoke. Probably not great for your lungs.";
+        name = Tt.datum_quirk_item_quirk_addict_smoker.Text;
+        desc = Tt.datum_quirk_item_quirk_addict_smoker__desc.Text;
         icon = "fa-smoking";
         value = -4;
         gain_text = "<span class='danger'>You could really go for a smoke right about now.</span>";
@@ -143,8 +144,8 @@ public partial class datum_quirk_item_quirk_allergic
     // tg: code/datums/quirks/negative_quirks/allergic.dm:27
     public datum_quirk_item_quirk_allergic()
     {
-        name = "Extreme Medicine Allergy";
-        desc = "Ever since you were a kid, you've been allergic to certain chemicals...";
+        name = Tt.datum_quirk_item_quirk_allergic.Text;
+        desc = Tt.datum_quirk_item_quirk_allergic__desc.Text;
         icon = "fa-prescription-bottle";
         value = -6;
         gain_text = "<span class='danger'>You feel your immune system shift.</span>";
@@ -171,8 +172,8 @@ public partial class datum_quirk_item_quirk_anosmia : datum_quirk_item_quirk
     // tg: code/datums/quirks/negative_quirks/anosmia.dm:2
     public datum_quirk_item_quirk_anosmia()
     {
-        name = "Anosmia";
-        desc = "For some reason, you can't smell anything.";
+        name = Tt.datum_quirk_item_quirk_anosmia.Text;
+        desc = Tt.datum_quirk_item_quirk_anosmia__desc.Text;
         icon = "fa-head-side-cough-slash";
         value = -2;
         mob_trait = "anosmia";
@@ -206,8 +207,8 @@ public partial class datum_quirk_item_quirk_asthma
     // tg: code/datums/quirks/negative_quirks/asthma.dm:2
     public datum_quirk_item_quirk_asthma()
     {
-        name = "Asthma";
-        desc = "You suffer from asthma, an inflammatory disorder that causes your airpipe to squeeze shut! Be careful around smoke!";
+        name = Tt.datum_quirk_item_quirk_asthma.Text;
+        desc = Tt.datum_quirk_item_quirk_asthma__desc.Text;
         icon = "fa-lungs-virus";
         value = -4;
         gain_text = "<span class='danger'>You have a harder time breathing.</span>";
@@ -231,8 +232,8 @@ public partial class datum_quirk_item_quirk_blindness
     // tg: code/datums/quirks/negative_quirks/blindness.dm:2
     public datum_quirk_item_quirk_blindness()
     {
-        name = "Blind";
-        desc = "You are completely blind, nothing can counteract this.";
+        name = Tt.datum_quirk_item_quirk_blindness.Text;
+        desc = Tt.datum_quirk_item_quirk_blindness__desc.Text;
         icon = "fa-blind";
         value = -16;
         gain_text = "<span class='danger'>You can't see anything.</span>";
@@ -260,8 +261,8 @@ public partial class datum_quirk_item_quirk_brainproblems
     // tg: code/datums/quirks/negative_quirks/brain_problems.dm:7
     public datum_quirk_item_quirk_brainproblems()
     {
-        name = "Brain Tumor";
-        desc = "You have a little friend in your brain that is slowly destroying it. Better bring some mannitol!";
+        name = Tt.datum_quirk_item_quirk_brainproblems.Text;
+        desc = Tt.datum_quirk_item_quirk_brainproblems__desc.Text;
         icon = "fa-brain";
         value = -12;
         gain_text = "<span class='danger'>You feel smooth.</span>";
@@ -287,8 +288,8 @@ public partial class datum_quirk_item_quirk_chronic_illness
     // tg: code/datums/quirks/negative_quirks/chronic_illness.dm:2
     public datum_quirk_item_quirk_chronic_illness()
     {
-        name = "Eradicative Chronic Illness";
-        desc = "You have an anomalous chronic illness that requires constant medication to keep under control, or else causes timestream correction.";
+        name = Tt.datum_quirk_item_quirk_chronic_illness.Text;
+        desc = Tt.datum_quirk_item_quirk_chronic_illness__desc.Text;
         icon = "fa-disease";
         value = -12;
         gain_text = "<span class='danger'>You feel like you are fading away...</span>";
@@ -312,8 +313,8 @@ public partial class datum_quirk_item_quirk_deafness
     // tg: code/datums/quirks/negative_quirks/deafness.dm:2
     public datum_quirk_item_quirk_deafness()
     {
-        name = "Deaf";
-        desc = "You are incurably deaf.";
+        name = Tt.datum_quirk_item_quirk_deafness.Text;
+        desc = Tt.datum_quirk_item_quirk_deafness__desc.Text;
         icon = "fa-deaf";
         value = -8;
         mob_trait = "deaf";
@@ -340,8 +341,8 @@ public partial class datum_quirk_item_quirk_family_heirloom
     // tg: code/datums/quirks/negative_quirks/family_heirloom.dm:2
     public datum_quirk_item_quirk_family_heirloom()
     {
-        name = "Family Heirloom";
-        desc = "You are the current owner of an heirloom, passed down for generations. You have to keep it safe!";
+        name = Tt.datum_quirk_item_quirk_family_heirloom.Text;
+        desc = Tt.datum_quirk_item_quirk_family_heirloom__desc.Text;
         icon = "fa-toolbox";
         value = -2;
         medical_record_text = "Patient demonstrates an unnatural attachment to a family heirloom.";
@@ -364,8 +365,8 @@ public partial class datum_quirk_item_quirk_fluoride_stare
     // tg: code/datums/quirks/negative_quirks/fluoride_stare.dm:2
     public datum_quirk_item_quirk_fluoride_stare()
     {
-        name = "Fluoride Stare";
-        desc = "You have lost your eyelids in a horrible accident, or so you tell others. You need to manually wet your eyes with a saline solution every once in a while!";
+        name = Tt.datum_quirk_item_quirk_fluoride_stare.Text;
+        desc = Tt.datum_quirk_item_quirk_fluoride_stare__desc.Text;
         icon = "fa-eye-dropper";
         value = -6;
         gain_text = "<span class='danger'>Your eyes feel itchy and dry...</span>";
@@ -391,8 +392,8 @@ public partial class datum_quirk_item_quirk_food_allergic
     // tg: code/datums/quirks/negative_quirks/food_allergy.dm:15
     public datum_quirk_item_quirk_food_allergic()
     {
-        name = "Food Allergy";
-        desc = "Ever since you were a kid, you've been allergic to certain foods.";
+        name = Tt.datum_quirk_item_quirk_food_allergic.Text;
+        desc = Tt.datum_quirk_item_quirk_food_allergic__desc.Text;
         icon = "fa-shrimp";
         value = -2;
         gain_text = "<span class='danger'>You feel your immune system shift.</span>";
@@ -416,8 +417,8 @@ public partial class datum_quirk_item_quirk_immunodeficiency
     // tg: code/datums/quirks/negative_quirks/immunodeficiency.dm:2
     public datum_quirk_item_quirk_immunodeficiency()
     {
-        name = "Immunodeficiency";
-        desc = "Whether by chronic illness or genetic happenstance, your body is a 24/7 Bed and Breakfast for bacteria, viruses, and parasites of all kinds. Even with your prescribed immunity boosters, you'll fare worse than most others.";
+        name = Tt.datum_quirk_item_quirk_immunodeficiency.Text;
+        desc = Tt.datum_quirk_item_quirk_immunodeficiency__desc.Text;
         icon = "fa-mask-face";
         value = -10;
         mob_trait = "immunodeficiency";
@@ -441,8 +442,8 @@ public partial class datum_quirk_item_quirk_limper
     // tg: code/datums/quirks/negative_quirks/limper.dm:2
     public datum_quirk_item_quirk_limper()
     {
-        name = "Limper";
-        desc = "You have a pronounced limp when you walk. This will slow you down considerably. Good thing you brought your cane.";
+        name = Tt.datum_quirk_item_quirk_limper.Text;
+        desc = Tt.datum_quirk_item_quirk_limper__desc.Text;
         icon = "fa-person-cane";
         gain_text = "<span class='danger'>Your leg feels a bit weak.</span>";
         lose_text = "<span class='notice'>Your legs feel normal again.</span>";
@@ -466,8 +467,8 @@ public partial class datum_quirk_item_quirk_narcolepsy
     // tg: code/datums/quirks/negative_quirks/narcolepsy.dm:2
     public datum_quirk_item_quirk_narcolepsy()
     {
-        name = "Narcolepsy";
-        desc = "You feel drowsy often, and could fall asleep at any moment. Staying caffeinated, walking or even supressing symptoms with stimulants, prescribed or otherwise, can help you get through the shift...";
+        name = Tt.datum_quirk_item_quirk_narcolepsy.Text;
+        desc = Tt.datum_quirk_item_quirk_narcolepsy__desc.Text;
         icon = "fa-bed";
         value = -8;
         hardcore_value = 8;
@@ -489,8 +490,8 @@ public partial class datum_quirk_item_quirk_nearsighted
     // tg: code/datums/quirks/negative_quirks/nearsighted.dm:2
     public datum_quirk_item_quirk_nearsighted()
     {
-        name = "Nearsighted";
-        desc = "You are nearsighted without prescription glasses, but spawn with a pair.";
+        name = Tt.datum_quirk_item_quirk_nearsighted.Text;
+        desc = Tt.datum_quirk_item_quirk_nearsighted__desc.Text;
         icon = "fa-glasses";
         value = -4;
         gain_text = "<span class='danger'>Things far away from you start looking blurry.</span>";
@@ -515,8 +516,8 @@ public partial class datum_quirk_item_quirk_scarred_eye
     // tg: code/datums/quirks/negative_quirks/scarred_eye.dm:2
     public datum_quirk_item_quirk_scarred_eye()
     {
-        name = "Scarred Eye";
-        desc = "An accident in your past has cost you one of your eyes, but you got a cool eyepatch. Yarr!";
+        name = Tt.datum_quirk_item_quirk_scarred_eye.Text;
+        desc = Tt.datum_quirk_item_quirk_scarred_eye__desc.Text;
         icon = "fa-eye-slash";
         value = -2;
         gain_text = "<span class='danger'>After all this time, your eye still stings a bit...</span>";
@@ -543,8 +544,8 @@ public partial class datum_quirk_item_quirk_bald
     // tg: code/datums/quirks/neutral_quirks/bald.dm:2
     public datum_quirk_item_quirk_bald()
     {
-        name = "Smooth-Headed";
-        desc = "You have no hair and are quite insecure about it! Keep your wig on, or at least your head covered up.";
+        name = Tt.datum_quirk_item_quirk_bald.Text;
+        desc = Tt.datum_quirk_item_quirk_bald__desc.Text;
         icon = "fa-egg";
         value = 0;
         mob_trait = "bald";
@@ -569,8 +570,8 @@ public partial class datum_quirk_item_quirk_photographer
     // tg: code/datums/quirks/neutral_quirks/photographer.dm:2
     public datum_quirk_item_quirk_photographer()
     {
-        name = "Photographer";
-        desc = "You carry your camera and personal photo album everywhere you go, and your scrapbooks are legendary among your coworkers.";
+        name = Tt.datum_quirk_item_quirk_photographer.Text;
+        desc = Tt.datum_quirk_item_quirk_photographer__desc.Text;
         icon = "fa-camera";
         value = 0;
         mob_trait = "photographer";
@@ -594,8 +595,8 @@ public partial class datum_quirk_item_quirk_clown_enjoyer
     // tg: code/datums/quirks/positive_quirks/clown_enjoyer.dm:2
     public datum_quirk_item_quirk_clown_enjoyer()
     {
-        name = "Clown Enjoyer";
-        desc = "You enjoy clown antics and get a mood boost from wearing your clown pin.";
+        name = Tt.datum_quirk_item_quirk_clown_enjoyer.Text;
+        desc = Tt.datum_quirk_item_quirk_clown_enjoyer__desc.Text;
         icon = "fa-map-pin";
         value = 2;
         mob_trait = "clown_enjoyer";
@@ -619,8 +620,8 @@ public partial class datum_quirk_item_quirk_mime_fan
     // tg: code/datums/quirks/positive_quirks/mime_fan.dm:2
     public datum_quirk_item_quirk_mime_fan()
     {
-        name = "Mime Fan";
-        desc = "You're a fan of mime antics and get a mood boost from wearing your mime pin.";
+        name = Tt.datum_quirk_item_quirk_mime_fan.Text;
+        desc = Tt.datum_quirk_item_quirk_mime_fan__desc.Text;
         icon = "fa-thumbtack";
         value = 2;
         mob_trait = "mime_fan";
@@ -644,8 +645,8 @@ public partial class datum_quirk_item_quirk_musician
     // tg: code/datums/quirks/positive_quirks/musician.dm:2
     public datum_quirk_item_quirk_musician()
     {
-        name = "Musician";
-        desc = "You can tune handheld musical instruments to play melodies that clear certain negative effects and soothe the soul.";
+        name = Tt.datum_quirk_item_quirk_musician.Text;
+        desc = Tt.datum_quirk_item_quirk_musician__desc.Text;
         icon = "fa-guitar";
         value = 2;
         mob_trait = "musician";
@@ -669,8 +670,8 @@ public partial class datum_quirk_item_quirk_poster_boy
     // tg: code/datums/quirks/positive_quirks/poster_boy.dm:2
     public datum_quirk_item_quirk_poster_boy()
     {
-        name = "Poster Boy";
-        desc = "You have some great posters! Hang them up and make everyone have a great time.";
+        name = Tt.datum_quirk_item_quirk_poster_boy.Text;
+        desc = Tt.datum_quirk_item_quirk_poster_boy__desc.Text;
         icon = "fa-tape";
         value = 4;
         mob_trait = "poster_boy";
@@ -692,8 +693,8 @@ public partial class datum_quirk_item_quirk_signer
     // tg: code/datums/quirks/positive_quirks/signer.dm:2
     public datum_quirk_item_quirk_signer()
     {
-        name = "Signer";
-        desc = "You possess excellent communication skills in sign language.";
+        name = Tt.datum_quirk_item_quirk_signer.Text;
+        desc = Tt.datum_quirk_item_quirk_signer__desc.Text;
         icon = "fa-hands";
         value = 4;
         quirk_flags = 5;
@@ -715,8 +716,8 @@ public partial class datum_quirk_item_quirk_tagger
     // tg: code/datums/quirks/positive_quirks/tagger.dm:2
     public datum_quirk_item_quirk_tagger()
     {
-        name = "Tagger";
-        desc = "You're an experienced artist. People will actually be impressed by your graffiti, and you can get twice as many uses out of drawing supplies in half the time.";
+        name = Tt.datum_quirk_item_quirk_tagger.Text;
+        desc = Tt.datum_quirk_item_quirk_tagger__desc.Text;
         icon = "fa-spray-can";
         value = 4;
         mob_trait = "tagger";
@@ -750,8 +751,8 @@ public partial class datum_quirk_blooddeficiency
     // tg: code/datums/quirks/negative_quirks/blood_deficiency.dm:2
     public datum_quirk_blooddeficiency()
     {
-        name = "Blood Deficiency";
-        desc = "Your body can't produce enough blood to sustain itself.";
+        name = Tt.datum_quirk_blooddeficiency.Text;
+        desc = Tt.datum_quirk_blooddeficiency__desc.Text;
         icon = "fa-tint";
         value = -8;
         gain_text = "<span class='danger'>You feel your vigor slowly fading away.</span>";
@@ -777,8 +778,8 @@ public partial class datum_quirk_body_purist
     // tg: code/datums/quirks/negative_quirks/body_purist.dm:2
     public datum_quirk_body_purist()
     {
-        name = "Body Purist";
-        desc = "You believe your body is a temple and its natural form is an embodiment of perfection. Accordingly, you despise the idea of ever augmenting it with unnatural parts, cybernetic, prosthetic, or anything like it.";
+        name = Tt.datum_quirk_body_purist.Text;
+        desc = Tt.datum_quirk_body_purist__desc.Text;
         icon = "fa-person-rays";
         value = -2;
         gain_text = "<span class='danger'>You now begin to hate the idea of having cybernetic implants.</span>";
@@ -802,8 +803,8 @@ public partial class datum_quirk_claustrophobia
     // tg: code/datums/quirks/negative_quirks/claustrophobia.dm:2
     public datum_quirk_claustrophobia()
     {
-        name = "Claustrophobia";
-        desc = "You are terrified of small spaces and certain jolly figures. If you are placed inside any container, locker, or machinery, a panic attack sets in and you struggle to breathe.";
+        name = Tt.datum_quirk_claustrophobia.Text;
+        desc = Tt.datum_quirk_claustrophobia__desc.Text;
         icon = "fa-box-open";
         value = -4;
         medical_record_text = "Patient demonstrates a fear of tight spaces.";
@@ -827,8 +828,8 @@ public partial class datum_quirk_clumsy : datum_quirk
     // tg: code/datums/quirks/negative_quirks/clumsy.dm:2
     public datum_quirk_clumsy()
     {
-        name = "Clumsy";
-        desc = "You're clumsy, a goofball, a silly dude. You big loveable himbo/bimbo you! Hope you weren't planning on using your hands for anything that takes even a LICK of dexterity.";
+        name = Tt.datum_quirk_clumsy.Text;
+        desc = Tt.datum_quirk_clumsy__desc.Text;
         icon = "fa-face-dizzy";
         value = -8;
         mob_trait = "clumsy";
@@ -849,8 +850,8 @@ public partial class datum_quirk_csl
     // tg: code/datums/quirks/negative_quirks/csl.dm:2
     public datum_quirk_csl()
     {
-        name = "Common Second Language";
-        desc = "Common is not your native tongue - it's something you had to pick up along the way. Some words in common will sound foreign, and you may drift back to your native tongue when you are anxious or upset.";
+        name = Tt.datum_quirk_csl.Text;
+        desc = Tt.datum_quirk_csl__desc.Text;
         icon = "fa-landmark-dome";
         quirk_flags = 8;
         value = -2;
@@ -867,8 +868,8 @@ public partial class datum_quirk_cursed
     // tg: code/datums/quirks/negative_quirks/cursed.dm:2
     public datum_quirk_cursed()
     {
-        name = "Cursed";
-        desc = "You are cursed with bad luck. You are much more likely to suffer from accidents and mishaps. When it rains, it pours.";
+        name = Tt.datum_quirk_cursed.Text;
+        desc = Tt.datum_quirk_cursed__desc.Text;
         icon = "fa-cloud-showers-heavy";
         value = -8;
         mob_trait = "cursed";
@@ -886,8 +887,8 @@ public partial class datum_quirk_depression
     // tg: code/datums/quirks/negative_quirks/depression.dm:2
     public datum_quirk_depression()
     {
-        name = "Depression";
-        desc = "You sometimes just hate life.";
+        name = Tt.datum_quirk_depression.Text;
+        desc = Tt.datum_quirk_depression__desc.Text;
         icon = "fa-frown";
         value = -3;
         gain_text = "<span class='danger'>You start feeling depressed.</span>";
@@ -917,8 +918,8 @@ public partial class datum_quirk_erratic
     // tg: code/datums/quirks/negative_quirks/erratic.dm:2
     public datum_quirk_erratic()
     {
-        name = "Erratic";
-        desc = "You mood swings like a pendulum, causing your personality to change on a whim every so often.";
+        name = Tt.datum_quirk_erratic.Text;
+        desc = Tt.datum_quirk_erratic__desc.Text;
         icon = "fa-masks-theater";
         value = -3;
         gain_text = "<span class='danger'>You feel erratic.</span>";
@@ -944,8 +945,8 @@ public partial class datum_quirk_frail : datum_quirk
     // tg: code/datums/quirks/negative_quirks/frail.dm:2
     public datum_quirk_frail()
     {
-        name = "Frail";
-        desc = "You have skin of paper and bones of glass! You suffer wounds much more easily than most.";
+        name = Tt.datum_quirk_frail.Text;
+        desc = Tt.datum_quirk_frail__desc.Text;
         icon = "fa-skull";
         value = -6;
         mob_trait = "easy_limb_wound";
@@ -970,8 +971,8 @@ public partial class datum_quirk_glass_jaw
     // tg: code/datums/quirks/negative_quirks/glass_jaw.dm:2
     public datum_quirk_glass_jaw()
     {
-        name = "Glass Jaw";
-        desc = "You have a very fragile jaw. Any sufficiently hard blow to your head might knock you out.";
+        name = Tt.datum_quirk_glass_jaw.Text;
+        desc = Tt.datum_quirk_glass_jaw__desc.Text;
         icon = "fa-hand-fist";
         value = -4;
         gain_text = "<span class='danger'>Your jaw feels loose.</span>";
@@ -995,8 +996,8 @@ public partial class datum_quirk_hemiplegic
     // tg: code/datums/quirks/negative_quirks/hemiplegic.dm:2
     public datum_quirk_hemiplegic()
     {
-        name = "Hemiplegic";
-        desc = "Half of your body doesn't work. Nothing will ever fix this.";
+        name = Tt.datum_quirk_hemiplegic.Text;
+        desc = Tt.datum_quirk_hemiplegic__desc.Text;
         icon = "fa-circle-half-stroke";
         value = -10;
         gain_text = null;
@@ -1020,8 +1021,8 @@ public partial class datum_quirk_hypersensitive
     // tg: code/datums/quirks/negative_quirks/hypersensitive.dm:2
     public datum_quirk_hypersensitive()
     {
-        name = "Hypersensitive";
-        desc = "For better or worse, everything seems to affect your mood more than it should.";
+        name = Tt.datum_quirk_hypersensitive.Text;
+        desc = Tt.datum_quirk_hypersensitive__desc.Text;
         icon = "fa-flushed";
         value = -2;
         gain_text = "<span class='danger'>You seem to make a big deal out of everything.</span>";
@@ -1047,8 +1048,8 @@ public partial class datum_quirk_illiterate : datum_quirk
     // tg: code/datums/quirks/negative_quirks/illiterate.dm:2
     public datum_quirk_illiterate()
     {
-        name = "Illiterate";
-        desc = "You dropped out of school and are unable to read or write. This affects reading, writing, using computers and other electronics.";
+        name = Tt.datum_quirk_illiterate.Text;
+        desc = Tt.datum_quirk_illiterate__desc.Text;
         icon = "fa-graduation-cap";
         value = -8;
         mob_trait = "illiterate";
@@ -1071,8 +1072,8 @@ public partial class datum_quirk_indebted
     // tg: code/datums/quirks/negative_quirks/indebted.dm:2
     public datum_quirk_indebted()
     {
-        name = "Indebted";
-        desc = "Bad life decisions, medical bills, student loans, whatever it may be, you've incurred quite the debt. A portion of all you receive will go towards extinguishing it.";
+        name = Tt.datum_quirk_indebted.Text;
+        desc = Tt.datum_quirk_indebted__desc.Text;
         icon = "fa-dollar";
         quirk_flags = 9;
         value = -2;
@@ -1090,8 +1091,8 @@ public partial class datum_quirk_insanity
     // tg: code/datums/quirks/negative_quirks/insanity.dm:2
     public datum_quirk_insanity()
     {
-        name = "Reality Dissociation Syndrome";
-        desc = "You suffer from a severe disorder that causes very vivid hallucinations and trouble expressing your ideas. Mindbreaker toxin can suppress its effects, and you are immune to mindbreaker's hallucinogenic properties. THIS IS NOT A LICENSE TO GRIEF.";
+        name = Tt.datum_quirk_insanity.Text;
+        desc = Tt.datum_quirk_insanity__desc.Text;
         icon = "fa-grin-tongue-wink";
         value = -8;
         gain_text = "<span class='userdanger'>...</span>";
@@ -1115,8 +1116,8 @@ public partial class datum_quirk_light_drinker : datum_quirk
     // tg: code/datums/quirks/negative_quirks/light_drinker.dm:2
     public datum_quirk_light_drinker()
     {
-        name = "Light Drinker";
-        desc = "You just can't handle your drinks and get drunk very quickly.";
+        name = Tt.datum_quirk_light_drinker.Text;
+        desc = Tt.datum_quirk_light_drinker__desc.Text;
         icon = "fa-cocktail";
         value = -2;
         mob_trait = "light_drinker";
@@ -1141,8 +1142,8 @@ public partial class datum_quirk_monophobia
     // tg: code/datums/quirks/negative_quirks/monophobia.dm:2
     public datum_quirk_monophobia()
     {
-        name = "Monophobia";
-        desc = "You have an extreme fear of loneliness, and have always tried to stick to large groups.";
+        name = Tt.datum_quirk_monophobia.Text;
+        desc = Tt.datum_quirk_monophobia__desc.Text;
         icon = "fa-people-group";
         value = -3;
         medical_record_text = "Patient has a severe fear of being left alone.";
@@ -1164,8 +1165,8 @@ public partial class datum_quirk_mute : datum_quirk
     // tg: code/datums/quirks/negative_quirks/mute.dm:2
     public datum_quirk_mute()
     {
-        name = "Mute";
-        desc = "For some reason you are completely unable to speak.";
+        name = Tt.datum_quirk_mute.Text;
+        desc = Tt.datum_quirk_mute__desc.Text;
         icon = "fa-volume-xmark";
         value = -4;
         mob_trait = "mute";
@@ -1183,8 +1184,8 @@ public partial class datum_quirk_nonviolent : datum_quirk
     // tg: code/datums/quirks/negative_quirks/non_violent.dm:2
     public datum_quirk_nonviolent()
     {
-        name = "Pacifist";
-        desc = "The thought of violence makes you sick. So much so, in fact, that you can't hurt anyone.";
+        name = Tt.datum_quirk_nonviolent.Text;
+        desc = Tt.datum_quirk_nonviolent__desc.Text;
         icon = "fa-peace";
         value = -8;
         mob_trait = "pacifism";
@@ -1209,8 +1210,8 @@ public partial class datum_quirk_numb
     // tg: code/datums/quirks/negative_quirks/numb.dm:2
     public datum_quirk_numb()
     {
-        name = "Numb";
-        desc = "You can't feel pain at all.";
+        name = Tt.datum_quirk_numb.Text;
+        desc = Tt.datum_quirk_numb__desc.Text;
         icon = "fa-star-of-life";
         value = -4;
         gain_text = "You feel your body becoming numb.";
@@ -1229,8 +1230,8 @@ public partial class datum_quirk_nyctophobia
     // tg: code/datums/quirks/negative_quirks/nyctophobia.dm:2
     public datum_quirk_nyctophobia()
     {
-        name = "Nyctophobia";
-        desc = "As far as you can remember, you've always been afraid of the dark. While in the dark without a light source, you constantly feel a sense of dread.";
+        name = Tt.datum_quirk_nyctophobia.Text;
+        desc = Tt.datum_quirk_nyctophobia__desc.Text;
         icon = "fa-lightbulb";
         value = -3;
         medical_record_text = "Patient demonstrates a fear of the dark. (Seriously?)";
@@ -1254,8 +1255,8 @@ public partial class datum_quirk_in_over_your_head : datum_quirk
     // tg: code/datums/quirks/negative_quirks/overconfident.dm:2
     public datum_quirk_in_over_your_head()
     {
-        name = "Overconfident";
-        desc = "You've done this so many times before. What could possibly go wrong? You know you'll always come out head and shoulders over the competition!";
+        name = Tt.datum_quirk_in_over_your_head.Text;
+        desc = Tt.datum_quirk_in_over_your_head__desc.Text;
         icon = "fa-person-burst";
         value = -8;
         mob_trait = "always_allow_decapitation";
@@ -1280,8 +1281,8 @@ public partial class datum_quirk_paraplegic
     // tg: code/datums/quirks/negative_quirks/paraplegic.dm:2
     public datum_quirk_paraplegic()
     {
-        name = "Paraplegic";
-        desc = "Your legs do not function. Nothing will ever fix this. But hey, free wheelchair!";
+        name = Tt.datum_quirk_paraplegic.Text;
+        desc = Tt.datum_quirk_paraplegic__desc.Text;
         icon = "fa-wheelchair";
         value = -12;
         gain_text = null;
@@ -1305,8 +1306,8 @@ public partial class datum_quirk_photophobia
     // tg: code/datums/quirks/negative_quirks/photophobia.dm:4
     public datum_quirk_photophobia()
     {
-        name = "Photophobia";
-        desc = "Bright lights seem to bother you more than others. Maybe it's a medical condition.";
+        name = Tt.datum_quirk_photophobia.Text;
+        desc = Tt.datum_quirk_photophobia__desc.Text;
         icon = "fa-arrows-to-eye";
         value = -4;
         gain_text = "<span class='danger'>The safety of light feels off...</span>";
@@ -1332,8 +1333,8 @@ public partial class datum_quirk_poor_aim
     // tg: code/datums/quirks/negative_quirks/poor_aim.dm:2
     public datum_quirk_poor_aim()
     {
-        name = "Stormtrooper Aim";
-        desc = "You've never hit anything you were aiming for in your life.";
+        name = Tt.datum_quirk_poor_aim.Text;
+        desc = Tt.datum_quirk_poor_aim__desc.Text;
         icon = "fa-bullseye";
         value = -4;
         medical_record_text = "Patient possesses a strong tremor in both hands.";
@@ -1355,8 +1356,8 @@ public partial class datum_quirk_prosopagnosia
     // tg: code/datums/quirks/negative_quirks/prosopagnosia.dm:2
     public datum_quirk_prosopagnosia()
     {
-        name = "Prosopagnosia";
-        desc = "You have a mental disorder that prevents you from being able to recognize faces at all.";
+        name = Tt.datum_quirk_prosopagnosia.Text;
+        desc = Tt.datum_quirk_prosopagnosia__desc.Text;
         icon = "fa-user-secret";
         value = -4;
         medical_record_text = "Patient suffers from prosopagnosia and cannot recognize faces.";
@@ -1383,8 +1384,8 @@ public partial class datum_quirk_prosthetic_limb
     // tg: code/datums/quirks/negative_quirks/prosthetic_limb.dm:2
     public datum_quirk_prosthetic_limb()
     {
-        name = "Prosthetic Limb";
-        desc = "An accident caused you to lose one of your limbs. Because of this, you now have a surplus prosthetic!";
+        name = Tt.datum_quirk_prosthetic_limb.Text;
+        desc = Tt.datum_quirk_prosthetic_limb__desc.Text;
         icon = "tg-prosthetic-leg";
         value = -3;
         hardcore_value = 3;
@@ -1409,8 +1410,8 @@ public partial class datum_quirk_prosthetic_organ
     // tg: code/datums/quirks/negative_quirks/prosthetic_organ.dm:2
     public datum_quirk_prosthetic_organ()
     {
-        name = "Prosthetic Organ";
-        desc = "An accident caused you to lose one of your organs. Because of this, you now have a surplus prosthetic!";
+        name = Tt.datum_quirk_prosthetic_organ.Text;
+        desc = Tt.datum_quirk_prosthetic_organ__desc.Text;
         icon = "fa-lungs";
         value = -3;
         medical_record_text = "During physical examination, patient was found to have a low-budget prosthetic organ. <b>Removal of these organs is known to be dangerous to the patient as well as the practitioner.</b>";
@@ -1432,8 +1433,8 @@ public partial class datum_quirk_pushover : datum_quirk
     // tg: code/datums/quirks/negative_quirks/pushover.dm:2
     public datum_quirk_pushover()
     {
-        name = "Pushover";
-        desc = "Your first instinct is always to let people push you around. Resisting out of grabs is noticeably more difficult.";
+        name = Tt.datum_quirk_pushover.Text;
+        desc = Tt.datum_quirk_pushover__desc.Text;
         icon = "fa-handshake";
         value = -8;
         mob_trait = "grab_weakness";
@@ -1458,8 +1459,8 @@ public partial class datum_quirk_pyrophobia
     // tg: code/datums/quirks/negative_quirks/pyrophobia.dm:2
     public datum_quirk_pyrophobia()
     {
-        name = "Pyrophobia";
-        desc = "You are terrified of fire and flames.";
+        name = Tt.datum_quirk_pyrophobia.Text;
+        desc = Tt.datum_quirk_pyrophobia__desc.Text;
         icon = "fa-fire-extinguisher";
         value = -3;
         medical_record_text = "Patient demonstrates a fear of fire.";
@@ -1476,8 +1477,8 @@ public partial class datum_quirk_quadruple_amputee
     // tg: code/datums/quirks/negative_quirks/quadruple_amputee.dm:2
     public datum_quirk_quadruple_amputee()
     {
-        name = "Quadruple Amputee";
-        desc = "Oops! All Prosthetics! Due to some truly cruel cosmic punishment, all your limbs have been replaced with surplus prosthetics.";
+        name = Tt.datum_quirk_quadruple_amputee.Text;
+        desc = Tt.datum_quirk_quadruple_amputee__desc.Text;
         icon = "tg-prosthetic-full";
         value = -6;
         medical_record_text = "During physical examination, patient was found to have all low-budget prosthetic limbs.";
@@ -1502,8 +1503,8 @@ public partial class datum_quirk_social_anxiety
     // tg: code/datums/quirks/negative_quirks/social_anxiety.dm:2
     public datum_quirk_social_anxiety()
     {
-        name = "Social Anxiety";
-        desc = "Talking to people is very difficult for you, and you often stutter or even lock up.";
+        name = Tt.datum_quirk_social_anxiety.Text;
+        desc = Tt.datum_quirk_social_anxiety__desc.Text;
         icon = "fa-comment-slash";
         value = -3;
         gain_text = "<span class='danger'>You start worrying about what you're saying.</span>";
@@ -1530,8 +1531,8 @@ public partial class datum_quirk_softspoken : datum_quirk
     // tg: code/datums/quirks/negative_quirks/softspoken.dm:2
     public datum_quirk_softspoken()
     {
-        name = "Soft-Spoken";
-        desc = "You are soft-spoken, and your voice is hard to hear.";
+        name = Tt.datum_quirk_softspoken.Text;
+        desc = Tt.datum_quirk_softspoken__desc.Text;
         icon = "fa-comment";
         value = -2;
         mob_trait = "softspoken";
@@ -1548,8 +1549,8 @@ public partial class datum_quirk_tin_man
     // tg: code/datums/quirks/negative_quirks/tin_man.dm:2
     public datum_quirk_tin_man()
     {
-        name = "Tin Man";
-        desc = "Oops! All Prosthetics! Due to some truly cruel cosmic punishment, most of your internal organs have been replaced with surplus prosthetics.";
+        name = Tt.datum_quirk_tin_man.Text;
+        desc = Tt.datum_quirk_tin_man__desc.Text;
         icon = "fa-user-gear";
         value = -6;
         medical_record_text = "During physical examination, patient was found to have numerous low-budget prosthetic internal organs. <b>Removal of these organs is known to be dangerous to the patient as well as the practitioner.</b>";
@@ -1571,8 +1572,8 @@ public partial class datum_quirk_unstable : datum_quirk
     // tg: code/datums/quirks/negative_quirks/unstable.dm:2
     public datum_quirk_unstable()
     {
-        name = "Unstable";
-        desc = "Due to past troubles, you are unable to recover your sanity if you lose it. Be very careful managing your mood!";
+        name = Tt.datum_quirk_unstable.Text;
+        desc = Tt.datum_quirk_unstable__desc.Text;
         icon = "fa-angry";
         value = -10;
         mob_trait = "unstable";
@@ -1599,8 +1600,8 @@ public partial class datum_quirk_touchy
     // tg: code/datums/quirks/negative_quirks/unusual.dm:2
     public datum_quirk_touchy()
     {
-        name = "Touchy";
-        desc = "You are very touchy and have to physically be able to touch something to examine it.";
+        name = Tt.datum_quirk_touchy.Text;
+        desc = Tt.datum_quirk_touchy__desc.Text;
         icon = "fa-hand";
         value = -2;
         gain_text = "<span class='danger'>You feel like you can't examine things from a distance.</span>";
@@ -1617,8 +1618,8 @@ public partial class datum_quirk_deviant_tastes
     // tg: code/datums/quirks/neutral_quirks/deviant_tastes.dm:2
     public datum_quirk_deviant_tastes()
     {
-        name = "Deviant Tastes";
-        desc = "You dislike food that most people enjoy, and find delicious what they don't.";
+        name = Tt.datum_quirk_deviant_tastes.Text;
+        desc = Tt.datum_quirk_deviant_tastes__desc.Text;
         icon = "fa-grin-tongue-squint";
         value = 0;
         gain_text = "<span class='notice'>You start craving something that tastes strange.</span>";
@@ -1641,8 +1642,8 @@ public partial class datum_quirk_evil
     // tg: code/datums/quirks/neutral_quirks/evil.dm:2
     public datum_quirk_evil()
     {
-        name = "Fundamentally Evil";
-        desc = "Where you would have a soul is but an ink-black void. While you are committed to maintaining your social standing, anyone who stares too long into your cold, uncaring eyes will know the truth. You are truly evil. There is nothing wrong with you. You chose to be evil, committed to it. Your ambitions come first above all.";
+        name = Tt.datum_quirk_evil.Text;
+        desc = Tt.datum_quirk_evil__desc.Text;
         icon = "fa-hand-middle-finger";
         value = 0;
         mob_trait = "evil";
@@ -1666,8 +1667,8 @@ public partial class datum_quirk_foreigner
     // tg: code/datums/quirks/neutral_quirks/foreigner.dm:2
     public datum_quirk_foreigner()
     {
-        name = "Foreigner";
-        desc = "You're not from around here. You don't know Galactic Common!";
+        name = Tt.datum_quirk_foreigner.Text;
+        desc = Tt.datum_quirk_foreigner__desc.Text;
         icon = "fa-language";
         value = 0;
         gain_text = "<span class='notice'>The words being spoken around you don't make any sense.</span>";
@@ -1694,8 +1695,8 @@ public partial class datum_quirk_heterochromatic
     // tg: code/datums/quirks/neutral_quirks/heretochromatic.dm:2
     public datum_quirk_heterochromatic()
     {
-        name = "Heterochromatic";
-        desc = "One of your eyes is a different color than the other!";
+        name = Tt.datum_quirk_heterochromatic.Text;
+        desc = Tt.datum_quirk_heterochromatic__desc.Text;
         icon = "fa-eye-low-vision";
         quirk_flags = 5;
         medical_record_text = "Patient's irises are different colors.";
@@ -1717,8 +1718,8 @@ public partial class datum_quirk_monochromatic
     // tg: code/datums/quirks/neutral_quirks/monochromatic.dm:2
     public datum_quirk_monochromatic()
     {
-        name = "Monochromacy";
-        desc = "You suffer from full colorblindness, and perceive nearly the entire world in blacks and whites.";
+        name = Tt.datum_quirk_monochromatic.Text;
+        desc = Tt.datum_quirk_monochromatic__desc.Text;
         icon = "fa-adjust";
         value = 0;
         medical_record_text = "Patient is afflicted with almost complete color blindness.";
@@ -1739,8 +1740,8 @@ public partial class datum_quirk_no_taste : datum_quirk
     // tg: code/datums/quirks/neutral_quirks/no_taste.dm:2
     public datum_quirk_no_taste()
     {
-        name = "Ageusia";
-        desc = "You can't taste anything! Toxic food will still poison you.";
+        name = Tt.datum_quirk_no_taste.Text;
+        desc = Tt.datum_quirk_no_taste__desc.Text;
         icon = "fa-meh-blank";
         value = 0;
         mob_trait = "ageusia";
@@ -1764,8 +1765,8 @@ public partial class datum_quirk_phobia
     // tg: code/datums/quirks/neutral_quirks/phobia.dm:2
     public datum_quirk_phobia()
     {
-        name = "Phobia";
-        desc = "You are irrationally afraid of something.";
+        name = Tt.datum_quirk_phobia.Text;
+        desc = Tt.datum_quirk_phobia__desc.Text;
         icon = "fa-spider";
         value = 0;
         medical_record_text = "Patient has an irrational fear of something.";
@@ -1786,8 +1787,8 @@ public partial class datum_quirk_pineapple_hater
     // tg: code/datums/quirks/neutral_quirks/pineapple_hater.dm:2
     public datum_quirk_pineapple_hater()
     {
-        name = "Ananas Aversion";
-        desc = "You find yourself greatly detesting fruits of the ananas genus. Serious, how the hell can anyone say these things are good? And what kind of madman would even dare put it on a pizza!?";
+        name = Tt.datum_quirk_pineapple_hater.Text;
+        desc = Tt.datum_quirk_pineapple_hater__desc.Text;
         icon = "fa-thumbs-down";
         value = 0;
         gain_text = "<span class='notice'>You find yourself pondering what kind of idiot actually enjoys pineapples...</span>";
@@ -1810,8 +1811,8 @@ public partial class datum_quirk_pineapple_liker
     // tg: code/datums/quirks/neutral_quirks/pineapple_liker.dm:2
     public datum_quirk_pineapple_liker()
     {
-        name = "Ananas Affinity";
-        desc = "You find yourself greatly enjoying fruits of the ananas genus. You can't seem to ever get enough of their sweet goodness!";
+        name = Tt.datum_quirk_pineapple_liker.Text;
+        desc = Tt.datum_quirk_pineapple_liker__desc.Text;
         icon = "fa-thumbs-up";
         value = 0;
         gain_text = "<span class='notice'>You feel an intense craving for pineapple.</span>";
@@ -1834,8 +1835,8 @@ public partial class datum_quirk_shifty_eyes : datum_quirk
     // tg: code/datums/quirks/neutral_quirks/shifty_eyes.dm:2
     public datum_quirk_shifty_eyes()
     {
-        name = "Shifty Eyes";
-        desc = "Your eyes tend to wander all over the place, whether you mean to or not, causing people to sometimes think you're looking directly at them when you aren't.";
+        name = Tt.datum_quirk_shifty_eyes.Text;
+        desc = Tt.datum_quirk_shifty_eyes__desc.Text;
         icon = "fa-eye";
         value = 0;
         medical_record_text = "Fucking creep kept staring at me the whole damn checkup. I'm only diagnosing this because it's less awkward than thinking it was on purpose.";
@@ -1861,8 +1862,8 @@ public partial class datum_quirk_death_dnr_poll
     // tg: code/datums/quirks/neutral_quirks/thanatorenasia.dm:2
     public datum_quirk_death_dnr_poll()
     {
-        name = "Thanatorenasia";
-        desc = "Whenever you die and elect to \"Do Not Resuscitate\", your body may be taken over by another ghost upon revival - giving it an entirely new personality and fresh set of memories.";
+        name = Tt.datum_quirk_death_dnr_poll.Text;
+        desc = Tt.datum_quirk_death_dnr_poll__desc.Text;
         icon = "fa-zap";
         value = 0;
         medical_record_text = "Patient has Thanatorenasia - in the event of their death and resuscitation, they may experience memory loss or a change in personality.";
@@ -1881,8 +1882,8 @@ public partial class datum_quirk_transhumanist
     // tg: code/datums/quirks/neutral_quirks/transhumanist.dm:17
     public datum_quirk_transhumanist()
     {
-        name = "Transhumanist";
-        desc = "You see silicon life as the perfect lifeform and despise organic flesh. You are happier around silicons, but get frustrated when around organics. You seek to replace your failing flesh with perfect silicon. You start with a robotic augmentation.";
+        name = Tt.datum_quirk_transhumanist.Text;
+        desc = Tt.datum_quirk_transhumanist__desc.Text;
         icon = "fa-robot";
         quirk_flags = 3;
         value = 0;
@@ -1906,8 +1907,8 @@ public partial class datum_quirk_vegetarian : datum_quirk
     // tg: code/datums/quirks/neutral_quirks/vegetarian.dm:2
     public datum_quirk_vegetarian()
     {
-        name = "Vegetarian";
-        desc = "You find the idea of eating meat morally and physically repulsive.";
+        name = Tt.datum_quirk_vegetarian.Text;
+        desc = Tt.datum_quirk_vegetarian__desc.Text;
         icon = "fa-carrot";
         value = 0;
         gain_text = "<span class='notice'>You feel repulsion at the idea of eating meat.</span>";
@@ -1931,8 +1932,8 @@ public partial class datum_quirk_alcohol_tolerance : datum_quirk
     // tg: code/datums/quirks/positive_quirks/alcohol_tolerance.dm:2
     public datum_quirk_alcohol_tolerance()
     {
-        name = "Alcohol Tolerance";
-        desc = "You become drunk more slowly and suffer fewer drawbacks from alcohol.";
+        name = Tt.datum_quirk_alcohol_tolerance.Text;
+        desc = Tt.datum_quirk_alcohol_tolerance__desc.Text;
         icon = "fa-beer";
         value = 4;
         mob_trait = "alcohol_tolerance";
@@ -1956,8 +1957,8 @@ public partial class datum_quirk_bilingual
     // tg: code/datums/quirks/positive_quirks/bilingual.dm:2
     public datum_quirk_bilingual()
     {
-        name = "Bilingual";
-        desc = "Over the years you've picked up an extra language!";
+        name = Tt.datum_quirk_bilingual.Text;
+        desc = Tt.datum_quirk_bilingual__desc.Text;
         icon = "fa-globe";
         value = 4;
         gain_text = "<span class='notice'>Some of the words of the people around you certainly aren't common. Good thing you studied for this.</span>";
@@ -1982,8 +1983,8 @@ public partial class datum_quirk_chip_connector
     // tg: code/datums/quirks/positive_quirks/chip_connector.dm:2
     public datum_quirk_chip_connector()
     {
-        name = "Chip Connector";
-        desc = "You had a device installed that lets you manually add and remove skillchips! Just try not to get near any electromagnetic pulses.";
+        name = Tt.datum_quirk_chip_connector.Text;
+        desc = Tt.datum_quirk_chip_connector__desc.Text;
         icon = "fa-plug";
         value = 4;
         gain_text = "<span class='notice'>You feel CONNECTED.</span>";
@@ -2008,8 +2009,8 @@ public partial class datum_quirk_chipped
     // tg: code/datums/quirks/positive_quirks/chipped.dm:2
     public datum_quirk_chipped()
     {
-        name = "Chipped";
-        desc = "You got caught up in the skillchip craze a few years back, and had one of the commercially available chips implanted into yourself.";
+        name = Tt.datum_quirk_chipped.Text;
+        desc = Tt.datum_quirk_chipped__desc.Text;
         icon = "fa-microchip";
         value = 2;
         gain_text = "<span class='notice'>You suddenly feels chipped.</span>";
@@ -2032,8 +2033,8 @@ public partial class datum_quirk_death_mimicry : datum_quirk
     // tg: code/datums/quirks/positive_quirks/death_mimicry.dm:2
     public datum_quirk_death_mimicry()
     {
-        name = "Death Mimicry";
-        desc = "You've mastered the art of faking your demise. Performing a death gasp knocks you unconscious and tricks anyone examining you into believing you've succumbed to your injuries for a short time.";
+        name = Tt.datum_quirk_death_mimicry.Text;
+        desc = Tt.datum_quirk_death_mimicry__desc.Text;
         icon = "fa-ghost";
         value = 16;
         gain_text = "<span class='notice'>You know how to put on a convincing death scene.</span>";
@@ -2056,8 +2057,8 @@ public partial class datum_quirk_drunkhealing
     // tg: code/datums/quirks/positive_quirks/drunk_healing.dm:2
     public datum_quirk_drunkhealing()
     {
-        name = "Drunken Resilience";
-        desc = "Nothing like a good drink to make you feel on top of the world. Whenever you're drunk, you slowly recover from injuries.";
+        name = Tt.datum_quirk_drunkhealing.Text;
+        desc = Tt.datum_quirk_drunkhealing__desc.Text;
         icon = "fa-wine-bottle";
         value = 8;
         gain_text = "<span class='notice'>You feel like a drink would do you good.</span>";
@@ -2081,8 +2082,8 @@ public partial class datum_quirk_empath
     // tg: code/datums/quirks/positive_quirks/empath.dm:2
     public datum_quirk_empath()
     {
-        name = "Empath";
-        desc = "Whether it's a sixth sense or careful study of body language, it only takes you a quick glance at someone to understand how they feel.";
+        name = Tt.datum_quirk_empath.Text;
+        desc = Tt.datum_quirk_empath__desc.Text;
         icon = "fa-smile-beam";
         value = 8;
         gain_text = "<span class='notice'>You feel in tune with those around you.</span>";
@@ -2105,8 +2106,8 @@ public partial class datum_quirk_freerunning : datum_quirk
     // tg: code/datums/quirks/positive_quirks/freerunning.dm:2
     public datum_quirk_freerunning()
     {
-        name = "Freerunning";
-        desc = "You're great at quick moves! You can climb tables more quickly and take no damage from short falls.";
+        name = Tt.datum_quirk_freerunning.Text;
+        desc = Tt.datum_quirk_freerunning__desc.Text;
         icon = "fa-running";
         value = 8;
         mob_trait = "freerunning";
@@ -2130,8 +2131,8 @@ public partial class datum_quirk_friendly
     // tg: code/datums/quirks/positive_quirks/friendly.dm:2
     public datum_quirk_friendly()
     {
-        name = "Friendly";
-        desc = "You give the best hugs, especially when you're in the right mood.";
+        name = Tt.datum_quirk_friendly.Text;
+        desc = Tt.datum_quirk_friendly__desc.Text;
         icon = "fa-hands-helping";
         value = 2;
         mob_trait = "friendly";
@@ -2155,8 +2156,8 @@ public partial class datum_quirk_jolly
     // tg: code/datums/quirks/positive_quirks/jolly.dm:2
     public datum_quirk_jolly()
     {
-        name = "Jolly";
-        desc = "You sometimes just feel happy, for no reason at all.";
+        name = Tt.datum_quirk_jolly.Text;
+        desc = Tt.datum_quirk_jolly__desc.Text;
         icon = "fa-grin";
         value = 4;
         quirk_flags = 19;
@@ -2179,8 +2180,8 @@ public partial class datum_quirk_keen_nose : datum_quirk
     // tg: code/datums/quirks/positive_quirks/keen_nose.dm:2
     public datum_quirk_keen_nose()
     {
-        name = "Keen Nose";
-        desc = "You have a very sensitive nose. You can smell the contents of any open containers you are holding simply by examining them.";
+        name = Tt.datum_quirk_keen_nose.Text;
+        desc = Tt.datum_quirk_keen_nose__desc.Text;
         icon = "fa-flask";
         value = 3;
         mob_trait = "keen_nose";
@@ -2197,8 +2198,8 @@ public partial class datum_quirk_light_step : datum_quirk
     // tg: code/datums/quirks/positive_quirks/light_step.dm:2
     public datum_quirk_light_step()
     {
-        name = "Light Step";
-        desc = "You walk with a gentle step; footsteps and stepping on sharp objects is quieter and less painful. Also, your hands and clothes will not get messed in case of stepping in blood.";
+        name = Tt.datum_quirk_light_step.Text;
+        desc = Tt.datum_quirk_light_step__desc.Text;
         icon = "fa-shoe-prints";
         value = 4;
         mob_trait = "light_step";
@@ -2226,8 +2227,8 @@ public partial class datum_quirk_pyromania
     // tg: code/datums/quirks/positive_quirks/pyromania.dm:2
     public datum_quirk_pyromania()
     {
-        name = "Pyromania";
-        desc = "Fire is fascinating to you. You feel happier when around fire, and are generally a bit more resilient to heat and flames.";
+        name = Tt.datum_quirk_pyromania.Text;
+        desc = Tt.datum_quirk_pyromania__desc.Text;
         icon = "fa-fire";
         value = 6;
         gain_text = "<span class='warning'>You feel a burning desire to start fires.</span>";
@@ -2245,8 +2246,8 @@ public partial class datum_quirk_selfaware : datum_quirk
     // tg: code/datums/quirks/positive_quirks/self_aware.dm:2
     public datum_quirk_selfaware()
     {
-        name = "Self-Aware";
-        desc = "You know your body well, and can accurately assess the extent of your wounds.";
+        name = Tt.datum_quirk_selfaware.Text;
+        desc = Tt.datum_quirk_selfaware__desc.Text;
         icon = "fa-bone";
         value = 8;
         mob_trait = "self_aware";
@@ -2270,8 +2271,8 @@ public partial class datum_quirk_settler
     // tg: code/datums/quirks/positive_quirks/settler.dm:2
     public datum_quirk_settler()
     {
-        name = "Settler";
-        desc = "You are from a lineage of the earliest space settlers! While your family's generational exposure to varying gravity has resulted in a ... smaller height than is typical for your species, you make up for it by being much better at outdoorsmanship and carrying heavy equipment. You also get along great with animals. However, you are a bit on the slow side due to your small legs.";
+        name = Tt.datum_quirk_settler.Text;
+        desc = Tt.datum_quirk_settler__desc.Text;
         gain_text = "<span class='bold'>You feel like the world is your oyster!</span>";
         lose_text = "<span class='danger'>You think you might stay home today.</span>";
         icon = "fa-house";
@@ -2297,8 +2298,8 @@ public partial class datum_quirk_skittish : datum_quirk
     // tg: code/datums/quirks/positive_quirks/skittish.dm:2
     public datum_quirk_skittish()
     {
-        name = "Skittish";
-        desc = "You're easy to startle, and hide frequently. Run into a closed locker to jump into it, as long as you have access. You can walk to avoid this.";
+        name = Tt.datum_quirk_skittish.Text;
+        desc = Tt.datum_quirk_skittish__desc.Text;
         icon = "fa-trash";
         value = 8;
         mob_trait = "skittish";
@@ -2328,8 +2329,8 @@ public partial class datum_quirk_spacer_born
     // tg: code/datums/quirks/positive_quirks/spacer.dm:6
     public datum_quirk_spacer_born()
     {
-        name = "Spacer";
-        desc = "You were born in space, and have never known the comfort of a planet's gravity. Your body has adapted to this. You are more comfortable in zero and artificial gravity and are more resistant to the effects of space, but travelling to a planet's surface for an extended period of time will make you feel sick.";
+        name = Tt.datum_quirk_spacer_born.Text;
+        desc = Tt.datum_quirk_spacer_born__desc.Text;
         gain_text = "<span class='notice'>You feel at home in space.</span>";
         lose_text = "<span class='danger'>You feel homesick.</span>";
         icon = "fa-user-astronaut";
@@ -2353,8 +2354,8 @@ public partial class datum_quirk_strong_stomach : datum_quirk
     // tg: code/datums/quirks/positive_quirks/strong_stomach.dm:2
     public datum_quirk_strong_stomach()
     {
-        name = "Strong Stomach";
-        desc = "You can eat food discarded on the ground without getting sick, and vomiting affects you less.";
+        name = Tt.datum_quirk_strong_stomach.Text;
+        desc = Tt.datum_quirk_strong_stomach__desc.Text;
         icon = "fa-face-grin-beam-sweat";
         value = 4;
         mob_trait = "strong_stomach";
@@ -2378,8 +2379,8 @@ public partial class datum_quirk_throwingarm : datum_quirk
     // tg: code/datums/quirks/positive_quirks/throwing_arm.dm:2
     public datum_quirk_throwingarm()
     {
-        name = "Throwing Arm";
-        desc = "Your arms have a lot of heft to them! Objects that you throw just always seem to fly farther than everyone else's, and you never miss a toss.";
+        name = Tt.datum_quirk_throwingarm.Text;
+        desc = Tt.datum_quirk_throwingarm__desc.Text;
         icon = "fa-baseball";
         value = 7;
         mob_trait = "throwing_arm";
@@ -2403,8 +2404,8 @@ public partial class datum_quirk_voracious : datum_quirk
     // tg: code/datums/quirks/positive_quirks/voracious.dm:2
     public datum_quirk_voracious()
     {
-        name = "Voracious";
-        desc = "Nothing gets between you and your food. You eat faster and can binge on junk food! Being fat suits you just fine.";
+        name = Tt.datum_quirk_voracious.Text;
+        desc = Tt.datum_quirk_voracious__desc.Text;
         icon = "fa-drumstick-bite";
         value = 4;
         mob_trait = "voracious";

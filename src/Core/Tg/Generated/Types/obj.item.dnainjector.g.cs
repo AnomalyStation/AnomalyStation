@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_dnainjector;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,8 +24,8 @@ public partial class obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:2
     public obj_item_dnainjector()
     {
-        name = Dm.text("\\improper DNA injector");
-        desc = "A cheap single use autoinjector that injects the user with DNA.";
+        name = Tt.obj_item_dnainjector.Text;
+        desc = Tt.obj_item_dnainjector__desc.Text;
         icon = Dm.resource("icons/obj/medical/syringe.dmi");
         icon_state = "dnainjector";
         inhand_icon_state = "dnainjector";
@@ -55,8 +56,8 @@ public partial class obj_item_dnainjector_timed_hulk : obj_item_dnainjector_time
     // tg: code/game/objects/items/dna_injector.dm:121
     public obj_item_dnainjector_timed_hulk()
     {
-        name = Dm.text("\\improper DNA injector (Hulk)");
-        desc = "This will make you big and strong, but give you a bad skin condition.";
+        name = Tt.obj_item_dnainjector_timed_hulk.Text;
+        desc = Tt.obj_item_dnainjector_timed_hulk__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:123
@@ -74,8 +75,8 @@ public partial class obj_item_dnainjector_timed_h2m : obj_item_dnainjector_timed
     // tg: code/game/objects/items/dna_injector.dm:126
     public obj_item_dnainjector_timed_h2m()
     {
-        name = Dm.text("\\improper DNA injector (Human > Monkey)");
-        desc = "Will make you a flea bag.";
+        name = Tt.obj_item_dnainjector_timed_h2m.Text;
+        desc = Tt.obj_item_dnainjector_timed_h2m__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:128
@@ -98,8 +99,8 @@ public partial class obj_item_dnainjector_activator
     // tg: code/game/objects/items/dna_injector.dm:131
     public obj_item_dnainjector_activator()
     {
-        name = Dm.text("\\improper DNA activator");
-        desc = "Activates the current mutation on injection, if the subject has it.";
+        name = Tt.obj_item_dnainjector_activator.Text;
+        desc = Tt.obj_item_dnainjector_activator__desc.Text;
     }
 }
 
@@ -110,7 +111,7 @@ public partial class obj_item_dnainjector_acidflesh : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:160
     public obj_item_dnainjector_acidflesh()
     {
-        name = Dm.text("\\improper DNA injector (Acid Flesh)");
+        name = Tt.obj_item_dnainjector_acidflesh.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:161
@@ -128,7 +129,7 @@ public partial class obj_item_dnainjector_antiacidflesh : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:164
     public obj_item_dnainjector_antiacidflesh()
     {
-        name = Dm.text("\\improper DNA injector (Acid Flesh)");
+        name = Tt.obj_item_dnainjector_antiacidflesh.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:165
@@ -146,7 +147,7 @@ public partial class obj_item_dnainjector_antenna : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:168
     public obj_item_dnainjector_antenna()
     {
-        name = Dm.text("\\improper DNA injector (Antenna)");
+        name = Tt.obj_item_dnainjector_antenna.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:169
@@ -164,7 +165,7 @@ public partial class obj_item_dnainjector_antiantenna : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:172
     public obj_item_dnainjector_antiantenna()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Antenna)");
+        name = Tt.obj_item_dnainjector_antiantenna.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:173
@@ -182,7 +183,7 @@ public partial class obj_item_dnainjector_antiglow : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:176
     public obj_item_dnainjector_antiglow()
     {
-        name = Dm.text("\\improper DNA injector (Antiglowy)");
+        name = Tt.obj_item_dnainjector_antiglow.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:177
@@ -200,7 +201,7 @@ public partial class obj_item_dnainjector_removeantiglow : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:180
     public obj_item_dnainjector_removeantiglow()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Antiglowy)");
+        name = Tt.obj_item_dnainjector_removeantiglow.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:181
@@ -218,8 +219,8 @@ public partial class obj_item_dnainjector_blindmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:184
     public obj_item_dnainjector_blindmut()
     {
-        name = Dm.text("\\improper DNA injector (Blind)");
-        desc = "Makes you not see anything.";
+        name = Tt.obj_item_dnainjector_blindmut.Text;
+        desc = Tt.obj_item_dnainjector_blindmut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:186
@@ -237,8 +238,8 @@ public partial class obj_item_dnainjector_antiblind : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:189
     public obj_item_dnainjector_antiblind()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Blind)");
-        desc = "IT'S A MIRACLE!!!";
+        name = Tt.obj_item_dnainjector_antiblind.Text;
+        desc = Tt.obj_item_dnainjector_antiblind__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:191
@@ -256,7 +257,7 @@ public partial class obj_item_dnainjector_chameleonmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:194
     public obj_item_dnainjector_chameleonmut()
     {
-        name = Dm.text("\\improper DNA injector (Chameleon)");
+        name = Tt.obj_item_dnainjector_chameleonmut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:195
@@ -274,7 +275,7 @@ public partial class obj_item_dnainjector_antichameleon : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:198
     public obj_item_dnainjector_antichameleon()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Chameleon)");
+        name = Tt.obj_item_dnainjector_antichameleon.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:199
@@ -292,7 +293,7 @@ public partial class obj_item_dnainjector_chavmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:202
     public obj_item_dnainjector_chavmut()
     {
-        name = Dm.text("\\improper DNA injector (Chav)");
+        name = Tt.obj_item_dnainjector_chavmut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:203
@@ -310,7 +311,7 @@ public partial class obj_item_dnainjector_antichav : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:206
     public obj_item_dnainjector_antichav()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Chav)");
+        name = Tt.obj_item_dnainjector_antichav.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:207
@@ -328,8 +329,8 @@ public partial class obj_item_dnainjector_clumsymut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:210
     public obj_item_dnainjector_clumsymut()
     {
-        name = Dm.text("\\improper DNA injector (Clumsy)");
-        desc = "Makes clown minions.";
+        name = Tt.obj_item_dnainjector_clumsymut.Text;
+        desc = Tt.obj_item_dnainjector_clumsymut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:212
@@ -347,8 +348,8 @@ public partial class obj_item_dnainjector_anticlumsy : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:215
     public obj_item_dnainjector_anticlumsy()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Clumsy)");
-        desc = "Apply this for Security Clown.";
+        name = Tt.obj_item_dnainjector_anticlumsy.Text;
+        desc = Tt.obj_item_dnainjector_anticlumsy__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:217
@@ -366,8 +367,8 @@ public partial class obj_item_dnainjector_coughmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:220
     public obj_item_dnainjector_coughmut()
     {
-        name = Dm.text("\\improper DNA injector (Cough)");
-        desc = "Will bring forth a sound of horror from your throat.";
+        name = Tt.obj_item_dnainjector_coughmut.Text;
+        desc = Tt.obj_item_dnainjector_coughmut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:222
@@ -385,8 +386,8 @@ public partial class obj_item_dnainjector_anticough : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:225
     public obj_item_dnainjector_anticough()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Cough)");
-        desc = "Will stop that awful noise.";
+        name = Tt.obj_item_dnainjector_anticough.Text;
+        desc = Tt.obj_item_dnainjector_anticough__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:227
@@ -404,7 +405,7 @@ public partial class obj_item_dnainjector_cryokinesis : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:230
     public obj_item_dnainjector_cryokinesis()
     {
-        name = Dm.text("\\improper DNA injector (Cryokinesis)");
+        name = Tt.obj_item_dnainjector_cryokinesis.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:231
@@ -422,7 +423,7 @@ public partial class obj_item_dnainjector_anticryokinesis : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:234
     public obj_item_dnainjector_anticryokinesis()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Cryokinesis)");
+        name = Tt.obj_item_dnainjector_anticryokinesis.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:235
@@ -440,8 +441,8 @@ public partial class obj_item_dnainjector_deafmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:238
     public obj_item_dnainjector_deafmut()
     {
-        name = Dm.text("\\improper DNA injector (Deaf)");
-        desc = "Sorry, what did you say?";
+        name = Tt.obj_item_dnainjector_deafmut.Text;
+        desc = Tt.obj_item_dnainjector_deafmut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:240
@@ -459,8 +460,8 @@ public partial class obj_item_dnainjector_antideaf : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:243
     public obj_item_dnainjector_antideaf()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Deaf)");
-        desc = "Will make you hear once more.";
+        name = Tt.obj_item_dnainjector_antideaf.Text;
+        desc = Tt.obj_item_dnainjector_antideaf__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:245
@@ -478,8 +479,8 @@ public partial class obj_item_dnainjector_dwarf : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:248
     public obj_item_dnainjector_dwarf()
     {
-        name = Dm.text("\\improper DNA injector (Dwarfism)");
-        desc = "It's a small world after all.";
+        name = Tt.obj_item_dnainjector_dwarf.Text;
+        desc = Tt.obj_item_dnainjector_dwarf__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:250
@@ -497,8 +498,8 @@ public partial class obj_item_dnainjector_antidwarf : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:253
     public obj_item_dnainjector_antidwarf()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Dwarfism)");
-        desc = "Helps you grow big and strong.";
+        name = Tt.obj_item_dnainjector_antidwarf.Text;
+        desc = Tt.obj_item_dnainjector_antidwarf__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:255
@@ -516,7 +517,7 @@ public partial class obj_item_dnainjector_elvismut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:258
     public obj_item_dnainjector_elvismut()
     {
-        name = Dm.text("\\improper DNA injector (Elvis)");
+        name = Tt.obj_item_dnainjector_elvismut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:259
@@ -534,7 +535,7 @@ public partial class obj_item_dnainjector_antielvis : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:262
     public obj_item_dnainjector_antielvis()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Elvis)");
+        name = Tt.obj_item_dnainjector_antielvis.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:263
@@ -552,8 +553,8 @@ public partial class obj_item_dnainjector_epimut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:266
     public obj_item_dnainjector_epimut()
     {
-        name = Dm.text("\\improper DNA injector (Epi.)");
-        desc = "Shake shake shake the room!";
+        name = Tt.obj_item_dnainjector_epimut.Text;
+        desc = Tt.obj_item_dnainjector_epimut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:268
@@ -571,8 +572,8 @@ public partial class obj_item_dnainjector_antiepi : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:271
     public obj_item_dnainjector_antiepi()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Epi.)");
-        desc = "Will fix you up from shaking the room.";
+        name = Tt.obj_item_dnainjector_antiepi.Text;
+        desc = Tt.obj_item_dnainjector_antiepi__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:273
@@ -590,7 +591,7 @@ public partial class obj_item_dnainjector_geladikinesis : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:276
     public obj_item_dnainjector_geladikinesis()
     {
-        name = Dm.text("\\improper DNA injector (Geladikinesis)");
+        name = Tt.obj_item_dnainjector_geladikinesis.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:277
@@ -608,7 +609,7 @@ public partial class obj_item_dnainjector_antigeladikinesis : obj_item_dnainject
     // tg: code/game/objects/items/dna_injector.dm:280
     public obj_item_dnainjector_antigeladikinesis()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Geladikinesis)");
+        name = Tt.obj_item_dnainjector_antigeladikinesis.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:281
@@ -626,7 +627,7 @@ public partial class obj_item_dnainjector_gigantism : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:284
     public obj_item_dnainjector_gigantism()
     {
-        name = Dm.text("\\improper DNA injector (Gigantism)");
+        name = Tt.obj_item_dnainjector_gigantism.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:285
@@ -644,7 +645,7 @@ public partial class obj_item_dnainjector_antigigantism : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:288
     public obj_item_dnainjector_antigigantism()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Gigantism)");
+        name = Tt.obj_item_dnainjector_antigigantism.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:289
@@ -662,8 +663,8 @@ public partial class obj_item_dnainjector_glassesmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:292
     public obj_item_dnainjector_glassesmut()
     {
-        name = Dm.text("\\improper DNA injector (Glasses)");
-        desc = "Will make you need dorkish glasses.";
+        name = Tt.obj_item_dnainjector_glassesmut.Text;
+        desc = Tt.obj_item_dnainjector_glassesmut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:294
@@ -681,8 +682,8 @@ public partial class obj_item_dnainjector_antiglasses : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:297
     public obj_item_dnainjector_antiglasses()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Glasses)");
-        desc = "Toss away those glasses!";
+        name = Tt.obj_item_dnainjector_antiglasses.Text;
+        desc = Tt.obj_item_dnainjector_antiglasses__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:299
@@ -700,7 +701,7 @@ public partial class obj_item_dnainjector_glow : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:302
     public obj_item_dnainjector_glow()
     {
-        name = Dm.text("\\improper DNA injector (Glowy)");
+        name = Tt.obj_item_dnainjector_glow.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:303
@@ -718,7 +719,7 @@ public partial class obj_item_dnainjector_removeglow : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:306
     public obj_item_dnainjector_removeglow()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Glowy)");
+        name = Tt.obj_item_dnainjector_removeglow.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:307
@@ -736,8 +737,8 @@ public partial class obj_item_dnainjector_hulkmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:310
     public obj_item_dnainjector_hulkmut()
     {
-        name = Dm.text("\\improper DNA injector (Hulk)");
-        desc = "This will make you big and strong, but give you a bad skin condition.";
+        name = Tt.obj_item_dnainjector_hulkmut.Text;
+        desc = Tt.obj_item_dnainjector_hulkmut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:312
@@ -755,8 +756,8 @@ public partial class obj_item_dnainjector_antihulk : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:315
     public obj_item_dnainjector_antihulk()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Hulk)");
-        desc = "Cures green skin.";
+        name = Tt.obj_item_dnainjector_antihulk.Text;
+        desc = Tt.obj_item_dnainjector_antihulk__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:317
@@ -774,8 +775,8 @@ public partial class obj_item_dnainjector_h2m : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:320
     public obj_item_dnainjector_h2m()
     {
-        name = Dm.text("\\improper DNA injector (Human > Monkey)");
-        desc = "Will make you a flea bag.";
+        name = Tt.obj_item_dnainjector_h2m.Text;
+        desc = Tt.obj_item_dnainjector_h2m__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:322
@@ -793,8 +794,8 @@ public partial class obj_item_dnainjector_m2h : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:325
     public obj_item_dnainjector_m2h()
     {
-        name = Dm.text("\\improper DNA injector (Monkey > Human)");
-        desc = "Will make you...less hairy.";
+        name = Tt.obj_item_dnainjector_m2h.Text;
+        desc = Tt.obj_item_dnainjector_m2h__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:327
@@ -812,7 +813,7 @@ public partial class obj_item_dnainjector_illiterate : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:330
     public obj_item_dnainjector_illiterate()
     {
-        name = Dm.text("\\improper DNA injector (Illiterate)");
+        name = Tt.obj_item_dnainjector_illiterate.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:331
@@ -830,7 +831,7 @@ public partial class obj_item_dnainjector_antiilliterate : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:334
     public obj_item_dnainjector_antiilliterate()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Illiterate)");
+        name = Tt.obj_item_dnainjector_antiilliterate.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:335
@@ -848,7 +849,7 @@ public partial class obj_item_dnainjector_insulated : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:338
     public obj_item_dnainjector_insulated()
     {
-        name = Dm.text("\\improper DNA injector (Insulated)");
+        name = Tt.obj_item_dnainjector_insulated.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:339
@@ -866,7 +867,7 @@ public partial class obj_item_dnainjector_antiinsulated : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:342
     public obj_item_dnainjector_antiinsulated()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Insulated)");
+        name = Tt.obj_item_dnainjector_antiinsulated.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:343
@@ -884,7 +885,7 @@ public partial class obj_item_dnainjector_lasereyesmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:346
     public obj_item_dnainjector_lasereyesmut()
     {
-        name = Dm.text("\\improper DNA injector (Laser Eyes)");
+        name = Tt.obj_item_dnainjector_lasereyesmut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:347
@@ -902,7 +903,7 @@ public partial class obj_item_dnainjector_antilasereyes : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:350
     public obj_item_dnainjector_antilasereyes()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Laser Eyes)");
+        name = Tt.obj_item_dnainjector_antilasereyes.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:351
@@ -920,7 +921,7 @@ public partial class obj_item_dnainjector_mindread : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:354
     public obj_item_dnainjector_mindread()
     {
-        name = Dm.text("\\improper DNA injector (Mindread)");
+        name = Tt.obj_item_dnainjector_mindread.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:355
@@ -938,7 +939,7 @@ public partial class obj_item_dnainjector_antimindread : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:358
     public obj_item_dnainjector_antimindread()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Mindread)");
+        name = Tt.obj_item_dnainjector_antimindread.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:359
@@ -956,7 +957,7 @@ public partial class obj_item_dnainjector_mutemut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:362
     public obj_item_dnainjector_mutemut()
     {
-        name = Dm.text("\\improper DNA injector (Mute)");
+        name = Tt.obj_item_dnainjector_mutemut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:363
@@ -974,7 +975,7 @@ public partial class obj_item_dnainjector_antimute : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:366
     public obj_item_dnainjector_antimute()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Mute)");
+        name = Tt.obj_item_dnainjector_antimute.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:367
@@ -992,7 +993,7 @@ public partial class obj_item_dnainjector_olfaction : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:370
     public obj_item_dnainjector_olfaction()
     {
-        name = Dm.text("\\improper DNA injector (Olfaction)");
+        name = Tt.obj_item_dnainjector_olfaction.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:371
@@ -1010,7 +1011,7 @@ public partial class obj_item_dnainjector_antiolfaction : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:374
     public obj_item_dnainjector_antiolfaction()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Olfaction)");
+        name = Tt.obj_item_dnainjector_antiolfaction.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:375
@@ -1028,7 +1029,7 @@ public partial class obj_item_dnainjector_piglatinmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:378
     public obj_item_dnainjector_piglatinmut()
     {
-        name = Dm.text("\\improper DNA injector (Pig Latin)");
+        name = Tt.obj_item_dnainjector_piglatinmut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:379
@@ -1046,7 +1047,7 @@ public partial class obj_item_dnainjector_antipiglatin : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:382
     public obj_item_dnainjector_antipiglatin()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Pig Latin)");
+        name = Tt.obj_item_dnainjector_antipiglatin.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:383
@@ -1064,7 +1065,7 @@ public partial class obj_item_dnainjector_paranoia : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:386
     public obj_item_dnainjector_paranoia()
     {
-        name = Dm.text("\\improper DNA injector (Paranoia)");
+        name = Tt.obj_item_dnainjector_paranoia.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:387
@@ -1082,7 +1083,7 @@ public partial class obj_item_dnainjector_antiparanoia : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:390
     public obj_item_dnainjector_antiparanoia()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Paranoia)");
+        name = Tt.obj_item_dnainjector_antiparanoia.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:391
@@ -1100,8 +1101,8 @@ public partial class obj_item_dnainjector_pressuremut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:394
     public obj_item_dnainjector_pressuremut()
     {
-        name = Dm.text("\\improper DNA injector (Pressure Adaptation)");
-        desc = "Gives you fire.";
+        name = Tt.obj_item_dnainjector_pressuremut.Text;
+        desc = Tt.obj_item_dnainjector_pressuremut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:396
@@ -1119,8 +1120,8 @@ public partial class obj_item_dnainjector_antipressure : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:399
     public obj_item_dnainjector_antipressure()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Pressure Adaptation)");
-        desc = "Cures fire.";
+        name = Tt.obj_item_dnainjector_antipressure.Text;
+        desc = Tt.obj_item_dnainjector_antipressure__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:401
@@ -1138,7 +1139,7 @@ public partial class obj_item_dnainjector_radioactive : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:404
     public obj_item_dnainjector_radioactive()
     {
-        name = Dm.text("\\improper DNA injector (Radioactive)");
+        name = Tt.obj_item_dnainjector_radioactive.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:405
@@ -1156,7 +1157,7 @@ public partial class obj_item_dnainjector_antiradioactive : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:408
     public obj_item_dnainjector_antiradioactive()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Radioactive)");
+        name = Tt.obj_item_dnainjector_antiradioactive.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:409
@@ -1174,7 +1175,7 @@ public partial class obj_item_dnainjector_shock : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:412
     public obj_item_dnainjector_shock()
     {
-        name = Dm.text("\\improper DNA injector (Shock Touch)");
+        name = Tt.obj_item_dnainjector_shock.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:413
@@ -1192,7 +1193,7 @@ public partial class obj_item_dnainjector_antishock : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:416
     public obj_item_dnainjector_antishock()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Shock Touch)");
+        name = Tt.obj_item_dnainjector_antishock.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:417
@@ -1210,7 +1211,7 @@ public partial class obj_item_dnainjector_spastic : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:420
     public obj_item_dnainjector_spastic()
     {
-        name = Dm.text("\\improper DNA injector (Spastic)");
+        name = Tt.obj_item_dnainjector_spastic.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:421
@@ -1228,7 +1229,7 @@ public partial class obj_item_dnainjector_antispastic : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:424
     public obj_item_dnainjector_antispastic()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Spastic)");
+        name = Tt.obj_item_dnainjector_antispastic.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:425
@@ -1246,7 +1247,7 @@ public partial class obj_item_dnainjector_spatialinstability : obj_item_dnainjec
     // tg: code/game/objects/items/dna_injector.dm:428
     public obj_item_dnainjector_spatialinstability()
     {
-        name = Dm.text("\\improper DNA injector (Spatial Instability)");
+        name = Tt.obj_item_dnainjector_spatialinstability.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:429
@@ -1264,7 +1265,7 @@ public partial class obj_item_dnainjector_antispatialinstability : obj_item_dnai
     // tg: code/game/objects/items/dna_injector.dm:432
     public obj_item_dnainjector_antispatialinstability()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Spatial Instability)");
+        name = Tt.obj_item_dnainjector_antispatialinstability.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:433
@@ -1282,8 +1283,8 @@ public partial class obj_item_dnainjector_stuttmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:436
     public obj_item_dnainjector_stuttmut()
     {
-        name = Dm.text("\\improper DNA injector (Stutt.)");
-        desc = "Makes you s-s-stuttterrr.";
+        name = Tt.obj_item_dnainjector_stuttmut.Text;
+        desc = Tt.obj_item_dnainjector_stuttmut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:438
@@ -1301,8 +1302,8 @@ public partial class obj_item_dnainjector_antistutt : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:441
     public obj_item_dnainjector_antistutt()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Stutt.)");
-        desc = "Fixes that speaking impairment.";
+        name = Tt.obj_item_dnainjector_antistutt.Text;
+        desc = Tt.obj_item_dnainjector_antistutt__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:443
@@ -1320,7 +1321,7 @@ public partial class obj_item_dnainjector_swedishmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:446
     public obj_item_dnainjector_swedishmut()
     {
-        name = Dm.text("\\improper DNA injector (Swedish)");
+        name = Tt.obj_item_dnainjector_swedishmut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:447
@@ -1338,7 +1339,7 @@ public partial class obj_item_dnainjector_antiswedish : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:450
     public obj_item_dnainjector_antiswedish()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Swedish)");
+        name = Tt.obj_item_dnainjector_antiswedish.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:451
@@ -1356,8 +1357,8 @@ public partial class obj_item_dnainjector_telemut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:454
     public obj_item_dnainjector_telemut()
     {
-        name = Dm.text("\\improper DNA injector (Tele.)");
-        desc = "Super brain TK!";
+        name = Tt.obj_item_dnainjector_telemut.Text;
+        desc = Tt.obj_item_dnainjector_telemut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:456
@@ -1375,8 +1376,8 @@ public partial class obj_item_dnainjector_telemut_darkbundle : obj_item_dnainjec
     // tg: code/game/objects/items/dna_injector.dm:459
     public obj_item_dnainjector_telemut_darkbundle()
     {
-        name = Dm.text("\\improper DNA injector");
-        desc = "Good. Let the hate flow through you.";
+        name = Tt.obj_item_dnainjector_telemut_darkbundle.Text;
+        desc = Tt.obj_item_dnainjector_telemut_darkbundle__desc.Text;
     }
 }
 
@@ -1387,8 +1388,8 @@ public partial class obj_item_dnainjector_antitele : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:463
     public obj_item_dnainjector_antitele()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Tele.)");
-        desc = "Will make you not able to control your mind.";
+        name = Tt.obj_item_dnainjector_antitele.Text;
+        desc = Tt.obj_item_dnainjector_antitele__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:465
@@ -1406,8 +1407,8 @@ public partial class obj_item_dnainjector_firemut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:468
     public obj_item_dnainjector_firemut()
     {
-        name = Dm.text("\\improper DNA injector (Temp Adaptation)");
-        desc = "Gives you fire.";
+        name = Tt.obj_item_dnainjector_firemut.Text;
+        desc = Tt.obj_item_dnainjector_firemut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:470
@@ -1425,8 +1426,8 @@ public partial class obj_item_dnainjector_antifire : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:473
     public obj_item_dnainjector_antifire()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Temp Adaptation)");
-        desc = "Cures fire.";
+        name = Tt.obj_item_dnainjector_antifire.Text;
+        desc = Tt.obj_item_dnainjector_antifire__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:475
@@ -1444,7 +1445,7 @@ public partial class obj_item_dnainjector_thermal : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:478
     public obj_item_dnainjector_thermal()
     {
-        name = Dm.text("\\improper DNA injector (Thermal Vision)");
+        name = Tt.obj_item_dnainjector_thermal.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:479
@@ -1462,7 +1463,7 @@ public partial class obj_item_dnainjector_antithermal : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:482
     public obj_item_dnainjector_antithermal()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Thermal Vision)");
+        name = Tt.obj_item_dnainjector_antithermal.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:483
@@ -1480,8 +1481,8 @@ public partial class obj_item_dnainjector_tourmut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:486
     public obj_item_dnainjector_tourmut()
     {
-        name = Dm.text("\\improper DNA injector (Tour.)");
-        desc = "Gives you a nasty case of Tourette's.";
+        name = Tt.obj_item_dnainjector_tourmut.Text;
+        desc = Tt.obj_item_dnainjector_tourmut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:488
@@ -1499,8 +1500,8 @@ public partial class obj_item_dnainjector_antitour : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:491
     public obj_item_dnainjector_antitour()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Tour.)");
-        desc = "Will cure Tourette's.";
+        name = Tt.obj_item_dnainjector_antitour.Text;
+        desc = Tt.obj_item_dnainjector_antitour__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:493
@@ -1518,7 +1519,7 @@ public partial class obj_item_dnainjector_twoleftfeet : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:496
     public obj_item_dnainjector_twoleftfeet()
     {
-        name = Dm.text("\\improper DNA injector (Two Left Feet)");
+        name = Tt.obj_item_dnainjector_twoleftfeet.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:497
@@ -1536,7 +1537,7 @@ public partial class obj_item_dnainjector_antitwoleftfeet : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:500
     public obj_item_dnainjector_antitwoleftfeet()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Two Left Feet)");
+        name = Tt.obj_item_dnainjector_antitwoleftfeet.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:501
@@ -1554,7 +1555,7 @@ public partial class obj_item_dnainjector_unintelligiblemut : obj_item_dnainject
     // tg: code/game/objects/items/dna_injector.dm:504
     public obj_item_dnainjector_unintelligiblemut()
     {
-        name = Dm.text("\\improper DNA injector (Unintelligible)");
+        name = Tt.obj_item_dnainjector_unintelligiblemut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:505
@@ -1572,7 +1573,7 @@ public partial class obj_item_dnainjector_antiunintelligible : obj_item_dnainjec
     // tg: code/game/objects/items/dna_injector.dm:508
     public obj_item_dnainjector_antiunintelligible()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Unintelligible)");
+        name = Tt.obj_item_dnainjector_antiunintelligible.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:509
@@ -1590,7 +1591,7 @@ public partial class obj_item_dnainjector_void : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:512
     public obj_item_dnainjector_void()
     {
-        name = Dm.text("\\improper DNA injector (Void)");
+        name = Tt.obj_item_dnainjector_void.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:513
@@ -1608,7 +1609,7 @@ public partial class obj_item_dnainjector_antivoid : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:516
     public obj_item_dnainjector_antivoid()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Void)");
+        name = Tt.obj_item_dnainjector_antivoid.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:517
@@ -1626,8 +1627,8 @@ public partial class obj_item_dnainjector_xraymut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:520
     public obj_item_dnainjector_xraymut()
     {
-        name = Dm.text("\\improper DNA injector (X-ray)");
-        desc = "Finally you can see what the Captain does.";
+        name = Tt.obj_item_dnainjector_xraymut.Text;
+        desc = Tt.obj_item_dnainjector_xraymut__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:522
@@ -1645,8 +1646,8 @@ public partial class obj_item_dnainjector_antixray : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:525
     public obj_item_dnainjector_antixray()
     {
-        name = Dm.text("\\improper DNA injector (Anti-X-ray)");
-        desc = "It will make you see harder.";
+        name = Tt.obj_item_dnainjector_antixray.Text;
+        desc = Tt.obj_item_dnainjector_antixray__desc.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:527
@@ -1664,7 +1665,7 @@ public partial class obj_item_dnainjector_wackymut : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:530
     public obj_item_dnainjector_wackymut()
     {
-        name = Dm.text("\\improper DNA injector (Wacky)");
+        name = Tt.obj_item_dnainjector_wackymut.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:531
@@ -1682,7 +1683,7 @@ public partial class obj_item_dnainjector_antiwacky : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:534
     public obj_item_dnainjector_antiwacky()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Wacky)");
+        name = Tt.obj_item_dnainjector_antiwacky.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:535
@@ -1700,7 +1701,7 @@ public partial class obj_item_dnainjector_webbing : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:538
     public obj_item_dnainjector_webbing()
     {
-        name = Dm.text("\\improper DNA injector (Webbing)");
+        name = Tt.obj_item_dnainjector_webbing.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:539
@@ -1718,7 +1719,7 @@ public partial class obj_item_dnainjector_antiwebbing : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:542
     public obj_item_dnainjector_antiwebbing()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Webbing)");
+        name = Tt.obj_item_dnainjector_antiwebbing.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:543
@@ -1736,7 +1737,7 @@ public partial class obj_item_dnainjector_clever : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:546
     public obj_item_dnainjector_clever()
     {
-        name = Dm.text("\\improper DNA injector (Clever)");
+        name = Tt.obj_item_dnainjector_clever.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:547
@@ -1754,7 +1755,7 @@ public partial class obj_item_dnainjector_anticlever : obj_item_dnainjector
     // tg: code/game/objects/items/dna_injector.dm:550
     public obj_item_dnainjector_anticlever()
     {
-        name = Dm.text("\\improper DNA injector (Anti-Clever)");
+        name = Tt.obj_item_dnainjector_anticlever.Text;
     }
 
     // tg: code/game/objects/items/dna_injector.dm:551

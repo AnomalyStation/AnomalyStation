@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_objective;
 
 namespace Anomaly.Core.Tg;
 
@@ -14,7 +15,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_objective
 {
     public datum_mind owner; // tg: code/game/gamemodes/objective.dm:4
-    public string name = "generic objective"; // tg: code/game/gamemodes/objective.dm:6
+    public string name = Tt.datum_objective.Text; // tg: code/game/gamemodes/objective.dm:6
     public string explanation_text = "Nothing"; // tg: code/game/gamemodes/objective.dm:7
     public float no_failure = 0; // tg: code/game/gamemodes/objective.dm:9
     public string objective_name = "Objective"; // tg: code/game/gamemodes/objective.dm:11
@@ -35,7 +36,7 @@ public partial class datum_objective_assassinate
     // tg: code/game/gamemodes/objective.dm:221
     public datum_objective_assassinate()
     {
-        name = "assassinate";
+        name = Tt.datum_objective_assassinate.Text;
         martyr_compatible = 1;
         admin_grantable = 1;
     }
@@ -59,7 +60,7 @@ public partial class datum_objective_assassinate_captain_replacement
     // tg: code/modules/jobs/job_types/head_of_personnel.dm:65
     public datum_objective_assassinate_captain_replacement()
     {
-        name = "replace the captain";
+        name = Tt.datum_objective_assassinate_captain_replacement.Text;
         admin_grantable = 0;
     }
 }
@@ -75,7 +76,7 @@ public partial class datum_objective_mutiny
     // tg: code/game/gamemodes/objective.dm:244
     public datum_objective_mutiny()
     {
-        name = "mutiny";
+        name = Tt.datum_objective_mutiny.Text;
         martyr_compatible = 1;
     }
 }
@@ -89,7 +90,7 @@ public partial class datum_objective_maroon
     // tg: code/game/gamemodes/objective.dm:288
     public datum_objective_maroon()
     {
-        name = "maroon";
+        name = Tt.datum_objective_maroon.Text;
         martyr_compatible = 1;
         admin_grantable = 1;
     }
@@ -104,7 +105,7 @@ public partial class datum_objective_debrain
     // tg: code/game/gamemodes/objective.dm:313
     public datum_objective_debrain()
     {
-        name = "debrain";
+        name = Tt.datum_objective_debrain.Text;
         admin_grantable = 1;
     }
 }
@@ -119,7 +120,7 @@ public partial class datum_objective_protect
     // tg: code/game/gamemodes/objective.dm:344
     public datum_objective_protect()
     {
-        name = "protect";
+        name = Tt.datum_objective_protect.Text;
         martyr_compatible = 1;
         admin_grantable = 1;
     }
@@ -132,7 +133,7 @@ public partial class datum_objective_protect_nonhuman : datum_objective_protect
     // tg: code/game/gamemodes/objective.dm:370
     public datum_objective_protect_nonhuman()
     {
-        name = "protect nonhuman";
+        name = Tt.datum_objective_protect_nonhuman.Text;
         human_check = 0;
         admin_grantable = 0;
     }
@@ -159,7 +160,7 @@ public partial class datum_objective_jailbreak
     // tg: code/game/gamemodes/objective.dm:375
     public datum_objective_jailbreak()
     {
-        name = "jailbreak";
+        name = Tt.datum_objective_jailbreak.Text;
         martyr_compatible = 1;
         admin_grantable = 1;
     }
@@ -172,7 +173,7 @@ public partial class datum_objective_jailbreak_detain
     // tg: code/game/gamemodes/objective.dm:395
     public datum_objective_jailbreak_detain()
     {
-        name = "detain";
+        name = Tt.datum_objective_jailbreak_detain.Text;
     }
 }
 
@@ -185,7 +186,7 @@ public partial class datum_objective_hijack
     // tg: code/game/gamemodes/objective.dm:408
     public datum_objective_hijack()
     {
-        name = "hijack";
+        name = Tt.datum_objective_hijack.Text;
         explanation_text = "Hijack the emergency shuttle by hacking its navigational protocols through the control console (alt click emergency shuttle console).";
         team_explanation_text = "Hijack the emergency shuttle by hacking its navigational protocols through the control console (alt click emergency shuttle console). Leave no team member behind.";
         martyr_compatible = 0;
@@ -200,7 +201,7 @@ public partial class datum_objective_elimination
     // tg: code/game/gamemodes/objective.dm:426
     public datum_objective_elimination()
     {
-        name = "elimination";
+        name = Tt.datum_objective_elimination.Text;
         explanation_text = "Slaughter all loyalist crew aboard the shuttle. You, and any likeminded individuals, must be the only remaining people on the shuttle.";
         team_explanation_text = "Slaughter all loyalist crew aboard the shuttle. You, and any likeminded individuals, must be the only remaining people on the shuttle. Leave no team member behind.";
         martyr_compatible = 0;
@@ -214,7 +215,7 @@ public partial class datum_objective_elimination_highlander
     // tg: code/game/gamemodes/objective.dm:441
     public datum_objective_elimination_highlander()
     {
-        name = "highlander elimination";
+        name = Tt.datum_objective_elimination_highlander.Text;
         explanation_text = "Escape on the shuttle alone. Ensure that nobody else makes it out.";
     }
 }
@@ -226,7 +227,7 @@ public partial class datum_objective_block
     // tg: code/game/gamemodes/objective.dm:454
     public datum_objective_block()
     {
-        name = "no organics on shuttle";
+        name = Tt.datum_objective_block.Text;
         explanation_text = "Do not allow any organic lifeforms with sapience to escape on the shuttle alive.";
         martyr_compatible = 1;
     }
@@ -239,7 +240,7 @@ public partial class datum_objective_purge
     // tg: code/game/gamemodes/objective.dm:468
     public datum_objective_purge()
     {
-        name = "no mutants on shuttle";
+        name = Tt.datum_objective_purge.Text;
         explanation_text = "Ensure no nonhuman humanoid species with sapience are present aboard the escape shuttle.";
         martyr_compatible = 1;
     }
@@ -252,7 +253,7 @@ public partial class datum_objective_robot_army
     // tg: code/game/gamemodes/objective.dm:483
     public datum_objective_robot_army()
     {
-        name = "robot army";
+        name = Tt.datum_objective_robot_army.Text;
         explanation_text = "Have at least eight active cyborgs synced to you.";
         martyr_compatible = 0;
     }
@@ -265,7 +266,7 @@ public partial class datum_objective_escape
     // tg: code/game/gamemodes/objective.dm:500
     public datum_objective_escape()
     {
-        name = "escape";
+        name = Tt.datum_objective_escape.Text;
         explanation_text = "Escape on the shuttle or an escape pod alive and without being in custody.";
         team_explanation_text = "Have all members of your team escape on a shuttle or pod alive, without being in custody.";
         admin_grantable = 1;
@@ -282,7 +283,7 @@ public partial class datum_objective_escape_escape_with_identity
     // tg: code/game/gamemodes/objective.dm:514
     public datum_objective_escape_escape_with_identity()
     {
-        name = "escape with identity";
+        name = Tt.datum_objective_escape_escape_with_identity.Text;
     }
 }
 
@@ -293,7 +294,7 @@ public partial class datum_objective_survive
     // tg: code/game/gamemodes/objective.dm:559
     public datum_objective_survive()
     {
-        name = "survive";
+        name = Tt.datum_objective_survive.Text;
         explanation_text = "Stay alive until the end.";
         admin_grantable = 1;
     }
@@ -306,7 +307,7 @@ public partial class datum_objective_survive_malf
     // tg: code/game/gamemodes/objective.dm:571
     public datum_objective_survive_malf()
     {
-        name = "survive AI";
+        name = Tt.datum_objective_survive_malf.Text;
         explanation_text = "Prevent your own deactivation.";
         admin_grantable = 0;
     }
@@ -319,7 +320,7 @@ public partial class datum_objective_exile
     // tg: code/game/gamemodes/objective.dm:583
     public datum_objective_exile()
     {
-        name = "exile";
+        name = Tt.datum_objective_exile.Text;
         explanation_text = "Stay alive off station. Do not go to CentCom.";
     }
 }
@@ -331,7 +332,7 @@ public partial class datum_objective_martyr
     // tg: code/game/gamemodes/objective.dm:596
     public datum_objective_martyr()
     {
-        name = "martyr";
+        name = Tt.datum_objective_martyr.Text;
         explanation_text = "Die a glorious death.";
         admin_grantable = 1;
     }
@@ -344,7 +345,7 @@ public partial class datum_objective_nuclear
     // tg: code/game/gamemodes/objective.dm:610
     public datum_objective_nuclear()
     {
-        name = "nuclear";
+        name = Tt.datum_objective_nuclear.Text;
         explanation_text = "Destroy the station with a nuclear device.";
         martyr_compatible = 1;
         admin_grantable = 1;
@@ -365,7 +366,7 @@ public partial class datum_objective_steal_heirloom_thief
     // tg: code/modules/antagonists/obsessed/obsessed.dm:279
     public datum_objective_steal_heirloom_thief()
     {
-        name = "heirloomthief";
+        name = Tt.datum_objective_steal_heirloom_thief.Text;
     }
 }
 
@@ -376,7 +377,7 @@ public partial class datum_objective_capture
     // tg: code/game/gamemodes/objective.dm:706
     public datum_objective_capture()
     {
-        name = "capture";
+        name = Tt.datum_objective_capture.Text;
         admin_grantable = 1;
     }
 }
@@ -390,7 +391,7 @@ public partial class datum_objective_protect_object
     // tg: code/game/gamemodes/objective.dm:754
     public datum_objective_protect_object()
     {
-        name = "protect object";
+        name = Tt.datum_objective_protect_object.Text;
     }
 }
 
@@ -401,7 +402,7 @@ public partial class datum_objective_absorb
     // tg: code/game/gamemodes/objective.dm:779
     public datum_objective_absorb()
     {
-        name = "absorb";
+        name = Tt.datum_objective_absorb.Text;
         admin_grantable = 1;
     }
 }
@@ -413,7 +414,7 @@ public partial class datum_objective_absorb_most
     // tg: code/game/gamemodes/objective.dm:823
     public datum_objective_absorb_most()
     {
-        name = "absorb most";
+        name = Tt.datum_objective_absorb_most.Text;
         explanation_text = "Extract more compatible genomes than any other Changeling.";
     }
 }
@@ -425,7 +426,7 @@ public partial class datum_objective_absorb_changeling
     // tg: code/game/gamemodes/objective.dm:844
     public datum_objective_absorb_changeling()
     {
-        name = "absorb changeling";
+        name = Tt.datum_objective_absorb_changeling.Text;
         explanation_text = "Absorb another Changeling.";
     }
 }
@@ -437,7 +438,7 @@ public partial class datum_objective_destroy
     // tg: code/game/gamemodes/objective.dm:866
     public datum_objective_destroy()
     {
-        name = "destroy AI";
+        name = Tt.datum_objective_destroy.Text;
         martyr_compatible = 1;
     }
 }
@@ -452,7 +453,7 @@ public partial class datum_objective_steal_n_of_type
     // tg: code/game/gamemodes/objective.dm:899
     public datum_objective_steal_n_of_type()
     {
-        name = "steal five of";
+        name = Tt.datum_objective_steal_n_of_type.Text;
         explanation_text = "Steal some items!";
     }
 
@@ -471,7 +472,7 @@ public partial class datum_objective_steal_n_of_type_summon_guns
     // tg: code/game/gamemodes/objective.dm:927
     public datum_objective_steal_n_of_type_summon_guns()
     {
-        name = "steal guns";
+        name = Tt.datum_objective_steal_n_of_type_summon_guns.Text;
         explanation_text = "Steal at least five guns!";
         amount = 5;
     }
@@ -491,7 +492,7 @@ public partial class datum_objective_steal_n_of_type_summon_magic : datum_object
     // tg: code/game/gamemodes/objective.dm:937
     public datum_objective_steal_n_of_type_summon_magic()
     {
-        name = "steal magic";
+        name = Tt.datum_objective_steal_n_of_type_summon_magic.Text;
         explanation_text = "Steal at least five magical artefacts!";
         amount = 5;
     }
@@ -511,7 +512,7 @@ public partial class datum_objective_steal_n_of_type_organs
     // tg: code/game/gamemodes/objective.dm:963
     public datum_objective_steal_n_of_type_organs()
     {
-        name = "steal organs";
+        name = Tt.datum_objective_steal_n_of_type_organs.Text;
         explanation_text = "Steal at least 5 organic organs! They must be kept healthy.";
         amount = 5;
     }
@@ -531,7 +532,7 @@ public partial class datum_objective_custom
     // tg: code/game/gamemodes/objective.dm:991
     public datum_objective_custom()
     {
-        name = "custom";
+        name = Tt.datum_objective_custom.Text;
         admin_grantable = 1;
         no_failure = 1;
     }
@@ -644,7 +645,7 @@ public partial class datum_objective_blob_minion
     // tg: code/modules/antagonists/blob/blob_minion.dm:22
     public datum_objective_blob_minion()
     {
-        name = "protect the blob core";
+        name = Tt.datum_objective_blob_minion.Text;
         explanation_text = "Protect the blob core at all costs.";
     }
 }
@@ -667,7 +668,7 @@ public partial class datum_objective_blood_worm_kill
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:9
     public datum_objective_blood_worm_kill()
     {
-        name = "KILL";
+        name = Tt.datum_objective_blood_worm_kill.Text;
         explanation_text = "We must prevent all members of station command from escaping alive on the emergency shuttle.";
     }
 }
@@ -681,7 +682,7 @@ public partial class datum_objective_blood_worm_consume
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:27
     public datum_objective_blood_worm_consume()
     {
-        name = "CONSUME";
+        name = Tt.datum_objective_blood_worm_consume.Text;
     }
 }
 
@@ -694,7 +695,7 @@ public partial class datum_objective_blood_worm_multiply
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:42
     public datum_objective_blood_worm_multiply()
     {
-        name = "MULTIPLY";
+        name = Tt.datum_objective_blood_worm_multiply.Text;
     }
 }
 
@@ -707,7 +708,7 @@ public partial class datum_objective_blood_worm_conquer
     // tg: code/modules/antagonists/blood_worm/blood_worm_objectives.dm:57
     public datum_objective_blood_worm_conquer()
     {
-        name = "CONQUER";
+        name = Tt.datum_objective_blood_worm_conquer.Text;
     }
 }
 
@@ -729,7 +730,7 @@ public partial class datum_objective_convert_brother
     // tg: code/modules/antagonists/brother/brother.dm:318
     public datum_objective_convert_brother()
     {
-        name = "convert brother";
+        name = Tt.datum_objective_convert_brother.Text;
         explanation_text = "Convert a brainwashable person using your flash on them directly. Any handheld flash will work if you lose or break your starting flash.";
         admin_grantable = 0;
         martyr_compatible = 1;
@@ -769,7 +770,7 @@ public partial class datum_objective_accept_no_substitutes
     // tg: code/modules/antagonists/evil_clone/evil_clone.dm:37
     public datum_objective_accept_no_substitutes()
     {
-        name = "kill all clones";
+        name = Tt.datum_objective_accept_no_substitutes.Text;
         explanation_text = "Ensure that nobody with a particular name that you don't remember remains alive.";
         admin_grantable = 1;
     }
@@ -782,7 +783,7 @@ public partial class datum_objective_pick_path
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1101
     public datum_objective_pick_path()
     {
-        name = "pick a path";
+        name = Tt.datum_objective_pick_path.Text;
         explanation_text = "Pick a path to pursue.";
     }
 }
@@ -794,7 +795,7 @@ public partial class datum_objective_minor_sacrifice
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1106
     public datum_objective_minor_sacrifice()
     {
-        name = "minor sacrifice";
+        name = Tt.datum_objective_minor_sacrifice.Text;
     }
 }
 
@@ -805,7 +806,7 @@ public partial class datum_objective_major_sacrifice
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1125
     public datum_objective_major_sacrifice()
     {
-        name = "major sacrifice";
+        name = Tt.datum_objective_major_sacrifice.Text;
         target_amount = 1;
         explanation_text = "Sacrifice 1 head of staff.";
     }
@@ -818,7 +819,7 @@ public partial class datum_objective_heretic_research
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1137
     public datum_objective_heretic_research()
     {
-        name = "research";
+        name = Tt.datum_objective_heretic_research.Text;
         target_amount = 1;
     }
 }
@@ -832,7 +833,7 @@ public partial class datum_objective_heretic_summon
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1166
     public datum_objective_heretic_summon()
     {
-        name = "summon monsters";
+        name = Tt.datum_objective_heretic_summon.Text;
         target_amount = 2;
         explanation_text = "Summon 2 monsters from the Mansus into this realm.";
     }
@@ -859,7 +860,7 @@ public partial class datum_objective_heretic_trapped : datum_objective
     // tg: code/modules/antagonists/heretic/soultrapped_heretic.dm:17
     public datum_objective_heretic_trapped()
     {
-        name = "soultrapped failure";
+        name = Tt.datum_objective_heretic_trapped.Text;
         explanation_text = "Help the cult. Kill the cult. Help the crew. Kill the crew. Help your wielder. Kill your wielder. Kill everyone. Rattle your chains. Break your bindings.";
     }
 }
@@ -888,7 +889,7 @@ public partial class datum_objective_spendtime
     // tg: code/modules/antagonists/obsessed/obsessed.dm:225
     public datum_objective_spendtime()
     {
-        name = "spendtime";
+        name = Tt.datum_objective_spendtime.Text;
     }
 }
 
@@ -901,7 +902,7 @@ public partial class datum_objective_hug
     // tg: code/modules/antagonists/obsessed/obsessed.dm:242
     public datum_objective_hug()
     {
-        name = "hugs";
+        name = Tt.datum_objective_hug.Text;
     }
 }
 
@@ -914,7 +915,7 @@ public partial class datum_objective_polaroid
     // tg: code/modules/antagonists/obsessed/obsessed.dm:260
     public datum_objective_polaroid()
     {
-        name = "polaroid";
+        name = Tt.datum_objective_polaroid.Text;
     }
 }
 
@@ -927,7 +928,7 @@ public partial class datum_objective_paradox_clone_replace
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:64
     public datum_objective_paradox_clone_replace()
     {
-        name = "clone replace";
+        name = Tt.datum_objective_paradox_clone_replace.Text;
     }
 }
 
@@ -965,7 +966,7 @@ public partial class datum_objective_destroy_nation
     // tg: code/modules/antagonists/separatist/objectives.dm:2
     public datum_objective_destroy_nation()
     {
-        name = "nation destruction";
+        name = Tt.datum_objective_destroy_nation.Text;
         explanation_text = "Make sure no member of the enemy nation escapes alive!";
         team_explanation_text = "Make sure no member of the enemy nation escapes alive!";
     }

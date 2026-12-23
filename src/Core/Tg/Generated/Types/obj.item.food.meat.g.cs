@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_food_meat;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,8 +41,8 @@ public partial class obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:32
     public obj_item_food_meat_slab()
     {
-        name = "meat";
-        desc = "A slab of meat.";
+        name = Tt.obj_item_food_meat_slab.Text;
+        desc = Tt.obj_item_food_meat_slab__desc.Text;
         icon_state = "meat";
         bite_consumption = 3;
         foodtypes = 5;
@@ -63,8 +64,8 @@ public partial class obj_item_food_meat_slab_gondola
     // tg: code/modules/food_and_drinks/food/meatslab.dm:405
     public obj_item_food_meat_slab_gondola()
     {
-        name = "gondola meat";
-        desc = "According to legends of old, consuming raw gondola flesh grants one inner peace.";
+        name = Tt.obj_item_food_meat_slab_gondola.Text;
+        desc = Tt.obj_item_food_meat_slab_gondola__desc.Text;
         foodtypes = 524293;
     }
 
@@ -95,7 +96,7 @@ public partial class obj_item_food_meat_slab_human
     // tg: code/modules/food_and_drinks/food/meatslab.dm:59
     public obj_item_food_meat_slab_human()
     {
-        name = "meat";
+        name = Tt.obj_item_food_meat_slab_human.Text;
         foodtypes = 524293;
         venue_value = 50;
     }
@@ -127,7 +128,7 @@ public partial class obj_item_food_meat_slab_human_mutant_slime : obj_item_food_
     public obj_item_food_meat_slab_human_mutant_slime()
     {
         icon_state = "slimemeat";
-        desc = "Because jello wasn't offensive enough to vegans.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_slime__desc.Text;
         foodtypes = 2053;
         venue_value = 200;
         blood_decal_type = null;
@@ -150,7 +151,7 @@ public partial class obj_item_food_meat_slab_human_mutant_golem : obj_item_food_
     public obj_item_food_meat_slab_human_mutant_golem()
     {
         icon_state = "golemmeat";
-        desc = "Edible rocks, welcome to the future.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_golem__desc.Text;
         foodtypes = 1048581;
         venue_value = 200;
         blood_decal_type = null;
@@ -173,7 +174,7 @@ public partial class obj_item_food_meat_slab_human_mutant_golem_adamantine : obj
     public obj_item_food_meat_slab_human_mutant_golem_adamantine()
     {
         icon_state = "agolemmeat";
-        desc = "From the slime pen to the shell to the kitchen, science.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_golem_adamantine__desc.Text;
         foodtypes = 1048581;
     }
 }
@@ -186,7 +187,7 @@ public partial class obj_item_food_meat_slab_human_mutant_lizard
     public obj_item_food_meat_slab_human_mutant_lizard()
     {
         icon_state = "lizardmeat";
-        desc = "Delicious dino damage.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_lizard__desc.Text;
         foodtypes = 524293;
         venue_value = 100;
         starting_reagent_purity = 0.4f;
@@ -208,7 +209,7 @@ public partial class obj_item_food_meat_slab_human_mutant_plant : obj_item_food_
     public obj_item_food_meat_slab_human_mutant_plant()
     {
         icon_state = "plantmeat";
-        desc = "All the joys of healthy eating with all the fun of cannibalism.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_plant__desc.Text;
         foodtypes = 2;
         venue_value = 200;
         blood_decal_type = typeof(obj_effect_decal_cleanable_food_plant_smudge);
@@ -231,7 +232,7 @@ public partial class obj_item_food_meat_slab_human_mutant_shadow : obj_item_food
     public obj_item_food_meat_slab_human_mutant_shadow()
     {
         icon_state = "shadowmeat";
-        desc = "Ow, the edge.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_shadow__desc.Text;
         foodtypes = 524293;
         venue_value = 200;
     }
@@ -252,7 +253,7 @@ public partial class obj_item_food_meat_slab_human_mutant_fly : obj_item_food_me
     public obj_item_food_meat_slab_human_mutant_fly()
     {
         icon_state = "flymeat";
-        desc = "Nothing says tasty like maggot filled radioactive mutant flesh.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_fly__desc.Text;
         foodtypes = 787461;
         venue_value = 100;
         blood_decal_type = typeof(obj_effect_decal_cleanable_insectguts);
@@ -275,7 +276,7 @@ public partial class obj_item_food_meat_slab_human_mutant_moth : obj_item_food_m
     public obj_item_food_meat_slab_human_mutant_moth()
     {
         icon_state = "mothmeat";
-        desc = "Unpleasantly powdery and dry. Kind of pretty, though.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_moth__desc.Text;
         foodtypes = 786437;
         venue_value = 100;
     }
@@ -295,9 +296,9 @@ public partial class obj_item_food_meat_slab_human_mutant_skeleton
     // tg: code/modules/food_and_drinks/food/meatslab.dm:149
     public obj_item_food_meat_slab_human_mutant_skeleton()
     {
-        name = "bone";
+        name = Tt.obj_item_food_meat_slab_human_mutant_skeleton.Text;
         icon_state = "skeletonmeat";
-        desc = "There's a point where this needs to stop, and clearly we have passed it.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_skeleton__desc.Text;
         foodtypes = 525312;
         venue_value = 200;
         blood_decal_type = null;
@@ -318,9 +319,9 @@ public partial class obj_item_food_meat_slab_human_mutant_zombie : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatslab.dm:164
     public obj_item_food_meat_slab_human_mutant_zombie()
     {
-        name = "meat (rotten)";
+        name = Tt.obj_item_food_meat_slab_human_mutant_zombie.Text;
         icon_state = "rottenmeat";
-        desc = "Halfway to becoming fertilizer for your garden.";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_zombie__desc.Text;
         foodtypes = 527365;
     }
 
@@ -340,7 +341,7 @@ public partial class obj_item_food_meat_slab_human_mutant_ethereal : obj_item_fo
     public obj_item_food_meat_slab_human_mutant_ethereal()
     {
         icon_state = "etherealmeat";
-        desc = "So shiny you feel like ingesting it might make you shine too";
+        desc = Tt.obj_item_food_meat_slab_human_mutant_ethereal__desc.Text;
         foodtypes = 526341;
         venue_value = 100;
         blood_decal_type = null;
@@ -362,9 +363,9 @@ public partial class obj_item_food_meat_slab_synthmeat
     // tg: code/modules/food_and_drinks/food/meatslab.dm:182
     public obj_item_food_meat_slab_synthmeat()
     {
-        name = "synthmeat";
+        name = Tt.obj_item_food_meat_slab_synthmeat.Text;
         icon_state = "meat_old";
-        desc = "A synthetic slab of meat.";
+        desc = Tt.obj_item_food_meat_slab_synthmeat__desc.Text;
         foodtypes = 5;
         venue_value = 0;
         starting_reagent_purity = 0.3f;
@@ -378,9 +379,9 @@ public partial class obj_item_food_meat_slab_meatproduct
     // tg: code/modules/food_and_drinks/food/meatslab.dm:193
     public obj_item_food_meat_slab_meatproduct()
     {
-        name = "meat product";
+        name = Tt.obj_item_food_meat_slab_meatproduct.Text;
         icon_state = "meatproduct";
-        desc = "A slab of station reclaimed and chemically processed meat product.";
+        desc = Tt.obj_item_food_meat_slab_meatproduct__desc.Text;
         foodtypes = 5;
         starting_reagent_purity = 0.3f;
     }
@@ -400,7 +401,7 @@ public partial class obj_item_food_meat_slab_monkey : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:204
     public obj_item_food_meat_slab_monkey()
     {
-        name = "monkey meat";
+        name = Tt.obj_item_food_meat_slab_monkey.Text;
         foodtypes = 5;
         starting_reagent_purity = 0.3f;
     }
@@ -413,7 +414,7 @@ public partial class obj_item_food_meat_slab_bugmeat
     // tg: code/modules/food_and_drinks/food/meatslab.dm:209
     public obj_item_food_meat_slab_bugmeat()
     {
-        name = "bug meat";
+        name = Tt.obj_item_food_meat_slab_bugmeat.Text;
         icon_state = "spidermeat";
         foodtypes = 262149;
         blood_decal_type = typeof(obj_effect_decal_cleanable_insectguts);
@@ -427,8 +428,8 @@ public partial class obj_item_food_meat_slab_mouse
     // tg: code/modules/food_and_drinks/food/meatslab.dm:219
     public obj_item_food_meat_slab_mouse()
     {
-        name = "mouse meat";
-        desc = "A slab of mouse meat. Best not eat it raw.";
+        name = Tt.obj_item_food_meat_slab_mouse.Text;
+        desc = Tt.obj_item_food_meat_slab_mouse__desc.Text;
         foodtypes = 524293;
     }
 }
@@ -440,8 +441,8 @@ public partial class obj_item_food_meat_slab_corgi
     // tg: code/modules/food_and_drinks/food/meatslab.dm:228
     public obj_item_food_meat_slab_corgi()
     {
-        name = "corgi meat";
-        desc = "Tastes like... well you know...";
+        name = Tt.obj_item_food_meat_slab_corgi.Text;
+        desc = Tt.obj_item_food_meat_slab_corgi__desc.Text;
         foodtypes = 524293;
     }
 
@@ -460,8 +461,8 @@ public partial class obj_item_food_meat_slab_mothroach
     // tg: code/modules/food_and_drinks/food/meatslab.dm:238
     public obj_item_food_meat_slab_mothroach()
     {
-        name = "mothroach meat";
-        desc = "A light slab of meat.";
+        name = Tt.obj_item_food_meat_slab_mothroach.Text;
+        desc = Tt.obj_item_food_meat_slab_mothroach__desc.Text;
         foodtypes = 1029;
     }
 }
@@ -473,8 +474,8 @@ public partial class obj_item_food_meat_slab_pug
     // tg: code/modules/food_and_drinks/food/meatslab.dm:247
     public obj_item_food_meat_slab_pug()
     {
-        name = "pug meat";
-        desc = "Tastes like... well you know...";
+        name = Tt.obj_item_food_meat_slab_pug.Text;
+        desc = Tt.obj_item_food_meat_slab_pug__desc.Text;
         foodtypes = 524293;
     }
 }
@@ -486,8 +487,8 @@ public partial class obj_item_food_meat_slab_killertomato
     // tg: code/modules/food_and_drinks/food/meatslab.dm:256
     public obj_item_food_meat_slab_killertomato()
     {
-        name = "killer tomato meat";
-        desc = "A slice from a huge tomato.";
+        name = Tt.obj_item_food_meat_slab_killertomato.Text;
+        desc = Tt.obj_item_food_meat_slab_killertomato__desc.Text;
         icon_state = "tomatomeat";
         foodtypes = 32;
         blood_decal_type = typeof(obj_effect_decal_cleanable_food_tomato_smudge);
@@ -510,8 +511,8 @@ public partial class obj_item_food_meat_slab_bear
     // tg: code/modules/food_and_drinks/food/meatslab.dm:272
     public obj_item_food_meat_slab_bear()
     {
-        name = "bear meat";
-        desc = "A very manly slab of meat.";
+        name = Tt.obj_item_food_meat_slab_bear.Text;
+        desc = Tt.obj_item_food_meat_slab_bear__desc.Text;
         icon_state = "bearmeat";
         foodtypes = 5;
     }
@@ -532,8 +533,8 @@ public partial class obj_item_food_meat_slab_xeno
     // tg: code/modules/food_and_drinks/food/meatslab.dm:295
     public obj_item_food_meat_slab_xeno()
     {
-        name = "xeno meat";
-        desc = "A slab of meat.";
+        name = Tt.obj_item_food_meat_slab_xeno.Text;
+        desc = Tt.obj_item_food_meat_slab_xeno__desc.Text;
         icon_state = "xenomeat";
         bite_consumption = 4;
         foodtypes = 5;
@@ -556,8 +557,8 @@ public partial class obj_item_food_meat_slab_spider
     // tg: code/modules/food_and_drinks/food/meatslab.dm:314
     public obj_item_food_meat_slab_spider()
     {
-        name = "spider meat";
-        desc = "A slab of spider meat. That is so Kafkaesque.";
+        name = Tt.obj_item_food_meat_slab_spider.Text;
+        desc = Tt.obj_item_food_meat_slab_spider__desc.Text;
         icon_state = "spidermeat";
         foodtypes = 2053;
         blood_decal_type = typeof(obj_effect_decal_cleanable_insectguts);
@@ -579,8 +580,8 @@ public partial class obj_item_food_meat_slab_goliath
     // tg: code/modules/food_and_drinks/food/meatslab.dm:333
     public obj_item_food_meat_slab_goliath()
     {
-        name = "goliath meat";
-        desc = "A slab of goliath meat. It's not very edible now, but it cooks great in lava.";
+        name = Tt.obj_item_food_meat_slab_goliath.Text;
+        desc = Tt.obj_item_food_meat_slab_goliath__desc.Text;
         icon_state = "goliathmeat";
         foodtypes = 2053;
         foodtypes_removed_when_cooked = 2052;
@@ -602,8 +603,8 @@ public partial class obj_item_food_meat_slab_meatwheat : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:355
     public obj_item_food_meat_slab_meatwheat()
     {
-        name = "meatwheat clump";
-        desc = "This doesn't look like meat, but your standards aren't <i>that</i> high to begin with.";
+        name = Tt.obj_item_food_meat_slab_meatwheat.Text;
+        desc = Tt.obj_item_food_meat_slab_meatwheat__desc.Text;
         icon_state = "meatwheat_clump";
         bite_consumption = 4;
     }
@@ -624,8 +625,8 @@ public partial class obj_item_food_meat_slab_gorilla : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:363
     public obj_item_food_meat_slab_gorilla()
     {
-        name = "gorilla meat";
-        desc = "Much meatier than monkey meat.";
+        name = Tt.obj_item_food_meat_slab_gorilla.Text;
+        desc = Tt.obj_item_food_meat_slab_gorilla__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:365
@@ -643,9 +644,9 @@ public partial class obj_item_food_meat_slab_penguin
     // tg: code/modules/food_and_drinks/food/meatslab.dm:422
     public obj_item_food_meat_slab_penguin()
     {
-        name = "penguin meat";
+        name = Tt.obj_item_food_meat_slab_penguin.Text;
         icon_state = "birdmeat";
-        desc = "A slab of penguin meat.";
+        desc = Tt.obj_item_food_meat_slab_penguin__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:425
@@ -664,8 +665,8 @@ public partial class obj_item_food_meat_slab_rawcrab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:439
     public obj_item_food_meat_slab_rawcrab()
     {
-        name = "raw crab meat";
-        desc = "A pile of raw crab meat.";
+        name = Tt.obj_item_food_meat_slab_rawcrab.Text;
+        desc = Tt.obj_item_food_meat_slab_rawcrab__desc.Text;
         icon_state = "crabmeatraw";
         bite_consumption = 3;
         foodtypes = 5;
@@ -687,9 +688,9 @@ public partial class obj_item_food_meat_slab_chicken
     // tg: code/modules/food_and_drinks/food/meatslab.dm:468
     public obj_item_food_meat_slab_chicken()
     {
-        name = "chicken meat";
+        name = Tt.obj_item_food_meat_slab_chicken.Text;
         icon_state = "birdmeat";
-        desc = "A slab of raw chicken. Remember to wash your hands!";
+        desc = Tt.obj_item_food_meat_slab_chicken__desc.Text;
         starting_reagent_purity = 1;
     }
 
@@ -709,8 +710,8 @@ public partial class obj_item_food_meat_slab_pig
     // tg: code/modules/food_and_drinks/food/meatslab.dm:486
     public obj_item_food_meat_slab_pig()
     {
-        name = "raw pork";
-        desc = "A slab of raw pork. This little piggy went to the butcher's.";
+        name = Tt.obj_item_food_meat_slab_pig.Text;
+        desc = Tt.obj_item_food_meat_slab_pig__desc.Text;
         icon_state = "pig_meat";
         foodtypes = 524293;
         foodtypes_removed_when_cooked = 524292;
@@ -733,8 +734,8 @@ public partial class obj_item_food_meat_slab_grassfed : obj_item_food_meat_slab
     // tg: code/modules/food_and_drinks/food/meatslab.dm:503
     public obj_item_food_meat_slab_grassfed()
     {
-        name = "eco meat";
-        desc = "A slab of 100% grass fed award-winning farm meat.";
+        name = Tt.obj_item_food_meat_slab_grassfed.Text;
+        desc = Tt.obj_item_food_meat_slab_grassfed__desc.Text;
         starting_reagent_purity = 1;
     }
 
@@ -753,8 +754,8 @@ public partial class obj_item_food_meat_slab_blood_worm
     // tg: code/modules/food_and_drinks/food/meatslab.dm:513
     public obj_item_food_meat_slab_blood_worm()
     {
-        name = "blood worm meat";
-        desc = "Who thought eating this would be a good idea? At least it's juicy...";
+        name = Tt.obj_item_food_meat_slab_blood_worm.Text;
+        desc = Tt.obj_item_food_meat_slab_blood_worm__desc.Text;
         foodtypes = 786437;
         foodtypes_removed_when_cooked = 524292;
         bite_consumption = 10;
@@ -776,8 +777,8 @@ public partial class obj_item_food_meat_rawbacon
     // tg: code/modules/food_and_drinks/food/meatslab.dm:372
     public obj_item_food_meat_rawbacon()
     {
-        name = "raw piece of bacon";
-        desc = "A raw piece of bacon.";
+        name = Tt.obj_item_food_meat_rawbacon.Text;
+        desc = Tt.obj_item_food_meat_rawbacon__desc.Text;
         icon_state = "bacon";
         bite_consumption = 2;
         foodtypes = 5;
@@ -802,8 +803,8 @@ public partial class obj_item_food_meat_bacon : obj_item_food_meat
     // tg: code/modules/food_and_drinks/food/meatslab.dm:390
     public obj_item_food_meat_bacon()
     {
-        name = "piece of bacon";
-        desc = "A delicious piece of bacon.";
+        name = Tt.obj_item_food_meat_bacon.Text;
+        desc = Tt.obj_item_food_meat_bacon__desc.Text;
         icon_state = "baconcooked";
         foodtypes = 8193;
         crafting_complexity = 1;
@@ -827,8 +828,8 @@ public partial class obj_item_food_meat_crab : obj_item_food_meat
     // tg: code/modules/food_and_drinks/food/meatslab.dm:454
     public obj_item_food_meat_crab()
     {
-        name = "crab meat";
-        desc = "Some deliciously cooked crab meat.";
+        name = Tt.obj_item_food_meat_crab.Text;
+        desc = Tt.obj_item_food_meat_crab__desc.Text;
         icon_state = "crabmeat";
         foodtypes = 65536;
         crafting_complexity = 1;
@@ -851,8 +852,8 @@ public partial class obj_item_food_meat_steak
     // tg: code/modules/food_and_drinks/food/meatslab.dm:531
     public obj_item_food_meat_steak()
     {
-        name = "steak";
-        desc = "A piece of hot spicy meat.";
+        name = Tt.obj_item_food_meat_steak.Text;
+        desc = Tt.obj_item_food_meat_steak__desc.Text;
         icon_state = "meatsteak";
         foodtypes = 1;
         crafting_complexity = 1;
@@ -897,7 +898,7 @@ public partial class obj_item_food_meat_steak_plain_human_lizard : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatslab.dm:619
     public obj_item_food_meat_steak_plain_human_lizard()
     {
-        name = "lizard steak";
+        name = Tt.obj_item_food_meat_steak_plain_human_lizard.Text;
         icon_state = "birdsteak";
         foodtypes = 524289;
     }
@@ -917,8 +918,8 @@ public partial class obj_item_food_meat_steak_plain_synth : obj_item_food_meat_s
     // tg: code/modules/food_and_drinks/food/meatslab.dm:630
     public obj_item_food_meat_steak_plain_synth()
     {
-        name = "synthsteak";
-        desc = "A synthetic meat steak. It doesn't look quite right, now does it?";
+        name = Tt.obj_item_food_meat_steak_plain_synth.Text;
+        desc = Tt.obj_item_food_meat_steak_plain_synth__desc.Text;
         icon_state = "meatsteak_old";
     }
 
@@ -937,8 +938,8 @@ public partial class obj_item_food_meat_steak_plain_pig : obj_item_food_meat_ste
     // tg: code/modules/food_and_drinks/food/meatslab.dm:636
     public obj_item_food_meat_steak_plain_pig()
     {
-        name = "pork chops";
-        desc = "A pork chop. Quit bustin' my chops!";
+        name = Tt.obj_item_food_meat_steak_plain_pig.Text;
+        desc = Tt.obj_item_food_meat_steak_plain_pig__desc.Text;
         icon_state = "pigsteak";
         foodtypes = 1;
     }
@@ -958,7 +959,7 @@ public partial class obj_item_food_meat_steak_killertomato : obj_item_food_meat_
     // tg: code/modules/food_and_drinks/food/meatslab.dm:575
     public obj_item_food_meat_steak_killertomato()
     {
-        name = "killer tomato steak";
+        name = Tt.obj_item_food_meat_steak_killertomato.Text;
         foodtypes = 32;
     }
 
@@ -977,7 +978,7 @@ public partial class obj_item_food_meat_steak_bear : obj_item_food_meat_steak
     // tg: code/modules/food_and_drinks/food/meatslab.dm:580
     public obj_item_food_meat_steak_bear()
     {
-        name = "bear steak";
+        name = Tt.obj_item_food_meat_steak_bear.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:581
@@ -995,7 +996,7 @@ public partial class obj_item_food_meat_steak_xeno : obj_item_food_meat_steak
     // tg: code/modules/food_and_drinks/food/meatslab.dm:584
     public obj_item_food_meat_steak_xeno()
     {
-        name = "xeno steak";
+        name = Tt.obj_item_food_meat_steak_xeno.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:585
@@ -1013,7 +1014,7 @@ public partial class obj_item_food_meat_steak_spider : obj_item_food_meat_steak
     // tg: code/modules/food_and_drinks/food/meatslab.dm:588
     public obj_item_food_meat_steak_spider()
     {
-        name = "spider steak";
+        name = Tt.obj_item_food_meat_steak_spider.Text;
         foodtypes = 2049;
     }
 
@@ -1032,8 +1033,8 @@ public partial class obj_item_food_meat_steak_goliath
     // tg: code/modules/food_and_drinks/food/meatslab.dm:593
     public obj_item_food_meat_steak_goliath()
     {
-        name = "goliath steak";
-        desc = "A delicious, lava cooked steak.";
+        name = Tt.obj_item_food_meat_steak_goliath.Text;
+        desc = Tt.obj_item_food_meat_steak_goliath__desc.Text;
         resistance_flags = 3;
         icon_state = "goliathsteak";
         trash_type = null;
@@ -1054,7 +1055,7 @@ public partial class obj_item_food_meat_steak_gondola : obj_item_food_meat_steak
     // tg: code/modules/food_and_drinks/food/meatslab.dm:605
     public obj_item_food_meat_steak_gondola()
     {
-        name = "gondola steak";
+        name = Tt.obj_item_food_meat_steak_gondola.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:606
@@ -1072,7 +1073,7 @@ public partial class obj_item_food_meat_steak_penguin : obj_item_food_meat_steak
     // tg: code/modules/food_and_drinks/food/meatslab.dm:609
     public obj_item_food_meat_steak_penguin()
     {
-        name = "penguin steak";
+        name = Tt.obj_item_food_meat_steak_penguin.Text;
         icon_state = "birdsteak";
     }
 
@@ -1091,7 +1092,7 @@ public partial class obj_item_food_meat_steak_chicken : obj_item_food_meat_steak
     // tg: code/modules/food_and_drinks/food/meatslab.dm:614
     public obj_item_food_meat_steak_chicken()
     {
-        name = "chicken steak";
+        name = Tt.obj_item_food_meat_steak_chicken.Text;
         icon_state = "birdsteak";
     }
 
@@ -1110,7 +1111,7 @@ public partial class obj_item_food_meat_steak_meatproduct : obj_item_food_meat_s
     // tg: code/modules/food_and_drinks/food/meatslab.dm:625
     public obj_item_food_meat_steak_meatproduct()
     {
-        name = "thermally processed meat product";
+        name = Tt.obj_item_food_meat_steak_meatproduct.Text;
         icon_state = "meatproductsteak";
     }
 
@@ -1129,8 +1130,8 @@ public partial class obj_item_food_meat_steak_blood_worm : obj_item_food_meat_st
     // tg: code/modules/food_and_drinks/food/meatslab.dm:643
     public obj_item_food_meat_steak_blood_worm()
     {
-        name = "blood worm steak";
-        desc = "Now that's a bloody good steak!";
+        name = Tt.obj_item_food_meat_steak_blood_worm.Text;
+        desc = Tt.obj_item_food_meat_steak_blood_worm__desc.Text;
         foodtypes = 262145;
     }
 
@@ -1151,8 +1152,8 @@ public partial class obj_item_food_meat_rawcutlet
     // tg: code/modules/food_and_drinks/food/meatslab.dm:653
     public obj_item_food_meat_rawcutlet()
     {
-        name = "raw cutlet";
-        desc = "A raw meat cutlet.";
+        name = Tt.obj_item_food_meat_rawcutlet.Text;
+        desc = Tt.obj_item_food_meat_rawcutlet__desc.Text;
         icon_state = "rawcutlet";
         bite_consumption = 2;
         foodtypes = 5;
@@ -1204,7 +1205,7 @@ public partial class obj_item_food_meat_rawcutlet_killertomato
     // tg: code/modules/food_and_drinks/food/meatslab.dm:704
     public obj_item_food_meat_rawcutlet_killertomato()
     {
-        name = "raw killer tomato cutlet";
+        name = Tt.obj_item_food_meat_rawcutlet_killertomato.Text;
         foodtypes = 32;
         blood_decal_type = typeof(obj_effect_decal_cleanable_food_tomato_smudge);
     }
@@ -1224,7 +1225,7 @@ public partial class obj_item_food_meat_rawcutlet_bear
     // tg: code/modules/food_and_drinks/food/meatslab.dm:713
     public obj_item_food_meat_rawcutlet_bear()
     {
-        name = "raw bear cutlet";
+        name = Tt.obj_item_food_meat_rawcutlet_bear.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:714
@@ -1242,7 +1243,7 @@ public partial class obj_item_food_meat_rawcutlet_xeno
     // tg: code/modules/food_and_drinks/food/meatslab.dm:724
     public obj_item_food_meat_rawcutlet_xeno()
     {
-        name = "raw xeno cutlet";
+        name = Tt.obj_item_food_meat_rawcutlet_xeno.Text;
         blood_decal_type = typeof(obj_effect_decal_cleanable_blood_xeno);
     }
 
@@ -1261,7 +1262,7 @@ public partial class obj_item_food_meat_rawcutlet_spider
     // tg: code/modules/food_and_drinks/food/meatslab.dm:732
     public obj_item_food_meat_rawcutlet_spider()
     {
-        name = "raw spider cutlet";
+        name = Tt.obj_item_food_meat_rawcutlet_spider.Text;
         blood_decal_type = typeof(obj_effect_decal_cleanable_insectguts);
         foodtypes = 2053;
     }
@@ -1281,7 +1282,7 @@ public partial class obj_item_food_meat_rawcutlet_gondola
     // tg: code/modules/food_and_drinks/food/meatslab.dm:741
     public obj_item_food_meat_rawcutlet_gondola()
     {
-        name = "raw gondola cutlet";
+        name = Tt.obj_item_food_meat_rawcutlet_gondola.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:742
@@ -1299,7 +1300,7 @@ public partial class obj_item_food_meat_rawcutlet_penguin
     // tg: code/modules/food_and_drinks/food/meatslab.dm:748
     public obj_item_food_meat_rawcutlet_penguin()
     {
-        name = "raw penguin cutlet";
+        name = Tt.obj_item_food_meat_rawcutlet_penguin.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:749
@@ -1317,7 +1318,7 @@ public partial class obj_item_food_meat_rawcutlet_chicken
     // tg: code/modules/food_and_drinks/food/meatslab.dm:755
     public obj_item_food_meat_rawcutlet_chicken()
     {
-        name = "raw chicken cutlet";
+        name = Tt.obj_item_food_meat_rawcutlet_chicken.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:756
@@ -1335,8 +1336,8 @@ public partial class obj_item_food_meat_cutlet
     // tg: code/modules/food_and_drinks/food/meatslab.dm:768
     public obj_item_food_meat_cutlet()
     {
-        name = "cutlet";
-        desc = "A cooked meat cutlet.";
+        name = Tt.obj_item_food_meat_cutlet.Text;
+        desc = Tt.obj_item_food_meat_cutlet__desc.Text;
         icon_state = "cutlet";
         bite_consumption = 2;
         foodtypes = 1;
@@ -1383,7 +1384,7 @@ public partial class obj_item_food_meat_cutlet_killertomato : obj_item_food_meat
     // tg: code/modules/food_and_drinks/food/meatslab.dm:815
     public obj_item_food_meat_cutlet_killertomato()
     {
-        name = "killer tomato cutlet";
+        name = Tt.obj_item_food_meat_cutlet_killertomato.Text;
         foodtypes = 32;
     }
 
@@ -1402,7 +1403,7 @@ public partial class obj_item_food_meat_cutlet_bear : obj_item_food_meat_cutlet
     // tg: code/modules/food_and_drinks/food/meatslab.dm:820
     public obj_item_food_meat_cutlet_bear()
     {
-        name = "bear cutlet";
+        name = Tt.obj_item_food_meat_cutlet_bear.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:821
@@ -1420,7 +1421,7 @@ public partial class obj_item_food_meat_cutlet_xeno : obj_item_food_meat_cutlet
     // tg: code/modules/food_and_drinks/food/meatslab.dm:824
     public obj_item_food_meat_cutlet_xeno()
     {
-        name = "xeno cutlet";
+        name = Tt.obj_item_food_meat_cutlet_xeno.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:825
@@ -1438,7 +1439,7 @@ public partial class obj_item_food_meat_cutlet_spider : obj_item_food_meat_cutle
     // tg: code/modules/food_and_drinks/food/meatslab.dm:828
     public obj_item_food_meat_cutlet_spider()
     {
-        name = "spider cutlet";
+        name = Tt.obj_item_food_meat_cutlet_spider.Text;
         foodtypes = 2049;
     }
 
@@ -1457,7 +1458,7 @@ public partial class obj_item_food_meat_cutlet_gondola : obj_item_food_meat_cutl
     // tg: code/modules/food_and_drinks/food/meatslab.dm:833
     public obj_item_food_meat_cutlet_gondola()
     {
-        name = "gondola cutlet";
+        name = Tt.obj_item_food_meat_cutlet_gondola.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:834
@@ -1475,7 +1476,7 @@ public partial class obj_item_food_meat_cutlet_penguin : obj_item_food_meat_cutl
     // tg: code/modules/food_and_drinks/food/meatslab.dm:837
     public obj_item_food_meat_cutlet_penguin()
     {
-        name = "penguin cutlet";
+        name = Tt.obj_item_food_meat_cutlet_penguin.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:838
@@ -1493,7 +1494,7 @@ public partial class obj_item_food_meat_cutlet_chicken : obj_item_food_meat_cutl
     // tg: code/modules/food_and_drinks/food/meatslab.dm:841
     public obj_item_food_meat_cutlet_chicken()
     {
-        name = "chicken cutlet";
+        name = Tt.obj_item_food_meat_cutlet_chicken.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatslab.dm:842

@@ -32,14 +32,6 @@ public class KeyedTextGameplayTests
             return f();
     }
 
-    private static LocaleData Language()
-    {
-        var lang = new LocaleData { Code = "zz" };
-        lang.ReadLanguage("name = \"Test\"\nplural = \"nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\"\ngenders = \"male female neuter plural\"\n");
-        lang.AddNames(NamesFile.Parse("[\"Zq Bob\"]\nnominative = \"Зк Боб\"\ngenitive = \"Зк Боба\"\naccusative = \"Зк Боба\"\ngender = \"male\"\n"));
-        return lang;
-    }
-
     [Fact]
     public void A_client_of_another_language_gets_the_records_and_renders_its_own_text()
     {
@@ -63,6 +55,7 @@ public class KeyedTextGameplayTests
                 a.gender = "female";
                 b.name = "Zq Bob";
                 b.gender = "male";
+                to_chat(a, span_notice(I18n.T(Kicks, b, new obj_item_screwdriver_red()))); // its name is its parent type's
                 foreach (mob viewer in new[] { a, b })
                 {
                     to_chat(viewer, span_danger(I18n.T(Kicks, a, b)));
@@ -87,6 +80,8 @@ public class KeyedTextGameplayTests
             Assert.Equal(1, run.Part); // the walk asks about the whole line first, then about the text inside the span
             Assert.Equal(TextKey.HashOf("modules/mob/living/carbon/alien/larva/larva_defense/kicks"), run.Record.Key);
             Assert.Equal(new[] { (TextArgKind.Name, "Zq Ann", "female"), (TextArgKind.Name, "Zq Bob", "male") }, run.Record.Args.Select(x => (x.Kind, x.Text, x.Gender)));
+            TextRecord named = Assert.Single(Line(aliceGot, "kicks the screwdriver").Runs).Record;
+            Assert.Equal(new[] { 0UL, Anomaly.Core.Tg.Texts.types_obj_item.obj_item_screwdriver.Hash }, named.Args.Select(x => x.Key));
             TextRecord count = Assert.Single(Line(aliceGot, hand).Runs).Record;
             Assert.Equal(new[] { (TextArgKind.Number, "3"), (TextArgKind.Nested, "no power!") }, count.Args.Select(x => (x.Kind, x.Text)));
             Assert.Equal(3f, count.Args[0].Number);
@@ -104,8 +99,11 @@ public class KeyedTextGameplayTests
             Message(HandTo, "Вы отдаёте { $a1 } { $a1 ->\n    [one] монету\n   *[few] монеты\n    [many] монет\n }, и вам { $a2 }.");
             Message(NoPower, "богато");
             Message(CantReach, "не достать до { CASE($a1, \"gen\") }!");
-            LocaleData language = Language();
-            Loc.Set(language, new FluentMessages(folder, "ru", language)); // Russian plural rules
+            // Bob's name is no text of the game, so its entry is given here
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "test-names.ftl"), "bob = Зк Боб\n    .gen = Зк Боба\n    .acc = Зк Боба\n    .gender = male\n");
+            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", // Russian plural rules
+                english => english == "Zq Bob" ? ("test-names", "bob") : Loc.EntryOf(english)));
             Assert.Contains(">Zq Ann пнула Зк Боба!<", Loc.Html(kick.Html, kick.Runs));
             Assert.Contains(">Вы отдаёте 3 монеты, и вам богато.<", Loc.Html(Line(aliceGot, hand).Html, Line(aliceGot, hand).Runs));
             ServerText balloon = Line(aliceGot, "reach");

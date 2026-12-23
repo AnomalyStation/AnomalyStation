@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_atmospherics;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,8 +71,8 @@ public partial class obj_machinery_atmospherics_miner
     // tg: code/modules/atmospherics/machinery/other/miner.dm:9
     public obj_machinery_atmospherics_miner()
     {
-        name = "gas miner";
-        desc = "Gasses mined from the gas giant below (above?) flow out through this massive vent.";
+        name = Tt.obj_machinery_atmospherics_miner.Text;
+        desc = Tt.obj_machinery_atmospherics_miner__desc.Text;
         icon = Dm.resource("icons/obj/machines/atmospherics/miners.dmi");
         icon_state = "miner";
         density = 0;
@@ -89,7 +90,7 @@ public partial class obj_machinery_atmospherics_miner_n2o : obj_machinery_atmosp
     // tg: code/modules/atmospherics/machinery/other/miner.dm:149
     public obj_machinery_atmospherics_miner_n2o()
     {
-        name = Dm.text("\\improper N2O Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_n2o.Text;
         overlay_color = "#FFCCCC";
         spawn_id = typeof(datum_gas_nitrous_oxide);
     }
@@ -102,7 +103,7 @@ public partial class obj_machinery_atmospherics_miner_nitrogen : obj_machinery_a
     // tg: code/modules/atmospherics/machinery/other/miner.dm:154
     public obj_machinery_atmospherics_miner_nitrogen()
     {
-        name = Dm.text("\\improper N2 Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_nitrogen.Text;
         overlay_color = "#CCFFCC";
         spawn_id = typeof(datum_gas_nitrogen);
     }
@@ -115,7 +116,7 @@ public partial class obj_machinery_atmospherics_miner_oxygen : obj_machinery_atm
     // tg: code/modules/atmospherics/machinery/other/miner.dm:159
     public obj_machinery_atmospherics_miner_oxygen()
     {
-        name = Dm.text("\\improper O2 Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_oxygen.Text;
         overlay_color = "#007FFF";
         spawn_id = typeof(datum_gas_oxygen);
     }
@@ -128,7 +129,7 @@ public partial class obj_machinery_atmospherics_miner_plasma : obj_machinery_atm
     // tg: code/modules/atmospherics/machinery/other/miner.dm:164
     public obj_machinery_atmospherics_miner_plasma()
     {
-        name = Dm.text("\\improper Plasma Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_plasma.Text;
         overlay_color = "#FF0000";
         spawn_id = typeof(datum_gas_plasma);
     }
@@ -141,7 +142,7 @@ public partial class obj_machinery_atmospherics_miner_carbon_dioxide : obj_machi
     // tg: code/modules/atmospherics/machinery/other/miner.dm:169
     public obj_machinery_atmospherics_miner_carbon_dioxide()
     {
-        name = Dm.text("\\improper CO2 Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_carbon_dioxide.Text;
         overlay_color = "#CDCDCD";
         spawn_id = typeof(datum_gas_carbon_dioxide);
     }
@@ -154,7 +155,7 @@ public partial class obj_machinery_atmospherics_miner_bz : obj_machinery_atmosph
     // tg: code/modules/atmospherics/machinery/other/miner.dm:174
     public obj_machinery_atmospherics_miner_bz()
     {
-        name = Dm.text("\\improper BZ Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_bz.Text;
         overlay_color = "#FAFF00";
         spawn_id = typeof(datum_gas_bz);
     }
@@ -167,7 +168,7 @@ public partial class obj_machinery_atmospherics_miner_water_vapor : obj_machiner
     // tg: code/modules/atmospherics/machinery/other/miner.dm:179
     public obj_machinery_atmospherics_miner_water_vapor()
     {
-        name = Dm.text("\\improper Water Vapor Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_water_vapor.Text;
         overlay_color = "#99928E";
         spawn_id = typeof(datum_gas_water_vapor);
     }
@@ -180,7 +181,7 @@ public partial class obj_machinery_atmospherics_miner_freon : obj_machinery_atmo
     // tg: code/modules/atmospherics/machinery/other/miner.dm:184
     public obj_machinery_atmospherics_miner_freon()
     {
-        name = Dm.text("\\improper Freon Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_freon.Text;
         overlay_color = "#61edff";
         spawn_id = typeof(datum_gas_freon);
     }
@@ -193,7 +194,7 @@ public partial class obj_machinery_atmospherics_miner_halon : obj_machinery_atmo
     // tg: code/modules/atmospherics/machinery/other/miner.dm:189
     public obj_machinery_atmospherics_miner_halon()
     {
-        name = Dm.text("\\improper Halon Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_halon.Text;
         overlay_color = "#5f0085";
         spawn_id = typeof(datum_gas_halon);
     }
@@ -206,7 +207,7 @@ public partial class obj_machinery_atmospherics_miner_healium : obj_machinery_at
     // tg: code/modules/atmospherics/machinery/other/miner.dm:194
     public obj_machinery_atmospherics_miner_healium()
     {
-        name = Dm.text("\\improper Healium Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_healium.Text;
         overlay_color = "#da4646";
         spawn_id = typeof(datum_gas_healium);
     }
@@ -219,7 +220,7 @@ public partial class obj_machinery_atmospherics_miner_hydrogen : obj_machinery_a
     // tg: code/modules/atmospherics/machinery/other/miner.dm:199
     public obj_machinery_atmospherics_miner_hydrogen()
     {
-        name = Dm.text("\\improper Hydrogen Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_hydrogen.Text;
         overlay_color = "#ffffff";
         spawn_id = typeof(datum_gas_hydrogen);
     }
@@ -232,7 +233,7 @@ public partial class obj_machinery_atmospherics_miner_hypernoblium : obj_machine
     // tg: code/modules/atmospherics/machinery/other/miner.dm:204
     public obj_machinery_atmospherics_miner_hypernoblium()
     {
-        name = Dm.text("\\improper Hypernoblium Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_hypernoblium.Text;
         overlay_color = "#00f7ff";
         spawn_id = typeof(datum_gas_hypernoblium);
     }
@@ -245,7 +246,7 @@ public partial class obj_machinery_atmospherics_miner_miasma : obj_machinery_atm
     // tg: code/modules/atmospherics/machinery/other/miner.dm:209
     public obj_machinery_atmospherics_miner_miasma()
     {
-        name = Dm.text("\\improper Miasma Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_miasma.Text;
         overlay_color = "#395806";
         spawn_id = typeof(datum_gas_miasma);
     }
@@ -258,7 +259,7 @@ public partial class obj_machinery_atmospherics_miner_nitrium : obj_machinery_at
     // tg: code/modules/atmospherics/machinery/other/miner.dm:214
     public obj_machinery_atmospherics_miner_nitrium()
     {
-        name = Dm.text("\\improper Nitrium Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_nitrium.Text;
         overlay_color = "#752b00";
         spawn_id = typeof(datum_gas_nitrium);
     }
@@ -271,7 +272,7 @@ public partial class obj_machinery_atmospherics_miner_pluoxium : obj_machinery_a
     // tg: code/modules/atmospherics/machinery/other/miner.dm:219
     public obj_machinery_atmospherics_miner_pluoxium()
     {
-        name = Dm.text("\\improper Pluoxium Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_pluoxium.Text;
         overlay_color = "#4b54a3";
         spawn_id = typeof(datum_gas_pluoxium);
     }
@@ -284,7 +285,7 @@ public partial class obj_machinery_atmospherics_miner_proto_nitrate : obj_machin
     // tg: code/modules/atmospherics/machinery/other/miner.dm:224
     public obj_machinery_atmospherics_miner_proto_nitrate()
     {
-        name = Dm.text("\\improper Proto-Nitrate Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_proto_nitrate.Text;
         overlay_color = "#00571d";
         spawn_id = typeof(datum_gas_proto_nitrate);
     }
@@ -297,7 +298,7 @@ public partial class obj_machinery_atmospherics_miner_tritium : obj_machinery_at
     // tg: code/modules/atmospherics/machinery/other/miner.dm:229
     public obj_machinery_atmospherics_miner_tritium()
     {
-        name = Dm.text("\\improper Tritium Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_tritium.Text;
         overlay_color = "#15ff00";
         spawn_id = typeof(datum_gas_tritium);
     }
@@ -310,7 +311,7 @@ public partial class obj_machinery_atmospherics_miner_zauker : obj_machinery_atm
     // tg: code/modules/atmospherics/machinery/other/miner.dm:234
     public obj_machinery_atmospherics_miner_zauker()
     {
-        name = Dm.text("\\improper Zauker Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_zauker.Text;
         overlay_color = "#022e00";
         spawn_id = typeof(datum_gas_zauker);
     }
@@ -323,7 +324,7 @@ public partial class obj_machinery_atmospherics_miner_helium : obj_machinery_atm
     // tg: code/modules/atmospherics/machinery/other/miner.dm:239
     public obj_machinery_atmospherics_miner_helium()
     {
-        name = Dm.text("\\improper Helium Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_helium.Text;
         overlay_color = "#022e00";
         spawn_id = typeof(datum_gas_helium);
     }
@@ -336,7 +337,7 @@ public partial class obj_machinery_atmospherics_miner_antinoblium : obj_machiner
     // tg: code/modules/atmospherics/machinery/other/miner.dm:244
     public obj_machinery_atmospherics_miner_antinoblium()
     {
-        name = Dm.text("\\improper Antinoblium Gas Miner");
+        name = Tt.obj_machinery_atmospherics_miner_antinoblium.Text;
         overlay_color = "#022e00";
         spawn_id = typeof(datum_gas_antinoblium);
     }

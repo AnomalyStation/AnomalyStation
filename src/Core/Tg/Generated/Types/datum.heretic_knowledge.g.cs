@@ -6,14 +6,15 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_heretic_knowledge;
 
 namespace Anomaly.Core.Tg;
 
 // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:13 (the vars the hand-written class does not declare)
 public partial class datum_heretic_knowledge
 {
-    public string name = "Basic knowledge"; // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:15
-    public string desc = "Basic knowledge of forbidden arts."; // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:17
+    public string name = Tt.datum_heretic_knowledge.Text; // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:15
+    public string desc = Tt.datum_heretic_knowledge__desc.Text; // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:17
     public string transmute_text = ""; // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:19
     public string notice = ""; // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:21
     public object gain_text; // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:23
@@ -65,8 +66,8 @@ public partial class datum_heretic_knowledge_curse_paralysis
     public datum_heretic_knowledge_curse_paralysis()
     {
         abstract_type = typeof(datum_heretic_knowledge_curse_paralysis);
-        name = "Curse of Paralysis";
-        desc = "Casts a curse of immobility on a crew member.<br>While cursed, the victim will be unable to walk. You can additionally supply an item that a victim has touched or is covered in the victim's blood to make the curse last longer.";
+        name = Tt.datum_heretic_knowledge_curse_paralysis.Text;
+        desc = Tt.datum_heretic_knowledge_curse_paralysis__desc.Text;
         transmute_text = "Transmute a hatchet, and both a left and right leg.";
         gain_text = "The flesh of humanity is weak. Make them bleed. Show them their fragility.";
         duration = 3000;
@@ -84,8 +85,8 @@ public partial class datum_heretic_knowledge_curse_corrosion
     public datum_heretic_knowledge_curse_corrosion()
     {
         abstract_type = typeof(datum_heretic_knowledge_curse_corrosion);
-        name = "Curse of Corrosion";
-        desc = "Cast a curse of sickness on a crew member.<br>While cursed, the victim will repeatedly vomit while their organs will take constant damage. You can additionally supply an item that a victim has touched or is covered in the victim's blood to make the curse last longer.";
+        name = Tt.datum_heretic_knowledge_curse_corrosion.Text;
+        desc = Tt.datum_heretic_knowledge_curse_corrosion__desc.Text;
         transmute_text = "Transmute a pair of wirecutters, a pool of vomit, and a heart.";
         gain_text = "The body of humanity is temporary. Their weaknesses cannot be stopped, like iron falling to rust. Show them all.";
         duration = 1800;
@@ -105,7 +106,7 @@ public partial class datum_heretic_knowledge_curse_transmutation
     public datum_heretic_knowledge_curse_transmutation()
     {
         abstract_type = typeof(datum_heretic_knowledge_curse_transmutation);
-        name = "Curse of Transmutation";
+        name = Tt.datum_heretic_knowledge_curse_transmutation.Text;
         duration = 0;
         curse_color = 0;
     }
@@ -119,7 +120,7 @@ public partial class datum_heretic_knowledge_curse_indulgence
     public datum_heretic_knowledge_curse_indulgence()
     {
         abstract_type = typeof(datum_heretic_knowledge_curse_indulgence);
-        name = "Curse of Indulgence";
+        name = Tt.datum_heretic_knowledge_curse_indulgence.Text;
         duration = 4800;
         curse_color = "#800000";
     }
@@ -154,8 +155,8 @@ public partial class datum_heretic_knowledge_spell_ash_passage : datum_heretic_k
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:90
     public datum_heretic_knowledge_spell_ash_passage()
     {
-        name = "Ashen Passage";
-        desc = "Grants you Ashen Passage, a spell that lets you phase out of reality, allowing you to traverse a short distance, passing though any walls.";
+        name = Tt.datum_heretic_knowledge_spell_ash_passage.Text;
+        desc = Tt.datum_heretic_knowledge_spell_ash_passage__desc.Text;
         gain_text = "He knew how to walk between the planes.";
         action_to_add = typeof(datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash);
         cost = 2;
@@ -173,8 +174,8 @@ public partial class datum_heretic_knowledge_spell_fire_blast : datum_heretic_kn
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:102
     public datum_heretic_knowledge_spell_fire_blast()
     {
-        name = "Volcano Blast";
-        desc = "Grants you Volcano Blast, a spell that - after a short charge - fires off a beam of energy at a nearby enemy, setting them on fire and burning them. If they do not extinguish themselves, the beam will continue to another target.";
+        name = Tt.datum_heretic_knowledge_spell_fire_blast.Text;
+        desc = Tt.datum_heretic_knowledge_spell_fire_blast__desc.Text;
         gain_text = "No fire was hot enough to rekindle them. No fire was bright enough to save them. No fire is eternal.";
         action_to_add = typeof(datum_action_cooldown_spell_charged_beam_fire_blast);
         cost = 2;
@@ -192,8 +193,8 @@ public partial class datum_heretic_knowledge_spell_flame_birth : datum_heretic_k
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:175
     public datum_heretic_knowledge_spell_flame_birth()
     {
-        name = "Nightwatcher's Rebirth";
-        desc = "Grants you Nightwatcher's Rebirth, a spell that extinguishes you and burns all nearby heathens who are currently on fire, healing you for every victim afflicted.<br>If any victims afflicted are in critical condition, they will also instantly die.";
+        name = Tt.datum_heretic_knowledge_spell_flame_birth.Text;
+        desc = Tt.datum_heretic_knowledge_spell_flame_birth__desc.Text;
         gain_text = "The fire was inescapable, and yet, life remained in his charred body. The Nightwatcher was a particular man, always watching.";
         action_to_add = typeof(datum_action_cooldown_spell_aoe_fiery_rebirth);
         cost = 2;
@@ -212,8 +213,8 @@ public partial class datum_heretic_knowledge_spell_realignment : datum_heretic_k
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:98
     public datum_heretic_knowledge_spell_realignment()
     {
-        name = "Realignment";
-        desc = "Grants you Realignment, a spell that wil realign your body rapidly for a short period.<br>During this process, you will rapidly regenerate stamina and quickly recover from stuns, however, you will be unable to attack.<br>This spell can be cast in rapid succession, but doing so will increase the cooldown.";
+        name = Tt.datum_heretic_knowledge_spell_realignment.Text;
+        desc = Tt.datum_heretic_knowledge_spell_realignment__desc.Text;
         gain_text = "In the flurry of death, he found peace within himself. Despite insurmountable odds, he forged on.";
         action_to_add = typeof(datum_action_cooldown_spell_realignment);
         cost = 2;
@@ -230,8 +231,8 @@ public partial class datum_heretic_knowledge_spell_wolves_among_sheep
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:194
     public datum_heretic_knowledge_spell_wolves_among_sheep()
     {
-        name = "Wolves Among Sheep";
-        desc = "Alters the fabric of reality, conjuring a magical arena impassable to outsiders, all participants are trapped and immune to any form of crowd control or environmental hazards; trapped participants are granted a Blade and are unable to leave or jaunt until they score a critical hit. Knocking combatant into critical condition partially restore the Heretic's health.";
+        name = Tt.datum_heretic_knowledge_spell_wolves_among_sheep.Text;
+        desc = Tt.datum_heretic_knowledge_spell_wolves_among_sheep__desc.Text;
         gain_text = "Shadows crawl across the room, casting every chair, table and console into the looming shape of another traitorous hand. I have made an enemy of all, and peace will never be known to me again. I have shattered bonds and severed all alliances. In this truth, I know now the fragility of comradery. My enemies will be all, divided.";
         cost = 2;
         action_to_add = typeof(datum_action_cooldown_spell_wolves_among_sheep);
@@ -250,8 +251,8 @@ public partial class datum_heretic_knowledge_spell_furious_steel
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:326
     public datum_heretic_knowledge_spell_furious_steel()
     {
-        name = "Furious Steel";
-        desc = "Grants you Furious Steel, a targeted spell. Using it will summon three orbiting blades around you.<br>These blades will protect you from all attacks, but are consumed on use.<br>You can click to fire the blades at a target, dealing damage and causing bleeding.";
+        name = Tt.datum_heretic_knowledge_spell_furious_steel.Text;
+        desc = Tt.datum_heretic_knowledge_spell_furious_steel__desc.Text;
         gain_text = "Without thinking, I took the knife of a fallen soldier and threw with all my might. My aim was true! The Torn Champion smiled at their first taste of agony, and with a nod, their blades became my own.";
         action_to_add = typeof(datum_action_cooldown_spell_pointed_projectile_furious_steel);
         cost = 2;
@@ -277,8 +278,8 @@ public partial class datum_heretic_knowledge_spell_cosmic_runes : datum_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:76
     public datum_heretic_knowledge_spell_cosmic_runes()
     {
-        name = "Cosmic Runes";
-        desc = "Grants you Cosmic Runes, a spell that creates two runes linked with each other for easy teleportation. Only the entity activating the rune will get transported, and it can be used by anyone without a star mark. However, people with a star mark will get transported along with another person using the rune.";
+        name = Tt.datum_heretic_knowledge_spell_cosmic_runes.Text;
+        desc = Tt.datum_heretic_knowledge_spell_cosmic_runes__desc.Text;
         gain_text = "The distant stars crept into my dreams, roaring and screaming without reason. I spoke, and heard my own words echoed back.";
         action_to_add = typeof(datum_action_cooldown_spell_cosmic_rune);
         cost = 2;
@@ -294,8 +295,8 @@ public partial class datum_heretic_knowledge_spell_star_blast : datum_heretic_kn
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:88
     public datum_heretic_knowledge_spell_star_blast()
     {
-        name = "Star Blast";
-        desc = "Fires a projectile that moves very slowly, raising a short-lived wall of cosmic fields where it goes. Anyone hit by the projectile will receive burn damage, a knockdown, and give people in a three tile range a star mark.";
+        name = Tt.datum_heretic_knowledge_spell_star_blast.Text;
+        desc = Tt.datum_heretic_knowledge_spell_star_blast__desc.Text;
         gain_text = "The Beast was behind me now at all times, with each sacrifice words of affirmation coursed through me.";
         action_to_add = typeof(datum_action_cooldown_spell_pointed_projectile_star_blast);
         cost = 2;
@@ -313,8 +314,8 @@ public partial class datum_heretic_knowledge_spell_star_touch : datum_heretic_kn
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:114
     public datum_heretic_knowledge_spell_star_touch()
     {
-        name = "Star Touch";
-        desc = "Grants you Star Touch, a spell which places a star mark upon your target and creates a cosmic field at your feet and to the turfs next to you. Targets which already have a star mark will be forced to sleep for 4 seconds. When the victim is hit it also creates a beam that burns them. The beam lasts a minute, until the beam is obstructed or until a new target has been found.";
+        name = Tt.datum_heretic_knowledge_spell_star_touch.Text;
+        desc = Tt.datum_heretic_knowledge_spell_star_touch__desc.Text;
         gain_text = "After waking in a cold sweat I felt a palm on my scalp, a sigil burned onto me. My veins now emitted a strange purple glow, the Beast knows I will surpass its expectations.";
         action_to_add = typeof(datum_action_cooldown_spell_touch_star_touch);
         cost = 2;
@@ -332,8 +333,8 @@ public partial class datum_heretic_knowledge_spell_cosmic_expansion : datum_here
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:220
     public datum_heretic_knowledge_spell_cosmic_expansion()
     {
-        name = "Cosmic Expansion";
-        desc = "Grants you Cosmic Expansion, a spell that creates a 5x5 area of cosmic fields around you. Nearby beings will also receive a star mark.";
+        name = Tt.datum_heretic_knowledge_spell_cosmic_expansion.Text;
+        desc = Tt.datum_heretic_knowledge_spell_cosmic_expansion__desc.Text;
         gain_text = "The ground now shook beneath me. The Beast inhabited me, and their voice was intoxicating.";
         action_to_add = typeof(datum_action_cooldown_spell_conjure_cosmic_expansion);
         cost = 2;
@@ -351,8 +352,8 @@ public partial class datum_heretic_knowledge_spell_flesh_surgery : datum_heretic
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:216
     public datum_heretic_knowledge_spell_flesh_surgery()
     {
-        name = "Knitting of Flesh";
-        desc = "Grants you the spell Knit Flesh.<br>This spell allows you to remove organs from victims without requiring a lengthy surgery.<br>This process is much longer if the target is not dead.<br>This spell also allows you to heal your minions and summons, or restore failing organs to acceptable status.";
+        name = Tt.datum_heretic_knowledge_spell_flesh_surgery.Text;
+        desc = Tt.datum_heretic_knowledge_spell_flesh_surgery__desc.Text;
         gain_text = "But they were not out of my reach for long. With every step, the screams grew, until at last I learned that they could be silenced.";
         action_to_add = typeof(datum_action_cooldown_spell_touch_flesh_surgery);
         cost = 2;
@@ -368,8 +369,8 @@ public partial class datum_heretic_knowledge_spell_burglar_finesse : datum_heret
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:193
     public datum_heretic_knowledge_spell_burglar_finesse()
     {
-        name = "Burglar's Finesse";
-        desc = "Grants you Burglar's Finesse, a single-target spell that puts a random item from the victims backpack into your hand.";
+        name = Tt.datum_heretic_knowledge_spell_burglar_finesse.Text;
+        desc = Tt.datum_heretic_knowledge_spell_burglar_finesse__desc.Text;
         gain_text = "Consorting with Burglar spirits is frowned upon, but a Steward will always want to learn about new doors.";
         action_to_add = typeof(datum_action_cooldown_spell_pointed_burglar_finesse);
         cost = 2;
@@ -394,8 +395,8 @@ public partial class datum_heretic_knowledge_spell_caretaker_refuge
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:219
     public datum_heretic_knowledge_spell_caretaker_refuge()
     {
-        name = "Caretaker's Last Refuge";
-        desc = "Gives you a spell that makes you transparent and not dense.<br>While the spell is active, you cannot use your hands or other spells, and you are immune to slowdown. You are fully invincible but unable to harm anything. ";
+        name = Tt.datum_heretic_knowledge_spell_caretaker_refuge.Text;
+        desc = Tt.datum_heretic_knowledge_spell_caretaker_refuge__desc.Text;
         gain_text = "Jealously, the Guard and the Hound hunted me. But I unlocked my form, and was but a haze, untouchable.";
         action_to_add = typeof(datum_action_cooldown_spell_caretaker);
         cost = 2;
@@ -414,8 +415,8 @@ public partial class datum_heretic_knowledge_spell_mind_gate : datum_heretic_kno
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:92
     public datum_heretic_knowledge_spell_mind_gate()
     {
-        name = "Mind Gate";
-        desc = "Grants you Mind Gate, a spell which mutes, deafens, blinds, inflicts hallucinations, confusion, oxygen loss and brain damage to its target over 10 seconds.<br>Casting the spell causes brain damage.";
+        name = Tt.datum_heretic_knowledge_spell_mind_gate.Text;
+        desc = Tt.datum_heretic_knowledge_spell_mind_gate__desc.Text;
         gain_text = "My mind swings open like a gate, and its insight will let me perceive the truth.";
         action_to_add = typeof(datum_action_cooldown_spell_pointed_mind_gate);
         cost = 2;
@@ -433,8 +434,8 @@ public partial class datum_heretic_knowledge_spell_moon_parade : datum_heretic_k
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:143
     public datum_heretic_knowledge_spell_moon_parade()
     {
-        name = "Lunar Parade";
-        desc = "Grants you Lunar Parade, a spell that - after a short charge - fires a projectile.<br>Anyone hit by it is forced to join the parade, following the projectile while suffering hallucinations.";
+        name = Tt.datum_heretic_knowledge_spell_moon_parade.Text;
+        desc = Tt.datum_heretic_knowledge_spell_moon_parade__desc.Text;
         gain_text = "The music like a reflection of the soul compelled them, like moths to a flame they followed";
         action_to_add = typeof(datum_action_cooldown_spell_pointed_projectile_moon_parade);
         notice = "There is no cap to the number of charges on the spell from applying Moonlight Amulets.";
@@ -455,8 +456,8 @@ public partial class datum_heretic_knowledge_spell_moon_ringleader : datum_heret
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:185
     public datum_heretic_knowledge_spell_moon_ringleader()
     {
-        name = "Ringleaders Rise";
-        desc = "Grants you Ringleaders Rise, an AoE spell that deals brain damage and causes hallucinations, scaling with sanity.";
+        name = Tt.datum_heretic_knowledge_spell_moon_ringleader.Text;
+        desc = Tt.datum_heretic_knowledge_spell_moon_ringleader__desc.Text;
         gain_text = "I grabbed his hand and we rose, those who saw the truth rose with us. The ringleader pointed up and the dim light of truth illuminated us further.";
         notice = "There is no cap to the number of charges on the spell from applying Moonlight Amulets.";
         action_to_add = typeof(datum_action_cooldown_spell_aoe_moon_ringleader);
@@ -478,8 +479,8 @@ public partial class datum_heretic_knowledge_spell_rust_charge : datum_heretic_k
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:107
     public datum_heretic_knowledge_spell_rust_charge()
     {
-        name = "Rust Charge";
-        desc = "Allows you to muster a mighty charge while standing on rusted tile.<br>As you charge, you will spread rust, destroy any rusted objects, and deal high damage to anyone you collide with.";
+        name = Tt.datum_heretic_knowledge_spell_rust_charge.Text;
+        desc = Tt.datum_heretic_knowledge_spell_rust_charge__desc.Text;
         gain_text = "The hills sparkled now, as I neared them my mind began to wander. I quickly regained my resolve and pushed forward, this last leg would be the most treacherous.";
         action_to_add = typeof(datum_action_cooldown_mob_cooldown_charge_rust);
         cost = 2;
@@ -495,8 +496,8 @@ public partial class datum_heretic_knowledge_spell_rust_construction : datum_her
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:118
     public datum_heretic_knowledge_spell_rust_construction()
     {
-        name = "Rust Construction";
-        desc = "Grants you Rust Construction, a spell that allows you to raise a wall out of a rusted floor.<br>Anyone overtop the wall will be throw aside (or upwards) and sustain damage.";
+        name = Tt.datum_heretic_knowledge_spell_rust_construction.Text;
+        desc = Tt.datum_heretic_knowledge_spell_rust_construction__desc.Text;
         gain_text = "Images of foreign and ominous structures began to dance in my mind. Covered head to toe in thick rust, they no longer looked man made. Or perhaps they never were in the first place.";
         action_to_add = typeof(datum_action_cooldown_spell_pointed_rust_construction);
         cost = 2;
@@ -514,8 +515,8 @@ public partial class datum_heretic_knowledge_spell_area_conversion
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:145
     public datum_heretic_knowledge_spell_area_conversion()
     {
-        name = "Aggressive Spread";
-        desc = "Grants you Aggressive Spread, a spell that spreads rust to nearby surfaces.<br>Already rusted surfaces are destroyed.<br>Improves the rusting abilities of non rust-heretics.";
+        name = Tt.datum_heretic_knowledge_spell_area_conversion.Text;
+        desc = Tt.datum_heretic_knowledge_spell_area_conversion__desc.Text;
         gain_text = "All wise men know well not to visit the Rusted Hills... Yet the Blacksmith's tale was inspiring.";
         action_to_add = typeof(datum_action_cooldown_spell_aoe_rust_conversion);
         cost = 2;
@@ -542,8 +543,8 @@ public partial class datum_heretic_knowledge_spell_entropic_plume : datum_hereti
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:178
     public datum_heretic_knowledge_spell_entropic_plume()
     {
-        name = "Entropic Plume";
-        desc = "Grants you Entropic Plume, a spell that releases a vexing wave of Rust.<br>Blinds, poisons, and inflicts Amok on any heathen it hits, causing them to strike at friend or foe wildly.<br>Also rusts and destroys and surfaces it hits and improves the rusting abilities of non-rust heretics.";
+        name = Tt.datum_heretic_knowledge_spell_entropic_plume.Text;
+        desc = Tt.datum_heretic_knowledge_spell_entropic_plume__desc.Text;
         gain_text = "The corrosion was unstoppable. The rust was unpleasable. The Blacksmith was gone, and you hold their blade. Champions of hope, the Rustbringer is nigh!";
         action_to_add = typeof(datum_action_cooldown_spell_cone_staggered_entropic_plume);
         cost = 2;
@@ -562,8 +563,8 @@ public partial class datum_heretic_knowledge_spell_basic
     // tg: code/modules/antagonists/heretic/knowledge/starting_lore.dm:20
     public datum_heretic_knowledge_spell_basic()
     {
-        name = "Break of Dawn";
-        desc = "Starts your journey into the Mansus.<br>Grants you the Mansus Grasp, a powerful and upgradable disabling spell.";
+        name = Tt.datum_heretic_knowledge_spell_basic.Text;
+        desc = Tt.datum_heretic_knowledge_spell_basic__desc.Text;
         action_to_add = typeof(datum_action_cooldown_spell_touch_mansus_grasp);
         cost = 0;
         is_starting_knowledge = 1;
@@ -581,8 +582,8 @@ public partial class datum_heretic_knowledge_spell_void_phase : datum_heretic_kn
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:91
     public datum_heretic_knowledge_spell_void_phase()
     {
-        name = "Void Phase";
-        desc = "Grants you Void Phase, a long range targeted teleport spell.<br>Causes damage to heathens around your original and target destination.";
+        name = Tt.datum_heretic_knowledge_spell_void_phase.Text;
+        desc = Tt.datum_heretic_knowledge_spell_void_phase__desc.Text;
         gain_text = "The entity calls themself the Aristocrat. They effortlessly walk through air like nothing - leaving a harsh, cold breeze in their wake. They disappear, and I am left in the blizzard.";
         action_to_add = typeof(datum_action_cooldown_spell_pointed_void_phase);
         cost = 2;
@@ -601,8 +602,8 @@ public partial class datum_heretic_knowledge_spell_void_pull : datum_heretic_kno
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:172
     public datum_heretic_knowledge_spell_void_pull()
     {
-        name = "Void Pull";
-        desc = "Grants you Void Pull, a spell that pulls all nearby heathens towards you, stunning them briefly.";
+        name = Tt.datum_heretic_knowledge_spell_void_pull.Text;
+        desc = Tt.datum_heretic_knowledge_spell_void_pull__desc.Text;
         gain_text = "All is fleeting, but what else stays? I'm close to ending what was started. The Aristocrat reveals themselves to me again. They tell me I am late. Their pull is immense, I cannot turn back.";
         action_to_add = typeof(datum_action_cooldown_spell_aoe_void_pull);
         cost = 2;
@@ -623,8 +624,8 @@ public partial class datum_heretic_knowledge_spell_space_phase
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:6
     public datum_heretic_knowledge_spell_space_phase()
     {
-        name = "Space Phase";
-        desc = "Grants you Space Phase, a spell that allows you to move freely through space.<br>You can only phase in and out when you are on a space or misc turf.";
+        name = Tt.datum_heretic_knowledge_spell_space_phase.Text;
+        desc = Tt.datum_heretic_knowledge_spell_space_phase__desc.Text;
         gain_text = "You feel like your body can move through space as if you where dust.";
         action_to_add = typeof(datum_action_cooldown_spell_jaunt_space_crawl);
         cost = 2;
@@ -644,8 +645,8 @@ public partial class datum_heretic_knowledge_spell_cloak_of_shadows
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:291
     public datum_heretic_knowledge_spell_cloak_of_shadows()
     {
-        name = "Cloak of Shadow";
-        desc = "Grants you the spell Cloak of Shadow.<br>This spell will completely conceal your identity in a purple smoke for three minutes, assisting you in keeping secrecy.";
+        name = Tt.datum_heretic_knowledge_spell_cloak_of_shadows.Text;
+        desc = Tt.datum_heretic_knowledge_spell_cloak_of_shadows__desc.Text;
         notice = "Can only be cast if you have a Living Heart.";
         action_to_add = typeof(datum_action_cooldown_spell_shadow_cloak);
         cost = 1;
@@ -662,8 +663,8 @@ public partial class datum_heretic_knowledge_spell_opening_blast : datum_heretic
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:63
     public datum_heretic_knowledge_spell_opening_blast()
     {
-        name = "Wave Of Desperation";
-        desc = "Grants you Wave Of Desperation, a spell which can only be cast while restrained.<br>It removes your restraints, repels and knocks down adjacent people, and applies the Mansus Grasp to everything nearby.";
+        name = Tt.datum_heretic_knowledge_spell_opening_blast.Text;
+        desc = Tt.datum_heretic_knowledge_spell_opening_blast__desc.Text;
         gain_text = "My shackles undone in dark fury, their feeble bindings crumble before my power.";
         action_to_add = typeof(datum_action_cooldown_spell_aoe_wave_of_desperation);
         cost = 2;
@@ -721,8 +722,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_ash
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:49
     public datum_heretic_knowledge_limited_amount_starting_base_ash()
     {
-        name = "Nightwatcher's Secret";
-        desc = "Opens up the Path of Ash to you.<br>Allows you to create a Ashen Blades. You can only create two at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_ash.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_ash__desc.Text;
         transmute_text = "Transmute a match and a knife.";
         gain_text = "The City Guard know their watch. If you ask them at night, they may tell you about the ashy lantern.";
         research_tree_icon_path = Dm.resource("icons/obj/weapons/khopesh.dmi");
@@ -747,8 +748,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_blade
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:54
     public datum_heretic_knowledge_limited_amount_starting_base_blade()
     {
-        name = "The Cutting Edge";
-        desc = "Opens up the Path of Blades to you.<br>Allows you to create Sundered Blades. You can create up to four at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_blade.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_blade__desc.Text;
         transmute_text = "Transmute a knife with one bar of silver or titanium.";
         gain_text = "Our great ancestors forged swords and practiced sparring on the eve of great battles.";
         limit = 4;
@@ -774,8 +775,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_cosmic
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:51
     public datum_heretic_knowledge_limited_amount_starting_base_cosmic()
     {
-        name = "Eternal Gate";
-        desc = "Opens up the Path of Cosmos to you.<br>Allows you to create Cosmic Blades. You can only create two at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_cosmic.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_cosmic__desc.Text;
         transmute_text = "Transmute a sheet of plasma and a knife.";
         gain_text = "A nebula appeared in the sky, its infernal birth shone upon me. This was the start of a great transcendence.";
         research_tree_icon_path = Dm.resource("icons/obj/weapons/khopesh.dmi");
@@ -800,8 +801,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_flesh
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:53
     public datum_heretic_knowledge_limited_amount_starting_base_flesh()
     {
-        name = "Principle of Hunger";
-        desc = "Opens up the Path of Flesh to you.<br>Allows you to create Bloody Blades. You can only create three at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_flesh.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_flesh__desc.Text;
         transmute_text = "Transmute a knife and a pool of blood.";
         gain_text = "Hundreds of us starved, but not me... I found strength in my greed.";
         limit = 3;
@@ -827,8 +828,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_lock
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:49
     public datum_heretic_knowledge_limited_amount_starting_base_lock()
     {
-        name = "A Steward's Secret";
-        desc = "Opens up the Path of Lock to you.<br>Allows you to create Key Blades. You can only create two at a time and they function as fast crowbars. In addition, they can fit into utility belts.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_lock.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_lock__desc.Text;
         transmute_text = "Transmute a knife and a crowbar.";
         gain_text = "The Locked Labyrinth leads to freedom. But only the trapped Stewards know the correct path.";
         limit = 2;
@@ -854,8 +855,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_moon
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:55
     public datum_heretic_knowledge_limited_amount_starting_base_moon()
     {
-        name = "Moonlight Troupe";
-        desc = "Opens up the Path of Moon to you.<br>Allows you to create Lunar Blades. You can only create two at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_moon.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_moon__desc.Text;
         transmute_text = "Transmute 2 sheets of glass and a knife.";
         gain_text = "Under the light of the moon the laughter echoes.";
         research_tree_icon_path = Dm.resource("icons/obj/weapons/khopesh.dmi");
@@ -880,8 +881,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_rust
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:54
     public datum_heretic_knowledge_limited_amount_starting_base_rust()
     {
-        name = "Blacksmith's Tale";
-        desc = "Opens up the Path of Rust to you.<br>Allows you to create Rusty Blades. You can only create two at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_rust.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_rust__desc.Text;
         transmute_text = "Transmute a knife with any trash item.";
         gain_text = "\"Let me tell you a story\", said the Blacksmith, as he gazed deep into his rusty blade.";
         research_tree_icon_path = Dm.resource("icons/obj/weapons/khopesh.dmi");
@@ -906,8 +907,8 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_void
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:51
     public datum_heretic_knowledge_limited_amount_starting_base_void()
     {
-        name = "Glimmer of Winter";
-        desc = "Opens up the Path of Void to you.<br>Allows you to create Void Blades. You can only create two at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_starting_base_void.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_starting_base_void__desc.Text;
         transmute_text = "Transmute a knife in sub-zero temperatures.";
         gain_text = "I feel a shimmer in the air, the air around me gets colder. I start to realize the emptiness of existence. Something's watching me.";
         research_tree_icon_path = Dm.resource("icons/obj/weapons/khopesh.dmi");
@@ -932,8 +933,8 @@ public partial class datum_heretic_knowledge_limited_amount_flesh_ghoul
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:131
     public datum_heretic_knowledge_limited_amount_flesh_ghoul()
     {
-        name = "Imperfect Ritual";
-        desc = "Enchant a corpse into a Voiceless Dead. The corpse does not need to have a soul.<br>Voiceless Dead are mute ghouls and only have 50 health, but can use Bloody Blades effectively. You can only create two at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_flesh_ghoul.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_flesh_ghoul__desc.Text;
         transmute_text = "Transmute a corpse and a poppy.";
         gain_text = "I found notes of a dark ritual, unfinished... yet still, I pushed forward.";
         limit = 2;
@@ -957,8 +958,8 @@ public partial class datum_heretic_knowledge_limited_amount_concierge_rite : dat
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:160
     public datum_heretic_knowledge_limited_amount_concierge_rite()
     {
-        name = "Concierge's Rite";
-        desc = "Author a Labyrinth Handbook.<br>It can materialize a barricade at range that only you and people resistant to magic can pass.<br>Has 5 charges which regenerate over time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_concierge_rite.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_concierge_rite__desc.Text;
         transmute_text = "Transmute a crayon, a wooden plank, and a multitool.";
         gain_text = "The Concierge scribbled my name into the Handbook. \"Welcome to your new home, fellow Steward.\"";
         cost = 2;
@@ -983,8 +984,8 @@ public partial class datum_heretic_knowledge_limited_amount_risen_corpse
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:64
     public datum_heretic_knowledge_limited_amount_risen_corpse()
     {
-        name = "Shattered Ritual";
-        desc = "Enchant a corpse into a Shattered Risen.<br>Shattered Risen are strong ghouls that have 125 health, but cannot hold items, instead having two brutal weapons for hands. You can only create one at a time.";
+        name = Tt.datum_heretic_knowledge_limited_amount_risen_corpse.Text;
+        desc = Tt.datum_heretic_knowledge_limited_amount_risen_corpse__desc.Text;
         transmute_text = "Transmute a corpse with a soul, a pair of latex or nitrile gloves.";
         gain_text = "I witnessed a cold, rending force drag this corpse back to near-life. When it moves, it crunches like broken glass. Its hands are no longer recognizable as human - each clenched fist contains a brutal nest of sharp bone-shards instead.";
         limit = 1;
@@ -1021,8 +1022,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_ash
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:159
     public datum_heretic_knowledge_blade_upgrade_ash()
     {
-        name = "Fiery Blade";
-        desc = "Your blade now lights enemies ablaze on attack.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_ash.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_ash__desc.Text;
         gain_text = "He returned, blade in hand, he swung and swung as the ash fell from the skies. His city, the people he swore to watch... and watch he did, as they all burnt to cinders.";
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
         research_tree_icon_state = "blade_upgrade_ash";
@@ -1039,8 +1040,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_blade
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:231
     public datum_heretic_knowledge_blade_upgrade_blade()
     {
-        name = "Empowered Blades";
-        desc = "Attacking someone with a Sundered Blade in both hands will now deliver a blow with both at once, dealing two attacks in rapid succession.<br>The second blow will be slightly weaker.<br>You are able to infuse your mansus grasp directly into your blades, and your blades are more effective against structures.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_blade.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_blade__desc.Text;
         gain_text = "I found him cleaved in twain, halves locked in a duel without end; a flurry of blades, neither hitting their mark, for the Champion was indomitable.";
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
         research_tree_icon_state = "blade_upgrade_blade";
@@ -1064,8 +1065,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_cosmic
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:129
     public datum_heretic_knowledge_blade_upgrade_cosmic()
     {
-        name = "Cosmic Blade";
-        desc = "Your blade now star marks your victims, and allows you to attack star marked heathens from further away. Your attacks will chain bonus damage to up to two previous victims. The combo is reset after two seconds without making an attack, or if you attack someone already marked. If you combo three attacks you will receive a cosmic trail and increase your combo timer up to ten seconds.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_cosmic.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_cosmic__desc.Text;
         gain_text = "The Beast took my blades in their hand, I kneeled and felt a sharp pain. The blades now glistened with fragmented power. I fell to the ground and wept at the beast's feet.";
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
         research_tree_icon_state = "blade_upgrade_cosmos";
@@ -1081,8 +1082,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_flesh
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:261
     public datum_heretic_knowledge_blade_upgrade_flesh()
     {
-        name = "Bleeding Steel";
-        desc = "Your Bloody Blade now causes enemies to bleed heavily on attack.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_flesh.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_flesh__desc.Text;
         gain_text = "The Uncanny Man was not alone. They led me to the Marshal. I finally began to understand. And then, blood rained from the heavens.";
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
         research_tree_icon_state = "blade_upgrade_flesh";
@@ -1098,8 +1099,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_flesh_lock
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:206
     public datum_heretic_knowledge_blade_upgrade_flesh_lock()
     {
-        name = "Opening Blade";
-        desc = "Your blade has a chance to cause a weeping avulsion on attack.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_flesh_lock.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_flesh_lock__desc.Text;
         gain_text = "The Pilgrim-Surgeon was not an Steward. Nonetheless, its blades and sutures proved a match for their keys.";
         wound_type = typeof(datum_wound_slash_flesh_critical);
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
@@ -1114,8 +1115,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_moon
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:158
     public datum_heretic_knowledge_blade_upgrade_moon()
     {
-        name = "Moonlight Blade";
-        desc = "Your blade now deals brain damage, causes random hallucinations and does sanity damage.<br>Deals more brain damage if your victim is insane or unconscious.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_moon.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_moon__desc.Text;
         gain_text = "His wit was sharp as a blade, cutting through the lie to bring us joy.";
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
         research_tree_icon_state = "blade_upgrade_moon";
@@ -1129,8 +1130,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_rust
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:162
     public datum_heretic_knowledge_blade_upgrade_rust()
     {
-        name = "Toxic Blade";
-        desc = "Your Rusty Blade now disgusts enemies on attack.<br>Allows you to rust Titanium and Plastitanium.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_rust.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_rust__desc.Text;
         gain_text = "The Blacksmith hands you their blade. \"The Blade will guide you through the flesh, should you let it.\" The heavy rust weights it down. You stare deeply into it. The Rusted Hills call for you, now.";
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
         research_tree_icon_state = "blade_upgrade_rust";
@@ -1144,8 +1145,8 @@ public partial class datum_heretic_knowledge_blade_upgrade_void
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:186
     public datum_heretic_knowledge_blade_upgrade_void()
     {
-        name = "Seeking Blade";
-        desc = "Your blade now freezes enemies.<br>Additionally, you can now attack distant marked targets with your Void Blade, teleporting directly next to them.";
+        name = Tt.datum_heretic_knowledge_blade_upgrade_void.Text;
+        desc = Tt.datum_heretic_knowledge_blade_upgrade_void__desc.Text;
         gain_text = "Fleeting memories, fleeting feet. I mark my way with frozen blood upon the snow. Covered and forgotten.";
         research_tree_icon_path = Dm.resource("icons/ui_icons/antags/heretic/knowledge.dmi");
         research_tree_icon_state = "blade_upgrade_void";
@@ -1172,8 +1173,8 @@ public partial class datum_heretic_knowledge_summon_raw_prophet : datum_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:243
     public datum_heretic_knowledge_summon_raw_prophet()
     {
-        name = "Raw Ritual";
-        desc = "Summon a Raw Prophet.<br>Raw Prophets have a greatly increased sight range and x-ray vision, as well as a long range jaunt and the ability to link minds to communicate with ease, but are very fragile and weak in combat.";
+        name = Tt.datum_heretic_knowledge_summon_raw_prophet.Text;
+        desc = Tt.datum_heretic_knowledge_summon_raw_prophet__desc.Text;
         transmute_text = "Transmute a pair of eyes, a left arm, and a pool of blood.";
         gain_text = "I could not continue alone. I was able to summon The Uncanny Man to help me see more. The screams... once constant, now silenced by their wretched appearance. Nothing was out of reach.";
         mob_to_summon = typeof(mob_living_basic_heretic_summon_raw_prophet);
@@ -1196,8 +1197,8 @@ public partial class datum_heretic_knowledge_summon_stalker : datum_heretic_know
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:280
     public datum_heretic_knowledge_summon_stalker()
     {
-        name = "Lonely Ritual";
-        desc = "Summon a Stalker.<br>Stalkers can jaunt, release EMPs, shapeshift into animals or automatons, and are strong in combat.";
+        name = Tt.datum_heretic_knowledge_summon_stalker.Text;
+        desc = Tt.datum_heretic_knowledge_summon_stalker__desc.Text;
         transmute_text = "Transmute a tail of any kind, a stomach, a tongue, a pen and a piece of paper.";
         gain_text = "I was able to combine my greed and desires to summon an eldritch beast I had never seen before. An ever shapeshifting mass of flesh, it knew well my goals. The Marshal approved.";
         mob_to_summon = typeof(mob_living_basic_heretic_summon_stalker);
@@ -1221,8 +1222,8 @@ public partial class datum_heretic_knowledge_summon_rusty : datum_heretic_knowle
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:6
     public datum_heretic_knowledge_summon_rusty()
     {
-        name = "Rusted Ritual";
-        desc = "Summon a Rust Walker.<br>Rust Walkers excel at spreading rust and are moderately strong in combat.";
+        name = Tt.datum_heretic_knowledge_summon_rusty.Text;
+        desc = Tt.datum_heretic_knowledge_summon_rusty__desc.Text;
         transmute_text = "Transmute a pool of vomit, some cable coil, and 10 sheets of iron.";
         gain_text = "I combined my knowledge of creation with my desire for corruption. The Marshal knew my name, and the Rusted Hills echoed out.";
         mob_to_summon = typeof(mob_living_basic_heretic_summon_rust_walker);
@@ -1246,8 +1247,8 @@ public partial class datum_heretic_knowledge_summon_maid_in_mirror : datum_heret
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:22
     public datum_heretic_knowledge_summon_maid_in_mirror()
     {
-        name = "Maid in the Mirror";
-        desc = "Summon a Maid in the Mirror.<br>Maid in the Mirrors are decent combatants that can become incorporeal by phasing in and out of the mirror realm, serving as powerful scouts and ambushers. Their attacks also apply a stack of void chill.";
+        name = Tt.datum_heretic_knowledge_summon_maid_in_mirror.Text;
+        desc = Tt.datum_heretic_knowledge_summon_maid_in_mirror__desc.Text;
         transmute_text = "Transmute five sheets of glass, any suit, and a pair of lungs.";
         gain_text = "Within each reflection, lies a gateway into an unimaginable world of colors never seen and people never met. The ascent is glass, and the walls are knives. Each step is blood, if you do not have a guide.";
         cost = 2;
@@ -1271,8 +1272,8 @@ public partial class datum_heretic_knowledge_summon_ashy : datum_heretic_knowled
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:42
     public datum_heretic_knowledge_summon_ashy()
     {
-        name = "Ashen Ritual";
-        desc = "Summon an Ash Spirit.<br>Ash Spirits have a short range jaunt and the ability to cause bleeding in foes at range. They also have the ability to create a ring of fire around themselves for a length of time.<br>They have a low amount of health, but will passively recover given enough time to do so.";
+        name = Tt.datum_heretic_knowledge_summon_ashy.Text;
+        desc = Tt.datum_heretic_knowledge_summon_ashy__desc.Text;
         transmute_text = "Transmute a pool of ash, a book, and a bonfire.";
         gain_text = "I combined my principle of hunger with my desire for destruction. The Marshal knew my name, and the Nightwatcher gazed on.";
         mob_to_summon = typeof(mob_living_basic_heretic_summon_ash_spirit);
@@ -1296,8 +1297,8 @@ public partial class datum_heretic_knowledge_summon_fire_shark : datum_heretic_k
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:164
     public datum_heretic_knowledge_summon_fire_shark()
     {
-        name = "Scorching Shark";
-        desc = "Summon a Fire Shark.<br>Fire Sharks are fast and strong in groups, but fragile to non-burning damage.<br>They also inject phlogiston on attack and spawn plasma on death.";
+        name = Tt.datum_heretic_knowledge_summon_fire_shark.Text;
+        desc = Tt.datum_heretic_knowledge_summon_fire_shark__desc.Text;
         transmute_text = "Transmute a pool of ash, a liver, and a sheet of plasma.";
         gain_text = "The cradle of the nebula was cold, but not dead. Light and heat flits even through the deepest darkness, and is hunted by its own predators.";
         mob_to_summon = typeof(mob_living_basic_heretic_summon_fire_shark);
@@ -1324,8 +1325,8 @@ public partial class datum_heretic_knowledge_knowledge_ritual
     // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:668
     public datum_heretic_knowledge_knowledge_ritual()
     {
-        name = "Ritual of Knowledge";
-        desc = "A randomly generated transmutation ritual that rewards knowledge points and can only be completed once.";
+        name = Tt.datum_heretic_knowledge_knowledge_ritual.Text;
+        desc = Tt.datum_heretic_knowledge_knowledge_ritual__desc.Text;
         notice = "This can only be completed once.";
         gain_text = "Everything can be a key to unlocking the secrets behind the Gates. I must be wary and wise.";
         abstract_type = typeof(datum_heretic_knowledge_knowledge_ritual);
@@ -1367,8 +1368,8 @@ public partial class datum_heretic_knowledge_ultimate_ash_final
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:190
     public datum_heretic_knowledge_ultimate_ash_final()
     {
-        name = "Ashlord's Rite";
-        desc = "The ascension ritual of the Path of Ash.<br>When completed, you become a harbinger of flames, gaining two abilites.<br>Cascade, which causes a massive, growing ring of fire around you, and Oath of Flame, causing you to passively create a ring of flames as you walk.<br>You will also become immune to flames, space, and similar environmental hazards.";
+        name = Tt.datum_heretic_knowledge_ultimate_ash_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_ash_final__desc.Text;
         transmute_text = "Transmute 3 burning or husked corpses.";
         gain_text = "The Watch is dead, the Nightwatcher burned with it. Yet his fire burns evermore, for the Nightwatcher brought forth the rite to mankind! His gaze continues, as now I am one with the flames, WITNESS MY ASCENSION, THE ASHY LANTERN BLAZES ONCE MORE!";
         ascension_achievement = typeof(datum_award_achievement_misc_ash_ascension);
@@ -1384,8 +1385,8 @@ public partial class datum_heretic_knowledge_ultimate_blade_final
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:358
     public datum_heretic_knowledge_ultimate_blade_final()
     {
-        name = "Maelstrom of Silver";
-        desc = "The ascension ritual of the Path of Blades.<br>When completed, you will be surrounded in a constant, regenerating orbit of blades. These blades will protect you from all attacks, but are consumed on use.<br>Your Furious Steel spell will also have a shorter cooldown.<br>Additionally, you become a master of combat, gaining full wound immunity and the ability to shrug off short stuns.<br>Your Sundered Blades deal bonus damage and heal you on attack for a portion of the damage dealt.";
+        name = Tt.datum_heretic_knowledge_ultimate_blade_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_blade_final__desc.Text;
         transmute_text = "Transmute three corpses with either no head or a split skull.";
         gain_text = "The Torn Champion is freed! I will become the blade reunited, and with my greater ambition, I AM UNMATCHED! A STORM OF STEEL AND SILVER IS UPON US! WITNESS MY ASCENSION!";
         ascension_achievement = typeof(datum_award_achievement_misc_blade_ascension);
@@ -1401,8 +1402,8 @@ public partial class datum_heretic_knowledge_ultimate_cosmic_final
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:232
     public datum_heretic_knowledge_ultimate_cosmic_final()
     {
-        name = "Creators's Gift";
-        desc = "The ascension ritual of the Path of Cosmos.<br>When completed, you become the owner of a Star Gazer. You will be able to command the Star Gazer with Alt+click. You can also give it commands through speech.<br>The Star Gazer is a strong ally who can even break down reinforced walls. The Star Gazer has an aura that will heal you and damage opponents.<br>Star Touch can now teleport you to the Star Gazer when activated in your hand.<br>Your cosmic expansion spell and your blades also become greatly empowered.";
+        name = Tt.datum_heretic_knowledge_ultimate_cosmic_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_cosmic_final__desc.Text;
         transmute_text = "Transmute three corpses with a star mark on them.";
         gain_text = "The Beast held out its hand, I grabbed hold and they pulled me to them. Their body was towering, but it seemed so small and feeble after all their tales compiled in my head. I clung on to them, they would protect me, and I would protect it. I closed my eyes with my head laid against their form. I was safe. WITNESS MY ASCENSION!";
         ascension_achievement = typeof(datum_award_achievement_misc_cosmic_ascension);
@@ -1418,8 +1419,8 @@ public partial class datum_heretic_knowledge_ultimate_flesh_final
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:301
     public datum_heretic_knowledge_ultimate_flesh_final()
     {
-        name = "Priest's Final Hymn";
-        desc = "The ascension ritual of the Path of Flesh.<br>When completed, you gain the ability to shed your human form and become the Lord of the Night, a supremely powerful creature. Just the act of transforming causes nearby heathens great fear and trauma.<br>While in the Lord of the Night form, you can consume arms to heal and regain segments.<br>Additionally, you can summon three times as many Ghouls and Voiceless Dead, and can create unlimited blades to arm them all.";
+        name = Tt.datum_heretic_knowledge_ultimate_flesh_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_flesh_final__desc.Text;
         transmute_text = "Transmute four corpses.";
         gain_text = "With the Marshal's knowledge, my power had peaked. The throne was open to claim. Men of this world, hear me, for the time has come! The Marshal guides my army! Reality will bend to THE LORD OF THE NIGHT or be unraveled! WITNESS MY ASCENSION!";
         ascension_achievement = typeof(datum_award_achievement_misc_flesh_ascension);
@@ -1442,8 +1443,8 @@ public partial class datum_heretic_knowledge_ultimate_lock_final
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:239
     public datum_heretic_knowledge_ultimate_lock_final()
     {
-        name = "Unlock the Labyrinth";
-        desc = "The ascension ritual of the Path of Knock. When completed, you gain the ability to transform into empowered eldritch creatures and your keyblades will become even deadlier. In addition, you will create a tear to the Labyrinth's heart; a tear in reality located at the site of this ritual. Eldritch creatures will endlessly pour from this rift who are bound to obey your instructions.";
+        name = Tt.datum_heretic_knowledge_ultimate_lock_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_lock_final__desc.Text;
         transmute_text = "Transmute three corpses without organs in their torso.";
         gain_text = "The Stewards guided me, and I guided them. My foes were the Locks and my blades were the Key! The Labyrinth will be Locked no more, and freedom will be ours! WITNESS US!";
         ascension_achievement = typeof(datum_award_achievement_misc_lock_ascension);
@@ -1466,8 +1467,8 @@ public partial class datum_heretic_knowledge_ultimate_moon_final
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:201
     public datum_heretic_knowledge_ultimate_moon_final()
     {
-        name = "The Last Act";
-        desc = "The ascension ritual of the Path of Moon.<br>When completed, you become a harbinger of madness gaining and aura of passive sanity decrease, crewmembers with low enough sanity will be converted into acolytes.<br>1/5th of the crew will turn into acolytes and follow your command, they will all receive moonlight amulets.";
+        name = Tt.datum_heretic_knowledge_ultimate_moon_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_moon_final__desc.Text;
         transmute_text = "Transmute 3 corpses with more than 50 brain damage.";
         gain_text = "We dived down towards the crowd, his soul splitting off in search of greater venture for where the Ringleader had started the parade, I shall continue it unto the suns demise WITNESS MY ASCENSION, THE MOON SMILES ONCE MORE AND FOREVER MORE IT SHALL!";
         ascension_achievement = typeof(datum_award_achievement_misc_moon_ascension);
@@ -1486,8 +1487,8 @@ public partial class datum_heretic_knowledge_ultimate_rust_final
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:195
     public datum_heretic_knowledge_ultimate_rust_final()
     {
-        name = "Rustbringer's Oath";
-        desc = "The ascension ritual of the Path of Rust.<br>When completed, the ritual site will endlessly spread rust onto any surface, stopping for nothing.<br>Additionally, you will become extremely resilient on rust, healing at triple the rate and becoming immune to many effects and dangers  You will be able to rust almost anything upon ascending.";
+        name = Tt.datum_heretic_knowledge_ultimate_rust_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_rust_final__desc.Text;
         transmute_text = "Transmute 3 corpses on the bridge of the station.";
         gain_text = "Champion of rust. Corruptor of steel. Fear the dark, for the RUSTBRINGER has come! The Blacksmith forges ahead! Rusted Hills, CALL MY NAME! WITNESS MY ASCENSION!";
         ascension_achievement = typeof(datum_award_achievement_misc_rust_ascension);
@@ -1507,8 +1508,8 @@ public partial class datum_heretic_knowledge_ultimate_void_final
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:297
     public datum_heretic_knowledge_ultimate_void_final()
     {
-        name = "Waltz at the End of Time";
-        desc = "The ascension ritual of the Path of Void.<br>When completed, causes a violent storm of void snow to assault the station, freezing and damaging heathens. Those nearby will be silenced and frozen even quicker.<br>Additionally, you will become immune to the effects of space.";
+        name = Tt.datum_heretic_knowledge_ultimate_void_final.Text;
+        desc = Tt.datum_heretic_knowledge_ultimate_void_final__desc.Text;
         transmute_text = "Transmute three corpses in sub-zero temperatures.";
         gain_text = "The world falls into darkness. I stand in an empty plane, small flakes of ice fall from the sky. The Aristocrat stands before me, beckoning. We will play a waltz to the whispers of dying reality, as the world is destroyed before our eyes. The void will return all to nothing, WITNESS MY ASCENSION!";
         ascension_achievement = typeof(datum_award_achievement_misc_void_ascension);
@@ -1524,8 +1525,8 @@ public partial class datum_heretic_knowledge_armor
     // tg: code/modules/antagonists/heretic/knowledge/heretic_armor_knowledge.dm:2
     public datum_heretic_knowledge_armor()
     {
-        name = "Armorer's Ritual";
-        desc = "Create a set of Eldritch Armor. Eldritch Armor provides great protection while also acting as a focus when hooded.";
+        name = Tt.datum_heretic_knowledge_armor.Text;
+        desc = Tt.datum_heretic_knowledge_armor__desc.Text;
         transmute_text = "Transmute a table (or a suit) and a mask.";
         gain_text = "The Rusted Hills welcomed the Blacksmith in their generosity. And the Blacksmith returned their generosity in kind.";
         abstract_type = typeof(datum_heretic_knowledge_armor);
@@ -1551,7 +1552,7 @@ public partial class datum_heretic_knowledge_armor_ash : datum_heretic_knowledge
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:115
     public datum_heretic_knowledge_armor_ash()
     {
-        desc = "Create a Scorched Mantle.<br>It provides completes protection from fire, and is able to produce more flames passively.";
+        desc = Tt.datum_heretic_knowledge_armor_ash__desc.Text;
         transmute_text = "Transmute a table (or a suit), a mask and a match.";
         gain_text = "The Watch remain as they fell, crumbling away from sight. Yet the winds blowing through the city call them back to service, dust kicked into the air, a drifting silhouette of the fallen.";
         research_tree_icon_state = "ash_armor";
@@ -1573,7 +1574,7 @@ public partial class datum_heretic_knowledge_armor_blade : datum_heretic_knowled
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:180
     public datum_heretic_knowledge_armor_blade()
     {
-        desc = "Create a Shattered Panoply.<br>Provides baton resistance and shock insulation while worn.";
+        desc = Tt.datum_heretic_knowledge_armor_blade__desc.Text;
         transmute_text = "Transmute a table (or a suit), a mask and a sheet of titanium or silver.";
         gain_text = "The echoing, directionless cacophony of violence reverberates about me. Even as the Champion's steel panoply was torn from their form, each piece craves purpose still, seeking to intercept unseen or imagined attackers.";
         research_tree_icon_state = "blade_armor";
@@ -1595,7 +1596,7 @@ public partial class datum_heretic_knowledge_armor_cosmic : datum_heretic_knowle
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:100
     public datum_heretic_knowledge_armor_cosmic()
     {
-        desc = "Create a Starwoven Cloak.<br>Grants protection from the hazards of space while granting to the user the ability to levitate at will.";
+        desc = Tt.datum_heretic_knowledge_armor_cosmic__desc.Text;
         transmute_text = "Transmute a table (or a suit), a mask and a sheet of plasma.";
         gain_text = "Like radiant cords, the stars shone in union across the silken shape of a billowing cloak, that at once does and does not drape my shoulders. The eyes of the Beast rested upon me, and through me.";
         research_tree_icon_state = "cosmic_armor";
@@ -1617,7 +1618,7 @@ public partial class datum_heretic_knowledge_armor_flesh : datum_heretic_knowled
     // tg: code/modules/antagonists/heretic/knowledge/flesh_lore.dm:228
     public datum_heretic_knowledge_armor_flesh()
     {
-        desc = "Create a Writhing Embrace.<br>It grants you the ability to detect the health condition of other living (and non-living) and an aura that slowly heals your summons.";
+        desc = Tt.datum_heretic_knowledge_armor_flesh__desc.Text;
         transmute_text = "Transmute a table (or a suit), a mask and a pool of blood.";
         gain_text = "I tugged these wretched, slothing things about me, like one might a warm blanket. With eyes-not-mine, they will witness. With teeth-not-mine, they will clench. With limbs-not-mine, they will break.";
         research_tree_icon_state = "flesh_armor";
@@ -1639,7 +1640,7 @@ public partial class datum_heretic_knowledge_armor_lock : datum_heretic_knowledg
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:178
     public datum_heretic_knowledge_armor_lock()
     {
-        desc = "Create a Shifting Guise.<br>It grants you camouflage from cameras, hides your identity, voice and muffles your footsteps.";
+        desc = Tt.datum_heretic_knowledge_armor_lock__desc.Text;
         transmute_text = "Transmute a table (or a suit), a mask and a crowbar.";
         gain_text = "While stewards are known to the Concierge, they still consort between one another and with outsiders under shaded cloaks and drawn hoods. Familiarity is treachery, even to oneself.";
         research_tree_icon_state = "lock_armor";
@@ -1661,7 +1662,7 @@ public partial class datum_heretic_knowledge_armor_moon : datum_heretic_knowledg
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:127
     public datum_heretic_knowledge_armor_moon()
     {
-        desc = "Create a Resplendant Regalia.<br>While worn, renders you fully immune to disabling effects While worn, pacifies you, while also rendering you fully immune to disabling effects and converting all forms of damage into brain damage.";
+        desc = Tt.datum_heretic_knowledge_armor_moon__desc.Text;
         gain_text = "Trails of light and mirth flowed from every arm of this magnificent attire. The troupe twirled in irridescent cascades, dazzling onlookers with the truth they sought. I observed, basking in the light, to find my self.";
         notice = "Despite the robe's pacifying effect, you can still use your Moon Blades, provided you ALSO wear a Moonlight Amulet.";
         transmute_text = "Transmute a table (or a suit), a mask and two sheets of glass.";
@@ -1684,7 +1685,7 @@ public partial class datum_heretic_knowledge_armor_rust : datum_heretic_knowledg
     // tg: code/modules/antagonists/heretic/knowledge/rust_lore.dm:131
     public datum_heretic_knowledge_armor_rust()
     {
-        desc = "Create a Salvaged Remains.<br>Has extra armor, tackle resistance and syringe immunity while standing on rust.";
+        desc = Tt.datum_heretic_knowledge_armor_rust__desc.Text;
         transmute_text = "Transmute a table (or a suit), a mask and any trash item.";
         gain_text = "From beneath warped scrap, the Blacksmith pulls forth an ancient fabric. \"Whatever this once stood for is lost. So now, we give it new purpose.\"";
         research_tree_icon_state = "rust_armor";
@@ -1706,7 +1707,7 @@ public partial class datum_heretic_knowledge_armor_void
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:145
     public datum_heretic_knowledge_armor_void()
     {
-        desc = "Create a Hollow Weave.<br>This armor will periodically nullify attacks and grant you a short stealth camouflage to reposition yourself.";
+        desc = Tt.datum_heretic_knowledge_armor_void__desc.Text;
         transmute_text = "Transmute a table (or a suit) and a mask in sub-zero temperatures.";
         gain_text = "Stepping through the cold air, I am shocked by a new sensation. Thousands of almost imperceivable threads cling to my form. I am left adrift with every step. Even as I hear the crunch of snow as I plant my foot to the ground, I feel nothing.";
         research_tree_icon_state = "void_armor";
@@ -1728,8 +1729,8 @@ public partial class datum_heretic_knowledge_nightwatchers_lantern
     // tg: code/modules/antagonists/heretic/knowledge/ash_lore.dm:129
     public datum_heretic_knowledge_nightwatchers_lantern()
     {
-        name = "Nightwatcher's Lantern";
-        desc = "Create a burning lantern.<br>A burning lantern is a bright light that damages the eyes and eventually confuses those who witness it for too long. The effect is reduced for those with protective eyewear, and strengthened if the burning lantern is the only nearby source of light.";
+        name = Tt.datum_heretic_knowledge_nightwatchers_lantern.Text;
+        desc = Tt.datum_heretic_knowledge_nightwatchers_lantern__desc.Text;
         transmute_text = "Transmute a lamp, lantern, or seclight, a pair of eyes, a flash, and four lit candles.";
         gain_text = "The Nightwatcher did not venture out in the dark. That was foolish, even the Watch knew that. Their lantern burned with a light that could burn the sun.";
         cost = 2;
@@ -1755,8 +1756,8 @@ public partial class datum_heretic_knowledge_duel_stance
     // tg: code/modules/antagonists/heretic/knowledge/blade_lore.dm:113
     public datum_heretic_knowledge_duel_stance()
     {
-        name = "Stance of the Torn Champion";
-        desc = "Grants resilience to blood loss from wounds and immunity to having your limbs dismembered.<br>Additionally, when damaged below 50% of your maximum health, you gain increased resistance to gaining wounds and resistance to slowdown.";
+        name = Tt.datum_heretic_knowledge_duel_stance.Text;
+        desc = Tt.datum_heretic_knowledge_duel_stance__desc.Text;
         gain_text = "In time, it was he who stood alone among the bodies of his former comrades, awash in blood, none of it his own. He was without rival, equal, or purpose.";
         cost = 2;
         research_tree_icon_path = Dm.resource("icons/effects/blood.dmi");
@@ -1773,8 +1774,8 @@ public partial class datum_heretic_knowledge_key_ring
     // tg: code/modules/antagonists/heretic/knowledge/lock_lore.dm:126
     public datum_heretic_knowledge_key_ring()
     {
-        name = "Key Keeper's Burden";
-        desc = "Enchants an ID card into an Eldritch Card.<br>Hit a pair of airlocks with it to create a pair of portals, which will teleport you between them, but teleport non-heretics randomly. You can ctrl-click the card to invert this behavior for created portals. Each card may only sustain a single pair of portals at the same time.<br>It also functions and appears the same as a regular ID Card. Attacking it with a normal ID card consumes it and gains its access, and you can use it in-hand to change its appearance to a card you fused.";
+        name = Tt.datum_heretic_knowledge_key_ring.Text;
+        desc = Tt.datum_heretic_knowledge_key_ring__desc.Text;
         transmute_text = "Transmute a wallet, an iron rod, and an ID card.";
         gain_text = "The Keeper sneered. \"These plastic rectangles are a mockery of keys, and I curse every door that desires them.\"";
         cost = 2;
@@ -1798,8 +1799,8 @@ public partial class datum_heretic_knowledge_moon_amulet : datum_heretic_knowled
     // tg: code/modules/antagonists/heretic/knowledge/moon_lore.dm:105
     public datum_heretic_knowledge_moon_amulet()
     {
-        name = "Moonlight Amulet";
-        desc = "Sculpt a Moonlight Amulet.<br>If the item is used on someone with low sanity, they go berserk - attacking anyone nearby. If their sanity isn't low enough, it decreases their mood.<br>Wearing yourself this will heal your brain damage and grant you the ability to see heathens through walls, but makes your blades harmless - instead damaging their mind directly.";
+        name = Tt.datum_heretic_knowledge_moon_amulet.Text;
+        desc = Tt.datum_heretic_knowledge_moon_amulet__desc.Text;
         transmute_text = "Transmute 2 sheets of glass, a heart and a tie.";
         gain_text = "At the head of the parade he stood, the moon condensed into one mass, a reflection of the soul.";
         cost = 2;
@@ -1824,8 +1825,8 @@ public partial class datum_heretic_knowledge_living_heart
     // tg: code/modules/antagonists/heretic/knowledge/starting_lore.dm:87
     public datum_heretic_knowledge_living_heart()
     {
-        name = "The Living Heart";
-        desc = "Grants you a Living Heart, allowing you to track sacrifice targets.";
+        name = Tt.datum_heretic_knowledge_living_heart.Text;
+        desc = Tt.datum_heretic_knowledge_living_heart__desc.Text;
         transmute_text = "Should you lose your heart, you can transmute a poppy and a pool of blood to awaken your heart into a Living Heart.";
         cost = 0;
         priority = 99;
@@ -1853,8 +1854,8 @@ public partial class datum_heretic_knowledge_feast_of_owls
     // tg: code/modules/antagonists/heretic/knowledge/starting_lore.dm:196
     public datum_heretic_knowledge_feast_of_owls()
     {
-        name = "Feast of Owls";
-        desc = "Allows you to undergo a ritual that grants you five knowledge points, but locks you out of ascension.";
+        name = Tt.datum_heretic_knowledge_feast_of_owls.Text;
+        desc = Tt.datum_heretic_knowledge_feast_of_owls__desc.Text;
         gain_text = "Under the soft glow of unreason there is a beast that stalks the night. I shall bring it forth and let it enter my presence. It will feast upon my amibitions and leave knowledge in its wake.";
         is_starting_knowledge = 1;
         research_tree_icon_path = Dm.resource("icons/mob/actions/actions_animal.dmi");
@@ -1879,8 +1880,8 @@ public partial class datum_heretic_knowledge_void_prison
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:105
     public datum_heretic_knowledge_void_prison()
     {
-        name = "Void Prison";
-        desc = "Transmute a set of handcuffs, a stun baton, and a closet in sub-zero temperatures to gain a Void Prison.<br>A Void Prison is an orb that, when used, traps all nearby unmarked heathens into a stasis ball for 10 seconds. While in the ball, they are unable to speak, act, or be harmed. The Void Prison is consumed after one use.";
+        name = Tt.datum_heretic_knowledge_void_prison.Text;
+        desc = Tt.datum_heretic_knowledge_void_prison__desc.Text;
         transmute_text = "Transmute a set of handcuffs, a stun baton, and a closet in sub-zero temperatures.";
         gain_text = "At first, I see myself, waltzing along a snow-laden street. I try to yell, grab hold of this fool and tell them to run. But the only welts made are on my own beating fist. My smiling face turns to regard me, reflecting back in glassy eyes the empty path I have been lead down.";
         cost = 2;
@@ -1906,8 +1907,8 @@ public partial class datum_heretic_knowledge_void_conduit
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:216
     public datum_heretic_knowledge_void_conduit()
     {
-        name = "Void Conduit";
-        desc = "Empowers your blade, allowing you to rip a hole through space itself.<br>Attacking space with one of your void blades will create conduit to the void, damaging and chilling nearby heathens, and destroying windows and airlocks in the area.";
+        name = Tt.datum_heretic_knowledge_void_conduit.Text;
+        desc = Tt.datum_heretic_knowledge_void_conduit__desc.Text;
         notice = "The blade is consumed in the process. You can also use this ability on snow, or any tile in a complete vacuum.";
         gain_text = "The hum in the still, cold air turns to a cacophonous rattle. Over the noise, there is no distinction to the clattering of window panes and the yawning knowledge that ricochets through my skull. The doors won't close. I can't keep the cold out now.";
         cost = 2;
@@ -1925,8 +1926,8 @@ public partial class datum_heretic_knowledge_reroll_targets
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/reroll_targets.dm:6
     public datum_heretic_knowledge_reroll_targets()
     {
-        name = "The Relentless Heartbeat";
-        desc = "Allows you to reroll your sacrifice targets.";
+        name = Tt.datum_heretic_knowledge_reroll_targets.Text;
+        desc = Tt.datum_heretic_knowledge_reroll_targets__desc.Text;
         transmute_text = "Transmute a harebell, a book, and a jumpsuit.";
         gain_text = "The heart is the principle that continues and preserves.";
         cost = 1;
@@ -1956,8 +1957,8 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:12
     public datum_heretic_knowledge_hunt_and_sacrifice()
     {
-        name = "Heartbeat of the Mansus";
-        desc = "Allows you to sacrifice targets to the Mansus by bringing them to a rune in critical (or worse) condition.";
+        name = Tt.datum_heretic_knowledge_hunt_and_sacrifice.Text;
+        desc = Tt.datum_heretic_knowledge_hunt_and_sacrifice__desc.Text;
         notice = "If you have no targets, stand on a transmutation rune and invoke it to acquire some.";
         cost = 0;
         priority = 100;
@@ -1982,8 +1983,8 @@ public partial class datum_heretic_knowledge_unfathomable_curio : datum_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:47
     public datum_heretic_knowledge_unfathomable_curio()
     {
-        name = "Unfathomable Curio";
-        desc = "Fashion an Unfathomable Curio - a belt that can hold blades and items for rituals.<br>Whilst worn it will veil you, blocking one blow of incoming damage, at the cost of the veil. The veil will recharge itself out of combat.";
+        name = Tt.datum_heretic_knowledge_unfathomable_curio.Text;
+        desc = Tt.datum_heretic_knowledge_unfathomable_curio__desc.Text;
         transmute_text = "Transmute 3 rods, lungs, and any belt.";
         gain_text = "The mansus holds many a curio, some are not meant for the mortal eye.";
         cost = 2;
@@ -2008,8 +2009,8 @@ public partial class datum_heretic_knowledge_rust_sower : datum_heretic_knowledg
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:66
     public datum_heretic_knowledge_rust_sower()
     {
-        name = "Rust Sower Grenade";
-        desc = "Conjure a cursed grenade filled with Eldritch Rust.<br>Upon detonation, it releases a huge cloud that blinds organics, rusts affected turfs and obliterates silicons and mechs.";
+        name = Tt.datum_heretic_knowledge_rust_sower.Text;
+        desc = Tt.datum_heretic_knowledge_rust_sower__desc.Text;
         transmute_text = "Transmute a chemical grenade casing and some moldy food.";
         gain_text = "The choked vines of the Rusted Hills are burdened with such overripe fruits. It undoes the markers of progress, leaving a clean slate to work into new shapes.";
         cost = 2;
@@ -2034,8 +2035,8 @@ public partial class datum_heretic_knowledge_crimson_cleave
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:89
     public datum_heretic_knowledge_crimson_cleave()
     {
-        name = "The Crimson Cleaver";
-        desc = "Allows you to forge a Crimson Cleaver, a terrifying weapon that thirsts for blood.<br>Its strikes heal you for the damage it inflicts, and it can cleave through multiple enemies at once. It is also a moderately effective thrown weapon, returning to the wielder after being thrown.";
+        name = Tt.datum_heretic_knowledge_crimson_cleave.Text;
+        desc = Tt.datum_heretic_knowledge_crimson_cleave__desc.Text;
         gain_text = "At first I didn't understand these instruments of war, but the Priest told me to use them regardless. Soon, he said, I would know them well.";
         transmute_text = "Transmute a butcher's cleaver and some blood - either a pool or droplets, bloodied rags or bandages, a beaker or vial, or even the cleaver itself stained in blood.";
         cost = 2;
@@ -2061,8 +2062,8 @@ public partial class datum_heretic_knowledge_rifle : datum_heretic_knowledge
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:159
     public datum_heretic_knowledge_rifle()
     {
-        name = "Lionhunter's Rifle";
-        desc = "Unleash the Lionhunter's rifle.<br>The Lionhunter's Rifle is a long ranged ballistic weapon with three shots. These shots function as normal, albeit weak high-caliber munitions when fired from close range or at inanimate objects. You can aim the rifle at distant foes, causing the shot to mark your victim with your grasp and teleport you directly to them.";
+        name = Tt.datum_heretic_knowledge_rifle.Text;
+        desc = Tt.datum_heretic_knowledge_rifle__desc.Text;
         transmute_text = "Transmute a piece of wood, hide from any animal, and a camera.";
         gain_text = "I met an old man in an antique shop who wielded a very unusual weapon. I could not purchase it at the time, but they showed me how they made it ages ago.";
         cost = 2;
@@ -2087,8 +2088,8 @@ public partial class datum_heretic_knowledge_rifle_ammo
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_four.dm:180
     public datum_heretic_knowledge_rifle_ammo()
     {
-        name = "Lionhunter Rifle Ammunition";
-        desc = "Create an extra clip of ammunition for the Lionhunter Rifle.";
+        name = Tt.datum_heretic_knowledge_rifle_ammo.Text;
+        desc = Tt.datum_heretic_knowledge_rifle_ammo__desc.Text;
         transmute_text = "Transmute 3 ballistic ammo casings (used or unused) of any caliber, including shotgun shells.";
         gain_text = "The weapon came with three rough iron balls, intended to be used as ammunition. They were very effective, for simple iron, but used up quickly. I soon ran out. No replacement munitions worked in their stead. It was peculiar in what it wanted.";
         cost = 0;
@@ -2112,8 +2113,8 @@ public partial class datum_heretic_knowledge_void_cloak : datum_heretic_knowledg
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:6
     public datum_heretic_knowledge_void_cloak()
     {
-        name = "Void Cloak";
-        desc = "Fashion a Void Cloak.<br>While the hood is down, protects you from space. While the hood is up, the cloak is completely invisible.<br>It also provide decent armor and has pockets which can hold one of your blades, various ritual components (such as organs), and small heretical trinkets.";
+        name = Tt.datum_heretic_knowledge_void_cloak.Text;
+        desc = Tt.datum_heretic_knowledge_void_cloak__desc.Text;
         transmute_text = "Transmute a glass shard, a bedsheet, and any outer clothing item (such as armor or a suit jacket).";
         gain_text = "The Owl is the keeper of things that are not quite in practice, but in theory are. Many things are.";
         cost = 1;
@@ -2138,8 +2139,8 @@ public partial class datum_heretic_knowledge_medallion : datum_heretic_knowledge
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:24
     public datum_heretic_knowledge_medallion()
     {
-        name = "Ashen Eyes";
-        desc = "Sculpt an Eldritch Medallion.<br>The Eldritch Medallion grants you thermal vision while worn.";
+        name = Tt.datum_heretic_knowledge_medallion.Text;
+        desc = Tt.datum_heretic_knowledge_medallion__desc.Text;
         transmute_text = "Transmute a pair of eyes, a candle, and a glass shard.";
         gain_text = "Piercing eyes guided them through the mundane. Neither darkness nor terror could stop them.";
         cost = 1;
@@ -2164,8 +2165,8 @@ public partial class datum_heretic_knowledge_essence : datum_heretic_knowledge
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:41
     public datum_heretic_knowledge_essence()
     {
-        name = "Priest's Ritual";
-        desc = "Fill a flask of Eldritch Essence.<br>Eldritch Essence can be consumed for potent healing, or given to heathens for deadly poisoning.";
+        name = Tt.datum_heretic_knowledge_essence.Text;
+        desc = Tt.datum_heretic_knowledge_essence__desc.Text;
         transmute_text = "Transmute a tank of water and a glass shard.";
         gain_text = "This is an old recipe. The Owl whispered it to me. Created by the Priest - the Liquid that both was and is not.";
         cost = 1;
@@ -2190,8 +2191,8 @@ public partial class datum_heretic_knowledge_phylactery : datum_heretic_knowledg
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:58
     public datum_heretic_knowledge_phylactery()
     {
-        name = "Phylactery of Damnation";
-        desc = "Create a Phylactery that can instantly draw blood, even from long distances.";
+        name = Tt.datum_heretic_knowledge_phylactery.Text;
+        desc = Tt.datum_heretic_knowledge_phylactery__desc.Text;
         transmute_text = "Transmute a sheet of glass and a poppy.";
         gain_text = "A tincture twisted into the shape of a bloodsucker vermin. Whether it chose the shape for itself, or this is the humor of the sickened mind that conjured this vile implement into being is something best not pondered.";
         cost = 1;
@@ -2217,8 +2218,8 @@ public partial class datum_heretic_knowledge_crucible : datum_heretic_knowledge
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:75
     public datum_heretic_knowledge_crucible()
     {
-        name = "Mawed Crucible";
-        desc = "Create a Mawed Crucible.<br>The Mawed Crucible can brew powerful but temporary potions for combat and utility, but must be fed bodyparts and organs between uses. <br>&bull; Brew of the Crucible Soul: Allows you to walk through walls. Returns you to the place you consumed the potion after it expires. <br>&bull; Brew of Dusk and Dawn: Allows you to see through walls. <br>&bull; Brew of the Wounded Soldier: Heals you over time. The more severe your wounds (such as fractures or cuts), the faster it heals you.";
+        name = Tt.datum_heretic_knowledge_crucible.Text;
+        desc = Tt.datum_heretic_knowledge_crucible__desc.Text;
         transmute_text = "Transmute a portable water tank and a table.";
         gain_text = "This is pure agony. I wasn't able to summon the figure of the Aristocrat, but with the Priest's attention I stumbled upon a different recipe...";
         cost = 1;
@@ -2243,8 +2244,8 @@ public partial class datum_heretic_knowledge_eldritch_coin : datum_heretic_knowl
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:95
     public datum_heretic_knowledge_eldritch_coin()
     {
-        name = "Eldritch Coin";
-        desc = "Create an Eldritch Coin.<br>Flip the coin. On heads, nearby airlocks will open or close. On tails, nearby airlocks will bolt to their current state.<br>If you insert the coin into an airlock, it will be consumed to fry its electronics, keeping it open or closed permanently until repaired.";
+        name = Tt.datum_heretic_knowledge_eldritch_coin.Text;
+        desc = Tt.datum_heretic_knowledge_eldritch_coin__desc.Text;
         transmute_text = "Transmute a sheet of plasma and a diamond.";
         gain_text = "The Mansus is a place of all sorts of sins. But greed held a special role.";
         cost = 1;
@@ -2269,8 +2270,8 @@ public partial class datum_heretic_knowledge_codex_cicatrix
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:118
     public datum_heretic_knowledge_codex_cicatrix()
     {
-        name = "Codex Cicatrix";
-        desc = "Author the Codex Cicatrix.<br>The Codex Cicatrix can be used when draining influences to gain additional knowledge, but comes at greater risk of being noticed.<br>It can also be used to draw and remove transmutation runes easier, and can be opened to restore charges to your Mansus Grasp.";
+        name = Tt.datum_heretic_knowledge_codex_cicatrix.Text;
+        desc = Tt.datum_heretic_knowledge_codex_cicatrix__desc.Text;
         transmute_text = "Transmute a book, any pen, and your pick from any carcass (animal or human), leather";
         gain_text = "The occult leaves fragments of knowledge and power anywhere and everywhere. The Codex Cicatrix is one such example. Within the leather-bound faces and age old pages, a path into the Mansus is revealed.";
         cost = 1;
@@ -2296,8 +2297,8 @@ public partial class datum_heretic_knowledge_bookworm
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:200
     public datum_heretic_knowledge_bookworm()
     {
-        name = "Warren King's Welcome";
-        desc = "Brand all present ID cards and nearby airlocks.<br>Branded ID cards will gain access to maintenance, external airlocks, as well to branded airlocks.<br>Branded airlocks will only be accessible by those with a branded ID card.";
+        name = Tt.datum_heretic_knowledge_bookworm.Text;
+        desc = Tt.datum_heretic_knowledge_bookworm__desc.Text;
         transmute_text = "Transmute 10 cable pieces, a piece of paper, and a multitool.";
         gain_text = "Gnawed into vicious-stained fingerbones, my grim invitation snaps my nauseous and clouded mind towards the heavy-set door. Slowly, the light dances between a crawling darkness, blanketing the fetid promenade with infinite machinations. But the King will soon take his pound of flesh. Even here, the taxman takes their cut. For there are a thousands mouths to feed.";
         cost = 1;
@@ -2321,8 +2322,8 @@ public partial class datum_heretic_knowledge_amber_focus : datum_heretic_knowled
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:248
     public datum_heretic_knowledge_amber_focus()
     {
-        name = "Amber Focus";
-        desc = "Sculpts an Amber Focus.<br>Recharges some spell charges every few minutes while worn, barring some exceptional spells.";
+        name = Tt.datum_heretic_knowledge_amber_focus.Text;
+        desc = Tt.datum_heretic_knowledge_amber_focus__desc.Text;
         transmute_text = "Transmute a sheet of glass and a pair of eyes.";
         gain_text = "I felt lost and directionless. Everything that I tried to grasp, slipped through my fingers. I needed something to hold onto, something to focus on, to keep me from straying too far from the path.";
         cost = 1;
@@ -2347,8 +2348,8 @@ public partial class datum_heretic_knowledge_miraculous_mirror
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:265
     public datum_heretic_knowledge_miraculous_mirror()
     {
-        name = "Miraculous Mirror";
-        desc = "Craft a Miraculous Mirror.<br>The Miraculous Mirror allows you to freely change any aspect of your appearance. You can also use it to change your species, but doing so will cause the mirror to shatter in the process.";
+        name = Tt.datum_heretic_knowledge_miraculous_mirror.Text;
+        desc = Tt.datum_heretic_knowledge_miraculous_mirror__desc.Text;
         transmute_text = "Transmute five bars of silver and a pair of organic eyes.";
         gain_text = "I was imperfect, weak. How could I achieve such great things in such a sorry state? Every window I passed by, I saw a reflection of myself, and every time I did, I felt a burning desire to change, to be better, to start anew.";
         cost = 1;
@@ -2375,8 +2376,8 @@ public partial class datum_heretic_knowledge_lodestone
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:311
     public datum_heretic_knowledge_lodestone()
     {
-        name = "Rhythmic Lodestone";
-        desc = "Imbue an object with a Lodestone.<br>The Lodestone pulses in rhythm with your Living Heart, allowing you to track it from any distance - so long as it is not destroyed.";
+        name = Tt.datum_heretic_knowledge_lodestone.Text;
+        desc = Tt.datum_heretic_knowledge_lodestone__desc.Text;
         transmute_text = "Transmute a GPS and up to three of any object.";
         gain_text = "I was lost. No one had claimed navigating the Mansus was a simple task. I needed to recenter myself. Focus. Listen to my heartbeat.";
         notice = "Up to three items can be imbued at once. Weapons, equipment, and valuables are prioritized.";
@@ -2402,8 +2403,8 @@ public partial class datum_heretic_knowledge_blessed_poppy : datum_heretic_knowl
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_one.dm:377
     public datum_heretic_knowledge_blessed_poppy()
     {
-        name = "Blessed Poppy";
-        desc = "Sprout a Blessed Poppy.<br>Blessed Poppies can be applied to wounded limbs to heal them over time. While worn on the head, they will also stabilize those in critical condition. Either usage will eventually sap the poppy of its power, and it will wither away.";
+        name = Tt.datum_heretic_knowledge_blessed_poppy.Text;
+        desc = Tt.datum_heretic_knowledge_blessed_poppy__desc.Text;
         transmute_text = "Transmute a poppy and a sling of at least four gauze.";
         gain_text = "\"In Flanders fields, the poppies grow / Between the crosses, row on row. / That mark our place; and in the sky, / The larks, still bravely singing, fly / Scarce heard amid the guns below.\"";
         cost = 1;
@@ -2429,8 +2430,8 @@ public partial class datum_heretic_knowledge_mad_mask
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:185
     public datum_heretic_knowledge_mad_mask()
     {
-        name = "Mask of Madness";
-        desc = "Create a Mask of Madness.<br>The mask instills fear into heathens who witness it, causing stamina damage, hallucinations, and insanity.<br>It can also be forced onto a heathen, to make them unable to take it off...";
+        name = Tt.datum_heretic_knowledge_mad_mask.Text;
+        desc = Tt.datum_heretic_knowledge_mad_mask__desc.Text;
         transmute_text = "Transmute any mask, four lit candles, a stun baton, and a liver.";
         gain_text = "The Watch wore strange garb on duty. It allowed them to walk the city, seemingly unnoticed by the masses.";
         cost = 2;
@@ -2457,8 +2458,8 @@ public partial class datum_heretic_knowledge_mansus_gate
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:215
     public datum_heretic_knowledge_mansus_gate()
     {
-        name = "Keys to the Backdoor";
-        desc = "Open a backdoor to the Mansus.<br>Entering the container will transport you to the Mansus, granting you a safe haven to transmute or store equipment.";
+        name = Tt.datum_heretic_knowledge_mansus_gate.Text;
+        desc = Tt.datum_heretic_knowledge_mansus_gate__desc.Text;
         transmute_text = "Transmute a locker and a Codex Cicatrix or Codex Morbus.";
         notice = "Only willing individuals or the deceased can pass through the backdoor.<br>Attempting to perform a sacrifice so close to the gods may anger them.<br>You can only create one backdoor.";
         gain_text = "With any domain, its security is only as strong as its weakest point. The Codex speaks of backdoors to the Mansus - gates with shoddy chains, doors with brittle locks, trapdoors with rusted hinges. With the right key, I could easily exploit these.";
@@ -2484,8 +2485,8 @@ public partial class datum_heretic_knowledge_codex_morbus
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:11
     public datum_heretic_knowledge_codex_morbus()
     {
-        name = "Codex Morbus";
-        desc = "Author the Codex Morbus.<br>Draws runes and siphons essences a bit faster than a Codex Cicatrix.<br>Right Click on a rune to curse crewmembers - the target's blood is required in your off hand for a curse to take effect (Best combined with Phylactery Of Damnation).";
+        name = Tt.datum_heretic_knowledge_codex_morbus.Text;
+        desc = Tt.datum_heretic_knowledge_codex_morbus__desc.Text;
         transmute_text = "Transmute the Codex Cicatrix and a body into a Codex Morbus.";
         gain_text = "The spine of this leather-bound tome creaks with an eerily pained sigh. To ply page from place takes considerable effort, and I dare not linger on the suggestions the book makes for longer than necessary. It speaks of coming plagues, of waiting supplicants of dead and forgotten gods, and the undoing of mortal kind. It speaks of needles to peel the skin of the world back and leaving it to fester. And it speaks to me by name.";
         cost = 2;
@@ -2510,8 +2511,8 @@ public partial class datum_heretic_knowledge_greaves_of_the_prophet : datum_here
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:41
     public datum_heretic_knowledge_greaves_of_the_prophet()
     {
-        name = "Greaves of the Prophet";
-        desc = "Forge a pair of Armored Greaves, which confer to the user full immunity to slips.";
+        name = Tt.datum_heretic_knowledge_greaves_of_the_prophet.Text;
+        desc = Tt.datum_heretic_knowledge_greaves_of_the_prophet__desc.Text;
         transmute_text = "Transmute a pair of shoes and two sheets of titanium or silver.";
         gain_text = " Gristle churns into joint, a pop, and the fool twists a blackened foot from the jaws of another. At their game for centuries, this mangled tree of limbs twists, thrashing snares buried into snarling gums, seeking to shred the weight of grafted neighbors. Weighed down by lacerated feet, this canopy of rancid idiots ever seeks the undoing of its own bonds. I dread the thought of walking in their wake, but I must press on all the same. Their rhythms keep the feud fresh with indifference to barrier or border. Pulling more into their turmoil as they waltz.";
         cost = 2;
@@ -2536,8 +2537,8 @@ public partial class datum_heretic_knowledge_rune_carver : datum_heretic_knowled
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:78
     public datum_heretic_knowledge_rune_carver()
     {
-        name = "Carving Knife";
-        desc = "Create a Carving Knife.<br>The Carving Knife allows you to etch difficult to see traps that trigger on heathens who walk overhead.<br>Also makes for a handy throwing weapon.";
+        name = Tt.datum_heretic_knowledge_rune_carver.Text;
+        desc = Tt.datum_heretic_knowledge_rune_carver__desc.Text;
         transmute_text = "Transmute a knife, a shard of glass, and a piece of paper.";
         gain_text = "Etched, carved... eternal. There is power hidden in everything. I can unveil it! I can carve the monolith to reveal the chains!";
         cost = 2;
@@ -2562,8 +2563,8 @@ public partial class datum_heretic_knowledge_ether : datum_heretic_knowledge
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:97
     public datum_heretic_knowledge_ether()
     {
-        name = "Ether of the Newborn";
-        desc = "Brews a single use potion.<br>Imbibing it will restore you to full health and remove any sort of abnormality from your body (including diseases, traumas and implants) - however, you will lose consciousness for a full minute.";
+        name = Tt.datum_heretic_knowledge_ether.Text;
+        desc = Tt.datum_heretic_knowledge_ether__desc.Text;
         transmute_text = "Transmute a pool of vomit and a shard.";
         gain_text = "Vision and thought grow hazy as the fumes of this ichor swirl up to meet me. Through the haze, I find myself staring back in relief, or something grossly resembling my visage. It is this wretched thing that I consign to my fate, and whose own that I snatch through the haze of dreams. Fools that we are.";
         cost = 2;
@@ -2588,8 +2589,8 @@ public partial class datum_heretic_knowledge_painting
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:116
     public datum_heretic_knowledge_painting()
     {
-        name = "Unsealed Arts";
-        desc = "Paint a curse into existence. Each painting has a unique effect and recipe. <br>&bull; The Sister and He Who Wept: Clears your mind, while cursing heathens with hallucinations. <br>&bull; The Feast of Desire: Supplies you with random organs, while cursing heathens with a hunger for flesh. <br>&bull; Great Chaparral Over Rolling Hills: Spreads kudzu when placed, and supplies you with poppies and harebells. <br>&bull; Lady of the Gate: Clears your mutations, while mmutating and cursing heathens them with scratching. <br>&bull; Master of the Rusted Mountain: Curses heathens to rust the floor they walk on.";
+        name = Tt.datum_heretic_knowledge_painting.Text;
+        desc = Tt.datum_heretic_knowledge_painting__desc.Text;
         transmute_text = "Transmute a canvas and an additional item to create a painting. <br>&bull; A pair of eyes for The Sister and He Who Wept <br>&bull; A severed limb for The Feast of Desire <br>&bull; Any plant produce for Great Chaparral Over Rolling Hills <br>&bull; Any pair of gloves for Lady of the Gate <br>&bull; A piece of trash for Master of the Rusted Mountain";
         gain_text = "A wind of inspiration blows through me. Beyond the veil and past the gate great works exist, yet to be painted. They yearn for mortal eyes, so I shall give them an audience.";
         cost = 2;
@@ -2614,8 +2615,8 @@ public partial class datum_heretic_knowledge_hypnosis_ritual
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_two.dm:184
     public datum_heretic_knowledge_hypnosis_ritual()
     {
-        name = "Unwrap Minds";
-        desc = "Exposes a healthen directly to the horrors of the Mansus, hypnotizing them.";
+        name = Tt.datum_heretic_knowledge_hypnosis_ritual.Text;
+        desc = Tt.datum_heretic_knowledge_hypnosis_ritual__desc.Text;
         transmute_text = "Transmute a scalpel, a shard of glass, a piece of paper, and a living heathen.";
         notice = "Whatever is written on the paper supplied, the heathen will be hypnotized with.<br>If the heathen is mindshielded, it will shatter - but the resulting hypnosis may not be what you expect.<br>Other Heretics are unaffected by this ritual.";
         gain_text = "My rise has been lonely, but I had realized it did not have to be. I can show them the truth. Their weak, mortal minds may not be able to withstand the revelation, but in its ashes, a phoenix will rise, free and true.";

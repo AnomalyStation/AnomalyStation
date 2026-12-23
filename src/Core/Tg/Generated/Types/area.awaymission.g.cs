@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_area_awaymission;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class area_awaymission : area
     // tg: code/game/area/areas/away_content.dm:8
     public area_awaymission()
     {
-        name = "Strange Location";
+        name = Tt.area_awaymission.Text;
         icon = Dm.resource("icons/area/areas_away_missions.dmi");
         icon_state = "away";
         default_gravity = 1;
@@ -33,7 +34,7 @@ public partial class area_awaymission_museum : area_awaymission
     // tg: code/game/area/areas/away_content.dm:17
     public area_awaymission_museum()
     {
-        name = "Nanotrasen Museum";
+        name = Tt.area_awaymission_museum.Text;
         icon_state = "awaycontent28";
         sound_environment = 7;
     }
@@ -67,7 +68,7 @@ public partial class area_awaymission_museum_cafeteria : area_awaymission_museum
     // tg: code/game/area/areas/away_content.dm:29
     public area_awaymission_museum_cafeteria()
     {
-        name = "Nanotrasen Museum Cafeteria";
+        name = Tt.area_awaymission_museum_cafeteria.Text;
         sound_environment = 2;
     }
 }
@@ -79,7 +80,7 @@ public partial class area_awaymission_museum_inaccessible : area_awaymission_mus
     // tg: code/game/area/areas/away_content.dm:33
     public area_awaymission_museum_inaccessible()
     {
-        name = "Nanotrasen Museum (INACCESSIBLE)";
+        name = Tt.area_awaymission_museum_inaccessible.Text;
         icon_state = "away_inaccessible";
         area_flags = 12;
     }
@@ -92,7 +93,7 @@ public partial class area_awaymission_errorroom : area_awaymission
     // tg: code/game/area/areas/away_content.dm:38
     public area_awaymission_errorroom()
     {
-        name = "Super Secret Room";
+        name = Tt.area_awaymission_errorroom.Text;
         static_lighting = 0;
         base_lighting_alpha = 255;
         area_flags = 4;
@@ -186,7 +187,7 @@ public partial class area_awaymission_inaccessible : area_awaymission
     // tg: code/game/area/areas/away_content.dm:69
     public area_awaymission_inaccessible()
     {
-        name = "inaccessible away mission area";
+        name = Tt.area_awaymission_inaccessible.Text;
         icon_state = "away_inaccessible";
         area_flags = 12;
     }
@@ -199,7 +200,7 @@ public partial class area_awaymission_beach : area_awaymission
     // tg: code/modules/awaymissions/mission_code/Beach.dm:2
     public area_awaymission_beach()
     {
-        name = "Beach";
+        name = Tt.area_awaymission_beach.Text;
         icon_state = "away";
         static_lighting = 0;
         base_lighting_alpha = 255;
@@ -223,7 +224,7 @@ public partial class area_awaymission_beach_academy : area_awaymission_beach
     // tg: code/modules/awaymissions/mission_code/academy/academy_zone.dm:2
     public area_awaymission_beach_academy()
     {
-        name = "academy outside";
+        name = Tt.area_awaymission_beach_academy.Text;
         icon_state = "away2";
         requires_power = 0;
         static_lighting = 1;
@@ -239,7 +240,7 @@ public partial class area_awaymission_beach_heretic : area_awaymission_beach
     // tg: code/modules/awaymissions/mission_code/heretic/heretic.dm:2
     public area_awaymission_beach_heretic()
     {
-        name = "heretic beach";
+        name = Tt.area_awaymission_beach_heretic.Text;
         icon_state = "away2";
         requires_power = 0;
         static_lighting = 1;
@@ -255,7 +256,7 @@ public partial class area_awaymission_cabin : area_awaymission
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:4
     public area_awaymission_cabin()
     {
-        name = "Cabin";
+        name = Tt.area_awaymission_cabin.Text;
         icon_state = "away2";
         requires_power = 1;
         static_lighting = 1;
@@ -269,7 +270,7 @@ public partial class area_awaymission_cabin_snowforest : area_awaymission_cabin
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:10
     public area_awaymission_cabin_snowforest()
     {
-        name = "Snow Forest";
+        name = Tt.area_awaymission_cabin_snowforest.Text;
         icon_state = "away";
     }
 }
@@ -281,7 +282,7 @@ public partial class area_awaymission_cabin_snowforest_sovietsurface : area_away
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:14
     public area_awaymission_cabin_snowforest_sovietsurface()
     {
-        name = "Snow Forest";
+        name = Tt.area_awaymission_cabin_snowforest_sovietsurface.Text;
         icon_state = "awaycontent29";
         requires_power = 0;
     }
@@ -294,7 +295,7 @@ public partial class area_awaymission_cabin_lumbermill : area_awaymission_cabin
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:19
     public area_awaymission_cabin_lumbermill()
     {
-        name = "Lumbermill";
+        name = Tt.area_awaymission_cabin_lumbermill.Text;
         icon_state = "away3";
         requires_power = 0;
     }
@@ -307,7 +308,7 @@ public partial class area_awaymission_cabin_caves : area_awaymission_cabin
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:28
     public area_awaymission_cabin_caves()
     {
-        name = "North Snowdin Caves";
+        name = Tt.area_awaymission_cabin_caves.Text;
         icon_state = "awaycontent15";
         static_lighting = 1;
     }
@@ -320,7 +321,7 @@ public partial class area_awaymission_cabin_caves_sovietcave : area_awaymission_
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:24
     public area_awaymission_cabin_caves_sovietcave()
     {
-        name = "Soviet Bunker";
+        name = Tt.area_awaymission_cabin_caves_sovietcave.Text;
         icon_state = "awaycontent4";
     }
 }
@@ -332,7 +333,7 @@ public partial class area_awaymission_cabin_caves_mountain : area_awaymission_ca
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:33
     public area_awaymission_cabin_caves_mountain()
     {
-        name = "North Snowdin Mountains";
+        name = Tt.area_awaymission_cabin_caves_mountain.Text;
         icon_state = "awaycontent24";
     }
 }
@@ -344,7 +345,7 @@ public partial class area_awaymission_centcom_away : area_awaymission
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:4
     public area_awaymission_centcom_away()
     {
-        name = "XCC-P5831";
+        name = Tt.area_awaymission_centcom_away.Text;
         icon_state = "away";
         requires_power = 0;
     }
@@ -357,7 +358,7 @@ public partial class area_awaymission_centcom_away_general : area_awaymission_ce
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:9
     public area_awaymission_centcom_away_general()
     {
-        name = "XCC-P5831";
+        name = Tt.area_awaymission_centcom_away_general.Text;
     }
 
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:10
@@ -375,7 +376,7 @@ public partial class area_awaymission_centcom_away_maint : area_awaymission_cent
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:13
     public area_awaymission_centcom_away_maint()
     {
-        name = "XCC-P5831 Maintenance";
+        name = Tt.area_awaymission_centcom_away_maint.Text;
         icon_state = "away1";
     }
 
@@ -394,7 +395,7 @@ public partial class area_awaymission_centcom_away_thunderdome : area_awaymissio
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:18
     public area_awaymission_centcom_away_thunderdome()
     {
-        name = "XCC-P5831 Thunderdome";
+        name = Tt.area_awaymission_centcom_away_thunderdome.Text;
         icon_state = "away2";
     }
 
@@ -413,7 +414,7 @@ public partial class area_awaymission_centcom_away_cafe : area_awaymission_centc
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:23
     public area_awaymission_centcom_away_cafe()
     {
-        name = "XCC-P5831 Kitchen Arena";
+        name = Tt.area_awaymission_centcom_away_cafe.Text;
         icon_state = "away3";
     }
 
@@ -432,7 +433,7 @@ public partial class area_awaymission_centcom_away_courtroom : area_awaymission_
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:28
     public area_awaymission_centcom_away_courtroom()
     {
-        name = "XCC-P5831 Courtroom";
+        name = Tt.area_awaymission_centcom_away_courtroom.Text;
         icon_state = "away4";
     }
 
@@ -451,7 +452,7 @@ public partial class area_awaymission_centcom_away_hangar : area_awaymission_cen
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:33
     public area_awaymission_centcom_away_hangar()
     {
-        name = "XCC-P5831 Hangars";
+        name = Tt.area_awaymission_centcom_away_hangar.Text;
         icon_state = "away4";
     }
 
@@ -470,7 +471,7 @@ public partial class area_awaymission_moonoutpost19 : area_awaymission
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:28
     public area_awaymission_moonoutpost19()
     {
-        name = "space";
+        name = Tt.area_awaymission_moonoutpost19.Text;
         icon_state = "awaycontent1";
     }
 }
@@ -482,7 +483,7 @@ public partial class area_awaymission_moonoutpost19_arrivals : area_awaymission_
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:32
     public area_awaymission_moonoutpost19_arrivals()
     {
-        name = "MO19 Arrivals";
+        name = Tt.area_awaymission_moonoutpost19_arrivals.Text;
         icon_state = "awaycontent2";
     }
 }
@@ -494,7 +495,7 @@ public partial class area_awaymission_moonoutpost19_arrivals_shed : area_awaymis
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:36
     public area_awaymission_moonoutpost19_arrivals_shed()
     {
-        name = "MO19 Arrivals Shed";
+        name = Tt.area_awaymission_moonoutpost19_arrivals_shed.Text;
         icon_state = "awaycontent9";
     }
 }
@@ -506,7 +507,7 @@ public partial class area_awaymission_moonoutpost19_research : area_awaymission_
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:40
     public area_awaymission_moonoutpost19_research()
     {
-        name = "MO19 Research";
+        name = Tt.area_awaymission_moonoutpost19_research.Text;
         icon_state = "awaycontent3";
     }
 }
@@ -518,7 +519,7 @@ public partial class area_awaymission_moonoutpost19_syndicate : area_awaymission
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:44
     public area_awaymission_moonoutpost19_syndicate()
     {
-        name = "Syndicate Outpost";
+        name = Tt.area_awaymission_moonoutpost19_syndicate.Text;
         icon_state = "awaycontent4";
     }
 }
@@ -530,7 +531,7 @@ public partial class area_awaymission_moonoutpost19_main : area_awaymission_moon
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:48
     public area_awaymission_moonoutpost19_main()
     {
-        name = "Khonsu 19";
+        name = Tt.area_awaymission_moonoutpost19_main.Text;
         always_unpowered = 1;
         power_environ = 0;
         power_equip = 0;
@@ -554,7 +555,7 @@ public partial class area_awaymission_moonoutpost19_hive : area_awaymission_moon
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:58
     public area_awaymission_moonoutpost19_hive()
     {
-        name = "The Hive";
+        name = Tt.area_awaymission_moonoutpost19_hive.Text;
         always_unpowered = 1;
         power_environ = 0;
         power_equip = 0;
@@ -570,7 +571,7 @@ public partial class area_awaymission_moonoutpost19_tent : area_awaymission_moon
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:66
     public area_awaymission_moonoutpost19_tent()
     {
-        name = "Research Tent";
+        name = Tt.area_awaymission_moonoutpost19_tent.Text;
         icon_state = "awaycontent7";
     }
 }
@@ -582,7 +583,7 @@ public partial class area_awaymission_moonoutpost19_mines : area_awaymission_moo
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:70
     public area_awaymission_moonoutpost19_mines()
     {
-        name = "Mineral Excavation Tunnels";
+        name = Tt.area_awaymission_moonoutpost19_mines.Text;
         always_unpowered = 1;
         power_environ = 0;
         power_equip = 0;
@@ -605,7 +606,7 @@ public partial class area_awaymission_research : area_awaymission
     // tg: code/modules/awaymissions/mission_code/research.dm:4
     public area_awaymission_research()
     {
-        name = "Research Outpost";
+        name = Tt.area_awaymission_research.Text;
         icon_state = "away";
         static_lighting = 1;
     }
@@ -618,7 +619,7 @@ public partial class area_awaymission_research_interior : area_awaymission_resea
     // tg: code/modules/awaymissions/mission_code/research.dm:9
     public area_awaymission_research_interior()
     {
-        name = "Research Inside";
+        name = Tt.area_awaymission_research_interior.Text;
         requires_power = 1;
         icon_state = "away2";
     }
@@ -631,7 +632,7 @@ public partial class area_awaymission_research_interior_cryo : area_awaymission_
     // tg: code/modules/awaymissions/mission_code/research.dm:14
     public area_awaymission_research_interior_cryo()
     {
-        name = "Research Cryostasis Room";
+        name = Tt.area_awaymission_research_interior_cryo.Text;
         icon_state = "medbay";
     }
 }
@@ -643,7 +644,7 @@ public partial class area_awaymission_research_interior_clonestorage : area_away
     // tg: code/modules/awaymissions/mission_code/research.dm:18
     public area_awaymission_research_interior_clonestorage()
     {
-        name = "Research Clone Storage";
+        name = Tt.area_awaymission_research_interior_clonestorage.Text;
         icon_state = "cloning";
     }
 }
@@ -655,7 +656,7 @@ public partial class area_awaymission_research_interior_genetics : area_awaymiss
     // tg: code/modules/awaymissions/mission_code/research.dm:22
     public area_awaymission_research_interior_genetics()
     {
-        name = "Research Genetics Research";
+        name = Tt.area_awaymission_research_interior_genetics.Text;
         icon_state = "genetics";
     }
 }
@@ -667,7 +668,7 @@ public partial class area_awaymission_research_interior_engineering : area_awaym
     // tg: code/modules/awaymissions/mission_code/research.dm:26
     public area_awaymission_research_interior_engineering()
     {
-        name = "Research Engineering";
+        name = Tt.area_awaymission_research_interior_engineering.Text;
         icon_state = "engine";
     }
 }
@@ -679,7 +680,7 @@ public partial class area_awaymission_research_interior_security : area_awaymiss
     // tg: code/modules/awaymissions/mission_code/research.dm:30
     public area_awaymission_research_interior_security()
     {
-        name = "Research Security";
+        name = Tt.area_awaymission_research_interior_security.Text;
         icon_state = "security";
     }
 }
@@ -691,7 +692,7 @@ public partial class area_awaymission_research_interior_secure : area_awaymissio
     // tg: code/modules/awaymissions/mission_code/research.dm:34
     public area_awaymission_research_interior_secure()
     {
-        name = "Research Secure Vault";
+        name = Tt.area_awaymission_research_interior_secure.Text;
     }
 }
 
@@ -702,7 +703,7 @@ public partial class area_awaymission_research_interior_maint : area_awaymission
     // tg: code/modules/awaymissions/mission_code/research.dm:37
     public area_awaymission_research_interior_maint()
     {
-        name = "Research Maintenance";
+        name = Tt.area_awaymission_research_interior_maint.Text;
         icon_state = "maintcentral";
     }
 }
@@ -714,7 +715,7 @@ public partial class area_awaymission_research_interior_dorm : area_awaymission_
     // tg: code/modules/awaymissions/mission_code/research.dm:41
     public area_awaymission_research_interior_dorm()
     {
-        name = "Research Dorms";
+        name = Tt.area_awaymission_research_interior_dorm.Text;
         icon_state = "Sleep";
     }
 }
@@ -726,7 +727,7 @@ public partial class area_awaymission_research_interior_escapepods : area_awaymi
     // tg: code/modules/awaymissions/mission_code/research.dm:45
     public area_awaymission_research_interior_escapepods()
     {
-        name = "Research Escape Wing";
+        name = Tt.area_awaymission_research_interior_escapepods.Text;
         icon_state = "exit";
     }
 }
@@ -738,7 +739,7 @@ public partial class area_awaymission_research_interior_gateway : area_awaymissi
     // tg: code/modules/awaymissions/mission_code/research.dm:49
     public area_awaymission_research_interior_gateway()
     {
-        name = "Research Gateway";
+        name = Tt.area_awaymission_research_interior_gateway.Text;
         icon_state = "start";
     }
 }
@@ -750,7 +751,7 @@ public partial class area_awaymission_research_interior_bathroom : area_awaymiss
     // tg: code/modules/awaymissions/mission_code/research.dm:53
     public area_awaymission_research_interior_bathroom()
     {
-        name = "Research Bathrooms";
+        name = Tt.area_awaymission_research_interior_bathroom.Text;
         icon_state = "restrooms";
     }
 }
@@ -762,7 +763,7 @@ public partial class area_awaymission_research_interior_medbay : area_awaymissio
     // tg: code/modules/awaymissions/mission_code/research.dm:57
     public area_awaymission_research_interior_medbay()
     {
-        name = "Research Medbay";
+        name = Tt.area_awaymission_research_interior_medbay.Text;
         icon_state = "medbay";
     }
 }
@@ -774,7 +775,7 @@ public partial class area_awaymission_research_exterior : area_awaymission_resea
     // tg: code/modules/awaymissions/mission_code/research.dm:61
     public area_awaymission_research_exterior()
     {
-        name = "Research Exterior";
+        name = Tt.area_awaymission_research_exterior.Text;
         icon_state = "unknown";
     }
 }
@@ -786,7 +787,7 @@ public partial class area_awaymission_undergroundoutpost45 : area_awaymission
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:5
     public area_awaymission_undergroundoutpost45()
     {
-        name = "space";
+        name = Tt.area_awaymission_undergroundoutpost45.Text;
         icon_state = "awaycontent1";
     }
 }
@@ -798,7 +799,7 @@ public partial class area_awaymission_undergroundoutpost45_central : area_awaymi
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:9
     public area_awaymission_undergroundoutpost45_central()
     {
-        name = "UO45 Central Hall";
+        name = Tt.area_awaymission_undergroundoutpost45_central.Text;
         icon_state = "awaycontent2";
     }
 }
@@ -810,7 +811,7 @@ public partial class area_awaymission_undergroundoutpost45_crew_quarters : area_
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:13
     public area_awaymission_undergroundoutpost45_crew_quarters()
     {
-        name = "UO45 Crew Quarters";
+        name = Tt.area_awaymission_undergroundoutpost45_crew_quarters.Text;
         icon_state = "awaycontent3";
     }
 }
@@ -822,7 +823,7 @@ public partial class area_awaymission_undergroundoutpost45_engineering : area_aw
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:17
     public area_awaymission_undergroundoutpost45_engineering()
     {
-        name = "UO45 Engineering";
+        name = Tt.area_awaymission_undergroundoutpost45_engineering.Text;
         icon_state = "awaycontent4";
     }
 }
@@ -834,7 +835,7 @@ public partial class area_awaymission_undergroundoutpost45_mining : area_awaymis
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:21
     public area_awaymission_undergroundoutpost45_mining()
     {
-        name = "UO45 Mining";
+        name = Tt.area_awaymission_undergroundoutpost45_mining.Text;
         icon_state = "awaycontent5";
     }
 }
@@ -846,7 +847,7 @@ public partial class area_awaymission_undergroundoutpost45_research : area_awaym
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:25
     public area_awaymission_undergroundoutpost45_research()
     {
-        name = "UO45 Research";
+        name = Tt.area_awaymission_undergroundoutpost45_research.Text;
         icon_state = "awaycontent6";
     }
 }
@@ -858,7 +859,7 @@ public partial class area_awaymission_undergroundoutpost45_gateway : area_awaymi
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:29
     public area_awaymission_undergroundoutpost45_gateway()
     {
-        name = "UO45 Gateway";
+        name = Tt.area_awaymission_undergroundoutpost45_gateway.Text;
         icon_state = "awaycontent7";
     }
 }
@@ -870,7 +871,7 @@ public partial class area_awaymission_undergroundoutpost45_caves : area_awaymiss
     // tg: code/modules/awaymissions/mission_code/undergroundoutpost45.dm:33
     public area_awaymission_undergroundoutpost45_caves()
     {
-        name = "UO45 Caves";
+        name = Tt.area_awaymission_undergroundoutpost45_caves.Text;
         icon_state = "awaycontent8";
         always_unpowered = 1;
         power_environ = 0;
@@ -890,7 +891,7 @@ public partial class area_awaymission_caves_academy : area_awaymission_caves
     // tg: code/modules/awaymissions/mission_code/academy/academy_zone.dm:10
     public area_awaymission_caves_academy()
     {
-        name = "academy inside";
+        name = Tt.area_awaymission_caves_academy.Text;
         requires_power = 0;
         static_lighting = 1;
         area_flags = 4;
@@ -905,7 +906,7 @@ public partial class area_awaymission_caves_heretic_laboratory : area_awaymissio
     // tg: code/modules/awaymissions/mission_code/heretic/heretic.dm:10
     public area_awaymission_caves_heretic_laboratory()
     {
-        name = "heretic lab";
+        name = Tt.area_awaymission_caves_heretic_laboratory.Text;
         requires_power = 0;
         static_lighting = 1;
         area_flags = 4;
@@ -920,7 +921,7 @@ public partial class area_awaymission_caves_heretic_laboratory_clean : area_away
     // tg: code/modules/awaymissions/mission_code/heretic/heretic.dm:17
     public area_awaymission_caves_heretic_laboratory_clean()
     {
-        name = "heretic lab clean";
+        name = Tt.area_awaymission_caves_heretic_laboratory_clean.Text;
         icon_state = "away2";
         requires_power = 0;
         static_lighting = 1;
@@ -936,7 +937,7 @@ public partial class area_awaymission_bmpship : area_awaymission
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:6
     public area_awaymission_bmpship()
     {
-        name = "BMP Asteroids";
+        name = Tt.area_awaymission_bmpship.Text;
         icon_state = "away";
     }
 }
@@ -948,7 +949,7 @@ public partial class area_awaymission_bmpship_aft : area_awaymission_bmpship
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:11
     public area_awaymission_bmpship_aft()
     {
-        name = "Aft Block";
+        name = Tt.area_awaymission_bmpship_aft.Text;
         icon_state = "away1";
         requires_power = 1;
     }
@@ -961,7 +962,7 @@ public partial class area_awaymission_bmpship_midship : area_awaymission_bmpship
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:16
     public area_awaymission_bmpship_midship()
     {
-        name = "Midship Block";
+        name = Tt.area_awaymission_bmpship_midship.Text;
         icon_state = "away2";
         requires_power = 1;
     }
@@ -974,7 +975,7 @@ public partial class area_awaymission_bmpship_fore : area_awaymission_bmpship
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:21
     public area_awaymission_bmpship_fore()
     {
-        name = "Fore Block";
+        name = Tt.area_awaymission_bmpship_fore.Text;
         icon_state = "away3";
         requires_power = 1;
     }

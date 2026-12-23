@@ -18,6 +18,7 @@ syntax) are in this file's history before 2026-12-23; they are replaced by what 
 | 2026-12-23 (D478) | **Text by key, as studios do it.** Code holds only keys. Every text, English included, lives in language files: English is a language like any other. A text is changed by editing a file and restarting, with no rebuild. Using a key that has no English text fails the build. |
 | 2026-12-23 (D478) | The server never knows which language a client shows. It sends at most a message's key and its values; the client fills in the text. |
 | 2026-12-23 (D479) | **The format is Project Fluent (`.ftl`) and the library is Linguini.** New dependencies are allowed for this. |
+| 2026-12-23 (D480) | The English names and descriptions of types move into the `en` files too: the generated type code names an entry instead of holding the text. |
 | 2026-12-23 | The work stays on the `localization` branch. The earlier solutions that this design replaces are removed there, not kept beside the new ones. |
 
 ## 2. Facts the design rests on
@@ -53,7 +54,11 @@ syntax) are in this file's history before 2026-12-23; they are replaced by what 
   `src/Core/Tg` (`game/objects/items/tools/crowbar`); the name is a short slug of the text
   (`you-start-prying-with`). The client's own texts live under `client/`, by their path under `godot/scripts`.
 - A key never changes once given. The English text behind it changes freely.
-- A type's name and description are keyed by the type that declares them.
+- A type's name and description are keyed by the type that declares them: `/obj/item/crowbar` has the entries
+  `obj-item-crowbar` (the name) and `obj-item-crowbar--desc` (the description). A type path holds no `-`, so the
+  entry's name gives the path back, and `--desc` can be no type. The file an entry is in (`types/obj.item.ftl`,
+  named after the generated code file of the type) is storage only: the type tool moves an entry when a type
+  moves to another file, in every language.
 
 ### 3.2 Files
 
@@ -67,14 +72,28 @@ you-start-prying-with = You start prying { $a1 } with { $a2 }...
 # locale/ru/game/objects/items/tools/crowbar.ftl
 you-start-prying-with = Вы начинаете вскрывать { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }...
 
+# locale/en/types/obj.item.ftl
+obj-item-crowbar = pocket crowbar
+obj-item-crowbar--desc = A small crowbar. This handy tool is useful for lots of things...
+
 # locale/ru/types/obj.item.ftl
-obj-item-crowbar = лом
-    .gen = лома
-    .acc = лом
-    .ins = ломом
+# machine draft
+obj-item-crowbar = карманный лом
+    .gen = карманного лома
+    .dat = карманному лому
+    .acc = карманный лом
+    .ins = карманным ломом
+    .pre = карманном ломе
     .gender = male
-    .desc = Небольшой лом.
+obj-item-crowbar--desc = Небольшой лом...
 ```
+
+- A name's entry gives the nominative as its value and the other cases and the gender as attributes; English
+  names have no attributes. The description is an entry of its own, so its state comment (draft, imported,
+  needs review) is its own too.
+- `locale/en/misc/names.ftl` holds names no type's generated code declares yet (set in hand-written code or at
+  run time) that a language has forms for; the client finds them by their English text. They get real keys in
+  step 4.5.
 
 - Arguments are `$a1`, `$a2`, ... in the order the code passes them. An English text may use them in any order.
 - `language.toml` in a language's folder keeps what is not text: the language's own name, its genders, its keyboard
@@ -175,9 +194,61 @@ the alternatives named.
    and `TwoLetterISOLanguageName` makes Linguini use its own rule table under `InvariantGlobalization` (tried:
    1 монету, 2 монеты, 5 монет, 21 монету, 11 монет). So the plural rules need no system language data, in the
    tests, the tool and exported clients alike; the risk of section 6 is closed.
-5. **Names and descriptions** move to Fluent entries keyed by type, forms as attributes. The client still needs to
-   find a name it holds only as English text (name tags, tooltips), so it keeps an index from the English name to
-   the entry. Whether the English of names moves into `en` files is the unconfirmed recommendation of section 5.
+5. **Names and descriptions** move to Fluent entries keyed by type, forms as attributes, their English included
+   (D480). The design, fixed before the work (2026-12-23), from a count of the generated code: 25,678 names and
+   14,062 descriptions of 26,315 types in 154 files; 2,016 names carry `\improper` or `\proper`; no value has an
+   embedded expression.
+   - **5a, English out of the generated code.** The type tool writes `locale/en/types/<generated file>.ftl` and
+     emits `name = Tt.obj_item_crowbar.Text;` (a constructor assignment or a field initializer alike) where it
+     emitted a literal; `null` stays `null`. An entry's text is the `Dm.text` template of the value (tg's marks as
+     `\improper`, a literal bracket as `\[`), and `TextKey.Text` is its rendering, made once. The tool **keeps an
+     entry that exists**: the English is edited in the file by hand and a regeneration must not undo it; it adds
+     the entries of new types, moves an entry whose type changed file, and removes the entries of types that are
+     gone. `--check` compares the entries' names, not their text. The table behind `Dm.initial(Type, ...)`
+     (`TypeConstants.g.cs`) holds a mark instead of a name's or a description's text and reads the same key, so
+     both ways of asking give the edited text. The tool checks itself: every value it writes reads back, through
+     the parser and `Dm.text`, as the string the code held before.
+   - **5b, Russian by type.** A one-off conversion writes `locale/ru/types/*.ftl` from `names.toml` (each type's
+     entry takes the forms its English name has there; 25,242 of the 25,589 named types have one) and from
+     `descriptions.po` (1,103 human texts); the names no type has go to `misc/names.ftl`. The client finds a name
+     it holds only as English text (name tags, tooltips, a name inside a message) through its index of the
+     argument-free keys by English text, the types' keys first; `CASE` and `GENDER` read the entry's attributes.
+     Then `NamesFile`, `PluralRule`, `LocaleTemplate`, `Loc.F`, `names.toml`, `descriptions.po`, their templates
+     and the tool's commands for them go.
+   - **5c, the type on the wire.** A name argument carries the hash of its type's name key when the atom's name
+     is still its type's own, so two types with one English name can be told apart by a translation (1,534
+     English names are shared). Until a language makes them differ this changes nothing a player sees.
+   - **Known limits.** About 480 names and descriptions that hand-written constructors set, and every name set
+     at run time, keep their text in code until step 4.5. Game code compares some names (`name != "start"`), so
+     an edit to an English name can change behaviour with no build error; the guide says so. When the tg
+     snapshot moves, an entry that exists keeps our English even if tg changed its own.
+   - **Done (2026-12-23).** 39,740 English entries in 154 files of `locale/en/types`; the generated code and the
+     table behind `Dm.initial` read them. Of the 25,678 type names 6,054 have human Russian, 19,203 a machine
+     draft and 421 none; of the 14,062 descriptions 1,141 have human Russian and the rest none. Every entry of
+     `names.toml` was placed; the 749 human names no type's lookup used are in `misc/names`. The old and the new
+     lookup were compared for every type name in every form (5 differences, each a name that had no Russian and
+     now takes that of a message with the same English). Two human descriptions that match no type (void
+     walker, heretic crack) were left out; they are in the history with `descriptions.po`.
+   - **What it costs.** No string limit of the compiler is near (9.05 MB of 16.8). Constructing 4,000 item types
+     in a fresh process took about 2.5 s against 2.3 s. The client's table of keys and its index by English text
+     are built when a language other than English is set: about 0.3 s with the files in the disk cache, up to
+     1.4 s without, about 39 MB. Finding every class of the assembly for that table took 5.5 s, so the key
+     generator now lists its classes (`TextKeyClasses`). The server's table from a type to its name key takes
+     about 12 ms to build; a lookup is about 0.1 µs.
+   - **Text with no key is matched more narrowly than before.** A name inside a message is looked for among
+     names only, and only names match in any capitals; a description or a message matches exactly, or with its
+     first letter's capital dropped. A capitalised name whose Russian came from its lower-case namesake carries
+     the capital in its entry (344 entries).
+   - **Seen in the game (a Russian client on a server of the branch, the showroom map, 2026-12-23).** The held
+     item's name, the name at the crosshair, the name and the description in the examine box and a name inside
+     a message in its case form ("Вы кладёте отвёртку ... в рюкзак") show in Russian; an English client shows
+     the English read from the files. Left for step 4.5, all seen in that run: the fixed parts of the examine box
+     ("That's ...", "It is a ... item made of ...") and the attack line stay English; a word of English passed
+     as an argument stays English inside a Russian sentence ("in" in the storage line); the join greeting, the
+     arrival announcement, the hints beside the held item ("Drop", "Equip") and "Edit actions" stay English.
+   - **Found on the way, open.** A hand-written class that sets the same English as its ancestor carries the
+     ancestor's key. Nothing flags a stray `[` or `{ $a1 }` typed into a type's text. A comment in a types file
+     that is not directly above an entry is lost at the next regeneration.
    Parts 1 to 4 are done (2026-12-23): 25,359 of the 28,909 keys have Russian text in 2,575 files (5,778 human,
    19,581 machine drafts); the converter compared 41,044 renderings of the old and the new form with no difference
    and was then removed with `messages.po`. One known limit: a count that reaches a plural choice as text, not as
@@ -192,10 +263,11 @@ the alternatives named.
    show in Russian. The text shown at the join stays English: it is made before the client's request for records
    arrives, and it comes as one block (step 4.5).
    Still to do in this step: `import-banda` for messages by key (the import already made is converted; the
-   conversion of its bracket syntax is in the history, commit 0a3f6c032), part 5, and the guide.
+   conversion of its bracket syntax is in the history, commit 0a3f6c032; the command says it awaits this and does nothing), and the guide.
 6. **The interface drafts stay in `ui.po` until 4.4**: a Fluent entry needs an id, and the interface strings get
-   theirs in that step. So the `.po` reader is removed in 4.4, not here; everything else of the first design
-   (`NamesFile`, `PluralRule`, `LocaleTemplate`, the templates folder) goes when its data is converted.
+   theirs in that step. So the `.po` reader, `ui.po`, `extra.po` (143 emote names) and `ui.pot` are removed in 4.4,
+   not here; everything else of the first design (`NamesFile`, `PluralRule`, `LocaleTemplate`, the names and
+   descriptions templates) is gone.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 
@@ -204,9 +276,6 @@ the alternatives named.
   pieces. With keys a message can carry its identity from where it is made to where it is sent. To be prototyped
   first, because game logic compares these texts.
 - **A glossary the checks enforce**, so one term has one translation in every file.
-- **Names and descriptions in `en` files too.** Their English comes from tg's source through the type generator;
-  keying their translations by type needs no change there, but editing an English name without regenerating means
-  changing the generator's output. A separate step, after 4.3.
 
 ## 6. Open risks
 

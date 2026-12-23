@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_round_event_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class datum_round_event_control_bitrunning_glitch
     // tg: code/modules/bitrunning/event.dm:2
     public datum_round_event_control_bitrunning_glitch()
     {
-        name = "Spawn Bitrunning Glitch";
+        name = Tt.datum_round_event_control_bitrunning_glitch.Text;
         category = "Invasion";
         description = "Causes a short term antagonist to spawn in the virtual domain.";
         min_players = 1;
@@ -86,7 +87,7 @@ public partial class datum_round_event_control_wizard_robelesscasting : datum_ro
     // tg: code/modules/events/wizard/aid.dm:5
     public datum_round_event_control_wizard_robelesscasting()
     {
-        name = "Robeless Casting";
+        name = Tt.datum_round_event_control_wizard_robelesscasting.Text;
         weight = 2;
         typepath = typeof(datum_round_event_wizard_robelesscasting);
         max_occurrences = 1;
@@ -104,7 +105,7 @@ public partial class datum_round_event_control_wizard_improvedcasting : datum_ro
     // tg: code/modules/events/wizard/aid.dm:33
     public datum_round_event_control_wizard_improvedcasting()
     {
-        name = "Improved Casting";
+        name = Tt.datum_round_event_control_wizard_improvedcasting.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_improvedcasting);
         max_occurrences = 4;
@@ -122,7 +123,7 @@ public partial class datum_round_event_control_wizard_blobies : datum_round_even
     // tg: code/modules/events/wizard/blobies.dm:2
     public datum_round_event_control_wizard_blobies()
     {
-        name = "Zombie Outbreak";
+        name = Tt.datum_round_event_control_wizard_blobies.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_blobies);
         max_occurrences = 3;
@@ -139,7 +140,7 @@ public partial class datum_round_event_control_wizard_cursed_items : datum_round
     // tg: code/modules/events/wizard/curseditems.dm:15
     public datum_round_event_control_wizard_cursed_items()
     {
-        name = "Cursed Items";
+        name = Tt.datum_round_event_control_wizard_cursed_items.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_cursed_items);
         max_occurrences = 3;
@@ -155,7 +156,7 @@ public partial class datum_round_event_control_wizard_deprevolt : datum_round_ev
     // tg: code/modules/events/wizard/departmentrevolt.dm:5
     public datum_round_event_control_wizard_deprevolt()
     {
-        name = "Departmental Uprising";
+        name = Tt.datum_round_event_control_wizard_deprevolt.Text;
         weight = 0;
         typepath = typeof(datum_round_event_wizard_deprevolt);
         max_occurrences = 1;
@@ -178,7 +179,7 @@ public partial class datum_round_event_control_wizard_embedpocalypse
     // tg: code/modules/events/wizard/embeddies.dm:2
     public datum_round_event_control_wizard_embedpocalypse()
     {
-        name = "Make Everything Embeddable";
+        name = Tt.datum_round_event_control_wizard_embedpocalypse.Text;
         weight = 2;
         typepath = typeof(datum_round_event_wizard_embedpocalypse);
         max_occurrences = 1;
@@ -196,7 +197,7 @@ public partial class datum_round_event_control_wizard_embedpocalypse_sticky : da
     // tg: code/modules/events/wizard/embeddies.dm:25
     public datum_round_event_control_wizard_embedpocalypse_sticky()
     {
-        name = "Make Everything Sticky";
+        name = Tt.datum_round_event_control_wizard_embedpocalypse_sticky.Text;
         weight = 6;
         typepath = typeof(datum_round_event_wizard_embedpocalypse_sticky);
         max_occurrences = 1;
@@ -212,7 +213,7 @@ public partial class datum_round_event_control_wizard_fake_explosion : datum_rou
     // tg: code/modules/events/wizard/fakeexplosion.dm:2
     public datum_round_event_control_wizard_fake_explosion()
     {
-        name = "Fake Nuclear Explosion";
+        name = Tt.datum_round_event_control_wizard_fake_explosion.Text;
         weight = 0;
         typepath = typeof(datum_round_event_wizard_fake_explosion);
         max_occurrences = 1;
@@ -228,7 +229,7 @@ public partial class datum_round_event_control_wizard_ghost : datum_round_event_
     // tg: code/modules/events/wizard/ghost.dm:2
     public datum_round_event_control_wizard_ghost()
     {
-        name = "G-G-G-Ghosts!";
+        name = Tt.datum_round_event_control_wizard_ghost.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_ghost);
         max_occurrences = 1;
@@ -246,7 +247,7 @@ public partial class datum_round_event_control_wizard_possession : datum_round_e
     // tg: code/modules/events/wizard/ghost.dm:19
     public datum_round_event_control_wizard_possession()
     {
-        name = "Possessing G-G-G-Ghosts!";
+        name = Tt.datum_round_event_control_wizard_possession.Text;
         weight = 2;
         typepath = typeof(datum_round_event_wizard_possession);
         max_occurrences = 5;
@@ -262,7 +263,7 @@ public partial class datum_round_event_control_wizard_greentext : datum_round_ev
     // tg: code/modules/events/wizard/greentext.dm:2
     public datum_round_event_control_wizard_greentext()
     {
-        name = "Greentext";
+        name = Tt.datum_round_event_control_wizard_greentext.Text;
         weight = 4;
         typepath = typeof(datum_round_event_wizard_greentext);
         max_occurrences = 1;
@@ -280,7 +281,7 @@ public partial class datum_round_event_control_wizard_identity_spoof
     // tg: code/modules/events/wizard/identity_spoof.dm:2
     public datum_round_event_control_wizard_identity_spoof()
     {
-        name = "Mass Identity Spoof";
+        name = Tt.datum_round_event_control_wizard_identity_spoof.Text;
         weight = 5;
         typepath = typeof(datum_round_event_wizard_identity_spoof);
         max_occurrences = 1;
@@ -295,7 +296,7 @@ public partial class datum_round_event_control_wizard_imposter : datum_round_eve
     // tg: code/modules/events/wizard/imposter.dm:2
     public datum_round_event_control_wizard_imposter()
     {
-        name = "Imposter Wizard";
+        name = Tt.datum_round_event_control_wizard_imposter.Text;
         weight = 1;
         typepath = typeof(datum_round_event_wizard_imposter);
         max_occurrences = 1;
@@ -313,7 +314,7 @@ public partial class datum_round_event_control_wizard_invincible : datum_round_e
     // tg: code/modules/events/wizard/invincible.dm:2
     public datum_round_event_control_wizard_invincible()
     {
-        name = "Invincibility";
+        name = Tt.datum_round_event_control_wizard_invincible.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_invincible);
         max_occurrences = 5;
@@ -331,7 +332,7 @@ public partial class datum_round_event_control_wizard_lava : datum_round_event_c
     // tg: code/modules/events/wizard/lava.dm:2
     public datum_round_event_control_wizard_lava()
     {
-        name = "The Floor Is LAVA!";
+        name = Tt.datum_round_event_control_wizard_lava.Text;
         weight = 2;
         typepath = typeof(datum_round_event_wizard_lava);
         max_occurrences = 3;
@@ -349,7 +350,7 @@ public partial class datum_round_event_control_wizard_madness : datum_round_even
     // tg: code/modules/events/wizard/madness.dm:2
     public datum_round_event_control_wizard_madness()
     {
-        name = "Curse of Madness";
+        name = Tt.datum_round_event_control_wizard_madness.Text;
         weight = 1;
         typepath = typeof(datum_round_event_wizard_madness);
         earliest_start = 0;
@@ -371,7 +372,7 @@ public partial class datum_round_event_control_wizard_magical_rain : datum_round
     // tg: code/modules/events/wizard/magical_rain.dm:2
     public datum_round_event_control_wizard_magical_rain()
     {
-        name = "Magical Rain";
+        name = Tt.datum_round_event_control_wizard_magical_rain.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_magical_rain);
         max_occurrences = 5;
@@ -389,7 +390,7 @@ public partial class datum_round_event_control_wizard_magicarp : datum_round_eve
     // tg: code/modules/events/wizard/magicarp.dm:2
     public datum_round_event_control_wizard_magicarp()
     {
-        name = "Magicarp";
+        name = Tt.datum_round_event_control_wizard_magicarp.Text;
         weight = 1;
         typepath = typeof(datum_round_event_carp_migration_wizard);
         max_occurrences = 1;
@@ -414,7 +415,7 @@ public partial class datum_round_event_control_wizard_object_rain : datum_round_
     // tg: code/modules/events/wizard/object_rain.dm:12
     public datum_round_event_control_wizard_object_rain()
     {
-        name = "Indoor Weather: Cats and Dogs (and Frogs)";
+        name = Tt.datum_round_event_control_wizard_object_rain.Text;
         typepath = typeof(datum_round_event_wizard_object_rain_animal);
         description = "Small animals will rain from the sky.";
         weight = 2;
@@ -439,7 +440,7 @@ public partial class datum_round_event_control_wizard_object_rain_food : datum_r
     // tg: code/modules/events/wizard/object_rain.dm:23
     public datum_round_event_control_wizard_object_rain_food()
     {
-        name = "Indoor Weather: Chance of Meatballs";
+        name = Tt.datum_round_event_control_wizard_object_rain_food.Text;
         typepath = typeof(datum_round_event_wizard_object_rain_food);
         description = "Food will rain from the sky.";
     }
@@ -452,7 +453,7 @@ public partial class datum_round_event_control_wizard_object_rain_cash : datum_r
     // tg: code/modules/events/wizard/object_rain.dm:28
     public datum_round_event_control_wizard_object_rain_cash()
     {
-        name = "Indoor Weather: Loose Change";
+        name = Tt.datum_round_event_control_wizard_object_rain_cash.Text;
         typepath = typeof(datum_round_event_wizard_object_rain_cash);
         description = "Money will rain from the sky.";
     }
@@ -465,7 +466,7 @@ public partial class datum_round_event_control_wizard_object_rain_fish : datum_r
     // tg: code/modules/events/wizard/object_rain.dm:33
     public datum_round_event_control_wizard_object_rain_fish()
     {
-        name = "Indoor Weather: Fish";
+        name = Tt.datum_round_event_control_wizard_object_rain_fish.Text;
         typepath = typeof(datum_round_event_wizard_object_rain_fish);
         description = "Fish will rain from the sky.";
     }
@@ -480,7 +481,7 @@ public partial class datum_round_event_control_wizard_petsplosion
     // tg: code/modules/events/wizard/petsplosion.dm:24
     public datum_round_event_control_wizard_petsplosion()
     {
-        name = "Petsplosion";
+        name = Tt.datum_round_event_control_wizard_petsplosion.Text;
         weight = 2;
         typepath = typeof(datum_round_event_wizard_petsplosion);
         max_occurrences = 1;
@@ -498,7 +499,7 @@ public partial class datum_round_event_control_wizard_race : datum_round_event_c
     // tg: code/modules/events/wizard/race.dm:2
     public datum_round_event_control_wizard_race()
     {
-        name = "Race Swap";
+        name = Tt.datum_round_event_control_wizard_race.Text;
         weight = 2;
         typepath = typeof(datum_round_event_wizard_race);
         max_occurrences = 5;
@@ -514,7 +515,7 @@ public partial class datum_round_event_control_wizard_rpgloot : datum_round_even
     // tg: code/modules/events/wizard/rpgloot.dm:2
     public datum_round_event_control_wizard_rpgloot()
     {
-        name = "RPG Loot";
+        name = Tt.datum_round_event_control_wizard_rpgloot.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_rpgloot);
         max_occurrences = 1;
@@ -532,7 +533,7 @@ public partial class datum_round_event_control_wizard_rpgtitles : datum_round_ev
     // tg: code/modules/events/wizard/rpgtitles.dm:2
     public datum_round_event_control_wizard_rpgtitles()
     {
-        name = "RPG Titles";
+        name = Tt.datum_round_event_control_wizard_rpgtitles.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_rpgtitles);
         max_occurrences = 1;
@@ -550,7 +551,7 @@ public partial class datum_round_event_control_wizard_shuffleloc : datum_round_e
     // tg: code/modules/events/wizard/shuffle.dm:5
     public datum_round_event_control_wizard_shuffleloc()
     {
-        name = "Change Places!";
+        name = Tt.datum_round_event_control_wizard_shuffleloc.Text;
         weight = 2;
         typepath = typeof(datum_round_event_wizard_shuffleloc);
         max_occurrences = 5;
@@ -568,7 +569,7 @@ public partial class datum_round_event_control_wizard_shufflenames : datum_round
     // tg: code/modules/events/wizard/shuffle.dm:42
     public datum_round_event_control_wizard_shufflenames()
     {
-        name = "Change Faces!";
+        name = Tt.datum_round_event_control_wizard_shufflenames.Text;
         weight = 4;
         typepath = typeof(datum_round_event_wizard_shufflenames);
         max_occurrences = 5;
@@ -584,7 +585,7 @@ public partial class datum_round_event_control_wizard_shuffleminds : datum_round
     // tg: code/modules/events/wizard/shuffle.dm:75
     public datum_round_event_control_wizard_shuffleminds()
     {
-        name = "Change Minds!";
+        name = Tt.datum_round_event_control_wizard_shuffleminds.Text;
         weight = 1;
         typepath = typeof(datum_round_event_wizard_shuffleminds);
         max_occurrences = 3;
@@ -600,7 +601,7 @@ public partial class datum_round_event_control_wizard_summonguns
     // tg: code/modules/events/wizard/summons.dm:2
     public datum_round_event_control_wizard_summonguns()
     {
-        name = "Summon Guns";
+        name = Tt.datum_round_event_control_wizard_summonguns.Text;
         weight = 1;
         typepath = typeof(datum_round_event_wizard_summonguns);
         max_occurrences = 1;
@@ -616,7 +617,7 @@ public partial class datum_round_event_control_wizard_summonmagic
     // tg: code/modules/events/wizard/summons.dm:18
     public datum_round_event_control_wizard_summonmagic()
     {
-        name = "Summon Magic";
+        name = Tt.datum_round_event_control_wizard_summonmagic.Text;
         weight = 1;
         typepath = typeof(datum_round_event_wizard_summonmagic);
         max_occurrences = 1;
@@ -632,7 +633,7 @@ public partial class datum_round_event_control_wizard_tower_of_babel : datum_rou
     // tg: code/modules/events/wizard/tower_of_babel.dm:2
     public datum_round_event_control_wizard_tower_of_babel()
     {
-        name = "Tower of Babel";
+        name = Tt.datum_round_event_control_wizard_tower_of_babel.Text;
         weight = 3;
         typepath = typeof(datum_round_event_wizard_tower_of_babel);
         max_occurrences = 1;
@@ -650,7 +651,7 @@ public partial class datum_round_event_control_aurora_caelus
     // tg: code/modules/events/aurora_caelus.dm:2
     public datum_round_event_control_aurora_caelus()
     {
-        name = "Aurora Caelus";
+        name = Tt.datum_round_event_control_aurora_caelus.Text;
         typepath = typeof(datum_round_event_aurora_caelus);
         max_occurrences = 1;
         weight = 1;
@@ -667,7 +668,7 @@ public partial class datum_round_event_control_brain_trauma : datum_round_event_
     // tg: code/modules/events/brain_trauma.dm:2
     public datum_round_event_control_brain_trauma()
     {
-        name = "Spontaneous Brain Trauma";
+        name = Tt.datum_round_event_control_brain_trauma.Text;
         typepath = typeof(datum_round_event_brain_trauma);
         weight = 25;
         min_players = 13;
@@ -685,7 +686,7 @@ public partial class datum_round_event_control_brand_intelligence : datum_round_
     // tg: code/modules/events/brand_intelligence.dm:2
     public datum_round_event_control_brand_intelligence()
     {
-        name = "Brand Intelligence";
+        name = Tt.datum_round_event_control_brand_intelligence.Text;
         typepath = typeof(datum_round_event_brand_intelligence);
         weight = 5;
         category = "AI issues";
@@ -711,7 +712,7 @@ public partial class datum_round_event_control_bureaucratic_error : datum_round_
     // tg: code/modules/events/bureaucratic_error.dm:2
     public datum_round_event_control_bureaucratic_error()
     {
-        name = "Bureaucratic Error";
+        name = Tt.datum_round_event_control_bureaucratic_error.Text;
         typepath = typeof(datum_round_event_bureaucratic_error);
         max_occurrences = 1;
         weight = 5;
@@ -727,7 +728,7 @@ public partial class datum_round_event_control_camera_failure : datum_round_even
     // tg: code/modules/events/camerafailure.dm:2
     public datum_round_event_control_camera_failure()
     {
-        name = "Camera Failure";
+        name = Tt.datum_round_event_control_camera_failure.Text;
         typepath = typeof(datum_round_event_camera_failure);
         weight = 100;
         max_occurrences = 20;
@@ -744,7 +745,7 @@ public partial class datum_round_event_control_carp_migration
     // tg: code/modules/events/carp_migration.dm:2
     public datum_round_event_control_carp_migration()
     {
-        name = "Carp Migration";
+        name = Tt.datum_round_event_control_carp_migration.Text;
         typepath = typeof(datum_round_event_carp_migration);
         weight = 15;
         min_players = 12;
@@ -771,7 +772,7 @@ public partial class datum_round_event_control_communications_blackout : datum_r
     // tg: code/modules/events/communications_blackout.dm:2
     public datum_round_event_control_communications_blackout()
     {
-        name = "Communications Blackout";
+        name = Tt.datum_round_event_control_communications_blackout.Text;
         typepath = typeof(datum_round_event_communications_blackout);
         weight = 30;
         category = "Engineering";
@@ -790,7 +791,7 @@ public partial class datum_round_event_control_disease_outbreak
     // tg: code/modules/events/disease_outbreak.dm:27
     public datum_round_event_control_disease_outbreak()
     {
-        name = "Disease Outbreak: Classic";
+        name = Tt.datum_round_event_control_disease_outbreak.Text;
         typepath = typeof(datum_round_event_disease_outbreak);
         max_occurrences = 1;
         min_players = 10;
@@ -817,7 +818,7 @@ public partial class datum_round_event_control_disease_outbreak_advanced : datum
     // tg: code/modules/events/disease_outbreak.dm:169
     public datum_round_event_control_disease_outbreak_advanced()
     {
-        name = "Disease Outbreak: Advanced";
+        name = Tt.datum_round_event_control_disease_outbreak_advanced.Text;
         typepath = typeof(datum_round_event_disease_outbreak_advanced);
         category = "Health";
         weight = 15;
@@ -843,7 +844,7 @@ public partial class datum_round_event_control_space_dust : datum_round_event_co
     // tg: code/modules/events/dust.dm:2
     public datum_round_event_control_space_dust()
     {
-        name = "Space Dust: Minor";
+        name = Tt.datum_round_event_control_space_dust.Text;
         typepath = typeof(datum_round_event_space_dust);
         weight = 200;
         max_occurrences = 1000;
@@ -862,7 +863,7 @@ public partial class datum_round_event_control_dynamic_tweak
     // tg: code/modules/events/dynamic_tweak.dm:4
     public datum_round_event_control_dynamic_tweak()
     {
-        name = "Dynamic Tweak";
+        name = Tt.datum_round_event_control_dynamic_tweak.Text;
         typepath = typeof(datum_round_event_dynamic_tweak);
         weight = 10;
         max_occurrences = 1;
@@ -880,7 +881,7 @@ public partial class datum_round_event_control_earthquake
     // tg: code/modules/events/earthquake.dm:6
     public datum_round_event_control_earthquake()
     {
-        name = "Chasmic Earthquake";
+        name = Tt.datum_round_event_control_earthquake.Text;
         description = "Causes an earthquake, demolishing anything caught in the fault.";
         typepath = typeof(datum_round_event_earthquake);
         category = "Engineering";
@@ -908,7 +909,7 @@ public partial class datum_round_event_control_electrical_storm : datum_round_ev
     // tg: code/modules/events/electrical_storm.dm:2
     public datum_round_event_control_electrical_storm()
     {
-        name = "Electrical Storm";
+        name = Tt.datum_round_event_control_electrical_storm.Text;
         typepath = typeof(datum_round_event_electrical_storm);
         earliest_start = 6000;
         min_players = 5;
@@ -927,7 +928,7 @@ public partial class datum_round_event_control_fake_virus : datum_round_event_co
     // tg: code/modules/events/fake_virus.dm:2
     public datum_round_event_control_fake_virus()
     {
-        name = "Fake Virus";
+        name = Tt.datum_round_event_control_fake_virus.Text;
         typepath = typeof(datum_round_event_fake_virus);
         weight = 20;
         category = "Health";
@@ -942,7 +943,7 @@ public partial class datum_round_event_control_falsealarm
     // tg: code/modules/events/false_alarm.dm:2
     public datum_round_event_control_falsealarm()
     {
-        name = "False Alarm";
+        name = Tt.datum_round_event_control_falsealarm.Text;
         typepath = typeof(datum_round_event_falsealarm);
         weight = 20;
         max_occurrences = 5;
@@ -965,7 +966,7 @@ public partial class datum_round_event_control_gravity_generator_blackout
     // tg: code/modules/events/gravity_generator_blackout.dm:2
     public datum_round_event_control_gravity_generator_blackout()
     {
-        name = "Gravity Generator Blackout";
+        name = Tt.datum_round_event_control_gravity_generator_blackout.Text;
         typepath = typeof(datum_round_event_gravity_generator_blackout);
         weight = 30;
         category = "Engineering";
@@ -982,7 +983,7 @@ public partial class datum_round_event_control_grey_tide : datum_round_event_con
     // tg: code/modules/events/grey_tide.dm:2
     public datum_round_event_control_grey_tide()
     {
-        name = "Grey Tide";
+        name = Tt.datum_round_event_control_grey_tide.Text;
         typepath = typeof(datum_round_event_grey_tide);
         max_occurrences = 2;
         min_players = 5;
@@ -1002,7 +1003,7 @@ public partial class datum_round_event_control_grid_check : datum_round_event_co
     // tg: code/modules/events/grid_check.dm:2
     public datum_round_event_control_grid_check()
     {
-        name = "Grid Check";
+        name = Tt.datum_round_event_control_grid_check.Text;
         typepath = typeof(datum_round_event_grid_check);
         weight = 10;
         max_occurrences = 3;
@@ -1022,7 +1023,7 @@ public partial class datum_round_event_control_heart_attack
     // tg: code/modules/events/heart_attack.dm:2
     public datum_round_event_control_heart_attack()
     {
-        name = "Random Heart Attack";
+        name = Tt.datum_round_event_control_heart_attack.Text;
         typepath = typeof(datum_round_event_heart_attack);
         weight = 20;
         max_occurrences = 2;
@@ -1049,7 +1050,7 @@ public partial class datum_round_event_control_ion_storm : datum_round_event_con
     // tg: code/modules/events/ion_storm.dm:2
     public datum_round_event_control_ion_storm()
     {
-        name = "Ion Storm";
+        name = Tt.datum_round_event_control_ion_storm.Text;
         typepath = typeof(datum_round_event_ion_storm);
         weight = 15;
         min_players = 2;
@@ -1067,7 +1068,7 @@ public partial class datum_round_event_control_market_crash : datum_round_event_
     // tg: code/modules/events/market_crash.dm:7
     public datum_round_event_control_market_crash()
     {
-        name = "Market Crash";
+        name = Tt.datum_round_event_control_market_crash.Text;
         typepath = typeof(datum_round_event_market_crash);
         weight = 10;
         category = "Bureaucratic";
@@ -1082,7 +1083,7 @@ public partial class datum_round_event_control_mass_hallucination : datum_round_
     // tg: code/modules/events/mass_hallucination.dm:2
     public datum_round_event_control_mass_hallucination()
     {
-        name = "Mass Hallucination";
+        name = Tt.datum_round_event_control_mass_hallucination.Text;
         description = "All crewmembers start to hallucinate the same thing.";
         typepath = typeof(datum_round_event_mass_hallucination);
         weight = 10;
@@ -1108,7 +1109,7 @@ public partial class datum_round_event_control_mice_migration : datum_round_even
     // tg: code/modules/events/mice_migration.dm:2
     public datum_round_event_control_mice_migration()
     {
-        name = "Mice Migration";
+        name = Tt.datum_round_event_control_mice_migration.Text;
         typepath = typeof(datum_round_event_mice_migration);
         weight = 10;
         category = "Entities";
@@ -1123,7 +1124,7 @@ public partial class datum_round_event_control_nightshift
     // tg: code/modules/events/nightshift.dm:2
     public datum_round_event_control_nightshift()
     {
-        name = "Night Shift";
+        name = Tt.datum_round_event_control_nightshift.Text;
         typepath = typeof(datum_round_event_nightshift);
         weight = 2;
         max_occurrences = 1;
@@ -1140,7 +1141,7 @@ public partial class datum_round_event_control_portal_storm_syndicate : datum_ro
     // tg: code/modules/events/portal_storm.dm:2
     public datum_round_event_control_portal_storm_syndicate()
     {
-        name = "Portal Storm: Syndicate Shocktroops";
+        name = Tt.datum_round_event_control_portal_storm_syndicate.Text;
         typepath = typeof(datum_round_event_portal_storm_syndicate_shocktroop);
         weight = 2;
         min_players = 15;
@@ -1157,7 +1158,7 @@ public partial class datum_round_event_control_portal_storm_narsie : datum_round
     // tg: code/modules/events/portal_storm.dm:18
     public datum_round_event_control_portal_storm_narsie()
     {
-        name = "Portal Storm: Constructs";
+        name = Tt.datum_round_event_control_portal_storm_narsie.Text;
         typepath = typeof(datum_round_event_portal_storm_portal_storm_narsie);
         weight = 0;
         max_occurrences = 0;
@@ -1175,7 +1176,7 @@ public partial class datum_round_event_control_processor_overload : datum_round_
     // tg: code/modules/events/processor_overload.dm:2
     public datum_round_event_control_processor_overload()
     {
-        name = "Processor Overload";
+        name = Tt.datum_round_event_control_processor_overload.Text;
         typepath = typeof(datum_round_event_processor_overload);
         weight = 15;
         min_players = 20;
@@ -1191,7 +1192,7 @@ public partial class datum_round_event_control_radiation_leak : datum_round_even
     // tg: code/modules/events/radiation_leak.dm:2
     public datum_round_event_control_radiation_leak()
     {
-        name = "Radiation Leak";
+        name = Tt.datum_round_event_control_radiation_leak.Text;
         description = "A radiation leak happens somewhere on the station, emanating radiation around a machine in the area. Engineering can stop the leak by using certain tools on it.";
         typepath = typeof(datum_round_event_radiation_leak);
         weight = 15;
@@ -1209,7 +1210,7 @@ public partial class datum_round_event_control_radiation_storm
     // tg: code/modules/events/radiation_storm.dm:2
     public datum_round_event_control_radiation_storm()
     {
-        name = "Radiation Storm";
+        name = Tt.datum_round_event_control_radiation_storm.Text;
         typepath = typeof(datum_round_event_radiation_storm);
         max_occurrences = 1;
         category = "Space Threats";
@@ -1226,7 +1227,7 @@ public partial class datum_round_event_control_sandstorm : datum_round_event_con
     // tg: code/modules/events/sandstorm.dm:11
     public datum_round_event_control_sandstorm()
     {
-        name = "Sandstorm: Directional";
+        name = Tt.datum_round_event_control_sandstorm.Text;
         typepath = typeof(datum_round_event_sandstorm);
         max_occurrences = 3;
         min_players = 35;
@@ -1253,7 +1254,7 @@ public partial class datum_round_event_control_sandstorm_classic : datum_round_e
     // tg: code/modules/events/sandstorm.dm:68
     public datum_round_event_control_sandstorm_classic()
     {
-        name = "Sandstorm: Classic";
+        name = Tt.datum_round_event_control_sandstorm_classic.Text;
         typepath = typeof(datum_round_event_sandstorm_classic);
         weight = 0;
         max_occurrences = 0;
@@ -1271,7 +1272,7 @@ public partial class datum_round_event_control_scrubber_overflow
     // tg: code/modules/events/scrubber_overflow.dm:2
     public datum_round_event_control_scrubber_overflow()
     {
-        name = "Scrubber Overflow: Normal";
+        name = Tt.datum_round_event_control_scrubber_overflow.Text;
         typepath = typeof(datum_round_event_scrubber_overflow);
         weight = 10;
         max_occurrences = 3;
@@ -1295,7 +1296,7 @@ public partial class datum_round_event_control_scrubber_overflow_threatening : d
     // tg: code/modules/events/scrubber_overflow.dm:126
     public datum_round_event_control_scrubber_overflow_threatening()
     {
-        name = "Scrubber Overflow: Threatening";
+        name = Tt.datum_round_event_control_scrubber_overflow_threatening.Text;
         typepath = typeof(datum_round_event_scrubber_overflow_threatening);
         weight = 4;
         min_players = 25;
@@ -1314,7 +1315,7 @@ public partial class datum_round_event_control_scrubber_overflow_catastrophic : 
     // tg: code/modules/events/scrubber_overflow.dm:141
     public datum_round_event_control_scrubber_overflow_catastrophic()
     {
-        name = "Scrubber Overflow: Catastrophic";
+        name = Tt.datum_round_event_control_scrubber_overflow_catastrophic.Text;
         typepath = typeof(datum_round_event_scrubber_overflow_catastrophic);
         weight = 2;
         min_players = 35;
@@ -1333,7 +1334,7 @@ public partial class datum_round_event_control_scrubber_overflow_every_vent : da
     // tg: code/modules/events/scrubber_overflow.dm:156
     public datum_round_event_control_scrubber_overflow_every_vent()
     {
-        name = "Scrubber Overflow: Every Vent";
+        name = Tt.datum_round_event_control_scrubber_overflow_every_vent.Text;
         typepath = typeof(datum_round_event_scrubber_overflow_every_vent);
         weight = 0;
         max_occurrences = 0;
@@ -1348,7 +1349,7 @@ public partial class datum_round_event_control_shuttle_catastrophe
     // tg: code/modules/events/shuttle_catastrophe.dm:2
     public datum_round_event_control_shuttle_catastrophe()
     {
-        name = "Shuttle Catastrophe";
+        name = Tt.datum_round_event_control_shuttle_catastrophe.Text;
         typepath = typeof(datum_round_event_shuttle_catastrophe);
         weight = 10;
         max_occurrences = 1;
@@ -1371,7 +1372,7 @@ public partial class datum_round_event_control_shuttle_insurance
     // tg: code/modules/events/shuttle_insurance.dm:4
     public datum_round_event_control_shuttle_insurance()
     {
-        name = "Shuttle Insurance";
+        name = Tt.datum_round_event_control_shuttle_insurance.Text;
         typepath = typeof(datum_round_event_shuttle_insurance);
         max_occurrences = 1;
         category = "Bureaucratic";
@@ -1386,7 +1387,7 @@ public partial class datum_round_event_control_stray_cargo : datum_round_event_c
     // tg: code/modules/events/stray_cargo.dm:3
     public datum_round_event_control_stray_cargo()
     {
-        name = "Stray Cargo Pod";
+        name = Tt.datum_round_event_control_stray_cargo.Text;
         typepath = typeof(datum_round_event_stray_cargo);
         weight = 20;
         max_occurrences = 4;
@@ -1410,7 +1411,7 @@ public partial class datum_round_event_control_stray_cargo_syndicate : datum_rou
     // tg: code/modules/events/stray_cargo.dm:170
     public datum_round_event_control_stray_cargo_syndicate()
     {
-        name = "Stray Syndicate Cargo Pod";
+        name = Tt.datum_round_event_control_stray_cargo_syndicate.Text;
         typepath = typeof(datum_round_event_stray_cargo_syndicate);
         weight = 6;
         max_occurrences = 1;
@@ -1435,7 +1436,7 @@ public partial class datum_round_event_control_supermatter_surge
     // tg: code/modules/events/supermatter_surge.dm:27
     public datum_round_event_control_supermatter_surge()
     {
-        name = "Supermatter Surge";
+        name = Tt.datum_round_event_control_supermatter_surge.Text;
         typepath = typeof(datum_round_event_supermatter_surge);
         category = "Engineering";
         weight = 15;
@@ -1461,7 +1462,7 @@ public partial class datum_round_event_control_supermatter_surge_poly : datum_ro
     // tg: code/modules/events/supermatter_surge.dm:113
     public datum_round_event_control_supermatter_surge_poly()
     {
-        name = "Supermatter Surge: Poly's Revenge";
+        name = Tt.datum_round_event_control_supermatter_surge_poly.Text;
         typepath = typeof(datum_round_event_supermatter_surge_poly);
         category = "Engineering";
         weight = 0;
@@ -1486,7 +1487,7 @@ public partial class datum_round_event_control_tram_malfunction
     // tg: code/modules/events/tram_malfunction.dm:5
     public datum_round_event_control_tram_malfunction()
     {
-        name = "Tram Malfunction";
+        name = Tt.datum_round_event_control_tram_malfunction.Text;
         typepath = typeof(datum_round_event_tram_malfunction);
         weight = 30;
         max_occurrences = 3;
@@ -1505,7 +1506,7 @@ public partial class datum_round_event_control_vent_clog
     // tg: code/modules/events/vent_clog.dm:4
     public datum_round_event_control_vent_clog()
     {
-        name = "Ventilation Clog: Minor";
+        name = Tt.datum_round_event_control_vent_clog.Text;
         typepath = typeof(datum_round_event_vent_clog);
         weight = 25;
         earliest_start = 3000;
@@ -1521,7 +1522,7 @@ public partial class datum_round_event_control_vent_clog_major : datum_round_eve
     // tg: code/modules/events/vent_clog.dm:213
     public datum_round_event_control_vent_clog_major()
     {
-        name = "Ventilation Clog: Major";
+        name = Tt.datum_round_event_control_vent_clog_major.Text;
         typepath = typeof(datum_round_event_vent_clog_major);
         weight = 12;
         max_occurrences = 5;
@@ -1539,7 +1540,7 @@ public partial class datum_round_event_control_vent_clog_critical : datum_round_
     // tg: code/modules/events/vent_clog.dm:247
     public datum_round_event_control_vent_clog_critical()
     {
-        name = "Ventilation Clog: Critical";
+        name = Tt.datum_round_event_control_vent_clog_critical.Text;
         typepath = typeof(datum_round_event_vent_clog_critical);
         weight = 8;
         min_players = 15;
@@ -1558,7 +1559,7 @@ public partial class datum_round_event_control_vent_clog_strange : datum_round_e
     // tg: code/modules/events/vent_clog.dm:279
     public datum_round_event_control_vent_clog_strange()
     {
-        name = "Ventilation Clog: Strange";
+        name = Tt.datum_round_event_control_vent_clog_strange.Text;
         typepath = typeof(datum_round_event_vent_clog_strange);
         weight = 5;
         max_occurrences = 2;
@@ -1575,7 +1576,7 @@ public partial class datum_round_event_control_wisdomcow : datum_round_event_con
     // tg: code/modules/events/wisdomcow.dm:2
     public datum_round_event_control_wisdomcow()
     {
-        name = "Wisdom Cow";
+        name = Tt.datum_round_event_control_wisdomcow.Text;
         typepath = typeof(datum_round_event_wisdomcow);
         max_occurrences = 1;
         weight = 20;
@@ -1598,7 +1599,7 @@ public partial class datum_round_event_control_wormholes : datum_round_event_con
     // tg: code/modules/events/wormholes.dm:4
     public datum_round_event_control_wormholes()
     {
-        name = "Wormholes";
+        name = Tt.datum_round_event_control_wormholes.Text;
         typepath = typeof(datum_round_event_wormholes);
         max_occurrences = 3;
         weight = 2;
@@ -1617,7 +1618,7 @@ public partial class datum_round_event_control_anomaly : datum_round_event_contr
     // tg: code/modules/events/anomaly/_anomaly.dm:2
     public datum_round_event_control_anomaly()
     {
-        name = "Anomaly: Energetic Flux";
+        name = Tt.datum_round_event_control_anomaly.Text;
         typepath = typeof(datum_round_event_anomaly);
         min_players = 1;
         max_occurrences = 0;
@@ -1641,7 +1642,7 @@ public partial class datum_round_event_control_anomaly_anomaly_bioscrambler : da
     // tg: code/modules/events/anomaly/anomaly_bioscrambler.dm:2
     public datum_round_event_control_anomaly_anomaly_bioscrambler()
     {
-        name = "Anomaly: Bioscrambler";
+        name = Tt.datum_round_event_control_anomaly_anomaly_bioscrambler.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_bioscrambler);
         min_players = 10;
         max_occurrences = 5;
@@ -1659,7 +1660,7 @@ public partial class datum_round_event_control_anomaly_anomaly_bluespace : datum
     // tg: code/modules/events/anomaly/anomaly_bluespace.dm:2
     public datum_round_event_control_anomaly_anomaly_bluespace()
     {
-        name = "Anomaly: Bluespace";
+        name = Tt.datum_round_event_control_anomaly_anomaly_bluespace.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_bluespace);
         max_occurrences = 1;
         weight = 15;
@@ -1676,7 +1677,7 @@ public partial class datum_round_event_control_anomaly_anomaly_dimensional : dat
     // tg: code/modules/events/anomaly/anomaly_dimensional.dm:2
     public datum_round_event_control_anomaly_anomaly_dimensional()
     {
-        name = "Anomaly: Dimensional";
+        name = Tt.datum_round_event_control_anomaly_anomaly_dimensional.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_dimensional);
         min_players = 10;
         max_occurrences = 5;
@@ -1701,7 +1702,7 @@ public partial class datum_round_event_control_anomaly_anomaly_ectoplasm : datum
     // tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:6
     public datum_round_event_control_anomaly_anomaly_ectoplasm()
     {
-        name = "Anomaly: Ectoplasmic Outburst";
+        name = Tt.datum_round_event_control_anomaly_anomaly_ectoplasm.Text;
         description = "Anomaly that produces an effect of varying intensity based on how many ghosts are orbiting it.";
         typepath = typeof(datum_round_event_anomaly_anomaly_ectoplasm);
         min_players = 30;
@@ -1727,7 +1728,7 @@ public partial class datum_round_event_control_anomaly_anomaly_flux : datum_roun
     // tg: code/modules/events/anomaly/anomaly_flux.dm:2
     public datum_round_event_control_anomaly_anomaly_flux()
     {
-        name = "Anomaly: Hyper-Energetic Flux";
+        name = Tt.datum_round_event_control_anomaly_anomaly_flux.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_flux);
         min_players = 10;
         max_occurrences = 5;
@@ -1745,7 +1746,7 @@ public partial class datum_round_event_control_anomaly_anomaly_grav : datum_roun
     // tg: code/modules/events/anomaly/anomaly_grav.dm:2
     public datum_round_event_control_anomaly_anomaly_grav()
     {
-        name = "Anomaly: Gravitational";
+        name = Tt.datum_round_event_control_anomaly_anomaly_grav.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_grav);
         max_occurrences = 5;
         weight = 25;
@@ -1762,7 +1763,7 @@ public partial class datum_round_event_control_anomaly_anomaly_grav_high : datum
     // tg: code/modules/events/anomaly/anomaly_grav.dm:17
     public datum_round_event_control_anomaly_anomaly_grav_high()
     {
-        name = "Anomaly: Gravitational (High Intensity)";
+        name = Tt.datum_round_event_control_anomaly_anomaly_grav_high.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_grav_high);
         weight = 15;
         max_occurrences = 1;
@@ -1778,7 +1779,7 @@ public partial class datum_round_event_control_anomaly_anomaly_hallucination : d
     // tg: code/modules/events/anomaly/anomaly_hallucination.dm:2
     public datum_round_event_control_anomaly_anomaly_hallucination()
     {
-        name = "Anomaly: Hallucination";
+        name = Tt.datum_round_event_control_anomaly_anomaly_hallucination.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_hallucination);
         min_players = 10;
         max_occurrences = 5;
@@ -1796,7 +1797,7 @@ public partial class datum_round_event_control_anomaly_anomaly_pyro : datum_roun
     // tg: code/modules/events/anomaly/anomaly_pyro.dm:2
     public datum_round_event_control_anomaly_anomaly_pyro()
     {
-        name = "Anomaly: Pyroclastic";
+        name = Tt.datum_round_event_control_anomaly_anomaly_pyro.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_pyro);
         max_occurrences = 5;
         weight = 20;
@@ -1813,7 +1814,7 @@ public partial class datum_round_event_control_anomaly_anomaly_vortex : datum_ro
     // tg: code/modules/events/anomaly/anomaly_vortex.dm:2
     public datum_round_event_control_anomaly_anomaly_vortex()
     {
-        name = "Anomaly: Vortex";
+        name = Tt.datum_round_event_control_anomaly_anomaly_vortex.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_vortex);
         min_players = 20;
         max_occurrences = 2;
@@ -1831,7 +1832,7 @@ public partial class datum_round_event_control_anomaly_anomaly_weather
     // tg: code/modules/events/anomaly/anomaly_weather.dm:2
     public datum_round_event_control_anomaly_anomaly_weather()
     {
-        name = "Anomaly: Weather";
+        name = Tt.datum_round_event_control_anomaly_anomaly_weather.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_weather);
         max_occurrences = 2;
         weight = 10;
@@ -1855,7 +1856,7 @@ public partial class datum_round_event_control_anomaly_anomaly_weather_thunderin
     // tg: code/modules/events/anomaly/anomaly_weather.dm:39
     public datum_round_event_control_anomaly_anomaly_weather_thundering()
     {
-        name = "Anomaly: Thundering Weather";
+        name = Tt.datum_round_event_control_anomaly_anomaly_weather_thundering.Text;
         typepath = typeof(datum_round_event_anomaly_anomaly_weather_thundering);
         max_occurrences = 1;
         weight = 5;
@@ -1872,7 +1873,7 @@ public partial class datum_round_event_control_operative
     // tg: code/modules/events/ghost_role/operative.dm:2
     public datum_round_event_control_operative()
     {
-        name = "Lone Operative";
+        name = Tt.datum_round_event_control_operative.Text;
         typepath = typeof(datum_round_event_ghost_role_operative);
         weight = 0;
         max_occurrences = 1;
@@ -1888,7 +1889,7 @@ public partial class datum_round_event_control_sentience : datum_round_event_con
     // tg: code/modules/events/ghost_role/sentience.dm:26
     public datum_round_event_control_sentience()
     {
-        name = "Random Human-level Intelligence";
+        name = Tt.datum_round_event_control_sentience.Text;
         typepath = typeof(datum_round_event_ghost_role_sentience);
         weight = 10;
         category = "Friendly";
@@ -1905,7 +1906,7 @@ public partial class datum_round_event_control_sentience_all : datum_round_event
     // tg: code/modules/events/ghost_role/sentience.dm:126
     public datum_round_event_control_sentience_all()
     {
-        name = "Station-wide Human-level Intelligence";
+        name = Tt.datum_round_event_control_sentience_all.Text;
         typepath = typeof(datum_round_event_ghost_role_sentience_all);
         weight = 0;
         category = "Friendly";
@@ -1920,7 +1921,7 @@ public partial class datum_round_event_control_easter : datum_round_event_contro
     // tg: code/modules/events/holiday/easter.dm:2
     public datum_round_event_control_easter()
     {
-        name = "Easter Eggselence";
+        name = Tt.datum_round_event_control_easter.Text;
         holidayID = "Easter";
         typepath = typeof(datum_round_event_easter);
         weight = -1;
@@ -1938,7 +1939,7 @@ public partial class datum_round_event_control_rabbitrelease : datum_round_event
     // tg: code/modules/events/holiday/easter.dm:16
     public datum_round_event_control_rabbitrelease()
     {
-        name = "Release the Rabbits!";
+        name = Tt.datum_round_event_control_rabbitrelease.Text;
         holidayID = "Easter";
         typepath = typeof(datum_round_event_rabbitrelease);
         weight = 5;
@@ -1955,7 +1956,7 @@ public partial class datum_round_event_control_spooky : datum_round_event_contro
     // tg: code/modules/events/holiday/halloween.dm:2
     public datum_round_event_control_spooky()
     {
-        name = "2 SPOOKY! (Halloween)";
+        name = Tt.datum_round_event_control_spooky.Text;
         holidayID = "Halloween";
         typepath = typeof(datum_round_event_spooky);
         weight = -1;
@@ -1977,7 +1978,7 @@ public partial class datum_round_event_control_valentines
     // tg: code/modules/events/holiday/vday.dm:9
     public datum_round_event_control_valentines()
     {
-        name = "Valentines!";
+        name = Tt.datum_round_event_control_valentines.Text;
         holidayID = "Valentine's Day";
         typepath = typeof(datum_round_event_valentines);
         weight = -1;
@@ -2002,7 +2003,7 @@ public partial class datum_round_event_control_santa : datum_round_event_control
     // tg: code/modules/events/holiday/xmas.dm:71
     public datum_round_event_control_santa()
     {
-        name = "Visit by Santa";
+        name = Tt.datum_round_event_control_santa.Text;
         holidayID = "Christmas";
         typepath = typeof(datum_round_event_ghost_role_santa);
         weight = 20;
@@ -2020,7 +2021,7 @@ public partial class datum_round_event_control_immovable_rod : datum_round_event
     // tg: code/modules/events/immovable_rod/immovable_rod_event.dm:4
     public datum_round_event_control_immovable_rod()
     {
-        name = "Immovable Rod";
+        name = Tt.datum_round_event_control_immovable_rod.Text;
         typepath = typeof(datum_round_event_immovable_rod);
         min_players = 15;
         max_occurrences = 5;
@@ -2045,7 +2046,7 @@ public partial class datum_round_event_control_dark_matteor : datum_round_event_
     // tg: code/modules/events/meteors/dark_matteor_event.dm:2
     public datum_round_event_control_dark_matteor()
     {
-        name = "Dark Matt-eor";
+        name = Tt.datum_round_event_control_dark_matteor.Text;
         typepath = typeof(datum_round_event_dark_matteor);
         weight = 0;
         max_occurrences = 0;
@@ -2069,7 +2070,7 @@ public partial class datum_round_event_control_meteor_wave : datum_round_event_c
     // tg: code/modules/events/meteors/meteor_wave_events.dm:4
     public datum_round_event_control_meteor_wave()
     {
-        name = "Meteor Wave: Normal";
+        name = Tt.datum_round_event_control_meteor_wave.Text;
         typepath = typeof(datum_round_event_meteor_wave);
         weight = 4;
         min_players = 15;
@@ -2088,7 +2089,7 @@ public partial class datum_round_event_control_meteor_wave_threatening : datum_r
     // tg: code/modules/events/meteors/meteor_wave_events.dm:60
     public datum_round_event_control_meteor_wave_threatening()
     {
-        name = "Meteor Wave: Threatening";
+        name = Tt.datum_round_event_control_meteor_wave_threatening.Text;
         typepath = typeof(datum_round_event_meteor_wave_threatening);
         weight = 5;
         min_players = 20;
@@ -2105,7 +2106,7 @@ public partial class datum_round_event_control_meteor_wave_catastrophic : datum_
     // tg: code/modules/events/meteors/meteor_wave_events.dm:72
     public datum_round_event_control_meteor_wave_catastrophic()
     {
-        name = "Meteor Wave: Catastrophic";
+        name = Tt.datum_round_event_control_meteor_wave_catastrophic.Text;
         typepath = typeof(datum_round_event_meteor_wave_catastrophic);
         weight = 7;
         min_players = 25;
@@ -2122,7 +2123,7 @@ public partial class datum_round_event_control_meteor_wave_meaty : datum_round_e
     // tg: code/modules/events/meteors/meteor_wave_events.dm:84
     public datum_round_event_control_meteor_wave_meaty()
     {
-        name = "Meteor Wave: Meaty";
+        name = Tt.datum_round_event_control_meteor_wave_meaty.Text;
         typepath = typeof(datum_round_event_meteor_wave_meaty);
         weight = 2;
         max_occurrences = 1;
@@ -2137,7 +2138,7 @@ public partial class datum_round_event_control_meteor_wave_dust_storm : datum_ro
     // tg: code/modules/events/meteors/meteor_wave_events.dm:97
     public datum_round_event_control_meteor_wave_dust_storm()
     {
-        name = "Major Space Dust";
+        name = Tt.datum_round_event_control_meteor_wave_dust_storm.Text;
         typepath = typeof(datum_round_event_meteor_wave_dust_storm);
         weight = 14;
         description = "The station is pelted by sand.";
@@ -2154,7 +2155,7 @@ public partial class datum_round_event_control_stray_meteor : datum_round_event_
     // tg: code/modules/events/meteors/stray_meteor_event.dm:2
     public datum_round_event_control_stray_meteor()
     {
-        name = "Stray Meteor";
+        name = Tt.datum_round_event_control_stray_meteor.Text;
         typepath = typeof(datum_round_event_stray_meteor);
         weight = 15;
         min_players = 15;
@@ -2184,7 +2185,7 @@ public partial class datum_round_event_control_shuttle_loan
     // tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:3
     public datum_round_event_control_shuttle_loan()
     {
-        name = "Shuttle Loan";
+        name = Tt.datum_round_event_control_shuttle_loan.Text;
         typepath = typeof(datum_round_event_shuttle_loan);
         max_occurrences = 3;
         earliest_start = 4200;
@@ -2208,7 +2209,7 @@ public partial class datum_round_event_control_spacevine : datum_round_event_con
     // tg: code/modules/events/space_vines/vine_event.dm:2
     public datum_round_event_control_spacevine()
     {
-        name = "Space Vines";
+        name = Tt.datum_round_event_control_spacevine.Text;
         typepath = typeof(datum_round_event_spacevine);
         weight = 15;
         max_occurrences = 3;

@@ -20,6 +20,8 @@
     <ServerGarbageCollection>true</ServerGarbageCollection>
     <!-- OpenDream's sources are nullable-annotated; this tool compiles them without a nullable context. -->
     <NoWarn>$(NoWarn);CS8618;CS8604;CS8602;CS8625;CS8600;CS8603;CS8601;CS8619;CS8620;CS8629;CS8765;CS8767;CS8769;CS8774;CS0618;CS8632;CS8714;CS8777;CS8762;CS0162;CS0168;CS0219;CS0414;CS0649;CS0169;CS9113;CS8524;CS8509</NoWarn>
+    <!-- TextKeysGenerator.cs is compiled in for its naming rules only; it is not an analyzer here. -->
+    <NoWarn>$(NoWarn);RS1036;RS1041</NoWarn>
   </PropertyGroup>
   <PropertyGroup>
     <AnomalyOpenDream Condition=" '$(AnomalyOpenDream)' == '' ">$(ANOMALY_OPENDREAM)</AnomalyOpenDream>
@@ -43,6 +45,9 @@
     <Compile Include="..\..\tests\Anomaly.Core.Tests\Tools\Types\VarBlockConformance.cs" Link="Shared\VarBlockConformance.cs" />
     <!-- The map converter's .dmm reader, for the station maps' var edits in the var typing (types-converter.md 3.5). -->
     <Compile Include="..\Anomaly.Tools.Maps\DmmFile.cs" Link="Shared\DmmFile.cs" />
+    <!-- The types' names and descriptions (types-converter.md 3.6): the locale tool's Fluent files, the key generator's names. -->
+    <Compile Include="..\Anomaly.Tools.Locale\Ftl.cs" Link="Shared\Ftl.cs" />
+    <Compile Include="..\Anomaly.Analyzers\TextKeysGenerator.cs" Link="Shared\TextKeysGenerator.cs" />
   </ItemGroup>
   <Target Name="AnomalyCopyDmStandard" AfterTargets="Build" Condition=" '$(AnomalyOpenDreamFound)' == 'true' ">
     <Copy SourceFiles="@(AnomalyDmStandard)" DestinationFiles="@(AnomalyDmStandard->'$(OutDir)DMStandard/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />

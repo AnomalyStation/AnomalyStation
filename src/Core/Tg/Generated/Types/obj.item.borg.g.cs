@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_borg;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,8 +39,8 @@ public partial class obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:5
     public obj_item_borg_upgrade()
     {
-        name = "borg upgrade module";
-        desc = "Protected by FRM.";
+        name = Tt.obj_item_borg_upgrade.Text;
+        desc = Tt.obj_item_borg_upgrade__desc.Text;
         icon = Dm.resource("icons/mob/silicon/robot_items.dmi");
         icon_state = "module_general";
         w_class = 2;
@@ -55,8 +56,8 @@ public partial class obj_item_borg_upgrade_rename
     // tg: code/game/objects/items/robot/robot_upgrades.dm:74
     public obj_item_borg_upgrade_rename()
     {
-        name = "cyborg reclassification board";
-        desc = "Used to rename a cyborg.";
+        name = Tt.obj_item_borg_upgrade_rename.Text;
+        desc = Tt.obj_item_borg_upgrade_rename__desc.Text;
         icon = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         icon_state = "cyborg_upgrade1";
         one_use = 1;
@@ -77,8 +78,8 @@ public partial class obj_item_borg_upgrade_disablercooler
     // tg: code/game/objects/items/robot/robot_upgrades.dm:102
     public obj_item_borg_upgrade_disablercooler()
     {
-        name = "cyborg rapid disabler cooling module";
-        desc = "Used to cool a mounted disabler, increasing the potential current in it and thus its recharge rate.";
+        name = Tt.obj_item_borg_upgrade_disablercooler.Text;
+        desc = Tt.obj_item_borg_upgrade_disablercooler__desc.Text;
         icon_state = "module_security";
         require_model = 1;
         model_flags = 1;
@@ -101,8 +102,8 @@ public partial class obj_item_borg_upgrade_thrusters
     // tg: code/game/objects/items/robot/robot_upgrades.dm:138
     public obj_item_borg_upgrade_thrusters()
     {
-        name = "ion thruster upgrade";
-        desc = "An energy-operated thruster system for cyborgs.";
+        name = Tt.obj_item_borg_upgrade_thrusters.Text;
+        desc = Tt.obj_item_borg_upgrade_thrusters__desc.Text;
         icon_state = "module_general";
     }
 
@@ -121,8 +122,8 @@ public partial class obj_item_borg_upgrade_diamond_drill : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:161
     public obj_item_borg_upgrade_diamond_drill()
     {
-        name = "mining cyborg diamond drill";
-        desc = "A diamond drill replacement for the mining model's standard drill.";
+        name = Tt.obj_item_borg_upgrade_diamond_drill.Text;
+        desc = Tt.obj_item_borg_upgrade_diamond_drill__desc.Text;
         icon_state = "module_miner";
         require_model = 1;
         model_flags = 2;
@@ -146,8 +147,8 @@ public partial class obj_item_borg_upgrade_soh : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:173
     public obj_item_borg_upgrade_soh()
     {
-        name = "mining cyborg satchel of holding";
-        desc = "A satchel of holding replacement for mining cyborg's ore satchel module.";
+        name = Tt.obj_item_borg_upgrade_soh.Text;
+        desc = Tt.obj_item_borg_upgrade_soh__desc.Text;
         icon_state = "module_miner";
         require_model = 1;
         model_flags = 2;
@@ -171,8 +172,8 @@ public partial class obj_item_borg_upgrade_tboh : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:185
     public obj_item_borg_upgrade_tboh()
     {
-        name = "janitor cyborg trash bag of holding";
-        desc = "A trash bag of holding replacement for the janiborg's standard trash bag.";
+        name = Tt.obj_item_borg_upgrade_tboh.Text;
+        desc = Tt.obj_item_borg_upgrade_tboh__desc.Text;
         icon_state = "module_janitor";
         require_model = 1;
         model_flags = 4;
@@ -196,8 +197,8 @@ public partial class obj_item_borg_upgrade_amop : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:197
     public obj_item_borg_upgrade_amop()
     {
-        name = "janitor cyborg advanced mop";
-        desc = "An advanced mop replacement for the janiborg's standard mop.";
+        name = Tt.obj_item_borg_upgrade_amop.Text;
+        desc = Tt.obj_item_borg_upgrade_amop__desc.Text;
         icon_state = "module_janitor";
         require_model = 1;
         model_flags = 4;
@@ -221,8 +222,8 @@ public partial class obj_item_borg_upgrade_prt : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:209
     public obj_item_borg_upgrade_prt()
     {
-        name = "janitor cyborg plating repair tool";
-        desc = "A tiny heating device to repair burnt and damaged hull platings with.";
+        name = Tt.obj_item_borg_upgrade_prt.Text;
+        desc = Tt.obj_item_borg_upgrade_prt__desc.Text;
         icon_state = "module_janitor";
         require_model = 1;
         model_flags = 4;
@@ -245,8 +246,8 @@ public partial class obj_item_borg_upgrade_plunger : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:220
     public obj_item_borg_upgrade_plunger()
     {
-        name = "janitor cyborg plunging tool";
-        desc = "An integrated cyborg retractable plunger. It's meant for plunging things, duh.";
+        name = Tt.obj_item_borg_upgrade_plunger.Text;
+        desc = Tt.obj_item_borg_upgrade_plunger__desc.Text;
         icon_state = "module_janitor";
         require_model = 1;
         model_flags = 4;
@@ -269,8 +270,8 @@ public partial class obj_item_borg_upgrade_high_capacity_light_replacer : obj_it
     // tg: code/game/objects/items/robot/robot_upgrades.dm:231
     public obj_item_borg_upgrade_high_capacity_light_replacer()
     {
-        name = "janitor cyborg high capacity replacer";
-        desc = "Increases the amount of lights that can be stored in the replacer.";
+        name = Tt.obj_item_borg_upgrade_high_capacity_light_replacer.Text;
+        desc = Tt.obj_item_borg_upgrade_high_capacity_light_replacer__desc.Text;
         icon_state = "module_janitor";
         require_model = 1;
         model_flags = 4;
@@ -294,8 +295,8 @@ public partial class obj_item_borg_upgrade_syndicate
     // tg: code/game/objects/items/robot/robot_upgrades.dm:243
     public obj_item_borg_upgrade_syndicate()
     {
-        name = "illegal equipment module";
-        desc = "Unlocks the hidden, deadlier functions of a cyborg.";
+        name = Tt.obj_item_borg_upgrade_syndicate.Text;
+        desc = Tt.obj_item_borg_upgrade_syndicate__desc.Text;
         icon_state = "module_illegal";
         require_model = 1;
     }
@@ -315,8 +316,8 @@ public partial class obj_item_borg_upgrade_lavaproof
     // tg: code/game/objects/items/robot/robot_upgrades.dm:273
     public obj_item_borg_upgrade_lavaproof()
     {
-        name = "mining cyborg lavaproof chassis";
-        desc = "An upgrade kit to apply specialized coolant systems and insulation layers to a mining cyborg's chassis, enabling them to withstand exposure to molten rock and liquid plasma.";
+        name = Tt.obj_item_borg_upgrade_lavaproof.Text;
+        desc = Tt.obj_item_borg_upgrade_lavaproof__desc.Text;
         icon_state = "module_miner";
         resistance_flags = 131;
         require_model = 1;
@@ -346,8 +347,8 @@ public partial class obj_item_borg_upgrade_selfrepair
     // tg: code/game/objects/items/robot/robot_upgrades.dm:295
     public obj_item_borg_upgrade_selfrepair()
     {
-        name = "self-repair module";
-        desc = "This module will repair the cyborg over time.";
+        name = Tt.obj_item_borg_upgrade_selfrepair.Text;
+        desc = Tt.obj_item_borg_upgrade_selfrepair__desc.Text;
         icon_state = "module_general";
         require_model = 1;
     }
@@ -369,8 +370,8 @@ public partial class obj_item_borg_upgrade_hypospray
     // tg: code/game/objects/items/robot/robot_upgrades.dm:395
     public obj_item_borg_upgrade_hypospray()
     {
-        name = "medical cyborg hypospray advanced synthesiser";
-        desc = "An upgrade to the Medical model cyborg's hypospray, allowing it to produce more advanced and complex medical reagents.";
+        name = Tt.obj_item_borg_upgrade_hypospray.Text;
+        desc = Tt.obj_item_borg_upgrade_hypospray__desc.Text;
         icon_state = "module_medical";
         require_model = 1;
         model_flags = 8;
@@ -392,8 +393,8 @@ public partial class obj_item_borg_upgrade_hypospray_expanded : obj_item_borg_up
     // tg: code/game/objects/items/robot/robot_upgrades.dm:419
     public obj_item_borg_upgrade_hypospray_expanded()
     {
-        name = "medical cyborg expanded hypospray";
-        desc = "An upgrade to the Medical model's hypospray, allowing it to treat a wider range of conditions and problems.";
+        name = Tt.obj_item_borg_upgrade_hypospray_expanded.Text;
+        desc = Tt.obj_item_borg_upgrade_hypospray_expanded__desc.Text;
     }
 
     // tg: code/game/objects/items/robot/robot_upgrades.dm:422
@@ -411,8 +412,8 @@ public partial class obj_item_borg_upgrade_piercing_hypospray
     // tg: code/game/objects/items/robot/robot_upgrades.dm:425
     public obj_item_borg_upgrade_piercing_hypospray()
     {
-        name = "cyborg piercing hypospray";
-        desc = "An upgrade to a cyborg's hypospray, allowing it to pierce armor and thick material.";
+        name = Tt.obj_item_borg_upgrade_piercing_hypospray.Text;
+        desc = Tt.obj_item_borg_upgrade_piercing_hypospray__desc.Text;
         icon_state = "module_medical";
     }
 
@@ -431,8 +432,8 @@ public partial class obj_item_borg_upgrade_surgery_omnitool
     // tg: code/game/objects/items/robot/robot_upgrades.dm:460
     public obj_item_borg_upgrade_surgery_omnitool()
     {
-        name = "cyborg surgical omni-tool upgrade";
-        desc = "An upgrade to the Medical model, upgrading the built-in surgical omnitool, to be on par with advanced surgical tools, allowing for faster surgery. It also upgrades their scanner.";
+        name = Tt.obj_item_borg_upgrade_surgery_omnitool.Text;
+        desc = Tt.obj_item_borg_upgrade_surgery_omnitool__desc.Text;
         icon_state = "module_medical";
         require_model = 1;
         model_flags = 8;
@@ -456,8 +457,8 @@ public partial class obj_item_borg_upgrade_engineering_omnitool
     // tg: code/game/objects/items/robot/robot_upgrades.dm:490
     public obj_item_borg_upgrade_engineering_omnitool()
     {
-        name = "cyborg engineering omni-tool upgrade";
-        desc = "An upgrade to the Engineering model, upgrading the built-in engineering omnitool, to be on par with advanced engineering tools";
+        name = Tt.obj_item_borg_upgrade_engineering_omnitool.Text;
+        desc = Tt.obj_item_borg_upgrade_engineering_omnitool__desc.Text;
         icon_state = "module_engineer";
         require_model = 1;
         model_flags = 16;
@@ -479,8 +480,8 @@ public partial class obj_item_borg_upgrade_defib
     // tg: code/game/objects/items/robot/robot_upgrades.dm:518
     public obj_item_borg_upgrade_defib()
     {
-        name = "medical cyborg defibrillator";
-        desc = "An upgrade to the Medical model, installing a built-in defibrillator, for on the scene revival.";
+        name = Tt.obj_item_borg_upgrade_defib.Text;
+        desc = Tt.obj_item_borg_upgrade_defib__desc.Text;
         icon_state = "module_medical";
         require_model = 1;
         model_flags = 8;
@@ -510,8 +511,8 @@ public partial class obj_item_borg_upgrade_processor : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:567
     public obj_item_borg_upgrade_processor()
     {
-        name = "medical cyborg surgical processor";
-        desc = "An upgrade to the Medical model, installing a processor capable of scanning surgery disks and carrying out procedures";
+        name = Tt.obj_item_borg_upgrade_processor.Text;
+        desc = Tt.obj_item_borg_upgrade_processor__desc.Text;
         icon_state = "module_medical";
         require_model = 1;
         model_flags = 8;
@@ -534,8 +535,8 @@ public partial class obj_item_borg_upgrade_ai
     // tg: code/game/objects/items/robot/robot_upgrades.dm:580
     public obj_item_borg_upgrade_ai()
     {
-        name = "B.O.R.I.S. module";
-        desc = "Bluespace Optimized Remote Intelligence Synchronization. An uplink device which takes the place of an MMI in cyborg endoskeletons, creating a robotic shell controlled by an AI.";
+        name = Tt.obj_item_borg_upgrade_ai.Text;
+        desc = Tt.obj_item_borg_upgrade_ai__desc.Text;
         icon = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         icon_state = "boris";
     }
@@ -555,8 +556,8 @@ public partial class obj_item_borg_upgrade_expand
     // tg: code/game/objects/items/robot/robot_upgrades.dm:605
     public obj_item_borg_upgrade_expand()
     {
-        name = "borg expander";
-        desc = "A cyborg resizer, it makes a cyborg huge.";
+        name = Tt.obj_item_borg_upgrade_expand.Text;
+        desc = Tt.obj_item_borg_upgrade_expand__desc.Text;
         icon_state = "module_general";
     }
 
@@ -575,8 +576,8 @@ public partial class obj_item_borg_upgrade_rped
     // tg: code/game/objects/items/robot/robot_upgrades.dm:650
     public obj_item_borg_upgrade_rped()
     {
-        name = "engineering cyborg RPED (expanded)";
-        desc = "An expanded rapid part exchange device for the engineering cyborg.";
+        name = Tt.obj_item_borg_upgrade_rped.Text;
+        desc = Tt.obj_item_borg_upgrade_rped__desc.Text;
         icon_state = "module_engineer";
         require_model = 1;
         model_flags = 16;
@@ -599,8 +600,8 @@ public partial class obj_item_borg_upgrade_smallrped : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:661
     public obj_item_borg_upgrade_smallrped()
     {
-        name = "engineering cyborg RPED";
-        desc = "A regular version of rapid part exchange device for the engineering cyborg.";
+        name = Tt.obj_item_borg_upgrade_smallrped.Text;
+        desc = Tt.obj_item_borg_upgrade_smallrped__desc.Text;
         icon_state = "module_engineer";
         require_model = 1;
         model_flags = 16;
@@ -622,8 +623,8 @@ public partial class obj_item_borg_upgrade_inducer : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:682
     public obj_item_borg_upgrade_inducer()
     {
-        name = "engineering integrated power inducer";
-        desc = "An integrated inducer that can charge a device's internal cell from power provided by the cyborg.";
+        name = Tt.obj_item_borg_upgrade_inducer.Text;
+        desc = Tt.obj_item_borg_upgrade_inducer__desc.Text;
         icon_state = "module_engineer";
         require_model = 1;
         model_flags = 16;
@@ -648,8 +649,8 @@ public partial class obj_item_borg_upgrade_pinpointer
     // tg: code/game/objects/items/robot/robot_upgrades.dm:692
     public obj_item_borg_upgrade_pinpointer()
     {
-        name = "medical cyborg crew pinpointer";
-        desc = "A crew pinpointer module for the medical cyborg. Permits remote access to the crew monitor.";
+        name = Tt.obj_item_borg_upgrade_pinpointer.Text;
+        desc = Tt.obj_item_borg_upgrade_pinpointer__desc.Text;
         icon_state = "module_medical";
         require_model = 1;
         model_flags = 8;
@@ -674,8 +675,8 @@ public partial class obj_item_borg_upgrade_transform
     // tg: code/game/objects/items/robot/robot_upgrades.dm:730
     public obj_item_borg_upgrade_transform()
     {
-        name = "borg model picker (Standard)";
-        desc = "Allows you to turn a cyborg into a standard cyborg.";
+        name = Tt.obj_item_borg_upgrade_transform.Text;
+        desc = Tt.obj_item_borg_upgrade_transform__desc.Text;
         icon_state = "module_general";
     }
 }
@@ -687,8 +688,8 @@ public partial class obj_item_borg_upgrade_transform_clown : obj_item_borg_upgra
     // tg: code/game/objects/items/robot/robot_upgrades.dm:741
     public obj_item_borg_upgrade_transform_clown()
     {
-        name = "borg model picker (Clown)";
-        desc = "Allows you to turn a cyborg into a clown, honk.";
+        name = Tt.obj_item_borg_upgrade_transform_clown.Text;
+        desc = Tt.obj_item_borg_upgrade_transform_clown__desc.Text;
         icon_state = "module_honk";
         new_model = typeof(obj_item_robot_model_clown);
     }
@@ -708,8 +709,8 @@ public partial class obj_item_borg_upgrade_engineering_app : obj_item_borg_upgra
     // tg: code/game/objects/items/robot/robot_upgrades.dm:748
     public obj_item_borg_upgrade_engineering_app()
     {
-        name = "engineering manipulation apparatus";
-        desc = "An engineering cyborg upgrade allowing for manipulation of circuit boards and other engineering matter.";
+        name = Tt.obj_item_borg_upgrade_engineering_app.Text;
+        desc = Tt.obj_item_borg_upgrade_engineering_app__desc.Text;
         icon_state = "module_engineer";
         require_model = 1;
         model_flags = 16;
@@ -732,8 +733,8 @@ public partial class obj_item_borg_upgrade_beaker_app : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:759
     public obj_item_borg_upgrade_beaker_app()
     {
-        name = "beaker storage apparatus";
-        desc = "A supplementary beaker storage apparatus for medical cyborgs.";
+        name = Tt.obj_item_borg_upgrade_beaker_app.Text;
+        desc = Tt.obj_item_borg_upgrade_beaker_app__desc.Text;
         icon_state = "module_medical";
         require_model = 1;
         model_flags = 8;
@@ -756,8 +757,8 @@ public partial class obj_item_borg_upgrade_bs_syringe : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:770
     public obj_item_borg_upgrade_bs_syringe()
     {
-        name = "advanced syringe";
-        desc = "Bluespace technology that expands capacity of your standard cyborg syringe.";
+        name = Tt.obj_item_borg_upgrade_bs_syringe.Text;
+        desc = Tt.obj_item_borg_upgrade_bs_syringe__desc.Text;
         icon_state = "module_medical";
         require_model = 1;
         model_flags = 8;
@@ -781,8 +782,8 @@ public partial class obj_item_borg_upgrade_drink_app : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:782
     public obj_item_borg_upgrade_drink_app()
     {
-        name = "glass storage apparatus";
-        desc = "A supplementary drinking glass storage apparatus for service cyborgs.";
+        name = Tt.obj_item_borg_upgrade_drink_app.Text;
+        desc = Tt.obj_item_borg_upgrade_drink_app__desc.Text;
         icon_state = "module_service";
         require_model = 1;
         model_flags = 32;
@@ -805,8 +806,8 @@ public partial class obj_item_borg_upgrade_broomer : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:793
     public obj_item_borg_upgrade_broomer()
     {
-        name = "experimental push broom";
-        desc = "An experimental push broom used for efficiently pushing refuse.";
+        name = Tt.obj_item_borg_upgrade_broomer.Text;
+        desc = Tt.obj_item_borg_upgrade_broomer__desc.Text;
         icon_state = "module_janitor";
         require_model = 1;
         model_flags = 4;
@@ -829,8 +830,8 @@ public partial class obj_item_borg_upgrade_condiment_synthesizer : obj_item_borg
     // tg: code/game/objects/items/robot/robot_upgrades.dm:804
     public obj_item_borg_upgrade_condiment_synthesizer()
     {
-        name = "Service Cyborg Condiment Synthesiser";
-        desc = "An upgrade to the service model cyborg, allowing it to produce solid condiments.";
+        name = Tt.obj_item_borg_upgrade_condiment_synthesizer.Text;
+        desc = Tt.obj_item_borg_upgrade_condiment_synthesizer__desc.Text;
         icon_state = "module_service";
         require_model = 1;
         model_flags = 32;
@@ -853,8 +854,8 @@ public partial class obj_item_borg_upgrade_silicon_knife : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:815
     public obj_item_borg_upgrade_silicon_knife()
     {
-        name = "Service Cyborg Kitchen Toolset";
-        desc = "An upgrade to the service model cyborg, to help process foods.";
+        name = Tt.obj_item_borg_upgrade_silicon_knife.Text;
+        desc = Tt.obj_item_borg_upgrade_silicon_knife__desc.Text;
         icon_state = "module_service";
         require_model = 1;
         model_flags = 32;
@@ -877,8 +878,8 @@ public partial class obj_item_borg_upgrade_service_apparatus : obj_item_borg_upg
     // tg: code/game/objects/items/robot/robot_upgrades.dm:826
     public obj_item_borg_upgrade_service_apparatus()
     {
-        name = "Service Cyborg Service Apparatus";
-        desc = "An upgrade to the service model cyborg, to help handle foods and paper.";
+        name = Tt.obj_item_borg_upgrade_service_apparatus.Text;
+        desc = Tt.obj_item_borg_upgrade_service_apparatus__desc.Text;
         icon_state = "module_service";
         require_model = 1;
         model_flags = 32;
@@ -901,8 +902,8 @@ public partial class obj_item_borg_upgrade_rolling_table : obj_item_borg_upgrade
     // tg: code/game/objects/items/robot/robot_upgrades.dm:837
     public obj_item_borg_upgrade_rolling_table()
     {
-        name = "Service Cyborg Rolling Table Dock";
-        desc = "An upgrade to the service model cyborg, to help provide mobile service.";
+        name = Tt.obj_item_borg_upgrade_rolling_table.Text;
+        desc = Tt.obj_item_borg_upgrade_rolling_table__desc.Text;
         icon_state = "module_service";
         require_model = 1;
         model_flags = 32;
@@ -925,8 +926,8 @@ public partial class obj_item_borg_upgrade_service_cookbook : obj_item_borg_upgr
     // tg: code/game/objects/items/robot/robot_upgrades.dm:848
     public obj_item_borg_upgrade_service_cookbook()
     {
-        name = "Service Cyborg Cookbook";
-        desc = "An upgrade to the service model cyborg, that lets them create more foods.";
+        name = Tt.obj_item_borg_upgrade_service_cookbook.Text;
+        desc = Tt.obj_item_borg_upgrade_service_cookbook__desc.Text;
         icon_state = "module_service";
         require_model = 1;
         model_flags = 32;
@@ -949,8 +950,8 @@ public partial class obj_item_borg_upgrade_botany_upgrade : obj_item_borg_upgrad
     // tg: code/game/objects/items/robot/robot_upgrades.dm:859
     public obj_item_borg_upgrade_botany_upgrade()
     {
-        name = "Service Cyborg Botany Tools";
-        desc = "An upgrade to the service model cyborg, that let them do gardening and plant processing.";
+        name = Tt.obj_item_borg_upgrade_botany_upgrade.Text;
+        desc = Tt.obj_item_borg_upgrade_botany_upgrade__desc.Text;
         icon_state = "module_service";
         require_model = 1;
         model_flags = 32;
@@ -973,8 +974,8 @@ public partial class obj_item_borg_upgrade_shuttle_blueprints : obj_item_borg_up
     // tg: code/game/objects/items/robot/robot_upgrades.dm:870
     public obj_item_borg_upgrade_shuttle_blueprints()
     {
-        name = "Engineering Cyborg Shuttle Blueprint Database";
-        desc = "An upgrade to the engineering model cyborg allowing for the construction and expansion of shuttles.";
+        name = Tt.obj_item_borg_upgrade_shuttle_blueprints.Text;
+        desc = Tt.obj_item_borg_upgrade_shuttle_blueprints__desc.Text;
         icon_state = "module_engineer";
         require_model = 1;
         model_flags = 16;
@@ -1005,8 +1006,8 @@ public partial class obj_item_borg_upgrade_modkit
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:300
     public obj_item_borg_upgrade_modkit()
     {
-        name = "kinetic accelerator modification kit";
-        desc = "An upgrade for kinetic accelerators.";
+        name = Tt.obj_item_borg_upgrade_modkit.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "modkit";
         w_class = 2;
@@ -1030,8 +1031,8 @@ public partial class obj_item_borg_upgrade_modkit_range
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:399
     public obj_item_borg_upgrade_modkit_range()
     {
-        name = "range increase";
-        desc = "Increases the range of a kinetic accelerator when installed.";
+        name = Tt.obj_item_borg_upgrade_modkit_range.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_range__desc.Text;
         modifier = 1;
         cost = 25;
     }
@@ -1051,8 +1052,8 @@ public partial class obj_item_borg_upgrade_modkit_damage
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:411
     public obj_item_borg_upgrade_modkit_damage()
     {
-        name = "damage increase";
-        desc = "Increases the damage of kinetic accelerator when installed.";
+        name = Tt.obj_item_borg_upgrade_modkit_damage.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_damage__desc.Text;
         modifier = 10;
     }
 
@@ -1071,8 +1072,8 @@ public partial class obj_item_borg_upgrade_modkit_cooldown
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:422
     public obj_item_borg_upgrade_modkit_cooldown()
     {
-        name = "cooldown decrease";
-        desc = "Decreases the cooldown of a kinetic accelerator. Not rated for minebot use.";
+        name = Tt.obj_item_borg_upgrade_modkit_cooldown.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_cooldown__desc.Text;
         modifier = -3.2f;
         minebot_upgrade = 0;
     }
@@ -1092,8 +1093,8 @@ public partial class obj_item_borg_upgrade_modkit_cooldown_minebot : obj_item_bo
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:447
     public obj_item_borg_upgrade_modkit_cooldown_minebot()
     {
-        name = "minebot cooldown decrease";
-        desc = "Decreases the cooldown of a kinetic accelerator. Only rated for minebot use.";
+        name = Tt.obj_item_borg_upgrade_modkit_cooldown_minebot.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_cooldown_minebot__desc.Text;
         icon_state = "door_electronics";
         icon = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         denied_type = typeof(obj_item_borg_upgrade_modkit_cooldown_minebot);
@@ -1129,8 +1130,8 @@ public partial class obj_item_borg_upgrade_modkit_cooldown_aoe_turfs : obj_item_
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:517
     public obj_item_borg_upgrade_modkit_cooldown_aoe_turfs()
     {
-        name = "mining explosion";
-        desc = "Causes the kinetic accelerator to destroy rock in an AoE.";
+        name = Tt.obj_item_borg_upgrade_modkit_cooldown_aoe_turfs.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_cooldown_aoe_turfs__desc.Text;
         turf_aoe = 1;
         modifier = 3.2f;
     }
@@ -1150,8 +1151,8 @@ public partial class obj_item_borg_upgrade_modkit_cooldown_aoe_mobs : obj_item_b
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:525
     public obj_item_borg_upgrade_modkit_cooldown_aoe_mobs()
     {
-        name = "offensive explosion";
-        desc = "Causes the kinetic accelerator to damage mobs in an AoE.";
+        name = Tt.obj_item_borg_upgrade_modkit_cooldown_aoe_mobs.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_cooldown_aoe_mobs__desc.Text;
         damage_modifier = 1;
     }
 }
@@ -1163,8 +1164,8 @@ public partial class obj_item_borg_upgrade_modkit_cooldown_aoe_mobs_andturfs : o
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:530
     public obj_item_borg_upgrade_modkit_cooldown_aoe_mobs_andturfs()
     {
-        name = "offensive mining explosion";
-        desc = "Causes the kinetic accelerator to destroy rock and damage mobs in an AoE.";
+        name = Tt.obj_item_borg_upgrade_modkit_cooldown_aoe_mobs_andturfs.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_cooldown_aoe_mobs_andturfs__desc.Text;
         turf_aoe = 1;
         modifier = -1;
     }
@@ -1184,8 +1185,8 @@ public partial class obj_item_borg_upgrade_modkit_cooldown_repeater
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:567
     public obj_item_borg_upgrade_modkit_cooldown_repeater()
     {
-        name = "rapid repeater";
-        desc = "Quarters the kinetic accelerator's cooldown on striking a living target, but greatly increases the base cooldown.";
+        name = Tt.obj_item_borg_upgrade_modkit_cooldown_repeater.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_cooldown_repeater__desc.Text;
         denied_type = typeof(obj_item_borg_upgrade_modkit_cooldown_repeater);
         modifier = -14;
         cost = 50;
@@ -1206,7 +1207,7 @@ public partial class obj_item_borg_upgrade_modkit_cooldown_repeater_bdm : obj_it
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:587
     public obj_item_borg_upgrade_modkit_cooldown_repeater_bdm()
     {
-        name = "infernal repeater";
+        name = Tt.obj_item_borg_upgrade_modkit_cooldown_repeater_bdm.Text;
         removable = 0;
         cost = 30;
         modifier = -10;
@@ -1220,8 +1221,8 @@ public partial class obj_item_borg_upgrade_modkit_minebot_passthrough
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:538
     public obj_item_borg_upgrade_modkit_minebot_passthrough()
     {
-        name = "minebot passthrough";
-        desc = "Causes kinetic accelerator shots to pass through minebots.";
+        name = Tt.obj_item_borg_upgrade_modkit_minebot_passthrough.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_minebot_passthrough__desc.Text;
         denied_type = typeof(obj_item_borg_upgrade_modkit_human_passthrough);
         cost = 0;
     }
@@ -1234,8 +1235,8 @@ public partial class obj_item_borg_upgrade_modkit_human_passthrough
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:552
     public obj_item_borg_upgrade_modkit_human_passthrough()
     {
-        name = "human passthrough";
-        desc = "Causes kinetic accelerator shots to pass through humans, good for preventing friendly fire.";
+        name = Tt.obj_item_borg_upgrade_modkit_human_passthrough.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_human_passthrough__desc.Text;
         denied_type = typeof(obj_item_borg_upgrade_modkit_minebot_passthrough);
         cost = 0;
     }
@@ -1248,8 +1249,8 @@ public partial class obj_item_borg_upgrade_modkit_lifesteal
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:593
     public obj_item_borg_upgrade_modkit_lifesteal()
     {
-        name = "lifesteal crystal";
-        desc = "Causes kinetic accelerator shots to slightly heal the firer on striking a living target.";
+        name = Tt.obj_item_borg_upgrade_modkit_lifesteal.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_lifesteal__desc.Text;
         icon_state = "modkit_crystal";
         modifier = 2.5f;
         cost = 20;
@@ -1263,8 +1264,8 @@ public partial class obj_item_borg_upgrade_modkit_resonator_blasts
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:609
     public obj_item_borg_upgrade_modkit_resonator_blasts()
     {
-        name = "resonator blast";
-        desc = "Causes kinetic accelerator shots to leave and detonate resonator blasts.";
+        name = Tt.obj_item_borg_upgrade_modkit_resonator_blasts.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_resonator_blasts__desc.Text;
         denied_type = typeof(obj_item_borg_upgrade_modkit_resonator_blasts);
         cost = 30;
         modifier = 0.25f;
@@ -1288,8 +1289,8 @@ public partial class obj_item_borg_upgrade_modkit_bounty
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:626
     public obj_item_borg_upgrade_modkit_bounty()
     {
-        name = "death syphon";
-        desc = "Killing or assisting in killing a creature permanently increases your damage against that type of creature.";
+        name = Tt.obj_item_borg_upgrade_modkit_bounty.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_bounty__desc.Text;
         denied_type = typeof(obj_item_borg_upgrade_modkit_bounty);
         modifier = 1.25f;
         cost = 30;
@@ -1311,8 +1312,8 @@ public partial class obj_item_borg_upgrade_modkit_indoors
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:667
     public obj_item_borg_upgrade_modkit_indoors()
     {
-        name = "decrease pressure penalty";
-        desc = "A syndicate modification kit that increases the damage a kinetic accelerator does in high pressure environments.";
+        name = Tt.obj_item_borg_upgrade_modkit_indoors.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_indoors__desc.Text;
         modifier = 2;
         maximum_of_type = 2;
         cost = 35;
@@ -1326,8 +1327,8 @@ public partial class obj_item_borg_upgrade_modkit_trigger_guard
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:679
     public obj_item_borg_upgrade_modkit_trigger_guard()
     {
-        name = "modified trigger guard";
-        desc = "Allows creatures normally incapable of firing guns to operate the weapon when installed.";
+        name = Tt.obj_item_borg_upgrade_modkit_trigger_guard.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_trigger_guard__desc.Text;
         cost = 20;
         denied_type = typeof(obj_item_borg_upgrade_modkit_trigger_guard);
     }
@@ -1350,8 +1351,8 @@ public partial class obj_item_borg_upgrade_modkit_chassis_mod
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:698
     public obj_item_borg_upgrade_modkit_chassis_mod()
     {
-        name = "super chassis";
-        desc = "Makes your KA yellow. All the fun of having a more powerful KA without actually having a more powerful KA.";
+        name = Tt.obj_item_borg_upgrade_modkit_chassis_mod.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_chassis_mod__desc.Text;
         cost = 0;
         denied_type = typeof(obj_item_borg_upgrade_modkit_chassis_mod);
     }
@@ -1364,8 +1365,8 @@ public partial class obj_item_borg_upgrade_modkit_chassis_mod_orange : obj_item_
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:725
     public obj_item_borg_upgrade_modkit_chassis_mod_orange()
     {
-        name = "hyper chassis";
-        desc = "Makes your KA orange. All the fun of having explosive blasts without actually having explosive blasts.";
+        name = Tt.obj_item_borg_upgrade_modkit_chassis_mod_orange.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_chassis_mod_orange__desc.Text;
         chassis_icon = "kineticgun_h";
         chassis_name = "hyper-kinetic accelerator";
     }
@@ -1380,8 +1381,8 @@ public partial class obj_item_borg_upgrade_modkit_tracer
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:731
     public obj_item_borg_upgrade_modkit_tracer()
     {
-        name = "white tracer bolts";
-        desc = "Causes kinetic accelerator bolts to have a white tracer trail and explosion.";
+        name = Tt.obj_item_borg_upgrade_modkit_tracer.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_tracer__desc.Text;
         cost = 0;
         denied_type = typeof(obj_item_borg_upgrade_modkit_tracer);
     }
@@ -1394,8 +1395,8 @@ public partial class obj_item_borg_upgrade_modkit_tracer_adjustable
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:742
     public obj_item_borg_upgrade_modkit_tracer_adjustable()
     {
-        name = "adjustable tracer bolts";
-        desc = "Causes kinetic accelerator bolts to have an adjustable-colored tracer trail and explosion. Use in-hand to change color.";
+        name = Tt.obj_item_borg_upgrade_modkit_tracer_adjustable.Text;
+        desc = Tt.obj_item_borg_upgrade_modkit_tracer_adjustable__desc.Text;
     }
 }
 
@@ -1414,8 +1415,8 @@ public partial class obj_item_borg_lollipop
     // tg: code/game/objects/items/robot/items/food.dm:7
     public obj_item_borg_lollipop()
     {
-        name = "treat fabricator";
-        desc = "Reward humans with various treats. Toggle in-module to switch between dispensing and high velocity ejection modes.";
+        name = Tt.obj_item_borg_lollipop.Text;
+        desc = Tt.obj_item_borg_lollipop__desc.Text;
         icon_state = "lollipop";
     }
 }
@@ -1427,8 +1428,8 @@ public partial class obj_item_borg_lollipop_ice_cream
     // tg: code/game/objects/items/robot/items/food.dm:174
     public obj_item_borg_lollipop_ice_cream()
     {
-        name = "ice cream fabricator";
-        desc = "Reward humans with vanilla ice cream. Can't go wrong with it.";
+        name = Tt.obj_item_borg_lollipop_ice_cream.Text;
+        desc = Tt.obj_item_borg_lollipop_ice_cream__desc.Text;
         candy = 4;
         candymax = 4;
         charge_delay = 150;
@@ -1445,8 +1446,8 @@ public partial class obj_item_borg_cookbook
     // tg: code/game/objects/items/robot/items/food.dm:273
     public obj_item_borg_cookbook()
     {
-        name = "Codex Cibus Mechanicus";
-        desc = "It's a robot cookbook!";
+        name = Tt.obj_item_borg_cookbook.Text;
+        desc = Tt.obj_item_borg_cookbook__desc.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "cooked_book";
         item_flags = 64;
@@ -1464,7 +1465,7 @@ public partial class obj_item_borg_stun
     // tg: code/game/objects/items/robot/items/generic.dm:20
     public obj_item_borg_stun()
     {
-        name = "electrically-charged arm";
+        name = Tt.obj_item_borg_stun.Text;
         icon_state = "elecarm";
     }
 }
@@ -1482,9 +1483,9 @@ public partial class obj_item_borg_cyborghug
     // tg: code/game/objects/items/robot/items/generic.dm:65
     public obj_item_borg_cyborghug()
     {
-        name = "hugging module";
+        name = Tt.obj_item_borg_cyborghug.Text;
         icon_state = "hugmodule";
-        desc = "For when a someone really needs a hug.";
+        desc = Tt.obj_item_borg_cyborghug__desc.Text;
     }
 }
 
@@ -1519,7 +1520,7 @@ public partial class obj_item_borg_charger
     // tg: code/game/objects/items/robot/items/generic.dm:215
     public obj_item_borg_charger()
     {
-        name = "power connector";
+        name = Tt.obj_item_borg_charger.Text;
         icon_state = "charger_draw";
         item_flags = 64;
     }
@@ -1537,8 +1538,8 @@ public partial class obj_item_borg_cleaner_box
     // tg: code/game/objects/items/robot/items/janitor.dm:2
     public obj_item_borg_cleaner_box()
     {
-        name = "janitorial vacuum suite";
-        desc = "A module designed to compensate for your lack of hands by offloading your job onto your more squishy overlords.";
+        name = Tt.obj_item_borg_cleaner_box.Text;
+        desc = Tt.obj_item_borg_cleaner_box__desc.Text;
         icon = Dm.resource("icons/obj/items_cyborg.dmi");
         icon_state = "cleanerbox";
     }
@@ -1554,8 +1555,8 @@ public partial class obj_item_borg_apparatus
     // tg: code/game/objects/items/robot/items/storage.dm:2
     public obj_item_borg_apparatus()
     {
-        name = "unknown storage apparatus";
-        desc = "This device seems nonfunctional.";
+        name = Tt.obj_item_borg_apparatus.Text;
+        desc = Tt.obj_item_borg_apparatus__desc.Text;
         icon = Dm.resource("icons/mob/silicon/robot_items.dmi");
         icon_state = "hugmodule";
     }
@@ -1575,8 +1576,8 @@ public partial class obj_item_borg_apparatus_beaker
     // tg: code/game/objects/items/robot/items/storage.dm:100
     public obj_item_borg_apparatus_beaker()
     {
-        name = "beaker storage apparatus";
-        desc = "A special apparatus for carrying beakers, bottles, and test tubes without spilling their contents.";
+        name = Tt.obj_item_borg_apparatus_beaker.Text;
+        desc = Tt.obj_item_borg_apparatus_beaker__desc.Text;
         icon_state = "borg_beaker_apparatus";
     }
 
@@ -1595,8 +1596,8 @@ public partial class obj_item_borg_apparatus_beaker_extra : obj_item_borg_appara
     // tg: code/game/objects/items/robot/items/storage.dm:152
     public obj_item_borg_apparatus_beaker_extra()
     {
-        name = "secondary beaker storage apparatus";
-        desc = "A supplementary beaker storage apparatus.";
+        name = Tt.obj_item_borg_apparatus_beaker_extra.Text;
+        desc = Tt.obj_item_borg_apparatus_beaker_extra__desc.Text;
     }
 }
 
@@ -1607,8 +1608,8 @@ public partial class obj_item_borg_apparatus_beaker_service
     // tg: code/game/objects/items/robot/items/storage.dm:156
     public obj_item_borg_apparatus_beaker_service()
     {
-        name = "beverage storage apparatus";
-        desc = "A special apparatus for carrying drinks and condiment packets without spilling their contents. Will resynthesize any drinks (or other nutritional liquids) you pour out of glasses!";
+        name = Tt.obj_item_borg_apparatus_beaker_service.Text;
+        desc = Tt.obj_item_borg_apparatus_beaker_service__desc.Text;
         icon_state = "borg_beaker_apparatus";
     }
 
@@ -1627,8 +1628,8 @@ public partial class obj_item_borg_apparatus_beaker_drink : obj_item_borg_appara
     // tg: code/game/objects/items/robot/items/storage.dm:187
     public obj_item_borg_apparatus_beaker_drink()
     {
-        name = "secondary beverage storage apparatus";
-        desc = "A special apparatus for carrying drinks and condiment packets without spilling their contents. Will NOT resynthesize drinks unlike your standard apparatus.";
+        name = Tt.obj_item_borg_apparatus_beaker_drink.Text;
+        desc = Tt.obj_item_borg_apparatus_beaker_drink__desc.Text;
         icon_state = "borg_beaker_apparatus";
     }
 
@@ -1653,8 +1654,8 @@ public partial class obj_item_borg_apparatus_organ_storage
     // tg: code/game/objects/items/robot/items/storage.dm:203
     public obj_item_borg_apparatus_organ_storage()
     {
-        name = "organ storage bag";
-        desc = "A container for holding body parts.";
+        name = Tt.obj_item_borg_apparatus_organ_storage.Text;
+        desc = Tt.obj_item_borg_apparatus_organ_storage__desc.Text;
         icon = Dm.resource("icons/obj/storage/storage.dmi");
         icon_state = "evidenceobj";
         item_flags = 1024;
@@ -1675,8 +1676,8 @@ public partial class obj_item_borg_apparatus_sheet_manipulator
     // tg: code/game/objects/items/robot/items/storage.dm:250
     public obj_item_borg_apparatus_sheet_manipulator()
     {
-        name = "material manipulation apparatus";
-        desc = "An apparatus for carrying, deploying, and manipulating sheets of material. The device can also carry custom floor tiles and various rods.";
+        name = Tt.obj_item_borg_apparatus_sheet_manipulator.Text;
+        desc = Tt.obj_item_borg_apparatus_sheet_manipulator__desc.Text;
         icon_state = "borg_stack_apparatus";
     }
 
@@ -1695,8 +1696,8 @@ public partial class obj_item_borg_apparatus_engineering
     // tg: code/game/objects/items/robot/items/storage.dm:286
     public obj_item_borg_apparatus_engineering()
     {
-        name = "engineering apparatus";
-        desc = "A special apparatus for carrying and manipulating circuit boards, lights and power cells.";
+        name = Tt.obj_item_borg_apparatus_engineering.Text;
+        desc = Tt.obj_item_borg_apparatus_engineering__desc.Text;
         icon_state = "borg_hardware_apparatus";
     }
 
@@ -1715,8 +1716,8 @@ public partial class obj_item_borg_apparatus_service
     // tg: code/game/objects/items/robot/items/storage.dm:338
     public obj_item_borg_apparatus_service()
     {
-        name = "service apparatus";
-        desc = "A special apparatus for carrying food, seeds, grafts, bowls, plates, oven trays, soup pots and paper.";
+        name = Tt.obj_item_borg_apparatus_service.Text;
+        desc = Tt.obj_item_borg_apparatus_service__desc.Text;
         icon_state = "borg_service_apparatus";
     }
 
@@ -1748,8 +1749,8 @@ public partial class obj_item_borg_projectile_dampen
     // tg: code/game/objects/items/robot/items/tools.dm:17
     public obj_item_borg_projectile_dampen()
     {
-        name = Dm.text("\\improper Hyperkinetic Dampening projector");
-        desc = "A device that projects a dampening field that weakens kinetic energy above a certain threshold. <span class='boldnotice'>Projects a field that drains power per second while active, that will weaken and slow damaging projectiles inside its field.</span> Still being a prototype, it tends to induce a charge on ungrounded metallic surfaces.";
+        name = Tt.obj_item_borg_projectile_dampen.Text;
+        desc = Tt.obj_item_borg_projectile_dampen__desc.Text;
         icon = Dm.resource("icons/obj/devices/syndie_gadget.dmi");
         icon_state = "shield0";
         base_icon_state = "shield";
@@ -1788,8 +1789,8 @@ public partial class obj_item_borg_cyborg_omnitool
     // tg: code/game/objects/items/robot/items/tools.dm:162
     public obj_item_borg_cyborg_omnitool()
     {
-        name = "cyborg omni-toolset";
-        desc = "You shouldn't see this in-game normally.";
+        name = Tt.obj_item_borg_cyborg_omnitool.Text;
+        desc = Tt.obj_item_borg_cyborg_omnitool__desc.Text;
         icon = Dm.resource("icons/mob/silicon/robot_items.dmi");
         icon_state = "toolkit_medborg";
     }
@@ -1810,8 +1811,8 @@ public partial class obj_item_borg_cyborg_omnitool_medical : obj_item_borg_cybor
     // tg: code/game/objects/items/robot/items/tools.dm:299
     public obj_item_borg_cyborg_omnitool_medical()
     {
-        name = "surgical omni-toolset";
-        desc = "A set of surgical tools used by cyborgs to operate on various surgical operations.";
+        name = Tt.obj_item_borg_cyborg_omnitool_medical.Text;
+        desc = Tt.obj_item_borg_cyborg_omnitool_medical__desc.Text;
     }
 
     // tg: code/game/objects/items/robot/items/tools.dm:301
@@ -1829,8 +1830,8 @@ public partial class obj_item_borg_cyborg_omnitool_engineering
     // tg: code/game/objects/items/robot/items/tools.dm:314
     public obj_item_borg_cyborg_omnitool_engineering()
     {
-        name = "engineering omni-toolset";
-        desc = "A set of engineering tools used by cyborgs to conduct various engineering tasks.";
+        name = Tt.obj_item_borg_cyborg_omnitool_engineering.Text;
+        desc = Tt.obj_item_borg_cyborg_omnitool_engineering__desc.Text;
         icon = Dm.resource("icons/obj/items_cyborg.dmi");
         icon_state = "toolkit_engiborg";
     }
@@ -1850,8 +1851,8 @@ public partial class obj_item_borg_cyborg_omnitool_botany : obj_item_borg_cyborg
     // tg: code/game/objects/items/robot/items/tools.dm:334
     public obj_item_borg_cyborg_omnitool_botany()
     {
-        name = "botanical omni-toolset";
-        desc = "A set of botanical tools used by cyborgs to do gardening.";
+        name = Tt.obj_item_borg_cyborg_omnitool_botany.Text;
+        desc = Tt.obj_item_borg_cyborg_omnitool_botany__desc.Text;
         icon = Dm.resource("icons/obj/items_cyborg.dmi");
         icon_state = "sili";
     }

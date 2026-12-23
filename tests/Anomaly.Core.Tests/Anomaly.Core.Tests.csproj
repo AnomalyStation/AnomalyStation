@@ -42,6 +42,11 @@
     <ProjectReference Include="..\..\src\Protocol\Anomaly.Protocol.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The types converter is not in the solution (it needs a clone); its rules for the types' language files are tested as source. -->
+    <Compile Include="..\..\tools\Anomaly.Tools.Types\TypeTexts.cs" Link="Tools\Types\Shared\TypeTexts.cs" />
+    <Compile Include="..\..\tools\Anomaly.Tools.Locale\Ftl.cs" Link="Tools\Types\Shared\Ftl.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <Using Include="Xunit" />
     <Using Include="System.Linq" />
     <Using Include="System.Threading" />

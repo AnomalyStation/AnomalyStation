@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_wallframe;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,8 +44,8 @@ public partial class obj_item_wallframe_barsign
     // tg: code/game/machinery/barsigns.dm:560
     public obj_item_wallframe_barsign()
     {
-        name = "bar sign frame";
-        desc = "Used to help draw the rabble into your bar. Some assembly required.";
+        name = Tt.obj_item_wallframe_barsign.Text;
+        desc = Tt.obj_item_wallframe_barsign__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "barsign";
         result_path = typeof(obj_machinery_barsign);
@@ -66,7 +67,7 @@ public partial class obj_item_wallframe_barsign_all_access : obj_item_wallframe_
     // tg: code/game/machinery/barsigns.dm:584
     public obj_item_wallframe_barsign_all_access()
     {
-        desc = "Used to help draw the rabble into your bar. Some assembly required. This one doesn't have an access lock.";
+        desc = Tt.obj_item_wallframe_barsign_all_access__desc.Text;
         result_path = typeof(obj_machinery_barsign_all_access);
     }
 }
@@ -78,8 +79,8 @@ public partial class obj_item_wallframe_button
     // tg: code/game/machinery/buttons.dm:518
     public obj_item_wallframe_button()
     {
-        name = "button frame";
-        desc = "Used for building buttons.";
+        name = Tt.obj_item_wallframe_button.Text;
+        desc = Tt.obj_item_wallframe_button__desc.Text;
         icon_state = "button";
         result_path = typeof(obj_machinery_button);
         pixel_shift = 24;
@@ -100,8 +101,8 @@ public partial class obj_item_wallframe_defib_mount : obj_item_wallframe
     // tg: code/game/machinery/defibrillator_mount.dm:215
     public obj_item_wallframe_defib_mount()
     {
-        name = "unhooked defibrillator mount";
-        desc = "A frame for a defibrillator mount. Once placed, it can be removed with a wrench.";
+        name = Tt.obj_item_wallframe_defib_mount.Text;
+        desc = Tt.obj_item_wallframe_defib_mount__desc.Text;
         icon = Dm.resource("icons/obj/machines/defib_mount.dmi");
         icon_state = "defibrillator_mount";
         w_class = 4;
@@ -124,8 +125,8 @@ public partial class obj_item_wallframe_defib_mount_charging : obj_item_wallfram
     // tg: code/game/machinery/defibrillator_mount.dm:225
     public obj_item_wallframe_defib_mount_charging()
     {
-        name = "unhooked PENLITE defibrillator mount";
-        desc = "A frame for a PENLITE defibrillator mount. Unlike the normal mount, it can passively recharge the unit inside.";
+        name = Tt.obj_item_wallframe_defib_mount_charging.Text;
+        desc = Tt.obj_item_wallframe_defib_mount_charging__desc.Text;
         icon_state = "penlite_mount";
         result_path = typeof(obj_machinery_defibrillator_mount_charging);
     }
@@ -145,8 +146,8 @@ public partial class obj_item_wallframe_digital_clock : obj_item_wallframe
     // tg: code/game/machinery/digital_clock.dm:15
     public obj_item_wallframe_digital_clock()
     {
-        name = "digital clock frame";
-        desc = "Used to build digital clocks, just secure to the wall.";
+        name = Tt.obj_item_wallframe_digital_clock.Text;
+        desc = Tt.obj_item_wallframe_digital_clock__desc.Text;
         icon_state = "digital_clock_base";
         icon = Dm.resource("icons/obj/digital_clock.dmi");
         result_path = typeof(obj_machinery_digital_clock);
@@ -168,8 +169,8 @@ public partial class obj_item_wallframe_firealarm
     // tg: code/game/machinery/firealarm.dm:6
     public obj_item_wallframe_firealarm()
     {
-        name = "fire alarm frame";
-        desc = "Used for building fire alarms.";
+        name = Tt.obj_item_wallframe_firealarm.Text;
+        desc = Tt.obj_item_wallframe_firealarm__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "fire_bitem";
         result_path = typeof(obj_machinery_firealarm);
@@ -188,8 +189,8 @@ public partial class obj_item_wallframe_sparker : obj_item_wallframe
     // tg: code/game/machinery/igniter.dm:136
     public obj_item_wallframe_sparker()
     {
-        name = "Sparker WallFrame";
-        desc = "An unmounted sparker. Attach it to a wall to use.";
+        name = Tt.obj_item_wallframe_sparker.Text;
+        desc = Tt.obj_item_wallframe_sparker__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "migniter";
         result_path = typeof(obj_machinery_sparker);
@@ -211,8 +212,8 @@ public partial class obj_item_wallframe_light_switch : obj_item_wallframe
     // tg: code/game/machinery/lightswitch.dm:122
     public obj_item_wallframe_light_switch()
     {
-        name = "light switch";
-        desc = "An unmounted light switch. Attach it to a wall to use.";
+        name = Tt.obj_item_wallframe_light_switch.Text;
+        desc = Tt.obj_item_wallframe_light_switch__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "light-nopower";
         result_path = typeof(obj_machinery_light_switch);
@@ -234,8 +235,8 @@ public partial class obj_item_wallframe_requests_console : obj_item_wallframe
     // tg: code/game/machinery/requests_console.dm:543
     public obj_item_wallframe_requests_console()
     {
-        name = "requests console";
-        desc = "An unmounted requests console. Attach it to a wall to use.";
+        name = Tt.obj_item_wallframe_requests_console.Text;
+        desc = Tt.obj_item_wallframe_requests_console__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "req_comp_off";
         result_path = typeof(obj_machinery_requests_console_auto_name);
@@ -257,8 +258,8 @@ public partial class obj_item_wallframe_status_display : obj_item_wallframe
     // tg: code/game/machinery/status_display.dm:46
     public obj_item_wallframe_status_display()
     {
-        name = "status display frame";
-        desc = "Used to build status displays, just secure to the wall.";
+        name = Tt.obj_item_wallframe_status_display.Text;
+        desc = Tt.obj_item_wallframe_status_display__desc.Text;
         icon_state = "unanchoredstatusdisplay";
         result_path = typeof(obj_machinery_status_display_evac);
         pixel_shift = 32;
@@ -279,8 +280,8 @@ public partial class obj_item_wallframe_status_display_vitals : obj_item_wallfra
     // tg: code/game/machinery/wall_vitals.dm:2
     public obj_item_wallframe_status_display_vitals()
     {
-        name = "vitals display frame";
-        desc = "Used to build vitals displays. Secure on a wall nearby a stasis bed, operating table, or another machine that can hold patients such as cryo cells or sleepers.";
+        name = Tt.obj_item_wallframe_status_display_vitals.Text;
+        desc = Tt.obj_item_wallframe_status_display_vitals__desc.Text;
         result_path = typeof(obj_machinery_vitals_reader);
     }
 
@@ -299,8 +300,8 @@ public partial class obj_item_wallframe_status_display_vitals_advanced : obj_ite
     // tg: code/game/machinery/wall_vitals.dm:13
     public obj_item_wallframe_status_display_vitals_advanced()
     {
-        name = "advanced vitals display frame";
-        desc = "Used to build advanced vitals displays. Performs a more detailed scan of the patient than the basic display.";
+        name = Tt.obj_item_wallframe_status_display_vitals_advanced.Text;
+        desc = Tt.obj_item_wallframe_status_display_vitals_advanced__desc.Text;
         result_path = typeof(obj_machinery_vitals_reader_advanced);
     }
 
@@ -319,8 +320,8 @@ public partial class obj_item_wallframe_camera
     // tg: code/game/machinery/camera/camera.dm:15
     public obj_item_wallframe_camera()
     {
-        name = "camera assembly";
-        desc = "The basic construction for Nanotrasen-Always-Watching-You cameras.";
+        name = Tt.obj_item_wallframe_camera.Text;
+        desc = Tt.obj_item_wallframe_camera__desc.Text;
         icon = Dm.resource("icons/obj/machines/camera.dmi");
         icon_state = "cameracase";
         result_path = typeof(obj_machinery_camera_autoname_deconstructed);
@@ -342,8 +343,8 @@ public partial class obj_item_wallframe_telescreen : obj_item_wallframe
     // tg: code/game/machinery/computer/telescreen.dm:24
     public obj_item_wallframe_telescreen()
     {
-        name = "telescreen frame";
-        desc = "A wall-mountable telescreen frame. Apply to wall to use.";
+        name = Tt.obj_item_wallframe_telescreen.Text;
+        desc = Tt.obj_item_wallframe_telescreen__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "telescreen";
         result_path = typeof(obj_machinery_computer_security_telescreen);
@@ -365,7 +366,7 @@ public partial class obj_item_wallframe_telescreen_entertainment
     // tg: code/game/machinery/computer/telescreen.dm:69
     public obj_item_wallframe_telescreen_entertainment()
     {
-        name = "entertainment telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_entertainment.Text;
         icon = Dm.resource("icons/obj/machines/status_display.dmi");
         icon_state = "entertainment_frame";
         result_path = typeof(obj_machinery_computer_security_telescreen_entertainment);
@@ -379,7 +380,7 @@ public partial class obj_item_wallframe_telescreen_rd : obj_item_wallframe_teles
     // tg: code/game/machinery/computer/telescreen.dm:221
     public obj_item_wallframe_telescreen_rd()
     {
-        name = Dm.text("\\improper Research Director's telescreen frame");
+        name = Tt.obj_item_wallframe_telescreen_rd.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_rd);
     }
 }
@@ -391,7 +392,7 @@ public partial class obj_item_wallframe_telescreen_research : obj_item_wallframe
     // tg: code/game/machinery/computer/telescreen.dm:231
     public obj_item_wallframe_telescreen_research()
     {
-        name = "research telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_research.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_research);
     }
 }
@@ -403,7 +404,7 @@ public partial class obj_item_wallframe_telescreen_ce : obj_item_wallframe_teles
     // tg: code/game/machinery/computer/telescreen.dm:243
     public obj_item_wallframe_telescreen_ce()
     {
-        name = Dm.text("\\improper Chief Engineer's telescreen frame");
+        name = Tt.obj_item_wallframe_telescreen_ce.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_ce);
     }
 }
@@ -415,7 +416,7 @@ public partial class obj_item_wallframe_telescreen_cmo : obj_item_wallframe_tele
     // tg: code/game/machinery/computer/telescreen.dm:255
     public obj_item_wallframe_telescreen_cmo()
     {
-        name = Dm.text("\\improper Chief Medical Officer's telescreen frame");
+        name = Tt.obj_item_wallframe_telescreen_cmo.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_cmo);
     }
 }
@@ -427,7 +428,7 @@ public partial class obj_item_wallframe_telescreen_med_sec : obj_item_wallframe_
     // tg: code/game/machinery/computer/telescreen.dm:267
     public obj_item_wallframe_telescreen_med_sec()
     {
-        name = Dm.text("\\improper medical telescreen frame");
+        name = Tt.obj_item_wallframe_telescreen_med_sec.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_med_sec);
     }
 }
@@ -439,7 +440,7 @@ public partial class obj_item_wallframe_telescreen_vault : obj_item_wallframe_te
     // tg: code/game/machinery/computer/telescreen.dm:279
     public obj_item_wallframe_telescreen_vault()
     {
-        name = "vault telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_vault.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_vault);
     }
 }
@@ -451,7 +452,7 @@ public partial class obj_item_wallframe_telescreen_ordnance : obj_item_wallframe
     // tg: code/game/machinery/computer/telescreen.dm:291
     public obj_item_wallframe_telescreen_ordnance()
     {
-        name = "bomb test site telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_ordnance.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_ordnance);
     }
 }
@@ -463,7 +464,7 @@ public partial class obj_item_wallframe_telescreen_engine : obj_item_wallframe_t
     // tg: code/game/machinery/computer/telescreen.dm:303
     public obj_item_wallframe_telescreen_engine()
     {
-        name = "engine telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_engine.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_engine);
     }
 
@@ -482,7 +483,7 @@ public partial class obj_item_wallframe_telescreen_turbine : obj_item_wallframe_
     // tg: code/game/machinery/computer/telescreen.dm:316
     public obj_item_wallframe_telescreen_turbine()
     {
-        name = "turbine telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_turbine.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_turbine);
     }
 
@@ -501,7 +502,7 @@ public partial class obj_item_wallframe_telescreen_interrogation : obj_item_wall
     // tg: code/game/machinery/computer/telescreen.dm:329
     public obj_item_wallframe_telescreen_interrogation()
     {
-        name = "interrogation telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_interrogation.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_interrogation);
     }
 }
@@ -513,7 +514,7 @@ public partial class obj_item_wallframe_telescreen_prison : obj_item_wallframe_t
     // tg: code/game/machinery/computer/telescreen.dm:341
     public obj_item_wallframe_telescreen_prison()
     {
-        name = "prison telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_prison.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_prison);
     }
 }
@@ -525,7 +526,7 @@ public partial class obj_item_wallframe_telescreen_auxbase : obj_item_wallframe_
     // tg: code/game/machinery/computer/telescreen.dm:353
     public obj_item_wallframe_telescreen_auxbase()
     {
-        name = "auxiliary base telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_auxbase.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_auxbase);
     }
 
@@ -544,7 +545,7 @@ public partial class obj_item_wallframe_telescreen_minisat : obj_item_wallframe_
     // tg: code/game/machinery/computer/telescreen.dm:366
     public obj_item_wallframe_telescreen_minisat()
     {
-        name = "minisat telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_minisat.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_minisat);
     }
 }
@@ -556,7 +557,7 @@ public partial class obj_item_wallframe_telescreen_aiupload : obj_item_wallframe
     // tg: code/game/machinery/computer/telescreen.dm:378
     public obj_item_wallframe_telescreen_aiupload()
     {
-        name = Dm.text("\\improper AI upload telescreen frame");
+        name = Tt.obj_item_wallframe_telescreen_aiupload.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_aiupload);
     }
 }
@@ -568,7 +569,7 @@ public partial class obj_item_wallframe_telescreen_bar : obj_item_wallframe_tele
     // tg: code/game/machinery/computer/telescreen.dm:390
     public obj_item_wallframe_telescreen_bar()
     {
-        name = "bar telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_bar.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_bar);
     }
 }
@@ -580,7 +581,7 @@ public partial class obj_item_wallframe_telescreen_isolation : obj_item_wallfram
     // tg: code/game/machinery/computer/telescreen.dm:402
     public obj_item_wallframe_telescreen_isolation()
     {
-        name = "isolation telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_isolation.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_isolation);
     }
 }
@@ -592,7 +593,7 @@ public partial class obj_item_wallframe_telescreen_normal : obj_item_wallframe_t
     // tg: code/game/machinery/computer/telescreen.dm:414
     public obj_item_wallframe_telescreen_normal()
     {
-        name = "security camera telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_normal.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_normal);
     }
 }
@@ -604,7 +605,7 @@ public partial class obj_item_wallframe_telescreen_tcomms : obj_item_wallframe_t
     // tg: code/game/machinery/computer/telescreen.dm:426
     public obj_item_wallframe_telescreen_tcomms()
     {
-        name = "tcomms camera telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_tcomms.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_tcomms);
     }
 }
@@ -616,7 +617,7 @@ public partial class obj_item_wallframe_telescreen_test_chamber : obj_item_wallf
     // tg: code/game/machinery/computer/telescreen.dm:438
     public obj_item_wallframe_telescreen_test_chamber()
     {
-        name = "xenobiology test chamber camera telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_test_chamber.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_test_chamber);
     }
 }
@@ -628,7 +629,7 @@ public partial class obj_item_wallframe_telescreen_engine_waste : obj_item_wallf
     // tg: code/game/machinery/computer/telescreen.dm:450
     public obj_item_wallframe_telescreen_engine_waste()
     {
-        name = Dm.text("\\improper Engine Waste telescreen frame");
+        name = Tt.obj_item_wallframe_telescreen_engine_waste.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_engine_waste);
     }
 }
@@ -640,7 +641,7 @@ public partial class obj_item_wallframe_telescreen_cargo_sec : obj_item_wallfram
     // tg: code/game/machinery/computer/telescreen.dm:464
     public obj_item_wallframe_telescreen_cargo_sec()
     {
-        name = "cargo telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_cargo_sec.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_cargo_sec);
     }
 }
@@ -652,7 +653,7 @@ public partial class obj_item_wallframe_telescreen_monastery : obj_item_wallfram
     // tg: code/game/machinery/computer/telescreen.dm:570
     public obj_item_wallframe_telescreen_monastery()
     {
-        name = "monastery telescreen frame";
+        name = Tt.obj_item_wallframe_telescreen_monastery.Text;
         result_path = typeof(obj_machinery_computer_security_telescreen_monastery);
     }
 }
@@ -664,8 +665,8 @@ public partial class obj_item_wallframe_newscaster : obj_item_wallframe
     // tg: code/game/machinery/newscaster/newscaster_machine.dm:885
     public obj_item_wallframe_newscaster()
     {
-        name = "newscaster frame";
-        desc = "Used to build newscasters, just secure to the wall.";
+        name = Tt.obj_item_wallframe_newscaster.Text;
+        desc = Tt.obj_item_wallframe_newscaster__desc.Text;
         icon_state = "newscaster_assembly";
         result_path = typeof(obj_machinery_newscaster);
         pixel_shift = 30;
@@ -686,8 +687,8 @@ public partial class obj_item_wallframe_turret_control : obj_item_wallframe
     // tg: code/game/machinery/porta_turret/turret_control.dm:221
     public obj_item_wallframe_turret_control()
     {
-        name = "turret control frame";
-        desc = "Used for building turret control panels.";
+        name = Tt.obj_item_wallframe_turret_control.Text;
+        desc = Tt.obj_item_wallframe_turret_control__desc.Text;
         icon = Dm.resource("icons/obj/machines/turret_control.dmi");
         icon_state = "control_frame";
         result_path = typeof(obj_machinery_turretid);
@@ -709,8 +710,8 @@ public partial class obj_item_wallframe_apc
     // tg: code/game/objects/items/apc_frame.dm:3
     public obj_item_wallframe_apc()
     {
-        name = Dm.text("\\improper APC frame");
-        desc = "Used for repairing or building APCs.";
+        name = Tt.obj_item_wallframe_apc.Text;
+        desc = Tt.obj_item_wallframe_apc__desc.Text;
         icon_state = "apc";
         result_path = typeof(obj_machinery_power_apc_auto_name);
     }
@@ -723,8 +724,8 @@ public partial class obj_item_wallframe_intercom : obj_item_wallframe
     // tg: code/game/objects/items/devices/radio/intercom.dm:230
     public obj_item_wallframe_intercom()
     {
-        name = "intercom frame";
-        desc = "A ready-to-go intercom. Just slap it on a wall and screw it in!";
+        name = Tt.obj_item_wallframe_intercom.Text;
+        desc = Tt.obj_item_wallframe_intercom__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "intercom";
         result_path = typeof(obj_item_radio_intercom_unscrewed);
@@ -746,8 +747,8 @@ public partial class obj_item_wallframe_detectiveboard : obj_item_wallframe
     // tg: code/game/objects/structures/detectiveboard.dm:262
     public obj_item_wallframe_detectiveboard()
     {
-        name = "detective notice board";
-        desc = "A board for linking evidence to crimes.";
+        name = Tt.obj_item_wallframe_detectiveboard.Text;
+        desc = Tt.obj_item_wallframe_detectiveboard__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "noticeboard";
         resistance_flags = 4;
@@ -770,8 +771,8 @@ public partial class obj_item_wallframe_extinguisher_cabinet : obj_item_wallfram
     // tg: code/game/objects/structures/extinguisher.dm:186
     public obj_item_wallframe_extinguisher_cabinet()
     {
-        name = "extinguisher cabinet frame";
-        desc = "Used for building wall-mounted extinguisher cabinets.";
+        name = Tt.obj_item_wallframe_extinguisher_cabinet.Text;
+        desc = Tt.obj_item_wallframe_extinguisher_cabinet__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "extinguisher";
         result_path = typeof(obj_structure_extinguisher_cabinet);
@@ -786,8 +787,8 @@ public partial class obj_item_wallframe_fireaxecabinet : obj_item_wallframe
     // tg: code/game/objects/structures/fireaxe.dm:240
     public obj_item_wallframe_fireaxecabinet()
     {
-        name = "fire axe cabinet";
-        desc = "Home to a window's greatest nightmare. Apply to wall to use.";
+        name = Tt.obj_item_wallframe_fireaxecabinet.Text;
+        desc = Tt.obj_item_wallframe_fireaxecabinet__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "fireaxe";
         result_path = typeof(obj_structure_fireaxecabinet_empty);
@@ -809,8 +810,8 @@ public partial class obj_item_wallframe_fireaxecabinet_mechremoval : obj_item_wa
     // tg: code/game/objects/structures/fireaxe.dm:268
     public obj_item_wallframe_fireaxecabinet_mechremoval()
     {
-        name = "mech removal tool cabinet";
-        desc = "Home to a very special crowbar. Apply to wall to use.";
+        name = Tt.obj_item_wallframe_fireaxecabinet_mechremoval.Text;
+        desc = Tt.obj_item_wallframe_fireaxecabinet_mechremoval__desc.Text;
         icon_state = "mechremoval";
         result_path = typeof(obj_structure_fireaxecabinet_mechremoval_empty);
     }
@@ -823,8 +824,8 @@ public partial class obj_item_wallframe_fireaxecabinet_jawsofrecovery : obj_item
     // tg: code/game/objects/structures/fireaxe.dm:295
     public obj_item_wallframe_fireaxecabinet_jawsofrecovery()
     {
-        name = "jaws of recovery tool cabinet";
-        desc = "Home to the paramedic's jaws of recovery. Apply to wall to use.";
+        name = Tt.obj_item_wallframe_fireaxecabinet_jawsofrecovery.Text;
+        desc = Tt.obj_item_wallframe_fireaxecabinet_jawsofrecovery__desc.Text;
         icon_state = "jaws_of_recovery";
         result_path = typeof(obj_structure_fireaxecabinet_jawsofrecovery_empty);
     }
@@ -837,8 +838,8 @@ public partial class obj_item_wallframe_mirror : obj_item_wallframe
     // tg: code/game/objects/structures/mirror.dm:368
     public obj_item_wallframe_mirror()
     {
-        name = "mirror";
-        desc = "An unmounted mirror. Attach it to a wall for use.";
+        name = Tt.obj_item_wallframe_mirror.Text;
+        desc = Tt.obj_item_wallframe_mirror__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "mirror";
         result_path = typeof(obj_structure_mirror);
@@ -860,8 +861,8 @@ public partial class obj_item_wallframe_mirror_heretic : obj_item_wallframe_mirr
     // tg: code/game/objects/structures/mirror.dm:377
     public obj_item_wallframe_mirror_heretic()
     {
-        name = "miraculous mirror";
-        desc = "Gazing at your reflection, you feel like you could be better.";
+        name = Tt.obj_item_wallframe_mirror_heretic.Text;
+        desc = Tt.obj_item_wallframe_mirror_heretic__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "magic_mirror";
         result_path = typeof(obj_structure_mirror_magic_lesser_heretic);
@@ -875,8 +876,8 @@ public partial class obj_item_wallframe_mirror_broken : obj_item_wallframe_mirro
     // tg: code/game/objects/structures/mirror.dm:384
     public obj_item_wallframe_mirror_broken()
     {
-        name = "broken mirror";
-        desc = "An unmounted and broken mirror. Attach it to a wall for decor.";
+        name = Tt.obj_item_wallframe_mirror_broken.Text;
+        desc = Tt.obj_item_wallframe_mirror_broken__desc.Text;
         icon_state = "mirror_broke";
         result_path = typeof(obj_structure_mirror_broken);
     }
@@ -889,8 +890,8 @@ public partial class obj_item_wallframe_noticeboard : obj_item_wallframe
     // tg: code/game/objects/structures/noticeboard.dm:137
     public obj_item_wallframe_noticeboard()
     {
-        name = "notice board";
-        desc = "Right now it's more of a clipboard. Attach to a wall to use.";
+        name = Tt.obj_item_wallframe_noticeboard.Text;
+        desc = Tt.obj_item_wallframe_noticeboard__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "noticeboard";
         resistance_flags = 4;
@@ -915,8 +916,8 @@ public partial class obj_item_wallframe_secure_safe
     // tg: code/game/objects/structures/secure_safe.dm:2
     public obj_item_wallframe_secure_safe()
     {
-        name = "secure safe frame";
-        desc = "A locked safe. It being unpowered prevents any access until placed back onto a wall.";
+        name = Tt.obj_item_wallframe_secure_safe.Text;
+        desc = Tt.obj_item_wallframe_secure_safe__desc.Text;
         icon = Dm.resource("icons/obj/storage/storage.dmi");
         icon_state = "wall_safe";
         base_icon_state = "wall_safe";
@@ -943,10 +944,10 @@ public partial class obj_item_wallframe_sinkframe
     // tg: code/game/objects/structures/water_structures/sink.dm:300
     public obj_item_wallframe_sinkframe()
     {
-        name = "sink frame";
+        name = Tt.obj_item_wallframe_sinkframe.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "sink_frame";
-        desc = "A sink frame, that needs a water recycler to finish construction.";
+        desc = Tt.obj_item_wallframe_sinkframe__desc.Text;
         wall_external = 1;
         result_path = typeof(obj_structure_sink_greyscale);
         material_flags = 15;
@@ -962,8 +963,8 @@ public partial class obj_item_wallframe_urinal : obj_item_wallframe
     // tg: code/game/objects/structures/water_structures/urinal.dm:97
     public obj_item_wallframe_urinal()
     {
-        name = "urinal frame";
-        desc = "An unmounted urinal. Attach it to a wall to use.";
+        name = Tt.obj_item_wallframe_urinal.Text;
+        desc = Tt.obj_item_wallframe_urinal__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "urinal";
         result_path = typeof(obj_structure_urinal);
@@ -978,8 +979,8 @@ public partial class obj_item_wallframe_painting : obj_item_wallframe
     // tg: code/modules/art/paintings.dm:545
     public obj_item_wallframe_painting()
     {
-        name = "painting frame";
-        desc = "The perfect showcase for your favorite deathtrap memories.";
+        name = Tt.obj_item_wallframe_painting.Text;
+        desc = Tt.obj_item_wallframe_painting__desc.Text;
         icon = Dm.resource("icons/obj/signs.dmi");
         resistance_flags = 4;
         flags_1 = 0;
@@ -1003,8 +1004,8 @@ public partial class obj_item_wallframe_painting_eldritch : obj_item_wallframe_p
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:3
     public obj_item_wallframe_painting_eldritch()
     {
-        name = "The Blank Canvas: A Study in Default Subtypes";
-        desc = "An impossible painting made of impossible paint. It should not exist in this reality.";
+        name = Tt.obj_item_wallframe_painting_eldritch.Text;
+        desc = Tt.obj_item_wallframe_painting_eldritch__desc.Text;
         icon = Dm.resource("icons/obj/signs.dmi");
         resistance_flags = 4;
         flags_1 = 0;
@@ -1021,8 +1022,8 @@ public partial class obj_item_wallframe_painting_eldritch_weeping : obj_item_wal
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:83
     public obj_item_wallframe_painting_eldritch_weeping()
     {
-        name = Dm.text("\\improper The Sister and He Who Wept");
-        desc = "A beautiful painting depicting a fair lady sitting beside Him. He weeps. You will see him again.";
+        name = Tt.obj_item_wallframe_painting_eldritch_weeping.Text;
+        desc = Tt.obj_item_wallframe_painting_eldritch_weeping__desc.Text;
         icon_state = "eldritch_painting_weeping";
         result_path = typeof(obj_structure_sign_painting_eldritch_weeping);
     }
@@ -1035,8 +1036,8 @@ public partial class obj_item_wallframe_painting_eldritch_desire : obj_item_wall
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:108
     public obj_item_wallframe_painting_eldritch_desire()
     {
-        name = Dm.text("\\improper The Feast of Desire");
-        desc = "A painting of an elaborate feast. Despite being made entirely of rotting meat and decaying organs, the food looks very appetising.";
+        name = Tt.obj_item_wallframe_painting_eldritch_desire.Text;
+        desc = Tt.obj_item_wallframe_painting_eldritch_desire__desc.Text;
         icon_state = "eldritch_painting_desire";
         result_path = typeof(obj_structure_sign_painting_eldritch_desire);
     }
@@ -1049,8 +1050,8 @@ public partial class obj_item_wallframe_painting_eldritch_vines : obj_item_wallf
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:156
     public obj_item_wallframe_painting_eldritch_vines()
     {
-        name = Dm.text("\\improper Great Chaparral Over Rolling Hills");
-        desc = "A painting depicting a massive thicket. This painting teems with life, and seems to strain against its frame.";
+        name = Tt.obj_item_wallframe_painting_eldritch_vines.Text;
+        desc = Tt.obj_item_wallframe_painting_eldritch_vines__desc.Text;
         icon_state = "eldritch_painting_vines";
         result_path = typeof(obj_structure_sign_painting_eldritch_vines);
     }
@@ -1063,8 +1064,8 @@ public partial class obj_item_wallframe_painting_eldritch_beauty : obj_item_wall
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:201
     public obj_item_wallframe_painting_eldritch_beauty()
     {
-        name = Dm.text("\\improper Lady of the Gate");
-        desc = "A painting of an otherworldly being. Its thin, porcelain-coloured skin is stretched tight over its strange bone structure. It has an odd beauty.";
+        name = Tt.obj_item_wallframe_painting_eldritch_beauty.Text;
+        desc = Tt.obj_item_wallframe_painting_eldritch_beauty__desc.Text;
         icon_state = "eldritch_painting_beauty";
         result_path = typeof(obj_structure_sign_painting_eldritch_beauty);
     }
@@ -1077,8 +1078,8 @@ public partial class obj_item_wallframe_painting_eldritch_rust : obj_item_wallfr
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:231
     public obj_item_wallframe_painting_eldritch_rust()
     {
-        name = Dm.text("\\improper Master of the Rusted Mountain");
-        desc = "A painting of a strange being climbing a rust-coloured mountain. The brushwork is unnatural and unnerving.";
+        name = Tt.obj_item_wallframe_painting_eldritch_rust.Text;
+        desc = Tt.obj_item_wallframe_painting_eldritch_rust__desc.Text;
         icon_state = "eldritch_painting_rust";
         result_path = typeof(obj_structure_sign_painting_eldritch_rust);
     }
@@ -1091,8 +1092,8 @@ public partial class obj_item_wallframe_painting_large
     // tg: code/modules/art/paintings.dm:780
     public obj_item_wallframe_painting_large()
     {
-        name = "large painting frame";
-        desc = "The perfect showcase for your favorite deathtrap memories. Make sure you have enough space to mount this one to the wall.";
+        name = Tt.obj_item_wallframe_painting_large.Text;
+        desc = Tt.obj_item_wallframe_painting_large__desc.Text;
         icon_state = "frame-large-empty";
         result_path = typeof(obj_structure_sign_painting_large);
         pixel_shift = 0;
@@ -1114,8 +1115,8 @@ public partial class obj_item_wallframe_airalarm
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_interact.dm:191
     public obj_item_wallframe_airalarm()
     {
-        name = "air alarm frame";
-        desc = "Used for building Air Alarms.";
+        name = Tt.obj_item_wallframe_airalarm.Text;
+        desc = Tt.obj_item_wallframe_airalarm__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "alarm_bitem";
         result_path = typeof(obj_machinery_airalarm);
@@ -1132,8 +1133,8 @@ public partial class obj_item_wallframe_fish
     // tg: code/modules/fishing/fish_mount.dm:2
     public obj_item_wallframe_fish()
     {
-        name = "fish mount";
-        desc = "The frame of a mount for trophy fish, to show off your proudest catch.";
+        name = Tt.obj_item_wallframe_fish.Text;
+        desc = Tt.obj_item_wallframe_fish__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "fish_mount_item";
         result_path = typeof(obj_structure_fish_mount);
@@ -1155,8 +1156,8 @@ public partial class obj_item_wallframe_ticket_machine : obj_item_wallframe
     // tg: code/modules/paperwork/ticketmachine.dm:74
     public obj_item_wallframe_ticket_machine()
     {
-        name = "ticket machine frame";
-        desc = "An unmounted ticket machine. Attach it to a wall to use.";
+        name = Tt.obj_item_wallframe_ticket_machine.Text;
+        desc = Tt.obj_item_wallframe_ticket_machine__desc.Text;
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "ticketmachine_off";
         result_path = typeof(obj_machinery_ticket_machine);
@@ -1180,8 +1181,8 @@ public partial class obj_item_wallframe_picture
     // tg: code/modules/photography/photos/frame.dm:4
     public obj_item_wallframe_picture()
     {
-        name = "picture frame";
-        desc = "The perfect showcase for your favorite deathtrap memories.";
+        name = Tt.obj_item_wallframe_picture.Text;
+        desc = Tt.obj_item_wallframe_picture__desc.Text;
         icon = Dm.resource("icons/obj/signs.dmi");
         resistance_flags = 4;
         flags_1 = 0;
@@ -1205,8 +1206,8 @@ public partial class obj_item_wallframe_light_fixture
     // tg: code/modules/power/lighting/light_wallframes.dm:2
     public obj_item_wallframe_light_fixture()
     {
-        name = "light fixture frame";
-        desc = "Used for building lights.";
+        name = Tt.obj_item_wallframe_light_fixture.Text;
+        desc = Tt.obj_item_wallframe_light_fixture__desc.Text;
         icon = Dm.resource("icons/obj/lighting.dmi");
         icon_state = "tube-construct-item";
         result_path = typeof(obj_structure_light_construct);
@@ -1221,7 +1222,7 @@ public partial class obj_item_wallframe_light_fixture_small
     // tg: code/modules/power/lighting/light_wallframes.dm:20
     public obj_item_wallframe_light_fixture_small()
     {
-        name = "small light fixture frame";
+        name = Tt.obj_item_wallframe_light_fixture_small.Text;
         icon_state = "bulb-construct-item";
         result_path = typeof(obj_structure_light_construct_small);
     }
@@ -1241,8 +1242,8 @@ public partial class obj_item_wallframe_tram
     // tg: code/modules/transport/tram/tram_controller.dm:1242
     public obj_item_wallframe_tram()
     {
-        name = "tram controller cabinet";
-        desc = "A box that contains the equipment to control a tram. Just secure to the tram wall.";
+        name = Tt.obj_item_wallframe_tram.Text;
+        desc = Tt.obj_item_wallframe_tram__desc.Text;
         icon = Dm.resource("icons/obj/tram/tram_controllers.dmi");
         icon_state = "tram-controller";
         result_path = typeof(obj_machinery_transport_tram_controller);
@@ -1264,8 +1265,8 @@ public partial class obj_item_wallframe_indicator_display : obj_item_wallframe
     // tg: code/modules/transport/tram/tram_displays.dm:38
     public obj_item_wallframe_indicator_display()
     {
-        name = "indicator display frame";
-        desc = "Used to build tram indicator displays, just secure to the wall.";
+        name = Tt.obj_item_wallframe_indicator_display.Text;
+        desc = Tt.obj_item_wallframe_indicator_display__desc.Text;
         icon_state = "indi_blank";
         icon = Dm.resource("icons/obj/tram/tram_indicator.dmi");
         result_path = typeof(obj_machinery_transport_destination_sign_indicator);
@@ -1287,8 +1288,8 @@ public partial class obj_item_wallframe_circuit : obj_item_wallframe
     // tg: code/modules/wiremod/shell/wallmount.dm:28
     public obj_item_wallframe_circuit()
     {
-        name = "circuit box frame";
-        desc = "A box that can be mounted on a wall and have circuits installed.";
+        name = Tt.obj_item_wallframe_circuit.Text;
+        desc = Tt.obj_item_wallframe_circuit__desc.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "wallmount_assembly";
         result_path = typeof(obj_structure_wallmount_circuit);

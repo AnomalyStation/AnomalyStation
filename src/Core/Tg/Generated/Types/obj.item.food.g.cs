@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_food;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,8 +40,8 @@ public partial class obj_item_food
     // tg: code/modules/food_and_drinks/food/_food.dm:3
     public obj_item_food()
     {
-        name = "food";
-        desc = "you eat this";
+        name = Tt.obj_item_food.Text;
+        desc = Tt.obj_item_food__desc.Text;
         resistance_flags = 4;
         w_class = 2;
         icon = Dm.resource("icons/obj/food/food.dmi");
@@ -64,8 +65,8 @@ public partial class obj_item_food_golem_food
     // tg: code/datums/components/food/golem_food.dm:83
     public obj_item_food_golem_food()
     {
-        name = "temporary golem material snack item";
-        desc = "You shouldn't be able to see this. This is an abstract item which exists to allow you to eat rocks.";
+        name = Tt.obj_item_food_golem_food.Text;
+        desc = Tt.obj_item_food_golem_food__desc.Text;
         bite_consumption = 2;
         foodtypes = 1048576;
     }
@@ -85,8 +86,8 @@ public partial class obj_item_food_drug : obj_item_food
     // tg: code/game/objects/items/drug_items.dm:2
     public obj_item_food_drug()
     {
-        name = "generic drug";
-        desc = "I am error";
+        name = Tt.obj_item_food_drug.Text;
+        desc = Tt.obj_item_food_drug__desc.Text;
         icon = Dm.resource("icons/obj/medical/drugs.dmi");
         abstract_type = typeof(obj_item_food_drug);
         foodtypes = 1024;
@@ -114,8 +115,8 @@ public partial class obj_item_food_drug_saturnx
     // tg: code/game/objects/items/drug_items.dm:17
     public obj_item_food_drug_saturnx()
     {
-        name = "saturnX glob";
-        desc = "A congealed glob of pure saturnX.\nThis compound was first discovered during the infancy of cloaking technology and at the time thought to be a promising candidate agent. It was withdrawn for consideration after the researchers discovered a slew of associated safety issues including thought disorders and hepatoxicity.\nIt has since attained some limited popularity as a street drug.";
+        name = Tt.obj_item_food_drug_saturnx.Text;
+        desc = Tt.obj_item_food_drug_saturnx__desc.Text;
         icon_state = "saturnx_glob";
     }
 
@@ -134,8 +135,8 @@ public partial class obj_item_food_drug_moon_rock
     // tg: code/game/objects/items/drug_items.dm:27
     public obj_item_food_drug_moon_rock()
     {
-        name = "moon rock";
-        desc = "A small hard lump of kronkaine freebase.\nIt is said the average kronkaine addict causes as much criminal damage as four cat burglars, two arsonists and one rabid pit bull terrier combined.\n\nNotorious in the medical community for causing dangerous interactions with purging meds!";
+        name = Tt.obj_item_food_drug_moon_rock.Text;
+        desc = Tt.obj_item_food_drug_moon_rock__desc.Text;
         icon_state = "moon_rock1";
     }
 
@@ -154,8 +155,8 @@ public partial class obj_item_food_drug_meth_crystal
     // tg: code/game/objects/items/drug_items.dm:83
     public obj_item_food_drug_meth_crystal()
     {
-        name = "crystal meth";
-        desc = "A clear, sad, fake looking crystal substance.";
+        name = Tt.obj_item_food_drug_meth_crystal.Text;
+        desc = Tt.obj_item_food_drug_meth_crystal__desc.Text;
         icon_state = "meth_crystal1";
         force = 3;
         throwforce = 4;
@@ -177,8 +178,8 @@ public partial class obj_item_food_drug_opium
     // tg: code/game/objects/items/drug_items.dm:123
     public obj_item_food_drug_opium()
     {
-        name = "opium";
-        desc = "A little of it, taken as much as a grain of ervum is a pain-easer, and a sleep-causer, and a digester... but being drank too much it hurts, making spacemen lethargical, and it kills.";
+        name = Tt.obj_item_food_drug_opium.Text;
+        desc = Tt.obj_item_food_drug_opium__desc.Text;
         icon_state = "opium1";
     }
 
@@ -202,8 +203,8 @@ public partial class obj_item_food_urinalcake
     // tg: code/game/objects/structures/water_structures/urinal.dm:105
     public obj_item_food_urinalcake()
     {
-        name = "urinal cake";
-        desc = "The noble urinal cake, protecting the station's pipes from the station's pee. Do not eat.";
+        name = Tt.obj_item_food_urinalcake.Text;
+        desc = Tt.obj_item_food_urinalcake__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "urinalcake";
         w_class = 1;
@@ -228,8 +229,8 @@ public partial class obj_item_food_clothing
     // tg: code/modules/clothing/clothing.dm:83
     public obj_item_food_clothing()
     {
-        name = "temporary moth clothing snack item";
-        desc = "If you're reading this it means I messed up. This is related to moths eating clothes and I didn't know a better way to do it than making a new food object. <--- stinky idiot wrote this";
+        name = Tt.obj_item_food_clothing.Text;
+        desc = Tt.obj_item_food_clothing__desc.Text;
         spawn_blacklisted = 1;
         bite_consumption = 1;
         foodtypes = 16384;
@@ -251,8 +252,8 @@ public partial class obj_item_food_hotcrossbun : obj_item_food
     // tg: code/modules/events/holiday/easter.dm:130
     public obj_item_food_hotcrossbun()
     {
-        name = "hot cross bun";
-        desc = "The cross represents the Assistants that died for your sins.";
+        name = Tt.obj_item_food_hotcrossbun.Text;
+        desc = Tt.obj_item_food_hotcrossbun__desc.Text;
         icon_state = "hotcrossbun";
         foodtypes = 8720;
         bite_consumption = 2;
@@ -275,8 +276,8 @@ public partial class obj_item_food_scotchegg : obj_item_food
     // tg: code/modules/events/holiday/easter.dm:161
     public obj_item_food_scotchegg()
     {
-        name = "scotch egg";
-        desc = "A boiled egg wrapped in a delicious, seasoned meatball.";
+        name = Tt.obj_item_food_scotchegg.Text;
+        desc = Tt.obj_item_food_scotchegg__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "scotchegg";
         bite_consumption = 3;
@@ -300,8 +301,8 @@ public partial class obj_item_food_chocolatebunny : obj_item_food
     // tg: code/modules/events/holiday/easter.dm:197
     public obj_item_food_chocolatebunny()
     {
-        name = "chocolate bunny";
-        desc = "Contains less than 10% real rabbit!";
+        name = Tt.obj_item_food_chocolatebunny.Text;
+        desc = Tt.obj_item_food_chocolatebunny__desc.Text;
         icon_state = "chocolatebunny";
         crafting_complexity = 1;
         foodtypes = 520;
@@ -321,8 +322,8 @@ public partial class obj_item_food_cookie
     // tg: code/modules/food_and_drinks/food/pastries.dm:134
     public obj_item_food_cookie()
     {
-        name = "cookie";
-        desc = "COOKIE!!!";
+        name = Tt.obj_item_food_cookie.Text;
+        desc = Tt.obj_item_food_cookie__desc.Text;
         icon_state = "COOKIE!!!";
         bite_consumption = 1;
         foodtypes = 528;
@@ -347,8 +348,8 @@ public partial class obj_item_food_cookie_sugar
     // tg: code/modules/food_and_drinks/food/pastries.dm:183
     public obj_item_food_cookie_sugar()
     {
-        name = "sugar cookie";
-        desc = "Just like your little sister used to make.";
+        name = Tt.obj_item_food_cookie_sugar.Text;
+        desc = Tt.obj_item_food_cookie_sugar__desc.Text;
         icon_state = "sugarcookie";
         foodtypes = 600;
         crafting_complexity = 2;
@@ -370,8 +371,8 @@ public partial class obj_item_food_cookie_sugar_spookyskull
     // tg: code/modules/events/holiday/halloween.dm:30
     public obj_item_food_cookie_sugar_spookyskull()
     {
-        name = "skull cookie";
-        desc = "Spooky! It's got delicious calcium flavouring!";
+        name = Tt.obj_item_food_cookie_sugar_spookyskull.Text;
+        desc = Tt.obj_item_food_cookie_sugar_spookyskull__desc.Text;
         icon = Dm.resource("icons/obj/holiday/halloween_items.dmi");
         icon_state = "skeletoncookie";
         crafting_complexity = 2;
@@ -385,8 +386,8 @@ public partial class obj_item_food_cookie_sugar_spookycoffin
     // tg: code/modules/events/holiday/halloween.dm:41
     public obj_item_food_cookie_sugar_spookycoffin()
     {
-        name = "coffin cookie";
-        desc = "Spooky! It's got delicious coffee flavouring!";
+        name = Tt.obj_item_food_cookie_sugar_spookycoffin.Text;
+        desc = Tt.obj_item_food_cookie_sugar_spookycoffin__desc.Text;
         icon = Dm.resource("icons/obj/holiday/halloween_items.dmi");
         icon_state = "coffincookie";
         crafting_complexity = 2;
@@ -412,8 +413,8 @@ public partial class obj_item_food_cookie_oatmeal : obj_item_food_cookie
     // tg: code/modules/food_and_drinks/food/pastries.dm:215
     public obj_item_food_cookie_oatmeal()
     {
-        name = "oatmeal cookie";
-        desc = "The best of both cookie and oat.";
+        name = Tt.obj_item_food_cookie_oatmeal.Text;
+        desc = Tt.obj_item_food_cookie_oatmeal__desc.Text;
         icon_state = "oatmealcookie";
         foodtypes = 80;
         crafting_complexity = 3;
@@ -435,8 +436,8 @@ public partial class obj_item_food_cookie_raisin : obj_item_food_cookie
     // tg: code/modules/food_and_drinks/food/pastries.dm:227
     public obj_item_food_cookie_raisin()
     {
-        name = "raisin cookie";
-        desc = "Why would you put raisins on a cookie?";
+        name = Tt.obj_item_food_cookie_raisin.Text;
+        desc = Tt.obj_item_food_cookie_raisin__desc.Text;
         icon_state = "raisincookie";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -458,8 +459,8 @@ public partial class obj_item_food_cookie_peanut_butter : obj_item_food_cookie
     // tg: code/modules/food_and_drinks/food/pastries.dm:431
     public obj_item_food_cookie_peanut_butter()
     {
-        name = "peanut butter cookie";
-        desc = "A tasty, chewy peanut butter cookie.";
+        name = Tt.obj_item_food_cookie_peanut_butter.Text;
+        desc = Tt.obj_item_food_cookie_peanut_butter__desc.Text;
         icon_state = "peanut_butter_cookie";
         foodtypes = 32856;
         crafting_complexity = 3;
@@ -481,8 +482,8 @@ public partial class obj_item_food_cookie_chocolate_chip_cookie : obj_item_food_
     // tg: code/modules/food_and_drinks/food/pastries.dm:557
     public obj_item_food_cookie_chocolate_chip_cookie()
     {
-        name = "chocolate chip cookie";
-        desc = "A delightful-smelling chocolate chip cookie. Where's the milk?";
+        name = Tt.obj_item_food_cookie_chocolate_chip_cookie.Text;
+        desc = Tt.obj_item_food_cookie_chocolate_chip_cookie__desc.Text;
         icon_state = "COOKIE!!!";
         foodtypes = 592;
         food_flags = 2;
@@ -506,8 +507,8 @@ public partial class obj_item_food_cookie_snickerdoodle : obj_item_food_cookie
     // tg: code/modules/food_and_drinks/food/pastries.dm:568
     public obj_item_food_cookie_snickerdoodle()
     {
-        name = "snickerdoodle";
-        desc = "A soft cookie made from vanilla and cinnamon.";
+        name = Tt.obj_item_food_cookie_snickerdoodle.Text;
+        desc = Tt.obj_item_food_cookie_snickerdoodle__desc.Text;
         icon_state = "snickerdoodle";
         foodtypes = 592;
         food_flags = 2;
@@ -531,8 +532,8 @@ public partial class obj_item_food_cookie_macaron
     // tg: code/modules/food_and_drinks/food/pastries.dm:579
     public obj_item_food_cookie_macaron()
     {
-        name = "macaron";
-        desc = "A sandwich-like confectionary with a soft cookie shell and a creamy meringue center.";
+        name = Tt.obj_item_food_cookie_macaron.Text;
+        desc = Tt.obj_item_food_cookie_macaron__desc.Text;
         icon_state = "macaron_1";
         base_icon_state = "macaron";
         foodtypes = 592;
@@ -557,8 +558,8 @@ public partial class obj_item_food_cookie_thumbprint_cookie : obj_item_food_cook
     // tg: code/modules/food_and_drinks/food/pastries.dm:595
     public obj_item_food_cookie_thumbprint_cookie()
     {
-        name = "thumbprint cookie";
-        desc = "A cookie with a thumb-sized indent in the middle made for fillings. This one is filled with cherry jelly";
+        name = Tt.obj_item_food_cookie_thumbprint_cookie.Text;
+        desc = Tt.obj_item_food_cookie_thumbprint_cookie__desc.Text;
         icon_state = "thumbprint_cookie";
         foodtypes = 624;
         food_flags = 2;
@@ -582,10 +583,10 @@ public partial class obj_item_food_candyheart
     // tg: code/modules/events/holiday/vday.dm:137
     public obj_item_food_candyheart()
     {
-        name = "candy heart";
+        name = Tt.obj_item_food_candyheart.Text;
         icon = Dm.resource("icons/obj/holiday/holiday_misc.dmi");
         icon_state = "candyheart";
-        desc = "A heart-shaped candy that reads: ";
+        desc = Tt.obj_item_food_candyheart__desc.Text;
         junkiness = 5;
     }
 
@@ -608,8 +609,8 @@ public partial class obj_item_food_bait
     // tg: code/modules/food_and_drinks/food/bait.dm:2
     public obj_item_food_bait()
     {
-        name = "this is bait";
-        desc = "you got baited.";
+        name = Tt.obj_item_food_bait.Text;
+        desc = Tt.obj_item_food_bait__desc.Text;
         icon = Dm.resource("icons/obj/fishing.dmi");
         abstract_type = typeof(obj_item_food_bait);
     }
@@ -622,8 +623,8 @@ public partial class obj_item_food_bait_worm : obj_item_food_bait
     // tg: code/modules/food_and_drinks/food/bait.dm:18
     public obj_item_food_bait_worm()
     {
-        name = "worm";
-        desc = "It's a wriggling worm from a can of fishing bait. You're not going to eat it, are you?";
+        name = Tt.obj_item_food_bait_worm.Text;
+        desc = Tt.obj_item_food_bait_worm__desc.Text;
         icon = Dm.resource("icons/obj/fishing.dmi");
         icon_state = "worm";
         foodtypes = 263169;
@@ -648,8 +649,8 @@ public partial class obj_item_food_bait_worm_premium : obj_item_food_bait_worm
     // tg: code/modules/food_and_drinks/food/bait.dm:30
     public obj_item_food_bait_worm_premium()
     {
-        name = "extra slimy worm";
-        desc = "This worm looks very sophisticated.";
+        name = Tt.obj_item_food_bait_worm_premium.Text;
+        desc = Tt.obj_item_food_bait_worm_premium__desc.Text;
         bait_quality = "good_quality_bait";
     }
 }
@@ -661,8 +662,8 @@ public partial class obj_item_food_bait_natural
     // tg: code/modules/food_and_drinks/food/bait.dm:35
     public obj_item_food_bait_natural()
     {
-        name = "natural bait";
-        desc = "Fish can't seem to get enough of this!";
+        name = Tt.obj_item_food_bait_natural.Text;
+        desc = Tt.obj_item_food_bait_natural__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "pill9";
         lefthand_file = Dm.resource("icons/mob/inhands/items_lefthand.dmi");
@@ -687,8 +688,8 @@ public partial class obj_item_food_bait_doughball : obj_item_food_bait
     // tg: code/modules/food_and_drinks/food/bait.dm:51
     public obj_item_food_bait_doughball()
     {
-        name = "doughball";
-        desc = "Small piece of dough. Simple but effective fishing bait.";
+        name = Tt.obj_item_food_bait_doughball.Text;
+        desc = Tt.obj_item_food_bait_doughball__desc.Text;
         icon = Dm.resource("icons/obj/fishing.dmi");
         icon_state = "doughball";
         foodtypes = 16;
@@ -713,7 +714,7 @@ public partial class obj_item_food_bait_doughball_synthetic
     // tg: code/modules/food_and_drinks/food/bait.dm:64
     public obj_item_food_bait_doughball_synthetic()
     {
-        name = "synthetic doughball";
+        name = Tt.obj_item_food_bait_doughball_synthetic.Text;
         icon_state = "doughball_blue";
         rod_overlay_icon_state = "dough_blue_overlay";
         preserved_food = 1;
@@ -728,8 +729,8 @@ public partial class obj_item_food_bait_doughball_synthetic_super : obj_item_foo
     // tg: code/modules/food_and_drinks/food/bait.dm:76
     public obj_item_food_bait_doughball_synthetic_super()
     {
-        name = "super-doughball";
-        desc = "Be they herbivore or carnivores, no fish will be able to resist this.";
+        name = Tt.obj_item_food_bait_doughball_synthetic_super.Text;
+        desc = Tt.obj_item_food_bait_doughball_synthetic_super__desc.Text;
         bait_quality = "great_quality_bait";
         show_on_wiki = 1;
     }
@@ -749,8 +750,8 @@ public partial class obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:4
     public obj_item_food_bread()
     {
-        name = "bread?";
-        desc = "You shouldn't see this, call the coders.";
+        name = Tt.obj_item_food_bread.Text;
+        desc = Tt.obj_item_food_bread__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         abstract_type = typeof(obj_item_food_bread);
         max_volume = 80;
@@ -774,8 +775,8 @@ public partial class obj_item_food_bread_plain
     // tg: code/modules/food_and_drinks/food/bread.dm:45
     public obj_item_food_bread_plain()
     {
-        name = "bread";
-        desc = "Some plain old earthen bread.";
+        name = Tt.obj_item_food_bread_plain.Text;
+        desc = Tt.obj_item_food_bread_plain__desc.Text;
         icon_state = "bread";
         foodtypes = 16;
         w_class = 2;
@@ -800,8 +801,8 @@ public partial class obj_item_food_bread_meat : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:99
     public obj_item_food_bread_meat()
     {
-        name = "meatbread loaf";
-        desc = "The culinary base of every self-respecting eloquen/tg/entleman.";
+        name = Tt.obj_item_food_bread_meat.Text;
+        desc = Tt.obj_item_food_bread_meat__desc.Text;
         icon_state = "meatbread";
         foodtypes = 81;
         venue_value = 70;
@@ -826,8 +827,8 @@ public partial class obj_item_food_bread_sausage : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:129
     public obj_item_food_bread_sausage()
     {
-        name = "sausagebread loaf";
-        desc = "Don't think too much about it.";
+        name = Tt.obj_item_food_bread_sausage.Text;
+        desc = Tt.obj_item_food_bread_sausage__desc.Text;
         icon_state = "sausagebread";
         foodtypes = 17;
         slice_type = typeof(obj_item_food_breadslice_sausage);
@@ -851,8 +852,8 @@ public partial class obj_item_food_bread_xenomeat : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:158
     public obj_item_food_bread_xenomeat()
     {
-        name = "xenomeatbread loaf";
-        desc = "The culinary base of every self-respecting eloquen/tg/entleman. Extra Heretical.";
+        name = Tt.obj_item_food_bread_xenomeat.Text;
+        desc = Tt.obj_item_food_bread_xenomeat__desc.Text;
         icon_state = "xenomeatbread";
         foodtypes = 81;
         slice_type = typeof(obj_item_food_breadslice_xenomeat);
@@ -876,8 +877,8 @@ public partial class obj_item_food_bread_spidermeat : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:187
     public obj_item_food_bread_spidermeat()
     {
-        name = "spider meat loaf";
-        desc = "Reassuringly green meatloaf made from spider meat.";
+        name = Tt.obj_item_food_bread_spidermeat.Text;
+        desc = Tt.obj_item_food_bread_spidermeat__desc.Text;
         icon_state = "spidermeatbread";
         foodtypes = 2129;
         slice_type = typeof(obj_item_food_breadslice_spidermeat);
@@ -901,8 +902,8 @@ public partial class obj_item_food_bread_banana : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:218
     public obj_item_food_bread_banana()
     {
-        name = "banana-nut bread";
-        desc = "A heavenly and filling treat.";
+        name = Tt.obj_item_food_bread_banana.Text;
+        desc = Tt.obj_item_food_bread_banana__desc.Text;
         icon_state = "bananabread";
         foodtypes = 49;
         slice_type = typeof(obj_item_food_breadslice_banana);
@@ -925,8 +926,8 @@ public partial class obj_item_food_bread_tofu : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:243
     public obj_item_food_bread_tofu()
     {
-        name = "tofubread";
-        desc = "Like meatbread but for vegetarians. Not guaranteed to give superpowers.";
+        name = Tt.obj_item_food_bread_tofu.Text;
+        desc = Tt.obj_item_food_bread_tofu__desc.Text;
         icon_state = "tofubread";
         foodtypes = 82;
         venue_value = 25;
@@ -950,8 +951,8 @@ public partial class obj_item_food_bread_creamcheese : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:271
     public obj_item_food_bread_creamcheese()
     {
-        name = "cream cheese bread";
-        desc = "Yum yum yum!";
+        name = Tt.obj_item_food_bread_creamcheese.Text;
+        desc = Tt.obj_item_food_bread_creamcheese__desc.Text;
         icon_state = "creamcheesebread";
         foodtypes = 80;
         slice_type = typeof(obj_item_food_breadslice_creamcheese);
@@ -973,8 +974,8 @@ public partial class obj_item_food_bread_mimana : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:296
     public obj_item_food_bread_mimana()
     {
-        name = "mimana bread";
-        desc = "Best eaten in silence.";
+        name = Tt.obj_item_food_bread_mimana.Text;
+        desc = Tt.obj_item_food_bread_mimana__desc.Text;
         icon_state = "mimanabread";
         foodtypes = 50;
         slice_type = typeof(obj_item_food_breadslice_mimana);
@@ -997,9 +998,9 @@ public partial class obj_item_food_bread_empty : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/bread.dm:325
     public obj_item_food_bread_empty()
     {
-        name = "bread";
+        name = Tt.obj_item_food_bread_empty.Text;
         icon_state = "tofubread";
-        desc = "It's bread, customized to your wildest dreams.";
+        desc = Tt.obj_item_food_bread_empty__desc.Text;
         slice_type = typeof(obj_item_food_breadslice_empty);
     }
 }
@@ -1011,8 +1012,8 @@ public partial class obj_item_food_bread_root
     // tg: code/modules/food_and_drinks/food/lizard.dm:538
     public obj_item_food_bread_root()
     {
-        name = "rootbread";
-        desc = "The lizard equivalent to bread, made from tubers like potatoes and yams mixed with ground nuts and seeds. Noticeably denser than regular bread.";
+        name = Tt.obj_item_food_bread_root.Text;
+        desc = Tt.obj_item_food_bread_root__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_bread";
         foodtypes = 32770;
@@ -1049,8 +1050,8 @@ public partial class obj_item_food_bread_reispan
     // tg: code/modules/food_and_drinks/food/martian.dm:199
     public obj_item_food_bread_reispan()
     {
-        name = "reispan";
-        desc = "Though the concept of rice bread has been common in Asia for centuries, the reispan as we know it today is most commonly associated with Mars- where limited arable land has forced ingenuity.";
+        name = Tt.obj_item_food_bread_reispan.Text;
+        desc = Tt.obj_item_food_bread_reispan__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "reispan";
         foodtypes = 16;
@@ -1074,8 +1075,8 @@ public partial class obj_item_food_bread_corn : obj_item_food_bread
     // tg: code/modules/food_and_drinks/food/moth.dm:806
     public obj_item_food_bread_corn()
     {
-        name = "cornbread";
-        desc = "Some good down-home country-style, rootin'-tootin', revolver-shootin', dad-gum yeehaw cornbread.";
+        name = Tt.obj_item_food_bread_corn.Text;
+        desc = Tt.obj_item_food_bread_corn__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "cornbread";
         foodtypes = 16;
@@ -1101,8 +1102,8 @@ public partial class obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/bread.dm:30
     public obj_item_food_breadslice()
     {
-        name = "breadslice?";
-        desc = "You shouldn't see this, call the coders.";
+        name = Tt.obj_item_food_breadslice.Text;
+        desc = Tt.obj_item_food_breadslice__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         abstract_type = typeof(obj_item_food_breadslice);
         foodtypes = 16;
@@ -1120,8 +1121,8 @@ public partial class obj_item_food_breadslice_plain
     // tg: code/modules/food_and_drinks/food/bread.dm:60
     public obj_item_food_breadslice_plain()
     {
-        name = "bread slice";
-        desc = "A slice of home.";
+        name = Tt.obj_item_food_breadslice_plain.Text;
+        desc = Tt.obj_item_food_breadslice_plain__desc.Text;
         icon_state = "breadslice";
         foodtypes = 16;
         venue_value = 25;
@@ -1144,8 +1145,8 @@ public partial class obj_item_food_breadslice_moldy : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/bread.dm:77
     public obj_item_food_breadslice_moldy()
     {
-        name = "moldy 'bread' slice";
-        desc = "Entire stations have been ripped apart arguing whether this is still good to eat.";
+        name = Tt.obj_item_food_breadslice_moldy.Text;
+        desc = Tt.obj_item_food_breadslice_moldy__desc.Text;
         icon_state = "moldybreadslice";
         foodtypes = 1024;
         preserved_food = 1;
@@ -1168,8 +1169,8 @@ public partial class obj_item_food_breadslice_moldy_bacteria
     // tg: code/modules/food_and_drinks/food/bread.dm:90
     public obj_item_food_breadslice_moldy_bacteria()
     {
-        name = "bacteria-rich moldy 'bread' slice";
-        desc = "Something (possibly necroyeast) has caused this bread to rise in a macabre state of unlife. It lurchs about when unattended. You might want to locate a priest if you see this. Or maybe a flamethrower.";
+        name = Tt.obj_item_food_breadslice_moldy_bacteria.Text;
+        desc = Tt.obj_item_food_breadslice_moldy_bacteria__desc.Text;
     }
 }
 
@@ -1180,8 +1181,8 @@ public partial class obj_item_food_breadslice_meat : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/bread.dm:115
     public obj_item_food_breadslice_meat()
     {
-        name = "meatbread slice";
-        desc = "A slice of delicious meatbread.";
+        name = Tt.obj_item_food_breadslice_meat.Text;
+        desc = Tt.obj_item_food_breadslice_meat__desc.Text;
         icon_state = "meatbreadslice";
         foodtypes = 81;
         crafting_complexity = 3;
@@ -1204,8 +1205,8 @@ public partial class obj_item_food_breadslice_sausage : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/bread.dm:144
     public obj_item_food_breadslice_sausage()
     {
-        name = "sausagebread slice";
-        desc = "A slice of delicious sausagebread.";
+        name = Tt.obj_item_food_breadslice_sausage.Text;
+        desc = Tt.obj_item_food_breadslice_sausage__desc.Text;
         icon_state = "sausagebreadslice";
         foodtypes = 17;
         crafting_complexity = 3;
@@ -1228,8 +1229,8 @@ public partial class obj_item_food_breadslice_xenomeat : obj_item_food_breadslic
     // tg: code/modules/food_and_drinks/food/bread.dm:173
     public obj_item_food_breadslice_xenomeat()
     {
-        name = "xenomeatbread slice";
-        desc = "A slice of delicious meatbread. Extra Heretical.";
+        name = Tt.obj_item_food_breadslice_xenomeat.Text;
+        desc = Tt.obj_item_food_breadslice_xenomeat__desc.Text;
         icon_state = "xenobreadslice";
         foodtypes = 81;
         crafting_complexity = 3;
@@ -1252,8 +1253,8 @@ public partial class obj_item_food_breadslice_spidermeat : obj_item_food_breadsl
     // tg: code/modules/food_and_drinks/food/bread.dm:203
     public obj_item_food_breadslice_spidermeat()
     {
-        name = "spider meat bread slice";
-        desc = "A slice of meatloaf made from an animal that most likely still wants you dead.";
+        name = Tt.obj_item_food_breadslice_spidermeat.Text;
+        desc = Tt.obj_item_food_breadslice_spidermeat__desc.Text;
         icon_state = "spidermeatslice";
         foodtypes = 2129;
         crafting_complexity = 3;
@@ -1276,8 +1277,8 @@ public partial class obj_item_food_breadslice_banana : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/bread.dm:231
     public obj_item_food_breadslice_banana()
     {
-        name = "banana-nut bread slice";
-        desc = "A slice of delicious banana bread.";
+        name = Tt.obj_item_food_breadslice_banana.Text;
+        desc = Tt.obj_item_food_breadslice_banana__desc.Text;
         icon_state = "bananabreadslice";
         foodtypes = 49;
         crafting_complexity = 3;
@@ -1299,8 +1300,8 @@ public partial class obj_item_food_breadslice_tofu : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/bread.dm:258
     public obj_item_food_breadslice_tofu()
     {
-        name = "tofubread slice";
-        desc = "A slice of delicious tofubread.";
+        name = Tt.obj_item_food_breadslice_tofu.Text;
+        desc = Tt.obj_item_food_breadslice_tofu__desc.Text;
         icon_state = "tofubreadslice";
         foodtypes = 82;
         crafting_complexity = 3;
@@ -1322,8 +1323,8 @@ public partial class obj_item_food_breadslice_creamcheese : obj_item_food_breads
     // tg: code/modules/food_and_drinks/food/bread.dm:284
     public obj_item_food_breadslice_creamcheese()
     {
-        name = "cream cheese bread slice";
-        desc = "A slice of yum!";
+        name = Tt.obj_item_food_breadslice_creamcheese.Text;
+        desc = Tt.obj_item_food_breadslice_creamcheese__desc.Text;
         icon_state = "creamcheesebreadslice";
         foodtypes = 80;
     }
@@ -1344,8 +1345,8 @@ public partial class obj_item_food_breadslice_mimana : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/bread.dm:311
     public obj_item_food_breadslice_mimana()
     {
-        name = "mimana bread slice";
-        desc = "A slice of silence!";
+        name = Tt.obj_item_food_breadslice_mimana.Text;
+        desc = Tt.obj_item_food_breadslice_mimana__desc.Text;
         icon_state = "mimanabreadslice";
         foodtypes = 50;
         crafting_complexity = 3;
@@ -1367,10 +1368,10 @@ public partial class obj_item_food_breadslice_empty
     // tg: code/modules/food_and_drinks/food/bread.dm:332
     public obj_item_food_breadslice_empty()
     {
-        name = "bread slice";
+        name = Tt.obj_item_food_breadslice_empty.Text;
         icon_state = "tofubreadslice";
         foodtypes = 16;
-        desc = "It's a slice of bread, customized to your wildest dreams.";
+        desc = Tt.obj_item_food_breadslice_empty__desc.Text;
     }
 }
 
@@ -1381,8 +1382,8 @@ public partial class obj_item_food_breadslice_root
     // tg: code/modules/food_and_drinks/food/lizard.dm:558
     public obj_item_food_breadslice_root()
     {
-        name = "rootbread slice";
-        desc = "A slice of dense, chewy rootbread.";
+        name = Tt.obj_item_food_breadslice_root.Text;
+        desc = Tt.obj_item_food_breadslice_root__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_breadslice";
         foodtypes = 32770;
@@ -1416,8 +1417,8 @@ public partial class obj_item_food_breadslice_reispan : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/martian.dm:215
     public obj_item_food_breadslice_reispan()
     {
-        name = "reispan slice";
-        desc = "A slice of reispan, for use in Martian-style sandwiches.";
+        name = Tt.obj_item_food_breadslice_reispan.Text;
+        desc = Tt.obj_item_food_breadslice_reispan__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "reispan_slice";
         foodtypes = 16;
@@ -1439,8 +1440,8 @@ public partial class obj_item_food_breadslice_corn : obj_item_food_breadslice
     // tg: code/modules/food_and_drinks/food/moth.dm:819
     public obj_item_food_breadslice_corn()
     {
-        name = "cornbread slice";
-        desc = "A chunk of crispy, cowboy-style cornbread. Consume contentedly.";
+        name = Tt.obj_item_food_breadslice_corn.Text;
+        desc = Tt.obj_item_food_breadslice_corn__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "cornbread_slice";
         foodtypes = 16;
@@ -1464,8 +1465,8 @@ public partial class obj_item_food_baguette
     // tg: code/modules/food_and_drinks/food/bread.dm:342
     public obj_item_food_baguette()
     {
-        name = "baguette";
-        desc = "Bon appetit!";
+        name = Tt.obj_item_food_baguette.Text;
+        desc = Tt.obj_item_food_baguette__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "baguette";
         inhand_icon_state = null;
@@ -1512,8 +1513,8 @@ public partial class obj_item_food_garlicbread : obj_item_food
     // tg: code/modules/food_and_drinks/food/bread.dm:449
     public obj_item_food_garlicbread()
     {
-        name = "garlic bread";
-        desc = "Alas, it is limited.";
+        name = Tt.obj_item_food_garlicbread.Text;
+        desc = Tt.obj_item_food_garlicbread__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "garlicbread";
         inhand_icon_state = null;
@@ -1539,8 +1540,8 @@ public partial class obj_item_food_butterbiscuit : obj_item_food
     // tg: code/modules/food_and_drinks/food/bread.dm:466
     public obj_item_food_butterbiscuit()
     {
-        name = "butter biscuit";
-        desc = "Well butter my biscuit!";
+        name = Tt.obj_item_food_butterbiscuit.Text;
+        desc = Tt.obj_item_food_butterbiscuit__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "butterbiscuit";
         foodtypes = 8272;
@@ -1565,8 +1566,8 @@ public partial class obj_item_food_butterdog
     // tg: code/modules/food_and_drinks/food/bread.dm:481
     public obj_item_food_butterdog()
     {
-        name = "butterdog";
-        desc = "Made from exotic butters.";
+        name = Tt.obj_item_food_butterdog.Text;
+        desc = Tt.obj_item_food_butterdog__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "butterdog";
         bite_consumption = 1;
@@ -1592,8 +1593,8 @@ public partial class obj_item_food_raw_frenchtoast
     // tg: code/modules/food_and_drinks/food/bread.dm:501
     public obj_item_food_raw_frenchtoast()
     {
-        name = "raw french toast";
-        desc = "A slice of bread soaked in a beaten egg mixture. Put it on a griddle to start cooking!";
+        name = Tt.obj_item_food_raw_frenchtoast.Text;
+        desc = Tt.obj_item_food_raw_frenchtoast__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "raw_frenchtoast";
         foodtypes = 2097173;
@@ -1618,8 +1619,8 @@ public partial class obj_item_food_frenchtoast : obj_item_food
     // tg: code/modules/food_and_drinks/food/bread.dm:519
     public obj_item_food_frenchtoast()
     {
-        name = "french toast";
-        desc = "A slice of bread soaked in an egg mixture and grilled until golden-brown. Drizzle with syrup!";
+        name = Tt.obj_item_food_frenchtoast.Text;
+        desc = Tt.obj_item_food_frenchtoast__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "frenchtoast";
         foodtypes = 2105361;
@@ -1643,8 +1644,8 @@ public partial class obj_item_food_raw_breadstick
     // tg: code/modules/food_and_drinks/food/bread.dm:533
     public obj_item_food_raw_breadstick()
     {
-        name = "raw breadstick";
-        desc = "An uncooked strip of dough in the shape of a breadstick.";
+        name = Tt.obj_item_food_raw_breadstick.Text;
+        desc = Tt.obj_item_food_raw_breadstick__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "raw_breadstick";
         foodtypes = 80;
@@ -1668,8 +1669,8 @@ public partial class obj_item_food_breadstick : obj_item_food
     // tg: code/modules/food_and_drinks/food/bread.dm:550
     public obj_item_food_breadstick()
     {
-        name = "breadstick";
-        desc = "A delicious, buttery breadstick. Highly addictive, but oh-so worth it.";
+        name = Tt.obj_item_food_breadstick.Text;
+        desc = Tt.obj_item_food_breadstick__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "breadstick";
         foodtypes = 80;
@@ -1693,8 +1694,8 @@ public partial class obj_item_food_raw_croissant
     // tg: code/modules/food_and_drinks/food/bread.dm:564
     public obj_item_food_raw_croissant()
     {
-        name = "raw croissant";
-        desc = "Folded dough ready to bake into a croissant.";
+        name = Tt.obj_item_food_raw_croissant.Text;
+        desc = Tt.obj_item_food_raw_croissant__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "raw_croissant";
         foodtypes = 80;
@@ -1718,8 +1719,8 @@ public partial class obj_item_food_croissant : obj_item_food
     // tg: code/modules/food_and_drinks/food/bread.dm:578
     public obj_item_food_croissant()
     {
-        name = "croissant";
-        desc = "A delicious, buttery croissant. The perfect start to the day.";
+        name = Tt.obj_item_food_croissant.Text;
+        desc = Tt.obj_item_food_croissant__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "croissant";
         foodtypes = 8272;
@@ -1788,8 +1789,8 @@ public partial class obj_item_food_burger_plain
     // tg: code/modules/food_and_drinks/food/burgers.dm:18
     public obj_item_food_burger_plain()
     {
-        name = "plain burger";
-        desc = "The cornerstone of every nutritious breakfast.";
+        name = Tt.obj_item_food_burger_plain.Text;
+        desc = Tt.obj_item_food_burger_plain__desc.Text;
         foodtypes = 17;
         custom_price = 40;
         venue_value = 70;
@@ -1812,8 +1813,8 @@ public partial class obj_item_food_burger_plain_korta : obj_item_food_burger_pla
     // tg: code/modules/food_and_drinks/food/lizard.dm:930
     public obj_item_food_burger_plain_korta()
     {
-        name = "plain rootburger";
-        desc = "A simple patty in a rootdough bun.";
+        name = Tt.obj_item_food_burger_plain_korta.Text;
+        desc = Tt.obj_item_food_burger_plain_korta__desc.Text;
         icon_state = "kortaburger";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 32771;
@@ -1836,8 +1837,8 @@ public partial class obj_item_food_burger_human
     // tg: code/modules/food_and_drinks/food/burgers.dm:45
     public obj_item_food_burger_human()
     {
-        name = "human burger";
-        desc = "A bloody burger.";
+        name = Tt.obj_item_food_burger_human.Text;
+        desc = Tt.obj_item_food_burger_human__desc.Text;
         foodtypes = 17;
         venue_value = 70;
         crafting_complexity = 2;
@@ -1860,8 +1861,8 @@ public partial class obj_item_food_burger_corgi : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:67
     public obj_item_food_burger_corgi()
     {
-        name = "corgi burger";
-        desc = "You monster.";
+        name = Tt.obj_item_food_burger_corgi.Text;
+        desc = Tt.obj_item_food_burger_corgi__desc.Text;
         foodtypes = 17;
         venue_value = 550;
         crafting_complexity = 2;
@@ -1884,8 +1885,8 @@ public partial class obj_item_food_burger_appendix : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:81
     public obj_item_food_burger_appendix()
     {
-        name = "appendix burger";
-        desc = "Tastes like appendicitis.";
+        name = Tt.obj_item_food_burger_appendix.Text;
+        desc = Tt.obj_item_food_burger_appendix__desc.Text;
         icon_state = "appendixburger";
         foodtypes = 524305;
         venue_value = 220;
@@ -1908,8 +1909,8 @@ public partial class obj_item_food_burger_fish : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:95
     public obj_item_food_burger_fish()
     {
-        name = "fillet -o- carp sandwich";
-        desc = "Almost like a carp is yelling somewhere... Give me back that fillet -o- carp, give me that carp.";
+        name = Tt.obj_item_food_burger_fish.Text;
+        desc = Tt.obj_item_food_burger_fish__desc.Text;
         icon_state = "fishburger";
         foodtypes = 65616;
         venue_value = 550;
@@ -1932,8 +1933,8 @@ public partial class obj_item_food_burger_tofu : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:109
     public obj_item_food_burger_tofu()
     {
-        name = "tofu burger";
-        desc = "What.. is that meat?";
+        name = Tt.obj_item_food_burger_tofu.Text;
+        desc = Tt.obj_item_food_burger_tofu__desc.Text;
         icon_state = "tofuburger";
         foodtypes = 18;
         venue_value = 70;
@@ -1956,8 +1957,8 @@ public partial class obj_item_food_burger_roburger : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:123
     public obj_item_food_burger_roburger()
     {
-        name = "roburger";
-        desc = "The lettuce is the only organic component. Beep.";
+        name = Tt.obj_item_food_burger_roburger.Text;
+        desc = Tt.obj_item_food_burger_roburger__desc.Text;
         icon_state = "roburger";
         foodtypes = 2064;
         venue_value = 550;
@@ -1979,7 +1980,7 @@ public partial class obj_item_food_burger_roburger_big : obj_item_food_burger_ro
     // tg: code/modules/food_and_drinks/food/burgers.dm:136
     public obj_item_food_burger_roburger_big()
     {
-        desc = "This massive patty looks like poison. Beep.";
+        desc = Tt.obj_item_food_burger_roburger_big__desc.Text;
         max_volume = 120;
     }
 
@@ -1998,8 +1999,8 @@ public partial class obj_item_food_burger_xeno : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:145
     public obj_item_food_burger_xeno()
     {
-        name = "xenoburger";
-        desc = "Smells caustic. Tastes like heresy.";
+        name = Tt.obj_item_food_burger_xeno.Text;
+        desc = Tt.obj_item_food_burger_xeno__desc.Text;
         icon_state = "xburger";
         foodtypes = 17;
         venue_value = 550;
@@ -2023,8 +2024,8 @@ public partial class obj_item_food_burger_bearger : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:160
     public obj_item_food_burger_bearger()
     {
-        name = "bearger";
-        desc = "Best served rawr.";
+        name = Tt.obj_item_food_burger_bearger.Text;
+        desc = Tt.obj_item_food_burger_bearger__desc.Text;
         icon_state = "bearger";
         foodtypes = 17;
         venue_value = 550;
@@ -2048,8 +2049,8 @@ public partial class obj_item_food_burger_clown : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:175
     public obj_item_food_burger_clown()
     {
-        name = "clown burger";
-        desc = "This tastes funny...";
+        name = Tt.obj_item_food_burger_clown.Text;
+        desc = Tt.obj_item_food_burger_clown__desc.Text;
         icon_state = "clownburger";
         foodtypes = 16;
         venue_value = 220;
@@ -2072,8 +2073,8 @@ public partial class obj_item_food_burger_mime : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:189
     public obj_item_food_burger_mime()
     {
-        name = "mime burger";
-        desc = "Its taste defies language.";
+        name = Tt.obj_item_food_burger_mime.Text;
+        desc = Tt.obj_item_food_burger_mime__desc.Text;
         icon_state = "mimeburger";
         foodtypes = 16;
         venue_value = 220;
@@ -2095,8 +2096,8 @@ public partial class obj_item_food_burger_brain : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:203
     public obj_item_food_burger_brain()
     {
-        name = "brainburger";
-        desc = "A strange looking burger. It looks almost sentient.";
+        name = Tt.obj_item_food_burger_brain.Text;
+        desc = Tt.obj_item_food_burger_brain__desc.Text;
         icon_state = "brainburger";
         foodtypes = 524305;
         venue_value = 70;
@@ -2119,8 +2120,8 @@ public partial class obj_item_food_burger_ghost
     // tg: code/modules/food_and_drinks/food/burgers.dm:218
     public obj_item_food_burger_ghost()
     {
-        name = "ghost burger";
-        desc = "Too Spooky!";
+        name = Tt.obj_item_food_burger_ghost.Text;
+        desc = Tt.obj_item_food_burger_ghost__desc.Text;
         icon_state = "ghostburger";
         foodtypes = 16;
         alpha = 170;
@@ -2147,8 +2148,8 @@ public partial class obj_item_food_burger_red : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:274
     public obj_item_food_burger_red()
     {
-        name = "red burger";
-        desc = "Perfect for hiding the fact that it's burnt to a crisp.";
+        name = Tt.obj_item_food_burger_red.Text;
+        desc = Tt.obj_item_food_burger_red__desc.Text;
         icon_state = "cburger";
         color = "#FF0000";
         foodtypes = 17;
@@ -2172,8 +2173,8 @@ public partial class obj_item_food_burger_orange : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:290
     public obj_item_food_burger_orange()
     {
-        name = "orange burger";
-        desc = "Contains 0% juice.";
+        name = Tt.obj_item_food_burger_orange.Text;
+        desc = Tt.obj_item_food_burger_orange__desc.Text;
         icon_state = "cburger";
         color = "#FF9900";
         foodtypes = 17;
@@ -2197,8 +2198,8 @@ public partial class obj_item_food_burger_yellow : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:306
     public obj_item_food_burger_yellow()
     {
-        name = "yellow burger";
-        desc = "Bright to the last bite.";
+        name = Tt.obj_item_food_burger_yellow.Text;
+        desc = Tt.obj_item_food_burger_yellow__desc.Text;
         icon_state = "cburger";
         color = "#FFFF00";
         foodtypes = 17;
@@ -2222,8 +2223,8 @@ public partial class obj_item_food_burger_green : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:322
     public obj_item_food_burger_green()
     {
-        name = "green burger";
-        desc = "It's not tainted meat, it's painted meat!";
+        name = Tt.obj_item_food_burger_green.Text;
+        desc = Tt.obj_item_food_burger_green__desc.Text;
         icon_state = "cburger";
         color = "#008000";
         foodtypes = 17;
@@ -2247,8 +2248,8 @@ public partial class obj_item_food_burger_blue : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:338
     public obj_item_food_burger_blue()
     {
-        name = "blue burger";
-        desc = "Is this blue rare?";
+        name = Tt.obj_item_food_burger_blue.Text;
+        desc = Tt.obj_item_food_burger_blue__desc.Text;
         icon_state = "cburger";
         color = "#0000FF";
         foodtypes = 17;
@@ -2272,8 +2273,8 @@ public partial class obj_item_food_burger_purple : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:354
     public obj_item_food_burger_purple()
     {
-        name = "purple burger";
-        desc = "Regal and low class at the same time.";
+        name = Tt.obj_item_food_burger_purple.Text;
+        desc = Tt.obj_item_food_burger_purple__desc.Text;
         icon_state = "cburger";
         color = "#800080";
         foodtypes = 17;
@@ -2297,8 +2298,8 @@ public partial class obj_item_food_burger_black : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:370
     public obj_item_food_burger_black()
     {
-        name = "black burger";
-        desc = "This is overcooked.";
+        name = Tt.obj_item_food_burger_black.Text;
+        desc = Tt.obj_item_food_burger_black__desc.Text;
         icon_state = "cburger";
         color = "#333333";
         foodtypes = 17;
@@ -2322,8 +2323,8 @@ public partial class obj_item_food_burger_white : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:386
     public obj_item_food_burger_white()
     {
-        name = "white burger";
-        desc = "Delicous titanium!";
+        name = Tt.obj_item_food_burger_white.Text;
+        desc = Tt.obj_item_food_burger_white__desc.Text;
         icon_state = "cburger";
         color = "#FFFFFF";
         foodtypes = 17;
@@ -2347,8 +2348,8 @@ public partial class obj_item_food_burger_spell : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:402
     public obj_item_food_burger_spell()
     {
-        name = "spell burger";
-        desc = "This is absolutely Ei Nath.";
+        name = Tt.obj_item_food_burger_spell.Text;
+        desc = Tt.obj_item_food_burger_spell__desc.Text;
         icon_state = "spellburger";
         foodtypes = 16;
         venue_value = 220;
@@ -2371,8 +2372,8 @@ public partial class obj_item_food_burger_bigbite : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:416
     public obj_item_food_burger_bigbite()
     {
-        name = "big bite burger";
-        desc = "Forget the Big Mac. THIS is the future!";
+        name = Tt.obj_item_food_burger_bigbite.Text;
+        desc = Tt.obj_item_food_burger_bigbite__desc.Text;
         icon_state = "bigbiteburger";
         w_class = 3;
         foodtypes = 81;
@@ -2397,8 +2398,8 @@ public partial class obj_item_food_burger_jelly : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:432
     public obj_item_food_burger_jelly()
     {
-        name = "jelly burger";
-        desc = "Culinary delight..?";
+        name = Tt.obj_item_food_burger_jelly.Text;
+        desc = Tt.obj_item_food_burger_jelly__desc.Text;
         icon_state = "jellyburger";
         foodtypes = 17;
         venue_value = 550;
@@ -2456,8 +2457,8 @@ public partial class obj_item_food_burger_superbite
     // tg: code/modules/food_and_drinks/food/burgers.dm:457
     public obj_item_food_burger_superbite()
     {
-        name = "super bite burger";
-        desc = "This is a mountain of a burger. FOOD!";
+        name = Tt.obj_item_food_burger_superbite.Text;
+        desc = Tt.obj_item_food_burger_superbite__desc.Text;
         icon_state = "superbiteburger";
         w_class = 3;
         bite_consumption = 7;
@@ -2484,8 +2485,8 @@ public partial class obj_item_food_burger_fivealarm : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:481
     public obj_item_food_burger_fivealarm()
     {
-        name = "five alarm burger";
-        desc = "HOT! HOT!";
+        name = Tt.obj_item_food_burger_fivealarm.Text;
+        desc = Tt.obj_item_food_burger_fivealarm__desc.Text;
         icon_state = "fivealarmburger";
         foodtypes = 19;
         venue_value = 220;
@@ -2509,8 +2510,8 @@ public partial class obj_item_food_burger_rat : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:498
     public obj_item_food_burger_rat()
     {
-        name = "rat burger";
-        desc = "Pretty much what you'd expect...";
+        name = Tt.obj_item_food_burger_rat.Text;
+        desc = Tt.obj_item_food_burger_rat__desc.Text;
         icon_state = "ratburger";
         foodtypes = 524309;
         venue_value = 70;
@@ -2533,8 +2534,8 @@ public partial class obj_item_food_burger_rat_korta : obj_item_food_burger_rat
     // tg: code/modules/food_and_drinks/food/lizard.dm:944
     public obj_item_food_burger_rat_korta()
     {
-        name = "rat rootburger";
-        desc = "Pretty much what you'd expect... Just in a rootdough bun.";
+        name = Tt.obj_item_food_burger_rat_korta.Text;
+        desc = Tt.obj_item_food_burger_rat_korta__desc.Text;
         icon_state = "ratburger";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 557063;
@@ -2557,8 +2558,8 @@ public partial class obj_item_food_burger_baseball : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:512
     public obj_item_food_burger_baseball()
     {
-        name = "home run baseball burger";
-        desc = "It's still warm. The steam coming off of it looks like baseball.";
+        name = Tt.obj_item_food_burger_baseball.Text;
+        desc = Tt.obj_item_food_burger_baseball__desc.Text;
         icon_state = "baseball";
         foodtypes = 1040;
         custom_price = 40;
@@ -2583,8 +2584,8 @@ public partial class obj_item_food_burger_baconburger : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:528
     public obj_item_food_burger_baconburger()
     {
-        name = "bacon burger";
-        desc = "The perfect combination of all things American.";
+        name = Tt.obj_item_food_burger_baconburger.Text;
+        desc = Tt.obj_item_food_burger_baconburger__desc.Text;
         icon_state = "baconburger";
         foodtypes = 17;
         custom_premium_price = 80;
@@ -2609,8 +2610,8 @@ public partial class obj_item_food_burger_empoweredburger : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:544
     public obj_item_food_burger_empoweredburger()
     {
-        name = "empowered burger";
-        desc = "It's shockingly good, if you live off of electricity that is.";
+        name = Tt.obj_item_food_burger_empoweredburger.Text;
+        desc = Tt.obj_item_food_burger_empoweredburger__desc.Text;
         icon_state = "empoweredburger";
         foodtypes = 2064;
         venue_value = 70;
@@ -2633,8 +2634,8 @@ public partial class obj_item_food_burger_catburger : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:559
     public obj_item_food_burger_catburger()
     {
-        name = "catburger";
-        desc = "Finally those cats and catpeople are worth something!";
+        name = Tt.obj_item_food_burger_catburger.Text;
+        desc = Tt.obj_item_food_burger_catburger__desc.Text;
         icon_state = "catburger";
         foodtypes = 524305;
         crafting_complexity = 3;
@@ -2657,8 +2658,8 @@ public partial class obj_item_food_burger_crab : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:573
     public obj_item_food_burger_crab()
     {
-        name = "crab burger";
-        desc = "A delicious patty of the crabby kind, slapped in between a bun.";
+        name = Tt.obj_item_food_burger_crab.Text;
+        desc = Tt.obj_item_food_burger_crab__desc.Text;
         icon_state = "crabburger";
         foodtypes = 65552;
         venue_value = 220;
@@ -2682,8 +2683,8 @@ public partial class obj_item_food_burger_soylent : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:588
     public obj_item_food_burger_soylent()
     {
-        name = "soylent burger";
-        desc = "An eco-friendly burger made using upcycled low value biomass.";
+        name = Tt.obj_item_food_burger_soylent.Text;
+        desc = Tt.obj_item_food_burger_soylent__desc.Text;
         icon_state = "soylentburger";
         foodtypes = 81;
         venue_value = 550;
@@ -2707,8 +2708,8 @@ public partial class obj_item_food_burger_rib : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:603
     public obj_item_food_burger_rib()
     {
-        name = "mcrib";
-        desc = "An elusive rib shaped burger with limited availability across the galaxy. Not as good as you remember it.";
+        name = Tt.obj_item_food_burger_rib.Text;
+        desc = Tt.obj_item_food_burger_rib__desc.Text;
         icon_state = "mcrib";
         foodtypes = 531;
         venue_value = 220;
@@ -2732,8 +2733,8 @@ public partial class obj_item_food_burger_mcguffin : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:619
     public obj_item_food_burger_mcguffin()
     {
-        name = "mcguffin";
-        desc = "A cheap and greasy imitation of an eggs benedict.";
+        name = Tt.obj_item_food_burger_mcguffin.Text;
+        desc = Tt.obj_item_food_burger_mcguffin__desc.Text;
         icon_state = "mcguffin";
         foodtypes = 2105489;
         venue_value = 220;
@@ -2757,8 +2758,8 @@ public partial class obj_item_food_burger_chicken : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:635
     public obj_item_food_burger_chicken()
     {
-        name = "chicken sandwich";
-        desc = "A delicious chicken sandwich, it is said the proceeds from this treat helps criminalize disarming people on the space frontier.";
+        name = Tt.obj_item_food_burger_chicken.Text;
+        desc = Tt.obj_item_food_burger_chicken__desc.Text;
         icon_state = "chickenburger";
         foodtypes = 17;
         venue_value = 220;
@@ -2782,8 +2783,8 @@ public partial class obj_item_food_burger_cheese
     // tg: code/modules/food_and_drinks/food/burgers.dm:654
     public obj_item_food_burger_cheese()
     {
-        name = "cheese burger";
-        desc = "This noble burger stands proudly clad in golden cheese.";
+        name = Tt.obj_item_food_burger_cheese.Text;
+        desc = Tt.obj_item_food_burger_cheese__desc.Text;
         icon_state = "cheeseburger";
         foodtypes = 81;
         venue_value = 70;
@@ -2807,8 +2808,8 @@ public partial class obj_item_food_burger_crazy
     // tg: code/modules/food_and_drinks/food/burgers.dm:674
     public obj_item_food_burger_crazy()
     {
-        name = "crazy hamburger";
-        desc = "This looks like the sort of food that a demented clown in a trenchcoat would make.";
+        name = Tt.obj_item_food_burger_crazy.Text;
+        desc = Tt.obj_item_food_burger_crazy__desc.Text;
         icon_state = "crazyburger";
         foodtypes = 83;
         crafting_complexity = 4;
@@ -2831,8 +2832,8 @@ public partial class obj_item_food_burger_empty : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:704
     public obj_item_food_burger_empty()
     {
-        name = "burger";
-        desc = "A crazy, custom burger made by a mad cook.";
+        name = Tt.obj_item_food_burger_empty.Text;
+        desc = Tt.obj_item_food_burger_empty__desc.Text;
         icon_state = "custburg";
         foodtypes = 16;
     }
@@ -2852,8 +2853,8 @@ public partial class obj_item_food_burger_sloppy_moe : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/burgers.dm:711
     public obj_item_food_burger_sloppy_moe()
     {
-        name = "sloppy moe";
-        desc = "Ground meat mixed with onions and barbecue sauce, sloppily plopped onto a burger bun. Delicious, but guaranteed to get your hands dirty.";
+        name = Tt.obj_item_food_burger_sloppy_moe.Text;
+        desc = Tt.obj_item_food_burger_sloppy_moe__desc.Text;
         icon_state = "sloppy_moe";
         foodtypes = 19;
         venue_value = 220;
@@ -2877,8 +2878,8 @@ public partial class obj_item_food_burger_rootguffin : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/lizard.dm:958
     public obj_item_food_burger_rootguffin()
     {
-        name = "root-guffin";
-        desc = "A cheap and greasy lizard-friendly imitation of an eggs benedict.";
+        name = Tt.obj_item_food_burger_rootguffin.Text;
+        desc = Tt.obj_item_food_burger_rootguffin__desc.Text;
         icon_state = "rootguffin";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 2138243;
@@ -2903,8 +2904,8 @@ public partial class obj_item_food_burger_rootrib : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/lizard.dm:975
     public obj_item_food_burger_rootrib()
     {
-        name = "rootrib";
-        desc = "An elusive rib shaped burger with limited availability across the galaxy. Now meeting subhuman requirements.";
+        name = Tt.obj_item_food_burger_rootrib.Text;
+        desc = Tt.obj_item_food_burger_rootrib__desc.Text;
         icon_state = "rootrib";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 33283;
@@ -2929,8 +2930,8 @@ public partial class obj_item_food_burger_rootchicken : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/lizard.dm:992
     public obj_item_food_burger_rootchicken()
     {
-        name = "chicken rootwich";
-        desc = "A delicious chicken sandwich, in a soft rootbread roll.";
+        name = Tt.obj_item_food_burger_rootchicken.Text;
+        desc = Tt.obj_item_food_burger_rootchicken__desc.Text;
         icon_state = "rootchicken";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 32771;
@@ -2955,8 +2956,8 @@ public partial class obj_item_food_burger_rootfish : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/lizard.dm:1010
     public obj_item_food_burger_rootfish()
     {
-        name = "fish rootwich";
-        desc = "Lightly battered fish, sandwiched in a rootroll.";
+        name = Tt.obj_item_food_burger_rootfish.Text;
+        desc = Tt.obj_item_food_burger_rootfish__desc.Text;
         icon_state = "rootfish";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 98306;
@@ -2980,8 +2981,8 @@ public partial class obj_item_food_burger_sloppyroot : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/lizard.dm:1025
     public obj_item_food_burger_sloppyroot()
     {
-        name = "sssloppy moe";
-        desc = "Ground meat mixed with onions and barbecue sssauce, sssloppily plopped onto a rootroll. Delicious, but guaranteed to get your hands dirty.";
+        name = Tt.obj_item_food_burger_sloppyroot.Text;
+        desc = Tt.obj_item_food_burger_sloppyroot__desc.Text;
         icon_state = "sloppyroot";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 32771;
@@ -3006,8 +3007,8 @@ public partial class obj_item_food_burger_big_blue : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/martian.dm:453
     public obj_item_food_burger_big_blue()
     {
-        name = Dm.text("\\improper Big Blue burger");
-        desc = "The original and best Big Blue, straight outta Mars' favourite burger joint. Catch the wave, brother!";
+        name = Tt.obj_item_food_burger_big_blue.Text;
+        desc = Tt.obj_item_food_burger_big_blue__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "big_blue_burger";
         foodtypes = 4211;
@@ -3032,8 +3033,8 @@ public partial class obj_item_food_burger_chappy : obj_item_food_burger
     // tg: code/modules/food_and_drinks/food/martian.dm:469
     public obj_item_food_burger_chappy()
     {
-        name = Dm.text("\\improper Chappy patty");
-        desc = "Originally born of a night of drinking in a Big Blue Burger's kitchen, the Chappy patty has since become a staple of both Big Blue's menu and Hawaiian (or at least, faux-Hawaiian) cuisine galaxy-wide. Given Big Kahuna operates most of its stores on Mars, it's perhaps no wonder this dish is popular there.";
+        name = Tt.obj_item_food_burger_chappy.Text;
+        desc = Tt.obj_item_food_burger_chappy__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "chappy_patty";
         foodtypes = 2097361;
@@ -3086,8 +3087,8 @@ public partial class obj_item_food_cake_plain
     // tg: code/modules/food_and_drinks/food/cake.dm:39
     public obj_item_food_cake_plain()
     {
-        name = "plain cake";
-        desc = "A plain cake, not a lie.";
+        name = Tt.obj_item_food_cake_plain.Text;
+        desc = Tt.obj_item_food_cake_plain__desc.Text;
         icon_state = "plaincake";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_cakeslice_plain);
@@ -3109,8 +3110,8 @@ public partial class obj_item_food_cake_plain_vegan : obj_item_food_cake_plain
     // tg: code/modules/food_and_drinks/food/cake.dm:57
     public obj_item_food_cake_plain_vegan()
     {
-        name = "vegan plain cake";
-        desc = "A plain vegan cake, not a lie.";
+        name = Tt.obj_item_food_cake_plain_vegan.Text;
+        desc = Tt.obj_item_food_cake_plain_vegan__desc.Text;
         foodtypes = 16;
         cake_holder = typeof(obj_item_food_cake_empty_vegan);
         slice_type = typeof(obj_item_food_cakeslice_plain_vegan);
@@ -3131,8 +3132,8 @@ public partial class obj_item_food_cake_empty : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:78
     public obj_item_food_cake_empty()
     {
-        name = "cake";
-        desc = "A custom cake made by an insane chef.";
+        name = Tt.obj_item_food_cake_empty.Text;
+        desc = Tt.obj_item_food_cake_empty__desc.Text;
         icon_state = "cake_custom";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_cakeslice_empty);
@@ -3146,8 +3147,8 @@ public partial class obj_item_food_cake_empty_vegan : obj_item_food_cake_empty
     // tg: code/modules/food_and_drinks/food/cake.dm:95
     public obj_item_food_cake_empty_vegan()
     {
-        name = "vegan cake";
-        desc = "A custom vegan cake made by an really insane chef.";
+        name = Tt.obj_item_food_cake_empty_vegan.Text;
+        desc = Tt.obj_item_food_cake_empty_vegan__desc.Text;
         foodtypes = 16;
         slice_type = typeof(obj_item_food_cakeslice_empty_vegan);
     }
@@ -3160,8 +3161,8 @@ public partial class obj_item_food_cake_carrot : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:106
     public obj_item_food_cake_carrot()
     {
-        name = "carrot cake";
-        desc = "A favorite desert of a certain wascally wabbit. Not a lie.";
+        name = Tt.obj_item_food_cake_carrot.Text;
+        desc = Tt.obj_item_food_cake_carrot__desc.Text;
         icon_state = "carrotcake";
         foodtypes = 594;
         venue_value = 70;
@@ -3184,8 +3185,8 @@ public partial class obj_item_food_cake_brain : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:124
     public obj_item_food_cake_brain()
     {
-        name = "brain cake";
-        desc = "A squishy cake-thing.";
+        name = Tt.obj_item_food_cake_brain.Text;
+        desc = Tt.obj_item_food_cake_brain__desc.Text;
         icon_state = "braincake";
         foodtypes = 524881;
         slice_type = typeof(obj_item_food_cakeslice_brain);
@@ -3208,8 +3209,8 @@ public partial class obj_item_food_cake_cheese : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:153
     public obj_item_food_cake_cheese()
     {
-        name = "cheese cake";
-        desc = "DANGEROUSLY cheesy.";
+        name = Tt.obj_item_food_cake_cheese.Text;
+        desc = Tt.obj_item_food_cake_cheese__desc.Text;
         icon_state = "cheesecake";
         foodtypes = 592;
         venue_value = 70;
@@ -3233,8 +3234,8 @@ public partial class obj_item_food_cake_orange : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:181
     public obj_item_food_cake_orange()
     {
-        name = "orange cake";
-        desc = "A cake with added orange.";
+        name = Tt.obj_item_food_cake_orange.Text;
+        desc = Tt.obj_item_food_cake_orange__desc.Text;
         icon_state = "orangecake";
         foodtypes = 131696;
         venue_value = 70;
@@ -3257,8 +3258,8 @@ public partial class obj_item_food_cake_lime : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:199
     public obj_item_food_cake_lime()
     {
-        name = "lime cake";
-        desc = "A cake with added lime.";
+        name = Tt.obj_item_food_cake_lime.Text;
+        desc = Tt.obj_item_food_cake_lime__desc.Text;
         icon_state = "limecake";
         foodtypes = 624;
         venue_value = 70;
@@ -3282,8 +3283,8 @@ public partial class obj_item_food_cake_lemon : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:221
     public obj_item_food_cake_lemon()
     {
-        name = "lemon cake";
-        desc = "A cake with added lemon.";
+        name = Tt.obj_item_food_cake_lemon.Text;
+        desc = Tt.obj_item_food_cake_lemon__desc.Text;
         icon_state = "lemoncake";
         foodtypes = 624;
         venue_value = 70;
@@ -3307,8 +3308,8 @@ public partial class obj_item_food_cake_chocolate : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:243
     public obj_item_food_cake_chocolate()
     {
-        name = "chocolate cake";
-        desc = "A cake with added chocolate.";
+        name = Tt.obj_item_food_cake_chocolate.Text;
+        desc = Tt.obj_item_food_cake_chocolate__desc.Text;
         icon_state = "chocolatecake";
         foodtypes = 600;
         venue_value = 70;
@@ -3332,8 +3333,8 @@ public partial class obj_item_food_cake_birthday
     // tg: code/modules/food_and_drinks/food/cake.dm:265
     public obj_item_food_cake_birthday()
     {
-        name = "birthday cake";
-        desc = "Happy Birthday little clown...";
+        name = Tt.obj_item_food_cake_birthday.Text;
+        desc = Tt.obj_item_food_cake_birthday__desc.Text;
         icon_state = "birthdaycake";
         foodtypes = 600;
         slice_type = typeof(obj_item_food_cakeslice_birthday);
@@ -3356,8 +3357,8 @@ public partial class obj_item_food_cake_birthday_energy
     // tg: code/modules/food_and_drinks/food/cake.dm:295
     public obj_item_food_cake_birthday_energy()
     {
-        name = "energy cake";
-        desc = "Just enough calories for a whole nuclear operative squad.";
+        name = Tt.obj_item_food_cake_birthday_energy.Text;
+        desc = Tt.obj_item_food_cake_birthday_energy__desc.Text;
         icon_state = "energycake";
         force = 5;
         hitsound = Dm.resource("sound/items/weapons/blade1.ogg");
@@ -3381,8 +3382,8 @@ public partial class obj_item_food_cake_apple : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:360
     public obj_item_food_cake_apple()
     {
-        name = "apple cake";
-        desc = "A cake centred with Apple.";
+        name = Tt.obj_item_food_cake_apple.Text;
+        desc = Tt.obj_item_food_cake_apple__desc.Text;
         icon_state = "applecake";
         foodtypes = 624;
         venue_value = 70;
@@ -3406,8 +3407,8 @@ public partial class obj_item_food_cake_slimecake : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:382
     public obj_item_food_cake_slimecake()
     {
-        name = "slime cake";
-        desc = "A cake made of slimes. Probably not electrified.";
+        name = Tt.obj_item_food_cake_slimecake.Text;
+        desc = Tt.obj_item_food_cake_slimecake__desc.Text;
         icon_state = "slimecake";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_cakeslice_slimecake);
@@ -3429,8 +3430,8 @@ public partial class obj_item_food_cake_pumpkinspice : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:399
     public obj_item_food_cake_pumpkinspice()
     {
-        name = "pumpkin spice cake";
-        desc = "A hollow cake with real pumpkin.";
+        name = Tt.obj_item_food_cake_pumpkinspice.Text;
+        desc = Tt.obj_item_food_cake_pumpkinspice__desc.Text;
         icon_state = "pumpkinspicecake";
         foodtypes = 594;
         venue_value = 70;
@@ -3453,8 +3454,8 @@ public partial class obj_item_food_cake_berry_vanilla_cake : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:417
     public obj_item_food_cake_berry_vanilla_cake()
     {
-        name = "blackberry and strawberry vanilla cake";
-        desc = "A plain cake, filled with assortment of blackberries and strawberries!";
+        name = Tt.obj_item_food_cake_berry_vanilla_cake.Text;
+        desc = Tt.obj_item_food_cake_berry_vanilla_cake__desc.Text;
         icon_state = "blackbarry_strawberries_cake_vanilla_cake";
         foodtypes = 624;
         slice_type = typeof(obj_item_food_cakeslice_berry_vanilla_cake);
@@ -3476,8 +3477,8 @@ public partial class obj_item_food_cake_berry_chocolate_cake : obj_item_food_cak
     // tg: code/modules/food_and_drinks/food/cake.dm:434
     public obj_item_food_cake_berry_chocolate_cake()
     {
-        name = "strawberry chocolate cake";
-        desc = "A chocolate cake with five strawberries on top. For some reason, this configuration of cake is particularly aesthetically pleasing to AIs in SELF.";
+        name = Tt.obj_item_food_cake_berry_chocolate_cake.Text;
+        desc = Tt.obj_item_food_cake_berry_chocolate_cake__desc.Text;
         icon_state = "liars_cake";
         foodtypes = 624;
         slice_type = typeof(obj_item_food_cakeslice_berry_chocolate_cake);
@@ -3500,8 +3501,8 @@ public partial class obj_item_food_cake_holy_cake : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:457
     public obj_item_food_cake_holy_cake()
     {
-        name = "angel food cake";
-        desc = "A cake made for angels and chaplains alike! Contains holy water.";
+        name = Tt.obj_item_food_cake_holy_cake.Text;
+        desc = Tt.obj_item_food_cake_holy_cake__desc.Text;
         icon_state = "holy_cake";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_cakeslice_holy_cake_slice);
@@ -3523,8 +3524,8 @@ public partial class obj_item_food_cake_pound_cake : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:477
     public obj_item_food_cake_pound_cake()
     {
-        name = "pound cake";
-        desc = "A condensed cake made for filling people up quickly.";
+        name = Tt.obj_item_food_cake_pound_cake.Text;
+        desc = Tt.obj_item_food_cake_pound_cake__desc.Text;
         icon_state = "pound_cake";
         foodtypes = 600;
         venue_value = 70;
@@ -3549,8 +3550,8 @@ public partial class obj_item_food_cake_hardware_cake : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:504
     public obj_item_food_cake_hardware_cake()
     {
-        name = "hardware cake";
-        desc = "A \"cake\" that is made with electronic boards and leaks acid...";
+        name = Tt.obj_item_food_cake_hardware_cake.Text;
+        desc = Tt.obj_item_food_cake_hardware_cake__desc.Text;
         icon_state = "hardware_cake";
         foodtypes = 1616;
         slice_type = typeof(obj_item_food_cakeslice_hardware_cake_slice);
@@ -3574,8 +3575,8 @@ public partial class obj_item_food_cake_vanilla_cake : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:535
     public obj_item_food_cake_vanilla_cake()
     {
-        name = "vanilla cake";
-        desc = "A vanilla frosted cake.";
+        name = Tt.obj_item_food_cake_vanilla_cake.Text;
+        desc = Tt.obj_item_food_cake_vanilla_cake__desc.Text;
         icon_state = "vanillacake";
         foodtypes = 624;
         slice_type = typeof(obj_item_food_cakeslice_vanilla_slice);
@@ -3598,8 +3599,8 @@ public partial class obj_item_food_cake_clown_cake : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:564
     public obj_item_food_cake_clown_cake()
     {
-        name = "clown cake";
-        desc = "A funny cake with a clown face on it.";
+        name = Tt.obj_item_food_cake_clown_cake.Text;
+        desc = Tt.obj_item_food_cake_clown_cake__desc.Text;
         icon_state = "clowncake";
         foodtypes = 624;
         slice_type = typeof(obj_item_food_cakeslice_clown_slice);
@@ -3623,8 +3624,8 @@ public partial class obj_item_food_cake_trumpet : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:593
     public obj_item_food_cake_trumpet()
     {
-        name = "spaceman's cake";
-        desc = "A spaceman's trumpet frosted cake.";
+        name = Tt.obj_item_food_cake_trumpet.Text;
+        desc = Tt.obj_item_food_cake_trumpet__desc.Text;
         icon_state = "trumpetcake";
         foodtypes = 626;
         slice_type = typeof(obj_item_food_cakeslice_trumpet);
@@ -3647,8 +3648,8 @@ public partial class obj_item_food_cake_brioche : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:624
     public obj_item_food_cake_brioche()
     {
-        name = "brioche cake";
-        desc = "A ring of sweet, glazed buns.";
+        name = Tt.obj_item_food_cake_brioche.Text;
+        desc = Tt.obj_item_food_cake_brioche__desc.Text;
         icon_state = "briochecake";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_cakeslice_brioche);
@@ -3671,8 +3672,8 @@ public partial class obj_item_food_cake_pavlova : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:642
     public obj_item_food_cake_pavlova()
     {
-        name = "pavlova";
-        desc = "A sweet berry pavlova. Invented in New Zealand, but named after a Russian ballerina... And scientifically proven to be the best at dinner parties!";
+        name = Tt.obj_item_food_cake_pavlova.Text;
+        desc = Tt.obj_item_food_cake_pavlova__desc.Text;
         icon_state = "pavlova";
         foodtypes = 608;
         slice_type = typeof(obj_item_food_cakeslice_pavlova);
@@ -3694,7 +3695,7 @@ public partial class obj_item_food_cake_pavlova_nuts : obj_item_food_cake_pavlov
     // tg: code/modules/food_and_drinks/food/cake.dm:651
     public obj_item_food_cake_pavlova_nuts()
     {
-        name = "pavlova with nuts";
+        name = Tt.obj_item_food_cake_pavlova_nuts.Text;
         foodtypes = 33312;
         slice_type = typeof(obj_item_food_cakeslice_pavlova_nuts);
     }
@@ -3707,8 +3708,8 @@ public partial class obj_item_food_cake_fruit : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:668
     public obj_item_food_cake_fruit()
     {
-        name = "english fruitcake";
-        desc = "A proper good cake, innit?";
+        name = Tt.obj_item_food_cake_fruit.Text;
+        desc = Tt.obj_item_food_cake_fruit__desc.Text;
         icon_state = "fruitcake";
         force = 7;
         throwforce = 7;
@@ -3733,8 +3734,8 @@ public partial class obj_item_food_cake_plum : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:699
     public obj_item_food_cake_plum()
     {
-        name = "plum cake";
-        desc = "A cake centred with Plums.";
+        name = Tt.obj_item_food_cake_plum.Text;
+        desc = Tt.obj_item_food_cake_plum__desc.Text;
         icon_state = "plumcake";
         foodtypes = 624;
         venue_value = 70;
@@ -3758,8 +3759,8 @@ public partial class obj_item_food_cake_wedding : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/cake.dm:722
     public obj_item_food_cake_wedding()
     {
-        name = "wedding cake";
-        desc = "An expensive, multi-tiered cake.";
+        name = Tt.obj_item_food_cake_wedding.Text;
+        desc = Tt.obj_item_food_cake_wedding__desc.Text;
         icon_state = "weddingcake";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_cakeslice_wedding);
@@ -3782,8 +3783,8 @@ public partial class obj_item_food_cake_pineapple_cream_cake : obj_item_food_cak
     // tg: code/modules/food_and_drinks/food/cake.dm:743
     public obj_item_food_cake_pineapple_cream_cake()
     {
-        name = "pineapple cream cake";
-        desc = "A vibrant cake with a layer of thick cream and pineapple on top.";
+        name = Tt.obj_item_food_cake_pineapple_cream_cake.Text;
+        desc = Tt.obj_item_food_cake_pineapple_cream_cake__desc.Text;
         icon_state = "pineapple_cream_cake";
         foodtypes = 4720;
         slice_type = typeof(obj_item_food_cakeslice_pineapple_cream_cake);
@@ -3806,8 +3807,8 @@ public partial class obj_item_food_cake_korta_brittle : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/lizard.dm:766
     public obj_item_food_cake_korta_brittle()
     {
-        name = "korta brittle slab";
-        desc = "A big slab of korta nut brittle. So sugary it should be a crime!";
+        name = Tt.obj_item_food_cake_korta_brittle.Text;
+        desc = Tt.obj_item_food_cake_korta_brittle__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "korta_brittle";
         foodtypes = 33280;
@@ -3831,8 +3832,8 @@ public partial class obj_item_food_cake_spekkoek
     // tg: code/modules/food_and_drinks/food/martian.dm:1076
     public obj_item_food_cake_spekkoek()
     {
-        name = "vulgaris spekkoek";
-        desc = "Brought to Mars by both Dutch and Indonesian settlers, spekkoek is a common holiday cake on the Red Planet, often being served as part of a traditional rijsttafel. Use of ambrosia vulgaris as a flavouring is one of necessity in deep space, as pandan leaf is rare this far from Earth.";
+        name = Tt.obj_item_food_cake_spekkoek.Text;
+        desc = Tt.obj_item_food_cake_spekkoek__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "spekkoek";
         foodtypes = 594;
@@ -3855,8 +3856,8 @@ public partial class obj_item_food_cake_mothmallow : obj_item_food_cake
     // tg: code/modules/food_and_drinks/food/moth.dm:843
     public obj_item_food_cake_mothmallow()
     {
-        name = "mothmallow tray";
-        desc = "A light and fluffy vegan marshmallow flavoured with vanilla and rum and topped with soft chocolate. These are known to the moths as höllflöfstarkken: cloud squares.";
+        name = Tt.obj_item_food_cake_mothmallow.Text;
+        desc = Tt.obj_item_food_cake_mothmallow__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "mothmallow_tray";
         foodtypes = 514;
@@ -3904,8 +3905,8 @@ public partial class obj_item_food_cakeslice_plain : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:71
     public obj_item_food_cakeslice_plain()
     {
-        name = "plain cake slice";
-        desc = "Just a slice of cake, it is enough for everyone.";
+        name = Tt.obj_item_food_cakeslice_plain.Text;
+        desc = Tt.obj_item_food_cakeslice_plain__desc.Text;
         icon_state = "plaincake_slice";
         foodtypes = 592;
     }
@@ -3925,8 +3926,8 @@ public partial class obj_item_food_cakeslice_plain_vegan : obj_item_food_cakesli
     // tg: code/modules/food_and_drinks/food/cake.dm:65
     public obj_item_food_cakeslice_plain_vegan()
     {
-        name = "plain vegan cake slice";
-        desc = "Just a slice of vegan cake, it is enough for everyone.";
+        name = Tt.obj_item_food_cakeslice_plain_vegan.Text;
+        desc = Tt.obj_item_food_cakeslice_plain_vegan__desc.Text;
         foodtypes = 16;
     }
 
@@ -3945,8 +3946,8 @@ public partial class obj_item_food_cakeslice_empty
     // tg: code/modules/food_and_drinks/food/cake.dm:85
     public obj_item_food_cakeslice_empty()
     {
-        name = "cake slice";
-        desc = "A slice of custom cake, made by an insane chef.";
+        name = Tt.obj_item_food_cakeslice_empty.Text;
+        desc = Tt.obj_item_food_cakeslice_empty__desc.Text;
         icon_state = "cake_custom_slice";
         foodtypes = 592;
     }
@@ -3959,8 +3960,8 @@ public partial class obj_item_food_cakeslice_empty_vegan : obj_item_food_cakesli
     // tg: code/modules/food_and_drinks/food/cake.dm:101
     public obj_item_food_cakeslice_empty_vegan()
     {
-        name = "vegan cake slice";
-        desc = "A slice of custom vegan cake, made by an really insane chef.";
+        name = Tt.obj_item_food_cakeslice_empty_vegan.Text;
+        desc = Tt.obj_item_food_cakeslice_empty_vegan__desc.Text;
         foodtypes = 16;
     }
 }
@@ -3972,8 +3973,8 @@ public partial class obj_item_food_cakeslice_carrot : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:116
     public obj_item_food_cakeslice_carrot()
     {
-        name = "carrot cake slice";
-        desc = "Carrotty slice of Carrot Cake, carrots are good for your eyes! Also not a lie.";
+        name = Tt.obj_item_food_cakeslice_carrot.Text;
+        desc = Tt.obj_item_food_cakeslice_carrot__desc.Text;
         icon_state = "carrotcake_slice";
         foodtypes = 594;
         crafting_complexity = 3;
@@ -3994,8 +3995,8 @@ public partial class obj_item_food_cakeslice_brain : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:139
     public obj_item_food_cakeslice_brain()
     {
-        name = "brain cake slice";
-        desc = "Lemme tell you something about prions. THEY'RE DELICIOUS.";
+        name = Tt.obj_item_food_cakeslice_brain.Text;
+        desc = Tt.obj_item_food_cakeslice_brain__desc.Text;
         icon_state = "braincakeslice";
         foodtypes = 524881;
         crafting_complexity = 3;
@@ -4017,8 +4018,8 @@ public partial class obj_item_food_cakeslice_cheese : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:168
     public obj_item_food_cakeslice_cheese()
     {
-        name = "cheese cake slice";
-        desc = "Slice of pure cheestisfaction.";
+        name = Tt.obj_item_food_cakeslice_cheese.Text;
+        desc = Tt.obj_item_food_cakeslice_cheese__desc.Text;
         icon_state = "cheesecake_slice";
         foodtypes = 80;
         crafting_complexity = 3;
@@ -4040,8 +4041,8 @@ public partial class obj_item_food_cakeslice_orange : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:191
     public obj_item_food_cakeslice_orange()
     {
-        name = "orange cake slice";
-        desc = "Just a slice of cake, it is enough for everyone.";
+        name = Tt.obj_item_food_cakeslice_orange.Text;
+        desc = Tt.obj_item_food_cakeslice_orange__desc.Text;
         icon_state = "orangecake_slice";
         foodtypes = 131696;
         crafting_complexity = 3;
@@ -4062,8 +4063,8 @@ public partial class obj_item_food_cakeslice_lime : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:213
     public obj_item_food_cakeslice_lime()
     {
-        name = "lime cake slice";
-        desc = "Just a slice of cake, it is enough for everyone.";
+        name = Tt.obj_item_food_cakeslice_lime.Text;
+        desc = Tt.obj_item_food_cakeslice_lime__desc.Text;
         icon_state = "limecake_slice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -4084,8 +4085,8 @@ public partial class obj_item_food_cakeslice_lemon : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:235
     public obj_item_food_cakeslice_lemon()
     {
-        name = "lemon cake slice";
-        desc = "Just a slice of cake, it is enough for everyone.";
+        name = Tt.obj_item_food_cakeslice_lemon.Text;
+        desc = Tt.obj_item_food_cakeslice_lemon__desc.Text;
         icon_state = "lemoncake_slice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -4106,8 +4107,8 @@ public partial class obj_item_food_cakeslice_chocolate : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:257
     public obj_item_food_cakeslice_chocolate()
     {
-        name = "chocolate cake slice";
-        desc = "Just a slice of cake, it is enough for everyone.";
+        name = Tt.obj_item_food_cakeslice_chocolate.Text;
+        desc = Tt.obj_item_food_cakeslice_chocolate__desc.Text;
         icon_state = "chocolatecake_slice";
         foodtypes = 600;
         crafting_complexity = 3;
@@ -4128,8 +4129,8 @@ public partial class obj_item_food_cakeslice_birthday : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:282
     public obj_item_food_cakeslice_birthday()
     {
-        name = "birthday cake slice";
-        desc = "A slice of your birthday.";
+        name = Tt.obj_item_food_cakeslice_birthday.Text;
+        desc = Tt.obj_item_food_cakeslice_birthday__desc.Text;
         icon_state = "birthdaycakeslice";
         foodtypes = 600;
         crafting_complexity = 3;
@@ -4151,8 +4152,8 @@ public partial class obj_item_food_cakeslice_birthday_energy
     // tg: code/modules/food_and_drinks/food/cake.dm:326
     public obj_item_food_cakeslice_birthday_energy()
     {
-        name = "energy cake slice";
-        desc = "For the traitor on the go.";
+        name = Tt.obj_item_food_cakeslice_birthday_energy.Text;
+        desc = Tt.obj_item_food_cakeslice_birthday_energy__desc.Text;
         icon_state = "energycakeslice";
         force = 2;
         hitsound = Dm.resource("sound/items/weapons/blade1.ogg");
@@ -4175,8 +4176,8 @@ public partial class obj_item_food_cakeslice_apple : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:374
     public obj_item_food_cakeslice_apple()
     {
-        name = "apple cake slice";
-        desc = "A slice of heavenly cake.";
+        name = Tt.obj_item_food_cakeslice_apple.Text;
+        desc = Tt.obj_item_food_cakeslice_apple__desc.Text;
         icon_state = "applecakeslice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -4197,8 +4198,8 @@ public partial class obj_item_food_cakeslice_slimecake : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:391
     public obj_item_food_cakeslice_slimecake()
     {
-        name = "slime cake slice";
-        desc = "A slice of slime cake.";
+        name = Tt.obj_item_food_cakeslice_slimecake.Text;
+        desc = Tt.obj_item_food_cakeslice_slimecake__desc.Text;
         icon_state = "slimecake_slice";
         foodtypes = 592;
         crafting_complexity = 3;
@@ -4219,8 +4220,8 @@ public partial class obj_item_food_cakeslice_pumpkinspice : obj_item_food_cakesl
     // tg: code/modules/food_and_drinks/food/cake.dm:409
     public obj_item_food_cakeslice_pumpkinspice()
     {
-        name = "pumpkin spice cake slice";
-        desc = "A spicy slice of pumpkin goodness.";
+        name = Tt.obj_item_food_cakeslice_pumpkinspice.Text;
+        desc = Tt.obj_item_food_cakeslice_pumpkinspice__desc.Text;
         icon_state = "pumpkinspicecakeslice";
         foodtypes = 594;
         crafting_complexity = 3;
@@ -4241,8 +4242,8 @@ public partial class obj_item_food_cakeslice_berry_vanilla_cake : obj_item_food_
     // tg: code/modules/food_and_drinks/food/cake.dm:426
     public obj_item_food_cakeslice_berry_vanilla_cake()
     {
-        name = "blackberry and strawberry vanilla cake slice";
-        desc = "Just a slice of cake  filled with assortment of blackberries and strawberries!";
+        name = Tt.obj_item_food_cakeslice_berry_vanilla_cake.Text;
+        desc = Tt.obj_item_food_cakeslice_berry_vanilla_cake__desc.Text;
         icon_state = "blackbarry_strawberries_cake_vanilla_slice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -4263,8 +4264,8 @@ public partial class obj_item_food_cakeslice_berry_chocolate_cake : obj_item_foo
     // tg: code/modules/food_and_drinks/food/cake.dm:448
     public obj_item_food_cakeslice_berry_chocolate_cake()
     {
-        name = "strawberry chocolate cake slice";
-        desc = "Just a slice of cake with five strawberries on top. For some reason, this configuration of cake is particularly aesthetically pleasing to AIs in SELF.";
+        name = Tt.obj_item_food_cakeslice_berry_chocolate_cake.Text;
+        desc = Tt.obj_item_food_cakeslice_berry_chocolate_cake__desc.Text;
         icon_state = "liars_slice";
         foodtypes = 624;
         crafting_complexity = 4;
@@ -4285,8 +4286,8 @@ public partial class obj_item_food_cakeslice_holy_cake_slice : obj_item_food_cak
     // tg: code/modules/food_and_drinks/food/cake.dm:470
     public obj_item_food_cakeslice_holy_cake_slice()
     {
-        name = "angel food cake slice";
-        desc = "A slice of heavenly cake.";
+        name = Tt.obj_item_food_cakeslice_holy_cake_slice.Text;
+        desc = Tt.obj_item_food_cakeslice_holy_cake_slice__desc.Text;
         icon_state = "holy_cake_slice";
         foodtypes = 592;
     }
@@ -4306,8 +4307,8 @@ public partial class obj_item_food_cakeslice_pound_cake_slice : obj_item_food_ca
     // tg: code/modules/food_and_drinks/food/cake.dm:492
     public obj_item_food_cakeslice_pound_cake_slice()
     {
-        name = "pound cake slice";
-        desc = "A slice of condensed cake made for filling people up quickly.";
+        name = Tt.obj_item_food_cakeslice_pound_cake_slice.Text;
+        desc = Tt.obj_item_food_cakeslice_pound_cake_slice__desc.Text;
         icon_state = "pound_cake_slice";
         foodtypes = 600;
         crafting_complexity = 2;
@@ -4329,8 +4330,8 @@ public partial class obj_item_food_cakeslice_hardware_cake_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/cake.dm:520
     public obj_item_food_cakeslice_hardware_cake_slice()
     {
-        name = "hardware cake slice";
-        desc = "A slice of electronic boards and some acid.";
+        name = Tt.obj_item_food_cakeslice_hardware_cake_slice.Text;
+        desc = Tt.obj_item_food_cakeslice_hardware_cake_slice__desc.Text;
         icon_state = "hardware_cake_slice";
         foodtypes = 1616;
         crafting_complexity = 3;
@@ -4353,8 +4354,8 @@ public partial class obj_item_food_cakeslice_vanilla_slice : obj_item_food_cakes
     // tg: code/modules/food_and_drinks/food/cake.dm:550
     public obj_item_food_cakeslice_vanilla_slice()
     {
-        name = "vanilla cake slice";
-        desc = "A slice of vanilla frosted cake.";
+        name = Tt.obj_item_food_cakeslice_vanilla_slice.Text;
+        desc = Tt.obj_item_food_cakeslice_vanilla_slice__desc.Text;
         icon_state = "vanillacake_slice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -4376,8 +4377,8 @@ public partial class obj_item_food_cakeslice_clown_slice : obj_item_food_cakesli
     // tg: code/modules/food_and_drinks/food/cake.dm:579
     public obj_item_food_cakeslice_clown_slice()
     {
-        name = "clown cake slice";
-        desc = "A slice of bad jokes, and silly props.";
+        name = Tt.obj_item_food_cakeslice_clown_slice.Text;
+        desc = Tt.obj_item_food_cakeslice_clown_slice__desc.Text;
         icon_state = "clowncake_slice";
         foodtypes = 624;
         crafting_complexity = 5;
@@ -4400,8 +4401,8 @@ public partial class obj_item_food_cakeslice_trumpet : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:609
     public obj_item_food_cakeslice_trumpet()
     {
-        name = "spaceman's cake slice";
-        desc = "A spaceman's trumpet frosted cake.";
+        name = Tt.obj_item_food_cakeslice_trumpet.Text;
+        desc = Tt.obj_item_food_cakeslice_trumpet__desc.Text;
         icon_state = "trumpetcakeslice";
         foodtypes = 626;
         crafting_complexity = 4;
@@ -4423,8 +4424,8 @@ public partial class obj_item_food_cakeslice_brioche : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:634
     public obj_item_food_cakeslice_brioche()
     {
-        name = "brioche cake slice";
-        desc = "Delicious sweet-bread. Who needs anything else?";
+        name = Tt.obj_item_food_cakeslice_brioche.Text;
+        desc = Tt.obj_item_food_cakeslice_brioche__desc.Text;
         icon_state = "briochecake_slice";
         foodtypes = 592;
         crafting_complexity = 2;
@@ -4445,8 +4446,8 @@ public partial class obj_item_food_cakeslice_pavlova : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:656
     public obj_item_food_cakeslice_pavlova()
     {
-        name = "pavlova slice";
-        desc = "A cracked slice of pavlova stacked with berries. You even got it sliced in such a way that more berries ended up on your slice, how delightfully devilish.";
+        name = Tt.obj_item_food_cakeslice_pavlova.Text;
+        desc = Tt.obj_item_food_cakeslice_pavlova__desc.Text;
         icon_state = "pavlova_slice";
         foodtypes = 608;
         crafting_complexity = 3;
@@ -4478,8 +4479,8 @@ public partial class obj_item_food_cakeslice_fruit
     // tg: code/modules/food_and_drinks/food/cake.dm:684
     public obj_item_food_cakeslice_fruit()
     {
-        name = "english fruitcake slice";
-        desc = "A proper good slice, innit?";
+        name = Tt.obj_item_food_cakeslice_fruit.Text;
+        desc = Tt.obj_item_food_cakeslice_fruit__desc.Text;
         icon_state = "fruitcake_slice1";
         base_icon_state = "fruitcake_slice";
         force = 2;
@@ -4503,8 +4504,8 @@ public partial class obj_item_food_cakeslice_plum : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:714
     public obj_item_food_cakeslice_plum()
     {
-        name = "plum cake slice";
-        desc = "A slice of plum cake.";
+        name = Tt.obj_item_food_cakeslice_plum.Text;
+        desc = Tt.obj_item_food_cakeslice_plum__desc.Text;
         icon_state = "plumcakeslice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -4525,8 +4526,8 @@ public partial class obj_item_food_cakeslice_wedding : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/cake.dm:736
     public obj_item_food_cakeslice_wedding()
     {
-        name = "wedding cake slice";
-        desc = "Traditionally, those getting married feed each other a slice of cake.";
+        name = Tt.obj_item_food_cakeslice_wedding.Text;
+        desc = Tt.obj_item_food_cakeslice_wedding__desc.Text;
         icon_state = "weddingcake_slice";
         foodtypes = 592;
     }
@@ -4546,8 +4547,8 @@ public partial class obj_item_food_cakeslice_pineapple_cream_cake : obj_item_foo
     // tg: code/modules/food_and_drinks/food/cake.dm:757
     public obj_item_food_cakeslice_pineapple_cream_cake()
     {
-        name = "pineapple cream cake slice";
-        desc = "A vibrant cake with a layer of thick cream and pineapple on top.";
+        name = Tt.obj_item_food_cakeslice_pineapple_cream_cake.Text;
+        desc = Tt.obj_item_food_cakeslice_pineapple_cream_cake__desc.Text;
         icon_state = "pineapple_cream_cake_slice";
         foodtypes = 4720;
         crafting_complexity = 3;
@@ -4569,8 +4570,8 @@ public partial class obj_item_food_cakeslice_korta_brittle : obj_item_food_cakes
     // tg: code/modules/food_and_drinks/food/lizard.dm:781
     public obj_item_food_cakeslice_korta_brittle()
     {
-        name = "korta brittle slice";
-        desc = "A little slice of korta nut brittle. A diabetic's worst enemy.";
+        name = Tt.obj_item_food_cakeslice_korta_brittle.Text;
+        desc = Tt.obj_item_food_cakeslice_korta_brittle__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "korta_brittle_slice";
         foodtypes = 33280;
@@ -4592,8 +4593,8 @@ public partial class obj_item_food_cakeslice_spekkoek : obj_item_food_cakeslice
     // tg: code/modules/food_and_drinks/food/martian.dm:1092
     public obj_item_food_cakeslice_spekkoek()
     {
-        name = "vulgaris spekkoek slice";
-        desc = "A slice of vulgaris spekkoek. If you're Martian, this might remind you of home.";
+        name = Tt.obj_item_food_cakeslice_spekkoek.Text;
+        desc = Tt.obj_item_food_cakeslice_spekkoek__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "spekkoek_slice";
         foodtypes = 594;
@@ -4615,8 +4616,8 @@ public partial class obj_item_food_cakeslice_mothmallow : obj_item_food_cakeslic
     // tg: code/modules/food_and_drinks/food/moth.dm:858
     public obj_item_food_cakeslice_mothmallow()
     {
-        name = "mothmallow";
-        desc = "Fluffy little clouds of joy- in a strangely moth-like colour.";
+        name = Tt.obj_item_food_cakeslice_mothmallow.Text;
+        desc = Tt.obj_item_food_cakeslice_mothmallow__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "mothmallow_slice";
         foodtypes = 514;
@@ -4641,8 +4642,8 @@ public partial class obj_item_food_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:7
     public obj_item_food_cheese()
     {
-        name = "the concept of cheese";
-        desc = "This probably shouldn't exist.";
+        name = Tt.obj_item_food_cheese.Text;
+        desc = Tt.obj_item_food_cheese__desc.Text;
         abstract_type = typeof(obj_item_food_cheese);
         foodtypes = 64;
         crafting_complexity = 1;
@@ -4664,8 +4665,8 @@ public partial class obj_item_food_cheese_wedge
     // tg: code/modules/food_and_drinks/food/cheese.dm:28
     public obj_item_food_cheese_wedge()
     {
-        name = "cheese wedge";
-        desc = "A wedge of delicious Cheddar. The cheese wheel it was cut from can't have gone far.";
+        name = Tt.obj_item_food_cheese_wedge.Text;
+        desc = Tt.obj_item_food_cheese_wedge__desc.Text;
         icon_state = "cheesewedge";
         w_class = 2;
         rat_heal = 10;
@@ -4687,8 +4688,8 @@ public partial class obj_item_food_cheese_wheel
     // tg: code/modules/food_and_drinks/food/cheese.dm:45
     public obj_item_food_cheese_wheel()
     {
-        name = "cheese wheel";
-        desc = "A big wheel of delicious Cheddar.";
+        name = Tt.obj_item_food_cheese_wheel.Text;
+        desc = Tt.obj_item_food_cheese_wheel__desc.Text;
         icon_state = "cheesewheel";
         w_class = 3;
         rat_heal = 35;
@@ -4710,8 +4711,8 @@ public partial class obj_item_food_cheese_royal : obj_item_food_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:77
     public obj_item_food_cheese_royal()
     {
-        name = "royal cheese";
-        desc = "Ascend the throne. Consume the wheel. Feel the POWER.";
+        name = Tt.obj_item_food_cheese_royal.Text;
+        desc = Tt.obj_item_food_cheese_royal__desc.Text;
         icon_state = "royalcheese";
         w_class = 4;
         rat_heal = 70;
@@ -4735,8 +4736,8 @@ public partial class obj_item_food_cheese_curd_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:95
     public obj_item_food_cheese_curd_cheese()
     {
-        name = "curd cheese";
-        desc = "Known by many names throughout human cuisine, curd cheese is useful for a wide variety of dishes.";
+        name = Tt.obj_item_food_cheese_curd_cheese.Text;
+        desc = Tt.obj_item_food_cheese_curd_cheese__desc.Text;
         icon_state = "curd_cheese";
         w_class = 2;
         rat_heal = 35;
@@ -4759,8 +4760,8 @@ public partial class obj_item_food_cheese_cheese_curds
     // tg: code/modules/food_and_drinks/food/cheese.dm:114
     public obj_item_food_cheese_cheese_curds()
     {
-        name = "cheese curds";
-        desc = "Not to be mistaken for curd cheese. Tasty deep fried.";
+        name = Tt.obj_item_food_cheese_cheese_curds.Text;
+        desc = Tt.obj_item_food_cheese_cheese_curds__desc.Text;
         icon_state = "cheese_curds";
         w_class = 2;
         rat_heal = 35;
@@ -4775,8 +4776,8 @@ public partial class obj_item_food_cheese_firm_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:125
     public obj_item_food_cheese_firm_cheese()
     {
-        name = "firm cheese";
-        desc = "Firm aged cheese, similar in texture to firm tofu. Due to its lack of moisture it's particularly useful for cooking with, as it doesn't melt easily.";
+        name = Tt.obj_item_food_cheese_firm_cheese.Text;
+        desc = Tt.obj_item_food_cheese_firm_cheese__desc.Text;
         icon_state = "firm_cheese";
         w_class = 2;
         rat_heal = 35;
@@ -4798,8 +4799,8 @@ public partial class obj_item_food_cheese_firm_cheese_slice
     // tg: code/modules/food_and_drinks/food/cheese.dm:137
     public obj_item_food_cheese_firm_cheese_slice()
     {
-        name = "firm cheese slice";
-        desc = "A slice of firm cheese. Perfect for grilling or making into delicious pesto.";
+        name = Tt.obj_item_food_cheese_firm_cheese_slice.Text;
+        desc = Tt.obj_item_food_cheese_firm_cheese_slice__desc.Text;
         icon_state = "firm_cheese_slice";
         w_class = 2;
         rat_heal = 10;
@@ -4821,8 +4822,8 @@ public partial class obj_item_food_cheese_mozzarella : obj_item_food_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:153
     public obj_item_food_cheese_mozzarella()
     {
-        name = "mozzarella cheese";
-        desc = "Delicious, creamy, and cheesy, all in one simple package.";
+        name = Tt.obj_item_food_cheese_mozzarella.Text;
+        desc = Tt.obj_item_food_cheese_mozzarella__desc.Text;
         icon_state = "mozzarella";
         w_class = 2;
         rat_heal = 10;
@@ -4850,8 +4851,8 @@ public partial class obj_item_food_donkpocket
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:4
     public obj_item_food_donkpocket()
     {
-        name = Dm.text("\\improper Donk-pocket");
-        desc = "The food of choice for the seasoned traitor.";
+        name = Tt.obj_item_food_donkpocket.Text;
+        desc = Tt.obj_item_food_donkpocket__desc.Text;
         icon_state = "donkpocket";
         foodtypes = 16;
         food_flags = 2;
@@ -4875,8 +4876,8 @@ public partial class obj_item_food_donkpocket_warm : obj_item_food_donkpocket
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:35
     public obj_item_food_donkpocket_warm()
     {
-        name = "warm Donk-pocket";
-        desc = "The heated food of choice for the seasoned traitor.";
+        name = Tt.obj_item_food_donkpocket_warm.Text;
+        desc = Tt.obj_item_food_donkpocket_warm__desc.Text;
         foodtypes = 16;
         warm_type = typeof(obj_item_food_badrecipe);
         positive_result = 0;
@@ -4920,8 +4921,8 @@ public partial class obj_item_food_donkpocket_warm_dank : obj_item_food_donkpock
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:79
     public obj_item_food_donkpocket_warm_dank()
     {
-        name = "warm Dank-pocket";
-        desc = "The food of choice for the seasoned botanist.";
+        name = Tt.obj_item_food_donkpocket_warm_dank.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_dank__desc.Text;
         icon_state = "dankpocket";
         foodtypes = 18;
         crafting_complexity = 2;
@@ -4943,8 +4944,8 @@ public partial class obj_item_food_donkpocket_warm_spicy : obj_item_food_donkpoc
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:107
     public obj_item_food_donkpocket_warm_spicy()
     {
-        name = "warm Spicy-pocket";
-        desc = "The classic snack food, now maybe a bit too spicy.";
+        name = Tt.obj_item_food_donkpocket_warm_spicy.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_spicy__desc.Text;
         icon_state = "donkpocketspicy";
         foodtypes = 18;
     }
@@ -4984,8 +4985,8 @@ public partial class obj_item_food_donkpocket_warm_teriyaki : obj_item_food_donk
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:145
     public obj_item_food_donkpocket_warm_teriyaki()
     {
-        name = "warm Teriyaki-pocket";
-        desc = "An east-asian take on the classic stationside snack, now steamy and warm.";
+        name = Tt.obj_item_food_donkpocket_warm_teriyaki.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_teriyaki__desc.Text;
         icon_state = "donkpocketteriyaki";
         foodtypes = 16;
     }
@@ -5025,8 +5026,8 @@ public partial class obj_item_food_donkpocket_warm_pizza : obj_item_food_donkpoc
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:183
     public obj_item_food_donkpocket_warm_pizza()
     {
-        name = "warm Pizza-pocket";
-        desc = "Delicious, cheesy, and even better when hot.";
+        name = Tt.obj_item_food_donkpocket_warm_pizza.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_pizza__desc.Text;
         icon_state = "donkpocketpizza";
         foodtypes = 82;
     }
@@ -5047,8 +5048,8 @@ public partial class obj_item_food_donkpocket_warm_honk : obj_item_food_donkpock
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:220
     public obj_item_food_donkpocket_warm_honk()
     {
-        name = "warm Honk-pocket";
-        desc = "The award-winning donk-pocket, now warm and toasty.";
+        name = Tt.obj_item_food_donkpocket_warm_honk.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_honk__desc.Text;
         icon_state = "donkpocketbanana";
         foodtypes = 560;
         crafting_complexity = 3;
@@ -5071,8 +5072,8 @@ public partial class obj_item_food_donkpocket_warm_berry : obj_item_food_donkpoc
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:249
     public obj_item_food_donkpocket_warm_berry()
     {
-        name = "warm Berry-pocket";
-        desc = "A relentlessly sweet donk-pocket, now warm and delicious.";
+        name = Tt.obj_item_food_donkpocket_warm_berry.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_berry__desc.Text;
         icon_state = "donkpocketberry";
         foodtypes = 560;
         custom_materials = null;
@@ -5094,8 +5095,8 @@ public partial class obj_item_food_donkpocket_warm_gondola : obj_item_food_donkp
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:287
     public obj_item_food_donkpocket_warm_gondola()
     {
-        name = "warm Gondola-pocket";
-        desc = "The choice to use real gondola meat in the recipe is controversial, to say the least.";
+        name = Tt.obj_item_food_donkpocket_warm_gondola.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_gondola__desc.Text;
         icon_state = "donkpocketgondola";
         foodtypes = 17;
     }
@@ -5117,8 +5118,8 @@ public partial class obj_item_food_donkpocket_warm_deluxe : obj_item_food_donkpo
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:327
     public obj_item_food_donkpocket_warm_deluxe()
     {
-        name = "warm Donk-pocket Deluxe";
-        desc = "Donk Co's latest product. It's crispy warm and oh-so perfectly toasted. Damn, that's a good looking Donk.";
+        name = Tt.obj_item_food_donkpocket_warm_deluxe.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_deluxe__desc.Text;
         icon_state = "donkpocketdeluxe";
         foodtypes = 147;
     }
@@ -5140,8 +5141,8 @@ public partial class obj_item_food_donkpocket_warm_deluxe_nocarb : obj_item_food
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:356
     public obj_item_food_donkpocket_warm_deluxe_nocarb()
     {
-        name = "warm Meat-pocket";
-        desc = "The warm food of choice for the carnivorous traitor.";
+        name = Tt.obj_item_food_donkpocket_warm_deluxe_nocarb.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_deluxe_nocarb__desc.Text;
         icon_state = "donkpocketdeluxenocarb";
         foodtypes = 1;
     }
@@ -5163,8 +5164,8 @@ public partial class obj_item_food_donkpocket_warm_deluxe_vegan : obj_item_food_
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:384
     public obj_item_food_donkpocket_warm_deluxe_vegan()
     {
-        name = "warm Donk-roll";
-        desc = "The classic station snack, now with rice! It's been fried to perfection.";
+        name = Tt.obj_item_food_donkpocket_warm_deluxe_vegan.Text;
+        desc = Tt.obj_item_food_donkpocket_warm_deluxe_vegan__desc.Text;
         icon_state = "donkpocketdeluxevegan";
         foodtypes = 146;
     }
@@ -5206,8 +5207,8 @@ public partial class obj_item_food_donkpocket_dank : obj_item_food_donkpocket
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:64
     public obj_item_food_donkpocket_dank()
     {
-        name = Dm.text("\\improper Dank-pocket");
-        desc = "The food of choice for the seasoned botanist.";
+        name = Tt.obj_item_food_donkpocket_dank.Text;
+        desc = Tt.obj_item_food_donkpocket_dank__desc.Text;
         icon_state = "dankpocket";
         foodtypes = 18;
         crafting_complexity = 2;
@@ -5231,8 +5232,8 @@ public partial class obj_item_food_donkpocket_spicy : obj_item_food_donkpocket
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:93
     public obj_item_food_donkpocket_spicy()
     {
-        name = Dm.text("\\improper Spicy-pocket");
-        desc = "The classic snack food, now with a heat-activated spicy flair.";
+        name = Tt.obj_item_food_donkpocket_spicy.Text;
+        desc = Tt.obj_item_food_donkpocket_spicy__desc.Text;
         icon_state = "donkpocketspicy";
         foodtypes = 18;
         warm_type = typeof(obj_item_food_donkpocket_warm_spicy);
@@ -5275,8 +5276,8 @@ public partial class obj_item_food_donkpocket_teriyaki : obj_item_food_donkpocke
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:131
     public obj_item_food_donkpocket_teriyaki()
     {
-        name = Dm.text("\\improper Teriyaki-pocket");
-        desc = "An east-asian take on the classic stationside snack.";
+        name = Tt.obj_item_food_donkpocket_teriyaki.Text;
+        desc = Tt.obj_item_food_donkpocket_teriyaki__desc.Text;
         icon_state = "donkpocketteriyaki";
         foodtypes = 16;
         warm_type = typeof(obj_item_food_donkpocket_warm_teriyaki);
@@ -5319,8 +5320,8 @@ public partial class obj_item_food_donkpocket_pizza : obj_item_food_donkpocket
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:169
     public obj_item_food_donkpocket_pizza()
     {
-        name = Dm.text("\\improper Pizza-pocket");
-        desc = "Delicious, cheesy and surprisingly filling.";
+        name = Tt.obj_item_food_donkpocket_pizza.Text;
+        desc = Tt.obj_item_food_donkpocket_pizza__desc.Text;
         icon_state = "donkpocketpizza";
         foodtypes = 82;
         warm_type = typeof(obj_item_food_donkpocket_warm_pizza);
@@ -5343,8 +5344,8 @@ public partial class obj_item_food_donkpocket_honk
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:196
     public obj_item_food_donkpocket_honk()
     {
-        name = Dm.text("\\improper Honk-pocket");
-        desc = "The award-winning donk-pocket that won the hearts of clowns and humans alike.";
+        name = Tt.obj_item_food_donkpocket_honk.Text;
+        desc = Tt.obj_item_food_donkpocket_honk__desc.Text;
         icon_state = "donkpocketbanana";
         foodtypes = 560;
         warm_type = typeof(obj_item_food_donkpocket_warm_honk);
@@ -5368,8 +5369,8 @@ public partial class obj_item_food_donkpocket_berry : obj_item_food_donkpocket
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:235
     public obj_item_food_donkpocket_berry()
     {
-        name = Dm.text("\\improper Berry-pocket");
-        desc = "A relentlessly sweet donk-pocket first created for use in Operation Dessert Storm.";
+        name = Tt.obj_item_food_donkpocket_berry.Text;
+        desc = Tt.obj_item_food_donkpocket_berry__desc.Text;
         icon_state = "donkpocketberry";
         foodtypes = 560;
         warm_type = typeof(obj_item_food_donkpocket_warm_berry);
@@ -5393,8 +5394,8 @@ public partial class obj_item_food_donkpocket_gondola
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:262
     public obj_item_food_donkpocket_gondola()
     {
-        name = Dm.text("\\improper Gondola-pocket");
-        desc = "The choice to use real gondola meat in the recipe is controversial, to say the least.";
+        name = Tt.obj_item_food_donkpocket_gondola.Text;
+        desc = Tt.obj_item_food_donkpocket_gondola__desc.Text;
         icon_state = "donkpocketgondola";
         foodtypes = 17;
         warm_type = typeof(obj_item_food_donkpocket_warm_gondola);
@@ -5417,8 +5418,8 @@ public partial class obj_item_food_donkpocket_deluxe
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:301
     public obj_item_food_donkpocket_deluxe()
     {
-        name = Dm.text("\\improper Donk-pocket Deluxe");
-        desc = "Donk Co's latest product. Its recipe is a closely guarded secret.";
+        name = Tt.obj_item_food_donkpocket_deluxe.Text;
+        desc = Tt.obj_item_food_donkpocket_deluxe__desc.Text;
         icon_state = "donkpocketdeluxe";
         foodtypes = 19;
         crafting_complexity = 4;
@@ -5442,8 +5443,8 @@ public partial class obj_item_food_donkpocket_deluxe_nocarb : obj_item_food_donk
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:341
     public obj_item_food_donkpocket_deluxe_nocarb()
     {
-        name = Dm.text("\\improper Meat-pocket");
-        desc = "The food of choice for the carnivorous traitor.";
+        name = Tt.obj_item_food_donkpocket_deluxe_nocarb.Text;
+        desc = Tt.obj_item_food_donkpocket_deluxe_nocarb__desc.Text;
         icon_state = "donkpocketdeluxenocarb";
         foodtypes = 5;
         crafting_complexity = 4;
@@ -5467,8 +5468,8 @@ public partial class obj_item_food_donkpocket_deluxe_vegan : obj_item_food_donkp
     // tg: code/modules/food_and_drinks/food/donkpocket.dm:369
     public obj_item_food_donkpocket_deluxe_vegan()
     {
-        name = Dm.text("\\improper Donk-roll");
-        desc = "The classic station snack, now with rice! Certified vegan and cruelty free by the Animal Liberation Front.";
+        name = Tt.obj_item_food_donkpocket_deluxe_vegan.Text;
+        desc = Tt.obj_item_food_donkpocket_deluxe_vegan__desc.Text;
         icon_state = "donkpocketdeluxevegan";
         foodtypes = 18;
         crafting_complexity = 4;
@@ -5497,8 +5498,8 @@ public partial class obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:4
     public obj_item_food_donut()
     {
-        name = "donut";
-        desc = "Goes great with robust coffee.";
+        name = Tt.obj_item_food_donut.Text;
+        desc = Tt.obj_item_food_donut__desc.Text;
         icon = Dm.resource("icons/obj/food/donuts.dmi");
         abstract_type = typeof(obj_item_food_donut);
         inhand_icon_state = "donut1";
@@ -5536,8 +5537,8 @@ public partial class obj_item_food_donut_chaos
     // tg: code/modules/food_and_drinks/food/donuts.dm:66
     public obj_item_food_donut_chaos()
     {
-        name = "chaos donut";
-        desc = "Like life, it never quite tastes the same.";
+        name = Tt.obj_item_food_donut_chaos.Text;
+        desc = Tt.obj_item_food_donut_chaos__desc.Text;
         icon_state = "donut_chaos";
         bite_consumption = 10;
         is_decorated = 1;
@@ -5560,8 +5561,8 @@ public partial class obj_item_food_donut_meat : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:92
     public obj_item_food_donut_meat()
     {
-        name = "meat donut";
-        desc = "Tastes as gross as it looks.";
+        name = Tt.obj_item_food_donut_meat.Text;
+        desc = Tt.obj_item_food_donut_meat__desc.Text;
         icon_state = "donut_meat";
         foodtypes = 532697;
         is_decorated = 1;
@@ -5585,8 +5586,8 @@ public partial class obj_item_food_donut_berry : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:107
     public obj_item_food_donut_berry()
     {
-        name = "pink donut";
-        desc = "Goes great with a soy latte.";
+        name = Tt.obj_item_food_donut_berry.Text;
+        desc = Tt.obj_item_food_donut_berry__desc.Text;
         icon_state = "donut_pink";
         foodtypes = 8952;
         decorated_icon = "donut_homer";
@@ -5607,8 +5608,8 @@ public partial class obj_item_food_donut_trumpet : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:120
     public obj_item_food_donut_trumpet()
     {
-        name = "spaceman's donut";
-        desc = "Goes great with a cold beaker of malk.";
+        name = Tt.obj_item_food_donut_trumpet.Text;
+        desc = Tt.obj_item_food_donut_trumpet__desc.Text;
         icon_state = "donut_purple";
         is_decorated = 1;
         crafting_complexity = 3;
@@ -5630,8 +5631,8 @@ public partial class obj_item_food_donut_apple : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:133
     public obj_item_food_donut_apple()
     {
-        name = "apple donut";
-        desc = "Goes great with a shot of cinnamon schnapps.";
+        name = Tt.obj_item_food_donut_apple.Text;
+        desc = Tt.obj_item_food_donut_apple__desc.Text;
         icon_state = "donut_green";
         foodtypes = 8952;
         is_decorated = 1;
@@ -5653,8 +5654,8 @@ public partial class obj_item_food_donut_caramel : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:147
     public obj_item_food_donut_caramel()
     {
-        name = "caramel donut";
-        desc = "Goes great with a mug of hot coco.";
+        name = Tt.obj_item_food_donut_caramel.Text;
+        desc = Tt.obj_item_food_donut_caramel__desc.Text;
         icon_state = "donut_beige";
         is_decorated = 1;
     }
@@ -5675,8 +5676,8 @@ public partial class obj_item_food_donut_choco : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:160
     public obj_item_food_donut_choco()
     {
-        name = "chocolate donut";
-        desc = "Goes great with a glass of warm milk.";
+        name = Tt.obj_item_food_donut_choco.Text;
+        desc = Tt.obj_item_food_donut_choco__desc.Text;
         icon_state = "donut_choc";
         decorated_icon = "donut_choc_sprinkles";
         crafting_complexity = 3;
@@ -5698,8 +5699,8 @@ public partial class obj_item_food_donut_blumpkin : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:174
     public obj_item_food_donut_blumpkin()
     {
-        name = "blumpkin donut";
-        desc = "Goes great with a mug of soothing drunken blumpkin.";
+        name = Tt.obj_item_food_donut_blumpkin.Text;
+        desc = Tt.obj_item_food_donut_blumpkin__desc.Text;
         icon_state = "donut_blue";
         foodtypes = 8922;
         is_decorated = 1;
@@ -5722,8 +5723,8 @@ public partial class obj_item_food_donut_bungo : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:189
     public obj_item_food_donut_bungo()
     {
-        name = "bungo donut";
-        desc = "Goes great with a mason jar of hippie's delight.";
+        name = Tt.obj_item_food_donut_bungo.Text;
+        desc = Tt.obj_item_food_donut_bungo__desc.Text;
         icon_state = "donut_yellow";
         is_decorated = 1;
     }
@@ -5744,8 +5745,8 @@ public partial class obj_item_food_donut_matcha : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:202
     public obj_item_food_donut_matcha()
     {
-        name = "matcha donut";
-        desc = "Goes great with a cup of tea.";
+        name = Tt.obj_item_food_donut_matcha.Text;
+        desc = Tt.obj_item_food_donut_matcha__desc.Text;
         icon_state = "donut_olive";
         is_decorated = 1;
     }
@@ -5766,8 +5767,8 @@ public partial class obj_item_food_donut_laugh : obj_item_food_donut
     // tg: code/modules/food_and_drinks/food/donuts.dm:215
     public obj_item_food_donut_laugh()
     {
-        name = "sweet pea donut";
-        desc = "Goes great with a bottle of Bastion Bourbon!";
+        name = Tt.obj_item_food_donut_laugh.Text;
+        desc = Tt.obj_item_food_donut_laugh__desc.Text;
         icon_state = "donut_laugh";
         is_decorated = 1;
         crafting_complexity = 3;
@@ -5789,8 +5790,8 @@ public partial class obj_item_food_donut_jelly
     // tg: code/modules/food_and_drinks/food/donuts.dm:230
     public obj_item_food_donut_jelly()
     {
-        name = "jelly donut";
-        desc = "You jelly?";
+        name = Tt.obj_item_food_donut_jelly.Text;
+        desc = Tt.obj_item_food_donut_jelly__desc.Text;
         icon_state = "jelly";
         extra_reagent = typeof(datum_reagent_consumable_berryjuice);
         foodtypes = 8952;
@@ -5823,8 +5824,8 @@ public partial class obj_item_food_donut_jelly_berry : obj_item_food_donut_jelly
     // tg: code/modules/food_and_drinks/food/donuts.dm:256
     public obj_item_food_donut_jelly_berry()
     {
-        name = "pink jelly donut";
-        desc = "Goes great with a soy latte.";
+        name = Tt.obj_item_food_donut_jelly_berry.Text;
+        desc = Tt.obj_item_food_donut_jelly_berry__desc.Text;
         icon_state = "jelly_pink";
         decorated_icon = "jelly_homer";
     }
@@ -5844,8 +5845,8 @@ public partial class obj_item_food_donut_jelly_trumpet : obj_item_food_donut_jel
     // tg: code/modules/food_and_drinks/food/donuts.dm:263
     public obj_item_food_donut_jelly_trumpet()
     {
-        name = "spaceman's jelly donut";
-        desc = "Goes great with a cold beaker of malk.";
+        name = Tt.obj_item_food_donut_jelly_trumpet.Text;
+        desc = Tt.obj_item_food_donut_jelly_trumpet__desc.Text;
         icon_state = "jelly_purple";
         is_decorated = 1;
         crafting_complexity = 3;
@@ -5867,8 +5868,8 @@ public partial class obj_item_food_donut_jelly_apple : obj_item_food_donut_jelly
     // tg: code/modules/food_and_drinks/food/donuts.dm:277
     public obj_item_food_donut_jelly_apple()
     {
-        name = "apple jelly donut";
-        desc = "Goes great with a shot of cinnamon schnapps.";
+        name = Tt.obj_item_food_donut_jelly_apple.Text;
+        desc = Tt.obj_item_food_donut_jelly_apple__desc.Text;
         icon_state = "jelly_green";
         is_decorated = 1;
     }
@@ -5889,8 +5890,8 @@ public partial class obj_item_food_donut_jelly_caramel : obj_item_food_donut_jel
     // tg: code/modules/food_and_drinks/food/donuts.dm:291
     public obj_item_food_donut_jelly_caramel()
     {
-        name = "caramel jelly donut";
-        desc = "Goes great with a mug of hot coco.";
+        name = Tt.obj_item_food_donut_jelly_caramel.Text;
+        desc = Tt.obj_item_food_donut_jelly_caramel__desc.Text;
         icon_state = "jelly_beige";
         is_decorated = 1;
     }
@@ -5911,8 +5912,8 @@ public partial class obj_item_food_donut_jelly_choco : obj_item_food_donut_jelly
     // tg: code/modules/food_and_drinks/food/donuts.dm:305
     public obj_item_food_donut_jelly_choco()
     {
-        name = "chocolate jelly donut";
-        desc = "Goes great with a glass of warm milk.";
+        name = Tt.obj_item_food_donut_jelly_choco.Text;
+        desc = Tt.obj_item_food_donut_jelly_choco__desc.Text;
         icon_state = "jelly_choc";
         decorated_icon = "jelly_choc_sprinkles";
         crafting_complexity = 3;
@@ -5934,8 +5935,8 @@ public partial class obj_item_food_donut_jelly_blumpkin : obj_item_food_donut_je
     // tg: code/modules/food_and_drinks/food/donuts.dm:320
     public obj_item_food_donut_jelly_blumpkin()
     {
-        name = "blumpkin jelly donut";
-        desc = "Goes great with a mug of soothing drunken blumpkin.";
+        name = Tt.obj_item_food_donut_jelly_blumpkin.Text;
+        desc = Tt.obj_item_food_donut_jelly_blumpkin__desc.Text;
         icon_state = "jelly_blue";
         foodtypes = 8954;
         is_decorated = 1;
@@ -5958,8 +5959,8 @@ public partial class obj_item_food_donut_jelly_bungo : obj_item_food_donut_jelly
     // tg: code/modules/food_and_drinks/food/donuts.dm:336
     public obj_item_food_donut_jelly_bungo()
     {
-        name = "bungo jelly donut";
-        desc = "Goes great with a mason jar of hippie's delight.";
+        name = Tt.obj_item_food_donut_jelly_bungo.Text;
+        desc = Tt.obj_item_food_donut_jelly_bungo__desc.Text;
         icon_state = "jelly_yellow";
         is_decorated = 1;
     }
@@ -5980,8 +5981,8 @@ public partial class obj_item_food_donut_jelly_matcha : obj_item_food_donut_jell
     // tg: code/modules/food_and_drinks/food/donuts.dm:350
     public obj_item_food_donut_jelly_matcha()
     {
-        name = "matcha jelly donut";
-        desc = "Goes great with a cup of tea.";
+        name = Tt.obj_item_food_donut_jelly_matcha.Text;
+        desc = Tt.obj_item_food_donut_jelly_matcha__desc.Text;
         icon_state = "jelly_olive";
         is_decorated = 1;
     }
@@ -6002,8 +6003,8 @@ public partial class obj_item_food_donut_jelly_laugh : obj_item_food_donut_jelly
     // tg: code/modules/food_and_drinks/food/donuts.dm:364
     public obj_item_food_donut_jelly_laugh()
     {
-        name = "sweet pea jelly donut";
-        desc = "Goes great with a bottle of Bastion Bourbon!";
+        name = Tt.obj_item_food_donut_jelly_laugh.Text;
+        desc = Tt.obj_item_food_donut_jelly_laugh__desc.Text;
         icon_state = "jelly_laugh";
         is_decorated = 1;
         crafting_complexity = 3;
@@ -6025,8 +6026,8 @@ public partial class obj_item_food_donut_jelly_slimejelly : obj_item_food_donut_
     // tg: code/modules/food_and_drinks/food/donuts.dm:379
     public obj_item_food_donut_jelly_slimejelly()
     {
-        name = "jelly donut";
-        desc = "You jelly?";
+        name = Tt.obj_item_food_donut_jelly_slimejelly.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly__desc.Text;
         abstract_type = typeof(obj_item_food_donut_jelly_slimejelly);
         extra_reagent = typeof(datum_reagent_toxin_slimejelly);
         foodtypes = 10968;
@@ -6051,8 +6052,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_berry : obj_item_food_
     // tg: code/modules/food_and_drinks/food/donuts.dm:389
     public obj_item_food_donut_jelly_slimejelly_berry()
     {
-        name = "pink jelly donut";
-        desc = "Goes great with a soy latte.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_berry.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_berry__desc.Text;
         icon_state = "jelly_pink";
         foodtypes = 11000;
     }
@@ -6072,8 +6073,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_trumpet : obj_item_foo
     // tg: code/modules/food_and_drinks/food/donuts.dm:402
     public obj_item_food_donut_jelly_slimejelly_trumpet()
     {
-        name = "spaceman's jelly donut";
-        desc = "Goes great with a cold beaker of malk.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_trumpet.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_trumpet__desc.Text;
         icon_state = "jelly_purple";
         is_decorated = 1;
         crafting_complexity = 3;
@@ -6095,8 +6096,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_apple : obj_item_food_
     // tg: code/modules/food_and_drinks/food/donuts.dm:416
     public obj_item_food_donut_jelly_slimejelly_apple()
     {
-        name = "apple jelly donut";
-        desc = "Goes great with a shot of cinnamon schnapps.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_apple.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_apple__desc.Text;
         icon_state = "jelly_green";
         is_decorated = 1;
         foodtypes = 11000;
@@ -6118,8 +6119,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_caramel : obj_item_foo
     // tg: code/modules/food_and_drinks/food/donuts.dm:431
     public obj_item_food_donut_jelly_slimejelly_caramel()
     {
-        name = "caramel jelly donut";
-        desc = "Goes great with a mug of hot coco.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_caramel.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_caramel__desc.Text;
         icon_state = "jelly_beige";
         is_decorated = 1;
     }
@@ -6140,8 +6141,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_choco : obj_item_food_
     // tg: code/modules/food_and_drinks/food/donuts.dm:445
     public obj_item_food_donut_jelly_slimejelly_choco()
     {
-        name = "chocolate jelly donut";
-        desc = "Goes great with a glass of warm milk.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_choco.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_choco__desc.Text;
         icon_state = "jelly_choc";
         decorated_icon = "jelly_choc_sprinkles";
         crafting_complexity = 3;
@@ -6163,8 +6164,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_blumpkin : obj_item_fo
     // tg: code/modules/food_and_drinks/food/donuts.dm:460
     public obj_item_food_donut_jelly_slimejelly_blumpkin()
     {
-        name = "blumpkin jelly donut";
-        desc = "Goes great with a mug of soothing drunken blumpkin.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_blumpkin.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_blumpkin__desc.Text;
         icon_state = "jelly_blue";
         is_decorated = 1;
         crafting_complexity = 3;
@@ -6187,8 +6188,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_bungo : obj_item_food_
     // tg: code/modules/food_and_drinks/food/donuts.dm:476
     public obj_item_food_donut_jelly_slimejelly_bungo()
     {
-        name = "bungo jelly donut";
-        desc = "Goes great with a mason jar of hippie's delight.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_bungo.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_bungo__desc.Text;
         icon_state = "jelly_yellow";
         is_decorated = 1;
     }
@@ -6209,8 +6210,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_matcha : obj_item_food
     // tg: code/modules/food_and_drinks/food/donuts.dm:490
     public obj_item_food_donut_jelly_slimejelly_matcha()
     {
-        name = "matcha jelly donut";
-        desc = "Goes great with a cup of tea.";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_matcha.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_matcha__desc.Text;
         icon_state = "jelly_olive";
         is_decorated = 1;
     }
@@ -6231,8 +6232,8 @@ public partial class obj_item_food_donut_jelly_slimejelly_laugh : obj_item_food_
     // tg: code/modules/food_and_drinks/food/donuts.dm:504
     public obj_item_food_donut_jelly_slimejelly_laugh()
     {
-        name = "sweet pea jelly donut";
-        desc = "Goes great with a bottle of Bastion Bourbon!";
+        name = Tt.obj_item_food_donut_jelly_slimejelly_laugh.Text;
+        desc = Tt.obj_item_food_donut_jelly_slimejelly_laugh__desc.Text;
         icon_state = "jelly_laugh";
         is_decorated = 1;
         crafting_complexity = 3;
@@ -6254,8 +6255,8 @@ public partial class obj_item_food_dough
     // tg: code/modules/food_and_drinks/food/dough.dm:4
     public obj_item_food_dough()
     {
-        name = "dough";
-        desc = "A piece of dough.";
+        name = Tt.obj_item_food_dough.Text;
+        desc = Tt.obj_item_food_dough__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "dough";
         foodtypes = 16;
@@ -6278,8 +6279,8 @@ public partial class obj_item_food_flatdough
     // tg: code/modules/food_and_drinks/food/dough.dm:21
     public obj_item_food_flatdough()
     {
-        name = "flat dough";
-        desc = "A flattened dough.";
+        name = Tt.obj_item_food_flatdough.Text;
+        desc = Tt.obj_item_food_flatdough__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "flat dough";
         foodtypes = 16;
@@ -6302,8 +6303,8 @@ public partial class obj_item_food_pizzabread
     // tg: code/modules/food_and_drinks/food/dough.dm:38
     public obj_item_food_pizzabread()
     {
-        name = "pizza bread";
-        desc = "Add ingredients to make a pizza.";
+        name = Tt.obj_item_food_pizzabread.Text;
+        desc = Tt.obj_item_food_pizzabread__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "pizzabread";
         foodtypes = 16;
@@ -6326,8 +6327,8 @@ public partial class obj_item_food_doughslice
     // tg: code/modules/food_and_drinks/food/dough.dm:52
     public obj_item_food_doughslice()
     {
-        name = "dough slice";
-        desc = "A slice of dough. Can be cooked into a bun.";
+        name = Tt.obj_item_food_doughslice.Text;
+        desc = Tt.obj_item_food_doughslice__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "doughslice";
         w_class = 2;
@@ -6351,8 +6352,8 @@ public partial class obj_item_food_bun
     // tg: code/modules/food_and_drinks/food/dough.dm:69
     public obj_item_food_bun()
     {
-        name = "bun";
-        desc = "A base for any self-respecting burger.";
+        name = Tt.obj_item_food_bun.Text;
+        desc = Tt.obj_item_food_bun__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "bun";
         w_class = 2;
@@ -6376,8 +6377,8 @@ public partial class obj_item_food_cakebatter
     // tg: code/modules/food_and_drinks/food/dough.dm:84
     public obj_item_food_cakebatter()
     {
-        name = "cake batter";
-        desc = "Bake it to get a cake.";
+        name = Tt.obj_item_food_cakebatter.Text;
+        desc = Tt.obj_item_food_cakebatter__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "cakebatter";
         foodtypes = 80;
@@ -6400,8 +6401,8 @@ public partial class obj_item_food_cakebatter_vegan
     // tg: code/modules/food_and_drinks/food/dough.dm:100
     public obj_item_food_cakebatter_vegan()
     {
-        name = "vegan cake batter";
-        desc = "Bake it to get a vegan cake?.";
+        name = Tt.obj_item_food_cakebatter_vegan.Text;
+        desc = Tt.obj_item_food_cakebatter_vegan__desc.Text;
         foodtypes = 16;
     }
 }
@@ -6413,8 +6414,8 @@ public partial class obj_item_food_piedough
     // tg: code/modules/food_and_drinks/food/dough.dm:108
     public obj_item_food_piedough()
     {
-        name = "pie dough";
-        desc = "Cook it to get a pie.";
+        name = Tt.obj_item_food_piedough.Text;
+        desc = Tt.obj_item_food_piedough__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "piedough";
         foodtypes = 80;
@@ -6437,8 +6438,8 @@ public partial class obj_item_food_rawpastrybase
     // tg: code/modules/food_and_drinks/food/dough.dm:124
     public obj_item_food_rawpastrybase()
     {
-        name = "raw pastry base";
-        desc = "Must be cooked before use.";
+        name = Tt.obj_item_food_rawpastrybase.Text;
+        desc = Tt.obj_item_food_rawpastrybase__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "rawpastrybase";
         w_class = 2;
@@ -6462,8 +6463,8 @@ public partial class obj_item_food_pastrybase : obj_item_food
     // tg: code/modules/food_and_drinks/food/dough.dm:138
     public obj_item_food_pastrybase()
     {
-        name = "pastry base";
-        desc = "A base for any self-respecting pastry.";
+        name = Tt.obj_item_food_pastrybase.Text;
+        desc = Tt.obj_item_food_pastrybase__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "pastrybase";
         w_class = 2;
@@ -6487,8 +6488,8 @@ public partial class obj_item_food_chocolateegg : obj_item_food
     // tg: code/modules/food_and_drinks/food/egg.dm:5
     public obj_item_food_chocolateegg()
     {
-        name = "chocolate egg";
-        desc = "Such, sweet, fattening food.";
+        name = Tt.obj_item_food_chocolateegg.Text;
+        desc = Tt.obj_item_food_chocolateegg__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "chocolateegg";
         foodtypes = 2097672;
@@ -6515,8 +6516,8 @@ public partial class obj_item_food_egg
     // tg: code/modules/food_and_drinks/food/egg.dm:20
     public obj_item_food_egg()
     {
-        name = "egg";
-        desc = "An egg!";
+        name = Tt.obj_item_food_egg.Text;
+        desc = Tt.obj_item_food_egg__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "egg";
         inhand_icon_state = "egg";
@@ -6543,8 +6544,8 @@ public partial class obj_item_food_egg_organic : obj_item_food_egg
     // tg: code/modules/food_and_drinks/food/egg.dm:42
     public obj_item_food_egg_organic()
     {
-        name = "organic egg";
-        desc = "A 100% natural egg from the best hens.";
+        name = Tt.obj_item_food_egg_organic.Text;
+        desc = Tt.obj_item_food_egg_organic__desc.Text;
         starting_reagent_purity = 1;
     }
 }
@@ -6575,7 +6576,7 @@ public partial class obj_item_food_egg_gland
     // tg: code/modules/food_and_drinks/food/egg.dm:58
     public obj_item_food_egg_gland()
     {
-        desc = "An egg! It looks weird...";
+        desc = Tt.obj_item_food_egg_gland__desc.Text;
     }
 }
 
@@ -6610,8 +6611,8 @@ public partial class obj_item_food_egg_green_grub_egg
     // tg: code/modules/mob/living/basic/lavaland/goldgrub/goldgrub.dm:194
     public obj_item_food_egg_green_grub_egg()
     {
-        name = "grub egg";
-        desc = "Covered in disgusting fluid.";
+        name = Tt.obj_item_food_egg_green_grub_egg.Text;
+        desc = Tt.obj_item_food_egg_green_grub_egg__desc.Text;
     }
 }
 
@@ -6706,8 +6707,8 @@ public partial class obj_item_food_egg_fertile
     // tg: code/modules/food_and_drinks/food/egg.dm:186
     public obj_item_food_egg_fertile()
     {
-        name = "fertile-looking egg";
-        desc = "An egg! It looks fertilized.\nQuite how you can tell this just by looking at it is a mystery.";
+        name = Tt.obj_item_food_egg_fertile.Text;
+        desc = Tt.obj_item_food_egg_fertile__desc.Text;
         chick_throw_prob = 100;
     }
 }
@@ -6723,8 +6724,8 @@ public partial class obj_item_food_egg_watcher
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:19
     public obj_item_food_egg_watcher()
     {
-        name = "watcher egg";
-        desc = "A lonely egg still pulsing with life, somehow untouched by the corruption of the Necropolis.";
+        name = Tt.obj_item_food_egg_watcher.Text;
+        desc = Tt.obj_item_food_egg_watcher__desc.Text;
         icon_state = "egg_watcher";
         chick_throw_prob = 100;
         preserved_food = 1;
@@ -6751,8 +6752,8 @@ public partial class obj_item_food_egg_raptor_egg
     // tg: code/modules/mob/living/basic/lavaland/raptor/raptor_egg.dm:2
     public obj_item_food_egg_raptor_egg()
     {
-        name = "raptor egg";
-        desc = "An uneven egg with a rough, thick shell.";
+        name = Tt.obj_item_food_egg_raptor_egg.Text;
+        desc = Tt.obj_item_food_egg_raptor_egg__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/raptor_baby.dmi");
         icon_state = "raptor_egg";
         resistance_flags = 3;
@@ -6766,8 +6767,8 @@ public partial class obj_item_food_friedegg : obj_item_food
     // tg: code/modules/food_and_drinks/food/egg.dm:204
     public obj_item_food_friedegg()
     {
-        name = "fried egg";
-        desc = "A fried egg. Would go well with a touch of salt and pepper.";
+        name = Tt.obj_item_food_friedegg.Text;
+        desc = Tt.obj_item_food_friedegg__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "friedegg";
         bite_consumption = 1;
@@ -6792,8 +6793,8 @@ public partial class obj_item_food_friedegg_spore : obj_item_food_friedegg
     // tg: code/modules/food_and_drinks/food/egg.dm:406
     public obj_item_food_friedegg_spore()
     {
-        name = "fried spore";
-        desc = "A fried blob spore. Would go well with a dab of cold sauce.";
+        name = Tt.obj_item_food_friedegg_spore.Text;
+        desc = Tt.obj_item_food_friedegg_spore__desc.Text;
         icon_state = "friedspore";
     }
 
@@ -6813,8 +6814,8 @@ public partial class obj_item_food_rawegg
     // tg: code/modules/food_and_drinks/food/egg.dm:220
     public obj_item_food_rawegg()
     {
-        name = "raw egg";
-        desc = "Supposedly good for you, if you can stomach it. Better fried.";
+        name = Tt.obj_item_food_rawegg.Text;
+        desc = Tt.obj_item_food_rawegg__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "rawegg";
         bite_consumption = 1;
@@ -6840,8 +6841,8 @@ public partial class obj_item_food_rawegg_spore
     // tg: code/modules/food_and_drinks/food/egg.dm:417
     public obj_item_food_rawegg_spore()
     {
-        name = "burst spore";
-        desc = "Is this the ant egg everyone is always talking about? Better fried.";
+        name = Tt.obj_item_food_rawegg_spore.Text;
+        desc = Tt.obj_item_food_rawegg_spore__desc.Text;
         icon_state = "burstspore";
     }
 
@@ -6860,8 +6861,8 @@ public partial class obj_item_food_boiledegg : obj_item_food
     // tg: code/modules/food_and_drinks/food/egg.dm:236
     public obj_item_food_boiledegg()
     {
-        name = "boiled egg";
-        desc = "A hard boiled egg.";
+        name = Tt.obj_item_food_boiledegg.Text;
+        desc = Tt.obj_item_food_boiledegg__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "egg";
         inhand_icon_state = "egg";
@@ -6909,8 +6910,8 @@ public partial class obj_item_food_eggsausage : obj_item_food
     // tg: code/modules/food_and_drinks/food/egg.dm:254
     public obj_item_food_eggsausage()
     {
-        name = "egg with sausage";
-        desc = "A good egg with a side of sausages.";
+        name = Tt.obj_item_food_eggsausage.Text;
+        desc = Tt.obj_item_food_eggsausage__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "eggsausage";
         foodtypes = 2105473;
@@ -6935,8 +6936,8 @@ public partial class obj_item_food_omelette
     // tg: code/modules/food_and_drinks/food/egg.dm:272
     public obj_item_food_omelette()
     {
-        name = "omelette du fromage";
-        desc = "That's all you can say!";
+        name = Tt.obj_item_food_omelette.Text;
+        desc = Tt.obj_item_food_omelette__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "omelette";
         bite_consumption = 1;
@@ -6962,8 +6963,8 @@ public partial class obj_item_food_benedict : obj_item_food
     // tg: code/modules/food_and_drinks/food/egg.dm:312
     public obj_item_food_benedict()
     {
-        name = "eggs benedict";
-        desc = "There is only one egg on this, how rude.";
+        name = Tt.obj_item_food_benedict.Text;
+        desc = Tt.obj_item_food_benedict__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "benedict";
         w_class = 2;
@@ -6989,8 +6990,8 @@ public partial class obj_item_food_eggwrap : obj_item_food
     // tg: code/modules/food_and_drinks/food/egg.dm:329
     public obj_item_food_eggwrap()
     {
-        name = "egg wrap";
-        desc = "The precursor to Pigs in a Blanket.";
+        name = Tt.obj_item_food_eggwrap.Text;
+        desc = Tt.obj_item_food_eggwrap__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "eggwrap";
         foodtypes = 2097283;
@@ -7014,8 +7015,8 @@ public partial class obj_item_food_chawanmushi : obj_item_food
     // tg: code/modules/food_and_drinks/food/egg.dm:344
     public obj_item_food_chawanmushi()
     {
-        name = "chawanmushi";
-        desc = "A legendary egg custard that makes friends out of enemies. Probably too hot for a cat to eat.";
+        name = Tt.obj_item_food_chawanmushi.Text;
+        desc = Tt.obj_item_food_chawanmushi__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "chawanmushi";
         foodtypes = 2097155;
@@ -7039,8 +7040,8 @@ public partial class obj_item_food_spore_sack
     // tg: code/modules/food_and_drinks/food/egg.dm:359
     public obj_item_food_spore_sack()
     {
-        name = "spore sack";
-        desc = "A spore sack. blobby and gooey!";
+        name = Tt.obj_item_food_spore_sack.Text;
+        desc = Tt.obj_item_food_spore_sack__desc.Text;
         icon = Dm.resource("icons/obj/food/egg.dmi");
         icon_state = "spore_sack";
         base_icon_state = "spore_sack";
@@ -7079,8 +7080,8 @@ public partial class obj_item_food_icecreamsandwich : obj_item_food
     // tg: code/modules/food_and_drinks/food/frozen.dm:2
     public obj_item_food_icecreamsandwich()
     {
-        name = "ice cream sandwich";
-        desc = "Portable ice cream in its own packaging.";
+        name = Tt.obj_item_food_icecreamsandwich.Text;
+        desc = Tt.obj_item_food_icecreamsandwich__desc.Text;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "icecreamsandwich";
         w_class = 1;
@@ -7106,8 +7107,8 @@ public partial class obj_item_food_strawberryicecreamsandwich : obj_item_food
     // tg: code/modules/food_and_drinks/food/frozen.dm:18
     public obj_item_food_strawberryicecreamsandwich()
     {
-        name = "strawberry ice cream sandwich";
-        desc = "Portable ice cream in its own packaging of the strawberry variety.";
+        name = Tt.obj_item_food_strawberryicecreamsandwich.Text;
+        desc = Tt.obj_item_food_strawberryicecreamsandwich__desc.Text;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "strawberryicecreamsandwich";
         w_class = 1;
@@ -7133,8 +7134,8 @@ public partial class obj_item_food_spacefreezy
     // tg: code/modules/food_and_drinks/food/frozen.dm:34
     public obj_item_food_spacefreezy()
     {
-        name = "space freezy";
-        desc = "The best ice cream in space.";
+        name = Tt.obj_item_food_spacefreezy.Text;
+        desc = Tt.obj_item_food_spacefreezy__desc.Text;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "spacefreezy";
         w_class = 1;
@@ -7159,8 +7160,8 @@ public partial class obj_item_food_sundae
     // tg: code/modules/food_and_drinks/food/frozen.dm:54
     public obj_item_food_sundae()
     {
-        name = "sundae";
-        desc = "A classic dessert.";
+        name = Tt.obj_item_food_sundae.Text;
+        desc = Tt.obj_item_food_sundae__desc.Text;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "sundae";
         w_class = 2;
@@ -7185,8 +7186,8 @@ public partial class obj_item_food_honkdae
     // tg: code/modules/food_and_drinks/food/frozen.dm:74
     public obj_item_food_honkdae()
     {
-        name = "honkdae";
-        desc = "The clown's favorite dessert.";
+        name = Tt.obj_item_food_honkdae.Text;
+        desc = Tt.obj_item_food_honkdae__desc.Text;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "honkdae";
         w_class = 2;
@@ -7211,8 +7212,8 @@ public partial class obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:98
     public obj_item_food_snowcones()
     {
-        name = "flavorless snowcone";
-        desc = "It's just shaved ice. Still fun to chew on.";
+        name = Tt.obj_item_food_snowcones.Text;
+        desc = Tt.obj_item_food_snowcones__desc.Text;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "flavorless_sc";
         w_class = 2;
@@ -7239,8 +7240,8 @@ public partial class obj_item_food_snowcones_lime : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:123
     public obj_item_food_snowcones_lime()
     {
-        name = "lime snowcone";
-        desc = "Lime syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_lime.Text;
+        desc = Tt.obj_item_food_snowcones_lime__desc.Text;
         icon_state = "lime_sc";
         foodtypes = 32;
     }
@@ -7261,8 +7262,8 @@ public partial class obj_item_food_snowcones_lemon : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:135
     public obj_item_food_snowcones_lemon()
     {
-        name = "lemon snowcone";
-        desc = "Lemon syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_lemon.Text;
+        desc = Tt.obj_item_food_snowcones_lemon__desc.Text;
         icon_state = "lemon_sc";
         foodtypes = 32;
     }
@@ -7283,8 +7284,8 @@ public partial class obj_item_food_snowcones_apple : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:147
     public obj_item_food_snowcones_apple()
     {
-        name = "apple snowcone";
-        desc = "Apple syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_apple.Text;
+        desc = Tt.obj_item_food_snowcones_apple__desc.Text;
         icon_state = "amber_sc";
         foodtypes = 32;
     }
@@ -7305,8 +7306,8 @@ public partial class obj_item_food_snowcones_grape : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:159
     public obj_item_food_snowcones_grape()
     {
-        name = "grape snowcone";
-        desc = "Grape syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_grape.Text;
+        desc = Tt.obj_item_food_snowcones_grape__desc.Text;
         icon_state = "grape_sc";
         foodtypes = 32;
     }
@@ -7327,8 +7328,8 @@ public partial class obj_item_food_snowcones_orange : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:171
     public obj_item_food_snowcones_orange()
     {
-        name = "orange snowcone";
-        desc = "Orange syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_orange.Text;
+        desc = Tt.obj_item_food_snowcones_orange__desc.Text;
         icon_state = "orange_sc";
         foodtypes = 131104;
     }
@@ -7349,8 +7350,8 @@ public partial class obj_item_food_snowcones_blue : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:183
     public obj_item_food_snowcones_blue()
     {
-        name = "bluecherry snowcone";
-        desc = "Bluecherry syrup drizzled over a snowball in a paper cup, how rare!";
+        name = Tt.obj_item_food_snowcones_blue.Text;
+        desc = Tt.obj_item_food_snowcones_blue__desc.Text;
         icon_state = "blue_sc";
         foodtypes = 32;
     }
@@ -7371,8 +7372,8 @@ public partial class obj_item_food_snowcones_red : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:195
     public obj_item_food_snowcones_red()
     {
-        name = "cherry snowcone";
-        desc = "Cherry syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_red.Text;
+        desc = Tt.obj_item_food_snowcones_red__desc.Text;
         icon_state = "red_sc";
         foodtypes = 32;
     }
@@ -7393,8 +7394,8 @@ public partial class obj_item_food_snowcones_berry : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:207
     public obj_item_food_snowcones_berry()
     {
-        name = "berry snowcone";
-        desc = "Berry syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_berry.Text;
+        desc = Tt.obj_item_food_snowcones_berry__desc.Text;
         icon_state = "berry_sc";
         foodtypes = 32;
     }
@@ -7415,8 +7416,8 @@ public partial class obj_item_food_snowcones_fruitsalad : obj_item_food_snowcone
     // tg: code/modules/food_and_drinks/food/frozen.dm:219
     public obj_item_food_snowcones_fruitsalad()
     {
-        name = "fruit salad snowcone";
-        desc = "A delightful mix of citrus syrups drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_fruitsalad.Text;
+        desc = Tt.obj_item_food_snowcones_fruitsalad__desc.Text;
         icon_state = "fruitsalad_sc";
         foodtypes = 131104;
     }
@@ -7437,8 +7438,8 @@ public partial class obj_item_food_snowcones_pineapple : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:233
     public obj_item_food_snowcones_pineapple()
     {
-        name = "pineapple snowcone";
-        desc = "Pineapple syrup drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_pineapple.Text;
+        desc = Tt.obj_item_food_snowcones_pineapple__desc.Text;
         icon_state = "pineapple_sc";
         foodtypes = 4096;
     }
@@ -7459,8 +7460,8 @@ public partial class obj_item_food_snowcones_mime : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:245
     public obj_item_food_snowcones_mime()
     {
-        name = "mime snowcone";
-        desc = "...";
+        name = Tt.obj_item_food_snowcones_mime.Text;
+        desc = Tt.obj_item_food_snowcones_mime__desc.Text;
         icon_state = "mime_sc";
         foodtypes = 512;
     }
@@ -7481,8 +7482,8 @@ public partial class obj_item_food_snowcones_clown : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:257
     public obj_item_food_snowcones_clown()
     {
-        name = "clown snowcone";
-        desc = "Laughter drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_clown.Text;
+        desc = Tt.obj_item_food_snowcones_clown__desc.Text;
         icon_state = "clown_sc";
         foodtypes = 544;
     }
@@ -7503,8 +7504,8 @@ public partial class obj_item_food_snowcones_soda : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:269
     public obj_item_food_snowcones_soda()
     {
-        name = "space cola snowcone";
-        desc = "Space Cola drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_soda.Text;
+        desc = Tt.obj_item_food_snowcones_soda__desc.Text;
         icon_state = "soda_sc";
         foodtypes = 512;
     }
@@ -7525,8 +7526,8 @@ public partial class obj_item_food_snowcones_spacemountainwind : obj_item_food_s
     // tg: code/modules/food_and_drinks/food/frozen.dm:281
     public obj_item_food_snowcones_spacemountainwind()
     {
-        name = "space mountain wind snowcone";
-        desc = "Space Mountain Wind drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_spacemountainwind.Text;
+        desc = Tt.obj_item_food_snowcones_spacemountainwind__desc.Text;
         icon_state = "mountainwind_sc";
         foodtypes = 512;
     }
@@ -7547,8 +7548,8 @@ public partial class obj_item_food_snowcones_pwrgame : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:294
     public obj_item_food_snowcones_pwrgame()
     {
-        name = "pwrgame snowcone";
-        desc = "Pwrgame soda drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_pwrgame.Text;
+        desc = Tt.obj_item_food_snowcones_pwrgame__desc.Text;
         icon_state = "pwrgame_sc";
         foodtypes = 512;
     }
@@ -7569,8 +7570,8 @@ public partial class obj_item_food_snowcones_honey : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:306
     public obj_item_food_snowcones_honey()
     {
-        name = "honey snowcone";
-        desc = "Honey drizzled over a snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_honey.Text;
+        desc = Tt.obj_item_food_snowcones_honey__desc.Text;
         icon_state = "amber_sc";
         foodtypes = 512;
         crafting_complexity = 3;
@@ -7592,8 +7593,8 @@ public partial class obj_item_food_snowcones_rainbow : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/frozen.dm:319
     public obj_item_food_snowcones_rainbow()
     {
-        name = "rainbow snowcone";
-        desc = "A very colorful snowball in a paper cup.";
+        name = Tt.obj_item_food_snowcones_rainbow.Text;
+        desc = Tt.obj_item_food_snowcones_rainbow__desc.Text;
         icon_state = "rainbow_sc";
         foodtypes = 512;
     }
@@ -7614,8 +7615,8 @@ public partial class obj_item_food_snowcones_korta_ice : obj_item_food_snowcones
     // tg: code/modules/food_and_drinks/food/lizard.dm:794
     public obj_item_food_snowcones_korta_ice()
     {
-        name = "korta ice";
-        desc = "Shaved ice, korta nectar and berries. A sweet treat to eat to beat summer heat!";
+        name = Tt.obj_item_food_snowcones_korta_ice.Text;
+        desc = Tt.obj_item_food_snowcones_korta_ice__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "korta_ice";
         foodtypes = 33312;
@@ -7641,8 +7642,8 @@ public partial class obj_item_food_popsicle
     // tg: code/modules/food_and_drinks/food/frozen.dm:331
     public obj_item_food_popsicle()
     {
-        name = "bug popsicle";
-        desc = "Mmmm, this should not exist.";
+        name = Tt.obj_item_food_popsicle.Text;
+        desc = Tt.obj_item_food_popsicle__desc.Text;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "popsicle_stick_s";
         trash_type = typeof(obj_item_popsicle_stick);
@@ -7669,8 +7670,8 @@ public partial class obj_item_food_popsicle_creamsicle_orange : obj_item_food_po
     // tg: code/modules/food_and_drinks/food/frozen.dm:385
     public obj_item_food_popsicle_creamsicle_orange()
     {
-        name = "orange creamsicle";
-        desc = "A classic orange creamsicle. A sunny frozen treat.";
+        name = Tt.obj_item_food_popsicle_creamsicle_orange.Text;
+        desc = Tt.obj_item_food_popsicle_creamsicle_orange__desc.Text;
         foodtypes = 131680;
         crafting_complexity = 4;
     }
@@ -7690,8 +7691,8 @@ public partial class obj_item_food_popsicle_creamsicle_berry : obj_item_food_pop
     // tg: code/modules/food_and_drinks/food/frozen.dm:397
     public obj_item_food_popsicle_creamsicle_berry()
     {
-        name = "berry creamsicle";
-        desc = "A vibrant berry creamsicle. A berry good frozen treat.";
+        name = Tt.obj_item_food_popsicle_creamsicle_berry.Text;
+        desc = Tt.obj_item_food_popsicle_creamsicle_berry__desc.Text;
         overlay_state = "creamsicle_m";
         foodtypes = 608;
         crafting_complexity = 4;
@@ -7712,8 +7713,8 @@ public partial class obj_item_food_popsicle_jumbo : obj_item_food_popsicle
     // tg: code/modules/food_and_drinks/food/frozen.dm:410
     public obj_item_food_popsicle_jumbo()
     {
-        name = "jumbo ice cream";
-        desc = "A luxurious ice cream covered in rich chocolate. It seems smaller than you remember it being.";
+        name = Tt.obj_item_food_popsicle_jumbo.Text;
+        desc = Tt.obj_item_food_popsicle_jumbo__desc.Text;
         overlay_state = "jumbo";
         crafting_complexity = 4;
     }
@@ -7733,8 +7734,8 @@ public partial class obj_item_food_popsicle_licorice_creamsicle : obj_item_food_
     // tg: code/modules/food_and_drinks/food/frozen.dm:422
     public obj_item_food_popsicle_licorice_creamsicle()
     {
-        name = Dm.text("\\improper Void Bar™");
-        desc = "A salty licorice ice cream. A salty frozen treat.";
+        name = Tt.obj_item_food_popsicle_licorice_creamsicle.Text;
+        desc = Tt.obj_item_food_popsicle_licorice_creamsicle__desc.Text;
         overlay_state = "licorice_creamsicle";
         crafting_complexity = 4;
     }
@@ -7755,8 +7756,8 @@ public partial class obj_item_food_popsicle_meatsicle : obj_item_food_popsicle
     // tg: code/modules/food_and_drinks/food/frozen.dm:455
     public obj_item_food_popsicle_meatsicle()
     {
-        name = "meatsicle";
-        desc = "A horrific abomination of raw meat, glazed with sugar on a stick, then frozen.";
+        name = Tt.obj_item_food_popsicle_meatsicle.Text;
+        desc = Tt.obj_item_food_popsicle_meatsicle__desc.Text;
         overlay_state = "meatsicle";
         foodtypes = 517;
         crafting_complexity = 4;
@@ -7778,8 +7779,8 @@ public partial class obj_item_food_popsicle_pineapple_pop : obj_item_food_popsic
     // tg: code/modules/food_and_drinks/food/martian.dm:1210
     public obj_item_food_popsicle_pineapple_pop()
     {
-        name = "frozen pineapple pop";
-        desc = "Few cultures love pineapple as much as the Martians, and this dessert proves that- frozen pineapple, on a stick, with just a little dunk of dark chocolate.";
+        name = Tt.obj_item_food_popsicle_pineapple_pop.Text;
+        desc = Tt.obj_item_food_popsicle_pineapple_pop__desc.Text;
         overlay_state = "pineapple_pop";
         foodtypes = 4640;
         crafting_complexity = 3;
@@ -7801,8 +7802,8 @@ public partial class obj_item_food_popsicle_sea_salt : obj_item_food_popsicle
     // tg: code/modules/food_and_drinks/food/martian.dm:1224
     public obj_item_food_popsicle_sea_salt()
     {
-        name = "sea salt ice-cream bar";
-        desc = "This sky-blue ice-cream bar is flavoured with only the finest imported sea salt. Salty... no, sweet!";
+        name = Tt.obj_item_food_popsicle_sea_salt.Text;
+        desc = Tt.obj_item_food_popsicle_sea_salt__desc.Text;
         overlay_state = "sea_salt_pop";
         foodtypes = 576;
         crafting_complexity = 3;
@@ -7824,8 +7825,8 @@ public partial class obj_item_food_popsicle_topsicle : obj_item_food_popsicle
     // tg: code/modules/food_and_drinks/food/martian.dm:1240
     public obj_item_food_popsicle_topsicle()
     {
-        name = "berry topsicle";
-        desc = "A frozen treat made from tofu and berry juice blended smooth, then frozen. Supposedly a favourite of bears, but that makes no sense...";
+        name = Tt.obj_item_food_popsicle_topsicle.Text;
+        desc = Tt.obj_item_food_popsicle_topsicle__desc.Text;
         overlay_state = "topsicle_berry";
         foodtypes = 546;
         crafting_complexity = 3;
@@ -7847,8 +7848,8 @@ public partial class obj_item_food_popsicle_topsicle_banana : obj_item_food_pops
     // tg: code/modules/food_and_drinks/food/martian.dm:1253
     public obj_item_food_popsicle_topsicle_banana()
     {
-        name = "banana topsicle";
-        desc = "A frozen treat made from tofu and banana juice blended smooth, then frozen. Popular in rural Japan in the summer.";
+        name = Tt.obj_item_food_popsicle_topsicle_banana.Text;
+        desc = Tt.obj_item_food_popsicle_topsicle_banana__desc.Text;
         overlay_state = "topsicle_banana";
     }
 
@@ -7868,8 +7869,8 @@ public partial class obj_item_food_popsicle_topsicle_pineapple : obj_item_food_p
     // tg: code/modules/food_and_drinks/food/martian.dm:1264
     public obj_item_food_popsicle_topsicle_pineapple()
     {
-        name = "pineapple topsicle";
-        desc = "A frozen treat made from tofu and pineapple juice blended smooth, then frozen. As seen on TV.";
+        name = Tt.obj_item_food_popsicle_topsicle_pineapple.Text;
+        desc = Tt.obj_item_food_popsicle_topsicle_pineapple__desc.Text;
         overlay_state = "topsicle_pineapple";
         foodtypes = 4642;
     }
@@ -7890,11 +7891,11 @@ public partial class obj_item_food_cornuto : obj_item_food
     // tg: code/modules/food_and_drinks/food/frozen.dm:436
     public obj_item_food_cornuto()
     {
-        name = "cornuto";
+        name = Tt.obj_item_food_cornuto.Text;
         w_class = 2;
         icon = Dm.resource("icons/obj/food/frozen_treats.dmi");
         icon_state = "cornuto";
-        desc = "A neapolitan vanilla and chocolate ice cream cone. It menaces with a sprinkling of caramelized nuts.";
+        desc = Tt.obj_item_food_cornuto__desc.Text;
         foodtypes = 592;
         venue_value = 220;
         crafting_complexity = 3;
@@ -7917,8 +7918,8 @@ public partial class obj_item_food_raw_tiziran_sausage
     // tg: code/modules/food_and_drinks/food/lizard.dm:6
     public obj_item_food_raw_tiziran_sausage()
     {
-        name = "raw Tiziran blood sausage";
-        desc = "A raw Tiziran blood sausage, ready to be cured on a drying rack.";
+        name = Tt.obj_item_food_raw_tiziran_sausage.Text;
+        desc = Tt.obj_item_food_raw_tiziran_sausage__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "raw_lizard_sausage";
         foodtypes = 5;
@@ -7943,8 +7944,8 @@ public partial class obj_item_food_tiziran_sausage : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:25
     public obj_item_food_tiziran_sausage()
     {
-        name = Dm.text("\\improper Tiziran blood sausage");
-        desc = "A coarse dry-cured blood sausage, traditionally made by farmers in the farmlands around Zagoskeld. Similar in texture to old-Earth Spanish chorizo.";
+        name = Tt.obj_item_food_tiziran_sausage.Text;
+        desc = Tt.obj_item_food_tiziran_sausage__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_sausage";
         foodtypes = 1;
@@ -7970,8 +7971,8 @@ public partial class obj_item_food_raw_headcheese
     // tg: code/modules/food_and_drinks/food/lizard.dm:41
     public obj_item_food_raw_headcheese()
     {
-        name = "raw headcheese block";
-        desc = "A common food on Tizira, headcheese is traditionally made of an animal's head, with the organs removed, boiled until it falls apart, at which point it is collected, strained of moisture, salted heavily, packed into blocks, and left to dry and age for several months. The resulting hard block tastes similar to cheese.";
+        name = Tt.obj_item_food_raw_headcheese.Text;
+        desc = Tt.obj_item_food_raw_headcheese__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "raw_lizard_cheese";
         foodtypes = 524293;
@@ -7996,8 +7997,8 @@ public partial class obj_item_food_headcheese
     // tg: code/modules/food_and_drinks/food/lizard.dm:59
     public obj_item_food_headcheese()
     {
-        name = "headcheese block";
-        desc = "A cured block of headcheese. Delicious, if you're a lizard.";
+        name = Tt.obj_item_food_headcheese.Text;
+        desc = Tt.obj_item_food_headcheese__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_cheese";
         foodtypes = 524289;
@@ -8022,8 +8023,8 @@ public partial class obj_item_food_headcheese_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:77
     public obj_item_food_headcheese_slice()
     {
-        name = "headcheese slice";
-        desc = "A slice of headcheese, useful for making sandwiches and snacks. Or surviving the cold Tiziran winters.";
+        name = Tt.obj_item_food_headcheese_slice.Text;
+        desc = Tt.obj_item_food_headcheese_slice__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_cheese_slice";
         foodtypes = 524289;
@@ -8048,8 +8049,8 @@ public partial class obj_item_food_shredded_lungs : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:92
     public obj_item_food_shredded_lungs()
     {
-        name = "crispy shredded lung stirfry";
-        desc = "Crispy lung strips, with veggies and a spicy sauce. Delicious, if you like lungs.";
+        name = Tt.obj_item_food_shredded_lungs.Text;
+        desc = Tt.obj_item_food_shredded_lungs__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lung_stirfry";
         foodtypes = 524291;
@@ -8074,8 +8075,8 @@ public partial class obj_item_food_tsatsikh : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:108
     public obj_item_food_tsatsikh()
     {
-        name = "tsatsikh";
-        desc = "A Tiziran dish consisting of spiced ground offal, stuffed into a stomach and boiled. Pretty foul to anyone who's not used to the taste.";
+        name = Tt.obj_item_food_tsatsikh.Text;
+        desc = Tt.obj_item_food_tsatsikh__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "tsatsikh";
         foodtypes = 524289;
@@ -8099,8 +8100,8 @@ public partial class obj_item_food_liver_pate : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:119
     public obj_item_food_liver_pate()
     {
-        name = "liver pate";
-        desc = "A rich, meaty paste made from liver, meat, and a few additions for extra flavour.";
+        name = Tt.obj_item_food_liver_pate.Text;
+        desc = Tt.obj_item_food_liver_pate__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "pate";
         foodtypes = 3;
@@ -8125,9 +8126,9 @@ public partial class obj_item_food_moonfish_eggs
     // tg: code/modules/food_and_drinks/food/lizard.dm:131
     public obj_item_food_moonfish_eggs()
     {
-        name = "moonfish eggs";
+        name = Tt.obj_item_food_moonfish_eggs.Text;
         gender = "plural";
-        desc = "The moonfish lays large, translucent blue eggs which are prized in lizard cooking. Their flavour is similar to caviar, but generally is described as deeper and more complex.";
+        desc = Tt.obj_item_food_moonfish_eggs__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "moonfish_eggs";
         foodtypes = 65536;
@@ -8151,8 +8152,8 @@ public partial class obj_item_food_moonfish_caviar : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:175
     public obj_item_food_moonfish_caviar()
     {
-        name = "moonfish caviar paste";
-        desc = "A rich paste made from moonfish eggs. Generally the only way most lizards can get them, and used fairly heavily in coastal cooking.";
+        name = Tt.obj_item_food_moonfish_caviar.Text;
+        desc = Tt.obj_item_food_moonfish_caviar__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "moonfish_caviar";
         foodtypes = 65536;
@@ -8176,8 +8177,8 @@ public partial class obj_item_food_lizard_escargot : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:189
     public obj_item_food_lizard_escargot()
     {
-        name = "desert snail cocleas";
-        desc = "Another example of cultural crossover between lizards and humans, desert snail escargot is closer to the Roman dish cocleas than the contemporary French escargot. It's a common street food in the desert cities.";
+        name = Tt.obj_item_food_lizard_escargot.Text;
+        desc = Tt.obj_item_food_lizard_escargot__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_escargot";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -8202,8 +8203,8 @@ public partial class obj_item_food_fried_blood_sausage : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:205
     public obj_item_food_fried_blood_sausage()
     {
-        name = "fried blood sausage";
-        desc = "A blood sausage, battered and deep fried. Commonly served with fries as a quick and simple snack on the streets of Zagoskeld.";
+        name = Tt.obj_item_food_fried_blood_sausage.Text;
+        desc = Tt.obj_item_food_fried_blood_sausage__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "fried_blood_sausage";
         foodtypes = 32897;
@@ -8228,8 +8229,8 @@ public partial class obj_item_food_lizard_fries : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:223
     public obj_item_food_lizard_fries()
     {
-        name = "loaded poms-franzisks";
-        desc = "One of the many human foods to make its way to the lizards was french fries, which are called poms-franzisks in Draconic. When topped with barbecued meat and sauce, they make a hearty meal.";
+        name = Tt.obj_item_food_lizard_fries.Text;
+        desc = Tt.obj_item_food_lizard_fries__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_fries";
         foodtypes = 131;
@@ -8254,8 +8255,8 @@ public partial class obj_item_food_brain_pate : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:240
     public obj_item_food_brain_pate()
     {
-        name = "eyeball-and-brain pate";
-        desc = "A thick pink puree made from finely chopped poached eyeballs and brains, fried onions, and fat. Lizards swear it's delicious!";
+        name = Tt.obj_item_food_brain_pate.Text;
+        desc = Tt.obj_item_food_brain_pate__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "brain_pate";
         foodtypes = 524291;
@@ -8279,8 +8280,8 @@ public partial class obj_item_food_crispy_headcheese : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:254
     public obj_item_food_crispy_headcheese()
     {
-        name = "crispy breaded headcheese";
-        desc = "A delicious snack from the streets of Zagoskeld, consisting of headcheese coated in rootbread breadcrumbs. Commonly served with fries.";
+        name = Tt.obj_item_food_crispy_headcheese.Text;
+        desc = Tt.obj_item_food_crispy_headcheese__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "crispy_headcheese";
         foodtypes = 557059;
@@ -8329,8 +8330,8 @@ public partial class obj_item_food_kebab_picoss_skewers : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/lizard.dm:270
     public obj_item_food_kebab_picoss_skewers()
     {
-        name = "picoss skewer";
-        desc = "A popular Tiziran streetfood consisting of vinegar-marinated armorfish on a skewer with onion and chillis.";
+        name = Tt.obj_item_food_kebab_picoss_skewers.Text;
+        desc = Tt.obj_item_food_kebab_picoss_skewers__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "picoss_skewer";
         foodtypes = 65538;
@@ -8354,8 +8355,8 @@ public partial class obj_item_food_kebab_candied_mushrooms : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/lizard.dm:807
     public obj_item_food_kebab_candied_mushrooms()
     {
-        name = "candied mushrooms";
-        desc = "A slightly bizarre dish from Tizira, consisting of seraka mushrooms coated with caramel on a skewer. Carries a pronounced 'sweet and savoury' kick.";
+        name = Tt.obj_item_food_kebab_candied_mushrooms.Text;
+        desc = Tt.obj_item_food_kebab_candied_mushrooms__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "candied_mushrooms";
         foodtypes = 514;
@@ -8378,8 +8379,8 @@ public partial class obj_item_food_kebab_ti_hoeh_koe : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/martian.dm:664
     public obj_item_food_kebab_ti_hoeh_koe()
     {
-        name = "ti hoeh koe skewer";
-        desc = "Pig blood, mixed with rice, fried, and topped with peanut and coriander. It's an... acquired taste for sure, but it's popular at Prospect's night markets, brought by Taiwanese settlers.";
+        name = Tt.obj_item_food_kebab_ti_hoeh_koe.Text;
+        desc = Tt.obj_item_food_kebab_ti_hoeh_koe__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "ti_hoeh_koe";
         foodtypes = 32913;
@@ -8403,8 +8404,8 @@ public partial class obj_item_food_kebab_kasei_dango : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/martian.dm:1177
     public obj_item_food_kebab_kasei_dango()
     {
-        name = "kasei dango";
-        desc = "Japanese-style dango balls, flavoured with grenadine and orange, giving a final result that looks like Mars and tastes like dessert, served three to a stick.";
+        name = Tt.obj_item_food_kebab_kasei_dango.Text;
+        desc = Tt.obj_item_food_kebab_kasei_dango__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "kasei_dango";
         foodtypes = 48;
@@ -8428,8 +8429,8 @@ public partial class obj_item_food_kebab_raw_ballpark_tsukune
     // tg: code/modules/food_and_drinks/food/martian.dm:1343
     public obj_item_food_kebab_raw_ballpark_tsukune()
     {
-        name = "raw tsukune";
-        desc = "Raw chicken meatballs on a skewer, ready to be griddled into something delicious.";
+        name = Tt.obj_item_food_kebab_raw_ballpark_tsukune.Text;
+        desc = Tt.obj_item_food_kebab_raw_ballpark_tsukune__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "raw_ballpark_tsukune";
         foodtypes = 5;
@@ -8454,8 +8455,8 @@ public partial class obj_item_food_kebab_ballpark_tsukune : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/martian.dm:1361
     public obj_item_food_kebab_ballpark_tsukune()
     {
-        name = "ballpark tsukune";
-        desc = "Skewered chicken meatballs in a sweet-and-savoury yakitori sauce. A common sight at Martian ballparks.";
+        name = Tt.obj_item_food_kebab_ballpark_tsukune.Text;
+        desc = Tt.obj_item_food_kebab_ballpark_tsukune__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "ballpark_tsukune";
         foodtypes = 1;
@@ -8480,8 +8481,8 @@ public partial class obj_item_food_kebab_human : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/meatdish.dm:940
     public obj_item_food_kebab_human()
     {
-        name = "human-kebab";
-        desc = "A human meat, on a stick.";
+        name = Tt.obj_item_food_kebab_human.Text;
+        desc = Tt.obj_item_food_kebab_human__desc.Text;
         foodtypes = 524289;
         venue_value = 70;
     }
@@ -8503,8 +8504,8 @@ public partial class obj_item_food_kebab_monkey : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/meatdish.dm:952
     public obj_item_food_kebab_monkey()
     {
-        name = "meat-kebab";
-        desc = "Delicious meat, on a stick.";
+        name = Tt.obj_item_food_kebab_monkey.Text;
+        desc = Tt.obj_item_food_kebab_monkey__desc.Text;
         foodtypes = 1;
         venue_value = 70;
     }
@@ -8526,8 +8527,8 @@ public partial class obj_item_food_kebab_tofu : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/meatdish.dm:964
     public obj_item_food_kebab_tofu()
     {
-        name = "tofu-kebab";
-        desc = "Vegan meat, on a stick.";
+        name = Tt.obj_item_food_kebab_tofu.Text;
+        desc = Tt.obj_item_food_kebab_tofu__desc.Text;
         foodtypes = 2;
         venue_value = 70;
     }
@@ -8548,8 +8549,8 @@ public partial class obj_item_food_kebab_tail : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/meatdish.dm:972
     public obj_item_food_kebab_tail()
     {
-        name = "lizard-tail kebab";
-        desc = "Severed lizard tail on a stick.";
+        name = Tt.obj_item_food_kebab_tail.Text;
+        desc = Tt.obj_item_food_kebab_tail__desc.Text;
         foodtypes = 524289;
     }
 
@@ -8569,8 +8570,8 @@ public partial class obj_item_food_kebab_rat : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/meatdish.dm:982
     public obj_item_food_kebab_rat()
     {
-        name = "rat-kebab";
-        desc = "Not so delicious rat meat, on a stick.";
+        name = Tt.obj_item_food_kebab_rat.Text;
+        desc = Tt.obj_item_food_kebab_rat__desc.Text;
         icon_state = "ratkebab";
         w_class = 3;
         trash_type = null;
@@ -8594,7 +8595,7 @@ public partial class obj_item_food_kebab_rat_double : obj_item_food_kebab_rat
     // tg: code/modules/food_and_drinks/food/meatdish.dm:996
     public obj_item_food_kebab_rat_double()
     {
-        name = "double rat-kebab";
+        name = Tt.obj_item_food_kebab_rat_double.Text;
         icon_state = "doubleratkebab";
     }
 
@@ -8614,8 +8615,8 @@ public partial class obj_item_food_kebab_fiesta : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1006
     public obj_item_food_kebab_fiesta()
     {
-        name = "fiesta skewer";
-        desc = "Variety of meats and vegetables on a stick.";
+        name = Tt.obj_item_food_kebab_fiesta.Text;
+        desc = Tt.obj_item_food_kebab_fiesta__desc.Text;
         icon_state = "fiestaskewer";
         foodtypes = 3;
         crafting_complexity = 3;
@@ -8638,8 +8639,8 @@ public partial class obj_item_food_kebab_pineapple_skewer : obj_item_food_kebab
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1337
     public obj_item_food_kebab_pineapple_skewer()
     {
-        name = "pineapple skewer";
-        desc = "Chunks of glazed meat skewered on a rod with pineapple slices. Surprisingly not bad!";
+        name = Tt.obj_item_food_kebab_pineapple_skewer.Text;
+        desc = Tt.obj_item_food_kebab_pineapple_skewer__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "pineapple_skewer";
         foodtypes = 4129;
@@ -8663,8 +8664,8 @@ public partial class obj_item_food_nectar_larvae : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:286
     public obj_item_food_nectar_larvae()
     {
-        name = "nectar larvae";
-        desc = "Little crispy larvae in a korta nectar based sweet and spicy sauce. Bugtastic!";
+        name = Tt.obj_item_food_nectar_larvae.Text;
+        desc = Tt.obj_item_food_nectar_larvae__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "nectar_larvae";
         foodtypes = 786435;
@@ -8688,8 +8689,8 @@ public partial class obj_item_food_mushroomy_stirfry : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:301
     public obj_item_food_mushroomy_stirfry()
     {
-        name = "mushroomy stirfry";
-        desc = "A medley of mushrooms, made to meet your monstrous munchies. Marvelous!";
+        name = Tt.obj_item_food_mushroomy_stirfry.Text;
+        desc = Tt.obj_item_food_mushroomy_stirfry__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "mushroomy_stirfry";
         foodtypes = 2;
@@ -8713,8 +8714,8 @@ public partial class obj_item_food_grilled_moonfish : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:316
     public obj_item_food_grilled_moonfish()
     {
-        name = "grilled moonfish";
-        desc = "A slab of grilled moonfish. Traditionally served over scalloped roots with a wine-based sauce.";
+        name = Tt.obj_item_food_grilled_moonfish.Text;
+        desc = Tt.obj_item_food_grilled_moonfish__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "grilled_moonfish";
         foodtypes = 65536;
@@ -8738,8 +8739,8 @@ public partial class obj_item_food_moonfish_demiglace : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:330
     public obj_item_food_moonfish_demiglace()
     {
-        name = "moonfish demiglace";
-        desc = "A slab of beautifully seared moonfish on a bed of potatoes and carrots, with a wine and demiglace reduction on top. Simply marvelous.";
+        name = Tt.obj_item_food_moonfish_demiglace.Text;
+        desc = Tt.obj_item_food_moonfish_demiglace__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "moonfish_demiglace";
         foodtypes = 65538;
@@ -8763,8 +8764,8 @@ public partial class obj_item_food_lizard_surf_n_turf : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:345
     public obj_item_food_lizard_surf_n_turf()
     {
-        name = Dm.text("\\improper Zagosk surf 'n' turf smorgasbord");
-        desc = "A massive platter of Tizira's finest meat and seafood, typically shared by groups at the beach. Of course, nothing's stopping you eating it on your own... fatass.";
+        name = Tt.obj_item_food_lizard_surf_n_turf.Text;
+        desc = Tt.obj_item_food_lizard_surf_n_turf__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "surf_n_turf";
         foodtypes = 65539;
@@ -8811,8 +8812,8 @@ public partial class obj_item_food_spaghetti_nizaya : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/lizard.dm:363
     public obj_item_food_spaghetti_nizaya()
     {
-        name = "nizaya pasta";
-        desc = "A form of root and nut pasta originally native to the oceanside regions of Tizira. It's similar in texture and appearance to gnocchi.";
+        name = Tt.obj_item_food_spaghetti_nizaya.Text;
+        desc = Tt.obj_item_food_spaghetti_nizaya__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "nizaya";
         foodtypes = 32770;
@@ -8846,8 +8847,8 @@ public partial class obj_item_food_spaghetti_snail_nizaya : obj_item_food_spaghe
     // tg: code/modules/food_and_drinks/food/lizard.dm:379
     public obj_item_food_spaghetti_snail_nizaya()
     {
-        name = "desert snail nizaya";
-        desc = "A high class pasta dish from Tizira's vineyard region of Valyngia. Traditionally made with only the finest Tiziran wine... but the human swill will do, in a pinch.";
+        name = Tt.obj_item_food_spaghetti_snail_nizaya.Text;
+        desc = Tt.obj_item_food_spaghetti_snail_nizaya__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "snail_nizaya";
         foodtypes = 32771;
@@ -8870,8 +8871,8 @@ public partial class obj_item_food_spaghetti_garlic_nizaya : obj_item_food_spagh
     // tg: code/modules/food_and_drinks/food/lizard.dm:393
     public obj_item_food_spaghetti_garlic_nizaya()
     {
-        name = "garlic-and-oil nizaya";
-        desc = "A lizard adaptation of the Italian pasta dish, aglio e olio, made with nizaya pasta.";
+        name = Tt.obj_item_food_spaghetti_garlic_nizaya.Text;
+        desc = Tt.obj_item_food_spaghetti_garlic_nizaya__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "garlic_nizaya";
         foodtypes = 32770;
@@ -8894,8 +8895,8 @@ public partial class obj_item_food_spaghetti_demit_nizaya : obj_item_food_spaghe
     // tg: code/modules/food_and_drinks/food/lizard.dm:406
     public obj_item_food_spaghetti_demit_nizaya()
     {
-        name = "demit nizaya";
-        desc = "A sweet, creamy nizaya pasta dish made with korta milk and nectar.";
+        name = Tt.obj_item_food_spaghetti_demit_nizaya.Text;
+        desc = Tt.obj_item_food_spaghetti_demit_nizaya__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "demit_nizaya";
         foodtypes = 33282;
@@ -8918,8 +8919,8 @@ public partial class obj_item_food_spaghetti_mushroom_nizaya : obj_item_food_spa
     // tg: code/modules/food_and_drinks/food/lizard.dm:420
     public obj_item_food_spaghetti_mushroom_nizaya()
     {
-        name = "mushroom nizaya";
-        desc = "A nizaya pasta dish made with seraka mushrooms and quality oil. Has a pronounced nutty flavour.";
+        name = Tt.obj_item_food_spaghetti_mushroom_nizaya.Text;
+        desc = Tt.obj_item_food_spaghetti_mushroom_nizaya__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "mushroom_nizaya";
         foodtypes = 32770;
@@ -8942,8 +8943,8 @@ public partial class obj_item_food_spaghetti_rawnoodles : obj_item_food_spaghett
     // tg: code/modules/food_and_drinks/food/martian.dm:149
     public obj_item_food_spaghetti_rawnoodles()
     {
-        name = "fresh noodles";
-        desc = "Rice noodles, made fresh. Remember, there is no secret ingredient.";
+        name = Tt.obj_item_food_spaghetti_rawnoodles.Text;
+        desc = Tt.obj_item_food_spaghetti_rawnoodles__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "raw_noodles";
         foodtypes = 16;
@@ -8966,8 +8967,8 @@ public partial class obj_item_food_spaghetti_boilednoodles : obj_item_food_spagh
     // tg: code/modules/food_and_drinks/food/martian.dm:162
     public obj_item_food_spaghetti_boilednoodles()
     {
-        name = "cooked noodles";
-        desc = "Cooked fresh to order.";
+        name = Tt.obj_item_food_spaghetti_boilednoodles.Text;
+        desc = Tt.obj_item_food_spaghetti_boilednoodles__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "cooked_noodles";
         foodtypes = 16;
@@ -8990,8 +8991,8 @@ public partial class obj_item_food_spaghetti_ramen_dry : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/martian.dm:174
     public obj_item_food_spaghetti_ramen_dry()
     {
-        name = "dry space ramen";
-        desc = "Compressed dehydrated noodles.";
+        name = Tt.obj_item_food_spaghetti_ramen_dry.Text;
+        desc = Tt.obj_item_food_spaghetti_ramen_dry__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "raw_ramen";
         foodtypes = 16;
@@ -9014,8 +9015,8 @@ public partial class obj_item_food_spaghetti_ramen_beef : obj_item_food_spaghett
     // tg: code/modules/food_and_drinks/food/martian.dm:187
     public obj_item_food_spaghetti_ramen_beef()
     {
-        name = "beef space ramen";
-        desc = "Steaming springy noodles dripping with rich artificial beef broth. Somehow both comforting and vaguely chemical.";
+        name = Tt.obj_item_food_spaghetti_ramen_beef.Text;
+        desc = Tt.obj_item_food_spaghetti_ramen_beef__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "cooked_ramen";
         foodtypes = 16;
@@ -9038,8 +9039,8 @@ public partial class obj_item_food_spaghetti_raw
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:23
     public obj_item_food_spaghetti_raw()
     {
-        name = "spaghetti";
-        desc = "Now that's a nic'e pasta!";
+        name = Tt.obj_item_food_spaghetti_raw.Text;
+        desc = Tt.obj_item_food_spaghetti_raw__desc.Text;
         icon_state = "spaghetti";
         crafting_complexity = 1;
     }
@@ -9059,8 +9060,8 @@ public partial class obj_item_food_spaghetti_boiledspaghetti
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:36
     public obj_item_food_spaghetti_boiledspaghetti()
     {
-        name = "boiled spaghetti";
-        desc = "A plain dish of noodles, this needs more ingredients.";
+        name = Tt.obj_item_food_spaghetti_boiledspaghetti.Text;
+        desc = Tt.obj_item_food_spaghetti_boiledspaghetti__desc.Text;
         icon_state = "spaghettiboiled";
         crafting_complexity = 1;
     }
@@ -9080,8 +9081,8 @@ public partial class obj_item_food_spaghetti_pastatomato : obj_item_food_spaghet
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:50
     public obj_item_food_spaghetti_pastatomato()
     {
-        name = "spaghetti";
-        desc = "Spaghetti and crushed tomatoes. Just like your abusive father used to make!";
+        name = Tt.obj_item_food_spaghetti_pastatomato.Text;
+        desc = Tt.obj_item_food_spaghetti_pastatomato__desc.Text;
         icon_state = "pastatomato";
         bite_consumption = 4;
         foodtypes = 18;
@@ -9104,8 +9105,8 @@ public partial class obj_item_food_spaghetti_pastatomato_soulful : obj_item_food
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:64
     public obj_item_food_spaghetti_pastatomato_soulful()
     {
-        name = "soul food";
-        desc = "Just how mom used to make it.";
+        name = Tt.obj_item_food_spaghetti_pastatomato_soulful.Text;
+        desc = Tt.obj_item_food_spaghetti_pastatomato_soulful__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:66
@@ -9124,8 +9125,8 @@ public partial class obj_item_food_spaghetti_copypasta : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:79
     public obj_item_food_spaghetti_copypasta()
     {
-        name = "copypasta";
-        desc = "You probably shouldn't try this, you always hear people talking about how bad it is...";
+        name = Tt.obj_item_food_spaghetti_copypasta.Text;
+        desc = Tt.obj_item_food_spaghetti_copypasta__desc.Text;
         icon_state = "copypasta";
         bite_consumption = 4;
         foodtypes = 18;
@@ -9148,8 +9149,8 @@ public partial class obj_item_food_spaghetti_meatballspaghetti : obj_item_food_s
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:93
     public obj_item_food_spaghetti_meatballspaghetti()
     {
-        name = "spaghetti and meatballs";
-        desc = "Now that's a nic'e meatball!";
+        name = Tt.obj_item_food_spaghetti_meatballspaghetti.Text;
+        desc = Tt.obj_item_food_spaghetti_meatballspaghetti__desc.Text;
         icon_state = "meatballspaghetti";
         foodtypes = 17;
         crafting_complexity = 2;
@@ -9172,8 +9173,8 @@ public partial class obj_item_food_spaghetti_spesslaw : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:107
     public obj_item_food_spaghetti_spesslaw()
     {
-        name = "spesslaw";
-        desc = "A lawyers favourite.";
+        name = Tt.obj_item_food_spaghetti_spesslaw.Text;
+        desc = Tt.obj_item_food_spaghetti_spesslaw__desc.Text;
         icon_state = "spesslaw";
         foodtypes = 17;
         crafting_complexity = 2;
@@ -9196,8 +9197,8 @@ public partial class obj_item_food_spaghetti_chowmein : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:121
     public obj_item_food_spaghetti_chowmein()
     {
-        name = "chow mein";
-        desc = "A nice mix of noodles and fried vegetables.";
+        name = Tt.obj_item_food_spaghetti_chowmein.Text;
+        desc = Tt.obj_item_food_spaghetti_chowmein__desc.Text;
         icon_state = "chowmein";
         foodtypes = 19;
         crafting_complexity = 3;
@@ -9220,8 +9221,8 @@ public partial class obj_item_food_spaghetti_beefnoodle : obj_item_food_spaghett
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:135
     public obj_item_food_spaghetti_beefnoodle()
     {
-        name = "beef noodle";
-        desc = "Nutritious, beefy and noodly.";
+        name = Tt.obj_item_food_spaghetti_beefnoodle.Text;
+        desc = Tt.obj_item_food_spaghetti_beefnoodle__desc.Text;
         icon_state = "beefnoodle";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 19;
@@ -9245,8 +9246,8 @@ public partial class obj_item_food_spaghetti_butternoodles : obj_item_food_spagh
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:151
     public obj_item_food_spaghetti_butternoodles()
     {
-        name = "butter noodles";
-        desc = "Noodles covered in savory butter. Simple and slippery, but delicious.";
+        name = Tt.obj_item_food_spaghetti_butternoodles.Text;
+        desc = Tt.obj_item_food_spaghetti_butternoodles__desc.Text;
         icon_state = "butternoodles";
         foodtypes = 80;
         crafting_complexity = 2;
@@ -9268,8 +9269,8 @@ public partial class obj_item_food_spaghetti_mac_n_cheese : obj_item_food_spaghe
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:163
     public obj_item_food_spaghetti_mac_n_cheese()
     {
-        name = "mac n' cheese";
-        desc = "Made the proper way with only the finest cheese and breadcrumbs. And yet, it can't scratch the same itch as Ready-Donk.";
+        name = Tt.obj_item_food_spaghetti_mac_n_cheese.Text;
+        desc = Tt.obj_item_food_spaghetti_mac_n_cheese__desc.Text;
         icon_state = "mac_n_cheese";
         foodtypes = 80;
         crafting_complexity = 4;
@@ -9291,8 +9292,8 @@ public partial class obj_item_food_spaghetti_shoyu_tonkotsu_ramen : obj_item_foo
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:175
     public obj_item_food_spaghetti_shoyu_tonkotsu_ramen()
     {
-        name = "shoyu tonkotsu ramen";
-        desc = "A simple ramen made of meat, egg, onion, and a sheet of seaweed.";
+        name = Tt.obj_item_food_spaghetti_shoyu_tonkotsu_ramen.Text;
+        desc = Tt.obj_item_food_spaghetti_shoyu_tonkotsu_ramen__desc.Text;
         icon_state = "shoyu_tonkotsu_ramen";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 2097171;
@@ -9316,8 +9317,8 @@ public partial class obj_item_food_spaghetti_kitakata_ramen : obj_item_food_spag
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:190
     public obj_item_food_spaghetti_kitakata_ramen()
     {
-        name = "kitakata ramen";
-        desc = "A hearty ramen composed of meat, mushrooms, onion, and garlic. Often given to the sick to comfort them";
+        name = Tt.obj_item_food_spaghetti_kitakata_ramen.Text;
+        desc = Tt.obj_item_food_spaghetti_kitakata_ramen__desc.Text;
         icon_state = "kitakata_ramen";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 19;
@@ -9341,8 +9342,8 @@ public partial class obj_item_food_spaghetti_kitsune_udon : obj_item_food_spaghe
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:205
     public obj_item_food_spaghetti_kitsune_udon()
     {
-        name = "kitsune udon";
-        desc = "A vegetarian udon made of fried tofu and onions, made sweet and savory with sugar and soy sauce. The name comes from an old folktale about a fox enjoying fried tofu.";
+        name = Tt.obj_item_food_spaghetti_kitsune_udon.Text;
+        desc = Tt.obj_item_food_spaghetti_kitsune_udon__desc.Text;
         icon_state = "kitsune_udon";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 18;
@@ -9365,8 +9366,8 @@ public partial class obj_item_food_spaghetti_nikujaga : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:219
     public obj_item_food_spaghetti_nikujaga()
     {
-        name = "nikujaga";
-        desc = "A delightful Japanese stew of noodles, onions, potatoes, and meat with mixed vegetables.";
+        name = Tt.obj_item_food_spaghetti_nikujaga.Text;
+        desc = Tt.obj_item_food_spaghetti_nikujaga__desc.Text;
         icon_state = "nikujaga";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 19;
@@ -9390,8 +9391,8 @@ public partial class obj_item_food_spaghetti_pho : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:234
     public obj_item_food_spaghetti_pho()
     {
-        name = "pho";
-        desc = "A Vietnamese dish made of noodles, vegetables, herbs, and meat. Makes for a very popular street food.";
+        name = Tt.obj_item_food_spaghetti_pho.Text;
+        desc = Tt.obj_item_food_spaghetti_pho__desc.Text;
         icon_state = "pho";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 19;
@@ -9415,8 +9416,8 @@ public partial class obj_item_food_spaghetti_pad_thai : obj_item_food_spaghetti
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:249
     public obj_item_food_spaghetti_pad_thai()
     {
-        name = "pad thai";
-        desc = "A stir-fried noodle dish popular in Thailand made of peanuts, tofu, lime, and onions.";
+        name = Tt.obj_item_food_spaghetti_pad_thai.Text;
+        desc = Tt.obj_item_food_spaghetti_pad_thai__desc.Text;
         icon_state = "pad_thai";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 32818;
@@ -9439,8 +9440,8 @@ public partial class obj_item_food_spaghetti_carbonara
     // tg: code/modules/food_and_drinks/food/spaghetti.dm:263
     public obj_item_food_spaghetti_carbonara()
     {
-        name = "spaghetti carbonara";
-        desc = "Silky eggs, crispy pork, cheesy bliss. Mamma mia!";
+        name = Tt.obj_item_food_spaghetti_carbonara.Text;
+        desc = Tt.obj_item_food_spaghetti_carbonara__desc.Text;
         icon_state = "carbonara";
         foodtypes = 2097233;
         crafting_complexity = 4;
@@ -9466,8 +9467,8 @@ public partial class obj_item_food_rootdough
     // tg: code/modules/food_and_drinks/food/lizard.dm:435
     public obj_item_food_rootdough()
     {
-        name = "root dough";
-        desc = "A root based dough, made with nuts and tubers. Used in a wide range of Tiziran cooking.";
+        name = Tt.obj_item_food_rootdough.Text;
+        desc = Tt.obj_item_food_rootdough__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "rootdough";
         w_class = 2;
@@ -9491,7 +9492,7 @@ public partial class obj_item_food_rootdough_egg : obj_item_food_rootdough
     // tg: code/modules/food_and_drinks/food/lizard.dm:454
     public obj_item_food_rootdough_egg()
     {
-        desc = "A root based dough, made with nuts, tubers and eggs. Used in a wide range of Tiziran cooking.";
+        desc = Tt.obj_item_food_rootdough_egg__desc.Text;
         foodtypes = 32771;
         bread_type = typeof(obj_item_food_bread_root_egg);
         flat_type = typeof(obj_item_food_flatrootdough_egg);
@@ -9508,8 +9509,8 @@ public partial class obj_item_food_flatrootdough
     // tg: code/modules/food_and_drinks/food/lizard.dm:460
     public obj_item_food_flatrootdough()
     {
-        name = "flat rootdough";
-        desc = "Flattened rootdough, ready to be made into a flatbread, or cut into segments.";
+        name = Tt.obj_item_food_flatrootdough.Text;
+        desc = Tt.obj_item_food_flatrootdough__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "flat_rootdough";
         foodtypes = 32770;
@@ -9548,8 +9549,8 @@ public partial class obj_item_food_rootdoughslice
     // tg: code/modules/food_and_drinks/food/lizard.dm:483
     public obj_item_food_rootdoughslice()
     {
-        name = "rootdough ball";
-        desc = "A ball of root dough. Perfect for making pasta or rolls.";
+        name = Tt.obj_item_food_rootdoughslice.Text;
+        desc = Tt.obj_item_food_rootdoughslice__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "rootdough_slice";
         w_class = 2;
@@ -9586,8 +9587,8 @@ public partial class obj_item_food_root_flatbread : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:509
     public obj_item_food_root_flatbread()
     {
-        name = "root flatbread";
-        desc = "A plain grilled root flatbread. Can be topped with a variety of foods that lizards like to eat.";
+        name = Tt.obj_item_food_root_flatbread.Text;
+        desc = Tt.obj_item_food_root_flatbread__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "root_flatbread";
         foodtypes = 32770;
@@ -9621,8 +9622,8 @@ public partial class obj_item_food_rootroll : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:522
     public obj_item_food_rootroll()
     {
-        name = "rootroll";
-        desc = "A dense, chewy roll, made from roots. A nice companion to a bowl of soup.";
+        name = Tt.obj_item_food_rootroll.Text;
+        desc = Tt.obj_item_food_rootroll__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "rootroll";
         w_class = 2;
@@ -9663,8 +9664,8 @@ public partial class obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:3
     public obj_item_food_pizza()
     {
-        name = "bugged pizza";
-        desc = "This pizza should not be.";
+        name = Tt.obj_item_food_pizza.Text;
+        desc = Tt.obj_item_food_pizza__desc.Text;
         icon = Dm.resource("icons/obj/food/pizza.dmi");
         abstract_type = typeof(obj_item_food_pizza);
         w_class = 3;
@@ -9705,8 +9706,8 @@ public partial class obj_item_food_pizza_flatbread_rustic : obj_item_food_pizza_
     // tg: code/modules/food_and_drinks/food/lizard.dm:582
     public obj_item_food_pizza_flatbread_rustic()
     {
-        name = "rustic flatbread";
-        desc = "A simple Tiziran country dish, popular as a side to meat or fish dishes. Topped with herbs and oil.";
+        name = Tt.obj_item_food_pizza_flatbread_rustic.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_rustic__desc.Text;
         icon_state = "rustic_flatbread";
         foodtypes = 32770;
         boxtag = "Tiziran Flatbread";
@@ -9729,8 +9730,8 @@ public partial class obj_item_food_pizza_flatbread_italic : obj_item_food_pizza_
     // tg: code/modules/food_and_drinks/food/lizard.dm:596
     public obj_item_food_pizza_flatbread_italic()
     {
-        name = Dm.text("\\improper Italic flatbread");
-        desc = "The introduction of human foods to Tizira led to an advancement in lizard cooking- the Italic flatbread is now a common sight on the menus of takeout stores on the planet.";
+        name = Tt.obj_item_food_pizza_flatbread_italic.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_italic__desc.Text;
         icon_state = "italic_flatbread";
         foodtypes = 32771;
         boxtag = "Italic Flatbread";
@@ -9754,8 +9755,8 @@ public partial class obj_item_food_pizza_flatbread_imperial : obj_item_food_pizz
     // tg: code/modules/food_and_drinks/food/lizard.dm:611
     public obj_item_food_pizza_flatbread_imperial()
     {
-        name = Dm.text("\\improper Imperial flatbread");
-        desc = "A flatbread topped with pate, pickled vegetables, and cubed headcheese. Not very suited to anyone's tastes but the lizards.";
+        name = Tt.obj_item_food_pizza_flatbread_imperial.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_imperial__desc.Text;
         icon_state = "imperial_flatbread";
         foodtypes = 557059;
         boxtag = "Imperial Victory Flatbread";
@@ -9779,8 +9780,8 @@ public partial class obj_item_food_pizza_flatbread_rawmeat : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/lizard.dm:626
     public obj_item_food_pizza_flatbread_rawmeat()
     {
-        name = "meatlovers flatbread";
-        desc = "Oddly enough, this Tiziran dish is actually a favorite of some health-minded humans.";
+        name = Tt.obj_item_food_pizza_flatbread_rawmeat.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_rawmeat__desc.Text;
         icon_state = "rawmeat_flatbread";
         foodtypes = 32775;
         crafting_complexity = 3;
@@ -9803,8 +9804,8 @@ public partial class obj_item_food_pizza_flatbread_stinging : obj_item_food_pizz
     // tg: code/modules/food_and_drinks/food/lizard.dm:639
     public obj_item_food_pizza_flatbread_stinging()
     {
-        name = Dm.text("\\improper Stinging flatbread");
-        desc = "The electric mix of jellyfish and bee larva makes for a flavor sensation that leaves you asking for more!";
+        name = Tt.obj_item_food_pizza_flatbread_stinging.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_stinging__desc.Text;
         icon_state = "stinging_flatbread";
         foodtypes = 884739;
         crafting_complexity = 3;
@@ -9826,8 +9827,8 @@ public partial class obj_item_food_pizza_flatbread_zmorgast : obj_item_food_pizz
     // tg: code/modules/food_and_drinks/food/lizard.dm:652
     public obj_item_food_pizza_flatbread_zmorgast()
     {
-        name = Dm.text("\\improper Zmorgast flatbread");
-        desc = "A Tiziran spin on the original Swedish sandwich cake, the Zmorgast is a common dish at family gatherings.";
+        name = Tt.obj_item_food_pizza_flatbread_zmorgast.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_zmorgast__desc.Text;
         icon_state = "zmorgast_flatbread";
         foodtypes = 2129923;
         crafting_complexity = 3;
@@ -9849,8 +9850,8 @@ public partial class obj_item_food_pizza_flatbread_fish : obj_item_food_pizza_fl
     // tg: code/modules/food_and_drinks/food/lizard.dm:665
     public obj_item_food_pizza_flatbread_fish()
     {
-        name = Dm.text("\\improper BBQ fish flatbread");
-        desc = "Superengine delamination, clown ops, too cold outside, I just want to grill for Tizira's sake!";
+        name = Tt.obj_item_food_pizza_flatbread_fish.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_fish__desc.Text;
         icon_state = "fish_flatbread";
         foodtypes = 98306;
         crafting_complexity = 4;
@@ -9872,8 +9873,8 @@ public partial class obj_item_food_pizza_flatbread_mushroom : obj_item_food_pizz
     // tg: code/modules/food_and_drinks/food/lizard.dm:678
     public obj_item_food_pizza_flatbread_mushroom()
     {
-        name = "mushroom and tomato flatbread";
-        desc = "A simple alternative to the Italic flatbread, for when you've already filled up on meat elsewhere.";
+        name = Tt.obj_item_food_pizza_flatbread_mushroom.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_mushroom__desc.Text;
         icon_state = "mushroom_flatbread";
         foodtypes = 32770;
         crafting_complexity = 4;
@@ -9895,8 +9896,8 @@ public partial class obj_item_food_pizza_flatbread_nutty : obj_item_food_pizza_f
     // tg: code/modules/food_and_drinks/food/lizard.dm:690
     public obj_item_food_pizza_flatbread_nutty()
     {
-        name = "nut paste flatbread";
-        desc = "Modern advances in cuisine now allow for a double helping of the delicious taste of korta nuts, both as the base and as a topping on this flatbread.";
+        name = Tt.obj_item_food_pizza_flatbread_nutty.Text;
+        desc = Tt.obj_item_food_pizza_flatbread_nutty__desc.Text;
         icon_state = "nutty_flatbread";
         foodtypes = 32768;
         crafting_complexity = 3;
@@ -9918,8 +9919,8 @@ public partial class obj_item_food_pizza_mothic_margherita : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/moth.dm:557
     public obj_item_food_pizza_mothic_margherita()
     {
-        name = "mothic margherita pizza";
-        desc = "A key characteristic of mothic pizza is that it's sold by weight- single slices are available for discretionary credits, while a meal ticket can buy a whole pie.";
+        name = Tt.obj_item_food_pizza_mothic_margherita.Text;
+        desc = Tt.obj_item_food_pizza_mothic_margherita__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "margherita_pizza";
         foodtypes = 82;
@@ -9944,8 +9945,8 @@ public partial class obj_item_food_pizza_mothic_firecracker : obj_item_food_pizz
     // tg: code/modules/food_and_drinks/food/moth.dm:602
     public obj_item_food_pizza_mothic_firecracker()
     {
-        name = "mothic firecracker pizza";
-        desc = "They're not kidding when they call this a hot pizza pie.";
+        name = Tt.obj_item_food_pizza_mothic_firecracker.Text;
+        desc = Tt.obj_item_food_pizza_mothic_firecracker__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "firecracker_pizza";
         foodtypes = 82;
@@ -9970,8 +9971,8 @@ public partial class obj_item_food_pizza_mothic_five_cheese : obj_item_food_pizz
     // tg: code/modules/food_and_drinks/food/moth.dm:647
     public obj_item_food_pizza_mothic_five_cheese()
     {
-        name = "mothic five-cheese pizza";
-        desc = "A favourite amongst mice, rats, and English inventors.";
+        name = Tt.obj_item_food_pizza_mothic_five_cheese.Text;
+        desc = Tt.obj_item_food_pizza_mothic_five_cheese__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "five_cheese_pizza";
         foodtypes = 82;
@@ -9996,8 +9997,8 @@ public partial class obj_item_food_pizza_mothic_white_pie : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/moth.dm:691
     public obj_item_food_pizza_mothic_white_pie()
     {
-        name = "mothic white-pie pizza";
-        desc = "You say to-may-to, I say to-mah-to, and we put neither on this pizza.";
+        name = Tt.obj_item_food_pizza_mothic_white_pie.Text;
+        desc = Tt.obj_item_food_pizza_mothic_white_pie__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "white_pie_pizza";
         foodtypes = 82;
@@ -10022,8 +10023,8 @@ public partial class obj_item_food_pizza_mothic_pesto : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/moth.dm:735
     public obj_item_food_pizza_mothic_pesto()
     {
-        name = "mothic pesto pizza";
-        desc = "Green as the grass in the garden. Not that there's many of those on mothic ships.";
+        name = Tt.obj_item_food_pizza_mothic_pesto.Text;
+        desc = Tt.obj_item_food_pizza_mothic_pesto__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "pesto_pizza";
         foodtypes = 32850;
@@ -10048,8 +10049,8 @@ public partial class obj_item_food_pizza_mothic_garlic : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/moth.dm:779
     public obj_item_food_pizza_mothic_garlic()
     {
-        name = "mothic garlic pizzabread";
-        desc = "The best food in the galaxy, hands down.";
+        name = Tt.obj_item_food_pizza_mothic_garlic.Text;
+        desc = Tt.obj_item_food_pizza_mothic_garlic__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "garlic_pizza";
         foodtypes = 82;
@@ -10074,8 +10075,8 @@ public partial class obj_item_food_pizza_custom : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:136
     public obj_item_food_pizza_custom()
     {
-        name = "pizza";
-        desc = "A fancy custom pizza.";
+        name = Tt.obj_item_food_pizza_custom.Text;
+        desc = Tt.obj_item_food_pizza_custom__desc.Text;
         icon_state = "pizzamargherita";
         slice_type = typeof(obj_item_food_pizzaslice_custom);
     }
@@ -10088,8 +10089,8 @@ public partial class obj_item_food_pizza_margherita : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:147
     public obj_item_food_pizza_margherita()
     {
-        name = "pizza margherita";
-        desc = "The most cheezy pizza in galaxy.";
+        name = Tt.obj_item_food_pizza_margherita.Text;
+        desc = Tt.obj_item_food_pizza_margherita__desc.Text;
         icon_state = "pizzamargherita";
         foodtypes = 82;
         slice_type = typeof(obj_item_food_pizzaslice_margherita);
@@ -10113,7 +10114,7 @@ public partial class obj_item_food_pizza_margherita_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:163
     public obj_item_food_pizza_margherita_raw()
     {
-        name = "raw pizza margherita";
+        name = Tt.obj_item_food_pizza_margherita_raw.Text;
         icon_state = "pizzamargherita_raw";
         foodtypes = 86;
         slice_type = null;
@@ -10139,8 +10140,8 @@ public partial class obj_item_food_pizza_meat : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:193
     public obj_item_food_pizza_meat()
     {
-        name = "meatpizza";
-        desc = "Greasy pizza with delicious meat.";
+        name = Tt.obj_item_food_pizza_meat.Text;
+        desc = Tt.obj_item_food_pizza_meat__desc.Text;
         icon_state = "meatpizza";
         foodtypes = 83;
         slice_type = typeof(obj_item_food_pizzaslice_meat);
@@ -10164,7 +10165,7 @@ public partial class obj_item_food_pizza_meat_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:209
     public obj_item_food_pizza_meat_raw()
     {
-        name = "raw meatpizza";
+        name = Tt.obj_item_food_pizza_meat_raw.Text;
         icon_state = "meatpizza_raw";
         foodtypes = 87;
         slice_type = null;
@@ -10178,8 +10179,8 @@ public partial class obj_item_food_pizza_mushroom : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:249
     public obj_item_food_pizza_mushroom()
     {
-        name = "mushroom pizza";
-        desc = "Very special pizza.";
+        name = Tt.obj_item_food_pizza_mushroom.Text;
+        desc = Tt.obj_item_food_pizza_mushroom__desc.Text;
         icon_state = "mushroompizza";
         foodtypes = 82;
         slice_type = typeof(obj_item_food_pizzaslice_mushroom);
@@ -10203,7 +10204,7 @@ public partial class obj_item_food_pizza_mushroom_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:264
     public obj_item_food_pizza_mushroom_raw()
     {
-        name = "raw mushroom pizza";
+        name = Tt.obj_item_food_pizza_mushroom_raw.Text;
         icon_state = "mushroompizza_raw";
         foodtypes = 86;
         slice_type = null;
@@ -10217,8 +10218,8 @@ public partial class obj_item_food_pizza_vegetable : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:282
     public obj_item_food_pizza_vegetable()
     {
-        name = "vegetable pizza";
-        desc = "No one of Tomatoes Sapiens were harmed during making this pizza.";
+        name = Tt.obj_item_food_pizza_vegetable.Text;
+        desc = Tt.obj_item_food_pizza_vegetable__desc.Text;
         icon_state = "vegetablepizza";
         foodtypes = 82;
         slice_type = typeof(obj_item_food_pizzaslice_vegetable);
@@ -10242,7 +10243,7 @@ public partial class obj_item_food_pizza_vegetable_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:297
     public obj_item_food_pizza_vegetable_raw()
     {
-        name = "raw vegetable pizza";
+        name = Tt.obj_item_food_pizza_vegetable_raw.Text;
         icon_state = "vegetablepizza_raw";
         foodtypes = 86;
         slice_type = null;
@@ -10257,8 +10258,8 @@ public partial class obj_item_food_pizza_donkpocket : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:315
     public obj_item_food_pizza_donkpocket()
     {
-        name = "donkpocket pizza";
-        desc = "Who thought this would be a good idea?";
+        name = Tt.obj_item_food_pizza_donkpocket.Text;
+        desc = Tt.obj_item_food_pizza_donkpocket__desc.Text;
         icon_state = "donkpocketpizza";
         foodtypes = 90;
         slice_type = typeof(obj_item_food_pizzaslice_donkpocket);
@@ -10283,7 +10284,7 @@ public partial class obj_item_food_pizza_donkpocket_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:333
     public obj_item_food_pizza_donkpocket_raw()
     {
-        name = "raw donkpocket pizza";
+        name = Tt.obj_item_food_pizza_donkpocket_raw.Text;
         icon_state = "donkpocketpizza_raw";
         foodtypes = 94;
         slice_type = null;
@@ -10297,8 +10298,8 @@ public partial class obj_item_food_pizza_dank : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:350
     public obj_item_food_pizza_dank()
     {
-        name = "dank pizza";
-        desc = "The hippie's pizza of choice.";
+        name = Tt.obj_item_food_pizza_dank.Text;
+        desc = Tt.obj_item_food_pizza_dank__desc.Text;
         icon_state = "dankpizza";
         foodtypes = 82;
         slice_type = typeof(obj_item_food_pizzaslice_dank);
@@ -10322,7 +10323,7 @@ public partial class obj_item_food_pizza_dank_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:366
     public obj_item_food_pizza_dank_raw()
     {
-        name = "raw dank pizza";
+        name = Tt.obj_item_food_pizza_dank_raw.Text;
         icon_state = "dankpizza_raw";
         foodtypes = 86;
         slice_type = null;
@@ -10336,8 +10337,8 @@ public partial class obj_item_food_pizza_sassysage : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:382
     public obj_item_food_pizza_sassysage()
     {
-        name = "sassysage pizza";
-        desc = "You can almost taste the sassiness.";
+        name = Tt.obj_item_food_pizza_sassysage.Text;
+        desc = Tt.obj_item_food_pizza_sassysage__desc.Text;
         icon_state = "sassysagepizza";
         foodtypes = 83;
         slice_type = typeof(obj_item_food_pizzaslice_sassysage);
@@ -10362,7 +10363,7 @@ public partial class obj_item_food_pizza_sassysage_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:399
     public obj_item_food_pizza_sassysage_raw()
     {
-        name = "raw sassysage pizza";
+        name = Tt.obj_item_food_pizza_sassysage_raw.Text;
         icon_state = "sassysagepizza_raw";
         foodtypes = 87;
         slice_type = null;
@@ -10376,8 +10377,8 @@ public partial class obj_item_food_pizza_pineapple : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:416
     public obj_item_food_pizza_pineapple()
     {
-        name = Dm.text("\\improper Hawaiian pizza");
-        desc = "The pizza equivalent of Einstein's riddle.";
+        name = Tt.obj_item_food_pizza_pineapple.Text;
+        desc = Tt.obj_item_food_pizza_pineapple__desc.Text;
         icon_state = "pineapplepizza";
         foodtypes = 4211;
         slice_type = typeof(obj_item_food_pizzaslice_pineapple);
@@ -10402,7 +10403,7 @@ public partial class obj_item_food_pizza_pineapple_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:434
     public obj_item_food_pizza_pineapple_raw()
     {
-        name = "raw Hawaiian pizza";
+        name = Tt.obj_item_food_pizza_pineapple_raw.Text;
         icon_state = "pineapplepizza_raw";
         foodtypes = 4215;
         slice_type = null;
@@ -10416,8 +10417,8 @@ public partial class obj_item_food_pizza_arnold
     // tg: code/modules/food_and_drinks/food/pizza.dm:478
     public obj_item_food_pizza_arnold()
     {
-        name = Dm.text("\\improper Arnold pizza");
-        desc = "Hello, you've reached Arnold's pizza shop. I'm not here now, I'm out killing pepperoni.";
+        name = Tt.obj_item_food_pizza_arnold.Text;
+        desc = Tt.obj_item_food_pizza_arnold__desc.Text;
         icon_state = "arnoldpizza";
         slice_type = typeof(obj_item_food_pizzaslice_arnold);
         boxtag = "9mm Pepperoni";
@@ -10442,7 +10443,7 @@ public partial class obj_item_food_pizza_arnold_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:496
     public obj_item_food_pizza_arnold_raw()
     {
-        name = "raw Arnold pizza";
+        name = Tt.obj_item_food_pizza_arnold_raw.Text;
         icon_state = "arnoldpizza_raw";
         foodtypes = 87;
         slice_type = null;
@@ -10456,8 +10457,8 @@ public partial class obj_item_food_pizza_energy : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/pizza.dm:574
     public obj_item_food_pizza_energy()
     {
-        name = "energy pizza";
-        desc = "You could probably power a RIPLEY with this. You should avoid eating this if you aren't an Ethereal.";
+        name = Tt.obj_item_food_pizza_energy.Text;
+        desc = Tt.obj_item_food_pizza_energy__desc.Text;
         icon_state = "energypizza";
         slice_type = typeof(obj_item_food_pizzaslice_energy);
         foodtypes = 2064;
@@ -10482,7 +10483,7 @@ public partial class obj_item_food_pizza_energy_raw
     // tg: code/modules/food_and_drinks/food/pizza.dm:589
     public obj_item_food_pizza_energy_raw()
     {
-        name = "raw energy pizza";
+        name = Tt.obj_item_food_pizza_energy_raw.Text;
         icon_state = "energypizza_raw";
         foodtypes = 2068;
         slice_type = null;
@@ -10496,8 +10497,8 @@ public partial class obj_item_food_emperor_roll : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:700
     public obj_item_food_emperor_roll()
     {
-        name = "emperor roll";
-        desc = "A popular sandwich on Tizira, named in honour of the Imperial family.";
+        name = Tt.obj_item_food_emperor_roll.Text;
+        desc = Tt.obj_item_food_emperor_roll__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "emperor_roll";
         foodtypes = 622595;
@@ -10523,8 +10524,8 @@ public partial class obj_item_food_honey_roll : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:717
     public obj_item_food_honey_roll()
     {
-        name = "honey sweetroll";
-        desc = "A sweetened rootroll with sliced fruit, enjoyed as a seasonal dessert on Tizira.";
+        name = Tt.obj_item_food_honey_roll.Text;
+        desc = Tt.obj_item_food_honey_roll__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "honey_roll";
         foodtypes = 32802;
@@ -10549,8 +10550,8 @@ public partial class obj_item_food_black_eggs : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:734
     public obj_item_food_black_eggs()
     {
-        name = "black scrambled eggs";
-        desc = "A country dish from rural Tizira. Made with eggs, blood, and foraged greens. Traditionally eaten with rootbread and a spicy sauce.";
+        name = Tt.obj_item_food_black_eggs.Text;
+        desc = Tt.obj_item_food_black_eggs__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "black_eggs";
         foodtypes = 2629633;
@@ -10574,8 +10575,8 @@ public partial class obj_item_food_patzikula : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:748
     public obj_item_food_patzikula()
     {
-        name = "patzikula";
-        desc = "A smooth and spicy tomato-based sauce topped with eggs and baked. Delicious.";
+        name = Tt.obj_item_food_patzikula.Text;
+        desc = Tt.obj_item_food_patzikula__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "patzikula";
         foodtypes = 2105347;
@@ -10599,8 +10600,8 @@ public partial class obj_item_food_sauerkraut : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:822
     public obj_item_food_sauerkraut()
     {
-        name = "sauerkraut";
-        desc = "Pickled cabbage, as made famous by Germans, and which has become common in lizard cooking, where it is known as Zauerkrat.";
+        name = Tt.obj_item_food_sauerkraut.Text;
+        desc = Tt.obj_item_food_sauerkraut__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "sauerkraut";
         foodtypes = 2;
@@ -10624,8 +10625,8 @@ public partial class obj_item_food_lizard_dumplings : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:833
     public obj_item_food_lizard_dumplings()
     {
-        name = Dm.text("\\improper Tiziran dumplings");
-        desc = "Mashed root vegetables, mixed with korta flour and boiled to produce a large, round and slightly spicy dumpling. Commonly eaten in soup.";
+        name = Tt.obj_item_food_lizard_dumplings.Text;
+        desc = Tt.obj_item_food_lizard_dumplings__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "lizard_dumplings";
         foodtypes = 32770;
@@ -10649,8 +10650,8 @@ public partial class obj_item_food_steeped_mushrooms : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:847
     public obj_item_food_steeped_mushrooms()
     {
-        name = "steeped seraka mushrooms";
-        desc = "Seraka mushrooms that have been steeped in alkaline water to remove the extract, thereby making them completely safe to consume.";
+        name = Tt.obj_item_food_steeped_mushrooms.Text;
+        desc = Tt.obj_item_food_steeped_mushrooms__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "steeped_mushrooms";
         foodtypes = 2;
@@ -10674,8 +10675,8 @@ public partial class obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/packaged.dm:5
     public obj_item_food_canned()
     {
-        name = "canned air";
-        desc = "If you ever wondered where air came from...";
+        name = Tt.obj_item_food_canned.Text;
+        desc = Tt.obj_item_food_canned__desc.Text;
         icon = Dm.resource("icons/obj/food/canned.dmi");
         icon_state = "peachcan";
         food_flags = 1;
@@ -10699,8 +10700,8 @@ public partial class obj_item_food_canned_jellyfish : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/lizard.dm:861
     public obj_item_food_canned_jellyfish()
     {
-        name = "canned gunner jellyfish";
-        desc = "A can of gunner jellyfish packed in brine. Contains a mild hallucinogen which is destroyed by cooking.";
+        name = Tt.obj_item_food_canned_jellyfish.Text;
+        desc = Tt.obj_item_food_canned_jellyfish__desc.Text;
         icon_state = "jellyfish";
         trash_type = typeof(obj_item_trash_can_food_jellyfish);
         foodtypes = 589824;
@@ -10723,8 +10724,8 @@ public partial class obj_item_food_canned_desert_snails : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/lizard.dm:875
     public obj_item_food_canned_desert_snails()
     {
-        name = "canned desert snails";
-        desc = "Giant snails from the Tiziran desert, packaged in brine. Shells included. Probably best not eaten raw, unless you're a lizard.";
+        name = Tt.obj_item_food_canned_desert_snails.Text;
+        desc = Tt.obj_item_food_canned_desert_snails__desc.Text;
         icon_state = "snails";
         trash_type = typeof(obj_item_trash_can_food_desert_snails);
         foodtypes = 524289;
@@ -10747,8 +10748,8 @@ public partial class obj_item_food_canned_larvae : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/lizard.dm:888
     public obj_item_food_canned_larvae()
     {
-        name = "canned bee larva";
-        desc = "A can of bee larva packaged in honey. Probably appetizing to someone.";
+        name = Tt.obj_item_food_canned_larvae.Text;
+        desc = Tt.obj_item_food_canned_larvae__desc.Text;
         icon_state = "larvae";
         trash_type = typeof(obj_item_trash_can_food_larvae);
         foodtypes = 786433;
@@ -10771,8 +10772,8 @@ public partial class obj_item_food_canned_beans : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/packaged.dm:41
     public obj_item_food_canned_beans()
     {
-        name = "tin of beans";
-        desc = "Musical fruit in a slightly less musical container.";
+        name = Tt.obj_item_food_canned_beans.Text;
+        desc = Tt.obj_item_food_canned_beans__desc.Text;
         icon_state = "beans";
         trash_type = typeof(obj_item_trash_can_food_beans);
         foodtypes = 2;
@@ -10795,8 +10796,8 @@ public partial class obj_item_food_canned_peaches : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/packaged.dm:55
     public obj_item_food_canned_peaches()
     {
-        name = "canned peaches";
-        desc = "Just a nice can of ripe peaches swimming in their own juices.";
+        name = Tt.obj_item_food_canned_peaches.Text;
+        desc = Tt.obj_item_food_canned_peaches__desc.Text;
         icon_state = "peachcan";
         trash_type = typeof(obj_item_trash_can_food_peaches);
         foodtypes = 544;
@@ -10818,8 +10819,8 @@ public partial class obj_item_food_canned_peaches_maint : obj_item_food_canned_p
     // tg: code/modules/food_and_drinks/food/packaged.dm:68
     public obj_item_food_canned_peaches_maint()
     {
-        name = "maintenance peaches";
-        desc = "I have a mouth and I must eat.";
+        name = Tt.obj_item_food_canned_peaches_maint.Text;
+        desc = Tt.obj_item_food_canned_peaches_maint__desc.Text;
         icon_state = "peachcanmaint";
         trash_type = typeof(obj_item_trash_can_food_peaches_maint);
         venue_value = 550;
@@ -10840,8 +10841,8 @@ public partial class obj_item_food_canned_tomatoes : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/packaged.dm:76
     public obj_item_food_canned_tomatoes()
     {
-        name = "canned San Marzano tomatoes";
-        desc = "A can of premium San Marzano tomatoes, from the hills of Southern Italy.";
+        name = Tt.obj_item_food_canned_tomatoes.Text;
+        desc = Tt.obj_item_food_canned_tomatoes__desc.Text;
         icon_state = "tomatoescan";
         trash_type = typeof(obj_item_trash_can_food_tomatoes);
         foodtypes = 2;
@@ -10863,8 +10864,8 @@ public partial class obj_item_food_canned_pine_nuts : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/packaged.dm:88
     public obj_item_food_canned_pine_nuts()
     {
-        name = "canned pine nuts";
-        desc = "A small can of pine nuts. Can be eaten on their own, if you're into that.";
+        name = Tt.obj_item_food_canned_pine_nuts.Text;
+        desc = Tt.obj_item_food_canned_pine_nuts__desc.Text;
         icon_state = "pinenutscan";
         trash_type = typeof(obj_item_trash_can_food_pine_nuts);
         foodtypes = 32768;
@@ -10887,8 +10888,8 @@ public partial class obj_item_food_canned_envirochow
     // tg: code/modules/food_and_drinks/food/packaged.dm:98
     public obj_item_food_canned_envirochow()
     {
-        name = "dog eat dog envirochow";
-        desc = "The first pet food product that is made fully sustainable by employing ancient British animal husbandry techniques.";
+        name = Tt.obj_item_food_canned_envirochow.Text;
+        desc = Tt.obj_item_food_canned_envirochow__desc.Text;
         icon_state = "envirochow";
         trash_type = typeof(obj_item_trash_can_food_envirochow);
         foodtypes = 1025;
@@ -10912,8 +10913,8 @@ public partial class obj_item_food_canned_squid_ink
     // tg: code/modules/food_and_drinks/food/packaged.dm:153
     public obj_item_food_canned_squid_ink()
     {
-        name = "canned squid ink";
-        desc = "An odd ingredient in typical cooking, squid ink lends a taste of the sea to any dish- while also dyeing it jet black in the process.";
+        name = Tt.obj_item_food_canned_squid_ink.Text;
+        desc = Tt.obj_item_food_canned_squid_ink__desc.Text;
         icon_state = "squidinkcan";
         trash_type = typeof(obj_item_trash_can_food_squid_ink);
         foodtypes = 65536;
@@ -10935,8 +10936,8 @@ public partial class obj_item_food_canned_chap
     // tg: code/modules/food_and_drinks/food/packaged.dm:179
     public obj_item_food_canned_chap()
     {
-        name = "can of CHAP";
-        desc = "CHAP: Chopped Ham And Pork. The classic American canned meat product that won a world war, then sent millions of servicemen home with heart congestion.";
+        name = Tt.obj_item_food_canned_chap.Text;
+        desc = Tt.obj_item_food_canned_chap__desc.Text;
         icon_state = "chapcan";
         trash_type = typeof(obj_item_trash_can_food_chap);
         foodtypes = 1;
@@ -10958,8 +10959,8 @@ public partial class obj_item_food_rootbread_peanut_butter_jelly : obj_item_food
     // tg: code/modules/food_and_drinks/food/lizard.dm:901
     public obj_item_food_rootbread_peanut_butter_jelly()
     {
-        name = "peanut butter and jelly rootwich";
-        desc = "A classic PB&J rootwich, just like the replicant that replaced your mom used to make.";
+        name = Tt.obj_item_food_rootbread_peanut_butter_jelly.Text;
+        desc = Tt.obj_item_food_rootbread_peanut_butter_jelly__desc.Text;
         icon_state = "peanutbutter-jelly";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 32802;
@@ -10982,8 +10983,8 @@ public partial class obj_item_food_rootbread_peanut_butter_banana : obj_item_foo
     // tg: code/modules/food_and_drinks/food/lizard.dm:915
     public obj_item_food_rootbread_peanut_butter_banana()
     {
-        name = "peanut butter and banana rootwich";
-        desc = "A peanut butter rootwich with banana slices mixed in, a good high protein treat.";
+        name = Tt.obj_item_food_rootbread_peanut_butter_banana.Text;
+        desc = Tt.obj_item_food_rootbread_peanut_butter_banana__desc.Text;
         icon_state = "peanutbutter-banana";
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         foodtypes = 32802;
@@ -11006,8 +11007,8 @@ public partial class obj_item_food_kimchi : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:3
     public obj_item_food_kimchi()
     {
-        name = "kimchi";
-        desc = "A classic Korean dish in the Martian style: shredded cabbage with chilli peppers, konbu, bonito, and a mix of spices.";
+        name = Tt.obj_item_food_kimchi.Text;
+        desc = Tt.obj_item_food_kimchi__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "kimchi";
         foodtypes = 2;
@@ -11031,8 +11032,8 @@ public partial class obj_item_food_inferno_kimchi : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:17
     public obj_item_food_inferno_kimchi()
     {
-        name = "inferno kimchi";
-        desc = "For when ordinary kimchi just can't scratch your itch for insane heat, inferno kimchi picks up the slack.";
+        name = Tt.obj_item_food_inferno_kimchi.Text;
+        desc = Tt.obj_item_food_inferno_kimchi__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "inferno_kimchi";
         foodtypes = 2;
@@ -11056,8 +11057,8 @@ public partial class obj_item_food_garlic_kimchi : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:31
     public obj_item_food_garlic_kimchi()
     {
-        name = "garlic kimchi";
-        desc = "A new twist on a classic formula- kimchi and garlic, finally together in perfect harmony.";
+        name = Tt.obj_item_food_garlic_kimchi.Text;
+        desc = Tt.obj_item_food_garlic_kimchi__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "garlic_kimchi";
         foodtypes = 2;
@@ -11081,8 +11082,8 @@ public partial class obj_item_food_surimi
     // tg: code/modules/food_and_drinks/food/martian.dm:46
     public obj_item_food_surimi()
     {
-        name = "surimi";
-        desc = "A portion of uncured fish surimi.";
+        name = Tt.obj_item_food_surimi.Text;
+        desc = Tt.obj_item_food_surimi__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "surimi";
         foodtypes = 65536;
@@ -11106,8 +11107,8 @@ public partial class obj_item_food_kamaboko
     // tg: code/modules/food_and_drinks/food/martian.dm:63
     public obj_item_food_kamaboko()
     {
-        name = "kamaboko";
-        desc = "A Japanese-style cured fishcake frequently used in snacks and ramen.";
+        name = Tt.obj_item_food_kamaboko.Text;
+        desc = Tt.obj_item_food_kamaboko__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "kamaboko_sunrise";
         foodtypes = 65536;
@@ -11131,8 +11132,8 @@ public partial class obj_item_food_kamaboko_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:86
     public obj_item_food_kamaboko_slice()
     {
-        name = "kamaboko slice";
-        desc = "A slice of fishcake. Goes good in ramen.";
+        name = Tt.obj_item_food_kamaboko_slice.Text;
+        desc = Tt.obj_item_food_kamaboko_slice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "kamaboko_slice";
         foodtypes = 65536;
@@ -11156,8 +11157,8 @@ public partial class obj_item_food_sambal : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:100
     public obj_item_food_sambal()
     {
-        name = "sambal";
-        desc = "A spice paste from Indonesia, used widely in cooking throughout South East Asia.";
+        name = Tt.obj_item_food_sambal.Text;
+        desc = Tt.obj_item_food_sambal__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "sambal";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -11182,8 +11183,8 @@ public partial class obj_item_food_katsu_fillet : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:115
     public obj_item_food_katsu_fillet()
     {
-        name = "katsu fillet";
-        desc = "Breaded and deep fried meat, used for a variety of dishes.";
+        name = Tt.obj_item_food_katsu_fillet.Text;
+        desc = Tt.obj_item_food_katsu_fillet__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "katsu_fillet";
         foodtypes = 145;
@@ -11208,8 +11209,8 @@ public partial class obj_item_food_rice_dough
     // tg: code/modules/food_and_drinks/food/martian.dm:131
     public obj_item_food_rice_dough()
     {
-        name = "rice dough";
-        desc = "A piece of dough made with equal parts rice flour and wheat flour, for a unique flavour.";
+        name = Tt.obj_item_food_rice_dough.Text;
+        desc = Tt.obj_item_food_rice_dough__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "rice_dough";
         foodtypes = 16;
@@ -11259,8 +11260,8 @@ public partial class obj_item_food_salad_hurricane_rice : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:228
     public obj_item_food_salad_hurricane_rice()
     {
-        name = "hurricane fried rice";
-        desc = "Inspired by nasi goreng, this piquant rice dish comes straight from Prospect, on Mars, and its night markets. It's named for its distinctive cooking style, where the frying rice is given lots of airtime while being flipped, mostly because it looks really cool for the customers.";
+        name = Tt.obj_item_food_salad_hurricane_rice.Text;
+        desc = Tt.obj_item_food_salad_hurricane_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "hurricane_rice";
         foodtypes = 2101299;
@@ -11285,8 +11286,8 @@ public partial class obj_item_food_salad_ikareis : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:262
     public obj_item_food_salad_ikareis()
     {
-        name = "ikareis";
-        desc = "A spicy rice dish made with squid-ink, peppers, onions, sausage, and flavourful chillis.";
+        name = Tt.obj_item_food_salad_ikareis.Text;
+        desc = Tt.obj_item_food_salad_ikareis__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "ikareis";
         foodtypes = 65555;
@@ -11311,8 +11312,8 @@ public partial class obj_item_food_salad_hawaiian_fried_rice : obj_item_food_sal
     // tg: code/modules/food_and_drinks/food/martian.dm:279
     public obj_item_food_salad_hawaiian_fried_rice()
     {
-        name = Dm.text("\\improper Hawaiian fried rice");
-        desc = "Not a traditional Hawaiian dish, Hawaiian fried rice instead utilises a pastiche of Hawaiian ingredients- including diced Chap and, controversially, pineapple. Purists are split on whether pineapple belongs in rice.";
+        name = Tt.obj_item_food_salad_hawaiian_fried_rice.Text;
+        desc = Tt.obj_item_food_salad_hawaiian_fried_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "hawaiian_fried_rice";
         foodtypes = 4147;
@@ -11336,8 +11337,8 @@ public partial class obj_item_food_salad_ketchup_fried_rice : obj_item_food_sala
     // tg: code/modules/food_and_drinks/food/martian.dm:294
     public obj_item_food_salad_ketchup_fried_rice()
     {
-        name = "ketchup fried rice";
-        desc = "A classic Japanese comfort food, made with sausage, veggies, worchestershire sauce, rice- oh, and of course, ketchup.";
+        name = Tt.obj_item_food_salad_ketchup_fried_rice.Text;
+        desc = Tt.obj_item_food_salad_ketchup_fried_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "ketchup_fried_rice";
         foodtypes = 19;
@@ -11362,8 +11363,8 @@ public partial class obj_item_food_salad_mediterranean_fried_rice : obj_item_foo
     // tg: code/modules/food_and_drinks/food/martian.dm:311
     public obj_item_food_salad_mediterranean_fried_rice()
     {
-        name = "mediterranean fried rice";
-        desc = "A strange take on the fried rice formula: herbs, cheese, olives, and of course, meatballs. Sorta like a hybrid of risotto and fried rice.";
+        name = Tt.obj_item_food_salad_mediterranean_fried_rice.Text;
+        desc = Tt.obj_item_food_salad_mediterranean_fried_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "mediterranean_fried_rice";
         foodtypes = 115;
@@ -11388,8 +11389,8 @@ public partial class obj_item_food_salad_egg_fried_rice
     // tg: code/modules/food_and_drinks/food/martian.dm:327
     public obj_item_food_salad_egg_fried_rice()
     {
-        name = "egg fried rice";
-        desc = "As simple as fried rice gets: rice, egg, soy sauce. Simple, elegant, and infinitely customisable.";
+        name = Tt.obj_item_food_salad_egg_fried_rice.Text;
+        desc = Tt.obj_item_food_salad_egg_fried_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "egg_fried_rice";
         foodtypes = 2097169;
@@ -11413,8 +11414,8 @@ public partial class obj_item_food_salad_bibimbap
     // tg: code/modules/food_and_drinks/food/martian.dm:345
     public obj_item_food_salad_bibimbap()
     {
-        name = "bibimbap";
-        desc = "A Korean dish consisting of rice and various toppings, served in a hot stone bowl.";
+        name = Tt.obj_item_food_salad_bibimbap.Text;
+        desc = Tt.obj_item_food_salad_bibimbap__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "bibimbap";
         foodtypes = 2097171;
@@ -11439,8 +11440,8 @@ public partial class obj_item_food_salad_bulgogi_noodles : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:367
     public obj_item_food_salad_bulgogi_noodles()
     {
-        name = "bulgogi noodles";
-        desc = "Korean barbecue meat served with noodles! Made with gochujang, for extra spicy flavour.";
+        name = Tt.obj_item_food_salad_bulgogi_noodles.Text;
+        desc = Tt.obj_item_food_salad_bulgogi_noodles__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "bulgogi_noodles";
         foodtypes = 51;
@@ -11465,8 +11466,8 @@ public partial class obj_item_food_salad_yakisoba_katsu : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:383
     public obj_item_food_salad_yakisoba_katsu()
     {
-        name = "yakisoba katsu";
-        desc = "Breaded and deep fried meat on a bed of fried noodles. Delicious, if unconventional.";
+        name = Tt.obj_item_food_salad_yakisoba_katsu.Text;
+        desc = Tt.obj_item_food_salad_yakisoba_katsu__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "yakisoba_katsu";
         foodtypes = 147;
@@ -11491,8 +11492,8 @@ public partial class obj_item_food_salad_martian_fried_noodles : obj_item_food_s
     // tg: code/modules/food_and_drinks/food/martian.dm:399
     public obj_item_food_salad_martian_fried_noodles()
     {
-        name = Dm.text("\\improper Martian fried noodles");
-        desc = "Fried noodles from the red planet. Martian cooking draws from many cultures, and these noodles are no exception- there's elements of Malay, Thai, Chinese, Korean and Japanese cuisine in here.";
+        name = Tt.obj_item_food_salad_martian_fried_noodles.Text;
+        desc = Tt.obj_item_food_salad_martian_fried_noodles__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "martian_fried_noodles";
         foodtypes = 2129939;
@@ -11517,8 +11518,8 @@ public partial class obj_item_food_salad_simple_fried_noodles
     // tg: code/modules/food_and_drinks/food/martian.dm:415
     public obj_item_food_salad_simple_fried_noodles()
     {
-        name = "simple fried noodles";
-        desc = "A simple yet delicious fried noodle dish, perfect for the creative chef to make whatever fried noodles they want.";
+        name = Tt.obj_item_food_salad_simple_fried_noodles.Text;
+        desc = Tt.obj_item_food_salad_simple_fried_noodles__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "simple_fried_noodles";
         foodtypes = 16;
@@ -11542,8 +11543,8 @@ public partial class obj_item_food_salad_setagaya_curry : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:435
     public obj_item_food_salad_setagaya_curry()
     {
-        name = Dm.text("\\improper Setagaya curry");
-        desc = "Made famous by a cafe in Setagaya, this curry's extensive recipe has gone on to be a closely-guarded secret amongst cafe owners across human space. The taste is said to replenish the diner's soul, whatever that means.";
+        name = Tt.obj_item_food_salad_setagaya_curry.Text;
+        desc = Tt.obj_item_food_salad_setagaya_curry__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "setagaya_curry";
         foodtypes = 563;
@@ -11568,8 +11569,8 @@ public partial class obj_item_food_salad_agedashi_tofu : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:882
     public obj_item_food_salad_agedashi_tofu()
     {
-        name = "agedashi tofu";
-        desc = "Crispy fried tofu, served in a tasty umami broth. Frequently served at izakayas.";
+        name = Tt.obj_item_food_salad_agedashi_tofu.Text;
+        desc = Tt.obj_item_food_salad_agedashi_tofu__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "agedashi_tofu";
         foodtypes = 65538;
@@ -11593,8 +11594,8 @@ public partial class obj_item_food_salad_po_kok_gai : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:898
     public obj_item_food_salad_po_kok_gai()
     {
-        name = "po kok gai";
-        desc = "Also known as galinha à portuguesa, or Portuguese chicken, this dish is a Macanese classic born of Portuguese colonialism, though the dish itself is not a Portuguese dish. It consists of chicken in \"Portuguese Sauce\", a mild coconut-based curry.";
+        name = Tt.obj_item_food_salad_po_kok_gai.Text;
+        desc = Tt.obj_item_food_salad_po_kok_gai__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "po_kok_gai";
         foodtypes = 49;
@@ -11619,8 +11620,8 @@ public partial class obj_item_food_salad_huoxing_tofu : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:914
     public obj_item_food_salad_huoxing_tofu()
     {
-        name = Dm.text("\\improper Huoxing tofu");
-        desc = "An adaptation of mapo tofu made famous in Prospect, the foodie Mecca of Mars. It even kinda looks like Mars, if you really squint.";
+        name = Tt.obj_item_food_salad_huoxing_tofu.Text;
+        desc = Tt.obj_item_food_salad_huoxing_tofu__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "huoxing_tofu";
         foodtypes = 3;
@@ -11645,8 +11646,8 @@ public partial class obj_item_food_salad_galinha_de_cabidela : obj_item_food_sal
     // tg: code/modules/food_and_drinks/food/martian.dm:947
     public obj_item_food_salad_galinha_de_cabidela()
     {
-        name = "galinha de cabidela";
-        desc = "Originally a Portuguese dish, cabidela rice is traditionally made with chicken in Portugal, and duck in Macau- ultimately, the chicken version won out on Mars due to European influence.";
+        name = Tt.obj_item_food_salad_galinha_de_cabidela.Text;
+        desc = Tt.obj_item_food_salad_galinha_de_cabidela__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "galinha_de_cabidela";
         foodtypes = 19;
@@ -11671,8 +11672,8 @@ public partial class obj_item_food_salad_katsu_curry : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:962
     public obj_item_food_salad_katsu_curry()
     {
-        name = "katsu curry";
-        desc = "Breaded and deep fried meat, topped with curry sauce and served on a bed of rice.";
+        name = Tt.obj_item_food_salad_katsu_curry.Text;
+        desc = Tt.obj_item_food_salad_katsu_curry__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "katsu_curry";
         foodtypes = 145;
@@ -11697,8 +11698,8 @@ public partial class obj_item_food_salad_beef_bowl : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:977
     public obj_item_food_salad_beef_bowl()
     {
-        name = "beef bowl";
-        desc = "A tasty mix of stewed beef, onion and dashi, served over rice. Typical toppings include pickled ginger, chilli powder, and fried eggs.";
+        name = Tt.obj_item_food_salad_beef_bowl.Text;
+        desc = Tt.obj_item_food_salad_beef_bowl__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "beef_bowl";
         foodtypes = 65555;
@@ -11723,8 +11724,8 @@ public partial class obj_item_food_salad_salt_chilli_bowl : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:993
     public obj_item_food_salad_salt_chilli_bowl()
     {
-        name = "salt n' chilli octopus bowl";
-        desc = "Inspired by the Japanese donburi tradition, this spicy take on ten-don is a flavour sensation that's swept the Martian nation.";
+        name = Tt.obj_item_food_salad_salt_chilli_bowl.Text;
+        desc = Tt.obj_item_food_salad_salt_chilli_bowl__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "salt_chilli_bowl";
         foodtypes = 65554;
@@ -11748,8 +11749,8 @@ public partial class obj_item_food_salad_kansai_bowl : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:1010
     public obj_item_food_salad_kansai_bowl()
     {
-        name = Dm.text("\\improper Kansai bowl");
-        desc = "Also known as konohadon, this donburi is typical to the Kansai region, and consists of kamaboko fishcake, egg and onion served over rice.";
+        name = Tt.obj_item_food_salad_kansai_bowl.Text;
+        desc = Tt.obj_item_food_salad_kansai_bowl__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "kansai_bowl";
         foodtypes = 2162707;
@@ -11773,8 +11774,8 @@ public partial class obj_item_food_salad_eigamudo_curry : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:1025
     public obj_item_food_salad_eigamudo_curry()
     {
-        name = Dm.text("\\improper Eigamudo curry");
-        desc = "An inexplicable curry dish made from a cacophony of ingredients. Presumably tastes good to someone, somewhere- though good luck finding them.";
+        name = Tt.obj_item_food_salad_eigamudo_curry.Text;
+        desc = Tt.obj_item_food_salad_eigamudo_curry__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "eigamudo_curry";
         foodtypes = 68658;
@@ -11798,8 +11799,8 @@ public partial class obj_item_food_salad_pineapple_foster : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:1101
     public obj_item_food_salad_pineapple_foster()
     {
-        name = "pineapple foster";
-        desc = "A classic Martian adaptation of another classic dessert, Pineapple Foster is a toasty sweet treat which presents only a mild-to-moderate fire risk.";
+        name = Tt.obj_item_food_salad_pineapple_foster.Text;
+        desc = Tt.obj_item_food_salad_pineapple_foster__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "pineapple_foster";
         foodtypes = 4720;
@@ -11823,8 +11824,8 @@ public partial class obj_item_food_salad_sprout_bowl : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/martian.dm:1414
     public obj_item_food_salad_sprout_bowl()
     {
-        name = Dm.text("\\improper Sprout bowl");
-        desc = "Named for the Ethereal homeworld, this rice-based bowl draws on the donburi tradition, but rejects typical donburi toppings, instead using sashimi grade fish and pickled voltvine.";
+        name = Tt.obj_item_food_salad_sprout_bowl.Text;
+        desc = Tt.obj_item_food_salad_sprout_bowl__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "sprout_bowl";
         foodtypes = 65554;
@@ -11848,8 +11849,8 @@ public partial class obj_item_food_salad_fleet_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/moth.dm:493
     public obj_item_food_salad_fleet_salad()
     {
-        name = "lörtonknusksolt";
-        desc = "Lörtonknusksolt, or Fleet Salad in GalCom, is commonly seen at the snack bars and canteens aboard the Fleet. The grilled cheese makes it particularly filling, while the croutons provide a crunchy kick.";
+        name = Tt.obj_item_food_salad_fleet_salad.Text;
+        desc = Tt.obj_item_food_salad_fleet_salad__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "fleet_salad";
         foodtypes = 82;
@@ -11873,8 +11874,8 @@ public partial class obj_item_food_salad_cotton_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/moth.dm:508
     public obj_item_food_salad_cotton_salad()
     {
-        name = "flöfrölenknusksolt";
-        desc = "A salad with added cotton and a basic dressing. Presumably either moths are around, or the South's risen again.";
+        name = Tt.obj_item_food_salad_cotton_salad.Text;
+        desc = Tt.obj_item_food_salad_cotton_salad__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "cotton_salad";
         foodtypes = 16386;
@@ -11898,8 +11899,8 @@ public partial class obj_item_food_salad_moth_kachumbari : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/moth.dm:522
     public obj_item_food_salad_moth_kachumbari()
     {
-        name = Dm.text("\\improper Kæniatknusksolt");
-        desc = "Originally a Kenyan recipe, kachumbari is yet another cross-cultural favourite from humanity that has been adopted by the moths- though some ingredients have been necessarily changed.";
+        name = Tt.obj_item_food_salad_moth_kachumbari.Text;
+        desc = Tt.obj_item_food_salad_moth_kachumbari__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_kachumbari";
         foodtypes = 2;
@@ -11923,8 +11924,8 @@ public partial class obj_item_food_salad_aesirsalad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:17
     public obj_item_food_salad_aesirsalad()
     {
-        name = Dm.text("\\improper Aesir salad");
-        desc = "Probably too incredible for mortal men to fully enjoy.";
+        name = Tt.obj_item_food_salad_aesirsalad.Text;
+        desc = Tt.obj_item_food_salad_aesirsalad__desc.Text;
         icon_state = "aesirsalad";
         foodtypes = 34;
         crafting_complexity = 3;
@@ -11946,8 +11947,8 @@ public partial class obj_item_food_salad_herbsalad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:26
     public obj_item_food_salad_herbsalad()
     {
-        name = "herb salad";
-        desc = "A tasty salad with apples on top.";
+        name = Tt.obj_item_food_salad_herbsalad.Text;
+        desc = Tt.obj_item_food_salad_herbsalad__desc.Text;
         icon_state = "herbsalad";
         foodtypes = 34;
         crafting_complexity = 2;
@@ -11969,8 +11970,8 @@ public partial class obj_item_food_salad_validsalad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:35
     public obj_item_food_salad_validsalad()
     {
-        name = "valid salad";
-        desc = "It's just an herb salad with meatballs and fried potato slices. Nothing suspicious about it.";
+        name = Tt.obj_item_food_salad_validsalad.Text;
+        desc = Tt.obj_item_food_salad_validsalad__desc.Text;
         icon_state = "validsalad";
         foodtypes = 131;
     }
@@ -11992,8 +11993,8 @@ public partial class obj_item_food_salad_fruit : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:44
     public obj_item_food_salad_fruit()
     {
-        name = "fruit salad";
-        desc = "Your standard fruit salad.";
+        name = Tt.obj_item_food_salad_fruit.Text;
+        desc = Tt.obj_item_food_salad_fruit__desc.Text;
         icon_state = "fruitsalad";
         foodtypes = 131104;
         crafting_complexity = 3;
@@ -12015,8 +12016,8 @@ public partial class obj_item_food_salad_jungle : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:53
     public obj_item_food_salad_jungle()
     {
-        name = "jungle salad";
-        desc = "Exotic fruits in a bowl.";
+        name = Tt.obj_item_food_salad_jungle.Text;
+        desc = Tt.obj_item_food_salad_jungle__desc.Text;
         icon_state = "junglesalad";
         foodtypes = 32;
         crafting_complexity = 3;
@@ -12038,8 +12039,8 @@ public partial class obj_item_food_salad_citrusdelight : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:62
     public obj_item_food_salad_citrusdelight()
     {
-        name = "citrus delight";
-        desc = "Citrus overload!";
+        name = Tt.obj_item_food_salad_citrusdelight.Text;
+        desc = Tt.obj_item_food_salad_citrusdelight__desc.Text;
         icon_state = "citrusdelight";
         foodtypes = 131104;
         crafting_complexity = 3;
@@ -12061,8 +12062,8 @@ public partial class obj_item_food_salad_ricepudding : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:101
     public obj_item_food_salad_ricepudding()
     {
-        name = "rice pudding";
-        desc = "Everybody loves rice pudding!";
+        name = Tt.obj_item_food_salad_ricepudding.Text;
+        desc = Tt.obj_item_food_salad_ricepudding__desc.Text;
         icon_state = "ricepudding";
         foodtypes = 592;
         venue_value = 220;
@@ -12084,8 +12085,8 @@ public partial class obj_item_food_salad_ricepork : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:114
     public obj_item_food_salad_ricepork()
     {
-        name = "rice and pork";
-        desc = "Well, it looks like pork...";
+        name = Tt.obj_item_food_salad_ricepork.Text;
+        desc = Tt.obj_item_food_salad_ricepork__desc.Text;
         icon_state = "riceporkbowl";
         foodtypes = 17;
         crafting_complexity = 2;
@@ -12108,8 +12109,8 @@ public partial class obj_item_food_salad_risotto : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:128
     public obj_item_food_salad_risotto()
     {
-        name = "risotto";
-        desc = "Proof the Italians mastered every carb.";
+        name = Tt.obj_item_food_salad_risotto.Text;
+        desc = Tt.obj_item_food_salad_risotto__desc.Text;
         icon_state = "risotto";
         foodtypes = 82;
         venue_value = 550;
@@ -12132,8 +12133,8 @@ public partial class obj_item_food_salad_eggbowl : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:141
     public obj_item_food_salad_eggbowl()
     {
-        name = "egg bowl";
-        desc = "A bowl of rice with a fried egg.";
+        name = Tt.obj_item_food_salad_eggbowl.Text;
+        desc = Tt.obj_item_food_salad_eggbowl__desc.Text;
         icon_state = "eggbowl";
         foodtypes = 2097171;
         crafting_complexity = 4;
@@ -12155,8 +12156,8 @@ public partial class obj_item_food_salad_edensalad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:154
     public obj_item_food_salad_edensalad()
     {
-        name = Dm.text("\\improper Salad of Eden");
-        desc = "A salad brimming with untapped potential.";
+        name = Tt.obj_item_food_salad_edensalad.Text;
+        desc = Tt.obj_item_food_salad_edensalad__desc.Text;
         icon_state = "edensalad";
         foodtypes = 2;
         crafting_complexity = 3;
@@ -12178,8 +12179,8 @@ public partial class obj_item_food_salad_gumbo : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:166
     public obj_item_food_salad_gumbo()
     {
-        name = "black eyed gumbo";
-        desc = "A spicy and savory meat and rice dish.";
+        name = Tt.obj_item_food_salad_gumbo.Text;
+        desc = Tt.obj_item_food_salad_gumbo__desc.Text;
         icon_state = "gumbo";
         foodtypes = 19;
         crafting_complexity = 3;
@@ -12202,10 +12203,10 @@ public partial class obj_item_food_salad_empty : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:248
     public obj_item_food_salad_empty()
     {
-        name = "salad";
+        name = Tt.obj_item_food_salad_empty.Text;
         foodtypes = 0;
         icon_state = "bowl";
-        desc = "A delicious customized salad.";
+        desc = Tt.obj_item_food_salad_empty__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/salad.dm:250
@@ -12223,8 +12224,8 @@ public partial class obj_item_food_salad_kale_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:255
     public obj_item_food_salad_kale_salad()
     {
-        name = "kale salad";
-        desc = "A healthy kale salad drizzled in oil, perfect for warm summer months.";
+        name = Tt.obj_item_food_salad_kale_salad.Text;
+        desc = Tt.obj_item_food_salad_kale_salad__desc.Text;
         icon_state = "kale_salad";
         foodtypes = 2;
         crafting_complexity = 3;
@@ -12246,8 +12247,8 @@ public partial class obj_item_food_salad_greek_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:267
     public obj_item_food_salad_greek_salad()
     {
-        name = "greek salad";
-        desc = "A popular salad made of tomatoes, onions, feta cheese, and olives all drizzled in olive oil. Though it feels like it's missing something...";
+        name = Tt.obj_item_food_salad_greek_salad.Text;
+        desc = Tt.obj_item_food_salad_greek_salad__desc.Text;
         icon_state = "greek_salad";
         foodtypes = 98;
         crafting_complexity = 4;
@@ -12269,8 +12270,8 @@ public partial class obj_item_food_salad_caesar_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:279
     public obj_item_food_salad_caesar_salad()
     {
-        name = "caesar salad";
-        desc = "A simple yet flavorful salad of onions, lettuce, croutons, and shreds of cheese dressed in oil. Comes with a slice of pita bread!";
+        name = Tt.obj_item_food_salad_caesar_salad.Text;
+        desc = Tt.obj_item_food_salad_caesar_salad__desc.Text;
         icon_state = "caesar_salad";
         foodtypes = 82;
         crafting_complexity = 4;
@@ -12292,8 +12293,8 @@ public partial class obj_item_food_salad_spring_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:291
     public obj_item_food_salad_spring_salad()
     {
-        name = "spring salad";
-        desc = "A simple salad of carrots, lettuce and peas drizzled in oil with a pinch of salt.";
+        name = Tt.obj_item_food_salad_spring_salad.Text;
+        desc = Tt.obj_item_food_salad_spring_salad__desc.Text;
         icon_state = "spring_salad";
         foodtypes = 2;
         crafting_complexity = 3;
@@ -12315,8 +12316,8 @@ public partial class obj_item_food_salad_potato_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:303
     public obj_item_food_salad_potato_salad()
     {
-        name = "potato salad";
-        desc = "A dish of boiled potatoes mixed with boiled eggs, onions, and mayonnaise. A staple of every self-respecting barbecue.";
+        name = Tt.obj_item_food_salad_potato_salad.Text;
+        desc = Tt.obj_item_food_salad_potato_salad__desc.Text;
         icon_state = "potato_salad";
         foodtypes = 2097155;
         crafting_complexity = 3;
@@ -12338,8 +12339,8 @@ public partial class obj_item_food_salad_spinach_fruit_salad : obj_item_food_sal
     // tg: code/modules/food_and_drinks/food/salad.dm:316
     public obj_item_food_salad_spinach_fruit_salad()
     {
-        name = "spinach fruit salad";
-        desc = "A vibrant fruit salad made of spinach, berries, and pineapple chunks all drizzled in oil. Yummy!";
+        name = Tt.obj_item_food_salad_spinach_fruit_salad.Text;
+        desc = Tt.obj_item_food_salad_spinach_fruit_salad__desc.Text;
         icon_state = "spinach_fruit_salad";
         foodtypes = 4130;
         crafting_complexity = 3;
@@ -12361,8 +12362,8 @@ public partial class obj_item_food_salad_antipasto_salad : obj_item_food_salad
     // tg: code/modules/food_and_drinks/food/salad.dm:328
     public obj_item_food_salad_antipasto_salad()
     {
-        name = "antipasto salad";
-        desc = "A traditional Italian salad made of salami, mozzarella cheese, olives, and tomatoes. Often served as a first course meal.";
+        name = Tt.obj_item_food_salad_antipasto_salad.Text;
+        desc = Tt.obj_item_food_salad_antipasto_salad__desc.Text;
         icon_state = "antipasto_salad";
         foodtypes = 99;
         crafting_complexity = 4;
@@ -12409,8 +12410,8 @@ public partial class obj_item_food_bowled_hua_mulan_congee : obj_item_food_bowle
     // tg: code/modules/food_and_drinks/food/martian.dm:244
     public obj_item_food_bowled_hua_mulan_congee()
     {
-        name = Dm.text("\\improper Hua Mulan congee");
-        desc = "Nobody is quite sure why this smiley bowl of rice porridge with eggs and bacon is named after a mythological Chinese figure- it's just sorta what it's always been called.";
+        name = Tt.obj_item_food_bowled_hua_mulan_congee.Text;
+        desc = Tt.obj_item_food_bowled_hua_mulan_congee__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "hua_mulan_congee";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -12436,8 +12437,8 @@ public partial class obj_item_food_bowled_fried_eggplant_polenta : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:460
     public obj_item_food_bowled_fried_eggplant_polenta()
     {
-        name = "fried eggplant and polenta";
-        desc = "Polenta loaded with cheese, served with a few discs of fried eggplant and some tomato sauce. Lække!";
+        name = Tt.obj_item_food_bowled_fried_eggplant_polenta.Text;
+        desc = Tt.obj_item_food_bowled_fried_eggplant_polenta__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "fried_eggplant_polenta";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -12462,8 +12463,8 @@ public partial class obj_item_food_bowled_wish
     // tg: code/modules/food_and_drinks/food/soup.dm:15
     public obj_item_food_bowled_wish()
     {
-        name = "wish soup";
-        desc = "I wish this was soup.";
+        name = Tt.obj_item_food_bowled_wish.Text;
+        desc = Tt.obj_item_food_bowled_wish__desc.Text;
         icon_state = "wishsoup";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
     }
@@ -12484,8 +12485,8 @@ public partial class obj_item_food_bowled_mammi : obj_item_food_bowled
     // tg: code/modules/food_and_drinks/food/soup.dm:30
     public obj_item_food_bowled_mammi()
     {
-        name = "mammi";
-        desc = "A bowl of mushy bread and milk. It reminds you, not too fondly, of a bowel movement.";
+        name = Tt.obj_item_food_bowled_mammi.Text;
+        desc = Tt.obj_item_food_bowled_mammi__desc.Text;
         icon_state = "mammi";
         foodtypes = 600;
         crafting_complexity = 2;
@@ -12506,8 +12507,8 @@ public partial class obj_item_food_bowled_spacylibertyduff : obj_item_food_bowle
     // tg: code/modules/food_and_drinks/food/soup.dm:41
     public obj_item_food_bowled_spacylibertyduff()
     {
-        name = "spacy liberty duff";
-        desc = "Jello gelatin, from Alfred Hubbard's cookbook.";
+        name = Tt.obj_item_food_bowled_spacylibertyduff.Text;
+        desc = Tt.obj_item_food_bowled_spacylibertyduff__desc.Text;
         icon_state = "spacylibertyduff";
         bite_consumption = 3;
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -12531,8 +12532,8 @@ public partial class obj_item_food_bowled_amanitajelly : obj_item_food_bowled
     // tg: code/modules/food_and_drinks/food/soup.dm:57
     public obj_item_food_bowled_amanitajelly()
     {
-        name = "amanita jelly";
-        desc = "Looks curiously toxic.";
+        name = Tt.obj_item_food_bowled_amanitajelly.Text;
+        desc = Tt.obj_item_food_bowled_amanitajelly__desc.Text;
         icon_state = "amanitajelly";
         bite_consumption = 3;
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -12556,8 +12557,8 @@ public partial class obj_item_food_king_katsu_sandwich : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:483
     public obj_item_food_king_katsu_sandwich()
     {
-        name = Dm.text("\\improper King Katsu sandwich");
-        desc = "A big sandwich with crispy fried katsu, bacon, kimchi slaw and salad, all on reispan bread. Truly the king of meat between bread.";
+        name = Tt.obj_item_food_king_katsu_sandwich.Text;
+        desc = Tt.obj_item_food_king_katsu_sandwich__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "king_katsu_sandwich";
         foodtypes = 147;
@@ -12582,8 +12583,8 @@ public partial class obj_item_food_marte_cubano_sandwich : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:500
     public obj_item_food_marte_cubano_sandwich()
     {
-        name = Dm.text("\\improper Marte Cubano sandwich");
-        desc = "A fusion food from Mars, the Marte-Cubano is based on the classic Cubano, but updated for ingredient availability and changes in tastes.";
+        name = Tt.obj_item_food_marte_cubano_sandwich.Text;
+        desc = Tt.obj_item_food_marte_cubano_sandwich__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "marte_cubano_sandwich";
         foodtypes = 83;
@@ -12608,8 +12609,8 @@ public partial class obj_item_food_little_shiro_sandwich : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:516
     public obj_item_food_little_shiro_sandwich()
     {
-        name = Dm.text("\\improper Little Shiro sandwich");
-        desc = "A classic Martian sandwich, named for the first president of TerraGov to come from Mars. It features fried eggs, bulgogi beef, a kimchi salad, and a healthy topping of mozzarella cheese.";
+        name = Tt.obj_item_food_little_shiro_sandwich.Text;
+        desc = Tt.obj_item_food_little_shiro_sandwich__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "marte_cubano_sandwich";
         foodtypes = 2097363;
@@ -12634,8 +12635,8 @@ public partial class obj_item_food_croque_martienne : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:533
     public obj_item_food_croque_martienne()
     {
-        name = "croque-martienne";
-        desc = "The quintessential Martian breakfast sandwich. Egg, belly pork, pineapple, cheese. Simple. Classic. Available in every cafe across New Osaka.";
+        name = Tt.obj_item_food_croque_martienne.Text;
+        desc = Tt.obj_item_food_croque_martienne__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "croque_martienne";
         foodtypes = 2109681;
@@ -12660,8 +12661,8 @@ public partial class obj_item_food_prospect_sunrise : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:549
     public obj_item_food_prospect_sunrise()
     {
-        name = Dm.text("\\improper Prospect Sunrise");
-        desc = "The second-most quintessential Martian breakfast sandwich. The most beautiful combination of omelette, bacon, pickles and cheese. Available in every cafe across Prospect.";
+        name = Tt.obj_item_food_prospect_sunrise.Text;
+        desc = Tt.obj_item_food_prospect_sunrise__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "prospect_sunrise";
         foodtypes = 2105427;
@@ -12686,8 +12687,8 @@ public partial class obj_item_food_takoyaki : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:566
     public obj_item_food_takoyaki()
     {
-        name = "takoyaki";
-        desc = "A classic Japanese street food, takoyaki (or octopus balls) are made from octopus and onion inside a fried batter, topped with a savoury sauce.";
+        name = Tt.obj_item_food_takoyaki.Text;
+        desc = Tt.obj_item_food_takoyaki__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "takoyaki";
         foodtypes = 65682;
@@ -12711,8 +12712,8 @@ public partial class obj_item_food_takoyaki_russian : obj_item_food_takoyaki
     // tg: code/modules/food_and_drinks/food/martian.dm:581
     public obj_item_food_takoyaki_russian()
     {
-        name = "russian takoyaki";
-        desc = "A dangerous twist on a classic dish, that makes for the perfect cover for evading the police.";
+        name = Tt.obj_item_food_takoyaki_russian.Text;
+        desc = Tt.obj_item_food_takoyaki_russian__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "russian_takoyaki";
         foodtypes = 65682;
@@ -12736,8 +12737,8 @@ public partial class obj_item_food_takoyaki_taco : obj_item_food_takoyaki
     // tg: code/modules/food_and_drinks/food/martian.dm:596
     public obj_item_food_takoyaki_taco()
     {
-        name = "tacoyaki";
-        desc = "Straight outta Mars' most innovative street food stands, it's tacoyaki- trading octopus for taco meat and corn, and Worcestershire sauce for queso. ¡Tan sabroso!";
+        name = Tt.obj_item_food_takoyaki_taco.Text;
+        desc = Tt.obj_item_food_takoyaki_taco__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "tacoyaki";
         foodtypes = 65747;
@@ -12762,8 +12763,8 @@ public partial class obj_item_food_okonomiyaki
     // tg: code/modules/food_and_drinks/food/martian.dm:612
     public obj_item_food_okonomiyaki()
     {
-        name = "okonomiyaki";
-        desc = "A Kansai classic, okonomiyaki consists of a savoury pancake filled with... well, whatever you want- although cabbage, nagaimo and dashi are pretty much required, as is the eponymous okonomiyaki sauce.";
+        name = Tt.obj_item_food_okonomiyaki.Text;
+        desc = Tt.obj_item_food_okonomiyaki__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "okonomiyaki";
         foodtypes = 65682;
@@ -12787,8 +12788,8 @@ public partial class obj_item_food_brat_kimchi : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:631
     public obj_item_food_brat_kimchi()
     {
-        name = "brat-kimchi";
-        desc = "Fried kimchi, mixed with sugar and topped with bratwurst. A popular dish at izakayas on Mars.";
+        name = Tt.obj_item_food_brat_kimchi.Text;
+        desc = Tt.obj_item_food_brat_kimchi__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "brat_kimchi";
         foodtypes = 3;
@@ -12813,8 +12814,8 @@ public partial class obj_item_food_tonkatsuwurst : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:648
     public obj_item_food_tonkatsuwurst()
     {
-        name = "tonkatsuwurst";
-        desc = "A cultural fusion between German and Japanese cooking, tonkatsuwurst blends the currywurst and tonkatsu sauce into something familiar, yet new.";
+        name = Tt.obj_item_food_tonkatsuwurst.Text;
+        desc = Tt.obj_item_food_tonkatsuwurst__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "tonkatsuwurst";
         foodtypes = 131;
@@ -12839,8 +12840,8 @@ public partial class obj_item_food_kitzushi : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:679
     public obj_item_food_kitzushi()
     {
-        name = "kitzushi";
-        desc = "A variant on inarizushi popular on Mars amongst vulpinids (and the wider animalid community), kitzushi integrates a spicy cheese and chilli mix inside the pocket for extra flavour.";
+        name = Tt.obj_item_food_kitzushi.Text;
+        desc = Tt.obj_item_food_kitzushi__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "kitzushi";
         foodtypes = 210;
@@ -12864,8 +12865,8 @@ public partial class obj_item_food_epok_epok : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:694
     public obj_item_food_epok_epok()
     {
-        name = "epok-epok";
-        desc = "A fried pastry snack from Malaysia, which migrated via Singapore into the Martian diet. Stuffed with curried chicken and potatoes, alongside a slice of hard boiled egg, it's a popular street food on the Red Planet.";
+        name = Tt.obj_item_food_epok_epok.Text;
+        desc = Tt.obj_item_food_epok_epok__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "epok_epok";
         foodtypes = 2097299;
@@ -12890,8 +12891,8 @@ public partial class obj_item_food_roti_john : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:709
     public obj_item_food_roti_john()
     {
-        name = "roti john";
-        desc = "A classic Malaysian snack, the roti john consists of bread fried in a mixture of meat, egg and onion, yielding a result that's somewhere between French toast and an omelette.";
+        name = Tt.obj_item_food_roti_john.Text;
+        desc = Tt.obj_item_food_roti_john__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "roti_john";
         foodtypes = 2105363;
@@ -12916,8 +12917,8 @@ public partial class obj_item_food_izakaya_fries : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:725
     public obj_item_food_izakaya_fries()
     {
-        name = "izakaya fries";
-        desc = "New Osaka's favourite fries, 2 centuries running- and it's all thanks to the marriage of Red Bay, furikake and mayonnaise.";
+        name = Tt.obj_item_food_izakaya_fries.Text;
+        desc = Tt.obj_item_food_izakaya_fries__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "izakaya_fries";
         foodtypes = 130;
@@ -12941,8 +12942,8 @@ public partial class obj_item_food_kurry_ok_subsando : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:741
     public obj_item_food_kurry_ok_subsando()
     {
-        name = "kurry-ok subsando";
-        desc = "The bunny chow meets Martian ingenuity in the form of the kurry-ok subsando, with fries and katsu curry in perfect harmony.";
+        name = Tt.obj_item_food_kurry_ok_subsando.Text;
+        desc = Tt.obj_item_food_kurry_ok_subsando__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "kurry_ok_subsando";
         foodtypes = 147;
@@ -12967,8 +12968,8 @@ public partial class obj_item_food_loco_moco : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:757
     public obj_item_food_loco_moco()
     {
-        name = "loco moco";
-        desc = "A simple classic from Hawaii. Makes for a filling, tasty, and cheap meal.";
+        name = Tt.obj_item_food_loco_moco.Text;
+        desc = Tt.obj_item_food_loco_moco__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "loco_moco";
         foodtypes = 2097299;
@@ -12993,8 +12994,8 @@ public partial class obj_item_food_wild_duck_fries : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:772
     public obj_item_food_wild_duck_fries()
     {
-        name = "wild duck fries";
-        desc = "Fries with shredded duck, ketchup, mayo, and Red Bay. A classic street food on Mars, although they're most often associated with Kwik-Kwak, Mars' favourite (and indeed, only) duck themed fast food chain.";
+        name = Tt.obj_item_food_wild_duck_fries.Text;
+        desc = Tt.obj_item_food_wild_duck_fries__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "wild_duck_fries";
         foodtypes = 131;
@@ -13019,8 +13020,8 @@ public partial class obj_item_food_little_hawaii_hotdog : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:789
     public obj_item_food_little_hawaii_hotdog()
     {
-        name = Dm.text("\\improper Little Hawaii hotdog");
-        desc = "From the friendly vendors of Honolulu Avenue comes the Little Hawaii dog- tropical and fattening, all at the same time!";
+        name = Tt.obj_item_food_little_hawaii_hotdog.Text;
+        desc = Tt.obj_item_food_little_hawaii_hotdog__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "little_hawaii_hotdog";
         foodtypes = 4147;
@@ -13046,8 +13047,8 @@ public partial class obj_item_food_salt_chilli_fries : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:806
     public obj_item_food_salt_chilli_fries()
     {
-        name = "salt n' chilli fries";
-        desc = "The simple name of this dish doesn't tell the full story of its deliciousness- sure, salt and chilli are big components, but the onion, ginger and garlic are the real flavour heroes here.";
+        name = Tt.obj_item_food_salt_chilli_fries.Text;
+        desc = Tt.obj_item_food_salt_chilli_fries__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "salt_chilli_fries";
         foodtypes = 130;
@@ -13071,8 +13072,8 @@ public partial class obj_item_food_grilled_octopus : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:822
     public obj_item_food_grilled_octopus()
     {
-        name = "grilled octopus tentacle";
-        desc = "A simple seafood dish, typical to everywhere that octopus is eaten. Martians like it with Red Bay.";
+        name = Tt.obj_item_food_grilled_octopus.Text;
+        desc = Tt.obj_item_food_grilled_octopus__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "grilled_octopus";
         foodtypes = 65536;
@@ -13096,8 +13097,8 @@ public partial class obj_item_food_steak_croquette : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:836
     public obj_item_food_steak_croquette()
     {
-        name = "steak croquette";
-        desc = "Man, sticking chunks of steak in a croquette. Must be the countryside way.";
+        name = Tt.obj_item_food_steak_croquette.Text;
+        desc = Tt.obj_item_food_steak_croquette__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "steak_croquette";
         foodtypes = 211;
@@ -13122,8 +13123,8 @@ public partial class obj_item_food_chapsilog : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:851
     public obj_item_food_chapsilog()
     {
-        name = "chapsilog";
-        desc = "A traditional Filipino-style silog consisting of sinangag, a fried egg, and slices of chap. Makes for a simple, yet filling, breakfast.";
+        name = Tt.obj_item_food_chapsilog.Text;
+        desc = Tt.obj_item_food_chapsilog__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "chapsilog";
         foodtypes = 2105491;
@@ -13147,8 +13148,8 @@ public partial class obj_item_food_chap_hash : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:867
     public obj_item_food_chap_hash()
     {
-        name = "chap hash";
-        desc = "What do you get when you combine chap, onions, peppers and potatoes? The chap hash, of course! Add some red bay, and you've got yourself a tasty breakfast.";
+        name = Tt.obj_item_food_chap_hash.Text;
+        desc = Tt.obj_item_food_chap_hash__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "chap_hash";
         foodtypes = 2105347;
@@ -13172,8 +13173,8 @@ public partial class obj_item_food_feizhou_ji : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:931
     public obj_item_food_feizhou_ji()
     {
-        name = "fēizhōu jī";
-        desc = "Considered a Macanese variant on piri-piri, fēizhōu jī, or galinha à africana, or African chicken (if you're feeling like speaking Common), is a popular dish in the TID, and subsequently also on Mars due to its influx of Macanese settlers.";
+        name = Tt.obj_item_food_feizhou_ji.Text;
+        desc = Tt.obj_item_food_feizhou_ji__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "feizhou_ji";
         foodtypes = 3;
@@ -13198,8 +13199,8 @@ public partial class obj_item_food_cilbir : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1041
     public obj_item_food_cilbir()
     {
-        name = "çilbir";
-        desc = "Eggs, served on a savoury yoghurt base with a spicy oil topping. Originally a Turkish dish, it came to Mars with German-Turkish settlers and has become a breakfast mainstay since.";
+        name = Tt.obj_item_food_cilbir.Text;
+        desc = Tt.obj_item_food_cilbir__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "cilbir";
         foodtypes = 2105539;
@@ -13223,8 +13224,8 @@ public partial class obj_item_food_peking_duck_crepes : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1058
     public obj_item_food_peking_duck_crepes()
     {
-        name = Dm.text("\\improper Peking duck crepes a l'orange");
-        desc = "This dish takes the best of Beijing's and Paris' cuisines to make a deliciously tangy and savoury meal.";
+        name = Tt.obj_item_food_peking_duck_crepes.Text;
+        desc = Tt.obj_item_food_peking_duck_crepes__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "peking_duck_crepes";
         foodtypes = 131633;
@@ -13249,8 +13250,8 @@ public partial class obj_item_food_pastel_de_nata : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1118
     public obj_item_food_pastel_de_nata()
     {
-        name = "pastel de nata";
-        desc = "Originally created by Portuguese monks, pastéis de nata went worldwide under the Portuguese colonial empire- including Macau, from which it came to Mars with settlers from the TID of Hong Kong and Macau.";
+        name = Tt.obj_item_food_pastel_de_nata.Text;
+        desc = Tt.obj_item_food_pastel_de_nata__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "pastel_de_nata";
         foodtypes = 2097264;
@@ -13274,8 +13275,8 @@ public partial class obj_item_food_boh_loh_yah : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1133
     public obj_item_food_boh_loh_yah()
     {
-        name = "boh loh yah";
-        desc = "Confusingly referred to as a \"pineapple bun\", this Hong Konger treat contains no actual pineapple- instead, it's a sugar-cookie like bun with a butter filling.";
+        name = Tt.obj_item_food_boh_loh_yah.Text;
+        desc = Tt.obj_item_food_boh_loh_yah__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "boh_loh_yah";
         foodtypes = 4176;
@@ -13299,8 +13300,8 @@ public partial class obj_item_food_banana_fritter : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1147
     public obj_item_food_banana_fritter()
     {
-        name = "banana fritter";
-        desc = "A ubiquitous sweet snack from much of Maritime South-East Asia, the banana fritter has many names, but all share a similar style- banana, coated in batter, and fried.";
+        name = Tt.obj_item_food_banana_fritter.Text;
+        desc = Tt.obj_item_food_banana_fritter__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "banana_fritter";
         foodtypes = 65712;
@@ -13324,8 +13325,8 @@ public partial class obj_item_food_pineapple_fritter : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1162
     public obj_item_food_pineapple_fritter()
     {
-        name = "pineapple fritter";
-        desc = "Like its cousin, the banana fritter, the pineapple fritter is a popular snack, though somewhat let down by pineapple's infamous \"love it or hate it\" flavour.";
+        name = Tt.obj_item_food_pineapple_fritter.Text;
+        desc = Tt.obj_item_food_pineapple_fritter__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "pineapple_fritter";
         foodtypes = 69808;
@@ -13349,8 +13350,8 @@ public partial class obj_item_food_pb_ice_cream_mochi : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1194
     public obj_item_food_pb_ice_cream_mochi()
     {
-        name = "peanut butter ice cream mochi";
-        desc = "A classic dessert at the Arabia Street Night Market in Prospect, peanut butter ice cream mochi is made with a peanut-butter flavoured ice cream as the main filling, and coated in crushed peanuts in the Taiwanese tradition.";
+        name = Tt.obj_item_food_pb_ice_cream_mochi.Text;
+        desc = Tt.obj_item_food_pb_ice_cream_mochi__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "pb_ice_cream_mochi";
         foodtypes = 33360;
@@ -13374,8 +13375,8 @@ public partial class obj_item_food_plasma_dog_supreme : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1277
     public obj_item_food_plasma_dog_supreme()
     {
-        name = Dm.text("\\improper Plasma Dog Supreme");
-        desc = "The signature snack of Cybersun Park, home of the New Osaka Woodpeckers: a ballpark hot-dog with sambal, dashi-grilled onions and pineapple-lime salsa. You know, the sort of bold flavours they enjoy on Mars.";
+        name = Tt.obj_item_food_plasma_dog_supreme.Text;
+        desc = Tt.obj_item_food_plasma_dog_supreme__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "plasma_dog_supreme";
         foodtypes = 69683;
@@ -13401,8 +13402,8 @@ public partial class obj_item_food_frickles : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1294
     public obj_item_food_frickles()
     {
-        name = "frickles";
-        desc = "Spicy fried pickle spears? Such a bold combination can surely come only from one place- Martian ballparks? Well, not really, but they are a popular snack there.";
+        name = Tt.obj_item_food_frickles.Text;
+        desc = Tt.obj_item_food_frickles__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "frickles";
         foodtypes = 65682;
@@ -13426,8 +13427,8 @@ public partial class obj_item_food_raw_ballpark_pretzel
     // tg: code/modules/food_and_drinks/food/martian.dm:1309
     public obj_item_food_raw_ballpark_pretzel()
     {
-        name = "raw pretzel";
-        desc = "A twisted knot of dough, ready to be baked, or possibly griddled?";
+        name = Tt.obj_item_food_raw_ballpark_pretzel.Text;
+        desc = Tt.obj_item_food_raw_ballpark_pretzel__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "raw_ballpark_pretzel";
         foodtypes = 20;
@@ -13451,8 +13452,8 @@ public partial class obj_item_food_ballpark_pretzel : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1329
     public obj_item_food_ballpark_pretzel()
     {
-        name = "ballpark pretzel";
-        desc = "A classic German bread, transformed by the hand of American imperialism into a game-day snack, and then carried to the Red Planet on the backs of Japanese settlers. How multicultural.";
+        name = Tt.obj_item_food_ballpark_pretzel.Text;
+        desc = Tt.obj_item_food_ballpark_pretzel__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "ballpark_pretzel";
         foodtypes = 16;
@@ -13476,8 +13477,8 @@ public partial class obj_item_food_pickled_voltvine : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1384
     public obj_item_food_pickled_voltvine()
     {
-        name = "pickled voltvine";
-        desc = "A traditional dish from Sprout (where it is known as hinu'sashuruhk), pickled voltvine has taken on a new identity amongst the pickle masters of Mars, earning a seat at the holy pickle pantheon alongside pickled ginger and kimchi (once appropriately discharged, at least).";
+        name = Tt.obj_item_food_pickled_voltvine.Text;
+        desc = Tt.obj_item_food_pickled_voltvine__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "pickled_voltvine";
         foodtypes = 2;
@@ -13501,8 +13502,8 @@ public partial class obj_item_food_volt_fish : obj_item_food
     // tg: code/modules/food_and_drinks/food/martian.dm:1399
     public obj_item_food_volt_fish()
     {
-        name = "24-volt fish";
-        desc = "Some may question the 24-volt fish. After all, fish poached in electric-blue super-sour energy drink looks awful. And, indeed, tastes awful. So why do the Martian ethereals like it, then?";
+        name = Tt.obj_item_food_volt_fish.Text;
+        desc = Tt.obj_item_food_volt_fish__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "volt_fish";
         foodtypes = 65536;
@@ -13526,8 +13527,8 @@ public partial class obj_item_food_cubancarp : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:7
     public obj_item_food_cubancarp()
     {
-        name = Dm.text("\\improper Cuban carp");
-        desc = "A grifftastic sandwich that burns your tongue and then leaves it numb!";
+        name = Tt.obj_item_food_cubancarp.Text;
+        desc = Tt.obj_item_food_cubancarp__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "cubancarp";
         bite_consumption = 3;
@@ -13554,8 +13555,8 @@ public partial class obj_item_food_fishmeat
     // tg: code/modules/food_and_drinks/food/meatdish.dm:24
     public obj_item_food_fishmeat()
     {
-        name = "fish fillet";
-        desc = "A fillet of some fish meat.";
+        name = Tt.obj_item_food_fishmeat.Text;
+        desc = Tt.obj_item_food_fishmeat__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "fishfillet";
         bite_consumption = 6;
@@ -13581,8 +13582,8 @@ public partial class obj_item_food_fishmeat_quality
     // tg: code/modules/food_and_drinks/food/meatdish.dm:50
     public obj_item_food_fishmeat_quality()
     {
-        name = "quality fish fillet";
-        desc = "A fillet of some precious fish meat.";
+        name = Tt.obj_item_food_fishmeat_quality.Text;
+        desc = Tt.obj_item_food_fishmeat_quality__desc.Text;
         bite_consumption = 7;
         crafting_complexity = 1;
     }
@@ -13602,8 +13603,8 @@ public partial class obj_item_food_fishmeat_salmon
     // tg: code/modules/food_and_drinks/food/meatdish.dm:64
     public obj_item_food_fishmeat_salmon()
     {
-        name = "salmon fillet";
-        desc = "A chunky, fatty fillet of salmon meat.";
+        name = Tt.obj_item_food_fishmeat_salmon.Text;
+        desc = Tt.obj_item_food_fishmeat_salmon__desc.Text;
         icon_state = "salmon";
         bite_consumption = 4.5f;
         crafting_complexity = 1;
@@ -13626,8 +13627,8 @@ public partial class obj_item_food_fishmeat_carp
     // tg: code/modules/food_and_drinks/food/meatdish.dm:80
     public obj_item_food_fishmeat_carp()
     {
-        name = "carp fillet";
-        desc = "A fillet of spess carp meat.";
+        name = Tt.obj_item_food_fishmeat_carp.Text;
+        desc = Tt.obj_item_food_fishmeat_carp__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatdish.dm:82
@@ -13645,8 +13646,8 @@ public partial class obj_item_food_fishmeat_carp_imitation : obj_item_food_fishm
     // tg: code/modules/food_and_drinks/food/meatdish.dm:96
     public obj_item_food_fishmeat_carp_imitation()
     {
-        name = "imitation carp fillet";
-        desc = "Almost just like the real thing, kinda.";
+        name = Tt.obj_item_food_fishmeat_carp_imitation.Text;
+        desc = Tt.obj_item_food_fishmeat_carp_imitation__desc.Text;
         cell_line = null;
         starting_reagent_purity = 0.3f;
     }
@@ -13663,8 +13664,8 @@ public partial class obj_item_food_fishmeat_moonfish
     // tg: code/modules/food_and_drinks/food/meatdish.dm:109
     public obj_item_food_fishmeat_moonfish()
     {
-        name = "moonfish fillet";
-        desc = "A fillet of moonfish.";
+        name = Tt.obj_item_food_fishmeat_moonfish.Text;
+        desc = Tt.obj_item_food_fishmeat_moonfish__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "moonfish_fillet";
     }
@@ -13677,8 +13678,8 @@ public partial class obj_item_food_fishmeat_gunner_jellyfish : obj_item_food_fis
     // tg: code/modules/food_and_drinks/food/meatdish.dm:118
     public obj_item_food_fishmeat_gunner_jellyfish()
     {
-        name = "gunner jellyfish fillet";
-        desc = "A gunner jellyfish with the stingers removed. Mildly hallucinogenic when raw.";
+        name = Tt.obj_item_food_fishmeat_gunner_jellyfish.Text;
+        desc = Tt.obj_item_food_fishmeat_gunner_jellyfish__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "jellyfish_fillet";
     }
@@ -13710,8 +13711,8 @@ public partial class obj_item_food_fishmeat_armorfish : obj_item_food_fishmeat
     // tg: code/modules/food_and_drinks/food/meatdish.dm:131
     public obj_item_food_fishmeat_armorfish()
     {
-        name = "cleaned armorfish";
-        desc = "An armorfish with its guts and shell removed, ready for use in cooking.";
+        name = Tt.obj_item_food_fishmeat_armorfish.Text;
+        desc = Tt.obj_item_food_fishmeat_armorfish__desc.Text;
         icon = Dm.resource("icons/obj/food/lizard.dmi");
         icon_state = "armorfish_fillet";
         fillet_name = "cleaned %NAME";
@@ -13732,8 +13733,8 @@ public partial class obj_item_food_fishmeat_donkfish : obj_item_food_fishmeat
     // tg: code/modules/food_and_drinks/food/meatdish.dm:140
     public obj_item_food_fishmeat_donkfish()
     {
-        name = "donkfillet";
-        desc = "The dreaded donkfish fillet. No sane spaceman would eat this, and it does not get better when cooked.";
+        name = Tt.obj_item_food_fishmeat_donkfish.Text;
+        desc = Tt.obj_item_food_fishmeat_donkfish__desc.Text;
         icon_state = "donkfillet";
         starting_reagent_purity = 0.3f;
     }
@@ -13746,8 +13747,8 @@ public partial class obj_item_food_fishmeat_octopus
     // tg: code/modules/food_and_drinks/food/meatdish.dm:146
     public obj_item_food_fishmeat_octopus()
     {
-        name = "octopus tentacle";
-        desc = "A large tentacle from an octopus.";
+        name = Tt.obj_item_food_fishmeat_octopus.Text;
+        desc = Tt.obj_item_food_fishmeat_octopus__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "octopus_fillet";
         fillet_name = "%NAME tentacle";
@@ -13768,8 +13769,8 @@ public partial class obj_item_food_fishmeat_fish_tail
     // tg: code/modules/food_and_drinks/food/meatdish.dm:157
     public obj_item_food_fishmeat_fish_tail()
     {
-        name = "fish tail fillet";
-        desc = "A precious fatty filet cut straight from the tail of a very large ...fish? Its rarity has it seen as a delicacy in certain spaces.";
+        name = Tt.obj_item_food_fishmeat_fish_tail.Text;
+        desc = Tt.obj_item_food_fishmeat_fish_tail__desc.Text;
         bite_consumption = 5;
         crafting_complexity = 1;
     }
@@ -13790,8 +13791,8 @@ public partial class obj_item_food_fishfingers : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:173
     public obj_item_food_fishfingers()
     {
-        name = "fish fingers";
-        desc = "A finger of fish.";
+        name = Tt.obj_item_food_fishfingers.Text;
+        desc = Tt.obj_item_food_fishfingers__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "fishfingers";
         bite_consumption = 1;
@@ -13817,8 +13818,8 @@ public partial class obj_item_food_fishandchips : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:190
     public obj_item_food_fishandchips()
     {
-        name = "fish and chips";
-        desc = "I do say so myself chap.";
+        name = Tt.obj_item_food_fishandchips.Text;
+        desc = Tt.obj_item_food_fishandchips__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "fishandchips";
         foodtypes = 65666;
@@ -13842,8 +13843,8 @@ public partial class obj_item_food_fishfry : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:205
     public obj_item_food_fishfry()
     {
-        name = "fish fry";
-        desc = "All that and no bag of chips...";
+        name = Tt.obj_item_food_fishfry.Text;
+        desc = Tt.obj_item_food_fishfry__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "fishfry";
         foodtypes = 65666;
@@ -13867,8 +13868,8 @@ public partial class obj_item_food_vegetariansushiroll
     // tg: code/modules/food_and_drinks/food/meatdish.dm:219
     public obj_item_food_vegetariansushiroll()
     {
-        name = "vegetarian sushi roll";
-        desc = "A roll of simple vegetarian sushi with rice, carrots, and potatoes. Sliceable into pieces!";
+        name = Tt.obj_item_food_vegetariansushiroll.Text;
+        desc = Tt.obj_item_food_vegetariansushiroll__desc.Text;
         icon_state = "vegetariansushiroll";
         foodtypes = 18;
         w_class = 2;
@@ -13891,8 +13892,8 @@ public partial class obj_item_food_vegetariansushislice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:235
     public obj_item_food_vegetariansushislice()
     {
-        name = "vegetarian sushi slice";
-        desc = "A slice of simple vegetarian sushi with rice, carrots, and potatoes.";
+        name = Tt.obj_item_food_vegetariansushislice.Text;
+        desc = Tt.obj_item_food_vegetariansushislice__desc.Text;
         icon_state = "vegetariansushislice";
         foodtypes = 18;
         w_class = 2;
@@ -13915,8 +13916,8 @@ public partial class obj_item_food_spicyfiletsushiroll
     // tg: code/modules/food_and_drinks/food/meatdish.dm:248
     public obj_item_food_spicyfiletsushiroll()
     {
-        name = "spicy filet sushi roll";
-        desc = "A roll of tasty, spicy sushi made with fish and vegetables. Sliceable into pieces!";
+        name = Tt.obj_item_food_spicyfiletsushiroll.Text;
+        desc = Tt.obj_item_food_spicyfiletsushiroll__desc.Text;
         icon_state = "spicyfiletroll";
         foodtypes = 65554;
         w_class = 2;
@@ -13939,8 +13940,8 @@ public partial class obj_item_food_spicyfiletsushislice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:266
     public obj_item_food_spicyfiletsushislice()
     {
-        name = "spicy filet sushi slice";
-        desc = "A slice of tasty, spicy sushi made with fish and vegetables. Don't eat it too fast!.";
+        name = Tt.obj_item_food_spicyfiletsushislice.Text;
+        desc = Tt.obj_item_food_spicyfiletsushislice__desc.Text;
         icon_state = "spicyfiletslice";
         foodtypes = 65554;
         w_class = 2;
@@ -13967,10 +13968,10 @@ public partial class obj_item_food_sushi_empty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:282
     public obj_item_food_sushi_empty()
     {
-        name = "sushi";
+        name = Tt.obj_item_food_sushi_empty.Text;
         foodtypes = 2;
         icon_state = "vegetariansushiroll";
-        desc = "A roll of customized sushi.";
+        desc = Tt.obj_item_food_sushi_empty__desc.Text;
         crafting_complexity = 2;
     }
 
@@ -13993,10 +13994,10 @@ public partial class obj_item_food_sushislice_empty : obj_item_food_sushislice
     // tg: code/modules/food_and_drinks/food/meatdish.dm:293
     public obj_item_food_sushislice_empty()
     {
-        name = "sushi slice";
+        name = Tt.obj_item_food_sushislice_empty.Text;
         foodtypes = 2;
         icon_state = "vegetariansushislice";
-        desc = "A slice of customized sushi.";
+        desc = Tt.obj_item_food_sushislice_empty__desc.Text;
         crafting_complexity = 2;
     }
 
@@ -14015,8 +14016,8 @@ public partial class obj_item_food_nigiri_sushi : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:301
     public obj_item_food_nigiri_sushi()
     {
-        name = "nigiri sushi";
-        desc = "A simple nigiri of fish atop a packed rice ball with a seaweed wrapping and a side of soy sauce.";
+        name = Tt.obj_item_food_nigiri_sushi.Text;
+        desc = Tt.obj_item_food_nigiri_sushi__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "nigiri_sushi";
         foodtypes = 65554;
@@ -14040,8 +14041,8 @@ public partial class obj_item_food_meat_poke : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:312
     public obj_item_food_meat_poke()
     {
-        name = "meat poke";
-        desc = "Simple poke, rice on the bottom, vegetables and meat on top. Should be mixed before eating.";
+        name = Tt.obj_item_food_meat_poke.Text;
+        desc = Tt.obj_item_food_meat_poke__desc.Text;
         icon = Dm.resource("icons/obj/food/soupsalad.dmi");
         icon_state = "pokemeat";
         foodtypes = 19;
@@ -14068,8 +14069,8 @@ public partial class obj_item_food_fish_poke : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:330
     public obj_item_food_fish_poke()
     {
-        name = "fish poke";
-        desc = "Simple poke, rice on the bottom, vegetables and fish on top. Should be mixed before eating.";
+        name = Tt.obj_item_food_fish_poke.Text;
+        desc = Tt.obj_item_food_fish_poke__desc.Text;
         icon = Dm.resource("icons/obj/food/soupsalad.dmi");
         icon_state = "pokefish";
         foodtypes = 65554;
@@ -14095,8 +14096,8 @@ public partial class obj_item_food_tempeh
     // tg: code/modules/food_and_drinks/food/meatdish.dm:349
     public obj_item_food_tempeh()
     {
-        name = "raw tempeh block";
-        desc = "Fungus fermented soybean cake, warm to the touch.";
+        name = Tt.obj_item_food_tempeh.Text;
+        desc = Tt.obj_item_food_tempeh__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "tempeh";
         foodtypes = 2;
@@ -14121,8 +14122,8 @@ public partial class obj_item_food_tempehslice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:366
     public obj_item_food_tempehslice()
     {
-        name = "tempeh slice";
-        desc = "A slice of tempeh, a slice of wkwkwk.";
+        name = Tt.obj_item_food_tempehslice.Text;
+        desc = Tt.obj_item_food_tempehslice__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "tempehslice";
         foodtypes = 2;
@@ -14145,8 +14146,8 @@ public partial class obj_item_food_tempehstarter : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:377
     public obj_item_food_tempehstarter()
     {
-        name = "tempeh starter";
-        desc = "A mix of soy and joy. It's warm... and moving?";
+        name = Tt.obj_item_food_tempehstarter.Text;
+        desc = Tt.obj_item_food_tempehstarter__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "tempehstarter";
         foodtypes = 1026;
@@ -14169,8 +14170,8 @@ public partial class obj_item_food_tofu : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:387
     public obj_item_food_tofu()
     {
-        name = "tofu";
-        desc = "We all love tofu.";
+        name = Tt.obj_item_food_tofu.Text;
+        desc = Tt.obj_item_food_tofu__desc.Text;
         icon_state = "tofu";
         foodtypes = 2;
         w_class = 2;
@@ -14194,8 +14195,8 @@ public partial class obj_item_food_tofu_prison : obj_item_food_tofu
     // tg: code/modules/food_and_drinks/food/meatdish.dm:398
     public obj_item_food_tofu_prison()
     {
-        name = "soggy tofu";
-        desc = "You refuse to eat this strange bean curd.";
+        name = Tt.obj_item_food_tofu_prison.Text;
+        desc = Tt.obj_item_food_tofu_prison__desc.Text;
         foodtypes = 1024;
     }
 
@@ -14214,8 +14215,8 @@ public partial class obj_item_food_spiderleg
     // tg: code/modules/food_and_drinks/food/meatdish.dm:404
     public obj_item_food_spiderleg()
     {
-        name = "spider leg";
-        desc = "A still twitching leg of a giant spider... you don't really want to eat this, do you?";
+        name = Tt.obj_item_food_spiderleg.Text;
+        desc = Tt.obj_item_food_spiderleg__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "spiderleg";
         foodtypes = 2049;
@@ -14238,8 +14239,8 @@ public partial class obj_item_food_cornedbeef : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:420
     public obj_item_food_cornedbeef()
     {
-        name = "corned beef and cabbage";
-        desc = "Now you can feel like a real tourist vacationing in Ireland.";
+        name = Tt.obj_item_food_cornedbeef.Text;
+        desc = Tt.obj_item_food_cornedbeef__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "cornedbeef";
         foodtypes = 3;
@@ -14264,8 +14265,8 @@ public partial class obj_item_food_bearsteak : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:436
     public obj_item_food_bearsteak()
     {
-        name = "filet migrawr";
-        desc = "Because eating bear wasn't manly enough.";
+        name = Tt.obj_item_food_bearsteak.Text;
+        desc = Tt.obj_item_food_bearsteak__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "bearsteak";
         foodtypes = 257;
@@ -14291,8 +14292,8 @@ public partial class obj_item_food_polar_bear_steak : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:453
     public obj_item_food_polar_bear_steak()
     {
-        name = "fillet polar migrawr";
-        desc = "Because eating bear on fire wasn't slavic enough.";
+        name = Tt.obj_item_food_polar_bear_steak.Text;
+        desc = Tt.obj_item_food_polar_bear_steak__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "bearsteakfrost";
         foodtypes = 257;
@@ -14321,8 +14322,8 @@ public partial class obj_item_food_raw_meatball
     // tg: code/modules/food_and_drinks/food/meatdish.dm:472
     public obj_item_food_raw_meatball()
     {
-        name = "raw meatball";
-        desc = "A great meal all round. Not a cord of wood. Kinda raw";
+        name = Tt.obj_item_food_raw_meatball.Text;
+        desc = Tt.obj_item_food_raw_meatball__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "raw_meatball";
         foodtypes = 5;
@@ -14346,7 +14347,7 @@ public partial class obj_item_food_raw_meatball_human : obj_item_food_raw_meatba
     // tg: code/modules/food_and_drinks/food/meatdish.dm:491
     public obj_item_food_raw_meatball_human()
     {
-        name = "strange raw meatball";
+        name = Tt.obj_item_food_raw_meatball_human.Text;
         meatball_type = typeof(obj_item_food_meatball_human);
         patty_type = typeof(obj_item_food_raw_patty_human);
     }
@@ -14359,7 +14360,7 @@ public partial class obj_item_food_raw_meatball_corgi : obj_item_food_raw_meatba
     // tg: code/modules/food_and_drinks/food/meatdish.dm:496
     public obj_item_food_raw_meatball_corgi()
     {
-        name = "raw corgi meatball";
+        name = Tt.obj_item_food_raw_meatball_corgi.Text;
         meatball_type = typeof(obj_item_food_meatball_corgi);
         patty_type = typeof(obj_item_food_raw_patty_corgi);
     }
@@ -14372,7 +14373,7 @@ public partial class obj_item_food_raw_meatball_xeno : obj_item_food_raw_meatbal
     // tg: code/modules/food_and_drinks/food/meatdish.dm:501
     public obj_item_food_raw_meatball_xeno()
     {
-        name = "raw xeno meatball";
+        name = Tt.obj_item_food_raw_meatball_xeno.Text;
         meatball_type = typeof(obj_item_food_meatball_xeno);
         patty_type = typeof(obj_item_food_raw_patty_xeno);
     }
@@ -14385,7 +14386,7 @@ public partial class obj_item_food_raw_meatball_bear : obj_item_food_raw_meatbal
     // tg: code/modules/food_and_drinks/food/meatdish.dm:506
     public obj_item_food_raw_meatball_bear()
     {
-        name = "raw bear meatball";
+        name = Tt.obj_item_food_raw_meatball_bear.Text;
         meatball_type = typeof(obj_item_food_meatball_bear);
         patty_type = typeof(obj_item_food_raw_patty_bear);
     }
@@ -14398,7 +14399,7 @@ public partial class obj_item_food_raw_meatball_chicken : obj_item_food_raw_meat
     // tg: code/modules/food_and_drinks/food/meatdish.dm:511
     public obj_item_food_raw_meatball_chicken()
     {
-        name = "raw chicken meatball";
+        name = Tt.obj_item_food_raw_meatball_chicken.Text;
         meatball_type = typeof(obj_item_food_meatball_chicken);
         patty_type = typeof(obj_item_food_raw_patty_chicken);
     }
@@ -14411,8 +14412,8 @@ public partial class obj_item_food_meatball : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:516
     public obj_item_food_meatball()
     {
-        name = "meatball";
-        desc = "A great meal all round. Not a cord of wood.";
+        name = Tt.obj_item_food_meatball.Text;
+        desc = Tt.obj_item_food_meatball__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "meatball";
         inhand_icon_state = "meatball";
@@ -14440,7 +14441,7 @@ public partial class obj_item_food_meatball_human : obj_item_food_meatball
     // tg: code/modules/food_and_drinks/food/meatdish.dm:531
     public obj_item_food_meatball_human()
     {
-        name = "strange meatball";
+        name = Tt.obj_item_food_meatball_human.Text;
     }
 }
 
@@ -14451,7 +14452,7 @@ public partial class obj_item_food_meatball_corgi : obj_item_food_meatball
     // tg: code/modules/food_and_drinks/food/meatdish.dm:534
     public obj_item_food_meatball_corgi()
     {
-        name = "corgi meatball";
+        name = Tt.obj_item_food_meatball_corgi.Text;
     }
 }
 
@@ -14462,7 +14463,7 @@ public partial class obj_item_food_meatball_bear : obj_item_food_meatball
     // tg: code/modules/food_and_drinks/food/meatdish.dm:537
     public obj_item_food_meatball_bear()
     {
-        name = "bear meatball";
+        name = Tt.obj_item_food_meatball_bear.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatdish.dm:538
@@ -14480,7 +14481,7 @@ public partial class obj_item_food_meatball_xeno : obj_item_food_meatball
     // tg: code/modules/food_and_drinks/food/meatdish.dm:541
     public obj_item_food_meatball_xeno()
     {
-        name = "xenomorph meatball";
+        name = Tt.obj_item_food_meatball_xeno.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatdish.dm:542
@@ -14498,7 +14499,7 @@ public partial class obj_item_food_meatball_chicken : obj_item_food_meatball
     // tg: code/modules/food_and_drinks/food/meatdish.dm:545
     public obj_item_food_meatball_chicken()
     {
-        name = "chicken meatball";
+        name = Tt.obj_item_food_meatball_chicken.Text;
         icon_state = "chicken_meatball";
     }
 
@@ -14519,8 +14520,8 @@ public partial class obj_item_food_raw_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:550
     public obj_item_food_raw_patty()
     {
-        name = "raw patty";
-        desc = "I'm.....NOT REAAADDYY.";
+        name = Tt.obj_item_food_raw_patty.Text;
+        desc = Tt.obj_item_food_raw_patty__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "raw_patty";
         foodtypes = 5;
@@ -14544,7 +14545,7 @@ public partial class obj_item_food_raw_patty_human : obj_item_food_raw_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:565
     public obj_item_food_raw_patty_human()
     {
-        name = "strange raw patty";
+        name = Tt.obj_item_food_raw_patty_human.Text;
         patty_type = typeof(obj_item_food_patty_human);
     }
 }
@@ -14556,7 +14557,7 @@ public partial class obj_item_food_raw_patty_corgi : obj_item_food_raw_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:569
     public obj_item_food_raw_patty_corgi()
     {
-        name = "raw corgi patty";
+        name = Tt.obj_item_food_raw_patty_corgi.Text;
         patty_type = typeof(obj_item_food_patty_corgi);
     }
 }
@@ -14568,7 +14569,7 @@ public partial class obj_item_food_raw_patty_bear : obj_item_food_raw_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:573
     public obj_item_food_raw_patty_bear()
     {
-        name = "raw bear patty";
+        name = Tt.obj_item_food_raw_patty_bear.Text;
         patty_type = typeof(obj_item_food_patty_bear);
     }
 
@@ -14587,7 +14588,7 @@ public partial class obj_item_food_raw_patty_xeno : obj_item_food_raw_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:578
     public obj_item_food_raw_patty_xeno()
     {
-        name = "raw xenomorph patty";
+        name = Tt.obj_item_food_raw_patty_xeno.Text;
         patty_type = typeof(obj_item_food_patty_xeno);
     }
 
@@ -14606,7 +14607,7 @@ public partial class obj_item_food_raw_patty_chicken : obj_item_food_raw_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:583
     public obj_item_food_raw_patty_chicken()
     {
-        name = "raw chicken patty";
+        name = Tt.obj_item_food_raw_patty_chicken.Text;
         patty_type = typeof(obj_item_food_patty_chicken);
     }
 
@@ -14625,8 +14626,8 @@ public partial class obj_item_food_patty : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:588
     public obj_item_food_patty()
     {
-        name = "patty";
-        desc = "The Nanotrasen patty is the patty for you and me!";
+        name = Tt.obj_item_food_patty.Text;
+        desc = Tt.obj_item_food_patty__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "patty";
         foodtypes = 1;
@@ -14655,7 +14656,7 @@ public partial class obj_item_food_patty_human : obj_item_food_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:603
     public obj_item_food_patty_human()
     {
-        name = "strange patty";
+        name = Tt.obj_item_food_patty_human.Text;
     }
 }
 
@@ -14666,7 +14667,7 @@ public partial class obj_item_food_patty_corgi : obj_item_food_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:606
     public obj_item_food_patty_corgi()
     {
-        name = "corgi patty";
+        name = Tt.obj_item_food_patty_corgi.Text;
     }
 }
 
@@ -14677,7 +14678,7 @@ public partial class obj_item_food_patty_bear : obj_item_food_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:609
     public obj_item_food_patty_bear()
     {
-        name = "bear patty";
+        name = Tt.obj_item_food_patty_bear.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatdish.dm:610
@@ -14695,7 +14696,7 @@ public partial class obj_item_food_patty_xeno : obj_item_food_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:613
     public obj_item_food_patty_xeno()
     {
-        name = "xenomorph patty";
+        name = Tt.obj_item_food_patty_xeno.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/meatdish.dm:614
@@ -14713,7 +14714,7 @@ public partial class obj_item_food_patty_chicken : obj_item_food_patty
     // tg: code/modules/food_and_drinks/food/meatdish.dm:617
     public obj_item_food_patty_chicken()
     {
-        name = "chicken patty";
+        name = Tt.obj_item_food_patty_chicken.Text;
         icon_state = "chicken_patty";
     }
 
@@ -14732,8 +14733,8 @@ public partial class obj_item_food_raw_sausage
     // tg: code/modules/food_and_drinks/food/meatdish.dm:622
     public obj_item_food_raw_sausage()
     {
-        name = "raw sausage";
-        desc = "A piece of mixed, long meat, but then raw.";
+        name = Tt.obj_item_food_raw_sausage.Text;
+        desc = Tt.obj_item_food_raw_sausage__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "raw_sausage";
         foodtypes = 5;
@@ -14760,8 +14761,8 @@ public partial class obj_item_food_sausage
     // tg: code/modules/food_and_drinks/food/meatdish.dm:642
     public obj_item_food_sausage()
     {
-        name = "sausage";
-        desc = "A piece of mixed, long meat.";
+        name = Tt.obj_item_food_sausage.Text;
+        desc = Tt.obj_item_food_sausage__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "sausage";
         foodtypes = 8193;
@@ -14790,8 +14791,8 @@ public partial class obj_item_food_sausage_american
     // tg: code/modules/food_and_drinks/food/meatdish.dm:665
     public obj_item_food_sausage_american()
     {
-        name = "american sausage";
-        desc = "Snip.";
+        name = Tt.obj_item_food_sausage_american.Text;
+        desc = Tt.obj_item_food_sausage_american__desc.Text;
         icon_state = "american_sausage";
     }
 }
@@ -14803,8 +14804,8 @@ public partial class obj_item_food_salami : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:673
     public obj_item_food_salami()
     {
-        name = "salami";
-        desc = "A slice of cured salami.";
+        name = Tt.obj_item_food_salami.Text;
+        desc = Tt.obj_item_food_salami__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "salami";
         foodtypes = 1;
@@ -14830,8 +14831,8 @@ public partial class obj_item_food_rawkhinkali
     // tg: code/modules/food_and_drinks/food/meatdish.dm:686
     public obj_item_food_rawkhinkali()
     {
-        name = "raw khinkali";
-        desc = "One hundred khinkalis? Do I look like a pig?";
+        name = Tt.obj_item_food_rawkhinkali.Text;
+        desc = Tt.obj_item_food_rawkhinkali__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "khinkali";
         foodtypes = 19;
@@ -14856,8 +14857,8 @@ public partial class obj_item_food_khinkali : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:706
     public obj_item_food_khinkali()
     {
-        name = "khinkali";
-        desc = "One hundred khinkalis? Do I look like a pig?";
+        name = Tt.obj_item_food_khinkali.Text;
+        desc = Tt.obj_item_food_khinkali__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "khinkali";
         bite_consumption = 3;
@@ -14883,8 +14884,8 @@ public partial class obj_item_food_meatbun : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:724
     public obj_item_food_meatbun()
     {
-        name = "meat bun";
-        desc = "Has the potential to not be human.";
+        name = Tt.obj_item_food_meatbun.Text;
+        desc = Tt.obj_item_food_meatbun__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "meatbun";
         foodtypes = 19;
@@ -14910,8 +14911,8 @@ public partial class obj_item_food_stewedsoymeat : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:740
     public obj_item_food_stewedsoymeat()
     {
-        name = "stewed soy meat";
-        desc = "Even non-vegetarians will LOVE this!";
+        name = Tt.obj_item_food_stewedsoymeat.Text;
+        desc = Tt.obj_item_food_stewedsoymeat__desc.Text;
         icon_state = "stewedsoymeat";
         foodtypes = 2;
         w_class = 2;
@@ -14935,8 +14936,8 @@ public partial class obj_item_food_boiledspiderleg : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:755
     public obj_item_food_boiledspiderleg()
     {
-        name = "boiled spider leg";
-        desc = "A giant spider's leg that's still twitching after being cooked. Gross!";
+        name = Tt.obj_item_food_boiledspiderleg.Text;
+        desc = Tt.obj_item_food_boiledspiderleg__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "spiderlegcooked";
         foodtypes = 1;
@@ -14960,8 +14961,8 @@ public partial class obj_item_food_spidereggsham : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:770
     public obj_item_food_spidereggsham()
     {
-        name = "green eggs and ham";
-        desc = "Would you eat them on a train? Would you eat them on a plane? Would you eat them on a state of the art corporate deathtrap floating through space?";
+        name = Tt.obj_item_food_spidereggsham.Text;
+        desc = Tt.obj_item_food_spidereggsham__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "spidereggsham";
         bite_consumption = 4;
@@ -14987,8 +14988,8 @@ public partial class obj_item_food_sashimi
     // tg: code/modules/food_and_drinks/food/meatdish.dm:786
     public obj_item_food_sashimi()
     {
-        name = "spider sashimi";
-        desc = "Celebrate surviving an attack from hostile alien lifeforms by hospitalising yourself. You sure hope whoever made this is skilled.";
+        name = Tt.obj_item_food_sashimi.Text;
+        desc = Tt.obj_item_food_sashimi__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "sashimi";
         foodtypes = 2424833;
@@ -15015,8 +15016,8 @@ public partial class obj_item_food_nugget
     // tg: code/modules/food_and_drinks/food/meatdish.dm:807
     public obj_item_food_nugget()
     {
-        name = "chicken nugget";
-        desc = "A \"chicken\" nugget vaguely shaped like something.";
+        name = Tt.obj_item_food_nugget.Text;
+        desc = Tt.obj_item_food_nugget__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "nugget_lump";
         foodtypes = 1;
@@ -15043,7 +15044,7 @@ public partial class obj_item_food_nugget_fish : obj_item_food_nugget
     // tg: code/modules/food_and_drinks/food/meatdish.dm:834
     public obj_item_food_nugget_fish()
     {
-        name = "fish nugget";
+        name = Tt.obj_item_food_nugget_fish.Text;
         foodtypes = 65665;
         venue_value = 220;
         meat_source = "fish";
@@ -15064,8 +15065,8 @@ public partial class obj_item_food_pigblanket : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:841
     public obj_item_food_pigblanket()
     {
-        name = "pig in a blanket";
-        desc = "A tiny sausage wrapped in a flakey, buttery roll. Free this pig from its blanket prison by eating it.";
+        name = Tt.obj_item_food_pigblanket.Text;
+        desc = Tt.obj_item_food_pigblanket__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "pigblanket";
         foodtypes = 81;
@@ -15091,8 +15092,8 @@ public partial class obj_item_food_bbqribs : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:858
     public obj_item_food_bbqribs()
     {
-        name = "bbq ribs";
-        desc = "BBQ ribs, slathered in a healthy coating of BBQ sauce. The least vegan thing to ever exist.";
+        name = Tt.obj_item_food_bbqribs.Text;
+        desc = Tt.obj_item_food_bbqribs__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "ribs";
         w_class = 3;
@@ -15117,8 +15118,8 @@ public partial class obj_item_food_drake_ribs : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:874
     public obj_item_food_drake_ribs()
     {
-        name = "drake ribs";
-        desc = "Ribs from bear meat and scrapes of drake hide, slathered in BBQ sauce and Cold sauce. If it'd be any more meaty it'd inflict mental anguish upon vegans.";
+        name = Tt.obj_item_food_drake_ribs.Text;
+        desc = Tt.obj_item_food_drake_ribs__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "drake_ribs";
         w_class = 3;
@@ -15143,8 +15144,8 @@ public partial class obj_item_food_meatclown
     // tg: code/modules/food_and_drinks/food/meatdish.dm:892
     public obj_item_food_meatclown()
     {
-        name = "meat clown";
-        desc = "A delicious, round piece of meat clown. How horrifying.";
+        name = Tt.obj_item_food_meatclown.Text;
+        desc = Tt.obj_item_food_meatclown__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "meatclown";
         w_class = 2;
@@ -15169,8 +15170,8 @@ public partial class obj_item_food_lasagna : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:912
     public obj_item_food_lasagna()
     {
-        name = "lasagna";
-        desc = "A slice of lasagna. Perfect for a Monday afternoon.";
+        name = Tt.obj_item_food_lasagna.Text;
+        desc = Tt.obj_item_food_lasagna__desc.Text;
         icon_state = "lasagna";
         foodtypes = 83;
         venue_value = 220;
@@ -15194,8 +15195,8 @@ public partial class obj_item_food_fried_chicken
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1020
     public obj_item_food_fried_chicken()
     {
-        name = "fried chicken";
-        desc = "A juicy hunk of chicken meat, fried to perfection.";
+        name = Tt.obj_item_food_fried_chicken.Text;
+        desc = Tt.obj_item_food_fried_chicken__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "fried_chicken1";
         foodtypes = 129;
@@ -15221,8 +15222,8 @@ public partial class obj_item_food_beef_stroganoff : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1038
     public obj_item_food_beef_stroganoff()
     {
-        name = "beef stroganoff";
-        desc = "A Russian dish that consists of beef and sauce. Really popular in Japan, or at least that's what my animes would allude to.";
+        name = Tt.obj_item_food_beef_stroganoff.Text;
+        desc = Tt.obj_item_food_beef_stroganoff__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "beefstroganoff";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -15249,8 +15250,8 @@ public partial class obj_item_food_beef_wellington
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1057
     public obj_item_food_beef_wellington()
     {
-        name = "beef wellington";
-        desc = "A luxurious log of beef, covered in a fine mushroom duxelle and pancetta ham, then bound in puff pastry.";
+        name = Tt.obj_item_food_beef_wellington.Text;
+        desc = Tt.obj_item_food_beef_wellington__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "beef_wellington";
         foodtypes = 19;
@@ -15276,8 +15277,8 @@ public partial class obj_item_food_beef_wellington_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1076
     public obj_item_food_beef_wellington_slice()
     {
-        name = "beef wellington slice";
-        desc = "A slice of beef wellington, topped with a rich gravy. Simply delicious.";
+        name = Tt.obj_item_food_beef_wellington_slice.Text;
+        desc = Tt.obj_item_food_beef_wellington_slice__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "beef_wellington_slice";
         foodtypes = 19;
@@ -15303,8 +15304,8 @@ public partial class obj_item_food_korta_wellington
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1092
     public obj_item_food_korta_wellington()
     {
-        name = "korta wellington";
-        desc = "A luxurious log of beef, covered in a fine mushroom duxelle and pancetta ham, then bound in korta pastry.";
+        name = Tt.obj_item_food_korta_wellington.Text;
+        desc = Tt.obj_item_food_korta_wellington__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "korta_wellington";
         foodtypes = 32771;
@@ -15330,8 +15331,8 @@ public partial class obj_item_food_korta_wellington_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1111
     public obj_item_food_korta_wellington_slice()
     {
-        name = "korta wellington slice";
-        desc = "A slice of korta & beef wellington, topped with a rich gravy. Simply delicious.";
+        name = Tt.obj_item_food_korta_wellington_slice.Text;
+        desc = Tt.obj_item_food_korta_wellington_slice__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "korta_wellington_slice";
         foodtypes = 32771;
@@ -15357,8 +15358,8 @@ public partial class obj_item_food_roast_dinner
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1127
     public obj_item_food_roast_dinner()
     {
-        name = "roast dinner";
-        desc = "A luxuriously roasted chicken, accompanied by cabbage, parsnip, potatoes, peas, stuffing and a small boat of gravy.";
+        name = Tt.obj_item_food_roast_dinner.Text;
+        desc = Tt.obj_item_food_roast_dinner__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "full_roast";
         foodtypes = 19;
@@ -15384,8 +15385,8 @@ public partial class obj_item_food_roast_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1146
     public obj_item_food_roast_slice()
     {
-        name = "plate of roast dinner";
-        desc = "A small plate of roast chicken, peas, cabbage, parsnips, potatoes, stuffing and... WAIT is this all the gravy I get?!";
+        name = Tt.obj_item_food_roast_slice.Text;
+        desc = Tt.obj_item_food_roast_slice__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "roast_slice";
         foodtypes = 19;
@@ -15411,8 +15412,8 @@ public partial class obj_item_food_roast_dinner_lizzy
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1162
     public obj_item_food_roast_dinner_lizzy()
     {
-        name = "grain-free roast dinner";
-        desc = "A luxuriously roasted chicken, accompanied by cabbage, parsnip, potatoes, peas, korta stuffing and a small boat of korta-blood gravy.";
+        name = Tt.obj_item_food_roast_dinner_lizzy.Text;
+        desc = Tt.obj_item_food_roast_dinner_lizzy__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "full_roast_lizzy";
         foodtypes = 32771;
@@ -15438,8 +15439,8 @@ public partial class obj_item_food_roast_slice_lizzy : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1181
     public obj_item_food_roast_slice_lizzy()
     {
-        name = "plate of grain-free roast dinner";
-        desc = "A small plate of roast chicken, peas, cabbage, parsnips, potatoes, korta stuffing and... WAIT is this all the korta-blood gravy I get?!";
+        name = Tt.obj_item_food_roast_slice_lizzy.Text;
+        desc = Tt.obj_item_food_roast_slice_lizzy__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "roast_slice_lizzy";
         foodtypes = 32771;
@@ -15465,8 +15466,8 @@ public partial class obj_item_food_roast_dinner_tofu
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1197
     public obj_item_food_roast_dinner_tofu()
     {
-        name = "tofu roast dinner";
-        desc = "A luxuriously roasted tofu-'chicken', accompanied by cabbage, parsnip, potatoes, peas, stuffing and a small boat of soy-based gravy.";
+        name = Tt.obj_item_food_roast_dinner_tofu.Text;
+        desc = Tt.obj_item_food_roast_dinner_tofu__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "full_roast_tofu";
         foodtypes = 18;
@@ -15491,8 +15492,8 @@ public partial class obj_item_food_roast_slice_tofu : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1215
     public obj_item_food_roast_slice_tofu()
     {
-        name = "plate of tofu roast dinner";
-        desc = "A small plate of roast tofu-'chicken', peas, cabbage, parsnips, potatoes, stuffing and... WAIT is this all the soy gravy I get?!";
+        name = Tt.obj_item_food_roast_slice_tofu.Text;
+        desc = Tt.obj_item_food_roast_slice_tofu__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "roast_slice_tofu";
         foodtypes = 18;
@@ -15517,8 +15518,8 @@ public partial class obj_item_food_full_english : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1230
     public obj_item_food_full_english()
     {
-        name = "full english breakfast";
-        desc = "A hearty plate with all the trimmings, representing the pinnacle of the breakfast art.";
+        name = Tt.obj_item_food_full_english.Text;
+        desc = Tt.obj_item_food_full_english__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "full_english";
         foodtypes = 2105555;
@@ -15544,8 +15545,8 @@ public partial class obj_item_food_raw_meatloaf
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1246
     public obj_item_food_raw_meatloaf()
     {
-        name = "raw meatloaf";
-        desc = "A heavy 'loaf' of minced meat, onions, and garlic. Bake it in an oven!";
+        name = Tt.obj_item_food_raw_meatloaf.Text;
+        desc = Tt.obj_item_food_raw_meatloaf__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "raw_meatloaf";
         foodtypes = 7;
@@ -15570,8 +15571,8 @@ public partial class obj_item_food_meatloaf
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1265
     public obj_item_food_meatloaf()
     {
-        name = "meatloaf";
-        desc = "A mixture of meat, onions, and garlic formed into a loaf and baked in an oven. It's covered in a generous slathering of ketchup. Use a knife to cut it into slices!";
+        name = Tt.obj_item_food_meatloaf.Text;
+        desc = Tt.obj_item_food_meatloaf__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "meatloaf";
         foodtypes = 3;
@@ -15596,8 +15597,8 @@ public partial class obj_item_food_meatloaf_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1284
     public obj_item_food_meatloaf_slice()
     {
-        name = "meatloaf slice";
-        desc = "A slice of delicious, juicy meatloaf with a ketchup topping.";
+        name = Tt.obj_item_food_meatloaf_slice.Text;
+        desc = Tt.obj_item_food_meatloaf_slice__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "meatloaf_slice";
         foodtypes = 3;
@@ -15623,8 +15624,8 @@ public partial class obj_item_food_wendigo_feast : obj_item_food
     public obj_item_food_wendigo_feast()
     {
         trash_type = typeof(obj_item_wendigo_skull);
-        name = "wendigo feast";
-        desc = "A full load of meat, cold sauce and BBQ sauce. All topped by a Skull of a Wendigo stuffed with plants native to Freyja.";
+        name = Tt.obj_item_food_wendigo_feast.Text;
+        desc = Tt.obj_item_food_wendigo_feast__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "wendigofeast";
         foodtypes = 547;
@@ -15650,8 +15651,8 @@ public partial class obj_item_food_sweet_and_sour_meatballs : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1322
     public obj_item_food_sweet_and_sour_meatballs()
     {
-        name = "sweet and sour meatballs";
-        desc = "Golden meatballs glazed in a sticky savory sauce, served with pineapple and pepper chunks.";
+        name = Tt.obj_item_food_sweet_and_sour_meatballs.Text;
+        desc = Tt.obj_item_food_sweet_and_sour_meatballs__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "sweet_and_sour_meatballs";
         foodtypes = 4131;
@@ -15675,8 +15676,8 @@ public partial class obj_item_food_futomaki_sushi_roll
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1351
     public obj_item_food_futomaki_sushi_roll()
     {
-        name = "futomaki sushi roll";
-        desc = "A roll of futomaki sushi, made of boiled egg, fish, and cucumber. Sliceable";
+        name = Tt.obj_item_food_futomaki_sushi_roll.Text;
+        desc = Tt.obj_item_food_futomaki_sushi_roll__desc.Text;
         icon_state = "futomaki_sushi_roll";
         foodtypes = 2162707;
         w_class = 2;
@@ -15699,8 +15700,8 @@ public partial class obj_item_food_futomaki_sushi_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1368
     public obj_item_food_futomaki_sushi_slice()
     {
-        name = "futomaki sushi slice";
-        desc = "A slice of futomaki sushi, made of boiled egg, fish, and cucumber.";
+        name = Tt.obj_item_food_futomaki_sushi_slice.Text;
+        desc = Tt.obj_item_food_futomaki_sushi_slice__desc.Text;
         icon_state = "futomaki_sushi_slice";
         foodtypes = 65618;
         w_class = 2;
@@ -15723,8 +15724,8 @@ public partial class obj_item_food_philadelphia_sushi_roll
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1382
     public obj_item_food_philadelphia_sushi_roll()
     {
-        name = "philadelphia sushi roll";
-        desc = "A roll of Philadelphia sushi, made of cheese, fish, and cucumber. Sliceable";
+        name = Tt.obj_item_food_philadelphia_sushi_roll.Text;
+        desc = Tt.obj_item_food_philadelphia_sushi_roll__desc.Text;
         icon_state = "philadelphia_sushi_roll";
         foodtypes = 65618;
         w_class = 2;
@@ -15747,8 +15748,8 @@ public partial class obj_item_food_philadelphia_sushi_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/meatdish.dm:1399
     public obj_item_food_philadelphia_sushi_slice()
     {
-        name = "philadelphia sushi slice";
-        desc = "A roll of Philadelphia sushi, made of cheese, fish, and cucumber.";
+        name = Tt.obj_item_food_philadelphia_sushi_slice.Text;
+        desc = Tt.obj_item_food_philadelphia_sushi_slice__desc.Text;
         icon_state = "philadelphia_sushi_slice";
         foodtypes = 65618;
         w_class = 2;
@@ -15771,8 +15772,8 @@ public partial class obj_item_food_tortilla
     // tg: code/modules/food_and_drinks/food/mexican.dm:2
     public obj_item_food_tortilla()
     {
-        name = "tortilla";
-        desc = "The base for all your burritos.";
+        name = Tt.obj_item_food_tortilla.Text;
+        desc = Tt.obj_item_food_tortilla__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "tortilla";
         foodtypes = 16;
@@ -15796,8 +15797,8 @@ public partial class obj_item_food_burrito : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:19
     public obj_item_food_burrito()
     {
-        name = "burrito";
-        desc = "Tortilla wrapped goodness.";
+        name = Tt.obj_item_food_burrito.Text;
+        desc = Tt.obj_item_food_burrito__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "burrito";
         foodtypes = 18;
@@ -15822,8 +15823,8 @@ public partial class obj_item_food_cheesyburrito : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:35
     public obj_item_food_cheesyburrito()
     {
-        name = "cheesy burrito";
-        desc = "It's a burrito filled with cheese.";
+        name = Tt.obj_item_food_cheesyburrito.Text;
+        desc = Tt.obj_item_food_cheesyburrito__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "cheesyburrito";
         foodtypes = 82;
@@ -15848,8 +15849,8 @@ public partial class obj_item_food_carneburrito : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:51
     public obj_item_food_carneburrito()
     {
-        name = "carne asada burrito";
-        desc = "The best burrito for meat lovers.";
+        name = Tt.obj_item_food_carneburrito.Text;
+        desc = Tt.obj_item_food_carneburrito__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "carneburrito";
         foodtypes = 19;
@@ -15875,8 +15876,8 @@ public partial class obj_item_food_fuegoburrito : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:68
     public obj_item_food_fuegoburrito()
     {
-        name = "fuego plasma burrito";
-        desc = "A super spicy burrito.";
+        name = Tt.obj_item_food_fuegoburrito.Text;
+        desc = Tt.obj_item_food_fuegoburrito__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "fuegoburrito";
         foodtypes = 18;
@@ -15901,8 +15902,8 @@ public partial class obj_item_food_nachos : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:85
     public obj_item_food_nachos()
     {
-        name = "nachos";
-        desc = "Chips from Space Mexico.";
+        name = Tt.obj_item_food_nachos.Text;
+        desc = Tt.obj_item_food_nachos__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "nachos";
         foodtypes = 144;
@@ -15927,8 +15928,8 @@ public partial class obj_item_food_cheesynachos : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:100
     public obj_item_food_cheesynachos()
     {
-        name = "cheesy nachos";
-        desc = "The delicious combination of nachos and melting cheese.";
+        name = Tt.obj_item_food_cheesynachos.Text;
+        desc = Tt.obj_item_food_cheesynachos__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "cheesynachos";
         foodtypes = 208;
@@ -15953,8 +15954,8 @@ public partial class obj_item_food_cubannachos : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:116
     public obj_item_food_cubannachos()
     {
-        name = "cuban nachos";
-        desc = "That's some dangerously spicy nachos.";
+        name = Tt.obj_item_food_cubannachos.Text;
+        desc = Tt.obj_item_food_cubannachos__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "cubannachos";
         foodtypes = 146;
@@ -15979,8 +15980,8 @@ public partial class obj_item_food_taco : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:132
     public obj_item_food_taco()
     {
-        name = "classic taco";
-        desc = "A traditional taco with meat, cheese, and lettuce.";
+        name = Tt.obj_item_food_taco.Text;
+        desc = Tt.obj_item_food_taco__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "taco";
         foodtypes = 83;
@@ -16006,8 +16007,8 @@ public partial class obj_item_food_taco_plain : obj_item_food_taco
     // tg: code/modules/food_and_drinks/food/mexican.dm:149
     public obj_item_food_taco_plain()
     {
-        name = "plain taco";
-        desc = "A traditional taco with meat and cheese, minus the rabbit food.";
+        name = Tt.obj_item_food_taco_plain.Text;
+        desc = Tt.obj_item_food_taco_plain__desc.Text;
         icon_state = "taco_plain";
         foodtypes = 81;
         venue_value = 70;
@@ -16030,8 +16031,8 @@ public partial class obj_item_food_taco_fish : obj_item_food_taco
     // tg: code/modules/food_and_drinks/food/mexican.dm:163
     public obj_item_food_taco_fish()
     {
-        name = "fish taco";
-        desc = "A taco with fish, cheese, and cabbage.";
+        name = Tt.obj_item_food_taco_fish.Text;
+        desc = Tt.obj_item_food_taco_fish__desc.Text;
         icon_state = "fishtaco";
         foodtypes = 65618;
         crafting_complexity = 3;
@@ -16053,8 +16054,8 @@ public partial class obj_item_food_enchiladas : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:172
     public obj_item_food_enchiladas()
     {
-        name = "enchiladas";
-        desc = "Viva La Mexico!";
+        name = Tt.obj_item_food_enchiladas.Text;
+        desc = Tt.obj_item_food_enchiladas__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "enchiladas";
         bite_consumption = 4;
@@ -16080,8 +16081,8 @@ public partial class obj_item_food_stuffedlegion : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:190
     public obj_item_food_stuffedlegion()
     {
-        name = "stuffed legion";
-        desc = "The former skull of a damned human, filled with goliath meat. It has a decorative lava pool made of ketchup and hotsauce.";
+        name = Tt.obj_item_food_stuffedlegion.Text;
+        desc = Tt.obj_item_food_stuffedlegion__desc.Text;
         icon_state = "stuffed_legion";
         foodtypes = 1;
         w_class = 2;
@@ -16107,8 +16108,8 @@ public partial class obj_item_food_chipsandsalsa : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:208
     public obj_item_food_chipsandsalsa()
     {
-        name = "chips and salsa";
-        desc = "Some tortilla chips with a cup of zesty salsa. Highly addictive!";
+        name = Tt.obj_item_food_chipsandsalsa.Text;
+        desc = Tt.obj_item_food_chipsandsalsa__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "chipsandsalsa";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -16133,8 +16134,8 @@ public partial class obj_item_food_classic_chimichanga : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:224
     public obj_item_food_classic_chimichanga()
     {
-        name = "classic chimichanga";
-        desc = "A deep-fried burrito packed with a generous amount of meat and cheese.";
+        name = Tt.obj_item_food_classic_chimichanga.Text;
+        desc = Tt.obj_item_food_classic_chimichanga__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "classic_chimichanga";
         foodtypes = 211;
@@ -16159,8 +16160,8 @@ public partial class obj_item_food_vegetarian_chimichanga : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:240
     public obj_item_food_vegetarian_chimichanga()
     {
-        name = "vegetarian chimichanga";
-        desc = "A deep-fried burrito packed with a generous amount of baked vegetables, for the non-meat eaters.";
+        name = Tt.obj_item_food_vegetarian_chimichanga.Text;
+        desc = Tt.obj_item_food_vegetarian_chimichanga__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "vegetarian_chimichanga";
         foodtypes = 146;
@@ -16184,8 +16185,8 @@ public partial class obj_item_food_hard_taco_shell
     // tg: code/modules/food_and_drinks/food/mexican.dm:254
     public obj_item_food_hard_taco_shell()
     {
-        name = "hard taco shell";
-        desc = "A hard taco shell, just waiting to be stuffed with ingredients. Use an ingredient on it to start making custom tacos!";
+        name = Tt.obj_item_food_hard_taco_shell.Text;
+        desc = Tt.obj_item_food_hard_taco_shell__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "hard_taco_shell";
         foodtypes = 144;
@@ -16209,10 +16210,10 @@ public partial class obj_item_food_hard_taco_shell_empty : obj_item_food_hard_ta
     // tg: code/modules/food_and_drinks/food/mexican.dm:270
     public obj_item_food_hard_taco_shell_empty()
     {
-        name = "hard-shell taco";
+        name = Tt.obj_item_food_hard_taco_shell_empty.Text;
         foodtypes = 0;
         icon_state = "hard_taco_shell";
-        desc = "A customized hard-shell taco.";
+        desc = Tt.obj_item_food_hard_taco_shell_empty__desc.Text;
         crafting_complexity = 1;
     }
 
@@ -16231,8 +16232,8 @@ public partial class obj_item_food_classic_hard_shell_taco : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:278
     public obj_item_food_classic_hard_shell_taco()
     {
-        name = "classic hard-shell taco";
-        desc = "A classically-made hard-shell taco, the most satisfying crunch in the galaxy.";
+        name = Tt.obj_item_food_classic_hard_shell_taco.Text;
+        desc = Tt.obj_item_food_classic_hard_shell_taco__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "classic_hard_shell_taco";
         foodtypes = 211;
@@ -16257,8 +16258,8 @@ public partial class obj_item_food_plain_hard_shell_taco : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:294
     public obj_item_food_plain_hard_shell_taco()
     {
-        name = "plain hard-shell taco";
-        desc = "A hard-shell taco with just meat, for the picky eaters and children in us all.";
+        name = Tt.obj_item_food_plain_hard_shell_taco.Text;
+        desc = Tt.obj_item_food_plain_hard_shell_taco__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "plain_hard_shell_taco";
         foodtypes = 145;
@@ -16283,8 +16284,8 @@ public partial class obj_item_food_refried_beans : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:310
     public obj_item_food_refried_beans()
     {
-        name = "refried beans";
-        desc = "A steaming bowl of delicious refried beans, a common staple in Mexican cuisine.";
+        name = Tt.obj_item_food_refried_beans.Text;
+        desc = Tt.obj_item_food_refried_beans__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "refried_beans";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -16309,8 +16310,8 @@ public partial class obj_item_food_spanish_rice : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:326
     public obj_item_food_spanish_rice()
     {
-        name = "spanish rice";
-        desc = "A bowl of delicious spanish rice, cooked in a tomato sauce which gives it the orange color.";
+        name = Tt.obj_item_food_spanish_rice.Text;
+        desc = Tt.obj_item_food_spanish_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "spanish_rice";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -16335,8 +16336,8 @@ public partial class obj_item_food_pineapple_salsa : obj_item_food
     // tg: code/modules/food_and_drinks/food/mexican.dm:341
     public obj_item_food_pineapple_salsa()
     {
-        name = "pineapple salsa";
-        desc = "A not-so liquid salsa made of pineapples, tomatoes, onions, and chilis. Makes for delightfully contrasting flavors.";
+        name = Tt.obj_item_food_pineapple_salsa.Text;
+        desc = Tt.obj_item_food_pineapple_salsa__desc.Text;
         icon = Dm.resource("icons/obj/food/mexican.dmi");
         icon_state = "pineapple_salsa";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -16361,8 +16362,8 @@ public partial class obj_item_food_watermelonslice
     // tg: code/modules/food_and_drinks/food/misc.dm:4
     public obj_item_food_watermelonslice()
     {
-        name = "watermelon slice";
-        desc = "A slice of watery goodness.";
+        name = Tt.obj_item_food_watermelonslice.Text;
+        desc = Tt.obj_item_food_watermelonslice__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "watermelonslice";
         foodtypes = 32;
@@ -16386,8 +16387,8 @@ public partial class obj_item_food_watermelonmush
     // tg: code/modules/food_and_drinks/food/misc.dm:22
     public obj_item_food_watermelonmush()
     {
-        name = "watermelon mush";
-        desc = "A plop of watery goodness.";
+        name = Tt.obj_item_food_watermelonmush.Text;
+        desc = Tt.obj_item_food_watermelonmush__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "watermelonpulp";
         foodtypes = 32;
@@ -16411,8 +16412,8 @@ public partial class obj_item_food_holymelonslice
     // tg: code/modules/food_and_drinks/food/misc.dm:40
     public obj_item_food_holymelonslice()
     {
-        name = "holymelon slice";
-        desc = "A slice of holy goodness.";
+        name = Tt.obj_item_food_holymelonslice.Text;
+        desc = Tt.obj_item_food_holymelonslice__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "holymelonslice";
         foodtypes = 32;
@@ -16436,8 +16437,8 @@ public partial class obj_item_food_holymelonmush
     // tg: code/modules/food_and_drinks/food/misc.dm:58
     public obj_item_food_holymelonmush()
     {
-        name = "holymelon mush";
-        desc = "A plop of holy goodness.";
+        name = Tt.obj_item_food_holymelonmush.Text;
+        desc = Tt.obj_item_food_holymelonmush__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "holymelonpulp";
         foodtypes = 32;
@@ -16461,8 +16462,8 @@ public partial class obj_item_food_barrelmelonslice
     // tg: code/modules/food_and_drinks/food/misc.dm:76
     public obj_item_food_barrelmelonslice()
     {
-        name = "barrelmelon slice";
-        desc = "A slice of beery goodness.";
+        name = Tt.obj_item_food_barrelmelonslice.Text;
+        desc = Tt.obj_item_food_barrelmelonslice__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "barrelmelonslice";
         foodtypes = 32;
@@ -16486,8 +16487,8 @@ public partial class obj_item_food_barrelmelonmush
     // tg: code/modules/food_and_drinks/food/misc.dm:94
     public obj_item_food_barrelmelonmush()
     {
-        name = "barrelmelon mush";
-        desc = "A plop of beery goodness.";
+        name = Tt.obj_item_food_barrelmelonmush.Text;
+        desc = Tt.obj_item_food_barrelmelonmush__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "barrelmelonpulp";
         foodtypes = 32;
@@ -16511,8 +16512,8 @@ public partial class obj_item_food_appleslice
     // tg: code/modules/food_and_drinks/food/misc.dm:112
     public obj_item_food_appleslice()
     {
-        name = "apple slice";
-        desc = "The perfect after-school snack.";
+        name = Tt.obj_item_food_appleslice.Text;
+        desc = Tt.obj_item_food_appleslice__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "appleslice";
         foodtypes = 32;
@@ -16536,8 +16537,8 @@ public partial class obj_item_food_hugemushroomslice
     // tg: code/modules/food_and_drinks/food/misc.dm:130
     public obj_item_food_hugemushroomslice()
     {
-        name = "huge mushroom slice";
-        desc = "A slice from a huge mushroom.";
+        name = Tt.obj_item_food_hugemushroomslice.Text;
+        desc = Tt.obj_item_food_hugemushroomslice__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "hugemushroomslice";
         foodtypes = 2;
@@ -16560,8 +16561,8 @@ public partial class obj_item_food_popcorn : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:147
     public obj_item_food_popcorn()
     {
-        name = "popcorn";
-        desc = "Now let's find some cinema.";
+        name = Tt.obj_item_food_popcorn.Text;
+        desc = Tt.obj_item_food_popcorn__desc.Text;
         icon_state = "popcorn";
         trash_type = typeof(obj_item_trash_popcorn);
         bite_consumption = 0.1f;
@@ -16586,9 +16587,9 @@ public partial class obj_item_food_popcorn_salty : obj_item_food_popcorn
     // tg: code/modules/food_and_drinks/food/misc.dm:159
     public obj_item_food_popcorn_salty()
     {
-        name = "salty popcorn";
+        name = Tt.obj_item_food_popcorn_salty.Text;
         icon_state = "salty_popcorn";
-        desc = "Salty popcorn, a classic for all time.";
+        desc = Tt.obj_item_food_popcorn_salty__desc.Text;
         trash_type = typeof(obj_item_trash_popcorn_salty);
         crafting_complexity = 1;
     }
@@ -16609,9 +16610,9 @@ public partial class obj_item_food_popcorn_caramel : obj_item_food_popcorn
     // tg: code/modules/food_and_drinks/food/misc.dm:171
     public obj_item_food_popcorn_caramel()
     {
-        name = "caramel popcorn";
+        name = Tt.obj_item_food_popcorn_caramel.Text;
         icon_state = "caramel_popcorn";
-        desc = "Caramel-covered popcorn. Sweet!";
+        desc = Tt.obj_item_food_popcorn_caramel__desc.Text;
         foodtypes = 520;
         trash_type = typeof(obj_item_trash_popcorn);
         crafting_complexity = 1;
@@ -16633,8 +16634,8 @@ public partial class obj_item_food_soydope : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:184
     public obj_item_food_soydope()
     {
-        name = "soy dope";
-        desc = "Dope from a soy.";
+        name = Tt.obj_item_food_soydope.Text;
+        desc = Tt.obj_item_food_soydope__desc.Text;
         icon_state = "soydope";
         foodtypes = 2;
         w_class = 2;
@@ -16659,8 +16660,8 @@ public partial class obj_item_food_badrecipe
     // tg: code/modules/food_and_drinks/food/misc.dm:197
     public obj_item_food_badrecipe()
     {
-        name = "burned mess";
-        desc = "Someone should be demoted from cook for this.";
+        name = Tt.obj_item_food_badrecipe.Text;
+        desc = Tt.obj_item_food_badrecipe__desc.Text;
         icon_state = "badrecipe";
         foodtypes = 1024;
         w_class = 2;
@@ -16682,8 +16683,8 @@ public partial class obj_item_food_badrecipe_moldy : obj_item_food_badrecipe
     // tg: code/modules/food_and_drinks/food/misc.dm:245
     public obj_item_food_badrecipe_moldy()
     {
-        name = "moldy mess";
-        desc = "A rancid, disgusting culture of mold and ants. Somewhere under there, at <i>some point,</i> there was food.";
+        name = Tt.obj_item_food_badrecipe_moldy.Text;
+        desc = Tt.obj_item_food_badrecipe_moldy__desc.Text;
         preserved_food = 0;
         ant_attracting = 1;
         decomp_type = null;
@@ -16706,8 +16707,8 @@ public partial class obj_item_food_badrecipe_moldy_bacteria
     // tg: code/modules/food_and_drinks/food/misc.dm:255
     public obj_item_food_badrecipe_moldy_bacteria()
     {
-        name = "bacteria rich moldy mess";
-        desc = "Not only is this rancid lump of disgusting bile crawling with insect life, but it is also teeming with various microscopic cultures. <i>It moves when you're not looking.</i>";
+        name = Tt.obj_item_food_badrecipe_moldy_bacteria.Text;
+        desc = Tt.obj_item_food_badrecipe_moldy_bacteria__desc.Text;
     }
 }
 
@@ -16718,8 +16719,8 @@ public partial class obj_item_food_spidereggs : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:264
     public obj_item_food_spidereggs()
     {
-        name = "spider eggs";
-        desc = "A cluster of juicy spider eggs. A great side dish for when you care not for your health.";
+        name = Tt.obj_item_food_spidereggs.Text;
+        desc = Tt.obj_item_food_spidereggs__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "spidereggs";
         foodtypes = 2361345;
@@ -16742,8 +16743,8 @@ public partial class obj_item_food_spidereggs_processed : obj_item_food_spidereg
     // tg: code/modules/food_and_drinks/food/misc.dm:277
     public obj_item_food_spidereggs_processed()
     {
-        name = "processed spider eggs";
-        desc = "A cluster of juicy spider eggs. Pops in your mouth without making you sick.";
+        name = Tt.obj_item_food_spidereggs_processed.Text;
+        desc = Tt.obj_item_food_spidereggs_processed__desc.Text;
         icon_state = "spidereggs";
         foodtypes = 2097153;
         w_class = 1;
@@ -16766,8 +16767,8 @@ public partial class obj_item_food_spiderling : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:287
     public obj_item_food_spiderling()
     {
-        name = "spiderling";
-        desc = "It's slightly twitching in your hand. Ew...";
+        name = Tt.obj_item_food_spiderling.Text;
+        desc = Tt.obj_item_food_spiderling__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "spiderling_dead";
         foodtypes = 264193;
@@ -16790,8 +16791,8 @@ public partial class obj_item_food_melonfruitbowl : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:300
     public obj_item_food_melonfruitbowl()
     {
-        name = "melon fruit bowl";
-        desc = "For people who want to experience an explosion of flavour.";
+        name = Tt.obj_item_food_melonfruitbowl.Text;
+        desc = Tt.obj_item_food_melonfruitbowl__desc.Text;
         icon_state = "melonfruitbowl";
         foodtypes = 131106;
         w_class = 2;
@@ -16814,8 +16815,8 @@ public partial class obj_item_food_melonkeg : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:314
     public obj_item_food_melonkeg()
     {
-        name = "melon keg";
-        desc = "Who knew vodka was a fruit?";
+        name = Tt.obj_item_food_melonkeg.Text;
+        desc = Tt.obj_item_food_melonkeg__desc.Text;
         icon_state = "melonkeg";
         max_volume = 80;
         bite_consumption = 5;
@@ -16839,8 +16840,8 @@ public partial class obj_item_food_honeybar : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:329
     public obj_item_food_honeybar()
     {
-        name = "honey nut bar";
-        desc = "Oats and nuts compressed together into a bar, held together with a honey glaze.";
+        name = Tt.obj_item_food_honeybar.Text;
+        desc = Tt.obj_item_food_honeybar__desc.Text;
         icon_state = "honeybar";
         foodtypes = 528;
         food_flags = 2;
@@ -16864,8 +16865,8 @@ public partial class obj_item_food_powercrepe : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:343
     public obj_item_food_powercrepe()
     {
-        name = "powercrepe";
-        desc = "With great power, comes great crepes.  It looks like a pancake filled with jelly but packs quite a punch.";
+        name = Tt.obj_item_food_powercrepe.Text;
+        desc = Tt.obj_item_food_powercrepe__desc.Text;
         icon_state = "powercrepe";
         inhand_icon_state = "powercrepe";
         force = 30;
@@ -16899,8 +16900,8 @@ public partial class obj_item_food_branrequests : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:368
     public obj_item_food_branrequests()
     {
-        name = "bran requests cereal";
-        desc = "A dry cereal that satiates your requests for bran. Tastes uniquely like raisins and salt.";
+        name = Tt.obj_item_food_branrequests.Text;
+        desc = Tt.obj_item_food_branrequests__desc.Text;
         icon_state = "bran_requests";
         foodtypes = 8752;
         w_class = 2;
@@ -16925,8 +16926,8 @@ public partial class obj_item_food_butter
     // tg: code/modules/food_and_drinks/food/misc.dm:382
     public obj_item_food_butter()
     {
-        name = "stick of butter";
-        desc = "A stick of delicious, golden, fatty goodness.";
+        name = Tt.obj_item_food_butter.Text;
+        desc = Tt.obj_item_food_butter__desc.Text;
         icon_state = "butter";
         foodtypes = 64;
         w_class = 2;
@@ -16949,8 +16950,8 @@ public partial class obj_item_food_butter_on_a_stick : obj_item_food_butter
     // tg: code/modules/food_and_drinks/food/misc.dm:415
     public obj_item_food_butter_on_a_stick()
     {
-        name = "butter on a stick";
-        desc = "delicious, golden, fatty goodness on a stick.";
+        name = Tt.obj_item_food_butter_on_a_stick.Text;
+        desc = Tt.obj_item_food_butter_on_a_stick__desc.Text;
         icon_state = "butteronastick";
         trash_type = typeof(obj_item_stack_rods);
         food_flags = 2;
@@ -16966,8 +16967,8 @@ public partial class obj_item_food_butterslice : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:427
     public obj_item_food_butterslice()
     {
-        name = "butter slice";
-        desc = "A slice of butter, for your buttering needs.";
+        name = Tt.obj_item_food_butterslice.Text;
+        desc = Tt.obj_item_food_butterslice__desc.Text;
         icon_state = "butterslice";
         foodtypes = 64;
         w_class = 2;
@@ -16989,8 +16990,8 @@ public partial class obj_item_food_onionrings : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:436
     public obj_item_food_onionrings()
     {
-        name = "onion rings";
-        desc = "Onion slices coated in batter.";
+        name = Tt.obj_item_food_onionrings.Text;
+        desc = Tt.obj_item_food_onionrings__desc.Text;
         icon_state = "onionrings";
         gender = "plural";
         foodtypes = 2;
@@ -17014,8 +17015,8 @@ public partial class obj_item_food_pineappleslice
     // tg: code/modules/food_and_drinks/food/misc.dm:447
     public obj_item_food_pineappleslice()
     {
-        name = "pineapple slice";
-        desc = "A sliced piece of juicy pineapple.";
+        name = Tt.obj_item_food_pineappleslice.Text;
+        desc = Tt.obj_item_food_pineappleslice__desc.Text;
         icon_state = "pineapple_slice";
         foodtypes = 4128;
         w_class = 1;
@@ -17036,8 +17037,8 @@ public partial class obj_item_food_crab_rangoon : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:458
     public obj_item_food_crab_rangoon()
     {
-        name = "crab rangoon";
-        desc = "Has many names, like crab puffs, cheese won'tons, crab dumplings? Whatever you call them, they're a fabulous blast of cream cheesy crab.";
+        name = Tt.obj_item_food_crab_rangoon.Text;
+        desc = Tt.obj_item_food_crab_rangoon__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "crabrangoon";
         w_class = 2;
@@ -17063,8 +17064,8 @@ public partial class obj_item_food_pesto : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:475
     public obj_item_food_pesto()
     {
-        name = "pesto";
-        desc = "A combination of firm cheese, salt, herbs, garlic, oil, and pine nuts. Frequently used as a sauce for pasta or pizza, or eaten on bread.";
+        name = Tt.obj_item_food_pesto.Text;
+        desc = Tt.obj_item_food_pesto__desc.Text;
         icon_state = "pesto";
         foodtypes = 32834;
         w_class = 2;
@@ -17087,8 +17088,8 @@ public partial class obj_item_food_tomato_sauce : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:485
     public obj_item_food_tomato_sauce()
     {
-        name = "tomato sauce";
-        desc = "Tomato sauce, perfect for pizza or pasta. Mamma mia!";
+        name = Tt.obj_item_food_tomato_sauce.Text;
+        desc = Tt.obj_item_food_tomato_sauce__desc.Text;
         icon_state = "tomato_sauce";
         foodtypes = 2;
         w_class = 2;
@@ -17111,8 +17112,8 @@ public partial class obj_item_food_bechamel_sauce : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:495
     public obj_item_food_bechamel_sauce()
     {
-        name = "béchamel sauce";
-        desc = "A classic white sauce common to several European cultures.";
+        name = Tt.obj_item_food_bechamel_sauce.Text;
+        desc = Tt.obj_item_food_bechamel_sauce__desc.Text;
         icon_state = "bechamel_sauce";
         foodtypes = 80;
         w_class = 2;
@@ -17135,8 +17136,8 @@ public partial class obj_item_food_roasted_bell_pepper : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:505
     public obj_item_food_roasted_bell_pepper()
     {
-        name = "roasted bell pepper";
-        desc = "A blackened, blistered bell pepper. Great for making sauces.";
+        name = Tt.obj_item_food_roasted_bell_pepper.Text;
+        desc = Tt.obj_item_food_roasted_bell_pepper__desc.Text;
         icon_state = "roasted_bell_pepper";
         foodtypes = 2;
         crafting_complexity = 1;
@@ -17158,8 +17159,8 @@ public partial class obj_item_food_pierogi : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:518
     public obj_item_food_pierogi()
     {
-        name = "pierogi";
-        desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and onion mixture.";
+        name = Tt.obj_item_food_pierogi.Text;
+        desc = Tt.obj_item_food_pierogi__desc.Text;
         icon_state = "pierogi";
         foodtypes = 18;
         w_class = 2;
@@ -17182,8 +17183,8 @@ public partial class obj_item_food_stuffed_cabbage : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:531
     public obj_item_food_stuffed_cabbage()
     {
-        name = "stuffed cabbage";
-        desc = "A savoury mixture of ground meat and rice wrapped in cooked cabbage leaves and topped with a tomato sauce. To die for.";
+        name = Tt.obj_item_food_stuffed_cabbage.Text;
+        desc = Tt.obj_item_food_stuffed_cabbage__desc.Text;
         icon_state = "stuffed_cabbage";
         foodtypes = 19;
         w_class = 2;
@@ -17207,8 +17208,8 @@ public partial class obj_item_food_seaweedsheet
     // tg: code/modules/food_and_drinks/food/misc.dm:545
     public obj_item_food_seaweedsheet()
     {
-        name = "seaweed sheet";
-        desc = "A dried sheet of seaweed used for making sushi. Use an ingredient on it to start making custom sushi!";
+        name = Tt.obj_item_food_seaweedsheet.Text;
+        desc = Tt.obj_item_food_seaweedsheet__desc.Text;
         icon_state = "seaweedsheet";
         foodtypes = 2;
         w_class = 2;
@@ -17230,8 +17231,8 @@ public partial class obj_item_food_seaweedsheet_saltcane : obj_item_food_seaweed
     // tg: code/modules/food_and_drinks/food/misc.dm:561
     public obj_item_food_seaweedsheet_saltcane()
     {
-        name = "dried saltcane sheathe";
-        desc = "A dried sheet of saltcane sheathe can used for making sushi. Use an ingredient on it to start making custom sushi!";
+        name = Tt.obj_item_food_seaweedsheet_saltcane.Text;
+        desc = Tt.obj_item_food_seaweedsheet_saltcane__desc.Text;
         icon_state = "seaweedsheet";
         foodtypes = 2;
         w_class = 2;
@@ -17253,8 +17254,8 @@ public partial class obj_item_food_granola_bar : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:573
     public obj_item_food_granola_bar()
     {
-        name = "granola bar";
-        desc = "A dried mixture of oats, nuts, fruits, and chocolate condensed into a chewy bar. Makes a great snack while space-hiking.";
+        name = Tt.obj_item_food_granola_bar.Text;
+        desc = Tt.obj_item_food_granola_bar__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "granola_bar";
         foodtypes = 33328;
@@ -17278,8 +17279,8 @@ public partial class obj_item_food_onigiri
     // tg: code/modules/food_and_drinks/food/misc.dm:588
     public obj_item_food_onigiri()
     {
-        name = "onigiri";
-        desc = "A ball of cooked rice surrounding a filling formed into a triangular shape and wrapped in seaweed. Can be added fillings!";
+        name = Tt.obj_item_food_onigiri.Text;
+        desc = Tt.obj_item_food_onigiri__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "onigiri";
         foodtypes = 18;
@@ -17303,8 +17304,8 @@ public partial class obj_item_food_onigiri_empty : obj_item_food_onigiri
     // tg: code/modules/food_and_drinks/food/misc.dm:607
     public obj_item_food_onigiri_empty()
     {
-        name = "onigiri";
-        desc = "A ball of cooked rice surrounding a filling formed into a triangular shape and wrapped in seaweed.";
+        name = Tt.obj_item_food_onigiri_empty.Text;
+        desc = Tt.obj_item_food_onigiri_empty__desc.Text;
         icon_state = "onigiri";
         foodtypes = 18;
     }
@@ -17324,8 +17325,8 @@ public partial class obj_item_food_pacoca : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:614
     public obj_item_food_pacoca()
     {
-        name = "paçoca";
-        desc = "A traditional Brazilian treat made of ground peanuts, sugar, and salt compressed into a cylinder.";
+        name = Tt.obj_item_food_pacoca.Text;
+        desc = Tt.obj_item_food_pacoca__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "pacoca";
         foodtypes = 33280;
@@ -17349,8 +17350,8 @@ public partial class obj_item_food_pickle
     // tg: code/modules/food_and_drinks/food/misc.dm:629
     public obj_item_food_pickle()
     {
-        name = "pickle";
-        desc = "Slightly shriveled darkish cucumber. Smelling something sour, but incredibly inviting.";
+        name = Tt.obj_item_food_pickle.Text;
+        desc = Tt.obj_item_food_pickle__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "pickle";
         foodtypes = 2;
@@ -17373,8 +17374,8 @@ public partial class obj_item_food_springroll : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:656
     public obj_item_food_springroll()
     {
-        name = "spring roll";
-        desc = "A plate of translucent rice wrappers filled with fresh vegetables, served with sweet chili sauce. You either love them or hate them.";
+        name = Tt.obj_item_food_springroll.Text;
+        desc = Tt.obj_item_food_springroll__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "springroll";
         foodtypes = 18;
@@ -17398,8 +17399,8 @@ public partial class obj_item_food_cheese_pierogi : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:671
     public obj_item_food_cheese_pierogi()
     {
-        name = "cheese pierogi";
-        desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and cheese mixture.";
+        name = Tt.obj_item_food_cheese_pierogi.Text;
+        desc = Tt.obj_item_food_cheese_pierogi__desc.Text;
         icon_state = "cheese_pierogi";
         foodtypes = 82;
         w_class = 2;
@@ -17422,8 +17423,8 @@ public partial class obj_item_food_meat_pierogi : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:684
     public obj_item_food_meat_pierogi()
     {
-        name = "meat pierogi";
-        desc = "A dumpling made by wrapping unleavened dough around a savoury or sweet filling and cooking in boiling water. This one is filled with a potato and meat mixture.";
+        name = Tt.obj_item_food_meat_pierogi.Text;
+        desc = Tt.obj_item_food_meat_pierogi__desc.Text;
         icon_state = "meat_pierogi";
         foodtypes = 19;
         w_class = 2;
@@ -17447,8 +17448,8 @@ public partial class obj_item_food_stuffed_eggplant : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:699
     public obj_item_food_stuffed_eggplant()
     {
-        name = "stuffed eggplant";
-        desc = "A cooked half of an eggplant, with the insides scooped out and mixed with meat, cheese, and veggies.";
+        name = Tt.obj_item_food_stuffed_eggplant.Text;
+        desc = Tt.obj_item_food_stuffed_eggplant__desc.Text;
         icon_state = "stuffed_eggplant";
         foodtypes = 67;
         w_class = 2;
@@ -17472,8 +17473,8 @@ public partial class obj_item_food_moussaka
     // tg: code/modules/food_and_drinks/food/misc.dm:714
     public obj_item_food_moussaka()
     {
-        name = "moussaka";
-        desc = "A layered Mediterranean dish made of eggplants, mixed veggies, and meat with a topping of bechamel sauce. Sliceable";
+        name = Tt.obj_item_food_moussaka.Text;
+        desc = Tt.obj_item_food_moussaka__desc.Text;
         icon_state = "moussaka";
         foodtypes = 83;
         crafting_complexity = 4;
@@ -17496,8 +17497,8 @@ public partial class obj_item_food_moussaka_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:731
     public obj_item_food_moussaka_slice()
     {
-        name = "moussaka slice";
-        desc = "A layered Mediterranean dish made of eggplants, mixed veggies, and meat with a topping of bechamel sauce. Delish!";
+        name = Tt.obj_item_food_moussaka_slice.Text;
+        desc = Tt.obj_item_food_moussaka_slice__desc.Text;
         icon_state = "moussaka_slice";
         foodtypes = 83;
         crafting_complexity = 4;
@@ -17520,8 +17521,8 @@ public partial class obj_item_food_candied_pineapple
     // tg: code/modules/food_and_drinks/food/misc.dm:745
     public obj_item_food_candied_pineapple()
     {
-        name = "candied pineapple";
-        desc = "A chunk of pineapple coated in sugar and dried into a chewy treat.";
+        name = Tt.obj_item_food_candied_pineapple.Text;
+        desc = Tt.obj_item_food_candied_pineapple__desc.Text;
         icon_state = "candied_pineapple_1";
         base_icon_state = "candied_pineapple";
         foodtypes = 4640;
@@ -17546,8 +17547,8 @@ public partial class obj_item_food_raw_pita_bread
     // tg: code/modules/food_and_drinks/food/misc.dm:764
     public obj_item_food_raw_pita_bread()
     {
-        name = "raw pita bread";
-        desc = "a sticky disk of raw pita bread.";
+        name = Tt.obj_item_food_raw_pita_bread.Text;
+        desc = Tt.obj_item_food_raw_pita_bread__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "raw_pita_bread";
         foodtypes = 16;
@@ -17571,8 +17572,8 @@ public partial class obj_item_food_pita_bread : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:784
     public obj_item_food_pita_bread()
     {
-        name = "pita bread";
-        desc = "a multi-purposed sweet flatbread of Mediterranean origins.";
+        name = Tt.obj_item_food_pita_bread.Text;
+        desc = Tt.obj_item_food_pita_bread__desc.Text;
         icon = Dm.resource("icons/obj/food/food_ingredients.dmi");
         icon_state = "pita_bread";
         foodtypes = 16;
@@ -17596,8 +17597,8 @@ public partial class obj_item_food_tzatziki_sauce : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:798
     public obj_item_food_tzatziki_sauce()
     {
-        name = "tzatziki sauce";
-        desc = "A garlic-based sauce or dip widely used in Mediterranean and Middle Eastern cuisine. Delicious on its own when dipped with pita bread or vegetables.";
+        name = Tt.obj_item_food_tzatziki_sauce.Text;
+        desc = Tt.obj_item_food_tzatziki_sauce__desc.Text;
         icon_state = "tzatziki_sauce";
         foodtypes = 2;
         w_class = 1;
@@ -17620,8 +17621,8 @@ public partial class obj_item_food_tzatziki_and_pita_bread : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:811
     public obj_item_food_tzatziki_and_pita_bread()
     {
-        name = "tzatziki and pita bread";
-        desc = "Tzatziki sauce, now with pita bread for dipping. Very healthy and delicious all in one.";
+        name = Tt.obj_item_food_tzatziki_and_pita_bread.Text;
+        desc = Tt.obj_item_food_tzatziki_and_pita_bread__desc.Text;
         icon_state = "tzatziki_and_pita_bread";
         foodtypes = 18;
         w_class = 1;
@@ -17644,8 +17645,8 @@ public partial class obj_item_food_grilled_beef_gyro : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:824
     public obj_item_food_grilled_beef_gyro()
     {
-        name = "grilled beef gyro";
-        desc = "A traditional Greek dish of meat wrapped in pita bread with tomato, cabbage, onion, and tzatziki sauce.";
+        name = Tt.obj_item_food_grilled_beef_gyro.Text;
+        desc = Tt.obj_item_food_grilled_beef_gyro__desc.Text;
         icon_state = "grilled_beef_gyro";
         foodtypes = 19;
         w_class = 1;
@@ -17669,8 +17670,8 @@ public partial class obj_item_food_vegetarian_gyro : obj_item_food
     // tg: code/modules/food_and_drinks/food/misc.dm:839
     public obj_item_food_vegetarian_gyro()
     {
-        name = "vegetarian gyro";
-        desc = "A traditional Greek gyro with cucumbers substituted for meat. Still full of intense flavor and very nourishing.";
+        name = Tt.obj_item_food_vegetarian_gyro.Text;
+        desc = Tt.obj_item_food_vegetarian_gyro__desc.Text;
         icon_state = "vegetarian_gyro";
         foodtypes = 18;
         w_class = 1;
@@ -17693,8 +17694,8 @@ public partial class obj_item_food_ink_sac
     // tg: code/modules/food_and_drinks/food/misc.dm:853
     public obj_item_food_ink_sac()
     {
-        name = "ink sac";
-        desc = "the ink sac from some sort of fish or mollusk. It could be canned with a processor.";
+        name = Tt.obj_item_food_ink_sac.Text;
+        desc = Tt.obj_item_food_ink_sac__desc.Text;
         icon_state = "ink_sac";
         foodtypes = 65540;
     }
@@ -17718,8 +17719,8 @@ public partial class obj_item_food_monkeycube
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:2
     public obj_item_food_monkeycube()
     {
-        name = "monkey cube";
-        desc = "Just add water!";
+        name = Tt.obj_item_food_monkeycube.Text;
+        desc = Tt.obj_item_food_monkeycube__desc.Text;
         icon_state = "monkeycube";
         bite_consumption = 12;
         foodtypes = 513;
@@ -17755,8 +17756,8 @@ public partial class obj_item_food_monkeycube_gorilla : obj_item_food_monkeycube
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:103
     public obj_item_food_monkeycube_gorilla()
     {
-        name = "gorilla cube";
-        desc = "A Waffle Corp. brand gorilla cube. Now with extra molecules!";
+        name = Tt.obj_item_food_monkeycube_gorilla.Text;
+        desc = Tt.obj_item_food_monkeycube_gorilla__desc.Text;
         bite_consumption = 20;
         spawned_mob = typeof(mob_living_basic_gorilla);
     }
@@ -17777,8 +17778,8 @@ public partial class obj_item_food_monkeycube_chicken : obj_item_food_monkeycube
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:114
     public obj_item_food_monkeycube_chicken()
     {
-        name = "chicken cube";
-        desc = "A new Nanotrasen classic, the chicken cube. Tastes like everything!";
+        name = Tt.obj_item_food_monkeycube_chicken.Text;
+        desc = Tt.obj_item_food_monkeycube_chicken__desc.Text;
         bite_consumption = 20;
         spawned_mob = typeof(mob_living_basic_chicken);
     }
@@ -17799,8 +17800,8 @@ public partial class obj_item_food_monkeycube_bee : obj_item_food_monkeycube
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:125
     public obj_item_food_monkeycube_bee()
     {
-        name = "bee cube";
-        desc = "We were sure it was a good idea. Just add water.";
+        name = Tt.obj_item_food_monkeycube_bee.Text;
+        desc = Tt.obj_item_food_monkeycube_bee__desc.Text;
         bite_consumption = 20;
         spawned_mob = typeof(mob_living_basic_bee);
     }
@@ -17821,8 +17822,8 @@ public partial class obj_item_food_monkeycube_dangerous_horse : obj_item_food_mo
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:137
     public obj_item_food_monkeycube_dangerous_horse()
     {
-        name = "a pony cube";
-        desc = "This is a cube that, when water is added, creates a syndicate pony powerful enough to break the enemy's face!";
+        name = Tt.obj_item_food_monkeycube_dangerous_horse.Text;
+        desc = Tt.obj_item_food_monkeycube_dangerous_horse__desc.Text;
         bite_consumption = 10;
         spawned_mob = typeof(mob_living_basic_pony_dangerous);
     }
@@ -17843,8 +17844,8 @@ public partial class obj_item_food_monkeycube_random
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:148
     public obj_item_food_monkeycube_random()
     {
-        name = "monster cube";
-        desc = "A cube that, when water is added, creates a random creature. Who knows what's inside?";
+        name = Tt.obj_item_food_monkeycube_random.Text;
+        desc = Tt.obj_item_food_monkeycube_random__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/monkeycube.dm:150
@@ -17862,8 +17863,8 @@ public partial class obj_item_food_herby_cheese : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:7
     public obj_item_food_herby_cheese()
     {
-        name = "herby cheese";
-        desc = "As a staple of mothic cuisine, cheese is often augmented with various flavours to keep variety in their diet. Herbs are one such addition, and are particularly beloved.";
+        name = Tt.obj_item_food_herby_cheese.Text;
+        desc = Tt.obj_item_food_herby_cheese__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "herby_cheese";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
@@ -17888,8 +17889,8 @@ public partial class obj_item_food_grilled_cheese : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:20
     public obj_item_food_grilled_cheese()
     {
-        name = "grilled cheese";
-        desc = "As prescribed by Lord Alton, blessed be his name, 99.997% of the world's recipes for grilled cheese flat out lie: never once is the cheese grilled, it is merely a griddled sandwich containing melted cheese. This, on the other hand, is truly grilled cheese, grillmarks and all.";
+        name = Tt.obj_item_food_grilled_cheese.Text;
+        desc = Tt.obj_item_food_grilled_cheese__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "grilled_cheese";
         foodtypes = 64;
@@ -17913,8 +17914,8 @@ public partial class obj_item_food_mothic_salad : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:35
     public obj_item_food_mothic_salad()
     {
-        name = "mothic salad";
-        desc = "A basic salad of cabbage, red onion and tomato. Can serve as a perfect base for a million different salads.";
+        name = Tt.obj_item_food_mothic_salad.Text;
+        desc = Tt.obj_item_food_mothic_salad__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "mothic_salad";
         foodtypes = 2;
@@ -17938,8 +17939,8 @@ public partial class obj_item_food_toasted_seeds : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:46
     public obj_item_food_toasted_seeds()
     {
-        name = "toasted seeds";
-        desc = "While they're far from filling, toasted seeds are a popular snack amongst the moths. Salt, sugar, or even some more exotic flavours may be added for some extra pep.";
+        name = Tt.obj_item_food_toasted_seeds.Text;
+        desc = Tt.obj_item_food_toasted_seeds__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "toasted_seeds";
         foodtypes = 16;
@@ -17963,8 +17964,8 @@ public partial class obj_item_food_engine_fodder : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:58
     public obj_item_food_engine_fodder()
     {
-        name = "engine fodder";
-        desc = "A common snack for engineers on the mothic fleet, made of seeds, nuts, chocolate, popcorn, and potato chips- designed to be dense with calories and easy to snack on when an extra boost is needed.";
+        name = Tt.obj_item_food_engine_fodder.Text;
+        desc = Tt.obj_item_food_engine_fodder__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "engine_fodder";
         foodtypes = 32922;
@@ -17988,8 +17989,8 @@ public partial class obj_item_food_mothic_pizza_dough : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:75
     public obj_item_food_mothic_pizza_dough()
     {
-        name = "mothic pizza dough";
-        desc = "A strong, glutenous dough, made with cornmeal and flour, designed to hold up to cheese and sauce.";
+        name = Tt.obj_item_food_mothic_pizza_dough.Text;
+        desc = Tt.obj_item_food_mothic_pizza_dough__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "mothic_pizza_dough";
         foodtypes = 16;
@@ -18013,8 +18014,8 @@ public partial class obj_item_food_squeaking_stir_fry : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:87
     public obj_item_food_squeaking_stir_fry()
     {
-        name = "skeklitmischtpoppl";
-        desc = "A mothic classic made with cheese curds and tofu (amongst other things). Translated literally the name means 'squeaking stir fry', a name given due to the distinctive squeak of the proteins.";
+        name = Tt.obj_item_food_squeaking_stir_fry.Text;
+        desc = Tt.obj_item_food_squeaking_stir_fry__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "squeaking_stir_fry";
         foodtypes = 82;
@@ -18038,8 +18039,8 @@ public partial class obj_item_food_sweet_chili_cabbage_wrap : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:102
     public obj_item_food_sweet_chili_cabbage_wrap()
     {
-        name = "sweet chili cabbage wrap";
-        desc = "Grilled cheese and salad in a cabbage wrap, topped with delicious sweet chili sauce.";
+        name = Tt.obj_item_food_sweet_chili_cabbage_wrap.Text;
+        desc = Tt.obj_item_food_sweet_chili_cabbage_wrap__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "sweet_chili_cabbage_wrap";
         foodtypes = 66;
@@ -18063,8 +18064,8 @@ public partial class obj_item_food_loaded_curds : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:117
     public obj_item_food_loaded_curds()
     {
-        name = "ozlsettitæloskekllön ede pommes";
-        desc = "What's better than cheese curds? Deep fried cheese curds! What's better than deep fried cheese curds? Deep fried cheese curds with chili (and more cheese) on top! And what's better than that? Putting it on fries!";
+        name = Tt.obj_item_food_loaded_curds.Text;
+        desc = Tt.obj_item_food_loaded_curds__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "loaded_curds";
         foodtypes = 194;
@@ -18088,8 +18089,8 @@ public partial class obj_item_food_baked_cheese : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:134
     public obj_item_food_baked_cheese()
     {
-        name = "baked cheese wheel";
-        desc = "A baked cheese wheel, melty and delicious.";
+        name = Tt.obj_item_food_baked_cheese.Text;
+        desc = Tt.obj_item_food_baked_cheese__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "baked_cheese";
         foodtypes = 64;
@@ -18113,8 +18114,8 @@ public partial class obj_item_food_baked_cheese_platter : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:149
     public obj_item_food_baked_cheese_platter()
     {
-        name = "stanntkraktælo";
-        desc = "A baked cheese wheel: a mothic favourite for sharing. Usually served with crispy bread slices for dipping, because the only thing better than good cheese is good cheese on bread.";
+        name = Tt.obj_item_food_baked_cheese_platter.Text;
+        desc = Tt.obj_item_food_baked_cheese_platter__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "baked_cheese_platter";
         foodtypes = 80;
@@ -18138,8 +18139,8 @@ public partial class obj_item_food_raw_green_lasagne
     // tg: code/modules/food_and_drinks/food/moth.dm:166
     public obj_item_food_raw_green_lasagne()
     {
-        name = "raw green lasagne al forno";
-        desc = "A fine lasagne made with pesto and a herby white sauce, ready to bake. Good for multiple servings.";
+        name = Tt.obj_item_food_raw_green_lasagne.Text;
+        desc = Tt.obj_item_food_raw_green_lasagne__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_green_lasagne";
         foodtypes = 32854;
@@ -18163,8 +18164,8 @@ public partial class obj_item_food_green_lasagne
     // tg: code/modules/food_and_drinks/food/moth.dm:183
     public obj_item_food_green_lasagne()
     {
-        name = "green lasagne al forno";
-        desc = "A fine lasagne made with pesto and a herby white sauce. Good for multiple servings.";
+        name = Tt.obj_item_food_green_lasagne.Text;
+        desc = Tt.obj_item_food_green_lasagne__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "green_lasagne";
         foodtypes = 32850;
@@ -18188,8 +18189,8 @@ public partial class obj_item_food_green_lasagne_slice : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:200
     public obj_item_food_green_lasagne_slice()
     {
-        name = "green lasagne al forno slice";
-        desc = "A slice of herby, pesto-y lasagne.";
+        name = Tt.obj_item_food_green_lasagne_slice.Text;
+        desc = Tt.obj_item_food_green_lasagne_slice__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "green_lasagne_slice";
         foodtypes = 32850;
@@ -18213,8 +18214,8 @@ public partial class obj_item_food_raw_baked_rice
     // tg: code/modules/food_and_drinks/food/moth.dm:214
     public obj_item_food_raw_baked_rice()
     {
-        name = "big rice pan";
-        desc = "A big pan of layered potatoes topped with rice and vegetable stock, ready to be baked into a delicious sharing meal.";
+        name = Tt.obj_item_food_raw_baked_rice.Text;
+        desc = Tt.obj_item_food_raw_baked_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_baked_rice";
         foodtypes = 22;
@@ -18238,8 +18239,8 @@ public partial class obj_item_food_big_baked_rice
     // tg: code/modules/food_and_drinks/food/moth.dm:231
     public obj_item_food_big_baked_rice()
     {
-        name = "big baked rice";
-        desc = "A mothic favourite, baked rice can be filled with a variety of vegetable fillings to make a delicious meal to share. Potatoes are also often layered on the bottom of the cooking vessel to create a flavourful crust which is hotly contested amongst diners.";
+        name = Tt.obj_item_food_big_baked_rice.Text;
+        desc = Tt.obj_item_food_big_baked_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "big_baked_rice";
         foodtypes = 18;
@@ -18263,8 +18264,8 @@ public partial class obj_item_food_lil_baked_rice : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:249
     public obj_item_food_lil_baked_rice()
     {
-        name = "lil baked rice";
-        desc = "A single portion of baked rice, perfect as a side dish, or even as a full meal.";
+        name = Tt.obj_item_food_lil_baked_rice.Text;
+        desc = Tt.obj_item_food_lil_baked_rice__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "lil_baked_rice";
         foodtypes = 18;
@@ -18288,8 +18289,8 @@ public partial class obj_item_food_oven_baked_corn : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:263
     public obj_item_food_oven_baked_corn()
     {
-        name = "oven-baked corn";
-        desc = "A cob of corn, baked in the roasting heat of an oven until it blisters and blackens. Beloved as a quick yet flavourful and filling component for dishes on the Fleet.";
+        name = Tt.obj_item_food_oven_baked_corn.Text;
+        desc = Tt.obj_item_food_oven_baked_corn__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "oven_baked_corn";
         foodtypes = 2;
@@ -18313,8 +18314,8 @@ public partial class obj_item_food_buttered_baked_corn : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:278
     public obj_item_food_buttered_baked_corn()
     {
-        name = "buttered baked corn";
-        desc = "What's better than baked corn? Baked corn with butter!";
+        name = Tt.obj_item_food_buttered_baked_corn.Text;
+        desc = Tt.obj_item_food_buttered_baked_corn__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "buttered_baked_corn";
         foodtypes = 66;
@@ -18338,8 +18339,8 @@ public partial class obj_item_food_fiesta_corn_skillet : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:293
     public obj_item_food_fiesta_corn_skillet()
     {
-        name = "fiesta corn skillet";
-        desc = "Sweet, spicy, saucy, and all kinds of corny.";
+        name = Tt.obj_item_food_fiesta_corn_skillet.Text;
+        desc = Tt.obj_item_food_fiesta_corn_skillet__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "fiesta_corn_skillet";
         foodtypes = 218;
@@ -18363,8 +18364,8 @@ public partial class obj_item_food_raw_ratatouille
     // tg: code/modules/food_and_drinks/food/moth.dm:308
     public obj_item_food_raw_ratatouille()
     {
-        name = "raw ratatouille";
-        desc = "Sliced vegetables with a roasted pepper sauce. Delicious, for a peasant food.";
+        name = Tt.obj_item_food_raw_ratatouille.Text;
+        desc = Tt.obj_item_food_raw_ratatouille__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_ratatouille";
         foodtypes = 2;
@@ -18388,8 +18389,8 @@ public partial class obj_item_food_ratatouille : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:326
     public obj_item_food_ratatouille()
     {
-        name = "ratatouille";
-        desc = "The perfect dish to save your restaurant from a vindictive food critic. Bonus points if you've got a rat in your hat.";
+        name = Tt.obj_item_food_ratatouille.Text;
+        desc = Tt.obj_item_food_ratatouille__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "ratatouille";
         foodtypes = 2;
@@ -18413,8 +18414,8 @@ public partial class obj_item_food_mozzarella_sticks : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:341
     public obj_item_food_mozzarella_sticks()
     {
-        name = "mozzarella sticks";
-        desc = "Little sticks of mozzarella, breaded and fried.";
+        name = Tt.obj_item_food_mozzarella_sticks.Text;
+        desc = Tt.obj_item_food_mozzarella_sticks__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "mozzarella_sticks";
         foodtypes = 208;
@@ -18438,8 +18439,8 @@ public partial class obj_item_food_raw_stuffed_peppers
     // tg: code/modules/food_and_drinks/food/moth.dm:355
     public obj_item_food_raw_stuffed_peppers()
     {
-        name = "raw voltölpaprik";
-        desc = "A pepper with the top removed and a herby cheese and onion mix stuffed inside. Probably shouldn't be eaten raw.";
+        name = Tt.obj_item_food_raw_stuffed_peppers.Text;
+        desc = Tt.obj_item_food_raw_stuffed_peppers__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_stuffed_pepper";
         foodtypes = 66;
@@ -18463,8 +18464,8 @@ public partial class obj_item_food_stuffed_peppers : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:372
     public obj_item_food_stuffed_peppers()
     {
-        name = "voltölpaprik";
-        desc = "A soft yet still crisp bell pepper, with a wonderful melty cheesy interior.";
+        name = Tt.obj_item_food_stuffed_peppers.Text;
+        desc = Tt.obj_item_food_stuffed_peppers__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "stuffed_pepper";
         foodtypes = 66;
@@ -18488,8 +18489,8 @@ public partial class obj_item_food_fueljacks_lunch : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:386
     public obj_item_food_fueljacks_lunch()
     {
-        name = Dm.text("\\improper Fueljack's lunch");
-        desc = "A dish made from fried vegetables, popular amongst fueljacks- the brave moths who operate the fuel skimmers to keep the fleet running. Given the constant need for fuel, and the limited windows in which the stars align for harvesting (literally), they'll often take packed meals to save on trips to the mess, which they heat using the fresh canisters.";
+        name = Tt.obj_item_food_fueljacks_lunch.Text;
+        desc = Tt.obj_item_food_fueljacks_lunch__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "fueljacks_lunch";
         foodtypes = 66;
@@ -18513,8 +18514,8 @@ public partial class obj_item_food_mac_balls : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:402
     public obj_item_food_mac_balls()
     {
-        name = "macheronirölen";
-        desc = "Fried balls of macaroni cheese dipped in corn batter, served with tomato sauce. A popular snack across the galaxy, and especially on the Mothic Fleet- where they tend to use Ready-Donk as the base.";
+        name = Tt.obj_item_food_mac_balls.Text;
+        desc = Tt.obj_item_food_mac_balls__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "mac_balls";
         foodtypes = 210;
@@ -18538,8 +18539,8 @@ public partial class obj_item_food_sustenance_bar : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:417
     public obj_item_food_sustenance_bar()
     {
-        name = "surplus fleet PSB";
-        desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is, like most artificially-flavoured moth food, mixed-herb flavoured.";
+        name = Tt.obj_item_food_sustenance_bar.Text;
+        desc = Tt.obj_item_food_sustenance_bar__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "sustenance_bar";
         trash_type = typeof(obj_item_trash_fleet_ration);
@@ -18563,8 +18564,8 @@ public partial class obj_item_food_sustenance_bar_neapolitan : obj_item_food_sus
     // tg: code/modules/food_and_drinks/food/moth.dm:430
     public obj_item_food_sustenance_bar_neapolitan()
     {
-        name = "surplus fleet PSB- neapolitan flavour";
-        desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is neapolitan flavoured- strawberry, vanilla, and chocolate.";
+        name = Tt.obj_item_food_sustenance_bar_neapolitan.Text;
+        desc = Tt.obj_item_food_sustenance_bar_neapolitan__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/moth.dm:434
@@ -18582,8 +18583,8 @@ public partial class obj_item_food_sustenance_bar_cheese : obj_item_food_sustena
     // tg: code/modules/food_and_drinks/food/moth.dm:437
     public obj_item_food_sustenance_bar_cheese()
     {
-        name = "surplus fleet PSB- three-cheese flavour";
-        desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is three-cheese flavoured- parmesan, mozzarella, and cheddar.";
+        name = Tt.obj_item_food_sustenance_bar_cheese.Text;
+        desc = Tt.obj_item_food_sustenance_bar_cheese__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/moth.dm:441
@@ -18601,8 +18602,8 @@ public partial class obj_item_food_sustenance_bar_mint : obj_item_food_sustenanc
     // tg: code/modules/food_and_drinks/food/moth.dm:444
     public obj_item_food_sustenance_bar_mint()
     {
-        name = "surplus fleet PSB- mint choc chip flavour";
-        desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is mint choc chip flavoured- peppermint, dark chocolate, and potato chips, showing that mothkind has no idea what mint choc chip is.";
+        name = Tt.obj_item_food_sustenance_bar_mint.Text;
+        desc = Tt.obj_item_food_sustenance_bar_mint__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/moth.dm:449
@@ -18620,8 +18621,8 @@ public partial class obj_item_food_sustenance_bar_wonka : obj_item_food_sustenan
     // tg: code/modules/food_and_drinks/food/moth.dm:452
     public obj_item_food_sustenance_bar_wonka()
     {
-        name = "surplus fleet PSB- three course dinner";
-        desc = "The PSB, or Prepacked Sustenance Bar, is a densely packed, nutrient rich food which is designed to hold the populace over during times of food shortage. Made from soy and pea protein, each lasts 3 days if adequately rationed. While they have a long shelf life, they do eventually go bad- prompting them to be sold as surplus by the fleet. This particular one is split into three flavours, making up a typical meal- tomato soup, roast pumpkin, and blueberry pie.";
+        name = Tt.obj_item_food_sustenance_bar_wonka.Text;
+        desc = Tt.obj_item_food_sustenance_bar_wonka__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/moth.dm:457
@@ -18639,8 +18640,8 @@ public partial class obj_item_food_caprese_salad : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:477
     public obj_item_food_caprese_salad()
     {
-        name = "caprese salad";
-        desc = "While it's far from an original creation of the moths, caprese salad has become a favourite aboard the Fleet due to how simple it is to prepare yet how tasty it is. To the moths it's known as zaileskenknusksolt: two tone salad, in GalCom.";
+        name = Tt.obj_item_food_caprese_salad.Text;
+        desc = Tt.obj_item_food_caprese_salad__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "caprese_salad";
         foodtypes = 66;
@@ -18664,8 +18665,8 @@ public partial class obj_item_food_raw_mothic_margherita
     // tg: code/modules/food_and_drinks/food/moth.dm:538
     public obj_item_food_raw_mothic_margherita()
     {
-        name = "raw mothic margherita pizza";
-        desc = "Another human classic adopted by the moths, mothic pizza is characterised by the use of fresh ingredients, particularly fresh mozzarella, and the use of strong flour to produce a glutenous dough.";
+        name = Tt.obj_item_food_raw_mothic_margherita.Text;
+        desc = Tt.obj_item_food_raw_mothic_margherita__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_margherita_pizza";
         foodtypes = 86;
@@ -18688,8 +18689,8 @@ public partial class obj_item_food_pizzaslice
     // tg: code/modules/food_and_drinks/food/pizza.dm:122
     public obj_item_food_pizzaslice()
     {
-        name = "bugged pizza slice";
-        desc = "This slice of pizza should not be";
+        name = Tt.obj_item_food_pizzaslice.Text;
+        desc = Tt.obj_item_food_pizzaslice__desc.Text;
         icon = Dm.resource("icons/obj/food/pizza.dmi");
         abstract_type = typeof(obj_item_food_pizzaslice);
         foodtypes = 16;
@@ -18713,8 +18714,8 @@ public partial class obj_item_food_pizzaslice_mothic_margherita : obj_item_food_
     // tg: code/modules/food_and_drinks/food/moth.dm:574
     public obj_item_food_pizzaslice_mothic_margherita()
     {
-        name = "mothic margherita slice";
-        desc = "A slice of mothic margherita pizza, the most humble of pizzas.";
+        name = Tt.obj_item_food_pizzaslice_mothic_margherita.Text;
+        desc = Tt.obj_item_food_pizzaslice_mothic_margherita__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "margherita_slice";
         foodtypes = 82;
@@ -18736,8 +18737,8 @@ public partial class obj_item_food_pizzaslice_mothic_firecracker : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:620
     public obj_item_food_pizzaslice_mothic_firecracker()
     {
-        name = "mothic firecracker slice";
-        desc = "A spicy slice of something quite nice.";
+        name = Tt.obj_item_food_pizzaslice_mothic_firecracker.Text;
+        desc = Tt.obj_item_food_pizzaslice_mothic_firecracker__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "firecracker_slice";
         foodtypes = 82;
@@ -18759,8 +18760,8 @@ public partial class obj_item_food_pizzaslice_mothic_five_cheese : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:664
     public obj_item_food_pizzaslice_mothic_five_cheese()
     {
-        name = "mothic five-cheese slice";
-        desc = "It's the cheesiest slice in the galaxy!";
+        name = Tt.obj_item_food_pizzaslice_mothic_five_cheese.Text;
+        desc = Tt.obj_item_food_pizzaslice_mothic_five_cheese__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "five_cheese_slice";
         foodtypes = 82;
@@ -18782,8 +18783,8 @@ public partial class obj_item_food_pizzaslice_mothic_white_pie : obj_item_food_p
     // tg: code/modules/food_and_drinks/food/moth.dm:708
     public obj_item_food_pizzaslice_mothic_white_pie()
     {
-        name = "mothic white-pie slice";
-        desc = "Cheesy, garlicky, herby, delicious!";
+        name = Tt.obj_item_food_pizzaslice_mothic_white_pie.Text;
+        desc = Tt.obj_item_food_pizzaslice_mothic_white_pie__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "white_pie_slice";
         foodtypes = 82;
@@ -18805,8 +18806,8 @@ public partial class obj_item_food_pizzaslice_mothic_pesto : obj_item_food_pizza
     // tg: code/modules/food_and_drinks/food/moth.dm:752
     public obj_item_food_pizzaslice_mothic_pesto()
     {
-        name = "mothic pesto slice";
-        desc = "A slice of presto pesto pizza.";
+        name = Tt.obj_item_food_pizzaslice_mothic_pesto.Text;
+        desc = Tt.obj_item_food_pizzaslice_mothic_pesto__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "pesto_slice";
         foodtypes = 32850;
@@ -18828,8 +18829,8 @@ public partial class obj_item_food_pizzaslice_mothic_garlic : obj_item_food_pizz
     // tg: code/modules/food_and_drinks/food/moth.dm:796
     public obj_item_food_pizzaslice_mothic_garlic()
     {
-        name = "mothic garlic pizzabread slice";
-        desc = "The best combination of oily, garlicky, and crusty known to mothkind.";
+        name = Tt.obj_item_food_pizzaslice_mothic_garlic.Text;
+        desc = Tt.obj_item_food_pizzaslice_mothic_garlic__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "garlic_slice";
         foodtypes = 82;
@@ -18851,8 +18852,8 @@ public partial class obj_item_food_pizzaslice_custom : obj_item_food_pizzaslice
     // tg: code/modules/food_and_drinks/food/pizza.dm:142
     public obj_item_food_pizzaslice_custom()
     {
-        name = "pizza slice";
-        desc = "A slice of custom fancy pizza.";
+        name = Tt.obj_item_food_pizzaslice_custom.Text;
+        desc = Tt.obj_item_food_pizzaslice_custom__desc.Text;
         icon_state = "pizzamargheritaslice";
     }
 }
@@ -18864,8 +18865,8 @@ public partial class obj_item_food_pizzaslice_margherita
     // tg: code/modules/food_and_drinks/food/pizza.dm:181
     public obj_item_food_pizzaslice_margherita()
     {
-        name = "margherita slice";
-        desc = "A slice of the most cheezy pizza in galaxy.";
+        name = Tt.obj_item_food_pizzaslice_margherita.Text;
+        desc = Tt.obj_item_food_pizzaslice_margherita__desc.Text;
         icon_state = "pizzamargheritaslice";
         foodtypes = 82;
         crafting_complexity = 3;
@@ -18886,8 +18887,8 @@ public partial class obj_item_food_pizzaslice_meat : obj_item_food_pizzaslice
     // tg: code/modules/food_and_drinks/food/pizza.dm:218
     public obj_item_food_pizzaslice_meat()
     {
-        name = "meatpizza slice";
-        desc = "A nutritious slice of meatpizza.";
+        name = Tt.obj_item_food_pizzaslice_meat.Text;
+        desc = Tt.obj_item_food_pizzaslice_meat__desc.Text;
         icon_state = "meatpizzaslice";
         foodtypes = 83;
         crafting_complexity = 3;
@@ -18908,8 +18909,8 @@ public partial class obj_item_food_pizzaslice_meat_pizzeria
     // tg: code/modules/food_and_drinks/food/pizza.dm:226
     public obj_item_food_pizzaslice_meat_pizzeria()
     {
-        name = "pizzeria meatpizza slice";
-        desc = "An barely nutritious slice of meatpizza from a long-closed pizzeria. It's hard as cardboard and barely seems edible, probably not worth breaking your jaw trying to eat it.";
+        name = Tt.obj_item_food_pizzaslice_meat_pizzeria.Text;
+        desc = Tt.obj_item_food_pizzaslice_meat_pizzeria__desc.Text;
         bite_consumption = 0.1f;
         foodtypes = 1107;
         eat_time = 3000;
@@ -18931,8 +18932,8 @@ public partial class obj_item_food_pizzaslice_mushroom : obj_item_food_pizzaslic
     // tg: code/modules/food_and_drinks/food/pizza.dm:273
     public obj_item_food_pizzaslice_mushroom()
     {
-        name = "mushroom pizza slice";
-        desc = "Maybe it is the last slice of pizza in your life.";
+        name = Tt.obj_item_food_pizzaslice_mushroom.Text;
+        desc = Tt.obj_item_food_pizzaslice_mushroom__desc.Text;
         icon_state = "mushroompizzaslice";
         foodtypes = 82;
         crafting_complexity = 2;
@@ -18953,8 +18954,8 @@ public partial class obj_item_food_pizzaslice_vegetable : obj_item_food_pizzasli
     // tg: code/modules/food_and_drinks/food/pizza.dm:307
     public obj_item_food_pizzaslice_vegetable()
     {
-        name = "vegetable pizza slice";
-        desc = "A slice of the most green pizza of all pizzas not containing green ingredients.";
+        name = Tt.obj_item_food_pizzaslice_vegetable.Text;
+        desc = Tt.obj_item_food_pizzaslice_vegetable__desc.Text;
         icon_state = "vegetablepizzaslice";
         foodtypes = 82;
         crafting_complexity = 3;
@@ -18975,8 +18976,8 @@ public partial class obj_item_food_pizzaslice_donkpocket : obj_item_food_pizzasl
     // tg: code/modules/food_and_drinks/food/pizza.dm:342
     public obj_item_food_pizzaslice_donkpocket()
     {
-        name = "donkpocket pizza slice";
-        desc = "Smells like donkpocket.";
+        name = Tt.obj_item_food_pizzaslice_donkpocket.Text;
+        desc = Tt.obj_item_food_pizzaslice_donkpocket__desc.Text;
         icon_state = "donkpocketpizzaslice";
         foodtypes = 90;
     }
@@ -18997,8 +18998,8 @@ public partial class obj_item_food_pizzaslice_dank : obj_item_food_pizzaslice
     // tg: code/modules/food_and_drinks/food/pizza.dm:375
     public obj_item_food_pizzaslice_dank()
     {
-        name = "dank pizza slice";
-        desc = "So good, man...";
+        name = Tt.obj_item_food_pizzaslice_dank.Text;
+        desc = Tt.obj_item_food_pizzaslice_dank__desc.Text;
         icon_state = "dankpizzaslice";
         foodtypes = 82;
     }
@@ -19018,8 +19019,8 @@ public partial class obj_item_food_pizzaslice_sassysage : obj_item_food_pizzasli
     // tg: code/modules/food_and_drinks/food/pizza.dm:408
     public obj_item_food_pizzaslice_sassysage()
     {
-        name = "sassysage pizza slice";
-        desc = "Deliciously sassy.";
+        name = Tt.obj_item_food_pizzaslice_sassysage.Text;
+        desc = Tt.obj_item_food_pizzaslice_sassysage__desc.Text;
         icon_state = "sassysagepizzaslice";
         foodtypes = 83;
         crafting_complexity = 3;
@@ -19040,8 +19041,8 @@ public partial class obj_item_food_pizzaslice_pineapple : obj_item_food_pizzasli
     // tg: code/modules/food_and_drinks/food/pizza.dm:443
     public obj_item_food_pizzaslice_pineapple()
     {
-        name = Dm.text("\\improper Hawaiian pizza slice");
-        desc = "A slice of delicious controversy.";
+        name = Tt.obj_item_food_pizzaslice_pineapple.Text;
+        desc = Tt.obj_item_food_pizzaslice_pineapple__desc.Text;
         icon_state = "pineapplepizzaslice";
         foodtypes = 4211;
     }
@@ -19061,8 +19062,8 @@ public partial class obj_item_food_pizzaslice_moldy : obj_item_food_pizzaslice
     // tg: code/modules/food_and_drinks/food/pizza.dm:453
     public obj_item_food_pizzaslice_moldy()
     {
-        name = "moldy pizza slice";
-        desc = "This was once a perfectly good slice of pizza pie, but now it lies here, rancid and bursting with spores. What a bummer! But we should not dwell on the past, only look towards the future.";
+        name = Tt.obj_item_food_pizzaslice_moldy.Text;
+        desc = Tt.obj_item_food_pizzaslice_moldy__desc.Text;
         icon_state = "moldy_slice";
         foodtypes = 1106;
         preserved_food = 1;
@@ -19084,8 +19085,8 @@ public partial class obj_item_food_pizzaslice_moldy_bacteria
     // tg: code/modules/food_and_drinks/food/pizza.dm:468
     public obj_item_food_pizzaslice_moldy_bacteria()
     {
-        name = "bacteria rich moldy pizza slice";
-        desc = "Not only is this once delicious pizza encrusted with a layer of spore-spewing fungus, it also seems to shift and slide when unattended, teeming with new life.";
+        name = Tt.obj_item_food_pizzaslice_moldy_bacteria.Text;
+        desc = Tt.obj_item_food_pizzaslice_moldy_bacteria__desc.Text;
     }
 }
 
@@ -19096,8 +19097,8 @@ public partial class obj_item_food_pizzaslice_arnold
     // tg: code/modules/food_and_drinks/food/pizza.dm:543
     public obj_item_food_pizzaslice_arnold()
     {
-        name = Dm.text("\\improper Arnold pizza slice");
-        desc = "I come over, maybe I give you a pizza, maybe I break off your arm.";
+        name = Tt.obj_item_food_pizzaslice_arnold.Text;
+        desc = Tt.obj_item_food_pizzaslice_arnold__desc.Text;
         icon_state = "arnoldpizzaslice";
         foodtypes = 83;
         crafting_complexity = 4;
@@ -19118,8 +19119,8 @@ public partial class obj_item_food_pizzaslice_ants : obj_item_food_pizzaslice
     // tg: code/modules/food_and_drinks/food/pizza.dm:562
     public obj_item_food_pizzaslice_ants()
     {
-        name = Dm.text("\\improper Ant Party pizza slice");
-        desc = "The key to a perfect slice of pizza is not to overdo it with the ants.";
+        name = Tt.obj_item_food_pizzaslice_ants.Text;
+        desc = Tt.obj_item_food_pizzaslice_ants__desc.Text;
         icon_state = "antpizzaslice";
         foodtypes = 262226;
     }
@@ -19140,8 +19141,8 @@ public partial class obj_item_food_pizzaslice_energy : obj_item_food_pizzaslice
     // tg: code/modules/food_and_drinks/food/pizza.dm:598
     public obj_item_food_pizzaslice_energy()
     {
-        name = "energy pizza slice";
-        desc = "You're thinking about using this to power your modsuit. You should avoid eating this if you aren't an Ethereal.";
+        name = Tt.obj_item_food_pizzaslice_energy.Text;
+        desc = Tt.obj_item_food_pizzaslice_energy__desc.Text;
         icon_state = "energypizzaslice";
         foodtypes = 2064;
         crafting_complexity = 2;
@@ -19162,8 +19163,8 @@ public partial class obj_item_food_raw_mothic_firecracker
     // tg: code/modules/food_and_drinks/food/moth.dm:583
     public obj_item_food_raw_mothic_firecracker()
     {
-        name = "raw mothic firecracker pizza";
-        desc = "A favourite amongst the more adventurous moths, firecracker pizza is HOT HOT HOT!";
+        name = Tt.obj_item_food_raw_mothic_firecracker.Text;
+        desc = Tt.obj_item_food_raw_mothic_firecracker__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_firecracker_pizza";
         foodtypes = 86;
@@ -19186,8 +19187,8 @@ public partial class obj_item_food_raw_mothic_five_cheese
     // tg: code/modules/food_and_drinks/food/moth.dm:629
     public obj_item_food_raw_mothic_five_cheese()
     {
-        name = "raw mothic five-cheese pizza";
-        desc = "For centuries, scholars have asked: how much cheese is too much cheese?";
+        name = Tt.obj_item_food_raw_mothic_five_cheese.Text;
+        desc = Tt.obj_item_food_raw_mothic_five_cheese__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_five_cheese_pizza";
         foodtypes = 86;
@@ -19210,8 +19211,8 @@ public partial class obj_item_food_raw_mothic_white_pie
     // tg: code/modules/food_and_drinks/food/moth.dm:673
     public obj_item_food_raw_mothic_white_pie()
     {
-        name = "raw mothic white-pie pizza";
-        desc = "A pizza made for the tomato haters.";
+        name = Tt.obj_item_food_raw_mothic_white_pie.Text;
+        desc = Tt.obj_item_food_raw_mothic_white_pie__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_white_pie_pizza";
         foodtypes = 86;
@@ -19234,8 +19235,8 @@ public partial class obj_item_food_raw_mothic_pesto
     // tg: code/modules/food_and_drinks/food/moth.dm:717
     public obj_item_food_raw_mothic_pesto()
     {
-        name = "raw mothic pesto pizza";
-        desc = "Pesto is a popular pizza topping for moths, quite possibly because it exemplifies their favourite flavours: cheese, herbs, and veggies.";
+        name = Tt.obj_item_food_raw_mothic_pesto.Text;
+        desc = Tt.obj_item_food_raw_mothic_pesto__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_pesto_pizza";
         foodtypes = 32854;
@@ -19258,8 +19259,8 @@ public partial class obj_item_food_raw_mothic_garlic
     // tg: code/modules/food_and_drinks/food/moth.dm:761
     public obj_item_food_raw_mothic_garlic()
     {
-        name = "raw mothic garlic pizzabread";
-        desc = "Ahh, garlic. A universally loved ingredient, except possibly by vampires.";
+        name = Tt.obj_item_food_raw_mothic_garlic.Text;
+        desc = Tt.obj_item_food_raw_mothic_garlic__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "raw_garlic_pizza";
         foodtypes = 86;
@@ -19282,8 +19283,8 @@ public partial class obj_item_food_moth_cheese_cakes : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:829
     public obj_item_food_moth_cheese_cakes()
     {
-        name = Dm.text("\\improper ælorölen");
-        desc = "Ælorölen (cheese balls) are a traditional mothic dessert, made of soft cheese, powdered sugar and flour, rolled into balls, battered and then deep fried. They're often served with either chocolate sauce or honey, or sometimes both!";
+        name = Tt.obj_item_food_moth_cheese_cakes.Text;
+        desc = Tt.obj_item_food_moth_cheese_cakes__desc.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_cheese_cakes";
         foodtypes = 720;
@@ -19307,8 +19308,8 @@ public partial class obj_item_food_bubblegum
     // tg: code/modules/food_and_drinks/food/sweets.dm:196
     public obj_item_food_bubblegum()
     {
-        name = "bubblegum";
-        desc = "A rubbery strip of gum. Not exactly filling, but it keeps you busy.";
+        name = Tt.obj_item_food_bubblegum.Text;
+        desc = Tt.obj_item_food_bubblegum__desc.Text;
         icon_state = "bubblegum";
         inhand_icon_state = null;
         color = "#E48AB5";
@@ -19333,8 +19334,8 @@ public partial class obj_item_food_bubblegum_wake_up : obj_item_food_bubblegum
     // tg: code/modules/food_and_drinks/food/moth.dm:872
     public obj_item_food_bubblegum_wake_up()
     {
-        name = "wake-up gum";
-        desc = "A rubbery strip of gum. It's stamped with the emblem of the Mothic Nomad Fleet.";
+        name = Tt.obj_item_food_bubblegum_wake_up.Text;
+        desc = Tt.obj_item_food_bubblegum_wake_up__desc.Text;
         color = "#567D46";
     }
 
@@ -19354,7 +19355,7 @@ public partial class obj_item_food_bubblegum_nicotine : obj_item_food_bubblegum
     // tg: code/modules/food_and_drinks/food/sweets.dm:217
     public obj_item_food_bubblegum_nicotine()
     {
-        name = "nicotine gum";
+        name = Tt.obj_item_food_bubblegum_nicotine.Text;
         color = "#60A584";
     }
 
@@ -19374,8 +19375,8 @@ public partial class obj_item_food_bubblegum_happiness : obj_item_food_bubblegum
     // tg: code/modules/food_and_drinks/food/sweets.dm:226
     public obj_item_food_bubblegum_happiness()
     {
-        name = Dm.text("\\improper HP+ gum");
-        desc = "A rubbery strip of gum. It smells funny.";
+        name = Tt.obj_item_food_bubblegum_happiness.Text;
+        desc = Tt.obj_item_food_bubblegum_happiness__desc.Text;
         color = "#EE35FF";
     }
 
@@ -19395,8 +19396,8 @@ public partial class obj_item_food_bubblegum_bubblegum
     // tg: code/modules/food_and_drinks/food/sweets.dm:233
     public obj_item_food_bubblegum_bubblegum()
     {
-        name = "bubblegum gum";
-        desc = "A rubbery strip of gum. You don't feel like eating it is a good idea.";
+        name = Tt.obj_item_food_bubblegum_bubblegum.Text;
+        desc = Tt.obj_item_food_bubblegum_bubblegum__desc.Text;
         color = "#913D3D";
     }
 
@@ -19416,8 +19417,8 @@ public partial class obj_item_food_spacers_sidekick : obj_item_food
     // tg: code/modules/food_and_drinks/food/moth.dm:882
     public obj_item_food_spacers_sidekick()
     {
-        name = Dm.text("\\improper Spacer's Sidekick mints");
-        desc = "Spacer's Sidekick: Breathe easy with a friend at your side!";
+        name = Tt.obj_item_food_spacers_sidekick.Text;
+        desc = Tt.obj_item_food_spacers_sidekick__desc.Text;
         icon_state = "spacers_sidekick";
         trash_type = typeof(obj_item_trash_spacers_sidekick);
         junkiness = 15;
@@ -19441,8 +19442,8 @@ public partial class obj_item_food_chapslice
     // tg: code/modules/food_and_drinks/food/packaged.dm:191
     public obj_item_food_chapslice()
     {
-        name = "slice of chap";
-        desc = "A thin slice of chap. Useful for frying, or making sandwiches.";
+        name = Tt.obj_item_food_chapslice.Text;
+        desc = Tt.obj_item_food_chapslice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "chapslice";
         foodtypes = 1;
@@ -19465,8 +19466,8 @@ public partial class obj_item_food_grilled_chapslice : obj_item_food
     // tg: code/modules/food_and_drinks/food/packaged.dm:206
     public obj_item_food_grilled_chapslice()
     {
-        name = "grilled slice of chap";
-        desc = "A greasy hot slice of chap. Forms a good part of a balanced meal.";
+        name = Tt.obj_item_food_grilled_chapslice.Text;
+        desc = Tt.obj_item_food_grilled_chapslice__desc.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "chapslice_grilled";
         foodtypes = 1;
@@ -19491,8 +19492,8 @@ public partial class obj_item_food_ready_donk
     // tg: code/modules/food_and_drinks/food/packaged.dm:219
     public obj_item_food_ready_donk()
     {
-        name = Dm.text("\\improper Ready-Donk: Bachelor Chow");
-        desc = "A quick Donk-dinner: now with flavour!";
+        name = Tt.obj_item_food_ready_donk.Text;
+        desc = Tt.obj_item_food_ready_donk__desc.Text;
         icon_state = "ready_donk_bachelor";
         trash_type = typeof(obj_item_trash_ready_donk);
         foodtypes = 9;
@@ -19516,8 +19517,8 @@ public partial class obj_item_food_ready_donk_warm : obj_item_food_ready_donk
     // tg: code/modules/food_and_drinks/food/packaged.dm:250
     public obj_item_food_ready_donk_warm()
     {
-        name = "warm Ready-Donk: Bachelor Chow";
-        desc = "A quick Donk-dinner, now with flavour! And it's even hot!";
+        name = Tt.obj_item_food_ready_donk_warm.Text;
+        desc = Tt.obj_item_food_ready_donk_warm__desc.Text;
         icon_state = "ready_donk_bachelor_warm";
         warm_type = typeof(obj_item_food_badrecipe);
     }
@@ -19538,8 +19539,8 @@ public partial class obj_item_food_ready_donk_warm_mac_n_cheese : obj_item_food_
     // tg: code/modules/food_and_drinks/food/packaged.dm:272
     public obj_item_food_ready_donk_warm_mac_n_cheese()
     {
-        name = "warm Ready-Donk: Donk-a-Roni";
-        desc = "Neon-orange mac n' cheese, ready to eat!";
+        name = Tt.obj_item_food_ready_donk_warm_mac_n_cheese.Text;
+        desc = Tt.obj_item_food_ready_donk_warm_mac_n_cheese__desc.Text;
         icon_state = "ready_donk_mac_warm";
         foodtypes = 88;
     }
@@ -19559,8 +19560,8 @@ public partial class obj_item_food_ready_donk_warm_donkhiladas : obj_item_food_r
     // tg: code/modules/food_and_drinks/food/packaged.dm:288
     public obj_item_food_ready_donk_warm_donkhiladas()
     {
-        name = "warm Ready-Donk: Donkhiladas";
-        desc = "Donk Co's signature Donkhiladas with Donk sauce, served as hot as the Mexican sun.";
+        name = Tt.obj_item_food_ready_donk_warm_donkhiladas.Text;
+        desc = Tt.obj_item_food_ready_donk_warm_donkhiladas__desc.Text;
         icon_state = "ready_donk_mex_warm";
         foodtypes = 91;
     }
@@ -19580,8 +19581,8 @@ public partial class obj_item_food_ready_donk_warm_nachos_grandes : obj_item_foo
     // tg: code/modules/food_and_drinks/food/packaged.dm:304
     public obj_item_food_ready_donk_warm_nachos_grandes()
     {
-        name = "warm Ready-Donk: Donk Sol Series Boritos Nachos Grandes";
-        desc = "Get ready for game day with Donk's classic Nachos Grandes, sponsors of the Donk Sol Series! Boritos chips loaded with cheese, spicy meat and beans, alongside separate guac, pico and donk sauce. Served hotter than Sakamoto's fastball!";
+        name = Tt.obj_item_food_ready_donk_warm_nachos_grandes.Text;
+        desc = Tt.obj_item_food_ready_donk_warm_nachos_grandes__desc.Text;
         icon_state = "ready_donk_nachos_warm";
         foodtypes = 91;
     }
@@ -19601,8 +19602,8 @@ public partial class obj_item_food_ready_donk_warm_donkrange_chicken : obj_item_
     // tg: code/modules/food_and_drinks/food/packaged.dm:320
     public obj_item_food_ready_donk_warm_donkrange_chicken()
     {
-        name = "warm Ready-Donk: Donk-range Chicken";
-        desc = "A Chinese classic, it's Donk's original spicy orange chicken with stir-fried peppers and onions, all over steamed rice and served hotter than a dragon's breath.";
+        name = Tt.obj_item_food_ready_donk_warm_donkrange_chicken.Text;
+        desc = Tt.obj_item_food_ready_donk_warm_donkrange_chicken__desc.Text;
         icon_state = "ready_donk_orange_warm";
         foodtypes = 27;
     }
@@ -19622,8 +19623,8 @@ public partial class obj_item_food_ready_donk_warm_salisbury_steak : obj_item_fo
     // tg: code/modules/food_and_drinks/food/packaged.dm:336
     public obj_item_food_ready_donk_warm_salisbury_steak()
     {
-        name = "warm Ready-Donk Donkriginals: Salisbury Steak";
-        desc = "The original and best: it's a slab of moulded beef, drenched in brown gravy, with a side of mashed potatoes. It's almost as hot as a season finale.";
+        name = Tt.obj_item_food_ready_donk_warm_salisbury_steak.Text;
+        desc = Tt.obj_item_food_ready_donk_warm_salisbury_steak__desc.Text;
         icon_state = "ready_donk_salisbury_warm";
         foodtypes = 11;
     }
@@ -19643,8 +19644,8 @@ public partial class obj_item_food_ready_donk_warm_country_chicken : obj_item_fo
     // tg: code/modules/food_and_drinks/food/packaged.dm:352
     public obj_item_food_ready_donk_warm_country_chicken()
     {
-        name = "warm Ready-Donk Donkriginals: Country-Fried Chicken";
-        desc = "A TV dinner classic: \"crispy\" fried chicken in country gravy, mashed potatoes, and green beans. Get it while it's hot!";
+        name = Tt.obj_item_food_ready_donk_warm_country_chicken.Text;
+        desc = Tt.obj_item_food_ready_donk_warm_country_chicken__desc.Text;
         icon_state = "ready_donk_chicken_warm";
         foodtypes = 75;
     }
@@ -19664,8 +19665,8 @@ public partial class obj_item_food_ready_donk_mac_n_cheese : obj_item_food_ready
     // tg: code/modules/food_and_drinks/food/packaged.dm:263
     public obj_item_food_ready_donk_mac_n_cheese()
     {
-        name = Dm.text("\\improper Ready-Donk: Donk-a-Roni");
-        desc = "Neon-orange mac n' cheese in seconds!";
+        name = Tt.obj_item_food_ready_donk_mac_n_cheese.Text;
+        desc = Tt.obj_item_food_ready_donk_mac_n_cheese__desc.Text;
         icon_state = "ready_donk_mac";
         foodtypes = 88;
         warm_type = typeof(obj_item_food_ready_donk_warm_mac_n_cheese);
@@ -19686,8 +19687,8 @@ public partial class obj_item_food_ready_donk_donkhiladas : obj_item_food_ready_
     // tg: code/modules/food_and_drinks/food/packaged.dm:279
     public obj_item_food_ready_donk_donkhiladas()
     {
-        name = Dm.text("\\improper Ready-Donk: Donkhiladas");
-        desc = "Donk Co's signature Donkhiladas with Donk sauce, for an 'authentic' taste of Mexico.";
+        name = Tt.obj_item_food_ready_donk_donkhiladas.Text;
+        desc = Tt.obj_item_food_ready_donk_donkhiladas__desc.Text;
         icon_state = "ready_donk_mex";
         foodtypes = 91;
         warm_type = typeof(obj_item_food_ready_donk_warm_donkhiladas);
@@ -19708,8 +19709,8 @@ public partial class obj_item_food_ready_donk_nachos_grandes : obj_item_food_rea
     // tg: code/modules/food_and_drinks/food/packaged.dm:295
     public obj_item_food_ready_donk_nachos_grandes()
     {
-        name = Dm.text("\\improper Ready-Donk: Donk Sol Series Boritos Nachos Grandes");
-        desc = "Get ready for game day with Donk's classic Nachos Grandes, sponsors of the Donk Sol Series! Boritos chips loaded with cheese, spicy meat and beans, alongside separate guac, pico and donk sauce. Batter up!";
+        name = Tt.obj_item_food_ready_donk_nachos_grandes.Text;
+        desc = Tt.obj_item_food_ready_donk_nachos_grandes__desc.Text;
         icon_state = "ready_donk_nachos";
         foodtypes = 91;
         warm_type = typeof(obj_item_food_ready_donk_warm_nachos_grandes);
@@ -19730,8 +19731,8 @@ public partial class obj_item_food_ready_donk_donkrange_chicken : obj_item_food_
     // tg: code/modules/food_and_drinks/food/packaged.dm:311
     public obj_item_food_ready_donk_donkrange_chicken()
     {
-        name = Dm.text("\\improper Ready-Donk: Donk-range Chicken");
-        desc = "A Chinese classic, it's Donk's original spicy orange chicken with stir-fried peppers and onions, all over steamed rice.";
+        name = Tt.obj_item_food_ready_donk_donkrange_chicken.Text;
+        desc = Tt.obj_item_food_ready_donk_donkrange_chicken__desc.Text;
         icon_state = "ready_donk_orange";
         foodtypes = 27;
         warm_type = typeof(obj_item_food_ready_donk_warm_donkrange_chicken);
@@ -19752,8 +19753,8 @@ public partial class obj_item_food_ready_donk_salisbury_steak : obj_item_food_re
     // tg: code/modules/food_and_drinks/food/packaged.dm:327
     public obj_item_food_ready_donk_salisbury_steak()
     {
-        name = Dm.text("\\improper Ready-Donk Donkriginals: Salisbury Steak");
-        desc = "The original and best: it's a slab of moulded beef, drenched in brown gravy, with a side of mashed potatoes. Better find a TV to eat this in front of.";
+        name = Tt.obj_item_food_ready_donk_salisbury_steak.Text;
+        desc = Tt.obj_item_food_ready_donk_salisbury_steak__desc.Text;
         icon_state = "ready_donk_salisbury";
         foodtypes = 11;
         warm_type = typeof(obj_item_food_ready_donk_warm_salisbury_steak);
@@ -19774,8 +19775,8 @@ public partial class obj_item_food_ready_donk_country_chicken : obj_item_food_re
     // tg: code/modules/food_and_drinks/food/packaged.dm:343
     public obj_item_food_ready_donk_country_chicken()
     {
-        name = Dm.text("\\improper Ready-Donk Donkriginals: Country-Fried Chicken");
-        desc = "A TV dinner classic: \"crispy\" fried chicken in country gravy, mashed potatoes, and green beans.";
+        name = Tt.obj_item_food_ready_donk_country_chicken.Text;
+        desc = Tt.obj_item_food_ready_donk_country_chicken__desc.Text;
         icon_state = "ready_donk_chicken";
         foodtypes = 75;
         warm_type = typeof(obj_item_food_ready_donk_warm_country_chicken);
@@ -19796,8 +19797,8 @@ public partial class obj_item_food_rationpack
     // tg: code/modules/food_and_drinks/food/packaged.dm:360
     public obj_item_food_rationpack()
     {
-        name = "ration pack";
-        desc = "A square bar that sadly <i>looks</i> like chocolate, packaged in a nondescript grey wrapper. Has saved soldiers' lives before - usually by stopping bullets.";
+        name = Tt.obj_item_food_rationpack.Text;
+        desc = Tt.obj_item_food_rationpack__desc.Text;
         icon_state = "rationpack";
         bite_consumption = 3;
         junkiness = 15;
@@ -19822,8 +19823,8 @@ public partial class obj_item_food_pancakes
     // tg: code/modules/food_and_drinks/food/pancakes.dm:4
     public obj_item_food_pancakes()
     {
-        name = "pancake";
-        desc = "A fluffy pancake. The softer, superior relative of the waffle.";
+        name = Tt.obj_item_food_pancakes.Text;
+        desc = Tt.obj_item_food_pancakes__desc.Text;
         icon_state = "pancakes_1";
         inhand_icon_state = null;
         foodtypes = 8720;
@@ -19848,8 +19849,8 @@ public partial class obj_item_food_pancakes_raw
     // tg: code/modules/food_and_drinks/food/pancakes.dm:18
     public obj_item_food_pancakes_raw()
     {
-        name = "goopy pancake";
-        desc = "A barely cooked mess that some may mistake for a pancake. It longs for the griddle.";
+        name = Tt.obj_item_food_pancakes_raw.Text;
+        desc = Tt.obj_item_food_pancakes_raw__desc.Text;
         icon_state = "rawpancakes_1";
         stack_name = "rawpancakes";
         crafting_complexity = 1;
@@ -19873,8 +19874,8 @@ public partial class obj_item_food_pancakes_blueberry : obj_item_food_pancakes
     // tg: code/modules/food_and_drinks/food/pancakes.dm:64
     public obj_item_food_pancakes_blueberry()
     {
-        name = "blueberry pancake";
-        desc = "A fluffy and delicious blueberry pancake.";
+        name = Tt.obj_item_food_pancakes_blueberry.Text;
+        desc = Tt.obj_item_food_pancakes_blueberry__desc.Text;
         icon_state = "bbpancakes_1";
         stack_name = "bbpancakes";
         crafting_complexity = 3;
@@ -19896,8 +19897,8 @@ public partial class obj_item_food_pancakes_chocolatechip : obj_item_food_pancak
     // tg: code/modules/food_and_drinks/food/pancakes.dm:76
     public obj_item_food_pancakes_chocolatechip()
     {
-        name = "chocolate chip pancake";
-        desc = "A fluffy and delicious chocolate chip pancake.";
+        name = Tt.obj_item_food_pancakes_chocolatechip.Text;
+        desc = Tt.obj_item_food_pancakes_chocolatechip__desc.Text;
         icon_state = "ccpancakes_1";
         stack_name = "ccpancakes";
         crafting_complexity = 3;
@@ -19919,8 +19920,8 @@ public partial class obj_item_food_muffin : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:6
     public obj_item_food_muffin()
     {
-        name = "muffin";
-        desc = "A delicious and spongy little cake.";
+        name = Tt.obj_item_food_muffin.Text;
+        desc = Tt.obj_item_food_muffin__desc.Text;
         icon_state = "muffin";
         foodtypes = 8784;
         food_flags = 2;
@@ -19944,9 +19945,9 @@ public partial class obj_item_food_muffin_berry : obj_item_food_muffin
     // tg: code/modules/food_and_drinks/food/pastries.dm:20
     public obj_item_food_muffin_berry()
     {
-        name = "berry muffin";
+        name = Tt.obj_item_food_muffin_berry.Text;
         icon_state = "berrymuffin";
-        desc = "A delicious and spongy little cake, with berries.";
+        desc = Tt.obj_item_food_muffin_berry__desc.Text;
         foodtypes = 8816;
         venue_value = 220;
         crafting_complexity = 3;
@@ -19967,10 +19968,10 @@ public partial class obj_item_food_muffin_booberry
     // tg: code/modules/food_and_drinks/food/pastries.dm:29
     public obj_item_food_muffin_booberry()
     {
-        name = "booberry muffin";
+        name = Tt.obj_item_food_muffin_booberry.Text;
         icon_state = "berrymuffin";
         alpha = 125;
-        desc = "My stomach is a graveyard! No living being can quench my bloodthirst!";
+        desc = Tt.obj_item_food_muffin_booberry__desc.Text;
         foodtypes = 8816;
         crafting_complexity = 4;
     }
@@ -19990,10 +19991,10 @@ public partial class obj_item_food_muffin_moffin
     // tg: code/modules/food_and_drinks/food/pastries.dm:42
     public obj_item_food_muffin_moffin()
     {
-        name = "moffin";
+        name = Tt.obj_item_food_muffin_moffin.Text;
         icon_state = "moffin_1";
         base_icon_state = "moffin";
-        desc = "A delicious and spongy little cake.";
+        desc = Tt.obj_item_food_muffin_moffin__desc.Text;
         foodtypes = 25168;
         crafting_complexity = 2;
     }
@@ -20013,8 +20014,8 @@ public partial class obj_item_food_waffles
     // tg: code/modules/food_and_drinks/food/pastries.dm:67
     public obj_item_food_waffles()
     {
-        name = "waffles";
-        desc = "Mmm, waffles.";
+        name = Tt.obj_item_food_waffles.Text;
+        desc = Tt.obj_item_food_waffles__desc.Text;
         icon_state = "waffles";
         foodtypes = 8272;
         w_class = 2;
@@ -20037,8 +20038,8 @@ public partial class obj_item_food_soylentgreen : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:84
     public obj_item_food_soylentgreen()
     {
-        name = Dm.text("\\improper Soylent Green");
-        desc = "Not made of people. Honest.";
+        name = Tt.obj_item_food_soylentgreen.Text;
+        desc = Tt.obj_item_food_soylentgreen__desc.Text;
         icon_state = "soylent_green";
         foodtypes = 81;
         w_class = 2;
@@ -20062,8 +20063,8 @@ public partial class obj_item_food_soylenviridians : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:99
     public obj_item_food_soylenviridians()
     {
-        name = Dm.text("\\improper Soylent Virdians");
-        desc = "Not made of people. Honest.";
+        name = Tt.obj_item_food_soylenviridians.Text;
+        desc = Tt.obj_item_food_soylenviridians__desc.Text;
         icon_state = "soylent_yellow";
         foodtypes = 82;
         w_class = 2;
@@ -20086,8 +20087,8 @@ public partial class obj_item_food_rofflewaffles
     // tg: code/modules/food_and_drinks/food/pastries.dm:113
     public obj_item_food_rofflewaffles()
     {
-        name = "roffle waffles";
-        desc = "Waffles from Roffle. Co.";
+        name = Tt.obj_item_food_rofflewaffles.Text;
+        desc = Tt.obj_item_food_rofflewaffles__desc.Text;
         icon_state = "rofflewaffles";
         bite_consumption = 4;
         foodtypes = 8274;
@@ -20111,8 +20112,8 @@ public partial class obj_item_food_fortunecookie
     // tg: code/modules/food_and_drinks/food/pastries.dm:153
     public obj_item_food_fortunecookie()
     {
-        name = "fortune cookie";
-        desc = "A true prophecy in each cookie!";
+        name = Tt.obj_item_food_fortunecookie.Text;
+        desc = Tt.obj_item_food_fortunecookie__desc.Text;
         icon_state = "fortune_cookie";
         trash_type = typeof(obj_item_paper_paperslip_fortune);
         foodtypes = 592;
@@ -20137,8 +20138,8 @@ public partial class obj_item_food_chococornet : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:202
     public obj_item_food_chococornet()
     {
-        name = "chocolate cornet";
-        desc = "Which side's the head, the fat end or the thin end?";
+        name = Tt.obj_item_food_chococornet.Text;
+        desc = Tt.obj_item_food_chococornet__desc.Text;
         icon_state = "chococornet";
         foodtypes = 600;
         w_class = 2;
@@ -20161,8 +20162,8 @@ public partial class obj_item_food_poppypretzel : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:239
     public obj_item_food_poppypretzel()
     {
-        name = "poppy pretzel";
-        desc = "It's all twisted up!";
+        name = Tt.obj_item_food_poppypretzel.Text;
+        desc = Tt.obj_item_food_poppypretzel__desc.Text;
         icon_state = "poppypretzel";
         foodtypes = 592;
         food_flags = 2;
@@ -20186,8 +20187,8 @@ public partial class obj_item_food_plumphelmetbiscuit
     // tg: code/modules/food_and_drinks/food/pastries.dm:253
     public obj_item_food_plumphelmetbiscuit()
     {
-        name = "plump helmet biscuit";
-        desc = "This is a finely-prepared plump helmet biscuit. The ingredients are exceptionally minced plump helmet, and well-minced dwarven wheat flour.";
+        name = Tt.obj_item_food_plumphelmetbiscuit.Text;
+        desc = Tt.obj_item_food_plumphelmetbiscuit__desc.Text;
         icon_state = "phelmbiscuit";
         foodtypes = 82;
         food_flags = 2;
@@ -20211,8 +20212,8 @@ public partial class obj_item_food_cracker : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:281
     public obj_item_food_cracker()
     {
-        name = "cracker";
-        desc = "It's a salted cracker.";
+        name = Tt.obj_item_food_cracker.Text;
+        desc = Tt.obj_item_food_cracker__desc.Text;
         icon_state = "cracker";
         bite_consumption = 1;
         foodtypes = 16;
@@ -20237,8 +20238,8 @@ public partial class obj_item_food_khachapuri : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:293
     public obj_item_food_khachapuri()
     {
-        name = "khachapuri";
-        desc = "Bread with egg and cheese?";
+        name = Tt.obj_item_food_khachapuri.Text;
+        desc = Tt.obj_item_food_khachapuri__desc.Text;
         icon_state = "khachapuri";
         foodtypes = 81;
         w_class = 2;
@@ -20261,8 +20262,8 @@ public partial class obj_item_food_cherrycupcake : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:307
     public obj_item_food_cherrycupcake()
     {
-        name = "cherry cupcake";
-        desc = "A sweet cupcake with cherry bits.";
+        name = Tt.obj_item_food_cherrycupcake.Text;
+        desc = Tt.obj_item_food_cherrycupcake__desc.Text;
         icon_state = "cherrycupcake";
         foodtypes = 624;
         food_flags = 2;
@@ -20286,8 +20287,8 @@ public partial class obj_item_food_cherrycupcake_blue : obj_item_food_cherrycupc
     // tg: code/modules/food_and_drinks/food/pastries.dm:321
     public obj_item_food_cherrycupcake_blue()
     {
-        name = "blue cherry cupcake";
-        desc = "Blue cherries inside a delicious cupcake.";
+        name = Tt.obj_item_food_cherrycupcake_blue.Text;
+        desc = Tt.obj_item_food_cherrycupcake_blue__desc.Text;
         icon_state = "bluecherrycupcake";
         crafting_complexity = 3;
     }
@@ -20307,8 +20308,8 @@ public partial class obj_item_food_jupitercupcake : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:328
     public obj_item_food_jupitercupcake()
     {
-        name = "jupiter-cup-cake";
-        desc = "A static dessert.";
+        name = Tt.obj_item_food_jupitercupcake.Text;
+        desc = Tt.obj_item_food_jupitercupcake__desc.Text;
         icon_state = "jupitercupcake";
         foodtypes = 594;
         food_flags = 2;
@@ -20333,8 +20334,8 @@ public partial class obj_item_food_honeybun : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:345
     public obj_item_food_honeybun()
     {
-        name = "honey bun";
-        desc = "A sticky pastry bun glazed with honey.";
+        name = Tt.obj_item_food_honeybun.Text;
+        desc = Tt.obj_item_food_honeybun__desc.Text;
         icon_state = "honeybun";
         foodtypes = 592;
         w_class = 2;
@@ -20357,8 +20358,8 @@ public partial class obj_item_food_cannoli : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:358
     public obj_item_food_cannoli()
     {
-        name = "cannoli";
-        desc = "A Sicilian treat that makes you into a wise guy.";
+        name = Tt.obj_item_food_cannoli.Text;
+        desc = Tt.obj_item_food_cannoli__desc.Text;
         icon_state = "cannoli";
         foodtypes = 592;
         w_class = 1;
@@ -20386,8 +20387,8 @@ public partial class obj_item_food_icecream
     // tg: code/modules/food_and_drinks/food/pastries.dm:372
     public obj_item_food_icecream()
     {
-        name = "waffle cone";
-        desc = "Delicious waffle cone, but no ice cream.";
+        name = Tt.obj_item_food_icecream.Text;
+        desc = Tt.obj_item_food_icecream__desc.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "icecream_cone_waffle";
         bite_consumption = 4;
@@ -20414,8 +20415,8 @@ public partial class obj_item_food_icecream_chocolate : obj_item_food_icecream
     // tg: code/modules/food_and_drinks/food/pastries.dm:408
     public obj_item_food_icecream_chocolate()
     {
-        name = "chocolate cone";
-        desc = "Delicious chocolate cone, but no ice cream.";
+        name = Tt.obj_item_food_icecream_chocolate.Text;
+        desc = Tt.obj_item_food_icecream_chocolate__desc.Text;
         icon_state = "icecream_cone_chocolate";
     }
 
@@ -20435,8 +20436,8 @@ public partial class obj_item_food_icecream_korta : obj_item_food_icecream
     // tg: code/modules/food_and_drinks/food/pastries.dm:422
     public obj_item_food_icecream_korta()
     {
-        name = "korta cone";
-        desc = "Delicious lizard-friendly cone, but no ice cream.";
+        name = Tt.obj_item_food_icecream_korta.Text;
+        desc = Tt.obj_item_food_icecream_korta__desc.Text;
         foodtypes = 33280;
     }
 
@@ -20455,8 +20456,8 @@ public partial class obj_item_food_raw_brownie_batter
     // tg: code/modules/food_and_drinks/food/pastries.dm:443
     public obj_item_food_raw_brownie_batter()
     {
-        name = "raw brownie batter";
-        desc = "A sticky mixture of raw brownie batter, cook it in the oven!";
+        name = Tt.obj_item_food_raw_brownie_batter.Text;
+        desc = Tt.obj_item_food_raw_brownie_batter__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "raw_brownie_batter";
         foodtypes = 600;
@@ -20480,8 +20481,8 @@ public partial class obj_item_food_brownie_sheet
     // tg: code/modules/food_and_drinks/food/pastries.dm:460
     public obj_item_food_brownie_sheet()
     {
-        name = "brownie sheet";
-        desc = "An uncut sheet of cooked brownie, use a knife to cut it!.";
+        name = Tt.obj_item_food_brownie_sheet.Text;
+        desc = Tt.obj_item_food_brownie_sheet__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "brownie_sheet";
         foodtypes = 8792;
@@ -20505,8 +20506,8 @@ public partial class obj_item_food_brownie : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:477
     public obj_item_food_brownie()
     {
-        name = "brownie";
-        desc = "A square slice of delicious, chewy brownie. Often the target of potheads.";
+        name = Tt.obj_item_food_brownie.Text;
+        desc = Tt.obj_item_food_brownie__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "brownie";
         foodtypes = 8792;
@@ -20530,8 +20531,8 @@ public partial class obj_item_food_peanut_butter_brownie_batter
     // tg: code/modules/food_and_drinks/food/pastries.dm:491
     public obj_item_food_peanut_butter_brownie_batter()
     {
-        name = "raw peanut butter brownie batter";
-        desc = "A sticky mixture of raw peanut butter brownie batter, cook it in the oven!";
+        name = Tt.obj_item_food_peanut_butter_brownie_batter.Text;
+        desc = Tt.obj_item_food_peanut_butter_brownie_batter__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "peanut_butter_brownie_batter";
         foodtypes = 33368;
@@ -20555,8 +20556,8 @@ public partial class obj_item_food_peanut_butter_brownie_sheet
     // tg: code/modules/food_and_drinks/food/pastries.dm:509
     public obj_item_food_peanut_butter_brownie_sheet()
     {
-        name = "peanut butter brownie sheet";
-        desc = "An uncut sheet of cooked peanut butter brownie, use a knife to cut it!";
+        name = Tt.obj_item_food_peanut_butter_brownie_sheet.Text;
+        desc = Tt.obj_item_food_peanut_butter_brownie_sheet__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "peanut_butter_brownie_sheet";
         foodtypes = 41560;
@@ -20580,8 +20581,8 @@ public partial class obj_item_food_peanut_butter_brownie : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:527
     public obj_item_food_peanut_butter_brownie()
     {
-        name = "peanut butter brownie";
-        desc = "A square slice of delicious, chewy peanut butter brownie. Often the target of potheads.";
+        name = Tt.obj_item_food_peanut_butter_brownie.Text;
+        desc = Tt.obj_item_food_peanut_butter_brownie__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "peanut_butter_brownie";
         foodtypes = 41560;
@@ -20605,8 +20606,8 @@ public partial class obj_item_food_crunchy_peanut_butter_tart : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:542
     public obj_item_food_crunchy_peanut_butter_tart()
     {
-        name = "crunchy peanut butter tart";
-        desc = "A miniature pie with a peanut butter filling, creamy icing, and topping of chopped nuts.";
+        name = Tt.obj_item_food_crunchy_peanut_butter_tart.Text;
+        desc = Tt.obj_item_food_crunchy_peanut_butter_tart__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "crunchy_peanut_butter_tart";
         foodtypes = 33368;
@@ -20630,8 +20631,8 @@ public partial class obj_item_food_apple_fritter : obj_item_food
     // tg: code/modules/food_and_drinks/food/pastries.dm:606
     public obj_item_food_apple_fritter()
     {
-        name = "apple fritter";
-        desc = "For something that looks like a pile of glazed dirt, it's suprisingly tart. It smells sweet enough to knock you unconscious.";
+        name = Tt.obj_item_food_apple_fritter.Text;
+        desc = Tt.obj_item_food_apple_fritter__desc.Text;
         icon_state = "apple_fritter";
         foodtypes = 8432;
         w_class = 2;
@@ -20683,8 +20684,8 @@ public partial class obj_item_food_pie_plain
     // tg: code/modules/food_and_drinks/food/pie.dm:31
     public obj_item_food_pie_plain()
     {
-        name = "plain pie";
-        desc = "A simple pie, still delicious.";
+        name = Tt.obj_item_food_pie_plain.Text;
+        desc = Tt.obj_item_food_pie_plain__desc.Text;
         icon_state = "pie";
         crafting_complexity = 2;
     }
@@ -20705,8 +20706,8 @@ public partial class obj_item_food_pie_empty : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:46
     public obj_item_food_pie_empty()
     {
-        name = "pie";
-        desc = "A custom pie made by a crazed chef.";
+        name = Tt.obj_item_food_pie_empty.Text;
+        desc = Tt.obj_item_food_pie_empty__desc.Text;
         icon_state = "pie_custom";
         slice_type = typeof(obj_item_food_pieslice_empty);
     }
@@ -20721,8 +20722,8 @@ public partial class obj_item_food_pie_cream
     // tg: code/modules/food_and_drinks/food/pie.dm:61
     public obj_item_food_pie_cream()
     {
-        name = "banana cream pie";
-        desc = "Just like back home, on clown planet! HONK!";
+        name = Tt.obj_item_food_pie_cream.Text;
+        desc = Tt.obj_item_food_pie_cream__desc.Text;
         icon_state = "pie";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -20759,8 +20760,8 @@ public partial class obj_item_food_pie_berryclafoutis : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:90
     public obj_item_food_pie_berryclafoutis()
     {
-        name = "berry clafoutis";
-        desc = "No black birds, this is a good sign.";
+        name = Tt.obj_item_food_pie_berryclafoutis.Text;
+        desc = Tt.obj_item_food_pie_berryclafoutis__desc.Text;
         icon_state = "berryclafoutis";
         foodtypes = 624;
         venue_value = 220;
@@ -20783,8 +20784,8 @@ public partial class obj_item_food_pie_bearypie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:104
     public obj_item_food_pie_bearypie()
     {
-        name = "beary pie";
-        desc = "No brown bears, this is a good sign.";
+        name = Tt.obj_item_food_pie_bearypie.Text;
+        desc = Tt.obj_item_food_pie_bearypie__desc.Text;
         icon_state = "bearypie";
         foodtypes = 625;
         crafting_complexity = 4;
@@ -20807,9 +20808,9 @@ public partial class obj_item_food_pie_meatpie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:118
     public obj_item_food_pie_meatpie()
     {
-        name = "meat-pie";
+        name = Tt.obj_item_food_pie_meatpie.Text;
         icon_state = "meatpie";
-        desc = "An old barber recipe, very delicious!";
+        desc = Tt.obj_item_food_pie_meatpie__desc.Text;
         foodtypes = 81;
         venue_value = 220;
         slice_type = typeof(obj_item_food_pieslice_meatpie);
@@ -20833,9 +20834,9 @@ public partial class obj_item_food_pie_tofupie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:143
     public obj_item_food_pie_tofupie()
     {
-        name = "tofu-pie";
+        name = Tt.obj_item_food_pie_tofupie.Text;
         icon_state = "meatpie";
-        desc = "A delicious tofu pie.";
+        desc = Tt.obj_item_food_pie_tofupie__desc.Text;
         foodtypes = 82;
         slice_type = typeof(obj_item_food_pieslice_tofupie);
         crafting_complexity = 3;
@@ -20857,8 +20858,8 @@ public partial class obj_item_food_pie_amanita_pie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:165
     public obj_item_food_pie_amanita_pie()
     {
-        name = "amanita pie";
-        desc = "Sweet and tasty poison pie.";
+        name = Tt.obj_item_food_pie_amanita_pie.Text;
+        desc = Tt.obj_item_food_pie_amanita_pie__desc.Text;
         icon_state = "amanita_pie";
         bite_consumption = 4;
         foodtypes = 3154;
@@ -20881,8 +20882,8 @@ public partial class obj_item_food_pie_plump_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:180
     public obj_item_food_pie_plump_pie()
     {
-        name = "plump pie";
-        desc = "I bet you love stuff made out of plump helmets!";
+        name = Tt.obj_item_food_pie_plump_pie.Text;
+        desc = Tt.obj_item_food_pie_plump_pie__desc.Text;
         icon_state = "plump_pie";
         foodtypes = 82;
         crafting_complexity = 3;
@@ -20904,9 +20905,9 @@ public partial class obj_item_food_pie_xemeatpie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:204
     public obj_item_food_pie_xemeatpie()
     {
-        name = "xeno-pie";
+        name = Tt.obj_item_food_pie_xemeatpie.Text;
         icon_state = "xenomeatpie";
-        desc = "A delicious meatpie. Probably heretical.";
+        desc = Tt.obj_item_food_pie_xemeatpie__desc.Text;
         foodtypes = 81;
         slice_type = typeof(obj_item_food_pieslice_xemeatpie);
         crafting_complexity = 3;
@@ -20929,8 +20930,8 @@ public partial class obj_item_food_pie_applepie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:228
     public obj_item_food_pie_applepie()
     {
-        name = "apple pie";
-        desc = "A pie containing sweet sweet love... or apple.";
+        name = Tt.obj_item_food_pie_applepie.Text;
+        desc = Tt.obj_item_food_pie_applepie__desc.Text;
         icon_state = "applepie";
         foodtypes = 624;
         slice_type = typeof(obj_item_food_pieslice_apple);
@@ -20953,8 +20954,8 @@ public partial class obj_item_food_pie_cherrypie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:250
     public obj_item_food_pie_cherrypie()
     {
-        name = "cherry pie";
-        desc = "Taste so good, make a grown man cry.";
+        name = Tt.obj_item_food_pie_cherrypie.Text;
+        desc = Tt.obj_item_food_pie_cherrypie__desc.Text;
         icon_state = "cherrypie";
         foodtypes = 624;
         slice_type = typeof(obj_item_food_pieslice_cherry);
@@ -20977,8 +20978,8 @@ public partial class obj_item_food_pie_pumpkinpie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:271
     public obj_item_food_pie_pumpkinpie()
     {
-        name = "pumpkin pie";
-        desc = "A delicious treat for the autumn months.";
+        name = Tt.obj_item_food_pie_pumpkinpie.Text;
+        desc = Tt.obj_item_food_pie_pumpkinpie__desc.Text;
         icon_state = "pumpkinpie";
         foodtypes = 594;
         slice_type = typeof(obj_item_food_pieslice_pumpkin);
@@ -21001,8 +21002,8 @@ public partial class obj_item_food_pie_appletart : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:292
     public obj_item_food_pie_appletart()
     {
-        name = "golden apple streusel tart";
-        desc = "A tasty dessert that won't make it through a metal detector.";
+        name = Tt.obj_item_food_pie_appletart.Text;
+        desc = Tt.obj_item_food_pie_appletart__desc.Text;
         icon_state = "gappletart";
         foodtypes = 624;
         crafting_complexity = 4;
@@ -21024,8 +21025,8 @@ public partial class obj_item_food_pie_grapetart : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:305
     public obj_item_food_pie_grapetart()
     {
-        name = "grape tart";
-        desc = "A tasty dessert that reminds you of the wine you didn't make.";
+        name = Tt.obj_item_food_pie_grapetart.Text;
+        desc = Tt.obj_item_food_pie_grapetart__desc.Text;
         icon_state = "grapetart";
         foodtypes = 624;
         crafting_complexity = 4;
@@ -21047,8 +21048,8 @@ public partial class obj_item_food_pie_mimetart : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:317
     public obj_item_food_pie_mimetart()
     {
-        name = "mime tart";
-        desc = "...";
+        name = Tt.obj_item_food_pie_mimetart.Text;
+        desc = Tt.obj_item_food_pie_mimetart__desc.Text;
         icon_state = "mimetart";
         foodtypes = 592;
         crafted_food_buff = typeof(datum_status_effect_food_trait_mute);
@@ -21070,8 +21071,8 @@ public partial class obj_item_food_pie_berrytart : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:330
     public obj_item_food_pie_berrytart()
     {
-        name = "berry tart";
-        desc = "A tasty dessert of many different small barries on a thin pie crust.";
+        name = Tt.obj_item_food_pie_berrytart.Text;
+        desc = Tt.obj_item_food_pie_berrytart__desc.Text;
         icon_state = "berrytart";
         foodtypes = 624;
     }
@@ -21092,8 +21093,8 @@ public partial class obj_item_food_pie_cocolavatart : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:341
     public obj_item_food_pie_cocolavatart()
     {
-        name = "chocolate lava tart";
-        desc = "A tasty dessert made of chocolate, with a liquid core.";
+        name = Tt.obj_item_food_pie_cocolavatart.Text;
+        desc = Tt.obj_item_food_pie_cocolavatart__desc.Text;
         icon_state = "cocolavatart";
         foodtypes = 592;
     }
@@ -21114,8 +21115,8 @@ public partial class obj_item_food_pie_blumpkinpie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:352
     public obj_item_food_pie_blumpkinpie()
     {
-        name = "blumpkin pie";
-        desc = "An odd blue pie made with toxic blumpkin.";
+        name = Tt.obj_item_food_pie_blumpkinpie.Text;
+        desc = Tt.obj_item_food_pie_blumpkinpie__desc.Text;
         icon_state = "blumpkinpie";
         foodtypes = 594;
         slice_type = typeof(obj_item_food_pieslice_blumpkin);
@@ -21138,8 +21139,8 @@ public partial class obj_item_food_pie_dulcedebatata : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:373
     public obj_item_food_pie_dulcedebatata()
     {
-        name = "dulce de batata";
-        desc = "A delicious jelly made with sweet potatoes.";
+        name = Tt.obj_item_food_pie_dulcedebatata.Text;
+        desc = Tt.obj_item_food_pie_dulcedebatata__desc.Text;
         icon_state = "dulcedebatata";
         foodtypes = 514;
         venue_value = 550;
@@ -21163,8 +21164,8 @@ public partial class obj_item_food_pie_frostypie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:395
     public obj_item_food_pie_frostypie()
     {
-        name = "frosty pie";
-        desc = "Tastes like blue and cold.";
+        name = Tt.obj_item_food_pie_frostypie.Text;
+        desc = Tt.obj_item_food_pie_frostypie__desc.Text;
         icon_state = "frostypie";
         foodtypes = 624;
         slice_type = typeof(obj_item_food_pieslice_frostypie);
@@ -21187,8 +21188,8 @@ public partial class obj_item_food_pie_baklava : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:416
     public obj_item_food_pie_baklava()
     {
-        name = "baklava";
-        desc = "A delightful healthy snack made of nut layers with thin bread.";
+        name = Tt.obj_item_food_pie_baklava.Text;
+        desc = Tt.obj_item_food_pie_baklava__desc.Text;
         icon_state = "baklava";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_pieslice_baklava);
@@ -21212,8 +21213,8 @@ public partial class obj_item_food_pie_frenchsilkpie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:438
     public obj_item_food_pie_frenchsilkpie()
     {
-        name = "french silk pie";
-        desc = "A decadent pie made of a creamy chocolate mousse filling topped with a layer of whipped cream and chocolate shavings. Sliceable.";
+        name = Tt.obj_item_food_pie_frenchsilkpie.Text;
+        desc = Tt.obj_item_food_pie_frenchsilkpie__desc.Text;
         icon_state = "frenchsilkpie";
         foodtypes = 592;
         slice_type = typeof(obj_item_food_pieslice_frenchsilk);
@@ -21236,8 +21237,8 @@ public partial class obj_item_food_pie_shepherds_pie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:459
     public obj_item_food_pie_shepherds_pie()
     {
-        name = "shepherds pie";
-        desc = "A dish of minced meat and mixed vegetables baked under a layer of creamy mashed potatoes. Sliceable.";
+        name = Tt.obj_item_food_pie_shepherds_pie.Text;
+        desc = Tt.obj_item_food_pie_shepherds_pie__desc.Text;
         icon_state = "shepherds_pie";
         foodtypes = 67;
         slice_type = typeof(obj_item_food_pieslice_shepherds_pie);
@@ -21262,8 +21263,8 @@ public partial class obj_item_food_pie_asdfpie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:489
     public obj_item_food_pie_asdfpie()
     {
-        name = "pie-flavored pie";
-        desc = "I baked you a pie!";
+        name = Tt.obj_item_food_pie_asdfpie.Text;
+        desc = Tt.obj_item_food_pie_asdfpie__desc.Text;
         icon_state = "asdfpie";
         foodtypes = 80;
         crafting_complexity = 2;
@@ -21285,8 +21286,8 @@ public partial class obj_item_food_pie_bacid_pie : obj_item_food_pie
     // tg: code/modules/food_and_drinks/food/pie.dm:501
     public obj_item_food_pie_bacid_pie()
     {
-        name = "battery acid pie";
-        desc = "Ooh it's a pie made of... battery acid? You suppose an ethereal could find some enjoyement in eating this.";
+        name = Tt.obj_item_food_pie_bacid_pie.Text;
+        desc = Tt.obj_item_food_pie_bacid_pie__desc.Text;
         icon_state = "bacid_pie";
         foodtypes = 2128;
         slice_type = typeof(obj_item_food_pieslice_bacid_pie);
@@ -21310,7 +21311,7 @@ public partial class obj_item_food_pieslice : obj_item_food
     // tg: code/modules/food_and_drinks/food/pie.dm:22
     public obj_item_food_pieslice()
     {
-        name = "pie slice";
+        name = Tt.obj_item_food_pieslice.Text;
         icon = Dm.resource("icons/obj/food/piecake.dmi");
         w_class = 1;
         foodtypes = 80;
@@ -21333,8 +21334,8 @@ public partial class obj_item_food_pieslice_empty
     // tg: code/modules/food_and_drinks/food/pie.dm:52
     public obj_item_food_pieslice_empty()
     {
-        name = "pie slice";
-        desc = "A custom pie slice made by a crazed chef.";
+        name = Tt.obj_item_food_pieslice_empty.Text;
+        desc = Tt.obj_item_food_pieslice_empty__desc.Text;
         icon_state = "pie_custom_slice";
     }
 }
@@ -21346,8 +21347,8 @@ public partial class obj_item_food_pieslice_meatpie : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:134
     public obj_item_food_pieslice_meatpie()
     {
-        name = "meat-pie slice";
-        desc = "Oh nice, meat pie!";
+        name = Tt.obj_item_food_pieslice_meatpie.Text;
+        desc = Tt.obj_item_food_pieslice_meatpie__desc.Text;
         icon_state = "meatpie_slice";
         foodtypes = 81;
         crafting_complexity = 3;
@@ -21369,8 +21370,8 @@ public partial class obj_item_food_pieslice_tofupie : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:157
     public obj_item_food_pieslice_tofupie()
     {
-        name = "tofu-pie slice";
-        desc = "Oh nice, meat pie- WAIT A MINUTE!!";
+        name = Tt.obj_item_food_pieslice_tofupie.Text;
+        desc = Tt.obj_item_food_pieslice_tofupie__desc.Text;
         icon_state = "meatpie_slice";
         foodtypes = 82;
         crafting_complexity = 3;
@@ -21391,8 +21392,8 @@ public partial class obj_item_food_pieslice_xemeatpie : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:219
     public obj_item_food_pieslice_xemeatpie()
     {
-        name = "xeno-pie slice";
-        desc = "Oh god... Is that still moving?";
+        name = Tt.obj_item_food_pieslice_xemeatpie.Text;
+        desc = Tt.obj_item_food_pieslice_xemeatpie__desc.Text;
         icon_state = "xenopie_slice";
         foodtypes = 81;
         crafting_complexity = 3;
@@ -21414,8 +21415,8 @@ public partial class obj_item_food_pieslice_apple : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:241
     public obj_item_food_pieslice_apple()
     {
-        name = "apple pie slice";
-        desc = "A slice of comfy apple pie, warm autumn memories ahead.";
+        name = Tt.obj_item_food_pieslice_apple.Text;
+        desc = Tt.obj_item_food_pieslice_apple__desc.Text;
         icon_state = "applepie_slice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -21436,8 +21437,8 @@ public partial class obj_item_food_pieslice_cherry : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:263
     public obj_item_food_pieslice_cherry()
     {
-        name = "cherry pie slice";
-        desc = "A slice of delicious cherry pie, I hope it's morellos!";
+        name = Tt.obj_item_food_pieslice_cherry.Text;
+        desc = Tt.obj_item_food_pieslice_cherry__desc.Text;
         icon_state = "cherrypie_slice";
         foodtypes = 624;
         crafting_complexity = 3;
@@ -21458,8 +21459,8 @@ public partial class obj_item_food_pieslice_pumpkin : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:284
     public obj_item_food_pieslice_pumpkin()
     {
-        name = "pumpkin pie slice";
-        desc = "A slice of pumpkin pie, with whipped cream on top. Perfection.";
+        name = Tt.obj_item_food_pieslice_pumpkin.Text;
+        desc = Tt.obj_item_food_pieslice_pumpkin__desc.Text;
         icon_state = "pumpkinpieslice";
         foodtypes = 594;
         crafting_complexity = 3;
@@ -21480,8 +21481,8 @@ public partial class obj_item_food_pieslice_blumpkin : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:365
     public obj_item_food_pieslice_blumpkin()
     {
-        name = "blumpkin pie slice";
-        desc = "A slice of blumpkin pie, with whipped cream on top. Is this edible?";
+        name = Tt.obj_item_food_pieslice_blumpkin.Text;
+        desc = Tt.obj_item_food_pieslice_blumpkin__desc.Text;
         icon_state = "blumpkinpieslice";
         foodtypes = 594;
         crafting_complexity = 3;
@@ -21502,8 +21503,8 @@ public partial class obj_item_food_pieslice_dulcedebatata : obj_item_food_piesli
     // tg: code/modules/food_and_drinks/food/pie.dm:387
     public obj_item_food_pieslice_dulcedebatata()
     {
-        name = "dulce de batata slice";
-        desc = "A slice of sweet dulce de batata jelly.";
+        name = Tt.obj_item_food_pieslice_dulcedebatata.Text;
+        desc = Tt.obj_item_food_pieslice_dulcedebatata__desc.Text;
         icon_state = "dulcedebatataslice";
         foodtypes = 514;
         crafting_complexity = 3;
@@ -21524,8 +21525,8 @@ public partial class obj_item_food_pieslice_frostypie : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:408
     public obj_item_food_pieslice_frostypie()
     {
-        name = "frosty pie slice";
-        desc = "Tasty blue, like my favourite crayon!";
+        name = Tt.obj_item_food_pieslice_frostypie.Text;
+        desc = Tt.obj_item_food_pieslice_frostypie__desc.Text;
         icon_state = "frostypie_slice";
         foodtypes = 560;
         crafting_complexity = 3;
@@ -21546,8 +21547,8 @@ public partial class obj_item_food_pieslice_baklava : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:430
     public obj_item_food_pieslice_baklava()
     {
-        name = "baklava dish";
-        desc = "A portion of a delightful healthy snack made of nut layers with thin bread";
+        name = Tt.obj_item_food_pieslice_baklava.Text;
+        desc = Tt.obj_item_food_pieslice_baklava__desc.Text;
         icon_state = "baklavaslice";
         foodtypes = 592;
         crafting_complexity = 4;
@@ -21568,8 +21569,8 @@ public partial class obj_item_food_pieslice_frenchsilk : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:451
     public obj_item_food_pieslice_frenchsilk()
     {
-        name = "french silk pie slice";
-        desc = "A slice of french silk pie, filled with a chocolate mousse and topped with a layer of whipped cream and chocolate shavings. Delicious enough to make you cry.";
+        name = Tt.obj_item_food_pieslice_frenchsilk.Text;
+        desc = Tt.obj_item_food_pieslice_frenchsilk__desc.Text;
         icon_state = "frenchsilkpieslice";
         foodtypes = 592;
         crafting_complexity = 3;
@@ -21590,8 +21591,8 @@ public partial class obj_item_food_pieslice_shepherds_pie : obj_item_food_piesli
     // tg: code/modules/food_and_drinks/food/pie.dm:475
     public obj_item_food_pieslice_shepherds_pie()
     {
-        name = "shepherds pie slice";
-        desc = "A messy slice of shepherds pie, made of minced meat and mixed vegetables baked under a layer of creamy mashed potatoes. Dangerously tasty.";
+        name = Tt.obj_item_food_pieslice_shepherds_pie.Text;
+        desc = Tt.obj_item_food_pieslice_shepherds_pie__desc.Text;
         icon_state = "shepherds_pie_slice";
         foodtypes = 67;
         crafting_complexity = 5;
@@ -21614,8 +21615,8 @@ public partial class obj_item_food_pieslice_bacid_pie : obj_item_food_pieslice
     // tg: code/modules/food_and_drinks/food/pie.dm:516
     public obj_item_food_pieslice_bacid_pie()
     {
-        name = "battery acid pie slice";
-        desc = "The battery acid filling has a concerningly appealing bright green color";
+        name = Tt.obj_item_food_pieslice_bacid_pie.Text;
+        desc = Tt.obj_item_food_pieslice_bacid_pie__desc.Text;
         icon_state = "bacid_pie_slice";
         foodtypes = 2048;
         crafting_complexity = 3;
@@ -21637,8 +21638,8 @@ public partial class obj_item_food_raw_meat_calzone
     // tg: code/modules/food_and_drinks/food/pizza.dm:606
     public obj_item_food_raw_meat_calzone()
     {
-        name = "raw meat calzone";
-        desc = "A raw calzone, ready to be put in the oven.";
+        name = Tt.obj_item_food_raw_meat_calzone.Text;
+        desc = Tt.obj_item_food_raw_meat_calzone__desc.Text;
         icon_state = "raw_calzone";
         foodtypes = 87;
         w_class = 2;
@@ -21662,8 +21663,8 @@ public partial class obj_item_food_meat_calzone : obj_item_food
     // tg: code/modules/food_and_drinks/food/pizza.dm:624
     public obj_item_food_meat_calzone()
     {
-        name = "meat calzone";
-        desc = "A calzone filled with cheese, meat, and a tomato sauce. Don't burn your tongue!.";
+        name = Tt.obj_item_food_meat_calzone.Text;
+        desc = Tt.obj_item_food_meat_calzone__desc.Text;
         icon_state = "meat_calzone";
         foodtypes = 83;
         w_class = 2;
@@ -21687,8 +21688,8 @@ public partial class obj_item_food_raw_vegetarian_calzone
     // tg: code/modules/food_and_drinks/food/pizza.dm:639
     public obj_item_food_raw_vegetarian_calzone()
     {
-        name = "raw vegetarian calzone";
-        desc = "A raw calzone, ready to be put in the oven.";
+        name = Tt.obj_item_food_raw_vegetarian_calzone.Text;
+        desc = Tt.obj_item_food_raw_vegetarian_calzone__desc.Text;
         icon_state = "raw_calzone";
         foodtypes = 22;
         w_class = 2;
@@ -21711,8 +21712,8 @@ public partial class obj_item_food_vegetarian_calzone : obj_item_food
     // tg: code/modules/food_and_drinks/food/pizza.dm:655
     public obj_item_food_vegetarian_calzone()
     {
-        name = "vegetarian calzone";
-        desc = "A calzone filled with mixed vegetables and a tomato sauce. A healthier, yet less satisfying alternative.";
+        name = Tt.obj_item_food_vegetarian_calzone.Text;
+        desc = Tt.obj_item_food_vegetarian_calzone__desc.Text;
         icon_state = "vegetarian_calzone";
         foodtypes = 18;
         w_class = 2;
@@ -21735,8 +21736,8 @@ public partial class obj_item_food_uncooked_rice
     // tg: code/modules/food_and_drinks/food/salad.dm:74
     public obj_item_food_uncooked_rice()
     {
-        name = "uncooked rice";
-        desc = "A clump of raw rice.";
+        name = Tt.obj_item_food_uncooked_rice.Text;
+        desc = Tt.obj_item_food_uncooked_rice__desc.Text;
         icon_state = "uncooked_rice";
         foodtypes = 20;
         foodtypes_added_when_cooked = 8192;
@@ -21758,8 +21759,8 @@ public partial class obj_item_food_boiledrice : obj_item_food
     // tg: code/modules/food_and_drinks/food/salad.dm:89
     public obj_item_food_boiledrice()
     {
-        name = "boiled rice";
-        desc = "A steaming cup of boiled rice. A bit bland by itself, but the basis for something delicious...";
+        name = Tt.obj_item_food_boiledrice.Text;
+        desc = Tt.obj_item_food_boiledrice__desc.Text;
         icon_state = "cooked_rice";
         foodtypes = 8208;
         crafting_complexity = 1;
@@ -21781,8 +21782,8 @@ public partial class obj_item_food_sandwich : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:2
     public obj_item_food_sandwich()
     {
-        name = "sandwich";
-        desc = "A grand creation of meat, cheese, bread, and several leaves of lettuce! Arthur Dent would be proud.";
+        name = Tt.obj_item_food_sandwich.Text;
+        desc = Tt.obj_item_food_sandwich__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "sandwich";
         foodtypes = 83;
@@ -21808,8 +21809,8 @@ public partial class obj_item_food_sandwich_cheese
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:19
     public obj_item_food_sandwich_cheese()
     {
-        name = "cheese sandwich";
-        desc = "A light snack for a warm day. ...but what if you grilled it?";
+        name = Tt.obj_item_food_sandwich_cheese.Text;
+        desc = Tt.obj_item_food_sandwich_cheese__desc.Text;
         foodtypes = 80;
         venue_value = 220;
         crafting_complexity = 2;
@@ -21832,8 +21833,8 @@ public partial class obj_item_food_sandwich_grilled_cheese : obj_item_food_sandw
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:36
     public obj_item_food_sandwich_grilled_cheese()
     {
-        name = "grilled cheese sandwich";
-        desc = "A warm, melty sandwich that goes perfectly with tomato soup.";
+        name = Tt.obj_item_food_sandwich_grilled_cheese.Text;
+        desc = Tt.obj_item_food_sandwich_grilled_cheese__desc.Text;
         icon_state = "toastedsandwich";
         foodtypes = 80;
         venue_value = 220;
@@ -21857,8 +21858,8 @@ public partial class obj_item_food_sandwich_jelly : obj_item_food_sandwich
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:52
     public obj_item_food_sandwich_jelly()
     {
-        name = "jelly sandwich";
-        desc = "You wish you had some peanut butter to go with this...";
+        name = Tt.obj_item_food_sandwich_jelly.Text;
+        desc = Tt.obj_item_food_sandwich_jelly__desc.Text;
         icon_state = "jellysandwich";
         bite_consumption = 3;
         foodtypes = 16;
@@ -21917,8 +21918,8 @@ public partial class obj_item_food_sandwich_notasandwich : obj_item_food_sandwic
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:70
     public obj_item_food_sandwich_notasandwich()
     {
-        name = "not-a-sandwich";
-        desc = "Something seems to be wrong with this, you can't quite figure what. Maybe it's his moustache.";
+        name = Tt.obj_item_food_sandwich_notasandwich.Text;
+        desc = Tt.obj_item_food_sandwich_notasandwich__desc.Text;
         icon_state = "notasandwich";
         foodtypes = 1040;
         crafting_complexity = 2;
@@ -21941,8 +21942,8 @@ public partial class obj_item_food_sandwich_blt : obj_item_food_sandwich
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:190
     public obj_item_food_sandwich_blt()
     {
-        name = Dm.text("\\improper BLT");
-        desc = "A classic bacon, lettuce, and tomato sandwich.";
+        name = Tt.obj_item_food_sandwich_blt.Text;
+        desc = Tt.obj_item_food_sandwich_blt__desc.Text;
         icon_state = "blt";
         bite_consumption = 4;
         foodtypes = 8211;
@@ -21966,8 +21967,8 @@ public partial class obj_item_food_sandwich_peanut_butter_jelly : obj_item_food_
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:205
     public obj_item_food_sandwich_peanut_butter_jelly()
     {
-        name = "peanut butter and jelly sandwich";
-        desc = "A classic PB&J sandwich, just like your mom used to make.";
+        name = Tt.obj_item_food_sandwich_peanut_butter_jelly.Text;
+        desc = Tt.obj_item_food_sandwich_peanut_butter_jelly__desc.Text;
         icon_state = "peanut_butter_jelly_sandwich";
         foodtypes = 32816;
         crafting_complexity = 3;
@@ -21990,8 +21991,8 @@ public partial class obj_item_food_sandwich_peanut_butter_banana : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:219
     public obj_item_food_sandwich_peanut_butter_banana()
     {
-        name = "peanut butter and banana sandwich";
-        desc = "A peanut butter sandwich with banana slices mixed in, a good high protein treat.";
+        name = Tt.obj_item_food_sandwich_peanut_butter_banana.Text;
+        desc = Tt.obj_item_food_sandwich_peanut_butter_banana__desc.Text;
         icon_state = "peanut_butter_banana_sandwich";
         foodtypes = 32816;
         crafting_complexity = 3;
@@ -22014,8 +22015,8 @@ public partial class obj_item_food_sandwich_philly_cheesesteak : obj_item_food_s
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:234
     public obj_item_food_sandwich_philly_cheesesteak()
     {
-        name = "philly cheesesteak";
-        desc = "A popular sandwich made of sliced meat, onions, melted cheese in a long hoagie roll. Mouthwatering doesn't even begin to describe it.";
+        name = Tt.obj_item_food_sandwich_philly_cheesesteak.Text;
+        desc = Tt.obj_item_food_sandwich_philly_cheesesteak__desc.Text;
         icon_state = "philly_cheesesteak";
         foodtypes = 83;
         crafting_complexity = 3;
@@ -22038,8 +22039,8 @@ public partial class obj_item_food_sandwich_toast_sandwich : obj_item_food_sandw
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:248
     public obj_item_food_sandwich_toast_sandwich()
     {
-        name = "toast sandwich";
-        desc = "A piece of buttered toast between two slices of bread. Why would you make this?";
+        name = Tt.obj_item_food_sandwich_toast_sandwich.Text;
+        desc = Tt.obj_item_food_sandwich_toast_sandwich__desc.Text;
         icon_state = "toast_sandwich";
         bite_consumption = 3;
         foodtypes = 80;
@@ -22063,8 +22064,8 @@ public partial class obj_item_food_sandwich_death
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:262
     public obj_item_food_sandwich_death()
     {
-        name = "death sandwich";
-        desc = "Eat it right, or you die!";
+        name = Tt.obj_item_food_sandwich_death.Text;
+        desc = Tt.obj_item_food_sandwich_death__desc.Text;
         icon_state = "death_sandwich";
         foodtypes = 19;
         eat_time = 40;
@@ -22087,8 +22088,8 @@ public partial class obj_item_food_griddle_toast : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:83
     public obj_item_food_griddle_toast()
     {
-        name = "griddle toast";
-        desc = "Thick cut bread, griddled to perfection.";
+        name = Tt.obj_item_food_griddle_toast.Text;
+        desc = Tt.obj_item_food_griddle_toast__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "griddle_toast";
         foodtypes = 16;
@@ -22113,8 +22114,8 @@ public partial class obj_item_food_butteredtoast : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:95
     public obj_item_food_butteredtoast()
     {
-        name = "buttered toast";
-        desc = "Butter lightly spread over a piece of toast.";
+        name = Tt.obj_item_food_butteredtoast.Text;
+        desc = Tt.obj_item_food_butteredtoast__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "butteredtoast";
         bite_consumption = 3;
@@ -22140,8 +22141,8 @@ public partial class obj_item_food_jelliedtoast : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:111
     public obj_item_food_jelliedtoast()
     {
-        name = "jellied toast";
-        desc = "A slice of toast covered with delicious jam.";
+        name = Tt.obj_item_food_jelliedtoast.Text;
+        desc = Tt.obj_item_food_jelliedtoast__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "jellytoast";
         bite_consumption = 3;
@@ -22202,8 +22203,8 @@ public partial class obj_item_food_twobread : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:131
     public obj_item_food_twobread()
     {
-        name = "two bread";
-        desc = "This seems awfully bitter.";
+        name = Tt.obj_item_food_twobread.Text;
+        desc = Tt.obj_item_food_twobread__desc.Text;
         icon = Dm.resource("icons/obj/food/burgerbread.dmi");
         icon_state = "twobread";
         foodtypes = 16;
@@ -22228,8 +22229,8 @@ public partial class obj_item_food_hotdog : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:146
     public obj_item_food_hotdog()
     {
-        name = "hotdog";
-        desc = "Fresh footlong ready to go down on.";
+        name = Tt.obj_item_food_hotdog.Text;
+        desc = Tt.obj_item_food_hotdog__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "hotdog";
         bite_consumption = 3;
@@ -22268,8 +22269,8 @@ public partial class obj_item_food_danish_hotdog : obj_item_food
     // tg: code/modules/food_and_drinks/food/sandwichtoast.dm:170
     public obj_item_food_danish_hotdog()
     {
-        name = "danish hotdog";
-        desc = "Appetizing bun, with a sausage in the middle, covered with sauce, fried onion and pickles rings";
+        name = Tt.obj_item_food_danish_hotdog.Text;
+        desc = Tt.obj_item_food_danish_hotdog__desc.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "danish_hotdog";
         bite_consumption = 4;
@@ -22297,8 +22298,8 @@ public partial class obj_item_food_candy : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:6
     public obj_item_food_candy()
     {
-        name = "candy";
-        desc = "It's nougat, love it or hate it.";
+        name = Tt.obj_item_food_candy.Text;
+        desc = Tt.obj_item_food_candy__desc.Text;
         icon_state = "candy";
         inhand_icon_state = "candy";
         trash_type = typeof(obj_item_trash_candy);
@@ -22327,8 +22328,8 @@ public partial class obj_item_food_candy_bronx
     // tg: code/modules/food_and_drinks/food/snacks.dm:23
     public obj_item_food_candy_bronx()
     {
-        name = Dm.text("\\improper South Bronx Paradise bar");
-        desc = "Lose weight, guaranteed! Caramel Mocha Flavor. Something about product consumption...";
+        name = Tt.obj_item_food_candy_bronx.Text;
+        desc = Tt.obj_item_food_candy_bronx__desc.Text;
         icon_state = "bronx";
         inhand_icon_state = "candy";
         trash_type = typeof(obj_item_trash_candy);
@@ -22355,9 +22356,9 @@ public partial class obj_item_food_sosjerky : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:61
     public obj_item_food_sosjerky()
     {
-        name = Dm.text("\\improper Scaredy's Private Reserve Beef Jerky");
+        name = Tt.obj_item_food_sosjerky.Text;
         icon_state = "sosjerky";
-        desc = "Beef jerky made from the finest space cows.";
+        desc = Tt.obj_item_food_sosjerky__desc.Text;
         trash_type = typeof(obj_item_trash_sosjerky);
         junkiness = 25;
         w_class = 2;
@@ -22383,8 +22384,8 @@ public partial class obj_item_food_sosjerky_healthy : obj_item_food_sosjerky
     // tg: code/modules/food_and_drinks/food/snacks.dm:79
     public obj_item_food_sosjerky_healthy()
     {
-        name = "homemade beef jerky";
-        desc = "Homemade beef jerky made from the finest space cows.";
+        name = Tt.obj_item_food_sosjerky_healthy.Text;
+        desc = Tt.obj_item_food_sosjerky_healthy__desc.Text;
         junkiness = 0;
     }
 
@@ -22403,8 +22404,8 @@ public partial class obj_item_food_chips
     // tg: code/modules/food_and_drinks/food/snacks.dm:88
     public obj_item_food_chips()
     {
-        name = "chips";
-        desc = "Commander Riker's What-The-Crisps.";
+        name = Tt.obj_item_food_chips.Text;
+        desc = Tt.obj_item_food_chips__desc.Text;
         icon_state = "chips";
         inhand_icon_state = "chips";
         trash_type = typeof(obj_item_trash_chips);
@@ -22431,8 +22432,8 @@ public partial class obj_item_food_chips_shrimp : obj_item_food_chips
     // tg: code/modules/food_and_drinks/food/snacks.dm:110
     public obj_item_food_chips_shrimp()
     {
-        name = "shrimp chips";
-        desc = "Deep-fried, shrimp flavored chips. A favorite junkfood among seafood connoisseurs!";
+        name = Tt.obj_item_food_chips_shrimp.Text;
+        desc = Tt.obj_item_food_chips_shrimp__desc.Text;
         icon_state = "shrimp_chips";
         trash_type = typeof(obj_item_trash_shrimp_chips);
         foodtypes = 65672;
@@ -22456,9 +22457,9 @@ public partial class obj_item_food_no_raisin : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:126
     public obj_item_food_no_raisin()
     {
-        name = Dm.text("\\improper 4no raisins");
+        name = Tt.obj_item_food_no_raisin.Text;
         icon_state = "4no_raisins";
-        desc = "Best raisins in the universe. Not sure why.";
+        desc = Tt.obj_item_food_no_raisin__desc.Text;
         trash_type = typeof(obj_item_trash_raisins);
         junkiness = 25;
         foodtypes = 552;
@@ -22484,8 +22485,8 @@ public partial class obj_item_food_no_raisin_healthy : obj_item_food_no_raisin
     // tg: code/modules/food_and_drinks/food/snacks.dm:143
     public obj_item_food_no_raisin_healthy()
     {
-        name = "homemade raisins";
-        desc = "Homemade raisins, the best in all of spess.";
+        name = Tt.obj_item_food_no_raisin_healthy.Text;
+        desc = Tt.obj_item_food_no_raisin_healthy__desc.Text;
         junkiness = 0;
         foodtypes = 32;
         w_class = 2;
@@ -22506,9 +22507,9 @@ public partial class obj_item_food_spacetwinkie : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:154
     public obj_item_food_spacetwinkie()
     {
-        name = Dm.text("\\improper Space Twinkie");
+        name = Tt.obj_item_food_spacetwinkie.Text;
         icon_state = "space_twinkie";
-        desc = "Guaranteed to survive longer than you will.";
+        desc = Tt.obj_item_food_spacetwinkie__desc.Text;
         junkiness = 25;
         foodtypes = 536;
         food_flags = 2;
@@ -22531,10 +22532,10 @@ public partial class obj_item_food_candy_trash : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:165
     public obj_item_food_candy_trash()
     {
-        name = "candy cigarette butt";
+        name = Tt.obj_item_food_candy_trash.Text;
         icon = Dm.resource("icons/obj/cigarettes.dmi");
         icon_state = "candybum";
-        desc = "The leftover from a smoked-out candy cigarette. Can be eaten!";
+        desc = Tt.obj_item_food_candy_trash__desc.Text;
         junkiness = 10;
         foodtypes = 520;
         food_flags = 2;
@@ -22556,7 +22557,7 @@ public partial class obj_item_food_candy_trash_nicotine : obj_item_food_candy_tr
     // tg: code/modules/food_and_drinks/food/snacks.dm:179
     public obj_item_food_candy_trash_nicotine()
     {
-        desc = "The leftover from a smoked-out candy cigarette. Smells like nicotine...?";
+        desc = Tt.obj_item_food_candy_trash_nicotine__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:180
@@ -22574,8 +22575,8 @@ public partial class obj_item_food_cheesiehonkers : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:187
     public obj_item_food_cheesiehonkers()
     {
-        name = Dm.text("\\improper Cheesie Honkers");
-        desc = "Bite sized cheesie snacks that will honk all over your mouth.";
+        name = Tt.obj_item_food_cheesiehonkers.Text;
+        desc = Tt.obj_item_food_cheesiehonkers__desc.Text;
         icon_state = "cheesie_honkers";
         trash_type = typeof(obj_item_trash_cheesie);
         junkiness = 25;
@@ -22600,9 +22601,9 @@ public partial class obj_item_food_syndicake : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:202
     public obj_item_food_syndicake()
     {
-        name = Dm.text("\\improper Syndi-Cakes");
+        name = Tt.obj_item_food_syndicake.Text;
         icon_state = "syndi_cakes";
-        desc = "An extremely moist snack cake that tastes just as good after being nuked.";
+        desc = Tt.obj_item_food_syndicake__desc.Text;
         trash_type = typeof(obj_item_trash_syndi_cakes);
         foodtypes = 50;
         food_flags = 2;
@@ -22625,9 +22626,9 @@ public partial class obj_item_food_energybar : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:216
     public obj_item_food_energybar()
     {
-        name = Dm.text("\\improper High-power energy bars");
+        name = Tt.obj_item_food_energybar.Text;
         icon_state = "energybar";
-        desc = "An energy bar with a lot of punch, you probably shouldn't eat this if you're not an Ethereal.";
+        desc = Tt.obj_item_food_energybar__desc.Text;
         trash_type = typeof(obj_item_trash_energybar);
         foodtypes = 2048;
         food_flags = 2;
@@ -22650,9 +22651,9 @@ public partial class obj_item_food_nutrient_bar : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:230
     public obj_item_food_nutrient_bar()
     {
-        name = Dm.text("\\improper Nutrient Bar");
+        name = Tt.obj_item_food_nutrient_bar.Text;
         icon_state = "nutrientbar";
-        desc = "A nutrieeint rich bar from inozhakust mash, with just enough sugar to not taste utterly horrid.";
+        desc = Tt.obj_item_food_nutrient_bar__desc.Text;
         foodtypes = 2;
         food_flags = 2;
         w_class = 2;
@@ -22676,8 +22677,8 @@ public partial class obj_item_food_peanuts
     // tg: code/modules/food_and_drinks/food/snacks.dm:243
     public obj_item_food_peanuts()
     {
-        name = Dm.text("\\improper Gallery's peanuts");
-        desc = "A favourite amongst the terminally angry.";
+        name = Tt.obj_item_food_peanuts.Text;
+        desc = Tt.obj_item_food_peanuts__desc.Text;
         icon_state = "peanuts";
         trash_type = typeof(obj_item_trash_peanuts);
         foodtypes = 32776;
@@ -22703,8 +22704,8 @@ public partial class obj_item_food_peanuts_salted : obj_item_food_peanuts
     // tg: code/modules/food_and_drinks/food/snacks.dm:260
     public obj_item_food_peanuts_salted()
     {
-        name = Dm.text("\\improper Gallery's salt reserves peanuts");
-        desc = "Tastes salty.";
+        name = Tt.obj_item_food_peanuts_salted.Text;
+        desc = Tt.obj_item_food_peanuts_salted__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:262
@@ -22723,8 +22724,8 @@ public partial class obj_item_food_peanuts_wasabi : obj_item_food_peanuts
     // tg: code/modules/food_and_drinks/food/snacks.dm:269
     public obj_item_food_peanuts_wasabi()
     {
-        name = Dm.text("\\improper Gallery's raging wasabi peanuts");
-        desc = "The angriest of all peanut flavours.";
+        name = Tt.obj_item_food_peanuts_wasabi.Text;
+        desc = Tt.obj_item_food_peanuts_wasabi__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:271
@@ -22743,8 +22744,8 @@ public partial class obj_item_food_peanuts_honey_roasted : obj_item_food_peanuts
     // tg: code/modules/food_and_drinks/food/snacks.dm:278
     public obj_item_food_peanuts_honey_roasted()
     {
-        name = Dm.text("\\improper Gallery's delete sweet peanuts");
-        desc = "Oddly bitter for a sweet treat.";
+        name = Tt.obj_item_food_peanuts_honey_roasted.Text;
+        desc = Tt.obj_item_food_peanuts_honey_roasted__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:280
@@ -22763,8 +22764,8 @@ public partial class obj_item_food_peanuts_barbecue : obj_item_food_peanuts
     // tg: code/modules/food_and_drinks/food/snacks.dm:287
     public obj_item_food_peanuts_barbecue()
     {
-        name = Dm.text("\\improper Gallery's IDEDBBQ peanuts");
-        desc = "Where there's smoke, there's not necessarily fire- sometimes it's just BBQ sauce.";
+        name = Tt.obj_item_food_peanuts_barbecue.Text;
+        desc = Tt.obj_item_food_peanuts_barbecue__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:289
@@ -22783,8 +22784,8 @@ public partial class obj_item_food_peanuts_ban_appeal : obj_item_food_peanuts
     // tg: code/modules/food_and_drinks/food/snacks.dm:296
     public obj_item_food_peanuts_ban_appeal()
     {
-        name = Dm.text("\\improper Gallery's peanuts Ban Appel mix");
-        desc = "An ill-fated attempt at trail mix, banned in 6 sectors. Yearly lobbying to overturn is denied not because the apples are toxic, but because they keep evading the ban.";
+        name = Tt.obj_item_food_peanuts_ban_appeal.Text;
+        desc = Tt.obj_item_food_peanuts_ban_appeal__desc.Text;
         safe_for_consumption = 0;
     }
 
@@ -22804,8 +22805,8 @@ public partial class obj_item_food_peanuts_random
     // tg: code/modules/food_and_drinks/food/snacks.dm:306
     public obj_item_food_peanuts_random()
     {
-        name = Dm.text("\\improper Gallery's every-flavour peanuts");
-        desc = "What flavour will you get?";
+        name = Tt.obj_item_food_peanuts_random.Text;
+        desc = Tt.obj_item_food_peanuts_random__desc.Text;
         icon_state = "peanuts";
         safe_for_consumption = 0;
     }
@@ -22818,8 +22819,8 @@ public partial class obj_item_food_cnds
     // tg: code/modules/food_and_drinks/food/snacks.dm:335
     public obj_item_food_cnds()
     {
-        name = Dm.text("\\improper C&Ds");
-        desc = "Legally, we cannot say that these won't melt in your hands.";
+        name = Tt.obj_item_food_cnds.Text;
+        desc = Tt.obj_item_food_cnds__desc.Text;
         icon_state = "cnds";
         trash_type = typeof(obj_item_trash_cnds);
         junkiness = 25;
@@ -22844,8 +22845,8 @@ public partial class obj_item_food_cnds_caramel : obj_item_food_cnds
     // tg: code/modules/food_and_drinks/food/snacks.dm:354
     public obj_item_food_cnds_caramel()
     {
-        name = "caramel C&Ds";
-        desc = "Stuffed with sugary sweet caramel, making them a diabetic's worst nightmare.";
+        name = Tt.obj_item_food_cnds_caramel.Text;
+        desc = Tt.obj_item_food_cnds_caramel__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:356
@@ -22864,8 +22865,8 @@ public partial class obj_item_food_cnds_pretzel : obj_item_food_cnds
     // tg: code/modules/food_and_drinks/food/snacks.dm:364
     public obj_item_food_cnds_pretzel()
     {
-        name = "pretzel C&Ds";
-        desc = "Eine köstliche Begleitung zu Ihrem Lieblingsbier.";
+        name = Tt.obj_item_food_cnds_pretzel.Text;
+        desc = Tt.obj_item_food_cnds_pretzel__desc.Text;
         foodtypes = 24;
     }
 
@@ -22885,8 +22886,8 @@ public partial class obj_item_food_cnds_peanut_butter : obj_item_food_cnds
     // tg: code/modules/food_and_drinks/food/snacks.dm:375
     public obj_item_food_cnds_peanut_butter()
     {
-        name = "peanut butter C&Ds";
-        desc = "Beloved by small children and aliens alike.";
+        name = Tt.obj_item_food_cnds_peanut_butter.Text;
+        desc = Tt.obj_item_food_cnds_peanut_butter__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:377
@@ -22905,8 +22906,8 @@ public partial class obj_item_food_cnds_banana_honk : obj_item_food_cnds
     // tg: code/modules/food_and_drinks/food/snacks.dm:385
     public obj_item_food_cnds_banana_honk()
     {
-        name = "banana honk C&Ds";
-        desc = "The official candy of clowns everywhere. Honk honk!";
+        name = Tt.obj_item_food_cnds_banana_honk.Text;
+        desc = Tt.obj_item_food_cnds_banana_honk__desc.Text;
     }
 
     // tg: code/modules/food_and_drinks/food/snacks.dm:387
@@ -22925,8 +22926,8 @@ public partial class obj_item_food_cnds_random
     // tg: code/modules/food_and_drinks/food/snacks.dm:395
     public obj_item_food_cnds_random()
     {
-        name = "mystery filled C&Ds";
-        desc = "Filled with one of four delicious flavours!";
+        name = Tt.obj_item_food_cnds_random.Text;
+        desc = Tt.obj_item_food_cnds_random__desc.Text;
     }
 }
 
@@ -22937,8 +22938,8 @@ public partial class obj_item_food_pistachios
     // tg: code/modules/food_and_drinks/food/snacks.dm:411
     public obj_item_food_pistachios()
     {
-        name = Dm.text("\\improper Sweetie's Pistachios");
-        desc = "A pack of Sweetie's brand premium pistacios.";
+        name = Tt.obj_item_food_pistachios.Text;
+        desc = Tt.obj_item_food_pistachios__desc.Text;
         icon_state = "pistachio";
         trash_type = typeof(obj_item_trash_pistachios);
         foodtypes = 32776;
@@ -22964,8 +22965,8 @@ public partial class obj_item_food_semki : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:430
     public obj_item_food_semki()
     {
-        name = Dm.text("\\improper Semki Sunflower Seeds");
-        desc = "A pack of roasted sunflower seeds. Beloved by space Russians and babushka alike.";
+        name = Tt.obj_item_food_semki.Text;
+        desc = Tt.obj_item_food_semki__desc.Text;
         icon_state = "semki";
         trash_type = typeof(obj_item_trash_semki);
         foodtypes = 32776;
@@ -22992,8 +22993,8 @@ public partial class obj_item_food_semki_healthy : obj_item_food_semki
     // tg: code/modules/food_and_drinks/food/snacks.dm:447
     public obj_item_food_semki_healthy()
     {
-        name = "roasted sunflower seeds";
-        desc = "Homemade roasted sunflower seeds in a paper cup. A healthy and filling snack to nibble as you watch people pass.";
+        name = Tt.obj_item_food_semki_healthy.Text;
+        desc = Tt.obj_item_food_semki_healthy__desc.Text;
         icon_state = "sunseeds";
         junkiness = 5;
         foodtypes = 32776;
@@ -23016,8 +23017,8 @@ public partial class obj_item_food_cornchips
     // tg: code/modules/food_and_drinks/food/snacks.dm:461
     public obj_item_food_cornchips()
     {
-        name = Dm.text("\\improper Boritos corn chips");
-        desc = "Triangular corn chips. They do seem a bit bland but would probably go well with some kind of dipping sauce.";
+        name = Tt.obj_item_food_cornchips.Text;
+        desc = Tt.obj_item_food_cornchips__desc.Text;
         icon_state = "boritos";
         trash_type = typeof(obj_item_trash_boritos);
         bite_consumption = 2;
@@ -23044,8 +23045,8 @@ public partial class obj_item_food_cornchips_blue : obj_item_food_cornchips
     // tg: code/modules/food_and_drinks/food/snacks.dm:482
     public obj_item_food_cornchips_blue()
     {
-        name = Dm.text("\\improper Coolest Ranch Boritos corn chips");
-        desc = "Which came first, ranch or cool ranch?";
+        name = Tt.obj_item_food_cornchips_blue.Text;
+        desc = Tt.obj_item_food_cornchips_blue__desc.Text;
         icon_state = "boritos";
         trash_type = typeof(obj_item_trash_boritos);
     }
@@ -23066,8 +23067,8 @@ public partial class obj_item_food_cornchips_green : obj_item_food_cornchips
     // tg: code/modules/food_and_drinks/food/snacks.dm:496
     public obj_item_food_cornchips_green()
     {
-        name = Dm.text("\\improper Spess Salsa Boritos corn chips");
-        desc = "It has the salsa baked in, so you don't need dip.";
+        name = Tt.obj_item_food_cornchips_green.Text;
+        desc = Tt.obj_item_food_cornchips_green__desc.Text;
         icon_state = "boritosgreen";
         trash_type = typeof(obj_item_trash_boritos_green);
     }
@@ -23088,8 +23089,8 @@ public partial class obj_item_food_cornchips_red : obj_item_food_cornchips
     // tg: code/modules/food_and_drinks/food/snacks.dm:510
     public obj_item_food_cornchips_red()
     {
-        name = Dm.text("\\improper Nacho Cheese Boritos corn chips");
-        desc = "Notorious for helping cover everything you touch in orange cheese dust.";
+        name = Tt.obj_item_food_cornchips_red.Text;
+        desc = Tt.obj_item_food_cornchips_red__desc.Text;
         icon_state = "boritosred";
         trash_type = typeof(obj_item_trash_boritos_red);
     }
@@ -23110,8 +23111,8 @@ public partial class obj_item_food_cornchips_purple : obj_item_food_cornchips
     // tg: code/modules/food_and_drinks/food/snacks.dm:524
     public obj_item_food_cornchips_purple()
     {
-        name = Dm.text("\\improper Spicy Sweet Chili Boritos corn chips");
-        desc = "The only flavour that actually tastes spicy like proper nachos.";
+        name = Tt.obj_item_food_cornchips_purple.Text;
+        desc = Tt.obj_item_food_cornchips_purple__desc.Text;
         icon_state = "boritospurple";
         trash_type = typeof(obj_item_trash_boritos_purple);
     }
@@ -23132,8 +23133,8 @@ public partial class obj_item_food_cornchips_random
     // tg: code/modules/food_and_drinks/food/snacks.dm:538
     public obj_item_food_cornchips_random()
     {
-        name = Dm.text("\\improper Boritos cornchips");
-        desc = "Filled with one of four delicious flavours!";
+        name = Tt.obj_item_food_cornchips_random.Text;
+        desc = Tt.obj_item_food_cornchips_random__desc.Text;
     }
 }
 
@@ -23144,8 +23145,8 @@ public partial class obj_item_food_hot_shots
     // tg: code/modules/food_and_drinks/food/snacks.dm:558
     public obj_item_food_hot_shots()
     {
-        name = Dm.text("\\improper Hot Shots");
-        desc = "The ultimate baseball snack. Once you start, it's hard to stop!";
+        name = Tt.obj_item_food_hot_shots.Text;
+        desc = Tt.obj_item_food_hot_shots__desc.Text;
         icon_state = "hot_shots";
         trash_type = typeof(obj_item_trash_hot_shots);
         foodtypes = 33288;
@@ -23170,8 +23171,8 @@ public partial class obj_item_food_sticko : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:576
     public obj_item_food_sticko()
     {
-        name = Dm.text("\\improper Sticko Classic");
-        desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's the original (and as some would say, best) flavour: biscuit and milk chocolate.";
+        name = Tt.obj_item_food_sticko.Text;
+        desc = Tt.obj_item_food_sticko__desc.Text;
         icon_state = "sticko_classic";
         trash_type = typeof(obj_item_trash_sticko);
         junkiness = 25;
@@ -23196,8 +23197,8 @@ public partial class obj_item_food_sticko_matcha : obj_item_food_sticko
     // tg: code/modules/food_and_drinks/food/snacks.dm:591
     public obj_item_food_sticko_matcha()
     {
-        name = Dm.text("\\improper Sticko Matcha");
-        desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got matcha flavoured white chocolate as its coating, to evoke feelings of tradition.";
+        name = Tt.obj_item_food_sticko_matcha.Text;
+        desc = Tt.obj_item_food_sticko_matcha__desc.Text;
         icon_state = "sticko_matcha";
         trash_type = typeof(obj_item_trash_sticko_matcha);
     }
@@ -23218,8 +23219,8 @@ public partial class obj_item_food_sticko_nutty : obj_item_food_sticko
     // tg: code/modules/food_and_drinks/food/snacks.dm:603
     public obj_item_food_sticko_nutty()
     {
-        name = Dm.text("\\improper Sticko Nutty");
-        desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got peanut-butter flavoured chocolate as its coating, for a nutty twist.";
+        name = Tt.obj_item_food_sticko_nutty.Text;
+        desc = Tt.obj_item_food_sticko_nutty__desc.Text;
         icon_state = "sticko_nutty";
         trash_type = typeof(obj_item_trash_sticko_nutty);
         foodtypes = 32792;
@@ -23241,8 +23242,8 @@ public partial class obj_item_food_sticko_pineapple : obj_item_food_sticko
     // tg: code/modules/food_and_drinks/food/snacks.dm:616
     public obj_item_food_sticko_pineapple()
     {
-        name = Dm.text("\\improper Sticko Pineapple");
-        desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got pineapple flavoured white chocolate as its coating, for those ananas fan-as.";
+        name = Tt.obj_item_food_sticko_pineapple.Text;
+        desc = Tt.obj_item_food_sticko_pineapple__desc.Text;
         icon_state = "sticko_pineapple";
         trash_type = typeof(obj_item_trash_sticko_pineapple);
         foodtypes = 4120;
@@ -23264,8 +23265,8 @@ public partial class obj_item_food_sticko_yuyake : obj_item_food_sticko
     // tg: code/modules/food_and_drinks/food/snacks.dm:629
     public obj_item_food_sticko_yuyake()
     {
-        name = Dm.text("\\improper Sticko Yūyake");
-        desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got Yūyake flavoured white chocolate as its coating, for a refreshing melony treat.";
+        name = Tt.obj_item_food_sticko_yuyake.Text;
+        desc = Tt.obj_item_food_sticko_yuyake__desc.Text;
         icon_state = "sticko_yuyake";
         trash_type = typeof(obj_item_trash_sticko_yuyake);
     }
@@ -23286,8 +23287,8 @@ public partial class obj_item_food_sticko_random
     // tg: code/modules/food_and_drinks/food/snacks.dm:641
     public obj_item_food_sticko_random()
     {
-        name = Dm.text("\\improper Sticko Mystery");
-        desc = "A classic treat for all ages, it's Sticko, the original chocolate-coated biscuit stick! This one's got an obscuring paper sheath, to hide the true flavour...";
+        name = Tt.obj_item_food_sticko_random.Text;
+        desc = Tt.obj_item_food_sticko_random__desc.Text;
     }
 }
 
@@ -23298,8 +23299,8 @@ public partial class obj_item_food_shok_roks : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:657
     public obj_item_food_shok_roks()
     {
-        name = Dm.text("\\improper Shok-Roks - Stormcloud Candy flavour");
-        desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Stormcloud Candy- like cotton candy, but electric!";
+        name = Tt.obj_item_food_shok_roks.Text;
+        desc = Tt.obj_item_food_shok_roks__desc.Text;
         icon_state = "shok_roks_candy";
         trash_type = typeof(obj_item_trash_shok_roks);
         food_flags = 2;
@@ -23321,8 +23322,8 @@ public partial class obj_item_food_shok_roks_citrus : obj_item_food_shok_roks
     // tg: code/modules/food_and_drinks/food/snacks.dm:669
     public obj_item_food_shok_roks_citrus()
     {
-        name = Dm.text("\\improper Shok-Roks - Cirrus Citrus flavour");
-        desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Cirrus Citrus- all the citrus flavour, none of the real citrus extract.";
+        name = Tt.obj_item_food_shok_roks_citrus.Text;
+        desc = Tt.obj_item_food_shok_roks_citrus__desc.Text;
         icon_state = "shok_roks_citrus";
         trash_type = typeof(obj_item_trash_shok_roks_citrus);
     }
@@ -23342,8 +23343,8 @@ public partial class obj_item_food_shok_roks_berry : obj_item_food_shok_roks
     // tg: code/modules/food_and_drinks/food/snacks.dm:676
     public obj_item_food_shok_roks_berry()
     {
-        name = Dm.text("\\improper Shok-Roks - Berry Storm flavour");
-        desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Berry Storm- filled with nondescript sour berry flavour!";
+        name = Tt.obj_item_food_shok_roks_berry.Text;
+        desc = Tt.obj_item_food_shok_roks_berry__desc.Text;
         icon_state = "shok_roks_berry";
         trash_type = typeof(obj_item_trash_shok_roks_berry);
     }
@@ -23363,8 +23364,8 @@ public partial class obj_item_food_shok_roks_tropical : obj_item_food_shok_roks
     // tg: code/modules/food_and_drinks/food/snacks.dm:683
     public obj_item_food_shok_roks_tropical()
     {
-        name = Dm.text("\\improper Shok-Roks - Tropical Thunder flavour");
-        desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Tropical Thunder- all the tropical fruits! ALL OF THEM!";
+        name = Tt.obj_item_food_shok_roks_tropical.Text;
+        desc = Tt.obj_item_food_shok_roks_tropical__desc.Text;
         icon_state = "shok_roks_tropical";
         trash_type = typeof(obj_item_trash_shok_roks_tropical);
     }
@@ -23384,8 +23385,8 @@ public partial class obj_item_food_shok_roks_lanternfruit : obj_item_food_shok_r
     // tg: code/modules/food_and_drinks/food/snacks.dm:690
     public obj_item_food_shok_roks_lanternfruit()
     {
-        name = Dm.text("\\improper Shok-Roks - Lightning Lanternfruit flavour");
-        desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, of which this bag contains Lightning Lanternfruit- the only Sprout-native fruit in any Shok-Rok flavour.";
+        name = Tt.obj_item_food_shok_roks_lanternfruit.Text;
+        desc = Tt.obj_item_food_shok_roks_lanternfruit__desc.Text;
         icon_state = "shok_roks_lanternfruit";
         trash_type = typeof(obj_item_trash_shok_roks_lanternfruit);
     }
@@ -23405,8 +23406,8 @@ public partial class obj_item_food_shok_roks_random
     // tg: code/modules/food_and_drinks/food/snacks.dm:697
     public obj_item_food_shok_roks_random()
     {
-        name = Dm.text("\\improper Shok-Roks - Hidden Hurricane flavour");
-        desc = "You've heard of Snap-Roks, now get ready for Shok-Roks: the popping candy for Ethereals! Available in 5 exciting flavours, any of which could be in this bag!";
+        name = Tt.obj_item_food_shok_roks_random.Text;
+        desc = Tt.obj_item_food_shok_roks_random__desc.Text;
     }
 }
 
@@ -23417,8 +23418,8 @@ public partial class obj_item_food_candy_corn : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:4
     public obj_item_food_candy_corn()
     {
-        name = "candy corn";
-        desc = "It's a handful of candy corn. Can be stored in a detective's hat.";
+        name = Tt.obj_item_food_candy_corn.Text;
+        desc = Tt.obj_item_food_candy_corn__desc.Text;
         icon_state = "candy_corn";
         foodtypes = 520;
         food_flags = 2;
@@ -23442,8 +23443,8 @@ public partial class obj_item_food_candy_corn_prison : obj_item_food_candy_corn
     // tg: code/modules/food_and_drinks/food/sweets.dm:18
     public obj_item_food_candy_corn_prison()
     {
-        name = "desiccated candy corn";
-        desc = "If this candy corn were any harder Security would confiscate it for being a potential shiv.";
+        name = Tt.obj_item_food_candy_corn_prison.Text;
+        desc = Tt.obj_item_food_candy_corn_prison__desc.Text;
         force = 1;
         throwforce = 1;
         foodtypes = 1024;
@@ -23464,8 +23465,8 @@ public partial class obj_item_food_candiedapple : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:26
     public obj_item_food_candiedapple()
     {
-        name = "candied apple";
-        desc = "An apple coated in sugary sweetness.";
+        name = Tt.obj_item_food_candiedapple.Text;
+        desc = Tt.obj_item_food_candiedapple__desc.Text;
         icon_state = "candiedapple";
         bite_consumption = 3;
         foodtypes = 552;
@@ -23489,8 +23490,8 @@ public partial class obj_item_food_mint : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:41
     public obj_item_food_mint()
     {
-        name = "mint";
-        desc = "It is only wafer thin.";
+        name = Tt.obj_item_food_mint.Text;
+        desc = Tt.obj_item_food_mint__desc.Text;
         icon_state = "mint";
         bite_consumption = 1;
         foodtypes = 2560;
@@ -23513,8 +23514,8 @@ public partial class obj_item_food_ant_candy : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:51
     public obj_item_food_ant_candy()
     {
-        name = "ant candy";
-        desc = "A colony of ants suspended in hardened sugar. Those things are dead, right?";
+        name = Tt.obj_item_food_ant_candy.Text;
+        desc = Tt.obj_item_food_ant_candy__desc.Text;
         icon_state = "ant_pop";
         foodtypes = 262664;
         food_flags = 2;
@@ -23538,8 +23539,8 @@ public partial class obj_item_food_chocolatebar : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:68
     public obj_item_food_chocolatebar()
     {
-        name = "chocolate bar";
-        desc = "Such, sweet, fattening food.";
+        name = Tt.obj_item_food_chocolatebar.Text;
+        desc = Tt.obj_item_food_chocolatebar__desc.Text;
         icon_state = "chocolatebar";
         foodtypes = 520;
         food_flags = 2;
@@ -23563,8 +23564,8 @@ public partial class obj_item_food_virtual_chocolate : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:83
     public obj_item_food_virtual_chocolate()
     {
-        name = "virtual chocolate bar";
-        desc = "Digital food only gives off the sensation of eating... without any of the nutritional benefits.";
+        name = Tt.obj_item_food_virtual_chocolate.Text;
+        desc = Tt.obj_item_food_virtual_chocolate__desc.Text;
         icon_state = "virtual_chocolate";
         foodtypes = 0;
         w_class = 1;
@@ -23585,8 +23586,8 @@ public partial class obj_item_food_chococoin : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:92
     public obj_item_food_chococoin()
     {
-        name = "chocolate coin";
-        desc = "A completely edible but non-flippable festive coin.";
+        name = Tt.obj_item_food_chococoin.Text;
+        desc = Tt.obj_item_food_chococoin__desc.Text;
         icon_state = "chococoin";
         foodtypes = 520;
         food_flags = 2;
@@ -23610,8 +23611,8 @@ public partial class obj_item_food_fudgedice : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:107
     public obj_item_food_fudgedice()
     {
-        name = "fudge dice";
-        desc = "A little cube of chocolate that tends to have a less intense taste if you eat too many at once.";
+        name = Tt.obj_item_food_fudgedice.Text;
+        desc = Tt.obj_item_food_fudgedice__desc.Text;
         icon_state = "chocodice";
         trash_type = typeof(obj_item_dice_fudge);
         foodtypes = 520;
@@ -23636,8 +23637,8 @@ public partial class obj_item_food_chocoorange : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:123
     public obj_item_food_chocoorange()
     {
-        name = "chocolate orange";
-        desc = "A festive chocolate orange.";
+        name = Tt.obj_item_food_chocoorange.Text;
+        desc = Tt.obj_item_food_chocoorange__desc.Text;
         icon_state = "chocoorange";
         foodtypes = 131624;
         food_flags = 2;
@@ -23661,8 +23662,8 @@ public partial class obj_item_food_bonbon : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:137
     public obj_item_food_bonbon()
     {
-        name = "bon bon";
-        desc = "A tiny and sweet chocolate.";
+        name = Tt.obj_item_food_bonbon.Text;
+        desc = Tt.obj_item_food_bonbon__desc.Text;
         icon_state = "tiny_chocolate";
         foodtypes = 520;
         food_flags = 2;
@@ -23685,8 +23686,8 @@ public partial class obj_item_food_bonbon_caramel_truffle : obj_item_food_bonbon
     // tg: code/modules/food_and_drinks/food/sweets.dm:151
     public obj_item_food_bonbon_caramel_truffle()
     {
-        name = "caramel truffle";
-        desc = "A bite-sized chocolate truffle with a chewy caramel filling.";
+        name = Tt.obj_item_food_bonbon_caramel_truffle.Text;
+        desc = Tt.obj_item_food_bonbon_caramel_truffle__desc.Text;
         icon_state = "caramel_truffle";
         crafting_complexity = 2;
     }
@@ -23707,8 +23708,8 @@ public partial class obj_item_food_bonbon_chocolate_truffle : obj_item_food_bonb
     // tg: code/modules/food_and_drinks/food/sweets.dm:162
     public obj_item_food_bonbon_chocolate_truffle()
     {
-        name = "chocolate truffle";
-        desc = "A bite-sized chocolate truffle with a rich chocolate mousse filling.";
+        name = Tt.obj_item_food_bonbon_chocolate_truffle.Text;
+        desc = Tt.obj_item_food_bonbon_chocolate_truffle__desc.Text;
         icon_state = "chocolate_truffle";
     }
 
@@ -23727,8 +23728,8 @@ public partial class obj_item_food_bonbon_peanut_truffle : obj_item_food_bonbon
     // tg: code/modules/food_and_drinks/food/sweets.dm:171
     public obj_item_food_bonbon_peanut_truffle()
     {
-        name = "peanut truffle";
-        desc = "A bite-sized chocolate truffle with crunchy peanuts mixed in.";
+        name = Tt.obj_item_food_bonbon_peanut_truffle.Text;
+        desc = Tt.obj_item_food_bonbon_peanut_truffle__desc.Text;
         icon_state = "peanut_truffle";
         foodtypes = 33288;
         crafting_complexity = 1;
@@ -23750,8 +23751,8 @@ public partial class obj_item_food_bonbon_peanut_butter_cup : obj_item_food_bonb
     // tg: code/modules/food_and_drinks/food/sweets.dm:183
     public obj_item_food_bonbon_peanut_butter_cup()
     {
-        name = "peanut butter cup";
-        desc = "An ultra-sweet chocolate treat with a savory peanut butter filling.";
+        name = Tt.obj_item_food_bonbon_peanut_butter_cup.Text;
+        desc = Tt.obj_item_food_bonbon_peanut_butter_cup__desc.Text;
         icon_state = "peanut_butter_cup";
         foodtypes = 33288;
         crafting_complexity = 1;
@@ -23773,8 +23774,8 @@ public partial class obj_item_food_gumball
     // tg: code/modules/food_and_drinks/food/sweets.dm:265
     public obj_item_food_gumball()
     {
-        name = "gumball";
-        desc = "A colorful, sugary gumball.";
+        name = Tt.obj_item_food_gumball.Text;
+        desc = Tt.obj_item_food_gumball__desc.Text;
         icon = Dm.resource("icons/obj/food/lollipop.dmi");
         icon_state = "gumball";
         worn_icon_state = "bubblegum";
@@ -23820,8 +23821,8 @@ public partial class obj_item_food_spiderlollipop
     // tg: code/modules/food_and_drinks/food/sweets.dm:333
     public obj_item_food_spiderlollipop()
     {
-        name = "spider lollipop";
-        desc = "Still gross, but at least it has a mountain of sugar on it.";
+        name = Tt.obj_item_food_spiderlollipop.Text;
+        desc = Tt.obj_item_food_spiderlollipop__desc.Text;
         icon_state = "spiderlollipop";
         worn_icon_state = "lollipop_stick";
         foodtypes = 262665;
@@ -23846,8 +23847,8 @@ public partial class obj_item_food_swirl_lollipop
     // tg: code/modules/food_and_drinks/food/sweets.dm:355
     public obj_item_food_swirl_lollipop()
     {
-        name = "swirl lollipop";
-        desc = "A massive rainbow swirlled lollipop. Said to contain extra sugar.";
+        name = Tt.obj_item_food_swirl_lollipop.Text;
+        desc = Tt.obj_item_food_swirl_lollipop__desc.Text;
         icon_state = "swirl_lollipop";
         worn_icon_state = "lollipop_stick";
         inhand_icon_state = "swirl_lollipop";
@@ -23873,8 +23874,8 @@ public partial class obj_item_food_eggplantparm : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:2
     public obj_item_food_eggplantparm()
     {
-        name = "eggplant parmigiana";
-        desc = "The only good recipe for eggplant.";
+        name = Tt.obj_item_food_eggplantparm.Text;
+        desc = Tt.obj_item_food_eggplantparm__desc.Text;
         icon_state = "eggplantparm";
         foodtypes = 66;
         w_class = 2;
@@ -23898,8 +23899,8 @@ public partial class obj_item_food_yakiimo : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:18
     public obj_item_food_yakiimo()
     {
-        name = "yaki imo";
-        desc = "Made with roasted sweet potatoes!";
+        name = Tt.obj_item_food_yakiimo.Text;
+        desc = Tt.obj_item_food_yakiimo__desc.Text;
         icon_state = "yakiimo";
         foodtypes = 514;
         w_class = 2;
@@ -23922,8 +23923,8 @@ public partial class obj_item_food_roastparsnip : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:31
     public obj_item_food_roastparsnip()
     {
-        name = "roast parsnip";
-        desc = "Sweet and crunchy.";
+        name = Tt.obj_item_food_roastparsnip.Text;
+        desc = Tt.obj_item_food_roastparsnip__desc.Text;
         icon_state = "roastparsnip";
         foodtypes = 2;
         w_class = 2;
@@ -23946,8 +23947,8 @@ public partial class obj_item_food_tatortot
     // tg: code/modules/food_and_drinks/food/vegetables.dm:45
     public obj_item_food_tatortot()
     {
-        name = "tator tot";
-        desc = "A large fried potato nugget that may or may not try to valid you.";
+        name = Tt.obj_item_food_tatortot.Text;
+        desc = Tt.obj_item_food_tatortot__desc.Text;
         icon_state = "tatortot";
         foodtypes = 130;
         food_flags = 2;
@@ -23971,8 +23972,8 @@ public partial class obj_item_food_mashed_potatoes : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:60
     public obj_item_food_mashed_potatoes()
     {
-        name = "mashed potatoes";
-        desc = "A creamy serving of mashed potatoes, a staple of many Thanksgiving dinners.";
+        name = Tt.obj_item_food_mashed_potatoes.Text;
+        desc = Tt.obj_item_food_mashed_potatoes__desc.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "mashed_potatoes";
         foodtypes = 66;
@@ -23996,8 +23997,8 @@ public partial class obj_item_food_baked_potato : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:74
     public obj_item_food_baked_potato()
     {
-        name = "baked potato";
-        desc = "A piping hot potato baked in an oven. A bit bland by itself.";
+        name = Tt.obj_item_food_baked_potato.Text;
+        desc = Tt.obj_item_food_baked_potato__desc.Text;
         icon_state = "baked_potato";
         foodtypes = 2;
         w_class = 2;
@@ -24020,8 +24021,8 @@ public partial class obj_item_food_buttered_baked_potato : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:84
     public obj_item_food_buttered_baked_potato()
     {
-        name = "buttered baked potato";
-        desc = "A piping hot baked potato, now with a slice of butter mixed in. Perfection.";
+        name = Tt.obj_item_food_buttered_baked_potato.Text;
+        desc = Tt.obj_item_food_buttered_baked_potato__desc.Text;
         icon_state = "buttered_baked_potato";
         foodtypes = 66;
         w_class = 2;
@@ -24044,8 +24045,8 @@ public partial class obj_item_food_loaded_baked_potato : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:94
     public obj_item_food_loaded_baked_potato()
     {
-        name = "loaded baked potato";
-        desc = "A piping hot baked potato, with the insides scooped out and mixed with bacon bits, cheese, and cabbage.";
+        name = Tt.obj_item_food_loaded_baked_potato.Text;
+        desc = Tt.obj_item_food_loaded_baked_potato__desc.Text;
         icon_state = "loaded_baked_potato";
         foodtypes = 67;
         w_class = 2;
@@ -24069,8 +24070,8 @@ public partial class obj_item_food_fries
     // tg: code/modules/food_and_drinks/food/vegetables.dm:106
     public obj_item_food_fries()
     {
-        name = "space fries";
-        desc = "AKA: French Fries, Freedom Fries, etc.";
+        name = Tt.obj_item_food_fries.Text;
+        desc = Tt.obj_item_food_fries__desc.Text;
         icon_state = "fries";
         foodtypes = 130;
         w_class = 2;
@@ -24095,8 +24096,8 @@ public partial class obj_item_food_cheesyfries
     // tg: code/modules/food_and_drinks/food/vegetables.dm:122
     public obj_item_food_cheesyfries()
     {
-        name = "cheesy fries";
-        desc = "Fries. Covered in cheese. Duh.";
+        name = Tt.obj_item_food_cheesyfries.Text;
+        desc = Tt.obj_item_food_cheesyfries__desc.Text;
         icon_state = "cheesyfries";
         foodtypes = 194;
         w_class = 2;
@@ -24121,8 +24122,8 @@ public partial class obj_item_food_carrotfries
     // tg: code/modules/food_and_drinks/food/vegetables.dm:141
     public obj_item_food_carrotfries()
     {
-        name = "carrot fries";
-        desc = "Tasty fries from fresh carrots.";
+        name = Tt.obj_item_food_carrotfries.Text;
+        desc = Tt.obj_item_food_carrotfries__desc.Text;
         icon_state = "carrotfries";
         foodtypes = 130;
         w_class = 2;
@@ -24146,8 +24147,8 @@ public partial class obj_item_food_poutine
     // tg: code/modules/food_and_drinks/food/vegetables.dm:157
     public obj_item_food_poutine()
     {
-        name = "poutine";
-        desc = "Fries covered in cheese curds and gravy.";
+        name = Tt.obj_item_food_poutine.Text;
+        desc = Tt.obj_item_food_poutine__desc.Text;
         icon_state = "poutine";
         foodtypes = 195;
         w_class = 2;
@@ -24172,8 +24173,8 @@ public partial class obj_item_food_sauteed_eggplant : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:173
     public obj_item_food_sauteed_eggplant()
     {
-        name = "sauteed eggplant";
-        desc = "Thick-cut slices of eggplant sauteed in oil and minced garlic, creating a soft, crispy, healthy snack.";
+        name = Tt.obj_item_food_sauteed_eggplant.Text;
+        desc = Tt.obj_item_food_sauteed_eggplant__desc.Text;
         icon_state = "sauteed_eggplant";
         foodtypes = 2;
         w_class = 2;
@@ -24196,8 +24197,8 @@ public partial class obj_item_food_baba_ghanoush : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:186
     public obj_item_food_baba_ghanoush()
     {
-        name = "baba ghanoush";
-        desc = "A thick dip made from mashed eggplant, olive oil, garlic, and lemon juice with some pita bread for dipping. You'll either love it or hate it.";
+        name = Tt.obj_item_food_baba_ghanoush.Text;
+        desc = Tt.obj_item_food_baba_ghanoush__desc.Text;
         icon_state = "baba_ghanoush";
         trash_type = typeof(obj_item_reagent_containers_cup_bowl);
         foodtypes = 18;
@@ -24221,8 +24222,8 @@ public partial class obj_item_food_falafel : obj_item_food
     // tg: code/modules/food_and_drinks/food/vegetables.dm:200
     public obj_item_food_falafel()
     {
-        name = "falafel";
-        desc = "Beans, herbs, onions, and garlic mashed together and formed into a ball, then deep-fried. The herbs give the interior a unique green color.";
+        name = Tt.obj_item_food_falafel.Text;
+        desc = Tt.obj_item_food_falafel__desc.Text;
         icon_state = "falafel";
         foodtypes = 2;
         w_class = 2;
@@ -24247,8 +24248,8 @@ public partial class obj_item_food_honeycomb
     // tg: code/modules/hydroponics/beekeeping/honeycomb.dm:2
     public obj_item_food_honeycomb()
     {
-        name = "honeycomb";
-        desc = "A hexagonal mesh of honeycomb.";
+        name = Tt.obj_item_food_honeycomb.Text;
+        desc = Tt.obj_item_food_honeycomb__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "honeycomb";
         max_volume = 10;
@@ -24272,8 +24273,8 @@ public partial class obj_item_food_onion_slice
     // tg: code/modules/hydroponics/grown/onion.dm:58
     public obj_item_food_onion_slice()
     {
-        name = "onion slice";
-        desc = "Ring, not for wearing.";
+        name = Tt.obj_item_food_onion_slice.Text;
+        desc = Tt.obj_item_food_onion_slice__desc.Text;
         icon_state = "onionslice";
         w_class = 1;
         foodtypes = 2;
@@ -24294,8 +24295,8 @@ public partial class obj_item_food_onion_slice_red : obj_item_food_onion_slice
     // tg: code/modules/hydroponics/grown/onion.dm:72
     public obj_item_food_onion_slice_red()
     {
-        name = "red onion slice";
-        desc = "It shines like an exceptionally low quality amethyst.";
+        name = Tt.obj_item_food_onion_slice_red.Text;
+        desc = Tt.obj_item_food_onion_slice_red__desc.Text;
         icon_state = "onionslice_red";
     }
 
@@ -24317,8 +24318,8 @@ public partial class obj_item_food_deadmouse
     // tg: code/modules/mob/living/basic/vermin/mouse.dm:337
     public obj_item_food_deadmouse()
     {
-        name = "dead mouse";
-        desc = "They look like somebody dropped the bass on it. A lizard's favorite meal.";
+        name = Tt.obj_item_food_deadmouse.Text;
+        desc = Tt.obj_item_food_deadmouse__desc.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "mouse_gray_dead";
         bite_consumption = 3;
@@ -24344,8 +24345,8 @@ public partial class obj_item_food_deadmouse_moldy
     // tg: code/modules/mob/living/basic/vermin/mouse.dm:413
     public obj_item_food_deadmouse_moldy()
     {
-        name = "moldy dead mouse";
-        desc = "A dead rodent, consumed by mold and rot. There is a slim chance that a lizard might still eat it.";
+        name = Tt.obj_item_food_deadmouse_moldy.Text;
+        desc = Tt.obj_item_food_deadmouse_moldy__desc.Text;
         icon_state = "mouse_gray_dead";
         foodtypes = 525317;
         preserved_food = 1;

@@ -1,0 +1,17 @@
+mob-dead-observer = ghost
+mob-dead-observer--desc = It's a g-g-g-g-ghooooost!
+mob-dview = INTERNAL DVIEW MOB
+mob-eye = eye mob
+mob-eye-camera = Inactive Camera Eye
+mob-eye-camera-ai = Inactive AI Eye
+mob-eye-camera-ai-pic_in_pic = Secondary AI Eye
+mob-eye-camera-remote-base_construction = construction holo-drone
+mob-eye-imaginary_friend = imaginary friend
+mob-eye-imaginary_friend--desc = A wonderful yet fake friend.
+mob-eye-imaginary_friend-dream_projection = dream projection
+mob-eye-imaginary_friend-hivemind = hivemind member
+mob-eye-imaginary_friend-hivemind--desc = A drifting thought in the ocean that is the changeling hivemind.
+mob-eye-imaginary_friend-trapped = figment of imagination?
+mob-eye-imaginary_friend-trapped--desc = The previous host of this body.
+mob-proccall_handler = ProcCall Handler
+mob-proccall_handler--desc = If you are seeing this, tell a coder.

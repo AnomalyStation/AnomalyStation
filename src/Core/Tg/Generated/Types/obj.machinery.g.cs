@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,9 +41,9 @@ public partial class obj_machinery
     // tg: code/game/machinery/_machinery.dm:88
     public obj_machinery()
     {
-        name = "machinery";
+        name = Tt.obj_machinery.Text;
         icon = Dm.resource("icons/obj/machines/fax.dmi");
-        desc = "Some kind of machine.";
+        desc = Tt.obj_machinery__desc.Text;
         abstract_type = typeof(obj_machinery);
         verb_say = "beeps";
         verb_yell = "blares";
@@ -76,8 +77,8 @@ public partial class obj_machinery_turretid
     // tg: code/game/machinery/porta_turret/turret_control.dm:2
     public obj_machinery_turretid()
     {
-        name = "turret control panel";
-        desc = "Used to control a room's automated defenses.";
+        name = Tt.obj_machinery_turretid.Text;
+        desc = Tt.obj_machinery_turretid__desc.Text;
         icon = Dm.resource("icons/obj/machines/turret_control.dmi");
         icon_state = "control";
         base_icon_state = "control";
@@ -124,8 +125,8 @@ public partial class obj_machinery_holopad
     // tg: code/game/machinery/hologram.dm:37
     public obj_machinery_holopad()
     {
-        name = "holopad";
-        desc = "It's a floor-mounted device for projecting holographic images.";
+        name = Tt.obj_machinery_holopad.Text;
+        desc = Tt.obj_machinery_holopad__desc.Text;
         icon = Dm.resource("icons/obj/machines/floor.dmi");
         icon_state = "holopad0";
         base_icon_state = "holopad";
@@ -155,8 +156,8 @@ public partial class obj_machinery_holopad_secure
     // tg: code/game/machinery/hologram.dm:119
     public obj_machinery_holopad_secure()
     {
-        name = "secure holopad";
-        desc = "It's a floor-mounted device for projecting holographic images. This one will refuse to auto-connect incoming calls.";
+        name = Tt.obj_machinery_holopad_secure.Text;
+        desc = Tt.obj_machinery_holopad_secure__desc.Text;
         secure = 1;
     }
 }
@@ -183,7 +184,7 @@ public partial class obj_machinery_teleport : obj_machinery
     // tg: code/game/machinery/teleporter.dm:2
     public obj_machinery_teleport()
     {
-        name = "teleport";
+        name = Tt.obj_machinery_teleport.Text;
         icon = Dm.resource("icons/obj/machines/teleporter.dmi");
         density = 1;
     }
@@ -200,8 +201,8 @@ public partial class obj_machinery_teleport_hub
     // tg: code/game/machinery/teleporter.dm:7
     public obj_machinery_teleport_hub()
     {
-        name = "teleporter hub";
-        desc = "It's the hub of a teleporting machine.";
+        name = Tt.obj_machinery_teleport_hub.Text;
+        desc = Tt.obj_machinery_teleport_hub__desc.Text;
         icon_state = "tele0";
         base_icon_state = "tele";
         circuit = typeof(obj_item_circuitboard_machine_teleporter_hub);
@@ -225,8 +226,8 @@ public partial class obj_machinery_teleport_station
     // tg: code/game/machinery/teleporter.dm:110
     public obj_machinery_teleport_station()
     {
-        name = "teleporter station";
-        desc = "The power control station for a bluespace teleporter. Used for toggling power, and can activate a test-fire to prevent malfunctions.";
+        name = Tt.obj_machinery_teleport_station.Text;
+        desc = Tt.obj_machinery_teleport_station__desc.Text;
         icon_state = "controller";
         base_icon_state = "controller";
         circuit = typeof(obj_item_circuitboard_machine_teleporter_station);
@@ -251,8 +252,8 @@ public partial class obj_machinery_ai_slipper
     // tg: code/game/machinery/ai_slipper.dm:2
     public obj_machinery_ai_slipper()
     {
-        name = "foam dispenser";
-        desc = "A remotely-activatable dispenser for crowd-controlling foam.";
+        name = Tt.obj_machinery_ai_slipper.Text;
+        desc = Tt.obj_machinery_ai_slipper__desc.Text;
         icon = Dm.resource("icons/obj/devices/tool.dmi");
         icon_state = "ai-slipper0";
         base_icon_state = "ai-slipper";
@@ -284,7 +285,7 @@ public partial class obj_machinery_airlock_sensor
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "airlock_sensor_off";
         base_icon_state = "airlock_sensor";
-        name = "airlock sensor";
+        name = Tt.obj_machinery_airlock_sensor.Text;
         resistance_flags = 2;
         power_channel = 3;
     }
@@ -357,8 +358,8 @@ public partial class obj_machinery_atmos_shield_gen
     // tg: code/game/machinery/atmos_field_gen.dm:9
     public obj_machinery_atmos_shield_gen()
     {
-        name = "atmospheric shield generator";
-        desc = "Produces an atmos shield in a line between itself and another generator with both facing the other, while active. Powered by APC. Field must not be obstructed by wall, or an atmos shield field. Will turn on after gaining power if turned off due to power loss.";
+        name = Tt.obj_machinery_atmos_shield_gen.Text;
+        desc = Tt.obj_machinery_atmos_shield_gen__desc.Text;
         icon = Dm.resource("icons/obj/machines/atmosshieldgen.dmi");
         base_icon_state = "atmosshield";
         icon_state = "atmosshield";
@@ -410,8 +411,8 @@ public partial class obj_machinery_autolathe
     // tg: code/game/machinery/autolathe.dm:2
     public obj_machinery_autolathe()
     {
-        name = "autolathe";
-        desc = "It produces items using iron, glass, plastic and maybe some more.";
+        name = Tt.obj_machinery_autolathe.Text;
+        desc = Tt.obj_machinery_autolathe__desc.Text;
         icon = Dm.resource("icons/obj/machines/lathes.dmi");
         icon_state = "autolathe";
         base_icon_state = "autolathe";
@@ -439,8 +440,8 @@ public partial class obj_machinery_barsign
     // tg: code/game/machinery/barsigns.dm:2
     public obj_machinery_barsign()
     {
-        name = "bar sign";
-        desc = "A bar sign which has not been initialized, somehow. Complain at a coder!";
+        name = Tt.obj_machinery_barsign.Text;
+        desc = Tt.obj_machinery_barsign__desc.Text;
         icon = Dm.resource("icons/obj/machines/barsigns.dmi");
         icon_state = "empty";
         max_integrity = 500;
@@ -604,8 +605,8 @@ public partial class obj_machinery_botpad
     // tg: code/game/machinery/botlaunchpad.dm:2
     public obj_machinery_botpad()
     {
-        name = "Bot pad";
-        desc = "A lighter version of the orbital mech pad modified to launch bots. Requires linking to a remote to function.";
+        name = Tt.obj_machinery_botpad.Text;
+        desc = Tt.obj_machinery_botpad__desc.Text;
         icon = Dm.resource("icons/obj/machines/telepad.dmi");
         icon_state = "botpad";
         base_icon_state = "botpad";
@@ -629,8 +630,8 @@ public partial class obj_machinery_button
     // tg: code/game/machinery/buttons.dm:2
     public obj_machinery_button()
     {
-        name = "button";
-        desc = "A remote control switch.";
+        name = Tt.obj_machinery_button.Text;
+        desc = Tt.obj_machinery_button__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         base_icon_state = "button";
         icon_state = "button";
@@ -668,8 +669,8 @@ public partial class obj_machinery_button_door
     // tg: code/game/machinery/buttons.dm:390
     public obj_machinery_button_door()
     {
-        name = "door button";
-        desc = "A door remote control switch.";
+        name = Tt.obj_machinery_button_door.Text;
+        desc = Tt.obj_machinery_button_door__desc.Text;
     }
 }
 
@@ -750,7 +751,7 @@ public partial class obj_machinery_button_door_incinerator_vent_ordmix : obj_mac
     // tg: code/game/machinery/buttons.dm:414
     public obj_machinery_button_door_incinerator_vent_ordmix()
     {
-        name = "combustion chamber vent control";
+        name = Tt.obj_machinery_button_door_incinerator_vent_ordmix.Text;
         id = "ordmix_vent";
     }
 
@@ -769,7 +770,7 @@ public partial class obj_machinery_button_door_incinerator_vent_atmos_main : obj
     // tg: code/game/machinery/buttons.dm:419
     public obj_machinery_button_door_incinerator_vent_atmos_main()
     {
-        name = "turbine vent control";
+        name = Tt.obj_machinery_button_door_incinerator_vent_atmos_main.Text;
         id = "atmos_incinerator_mainvent";
     }
 
@@ -788,7 +789,7 @@ public partial class obj_machinery_button_door_incinerator_vent_atmos_aux : obj_
     // tg: code/game/machinery/buttons.dm:424
     public obj_machinery_button_door_incinerator_vent_atmos_aux()
     {
-        name = "combustion chamber vent control";
+        name = Tt.obj_machinery_button_door_incinerator_vent_atmos_aux.Text;
         id = "atmos_incinerator_auxvent";
     }
 
@@ -807,7 +808,7 @@ public partial class obj_machinery_button_door_atmos_test_room_mainvent_1 : obj_
     // tg: code/game/machinery/buttons.dm:429
     public obj_machinery_button_door_atmos_test_room_mainvent_1()
     {
-        name = "test chamber 1 vent control";
+        name = Tt.obj_machinery_button_door_atmos_test_room_mainvent_1.Text;
         id = "atmos_test_room_mainvent_1";
     }
 
@@ -826,7 +827,7 @@ public partial class obj_machinery_button_door_atmos_test_room_mainvent_2 : obj_
     // tg: code/game/machinery/buttons.dm:434
     public obj_machinery_button_door_atmos_test_room_mainvent_2()
     {
-        name = "test chamber 2 vent control";
+        name = Tt.obj_machinery_button_door_atmos_test_room_mainvent_2.Text;
         id = "atmos_test_room_mainvent_2";
     }
 
@@ -845,7 +846,7 @@ public partial class obj_machinery_button_door_incinerator_vent_syndicatelava_ma
     // tg: code/game/machinery/buttons.dm:439
     public obj_machinery_button_door_incinerator_vent_syndicatelava_main()
     {
-        name = "turbine vent control";
+        name = Tt.obj_machinery_button_door_incinerator_vent_syndicatelava_main.Text;
         id = "syndicatelava_mainvent";
     }
 
@@ -864,7 +865,7 @@ public partial class obj_machinery_button_door_incinerator_vent_syndicatelava_au
     // tg: code/game/machinery/buttons.dm:444
     public obj_machinery_button_door_incinerator_vent_syndicatelava_aux()
     {
-        name = "combustion chamber vent control";
+        name = Tt.obj_machinery_button_door_incinerator_vent_syndicatelava_aux.Text;
         id = "syndicatelava_auxvent";
     }
 
@@ -891,8 +892,8 @@ public partial class obj_machinery_button_door_invisible_tripwire
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:141
     public obj_machinery_button_door_invisible_tripwire()
     {
-        name = "Sonic Tripwire";
-        desc = "An invisible trigger for shutters and doors. Triggers when someone steps on the tile.";
+        name = Tt.obj_machinery_button_door_invisible_tripwire.Text;
+        desc = Tt.obj_machinery_button_door_invisible_tripwire__desc.Text;
         max_integrity = 50;
         invisibility = 101;
         anchored = 1;
@@ -918,8 +919,8 @@ public partial class obj_machinery_button_massdriver : obj_machinery_button
     // tg: code/game/machinery/buttons.dm:449
     public obj_machinery_button_massdriver()
     {
-        name = "mass driver button";
-        desc = "A remote control switch for a mass driver.";
+        name = Tt.obj_machinery_button_massdriver.Text;
+        desc = Tt.obj_machinery_button_massdriver__desc.Text;
         icon_state = "button-warning";
         skin = "-warning";
         device_type = typeof(obj_item_assembly_control_massdriver);
@@ -944,8 +945,8 @@ public partial class obj_machinery_button_ignition : obj_machinery_button
     // tg: code/game/machinery/buttons.dm:459
     public obj_machinery_button_ignition()
     {
-        name = "ignition switch";
-        desc = "A remote control switch for a mounted igniter.";
+        name = Tt.obj_machinery_button_ignition.Text;
+        desc = Tt.obj_machinery_button_ignition__desc.Text;
         icon_state = "button-warning";
         skin = "-warning";
         device_type = typeof(obj_item_assembly_control_igniter);
@@ -970,8 +971,8 @@ public partial class obj_machinery_button_ignition_incinerator : obj_machinery_b
     // tg: code/game/machinery/buttons.dm:469
     public obj_machinery_button_ignition_incinerator()
     {
-        name = "combustion chamber ignition switch";
-        desc = "A remote control switch for the combustion chamber's igniter.";
+        name = Tt.obj_machinery_button_ignition_incinerator.Text;
+        desc = Tt.obj_machinery_button_ignition_incinerator__desc.Text;
     }
 }
 
@@ -1015,8 +1016,8 @@ public partial class obj_machinery_button_flasher : obj_machinery_button
     // tg: code/game/machinery/buttons.dm:482
     public obj_machinery_button_flasher()
     {
-        name = "flasher button";
-        desc = "A remote control switch for a mounted flasher.";
+        name = Tt.obj_machinery_button_flasher.Text;
+        desc = Tt.obj_machinery_button_flasher__desc.Text;
         icon_state = "button-warning";
         skin = "-warning";
         device_type = typeof(obj_item_assembly_control_flasher);
@@ -1043,8 +1044,8 @@ public partial class obj_machinery_button_curtain
     // tg: code/game/machinery/buttons.dm:492
     public obj_machinery_button_curtain()
     {
-        name = "curtain button";
-        desc = "A remote control switch for a mechanical curtain.";
+        name = Tt.obj_machinery_button_curtain.Text;
+        desc = Tt.obj_machinery_button_curtain__desc.Text;
         icon_state = "button-warning";
         skin = "-warning";
         device_type = typeof(obj_item_assembly_control_curtain);
@@ -1058,8 +1059,8 @@ public partial class obj_machinery_button_crematorium : obj_machinery_button
     // tg: code/game/machinery/buttons.dm:506
     public obj_machinery_button_crematorium()
     {
-        name = "crematorium igniter";
-        desc = "Burn baby burn!";
+        name = Tt.obj_machinery_button_crematorium.Text;
+        desc = Tt.obj_machinery_button_crematorium__desc.Text;
         icon_state = "button-warning";
         skin = "-warning";
         device_type = typeof(obj_item_assembly_control_crematorium);
@@ -1092,8 +1093,8 @@ public partial class obj_machinery_button_photobooth
     // tg: code/game/machinery/photobooth.dm:171
     public obj_machinery_button_photobooth()
     {
-        name = "photobooth control button";
-        desc = "Operates the photobooth from a distance, allowing people to update their security record photos.";
+        name = Tt.obj_machinery_button_photobooth.Text;
+        desc = Tt.obj_machinery_button_photobooth__desc.Text;
         device_type = typeof(obj_item_assembly_control_photobooth_control);
         id = "photobooth_machine_default";
     }
@@ -1113,8 +1114,8 @@ public partial class obj_machinery_button_showtime
     // tg: code/game/machinery/computer/telescreen.dm:519
     public obj_machinery_button_showtime()
     {
-        name = "thunderdome showtime button";
-        desc = "Use this button to allow entertainment monitors to broadcast the big game.";
+        name = Tt.obj_machinery_button_showtime.Text;
+        desc = Tt.obj_machinery_button_showtime__desc.Text;
         device_type = typeof(obj_item_assembly_control_showtime);
         id = "showtime_1";
     }
@@ -1134,8 +1135,8 @@ public partial class obj_machinery_button_ticket_machine
     // tg: code/modules/paperwork/ticketmachine.dm:99
     public obj_machinery_button_ticket_machine()
     {
-        name = "increment ticket counter";
-        desc = "Use this button after you've served someone to tell the next person to come forward.";
+        name = Tt.obj_machinery_button_ticket_machine.Text;
+        desc = Tt.obj_machinery_button_ticket_machine__desc.Text;
         device_type = typeof(obj_item_assembly_control_ticket_machine);
         id = "ticket_machine_default";
     }
@@ -1155,8 +1156,8 @@ public partial class obj_machinery_button_elevator
     // tg: code/modules/transport/elevator/elev_controller.dm:2
     public obj_machinery_button_elevator()
     {
-        name = "elevator button";
-        desc = "Go back. Go back. Go back. Can you operate the elevator.";
+        name = Tt.obj_machinery_button_elevator.Text;
+        desc = Tt.obj_machinery_button_elevator__desc.Text;
         base_icon_state = "tram";
         icon_state = "tram";
         can_alter_skin = 0;
@@ -1245,8 +1246,8 @@ public partial class obj_machinery_button_transport_tram
     // tg: code/modules/transport/tram/tram_machinery.dm:84
     public obj_machinery_button_transport_tram()
     {
-        name = "tram request";
-        desc = "A button for calling the tram. It has a speakerbox in it with some internals.";
+        name = Tt.obj_machinery_button_transport_tram.Text;
+        desc = Tt.obj_machinery_button_transport_tram__desc.Text;
         base_icon_state = "tram";
         icon_state = "tram";
         light_color = "#22CCFF";
@@ -1332,8 +1333,8 @@ public partial class obj_machinery_cell_charger
     // tg: code/game/machinery/cell_charger.dm:2
     public obj_machinery_cell_charger()
     {
-        name = "cell charger";
-        desc = "It charges power cells.";
+        name = Tt.obj_machinery_cell_charger.Text;
+        desc = Tt.obj_machinery_cell_charger__desc.Text;
         icon = Dm.resource("icons/obj/machines/cell_charger.dmi");
         icon_state = "ccharger";
         power_channel = 1;
@@ -1354,8 +1355,8 @@ public partial class obj_machinery_jukebox
     // tg: code/game/machinery/dance_machine.dm:2
     public obj_machinery_jukebox()
     {
-        name = "jukebox";
-        desc = "A classic music player.";
+        name = Tt.obj_machinery_jukebox.Text;
+        desc = Tt.obj_machinery_jukebox__desc.Text;
         icon = Dm.resource("icons/obj/machines/music.dmi");
         icon_state = "jukebox";
         base_icon_state = "jukebox";
@@ -1394,8 +1395,8 @@ public partial class obj_machinery_jukebox_disco
     // tg: code/game/machinery/dance_machine.dm:171
     public obj_machinery_jukebox_disco()
     {
-        name = "radiant dance machine mark IV";
-        desc = "The first three prototypes were discontinued after mass casualty incidents.";
+        name = Tt.obj_machinery_jukebox_disco.Text;
+        desc = Tt.obj_machinery_jukebox_disco__desc.Text;
         icon_state = "disco";
         base_icon_state = "disco";
         anchored = 0;
@@ -1418,8 +1419,8 @@ public partial class obj_machinery_jukebox_disco_indestructible : obj_machinery_
     // tg: code/game/machinery/dance_machine.dm:184
     public obj_machinery_jukebox_disco_indestructible()
     {
-        name = "radiant dance machine mark V";
-        desc = "Now redesigned with data gathered from the extensive disco and plasma research.";
+        name = Tt.obj_machinery_jukebox_disco_indestructible.Text;
+        desc = Tt.obj_machinery_jukebox_disco_indestructible__desc.Text;
         anchored = 1;
         resistance_flags = 115;
     }
@@ -1443,8 +1444,8 @@ public partial class obj_machinery_defibrillator_mount
     // tg: code/game/machinery/defibrillator_mount.dm:5
     public obj_machinery_defibrillator_mount()
     {
-        name = "defibrillator mount";
-        desc = "Holds defibrillators. You can grab the paddles if one is mounted.";
+        name = Tt.obj_machinery_defibrillator_mount.Text;
+        desc = Tt.obj_machinery_defibrillator_mount__desc.Text;
         icon = Dm.resource("icons/obj/machines/defib_mount.dmi");
         icon_state = "defibrillator_mount";
         density = 0;
@@ -1532,8 +1533,8 @@ public partial class obj_machinery_defibrillator_mount_charging
     // tg: code/game/machinery/defibrillator_mount.dm:182
     public obj_machinery_defibrillator_mount_charging()
     {
-        name = "PENLITE defibrillator mount";
-        desc = "Holds defibrillators. You can grab the paddles if one is mounted. This PENLITE variant also allows for slow, passive recharging of the defibrillator.";
+        name = Tt.obj_machinery_defibrillator_mount_charging.Text;
+        desc = Tt.obj_machinery_defibrillator_mount_charging__desc.Text;
         icon_state = "penlite_mount";
         use_power = 1;
         wallframe_type = typeof(obj_item_wallframe_defib_mount_charging);
@@ -1547,7 +1548,7 @@ public partial class obj_machinery_defibrillator_mount_mobile
     // tg: code/game/machinery/defibrillator_mount.dm:234
     public obj_machinery_defibrillator_mount_mobile()
     {
-        name = "mobile defibrillator mount";
+        name = Tt.obj_machinery_defibrillator_mount_mobile.Text;
         icon_state = "mobile";
         anchored = 0;
         density = 1;
@@ -1569,7 +1570,7 @@ public partial class obj_machinery_defibrillator_mount_mobile_immobile : obj_mac
     public obj_machinery_defibrillator_mount_mobile_immobile()
     {
         anchored = 1;
-        name = "defibrillator mount";
+        name = Tt.obj_machinery_defibrillator_mount_mobile_immobile.Text;
     }
 }
 
@@ -1580,8 +1581,8 @@ public partial class obj_machinery_digital_clock
     // tg: code/game/machinery/digital_clock.dm:2
     public obj_machinery_digital_clock()
     {
-        name = "digital clock";
-        desc = "An ultra-futuristic, sleek, advanced, next-gen normal digital clock that tells the time. Powered by bluespace. Despite supposedly being better in every way to classic clocks, it just doesn't feel the same. They just don't make them the way they used to...";
+        name = Tt.obj_machinery_digital_clock.Text;
+        desc = Tt.obj_machinery_digital_clock__desc.Text;
         icon_state = "digital_clock_base";
         icon = Dm.resource("icons/obj/digital_clock.dmi");
         verb_say = "beeps";
@@ -1672,8 +1673,8 @@ public partial class obj_machinery_dish_drive
     // tg: code/game/machinery/dish_drive.dm:2
     public obj_machinery_dish_drive()
     {
-        name = "dish drive";
-        desc = "A culinary marvel that uses matter-to-energy conversion to store dishes and shards. Convenient! Additional features include a vacuum function to suck in nearby dishes, and an automatic transfer beam that empties its contents into nearby disposal bins every now and then. Or you can just drop your plates on the floor, like civilized folk.";
+        name = Tt.obj_machinery_dish_drive.Text;
+        desc = Tt.obj_machinery_dish_drive__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "synthesizer";
         base_icon_state = "synthesizer";
@@ -1700,8 +1701,8 @@ public partial class obj_machinery_dna_scannernew
     // tg: code/game/machinery/dna_scanner.dm:2
     public obj_machinery_dna_scannernew()
     {
-        name = Dm.text("\\improper DNA scanner");
-        desc = "It scans DNA structures.";
+        name = Tt.obj_machinery_dna_scannernew.Text;
+        desc = Tt.obj_machinery_dna_scannernew__desc.Text;
         icon = Dm.resource("icons/obj/machines/cloning.dmi");
         icon_state = "scanner";
         base_icon_state = "scanner";
@@ -1752,8 +1753,8 @@ public partial class obj_machinery_drone_dispenser
     // tg: code/game/machinery/drone_dispenser.dm:6
     public obj_machinery_drone_dispenser()
     {
-        name = "drone shell dispenser";
-        desc = "A hefty machine that, when supplied with iron and glass, will periodically create a drone shell. Does not need to be manually operated.";
+        name = Tt.obj_machinery_drone_dispenser.Text;
+        desc = Tt.obj_machinery_drone_dispenser__desc.Text;
         icon = Dm.resource("icons/obj/machines/drone_dispenser.dmi");
         icon_state = "on";
         density = 1;
@@ -1787,8 +1788,8 @@ public partial class obj_machinery_drone_dispenser_syndrone : obj_machinery_dron
     // tg: code/game/machinery/drone_dispenser.dm:94
     public obj_machinery_drone_dispenser_syndrone()
     {
-        name = "syndrone shell dispenser";
-        desc = "A suspicious machine that will create Syndicate exterminator drones when supplied with iron and glass. Disgusting.";
+        name = Tt.obj_machinery_drone_dispenser_syndrone.Text;
+        desc = Tt.obj_machinery_drone_dispenser_syndrone__desc.Text;
         cooldownTime = 100;
         end_create_message = "dispenses a suspicious drone shell.";
         starting_amount = 1250;
@@ -1809,8 +1810,8 @@ public partial class obj_machinery_drone_dispenser_syndrone_badass : obj_machine
     // tg: code/game/machinery/drone_dispenser.dm:103
     public obj_machinery_drone_dispenser_syndrone_badass()
     {
-        name = "badass syndrone shell dispenser";
-        desc = "A suspicious machine that will create Syndicate exterminator drones when supplied with iron and glass. Disgusting. This one seems ominous.";
+        name = Tt.obj_machinery_drone_dispenser_syndrone_badass.Text;
+        desc = Tt.obj_machinery_drone_dispenser_syndrone_badass__desc.Text;
         end_create_message = "dispenses an ominous suspicious drone shell.";
     }
 
@@ -1829,8 +1830,8 @@ public partial class obj_machinery_drone_dispenser_snowflake : obj_machinery_dro
     // tg: code/game/machinery/drone_dispenser.dm:110
     public obj_machinery_drone_dispenser_snowflake()
     {
-        name = "snowflake drone shell dispenser";
-        desc = "A hefty machine that, when supplied with iron and glass, will periodically create a snowflake drone shell. Does not need to be manually operated.";
+        name = Tt.obj_machinery_drone_dispenser_snowflake.Text;
+        desc = Tt.obj_machinery_drone_dispenser_snowflake__desc.Text;
         end_create_message = "dispenses a snowflake drone shell.";
         iron_cost = 100;
         glass_cost = 100;
@@ -1853,8 +1854,8 @@ public partial class obj_machinery_drone_dispenser_derelict : obj_machinery_dron
     // tg: code/game/machinery/drone_dispenser.dm:122
     public obj_machinery_drone_dispenser_derelict()
     {
-        name = "derelict drone shell dispenser";
-        desc = "A rusty machine that, when supplied with iron and glass, will periodically create a derelict drone shell. Does not need to be manually operated.";
+        name = Tt.obj_machinery_drone_dispenser_derelict.Text;
+        desc = Tt.obj_machinery_drone_dispenser_derelict__desc.Text;
         end_create_message = "dispenses a derelict drone shell.";
         iron_cost = 500;
         glass_cost = 250;
@@ -1877,8 +1878,8 @@ public partial class obj_machinery_drone_dispenser_classic : obj_machinery_drone
     // tg: code/game/machinery/drone_dispenser.dm:132
     public obj_machinery_drone_dispenser_classic()
     {
-        name = "classic drone shell dispenser";
-        desc = "A hefty machine that, when supplied with iron and glass, will periodically create a classic drone shell. Does not need to be manually operated.";
+        name = Tt.obj_machinery_drone_dispenser_classic.Text;
+        desc = Tt.obj_machinery_drone_dispenser_classic__desc.Text;
         end_create_message = "dispenses a classic drone shell.";
     }
 
@@ -1897,8 +1898,8 @@ public partial class obj_machinery_drone_dispenser_hivebot : obj_machinery_drone
     // tg: code/game/machinery/drone_dispenser.dm:140
     public obj_machinery_drone_dispenser_hivebot()
     {
-        name = "hivebot fabricator";
-        desc = "A large, bulky machine that whirs with activity, steam hissing from vents in its sides.";
+        name = Tt.obj_machinery_drone_dispenser_hivebot.Text;
+        desc = Tt.obj_machinery_drone_dispenser_hivebot__desc.Text;
         icon = Dm.resource("icons/obj/machines/hivebot_fabricator.dmi");
         icon_state = "hivebot_fab";
         icon_off = "hivebot_fab";
@@ -1930,8 +1931,8 @@ public partial class obj_machinery_drone_dispenser_binoculars : obj_machinery_dr
     // tg: code/game/machinery/drone_dispenser.dm:160
     public obj_machinery_drone_dispenser_binoculars()
     {
-        name = "binoculars fabricator";
-        desc = "A hefty machine that periodically creates a pair of binoculars. Really, Nanotrasen? We're getting this lazy?";
+        name = Tt.obj_machinery_drone_dispenser_binoculars.Text;
+        desc = Tt.obj_machinery_drone_dispenser_binoculars__desc.Text;
         starting_amount = 250;
         maximum_idle = 1;
         cooldownTime = 50;
@@ -1960,8 +1961,8 @@ public partial class obj_machinery_ecto_sniffer
     // tg: code/game/machinery/ecto_sniffer.dm:2
     public obj_machinery_ecto_sniffer()
     {
-        name = "ectoscopic sniffer";
-        desc = "A highly sensitive parascientific instrument calibrated to detect the slightest whiff of ectoplasm.";
+        name = Tt.obj_machinery_ecto_sniffer.Text;
+        desc = Tt.obj_machinery_ecto_sniffer__desc.Text;
         icon = Dm.resource("icons/obj/machines/research.dmi");
         icon_state = "ecto_sniffer";
         base_icon_state = "ecto_sniffer";
@@ -1997,8 +1998,8 @@ public partial class obj_machinery_fat_sucker
     // tg: code/game/machinery/fat_sucker.dm:2
     public obj_machinery_fat_sucker()
     {
-        name = "lipid extractor";
-        desc = "Safely and efficiently extracts excess fat from a subject.";
+        name = Tt.obj_machinery_fat_sucker.Text;
+        desc = Tt.obj_machinery_fat_sucker__desc.Text;
         icon = Dm.resource("icons/obj/machines/fat_sucker.dmi");
         icon_state = "fat";
         circuit = typeof(obj_item_circuitboard_machine_fat_sucker);
@@ -2028,8 +2029,8 @@ public partial class obj_machinery_firealarm
     // tg: code/game/machinery/firealarm.dm:21
     public obj_machinery_firealarm()
     {
-        name = "fire alarm";
-        desc = "Pull this in case of emergency. Thus, keep pulling it forever.";
+        name = Tt.obj_machinery_firealarm.Text;
+        desc = Tt.obj_machinery_firealarm__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "fire0";
         max_integrity = 250;
@@ -2113,8 +2114,8 @@ public partial class obj_machinery_firealarm_partyalarm
     // tg: code/game/machinery/firealarm.dm:634
     public obj_machinery_firealarm_partyalarm()
     {
-        name = Dm.text("\\improper PARTY BUTTON");
-        desc = "Cuban Pete is in the house!";
+        name = Tt.obj_machinery_firealarm_partyalarm.Text;
+        desc = Tt.obj_machinery_firealarm_partyalarm__desc.Text;
     }
 }
 
@@ -2132,8 +2133,8 @@ public partial class obj_machinery_flasher
     // tg: code/game/machinery/flasher.dm:4
     public obj_machinery_flasher()
     {
-        name = "mounted flash";
-        desc = "A wall-mounted flashbulb device.";
+        name = Tt.obj_machinery_flasher.Text;
+        desc = Tt.obj_machinery_flasher__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "mflash1";
         base_icon_state = "mflash";
@@ -2211,8 +2212,8 @@ public partial class obj_machinery_flasher_portable
     // tg: code/game/machinery/flasher.dm:168
     public obj_machinery_flasher_portable()
     {
-        name = "portable flasher";
-        desc = "A portable flashing device. Wrench to activate and deactivate. Cannot detect slow movements.";
+        name = Tt.obj_machinery_flasher_portable.Text;
+        desc = Tt.obj_machinery_flasher_portable__desc.Text;
         icon = Dm.resource("icons/obj/machines/sec.dmi");
         icon_state = "pflash1-p";
         base_icon_state = "pflash";
@@ -2239,8 +2240,8 @@ public partial class obj_machinery_flatpacker
     // tg: code/game/machinery/flatpacker.dm:5
     public obj_machinery_flatpacker()
     {
-        name = "flatpacker";
-        desc = "It produces items using iron, glass, plastic and maybe some more.";
+        name = Tt.obj_machinery_flatpacker.Text;
+        desc = Tt.obj_machinery_flatpacker__desc.Text;
         icon = Dm.resource("icons/obj/machines/lathes.dmi");
         base_icon_state = "flatpacker";
         icon_state = "flatpacker";
@@ -2269,8 +2270,8 @@ public partial class obj_machinery_bluespace_beacon
     {
         icon = Dm.resource("icons/obj/machines/floor.dmi");
         icon_state = "floor_beaconf";
-        name = "bluespace gigabeacon";
-        desc = "A device that draws power from bluespace and creates a permanent tracking beacon.";
+        name = Tt.obj_machinery_bluespace_beacon.Text;
+        desc = Tt.obj_machinery_bluespace_beacon__desc.Text;
         layer = 2.5f;
         use_power = 0;
         idle_power_usage = 0;
@@ -2288,8 +2289,8 @@ public partial class obj_machinery_gulag_item_reclaimer
     // tg: code/game/machinery/gulag_item_reclaimer.dm:2
     public obj_machinery_gulag_item_reclaimer()
     {
-        name = "equipment reclaimer station";
-        desc = "Used to reclaim your items after you finish your sentence at the labor camp.";
+        name = Tt.obj_machinery_gulag_item_reclaimer.Text;
+        desc = Tt.obj_machinery_gulag_item_reclaimer__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "gulag_off";
         density = 0;
@@ -2320,8 +2321,8 @@ public partial class obj_machinery_gulag_teleporter
     // tg: code/game/machinery/gulag_teleporter.dm:10
     public obj_machinery_gulag_teleporter()
     {
-        name = "labor camp teleporter";
-        desc = "A bluespace teleporter used for teleporting prisoners to the labor camp.";
+        name = Tt.obj_machinery_gulag_teleporter.Text;
+        desc = Tt.obj_machinery_gulag_teleporter__desc.Text;
         icon = Dm.resource("icons/obj/machines/implant_chair.dmi");
         icon_state = "implantchair";
         base_icon_state = "implantchair";
@@ -2348,8 +2349,8 @@ public partial class obj_machinery_harvester
     // tg: code/game/machinery/harvester.dm:2
     public obj_machinery_harvester()
     {
-        name = "organ harvester";
-        desc = "An advanced machine used for harvesting organs and limbs from the deceased.";
+        name = Tt.obj_machinery_harvester.Text;
+        desc = Tt.obj_machinery_harvester__desc.Text;
         density = 1;
         icon = Dm.resource("icons/obj/machines/harvester.dmi");
         icon_state = "harvester";
@@ -2389,8 +2390,8 @@ public partial class obj_machinery_igniter
     // tg: code/game/machinery/igniter.dm:2
     public obj_machinery_igniter()
     {
-        name = "igniter";
-        desc = "It's useful for igniting plasma.";
+        name = Tt.obj_machinery_igniter.Text;
+        desc = Tt.obj_machinery_igniter__desc.Text;
         icon = Dm.resource("icons/obj/machines/floor.dmi");
         icon_state = "igniter0";
         base_icon_state = "igniter";
@@ -2467,8 +2468,8 @@ public partial class obj_machinery_sparker
     // tg: code/game/machinery/igniter.dm:145
     public obj_machinery_sparker()
     {
-        name = "mounted igniter";
-        desc = "A wall-mounted ignition device.";
+        name = Tt.obj_machinery_sparker.Text;
+        desc = Tt.obj_machinery_sparker__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "migniter";
         base_icon_state = "migniter";
@@ -2567,8 +2568,8 @@ public partial class obj_machinery_incident_display
     // tg: code/game/machinery/incident_display.dm:37
     public obj_machinery_incident_display()
     {
-        name = "delamination incident display";
-        desc = "A signs describe how long it's been since the last delamination incident. Features an advert for SAFETY MOTH.";
+        name = Tt.obj_machinery_incident_display.Text;
+        desc = Tt.obj_machinery_incident_display__desc.Text;
         icon = Dm.resource("icons/obj/machines/incident_display.dmi");
         icon_preview = "display_normal";
         icon_state = "display_normal";
@@ -2658,8 +2659,8 @@ public partial class obj_machinery_incident_display_delam : obj_machinery_incide
     // tg: code/game/machinery/incident_display.dm:79
     public obj_machinery_incident_display_delam()
     {
-        name = "delamination incident display";
-        desc = "A signs describe how long it's been since the last delamination incident. Features an advert for SAFETY MOTH.";
+        name = Tt.obj_machinery_incident_display_delam.Text;
+        desc = Tt.obj_machinery_incident_display_delam__desc.Text;
         sign_features = 1;
         configured_advert = "advert_meson";
         configured_advert_duration = 70;
@@ -2732,8 +2733,8 @@ public partial class obj_machinery_incident_display_tram : obj_machinery_inciden
     // tg: code/game/machinery/incident_display.dm:86
     public obj_machinery_incident_display_tram()
     {
-        name = "tram incident display";
-        desc = "A display that provides the number of tram related safety incidents this shift.";
+        name = Tt.obj_machinery_incident_display_tram.Text;
+        desc = Tt.obj_machinery_incident_display_tram__desc.Text;
         sign_features = 2;
     }
 }
@@ -2813,8 +2814,8 @@ public partial class obj_machinery_iv_drip
     // tg: code/game/machinery/iv_drip.dm:14
     public obj_machinery_iv_drip()
     {
-        name = Dm.text("\\improper IV drip");
-        desc = "An IV drip with an advanced infusion pump that can both drain blood into and inject liquids from attached containers.";
+        name = Tt.obj_machinery_iv_drip.Text;
+        desc = Tt.obj_machinery_iv_drip__desc.Text;
         icon = Dm.resource("icons/obj/medical/iv_drip.dmi");
         icon_state = "iv_drip";
         base_icon_state = "iv_drip";
@@ -2839,8 +2840,8 @@ public partial class obj_machinery_iv_drip_saline
     // tg: code/game/machinery/iv_drip.dm:433
     public obj_machinery_iv_drip_saline()
     {
-        name = "saline drip";
-        desc = "An all-you-can-drip saline canister designed to supply a hospital without running out, with a scary looking pump rigged to inject saline into containers, but filling people directly might be a bad idea.";
+        name = Tt.obj_machinery_iv_drip_saline.Text;
+        desc = Tt.obj_machinery_iv_drip_saline__desc.Text;
         icon_state = "saline";
         base_icon_state = "saline";
         density = 1;
@@ -2864,8 +2865,8 @@ public partial class obj_machinery_iv_drip_plumbing
     // tg: code/modules/plumbing/plumbers/iv_drip.dm:3
     public obj_machinery_iv_drip_plumbing()
     {
-        name = "automated IV drip";
-        desc = "A modified IV drip with plumbing connects. Reagents received from the connect are injected directly into their bloodstream, blood that is drawn goes to the internal storage and then into the ducting.";
+        name = Tt.obj_machinery_iv_drip_plumbing.Text;
+        desc = Tt.obj_machinery_iv_drip_plumbing__desc.Text;
         icon_state = "plumb";
         base_icon_state = "plumb";
         density = 1;
@@ -2894,8 +2895,8 @@ public partial class obj_machinery_launchpad
     // tg: code/game/machinery/launch_pad.dm:4
     public obj_machinery_launchpad()
     {
-        name = "bluespace launchpad";
-        desc = "A bluespace pad able to thrust matter through bluespace, teleporting it to or from nearby locations.";
+        name = Tt.obj_machinery_launchpad.Text;
+        desc = Tt.obj_machinery_launchpad__desc.Text;
         icon = Dm.resource("icons/obj/machines/telepad.dmi");
         icon_state = "lpad-idle";
         base_icon_state = "lpad";
@@ -2922,8 +2923,8 @@ public partial class obj_machinery_launchpad_briefcase
     // tg: code/game/machinery/launch_pad.dm:278
     public obj_machinery_launchpad_briefcase()
     {
-        name = "briefcase launchpad";
-        desc = "A portable bluespace pad able to thrust matter through bluespace, teleporting it to or from nearby locations. Controlled via remote.";
+        name = Tt.obj_machinery_launchpad_briefcase.Text;
+        desc = Tt.obj_machinery_launchpad_briefcase__desc.Text;
         icon_state = "blpad-idle";
         base_icon_state = "blpad";
         anchored = 0;
@@ -2949,11 +2950,11 @@ public partial class obj_machinery_light_switch
     // tg: code/game/machinery/lightswitch.dm:3
     public obj_machinery_light_switch()
     {
-        name = "light switch";
+        name = Tt.obj_machinery_light_switch.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "light-nopower";
         base_icon_state = "light";
-        desc = "Make dark.";
+        desc = Tt.obj_machinery_light_switch__desc.Text;
         power_channel = 2;
         idle_power_usage = 2;
         mouse_over_pointer = 7;
@@ -3035,8 +3036,8 @@ public partial class obj_machinery_limbgrower
     // tg: code/game/machinery/limbgrower.dm:4
     public obj_machinery_limbgrower()
     {
-        name = "limb grower";
-        desc = "It grows new limbs using Synthflesh.";
+        name = Tt.obj_machinery_limbgrower.Text;
+        desc = Tt.obj_machinery_limbgrower__desc.Text;
         icon = Dm.resource("icons/obj/machines/limbgrower.dmi");
         icon_state = "limbgrower_idleoff";
         base_icon_state = "limbgrower";
@@ -3060,7 +3061,7 @@ public partial class obj_machinery_limbgrower_fullupgrade
     // tg: code/game/machinery/limbgrower.dm:343
     public obj_machinery_limbgrower_fullupgrade()
     {
-        desc = "It grows new limbs using Synthflesh. This alien model seems more efficient.";
+        desc = Tt.obj_machinery_limbgrower_fullupgrade__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_limbgrower_fullupgrade);
     }
 }
@@ -3078,8 +3079,8 @@ public partial class obj_machinery_mass_driver
     // tg: code/game/machinery/mass_driver.dm:2
     public obj_machinery_mass_driver()
     {
-        name = "mass driver";
-        desc = "The finest in spring-loaded piston toy technology, now on a space station near you.";
+        name = Tt.obj_machinery_mass_driver.Text;
+        desc = Tt.obj_machinery_mass_driver__desc.Text;
         icon = Dm.resource("icons/obj/machines/floor.dmi");
         icon_state = "mass_driver";
         base_icon_state = "mass_driver";
@@ -3094,7 +3095,7 @@ public partial class obj_machinery_mass_driver_chapelgun : obj_machinery_mass_dr
     // tg: code/game/machinery/mass_driver.dm:19
     public obj_machinery_mass_driver_chapelgun()
     {
-        name = "holy driver";
+        name = Tt.obj_machinery_mass_driver_chapelgun.Text;
         id = "chapelgun";
     }
 }
@@ -3139,7 +3140,7 @@ public partial class obj_machinery_mass_driver_feeder : obj_machinery_mass_drive
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:87
     public obj_machinery_mass_driver_feeder()
     {
-        name = "mass driver";
+        name = Tt.obj_machinery_mass_driver_feeder.Text;
         id = "MASSDRIVER_HERETIC";
     }
 }
@@ -3155,8 +3156,8 @@ public partial class obj_machinery_mechpad
     // tg: code/game/machinery/mechlaunchpad.dm:2
     public obj_machinery_mechpad()
     {
-        name = "orbital mech pad";
-        desc = "A slab of heavy plating designed to withstand orbital-drop impacts. Through some sort of advanced bluespace tech, this one seems able to send and receive Mechs. Requires linking to a console to function.";
+        name = Tt.obj_machinery_mechpad.Text;
+        desc = Tt.obj_machinery_mechpad__desc.Text;
         icon = Dm.resource("icons/obj/machines/telepad.dmi");
         icon_state = "mechpad";
         base_icon_state = "mechpad";
@@ -3179,8 +3180,8 @@ public partial class obj_machinery_medical_kiosk
     // tg: code/game/machinery/medical_kiosk.dm:14
     public obj_machinery_medical_kiosk()
     {
-        name = "medical kiosk";
-        desc = "A freestanding medical kiosk, which can provide a wide range of medical analysis for diagnosis.";
+        name = Tt.obj_machinery_medical_kiosk.Text;
+        desc = Tt.obj_machinery_medical_kiosk__desc.Text;
         icon = Dm.resource("icons/obj/machines/medical_kiosk.dmi");
         icon_state = "kiosk";
         base_icon_state = "kiosk";
@@ -3197,8 +3198,8 @@ public partial class obj_machinery_medipen_refiller
     // tg: code/game/machinery/medipen_refiller.dm:2
     public obj_machinery_medipen_refiller()
     {
-        name = "Medipen Refiller";
-        desc = "A machine that refills used medipens with chemicals.";
+        name = Tt.obj_machinery_medipen_refiller.Text;
+        desc = Tt.obj_machinery_medipen_refiller__desc.Text;
         icon = Dm.resource("icons/obj/machines/medipen_refiller.dmi");
         icon_state = "medipen_refiller";
         base_icon_state = "medipen_refiller";
@@ -3214,8 +3215,8 @@ public partial class obj_machinery_mining_weather_monitor
     // tg: code/game/machinery/mining_weather_monitor.dm:3
     public obj_machinery_mining_weather_monitor()
     {
-        name = "barometric monitor";
-        desc = "A machine monitoring atmospheric data from mining environments. Provides warnings about incoming weather fronts.";
+        name = Tt.obj_machinery_mining_weather_monitor.Text;
+        desc = Tt.obj_machinery_mining_weather_monitor__desc.Text;
         icon = Dm.resource("icons/obj/devices/miningradio.dmi");
         icon_state = "wallmount";
         light_power = 1;
@@ -3313,8 +3314,8 @@ public partial class obj_machinery_modular_shield_generator
     // tg: code/game/machinery/modular_shield.dm:2
     public obj_machinery_modular_shield_generator()
     {
-        name = "modular shield generator";
-        desc = "A forcefield generator, it seems more stationary than its cousins. It can't handle G-force and will require frequent reboots when built on mobile craft.";
+        name = Tt.obj_machinery_modular_shield_generator.Text;
+        desc = Tt.obj_machinery_modular_shield_generator__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_shield_generator.dmi");
         icon_state = "gen_recovering_closed";
         density = 1;
@@ -3330,8 +3331,8 @@ public partial class obj_machinery_modular_shield_generator_gate
     // tg: code/game/machinery/modular_shield.dm:393
     public obj_machinery_modular_shield_generator_gate()
     {
-        name = "modular shield gate";
-        desc = "A forcefield generator that can deploy a flat wall, it seems more stationary than its cousins. It can't handle G-force and will require frequent reboots when built on mobile craft.";
+        name = Tt.obj_machinery_modular_shield_generator_gate.Text;
+        desc = Tt.obj_machinery_modular_shield_generator_gate__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_shield_generator.dmi");
         icon_state = "gate_recovering_closed";
         density = 0;
@@ -3360,8 +3361,8 @@ public partial class obj_machinery_modular_shield_module
     // tg: code/game/machinery/modular_shield.dm:450
     public obj_machinery_modular_shield_module()
     {
-        name = "modular shield debugger";
-        desc = "This is filler for testing you shouldn't see this.";
+        name = Tt.obj_machinery_modular_shield_module.Text;
+        desc = Tt.obj_machinery_modular_shield_module__desc.Text;
         icon = Dm.resource("icons/obj/machines/mech_bay.dmi");
         icon_state = "recharge_port";
         density = 1;
@@ -3377,8 +3378,8 @@ public partial class obj_machinery_modular_shield_module_node
     // tg: code/game/machinery/modular_shield.dm:588
     public obj_machinery_modular_shield_module_node()
     {
-        name = "modular shield node";
-        desc = "A waist high mess of humming pipes and wires that extend the modular shield network.";
+        name = Tt.obj_machinery_modular_shield_module_node.Text;
+        desc = Tt.obj_machinery_modular_shield_module_node__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_shield_generator.dmi");
         icon_state = "node_off_closed";
         active_power_usage = 500;
@@ -3393,8 +3394,8 @@ public partial class obj_machinery_modular_shield_module_node_cable
     // tg: code/game/machinery/modular_shield.dm:669
     public obj_machinery_modular_shield_module_node_cable()
     {
-        name = "modular shield cable";
-        desc = "An ankle high mess of cables packed as low as possible at the cost of lacking connection components necessary for anything other than nodes and the generator itself.";
+        name = Tt.obj_machinery_modular_shield_module_node_cable.Text;
+        desc = Tt.obj_machinery_modular_shield_module_node_cable__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_shield_generator.dmi");
         icon_state = "cable_node_closed_r_b_l";
         active_power_usage = 100;
@@ -3413,8 +3414,8 @@ public partial class obj_machinery_modular_shield_module_charger
     // tg: code/game/machinery/modular_shield.dm:695
     public obj_machinery_modular_shield_module_charger()
     {
-        name = "modular shield charger";
-        desc = "A machine that somehow fabricates hardlight using electrons.";
+        name = Tt.obj_machinery_modular_shield_module_charger.Text;
+        desc = Tt.obj_machinery_modular_shield_module_charger__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_shield_generator.dmi");
         icon_state = "charger_off_closed";
         is_booster = 1;
@@ -3431,8 +3432,8 @@ public partial class obj_machinery_modular_shield_module_relay
     // tg: code/game/machinery/modular_shield.dm:723
     public obj_machinery_modular_shield_module_relay()
     {
-        name = "modular shield relay";
-        desc = "It helps the shield generator project farther out.";
+        name = Tt.obj_machinery_modular_shield_module_relay.Text;
+        desc = Tt.obj_machinery_modular_shield_module_relay__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_shield_generator.dmi");
         icon_state = "relay_off_closed";
         is_booster = 1;
@@ -3449,8 +3450,8 @@ public partial class obj_machinery_modular_shield_module_well
     // tg: code/game/machinery/modular_shield.dm:751
     public obj_machinery_modular_shield_module_well()
     {
-        name = "modular shield well";
-        desc = "A device used to hold more hardlight for the modular shield generator.";
+        name = Tt.obj_machinery_modular_shield_module_well.Text;
+        desc = Tt.obj_machinery_modular_shield_module_well__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_shield_generator.dmi");
         icon_state = "well_off_closed";
         is_booster = 1;
@@ -3475,8 +3476,8 @@ public partial class obj_machinery_navbeacon
         icon = Dm.resource("icons/obj/machines/floor.dmi");
         icon_state = "navbeacon0";
         base_icon_state = "navbeacon";
-        name = "navigation beacon";
-        desc = "A radio beacon used for bot navigation.";
+        name = Tt.obj_machinery_navbeacon.Text;
+        desc = Tt.obj_machinery_navbeacon__desc.Text;
         layer = 2.5f;
         max_integrity = 500;
         armor_type = typeof(datum_armor_machinery_navbeacon);
@@ -3532,8 +3533,8 @@ public partial class obj_machinery_nebula_shielding_emergency_radiation
     // tg: code/game/machinery/nebula_shielding.dm:117
     public obj_machinery_nebula_shielding_emergency_radiation()
     {
-        name = "emergency nebula radiation shielder";
-        desc = "Generates a field around the station to protect it from a radioactive nebula.";
+        name = Tt.obj_machinery_nebula_shielding_emergency_radiation.Text;
+        desc = Tt.obj_machinery_nebula_shielding_emergency_radiation__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/other.dmi");
         icon_state = "portgen1_1";
         pixel_x = 0;
@@ -3548,8 +3549,8 @@ public partial class obj_machinery_nebula_shielding_radiation
     // tg: code/game/machinery/nebula_shielding.dm:86
     public obj_machinery_nebula_shielding_radiation()
     {
-        name = "radioactive nebula shielder";
-        desc = "Generates a field around the station, protecting it from a radioactive nebula.";
+        name = Tt.obj_machinery_nebula_shielding_radiation.Text;
+        desc = Tt.obj_machinery_nebula_shielding_radiation__desc.Text;
         icon_state = "radioactive_shielding";
         base_icon_state = "radioactive_shielding";
         circuit = typeof(obj_item_circuitboard_machine_radioactive_nebula_shielding);
@@ -3572,8 +3573,8 @@ public partial class obj_machinery_pdapainter
     // tg: code/game/machinery/PDApainter.dm:3
     public obj_machinery_pdapainter()
     {
-        name = Dm.text("\\improper Tablet & ID Painter");
-        desc = "A painting machine that can be used to paint PDAs and trim IDs. To use, simply insert the item and choose the desired preset.";
+        name = Tt.obj_machinery_pdapainter.Text;
+        desc = Tt.obj_machinery_pdapainter__desc.Text;
         icon = Dm.resource("icons/obj/machines/pda.dmi");
         icon_state = "pdapainter";
         base_icon_state = "pdapainter";
@@ -3598,7 +3599,7 @@ public partial class obj_machinery_pdapainter_security : obj_machinery_pdapainte
     // tg: code/game/machinery/PDApainter.dm:369
     public obj_machinery_pdapainter_security()
     {
-        name = Dm.text("\\improper Security PDA & ID Painter");
+        name = Tt.obj_machinery_pdapainter_security.Text;
         target_dept = "Security";
     }
 }
@@ -3610,7 +3611,7 @@ public partial class obj_machinery_pdapainter_medbay : obj_machinery_pdapainter
     // tg: code/game/machinery/PDApainter.dm:374
     public obj_machinery_pdapainter_medbay()
     {
-        name = Dm.text("\\improper Medbay PDA & ID Painter");
+        name = Tt.obj_machinery_pdapainter_medbay.Text;
         target_dept = "Medbay";
     }
 }
@@ -3622,7 +3623,7 @@ public partial class obj_machinery_pdapainter_research : obj_machinery_pdapainte
     // tg: code/game/machinery/PDApainter.dm:379
     public obj_machinery_pdapainter_research()
     {
-        name = Dm.text("\\improper Research PDA & ID Painter");
+        name = Tt.obj_machinery_pdapainter_research.Text;
         target_dept = "Research";
     }
 }
@@ -3634,7 +3635,7 @@ public partial class obj_machinery_pdapainter_engineering : obj_machinery_pdapai
     // tg: code/game/machinery/PDApainter.dm:384
     public obj_machinery_pdapainter_engineering()
     {
-        name = Dm.text("\\improper Engineering PDA & ID Painter");
+        name = Tt.obj_machinery_pdapainter_engineering.Text;
         target_dept = "Engineering";
     }
 }
@@ -3646,7 +3647,7 @@ public partial class obj_machinery_pdapainter_supply : obj_machinery_pdapainter
     // tg: code/game/machinery/PDApainter.dm:389
     public obj_machinery_pdapainter_supply()
     {
-        name = Dm.text("\\improper Supply PDA & ID Painter");
+        name = Tt.obj_machinery_pdapainter_supply.Text;
         target_dept = "Supply";
     }
 }
@@ -3662,8 +3663,8 @@ public partial class obj_machinery_photobooth
     // tg: code/game/machinery/photobooth.dm:8
     public obj_machinery_photobooth()
     {
-        name = "photobooth";
-        desc = "A machine with some drapes and a camera, used to update security record photos. Requires Law Office access to use.";
+        name = Tt.obj_machinery_photobooth.Text;
+        desc = Tt.obj_machinery_photobooth__desc.Text;
         icon = Dm.resource("icons/obj/machines/photobooth.dmi");
         icon_state = "booth_open";
         base_icon_state = "booth";
@@ -3692,8 +3693,8 @@ public partial class obj_machinery_photobooth_security : obj_machinery_photoboot
     // tg: code/game/machinery/photobooth.dm:35
     public obj_machinery_photobooth_security()
     {
-        name = "security photobooth";
-        desc = "A machine with some drapes and a camera, used to update security record photos. Requires Security access to use, and adds a height chart to the person.";
+        name = Tt.obj_machinery_photobooth_security.Text;
+        desc = Tt.obj_machinery_photobooth_security__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_photobooth_security);
         color = "#E4C7C5";
         add_height_chart = 1;
@@ -3718,8 +3719,8 @@ public partial class obj_machinery_prisongate
     // tg: code/game/machinery/prisongate.dm:7
     public obj_machinery_prisongate()
     {
-        name = "prison gate scanner";
-        desc = "A hardlight gate with an ID scanner attached to the side. Good at deterring even the most persistent temporarily embarrassed employee.";
+        name = Tt.obj_machinery_prisongate.Text;
+        desc = Tt.obj_machinery_prisongate__desc.Text;
         icon = Dm.resource("icons/obj/machines/sec.dmi");
         icon_state = "prisongate_on";
         max_integrity = 450;
@@ -3747,7 +3748,7 @@ public partial class obj_machinery_prisongate_labour
     // tg: code/game/machinery/prisongate.dm:112
     public obj_machinery_prisongate_labour()
     {
-        name = "labor camp gate scanner";
+        name = Tt.obj_machinery_prisongate_labour.Text;
     }
 }
 
@@ -3761,8 +3762,8 @@ public partial class obj_machinery_plate_press
     // tg: code/game/machinery/prisonlabor.dm:3
     public obj_machinery_plate_press()
     {
-        name = "license plate press";
-        desc = "You know, we're making a lot of license plates for a station with literally no cars in it.";
+        name = Tt.obj_machinery_plate_press.Text;
+        desc = Tt.obj_machinery_plate_press__desc.Text;
         icon = Dm.resource("icons/obj/machines/prison.dmi");
         icon_state = "offline";
         use_power = 1;
@@ -3781,8 +3782,8 @@ public partial class obj_machinery_produceporter
     // tg: code/game/machinery/prisonlabor.dm:90
     public obj_machinery_produceporter()
     {
-        name = "produceporter";
-        desc = "A beaten up, landline teleporter designed to teleport produce back to the service department. This has seen better days.";
+        name = Tt.obj_machinery_produceporter.Text;
+        desc = Tt.obj_machinery_produceporter__desc.Text;
         icon = Dm.resource("icons/obj/machines/prison.dmi");
         icon_state = "produceporter_off";
         density = 1;
@@ -3808,8 +3809,8 @@ public partial class obj_machinery_quantumpad
     // tg: code/game/machinery/quantum_pad.dm:2
     public obj_machinery_quantumpad()
     {
-        name = "quantum pad";
-        desc = "A bluespace quantum-linked telepad used for teleporting objects to other quantum pads.";
+        name = Tt.obj_machinery_quantumpad.Text;
+        desc = Tt.obj_machinery_quantumpad__desc.Text;
         icon = Dm.resource("icons/obj/machines/telepad.dmi");
         icon_state = "qpad-idle";
         base_icon_state = "qpad";
@@ -3830,11 +3831,11 @@ public partial class obj_machinery_recharger
     // tg: code/game/machinery/recharger.dm:2
     public obj_machinery_recharger()
     {
-        name = "recharger";
+        name = Tt.obj_machinery_recharger.Text;
         icon = Dm.resource("icons/obj/machines/sec.dmi");
         icon_state = "recharger";
         base_icon_state = "recharger";
-        desc = "A charging dock for energy based weaponry, PDAs, and other devices.";
+        desc = Tt.obj_machinery_recharger__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_recharger);
         pass_flags = 1;
     }
@@ -3865,8 +3866,8 @@ public partial class obj_machinery_recycler
     // tg: code/game/machinery/recycler.dm:4
     public obj_machinery_recycler()
     {
-        name = "recycler";
-        desc = "A large crushing machine used to recycle small items inefficiently. There are lights on the side.";
+        name = Tt.obj_machinery_recycler.Text;
+        desc = Tt.obj_machinery_recycler__desc.Text;
         icon = Dm.resource("icons/obj/machines/recycling.dmi");
         icon_state = "grinder-o0";
         base_icon_state = "grinder-o";
@@ -3884,7 +3885,7 @@ public partial class obj_machinery_recycler_deathtrap
     // tg: code/game/machinery/recycler.dm:293
     public obj_machinery_recycler_deathtrap()
     {
-        name = "dangerous old crusher";
+        name = Tt.obj_machinery_recycler_deathtrap.Text;
         obj_flags = 3;
         crush_damage = 120;
     }
@@ -3897,8 +3898,8 @@ public partial class obj_machinery_recycler_lumbermill
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:92
     public obj_machinery_recycler_lumbermill()
     {
-        name = "lumbermill saw";
-        desc = "Faster then the cartoons!";
+        name = Tt.obj_machinery_recycler_lumbermill.Text;
+        desc = Tt.obj_machinery_recycler_lumbermill__desc.Text;
         obj_flags = 3;
         item_recycle_sound = Dm.resource("sound/items/weapons/chainsawhit.ogg");
     }
@@ -4081,8 +4082,8 @@ public partial class obj_machinery_roulette
     // tg: code/game/machinery/roulette_machine.dm:22
     public obj_machinery_roulette()
     {
-        name = "Roulette Table";
-        desc = "A computerized roulette table. Swipe your ID to play or register yourself as owner!";
+        name = Tt.obj_machinery_roulette.Text;
+        desc = Tt.obj_machinery_roulette__desc.Text;
         icon = Dm.resource("icons/obj/machines/roulette.dmi");
         icon_state = "idle";
         density = 1;
@@ -4121,8 +4122,8 @@ public partial class obj_machinery_scanner_gate
     // tg: code/game/machinery/scanner_gate.dm:10
     public obj_machinery_scanner_gate()
     {
-        name = "scanner gate";
-        desc = "A gate able to perform mid-depth scans on any organisms who pass under it.";
+        name = Tt.obj_machinery_scanner_gate.Text;
+        desc = Tt.obj_machinery_scanner_gate__desc.Text;
         icon = Dm.resource("icons/obj/machines/scangate.dmi");
         icon_state = "scangate";
         base_icon_state = "scangate";
@@ -4160,7 +4161,7 @@ public partial class obj_machinery_scanner_gate_luxury_shuttle
     // tg: code/modules/shuttle/misc/special.dm:215
     public obj_machinery_scanner_gate_luxury_shuttle()
     {
-        name = "luxury shuttle ticket field";
+        name = Tt.obj_machinery_scanner_gate_luxury_shuttle.Text;
         density = 0;
         locked = 1;
         use_power = 0;
@@ -4186,8 +4187,8 @@ public partial class obj_machinery_sheetifier
     // tg: code/game/machinery/sheetifier.dm:2
     public obj_machinery_sheetifier()
     {
-        name = Dm.text("\\improper Sheet-meister 2000");
-        desc = "A very sheety machine.";
+        name = Tt.obj_machinery_sheetifier.Text;
+        desc = Tt.obj_machinery_sheetifier__desc.Text;
         icon = Dm.resource("icons/obj/machines/sheetifier.dmi");
         icon_state = "base_machine";
         density = 1;
@@ -4208,8 +4209,8 @@ public partial class obj_machinery_shieldgen
     // tg: code/game/machinery/shieldgen.dm:142
     public obj_machinery_shieldgen()
     {
-        name = "anti-breach shielding projector";
-        desc = "Used to seal minor hull breaches.";
+        name = Tt.obj_machinery_shieldgen.Text;
+        desc = Tt.obj_machinery_shieldgen__desc.Text;
         icon = Dm.resource("icons/obj/machines/shield_generator.dmi");
         icon_state = "shieldoff";
         density = 1;
@@ -4239,8 +4240,8 @@ public partial class obj_machinery_shieldwall
     // tg: code/game/machinery/shieldgen.dm:546
     public obj_machinery_shieldwall()
     {
-        name = "shield wall";
-        desc = "An energy shield.";
+        name = Tt.obj_machinery_shieldwall.Text;
+        desc = Tt.obj_machinery_shieldwall__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shieldwall";
         density = 1;
@@ -4267,8 +4268,8 @@ public partial class obj_machinery_sleeper
     // tg: code/game/machinery/sleepers.dm:2
     public obj_machinery_sleeper()
     {
-        name = "sleeper";
-        desc = "An enclosed machine used to stabilize and heal patients.";
+        name = Tt.obj_machinery_sleeper.Text;
+        desc = Tt.obj_machinery_sleeper__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         base_icon_state = "sleeper";
@@ -4297,7 +4298,7 @@ public partial class obj_machinery_sleeper_syndie : obj_machinery_sleeper
     // tg: code/game/machinery/sleepers.dm:297
     public obj_machinery_sleeper_syndie()
     {
-        name = "syndicate sleeper";
+        name = Tt.obj_machinery_sleeper_syndie.Text;
         icon_state = "sleeper_s";
         base_icon_state = "sleeper_s";
         controls_inside = 1;
@@ -4313,7 +4314,7 @@ public partial class obj_machinery_sleeper_syndie_fullupgrade : obj_machinery_sl
     // tg: code/game/machinery/sleepers.dm:306
     public obj_machinery_sleeper_syndie_fullupgrade()
     {
-        name = "upgraded syndicate sleeper";
+        name = Tt.obj_machinery_sleeper_syndie_fullupgrade.Text;
         circuit = typeof(obj_item_circuitboard_machine_sleeper_fullupgrade);
     }
 }
@@ -4325,7 +4326,7 @@ public partial class obj_machinery_sleeper_syndie_fullupgrade_nt : obj_machinery
     // tg: code/game/machinery/sleepers.dm:311
     public obj_machinery_sleeper_syndie_fullupgrade_nt()
     {
-        name = Dm.text("\\improper Nanotrasen sleeper");
+        name = Tt.obj_machinery_sleeper_syndie_fullupgrade_nt.Text;
         icon_state = "sleeper";
         base_icon_state = "sleeper";
         deconstructable = 0;
@@ -4364,8 +4365,8 @@ public partial class obj_machinery_sleeper_party
     // tg: code/game/machinery/sleepers.dm:324
     public obj_machinery_sleeper_party()
     {
-        name = "party pod";
-        desc = "'Sleeper' units were once known for their healing properties, until a lengthy investigation revealed they were also dosing patients with deadly lead acetate. This appears to be one of those old 'sleeper' units repurposed as a 'Party Pod'. It’s probably not a good idea to use it.";
+        name = Tt.obj_machinery_sleeper_party.Text;
+        desc = Tt.obj_machinery_sleeper_party__desc.Text;
         icon_state = "partypod";
         base_icon_state = "partypod";
         circuit = typeof(obj_item_circuitboard_machine_sleeper_party);
@@ -4421,8 +4422,8 @@ public partial class obj_machinery_space_heater
         icon = Dm.resource("icons/obj/pipes_n_cables/atmos.dmi");
         icon_state = "sheater-off";
         base_icon_state = "sheater";
-        name = "space heater";
-        desc = "Made by Space Amish using traditional space techniques, this heater/cooler is guaranteed not to set the station on fire. Warranty void if used in engines.";
+        name = Tt.obj_machinery_space_heater.Text;
+        desc = Tt.obj_machinery_space_heater__desc.Text;
         max_integrity = 250;
         armor_type = typeof(datum_armor_machinery_space_heater);
         circuit = typeof(obj_item_circuitboard_machine_space_heater);
@@ -4442,8 +4443,8 @@ public partial class obj_machinery_space_heater_improvised_chem_heater
     // tg: code/game/machinery/spaceheater.dm:325
     public obj_machinery_space_heater_improvised_chem_heater()
     {
-        name = "improvised chem heater";
-        desc = "A space heater fashioned to reroute heating to a water bath on top.";
+        name = Tt.obj_machinery_space_heater_improvised_chem_heater.Text;
+        desc = Tt.obj_machinery_space_heater_improvised_chem_heater__desc.Text;
         panel_open = 1;
         cell = null;
         interaction_flags_click = 32;
@@ -4471,8 +4472,8 @@ public partial class obj_machinery_stasis
     // tg: code/game/machinery/stasis.dm:3
     public obj_machinery_stasis()
     {
-        name = "lifeform stasis unit";
-        desc = "A not so comfortable looking bed with some nozzles at the top and bottom. It will keep someone in stasis.";
+        name = Tt.obj_machinery_stasis.Text;
+        desc = Tt.obj_machinery_stasis__desc.Text;
         icon = Dm.resource("icons/obj/machines/stasis.dmi");
         icon_state = "stasis";
         base_icon_state = "stasis";
@@ -4521,7 +4522,7 @@ public partial class obj_machinery_status_display
     // tg: code/game/machinery/status_display.dm:15
     public obj_machinery_status_display()
     {
-        name = "status display";
+        name = Tt.obj_machinery_status_display.Text;
         desc = null;
         icon = Dm.resource("icons/obj/machines/status_display.dmi");
         icon_state = "frame";
@@ -4629,7 +4630,7 @@ public partial class obj_machinery_status_display_supply
     // tg: code/game/machinery/status_display.dm:667
     public obj_machinery_status_display_supply()
     {
-        name = "supply display";
+        name = Tt.obj_machinery_status_display_supply.Text;
         current_mode = 2;
         text_color = "#FF9900";
         header_text_color = "#FFF743";
@@ -4645,7 +4646,7 @@ public partial class obj_machinery_status_display_shuttle
     // tg: code/game/machinery/status_display.dm:700
     public obj_machinery_status_display_shuttle()
     {
-        name = "shuttle display";
+        name = Tt.obj_machinery_status_display_shuttle.Text;
         current_mode = 2;
         text_color = "#3CF046";
         header_text_color = "#22FFCC";
@@ -4664,8 +4665,8 @@ public partial class obj_machinery_status_display_ai
     // tg: code/game/machinery/status_display.dm:731
     public obj_machinery_status_display_ai()
     {
-        name = Dm.text("\\improper AI display");
-        desc = "A small screen which the AI can use to present itself.";
+        name = Tt.obj_machinery_status_display_ai.Text;
+        desc = Tt.obj_machinery_status_display_ai__desc.Text;
         current_mode = 3;
     }
 }
@@ -4824,8 +4825,8 @@ public partial class obj_machinery_status_display_door_timer
     // tg: code/game/machinery/doors/brigdoors.dm:13
     public obj_machinery_status_display_door_timer()
     {
-        name = "door timer";
-        desc = "A remote control for a door.";
+        name = Tt.obj_machinery_status_display_door_timer.Text;
+        desc = Tt.obj_machinery_status_display_door_timer__desc.Text;
         current_mode = 2;
         text_color = "#F44";
         header_text_color = "#F88";
@@ -4853,8 +4854,8 @@ public partial class obj_machinery_greenscreen_camera
     // tg: code/game/machinery/status_display.dm:1009
     public obj_machinery_greenscreen_camera()
     {
-        name = "captain-caster";
-        desc = "A camera that can be used to display whomever is in front of it across all status displays. Pair with a greenscreen for best results.";
+        name = Tt.obj_machinery_greenscreen_camera.Text;
+        desc = Tt.obj_machinery_greenscreen_camera__desc.Text;
         density = 0;
         icon = Dm.resource("icons/obj/machines/stationary_camera.dmi");
         icon_state = "camera";
@@ -4898,8 +4899,8 @@ public partial class obj_machinery_suit_storage_unit
     // tg: code/game/machinery/suit_storage_unit.dm:4
     public obj_machinery_suit_storage_unit()
     {
-        name = "suit storage unit";
-        desc = "An industrial unit made to hold, charge, and decontaminate equipment. It comes with a built-in UV cauterization mechanism. A small warning label advises that organic matter should not be placed into the unit.";
+        name = Tt.obj_machinery_suit_storage_unit.Text;
+        desc = Tt.obj_machinery_suit_storage_unit__desc.Text;
         icon = Dm.resource("icons/obj/machines/suit_storage.dmi");
         icon_state = "classic";
         base_icon_state = "classic";
@@ -5169,7 +5170,7 @@ public partial class obj_machinery_suit_storage_unit_radsuit : obj_machinery_sui
     // tg: code/game/machinery/suit_storage_unit.dm:160
     public obj_machinery_suit_storage_unit_radsuit()
     {
-        name = "radiation suit storage unit";
+        name = Tt.obj_machinery_suit_storage_unit_radsuit.Text;
         suit_type = typeof(obj_item_clothing_suit_utility_radiation);
         helmet_type = typeof(obj_item_clothing_head_utility_radiation);
         storage_type = typeof(obj_item_geiger_counter);
@@ -5207,7 +5208,7 @@ public partial class obj_machinery_suit_storage_unit_industrial : obj_machinery_
     // tg: code/game/machinery/suit_storage_unit.dm:174
     public obj_machinery_suit_storage_unit_industrial()
     {
-        name = "industrial suit storage unit";
+        name = Tt.obj_machinery_suit_storage_unit_industrial.Text;
         icon_state = "industrial";
         base_icon_state = "industrial";
     }
@@ -5267,9 +5268,9 @@ public partial class obj_machinery_syndicatebomb_training : obj_machinery_syndic
     // tg: code/game/machinery/syndicatebomb.dm:322
     public obj_machinery_syndicatebomb_training()
     {
-        name = "training bomb";
+        name = Tt.obj_machinery_syndicatebomb_training.Text;
         icon_state = "training-bomb";
-        desc = "A salvaged syndicate device gutted of its explosives to be used as a training aid for aspiring bomb defusers.";
+        desc = Tt.obj_machinery_syndicatebomb_training__desc.Text;
         payload = typeof(obj_item_bombcore_training);
     }
 }
@@ -5281,8 +5282,8 @@ public partial class obj_machinery_syndicatebomb_emp : obj_machinery_syndicatebo
     // tg: code/game/machinery/syndicatebomb.dm:328
     public obj_machinery_syndicatebomb_emp()
     {
-        name = "EMP Bomb";
-        desc = "A modified bomb designed to release a crippling electromagnetic pulse instead of explode";
+        name = Tt.obj_machinery_syndicatebomb_emp.Text;
+        desc = Tt.obj_machinery_syndicatebomb_emp__desc.Text;
         payload = typeof(obj_item_bombcore_emp);
     }
 }
@@ -5294,8 +5295,8 @@ public partial class obj_machinery_syndicatebomb_badmin : obj_machinery_syndicat
     // tg: code/game/machinery/syndicatebomb.dm:333
     public obj_machinery_syndicatebomb_badmin()
     {
-        name = "generic summoning badmin bomb";
-        desc = "Oh god what is in this thing?";
+        name = Tt.obj_machinery_syndicatebomb_badmin.Text;
+        desc = Tt.obj_machinery_syndicatebomb_badmin__desc.Text;
         payload = typeof(obj_item_bombcore_badmin_summon);
     }
 }
@@ -5307,9 +5308,9 @@ public partial class obj_machinery_syndicatebomb_badmin_clown : obj_machinery_sy
     // tg: code/game/machinery/syndicatebomb.dm:338
     public obj_machinery_syndicatebomb_badmin_clown()
     {
-        name = "clown bomb";
+        name = Tt.obj_machinery_syndicatebomb_badmin_clown.Text;
         icon_state = "clown-bomb";
-        desc = "HONK.";
+        desc = Tt.obj_machinery_syndicatebomb_badmin_clown__desc.Text;
         payload = typeof(obj_item_bombcore_badmin_summon_clown);
         beepsound = Dm.resource("sound/items/bikehorn.ogg");
     }
@@ -5322,9 +5323,9 @@ public partial class obj_machinery_syndicatebomb_empty
     // tg: code/game/machinery/syndicatebomb.dm:345
     public obj_machinery_syndicatebomb_empty()
     {
-        name = "bomb";
+        name = Tt.obj_machinery_syndicatebomb_empty.Text;
         icon_state = "base-bomb";
-        desc = "An ominous looking device designed to detonate an explosive payload. Can be bolted down using a wrench.";
+        desc = Tt.obj_machinery_syndicatebomb_empty__desc.Text;
         payload = null;
         open_panel = 1;
         timer_set = 120;
@@ -5342,8 +5343,8 @@ public partial class obj_machinery_syndicatebomb_nukie_empty
     // tg: code/game/machinery/syndicatebomb.dm:357
     public obj_machinery_syndicatebomb_nukie_empty()
     {
-        name = "syndicate bomb";
-        desc = "An menancing looking device designed to detonate an explosive payload. Can be botled down using a wrench.";
+        name = Tt.obj_machinery_syndicatebomb_nukie_empty.Text;
+        desc = Tt.obj_machinery_syndicatebomb_nukie_empty__desc.Text;
         payload = null;
         open_panel = 1;
         timer_set = 120;
@@ -5357,8 +5358,8 @@ public partial class obj_machinery_syndicatebomb_self_destruct : obj_machinery_s
     // tg: code/game/machinery/syndicatebomb.dm:368
     public obj_machinery_syndicatebomb_self_destruct()
     {
-        name = "self-destruct device";
-        desc = "Do not taunt. Warranty invalid if exposed to high temperature. Not suitable for agents under 3 years of age.";
+        name = Tt.obj_machinery_syndicatebomb_self_destruct.Text;
+        desc = Tt.obj_machinery_syndicatebomb_self_destruct__desc.Text;
         payload = typeof(obj_item_bombcore_syndicate_large);
         can_unanchor = 0;
     }
@@ -5386,8 +5387,8 @@ public partial class obj_machinery_teambuilder
     // tg: code/game/machinery/teambuilder.dm:5
     public obj_machinery_teambuilder()
     {
-        name = "Teambuilding Machine";
-        desc = "A machine that, when passed, colors you based on the color of your team. Lead free!";
+        name = Tt.obj_machinery_teambuilder.Text;
+        desc = Tt.obj_machinery_teambuilder__desc.Text;
         icon = Dm.resource("icons/obj/machines/telepad.dmi");
         icon_state = "lpad-idle";
         density = 0;
@@ -5404,8 +5405,8 @@ public partial class obj_machinery_teambuilder_red : obj_machinery_teambuilder
     // tg: code/game/machinery/teambuilder.dm:48
     public obj_machinery_teambuilder_red()
     {
-        name = "Teambuilding Machine (Red)";
-        desc = "A machine that, when passed, colors you based on the color of your team. Go red team!";
+        name = Tt.obj_machinery_teambuilder_red.Text;
+        desc = Tt.obj_machinery_teambuilder_red__desc.Text;
         humans_only = 1;
         team_color = "#FF0000";
         team_radio = 1215;
@@ -5419,8 +5420,8 @@ public partial class obj_machinery_teambuilder_blue : obj_machinery_teambuilder
     // tg: code/game/machinery/teambuilder.dm:55
     public obj_machinery_teambuilder_blue()
     {
-        name = "Teambuilding Machine (Blue)";
-        desc = "A machine that, when passed, colors you based on the color of your team. Go blue team!";
+        name = Tt.obj_machinery_teambuilder_blue.Text;
+        desc = Tt.obj_machinery_teambuilder_blue__desc.Text;
         humans_only = 1;
         team_color = "#0000FF";
         team_radio = 1217;
@@ -5442,8 +5443,8 @@ public partial class obj_machinery_transformer
     // tg: code/game/machinery/transformer.dm:2
     public obj_machinery_transformer()
     {
-        name = Dm.text("\\improper Automatic Robotic Factory 5000");
-        desc = "A large metallic machine with an entrance and an exit. A sign on the side reads, 'human go in, robot come out'. The human must be lying down and alive. Has a cooldown between each use.";
+        name = Tt.obj_machinery_transformer.Text;
+        desc = Tt.obj_machinery_transformer__desc.Text;
         icon = Dm.resource("icons/obj/machines/recycling.dmi");
         icon_state = "separator-AO1";
         layer = 4.7f;
@@ -5478,8 +5479,8 @@ public partial class obj_machinery_wall_healer
     // tg: code/game/machinery/wall_healer.dm:5
     public obj_machinery_wall_healer()
     {
-        name = Dm.text("\\improper DeForest first aid station");
-        desc = "A wall-mounted first aid station, designed to treat minor injuries - just stick your hand in and try to relax.";
+        name = Tt.obj_machinery_wall_healer.Text;
+        desc = Tt.obj_machinery_wall_healer__desc.Text;
         icon = Dm.resource("icons/obj/machines/wall_healer.dmi");
         icon_state = "wall_healer";
         base_icon_state = "wall_healer";
@@ -5558,7 +5559,7 @@ public partial class obj_machinery_wall_healer_free
     // tg: code/game/machinery/wall_healer.dm:609
     public obj_machinery_wall_healer_free()
     {
-        name = Dm.text("\\improper DeForest emergency first aid station");
+        name = Tt.obj_machinery_wall_healer_free.Text;
         circuit = typeof(obj_item_circuitboard_machine_wall_healer_free);
         recharge_cd_length = 600;
         injection_cd_length = 20;
@@ -5703,8 +5704,8 @@ public partial class obj_machinery_vitals_reader_advanced : obj_machinery_vitals
     // tg: code/game/machinery/wall_vitals.dm:79
     public obj_machinery_vitals_reader_advanced()
     {
-        name = "advanced vitals display";
-        desc = "A screen that displays the vitals of a patient. Performs a more detailed scan of the patient than a basic display.";
+        name = Tt.obj_machinery_vitals_reader_advanced.Text;
+        desc = Tt.obj_machinery_vitals_reader_advanced__desc.Text;
         frame = typeof(obj_item_wallframe_status_display_vitals_advanced);
         scanpower = 1;
     }
@@ -5783,8 +5784,8 @@ public partial class obj_machinery_washing_machine
     // tg: code/game/machinery/washing_machine.dm:177
     public obj_machinery_washing_machine()
     {
-        name = "washing machine";
-        desc = "Gets rid of those pesky bloodstains, or your money back!";
+        name = Tt.obj_machinery_washing_machine.Text;
+        desc = Tt.obj_machinery_washing_machine__desc.Text;
         icon = Dm.resource("icons/obj/machines/washing_machine.dmi");
         icon_state = "wm_1_0";
         density = 1;
@@ -5810,8 +5811,8 @@ public partial class obj_machinery_wish_granter
     // tg: code/game/machinery/wishgranter.dm:2
     public obj_machinery_wish_granter()
     {
-        name = "wish granter";
-        desc = "You're not so sure about this, anymore...";
+        name = Tt.obj_machinery_wish_granter.Text;
+        desc = Tt.obj_machinery_wish_granter__desc.Text;
         icon = Dm.resource("icons/obj/machines/beacon.dmi");
         icon_state = "syndbeacon";
         use_power = 0;
@@ -5834,8 +5835,8 @@ public partial class obj_machinery_ai_law_rack
     // tg: code/game/machinery/ai_core/law.dm:22
     public obj_machinery_ai_law_rack()
     {
-        name = "module rack";
-        desc = "A module rack. This one just holds modules, it doesn't do anything with it.";
+        name = Tt.obj_machinery_ai_law_rack.Text;
+        desc = Tt.obj_machinery_ai_law_rack__desc.Text;
         icon = Dm.resource("icons/obj/machines/law_rack.dmi");
         icon_state = "law_rack";
         density = 1;
@@ -5862,8 +5863,8 @@ public partial class obj_machinery_ai_law_rack_base
     // tg: code/game/machinery/ai_core/law.dm:718
     public obj_machinery_ai_law_rack_base()
     {
-        name = "standard module rack";
-        desc = "A simple module rack. It has a slot for a core module, but far fewer slots than a core module rack.";
+        name = Tt.obj_machinery_ai_law_rack_base.Text;
+        desc = Tt.obj_machinery_ai_law_rack_base__desc.Text;
         has_core_slot = 1;
         drag_slowdown = 2;
     }
@@ -5883,8 +5884,8 @@ public partial class obj_machinery_ai_law_rack_base_core
     // tg: code/game/machinery/ai_core/law.dm:1020
     public obj_machinery_ai_law_rack_base_core()
     {
-        name = "core module rack";
-        desc = "A massive module rack which can hold many modules including a core law module. It can even be linked to other module racks to add additional slots. Designed to be used by the station's primary AI and its legion of cyborgs.";
+        name = Tt.obj_machinery_ai_law_rack_base_core.Text;
+        desc = Tt.obj_machinery_ai_law_rack_base_core__desc.Text;
         icon_state = "core_rack";
         max_integrity = 500;
         law_slots = 10;
@@ -5901,8 +5902,8 @@ public partial class obj_machinery_ai_law_rack_base_small : obj_machinery_ai_law
     // tg: code/game/machinery/ai_core/law.dm:1058
     public obj_machinery_ai_law_rack_base_small()
     {
-        name = "portable module rack";
-        desc = "A smaller module rack, with just enough slots to construct a basic lawset.";
+        name = Tt.obj_machinery_ai_law_rack_base_small.Text;
+        desc = Tt.obj_machinery_ai_law_rack_base_small__desc.Text;
         icon_state = "small_rack";
         armor_type = typeof(datum_armor_obj_machinery_law_rack_portable);
         max_integrity = 200;
@@ -5923,8 +5924,8 @@ public partial class obj_machinery_ai_law_rack_broadcaster
     // tg: code/game/machinery/ai_core/law.dm:597
     public obj_machinery_ai_law_rack_broadcaster()
     {
-        name = "broadcast module rack";
-        desc = "A module rack designed to broadcast the laws remotely to another rack.";
+        name = Tt.obj_machinery_ai_law_rack_broadcaster.Text;
+        desc = Tt.obj_machinery_ai_law_rack_broadcaster__desc.Text;
         icon_state = "broadcast_rack";
         base_icon_state = "broadcast_rack";
         armor_type = typeof(datum_armor_obj_machinery_law_rack_portable);
@@ -5964,8 +5965,8 @@ public partial class obj_machinery_big_manipulator
     // tg: code/game/machinery/big_manipulator/big_manipulator.dm:2
     public obj_machinery_big_manipulator()
     {
-        name = "big manipulator";
-        desc = "Operates different objects. Truly, a groundbreaking innovation...";
+        name = Tt.obj_machinery_big_manipulator.Text;
+        desc = Tt.obj_machinery_big_manipulator__desc.Text;
         icon = Dm.resource("icons/obj/machines/big_manipulator_parts/big_manipulator_core.dmi");
         icon_state = "core";
         post_init_icon_state = "core";
@@ -6017,8 +6018,8 @@ public partial class obj_machinery_camera
     // tg: code/game/machinery/camera/camera.dm:27
     public obj_machinery_camera()
     {
-        name = "security camera";
-        desc = "It's used to monitor rooms.";
+        name = Tt.obj_machinery_camera.Text;
+        desc = Tt.obj_machinery_camera__desc.Text;
         icon = Dm.resource("icons/obj/machines/camera.dmi");
         icon_state = "camera";
         base_icon_state = "camera";
@@ -6174,7 +6175,7 @@ public partial class obj_machinery_camera_autoname_motion
     public obj_machinery_camera_autoname_motion()
     {
         start_active = 1;
-        name = "motion-sensitive security camera";
+        name = Tt.obj_machinery_camera_autoname_motion.Text;
     }
 }
 
@@ -6332,7 +6333,7 @@ public partial class obj_machinery_camera_motion
     public obj_machinery_camera_motion()
     {
         start_active = 1;
-        name = "motion-sensitive security camera";
+        name = Tt.obj_machinery_camera_motion.Text;
     }
 }
 
@@ -6402,7 +6403,7 @@ public partial class obj_machinery_camera_motion_thunderdome
     // tg: code/game/machinery/camera/motion.dm:65
     public obj_machinery_camera_motion_thunderdome()
     {
-        name = "entertainment camera";
+        name = Tt.obj_machinery_camera_motion_thunderdome.Text;
         c_tag = "Arena";
         resistance_flags = 227;
     }
@@ -6509,8 +6510,8 @@ public partial class obj_machinery_camera_preset_ordnance : obj_machinery_camera
     // tg: code/game/machinery/camera/presets.dm:101
     public obj_machinery_camera_preset_ordnance()
     {
-        name = "Hardened Bomb-Test Camera";
-        desc = "A specially-reinforced camera with a long lasting battery, used to monitor the bomb testing site. An external light is attached to the top.";
+        name = Tt.obj_machinery_camera_preset_ordnance.Text;
+        desc = Tt.obj_machinery_camera_preset_ordnance__desc.Text;
         c_tag = "Bomb Testing Site";
         use_power = 0;
         resistance_flags = 66;
@@ -6533,7 +6534,7 @@ public partial class obj_machinery_camera_preset_siren_pirates
     // tg: code/game/machinery/camera/presets.dm:111
     public obj_machinery_camera_preset_siren_pirates()
     {
-        name = "Broadcasting Camera";
+        name = Tt.obj_machinery_camera_preset_siren_pirates.Text;
         c_tag = "Siren Performing Stage";
         start_active = 1;
     }
@@ -6558,7 +6559,7 @@ public partial class obj_machinery_camera_exosuit
     public obj_machinery_camera_exosuit()
     {
         c_tag = "Exosuit: unspecified";
-        desc = "This camera belongs in a mecha. If you see this, tell a coder!";
+        desc = Tt.obj_machinery_camera_exosuit__desc.Text;
         short_range = 1;
     }
 
@@ -6602,7 +6603,7 @@ public partial class obj_machinery_piratepad
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:174
     public obj_machinery_piratepad()
     {
-        name = "cargo hold pad";
+        name = Tt.obj_machinery_piratepad.Text;
         icon = Dm.resource("icons/obj/machines/telepad.dmi");
         icon_state = "lpad-off";
         base_icon_state = "lpad";
@@ -6618,8 +6619,8 @@ public partial class obj_machinery_piratepad_civilian
     // tg: code/game/machinery/civilian_bounty/bounty_machinery.dm:7
     public obj_machinery_piratepad_civilian()
     {
-        name = "civilian bounty pad";
-        desc = "A machine designed to send civilian bounty targets to centcom.";
+        name = Tt.obj_machinery_piratepad_civilian.Text;
+        desc = Tt.obj_machinery_piratepad_civilian__desc.Text;
         layer = 2.8f;
         resistance_flags = 2;
         circuit = typeof(obj_item_circuitboard_machine_bountypad);
@@ -6639,7 +6640,7 @@ public partial class obj_machinery_air_sensor
     // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:9
     public obj_machinery_air_sensor()
     {
-        name = "gas sensor";
+        name = Tt.obj_machinery_air_sensor.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "gsensor1";
         resistance_flags = 2;
@@ -6655,7 +6656,7 @@ public partial class obj_machinery_air_sensor_plasma_tank : obj_machinery_air_se
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:2
     public obj_machinery_air_sensor_plasma_tank()
     {
-        name = "plasma tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_plasma_tank.Text;
         chamber_id = "plasma";
     }
 }
@@ -6667,7 +6668,7 @@ public partial class obj_machinery_air_sensor_oxygen_tank : obj_machinery_air_se
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:6
     public obj_machinery_air_sensor_oxygen_tank()
     {
-        name = "oxygen tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_oxygen_tank.Text;
         chamber_id = "o2";
     }
 }
@@ -6679,7 +6680,7 @@ public partial class obj_machinery_air_sensor_nitrogen_tank : obj_machinery_air_
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:10
     public obj_machinery_air_sensor_nitrogen_tank()
     {
-        name = "nitrogen tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_nitrogen_tank.Text;
         chamber_id = "n2";
     }
 }
@@ -6691,7 +6692,7 @@ public partial class obj_machinery_air_sensor_mix_tank : obj_machinery_air_senso
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:14
     public obj_machinery_air_sensor_mix_tank()
     {
-        name = "mix tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_mix_tank.Text;
         chamber_id = "mix";
     }
 }
@@ -6703,7 +6704,7 @@ public partial class obj_machinery_air_sensor_nitrous_tank : obj_machinery_air_s
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:18
     public obj_machinery_air_sensor_nitrous_tank()
     {
-        name = "nitrous oxide tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_nitrous_tank.Text;
         chamber_id = "n2o";
     }
 }
@@ -6715,7 +6716,7 @@ public partial class obj_machinery_air_sensor_air_tank : obj_machinery_air_senso
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:22
     public obj_machinery_air_sensor_air_tank()
     {
-        name = "air mix tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_air_tank.Text;
         chamber_id = "air";
     }
 }
@@ -6727,7 +6728,7 @@ public partial class obj_machinery_air_sensor_carbon_tank : obj_machinery_air_se
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:26
     public obj_machinery_air_sensor_carbon_tank()
     {
-        name = "carbon dioxide tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_carbon_tank.Text;
         chamber_id = "co2";
     }
 }
@@ -6739,7 +6740,7 @@ public partial class obj_machinery_air_sensor_bz_tank : obj_machinery_air_sensor
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:30
     public obj_machinery_air_sensor_bz_tank()
     {
-        name = "bz tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_bz_tank.Text;
         chamber_id = "bz";
     }
 }
@@ -6751,7 +6752,7 @@ public partial class obj_machinery_air_sensor_freon_tank : obj_machinery_air_sen
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:34
     public obj_machinery_air_sensor_freon_tank()
     {
-        name = "freon tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_freon_tank.Text;
         chamber_id = "freon";
     }
 }
@@ -6763,7 +6764,7 @@ public partial class obj_machinery_air_sensor_halon_tank : obj_machinery_air_sen
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:38
     public obj_machinery_air_sensor_halon_tank()
     {
-        name = "halon tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_halon_tank.Text;
         chamber_id = "halon";
     }
 }
@@ -6775,7 +6776,7 @@ public partial class obj_machinery_air_sensor_healium_tank : obj_machinery_air_s
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:42
     public obj_machinery_air_sensor_healium_tank()
     {
-        name = "healium tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_healium_tank.Text;
         chamber_id = "healium";
     }
 }
@@ -6787,7 +6788,7 @@ public partial class obj_machinery_air_sensor_hydrogen_tank : obj_machinery_air_
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:46
     public obj_machinery_air_sensor_hydrogen_tank()
     {
-        name = "hydrogen tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_hydrogen_tank.Text;
         chamber_id = "hydrogen";
     }
 }
@@ -6799,7 +6800,7 @@ public partial class obj_machinery_air_sensor_hypernoblium_tank : obj_machinery_
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:50
     public obj_machinery_air_sensor_hypernoblium_tank()
     {
-        name = "hyper-noblium tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_hypernoblium_tank.Text;
         chamber_id = "hypernoblium";
     }
 }
@@ -6811,7 +6812,7 @@ public partial class obj_machinery_air_sensor_miasma_tank : obj_machinery_air_se
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:54
     public obj_machinery_air_sensor_miasma_tank()
     {
-        name = "miasma tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_miasma_tank.Text;
         chamber_id = "miasma";
     }
 }
@@ -6823,7 +6824,7 @@ public partial class obj_machinery_air_sensor_nitrium_tank : obj_machinery_air_s
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:58
     public obj_machinery_air_sensor_nitrium_tank()
     {
-        name = "nitrium tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_nitrium_tank.Text;
         chamber_id = "nitrium";
     }
 }
@@ -6835,7 +6836,7 @@ public partial class obj_machinery_air_sensor_pluoxium_tank : obj_machinery_air_
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:62
     public obj_machinery_air_sensor_pluoxium_tank()
     {
-        name = "pluoxium tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_pluoxium_tank.Text;
         chamber_id = "pluoxium";
     }
 }
@@ -6847,7 +6848,7 @@ public partial class obj_machinery_air_sensor_proto_nitrate_tank : obj_machinery
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:66
     public obj_machinery_air_sensor_proto_nitrate_tank()
     {
-        name = "proto-nitrate tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_proto_nitrate_tank.Text;
         chamber_id = "proto_nitrate";
     }
 }
@@ -6859,7 +6860,7 @@ public partial class obj_machinery_air_sensor_tritium_tank : obj_machinery_air_s
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:70
     public obj_machinery_air_sensor_tritium_tank()
     {
-        name = "tritium tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_tritium_tank.Text;
         chamber_id = "tritium";
     }
 }
@@ -6871,7 +6872,7 @@ public partial class obj_machinery_air_sensor_water_vapor_tank : obj_machinery_a
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:74
     public obj_machinery_air_sensor_water_vapor_tank()
     {
-        name = "water vapor tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_water_vapor_tank.Text;
         chamber_id = "water_vapor";
     }
 }
@@ -6883,7 +6884,7 @@ public partial class obj_machinery_air_sensor_zauker_tank : obj_machinery_air_se
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:78
     public obj_machinery_air_sensor_zauker_tank()
     {
-        name = "zauker tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_zauker_tank.Text;
         chamber_id = "zauker";
     }
 }
@@ -6895,7 +6896,7 @@ public partial class obj_machinery_air_sensor_helium_tank : obj_machinery_air_se
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:82
     public obj_machinery_air_sensor_helium_tank()
     {
-        name = "helium tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_helium_tank.Text;
         chamber_id = "healium";
     }
 }
@@ -6907,7 +6908,7 @@ public partial class obj_machinery_air_sensor_antinoblium_tank : obj_machinery_a
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:86
     public obj_machinery_air_sensor_antinoblium_tank()
     {
-        name = "anti-noblium tank gas sensor";
+        name = Tt.obj_machinery_air_sensor_antinoblium_tank.Text;
         chamber_id = "antinoblium";
     }
 }
@@ -6919,7 +6920,7 @@ public partial class obj_machinery_air_sensor_incinerator_tank : obj_machinery_a
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:90
     public obj_machinery_air_sensor_incinerator_tank()
     {
-        name = "incinerator chamber gas sensor";
+        name = Tt.obj_machinery_air_sensor_incinerator_tank.Text;
         chamber_id = "incinerator";
     }
 }
@@ -6931,7 +6932,7 @@ public partial class obj_machinery_air_sensor_ordnance_burn_chamber : obj_machin
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:94
     public obj_machinery_air_sensor_ordnance_burn_chamber()
     {
-        name = "ordnance burn chamber gas sensor";
+        name = Tt.obj_machinery_air_sensor_ordnance_burn_chamber.Text;
         chamber_id = "ordnanceburn";
     }
 }
@@ -6943,7 +6944,7 @@ public partial class obj_machinery_air_sensor_ordnance_freezer_chamber : obj_mac
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:98
     public obj_machinery_air_sensor_ordnance_freezer_chamber()
     {
-        name = "ordnance freezer chamber gas sensor";
+        name = Tt.obj_machinery_air_sensor_ordnance_freezer_chamber.Text;
         chamber_id = "ordnancefreezer";
     }
 }
@@ -6955,7 +6956,7 @@ public partial class obj_machinery_air_sensor_engine_chamber : obj_machinery_air
     // tg: code/game/machinery/computer/atmos_computers/air_sensors.dm:102
     public obj_machinery_air_sensor_engine_chamber()
     {
-        name = "supermatter engine chamber gas sensor";
+        name = Tt.obj_machinery_air_sensor_engine_chamber.Text;
         chamber_id = "engine";
     }
 }
@@ -6972,8 +6973,8 @@ public partial class obj_machinery_meter
     // tg: code/modules/atmospherics/machinery/other/meter.dm:2
     public obj_machinery_meter()
     {
-        name = "gas flow meter";
-        desc = "It measures something.";
+        name = Tt.obj_machinery_meter.Text;
+        desc = Tt.obj_machinery_meter__desc.Text;
         icon = Dm.resource("icons/map_icons/objects.dmi");
         icon_state = "/obj/machinery/meter";
         post_init_icon_state = "meter";
@@ -7030,7 +7031,7 @@ public partial class obj_machinery_meter_monitored_waste_loop : obj_machinery_me
     // tg: code/game/machinery/computer/atmos_computers/meters.dm:17
     public obj_machinery_meter_monitored_waste_loop()
     {
-        name = "waste loop gas flow meter";
+        name = Tt.obj_machinery_meter_monitored_waste_loop.Text;
         chamber_id = "waste";
     }
 }
@@ -7042,7 +7043,7 @@ public partial class obj_machinery_meter_monitored_distro_loop : obj_machinery_m
     // tg: code/game/machinery/computer/atmos_computers/meters.dm:21
     public obj_machinery_meter_monitored_distro_loop()
     {
-        name = "distribution loop gas flow meter";
+        name = Tt.obj_machinery_meter_monitored_distro_loop.Text;
         chamber_id = "distro";
     }
 }
@@ -7095,8 +7096,8 @@ public partial class obj_machinery_dna_infuser
     // tg: code/game/machinery/dna_infuser/dna_infuser.dm:7
     public obj_machinery_dna_infuser()
     {
-        name = Dm.text("\\improper DNA infuser");
-        desc = "A defunct genetics machine for merging foreign DNA with a subject's own.";
+        name = Tt.obj_machinery_dna_infuser.Text;
+        desc = Tt.obj_machinery_dna_infuser__desc.Text;
         icon = Dm.resource("icons/obj/machines/cloning.dmi");
         icon_state = "infuser";
         base_icon_state = "infuser";
@@ -7167,7 +7168,7 @@ public partial class obj_machinery_airlock_controller
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "airlock_control_standby";
         base_icon_state = "airlock_control";
-        name = "airlock console";
+        name = Tt.obj_machinery_airlock_controller.Text;
         density = 0;
         power_channel = 3;
     }
@@ -7180,7 +7181,7 @@ public partial class obj_machinery_airlock_controller_incinerator_ordmix : obj_m
     // tg: code/game/machinery/embedded_controller/airlock_controller.dm:282
     public obj_machinery_airlock_controller_incinerator_ordmix()
     {
-        name = "incinerator access console";
+        name = Tt.obj_machinery_airlock_controller_incinerator_ordmix.Text;
         airpump_tag = "ordmix_airlock_pump";
         exterior_door_tag = "ordmix_airlock_exterior";
         id_tag = "ordmix_airlock_controller";
@@ -7197,7 +7198,7 @@ public partial class obj_machinery_airlock_controller_incinerator_atmos : obj_ma
     // tg: code/game/machinery/embedded_controller/airlock_controller.dm:291
     public obj_machinery_airlock_controller_incinerator_atmos()
     {
-        name = "incinerator access console";
+        name = Tt.obj_machinery_airlock_controller_incinerator_atmos.Text;
         airpump_tag = "atmos_incinerator_airlock_pump";
         exterior_door_tag = "atmos_incinerator_airlock_exterior";
         id_tag = "atmos_incinerator_airlock_controller";
@@ -7214,7 +7215,7 @@ public partial class obj_machinery_airlock_controller_incinerator_syndicatelava 
     // tg: code/game/machinery/embedded_controller/airlock_controller.dm:300
     public obj_machinery_airlock_controller_incinerator_syndicatelava()
     {
-        name = "incinerator access console";
+        name = Tt.obj_machinery_airlock_controller_incinerator_syndicatelava.Text;
         airpump_tag = "syndicatelava_airlock_pump";
         exterior_door_tag = "syndicatelava_airlock_exterior";
         id_tag = "syndicatelava_airlock_controller";
@@ -7239,8 +7240,8 @@ public partial class obj_machinery_experimental_cloner
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:6
     public obj_machinery_experimental_cloner()
     {
-        name = "experimental cloning pod";
-        desc = "An early prototype of the currently-outlawed cloning pods used by Nanotrasen executives. I wonder if it still works?";
+        name = Tt.obj_machinery_experimental_cloner.Text;
+        desc = Tt.obj_machinery_experimental_cloner__desc.Text;
         icon = Dm.resource("icons/obj/machines/cloning.dmi");
         icon_state = "pod_0";
         base_icon_state = "pod";
@@ -7266,8 +7267,8 @@ public partial class obj_machinery_experimental_cloner_scanner
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:3
     public obj_machinery_experimental_cloner_scanner()
     {
-        name = "experimental cloning scanner";
-        desc = "An old prototype DNA scanner, compatible with an experimental cloning setup.";
+        name = Tt.obj_machinery_experimental_cloner_scanner.Text;
+        desc = Tt.obj_machinery_experimental_cloner_scanner__desc.Text;
         icon = Dm.resource("icons/obj/machines/cloning.dmi");
         icon_state = "scanner";
         base_icon_state = "scanner";
@@ -7318,8 +7319,8 @@ public partial class obj_machinery_newscaster
     // tg: code/game/machinery/newscaster/newscaster_machine.dm:4
     public obj_machinery_newscaster()
     {
-        name = "newscaster";
-        desc = "A standard Nanotrasen-licensed newsfeed handler for use in commercial space stations. All the news you absolutely have no use for, in one place!";
+        name = Tt.obj_machinery_newscaster.Text;
+        desc = Tt.obj_machinery_newscaster__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "newscaster_off";
         base_icon_state = "newscaster";
@@ -7409,10 +7410,10 @@ public partial class obj_machinery_pipedispenser
     // tg: code/game/machinery/pipe/pipe_dispenser.dm:6
     public obj_machinery_pipedispenser()
     {
-        name = "pipe dispenser";
+        name = Tt.obj_machinery_pipedispenser.Text;
         icon = Dm.resource("icons/obj/machines/lathes.dmi");
         icon_state = "pipe_d";
-        desc = "Dispenses countless types of pipes. Very useful if you need pipes.";
+        desc = Tt.obj_machinery_pipedispenser__desc.Text;
         density = 1;
         interaction_flags_machine = 26;
         interaction_flags_mouse_drop = 8;
@@ -7426,10 +7427,10 @@ public partial class obj_machinery_pipedispenser_disposal
     // tg: code/game/machinery/pipe/pipe_dispenser.dm:178
     public obj_machinery_pipedispenser_disposal()
     {
-        name = "disposal pipe dispenser";
+        name = Tt.obj_machinery_pipedispenser_disposal.Text;
         icon = Dm.resource("icons/obj/machines/lathes.dmi");
         icon_state = "pipe_d";
-        desc = "Dispenses pipes that will ultimately be used to move trash around.";
+        desc = Tt.obj_machinery_pipedispenser_disposal__desc.Text;
         density = 1;
         category = 1;
     }
@@ -7442,11 +7443,11 @@ public partial class obj_machinery_pipedispenser_disposal_transit_tube : obj_mac
     // tg: code/game/machinery/pipe/pipe_dispenser.dm:201
     public obj_machinery_pipedispenser_disposal_transit_tube()
     {
-        name = "transit tube dispenser";
+        name = Tt.obj_machinery_pipedispenser_disposal_transit_tube.Text;
         icon = Dm.resource("icons/obj/machines/lathes.dmi");
         icon_state = "pipe_d";
         density = 1;
-        desc = "Dispenses pipes that will move beings around.";
+        desc = Tt.obj_machinery_pipedispenser_disposal_transit_tube__desc.Text;
         category = 2;
     }
 }
@@ -7491,13 +7492,13 @@ public partial class obj_machinery_porta_turret
     // tg: code/game/machinery/porta_turret/portable_turret.dm:28
     public obj_machinery_porta_turret()
     {
-        name = "turret";
+        name = Tt.obj_machinery_porta_turret.Text;
         icon = Dm.resource("icons/obj/weapons/turrets.dmi");
         icon_state = "turretCover";
         layer = 3;
         invisibility = 60;
         density = 1;
-        desc = "A covered turret that shoots at its enemies.";
+        desc = Tt.obj_machinery_porta_turret__desc.Text;
         power_channel = 1;
         idle_power_usage = 15.000001f;
         max_integrity = 160;
@@ -7539,7 +7540,7 @@ public partial class obj_machinery_porta_turret_syndicate
         icon_state = "syndie_off";
         base_icon_state = "syndie";
         turret_flags = 84;
-        desc = "A ballistic machine gun auto-turret.";
+        desc = Tt.obj_machinery_porta_turret_syndicate__desc.Text;
     }
 
     // tg: code/game/machinery/porta_turret/portable_turret.dm:772
@@ -7564,7 +7565,7 @@ public partial class obj_machinery_porta_turret_syndicate_energy : obj_machinery
         stun_projectile_sound = Dm.resource("sound/items/weapons/taser.ogg");
         lethal_projectile = typeof(obj_projectile_beam_laser);
         lethal_projectile_sound = Dm.resource("sound/items/weapons/laser.ogg");
-        desc = "An energy blaster auto-turret.";
+        desc = Tt.obj_machinery_porta_turret_syndicate_energy__desc.Text;
         armor_type = typeof(datum_armor_syndicate_turret);
     }
 }
@@ -7586,7 +7587,7 @@ public partial class obj_machinery_porta_turret_syndicate_energy_heavy : obj_mac
         stun_projectile_sound = Dm.resource("sound/items/weapons/taser.ogg");
         lethal_projectile = typeof(obj_projectile_beam_laser_heavylaser);
         lethal_projectile_sound = Dm.resource("sound/items/weapons/lasercannonfire.ogg");
-        desc = "An energy blaster auto-turret.";
+        desc = Tt.obj_machinery_porta_turret_syndicate_energy_heavy__desc.Text;
     }
 }
 
@@ -7616,14 +7617,14 @@ public partial class obj_machinery_porta_turret_syndicate_energy_cybersun : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:348
     public obj_machinery_porta_turret_syndicate_energy_cybersun()
     {
-        name = Dm.text("\\improper Cybersun Plasma Auto-turret");
+        name = Tt.obj_machinery_porta_turret_syndicate_energy_cybersun.Text;
         icon_state = "red_lethal";
         base_icon_state = "red";
         stun_projectile = typeof(obj_projectile_energy_electrode);
         stun_projectile_sound = Dm.resource("sound/items/weapons/taser.ogg");
         lethal_projectile = typeof(obj_projectile_beam_laser_cybersun);
         lethal_projectile_sound = Dm.resource("sound/items/weapons/lasercannonfire.ogg");
-        desc = "An energy gun auto-turret with Cybersun branding. It fires high-energy plasma beams that do a lot of damage, but it can be fairly slow.";
+        desc = Tt.obj_machinery_porta_turret_syndicate_energy_cybersun__desc.Text;
         armor_type = typeof(datum_armor_syndicate_shuttle);
         scan_range = 6;
         shot_delay = 50;
@@ -7713,7 +7714,7 @@ public partial class obj_machinery_porta_turret_syndicate_donk : obj_machinery_p
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:320
     public obj_machinery_porta_turret_syndicate_donk()
     {
-        name = Dm.text("\\improper Donk Co. Defense Turret");
+        name = Tt.obj_machinery_porta_turret_syndicate_donk.Text;
         icon_state = "donk_lethal";
         max_integrity = 120;
         base_icon_state = "donk";
@@ -7721,7 +7722,7 @@ public partial class obj_machinery_porta_turret_syndicate_donk : obj_machinery_p
         lethal_projectile = typeof(obj_projectile_bullet_c9mm_blunttip);
         lethal_projectile_sound = Dm.resource("sound/items/weapons/gun/pistol/shot.ogg");
         stun_projectile_sound = Dm.resource("sound/items/weapons/gun/pistol/shot.ogg");
-        desc = "A ballistic machine gun auto-turret with Donk Co. branding. It uses 9mm rounds.";
+        desc = Tt.obj_machinery_porta_turret_syndicate_donk__desc.Text;
         armor_type = typeof(datum_armor_donk_turret);
         scan_range = 6;
         shot_delay = 10;
@@ -7735,8 +7736,8 @@ public partial class obj_machinery_porta_turret_syndicate_teleport : obj_machine
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:761
     public obj_machinery_porta_turret_syndicate_teleport()
     {
-        name = "displacement turret";
-        desc = "A ballistic machine gun auto-turret that fires bluespace bullets.";
+        name = Tt.obj_machinery_porta_turret_syndicate_teleport.Text;
+        desc = Tt.obj_machinery_porta_turret_syndicate_teleport__desc.Text;
         lethal_projectile = typeof(obj_projectile_magic_teleport_bluespace);
         stun_projectile = typeof(obj_projectile_magic_teleport_bluespace);
     }
@@ -7756,7 +7757,7 @@ public partial class obj_machinery_porta_turret_syndicate_vehicle_turret : obj_m
     // tg: code/modules/vehicles/atv.dm:40
     public obj_machinery_porta_turret_syndicate_vehicle_turret()
     {
-        name = "mounted turret";
+        name = Tt.obj_machinery_porta_turret_syndicate_vehicle_turret.Text;
         scan_range = 7;
         density = 0;
     }
@@ -7781,8 +7782,8 @@ public partial class obj_machinery_porta_turret_aux_base
     // tg: code/game/machinery/porta_turret/portable_turret.dm:896
     public obj_machinery_porta_turret_aux_base()
     {
-        name = "perimeter defense turret";
-        desc = "A plasma beam turret calibrated to defend outposts against non-humanoid fauna. It is more effective when exposed to the environment.";
+        name = Tt.obj_machinery_porta_turret_aux_base.Text;
+        desc = Tt.obj_machinery_porta_turret_aux_base__desc.Text;
         installation = null;
         uses_stored = 0;
         lethal_projectile = typeof(obj_projectile_plasma_turret);
@@ -7837,8 +7838,8 @@ public partial class obj_machinery_porta_turret_centcom_shuttle_weak : obj_machi
     {
         max_integrity = 120;
         integrity_failure = 0.5f;
-        name = "Old Laser Turret";
-        desc = "A turret built with substandard parts and run down further with age. Still capable of delivering lethal lasers to the odd space carp, but not much else.";
+        name = Tt.obj_machinery_porta_turret_centcom_shuttle_weak.Text;
+        desc = Tt.obj_machinery_porta_turret_centcom_shuttle_weak__desc.Text;
         stun_projectile = typeof(obj_projectile_beam_weak_penetrator);
         lethal_projectile = typeof(obj_projectile_beam_weak_penetrator);
     }
@@ -7858,7 +7859,7 @@ public partial class obj_machinery_porta_turret_centcom_shuttle_weak_mining : ob
     // tg: code/game/machinery/porta_turret/portable_turret.dm:955
     public obj_machinery_porta_turret_centcom_shuttle_weak_mining()
     {
-        name = "Old Mining Turret";
+        name = Tt.obj_machinery_porta_turret_centcom_shuttle_weak_mining.Text;
         lethal_projectile = typeof(obj_projectile_kinetic_miner);
         lethal_projectile_sound = Dm.resource("sound/items/weapons/kinetic_accel.ogg");
         stun_projectile = typeof(obj_projectile_kinetic_miner);
@@ -7921,10 +7922,10 @@ public partial class obj_machinery_porta_turret_construct
     // tg: code/game/machinery/porta_turret/portable_turret_construct.dm:12
     public obj_machinery_porta_turret_construct()
     {
-        name = "turret frame";
+        name = Tt.obj_machinery_porta_turret_construct.Text;
         icon = Dm.resource("icons/obj/weapons/turrets.dmi");
         icon_state = "turret_frame";
-        desc = "An unfinished covered turret frame.";
+        desc = Tt.obj_machinery_porta_turret_construct__desc.Text;
         anchored = 0;
         density = 1;
         obj_flags = 24;
@@ -7948,7 +7949,7 @@ public partial class obj_machinery_porta_turret_cover
     // tg: code/game/machinery/porta_turret/portable_turret_cover.dm:7
     public obj_machinery_porta_turret_cover()
     {
-        name = "turret";
+        name = Tt.obj_machinery_porta_turret_cover.Text;
         icon = Dm.resource("icons/obj/weapons/turrets.dmi");
         icon_state = "turretCover";
         layer = 3.6f;
@@ -7969,8 +7970,8 @@ public partial class obj_machinery_satellite
     // tg: code/game/machinery/satellite/satellite.dm:2
     public obj_machinery_satellite()
     {
-        name = Dm.text("\\improper Defunct Satellite");
-        desc = "";
+        name = Tt.obj_machinery_satellite.Text;
+        desc = Tt.obj_machinery_satellite__desc.Text;
         icon = Dm.resource("icons/obj/machines/satellite.dmi");
         icon_state = "sat_inactive";
         base_icon_state = "sat";
@@ -7990,8 +7991,8 @@ public partial class obj_machinery_satellite_meteor_shield
     // tg: code/modules/station_goals/meteor_shield.dm:61
     public obj_machinery_satellite_meteor_shield()
     {
-        name = Dm.text("\\improper Meteor Shield Satellite");
-        desc = "A meteor point-defense satellite.";
+        name = Tt.obj_machinery_satellite_meteor_shield.Text;
+        desc = Tt.obj_machinery_satellite_meteor_shield__desc.Text;
         mode = "M-SHIELD";
     }
 }
@@ -8044,9 +8045,9 @@ public partial class obj_machinery_telecomms_bus
     // tg: code/game/machinery/telecomms/machines/bus.dm:12
     public obj_machinery_telecomms_bus()
     {
-        name = "bus mainframe";
+        name = Tt.obj_machinery_telecomms_bus.Text;
         icon_state = "bus";
-        desc = "A mighty piece of hardware used to send massive amounts of data quickly.";
+        desc = Tt.obj_machinery_telecomms_bus__desc.Text;
         telecomms_type = typeof(obj_machinery_telecomms_bus);
         density = 1;
         idle_power_usage = 1;
@@ -8082,7 +8083,7 @@ public partial class obj_machinery_telecomms_bus_preset_one_birdstation : obj_ma
     // tg: code/game/machinery/telecomms/machines/bus.dm:86
     public obj_machinery_telecomms_bus_preset_one_birdstation()
     {
-        name = "Bus";
+        name = Tt.obj_machinery_telecomms_bus_preset_one_birdstation.Text;
     }
 
     // tg: code/game/machinery/telecomms/machines/bus.dm:87
@@ -8164,9 +8165,9 @@ public partial class obj_machinery_telecomms_relay
     // tg: code/game/machinery/telecomms/machines/relay.dm:10
     public obj_machinery_telecomms_relay()
     {
-        name = "telecommunication relay";
+        name = Tt.obj_machinery_telecomms_relay.Text;
         icon_state = "relay";
-        desc = "A mighty piece of hardware used to send massive amounts of data far away.";
+        desc = Tt.obj_machinery_telecomms_relay__desc.Text;
         telecomms_type = typeof(obj_machinery_telecomms_relay);
         density = 1;
         idle_power_usage = 1;
@@ -8290,9 +8291,9 @@ public partial class obj_machinery_telecomms_server
     // tg: code/game/machinery/telecomms/machines/server.dm:10
     public obj_machinery_telecomms_server()
     {
-        name = "telecommunication server";
+        name = Tt.obj_machinery_telecomms_server.Text;
         icon_state = "comm_server";
-        desc = "A machine used to store data and network statistics.";
+        desc = Tt.obj_machinery_telecomms_server__desc.Text;
         telecomms_type = typeof(obj_machinery_telecomms_server);
         density = 1;
         idle_power_usage = 1;
@@ -8484,9 +8485,9 @@ public partial class obj_machinery_telecomms_allinone
     // tg: code/game/machinery/telecomms/machines/allinone.dm:6
     public obj_machinery_telecomms_allinone()
     {
-        name = "telecommunications mainframe";
+        name = Tt.obj_machinery_telecomms_allinone.Text;
         icon_state = "comm_server";
-        desc = "A compact machine used for portable subspace telecommunications processing.";
+        desc = Tt.obj_machinery_telecomms_allinone__desc.Text;
         density = 1;
         use_power = 0;
         idle_power_usage = 0;
@@ -8500,8 +8501,8 @@ public partial class obj_machinery_telecomms_allinone_nuclear : obj_machinery_te
     // tg: code/game/machinery/telecomms/machines/allinone.dm:59
     public obj_machinery_telecomms_allinone_nuclear()
     {
-        name = "advanced telecommunications mainframe";
-        desc = "A modified mainframe that allows for the processing of priority syndicate subspace telecommunications.";
+        name = Tt.obj_machinery_telecomms_allinone_nuclear.Text;
+        desc = Tt.obj_machinery_telecomms_allinone_nuclear__desc.Text;
         syndicate = 1;
     }
 
@@ -8531,9 +8532,9 @@ public partial class obj_machinery_telecomms_broadcaster
     // tg: code/game/machinery/telecomms/machines/broadcaster.dm:13
     public obj_machinery_telecomms_broadcaster()
     {
-        name = "subspace broadcaster";
+        name = Tt.obj_machinery_telecomms_broadcaster.Text;
         icon_state = "broadcaster";
-        desc = "A dish-shaped machine used to broadcast processed subspace signals.";
+        desc = Tt.obj_machinery_telecomms_broadcaster__desc.Text;
         telecomms_type = typeof(obj_machinery_telecomms_broadcaster);
         density = 1;
         idle_power_usage = 1;
@@ -8567,7 +8568,7 @@ public partial class obj_machinery_telecomms_broadcaster_preset_left_birdstation
     // tg: code/game/machinery/telecomms/machines/broadcaster.dm:92
     public obj_machinery_telecomms_broadcaster_preset_left_birdstation()
     {
-        name = "Broadcaster";
+        name = Tt.obj_machinery_telecomms_broadcaster_preset_left_birdstation.Text;
     }
 }
 
@@ -8597,9 +8598,9 @@ public partial class obj_machinery_telecomms_hub
     // tg: code/game/machinery/telecomms/machines/hub.dm:11
     public obj_machinery_telecomms_hub()
     {
-        name = "telecommunication hub";
+        name = Tt.obj_machinery_telecomms_hub.Text;
         icon_state = "hub";
-        desc = "A mighty piece of hardware used to send/receive massive amounts of data.";
+        desc = Tt.obj_machinery_telecomms_hub__desc.Text;
         telecomms_type = typeof(obj_machinery_telecomms_hub);
         density = 1;
         idle_power_usage = 1;
@@ -8641,8 +8642,8 @@ public partial class obj_machinery_telecomms_message_server
     // tg: code/game/machinery/telecomms/machines/message_server.dm:82
     public obj_machinery_telecomms_message_server()
     {
-        name = "Messaging Server";
-        desc = "A machine that processes and routes PDA and request console messages.";
+        name = Tt.obj_machinery_telecomms_message_server.Text;
+        desc = Tt.obj_machinery_telecomms_message_server__desc.Text;
         icon_state = "message_server";
         telecomms_type = typeof(obj_machinery_telecomms_message_server);
         density = 1;
@@ -8688,9 +8689,9 @@ public partial class obj_machinery_telecomms_processor
     // tg: code/game/machinery/telecomms/machines/processor.dm:9
     public obj_machinery_telecomms_processor()
     {
-        name = "processor unit";
+        name = Tt.obj_machinery_telecomms_processor.Text;
         icon_state = "processor";
-        desc = "This machine is used to process large quantities of information.";
+        desc = Tt.obj_machinery_telecomms_processor__desc.Text;
         telecomms_type = typeof(obj_machinery_telecomms_processor);
         density = 1;
         idle_power_usage = 1;
@@ -8724,7 +8725,7 @@ public partial class obj_machinery_telecomms_processor_preset_one_birdstation : 
     // tg: code/game/machinery/telecomms/machines/processor.dm:65
     public obj_machinery_telecomms_processor_preset_one_birdstation()
     {
-        name = "Processor";
+        name = Tt.obj_machinery_telecomms_processor_preset_one_birdstation.Text;
     }
 }
 
@@ -8792,9 +8793,9 @@ public partial class obj_machinery_telecomms_receiver
     // tg: code/game/machinery/telecomms/machines/receiver.dm:9
     public obj_machinery_telecomms_receiver()
     {
-        name = "subspace receiver";
+        name = Tt.obj_machinery_telecomms_receiver.Text;
         icon_state = "broadcast receiver";
-        desc = "This machine has a dish-like shape and green lights. It is designed to detect and process subspace radio activity.";
+        desc = Tt.obj_machinery_telecomms_receiver__desc.Text;
         telecomms_type = typeof(obj_machinery_telecomms_receiver);
         density = 1;
         idle_power_usage = 5;
@@ -8829,7 +8830,7 @@ public partial class obj_machinery_telecomms_receiver_preset_left_birdstation : 
     // tg: code/game/machinery/telecomms/machines/receiver.dm:78
     public obj_machinery_telecomms_receiver_preset_left_birdstation()
     {
-        name = "Receiver";
+        name = Tt.obj_machinery_telecomms_receiver_preset_left_birdstation.Text;
     }
 
     // tg: code/game/machinery/telecomms/machines/receiver.dm:79
@@ -8869,7 +8870,7 @@ public partial class obj_machinery_blackbox_recorder
     // tg: code/game/machinery/telecomms/machines/message_server.dm:3
     public obj_machinery_blackbox_recorder()
     {
-        name = "Blackbox Recorder";
+        name = Tt.obj_machinery_blackbox_recorder.Text;
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
         icon_state = "blackbox";
         density = 1;
@@ -8890,7 +8891,7 @@ public partial class obj_machinery_puzzle
     // tg: code/game/objects/items/puzzle_pieces.dm:315
     public obj_machinery_puzzle()
     {
-        name = "abstract puzzle gizmo";
+        name = Tt.obj_machinery_puzzle.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         resistance_flags = 99;
     }
@@ -8903,8 +8904,8 @@ public partial class obj_machinery_puzzle_button
     // tg: code/game/objects/items/puzzle_pieces.dm:351
     public obj_machinery_puzzle_button()
     {
-        name = "control panel";
-        desc = "A panel that controls something nearby. I'm sure it being covered in hazard stripes is fine.";
+        name = Tt.obj_machinery_puzzle_button.Text;
+        desc = Tt.obj_machinery_puzzle_button__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "lockdown0";
         base_icon_state = "lockdown";
@@ -8977,8 +8978,8 @@ public partial class obj_machinery_puzzle_button_meatderelict
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80
     public obj_machinery_puzzle_button_meatderelict()
     {
-        name = "lockdown panel";
-        desc = "A panel that controls the lockdown of this outpost.";
+        name = Tt.obj_machinery_puzzle_button_meatderelict.Text;
+        desc = Tt.obj_machinery_puzzle_button_meatderelict__desc.Text;
         id = "md_prevault";
     }
 }
@@ -8990,8 +8991,8 @@ public partial class obj_machinery_puzzle_keycardpad
     // tg: code/game/objects/items/puzzle_pieces.dm:372
     public obj_machinery_puzzle_keycardpad()
     {
-        name = "keycard panel";
-        desc = "A panel that controls something nearby. Accepts keycards.";
+        name = Tt.obj_machinery_puzzle_keycardpad.Text;
+        desc = Tt.obj_machinery_puzzle_keycardpad__desc.Text;
         icon_state = "keycardpad0";
         base_icon_state = "keycardpad";
     }
@@ -9068,8 +9069,8 @@ public partial class obj_machinery_puzzle_password
     // tg: code/game/objects/items/puzzle_pieces.dm:395
     public obj_machinery_puzzle_password()
     {
-        name = "password panel";
-        desc = "A panel that controls something nearby. This one requires a (case-sensitive) password, and it's not \"Swordfish\".";
+        name = Tt.obj_machinery_puzzle_password.Text;
+        desc = Tt.obj_machinery_puzzle_password__desc.Text;
         icon_state = "passpad0";
         base_icon_state = "passpad";
     }
@@ -9144,7 +9145,7 @@ public partial class obj_machinery_puzzle_password_pin
     // tg: code/game/objects/items/puzzle_pieces.dm:432
     public obj_machinery_puzzle_password_pin()
     {
-        desc = "A panel that controls something nearby. This one requires a PIN password, so let's start by typing in 1234...";
+        desc = Tt.obj_machinery_puzzle_password_pin__desc.Text;
         tgui_text = "Please enter the PIN code.";
         tgui_title = "What's the PIN code?";
         input_max_len_is_pass = 1;
@@ -9238,8 +9239,8 @@ public partial class obj_machinery_implantchair
     // tg: code/game/objects/items/implants/implantchair.dm:2
     public obj_machinery_implantchair()
     {
-        name = "mindshield implanter";
-        desc = "Used to implant occupants with mindshield implants.";
+        name = Tt.obj_machinery_implantchair.Text;
+        desc = Tt.obj_machinery_implantchair__desc.Text;
         icon = Dm.resource("icons/obj/machines/implant_chair.dmi");
         icon_state = "implantchair";
         density = 1;
@@ -9255,8 +9256,8 @@ public partial class obj_machinery_implantchair_genepurge
     // tg: code/game/objects/items/implants/implantchair.dm:157
     public obj_machinery_implantchair_genepurge()
     {
-        name = "Genetic purifier";
-        desc = "Used to purge a human genome of foreign influences.";
+        name = Tt.obj_machinery_implantchair_genepurge.Text;
+        desc = Tt.obj_machinery_implantchair_genepurge__desc.Text;
         special = 1;
         special_name = "Purge genome";
         injection_cooldown = 0;
@@ -9274,8 +9275,8 @@ public partial class obj_machinery_implantchair_brainwash
     // tg: code/game/objects/items/implants/implantchair.dm:174
     public obj_machinery_implantchair_brainwash()
     {
-        name = "Neural Imprinter";
-        desc = "Used to <s>indoctrinate</s> rehabilitate hardened recidivists.";
+        name = Tt.obj_machinery_implantchair_brainwash.Text;
+        desc = Tt.obj_machinery_implantchair_brainwash__desc.Text;
         special_name = "Imprint";
         injection_cooldown = 3000;
         auto_inject = 0;
@@ -9298,8 +9299,8 @@ public partial class obj_machinery_trading_card_holder
     // tg: code/game/objects/items/tcg/tcg_machines.dm:9
     public obj_machinery_trading_card_holder()
     {
-        name = "card slot";
-        desc = "A slot for placing Tactical Game Cards.";
+        name = Tt.obj_machinery_trading_card_holder.Text;
+        desc = Tt.obj_machinery_trading_card_holder__desc.Text;
         icon = Dm.resource("icons/obj/toys/tcgmisc.dmi");
         icon_state = "card_holder_inactive";
         use_power = 0;
@@ -9330,8 +9331,8 @@ public partial class obj_machinery_trading_card_button
     // tg: code/game/objects/items/tcg/tcg_machines.dm:290
     public obj_machinery_trading_card_button()
     {
-        name = "mana control panel";
-        desc = "A set of buttons that lets you keep track of your mana when playing Tactical Game Cards.";
+        name = Tt.obj_machinery_trading_card_button.Text;
+        desc = Tt.obj_machinery_trading_card_button__desc.Text;
         icon = Dm.resource("icons/obj/toys/tcgmisc.dmi");
         icon_state = "mana_buttons";
         use_power = 0;
@@ -9345,8 +9346,8 @@ public partial class obj_machinery_trading_card_button_health
     // tg: code/game/objects/items/tcg/tcg_machines.dm:365
     public obj_machinery_trading_card_button_health()
     {
-        name = "life control panel";
-        desc = "A set of buttons that lets you keep track of your life shards when playing Tactical Game Cards.";
+        name = Tt.obj_machinery_trading_card_button_health.Text;
+        desc = Tt.obj_machinery_trading_card_button_health__desc.Text;
         icon_state = "health_buttons";
         display_panel_type = typeof(obj_effect_trading_card_panel_health);
         panel_offset_x = -1;
@@ -9377,8 +9378,8 @@ public partial class obj_machinery_deployable_turret
     // tg: code/game/objects/structures/deployable_turret.dm:5
     public obj_machinery_deployable_turret()
     {
-        name = "machine gun turret";
-        desc = "While the trigger is held down, this gun will redistribute recoil to allow its user to easily shift targets.";
+        name = Tt.obj_machinery_deployable_turret.Text;
+        desc = Tt.obj_machinery_deployable_turret__desc.Text;
         icon = Dm.resource("icons/obj/weapons/turrets.dmi");
         icon_state = "machinegun";
         can_buckle = 1;
@@ -9397,7 +9398,7 @@ public partial class obj_machinery_deployable_turret_ultimate
     // tg: code/game/objects/structures/deployable_turret.dm:204
     public obj_machinery_deployable_turret_ultimate()
     {
-        name = "Infinity Gun";
+        name = Tt.obj_machinery_deployable_turret_ultimate.Text;
         view_range = 12;
     }
 }
@@ -9409,8 +9410,8 @@ public partial class obj_machinery_deployable_turret_hmg : obj_machinery_deploya
     // tg: code/game/objects/structures/deployable_turret.dm:215
     public obj_machinery_deployable_turret_hmg()
     {
-        name = "heavy machine gun turret";
-        desc = "A heavy caliber machine gun commonly used by Nanotrasen forces, famed for its ability to give people on the receiving end more holes than normal.";
+        name = Tt.obj_machinery_deployable_turret_hmg.Text;
+        desc = Tt.obj_machinery_deployable_turret_hmg__desc.Text;
         icon_state = "hmg";
         max_integrity = 250;
         projectile_type = typeof(obj_projectile_bullet_manned_turret_hmg);
@@ -9432,8 +9433,8 @@ public partial class obj_machinery_deployable_turret_naval_cannon : obj_machiner
     // tg: code/modules/awaymissions/mission_code/heretic/naval_cannon.dm:2
     public obj_machinery_deployable_turret_naval_cannon()
     {
-        name = "Bofors Naval Cannon";
-        desc = "A naval cannon of some variety, it probably won't feel good to be on the other end of this thing.";
+        name = Tt.obj_machinery_deployable_turret_naval_cannon.Text;
+        desc = Tt.obj_machinery_deployable_turret_naval_cannon__desc.Text;
         icon = Dm.resource("icons/obj/weapons/naval_cannon.dmi");
         icon_state = "turret_bofors";
         max_integrity = 5000;
@@ -9466,8 +9467,8 @@ public partial class obj_machinery_shower
     // tg: code/game/objects/structures/shower.dm:30
     public obj_machinery_shower()
     {
-        name = "shower";
-        desc = "The HS-452. Installed in the 2550s by the Nanotrasen Hygiene Division, now with 2560 lead compliance! Passively replenishes itself with water when not in use.";
+        name = Tt.obj_machinery_shower.Text;
+        desc = Tt.obj_machinery_shower__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "shower";
         density = 0;
@@ -9589,8 +9590,8 @@ public partial class obj_machinery_abductor_console
     // tg: code/modules/antagonists/abductor/machinery/console.dm:16
     public obj_machinery_abductor_console()
     {
-        name = "abductor console";
-        desc = "Ship command center.";
+        name = Tt.obj_machinery_abductor_console.Text;
+        desc = Tt.obj_machinery_abductor_console__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "console";
         density = 1;
@@ -9615,8 +9616,8 @@ public partial class obj_machinery_abductor_gland_dispenser
     // tg: code/modules/antagonists/abductor/machinery/dispenser.dm:2
     public obj_machinery_abductor_gland_dispenser()
     {
-        name = "replacement organ storage";
-        desc = "A tank filled with replacement organs.";
+        name = Tt.obj_machinery_abductor_gland_dispenser.Text;
+        desc = Tt.obj_machinery_abductor_gland_dispenser__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "dispenser";
         density = 1;
@@ -9639,8 +9640,8 @@ public partial class obj_machinery_abductor_experiment
     // tg: code/modules/antagonists/abductor/machinery/experiment.dm:2
     public obj_machinery_abductor_experiment()
     {
-        name = "experimentation machine";
-        desc = "A large man-sized tube sporting a complex array of surgical machinery.";
+        name = Tt.obj_machinery_abductor_experiment.Text;
+        desc = Tt.obj_machinery_abductor_experiment__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "experiment-open";
         density = 0;
@@ -9659,8 +9660,8 @@ public partial class obj_machinery_abductor_pad
     // tg: code/modules/antagonists/abductor/machinery/pad.dm:2
     public obj_machinery_abductor_pad()
     {
-        name = "Alien Telepad";
-        desc = "Use this to transport to and from the humans' habitat.";
+        name = Tt.obj_machinery_abductor_pad.Text;
+        desc = Tt.obj_machinery_abductor_pad__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "alien-pad-idle";
     }
@@ -9695,8 +9696,8 @@ public partial class obj_machinery_nuclearbomb
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_bomb/_nuclear_bomb.dm:7
     public obj_machinery_nuclearbomb()
     {
-        name = "nuclear fission explosive";
-        desc = "You probably shouldn't stick around to see if this is armed.";
+        name = Tt.obj_machinery_nuclearbomb.Text;
+        desc = Tt.obj_machinery_nuclearbomb__desc.Text;
         icon = Dm.resource("icons/obj/machines/nuke.dmi");
         icon_state = "nuclearbomb_base";
         anchored = 0;
@@ -9717,8 +9718,8 @@ public partial class obj_machinery_nuclearbomb_syndicate_bananium
     // tg: code/modules/antagonists/clown_ops/bananium_bomb.dm:2
     public obj_machinery_nuclearbomb_syndicate_bananium()
     {
-        name = "bananium fission explosive";
-        desc = "You probably shouldn't stick around to see if this is armed.";
+        name = Tt.obj_machinery_nuclearbomb_syndicate_bananium.Text;
+        desc = Tt.obj_machinery_nuclearbomb_syndicate_bananium__desc.Text;
         icon_state = "bananiumbomb_base";
         base_icon_state = "bananiumbomb";
     }
@@ -9735,8 +9736,8 @@ public partial class obj_machinery_nuclearbomb_beer
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_bomb/beer_nuke.dm:3
     public obj_machinery_nuclearbomb_beer()
     {
-        name = Dm.text("\\improper Nanotrasen-brand nuclear fission explosive");
-        desc = "One of the more successful achievements of the Nanotrasen Corporate Warfare Division, their nuclear fission explosives are renowned for being cheap to produce and devastatingly effective. Signs explain that though this particular device has been decommissioned, every Nanotrasen station is equipped with an equivalent one, just in case. All Captains carefully guard the disk needed to detonate them - at least, the sign says they do. There seems to be a tap on the back.";
+        name = Tt.obj_machinery_nuclearbomb_beer.Text;
+        desc = Tt.obj_machinery_nuclearbomb_beer__desc.Text;
         proper_bomb = 0;
         is_on_minimap = 0;
     }
@@ -9749,8 +9750,8 @@ public partial class obj_machinery_nuclearbomb_selfdestruct
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_bomb/self_destruct.dm:2
     public obj_machinery_nuclearbomb_selfdestruct()
     {
-        name = "station self-destruct terminal";
-        desc = "For when it all gets too much to bear. Do not taunt.";
+        name = Tt.obj_machinery_nuclearbomb_selfdestruct.Text;
+        desc = Tt.obj_machinery_nuclearbomb_selfdestruct__desc.Text;
         icon = Dm.resource("icons/obj/machines/nuke_terminal.dmi");
         icon_state = "nuclearbomb_base";
         anchored = 1;
@@ -9764,8 +9765,8 @@ public partial class obj_machinery_fugitive_capture
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:4
     public obj_machinery_fugitive_capture()
     {
-        name = "bluespace capture machine";
-        desc = "Much, MUCH bigger on the inside to transport prisoners safely.";
+        name = Tt.obj_machinery_fugitive_capture.Text;
+        desc = Tt.obj_machinery_fugitive_capture__desc.Text;
         icon = Dm.resource("icons/obj/machines/research.dmi");
         icon_state = "bluespace-prison";
         density = 1;
@@ -9781,8 +9782,8 @@ public partial class obj_machinery_fugitive_capture_psyker
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:79
     public obj_machinery_fugitive_capture_psyker()
     {
-        name = "psyker recreation cell";
-        desc = "A repurposed recreation chamber frequently used by psykers, which soothes its user by bombarding them with loud noises and painful stimuli. Repurposed for the storage of prisoners, and should have no (lasting) side effects on non-psykers forced into it.";
+        name = Tt.obj_machinery_fugitive_capture_psyker.Text;
+        desc = Tt.obj_machinery_fugitive_capture_psyker__desc.Text;
     }
 }
 
@@ -9795,8 +9796,8 @@ public partial class obj_machinery_fugitive_locator
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:176
     public obj_machinery_fugitive_locator()
     {
-        name = "Bounty Locator";
-        desc = "Tracks the signatures of bounty targets in your sector. Nobody actually knows what mechanism this thing uses to track its targets. Whether it be bluespace entanglement or a simple RFID implant, this machine will find you who you're looking for no matter where they're hiding.";
+        name = Tt.obj_machinery_fugitive_locator.Text;
+        desc = Tt.obj_machinery_fugitive_locator__desc.Text;
         icon = Dm.resource("icons/obj/machines/dominator.dmi");
         icon_state = "dominator-Purple";
         density = 1;
@@ -9817,9 +9818,9 @@ public partial class obj_machinery_doomsday_device
     public obj_machinery_doomsday_device()
     {
         icon = Dm.resource("icons/obj/machines/nuke_terminal.dmi");
-        name = "doomsday device";
+        name = Tt.obj_machinery_doomsday_device.Text;
         icon_state = "nuclearbomb_base";
-        desc = "A weapon which disintegrates all organic life in a large area.";
+        desc = Tt.obj_machinery_doomsday_device__desc.Text;
         density = 1;
         verb_exclaim = "blares";
         use_power = 0;
@@ -9843,7 +9844,7 @@ public partial class obj_machinery_ai_voicechanger
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:962
     public obj_machinery_ai_voicechanger()
     {
-        name = "Voice Changer";
+        name = Tt.obj_machinery_ai_voicechanger.Text;
         icon = Dm.resource("icons/obj/machines/nuke_terminal.dmi");
         icon_state = "nuclearbomb_base";
     }
@@ -9860,8 +9861,8 @@ public partial class obj_machinery_shuttle_scrambler
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:4
     public obj_machinery_shuttle_scrambler()
     {
-        name = "Data Siphon";
-        desc = "This heap of machinery steals credits and data from unprotected systems and locks down cargo shuttles.";
+        name = Tt.obj_machinery_shuttle_scrambler.Text;
+        desc = Tt.obj_machinery_shuttle_scrambler__desc.Text;
         icon = Dm.resource("icons/obj/machines/dominator.dmi");
         icon_state = "dominator";
         density = 1;
@@ -9877,8 +9878,8 @@ public partial class obj_machinery_loot_locator
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:124
     public obj_machinery_loot_locator()
     {
-        name = "Booty Locator";
-        desc = "This sophisticated machine scans the nearby space for items of value.";
+        name = Tt.obj_machinery_loot_locator.Text;
+        desc = Tt.obj_machinery_loot_locator__desc.Text;
         icon = Dm.resource("icons/obj/machines/research.dmi");
         icon_state = "tdoppler";
         density = 1;
@@ -9918,8 +9919,8 @@ public partial class obj_machinery_airalarm
     // tg: code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:4
     public obj_machinery_airalarm()
     {
-        name = "air alarm";
-        desc = "A machine that monitors atmosphere levels. Goes off if the area is dangerous.";
+        name = Tt.obj_machinery_airalarm.Text;
+        desc = Tt.obj_machinery_airalarm__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "alarmp";
         idle_power_usage = 5;
@@ -10018,8 +10019,8 @@ public partial class obj_machinery_hypertorus
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:97
     public obj_machinery_hypertorus()
     {
-        name = "hypertorus_core";
-        desc = "hypertorus_core";
+        name = Tt.obj_machinery_hypertorus.Text;
+        desc = Tt.obj_machinery_hypertorus__desc.Text;
         icon = Dm.resource("icons/obj/machines/atmospherics/hypertorus.dmi");
         icon_state = "core";
         base_icon_state = "core";
@@ -10042,8 +10043,8 @@ public partial class obj_machinery_hypertorus_interface
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:138
     public obj_machinery_hypertorus_interface()
     {
-        name = Dm.text("\\improper HFR interface");
-        desc = "Interface for the HFR to control the flow of the reaction.";
+        name = Tt.obj_machinery_hypertorus_interface.Text;
+        desc = Tt.obj_machinery_hypertorus_interface__desc.Text;
         icon_state = "interface";
         base_icon_state = "interface";
         circuit = typeof(obj_item_circuitboard_machine_HFR_interface);
@@ -10057,8 +10058,8 @@ public partial class obj_machinery_hypertorus_corner : obj_machinery_hypertorus
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:382
     public obj_machinery_hypertorus_corner()
     {
-        name = Dm.text("\\improper HFR corner");
-        desc = "Structural piece of the machine.";
+        name = Tt.obj_machinery_hypertorus_corner.Text;
+        desc = Tt.obj_machinery_hypertorus_corner__desc.Text;
         icon_state = "corner";
         base_icon_state = "corner";
         circuit = typeof(obj_item_circuitboard_machine_HFR_corner);
@@ -10084,7 +10085,7 @@ public partial class obj_machinery_cryo_cell
     // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:69
     public obj_machinery_cryo_cell()
     {
-        name = "cryo cell";
+        name = Tt.obj_machinery_cryo_cell.Text;
         icon = Dm.resource("icons/obj/medical/cryogenics.dmi");
         icon_state = "pod-off";
         density = 1;
@@ -10129,7 +10130,7 @@ public partial class obj_machinery_portable_atmospherics
     // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:4
     public obj_machinery_portable_atmospherics()
     {
-        name = "portable_atmospherics";
+        name = Tt.obj_machinery_portable_atmospherics.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/atmos.dmi");
         use_power = 0;
         max_integrity = 250;
@@ -10154,8 +10155,8 @@ public partial class obj_machinery_portable_atmospherics_scrubber
     // tg: code/modules/atmospherics/machinery/portable/scrubber.dm:2
     public obj_machinery_portable_atmospherics_scrubber()
     {
-        name = "portable air scrubber";
-        desc = "A portable variant of the station scrubbers, capable of filtering gas from the air around it or inserted tank. May also be wrenched into a port.";
+        name = Tt.obj_machinery_portable_atmospherics_scrubber.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_scrubber__desc.Text;
         icon_state = "scrubber";
         density = 1;
         max_integrity = 250;
@@ -10179,8 +10180,8 @@ public partial class obj_machinery_portable_atmospherics_scrubber_bluespace
     // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:3
     public obj_machinery_portable_atmospherics_scrubber_bluespace()
     {
-        name = "portable bluespace scrubber";
-        desc = "A portable variant of the station scrubbers, capable of filtering gas from the air around it or inserted tank. May also be linked with bluespace gas receivers.";
+        name = Tt.obj_machinery_portable_atmospherics_scrubber_bluespace.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_scrubber_bluespace__desc.Text;
         icon_state = "bluespace_scrubber";
     }
 }
@@ -10194,7 +10195,7 @@ public partial class obj_machinery_portable_atmospherics_scrubber_huge
     // tg: code/modules/atmospherics/machinery/portable/scrubber.dm:202
     public obj_machinery_portable_atmospherics_scrubber_huge()
     {
-        name = "huge air scrubber";
+        name = Tt.obj_machinery_portable_atmospherics_scrubber_huge.Text;
         icon_state = "hugescrubber";
         anchored = 1;
         active_power_usage = 500;
@@ -10238,8 +10239,8 @@ public partial class obj_machinery_portable_atmospherics_gas_receiver
     // tg: code/modules/atmospherics/machinery/portable/bluespace_scrubber.dm:74
     public obj_machinery_portable_atmospherics_gas_receiver()
     {
-        name = "Bluespace Gas Receiver";
-        desc = "Receive gases from a bluespace portable scrubber.";
+        name = Tt.obj_machinery_portable_atmospherics_gas_receiver.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_gas_receiver__desc.Text;
         icon_state = "bluespace_gas_receiver";
         density = 1;
         max_integrity = 250;
@@ -10273,8 +10274,8 @@ public partial class obj_machinery_portable_atmospherics_canister
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:7
     public obj_machinery_portable_atmospherics_canister()
     {
-        name = "canister";
-        desc = "A canister for the storage of gas.";
+        name = Tt.obj_machinery_portable_atmospherics_canister.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_canister__desc.Text;
         icon = Dm.resource("icons/map_icons/objects.dmi");
         icon_state = "/obj/machinery/portable_atmospherics/canister";
         post_init_icon_state = "";
@@ -10304,8 +10305,8 @@ public partial class obj_machinery_portable_atmospherics_canister_air
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:125
     public obj_machinery_portable_atmospherics_canister_air()
     {
-        name = Dm.text("\\improper Air canister");
-        desc = "Pre-mixed air.";
+        name = Tt.obj_machinery_portable_atmospherics_canister_air.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_canister_air__desc.Text;
         icon_state = "/obj/machinery/portable_atmospherics/canister/air";
         post_init_icon_state = "";
         greyscale_config = typeof(datum_greyscale_config_canister);
@@ -10320,7 +10321,7 @@ public partial class obj_machinery_portable_atmospherics_canister_antinoblium : 
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:133
     public obj_machinery_portable_atmospherics_canister_antinoblium()
     {
-        name = Dm.text("\\improper Anti-Noblium canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_antinoblium.Text;
         gas_type = typeof(datum_gas_antinoblium);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/antinoblium";
@@ -10337,7 +10338,7 @@ public partial class obj_machinery_portable_atmospherics_canister_bz : obj_machi
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:142
     public obj_machinery_portable_atmospherics_canister_bz()
     {
-        name = Dm.text("\\improper BZ canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_bz.Text;
         gas_type = typeof(datum_gas_bz);
         icon_state = "/obj/machinery/portable_atmospherics/canister/bz";
         post_init_icon_state = "";
@@ -10353,7 +10354,7 @@ public partial class obj_machinery_portable_atmospherics_canister_carbon_dioxide
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:150
     public obj_machinery_portable_atmospherics_canister_carbon_dioxide()
     {
-        name = Dm.text("\\improper Carbon dioxide canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_carbon_dioxide.Text;
         gas_type = typeof(datum_gas_carbon_dioxide);
         icon_state = "/obj/machinery/portable_atmospherics/canister/carbon_dioxide";
         post_init_icon_state = "";
@@ -10369,7 +10370,7 @@ public partial class obj_machinery_portable_atmospherics_canister_freon : obj_ma
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:158
     public obj_machinery_portable_atmospherics_canister_freon()
     {
-        name = Dm.text("\\improper Freon canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_freon.Text;
         gas_type = typeof(datum_gas_freon);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/freon";
@@ -10386,7 +10387,7 @@ public partial class obj_machinery_portable_atmospherics_canister_halon : obj_ma
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:167
     public obj_machinery_portable_atmospherics_canister_halon()
     {
-        name = Dm.text("\\improper Halon canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_halon.Text;
         gas_type = typeof(datum_gas_halon);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/halon";
@@ -10403,7 +10404,7 @@ public partial class obj_machinery_portable_atmospherics_canister_healium : obj_
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:176
     public obj_machinery_portable_atmospherics_canister_healium()
     {
-        name = Dm.text("\\improper Healium canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_healium.Text;
         gas_type = typeof(datum_gas_healium);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/healium";
@@ -10420,7 +10421,7 @@ public partial class obj_machinery_portable_atmospherics_canister_helium : obj_m
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:185
     public obj_machinery_portable_atmospherics_canister_helium()
     {
-        name = Dm.text("\\improper Helium canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_helium.Text;
         gas_type = typeof(datum_gas_helium);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/helium";
@@ -10437,7 +10438,7 @@ public partial class obj_machinery_portable_atmospherics_canister_hydrogen : obj
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:194
     public obj_machinery_portable_atmospherics_canister_hydrogen()
     {
-        name = Dm.text("\\improper Hydrogen canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_hydrogen.Text;
         gas_type = typeof(datum_gas_hydrogen);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/hydrogen";
@@ -10454,7 +10455,7 @@ public partial class obj_machinery_portable_atmospherics_canister_miasma : obj_m
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:203
     public obj_machinery_portable_atmospherics_canister_miasma()
     {
-        name = Dm.text("\\improper Miasma canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_miasma.Text;
         gas_type = typeof(datum_gas_miasma);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/miasma";
@@ -10471,7 +10472,7 @@ public partial class obj_machinery_portable_atmospherics_canister_nitrogen : obj
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:212
     public obj_machinery_portable_atmospherics_canister_nitrogen()
     {
-        name = Dm.text("\\improper Nitrogen canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_nitrogen.Text;
         gas_type = typeof(datum_gas_nitrogen);
         icon_state = "/obj/machinery/portable_atmospherics/canister/nitrogen";
         post_init_icon_state = "";
@@ -10487,7 +10488,7 @@ public partial class obj_machinery_portable_atmospherics_canister_nitrous_oxide 
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:220
     public obj_machinery_portable_atmospherics_canister_nitrous_oxide()
     {
-        name = Dm.text("\\improper Nitrous Oxide canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_nitrous_oxide.Text;
         gas_type = typeof(datum_gas_nitrous_oxide);
         icon_state = "/obj/machinery/portable_atmospherics/canister/nitrous_oxide";
         post_init_icon_state = "";
@@ -10503,7 +10504,7 @@ public partial class obj_machinery_portable_atmospherics_canister_nitrium : obj_
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:228
     public obj_machinery_portable_atmospherics_canister_nitrium()
     {
-        name = Dm.text("\\improper Nitrium canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_nitrium.Text;
         gas_type = typeof(datum_gas_nitrium);
         icon_state = "/obj/machinery/portable_atmospherics/canister/nitrium";
         post_init_icon_state = "";
@@ -10519,7 +10520,7 @@ public partial class obj_machinery_portable_atmospherics_canister_nob : obj_mach
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:236
     public obj_machinery_portable_atmospherics_canister_nob()
     {
-        name = Dm.text("\\improper Hyper-Noblium canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_nob.Text;
         gas_type = typeof(datum_gas_hypernoblium);
         icon_state = "/obj/machinery/portable_atmospherics/canister/nob";
         post_init_icon_state = "";
@@ -10535,7 +10536,7 @@ public partial class obj_machinery_portable_atmospherics_canister_oxygen : obj_m
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:244
     public obj_machinery_portable_atmospherics_canister_oxygen()
     {
-        name = Dm.text("\\improper Oxygen canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_oxygen.Text;
         gas_type = typeof(datum_gas_oxygen);
         icon_state = "/obj/machinery/portable_atmospherics/canister/oxygen";
         post_init_icon_state = "";
@@ -10551,7 +10552,7 @@ public partial class obj_machinery_portable_atmospherics_canister_pluoxium : obj
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:252
     public obj_machinery_portable_atmospherics_canister_pluoxium()
     {
-        name = Dm.text("\\improper Pluoxium canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_pluoxium.Text;
         gas_type = typeof(datum_gas_pluoxium);
         icon_state = "/obj/machinery/portable_atmospherics/canister/pluoxium";
         post_init_icon_state = "";
@@ -10567,7 +10568,7 @@ public partial class obj_machinery_portable_atmospherics_canister_proto_nitrate 
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:260
     public obj_machinery_portable_atmospherics_canister_proto_nitrate()
     {
-        name = Dm.text("\\improper Proto-Nitrate canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_proto_nitrate.Text;
         gas_type = typeof(datum_gas_proto_nitrate);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/proto_nitrate";
@@ -10584,7 +10585,7 @@ public partial class obj_machinery_portable_atmospherics_canister_plasma : obj_m
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:269
     public obj_machinery_portable_atmospherics_canister_plasma()
     {
-        name = Dm.text("\\improper Plasma canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_plasma.Text;
         gas_type = typeof(datum_gas_plasma);
         icon_state = "/obj/machinery/portable_atmospherics/canister/plasma";
         post_init_icon_state = "";
@@ -10600,7 +10601,7 @@ public partial class obj_machinery_portable_atmospherics_canister_tritium : obj_
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:277
     public obj_machinery_portable_atmospherics_canister_tritium()
     {
-        name = Dm.text("\\improper Tritium canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_tritium.Text;
         gas_type = typeof(datum_gas_tritium);
         icon_state = "/obj/machinery/portable_atmospherics/canister/tritium";
         post_init_icon_state = "";
@@ -10616,7 +10617,7 @@ public partial class obj_machinery_portable_atmospherics_canister_water_vapor : 
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:285
     public obj_machinery_portable_atmospherics_canister_water_vapor()
     {
-        name = Dm.text("\\improper Water Vapor canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_water_vapor.Text;
         gas_type = typeof(datum_gas_water_vapor);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/water_vapor";
@@ -10633,7 +10634,7 @@ public partial class obj_machinery_portable_atmospherics_canister_zauker : obj_m
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:294
     public obj_machinery_portable_atmospherics_canister_zauker()
     {
-        name = Dm.text("\\improper Zauker canister");
+        name = Tt.obj_machinery_portable_atmospherics_canister_zauker.Text;
         gas_type = typeof(datum_gas_zauker);
         filled = 1;
         icon_state = "/obj/machinery/portable_atmospherics/canister/zauker";
@@ -10650,8 +10651,8 @@ public partial class obj_machinery_portable_atmospherics_canister_fusion_test
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:305
     public obj_machinery_portable_atmospherics_canister_fusion_test()
     {
-        name = "fusion test canister";
-        desc = "Don't be a badmin.";
+        name = Tt.obj_machinery_portable_atmospherics_canister_fusion_test.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_canister_fusion_test__desc.Text;
         temp_limit = 1E+12f;
         pressure_limit = 1E+14f;
     }
@@ -10664,8 +10665,8 @@ public partial class obj_machinery_portable_atmospherics_canister_anesthetic_mix
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:317
     public obj_machinery_portable_atmospherics_canister_anesthetic_mix()
     {
-        name = "Anesthetic mix";
-        desc = "A mixture of N2O and Oxygen";
+        name = Tt.obj_machinery_portable_atmospherics_canister_anesthetic_mix.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_canister_anesthetic_mix__desc.Text;
         icon_state = "/obj/machinery/portable_atmospherics/canister/anesthetic_mix";
         post_init_icon_state = "";
         greyscale_config = typeof(datum_greyscale_config_canister_double_stripe);
@@ -10698,8 +10699,8 @@ public partial class obj_machinery_portable_atmospherics_pipe_scrubber
     // tg: code/modules/atmospherics/machinery/portable/pipe_scrubber.dm:2
     public obj_machinery_portable_atmospherics_pipe_scrubber()
     {
-        name = "pipe scrubber";
-        desc = "A machine for cleaning out pipes of lingering gases. It is a huge tank with a pump attached to it.";
+        name = Tt.obj_machinery_portable_atmospherics_pipe_scrubber.Text;
+        desc = Tt.obj_machinery_portable_atmospherics_pipe_scrubber__desc.Text;
         icon_state = "pipe_scrubber";
         density = 1;
         max_integrity = 250;
@@ -10725,7 +10726,7 @@ public partial class obj_machinery_portable_atmospherics_pump
     // tg: code/modules/atmospherics/machinery/portable/pump.dm:2
     public obj_machinery_portable_atmospherics_pump()
     {
-        name = "portable air pump";
+        name = Tt.obj_machinery_portable_atmospherics_pump.Text;
         icon_state = "siphon";
         density = 1;
         max_integrity = 250;
@@ -10740,7 +10741,7 @@ public partial class obj_machinery_portable_atmospherics_pump_lil_pump
     // tg: code/modules/atmospherics/machinery/portable/pump.dm:175
     public obj_machinery_portable_atmospherics_pump_lil_pump()
     {
-        name = "Lil' Pump";
+        name = Tt.obj_machinery_portable_atmospherics_pump_lil_pump.Text;
     }
 }
 
@@ -10807,8 +10808,8 @@ public partial class obj_machinery_transport_tram_controller
     // tg: code/modules/transport/tram/tram_controller.dm:808
     public obj_machinery_transport_tram_controller()
     {
-        name = "tram controller";
-        desc = "Makes the tram go, or something. Holds the tram's electronics, controls, and maintenance panel. A sticker above the card reader says 'Engineering access only.'";
+        name = Tt.obj_machinery_transport_tram_controller.Text;
+        desc = Tt.obj_machinery_transport_tram_controller__desc.Text;
         icon = Dm.resource("icons/obj/tram/tram_controllers.dmi");
         icon_state = "tram-controller";
         base_icon_state = "tram";
@@ -10861,8 +10862,8 @@ public partial class obj_machinery_transport_tram_controller_tcomms
     // tg: code/modules/transport/tram/tram_controller.dm:1202
     public obj_machinery_transport_tram_controller_tcomms()
     {
-        name = "tram central controller";
-        desc = "This semiconductor is half of the brains controlling the tram and its auxiliary equipment.";
+        name = Tt.obj_machinery_transport_tram_controller_tcomms.Text;
+        desc = Tt.obj_machinery_transport_tram_controller_tcomms__desc.Text;
         icon_state = "home-controller";
         base_icon_state = "home";
         density = 1;
@@ -10883,8 +10884,8 @@ public partial class obj_machinery_transport_destination_sign
     // tg: code/modules/transport/tram/tram_displays.dm:2
     public obj_machinery_transport_destination_sign()
     {
-        name = "destination sign";
-        desc = "A display to show you what direction the tram is travelling.";
+        name = Tt.obj_machinery_transport_destination_sign.Text;
+        desc = Tt.obj_machinery_transport_destination_sign__desc.Text;
         icon = Dm.resource("icons/obj/tram/tram_display.dmi");
         icon_state = "desto_blank";
         base_icon_state = "desto";
@@ -11011,8 +11012,8 @@ public partial class obj_machinery_transport_power_rectifier
     // tg: code/modules/transport/tram/tram_power.dm:2
     public obj_machinery_transport_power_rectifier()
     {
-        name = "tram power rectifier";
-        desc = "An electrical device that converts alternating current (AC) to direct current (DC) for powering the tram.";
+        name = Tt.obj_machinery_transport_power_rectifier.Text;
+        desc = Tt.obj_machinery_transport_power_rectifier__desc.Text;
         icon = Dm.resource("icons/obj/tram/tram_controllers.dmi");
         icon_state = "rectifier";
         idle_power_usage = 1140;
@@ -11043,8 +11044,8 @@ public partial class obj_machinery_transport_crossing_signal
     // tg: code/modules/transport/tram/tram_signals.dm:3
     public obj_machinery_transport_crossing_signal()
     {
-        name = "crossing signal";
-        desc = "Indicates to pedestrians if it's safe to cross the tracks. Connects to sensors down the track.";
+        name = Tt.obj_machinery_transport_crossing_signal.Text;
+        desc = Tt.obj_machinery_transport_crossing_signal__desc.Text;
         icon = Dm.resource("icons/obj/tram/crossing_signal.dmi");
         icon_state = "crossing-inbound";
         base_icon_state = "crossing-inbound";
@@ -11124,10 +11125,10 @@ public partial class obj_machinery_transport_guideway_sensor
     // tg: code/modules/transport/tram/tram_signals.dm:465
     public obj_machinery_transport_guideway_sensor()
     {
-        name = "guideway sensor";
+        name = Tt.obj_machinery_transport_guideway_sensor.Text;
         icon = Dm.resource("icons/obj/tram/tram_sensor.dmi");
         icon_state = "sensor-base";
-        desc = "Uses an infrared beam to detect passing trams. Works when paired with a sensor on the other side of the track.";
+        desc = Tt.obj_machinery_transport_guideway_sensor__desc.Text;
         layer = 10014;
         plane = -6;
         use_power = 0;
@@ -11151,10 +11152,10 @@ public partial class obj_machinery_netpod
     // tg: code/modules/bitrunning/netpod/_netpod.dm:5
     public obj_machinery_netpod()
     {
-        name = "netpod";
+        name = Tt.obj_machinery_netpod.Text;
         base_icon_state = "netpod";
         circuit = typeof(obj_item_circuitboard_machine_netpod);
-        desc = "A link to the netverse. It has an assortment of cables to connect yourself to a virtual domain.";
+        desc = Tt.obj_machinery_netpod__desc.Text;
         icon = Dm.resource("icons/obj/machines/bitrunning.dmi");
         icon_state = "netpod";
         max_integrity = 300;
@@ -11180,9 +11181,9 @@ public partial class obj_machinery_byteforge
     // tg: code/modules/bitrunning/objects/byteforge.dm:2
     public obj_machinery_byteforge()
     {
-        name = "byteforge";
+        name = Tt.obj_machinery_byteforge.Text;
         circuit = typeof(obj_item_circuitboard_machine_byteforge);
-        desc = "A machine used by the quantum server. Quantum code converges here, materializing decrypted assets from the virtual abyss.";
+        desc = Tt.obj_machinery_byteforge__desc.Text;
         icon = Dm.resource("icons/obj/machines/bitrunning.dmi");
         icon_state = "byteforge";
         base_icon_state = "byteforge";
@@ -11220,10 +11221,10 @@ public partial class obj_machinery_quantum_server
     // tg: code/modules/bitrunning/server/_parent.dm:5
     public obj_machinery_quantum_server()
     {
-        name = "quantum server";
+        name = Tt.obj_machinery_quantum_server.Text;
         circuit = typeof(obj_item_circuitboard_machine_quantum_server);
         density = 1;
-        desc = "A hulking computational machine designed to fabricate virtual domains.";
+        desc = Tt.obj_machinery_quantum_server__desc.Text;
         icon = Dm.resource("icons/obj/machines/bitrunning.dmi");
         base_icon_state = "qserver";
         icon_state = "qserver";
@@ -11250,8 +11251,8 @@ public partial class obj_machinery_ctf
     // tg: code/modules/capture_the_flag/ctf_game.dm:10
     public obj_machinery_ctf()
     {
-        name = "CTF Controller";
-        desc = "Used for running friendly games of capture the flag.";
+        name = Tt.obj_machinery_ctf.Text;
+        desc = Tt.obj_machinery_ctf__desc.Text;
         icon = Dm.resource("icons/obj/machines/beacon.dmi");
         icon_state = "syndbeacon";
         density = 1;
@@ -11289,7 +11290,7 @@ public partial class obj_machinery_ctf_spawner_red : obj_machinery_ctf_spawner
     // tg: code/modules/capture_the_flag/ctf_game.dm:52
     public obj_machinery_ctf_spawner_red()
     {
-        name = "Red CTF Controller";
+        name = Tt.obj_machinery_ctf_spawner_red.Text;
         icon_state = "syndbeacon";
         team = "Red";
         team_span = "redteamradio";
@@ -11311,7 +11312,7 @@ public partial class obj_machinery_ctf_spawner_blue : obj_machinery_ctf_spawner
     // tg: code/modules/capture_the_flag/ctf_game.dm:60
     public obj_machinery_ctf_spawner_blue()
     {
-        name = "Blue CTF Controller";
+        name = Tt.obj_machinery_ctf_spawner_blue.Text;
         icon_state = "bluebeacon";
         team = "Blue";
         team_span = "blueteamradio";
@@ -11333,7 +11334,7 @@ public partial class obj_machinery_ctf_spawner_green : obj_machinery_ctf_spawner
     // tg: code/modules/capture_the_flag/ctf_game.dm:68
     public obj_machinery_ctf_spawner_green()
     {
-        name = "Green CTF Controller";
+        name = Tt.obj_machinery_ctf_spawner_green.Text;
         icon_state = "greenbeacon";
         team = "Green";
         team_span = "greenteamradio";
@@ -11355,7 +11356,7 @@ public partial class obj_machinery_ctf_spawner_yellow : obj_machinery_ctf_spawne
     // tg: code/modules/capture_the_flag/ctf_game.dm:76
     public obj_machinery_ctf_spawner_yellow()
     {
-        name = "Yellow CTF Controller";
+        name = Tt.obj_machinery_ctf_spawner_yellow.Text;
         icon_state = "yellowbeacon";
         team = "Yellow";
         team_span = "yellowteamradio";
@@ -11396,7 +11397,7 @@ public partial class obj_machinery_ctf_spawner_medisim_red : obj_machinery_ctf_s
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:40
     public obj_machinery_ctf_spawner_medisim_red()
     {
-        name = Dm.text("\\improper Redfield Data Realizer");
+        name = Tt.obj_machinery_ctf_spawner_medisim_red.Text;
         icon_state = "syndbeacon";
         team = "Red";
         team_span = "redteamradio";
@@ -11417,7 +11418,7 @@ public partial class obj_machinery_ctf_spawner_medisim_blue : obj_machinery_ctf_
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_game.dm:47
     public obj_machinery_ctf_spawner_medisim_blue()
     {
-        name = Dm.text("\\improper Bluesworth Data Realizer");
+        name = Tt.obj_machinery_ctf_spawner_medisim_blue.Text;
         icon_state = "bluebeacon";
         team = "Blue";
         team_span = "blueteamradio";
@@ -11441,8 +11442,8 @@ public partial class obj_machinery_ctf_control_point
     // tg: code/modules/capture_the_flag/ctf_game.dm:346
     public obj_machinery_ctf_control_point()
     {
-        name = "control point";
-        desc = "You should capture this";
+        name = Tt.obj_machinery_ctf_control_point.Text;
+        desc = Tt.obj_machinery_ctf_control_point__desc.Text;
         icon = Dm.resource("icons/obj/machines/dominator.dmi");
         icon_state = "dominator";
     }
@@ -11457,8 +11458,8 @@ public partial class obj_machinery_materials_market
     // tg: code/modules/cargo/materials_market.dm:7
     public obj_machinery_materials_market()
     {
-        name = "galactic materials market";
-        desc = "This machine allows the user to buy and sell sheets of minerals across the system. Prices are known to fluxuate quite often,sometimes even within the same minute. All transactions are final.";
+        name = Tt.obj_machinery_materials_market.Text;
+        desc = Tt.obj_machinery_materials_market__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_materials_market);
         density = 1;
         icon = Dm.resource("icons/obj/economy.dmi");
@@ -11496,8 +11497,8 @@ public partial class obj_machinery_ltsrbt
     // tg: code/modules/cargo/markets/market_telepad.dm:16
     public obj_machinery_ltsrbt()
     {
-        name = "Long-To-Short-Range Bluespace Transceiver";
-        desc = "The LTSRBT is a compact teleportation machine for sending and receiving items both inside and outside the station.\nUsing teleportation frequencies stolen from NT, it is near undetectable.\nEssential for any illegal market operations on NT stations.";
+        name = Tt.obj_machinery_ltsrbt.Text;
+        desc = Tt.obj_machinery_ltsrbt__desc.Text;
         icon = Dm.resource("icons/obj/machines/ltsrbt.dmi");
         icon_state = "ltsrbt_idle";
         base_icon_state = "ltsrbt";
@@ -11524,8 +11525,8 @@ public partial class obj_machinery_destructive_scanner
     // tg: code/modules/experisci/destructive_scanner.dm:7
     public obj_machinery_destructive_scanner()
     {
-        name = "experimental destructive scanner";
-        desc = "A much larger version of the hand-held scanner. A charred label warns about its destructive capabilities.";
+        name = Tt.obj_machinery_destructive_scanner.Text;
+        desc = Tt.obj_machinery_destructive_scanner__desc.Text;
         icon = Dm.resource("icons/obj/machines/destructive_scanner.dmi");
         icon_state = "tube_open";
         circuit = typeof(obj_item_circuitboard_machine_destructive_scanner);
@@ -11541,8 +11542,8 @@ public partial class obj_machinery_exodrone_launcher
     // tg: code/modules/explorer_drone/exodrone.dm:353
     public obj_machinery_exodrone_launcher()
     {
-        name = "exploration drone launcher";
-        desc = "A launch pad designed to send exploration drones into the great beyond.";
+        name = Tt.obj_machinery_exodrone_launcher.Text;
+        desc = Tt.obj_machinery_exodrone_launcher__desc.Text;
         icon = Dm.resource("icons/obj/exploration.dmi");
         icon_state = "launcher";
     }
@@ -11557,11 +11558,11 @@ public partial class obj_machinery_exoscanner
     // tg: code/modules/explorer_drone/scanner_array.dm:194
     public obj_machinery_exoscanner()
     {
-        name = "scanner array";
+        name = Tt.obj_machinery_exoscanner.Text;
         icon = Dm.resource("icons/obj/exploration.dmi");
         icon_state = "scanner_off";
         base_icon_state = "scanner";
-        desc = "A sophisticated scanning array. Easily influenced by its environment.";
+        desc = Tt.obj_machinery_exoscanner__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_exoscanner);
     }
 }
@@ -11580,8 +11581,8 @@ public partial class obj_machinery_fishing_portal_generator
     // tg: code/modules/fishing/fishing_portal_machine.dm:2
     public obj_machinery_fishing_portal_generator()
     {
-        name = "fish-porter 3000";
-        desc = "Fishing anywhere, anytime... anyway what was I talking about?";
+        name = Tt.obj_machinery_fishing_portal_generator.Text;
+        desc = Tt.obj_machinery_fishing_portal_generator__desc.Text;
         icon = Dm.resource("icons/obj/fishing.dmi");
         icon_state = "portal";
         active_power_usage = 2000;
@@ -11610,8 +11611,8 @@ public partial class obj_machinery_fishing_portal_generator_full : obj_machinery
     // tg: code/modules/fishing/fishing_portal_machine.dm:308
     public obj_machinery_fishing_portal_generator_full()
     {
-        name = "fish-porter 4000 deluxe";
-        desc = "the ultimate fishing device";
+        name = Tt.obj_machinery_fishing_portal_generator_full.Text;
+        desc = Tt.obj_machinery_fishing_portal_generator_full__desc.Text;
         all_destinations = 1;
     }
 }
@@ -11639,8 +11640,8 @@ public partial class obj_machinery_coffeemaker
     // tg: code/modules/food_and_drinks/machinery/coffeemaker.dm:4
     public obj_machinery_coffeemaker()
     {
-        name = "coffeemaker";
-        desc = "A Modello 3 Coffeemaker that brews coffee and holds it at the perfect temperature of 176 fahrenheit. Made by Piccionaia Home Appliances.";
+        name = Tt.obj_machinery_coffeemaker.Text;
+        desc = Tt.obj_machinery_coffeemaker__desc.Text;
         icon = Dm.resource("icons/obj/machines/coffeemaker.dmi");
         icon_state = "coffeemaker_nopot_nocart";
         base_icon_state = "coffeemaker";
@@ -11661,8 +11662,8 @@ public partial class obj_machinery_coffeemaker_impressa
     // tg: code/modules/food_and_drinks/machinery/coffeemaker.dm:519
     public obj_machinery_coffeemaker_impressa()
     {
-        name = "impressa coffeemaker";
-        desc = "An industry-grade Impressa Modello 5 Coffeemaker of the Piccionaia Home Appliances premium coffeemakers product line. Makes coffee from fresh dried whole beans.";
+        name = Tt.obj_machinery_coffeemaker_impressa.Text;
+        desc = Tt.obj_machinery_coffeemaker_impressa__desc.Text;
         icon_state = "coffeemaker_impressa";
         circuit = typeof(obj_item_circuitboard_machine_coffeemaker_impressa);
         initial_cartridge = null;
@@ -11698,8 +11699,8 @@ public partial class obj_machinery_deepfryer
     // tg: code/modules/food_and_drinks/machinery/deep_fryer.dm:15
     public obj_machinery_deepfryer()
     {
-        name = "deep fryer";
-        desc = "Deep fried <i>everything</i>.";
+        name = Tt.obj_machinery_deepfryer.Text;
+        desc = Tt.obj_machinery_deepfryer__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "fryer_off";
         base_icon_state = "fryer";
@@ -11725,8 +11726,8 @@ public partial class obj_machinery_food_cart
     // tg: code/modules/food_and_drinks/machinery/food_cart.dm:3
     public obj_machinery_food_cart()
     {
-        name = "food cart";
-        desc = "A compact unpackable mobile cooking stand. Wow! When unpacked, it reminds you of those greasy gamer setups some people on NTNet have.";
+        name = Tt.obj_machinery_food_cart.Text;
+        desc = Tt.obj_machinery_food_cart__desc.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "foodcart";
         density = 1;
@@ -11757,8 +11758,8 @@ public partial class obj_machinery_gibber
     // tg: code/modules/food_and_drinks/machinery/gibber.dm:2
     public obj_machinery_gibber()
     {
-        name = "gibber";
-        desc = "The name isn't descriptive enough?";
+        name = Tt.obj_machinery_gibber.Text;
+        desc = Tt.obj_machinery_gibber__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "grinder";
         base_icon_state = "grinder";
@@ -11788,8 +11789,8 @@ public partial class obj_machinery_griddle
     // tg: code/modules/food_and_drinks/machinery/griddle.dm:2
     public obj_machinery_griddle()
     {
-        name = "griddle";
-        desc = "Because using pans is for pansies.";
+        name = Tt.obj_machinery_griddle.Text;
+        desc = Tt.obj_machinery_griddle__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "griddle1_off";
         density = 1;
@@ -11817,8 +11818,8 @@ public partial class obj_machinery_griddle_stand
     // tg: code/modules/food_and_drinks/machinery/griddle.dm:230
     public obj_machinery_griddle_stand()
     {
-        name = "griddle stand";
-        desc = "A more commercialized version of your traditional griddle. What happened to the good old days where people griddled with passion?";
+        name = Tt.obj_machinery_griddle_stand.Text;
+        desc = Tt.obj_machinery_griddle_stand__desc.Text;
         variant = "stand";
     }
 }
@@ -11855,8 +11856,8 @@ public partial class obj_machinery_icecream_vat
     // tg: code/modules/food_and_drinks/machinery/icecream_vat.dm:10
     public obj_machinery_icecream_vat()
     {
-        name = "ice cream vat";
-        desc = "Ding-aling ding dong. Get your Nanotrasen-approved ice cream!";
+        name = Tt.obj_machinery_icecream_vat.Text;
+        desc = Tt.obj_machinery_icecream_vat__desc.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "icecream_vat";
         density = 1;
@@ -11904,8 +11905,8 @@ public partial class obj_machinery_microwave
     // tg: code/modules/food_and_drinks/machinery/microwave.dm:21
     public obj_machinery_microwave()
     {
-        name = "microwave oven";
-        desc = "Cooks and boils stuff.";
+        name = Tt.obj_machinery_microwave.Text;
+        desc = Tt.obj_machinery_microwave__desc.Text;
         icon = Dm.resource("icons/obj/machines/microwave.dmi");
         base_icon_state = "";
         icon_state = "mw_complete";
@@ -11937,7 +11938,7 @@ public partial class obj_machinery_microwave_hell
     // tg: code/modules/food_and_drinks/machinery/microwave.dm:907
     public obj_machinery_microwave_hell()
     {
-        desc = "Cooks and boils stuff. This one appears to be a bit... off.";
+        desc = Tt.obj_machinery_microwave_hell__desc.Text;
         use_power = 0;
         idle_power_usage = 0;
         active_power_usage = 0;
@@ -11951,8 +11952,8 @@ public partial class obj_machinery_microwave_engineering
     // tg: code/modules/food_and_drinks/machinery/microwave.dm:920
     public obj_machinery_microwave_engineering()
     {
-        name = "wireless microwave oven";
-        desc = "For the hard-working tradesperson who's in the middle of nowhere and just wants to warm up their pastry-based savoury item from an overpriced vending machine.";
+        name = Tt.obj_machinery_microwave_engineering.Text;
+        desc = Tt.obj_machinery_microwave_engineering__desc.Text;
         base_icon_state = "engi_";
         icon_state = "engi_mw_complete";
         circuit = typeof(obj_item_circuitboard_machine_microwave_engineering);
@@ -11985,8 +11986,8 @@ public partial class obj_machinery_monkey_recycler
     // tg: code/modules/food_and_drinks/machinery/monkeyrecycler.dm:4
     public obj_machinery_monkey_recycler()
     {
-        name = "monkey recycler";
-        desc = "A machine used for recycling dead monkeys into monkey cubes.";
+        name = Tt.obj_machinery_monkey_recycler.Text;
+        desc = Tt.obj_machinery_monkey_recycler__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "grinder";
         base_icon_state = "grinder";
@@ -12010,8 +12011,8 @@ public partial class obj_machinery_oven
     // tg: code/modules/food_and_drinks/machinery/oven.dm:12
     public obj_machinery_oven()
     {
-        name = "oven";
-        desc = "Why do they call it oven when you of in the cold food of out hot eat the food?";
+        name = Tt.obj_machinery_oven.Text;
+        desc = Tt.obj_machinery_oven__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "oven_off";
         base_icon_state = "oven";
@@ -12033,8 +12034,8 @@ public partial class obj_machinery_oven_range
     // tg: code/modules/food_and_drinks/machinery/oven.dm:247
     public obj_machinery_oven_range()
     {
-        name = "range";
-        desc = "And Oven AND a Stove? I guess that's why it's got range!";
+        name = Tt.obj_machinery_oven_range.Text;
+        desc = Tt.obj_machinery_oven_range__desc.Text;
         icon_state = "range_off";
         base_icon_state = "range";
         pass_flags_self = 193;
@@ -12055,8 +12056,8 @@ public partial class obj_machinery_processor
     // tg: code/modules/food_and_drinks/machinery/processor.dm:4
     public obj_machinery_processor()
     {
-        name = "food processor";
-        desc = "An industrial grinder used to process meat and other foods. Keep hands clear of intake area while operating.";
+        name = Tt.obj_machinery_processor.Text;
+        desc = Tt.obj_machinery_processor__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         base_icon_state = "processor";
         icon_state = "processor";
@@ -12075,10 +12076,10 @@ public partial class obj_machinery_processor_slime
     // tg: code/modules/food_and_drinks/machinery/processor.dm:219
     public obj_machinery_processor_slime()
     {
-        name = "slime processor";
+        name = Tt.obj_machinery_processor_slime.Text;
         base_icon_state = "processor_slime";
         icon_state = "processor_slime";
-        desc = "An industrial grinder with a sticker saying appropriated for science department. Keep hands clear of intake area while operating.";
+        desc = Tt.obj_machinery_processor_slime__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_processor_slime);
     }
 }
@@ -12090,7 +12091,7 @@ public partial class obj_machinery_processor_slime_fullupgrade : obj_machinery_p
     // tg: code/modules/food_and_drinks/machinery/processor.dm:226
     public obj_machinery_processor_slime_fullupgrade()
     {
-        desc = "An industrial grinder with a sticker saying appropiated for bioterrorism department. keep hands clear of intake while operating.";
+        desc = Tt.obj_machinery_processor_slime_fullupgrade__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_processor_slime_fullupgrade);
     }
 }
@@ -12112,8 +12113,8 @@ public partial class obj_machinery_smartfridge
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:5
     public obj_machinery_smartfridge()
     {
-        name = "smartfridge";
-        desc = "Keeps cold things cold and hot things cold.";
+        name = Tt.obj_machinery_smartfridge.Text;
+        desc = Tt.obj_machinery_smartfridge__desc.Text;
         icon = Dm.resource("icons/obj/machines/smartfridge.dmi");
         icon_state = "smartfridge-icon";
         base_icon_state = "smartfridge";
@@ -12139,8 +12140,8 @@ public partial class obj_machinery_smartfridge_drying
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:451
     public obj_machinery_smartfridge_drying()
     {
-        name = "dehydrator";
-        desc = "A machine meant to remove moisture from various food.";
+        name = Tt.obj_machinery_smartfridge_drying.Text;
+        desc = Tt.obj_machinery_smartfridge_drying__desc.Text;
         icon_state = "dehydrator-icon";
         base_icon_state = "dehydrator";
         contents_overlay_icon = "contents";
@@ -12162,8 +12163,8 @@ public partial class obj_machinery_smartfridge_drying_rack
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:558
     public obj_machinery_smartfridge_drying_rack()
     {
-        name = "drying rack";
-        desc = "A wooden contraption, used to dry plant products, food and hide.";
+        name = Tt.obj_machinery_smartfridge_drying_rack.Text;
+        desc = Tt.obj_machinery_smartfridge_drying_rack__desc.Text;
         icon_state = "drying-rack";
         base_icon_state = "drying-rack";
         resistance_flags = 4;
@@ -12188,8 +12189,8 @@ public partial class obj_machinery_smartfridge_drinks
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:621
     public obj_machinery_smartfridge_drinks()
     {
-        name = "drink showcase";
-        desc = "A refrigerated storage unit for tasty tasty alcohol.";
+        name = Tt.obj_machinery_smartfridge_drinks.Text;
+        desc = Tt.obj_machinery_smartfridge_drinks__desc.Text;
         base_build_path = typeof(obj_machinery_smartfridge_drinks);
         contents_overlay_icon = "drink";
     }
@@ -12202,7 +12203,7 @@ public partial class obj_machinery_smartfridge_food
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:642
     public obj_machinery_smartfridge_food()
     {
-        desc = "A refrigerated storage unit for food.";
+        desc = Tt.obj_machinery_smartfridge_food__desc.Text;
         base_build_path = typeof(obj_machinery_smartfridge_food);
         contents_overlay_icon = "food";
     }
@@ -12215,8 +12216,8 @@ public partial class obj_machinery_smartfridge_extract
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:659
     public obj_machinery_smartfridge_extract()
     {
-        name = "smart slime extract storage";
-        desc = "A refrigerated storage unit for slime extracts.";
+        name = Tt.obj_machinery_smartfridge_extract.Text;
+        desc = Tt.obj_machinery_smartfridge_extract__desc.Text;
         base_build_path = typeof(obj_machinery_smartfridge_extract);
         contents_overlay_icon = "slime";
     }
@@ -12241,8 +12242,8 @@ public partial class obj_machinery_smartfridge_petri
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:674
     public obj_machinery_smartfridge_petri()
     {
-        name = "smart petri dish storage";
-        desc = "A refrigerated storage unit for petri dishes.";
+        name = Tt.obj_machinery_smartfridge_petri.Text;
+        desc = Tt.obj_machinery_smartfridge_petri__desc.Text;
         base_build_path = typeof(obj_machinery_smartfridge_petri);
         contents_overlay_icon = "petri";
     }
@@ -12269,8 +12270,8 @@ public partial class obj_machinery_smartfridge_organ
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:689
     public obj_machinery_smartfridge_organ()
     {
-        name = "smart organ storage";
-        desc = "A refrigerated storage unit for organ storage.";
+        name = Tt.obj_machinery_smartfridge_organ.Text;
+        desc = Tt.obj_machinery_smartfridge_organ__desc.Text;
         max_n_of_items = 20;
         base_build_path = typeof(obj_machinery_smartfridge_organ);
         contents_overlay_icon = "organ";
@@ -12284,8 +12285,8 @@ public partial class obj_machinery_smartfridge_chemistry
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:743
     public obj_machinery_smartfridge_chemistry()
     {
-        name = "smart chemical storage";
-        desc = "A refrigerated storage unit for medicine storage.";
+        name = Tt.obj_machinery_smartfridge_chemistry.Text;
+        desc = Tt.obj_machinery_smartfridge_chemistry__desc.Text;
         base_build_path = typeof(obj_machinery_smartfridge_chemistry);
         contents_overlay_icon = "chem";
     }
@@ -12310,8 +12311,8 @@ public partial class obj_machinery_smartfridge_chemistry_virology : obj_machiner
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:793
     public obj_machinery_smartfridge_chemistry_virology()
     {
-        name = "smart virus storage";
-        desc = "A refrigerated storage unit for volatile sample storage.";
+        name = Tt.obj_machinery_smartfridge_chemistry_virology.Text;
+        desc = Tt.obj_machinery_smartfridge_chemistry_virology__desc.Text;
         base_build_path = typeof(obj_machinery_smartfridge_chemistry_virology);
         contents_overlay_icon = "viro";
     }
@@ -12336,8 +12337,8 @@ public partial class obj_machinery_smartfridge_disks
     // tg: code/modules/food_and_drinks/machinery/smartfridge.dm:814
     public obj_machinery_smartfridge_disks()
     {
-        name = "disk compartmentalizer";
-        desc = "A machine capable of storing a variety of disks. Denoted by most as the DSU (disk storage unit).";
+        name = Tt.obj_machinery_smartfridge_disks.Text;
+        desc = Tt.obj_machinery_smartfridge_disks__desc.Text;
         icon_state = "disktoaster";
         base_icon_state = "disktoaster";
         pass_flags = 1;
@@ -12355,8 +12356,8 @@ public partial class obj_machinery_smartfridge_survival_pod
     // tg: code/modules/mining/equipment/survival_pod.dm:242
     public obj_machinery_smartfridge_survival_pod()
     {
-        name = "survival pod storage";
-        desc = "A heated storage unit.";
+        name = Tt.obj_machinery_smartfridge_survival_pod.Text;
+        desc = Tt.obj_machinery_smartfridge_survival_pod__desc.Text;
         icon_state = "donkvendor";
         icon = Dm.resource("icons/obj/mining_zones/donkvendor.dmi");
         base_build_path = typeof(obj_machinery_smartfridge_survival_pod);
@@ -12379,8 +12380,8 @@ public partial class obj_machinery_stove
     // tg: code/modules/food_and_drinks/machinery/stove.dm:2
     public obj_machinery_stove()
     {
-        name = "stove";
-        desc = "You'd think this thing would be more useful in here.";
+        name = Tt.obj_machinery_stove.Text;
+        desc = Tt.obj_machinery_stove__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen_stove.dmi");
         icon_state = "stove";
         base_icon_state = "stove";
@@ -12419,7 +12420,7 @@ public partial class obj_machinery_restaurant_portal_bar : obj_machinery_restaur
     // tg: code/modules/food_and_drinks/restaurant/generic_venues.dm:90
     public obj_machinery_restaurant_portal_bar()
     {
-        name = "bar portal";
+        name = Tt.obj_machinery_restaurant_portal_bar.Text;
         linked_venue = typeof(datum_venue_bar);
     }
 }
@@ -12435,8 +12436,8 @@ public partial class obj_machinery_readybutton
     // tg: code/modules/holodeck/items.dm:76
     public obj_machinery_readybutton()
     {
-        name = "ready declaration device";
-        desc = "This device is used to declare ready. If all devices in an area are ready, the event will begin!";
+        name = Tt.obj_machinery_readybutton.Text;
+        desc = Tt.obj_machinery_readybutton__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "auth_off";
         idle_power_usage = 2;
@@ -12470,8 +12471,8 @@ public partial class obj_machinery_conveyor
         icon = Dm.resource("icons/obj/machines/recycling.dmi");
         icon_state = "conveyor_map";
         base_icon_state = "conveyor";
-        name = "conveyor belt";
-        desc = "A conveyor belt.";
+        name = Tt.obj_machinery_conveyor.Text;
+        desc = Tt.obj_machinery_conveyor__desc.Text;
         layer = 2.6f;
         processing_flags = 0;
     }
@@ -12550,8 +12551,8 @@ public partial class obj_machinery_biogenerator
     // tg: code/modules/hydroponics/biogenerator.dm:7
     public obj_machinery_biogenerator()
     {
-        name = "biogenerator";
-        desc = "Converts plants into biomass, which can be used to construct useful items.";
+        name = Tt.obj_machinery_biogenerator.Text;
+        desc = Tt.obj_machinery_biogenerator__desc.Text;
         icon = Dm.resource("icons/obj/machines/biogenerator.dmi");
         icon_state = "biogenerator";
         density = 1;
@@ -12633,8 +12634,8 @@ public partial class obj_machinery_hydroponics_constructable_fullupgrade : obj_m
     // tg: code/modules/hydroponics/hydroponics.dm:175
     public obj_machinery_hydroponics_constructable_fullupgrade()
     {
-        name = "deluxe hydroponics tray";
-        desc = "A basin used to grown plants in, packed full of cutting-edge technology.";
+        name = Tt.obj_machinery_hydroponics_constructable_fullupgrade.Text;
+        desc = Tt.obj_machinery_hydroponics_constructable_fullupgrade__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_hydroponics_fullupgrade);
     }
 }
@@ -12648,8 +12649,8 @@ public partial class obj_machinery_hydroponics_soil
     // tg: code/modules/hydroponics/soil.dm:4
     public obj_machinery_hydroponics_soil()
     {
-        name = "soil";
-        desc = "A patch of dirt.";
+        name = Tt.obj_machinery_hydroponics_soil.Text;
+        desc = Tt.obj_machinery_hydroponics_soil__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "soil";
         circuit = null;
@@ -12677,8 +12678,8 @@ public partial class obj_machinery_hydroponics_soil_vermaculite : obj_machinery_
     // tg: code/modules/hydroponics/soil.dm:66
     public obj_machinery_hydroponics_soil_vermaculite()
     {
-        name = "vermaculite growing medium";
-        desc = "A plant bed made of light, expanded mineral granules.\n\nThe plant health benefits from the high degree of soil aeration is especially useful for when propagating grafts.";
+        name = Tt.obj_machinery_hydroponics_soil_vermaculite.Text;
+        desc = Tt.obj_machinery_hydroponics_soil_vermaculite__desc.Text;
         icon_state = "soil_verm";
         maxnutri = 20;
         maxwater = 150;
@@ -12694,8 +12695,8 @@ public partial class obj_machinery_hydroponics_soil_gel : obj_machinery_hydropon
     // tg: code/modules/hydroponics/soil.dm:75
     public obj_machinery_hydroponics_soil_gel()
     {
-        name = "hydrogel beads";
-        desc = "A plant bed made of superabsorbent polymer beads.\n\nThese types of water gel beads can hold onto an incredible amount of water and reduces evaporative losses to almost nothing.";
+        name = Tt.obj_machinery_hydroponics_soil_gel.Text;
+        desc = Tt.obj_machinery_hydroponics_soil_gel__desc.Text;
         icon_state = "soil_gel";
         gender = "plural";
         maxwater = 300;
@@ -12712,8 +12713,8 @@ public partial class obj_machinery_hydroponics_soil_coir : obj_machinery_hydropo
     // tg: code/modules/hydroponics/soil.dm:85
     public obj_machinery_hydroponics_soil_coir()
     {
-        name = "korta root coir";
-        desc = "A type of traditional growing medium from Tizira.\n\nUsed by the natives as a resourceful way to cultivate seraka mushrooms using waste korta roots.\nMushrooms of all kinds thrive due to the high organic content enabling them to mature faster.";
+        name = Tt.obj_machinery_hydroponics_soil_coir.Text;
+        desc = Tt.obj_machinery_hydroponics_soil_coir__desc.Text;
         icon_state = "soil_coir";
         maxnutri = 20;
         tray_flags = 18;
@@ -12728,8 +12729,8 @@ public partial class obj_machinery_hydroponics_soil_worm
     // tg: code/modules/hydroponics/soil.dm:93
     public obj_machinery_hydroponics_soil_worm()
     {
-        name = "worm castings";
-        desc = "A type of compost created when the humble worm dutifully works the soil.\n\nIt is packed with nutrients unlocked by said creatures digestive system. Give thanks to the worm!";
+        name = Tt.obj_machinery_hydroponics_soil_worm.Text;
+        desc = Tt.obj_machinery_hydroponics_soil_worm__desc.Text;
         icon_state = "soil_worm";
         maxnutri = 35;
         maxwater = 200;
@@ -12746,8 +12747,8 @@ public partial class obj_machinery_hydroponics_soil_rich : obj_machinery_hydropo
     // tg: code/modules/hydroponics/soil.dm:107
     public obj_machinery_hydroponics_soil_rich()
     {
-        name = "rich soil";
-        desc = "A rich patch of dirt, usually used in gardens.";
+        name = Tt.obj_machinery_hydroponics_soil_rich.Text;
+        desc = Tt.obj_machinery_hydroponics_soil_rich__desc.Text;
         icon_state = "rich_soil";
         maxnutri = 20;
         sack_type = typeof(obj_item_soil_sack_rich);
@@ -12765,8 +12766,8 @@ public partial class obj_machinery_seed_extractor
     // tg: code/modules/hydroponics/seed_extractor.dm:45
     public obj_machinery_seed_extractor()
     {
-        name = "seed extractor";
-        desc = "Extracts and bags seeds from produce.";
+        name = Tt.obj_machinery_seed_extractor.Text;
+        desc = Tt.obj_machinery_seed_extractor__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "sextractor";
         base_icon_state = "sextractor";
@@ -12792,11 +12793,11 @@ public partial class obj_machinery_libraryscanner
     // tg: code/modules/library/lib_machines.dm:694
     public obj_machinery_libraryscanner()
     {
-        name = "scanner control interface";
+        name = Tt.obj_machinery_libraryscanner.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "bigscanner";
         base_icon_state = "bigscanner";
-        desc = "It's an industrial strength book scanner. Perfect!";
+        desc = Tt.obj_machinery_libraryscanner__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_libraryscanner);
         density = 1;
     }
@@ -12812,11 +12813,11 @@ public partial class obj_machinery_bookbinder
     // tg: code/modules/library/lib_machines.dm:779
     public obj_machinery_bookbinder()
     {
-        name = "book binder";
+        name = Tt.obj_machinery_bookbinder.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "binder";
         base_icon_state = "binder";
-        desc = "Only intended for binding paper products.";
+        desc = Tt.obj_machinery_bookbinder__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_bookbinder);
         density = 1;
     }
@@ -12833,8 +12834,8 @@ public partial class obj_machinery_skill_station
     // tg: code/modules/library/skill_learning/skill_station.dm:5
     public obj_machinery_skill_station()
     {
-        name = Dm.text("\\improper Skillsoft station");
-        desc = "Learn skills with only minimal chance for brain damage.";
+        name = Tt.obj_machinery_skill_station.Text;
+        desc = Tt.obj_machinery_skill_station__desc.Text;
         icon = Dm.resource("icons/obj/machines/implant_chair.dmi");
         icon_state = "implantchair";
         state_open = 1;
@@ -12872,7 +12873,7 @@ public partial class obj_machinery_rnd
     // tg: code/modules/research/rdmachines.dm:6
     public obj_machinery_rnd()
     {
-        name = "R&D Device";
+        name = Tt.obj_machinery_rnd.Text;
         icon = Dm.resource("icons/obj/machines/research.dmi");
         density = 1;
         use_power = 1;
@@ -12889,8 +12890,8 @@ public partial class obj_machinery_rnd_server
     // tg: code/modules/research/server.dm:15
     public obj_machinery_rnd_server()
     {
-        name = Dm.text("\\improper R&D Server");
-        desc = "A computer system running a deep neural network that processes arbitrary information to produce data useable in the development of new technologies. In layman's terms, it makes research points.";
+        name = Tt.obj_machinery_rnd_server.Text;
+        desc = Tt.obj_machinery_rnd_server__desc.Text;
         icon = Dm.resource("icons/obj/machines/research.dmi");
         icon_state = "RD-server-on";
         base_icon_state = "RD-server";
@@ -12912,7 +12913,7 @@ public partial class obj_machinery_rnd_server_oldstation
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2
     public obj_machinery_rnd_server_oldstation()
     {
-        name = Dm.text("\\improper Ancient R&D Server");
+        name = Tt.obj_machinery_rnd_server_oldstation.Text;
         circuit = typeof(obj_item_circuitboard_machine_rdserver_oldstation);
     }
 
@@ -12948,8 +12949,8 @@ public partial class obj_machinery_rnd_destructive_analyzer
     // tg: code/modules/research/destructive_analyzer.dm:11
     public obj_machinery_rnd_destructive_analyzer()
     {
-        name = "destructive analyzer";
-        desc = "Learn science by destroying things!";
+        name = Tt.obj_machinery_rnd_destructive_analyzer.Text;
+        desc = Tt.obj_machinery_rnd_destructive_analyzer__desc.Text;
         icon_state = "d_analyzer";
         base_icon_state = "d_analyzer";
         circuit = typeof(obj_item_circuitboard_machine_destructive_analyzer);
@@ -12972,8 +12973,8 @@ public partial class obj_machinery_rnd_experimentor
     // tg: code/modules/research/experimentor/experimentor.dm:2
     public obj_machinery_rnd_experimentor()
     {
-        name = Dm.text("\\improper E.X.P.E.R.I-MENTOR");
-        desc = "Experimental Xeon Particle Entropy Reaction Infuser or something like that. Nanotrasen's new reaction infuser, with a slight less tendency to catastrophically fail than the previous model... or so they say.";
+        name = Tt.obj_machinery_rnd_experimentor.Text;
+        desc = Tt.obj_machinery_rnd_experimentor__desc.Text;
         icon = Dm.resource("icons/obj/machines/experimentator.dmi");
         icon_state = "h_lathe";
         base_icon_state = "h_lathe";
@@ -13010,8 +13011,8 @@ public partial class obj_machinery_rnd_production
     // tg: code/modules/research/machinery/_production.dm:2
     public obj_machinery_rnd_production()
     {
-        name = "technology fabricator";
-        desc = "Makes researched and prototype items with materials and energy.";
+        name = Tt.obj_machinery_rnd_production.Text;
+        desc = Tt.obj_machinery_rnd_production__desc.Text;
         active_power_usage = 500;
         interaction_flags_atom = 6150;
     }
@@ -13024,8 +13025,8 @@ public partial class obj_machinery_rnd_production_circuit_imprinter
     // tg: code/modules/research/machinery/circuit_imprinter.dm:2
     public obj_machinery_rnd_production_circuit_imprinter()
     {
-        name = "circuit imprinter";
-        desc = "Manufactures circuit boards for the construction of machines.";
+        name = Tt.obj_machinery_rnd_production_circuit_imprinter.Text;
+        desc = Tt.obj_machinery_rnd_production_circuit_imprinter__desc.Text;
         icon_state = "circuit_imprinter";
         base_icon_state = "circuit_imprinter";
         production_animation = "circuit_imprinter_ani";
@@ -13041,8 +13042,8 @@ public partial class obj_machinery_rnd_production_circuit_imprinter_offstation :
     // tg: code/modules/research/machinery/circuit_imprinter.dm:21
     public obj_machinery_rnd_production_circuit_imprinter_offstation()
     {
-        name = "ancient circuit imprinter";
-        desc = "Manufactures circuit boards for the construction of machines. Its ancient construction may limit its ability to print all known technology.";
+        name = Tt.obj_machinery_rnd_production_circuit_imprinter_offstation.Text;
+        desc = Tt.obj_machinery_rnd_production_circuit_imprinter_offstation__desc.Text;
         allowed_buildtypes = 512;
         circuit = typeof(obj_item_circuitboard_machine_circuit_imprinter_offstation);
     }
@@ -13055,8 +13056,8 @@ public partial class obj_machinery_rnd_production_circuit_imprinter_department :
     // tg: code/modules/research/machinery/departmental_circuit_imprinter.dm:2
     public obj_machinery_rnd_production_circuit_imprinter_department()
     {
-        name = "department circuit imprinter";
-        desc = "A special circuit imprinter with a built in interface meant for departmental usage, with built in ExoSync receivers allowing it to print designs researched that match its ROM-encoded department type.";
+        name = Tt.obj_machinery_rnd_production_circuit_imprinter_department.Text;
+        desc = Tt.obj_machinery_rnd_production_circuit_imprinter_department__desc.Text;
         icon_state = "circuit_imprinter";
         circuit = typeof(obj_item_circuitboard_machine_circuit_imprinter_department);
     }
@@ -13069,7 +13070,7 @@ public partial class obj_machinery_rnd_production_circuit_imprinter_department_s
     // tg: code/modules/research/machinery/departmental_circuit_imprinter.dm:8
     public obj_machinery_rnd_production_circuit_imprinter_department_science()
     {
-        name = "department circuit imprinter (Science)";
+        name = Tt.obj_machinery_rnd_production_circuit_imprinter_department_science.Text;
         circuit = typeof(obj_item_circuitboard_machine_circuit_imprinter_department_science);
         allowed_department_flags = 32;
         payment_department = "SCI";
@@ -13083,8 +13084,8 @@ public partial class obj_machinery_rnd_production_protolathe
     // tg: code/modules/research/machinery/protolathe.dm:2
     public obj_machinery_rnd_production_protolathe()
     {
-        name = "protolathe";
-        desc = "Converts raw materials into useful objects.";
+        name = Tt.obj_machinery_rnd_production_protolathe.Text;
+        desc = Tt.obj_machinery_rnd_production_protolathe__desc.Text;
         icon_state = "protolathe";
         base_icon_state = "protolathe";
         circuit = typeof(obj_item_circuitboard_machine_protolathe);
@@ -13100,8 +13101,8 @@ public partial class obj_machinery_rnd_production_protolathe_department : obj_ma
     // tg: code/modules/research/machinery/departmental_protolathe.dm:2
     public obj_machinery_rnd_production_protolathe_department()
     {
-        name = "department protolathe";
-        desc = "A special protolathe with a built in interface meant for departmental usage, with built in ExoSync receivers allowing it to print designs researched that match its ROM-encoded department type.";
+        name = Tt.obj_machinery_rnd_production_protolathe_department.Text;
+        desc = Tt.obj_machinery_rnd_production_protolathe_department__desc.Text;
         icon_state = "protolathe";
         circuit = typeof(obj_item_circuitboard_machine_protolathe_department);
     }
@@ -13114,7 +13115,7 @@ public partial class obj_machinery_rnd_production_protolathe_department_engineer
     // tg: code/modules/research/machinery/departmental_protolathe.dm:8
     public obj_machinery_rnd_production_protolathe_department_engineering()
     {
-        name = "department protolathe (Engineering)";
+        name = Tt.obj_machinery_rnd_production_protolathe_department_engineering.Text;
         allowed_department_flags = 16;
         circuit = typeof(obj_item_circuitboard_machine_protolathe_department_engineering);
         stripe_color = "#EFB341";
@@ -13129,7 +13130,7 @@ public partial class obj_machinery_rnd_production_protolathe_department_service 
     // tg: code/modules/research/machinery/departmental_protolathe.dm:15
     public obj_machinery_rnd_production_protolathe_department_service()
     {
-        name = "department protolathe (Service)";
+        name = Tt.obj_machinery_rnd_production_protolathe_department_service.Text;
         allowed_department_flags = 4;
         circuit = typeof(obj_item_circuitboard_machine_protolathe_department_service);
         stripe_color = "#83ca41";
@@ -13144,7 +13145,7 @@ public partial class obj_machinery_rnd_production_protolathe_department_medical 
     // tg: code/modules/research/machinery/departmental_protolathe.dm:22
     public obj_machinery_rnd_production_protolathe_department_medical()
     {
-        name = "department protolathe (Medical)";
+        name = Tt.obj_machinery_rnd_production_protolathe_department_medical.Text;
         allowed_department_flags = 64;
         circuit = typeof(obj_item_circuitboard_machine_protolathe_department_medical);
         stripe_color = "#52B4E9";
@@ -13159,7 +13160,7 @@ public partial class obj_machinery_rnd_production_protolathe_department_cargo : 
     // tg: code/modules/research/machinery/departmental_protolathe.dm:29
     public obj_machinery_rnd_production_protolathe_department_cargo()
     {
-        name = "department protolathe (Cargo)";
+        name = Tt.obj_machinery_rnd_production_protolathe_department_cargo.Text;
         allowed_department_flags = 8;
         circuit = typeof(obj_item_circuitboard_machine_protolathe_department_cargo);
         stripe_color = "#956929";
@@ -13174,7 +13175,7 @@ public partial class obj_machinery_rnd_production_protolathe_department_science 
     // tg: code/modules/research/machinery/departmental_protolathe.dm:36
     public obj_machinery_rnd_production_protolathe_department_science()
     {
-        name = "department protolathe (Science)";
+        name = Tt.obj_machinery_rnd_production_protolathe_department_science.Text;
         allowed_department_flags = 32;
         circuit = typeof(obj_item_circuitboard_machine_protolathe_department_science);
         stripe_color = "#D381C9";
@@ -13189,7 +13190,7 @@ public partial class obj_machinery_rnd_production_protolathe_department_security
     // tg: code/modules/research/machinery/departmental_protolathe.dm:43
     public obj_machinery_rnd_production_protolathe_department_security()
     {
-        name = "department protolathe (Security)";
+        name = Tt.obj_machinery_rnd_production_protolathe_department_security.Text;
         allowed_department_flags = 1;
         circuit = typeof(obj_item_circuitboard_machine_protolathe_department_security);
         stripe_color = "#DE3A3A";
@@ -13204,8 +13205,8 @@ public partial class obj_machinery_rnd_production_protolathe_offstation : obj_ma
     // tg: code/modules/research/machinery/protolathe.dm:23
     public obj_machinery_rnd_production_protolathe_offstation()
     {
-        name = "ancient protolathe";
-        desc = "Converts raw materials into useful objects. Its ancient construction may limit its ability to print all known technology.";
+        name = Tt.obj_machinery_rnd_production_protolathe_offstation.Text;
+        desc = Tt.obj_machinery_rnd_production_protolathe_offstation__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_protolathe_offstation);
         allowed_buildtypes = 256;
     }
@@ -13218,8 +13219,8 @@ public partial class obj_machinery_rnd_production_techfab : obj_machinery_rnd_pr
     // tg: code/modules/research/machinery/techfab.dm:2
     public obj_machinery_rnd_production_techfab()
     {
-        name = "technology fabricator";
-        desc = "Produces researched prototypes with raw materials and energy.";
+        name = Tt.obj_machinery_rnd_production_techfab.Text;
+        desc = Tt.obj_machinery_rnd_production_techfab__desc.Text;
         icon_state = "protolathe";
         base_icon_state = "protolathe";
         circuit = typeof(obj_item_circuitboard_machine_techfab);
@@ -13235,8 +13236,8 @@ public partial class obj_machinery_rnd_production_techfab_department : obj_machi
     // tg: code/modules/research/machinery/departmental_techfab.dm:2
     public obj_machinery_rnd_production_techfab_department()
     {
-        name = "department techfab";
-        desc = "An advanced fabricator designed to print out the latest prototypes and circuits researched from Science. Contains hardware to sync to research networks. This one is department-locked and only possesses a limited set of decryption keys.";
+        name = Tt.obj_machinery_rnd_production_techfab_department.Text;
+        desc = Tt.obj_machinery_rnd_production_techfab_department__desc.Text;
         icon_state = "protolathe";
         circuit = typeof(obj_item_circuitboard_machine_techfab_department);
     }
@@ -13249,7 +13250,7 @@ public partial class obj_machinery_rnd_production_techfab_department_engineering
     // tg: code/modules/research/machinery/departmental_techfab.dm:8
     public obj_machinery_rnd_production_techfab_department_engineering()
     {
-        name = "department techfab (Engineering)";
+        name = Tt.obj_machinery_rnd_production_techfab_department_engineering.Text;
         allowed_department_flags = 16;
         circuit = typeof(obj_item_circuitboard_machine_techfab_department_engineering);
         stripe_color = "#EFB341";
@@ -13264,7 +13265,7 @@ public partial class obj_machinery_rnd_production_techfab_department_service : o
     // tg: code/modules/research/machinery/departmental_techfab.dm:15
     public obj_machinery_rnd_production_techfab_department_service()
     {
-        name = "department techfab (Service)";
+        name = Tt.obj_machinery_rnd_production_techfab_department_service.Text;
         allowed_department_flags = 4;
         circuit = typeof(obj_item_circuitboard_machine_techfab_department_service);
         stripe_color = "#83ca41";
@@ -13279,7 +13280,7 @@ public partial class obj_machinery_rnd_production_techfab_department_medical : o
     // tg: code/modules/research/machinery/departmental_techfab.dm:22
     public obj_machinery_rnd_production_techfab_department_medical()
     {
-        name = "department techfab (Medical)";
+        name = Tt.obj_machinery_rnd_production_techfab_department_medical.Text;
         allowed_department_flags = 64;
         circuit = typeof(obj_item_circuitboard_machine_techfab_department_medical);
         stripe_color = "#52B4E9";
@@ -13294,7 +13295,7 @@ public partial class obj_machinery_rnd_production_techfab_department_cargo : obj
     // tg: code/modules/research/machinery/departmental_techfab.dm:29
     public obj_machinery_rnd_production_techfab_department_cargo()
     {
-        name = "department techfab (Cargo)";
+        name = Tt.obj_machinery_rnd_production_techfab_department_cargo.Text;
         allowed_department_flags = 8;
         circuit = typeof(obj_item_circuitboard_machine_techfab_department_cargo);
         stripe_color = "#956929";
@@ -13309,7 +13310,7 @@ public partial class obj_machinery_rnd_production_techfab_department_science : o
     // tg: code/modules/research/machinery/departmental_techfab.dm:36
     public obj_machinery_rnd_production_techfab_department_science()
     {
-        name = "department techfab (Science)";
+        name = Tt.obj_machinery_rnd_production_techfab_department_science.Text;
         allowed_department_flags = 32;
         circuit = typeof(obj_item_circuitboard_machine_techfab_department_science);
         stripe_color = "#D381C9";
@@ -13324,7 +13325,7 @@ public partial class obj_machinery_rnd_production_techfab_department_security : 
     // tg: code/modules/research/machinery/departmental_techfab.dm:43
     public obj_machinery_rnd_production_techfab_department_security()
     {
-        name = "department techfab (Security)";
+        name = Tt.obj_machinery_rnd_production_techfab_department_security.Text;
         allowed_department_flags = 1;
         circuit = typeof(obj_item_circuitboard_machine_techfab_department_security);
         stripe_color = "#DE3A3A";
@@ -13354,8 +13355,8 @@ public partial class obj_machinery_minimap_table
     // tg: code/modules/minimap/minimap_table.dm:3
     public obj_machinery_minimap_table()
     {
-        name = "reconnaissance platform";
-        desc = "This holographic projector displays a constant stream of tactical information, enabling cinematic planning and strategizing. Currently, it appears to be monitoring a nearby station and tracking key targets for a clandestine operation.";
+        name = Tt.obj_machinery_minimap_table.Text;
+        desc = Tt.obj_machinery_minimap_table__desc.Text;
         icon = Dm.resource("icons/obj/machines/minimap_table.dmi");
         icon_state = "off";
         processing_flags = 2;
@@ -13406,7 +13407,7 @@ public partial class obj_machinery_mineral_processing_unit_console
     // tg: code/modules/mining/machine_processing.dm:69
     public obj_machinery_mineral_processing_unit_console()
     {
-        name = "production machine console";
+        name = Tt.obj_machinery_mineral_processing_unit_console.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "console";
         density = 1;
@@ -13430,7 +13431,7 @@ public partial class obj_machinery_mineral_processing_unit
     // tg: code/modules/mining/machine_processing.dm:132
     public obj_machinery_mineral_processing_unit()
     {
-        name = "furnace";
+        name = Tt.obj_machinery_mineral_processing_unit.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "furnace";
         density = 1;
@@ -13464,8 +13465,8 @@ public partial class obj_machinery_mineral_ore_redemption
     // tg: code/modules/mining/machine_redemption.dm:5
     public obj_machinery_mineral_ore_redemption()
     {
-        name = "ore redemption machine";
-        desc = "A machine that accepts ore and instantly transforms it into workable material sheets. Points for ore are generated based on type and can be redeemed at a mining equipment vendor.";
+        name = Tt.obj_machinery_mineral_ore_redemption.Text;
+        desc = Tt.obj_machinery_mineral_ore_redemption__desc.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "ore_redemption";
         base_icon_state = "ore_redemption";
@@ -13507,10 +13508,10 @@ public partial class obj_machinery_mineral_stacking_unit_console
     // tg: code/modules/mining/machine_stacking.dm:4
     public obj_machinery_mineral_stacking_unit_console()
     {
-        name = "stacking machine console";
+        name = Tt.obj_machinery_mineral_stacking_unit_console.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "console";
-        desc = "Controls a stacking machine... in theory.";
+        desc = Tt.obj_machinery_mineral_stacking_unit_console__desc.Text;
         density = 0;
         circuit = typeof(obj_item_circuitboard_machine_stacking_unit_console);
     }
@@ -13532,10 +13533,10 @@ public partial class obj_machinery_mineral_stacking_machine
     // tg: code/modules/mining/machine_stacking.dm:89
     public obj_machinery_mineral_stacking_machine()
     {
-        name = "stacking machine";
+        name = Tt.obj_machinery_mineral_stacking_machine.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "stacker";
-        desc = "A machine that automatically stacks acquired materials. Controlled by a nearby console.";
+        desc = Tt.obj_machinery_mineral_stacking_machine__desc.Text;
         density = 1;
         circuit = typeof(obj_item_circuitboard_machine_stacking_machine);
         input_dir = 4;
@@ -13562,7 +13563,7 @@ public partial class obj_machinery_mineral_stacking_machine_laborstacker
     // tg: code/modules/mining/laborcamp/laborstacker.dm:184
     public obj_machinery_mineral_stacking_machine_laborstacker()
     {
-        name = "labor camp collection unit";
+        name = Tt.obj_machinery_mineral_stacking_machine_laborstacker.Text;
         force_connect = 1;
         damage_deflection = 21;
     }
@@ -13575,7 +13576,7 @@ public partial class obj_machinery_mineral_unloading_machine
     // tg: code/modules/mining/machine_unloading.dm:5
     public obj_machinery_mineral_unloading_machine()
     {
-        name = "unloading machine";
+        name = Tt.obj_machinery_mineral_unloading_machine.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "unloader";
         density = 1;
@@ -13597,8 +13598,8 @@ public partial class obj_machinery_mineral_labor_claim_console
     // tg: code/modules/mining/laborcamp/laborstacker.dm:4
     public obj_machinery_mineral_labor_claim_console()
     {
-        name = "point claim console";
-        desc = "A stacking console with an electromagnetic writer, used to track ore mined by prisoners.";
+        name = Tt.obj_machinery_mineral_labor_claim_console.Text;
+        desc = Tt.obj_machinery_mineral_labor_claim_console__desc.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "console";
         density = 0;
@@ -13612,8 +13613,8 @@ public partial class obj_machinery_mineral_labor_points_checker
     // tg: code/modules/mining/laborcamp/laborstacker.dm:215
     public obj_machinery_mineral_labor_points_checker()
     {
-        name = "points checking console";
-        desc = "A console used by prisoners to check the progress on their quotas. Simply swipe a prisoner ID.";
+        name = Tt.obj_machinery_mineral_labor_points_checker.Text;
+        desc = Tt.obj_machinery_mineral_labor_points_checker__desc.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "console";
         density = 0;
@@ -13638,8 +13639,8 @@ public partial class obj_machinery_bouldertech
     // tg: code/modules/mining/boulder_processing/_boulder_processing.dm:2
     public obj_machinery_bouldertech()
     {
-        name = "bouldertech brand refining machine";
-        desc = "You shouldn't be seeing this! And bouldertech isn't even a real company!";
+        name = Tt.obj_machinery_bouldertech.Text;
+        desc = Tt.obj_machinery_bouldertech__desc.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "ore_redemption";
         base_icon_state = "ore_redemption";
@@ -13656,8 +13657,8 @@ public partial class obj_machinery_bouldertech_refinery
     // tg: code/modules/mining/boulder_processing/refinery.dm:7
     public obj_machinery_bouldertech_refinery()
     {
-        name = "boulder refinery";
-        desc = "Accepts boulders and refines non-metallic ores into sheets using internal chemicals.";
+        name = Tt.obj_machinery_bouldertech_refinery.Text;
+        desc = Tt.obj_machinery_bouldertech_refinery__desc.Text;
         icon_state = "stacker";
         base_icon_state = "stacker";
         circuit = typeof(obj_item_circuitboard_machine_refinery);
@@ -13675,8 +13676,8 @@ public partial class obj_machinery_bouldertech_refinery_smelter
     // tg: code/modules/mining/boulder_processing/refinery.dm:111
     public obj_machinery_bouldertech_refinery_smelter()
     {
-        name = "boulder smelter";
-        desc = "Accept boulders and refines metallic ores into sheets.";
+        name = Tt.obj_machinery_bouldertech_refinery_smelter.Text;
+        desc = Tt.obj_machinery_bouldertech_refinery_smelter__desc.Text;
         icon_state = "smelter";
         base_icon_state = "smelter";
         light_system = 2;
@@ -13703,8 +13704,8 @@ public partial class obj_machinery_brm
     // tg: code/modules/mining/boulder_processing/brm.dm:13
     public obj_machinery_brm()
     {
-        name = "boulder retrieval matrix";
-        desc = "A teleportation matrix used to retrieve boulders excavated by mining NODEs from ore vents.";
+        name = Tt.obj_machinery_brm.Text;
+        desc = Tt.obj_machinery_brm__desc.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "brm";
         base_icon_state = "brm";
@@ -13733,8 +13734,8 @@ public partial class obj_machinery_anomalous_crystal
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:85
     public obj_machinery_anomalous_crystal()
     {
-        name = "anomalous crystal";
-        desc = "A strange chunk of crystal, being in the presence of it fills you with equal parts excitement and dread.";
+        name = Tt.obj_machinery_anomalous_crystal.Text;
+        desc = Tt.obj_machinery_anomalous_crystal__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         icon_state = "anomaly_crystal";
         light_range = 8;
@@ -13873,8 +13874,8 @@ public partial class obj_machinery_elevator_control_panel
     // tg: code/modules/transport/elevator/elev_panel.dm:13
     public obj_machinery_elevator_control_panel()
     {
-        name = "elevator panel";
-        desc = "<i>\"In case of emergency, please use the stairs.\"</i> Thus, always use the stairs.";
+        name = Tt.obj_machinery_elevator_control_panel.Text;
+        desc = Tt.obj_machinery_elevator_control_panel__desc.Text;
         density = 0;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "elevpanel0";
@@ -13966,8 +13967,8 @@ public partial class obj_machinery_modular_computer
     // tg: code/modules/modular_computers/computers/machinery/modular_computer.dm:5
     public obj_machinery_modular_computer()
     {
-        name = "modular computer";
-        desc = "The frame of an advanced computer";
+        name = Tt.obj_machinery_modular_computer.Text;
+        desc = Tt.obj_machinery_modular_computer__desc.Text;
         icon = Dm.resource("icons/obj/machines/modular_console.dmi");
         icon_state = "console";
         idle_power_usage = 2.5f;
@@ -14005,8 +14006,8 @@ public partial class obj_machinery_modular_computer_preset_engineering : obj_mac
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:16
     public obj_machinery_modular_computer_preset_engineering()
     {
-        name = "engineering console";
-        desc = "A stationary computer. This one comes preloaded with engineering programs.";
+        name = Tt.obj_machinery_modular_computer_preset_engineering.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_engineering__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:18
@@ -14024,8 +14025,8 @@ public partial class obj_machinery_modular_computer_preset_research : obj_machin
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:26
     public obj_machinery_modular_computer_preset_research()
     {
-        name = "research director's console";
-        desc = "A stationary computer. This one comes preloaded with research programs.";
+        name = Tt.obj_machinery_modular_computer_preset_research.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_research__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:28
@@ -14043,8 +14044,8 @@ public partial class obj_machinery_modular_computer_preset_research_away
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:37
     public obj_machinery_modular_computer_preset_research_away()
     {
-        name = "old research console";
-        desc = "An old computer used for writing research papers.";
+        name = Tt.obj_machinery_modular_computer_preset_research_away.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_research_away__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:39
@@ -14062,8 +14063,8 @@ public partial class obj_machinery_modular_computer_preset_command : obj_machine
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:49
     public obj_machinery_modular_computer_preset_command()
     {
-        name = "command console";
-        desc = "A stationary computer. This one comes preloaded with command programs.";
+        name = Tt.obj_machinery_modular_computer_preset_command.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_command__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:51
@@ -14081,8 +14082,8 @@ public partial class obj_machinery_modular_computer_preset_id : obj_machinery_mo
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:58
     public obj_machinery_modular_computer_preset_id()
     {
-        name = "identification console";
-        desc = "A stationary computer. This one comes preloaded with identification modification programs.";
+        name = Tt.obj_machinery_modular_computer_preset_id.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_id__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:60
@@ -14100,7 +14101,7 @@ public partial class obj_machinery_modular_computer_preset_id_centcom
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:68
     public obj_machinery_modular_computer_preset_id_centcom()
     {
-        desc = "A stationary computer. This one comes preloaded with CentCom identification modification programs.";
+        desc = Tt.obj_machinery_modular_computer_preset_id_centcom__desc.Text;
     }
 }
 
@@ -14111,8 +14112,8 @@ public partial class obj_machinery_modular_computer_preset_civilian : obj_machin
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:77
     public obj_machinery_modular_computer_preset_civilian()
     {
-        name = "civilian console";
-        desc = "A stationary computer. This one comes preloaded with generic programs.";
+        name = Tt.obj_machinery_modular_computer_preset_civilian.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_civilian__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:79
@@ -14130,8 +14131,8 @@ public partial class obj_machinery_modular_computer_preset_curator : obj_machine
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:86
     public obj_machinery_modular_computer_preset_curator()
     {
-        name = "curator console";
-        desc = "A stationary computer. This one comes preloaded with art programs.";
+        name = Tt.obj_machinery_modular_computer_preset_curator.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_curator__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:88
@@ -14151,8 +14152,8 @@ public partial class obj_machinery_modular_computer_preset_cargochat
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:94
     public obj_machinery_modular_computer_preset_cargochat()
     {
-        name = "cargo interfacing console";
-        desc = "A stationary computer that comes pre-loaded with software to interface with the cargo department.";
+        name = Tt.obj_machinery_modular_computer_preset_cargochat.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_cargochat__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/machinery/console_presets.dm:96
@@ -14226,8 +14227,8 @@ public partial class obj_machinery_modular_computer_preset_cargochat_cargo
     public obj_machinery_modular_computer_preset_cargochat_cargo()
     {
         department_type = typeof(datum_job_department_cargo);
-        name = "departmental interfacing console";
-        desc = "A stationary computer that comes pre-loaded with software to interface with incoming departmental cargo requests.";
+        name = Tt.obj_machinery_modular_computer_preset_cargochat_cargo.Text;
+        desc = Tt.obj_machinery_modular_computer_preset_cargochat_cargo__desc.Text;
     }
 }
 
@@ -14246,8 +14247,8 @@ public partial class obj_machinery_ntnet_relay
     // tg: code/modules/NTNet/relays.dm:12
     public obj_machinery_ntnet_relay()
     {
-        name = "NTNet Quantum Relay";
-        desc = "A very complex router and transmitter capable of connecting electronic devices together. Looks fragile.";
+        name = Tt.obj_machinery_ntnet_relay.Text;
+        desc = Tt.obj_machinery_ntnet_relay__desc.Text;
         use_power = 2;
         active_power_usage = 10000;
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
@@ -14284,8 +14285,8 @@ public partial class obj_machinery_fax
     // tg: code/modules/paperwork/fax.dm:5
     public obj_machinery_fax()
     {
-        name = "Fax Machine";
-        desc = "Bluespace technologies on the application of bureaucracy.";
+        name = Tt.obj_machinery_fax.Text;
+        desc = Tt.obj_machinery_fax__desc.Text;
         icon = Dm.resource("icons/obj/machines/fax.dmi");
         icon_state = "fax";
         density = 1;
@@ -14312,7 +14313,7 @@ public partial class obj_machinery_fax_auto_name
     // tg: code/modules/paperwork/fax.dm:68
     public obj_machinery_fax_auto_name()
     {
-        name = "Auto-naming Fax Machine";
+        name = Tt.obj_machinery_fax_auto_name.Text;
     }
 }
 
@@ -14334,7 +14335,7 @@ public partial class obj_machinery_fax_heads_captain : obj_machinery_fax_heads
     // tg: code/modules/paperwork/fax.dm:84
     public obj_machinery_fax_heads_captain()
     {
-        name = "Captain's Fax Machine";
+        name = Tt.obj_machinery_fax_heads_captain.Text;
         fax_name = "Captain's Office";
     }
 }
@@ -14346,7 +14347,7 @@ public partial class obj_machinery_fax_heads_hop : obj_machinery_fax_heads
     // tg: code/modules/paperwork/fax.dm:88
     public obj_machinery_fax_heads_hop()
     {
-        name = "Head of Personnel's Fax Machine";
+        name = Tt.obj_machinery_fax_heads_hop.Text;
         fax_name = "Head of Personnel's Office";
     }
 }
@@ -14358,7 +14359,7 @@ public partial class obj_machinery_fax_heads_hos : obj_machinery_fax_heads
     // tg: code/modules/paperwork/fax.dm:92
     public obj_machinery_fax_heads_hos()
     {
-        name = "Head of Security's Fax Machine";
+        name = Tt.obj_machinery_fax_heads_hos.Text;
         fax_name = "Head of Security's Office";
     }
 }
@@ -14370,7 +14371,7 @@ public partial class obj_machinery_fax_heads_cmo : obj_machinery_fax_heads
     // tg: code/modules/paperwork/fax.dm:96
     public obj_machinery_fax_heads_cmo()
     {
-        name = "Chief Medical Officer's Fax Machine";
+        name = Tt.obj_machinery_fax_heads_cmo.Text;
         fax_name = "Chief Medical Officer's Office";
     }
 }
@@ -14382,7 +14383,7 @@ public partial class obj_machinery_fax_heads_rd : obj_machinery_fax_heads
     // tg: code/modules/paperwork/fax.dm:100
     public obj_machinery_fax_heads_rd()
     {
-        name = "Research Director's Fax Machine";
+        name = Tt.obj_machinery_fax_heads_rd.Text;
         fax_name = "Research Director's Office";
     }
 }
@@ -14394,7 +14395,7 @@ public partial class obj_machinery_fax_heads_ce : obj_machinery_fax_heads
     // tg: code/modules/paperwork/fax.dm:104
     public obj_machinery_fax_heads_ce()
     {
-        name = "Chief Engineer's Fax Machine";
+        name = Tt.obj_machinery_fax_heads_ce.Text;
         fax_name = "Chief Engineer's Office";
     }
 }
@@ -14406,7 +14407,7 @@ public partial class obj_machinery_fax_heads_qm : obj_machinery_fax_heads
     // tg: code/modules/paperwork/fax.dm:108
     public obj_machinery_fax_heads_qm()
     {
-        name = "Quartermaster's Fax Machine";
+        name = Tt.obj_machinery_fax_heads_qm.Text;
         fax_name = "Quartermaster's Office";
     }
 }
@@ -14418,7 +14419,7 @@ public partial class obj_machinery_fax_admin
     // tg: code/modules/paperwork/fax.dm:121
     public obj_machinery_fax_admin()
     {
-        name = "CentCom Fax Machine";
+        name = Tt.obj_machinery_fax_admin.Text;
     }
 }
 
@@ -14429,7 +14430,7 @@ public partial class obj_machinery_fax_admin_syndicate
     // tg: code/modules/paperwork/fax.dm:112
     public obj_machinery_fax_admin_syndicate()
     {
-        name = "Syndicate Fax Machine";
+        name = Tt.obj_machinery_fax_admin_syndicate.Text;
     }
 }
 
@@ -14456,8 +14457,8 @@ public partial class obj_machinery_photocopier
     // tg: code/modules/paperwork/photocopier.dm:61
     public obj_machinery_photocopier()
     {
-        name = "photocopier";
-        desc = "Used to copy important documents and anatomy studies.";
+        name = Tt.obj_machinery_photocopier.Text;
+        desc = Tt.obj_machinery_photocopier__desc.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "photocopier";
         base_icon_state = "photocopier";
@@ -14496,7 +14497,7 @@ public partial class obj_machinery_photocopier_gratis : obj_machinery_photocopie
     // tg: code/modules/paperwork/photocopier.dm:869
     public obj_machinery_photocopier_gratis()
     {
-        desc = "Does the same important paperwork, but it's free to use! The best type of free.";
+        desc = Tt.obj_machinery_photocopier_gratis__desc.Text;
         usage_cost = 0;
     }
 }
@@ -14530,11 +14531,11 @@ public partial class obj_machinery_ticket_machine
     // tg: code/modules/paperwork/ticketmachine.dm:5
     public obj_machinery_ticket_machine()
     {
-        name = "ticket machine";
+        name = Tt.obj_machinery_ticket_machine.Text;
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "ticketmachine";
         base_icon_state = "ticketmachine";
-        desc = "A marvel of bureaucratic engineering encased in an efficient plastic shell. It can be refilled with a hand labeler refill roll and linked to buttons with a multitool.";
+        desc = Tt.obj_machinery_ticket_machine__desc.Text;
         density = 0;
         maptext_height = 26;
         maptext_width = 32;
@@ -14623,7 +14624,7 @@ public partial class obj_machinery_duct
     // tg: code/modules/plumbing/ducts.dm:2
     public obj_machinery_duct()
     {
-        name = "fluid duct";
+        name = Tt.obj_machinery_duct.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/hydrochem/fluid_ducts.dmi");
         icon_state = "nduct";
         layer = 2.495f;
@@ -14641,7 +14642,7 @@ public partial class obj_machinery_plumbing
     // tg: code/modules/plumbing/plumbers/_plumb_machinery.dm:7
     public obj_machinery_plumbing()
     {
-        name = "pipe thing";
+        name = Tt.obj_machinery_plumbing.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/hydrochem/plumbers.dmi");
         icon_state = "pump";
         density = 1;
@@ -14664,8 +14665,8 @@ public partial class obj_machinery_plumbing_acclimator
     // tg: code/modules/plumbing/plumbers/acclimator.dm:9
     public obj_machinery_plumbing_acclimator()
     {
-        name = "chemical acclimator";
-        desc = "An efficient cooler and heater for the perfect showering temperature or illicit chemical factory.";
+        name = Tt.obj_machinery_plumbing_acclimator.Text;
+        desc = Tt.obj_machinery_plumbing_acclimator__desc.Text;
         icon_state = "acclimator";
         base_icon_state = "acclimator";
         buffer = 200;
@@ -14686,8 +14687,8 @@ public partial class obj_machinery_plumbing_bottler
     // tg: code/modules/plumbing/plumbers/bottler.dm:2
     public obj_machinery_plumbing_bottler()
     {
-        name = "chemical bottler";
-        desc = "Puts reagents into containers, like bottles and beakers in the tile facing the green light spot, they will exit on the red light spot if successfully filled.";
+        name = Tt.obj_machinery_plumbing_bottler.Text;
+        desc = Tt.obj_machinery_plumbing_bottler__desc.Text;
         icon_state = "bottler";
         reagents = typeof(datum_reagents);
         layer = 4.7f;
@@ -14707,8 +14708,8 @@ public partial class obj_machinery_plumbing_disposer
     // tg: code/modules/plumbing/plumbers/destroyer.dm:5
     public obj_machinery_plumbing_disposer()
     {
-        name = "chemical disposer";
-        desc = "Breaks down chemicals and annihilates them.";
+        name = Tt.obj_machinery_plumbing_disposer.Text;
+        desc = Tt.obj_machinery_plumbing_disposer__desc.Text;
         icon_state = "disposal";
         base_icon_state = "disposal";
         pass_flags_self = 192;
@@ -14725,8 +14726,8 @@ public partial class obj_machinery_plumbing_fermenter
     // tg: code/modules/plumbing/plumbers/fermenter.dm:2
     public obj_machinery_plumbing_fermenter()
     {
-        name = "chemical fermenter";
-        desc = "Turns plants into various types of booze.";
+        name = Tt.obj_machinery_plumbing_fermenter.Text;
+        desc = Tt.obj_machinery_plumbing_fermenter__desc.Text;
         icon_state = "fermenter";
         layer = 4.7f;
         plane = -3;
@@ -14745,8 +14746,8 @@ public partial class obj_machinery_plumbing_filter
     // tg: code/modules/plumbing/plumbers/filter.dm:3
     public obj_machinery_plumbing_filter()
     {
-        name = "chemical filter";
-        desc = "A chemical filter for filtering chemicals. The left and right outputs appear to be from the perspective of the input port.";
+        name = Tt.obj_machinery_plumbing_filter.Text;
+        desc = Tt.obj_machinery_plumbing_filter__desc.Text;
         icon_state = "filter";
         density = 0;
         reagents = typeof(datum_reagents_plumbing_filter);
@@ -14770,8 +14771,8 @@ public partial class obj_machinery_plumbing_grinder_chemical
     // tg: code/modules/plumbing/plumbers/grinder_chemical.dm:2
     public obj_machinery_plumbing_grinder_chemical()
     {
-        name = "chemical grinder";
-        desc = "Chemical grinder. Can either grind or juice stuff you put in.";
+        name = Tt.obj_machinery_plumbing_grinder_chemical.Text;
+        desc = Tt.obj_machinery_plumbing_grinder_chemical__desc.Text;
         icon_state = "grinder_chemical";
         layer = 4.7f;
         plane = -3;
@@ -14802,8 +14803,8 @@ public partial class obj_machinery_plumbing_buffer
     // tg: code/modules/plumbing/plumbers/plumbing_buffer.dm:2
     public obj_machinery_plumbing_buffer()
     {
-        name = "automatic buffer";
-        desc = "A chemical holding tank that waits for neighbouring automatic buffers to complete before allowing a withdrawal. Connect/reset by screwdrivering";
+        name = Tt.obj_machinery_plumbing_buffer.Text;
+        desc = Tt.obj_machinery_plumbing_buffer__desc.Text;
         icon_state = "buffer";
         pass_flags_self = 192;
         buffer = 200;
@@ -14822,8 +14823,8 @@ public partial class obj_machinery_plumbing_liquid_pump
     // tg: code/modules/plumbing/plumbers/pumps.dm:3
     public obj_machinery_plumbing_liquid_pump()
     {
-        name = "liquid pump";
-        desc = "Pump up those sweet liquids from under the surface. Uses thermal energy from geysers to power itself.";
+        name = Tt.obj_machinery_plumbing_liquid_pump.Text;
+        desc = Tt.obj_machinery_plumbing_liquid_pump__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/hydrochem/plumbers.dmi");
         icon_state = "pump";
         base_icon_state = "pump";
@@ -14845,8 +14846,8 @@ public partial class obj_machinery_plumbing_reaction_chamber
     // tg: code/modules/plumbing/plumbers/reaction_chamber.dm:7
     public obj_machinery_plumbing_reaction_chamber()
     {
-        name = "mixing chamber";
-        desc = "Keeps chemicals separated until given conditions are met.";
+        name = Tt.obj_machinery_plumbing_reaction_chamber.Text;
+        desc = Tt.obj_machinery_plumbing_reaction_chamber__desc.Text;
         icon_state = "reaction_chamber";
         buffer = 200;
         reagents = typeof(datum_reagents_plumbing_reaction_chamber);
@@ -14873,7 +14874,7 @@ public partial class obj_machinery_plumbing_reaction_chamber_chem
     // tg: code/modules/plumbing/plumbers/reaction_chamber.dm:171
     public obj_machinery_plumbing_reaction_chamber_chem()
     {
-        name = "reaction chamber";
+        name = Tt.obj_machinery_plumbing_reaction_chamber_chem.Text;
     }
 }
 
@@ -14884,8 +14885,8 @@ public partial class obj_machinery_plumbing_input
     // tg: code/modules/plumbing/plumbers/simple_machines.dm:3
     public obj_machinery_plumbing_input()
     {
-        name = "input gate";
-        desc = "Can be manually filled with reagents from containers.";
+        name = Tt.obj_machinery_plumbing_input.Text;
+        desc = Tt.obj_machinery_plumbing_input__desc.Text;
         icon_state = "pipe_input";
         pass_flags_self = 192;
         reagent_flags = 164;
@@ -14899,8 +14900,8 @@ public partial class obj_machinery_plumbing_output
     // tg: code/modules/plumbing/plumbers/simple_machines.dm:15
     public obj_machinery_plumbing_output()
     {
-        name = "output gate";
-        desc = "A manual output for plumbing systems, for taking reagents directly into containers.";
+        name = Tt.obj_machinery_plumbing_output.Text;
+        desc = Tt.obj_machinery_plumbing_output__desc.Text;
         icon_state = "pipe_output";
         pass_flags_self = 192;
         reagent_flags = 168;
@@ -14915,8 +14916,8 @@ public partial class obj_machinery_plumbing_output_tap : obj_machinery_plumbing_
     // tg: code/modules/plumbing/plumbers/simple_machines.dm:28
     public obj_machinery_plumbing_output_tap()
     {
-        name = "drinking tap";
-        desc = "A manual output for plumbing systems, for taking drinks directly into glasses.";
+        name = Tt.obj_machinery_plumbing_output_tap.Text;
+        desc = Tt.obj_machinery_plumbing_output_tap__desc.Text;
         icon_state = "tap_output";
     }
 }
@@ -14928,8 +14929,8 @@ public partial class obj_machinery_plumbing_tank
     // tg: code/modules/plumbing/plumbers/simple_machines.dm:34
     public obj_machinery_plumbing_tank()
     {
-        name = "chemical tank";
-        desc = "A massive chemical holding tank.";
+        name = Tt.obj_machinery_plumbing_tank.Text;
+        desc = Tt.obj_machinery_plumbing_tank__desc.Text;
         icon_state = "tank";
         buffer = 400;
     }
@@ -14942,8 +14943,8 @@ public partial class obj_machinery_plumbing_layer_manifold
     // tg: code/modules/plumbing/plumbers/simple_machines.dm:45
     public obj_machinery_plumbing_layer_manifold()
     {
-        name = "layer manifold";
-        desc = "A plumbing manifold for layers.";
+        name = Tt.obj_machinery_plumbing_layer_manifold.Text;
+        desc = Tt.obj_machinery_plumbing_layer_manifold__desc.Text;
         icon_state = "manifold";
         density = 0;
     }
@@ -14960,8 +14961,8 @@ public partial class obj_machinery_plumbing_splitter
     // tg: code/modules/plumbing/plumbers/splitters.dm:5
     public obj_machinery_plumbing_splitter()
     {
-        name = "chemical splitter";
-        desc = "A chemical splitter for smart chemical factorization. Waits till a set of conditions is met and then stops all input and splits the buffer evenly or other in two ducts.";
+        name = Tt.obj_machinery_plumbing_splitter.Text;
+        desc = Tt.obj_machinery_plumbing_splitter__desc.Text;
         icon_state = "splitter";
         buffer = 100;
         density = 0;
@@ -14979,8 +14980,8 @@ public partial class obj_machinery_plumbing_synthesizer
     // tg: code/modules/plumbing/plumbers/synthesizer.dm:3
     public obj_machinery_plumbing_synthesizer()
     {
-        name = "chemical synthesizer";
-        desc = "Produces a single chemical at a given volume. Must be plumbed. Most effective when working in unison with other chemical synthesizers, heaters and filters.";
+        name = Tt.obj_machinery_plumbing_synthesizer.Text;
+        desc = Tt.obj_machinery_plumbing_synthesizer__desc.Text;
         icon_state = "synthesizer";
         icon = Dm.resource("icons/obj/pipes_n_cables/hydrochem/plumbers.dmi");
     }
@@ -14993,8 +14994,8 @@ public partial class obj_machinery_plumbing_synthesizer_soda
     // tg: code/modules/plumbing/plumbers/synthesizer.dm:120
     public obj_machinery_plumbing_synthesizer_soda()
     {
-        name = "soda synthesizer";
-        desc = "Produces a single chemical at a given volume. Must be plumbed.";
+        name = Tt.obj_machinery_plumbing_synthesizer_soda.Text;
+        desc = Tt.obj_machinery_plumbing_synthesizer_soda__desc.Text;
         icon_state = "synthesizer_soda";
     }
 }
@@ -15006,8 +15007,8 @@ public partial class obj_machinery_plumbing_synthesizer_beer
     // tg: code/modules/plumbing/plumbers/synthesizer.dm:157
     public obj_machinery_plumbing_synthesizer_beer()
     {
-        name = "beer synthesizer";
-        desc = "Produces a single chemical at a given volume. Must be plumbed.";
+        name = Tt.obj_machinery_plumbing_synthesizer_beer.Text;
+        desc = Tt.obj_machinery_plumbing_synthesizer_beer__desc.Text;
         icon_state = "synthesizer_booze";
     }
 }
@@ -15019,8 +15020,8 @@ public partial class obj_machinery_plumbing_synthesizer_mining
     // tg: code/modules/plumbing/plumbers/synthesizer.dm:194
     public obj_machinery_plumbing_synthesizer_mining()
     {
-        name = "mining synthesizer";
-        desc = "Can generate all the tasty plumbing chems that make mining more profitable or destructive.";
+        name = Tt.obj_machinery_plumbing_synthesizer_mining.Text;
+        desc = Tt.obj_machinery_plumbing_synthesizer_mining__desc.Text;
     }
 }
 
@@ -15033,8 +15034,8 @@ public partial class obj_machinery_plumbing_sender
     // tg: code/modules/plumbing/plumbers/teleporter.dm:3
     public obj_machinery_plumbing_sender()
     {
-        name = "chemical beacon";
-        desc = "A bluespace anchor for chemicals. Does not require power. Use a multitool linked to a Chemical Recipient on this machine to start teleporting reagents.";
+        name = Tt.obj_machinery_plumbing_sender.Text;
+        desc = Tt.obj_machinery_plumbing_sender__desc.Text;
         icon_state = "beacon";
         density = 0;
     }
@@ -15051,8 +15052,8 @@ public partial class obj_machinery_plumbing_receiver
     // tg: code/modules/plumbing/plumbers/teleporter.dm:47
     public obj_machinery_plumbing_receiver()
     {
-        name = "chemical recipient";
-        desc = "Receives chemicals from one or more chemical beacons. Use a multitool on this machine and then all subsequent chemical beacons. Reset by opening the panel and cutting the main wire.";
+        name = Tt.obj_machinery_plumbing_receiver.Text;
+        desc = Tt.obj_machinery_plumbing_receiver__desc.Text;
         icon_state = "recipient";
         base_icon_state = "recipient";
         buffer = 150;
@@ -15075,8 +15076,8 @@ public partial class obj_machinery_gravity_generator
     // tg: code/modules/power/gravitygenerator.dm:23
     public obj_machinery_gravity_generator()
     {
-        name = "gravitational generator";
-        desc = "A device which produces a graviton field when set up.";
+        name = Tt.obj_machinery_gravity_generator.Text;
+        desc = Tt.obj_machinery_gravity_generator__desc.Text;
         icon = Dm.resource("icons/obj/machines/gravity_generator.dmi");
         density = 1;
         move_resist = 1E+31f;
@@ -15152,8 +15153,8 @@ public partial class obj_machinery_smesbank
     // tg: code/modules/power/smes_portable.dm:110
     public obj_machinery_smesbank()
     {
-        name = "portable power storage unit";
-        desc = "A portable, high-capacity superconducting magnetic energy storage (SMES) unit. Requires a separate power connector port to actually interface with power networks.";
+        name = Tt.obj_machinery_smesbank.Text;
+        desc = Tt.obj_machinery_smesbank__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/other.dmi");
         icon_state = "port_smes";
         base_icon_state = "port_smes";
@@ -15171,8 +15172,8 @@ public partial class obj_machinery_smesbank_super : obj_machinery_smesbank
     // tg: code/modules/power/smes_portable.dm:303
     public obj_machinery_smesbank_super()
     {
-        name = "super capacity power storage unit";
-        desc = "A portable, super-capacity, superconducting magnetic energy storage (SMES) unit. Relatively rare, and typically installed in long-range outposts where minimal maintenance is expected.";
+        name = Tt.obj_machinery_smesbank_super.Text;
+        desc = Tt.obj_machinery_smesbank_super__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_smesbank_super);
     }
 }
@@ -15205,8 +15206,8 @@ public partial class obj_machinery_field_containment
     // tg: code/modules/power/singularity/containment_field.dm:4
     public obj_machinery_field_containment()
     {
-        name = "containment field";
-        desc = "An energy field.";
+        name = Tt.obj_machinery_field_containment.Text;
+        desc = Tt.obj_machinery_field_containment__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
         icon_state = "Contain_F";
         density = 0;
@@ -15239,8 +15240,8 @@ public partial class obj_machinery_field_generator
     // tg: code/modules/power/singularity/field_generator.dm:27
     public obj_machinery_field_generator()
     {
-        name = "field generator";
-        desc = "A large thermal battery that projects a high amount of energy when powered.";
+        name = Tt.obj_machinery_field_generator.Text;
+        desc = Tt.obj_machinery_field_generator__desc.Text;
         icon = Dm.resource("icons/obj/machines/field_generator.dmi");
         icon_state = "Field_Gen";
         anchored = 0;
@@ -15329,8 +15330,8 @@ public partial class obj_machinery_chem_dispenser_drinks
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:576
     public obj_machinery_chem_dispenser_drinks()
     {
-        name = "soda dispenser";
-        desc = "Contains a large reservoir of soft drinks.";
+        name = Tt.obj_machinery_chem_dispenser_drinks.Text;
+        desc = Tt.obj_machinery_chem_dispenser_drinks__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "soda_dispenser";
         base_icon_state = "soda_dispenser";
@@ -15363,7 +15364,7 @@ public partial class obj_machinery_chem_dispenser_drinks_fullupgrade
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:662
     public obj_machinery_chem_dispenser_drinks_fullupgrade()
     {
-        desc = "Contains a large reservoir of soft drinks. This model has had its safeties shorted out.";
+        desc = Tt.obj_machinery_chem_dispenser_drinks_fullupgrade__desc.Text;
         obj_flags = 3;
         circuit = typeof(obj_item_circuitboard_machine_chem_dispenser_drinks_fullupgrade);
     }
@@ -15376,8 +15377,8 @@ public partial class obj_machinery_chem_dispenser_drinks_beer
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:671
     public obj_machinery_chem_dispenser_drinks_beer()
     {
-        name = "booze dispenser";
-        desc = "Contains a large reservoir of the good stuff.";
+        name = Tt.obj_machinery_chem_dispenser_drinks_beer.Text;
+        desc = Tt.obj_machinery_chem_dispenser_drinks_beer__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "booze_dispenser";
         base_icon_state = "booze_dispenser";
@@ -15400,7 +15401,7 @@ public partial class obj_machinery_chem_dispenser_drinks_beer_fullupgrade
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:722
     public obj_machinery_chem_dispenser_drinks_beer_fullupgrade()
     {
-        desc = "Contains a large reservoir of the good stuff. This model has had its safeties shorted out.";
+        desc = Tt.obj_machinery_chem_dispenser_drinks_beer_fullupgrade__desc.Text;
         obj_flags = 3;
         circuit = typeof(obj_item_circuitboard_machine_chem_dispenser_drinks_beer_fullupgrade);
     }
@@ -15413,8 +15414,8 @@ public partial class obj_machinery_chem_dispenser_mutagen
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:731
     public obj_machinery_chem_dispenser_mutagen()
     {
-        name = "mutagen dispenser";
-        desc = "Creates and dispenses mutagen.";
+        name = Tt.obj_machinery_chem_dispenser_mutagen.Text;
+        desc = Tt.obj_machinery_chem_dispenser_mutagen__desc.Text;
     }
 
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:735
@@ -15432,8 +15433,8 @@ public partial class obj_machinery_chem_dispenser_mutagensaltpeter
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:745
     public obj_machinery_chem_dispenser_mutagensaltpeter()
     {
-        name = "botanical chemical dispenser";
-        desc = "Creates and dispenses chemicals useful for botany.";
+        name = Tt.obj_machinery_chem_dispenser_mutagensaltpeter.Text;
+        desc = Tt.obj_machinery_chem_dispenser_mutagensaltpeter__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_chem_dispenser_mutagensaltpeter);
         shown_reaction_tags = 2621440;
         hidden_reaction_tags = 4194304;
@@ -15454,7 +15455,7 @@ public partial class obj_machinery_chem_dispenser_fullupgrade
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:775
     public obj_machinery_chem_dispenser_fullupgrade()
     {
-        desc = "Creates and dispenses chemicals. This model has had its safeties shorted out.";
+        desc = Tt.obj_machinery_chem_dispenser_fullupgrade__desc.Text;
         obj_flags = 3;
         circuit = typeof(obj_item_circuitboard_machine_chem_dispenser_fullupgrade);
     }
@@ -15467,8 +15468,8 @@ public partial class obj_machinery_chem_dispenser_abductor
     // tg: code/modules/reagents/chemistry/machinery/chem_dispenser.dm:784
     public obj_machinery_chem_dispenser_abductor()
     {
-        name = "reagent synthesizer";
-        desc = "Synthesizes a variety of reagents using proto-matter.";
+        name = Tt.obj_machinery_chem_dispenser_abductor.Text;
+        desc = Tt.obj_machinery_chem_dispenser_abductor__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "chem_dispenser";
         base_icon_state = "chem_dispenser";
@@ -15490,8 +15491,8 @@ public partial class obj_machinery_chem_dispenser_chem_synthesizer
     // tg: code/modules/reagents/chemistry/machinery/chem_synthesizer.dm:2
     public obj_machinery_chem_dispenser_chem_synthesizer()
     {
-        name = Dm.text("\\improper debug chemical synthesizer");
-        desc = "If you see this, yell at adminbus.";
+        name = Tt.obj_machinery_chem_dispenser_chem_synthesizer.Text;
+        desc = Tt.obj_machinery_chem_dispenser_chem_synthesizer__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "dispenser";
         base_icon_state = "dispenser";
@@ -15514,7 +15515,7 @@ public partial class obj_machinery_chem_heater
     // tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:2
     public obj_machinery_chem_heater()
     {
-        name = "reaction chamber";
+        name = Tt.obj_machinery_chem_heater.Text;
         density = 1;
         pass_flags_self = 192;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
@@ -15533,8 +15534,8 @@ public partial class obj_machinery_chem_heater_debug
     // tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:382
     public obj_machinery_chem_heater_debug()
     {
-        name = "Debug Reaction Chamber";
-        desc = "Now with even more buffers!";
+        name = Tt.obj_machinery_chem_heater_debug.Text;
+        desc = Tt.obj_machinery_chem_heater_debug__desc.Text;
     }
 }
 
@@ -15545,7 +15546,7 @@ public partial class obj_machinery_chem_heater_withbuffer
     // tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:394
     public obj_machinery_chem_heater_withbuffer()
     {
-        desc = "This Reaction Chamber comes with a bit of buffer to help get you started.";
+        desc = Tt.obj_machinery_chem_heater_withbuffer__desc.Text;
     }
 }
 
@@ -15566,8 +15567,8 @@ public partial class obj_machinery_chem_mass_spec
     // tg: code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:2
     public obj_machinery_chem_mass_spec()
     {
-        name = "high-performance liquid chromatography machine";
-        desc = "Allows you to purify reagents & separate out inverse reagents";
+        name = Tt.obj_machinery_chem_mass_spec.Text;
+        desc = Tt.obj_machinery_chem_mass_spec__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "HPLC";
         base_icon_state = "HPLC";
@@ -15610,8 +15611,8 @@ public partial class obj_machinery_chem_master_condimaster
     // tg: code/modules/reagents/chemistry/machinery/chem_master.dm:586
     public obj_machinery_chem_master_condimaster()
     {
-        name = "CondiMaster 3000";
-        desc = "Used to create condiments and other cooking supplies.";
+        name = Tt.obj_machinery_chem_master_condimaster.Text;
+        desc = Tt.obj_machinery_chem_master_condimaster__desc.Text;
         icon_state = "condimaster";
     }
 }
@@ -15639,7 +15640,7 @@ public partial class obj_machinery_chem_recipe_debug
     // tg: code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:28
     public obj_machinery_chem_recipe_debug()
     {
-        name = "chemical reaction tester";
+        name = Tt.obj_machinery_chem_recipe_debug.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "HPLC_debug";
         density = 1;
@@ -15667,8 +15668,8 @@ public partial class obj_machinery_reagentgrinder
     // tg: code/modules/reagents/chemistry/machinery/reagentgrinder.dm:3
     public obj_machinery_reagentgrinder()
     {
-        name = "all-in-one grinder";
-        desc = "From BlenderTech. Will It Blend? Let's test it out!";
+        name = Tt.obj_machinery_reagentgrinder.Text;
+        desc = Tt.obj_machinery_reagentgrinder__desc.Text;
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "juicer";
         base_icon_state = "juicer";
@@ -15692,8 +15693,8 @@ public partial class obj_machinery_smoke_machine
     // tg: code/modules/reagents/chemistry/machinery/smoke_machine.dm:5
     public obj_machinery_smoke_machine()
     {
-        name = "smoke machine";
-        desc = "A machine with a centrifuge installed into it. It produces smoke with any reagents you put into the machine.";
+        name = Tt.obj_machinery_smoke_machine.Text;
+        desc = Tt.obj_machinery_smoke_machine__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "smoke0";
         base_icon_state = "smoke";
@@ -15717,8 +15718,8 @@ public partial class obj_machinery_conveyor_switch
     // tg: code/modules/recycling/conveyor.dm:427
     public obj_machinery_conveyor_switch()
     {
-        name = "conveyor switch";
-        desc = "A conveyor control switch.";
+        name = Tt.obj_machinery_conveyor_switch.Text;
+        desc = Tt.obj_machinery_conveyor_switch__desc.Text;
         icon = Dm.resource("icons/obj/machines/recycling.dmi");
         icon_state = "switch-off";
         base_icon_state = "switch";
@@ -15734,7 +15735,7 @@ public partial class obj_machinery_conveyor_switch_oneway
     public obj_machinery_conveyor_switch_oneway()
     {
         icon_state = "conveyor_switch_oneway";
-        desc = "A conveyor control switch. It appears to only go in one direction.";
+        desc = Tt.obj_machinery_conveyor_switch_oneway__desc.Text;
         oneway = 1;
     }
 }
@@ -15778,8 +15779,8 @@ public partial class obj_machinery_disposal_bin
     // tg: code/modules/recycling/disposal/bin.dm:437
     public obj_machinery_disposal_bin()
     {
-        name = "disposal unit";
-        desc = "A pneumatic waste disposal unit.";
+        name = Tt.obj_machinery_disposal_bin.Text;
+        desc = Tt.obj_machinery_disposal_bin__desc.Text;
         icon_state = "disposal";
         interaction_flags_atom = 1030;
     }
@@ -15796,8 +15797,8 @@ public partial class obj_machinery_disposal_delivery_chute
     // tg: code/modules/recycling/disposal/bin.dm:705
     public obj_machinery_disposal_delivery_chute()
     {
-        name = "delivery chute";
-        desc = "A chute for big and small packages alike!";
+        name = Tt.obj_machinery_disposal_delivery_chute.Text;
+        desc = Tt.obj_machinery_disposal_delivery_chute__desc.Text;
         density = 1;
         icon_state = "intake";
         pressure_charging = 0;
@@ -15831,8 +15832,8 @@ public partial class obj_machinery_gizmo
     // tg: code/modules/research/gizmo/gizmo_machines.dm:3
     public obj_machinery_gizmo()
     {
-        name = "gizmo";
-        desc = "Does a function when you put the jigger at the other ends thing.";
+        name = Tt.obj_machinery_gizmo.Text;
+        desc = Tt.obj_machinery_gizmo__desc.Text;
         icon_state = "gizmo_1";
         icon = Dm.resource("icons/obj/science/gizmos.dmi");
         resistance_flags = 50;
@@ -15945,8 +15946,8 @@ public partial class obj_machinery_doppler_array
     // tg: code/modules/research/ordnance/doppler_array.dm:2
     public obj_machinery_doppler_array()
     {
-        name = "tachyon-doppler array";
-        desc = "A highly precise directional sensor array which measures the release of quants from decaying tachyons. The doppler shifting of the mirror-image formed by these quants can reveal the size, location and temporal affects of energetic disturbances within a large radius ahead of the array.\n";
+        name = Tt.obj_machinery_doppler_array.Text;
+        desc = Tt.obj_machinery_doppler_array__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_doppler_array);
         icon = Dm.resource("icons/obj/machines/research.dmi");
         icon_state = "tdoppler";
@@ -15980,8 +15981,8 @@ public partial class obj_machinery_vatgrower
     // tg: code/modules/research/xenobiology/vatgrowing/vatgrower.dm:3
     public obj_machinery_vatgrower()
     {
-        name = "growing vat";
-        desc = "Tastes just like the chef's soup.";
+        name = Tt.obj_machinery_vatgrower.Text;
+        desc = Tt.obj_machinery_vatgrower__desc.Text;
         icon = Dm.resource("icons/obj/science/vatgrowing.dmi");
         icon_state = "growing_vat";
         density = 1;
@@ -15998,8 +15999,8 @@ public partial class obj_machinery_vatgrower_small
     // tg: code/modules/research/xenobiology/vatgrowing/vatgrower.dm:176
     public obj_machinery_vatgrower_small()
     {
-        name = "small growing vat";
-        desc = "Tastes just like the chef's soup. Fit for growing organ tissue samples.";
+        name = Tt.obj_machinery_vatgrower_small.Text;
+        desc = Tt.obj_machinery_vatgrower_small__desc.Text;
         icon_state = "growing_vat_small";
         density = 0;
         pass_flags_self = 192;
@@ -16036,8 +16037,8 @@ public partial class obj_machinery_keycard_auth
     // tg: code/modules/security_levels/keycard_authentication.dm:10
     public obj_machinery_keycard_auth()
     {
-        name = "keycard authentication device";
-        desc = "This device is used to trigger station functions which require more than one ID card to authenticate, or to give the Janitor access to a department.";
+        name = Tt.obj_machinery_keycard_auth.Text;
+        desc = Tt.obj_machinery_keycard_auth__desc.Text;
         icon = Dm.resource("icons/obj/machines/keycard_auth_table.dmi");
         icon_state = "auth_off";
         power_channel = 3;
@@ -16129,8 +16130,8 @@ public partial class obj_machinery_shuttle_manipulator : obj_machinery
     // tg: code/modules/shuttle/misc/manipulator.dm:2
     public obj_machinery_shuttle_manipulator()
     {
-        name = "shuttle manipulator";
-        desc = "I shall be telling this with a sigh\nSomewhere ages and ages hence:\nTwo roads diverged in a wood, and I,\nI took the one less traveled by,\nAnd that has made all the difference.";
+        name = Tt.obj_machinery_shuttle_manipulator.Text;
+        desc = Tt.obj_machinery_shuttle_manipulator__desc.Text;
         icon = Dm.resource("icons/obj/machines/shuttle_manipulator.dmi");
         icon_state = "holograph_on";
         density = 1;
@@ -16153,8 +16154,8 @@ public partial class obj_machinery_mech_bay_recharge_port
     // tg: code/modules/vehicles/mecha/mech_bay.dm:2
     public obj_machinery_mech_bay_recharge_port()
     {
-        name = "mech bay power port";
-        desc = "This port recharges a mech's internal power cell.";
+        name = Tt.obj_machinery_mech_bay_recharge_port.Text;
+        desc = Tt.obj_machinery_mech_bay_recharge_port__desc.Text;
         icon = Dm.resource("icons/obj/machines/mech_bay.dmi");
         icon_state = "recharge_port";
         base_icon_state = "recharge_port";
@@ -16185,8 +16186,8 @@ public partial class obj_machinery_bsa_back
     // tg: code/modules/station_goals/bsa.dm:52
     public obj_machinery_bsa_back()
     {
-        name = "Bluespace Artillery Generator";
-        desc = "Generates cannon pulse. Needs to be linked with a fusor.";
+        name = Tt.obj_machinery_bsa_back.Text;
+        desc = Tt.obj_machinery_bsa_back__desc.Text;
         icon_state = "power_box";
     }
 }
@@ -16198,8 +16199,8 @@ public partial class obj_machinery_bsa_front
     // tg: code/modules/station_goals/bsa.dm:66
     public obj_machinery_bsa_front()
     {
-        name = "Bluespace Artillery Bore";
-        desc = "Do not stand in front of cannon during operation. Needs to be linked with a fusor.";
+        name = Tt.obj_machinery_bsa_front.Text;
+        desc = Tt.obj_machinery_bsa_front__desc.Text;
         icon_state = "emitter_center";
     }
 }
@@ -16214,8 +16215,8 @@ public partial class obj_machinery_bsa_middle
     // tg: code/modules/station_goals/bsa.dm:80
     public obj_machinery_bsa_middle()
     {
-        name = "Bluespace Artillery Fusor";
-        desc = "Contents classified by Nanotrasen Naval Command. Needs to be linked with the other BSA parts using a multitool.";
+        name = Tt.obj_machinery_bsa_middle.Text;
+        desc = Tt.obj_machinery_bsa_middle__desc.Text;
         icon_state = "fuel_chamber";
     }
 }
@@ -16230,8 +16231,8 @@ public partial class obj_machinery_bsa_full
     // tg: code/modules/station_goals/bsa.dm:158
     public obj_machinery_bsa_full()
     {
-        name = "Bluespace Artillery";
-        desc = "Long range bluespace artillery.";
+        name = Tt.obj_machinery_bsa_full.Text;
+        desc = Tt.obj_machinery_bsa_full__desc.Text;
         icon = Dm.resource("icons/obj/machines/cannon.dmi");
         icon_state = "cannon_west";
         pixel_y = -32;
@@ -16260,8 +16261,8 @@ public partial class obj_machinery_dna_vault
     // tg: code/modules/station_goals/dna_vault.dm:64
     public obj_machinery_dna_vault()
     {
-        name = "DNA Vault";
-        desc = "Break glass in case of apocalypse.";
+        name = Tt.obj_machinery_dna_vault.Text;
+        desc = Tt.obj_machinery_dna_vault__desc.Text;
         icon = Dm.resource("icons/obj/machines/dna_vault.dmi");
         icon_state = "vault";
         density = 1;
@@ -16300,8 +16301,8 @@ public partial class obj_machinery_lift_indicator
     // tg: code/modules/transport/elevator/elev_indicator.dm:5
     public obj_machinery_lift_indicator()
     {
-        name = "elevator indicator";
-        desc = "Indicates what floor the elevator is at and which way it's going.";
+        name = Tt.obj_machinery_lift_indicator.Text;
+        desc = Tt.obj_machinery_lift_indicator__desc.Text;
         icon = Dm.resource("icons/obj/machines/lift_indicator.dmi");
         icon_state = "lift_indo-base";
         base_icon_state = "lift_indo-";
@@ -16389,8 +16390,8 @@ public partial class obj_machinery_static_signal
     // tg: code/modules/transport/tram/tram_signals.dm:71
     public obj_machinery_static_signal()
     {
-        name = "crossing signal";
-        desc = "Indicates to pedestrians if it's safe to cross the tracks.";
+        name = Tt.obj_machinery_static_signal.Text;
+        desc = Tt.obj_machinery_static_signal__desc.Text;
         icon = Dm.resource("icons/obj/tram/crossing_signal.dmi");
         icon_state = "crossing-inbound";
         layer = 4.26f;
@@ -16481,8 +16482,8 @@ public partial class obj_machinery_mecha_part_fabricator
         icon = Dm.resource("icons/obj/machines/robotics.dmi");
         icon_state = "fab-idle";
         base_icon_state = "fab";
-        name = "exosuit fabricator";
-        desc = "Nothing is being built.";
+        name = Tt.obj_machinery_mecha_part_fabricator.Text;
+        desc = Tt.obj_machinery_mecha_part_fabricator__desc.Text;
         density = 1;
         circuit = typeof(obj_item_circuitboard_machine_mechfab);
         processing_flags = 2;
@@ -16523,8 +16524,8 @@ public partial class obj_machinery_mailsorter
     // tg: code/modules/vending/mail.dm:8
     public obj_machinery_mailsorter()
     {
-        name = "mail sorter";
-        desc = "A large mail sorting unit. Sorting mail since 1987!";
+        name = Tt.obj_machinery_mailsorter.Text;
+        desc = Tt.obj_machinery_mailsorter__desc.Text;
         icon = Dm.resource("icons/obj/machines/mailsorter.dmi");
         icon_state = "mailsorter";
         base_icon_state = "mailsorter";
@@ -16555,8 +16556,8 @@ public partial class obj_machinery_component_printer
     // tg: code/modules/wiremod/core/component_printer.dm:3
     public obj_machinery_component_printer()
     {
-        name = "component printer";
-        desc = "Produces components for the creation of integrated circuits.";
+        name = Tt.obj_machinery_component_printer.Text;
+        desc = Tt.obj_machinery_component_printer__desc.Text;
         icon = Dm.resource("icons/obj/machines/wiremod_fab.dmi");
         icon_state = "fab-idle";
         base_icon_state = "fab";
@@ -16581,8 +16582,8 @@ public partial class obj_machinery_debug_component_printer
     // tg: code/modules/wiremod/core/component_printer.dm:261
     public obj_machinery_debug_component_printer()
     {
-        name = "debug component printer";
-        desc = "Produces components for the creation of integrated circuits.";
+        name = Tt.obj_machinery_debug_component_printer.Text;
+        desc = Tt.obj_machinery_debug_component_printer__desc.Text;
         icon = Dm.resource("icons/obj/machines/wiremod_fab.dmi");
         icon_state = "fab-idle";
         density = 1;
@@ -16601,8 +16602,8 @@ public partial class obj_machinery_module_duplicator
     // tg: code/modules/wiremod/core/component_printer.dm:349
     public obj_machinery_module_duplicator()
     {
-        name = "module duplicator";
-        desc = "Allows you to duplicate module components so that you don't have to recreate them. Scan a module component over this machine to add it as an entry.";
+        name = Tt.obj_machinery_module_duplicator.Text;
+        desc = Tt.obj_machinery_module_duplicator__desc.Text;
         icon = Dm.resource("icons/obj/machines/wiremod_fab.dmi");
         icon_state = "module-fab-idle";
         base_icon_state = "module-fab";
@@ -16631,8 +16632,8 @@ public partial class obj_machinery_bci_implanter
     // tg: code/modules/wiremod/shell/brain_computer_interface.dm:248
     public obj_machinery_bci_implanter()
     {
-        name = "brain-computer interface manipulation chamber";
-        desc = "A machine that, when given a brain-computer interface, will implant it into an occupant. Otherwise, will remove any brain-computer interfaces they already have.";
+        name = Tt.obj_machinery_bci_implanter.Text;
+        desc = Tt.obj_machinery_bci_implanter__desc.Text;
         circuit = typeof(obj_item_circuitboard_machine_bci_implanter);
         icon = Dm.resource("icons/obj/machines/bci_implanter.dmi");
         icon_state = "bci_implanter";

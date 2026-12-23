@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_mob_living_basic;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class mob_living_basic
     // tg: code/modules/mob/living/basic/basic.dm:3
     public mob_living_basic()
     {
-        name = "basic mob";
+        name = Tt.mob_living_basic.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         abstract_type = typeof(mob_living_basic);
         health = 20;
@@ -105,8 +106,8 @@ public partial class mob_living_basic_drone_syndrone
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:6
     public mob_living_basic_drone_syndrone()
     {
-        name = "Syndrone";
-        desc = "A modified maintenance drone. This one brings with it the feeling of terror.";
+        name = Tt.mob_living_basic_drone_syndrone.Text;
+        desc = Tt.mob_living_basic_drone_syndrone__desc.Text;
         icon_state = "drone_synd";
         icon_living = "drone_synd";
         picked = 1;
@@ -140,7 +141,7 @@ public partial class mob_living_basic_drone_syndrone_badass
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:56
     public mob_living_basic_drone_syndrone_badass()
     {
-        name = "Badass Syndrone";
+        name = Tt.mob_living_basic_drone_syndrone_badass.Text;
         default_storage = typeof(obj_item_uplink_nuclear);
         telecrystal_count = 30;
     }
@@ -154,7 +155,7 @@ public partial class mob_living_basic_drone_snowflake : mob_living_basic_drone
     public mob_living_basic_drone_snowflake()
     {
         default_headwear = typeof(obj_item_clothing_head_chameleon_drone);
-        desc = "A maintenance drone, an expendable robot built to perform station repairs. This drone appears to have a complex holoprojector built on its 'head'.";
+        desc = Tt.mob_living_basic_drone_snowflake__desc.Text;
     }
 }
 
@@ -165,8 +166,8 @@ public partial class mob_living_basic_drone_snowflake_bardrone
     // tg: code/modules/shuttle/misc/special.dm:155
     public mob_living_basic_drone_snowflake_bardrone()
     {
-        name = "Bardrone";
-        desc = "A barkeeping drone, a robot built to tend bars.";
+        name = Tt.mob_living_basic_drone_snowflake_bardrone.Text;
+        desc = Tt.mob_living_basic_drone_snowflake_bardrone__desc.Text;
         hacked = 1;
         shy = 0;
         laws = "1. Serve drinks.\n2. Talk to patrons.\n3. Don't get messed up in their affairs.";
@@ -197,7 +198,7 @@ public partial class mob_living_basic_drone_classic : mob_living_basic_drone
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:106
     public mob_living_basic_drone_classic()
     {
-        name = "classic drone shell";
+        name = Tt.mob_living_basic_drone_classic.Text;
         shy = 0;
         default_storage = typeof(obj_item_storage_backpack_duffelbag_drone);
     }
@@ -210,7 +211,7 @@ public partial class mob_living_basic_drone_derelict
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:115
     public mob_living_basic_drone_derelict()
     {
-        name = "derelict drone";
+        name = Tt.mob_living_basic_drone_derelict.Text;
         default_headwear = typeof(obj_item_clothing_head_costume_ushanka);
         laws = "1. You may not involve yourself in the matters of another sentient being outside the station that housed your activation, even if such matters conflict with Law Two or Law Three, unless the other being is another Drone.\n2. You may not harm any sentient being, regardless of intent or circumstance.\n3. Your goals are to actively build, maintain, repair, improve, and provide power to the best of your abilities within the facility that housed your activation.";
         shy = 0;
@@ -306,8 +307,8 @@ public partial class mob_living_basic_bot_dedbot
     // tg: code/modules/mob/living/basic/bots/dedbot.dm:7
     public mob_living_basic_bot_dedbot()
     {
-        name = Dm.text("\\improper Donk Exenteration Drone");
-        desc = "A bladed commercial defence drone, often called an 'Ex-Drone' or 'D.E.D.bot'. It follows a simple programmed patrol route, and slashes at anyone who doesn't have an identity implant.";
+        name = Tt.mob_living_basic_bot_dedbot.Text;
+        desc = Tt.mob_living_basic_bot_dedbot__desc.Text;
         icon_state = "ded_drone0";
         base_icon_state = "ded_drone";
         health = 50;
@@ -376,7 +377,7 @@ public partial class mob_living_basic_bot_cleanbot_medbay : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:349
     public mob_living_basic_bot_cleanbot_medbay()
     {
-        name = "Scrubs, MD";
+        name = Tt.mob_living_basic_bot_cleanbot_medbay.Text;
         bot_mode_flags = 16777210;
         additional_access = typeof(datum_id_trim_job_janitor_medical_cleanbot);
     }
@@ -420,8 +421,8 @@ public partial class mob_living_basic_bot_secbot_ed209
     // tg: code/modules/mob/living/basic/bots/ed209/ed209.dm:2
     public mob_living_basic_bot_secbot_ed209()
     {
-        name = Dm.text("\\improper ED-209 Security Robot");
-        desc = "A security robot. He looks less than thrilled.";
+        name = Tt.mob_living_basic_bot_secbot_ed209.Text;
+        desc = Tt.mob_living_basic_bot_secbot_ed209__desc.Text;
         icon_state = "ed209";
         base_icon_state = "ed209";
         light_color = "#f84e4e";
@@ -451,8 +452,8 @@ public partial class mob_living_basic_bot_secbot_ed209_nukie : mob_living_basic_
     // tg: code/modules/mob/living/basic/bots/ed209/ed209.dm:153
     public mob_living_basic_bot_secbot_ed209_nukie()
     {
-        name = Dm.text("\\improper ED-209(+1) Syndicate Robot");
-        desc = "Wait this one's red? This cannot be good... right??";
+        name = Tt.mob_living_basic_bot_secbot_ed209_nukie.Text;
+        desc = Tt.mob_living_basic_bot_secbot_ed209_nukie__desc.Text;
         icon_state = "red209";
         light_color = "#5c0909";
         health = 250;
@@ -488,8 +489,8 @@ public partial class mob_living_basic_bot_secbot_honkbot
     // tg: code/modules/mob/living/basic/bots/honkbots/honkbot.dm:2
     public mob_living_basic_bot_secbot_honkbot()
     {
-        name = Dm.text("\\improper Honkbot");
-        desc = "A little robot. It looks happy with its bike horn.";
+        name = Tt.mob_living_basic_bot_secbot_honkbot.Text;
+        desc = Tt.mob_living_basic_bot_secbot_honkbot__desc.Text;
         icon_state = "honkbot";
         base_icon_state = "honkbot";
         radio_key = typeof(obj_item_encryptionkey_headset_service);
@@ -536,8 +537,8 @@ public partial class mob_living_basic_bot_secbot_beepsky
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_subtypes.dm:2
     public mob_living_basic_bot_secbot_beepsky()
     {
-        name = "Commander Beep O'sky";
-        desc = "It's Commander Beep O'sky! Officially the superior officer of all bots on station, Beepsky remains as humble and dedicated to the law as the day he was first fabricated.";
+        name = Tt.mob_living_basic_bot_secbot_beepsky.Text;
+        desc = Tt.mob_living_basic_bot_secbot_beepsky__desc.Text;
         bot_mode_flags = 7;
         commissioned = 1;
     }
@@ -550,8 +551,8 @@ public partial class mob_living_basic_bot_secbot_beepsky_officer
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_subtypes.dm:9
     public mob_living_basic_bot_secbot_beepsky_officer()
     {
-        name = "Officer Beepsky";
-        desc = "It's Officer Beepsky! Powered by a potato and a shot of whiskey, and with a sturdier reinforced chassis, too.";
+        name = Tt.mob_living_basic_bot_secbot_beepsky_officer.Text;
+        desc = Tt.mob_living_basic_bot_secbot_beepsky_officer__desc.Text;
         health = 45;
     }
 }
@@ -563,8 +564,8 @@ public partial class mob_living_basic_bot_secbot_beepsky_ofitser : mob_living_ba
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_subtypes.dm:24
     public mob_living_basic_bot_secbot_beepsky_ofitser()
     {
-        name = "Prison Ofitser";
-        desc = "Powered by the tears and sweat of laborers.";
+        name = Tt.mob_living_basic_bot_secbot_beepsky_ofitser.Text;
+        desc = Tt.mob_living_basic_bot_secbot_beepsky_ofitser__desc.Text;
         bot_mode_flags = 16777205;
     }
 }
@@ -576,8 +577,8 @@ public partial class mob_living_basic_bot_secbot_beepsky_armsky : mob_living_bas
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_subtypes.dm:29
     public mob_living_basic_bot_secbot_beepsky_armsky()
     {
-        name = "Sergeant-At-Armsky";
-        desc = "It's Sergeant-At-Armsky! He's a disgruntled assistant to the warden that would probably shoot you if he had hands.";
+        name = Tt.mob_living_basic_bot_secbot_beepsky_armsky.Text;
+        desc = Tt.mob_living_basic_bot_secbot_beepsky_armsky__desc.Text;
         health = 45;
         bot_mode_flags = 16777205;
         security_mode_flags = 15;
@@ -591,8 +592,8 @@ public partial class mob_living_basic_bot_secbot_beepsky_jr
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_subtypes.dm:36
     public mob_living_basic_bot_secbot_beepsky_jr()
     {
-        name = "Officer Pipsqueak";
-        desc = "It's Commander Beep O'sky's smaller, just-as aggressive cousin, Pipsqueak.";
+        name = Tt.mob_living_basic_bot_secbot_beepsky_jr.Text;
+        desc = Tt.mob_living_basic_bot_secbot_beepsky_jr__desc.Text;
         commissioned = 0;
     }
 }
@@ -604,8 +605,8 @@ public partial class mob_living_basic_bot_secbot_pingsky : mob_living_basic_bot_
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_subtypes.dm:45
     public mob_living_basic_bot_secbot_pingsky()
     {
-        name = "Officer Pingsky";
-        desc = "It's Officer Pingsky! Delegated to satellite guard duty for harbouring anti-human sentiment.";
+        name = Tt.mob_living_basic_bot_secbot_pingsky.Text;
+        desc = Tt.mob_living_basic_bot_secbot_pingsky__desc.Text;
         light_color = "#62baf5";
         radio_channel = "AI Private";
         bot_mode_flags = 16777205;
@@ -620,8 +621,8 @@ public partial class mob_living_basic_bot_secbot_genesky : mob_living_basic_bot_
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_subtypes.dm:53
     public mob_living_basic_bot_secbot_genesky()
     {
-        name = "Officer Genesky";
-        desc = "A beefy variant of the standard securitron model.";
+        name = Tt.mob_living_basic_bot_secbot_genesky.Text;
+        desc = Tt.mob_living_basic_bot_secbot_genesky__desc.Text;
         health = 50;
         bot_mode_flags = 1;
         bot_access_flags = 6;
@@ -645,8 +646,8 @@ public partial class mob_living_basic_bot_secbot_grievous
     // tg: code/modules/mob/living/basic/bots/secbot/super_beepsky.dm:2
     public mob_living_basic_bot_secbot_grievous()
     {
-        name = "General Beepsky";
-        desc = "Is that a secbot with four eswords in its arms...?";
+        name = Tt.mob_living_basic_bot_secbot_grievous.Text;
+        desc = Tt.mob_living_basic_bot_secbot_grievous__desc.Text;
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "grievous";
         base_icon_state = "grievous";
@@ -665,8 +666,8 @@ public partial class mob_living_basic_bot_secbot_grievous_toy
     // tg: code/modules/mob/living/basic/bots/secbot/super_beepsky.dm:94
     public mob_living_basic_bot_secbot_grievous_toy()
     {
-        name = "Genewul Bweepskee";
-        desc = "An adorable looking secbot with four toy swords taped to its arms";
+        name = Tt.mob_living_basic_bot_secbot_grievous_toy.Text;
+        desc = Tt.mob_living_basic_bot_secbot_grievous_toy__desc.Text;
         health = 50;
         maxHealth = 50;
         block_chance = 0;
@@ -685,8 +686,8 @@ public partial class mob_living_basic_bot_firebot
     // tg: code/modules/mob/living/basic/bots/firebot/firebot.dm:4
     public mob_living_basic_bot_firebot()
     {
-        name = Dm.text("\\improper Firebot");
-        desc = "A little fire extinguishing bot. He looks rather anxious.";
+        name = Tt.mob_living_basic_bot_firebot.Text;
+        desc = Tt.mob_living_basic_bot_firebot__desc.Text;
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "firebot1";
         light_color = "#8cffc9";
@@ -719,8 +720,8 @@ public partial class mob_living_basic_bot_hygienebot
     // tg: code/modules/mob/living/basic/bots/hygienebot/hygienebot.dm:4
     public mob_living_basic_bot_hygienebot()
     {
-        name = Dm.text("\\improper Hygienebot");
-        desc = "A flying cleaning robot, he'll chase down people who can't shower properly!";
+        name = Tt.mob_living_basic_bot_hygienebot.Text;
+        desc = Tt.mob_living_basic_bot_hygienebot__desc.Text;
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "hygienebot";
         base_icon_state = "hygienebot";
@@ -793,8 +794,8 @@ public partial class mob_living_basic_bot_medbot_mysterious : mob_living_basic_b
     // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:445
     public mob_living_basic_bot_medbot_mysterious()
     {
-        name = Dm.text("\\improper Mysterious Medibot");
-        desc = "International Medibot of mystery.";
+        name = Tt.mob_living_basic_bot_medbot_mysterious.Text;
+        desc = Tt.mob_living_basic_bot_medbot_mysterious__desc.Text;
         skin = "bezerk";
         damage_type_healer = "all_damage";
         heal_amount = 10;
@@ -808,8 +809,8 @@ public partial class mob_living_basic_bot_medbot_derelict : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:452
     public mob_living_basic_bot_medbot_derelict()
     {
-        name = Dm.text("\\improper Old Medibot");
-        desc = "Looks like it hasn't been modified since the late 2080s.";
+        name = Tt.mob_living_basic_bot_medbot_derelict.Text;
+        desc = Tt.mob_living_basic_bot_medbot_derelict__desc.Text;
         skin = "bezerk";
         damage_type_healer = "all_damage";
         medical_mode_flags = 4;
@@ -825,8 +826,8 @@ public partial class mob_living_basic_bot_medbot_nukie
     // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:461
     public mob_living_basic_bot_medbot_nukie()
     {
-        name = "Oppenheimer";
-        desc = "A medibot stolen from a Nanotrasen station and upgraded by the Syndicate. Despite their best efforts at reprogramming, it still appears visibly upset near nuclear explosives.";
+        name = Tt.mob_living_basic_bot_medbot_nukie.Text;
+        desc = Tt.mob_living_basic_bot_medbot_nukie__desc.Text;
         health = 40;
         maxHealth = 40;
         skin = "bezerk";
@@ -868,8 +869,8 @@ public partial class mob_living_basic_bot_mulebot_paranormal
     // tg: code/modules/mob/living/basic/bots/mulebot/mulebot_paranormal.dm:2
     public mob_living_basic_bot_mulebot_paranormal()
     {
-        name = Dm.text("\\improper GHOULbot");
-        desc = "A rather ghastly looking... Multiple Utility Load Effector bot? It only seems to accept paranormal forces, and for this reason is fucking useless.";
+        name = Tt.mob_living_basic_bot_mulebot_paranormal.Text;
+        desc = Tt.mob_living_basic_bot_mulebot_paranormal__desc.Text;
         icon_state = "paranormalmulebot0";
         base_icon_state = "paranormalmulebot";
         replacement_chance = 0;
@@ -895,8 +896,8 @@ public partial class mob_living_basic_bot_repairbot
     // tg: code/modules/mob/living/basic/bots/repairbot/repairbot.dm:3
     public mob_living_basic_bot_repairbot()
     {
-        name = Dm.text("\\improper Repairbot");
-        desc = "I can fix it!";
+        name = Tt.mob_living_basic_bot_repairbot.Text;
+        desc = Tt.mob_living_basic_bot_repairbot__desc.Text;
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "repairbot1";
         base_icon_state = "repairbot";
@@ -932,8 +933,8 @@ public partial class mob_living_basic_bot_vibebot
     // tg: code/modules/mob/living/basic/bots/vibebot/vibebot.dm:2
     public mob_living_basic_bot_vibebot()
     {
-        name = Dm.text("\\improper Vibebot");
-        desc = "A little robot. It's just vibing, doing its thing.";
+        name = Tt.mob_living_basic_bot_vibebot.Text;
+        desc = Tt.mob_living_basic_bot_vibebot__desc.Text;
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "vibebot1";
         base_icon_state = "vibebot";
@@ -966,8 +967,8 @@ public partial class mob_living_basic_wizard_worm
     // tg: code/datums/components/wormborn.dm:31
     public mob_living_basic_wizard_worm()
     {
-        name = "Magic Worm";
-        desc = "Large blue worm. What happens if you put your hand in his mouth?.";
+        name = Tt.mob_living_basic_wizard_worm.Text;
+        desc = Tt.mob_living_basic_wizard_worm__desc.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "wizard_start";
         icon_living = "wizard_start";
@@ -1059,9 +1060,9 @@ public partial class mob_living_basic_pet_dog_corgi
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:4
     public mob_living_basic_pet_dog_corgi()
     {
-        name = Dm.text("\\improper corgi");
+        name = Tt.mob_living_basic_pet_dog_corgi.Text;
         real_name = "corgi";
-        desc = "They're a corgi.";
+        desc = Tt.mob_living_basic_pet_dog_corgi__desc.Text;
         icon_state = "corgi";
         icon_living = "corgi";
         icon_dead = "corgi_dead";
@@ -1088,8 +1089,8 @@ public partial class mob_living_basic_pet_dog_corgi_exoticcorgi
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:344
     public mob_living_basic_pet_dog_corgi_exoticcorgi()
     {
-        name = "Exotic Corgi";
-        desc = "As cute as they are colorful!";
+        name = Tt.mob_living_basic_pet_dog_corgi_exoticcorgi.Text;
+        desc = Tt.mob_living_basic_pet_dog_corgi_exoticcorgi__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "corgigrey";
         icon_living = "corgigrey";
@@ -1111,10 +1112,10 @@ public partial class mob_living_basic_pet_dog_corgi_ian
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:359
     public mob_living_basic_pet_dog_corgi_ian()
     {
-        name = "Ian";
+        name = Tt.mob_living_basic_pet_dog_corgi_ian.Text;
         real_name = "Ian";
         gender = "male";
-        desc = "He's the HoP's beloved corgi.";
+        desc = Tt.mob_living_basic_pet_dog_corgi_ian__desc.Text;
         response_help_continuous = "pets";
         response_help_simple = "pet";
         response_disarm_continuous = "bops";
@@ -1133,9 +1134,9 @@ public partial class mob_living_basic_pet_dog_corgi_narsie
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:489
     public mob_living_basic_pet_dog_corgi_narsie()
     {
-        name = "Nars-Ian";
+        name = Tt.mob_living_basic_pet_dog_corgi_narsie.Text;
         real_name = "Nars-Ian";
-        desc = "Ia! Ia!";
+        desc = Tt.mob_living_basic_pet_dog_corgi_narsie__desc.Text;
         icon_state = "narsian";
         icon_living = "narsian";
         icon_dead = "narsian_dead";
@@ -1161,10 +1162,10 @@ public partial class mob_living_basic_pet_dog_corgi_lisa : mob_living_basic_pet_
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:544
     public mob_living_basic_pet_dog_corgi_lisa()
     {
-        name = "Lisa";
+        name = Tt.mob_living_basic_pet_dog_corgi_lisa.Text;
         real_name = "Lisa";
         gender = "female";
-        desc = "She's tearing you apart.";
+        desc = Tt.mob_living_basic_pet_dog_corgi_lisa__desc.Text;
         gold_core_spawnable = 0;
         unique_pet = 1;
         icon_state = "lisa";
@@ -1194,9 +1195,9 @@ public partial class mob_living_basic_pet_dog_corgi_puppy : mob_living_basic_pet
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:564
     public mob_living_basic_pet_dog_corgi_puppy()
     {
-        name = Dm.text("\\improper corgi puppy");
+        name = Tt.mob_living_basic_pet_dog_corgi_puppy.Text;
         real_name = "corgi";
-        desc = "They're a corgi puppy!";
+        desc = Tt.mob_living_basic_pet_dog_corgi_puppy__desc.Text;
         icon_state = "puppy";
         icon_living = "puppy";
         icon_dead = "puppy_dead";
@@ -1223,10 +1224,10 @@ public partial class mob_living_basic_pet_dog_corgi_puppy_ian : mob_living_basic
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:580
     public mob_living_basic_pet_dog_corgi_puppy_ian()
     {
-        name = "Ian";
+        name = Tt.mob_living_basic_pet_dog_corgi_puppy_ian.Text;
         real_name = "Ian";
         gender = "male";
-        desc = "He's the HoP's beloved corgi puppy.";
+        desc = Tt.mob_living_basic_pet_dog_corgi_puppy_ian__desc.Text;
     }
 }
 
@@ -1237,9 +1238,9 @@ public partial class mob_living_basic_pet_dog_corgi_puppy_void
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:586
     public mob_living_basic_pet_dog_corgi_puppy_void()
     {
-        name = Dm.text("\\improper void puppy");
+        name = Tt.mob_living_basic_pet_dog_corgi_puppy_void.Text;
         real_name = "voidy";
-        desc = "A corgi puppy that has been infused with deep space energy. It's staring back...";
+        desc = Tt.mob_living_basic_pet_dog_corgi_puppy_void__desc.Text;
         gender = "neuter";
         icon_state = "void_puppy";
         icon_living = "void_puppy";
@@ -1259,9 +1260,9 @@ public partial class mob_living_basic_pet_dog_corgi_puppy_slime
     // tg: code/modules/research/xenobiology/crossbreeding/_mobs.dm:41
     public mob_living_basic_pet_dog_corgi_puppy_slime()
     {
-        name = Dm.text("\\improper slime corgi puppy");
+        name = Tt.mob_living_basic_pet_dog_corgi_puppy_slime.Text;
         real_name = "slime corgi puppy";
-        desc = "An unbearably cute pink slime corgi puppy.";
+        desc = Tt.mob_living_basic_pet_dog_corgi_puppy_slime__desc.Text;
         icon_state = "slime_puppy";
         icon_living = "slime_puppy";
         icon_dead = "slime_puppy_dead";
@@ -1284,9 +1285,9 @@ public partial class mob_living_basic_pet_dog_pug
     // tg: code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:4
     public mob_living_basic_pet_dog_pug()
     {
-        name = Dm.text("\\improper pug");
+        name = Tt.mob_living_basic_pet_dog_pug.Text;
         real_name = "pug";
-        desc = "They're a pug.";
+        desc = Tt.mob_living_basic_pet_dog_pug__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "pug";
         icon_living = "pug";
@@ -1312,9 +1313,9 @@ public partial class mob_living_basic_pet_dog_pug_mcgriff : mob_living_basic_pet
     // tg: code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:22
     public mob_living_basic_pet_dog_pug_mcgriff()
     {
-        name = "McGriff";
+        name = Tt.mob_living_basic_pet_dog_pug_mcgriff.Text;
         real_name = "McGriff";
-        desc = "This dog can tell something smells around here, and that something is CRIME!";
+        desc = Tt.mob_living_basic_pet_dog_pug_mcgriff__desc.Text;
         gold_core_spawnable = 0;
         unique_pet = 1;
     }
@@ -1327,9 +1328,9 @@ public partial class mob_living_basic_pet_dog_bullterrier : mob_living_basic_pet
     // tg: code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:29
     public mob_living_basic_pet_dog_bullterrier()
     {
-        name = Dm.text("\\improper bull terrier");
+        name = Tt.mob_living_basic_pet_dog_bullterrier.Text;
         real_name = "bull terrier";
-        desc = "They're a bull terrier.";
+        desc = Tt.mob_living_basic_pet_dog_bullterrier__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "bullterrier";
         icon_living = "bullterrier";
@@ -1354,8 +1355,8 @@ public partial class mob_living_basic_pet_dog_bullterrier_lavaland_party : mob_l
     // tg: code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:42
     public mob_living_basic_pet_dog_bullterrier_lavaland_party()
     {
-        name = "Saint Nick's Helpful Associate";
-        desc = "Undergraduate in 'Being a Good Boy'.";
+        name = Tt.mob_living_basic_pet_dog_bullterrier_lavaland_party.Text;
+        desc = Tt.mob_living_basic_pet_dog_bullterrier_lavaland_party__desc.Text;
         gold_core_spawnable = 0;
         unique_pet = 1;
     }
@@ -1375,9 +1376,9 @@ public partial class mob_living_basic_pet_dog_bullterrier_guarddog : mob_living_
     // tg: code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:49
     public mob_living_basic_pet_dog_bullterrier_guarddog()
     {
-        name = Dm.text("\\improper guard dog");
+        name = Tt.mob_living_basic_pet_dog_bullterrier_guarddog.Text;
         real_name = "guard dog";
-        desc = "A vicious bull terrier. They look aggressive and territorial.";
+        desc = Tt.mob_living_basic_pet_dog_bullterrier_guarddog__desc.Text;
         collar_icon_state = "spiked";
         health = 60;
         maxHealth = 60;
@@ -1406,9 +1407,9 @@ public partial class mob_living_basic_pet_dog_breaddog
     // tg: code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:78
     public mob_living_basic_pet_dog_breaddog()
     {
-        name = "Kobun";
+        name = Tt.mob_living_basic_pet_dog_breaddog.Text;
         real_name = "Kobun";
-        desc = "It is a dog made out of bread. 'The universe is definitely half full'.";
+        desc = Tt.mob_living_basic_pet_dog_breaddog__desc.Text;
         icon_state = "breaddog";
         icon_living = "breaddog";
         icon_dead = "breaddog_dead";
@@ -1471,9 +1472,9 @@ public partial class mob_living_basic_pet_penguin_emperor : mob_living_basic_pet
     // tg: code/modules/mob/living/basic/pets/penguin/penguin.dm:108
     public mob_living_basic_pet_penguin_emperor()
     {
-        name = "emperor penguin";
+        name = Tt.mob_living_basic_pet_penguin_emperor.Text;
         real_name = "penguin";
-        desc = "Emperor of all she surveys.";
+        desc = Tt.mob_living_basic_pet_penguin_emperor__desc.Text;
         icon_state = "penguin";
         icon_living = "penguin";
         icon_dead = "penguin_dead";
@@ -1511,7 +1512,7 @@ public partial class mob_living_basic_pet_penguin_emperor_shamebrero : mob_livin
     // tg: code/modules/mob/living/basic/pets/penguin/penguin.dm:120
     public mob_living_basic_pet_penguin_emperor_shamebrero()
     {
-        name = "shamebrero penguin";
+        name = Tt.mob_living_basic_pet_penguin_emperor_shamebrero.Text;
         icon_state = "penguin_shamebrero";
         icon_living = "penguin_shamebrero";
         gold_core_spawnable = 0;
@@ -1539,9 +1540,9 @@ public partial class mob_living_basic_pet_penguin_baby
     // tg: code/modules/mob/living/basic/pets/penguin/penguin.dm:130
     public mob_living_basic_pet_penguin_baby()
     {
-        name = "penguin chick";
+        name = Tt.mob_living_basic_pet_penguin_baby.Text;
         real_name = "penguin";
-        desc = "Can't fly and barely waddles, yet the prince of all chicks.";
+        desc = Tt.mob_living_basic_pet_penguin_baby__desc.Text;
         icon_state = "penguin_baby";
         icon_living = "penguin_baby";
         icon_dead = "penguin_baby_dead";
@@ -1592,9 +1593,9 @@ public partial class mob_living_basic_pet_gondola
     // tg: code/modules/mob/living/basic/pets/gondolas/gondola.dm:7
     public mob_living_basic_pet_gondola()
     {
-        name = "gondola";
+        name = Tt.mob_living_basic_pet_gondola.Text;
         real_name = "gondola";
-        desc = "Gondola is the silent walker. Having no hands he embodies the Taoist principle of wu-wei (non-action) while his smiling facial expression shows his utter and complete acceptance of the world as it is. Its hide is extremely valuable.";
+        desc = Tt.mob_living_basic_pet_gondola__desc.Text;
         icon = Dm.resource("icons/mob/simple/gondolas.dmi");
         icon_state = "gondola";
         icon_living = "gondola";
@@ -1651,9 +1652,9 @@ public partial class mob_living_basic_pet_gondola_gondolapod
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:2
     public mob_living_basic_pet_gondola_gondolapod()
     {
-        name = "gondola";
+        name = Tt.mob_living_basic_pet_gondola_gondolapod.Text;
         real_name = "gondola";
-        desc = "The silent walker. This one seems to be part of a delivery agency.";
+        desc = Tt.mob_living_basic_pet_gondola_gondolapod__desc.Text;
         icon = Dm.resource("icons/obj/supplypods.dmi");
         icon_state = "gondola";
         icon_living = "gondola";
@@ -1679,8 +1680,8 @@ public partial class mob_living_basic_pet_fox
     // tg: code/modules/mob/living/basic/pets/fox.dm:7
     public mob_living_basic_pet_fox()
     {
-        name = "fox";
-        desc = "They're a fox.";
+        name = Tt.mob_living_basic_pet_fox.Text;
+        desc = Tt.mob_living_basic_pet_fox__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "fox";
         icon_living = "fox";
@@ -1718,8 +1719,8 @@ public partial class mob_living_basic_pet_fox_renault : mob_living_basic_pet_fox
     // tg: code/modules/mob/living/basic/pets/fox.dm:80
     public mob_living_basic_pet_fox_renault()
     {
-        name = "Renault";
-        desc = "Renault, the Captain's trustworthy fox.";
+        name = Tt.mob_living_basic_pet_fox_renault.Text;
+        desc = Tt.mob_living_basic_pet_fox_renault__desc.Text;
         gender = "female";
         gold_core_spawnable = 0;
         unique_pet = 1;
@@ -1744,8 +1745,8 @@ public partial class mob_living_basic_pet_fox_icemoon : mob_living_basic_pet_fox
     // tg: code/modules/mob/living/basic/pets/fox.dm:91
     public mob_living_basic_pet_fox_icemoon()
     {
-        name = "icemoon fox";
-        desc = "A fox, scraping by the icemoon hostile atmosphere.";
+        name = Tt.mob_living_basic_pet_fox_icemoon.Text;
+        desc = Tt.mob_living_basic_pet_fox_icemoon__desc.Text;
         gold_core_spawnable = 0;
         minimum_survivable_temperature = 180;
     }
@@ -1774,8 +1775,8 @@ public partial class mob_living_basic_pet_cat
     // tg: code/modules/mob/living/basic/pets/cat/cat.dm:2
     public mob_living_basic_pet_cat()
     {
-        name = "cat";
-        desc = "Kitty!!";
+        name = Tt.mob_living_basic_pet_cat.Text;
+        desc = Tt.mob_living_basic_pet_cat__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "cat2";
         icon_living = "cat2";
@@ -1816,8 +1817,8 @@ public partial class mob_living_basic_pet_cat_space : mob_living_basic_pet_cat
     // tg: code/modules/mob/living/basic/pets/cat/cat.dm:150
     public mob_living_basic_pet_cat_space()
     {
-        name = "space cat";
-        desc = "They're a cat... in space!";
+        name = Tt.mob_living_basic_pet_cat_space.Text;
+        desc = Tt.mob_living_basic_pet_cat_space__desc.Text;
         icon_state = "spacecat";
         icon_living = "spacecat";
         icon_dead = "spacecat_dead";
@@ -1835,8 +1836,8 @@ public partial class mob_living_basic_pet_cat_breadcat
     // tg: code/modules/mob/living/basic/pets/cat/cat.dm:161
     public mob_living_basic_pet_cat_breadcat()
     {
-        name = "bread cat";
-        desc = "They're a cat... with a bread!";
+        name = Tt.mob_living_basic_pet_cat_breadcat.Text;
+        desc = Tt.mob_living_basic_pet_cat_breadcat__desc.Text;
         icon_state = "breadcat";
         icon_living = "breadcat";
         icon_dead = "breadcat_dead";
@@ -1862,8 +1863,8 @@ public partial class mob_living_basic_pet_cat_original
     // tg: code/modules/mob/living/basic/pets/cat/cat.dm:183
     public mob_living_basic_pet_cat_original()
     {
-        name = "Batsy";
-        desc = "The product of alien DNA and bored geneticists.";
+        name = Tt.mob_living_basic_pet_cat_original.Text;
+        desc = Tt.mob_living_basic_pet_cat_original__desc.Text;
         gender = "female";
         icon_state = "original";
         icon_living = "original";
@@ -1880,8 +1881,8 @@ public partial class mob_living_basic_pet_cat_kitten
     // tg: code/modules/mob/living/basic/pets/cat/cat.dm:196
     public mob_living_basic_pet_cat_kitten()
     {
-        name = "kitten";
-        desc = "D'aaawwww.";
+        name = Tt.mob_living_basic_pet_cat_kitten.Text;
+        desc = Tt.mob_living_basic_pet_cat_kitten__desc.Text;
         icon_state = "kitten";
         icon_living = "kitten";
         icon_dead = "kitten_dead";
@@ -1902,7 +1903,7 @@ public partial class mob_living_basic_pet_cat__proc : mob_living_basic_pet_cat
     // tg: code/modules/mob/living/basic/pets/cat/cat.dm:214
     public mob_living_basic_pet_cat__proc()
     {
-        name = "Proc";
+        name = Tt.mob_living_basic_pet_cat__proc.Text;
         gender = "male";
         gold_core_spawnable = 0;
         unique_pet = 1;
@@ -1916,8 +1917,8 @@ public partial class mob_living_basic_pet_cat_jerry : mob_living_basic_pet_cat
     // tg: code/modules/mob/living/basic/pets/cat/cat.dm:220
     public mob_living_basic_pet_cat_jerry()
     {
-        name = "Jerry";
-        desc = "Tom is VERY amused.";
+        name = Tt.mob_living_basic_pet_cat_jerry.Text;
+        desc = Tt.mob_living_basic_pet_cat_jerry__desc.Text;
         gender = "male";
     }
 }
@@ -1943,8 +1944,8 @@ public partial class mob_living_basic_pet_cat_feral : mob_living_basic_pet_cat
     // tg: code/modules/mob/living/basic/pets/cat/feral.dm:2
     public mob_living_basic_pet_cat_feral()
     {
-        name = "feral cat";
-        desc = "Kitty!! Wait, no no DON'T BITE-";
+        name = Tt.mob_living_basic_pet_cat_feral.Text;
+        desc = Tt.mob_living_basic_pet_cat_feral__desc.Text;
         health = 30;
         maxHealth = 30;
         melee_damage_lower = 15;
@@ -1970,8 +1971,8 @@ public partial class mob_living_basic_pet_cat_cak
     // tg: code/modules/mob/living/basic/pets/cat/keeki.dm:2
     public mob_living_basic_pet_cat_cak()
     {
-        name = "Keeki";
-        desc = "She is a cat made out of cake.";
+        name = Tt.mob_living_basic_pet_cat_cak.Text;
+        desc = Tt.mob_living_basic_pet_cat_cak__desc.Text;
         icon_state = "cak";
         icon_living = "cak";
         icon_dead = "cak_dead";
@@ -2010,8 +2011,8 @@ public partial class mob_living_basic_pet_cat_runtime
     // tg: code/modules/mob/living/basic/pets/cat/runtime.dm:6
     public mob_living_basic_pet_cat_runtime()
     {
-        name = "Runtime";
-        desc = "GCAT";
+        name = Tt.mob_living_basic_pet_cat_runtime.Text;
+        desc = Tt.mob_living_basic_pet_cat_runtime__desc.Text;
         icon_state = "cat";
         icon_living = "cat";
         icon_dead = "cat_dead";
@@ -2028,7 +2029,7 @@ public partial class mob_living_basic_soulscythe
     // tg: code/game/objects/items/weaponry/melee/soulscythe.dm:255
     public mob_living_basic_soulscythe()
     {
-        name = "mysterious spirit";
+        name = Tt.mob_living_basic_soulscythe.Text;
         maxHealth = 200;
         health = 200;
         gender = "neuter";
@@ -2108,8 +2109,8 @@ public partial class mob_living_basic_blood_worm_hatchling
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:294
     public mob_living_basic_blood_worm_hatchling()
     {
-        name = "hatchling blood worm";
-        desc = "A freshly hatched blood worm. It looks hungry and weak, requiring blood to grow further.";
+        name = Tt.mob_living_basic_blood_worm_hatchling.Text;
+        desc = Tt.mob_living_basic_blood_worm_hatchling__desc.Text;
         icon_state = "hatchling";
         icon_living = "hatchling";
         icon_dead = "hatchling-dead";
@@ -2158,8 +2159,8 @@ public partial class mob_living_basic_blood_worm_juvenile
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:340
     public mob_living_basic_blood_worm_juvenile()
     {
-        name = "juvenile blood worm";
-        desc = "A mid-sized blood worm. It looks bloodthirsty and has numerous long and extremely sharp teeth.";
+        name = Tt.mob_living_basic_blood_worm_juvenile.Text;
+        desc = Tt.mob_living_basic_blood_worm_juvenile__desc.Text;
         icon_state = "juvenile";
         icon_living = "juvenile";
         icon_dead = "juvenile-dead";
@@ -2210,8 +2211,8 @@ public partial class mob_living_basic_blood_worm_adult
     // tg: code/modules/antagonists/blood_worm/blood_worm_mob.dm:385
     public mob_living_basic_blood_worm_adult()
     {
-        name = "adult blood worm";
-        desc = "A monstrosity of a blood worm. It'd probably be better to put your head in an industrial shredder rather than its maw.";
+        name = Tt.mob_living_basic_blood_worm_adult.Text;
+        desc = Tt.mob_living_basic_blood_worm_adult__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blood_worm_32x48.dmi");
         icon_state = "adult";
         icon_living = "adult";
@@ -2291,8 +2292,8 @@ public partial class mob_living_basic_voidwalker_sunwalker
     // tg: code/modules/antagonists/voidwalker/sunwalker_mob.dm:3
     public mob_living_basic_voidwalker_sunwalker()
     {
-        name = "Heliarch";
-        desc = "A cosmic entity covered in stellar corona. You DEFINITELY shouldn't stare.";
+        name = Tt.mob_living_basic_voidwalker_sunwalker.Text;
+        desc = Tt.mob_living_basic_voidwalker_sunwalker__desc.Text;
         icon_state = "sunwalker";
         melee_damage_type = "burn";
         melee_damage_lower = 25;
@@ -2322,8 +2323,8 @@ public partial class mob_living_basic_wizard
     // tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard.dm:2
     public mob_living_basic_wizard()
     {
-        name = "Space Wizard";
-        desc = "A wizard is never early. Nor is he late. He arrives exactly at the worst possible moment.";
+        name = Tt.mob_living_basic_wizard.Text;
+        desc = Tt.mob_living_basic_wizard__desc.Text;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         icon_state = "wizard";
         icon_living = "wizard";
@@ -2360,8 +2361,8 @@ public partial class mob_living_basic_wizard_buffwiz : mob_living_basic_wizard
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:42
     public mob_living_basic_wizard_buffwiz()
     {
-        name = "Buff wizard";
-        desc = "Well i guess not all wizards let their physical form go";
+        name = Tt.mob_living_basic_wizard_buffwiz.Text;
+        desc = Tt.mob_living_basic_wizard_buffwiz__desc.Text;
         speed = 0;
         maxHealth = 500;
         health = 500;
@@ -2377,8 +2378,8 @@ public partial class mob_living_basic_wizard_tired : mob_living_basic_wizard
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:51
     public mob_living_basic_wizard_tired()
     {
-        name = "over-worked wizard";
-        desc = "This wizard doesnt seem hostile and pays you no mind, they continue working frantically as they do something to the modsuit- it appears like theyre changing it, somehow, maybe you can steal from him a bit.";
+        name = Tt.mob_living_basic_wizard_tired.Text;
+        desc = Tt.mob_living_basic_wizard_tired__desc.Text;
         speed = 0;
         maxHealth = 75;
         health = 75;
@@ -2401,8 +2402,8 @@ public partial class mob_living_basic_wizard_high_magus : mob_living_basic_wizar
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:61
     public mob_living_basic_wizard_high_magus()
     {
-        name = "High Magus";
-        desc = "The high magus of this area, still only a slightly above average wizard";
+        name = Tt.mob_living_basic_wizard_high_magus.Text;
+        desc = Tt.mob_living_basic_wizard_high_magus__desc.Text;
         speed = 0;
         maxHealth = 750;
         health = 750;
@@ -2436,8 +2437,8 @@ public partial class mob_living_basic_skeleton
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:2
     public mob_living_basic_skeleton()
     {
-        name = "reanimated skeleton";
-        desc = "A real bonefied skeleton, doesn't seem like it wants to socialize.";
+        name = Tt.mob_living_basic_skeleton.Text;
+        desc = Tt.mob_living_basic_skeleton__desc.Text;
         gender = "neuter";
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         mob_biotypes = 32792;
@@ -2477,8 +2478,8 @@ public partial class mob_living_basic_skeleton_templar : mob_living_basic_skelet
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:87
     public mob_living_basic_skeleton_templar()
     {
-        name = "undead templar";
-        desc = "The reanimated remains of a holy templar knight.";
+        name = Tt.mob_living_basic_skeleton_templar.Text;
+        desc = Tt.mob_living_basic_skeleton_templar__desc.Text;
         maxHealth = 150;
         health = 150;
         speed = 2;
@@ -2509,8 +2510,8 @@ public partial class mob_living_basic_skeleton_templar_academy : mob_living_basi
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:70
     public mob_living_basic_skeleton_templar_academy()
     {
-        name = "undead knight gaurd";
-        desc = "The reanimated remains of a knight, this one appears to be a gaurd.";
+        name = Tt.mob_living_basic_skeleton_templar_academy.Text;
+        desc = Tt.mob_living_basic_skeleton_templar_academy__desc.Text;
         outfit = typeof(datum_outfit_academy_knight);
     }
 
@@ -2530,8 +2531,8 @@ public partial class mob_living_basic_skeleton_templar_leader : mob_living_basic
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:100
     public mob_living_basic_skeleton_templar_leader()
     {
-        name = "Knight leader";
-        desc = "This one isnt trapped behind glass or being ordered around like the others, this one must be in charge of the others";
+        name = Tt.mob_living_basic_skeleton_templar_leader.Text;
+        desc = Tt.mob_living_basic_skeleton_templar_leader__desc.Text;
         maxHealth = 450;
         health = 450;
         melee_damage_lower = 35;
@@ -2546,8 +2547,8 @@ public partial class mob_living_basic_skeleton_settler : mob_living_basic_skelet
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:61
     public mob_living_basic_skeleton_settler()
     {
-        name = "undead settler";
-        desc = "The reanimated remains of some poor settler.";
+        name = Tt.mob_living_basic_skeleton_settler.Text;
+        desc = Tt.mob_living_basic_skeleton_settler__desc.Text;
         maxHealth = 55;
         health = 55;
         melee_damage_lower = 17;
@@ -2576,8 +2577,8 @@ public partial class mob_living_basic_skeleton_ice : mob_living_basic_skeleton
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:116
     public mob_living_basic_skeleton_ice()
     {
-        name = "ice skeleton";
-        desc = "A reanimated skeleton protected by a thick sheet of natural ice armor. Looks slow, though.";
+        name = Tt.mob_living_basic_skeleton_ice.Text;
+        desc = Tt.mob_living_basic_skeleton_ice__desc.Text;
         speed = 5;
         maxHealth = 75;
         health = 75;
@@ -2599,8 +2600,8 @@ public partial class mob_living_basic_skeleton_plasmaminer : mob_living_basic_sk
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:125
     public mob_living_basic_skeleton_plasmaminer()
     {
-        name = "shambling miner";
-        desc = "A plasma-soaked miner, their exposed limbs turned into a grossly incandescent bone seemingly made of plasma.";
+        name = Tt.mob_living_basic_skeleton_plasmaminer.Text;
+        desc = Tt.mob_living_basic_skeleton_plasmaminer__desc.Text;
         icon_state = "plasma_miner";
         icon_living = "plasma_miner";
         icon_dead = "plasma_miner";
@@ -2630,7 +2631,7 @@ public partial class mob_living_basic_skeleton_plasmaminer_jackhammer : mob_livi
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:142
     public mob_living_basic_skeleton_plasmaminer_jackhammer()
     {
-        desc = "A plasma-soaked miner, their exposed limbs turned into a grossly incandescent bone seemingly made of plasma. They seem to still have their mining tool in their hand, gripping tightly.";
+        desc = Tt.mob_living_basic_skeleton_plasmaminer_jackhammer__desc.Text;
         icon_state = "plasma_miner_tool";
         icon_living = "plasma_miner_tool";
         icon_dead = "plasma_miner_tool";
@@ -2694,8 +2695,8 @@ public partial class mob_living_basic_trooper_nanotrasen
     // tg: code/modules/mob/living/basic/trooper/nanotrasen.dm:3
     public mob_living_basic_trooper_nanotrasen()
     {
-        name = Dm.text("\\improper Nanotrasen Private Security Officer");
-        desc = "An officer of Nanotrasen's private security force. Seems rather unpleased to meet you.";
+        name = Tt.mob_living_basic_trooper_nanotrasen.Text;
+        desc = Tt.mob_living_basic_trooper_nanotrasen__desc.Text;
         melee_damage_lower = 10;
         melee_damage_upper = 15;
         corpse = typeof(obj_effect_mob_spawn_corpse_human_nanotrasensoldier);
@@ -2734,8 +2735,8 @@ public partial class mob_living_basic_trooper_nanotrasen_ranged_elite : mob_livi
     // tg: code/modules/mob/living/basic/trooper/nanotrasen.dm:63
     public mob_living_basic_trooper_nanotrasen_ranged_elite()
     {
-        name = "Nanotrasen Elite Assault Officer";
-        desc = "Pray for your life, syndicate. Run while you can.";
+        name = Tt.mob_living_basic_trooper_nanotrasen_ranged_elite.Text;
+        desc = Tt.mob_living_basic_trooper_nanotrasen_ranged_elite__desc.Text;
         maxHealth = 150;
         health = 150;
         unsuitable_cold_damage = 0;
@@ -2764,8 +2765,8 @@ public partial class mob_living_basic_trooper_nanotrasen_ranged_elite_traitor : 
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:95
     public mob_living_basic_trooper_nanotrasen_ranged_elite_traitor()
     {
-        name = "Traitor Nanotrasen Elite Assault Officer";
-        desc = "A nanotrasen elite assault officer turned traitor";
+        name = Tt.mob_living_basic_trooper_nanotrasen_ranged_elite_traitor.Text;
+        desc = Tt.mob_living_basic_trooper_nanotrasen_ranged_elite_traitor__desc.Text;
     }
 
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:97
@@ -2799,7 +2800,7 @@ public partial class mob_living_basic_trooper_nanotrasen_ranged_smg_peaceful
     // tg: code/modules/mob/living/basic/trooper/nanotrasen.dm:89
     public mob_living_basic_trooper_nanotrasen_ranged_smg_peaceful()
     {
-        desc = "An officer of Nanotrasen's private security force.";
+        desc = Tt.mob_living_basic_trooper_nanotrasen_ranged_smg_peaceful__desc.Text;
         ai_controller = typeof(datum_ai_controller_basic_controller_trooper_ranged_burst_peaceful_burst);
     }
 }
@@ -2811,8 +2812,8 @@ public partial class mob_living_basic_trooper_nanotrasen_ranged_assault : mob_li
     // tg: code/modules/mob/living/basic/trooper/nanotrasen.dm:51
     public mob_living_basic_trooper_nanotrasen_ranged_assault()
     {
-        name = "Nanotrasen Assault Officer";
-        desc = "Nanotrasen Assault Officer. Contact CentCom if you saw him on your station. Prepare to die, if you've been found near Syndicate property.";
+        name = Tt.mob_living_basic_trooper_nanotrasen_ranged_assault.Text;
+        desc = Tt.mob_living_basic_trooper_nanotrasen_ranged_assault__desc.Text;
         casingtype = typeof(obj_item_ammo_casing_a223_weak);
         burst_shots = 4;
         ranged_cooldown = 30;
@@ -2841,7 +2842,7 @@ public partial class mob_living_basic_trooper_nanotrasen_peaceful
     // tg: code/modules/mob/living/basic/trooper/nanotrasen.dm:80
     public mob_living_basic_trooper_nanotrasen_peaceful()
     {
-        desc = "An officer of Nanotrasen's private security force.";
+        desc = Tt.mob_living_basic_trooper_nanotrasen_peaceful__desc.Text;
         ai_controller = typeof(datum_ai_controller_basic_controller_trooper_peaceful);
     }
 }
@@ -2853,8 +2854,8 @@ public partial class mob_living_basic_trooper_abductor : mob_living_basic_troope
     // tg: code/modules/mob/living/basic/trooper/abductor.dm:3
     public mob_living_basic_trooper_abductor()
     {
-        name = "Abductor Agent";
-        desc = "Mezaflorp?";
+        name = Tt.mob_living_basic_trooper_abductor.Text;
+        desc = Tt.mob_living_basic_trooper_abductor__desc.Text;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_abductor);
         corpse = typeof(obj_effect_mob_spawn_corpse_human_abductor);
     }
@@ -2914,8 +2915,8 @@ public partial class mob_living_basic_trooper_pirate
     // tg: code/modules/mob/living/basic/trooper/pirate.dm:3
     public mob_living_basic_trooper_pirate()
     {
-        name = "Pirate";
-        desc = "Does what he wants cause a pirate is free.";
+        name = Tt.mob_living_basic_trooper_pirate.Text;
+        desc = Tt.mob_living_basic_trooper_pirate__desc.Text;
         response_help_continuous = "pushes";
         response_help_simple = "push";
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_pirate);
@@ -2938,7 +2939,7 @@ public partial class mob_living_basic_trooper_pirate_melee : mob_living_basic_tr
     // tg: code/modules/mob/living/basic/trooper/pirate.dm:20
     public mob_living_basic_trooper_pirate_melee()
     {
-        name = "Pirate Swashbuckler";
+        name = Tt.mob_living_basic_trooper_pirate_melee.Text;
         melee_damage_lower = 30;
         melee_damage_upper = 30;
         armour_penetration = 35;
@@ -2970,7 +2971,7 @@ public partial class mob_living_basic_trooper_pirate_melee_space
     // tg: code/modules/mob/living/basic/trooper/pirate.dm:41
     public mob_living_basic_trooper_pirate_melee_space()
     {
-        name = "Space Pirate Swashbuckler";
+        name = Tt.mob_living_basic_trooper_pirate_melee_space.Text;
         unsuitable_atmos_damage = 0;
         minimum_survivable_temperature = 0;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_pirate_melee_space);
@@ -2997,7 +2998,7 @@ public partial class mob_living_basic_trooper_pirate_ranged
     // tg: code/modules/mob/living/basic/trooper/pirate.dm:53
     public mob_living_basic_trooper_pirate_ranged()
     {
-        name = "Pirate Gunner";
+        name = Tt.mob_living_basic_trooper_pirate_ranged.Text;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_pirate_ranged);
         corpse = typeof(obj_effect_mob_spawn_corpse_human_pirate_ranged);
         r_hand = typeof(obj_item_gun_energy_laser_soul);
@@ -3012,7 +3013,7 @@ public partial class mob_living_basic_trooper_pirate_ranged_space
     // tg: code/modules/mob/living/basic/trooper/pirate.dm:78
     public mob_living_basic_trooper_pirate_ranged_space()
     {
-        name = "Space Pirate Gunner";
+        name = Tt.mob_living_basic_trooper_pirate_ranged_space.Text;
         unsuitable_atmos_damage = 0;
         minimum_survivable_temperature = 0;
         corpse = typeof(obj_effect_mob_spawn_corpse_human_pirate_ranged_space);
@@ -3028,8 +3029,8 @@ public partial class mob_living_basic_trooper_russian : mob_living_basic_trooper
     // tg: code/modules/mob/living/basic/trooper/russian.dm:3
     public mob_living_basic_trooper_russian()
     {
-        name = "Russian Mobster";
-        desc = "For the Motherland!";
+        name = Tt.mob_living_basic_trooper_russian.Text;
+        desc = Tt.mob_living_basic_trooper_russian__desc.Text;
         speed = 1.2f;
         melee_damage_lower = 15;
         melee_damage_upper = 15;
@@ -3097,8 +3098,8 @@ public partial class mob_living_basic_trooper_syndicate : mob_living_basic_troop
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:3
     public mob_living_basic_trooper_syndicate()
     {
-        name = "Syndicate Operative";
-        desc = "Death to Nanotrasen.";
+        name = Tt.mob_living_basic_trooper_syndicate.Text;
+        desc = Tt.mob_living_basic_trooper_syndicate__desc.Text;
         corpse = typeof(obj_effect_mob_spawn_corpse_human_syndicatesoldier);
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_syndicatesoldier);
     }
@@ -3118,7 +3119,7 @@ public partial class mob_living_basic_trooper_syndicate_space
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:10
     public mob_living_basic_trooper_syndicate_space()
     {
-        name = "Syndicate Commando";
+        name = Tt.mob_living_basic_trooper_syndicate_space.Text;
         maxHealth = 170;
         health = 170;
         corpse = typeof(obj_effect_gibspawner_human);
@@ -3135,7 +3136,7 @@ public partial class mob_living_basic_trooper_syndicate_space_stormtrooper : mob
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:24
     public mob_living_basic_trooper_syndicate_space_stormtrooper()
     {
-        name = "Syndicate Stormtrooper";
+        name = Tt.mob_living_basic_trooper_syndicate_space_stormtrooper.Text;
         maxHealth = 250;
         health = 250;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_syndicatestormtrooper);
@@ -3169,7 +3170,7 @@ public partial class mob_living_basic_trooper_syndicate_melee_space
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:47
     public mob_living_basic_trooper_syndicate_melee_space()
     {
-        name = "Syndicate Commando";
+        name = Tt.mob_living_basic_trooper_syndicate_melee_space.Text;
         maxHealth = 170;
         health = 170;
         unsuitable_atmos_damage = 0;
@@ -3185,7 +3186,7 @@ public partial class mob_living_basic_trooper_syndicate_melee_space_stormtrooper
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:60
     public mob_living_basic_trooper_syndicate_melee_space_stormtrooper()
     {
-        name = "Syndicate Stormtrooper";
+        name = Tt.mob_living_basic_trooper_syndicate_melee_space_stormtrooper.Text;
         maxHealth = 250;
         health = 250;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_syndicatestormtrooper);
@@ -3221,7 +3222,7 @@ public partial class mob_living_basic_trooper_syndicate_melee_sword_space
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:80
     public mob_living_basic_trooper_syndicate_melee_sword_space()
     {
-        name = "Syndicate Commando";
+        name = Tt.mob_living_basic_trooper_syndicate_melee_sword_space.Text;
         maxHealth = 170;
         health = 170;
         unsuitable_atmos_damage = 0;
@@ -3238,7 +3239,7 @@ public partial class mob_living_basic_trooper_syndicate_melee_sword_space_stormt
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:93
     public mob_living_basic_trooper_syndicate_melee_sword_space_stormtrooper()
     {
-        name = "Syndicate Stormtrooper";
+        name = Tt.mob_living_basic_trooper_syndicate_melee_sword_space_stormtrooper.Text;
         maxHealth = 250;
         health = 250;
         projectile_deflect_chance = 50;
@@ -3283,7 +3284,7 @@ public partial class mob_living_basic_trooper_syndicate_ranged_space
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:131
     public mob_living_basic_trooper_syndicate_ranged_space()
     {
-        name = "Syndicate Commando";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_space.Text;
         maxHealth = 170;
         health = 170;
         unsuitable_atmos_damage = 0;
@@ -3299,7 +3300,7 @@ public partial class mob_living_basic_trooper_syndicate_ranged_space_stormtroope
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:144
     public mob_living_basic_trooper_syndicate_ranged_space_stormtrooper()
     {
-        name = "Syndicate Stormtrooper";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_space_stormtrooper.Text;
         maxHealth = 250;
         health = 250;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_syndicatestormtrooper);
@@ -3329,8 +3330,8 @@ public partial class mob_living_basic_trooper_syndicate_ranged_smg_orion : mob_l
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:159
     public mob_living_basic_trooper_syndicate_ranged_smg_orion()
     {
-        name = "spaceport security";
-        desc = "Premier corporate security forces for all spaceports found along the Orion Trail.";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_smg_orion.Text;
+        desc = Tt.mob_living_basic_trooper_syndicate_ranged_smg_orion__desc.Text;
         corpse = null;
     }
 
@@ -3349,7 +3350,7 @@ public partial class mob_living_basic_trooper_syndicate_ranged_smg_pilot : mob_l
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:165
     public mob_living_basic_trooper_syndicate_ranged_smg_pilot()
     {
-        name = "Syndicate Salvage Pilot";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_smg_pilot.Text;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_syndicatepilot);
         corpse = typeof(obj_effect_mob_spawn_corpse_human_syndicatepilot);
     }
@@ -3362,7 +3363,7 @@ public partial class mob_living_basic_trooper_syndicate_ranged_smg_space
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:170
     public mob_living_basic_trooper_syndicate_ranged_smg_space()
     {
-        name = "Syndicate Commando";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_smg_space.Text;
         maxHealth = 170;
         health = 170;
         unsuitable_atmos_damage = 0;
@@ -3378,7 +3379,7 @@ public partial class mob_living_basic_trooper_syndicate_ranged_smg_space_stormtr
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:183
     public mob_living_basic_trooper_syndicate_ranged_smg_space_stormtrooper()
     {
-        name = "Syndicate Stormtrooper";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_smg_space_stormtrooper.Text;
         maxHealth = 250;
         health = 250;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_syndicatestormtrooper);
@@ -3407,7 +3408,7 @@ public partial class mob_living_basic_trooper_syndicate_ranged_shotgun_space
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:196
     public mob_living_basic_trooper_syndicate_ranged_shotgun_space()
     {
-        name = "Syndicate Commando";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_shotgun_space.Text;
         maxHealth = 170;
         health = 170;
         unsuitable_atmos_damage = 0;
@@ -3423,7 +3424,7 @@ public partial class mob_living_basic_trooper_syndicate_ranged_shotgun_space_sto
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:209
     public mob_living_basic_trooper_syndicate_ranged_shotgun_space_stormtrooper()
     {
-        name = "Syndicate Stormtrooper";
+        name = Tt.mob_living_basic_trooper_syndicate_ranged_shotgun_space_stormtrooper.Text;
         maxHealth = 250;
         health = 250;
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_syndicatestormtrooper);
@@ -3447,8 +3448,8 @@ public partial class mob_living_basic_trader
     // tg: code/modules/mob/living/basic/trader/trader.dm:2
     public mob_living_basic_trader()
     {
-        name = "Trader";
-        desc = "Come buy some!";
+        name = Tt.mob_living_basic_trader.Text;
+        desc = Tt.mob_living_basic_trader__desc.Text;
         unique_name = 0;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         maxHealth = 200;
@@ -3483,8 +3484,8 @@ public partial class mob_living_basic_trader_mr_corporate : mob_living_basic_tra
     // tg: code/modules/awaymissions/mission_code/academy/academy_trader.dm:2
     public mob_living_basic_trader_mr_corporate()
     {
-        name = "Mr Corporate";
-        desc = "A high ranking centcom official in their modsuit, they seem a bit, shallow.";
+        name = Tt.mob_living_basic_trader_mr_corporate.Text;
+        desc = Tt.mob_living_basic_trader_mr_corporate__desc.Text;
         mob_biotypes = 24;
         gender = "male";
         spawner_path = typeof(obj_effect_mob_spawn_corpse_human_skeleton_mr_corporate);
@@ -3509,8 +3510,8 @@ public partial class mob_living_basic_trader_mrbones : mob_living_basic_trader
     // tg: code/modules/mob/living/basic/trader/trader.dm:65
     public mob_living_basic_trader_mrbones()
     {
-        name = "Mr. Bones";
-        desc = "A skeleton merchant, he seems very humerus.";
+        name = Tt.mob_living_basic_trader_mrbones.Text;
+        desc = Tt.mob_living_basic_trader_mrbones__desc.Text;
         speech_span = "sans";
         mob_biotypes = 24;
         icon_state = "mrbones";
@@ -3540,8 +3541,8 @@ public partial class mob_living_basic_netguardian
     // tg: code/modules/bitrunning/antagonists/netguardian.dm:7
     public mob_living_basic_netguardian()
     {
-        name = "netguardian prime";
-        desc = "The last line of defense against organic intrusion. It doesn't appear happy to see you.";
+        name = Tt.mob_living_basic_netguardian.Text;
+        desc = Tt.mob_living_basic_netguardian__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/netguardian.dmi");
         icon_state = "netguardian";
         icon_living = "netguardian";
@@ -3633,8 +3634,8 @@ public partial class mob_living_basic_boss_blood_drunk_miner
     // tg: code/modules/mob/living/basic/boss/blood_drunk_miner/_blood_drunk_miner.dm:13
     public mob_living_basic_boss_blood_drunk_miner()
     {
-        name = "blood-drunk miner";
-        desc = "A miner destined to wander forever, engaged in an endless hunt.";
+        name = Tt.mob_living_basic_boss_blood_drunk_miner.Text;
+        desc = Tt.mob_living_basic_boss_blood_drunk_miner__desc.Text;
         health = 1300;
         maxHealth = 1300;
         icon_state = "miner";
@@ -3684,8 +3685,8 @@ public partial class mob_living_basic_boss_blood_drunk_miner_doom
     // tg: code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_subtypes.dm:24
     public mob_living_basic_boss_blood_drunk_miner_doom()
     {
-        name = "hostile-environment miner";
-        desc = "A miner destined to hop across dimensions for all eternity, hunting anomalous creatures.";
+        name = Tt.mob_living_basic_boss_blood_drunk_miner_doom.Text;
+        desc = Tt.mob_living_basic_boss_blood_drunk_miner_doom__desc.Text;
         speed = 5;
         ranged_attack_cooldown_duration = 8;
         ai_controller = typeof(datum_ai_controller_blood_drunk_miner_doom);
@@ -3706,7 +3707,7 @@ public partial class mob_living_basic_boss_thing
     // tg: code/modules/mob/living/basic/boss/thing/thing.dm:4
     public mob_living_basic_boss_thing()
     {
-        name = Dm.text("\\improper Thing");
+        name = Tt.mob_living_basic_boss_thing.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/thething.dmi");
         icon_state = "p1";
         icon_dead = "dead";
@@ -3754,8 +3755,8 @@ public partial class mob_living_basic_fake_crewman
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:104
     public mob_living_basic_fake_crewman()
     {
-        name = "crewmember";
-        desc = "How do you do, fellow crewmen?";
+        name = Tt.mob_living_basic_fake_crewman.Text;
+        desc = Tt.mob_living_basic_fake_crewman__desc.Text;
         mob_biotypes = 17;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         gender = "male";
@@ -3786,7 +3787,7 @@ public partial class mob_living_basic_fake_crewman_md : mob_living_basic_fake_cr
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:142
     public mob_living_basic_fake_crewman_md()
     {
-        name = "medical doctor";
+        name = Tt.mob_living_basic_fake_crewman_md.Text;
         death_spawner = typeof(obj_effect_mob_spawn_corpse_human_doctor);
         weapon = typeof(obj_item_circular_saw);
     }
@@ -3799,7 +3800,7 @@ public partial class mob_living_basic_fake_crewman_sec : mob_living_basic_fake_c
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:147
     public mob_living_basic_fake_crewman_sec()
     {
-        name = "security officer";
+        name = Tt.mob_living_basic_fake_crewman_sec.Text;
         ai_controller = typeof(datum_ai_controller_basic_controller_fake_crewman_instant_hostile);
         death_spawner = typeof(obj_effect_mob_spawn_corpse_human_secoff);
         weapon = typeof(obj_item_knife_combat_survival);
@@ -3820,7 +3821,7 @@ public partial class mob_living_basic_fake_crewman_engi : mob_living_basic_fake_
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:154
     public mob_living_basic_fake_crewman_engi()
     {
-        name = "engineer";
+        name = Tt.mob_living_basic_fake_crewman_engi.Text;
         death_spawner = typeof(obj_effect_mob_spawn_corpse_human_engineer);
         weapon = typeof(obj_item_weldingtool);
         attack_sound = Dm.resource("sound/items/tools/welder.ogg");
@@ -3860,7 +3861,7 @@ public partial class mob_living_basic_fake_crewman_assistant : mob_living_basic_
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:166
     public mob_living_basic_fake_crewman_assistant()
     {
-        name = "assistant";
+        name = Tt.mob_living_basic_fake_crewman_assistant.Text;
         ai_controller = typeof(datum_ai_controller_basic_controller_fake_crewman_instant_hostile);
         death_spawner = typeof(obj_effect_mob_spawn_corpse_human_assistant);
         weapon = typeof(obj_item_knife_shiv);
@@ -3885,7 +3886,7 @@ public partial class mob_living_basic_fake_crewman_boss : mob_living_basic_fake_
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:175
     public mob_living_basic_fake_crewman_boss()
     {
-        name = "senior crewmember";
+        name = Tt.mob_living_basic_fake_crewman_boss.Text;
         maxHealth = 120;
         health = 120;
         melee_damage_lower = 20;
@@ -3901,7 +3902,7 @@ public partial class mob_living_basic_fake_crewman_boss_cmo : mob_living_basic_f
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:183
     public mob_living_basic_fake_crewman_boss_cmo()
     {
-        name = "chief medical officer";
+        name = Tt.mob_living_basic_fake_crewman_boss_cmo.Text;
         death_spawner = typeof(obj_effect_mob_spawn_corpse_human_cmo);
         weapon = typeof(obj_item_surgicaldrill);
     }
@@ -3914,7 +3915,7 @@ public partial class mob_living_basic_fake_crewman_boss_ce
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:188
     public mob_living_basic_fake_crewman_boss_ce()
     {
-        name = "chief engineer";
+        name = Tt.mob_living_basic_fake_crewman_boss_ce.Text;
         ai_controller = typeof(datum_ai_controller_basic_controller_fake_crewman_ranged);
         death_spawner = typeof(obj_effect_mob_spawn_corpse_human_ce);
         weapon = typeof(obj_item_gun_energy_plasmacutter_adv);
@@ -3928,7 +3929,7 @@ public partial class mob_living_basic_fake_crewman_boss_hos
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:198
     public mob_living_basic_fake_crewman_boss_hos()
     {
-        name = "head of security";
+        name = Tt.mob_living_basic_fake_crewman_boss_hos.Text;
         ai_controller = typeof(datum_ai_controller_basic_controller_fake_crewman_instant_hostile_ranged);
         death_spawner = typeof(obj_effect_mob_spawn_corpse_human_hos);
         weapon = typeof(obj_item_gun_energy_e_gun_hos);
@@ -3949,7 +3950,7 @@ public partial class mob_living_basic_tie
     // tg: code/modules/clothing/neck/horrific_necktie.dm:117
     public mob_living_basic_tie()
     {
-        name = "horrific necktie";
+        name = Tt.mob_living_basic_tie.Text;
         gender = "neuter";
         mob_biotypes = 512;
         unsuitable_cold_damage = 0;
@@ -4006,8 +4007,8 @@ public partial class mob_living_basic_mining_legion
     // tg: code/modules/mob/living/basic/lavaland/legion/legion.dm:6
     public mob_living_basic_mining_legion()
     {
-        name = "legion";
-        desc = "You can still see what was once a human under the shifting mass of corruption.";
+        name = Tt.mob_living_basic_mining_legion.Text;
+        desc = Tt.mob_living_basic_mining_legion__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "legion";
         icon_living = "legion";
@@ -4066,8 +4067,8 @@ public partial class mob_living_basic_mining_legion_snow
     // tg: code/modules/mob/living/basic/lavaland/legion/legion.dm:131
     public mob_living_basic_mining_legion_snow()
     {
-        name = "snow legion";
-        desc = "You can vaguely see what was once a human under the densely packed snow. Cute, but macabre.";
+        name = Tt.mob_living_basic_mining_legion_snow.Text;
+        desc = Tt.mob_living_basic_mining_legion_snow__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "snowlegion";
         icon_living = "snowlegion";
@@ -4096,8 +4097,8 @@ public partial class mob_living_basic_mining_legion_dwarf : mob_living_basic_min
     // tg: code/modules/mob/living/basic/lavaland/legion/legion.dm:153
     public mob_living_basic_mining_legion_dwarf()
     {
-        name = "dwarf legion";
-        desc = "You can still see what was once a rather small human under the shifting mass of corruption.";
+        name = Tt.mob_living_basic_mining_legion_dwarf.Text;
+        desc = Tt.mob_living_basic_mining_legion_dwarf__desc.Text;
         icon_state = "dwarf_legion";
         icon_living = "dwarf_legion";
         icon_dead = "dwarf_legion";
@@ -4115,8 +4116,8 @@ public partial class mob_living_basic_mining_legion_large
     // tg: code/modules/mob/living/basic/lavaland/legion/legion.dm:165
     public mob_living_basic_mining_legion_large()
     {
-        name = "myriad";
-        desc = "A legion of legions, a dead end to whatever form the Necropolis was attempting to create.";
+        name = Tt.mob_living_basic_mining_legion_large.Text;
+        desc = Tt.mob_living_basic_mining_legion_large__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/64x64megafauna.dmi");
         icon_state = "legion";
         icon_living = "legion";
@@ -4142,8 +4143,8 @@ public partial class mob_living_basic_mining_legion_lesser
     // tg: code/modules/mob/living/basic/lavaland/legion/legion_monkey.dm:3
     public mob_living_basic_mining_legion_lesser()
     {
-        name = "rabble";
-        desc = "You can see what was once a monkey under the shifting mass of corruption. It doesn't have enough biomass to reproduce.";
+        name = Tt.mob_living_basic_mining_legion_lesser.Text;
+        desc = Tt.mob_living_basic_mining_legion_lesser__desc.Text;
         icon_state = "legion_lesser";
         pass_flags = 1;
         speed = 5;
@@ -4175,8 +4176,8 @@ public partial class mob_living_basic_mining_legion_lesser_snow
     // tg: code/modules/mob/living/basic/lavaland/legion/legion_monkey.dm:34
     public mob_living_basic_mining_legion_lesser_snow()
     {
-        name = "snow rabble";
-        desc = "You can see what was once a monkey under the densely packed snow. It doesn't look friendly.";
+        name = Tt.mob_living_basic_mining_legion_lesser_snow.Text;
+        desc = Tt.mob_living_basic_mining_legion_lesser_snow__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "snow_lesser";
         has_emissive = 0;
@@ -4190,8 +4191,8 @@ public partial class mob_living_basic_mining_ice_demon
     // tg: code/modules/mob/living/basic/icemoon/ice_demon/ice_demon.dm:2
     public mob_living_basic_mining_ice_demon()
     {
-        name = "demonic watcher";
-        desc = "A creature formed entirely out of ice, bluespace energy emanates from inside of it.";
+        name = Tt.mob_living_basic_mining_ice_demon.Text;
+        desc = Tt.mob_living_basic_mining_ice_demon__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "ice_demon";
         icon_living = "ice_demon";
@@ -4228,8 +4229,8 @@ public partial class mob_living_basic_mining_demon_afterimage
     // tg: code/modules/mob/living/basic/icemoon/ice_demon/ice_demon.dm:53
     public mob_living_basic_mining_demon_afterimage()
     {
-        name = "afterimage demonic watcher";
-        desc = "Is this some sort of illusion?";
+        name = Tt.mob_living_basic_mining_demon_afterimage.Text;
+        desc = Tt.mob_living_basic_mining_demon_afterimage__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "ice_demon";
         icon_living = "ice_demon";
@@ -4276,8 +4277,8 @@ public partial class mob_living_basic_mining_ice_whelp
     // tg: code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp.dm:2
     public mob_living_basic_mining_ice_whelp()
     {
-        name = "ice whelp";
-        desc = "The offspring of an ice drake, weak in comparison but still terrifying.";
+        name = Tt.mob_living_basic_mining_ice_whelp.Text;
+        desc = Tt.mob_living_basic_mining_ice_whelp__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "ice_whelp";
         icon_living = "ice_whelp";
@@ -4319,8 +4320,8 @@ public partial class mob_living_basic_mining_ice_whelp_ash : mob_living_basic_mi
     // tg: code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp.dm:93
     public mob_living_basic_mining_ice_whelp_ash()
     {
-        name = "ash whelp";
-        desc = "The offspring of an ash drake, weak in comparison but still terrifying.";
+        name = Tt.mob_living_basic_mining_ice_whelp_ash.Text;
+        desc = Tt.mob_living_basic_mining_ice_whelp_ash__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "ash_whelp";
         icon_living = "ash_whelp";
@@ -4342,8 +4343,8 @@ public partial class mob_living_basic_mining_polarbear
     // tg: code/modules/mob/living/basic/icemoon/polar_bear/polar_bear.dm:3
     public mob_living_basic_mining_polarbear()
     {
-        name = "polar bear";
-        desc = "An aggressive animal that defends its territory with incredible power. These beasts don't run from their enemies.";
+        name = Tt.mob_living_basic_mining_polarbear.Text;
+        desc = Tt.mob_living_basic_mining_polarbear__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "polarbear";
         icon_living = "polarbear";
@@ -4392,8 +4393,8 @@ public partial class mob_living_basic_mining_polarbear_lesser : mob_living_basic
     // tg: code/modules/mob/living/basic/icemoon/polar_bear/polar_bear.dm:51
     public mob_living_basic_mining_polarbear_lesser()
     {
-        name = "magic polar bear";
-        desc = "It seems sentient somehow.";
+        name = Tt.mob_living_basic_mining_polarbear_lesser.Text;
+        desc = Tt.mob_living_basic_mining_polarbear_lesser__desc.Text;
     }
 
     // tg: code/modules/mob/living/basic/icemoon/polar_bear/polar_bear.dm:53
@@ -4413,8 +4414,8 @@ public partial class mob_living_basic_mining_wolf
     // tg: code/modules/mob/living/basic/icemoon/wolf/wolf.dm:2
     public mob_living_basic_mining_wolf()
     {
-        name = "white wolf";
-        desc = "Pack hunters of the Icemoon wastes. While a mere nuisance individually, they become fearsome foes in larger groups.";
+        name = Tt.mob_living_basic_mining_wolf.Text;
+        desc = Tt.mob_living_basic_mining_wolf__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "whitewolf";
         icon_living = "whitewolf";
@@ -4458,8 +4459,8 @@ public partial class mob_living_basic_mining_basilisk
     // tg: code/modules/mob/living/basic/lavaland/basilisk/basilisk.dm:3
     public mob_living_basic_mining_basilisk()
     {
-        name = "basilisk";
-        desc = "A territorial beast, covered in a diamond shell which absorbs heat. Its stare causes victims to freeze from the inside.";
+        name = Tt.mob_living_basic_mining_basilisk.Text;
+        desc = Tt.mob_living_basic_mining_basilisk__desc.Text;
         icon_state = "basilisk";
         icon_living = "basilisk";
         icon_dead = "basilisk_dead";
@@ -4500,8 +4501,8 @@ public partial class mob_living_basic_mining_bileworm
     // tg: code/modules/mob/living/basic/lavaland/bileworm/_bileworm.dm:2
     public mob_living_basic_mining_bileworm()
     {
-        name = "bileworm";
-        desc = "Bileworms are dangerous detritivores that attack with the highly acidic bile they produce from consuming detritus.";
+        name = Tt.mob_living_basic_mining_bileworm.Text;
+        desc = Tt.mob_living_basic_mining_bileworm__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/bileworm.dmi");
         icon_state = "bileworm";
         icon_living = "bileworm";
@@ -4535,8 +4536,8 @@ public partial class mob_living_basic_mining_bileworm_vileworm : mob_living_basi
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_vileworm.dm:2
     public mob_living_basic_mining_bileworm_vileworm()
     {
-        name = "vileworm";
-        desc = "Vileworms, the product of lavaland's corruptive nature on the natural fauna.";
+        name = Tt.mob_living_basic_mining_bileworm_vileworm.Text;
+        desc = Tt.mob_living_basic_mining_bileworm_vileworm__desc.Text;
         icon_state = "vileworm";
         icon_living = "vileworm";
         icon_dead = "vileworm_dead";
@@ -4557,8 +4558,8 @@ public partial class mob_living_basic_mining_brimdemon
     // tg: code/modules/mob/living/basic/lavaland/brimdemon/brimdemon.dm:3
     public mob_living_basic_mining_brimdemon()
     {
-        name = "brimdemon";
-        desc = "A volatile creature resembling an enormous horned skull. Its response to almost any stimulus is to unleash a beam of infernal energy.";
+        name = Tt.mob_living_basic_mining_brimdemon.Text;
+        desc = Tt.mob_living_basic_mining_brimdemon__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "brimdemon";
         icon_living = "brimdemon";
@@ -4604,8 +4605,8 @@ public partial class mob_living_basic_mining_goldgrub
     // tg: code/modules/mob/living/basic/lavaland/goldgrub/goldgrub.dm:3
     public mob_living_basic_mining_goldgrub()
     {
-        name = "goldgrub";
-        desc = "A worm that grows fat from eating everything in its sight. Seems to enjoy precious metals and other shiny things, hence the name.";
+        name = Tt.mob_living_basic_mining_goldgrub.Text;
+        desc = Tt.mob_living_basic_mining_goldgrub__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters_wide.dmi");
         icon_state = "goldgrub";
         icon_living = "goldgrub";
@@ -4648,7 +4649,7 @@ public partial class mob_living_basic_mining_goldgrub_baby
     public mob_living_basic_mining_goldgrub_baby()
     {
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
-        name = "goldgrub baby";
+        name = Tt.mob_living_basic_mining_goldgrub_baby.Text;
         icon_state = "grub_baby";
         icon_living = "grub_baby";
         icon_dead = "grub_baby_dead";
@@ -4680,8 +4681,8 @@ public partial class mob_living_basic_mining_goliath
     // tg: code/modules/mob/living/basic/lavaland/goliath/goliath.dm:3
     public mob_living_basic_mining_goliath()
     {
-        name = "goliath";
-        desc = "A hulking, armor-plated beast with long tendrils arching from its back.";
+        name = Tt.mob_living_basic_mining_goliath.Text;
+        desc = Tt.mob_living_basic_mining_goliath__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters_wide.dmi");
         icon_state = "goliath";
         icon_living = "goliath";
@@ -4740,8 +4741,8 @@ public partial class mob_living_basic_mining_goliath_ancient : mob_living_basic_
     // tg: code/modules/mob/living/basic/lavaland/goliath/goliath.dm:203
     public mob_living_basic_mining_goliath_ancient()
     {
-        name = "ancient goliath";
-        desc = "A massive beast that uses long tentacles to ensnare its prey, threatening them is not advised under any conditions.";
+        name = Tt.mob_living_basic_mining_goliath_ancient.Text;
+        desc = Tt.mob_living_basic_mining_goliath_ancient__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters_wide.dmi");
         icon_state = "ancient_goliath";
         icon_living = "ancient_goliath";
@@ -4761,8 +4762,8 @@ public partial class mob_living_basic_mining_goliath_ancient_immortal
     // tg: code/modules/mob/living/basic/lavaland/goliath/goliath.dm:214
     public mob_living_basic_mining_goliath_ancient_immortal()
     {
-        name = "immortal goliath";
-        desc = "Goliaths are biologically immortal, and rare specimens have survived for centuries. This one is clearly ancient, and its tentacles constantly churn the earth around it.";
+        name = Tt.mob_living_basic_mining_goliath_ancient_immortal.Text;
+        desc = Tt.mob_living_basic_mining_goliath_ancient_immortal__desc.Text;
         maxHealth = 400;
         health = 400;
     }
@@ -4778,8 +4779,8 @@ public partial class mob_living_basic_mining_gutlunch
     // tg: code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers.dm:7
     public mob_living_basic_mining_gutlunch()
     {
-        name = "gutlunch";
-        desc = "A scavenger that eats raw ores, often found alongside ash walkers. Produces a thick, nutritious milk.";
+        name = Tt.mob_living_basic_mining_gutlunch.Text;
+        desc = Tt.mob_living_basic_mining_gutlunch__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "gutlunch";
         icon_living = "gutlunch";
@@ -4819,7 +4820,7 @@ public partial class mob_living_basic_mining_gutlunch_milk
     // tg: code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers.dm:88
     public mob_living_basic_mining_gutlunch_milk()
     {
-        name = "gubbuck";
+        name = Tt.mob_living_basic_mining_gutlunch_milk.Text;
         gender = "female";
         ai_controller = typeof(datum_ai_controller_basic_controller_gutlunch_gutlunch_milk);
     }
@@ -4839,7 +4840,7 @@ public partial class mob_living_basic_mining_gutlunch_warrior
     // tg: code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers.dm:108
     public mob_living_basic_mining_gutlunch_warrior()
     {
-        name = "gunther";
+        name = Tt.mob_living_basic_mining_gutlunch_warrior.Text;
         gender = "male";
         melee_damage_lower = 8;
         melee_damage_upper = 13;
@@ -4866,7 +4867,7 @@ public partial class mob_living_basic_mining_gutlunch_grub
     // tg: code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers.dm:142
     public mob_living_basic_mining_gutlunch_grub()
     {
-        name = "grublunch";
+        name = Tt.mob_living_basic_mining_gutlunch_grub.Text;
         can_breed = 0;
         gender = "neuter";
         ai_controller = typeof(datum_ai_controller_basic_controller_gutlunch_gutlunch_baby);
@@ -4891,8 +4892,8 @@ public partial class mob_living_basic_mining_hivelord
     // tg: code/modules/mob/living/basic/lavaland/hivelord/hivelord.dm:3
     public mob_living_basic_mining_hivelord()
     {
-        name = "hivelord";
-        desc = "A levitating swarm of tiny creatures which act as a single individual. When threatened or hunting they rapidly replicate additional short-lived bodies.";
+        name = Tt.mob_living_basic_mining_hivelord.Text;
+        desc = Tt.mob_living_basic_mining_hivelord__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "hivelord";
         icon_living = "hivelord";
@@ -4932,8 +4933,8 @@ public partial class mob_living_basic_mining_legion_brood
     // tg: code/modules/mob/living/basic/lavaland/legion/legion_brood.dm:3
     public mob_living_basic_mining_legion_brood()
     {
-        name = "legion";
-        desc = "One of many.";
+        name = Tt.mob_living_basic_mining_legion_brood.Text;
+        desc = Tt.mob_living_basic_mining_legion_brood__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "legion_head";
         icon_living = "legion_head";
@@ -4979,7 +4980,7 @@ public partial class mob_living_basic_mining_legion_brood_snow
     // tg: code/modules/mob/living/basic/lavaland/legion/legion_brood.dm:134
     public mob_living_basic_mining_legion_brood_snow()
     {
-        name = "snow legion";
+        name = Tt.mob_living_basic_mining_legion_brood_snow.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "snowlegion_head";
         icon_living = "snowlegion_head";
@@ -5002,8 +5003,8 @@ public partial class mob_living_basic_mining_lobstrosity
     // tg: code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:3
     public mob_living_basic_mining_lobstrosity()
     {
-        name = "arctic lobstrosity";
-        desc = "These hairy crustaceans creep and multiply in underground lakes deep below the ice. They have a particular taste for fingers.";
+        name = Tt.mob_living_basic_mining_lobstrosity.Text;
+        desc = Tt.mob_living_basic_mining_lobstrosity__desc.Text;
         icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         icon_state = "arctic_lobstrosity";
         icon_living = "arctic_lobstrosity";
@@ -5040,8 +5041,8 @@ public partial class mob_living_basic_mining_lobstrosity_lava : mob_living_basic
     // tg: code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:110
     public mob_living_basic_mining_lobstrosity_lava()
     {
-        name = "chasm lobstrosity";
-        desc = "Twitching crustaceans boiled red by the sulfurous fumes of the chasms in which they lurk. They have a particular taste for fingers.";
+        name = Tt.mob_living_basic_mining_lobstrosity_lava.Text;
+        desc = Tt.mob_living_basic_mining_lobstrosity_lava__desc.Text;
         icon_state = "lobstrosity";
         icon_living = "lobstrosity";
         icon_dead = "lobstrosity_dead";
@@ -5057,8 +5058,8 @@ public partial class mob_living_basic_mining_lobstrosity_juvenile
     // tg: code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:143
     public mob_living_basic_mining_lobstrosity_juvenile()
     {
-        name = "juvenile arctic lobstrosity";
-        desc = "A youngling of the behemothic arctic lobstrosity. They usually stay put in the underground lakes they reside in until they're fully grown.";
+        name = Tt.mob_living_basic_mining_lobstrosity_juvenile.Text;
+        desc = Tt.mob_living_basic_mining_lobstrosity_juvenile__desc.Text;
         icon_state = "arctic_juveline_lobstrosity";
         icon_living = "arctic_juveline_lobstrosity";
         icon_dead = "arctic_juveline_lobstrosity_dead";
@@ -5093,8 +5094,8 @@ public partial class mob_living_basic_mining_lobstrosity_juvenile_lava : mob_liv
     // tg: code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:245
     public mob_living_basic_mining_lobstrosity_juvenile_lava()
     {
-        name = "juvenile chasm lobstrosity";
-        desc = "A youngling of the behemothic lobstrosity. They usually don't crawl out of the vents they reside in until they're fully grown.";
+        name = Tt.mob_living_basic_mining_lobstrosity_juvenile_lava.Text;
+        desc = Tt.mob_living_basic_mining_lobstrosity_juvenile_lava__desc.Text;
         icon_state = "juveline_lobstrosity";
         icon_living = "juveline_lobstrosity";
         icon_dead = "juveline_lobstrosity_dead";
@@ -5117,8 +5118,8 @@ public partial class mob_living_basic_mining_mook
     // tg: code/modules/mob/living/basic/lavaland/mook/mook.dm:4
     public mob_living_basic_mining_mook()
     {
-        name = "wanderer";
-        desc = "This unhealthy looking primitive seems to be talented at administering health care.";
+        name = Tt.mob_living_basic_mining_mook.Text;
+        desc = Tt.mob_living_basic_mining_mook__desc.Text;
         icon = Dm.resource("icons/mob/simple/jungle/mook.dmi");
         icon_state = "mook";
         icon_living = "mook";
@@ -5157,7 +5158,7 @@ public partial class mob_living_basic_mining_mook_worker
     // tg: code/modules/mob/living/basic/lavaland/mook/mook.dm:199
     public mob_living_basic_mining_mook_worker()
     {
-        desc = "This unhealthy looking primitive is wielding a rudimentary hatchet, swinging it with wild abandon. One isn't much of a threat, but in numbers they can quickly overwhelm a superior opponent.";
+        desc = Tt.mob_living_basic_mining_mook_worker__desc.Text;
         gender = "male";
         melee_damage_lower = 15;
         melee_damage_upper = 15;
@@ -5175,7 +5176,7 @@ public partial class mob_living_basic_mining_mook_worker_bard
     // tg: code/modules/mob/living/basic/lavaland/mook/mook.dm:247
     public mob_living_basic_mining_mook_worker_bard()
     {
-        desc = "It's holding a guitar?";
+        desc = Tt.mob_living_basic_mining_mook_worker_bard__desc.Text;
         melee_damage_lower = 10;
         melee_damage_upper = 10;
         gender = "male";
@@ -5192,8 +5193,8 @@ public partial class mob_living_basic_mining_mook_worker_tribal_chief
     // tg: code/modules/mob/living/basic/lavaland/mook/mook.dm:270
     public mob_living_basic_mining_mook_worker_tribal_chief()
     {
-        name = "tribal chief";
-        desc = "Acknowledge him!";
+        name = Tt.mob_living_basic_mining_mook_worker_tribal_chief.Text;
+        desc = Tt.mob_living_basic_mining_mook_worker_tribal_chief__desc.Text;
         gender = "male";
         melee_damage_lower = 20;
         melee_damage_upper = 20;
@@ -5212,8 +5213,8 @@ public partial class mob_living_basic_mining_tendril
     // tg: code/modules/mob/living/basic/lavaland/tendril/tendril.dm:8
     public mob_living_basic_mining_tendril()
     {
-        name = "necropolis tendril";
-        desc = "A vile tendril of corruption, originating deep underground.";
+        name = Tt.mob_living_basic_mining_tendril.Text;
+        desc = Tt.mob_living_basic_mining_tendril__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/tendril.dmi");
         icon_state = "tendril";
         icon_living = "tendril";
@@ -5266,8 +5267,8 @@ public partial class mob_living_basic_mining_watcher
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher.dm:3
     public mob_living_basic_mining_watcher()
     {
-        name = "watcher";
-        desc = "A levitating, monocular creature held aloft by wing-like veins. A sharp spine of crystal protrudes from its body.";
+        name = Tt.mob_living_basic_mining_watcher.Text;
+        desc = Tt.mob_living_basic_mining_watcher__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters_wide.dmi");
         icon_state = "watcher";
         icon_living = "watcher";
@@ -5303,8 +5304,8 @@ public partial class mob_living_basic_mining_watcher_magmawing : mob_living_basi
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher.dm:82
     public mob_living_basic_mining_watcher_magmawing()
     {
-        name = "magmawing watcher";
-        desc = "Presented with extreme temperatures, adaptive watchers absorb heat through their circulatory wings and repurpose it as a weapon.";
+        name = Tt.mob_living_basic_mining_watcher_magmawing.Text;
+        desc = Tt.mob_living_basic_mining_watcher_magmawing__desc.Text;
         icon_state = "watcher_magmawing";
         icon_living = "watcher_magmawing";
         icon_dead = "watcher_magmawing_dead";
@@ -5330,8 +5331,8 @@ public partial class mob_living_basic_mining_watcher_icewing : mob_living_basic_
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher.dm:100
     public mob_living_basic_mining_watcher_icewing()
     {
-        name = "icewing watcher";
-        desc = "Watchers which fail to absorb enough heat during their development become fragile, but share their internal chill with their enemies.";
+        name = Tt.mob_living_basic_mining_watcher_icewing.Text;
+        desc = Tt.mob_living_basic_mining_watcher_icewing__desc.Text;
         icon_state = "watcher_icewing";
         icon_living = "watcher_icewing";
         icon_dead = "watcher_icewing_dead";
@@ -5359,8 +5360,8 @@ public partial class mob_living_basic_meteor_heart
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:8
     public mob_living_basic_meteor_heart()
     {
-        name = "meteor heart";
-        desc = "A pulsing lump of flesh and bone growing directly out of the ground.";
+        name = Tt.mob_living_basic_meteor_heart.Text;
+        desc = Tt.mob_living_basic_meteor_heart__desc.Text;
         icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         icon_state = "heart";
         icon_living = "heart";
@@ -5417,7 +5418,7 @@ public partial class mob_living_basic_slime
     // tg: code/modules/mob/living/basic/slime/slime.dm:7
     public mob_living_basic_slime()
     {
-        name = "grey baby slime (123)";
+        name = Tt.mob_living_basic_slime.Text;
         icon = Dm.resource("icons/mob/simple/slimes.dmi");
         icon_state = "grey-baby";
         pass_flags = 5;
@@ -5494,8 +5495,8 @@ public partial class mob_living_basic_festivus
     // tg: code/modules/mob/living/basic/festivus_pole.dm:5
     public mob_living_basic_festivus()
     {
-        name = "festivus pole";
-        desc = "Serenity now... SERENITY NOW!";
+        name = Tt.mob_living_basic_festivus.Text;
+        desc = Tt.mob_living_basic_festivus__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/pinetrees.dmi");
         icon_state = "festivus_pole";
         icon_living = "festivus_pole";
@@ -5544,8 +5545,8 @@ public partial class mob_living_basic_revolutionary
     // tg: code/modules/mob/living/basic/revolutionary.dm:2
     public mob_living_basic_revolutionary()
     {
-        name = "Revolutionary";
-        desc = "They stand for a cause...";
+        name = Tt.mob_living_basic_revolutionary.Text;
+        desc = Tt.mob_living_basic_revolutionary__desc.Text;
         mob_biotypes = 17;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         gender = "male";
@@ -5581,8 +5582,8 @@ public partial class mob_living_basic_tree
     // tg: code/modules/mob/living/basic/tree.dm:2
     public mob_living_basic_tree()
     {
-        name = "pine tree";
-        desc = "A pissed off tree-like alien. It seems annoyed with the festivities...";
+        name = Tt.mob_living_basic_tree.Text;
+        desc = Tt.mob_living_basic_tree__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/pinetrees.dmi");
         icon_state = "pine_1";
         icon_living = "pine_1";
@@ -5638,8 +5639,8 @@ public partial class mob_living_basic_alien
     // tg: code/modules/mob/living/basic/alien/_alien.dm:2
     public mob_living_basic_alien()
     {
-        name = "alien hunter";
-        desc = "Hiss!";
+        name = Tt.mob_living_basic_alien.Text;
+        desc = Tt.mob_living_basic_alien__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/alien.dmi");
         icon_state = "alienh";
         icon_living = "alienh";
@@ -5692,7 +5693,7 @@ public partial class mob_living_basic_alien_drone : mob_living_basic_alien
     // tg: code/modules/mob/living/basic/alien/drone.dm:2
     public mob_living_basic_alien_drone()
     {
-        name = "alien drone";
+        name = Tt.mob_living_basic_alien_drone.Text;
         icon_state = "aliend";
         icon_living = "aliend";
         icon_dead = "aliend_dead";
@@ -5709,7 +5710,7 @@ public partial class mob_living_basic_alien_maid
     // tg: code/modules/mob/living/basic/alien/maid.dm:2
     public mob_living_basic_alien_maid()
     {
-        name = "lusty xenomorph maid";
+        name = Tt.mob_living_basic_alien_maid.Text;
         melee_damage_lower = 0;
         melee_damage_upper = 0;
         combat_mode = 0;
@@ -5734,8 +5735,8 @@ public partial class mob_living_basic_alien_maid_barmaid
     public mob_living_basic_alien_maid_barmaid()
     {
         gold_core_spawnable = 0;
-        name = "Barmaid";
-        desc = "A barmaid, a maiden found in a bar.";
+        name = Tt.mob_living_basic_alien_maid_barmaid.Text;
+        desc = Tt.mob_living_basic_alien_maid_barmaid__desc.Text;
         pass_flags = 1;
         unique_name = 0;
         initial_language_holder = typeof(datum_language_holder_universal);
@@ -5753,7 +5754,7 @@ public partial class mob_living_basic_alien_queen
     // tg: code/modules/mob/living/basic/alien/queen.dm:2
     public mob_living_basic_alien_queen()
     {
-        name = "alien queen";
+        name = Tt.mob_living_basic_alien_queen.Text;
         icon_state = "alienq";
         icon_living = "alienq";
         icon_dead = "alienq_dead";
@@ -5774,7 +5775,7 @@ public partial class mob_living_basic_alien_queen_large : mob_living_basic_alien
     // tg: code/modules/mob/living/basic/alien/queen.dm:25
     public mob_living_basic_alien_queen_large()
     {
-        name = "alien empress";
+        name = Tt.mob_living_basic_alien_queen_large.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/alienqueen.dmi");
         icon_state = "alienq";
         icon_living = "alienq";
@@ -5805,7 +5806,7 @@ public partial class mob_living_basic_alien_sentinel
     // tg: code/modules/mob/living/basic/alien/sentinel.dm:2
     public mob_living_basic_alien_sentinel()
     {
-        name = "alien sentinel";
+        name = Tt.mob_living_basic_alien_sentinel.Text;
         icon_state = "aliens";
         icon_living = "aliens";
         icon_dead = "aliens_dead";
@@ -5828,8 +5829,8 @@ public partial class mob_living_basic_blob_minion
     public mob_living_basic_blob_minion()
     {
         abstract_type = typeof(mob_living_basic_blob_minion);
-        name = "Blob Error";
-        desc = "A nonfunctional fungal creature created by bad code or celestial mistake. Point and laugh.";
+        name = Tt.mob_living_basic_blob_minion.Text;
+        desc = Tt.mob_living_basic_blob_minion__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         icon_state = "blob_head";
         base_icon_state = "blob_head";
@@ -5867,8 +5868,8 @@ public partial class mob_living_basic_blob_minion_spore
     // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:5
     public mob_living_basic_blob_minion_spore()
     {
-        name = "blob spore";
-        desc = "A floating, fragile spore.";
+        name = Tt.mob_living_basic_blob_minion_spore.Text;
+        desc = Tt.mob_living_basic_blob_minion_spore__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         icon_state = "blobpod";
         base_icon_state = "blobpod";
@@ -5915,7 +5916,7 @@ public partial class mob_living_basic_blob_minion_spore_minion_weak
     // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:107
     public mob_living_basic_blob_minion_spore_minion_weak()
     {
-        name = "fragile blob spore";
+        name = Tt.mob_living_basic_blob_minion_spore_minion_weak.Text;
         health = 15;
         maxHealth = 15;
         melee_damage_lower = 2;
@@ -5948,8 +5949,8 @@ public partial class mob_living_basic_blob_minion_zombie
     // tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:3
     public mob_living_basic_blob_minion_zombie()
     {
-        name = "blob zombie";
-        desc = "A shambling corpse animated by the blob.";
+        name = Tt.mob_living_basic_blob_minion_zombie.Text;
+        desc = Tt.mob_living_basic_blob_minion_zombie__desc.Text;
         icon_state = "zombie";
         icon_living = "zombie";
         health_doll_icon = "blobpod";
@@ -5989,8 +5990,8 @@ public partial class mob_living_basic_blob_minion_blobbernaut
     // tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:6
     public mob_living_basic_blob_minion_blobbernaut()
     {
-        name = "blobbernaut";
-        desc = "A hulking, mobile chunk of blobmass.";
+        name = Tt.mob_living_basic_blob_minion_blobbernaut.Text;
+        desc = Tt.mob_living_basic_blob_minion_blobbernaut__desc.Text;
         icon_state = "blobbernaut";
         base_icon_state = "blobbernaut";
         icon_living = "blobbernaut";
@@ -6053,8 +6054,8 @@ public partial class mob_living_basic_clown
     // tg: code/modules/mob/living/basic/clown/clown.dm:2
     public mob_living_basic_clown()
     {
-        name = "Clown";
-        desc = "A denizen of Clown Planet.";
+        name = Tt.mob_living_basic_clown.Text;
+        desc = Tt.mob_living_basic_clown__desc.Text;
         icon = Dm.resource("icons/mob/simple/clown_mobs.dmi");
         icon_state = "clown";
         icon_living = "clown";
@@ -6100,8 +6101,8 @@ public partial class mob_living_basic_clown_lube
     // tg: code/modules/mob/living/basic/clown/clown.dm:75
     public mob_living_basic_clown_lube()
     {
-        name = "Living Lube";
-        desc = "A puddle of lube brought to life by the Honkmother.";
+        name = Tt.mob_living_basic_clown_lube.Text;
+        desc = Tt.mob_living_basic_clown_lube__desc.Text;
         icon_state = "lube";
         icon_living = "lube";
         maxHealth = 50;
@@ -6131,8 +6132,8 @@ public partial class mob_living_basic_clown_honkling
     // tg: code/modules/mob/living/basic/clown/clown.dm:102
     public mob_living_basic_clown_honkling()
     {
-        name = "Honkling";
-        desc = "A divine being sent by the Honkmother to spread joy. It's not dangerous, but it's a bit of a nuisance.";
+        name = Tt.mob_living_basic_clown_honkling.Text;
+        desc = Tt.mob_living_basic_clown_honkling__desc.Text;
         icon_state = "honkling";
         icon_living = "honkling";
         speed = -0.5f;
@@ -6158,8 +6159,8 @@ public partial class mob_living_basic_clown_fleshclown
     // tg: code/modules/mob/living/basic/clown/clown.dm:131
     public mob_living_basic_clown_fleshclown()
     {
-        name = "Fleshclown";
-        desc = "A being forged out of the pure essence of pranking, cursed into existence by a cruel maker.";
+        name = Tt.mob_living_basic_clown_fleshclown.Text;
+        desc = Tt.mob_living_basic_clown_fleshclown__desc.Text;
         icon_state = "fleshclown";
         icon_living = "fleshclown";
         response_help_continuous = "reluctantly pokes";
@@ -6193,8 +6194,8 @@ public partial class mob_living_basic_clown_longface
     // tg: code/modules/mob/living/basic/clown/clown.dm:174
     public mob_living_basic_clown_longface()
     {
-        name = "Longface";
-        desc = "Often found walking into the bar.";
+        name = Tt.mob_living_basic_clown_longface.Text;
+        desc = Tt.mob_living_basic_clown_longface__desc.Text;
         icon_state = "long face";
         icon_living = "long face";
         move_resist = 1E+31f;
@@ -6230,8 +6231,8 @@ public partial class mob_living_basic_clown_clownhulk : mob_living_basic_clown
     // tg: code/modules/mob/living/basic/clown/clown.dm:209
     public mob_living_basic_clown_clownhulk()
     {
-        name = "Honk Hulk";
-        desc = "A cruel and fearsome clown. Don't make him angry.";
+        name = Tt.mob_living_basic_clown_clownhulk.Text;
+        desc = Tt.mob_living_basic_clown_clownhulk__desc.Text;
         icon_state = "honkhulk";
         icon_living = "honkhulk";
         move_resist = 1E+31f;
@@ -6271,8 +6272,8 @@ public partial class mob_living_basic_clown_clownhulk_chlown : mob_living_basic_
     // tg: code/modules/mob/living/basic/clown/clown.dm:245
     public mob_living_basic_clown_clownhulk_chlown()
     {
-        name = "Chlown";
-        desc = "A real lunkhead who somehow gets all the girls.";
+        name = Tt.mob_living_basic_clown_clownhulk_chlown.Text;
+        desc = Tt.mob_living_basic_clown_clownhulk_chlown__desc.Text;
         icon_state = "chlown";
         icon_living = "chlown";
         gender = "male";
@@ -6306,8 +6307,8 @@ public partial class mob_living_basic_clown_clownhulk_honkmunculus
     // tg: code/modules/mob/living/basic/clown/clown.dm:275
     public mob_living_basic_clown_clownhulk_honkmunculus()
     {
-        name = "Honkmunculus";
-        desc = "A slender wiry figure of alchemical origin.";
+        name = Tt.mob_living_basic_clown_clownhulk_honkmunculus.Text;
+        desc = Tt.mob_living_basic_clown_clownhulk_honkmunculus__desc.Text;
         icon_state = "honkmunculus";
         icon_living = "honkmunculus";
         response_help_continuous = "skeptically pokes";
@@ -6338,8 +6339,8 @@ public partial class mob_living_basic_clown_clownhulk_destroyer : mob_living_bas
     // tg: code/modules/mob/living/basic/clown/clown.dm:313
     public mob_living_basic_clown_clownhulk_destroyer()
     {
-        name = "The Destroyer";
-        desc = "An ancient being born of arcane honking.";
+        name = Tt.mob_living_basic_clown_clownhulk_destroyer.Text;
+        desc = Tt.mob_living_basic_clown_clownhulk_destroyer__desc.Text;
         icon_state = "destroyer";
         icon_living = "destroyer";
         response_disarm_continuous = "bounces off of";
@@ -6373,8 +6374,8 @@ public partial class mob_living_basic_clown_mutant : mob_living_basic_clown
     // tg: code/modules/mob/living/basic/clown/clown.dm:344
     public mob_living_basic_clown_mutant()
     {
-        name = "Unknown";
-        desc = "Kill it for its own sake.";
+        name = Tt.mob_living_basic_clown_mutant.Text;
+        desc = Tt.mob_living_basic_clown_mutant__desc.Text;
         icon_state = "mutant";
         icon_living = "mutant";
         move_resist = 1E+31f;
@@ -6414,8 +6415,8 @@ public partial class mob_living_basic_clown_mutant_glutton
     // tg: code/modules/mob/living/basic/clown/clown.dm:381
     public mob_living_basic_clown_mutant_glutton()
     {
-        name = "banana glutton";
-        desc = "Something that was once a clown.";
+        name = Tt.mob_living_basic_clown_mutant_glutton.Text;
+        desc = Tt.mob_living_basic_clown_mutant_glutton__desc.Text;
         icon_state = "glutton";
         icon_living = "glutton";
         health = 200;
@@ -6447,8 +6448,8 @@ public partial class mob_living_basic_clown_banana
     // tg: code/modules/mob/living/basic/clown/clown.dm:548
     public mob_living_basic_clown_banana()
     {
-        name = "Clownana";
-        desc = "A fusion of clown and banana DNA birthed from a botany experiment gone wrong.";
+        name = Tt.mob_living_basic_clown_banana.Text;
+        desc = Tt.mob_living_basic_clown_banana__desc.Text;
         icon_state = "banana tree";
         icon_living = "banana tree";
         mob_biotypes = 1041;
@@ -6480,9 +6481,9 @@ public partial class mob_living_basic_shade
     // tg: code/modules/mob/living/basic/cult/shade.dm:2
     public mob_living_basic_shade()
     {
-        name = "Shade";
+        name = Tt.mob_living_basic_shade.Text;
         real_name = "Shade";
-        desc = "A bound spirit.";
+        desc = Tt.mob_living_basic_shade__desc.Text;
         gender = "plural";
         randomize_gender = 0;
         icon = Dm.resource("icons/mob/nonhuman-player/cult.dmi");
@@ -6580,9 +6581,9 @@ public partial class mob_living_basic_construct_artificer
     // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:2
     public mob_living_basic_construct_artificer()
     {
-        name = "Artificer";
+        name = Tt.mob_living_basic_construct_artificer.Text;
         real_name = "Artificer";
-        desc = "A bulbous construct dedicated to building and maintaining the Cult of Nar'Sie's armies.";
+        desc = Tt.mob_living_basic_construct_artificer__desc.Text;
         icon_state = "artificer";
         icon_living = "artificer";
         maxHealth = 50;
@@ -6629,7 +6630,7 @@ public partial class mob_living_basic_construct_artificer_angelic
     // tg: code/modules/mob/living/basic/cult/constructs/artificer.dm:47
     public mob_living_basic_construct_artificer_angelic()
     {
-        desc = "A bulbous construct dedicated to building and maintaining holy armies.";
+        desc = Tt.mob_living_basic_construct_artificer_angelic__desc.Text;
         theme = "holy";
     }
 
@@ -6680,9 +6681,9 @@ public partial class mob_living_basic_construct_harvester
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:2
     public mob_living_basic_construct_harvester()
     {
-        name = "Harvester";
+        name = Tt.mob_living_basic_construct_harvester.Text;
         real_name = "Harvester";
-        desc = "A long, thin construct built to herald Nar'Sie's rise. It'll be all over soon.";
+        desc = Tt.mob_living_basic_construct_harvester__desc.Text;
         icon_state = "harvester";
         icon_living = "harvester";
         maxHealth = 40;
@@ -6714,9 +6715,9 @@ public partial class mob_living_basic_construct_harvester_heretic
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:134
     public mob_living_basic_construct_harvester_heretic()
     {
-        name = "Rusted Harvester";
+        name = Tt.mob_living_basic_construct_harvester_heretic.Text;
         real_name = "Rusted Harvester";
-        desc = "A long, thin, decrepit construct originally built to herald Nar'Sie's rise, corrupted and rusted by the forces of the Mansus to spread its will instead.";
+        desc = Tt.mob_living_basic_construct_harvester_heretic__desc.Text;
         icon_state = "harvester";
         icon_living = "harvester";
         can_repair = 0;
@@ -6748,9 +6749,9 @@ public partial class mob_living_basic_construct_juggernaut
     // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:2
     public mob_living_basic_construct_juggernaut()
     {
-        name = "Juggernaut";
+        name = Tt.mob_living_basic_construct_juggernaut.Text;
         real_name = "Juggernaut";
-        desc = "A massive, armored construct built to spearhead attacks and soak up enemy fire.";
+        desc = Tt.mob_living_basic_construct_juggernaut__desc.Text;
         icon_state = "juggernaut";
         icon_living = "juggernaut";
         maxHealth = 150;
@@ -6834,9 +6835,9 @@ public partial class mob_living_basic_construct_proteon : mob_living_basic_const
     // tg: code/modules/mob/living/basic/cult/constructs/proteon.dm:3
     public mob_living_basic_construct_proteon()
     {
-        name = "Proteon";
+        name = Tt.mob_living_basic_construct_proteon.Text;
         real_name = "Proteon";
-        desc = "A weaker construct meant to scour ruins for objects of Nar'Sie's affection. Those barbed claws are no joke.";
+        desc = Tt.mob_living_basic_construct_proteon__desc.Text;
         icon_state = "proteon";
         icon_living = "proteon";
         maxHealth = 35;
@@ -6871,9 +6872,9 @@ public partial class mob_living_basic_construct_wraith
     // tg: code/modules/mob/living/basic/cult/constructs/wraith.dm:2
     public mob_living_basic_construct_wraith()
     {
-        name = "Wraith";
+        name = Tt.mob_living_basic_construct_wraith.Text;
         real_name = "Wraith";
-        desc = "A wicked, clawed shell constructed to assassinate enemies and sow chaos behind enemy lines.";
+        desc = Tt.mob_living_basic_construct_wraith__desc.Text;
         icon_state = "wraith";
         icon_living = "wraith";
         maxHealth = 65;
@@ -6952,8 +6953,8 @@ public partial class mob_living_basic_vatbeast
     // tg: code/modules/mob/living/basic/cytology/vatbeast.dm:3
     public mob_living_basic_vatbeast()
     {
-        name = "vatbeast";
-        desc = "A strange molluscoidal creature carrying a busted growing vat.\nYou wonder if this burden is a voluntary undertaking in order to achieve comfort and protection, or simply because the creature is fused to its metal shell?";
+        name = Tt.mob_living_basic_vatbeast.Text;
+        desc = Tt.mob_living_basic_vatbeast__desc.Text;
         icon = Dm.resource("icons/mob/vatgrowing.dmi");
         icon_state = "vat_beast";
         icon_living = "vat_beast";
@@ -6995,8 +6996,8 @@ public partial class mob_living_basic_pig
     // tg: code/modules/mob/living/basic/farm_animals/pig.dm:3
     public mob_living_basic_pig()
     {
-        name = "pig";
-        desc = "A fat pig.";
+        name = Tt.mob_living_basic_pig.Text;
+        desc = Tt.mob_living_basic_pig__desc.Text;
         icon_state = "pig";
         icon_living = "pig";
         icon_dead = "pig_dead";
@@ -7041,8 +7042,8 @@ public partial class mob_living_basic_pony
     // tg: code/modules/mob/living/basic/farm_animals/pony.dm:2
     public mob_living_basic_pony()
     {
-        name = "pony";
-        desc = "Look at my horse, my horse is amazing!";
+        name = Tt.mob_living_basic_pony.Text;
+        desc = Tt.mob_living_basic_pony__desc.Text;
         icon_state = "pony";
         icon_living = "pony";
         icon_dead = "pony_dead";
@@ -7086,7 +7087,7 @@ public partial class mob_living_basic_pony_syndicate
     {
         health = 300;
         maxHealth = 300;
-        desc = "A special breed of horse engineered by the syndicate to be capable of surviving in the deep reaches of space. A modern outlaw's best friend.";
+        desc = Tt.mob_living_basic_pony_syndicate__desc.Text;
         pressure_resistance = 200;
         minimum_survivable_temperature = 0;
         maximum_survivable_temperature = 1500;
@@ -7112,7 +7113,7 @@ public partial class mob_living_basic_pony_dangerous
     {
         health = 300;
         maxHealth = 300;
-        desc = "A special breed of horse engineered by the syndicate to be capable of surviving in the deep reaches of space. A modern outlaw's best friend.";
+        desc = Tt.mob_living_basic_pony_dangerous__desc.Text;
         pressure_resistance = 200;
         minimum_survivable_temperature = 0;
         maximum_survivable_temperature = 1500;
@@ -7143,8 +7144,8 @@ public partial class mob_living_basic_rabbit
     // tg: code/modules/mob/living/basic/farm_animals/rabbit.dm:10
     public mob_living_basic_rabbit()
     {
-        name = "rabbit";
-        desc = "The hippiest hop around.";
+        name = Tt.mob_living_basic_rabbit.Text;
+        desc = Tt.mob_living_basic_rabbit__desc.Text;
         icon = Dm.resource("icons/mob/simple/rabbit.dmi");
         icon_state = "rabbit_white";
         icon_living = "rabbit_white";
@@ -7225,8 +7226,8 @@ public partial class mob_living_basic_sheep
     // tg: code/modules/mob/living/basic/farm_animals/sheep.dm:2
     public mob_living_basic_sheep()
     {
-        name = "sheep";
-        desc = "Known for their soft wool and use in sacrificial rituals. Big fan of grass.";
+        name = Tt.mob_living_basic_sheep.Text;
+        desc = Tt.mob_living_basic_sheep__desc.Text;
         icon = Dm.resource("icons/mob/simple/sheep.dmi");
         icon_state = "sheep";
         icon_dead = "sheep_dead";
@@ -7273,8 +7274,8 @@ public partial class mob_living_basic_bee
     // tg: code/modules/mob/living/basic/farm_animals/bee/_bee.dm:9
     public mob_living_basic_bee()
     {
-        name = "bee";
-        desc = "Buzzy buzzy bee, stingy sti- Ouch!";
+        name = Tt.mob_living_basic_bee.Text;
+        desc = Tt.mob_living_basic_bee__desc.Text;
         icon_state = "";
         icon_living = "";
         icon = Dm.resource("icons/mob/simple/bees.dmi");
@@ -7321,8 +7322,8 @@ public partial class mob_living_basic_bee_queen
     // tg: code/modules/mob/living/basic/farm_animals/bee/_bee.dm:211
     public mob_living_basic_bee_queen()
     {
-        name = "queen bee";
-        desc = "She's the queen of bees, BZZ BZZ!";
+        name = Tt.mob_living_basic_bee_queen.Text;
+        desc = Tt.mob_living_basic_bee_queen__desc.Text;
         icon_base = "queen";
         is_queen = 1;
         ai_controller = typeof(datum_ai_controller_basic_controller_queen_bee);
@@ -7336,7 +7337,7 @@ public partial class mob_living_basic_bee_toxin
     // tg: code/modules/mob/living/basic/farm_animals/bee/_bee.dm:221
     public mob_living_basic_bee_toxin()
     {
-        desc = "This bee is holding some sort of fluid.";
+        desc = Tt.mob_living_basic_bee_toxin__desc.Text;
     }
 }
 
@@ -7367,8 +7368,8 @@ public partial class mob_living_basic_chick
     // tg: code/modules/mob/living/basic/farm_animals/chicken/chick.dm:7
     public mob_living_basic_chick()
     {
-        name = Dm.text("\\improper chick");
-        desc = "Adorable! They make such a racket though.";
+        name = Tt.mob_living_basic_chick.Text;
+        desc = Tt.mob_living_basic_chick__desc.Text;
         icon_state = "chick";
         icon_living = "chick";
         icon_dead = "chick_dead";
@@ -7423,8 +7424,8 @@ public partial class mob_living_basic_chicken
     // tg: code/modules/mob/living/basic/farm_animals/chicken/chicken.dm:10
     public mob_living_basic_chicken()
     {
-        name = Dm.text("\\improper chicken");
-        desc = "Hopefully the eggs are good this season.";
+        name = Tt.mob_living_basic_chicken.Text;
+        desc = Tt.mob_living_basic_chicken__desc.Text;
         gender = "female";
         mob_biotypes = 65;
         icon_state = "chicken_brown";
@@ -7472,8 +7473,8 @@ public partial class mob_living_basic_cow
     // tg: code/modules/mob/living/basic/farm_animals/cow/_cow.dm:3
     public mob_living_basic_cow()
     {
-        name = "cow";
-        desc = "Known for their milk, just don't tip them over.";
+        name = Tt.mob_living_basic_cow.Text;
+        desc = Tt.mob_living_basic_cow__desc.Text;
         icon = Dm.resource("icons/mob/simple/cows.dmi");
         icon_state = "cow";
         icon_living = "cow";
@@ -7516,8 +7517,8 @@ public partial class mob_living_basic_cow_moonicorn
     // tg: code/modules/mob/living/basic/farm_animals/cow/cow_moonicorn.dm:3
     public mob_living_basic_cow_moonicorn()
     {
-        name = "moonicorn";
-        desc = "Magical cow of legend. Its horn will pacify anything it touches, rendering victims mostly helpless. Victims, yes, because despite the enimatic and wonderous appearance, the moonicorn is incredibly aggressive.";
+        name = Tt.mob_living_basic_cow_moonicorn.Text;
+        desc = Tt.mob_living_basic_cow_moonicorn__desc.Text;
         icon_state = "moonicorn";
         icon_living = "moonicorn";
         icon_dead = "moonicorn_dead";
@@ -7556,8 +7557,8 @@ public partial class mob_living_basic_cow_wisdom
     // tg: code/modules/mob/living/basic/farm_animals/cow/cow_wisdom.dm:3
     public mob_living_basic_cow_wisdom()
     {
-        name = "wisdom cow";
-        desc = "Known for its wisdom, shares it with all.";
+        name = Tt.mob_living_basic_cow_wisdom.Text;
+        desc = Tt.mob_living_basic_cow_wisdom__desc.Text;
         gold_core_spawnable = 0;
         ai_controller = typeof(datum_ai_controller_basic_controller_cow_wisdom);
     }
@@ -7570,8 +7571,8 @@ public partial class mob_living_basic_deer
     // tg: code/modules/mob/living/basic/farm_animals/deer/deer.dm:2
     public mob_living_basic_deer()
     {
-        name = "doe";
-        desc = "A gentle, peaceful forest animal. How did this get into space?";
+        name = Tt.mob_living_basic_deer.Text;
+        desc = Tt.mob_living_basic_deer__desc.Text;
         icon_state = "deer-doe";
         icon_living = "deer-doe";
         icon_dead = "deer-doe-dead";
@@ -7629,8 +7630,8 @@ public partial class mob_living_basic_goat
     // tg: code/modules/mob/living/basic/farm_animals/goat/_goat.dm:3
     public mob_living_basic_goat()
     {
-        name = "goat";
-        desc = "Not known for their pleasant disposition.";
+        name = Tt.mob_living_basic_goat.Text;
+        desc = Tt.mob_living_basic_goat__desc.Text;
         icon_state = "goat";
         icon_living = "goat";
         icon_dead = "goat_dead";
@@ -7672,7 +7673,7 @@ public partial class mob_living_basic_goat_pete
     // tg: code/modules/mob/living/basic/farm_animals/goat/goat_subtypes.dm:2
     public mob_living_basic_goat_pete()
     {
-        name = "Pete";
+        name = Tt.mob_living_basic_goat_pete.Text;
         gender = "male";
     }
 }
@@ -7686,8 +7687,8 @@ public partial class mob_living_basic_goose
     // tg: code/modules/mob/living/basic/farm_animals/goose/goose.dm:6
     public mob_living_basic_goose()
     {
-        name = "goose";
-        desc = "It's loose.";
+        name = Tt.mob_living_basic_goose.Text;
+        desc = Tt.mob_living_basic_goose__desc.Text;
         icon_state = "goose";
         icon_living = "goose";
         icon_dead = "goose_dead";
@@ -7730,9 +7731,9 @@ public partial class mob_living_basic_goose_vomit
     // tg: code/modules/mob/living/basic/farm_animals/goose/goose.dm:81
     public mob_living_basic_goose_vomit()
     {
-        name = "Birdboat";
+        name = Tt.mob_living_basic_goose_vomit.Text;
         real_name = "Birdboat";
-        desc = "It's a sick-looking goose, probably ate too much maintenance trash. Best not to move it around too much.";
+        desc = Tt.mob_living_basic_goose_vomit__desc.Text;
         gender = "male";
         gold_core_spawnable = 0;
         ai_controller = typeof(datum_ai_controller_basic_controller_goose_calm);
@@ -7757,8 +7758,8 @@ public partial class mob_living_basic_gorilla
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:15
     public mob_living_basic_gorilla()
     {
-        name = "Gorilla";
-        desc = "A ground-dwelling, predominantly herbivorous ape which usually inhabits the forests of central Africa but today is quite far away from there.";
+        name = Tt.mob_living_basic_gorilla.Text;
+        desc = Tt.mob_living_basic_gorilla__desc.Text;
         icon = Dm.resource("icons/mob/simple/gorilla.dmi");
         icon_state = "crawling";
         icon_living = "crawling";
@@ -7804,8 +7805,8 @@ public partial class mob_living_basic_gorilla_lesser : mob_living_basic_gorilla
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:158
     public mob_living_basic_gorilla_lesser()
     {
-        name = "lesser Gorilla";
-        desc = "An adolescent Gorilla. It may not be fully grown but, much like a banana, that just means it's sturdier and harder to chew!";
+        name = Tt.mob_living_basic_gorilla_lesser.Text;
+        desc = Tt.mob_living_basic_gorilla_lesser__desc.Text;
         maxHealth = 120;
         health = 120;
         speed = 0.35f;
@@ -7831,9 +7832,9 @@ public partial class mob_living_basic_gorilla_cargorilla
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:172
     public mob_living_basic_gorilla_cargorilla()
     {
-        name = "Cargorilla";
+        name = Tt.mob_living_basic_gorilla_cargorilla.Text;
         icon = Dm.resource("icons/mob/simple/cargorillia.dmi");
-        desc = "Cargo's pet gorilla. They seem to have an 'I love Mom' tattoo.";
+        desc = Tt.mob_living_basic_gorilla_cargorilla__desc.Text;
         maxHealth = 200;
         health = 200;
         unique_name = 0;
@@ -7855,8 +7856,8 @@ public partial class mob_living_basic_gorilla_bar
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:188
     public mob_living_basic_gorilla_bar()
     {
-        name = "Pun Pun";
-        desc = "The bar's monkey. Something has gone horribly right.";
+        name = Tt.mob_living_basic_gorilla_bar.Text;
+        desc = Tt.mob_living_basic_gorilla_bar__desc.Text;
         icon = Dm.resource("icons/mob/simple/bargorilla.dmi");
         unique_name = 0;
         ai_controller = typeof(datum_ai_controller_monkey_pun_pun);
@@ -7878,10 +7879,10 @@ public partial class mob_living_basic_gorilla_genetics
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:225
     public mob_living_basic_gorilla_genetics()
     {
-        name = "Lab Gorilla";
+        name = Tt.mob_living_basic_gorilla_genetics.Text;
         maxHealth = 180;
         health = 180;
-        desc = "A gorilla created via \"advanced genetic science\". While not quite as strong as their wildborne brethren, this simian still packs a punch.";
+        desc = Tt.mob_living_basic_gorilla_genetics__desc.Text;
         melee_damage_lower = 15;
         melee_damage_upper = 18;
         obj_damage = 25;
@@ -7898,10 +7899,10 @@ public partial class mob_living_basic_gorilla_hostile : mob_living_basic_gorilla
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:237
     public mob_living_basic_gorilla_hostile()
     {
-        name = "Feral Gorilla";
+        name = Tt.mob_living_basic_gorilla_hostile.Text;
         maxHealth = 180;
         health = 180;
-        desc = "A gorilla created via \"advanced genetic science\". While not quite as strong as their wildborne brethren, this simian still packs a punch.";
+        desc = Tt.mob_living_basic_gorilla_hostile__desc.Text;
         melee_damage_lower = 15;
         melee_damage_upper = 18;
         obj_damage = 25;
@@ -8255,9 +8256,9 @@ public partial class mob_living_basic_heretic_summon
     // tg: code/modules/mob/living/basic/heretic/_heretic_summon.dm:2
     public mob_living_basic_heretic_summon()
     {
-        name = "Eldritch Demon";
+        name = Tt.mob_living_basic_heretic_summon.Text;
         real_name = "Eldritch Demon";
-        desc = "A horror from beyond this realm, summoned by bad code.";
+        desc = Tt.mob_living_basic_heretic_summon__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/eldritch_mobs.dmi");
         basic_mob_flags = 1;
         gender = "neuter";
@@ -8299,9 +8300,9 @@ public partial class mob_living_basic_heretic_summon_ash_spirit
     // tg: code/modules/mob/living/basic/heretic/ash_spirit.dm:5
     public mob_living_basic_heretic_summon_ash_spirit()
     {
-        name = Dm.text("\\improper Ash Spirit");
+        name = Tt.mob_living_basic_heretic_summon_ash_spirit.Text;
         real_name = "Ashy";
-        desc = "A manifestation of ash, trailing a perpetual cloud of short-lived cinders.";
+        desc = Tt.mob_living_basic_heretic_summon_ash_spirit__desc.Text;
         icon_state = "ash_walker";
         icon_living = "ash_walker";
         maxHealth = 75;
@@ -8319,9 +8320,9 @@ public partial class mob_living_basic_heretic_summon_fire_shark
     // tg: code/modules/mob/living/basic/heretic/fire_shark.dm:2
     public mob_living_basic_heretic_summon_fire_shark()
     {
-        name = Dm.text("\\improper Fire Shark");
+        name = Tt.mob_living_basic_heretic_summon_fire_shark.Text;
         real_name = "Fire Shark";
-        desc = "It is a eldritch dwarf space shark, also known as a fire shark.";
+        desc = Tt.mob_living_basic_heretic_summon_fire_shark__desc.Text;
         icon_state = "fire_shark";
         icon_living = "fire_shark";
         pass_flags = 17;
@@ -8371,9 +8372,9 @@ public partial class mob_living_basic_heretic_summon_stalker
     // tg: code/modules/mob/living/basic/heretic/flesh_stalker.dm:3
     public mob_living_basic_heretic_summon_stalker()
     {
-        name = Dm.text("\\improper Flesh Stalker");
+        name = Tt.mob_living_basic_heretic_summon_stalker.Text;
         real_name = "Flesh Stalker";
-        desc = "An abomination cobbled together from varied remains. Its appearance changes slightly every time you blink.";
+        desc = Tt.mob_living_basic_heretic_summon_stalker__desc.Text;
         icon_state = "stalker";
         icon_living = "stalker";
         maxHealth = 150;
@@ -8396,9 +8397,9 @@ public partial class mob_living_basic_heretic_summon_armsy
     // tg: code/modules/mob/living/basic/heretic/flesh_worm.dm:7
     public mob_living_basic_heretic_summon_armsy()
     {
-        name = "Lord of the Night";
+        name = Tt.mob_living_basic_heretic_summon_armsy.Text;
         real_name = "Master of Decay";
-        desc = "An abomination made from dozens and dozens of severed and malformed limbs grasping onto each other.";
+        desc = Tt.mob_living_basic_heretic_summon_armsy__desc.Text;
         icon_state = "armsy_start";
         icon_living = "armsy_start";
         base_icon_state = "armsy";
@@ -8428,9 +8429,9 @@ public partial class mob_living_basic_heretic_summon_maid_in_the_mirror
     // tg: code/modules/mob/living/basic/heretic/maid_in_the_mirror.dm:3
     public mob_living_basic_heretic_summon_maid_in_the_mirror()
     {
-        name = Dm.text("\\improper Maid in the Mirror");
+        name = Tt.mob_living_basic_heretic_summon_maid_in_the_mirror.Text;
         real_name = "Maid in the Mirror";
-        desc = "A floating and flowing wisp of chilled air. Glancing at it causes it to shimmer slightly.";
+        desc = Tt.mob_living_basic_heretic_summon_maid_in_the_mirror__desc.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "stand";
         icon_living = "stand";
@@ -8461,9 +8462,9 @@ public partial class mob_living_basic_heretic_summon_raw_prophet
     // tg: code/modules/mob/living/basic/heretic/raw_prophet.dm:7
     public mob_living_basic_heretic_summon_raw_prophet()
     {
-        name = Dm.text("\\improper Raw Prophet");
+        name = Tt.mob_living_basic_heretic_summon_raw_prophet.Text;
         real_name = "Raw Prophet";
-        desc = "An abomination stitched together from a few severed arms and one swollen, orphaned eye.";
+        desc = Tt.mob_living_basic_heretic_summon_raw_prophet__desc.Text;
         icon_state = "raw_prophet";
         icon_living = "raw_prophet";
         status_flags = 8;
@@ -8506,9 +8507,9 @@ public partial class mob_living_basic_heretic_summon_rust_walker
     // tg: code/modules/mob/living/basic/heretic/rust_walker.dm:3
     public mob_living_basic_heretic_summon_rust_walker()
     {
-        name = Dm.text("\\improper Rust Walker");
+        name = Tt.mob_living_basic_heretic_summon_rust_walker.Text;
         real_name = "Rusty";
-        desc = "A grinding, clanking construct which leaches life from its surroundings with every armoured step.";
+        desc = Tt.mob_living_basic_heretic_summon_rust_walker__desc.Text;
         icon_state = "rust_walker_s";
         base_icon_state = "rust_walker";
         icon_living = "rust_walker_s";
@@ -8535,8 +8536,8 @@ public partial class mob_living_basic_heretic_summon_star_gazer
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:2
     public mob_living_basic_heretic_summon_star_gazer()
     {
-        name = Dm.text("\\improper Star Gazer");
-        desc = "A creature that has been tasked to watch over the stars.";
+        name = Tt.mob_living_basic_heretic_summon_star_gazer.Text;
+        desc = Tt.mob_living_basic_heretic_summon_star_gazer__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/96x96eldritch_mobs.dmi");
         icon_state = "star_gazer";
         icon_living = "star_gazer";
@@ -8595,8 +8596,8 @@ public partial class mob_living_basic_illusion
     // tg: code/modules/mob/living/basic/illusion/illusion.dm:4
     public mob_living_basic_illusion()
     {
-        name = "illusion";
-        desc = "It's a fake!";
+        name = Tt.mob_living_basic_illusion.Text;
+        desc = Tt.mob_living_basic_illusion__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "static";
         icon_living = "static";
@@ -8676,8 +8677,8 @@ public partial class mob_living_basic_venus_human_trap
     // tg: code/modules/mob/living/basic/jungle/venus_human_trap.dm:130
     public mob_living_basic_venus_human_trap()
     {
-        name = "venus human trap";
-        desc = "Now you know how the fly feels.";
+        name = Tt.mob_living_basic_venus_human_trap.Text;
+        desc = Tt.mob_living_basic_venus_human_trap__desc.Text;
         icon = Dm.resource("icons/mob/spacevines.dmi");
         icon_state = "venus_human_trap";
         health_doll_icon = "venus_human_trap";
@@ -8729,8 +8730,8 @@ public partial class mob_living_basic_leaper
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper.dm:2
     public mob_living_basic_leaper()
     {
-        name = "leaper";
-        desc = "Commonly referred to as 'leapers', the Geron Toad is a massive beast that spits out highly pressurized bubbles containing a unique toxin, knocking down its prey and then crushing it with its girth.";
+        name = Tt.mob_living_basic_leaper.Text;
+        desc = Tt.mob_living_basic_leaper__desc.Text;
         icon = Dm.resource("icons/mob/simple/jungle/leaper.dmi");
         icon_state = "leaper";
         icon_living = "leaper";
@@ -8775,8 +8776,8 @@ public partial class mob_living_basic_mega_arachnid
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:4
     public mob_living_basic_mega_arachnid()
     {
-        name = "mega arachnid";
-        desc = "Though physically imposing, it prefers to ambush its prey, and it will only engage with an already crippled opponent.";
+        name = Tt.mob_living_basic_mega_arachnid.Text;
+        desc = Tt.mob_living_basic_mega_arachnid__desc.Text;
         icon = Dm.resource("icons/mob/simple/jungle/arachnid.dmi");
         icon_state = "arachnid";
         icon_living = "arachnid";
@@ -8829,8 +8830,8 @@ public partial class mob_living_basic_seedling
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:10
     public mob_living_basic_seedling()
     {
-        name = "seedling";
-        desc = "This oversized, predatory flower conceals what can only be described as an organic energy cannon.";
+        name = Tt.mob_living_basic_seedling.Text;
+        desc = Tt.mob_living_basic_seedling__desc.Text;
         icon = Dm.resource("icons/mob/simple/jungle/seedling.dmi");
         icon_state = "seedling";
         icon_living = "seedling";
@@ -8894,8 +8895,8 @@ public partial class mob_living_basic_hivelord_brood
     // tg: code/modules/mob/living/basic/lavaland/hivelord/hivelord.dm:71
     public mob_living_basic_hivelord_brood()
     {
-        name = "hivelord brood";
-        desc = "Short-lived attack form of the hivelord. One isn't much of a threat, but...";
+        name = Tt.mob_living_basic_hivelord_brood.Text;
+        desc = Tt.mob_living_basic_hivelord_brood__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "hivelord_brood";
         icon_living = "hivelord_brood";
@@ -8945,8 +8946,8 @@ public partial class mob_living_basic_node_drone
     // tg: code/modules/mob/living/basic/lavaland/node_drone/node_drone.dm:13
     public mob_living_basic_node_drone()
     {
-        name = "NODE drone";
-        desc = "Standard in-atmosphere drone, used by Nanotrasen to operate and excavate valuable ore vents.";
+        name = Tt.mob_living_basic_node_drone.Text;
+        desc = Tt.mob_living_basic_node_drone__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "mining_node_active";
         icon_living = "mining_node_active";
@@ -8997,8 +8998,8 @@ public partial class mob_living_basic_raptor
     // tg: code/modules/mob/living/basic/lavaland/raptor/_raptor.dm:11
     public mob_living_basic_raptor()
     {
-        name = "raptor";
-        desc = "A trusty, powerful steed. Taming it might prove difficult...";
+        name = Tt.mob_living_basic_raptor.Text;
+        desc = Tt.mob_living_basic_raptor__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/raptor_big.dmi");
         icon_state = "raptor_red";
         base_icon_state = "raptor";
@@ -9321,8 +9322,8 @@ public partial class mob_living_basic_mining_drone
     // tg: code/modules/mob/living/basic/minebots/minebot.dm:2
     public mob_living_basic_mining_drone()
     {
-        name = Dm.text("\\improper Nanotrasen minebot");
-        desc = "The instructions printed on the side read: This is a small robot used to support miners, can be set to search and collect loose ore, or to help fend off wildlife.";
+        name = Tt.mob_living_basic_mining_drone.Text;
+        desc = Tt.mob_living_basic_mining_drone__desc.Text;
         gender = "neuter";
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "mining_drone";
@@ -9369,8 +9370,8 @@ public partial class mob_living_basic_sloth
     // tg: code/modules/mob/living/basic/pets/sloth.dm:4
     public mob_living_basic_sloth()
     {
-        name = "sloth";
-        desc = "An adorable, sleepy creature.";
+        name = Tt.mob_living_basic_sloth.Text;
+        desc = Tt.mob_living_basic_sloth__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "sloth";
         icon_living = "sloth";
@@ -9412,8 +9413,8 @@ public partial class mob_living_basic_sloth_paperwork : mob_living_basic_sloth
     // tg: code/modules/mob/living/basic/pets/sloth.dm:72
     public mob_living_basic_sloth_paperwork()
     {
-        name = "Paperwork";
-        desc = "Cargo's pet sloth. About as useful as the rest of the techs.";
+        name = Tt.mob_living_basic_sloth_paperwork.Text;
+        desc = Tt.mob_living_basic_sloth_paperwork__desc.Text;
         gender = "male";
         gold_core_spawnable = 0;
     }
@@ -9426,8 +9427,8 @@ public partial class mob_living_basic_sloth_citrus : mob_living_basic_sloth
     // tg: code/modules/mob/living/basic/pets/sloth.dm:78
     public mob_living_basic_sloth_citrus()
     {
-        name = "Citrus";
-        desc = "Cargo's pet sloth. She's dressed in a horrible sweater.";
+        name = Tt.mob_living_basic_sloth_citrus.Text;
+        desc = Tt.mob_living_basic_sloth_citrus__desc.Text;
         icon_state = "cool_sloth";
         icon_living = "cool_sloth";
         icon_dead = "cool_sloth_dead";
@@ -9452,8 +9453,8 @@ public partial class mob_living_basic_orbie
     // tg: code/modules/mob/living/basic/pets/orbie/orbie.dm:4
     public mob_living_basic_orbie()
     {
-        name = "Orbie";
-        desc = "An orb shaped hologram.";
+        name = Tt.mob_living_basic_orbie.Text;
+        desc = Tt.mob_living_basic_orbie__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "orbie";
         icon_living = "orbie";
@@ -9515,8 +9516,8 @@ public partial class mob_living_basic_parrot_poly
     // tg: code/modules/mob/living/basic/pets/parrot/poly.dm:16
     public mob_living_basic_parrot_poly()
     {
-        name = "Poly";
-        desc = "Poly the Parrot. An expert on quantum cracker theory.";
+        name = Tt.mob_living_basic_parrot_poly.Text;
+        desc = Tt.mob_living_basic_parrot_poly__desc.Text;
         gold_core_spawnable = 0;
         speech_probability_rate = 6;
     }
@@ -9529,8 +9530,8 @@ public partial class mob_living_basic_parrot_poly_ghost
     // tg: code/modules/mob/living/basic/pets/parrot/poly.dm:191
     public mob_living_basic_parrot_poly_ghost()
     {
-        name = "The Ghost of Poly";
-        desc = "Doomed to squawk the Earth.";
+        name = Tt.mob_living_basic_parrot_poly_ghost.Text;
+        desc = Tt.mob_living_basic_parrot_poly_ghost__desc.Text;
         color = "#FFFFFF77";
         sentience_type = 5;
         incorporeal_move = 1;
@@ -9555,8 +9556,8 @@ public partial class mob_living_basic_fleshblob
     // tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:12
     public mob_living_basic_fleshblob()
     {
-        name = "mass of flesh";
-        desc = "A moving slithering mass of flesh, seems to be very much in pain. Better avoid. It has no mouth and it must scream.";
+        name = Tt.mob_living_basic_fleshblob.Text;
+        desc = Tt.mob_living_basic_fleshblob__desc.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "fleshblob";
         icon_living = "fleshblob";
@@ -9597,8 +9598,8 @@ public partial class mob_living_basic_cybersun_ai_core
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:7
     public mob_living_basic_cybersun_ai_core()
     {
-        name = Dm.text("\\improper Cybersun AI Core");
-        desc = "An evil looking computer.";
+        name = Tt.mob_living_basic_cybersun_ai_core.Text;
+        desc = Tt.mob_living_basic_cybersun_ai_core__desc.Text;
         icon = Dm.resource("icons/mob/silicon/ai.dmi");
         icon_state = "ai-core";
         icon_living = "ai-core";
@@ -9634,8 +9635,8 @@ public partial class mob_living_basic_dark_wizard
     // tg: code/modules/mob/living/basic/ruin_defender/dark_wizard.dm:3
     public mob_living_basic_dark_wizard()
     {
-        name = "Dark Wizard";
-        desc = "Killing amateurs since the dawn of times.";
+        name = Tt.mob_living_basic_dark_wizard.Text;
+        desc = Tt.mob_living_basic_dark_wizard__desc.Text;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         icon_state = "dark_wizard";
         icon_living = "dark_wizard";
@@ -9676,8 +9677,8 @@ public partial class mob_living_basic_paper_wizard
     // tg: code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:2
     public mob_living_basic_paper_wizard()
     {
-        name = "Mjor the Creative";
-        desc = "A wizard with a taste for the arts.";
+        name = Tt.mob_living_basic_paper_wizard.Text;
+        desc = Tt.mob_living_basic_paper_wizard__desc.Text;
         mob_biotypes = 17;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         icon_state = "paperwizard";
@@ -9714,7 +9715,7 @@ public partial class mob_living_basic_paper_wizard_copy
     // tg: code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:66
     public mob_living_basic_paper_wizard_copy()
     {
-        desc = "'Tis a ruse!";
+        desc = Tt.mob_living_basic_paper_wizard_copy__desc.Text;
         health = 1;
         maxHealth = 1;
         alpha = 200;
@@ -9740,8 +9741,8 @@ public partial class mob_living_basic_living_limb_flesh
     // tg: code/modules/mob/living/basic/ruin_defender/flesh.dm:18
     public mob_living_basic_living_limb_flesh()
     {
-        name = "living flesh";
-        desc = "A vaguely leg or arm shaped flesh abomination. It pulses, like a heart.";
+        name = Tt.mob_living_basic_living_limb_flesh.Text;
+        desc = Tt.mob_living_basic_living_limb_flesh__desc.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "limb";
         icon_living = "limb";
@@ -9777,8 +9778,8 @@ public partial class mob_living_basic_living_floor
     // tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:10
     public mob_living_basic_living_floor()
     {
-        name = "floor";
-        desc = "The floor you walk on. It looks near-impervious to damage.";
+        name = Tt.mob_living_basic_living_floor.Text;
+        desc = Tt.mob_living_basic_living_floor__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "floor";
         icon_living = "floor";
@@ -9843,8 +9844,8 @@ public partial class mob_living_basic_mad_piano
     // tg: code/modules/mob/living/basic/ruin_defender/mad_piano.dm:5
     public mob_living_basic_mad_piano()
     {
-        name = "space piano";
-        desc = "This is a space piano, like a regular piano, but always in tune! Even if the musician isn't.";
+        name = Tt.mob_living_basic_mad_piano.Text;
+        desc = Tt.mob_living_basic_mad_piano__desc.Text;
         icon = Dm.resource("icons/mob/simple/mad_piano.dmi");
         icon_state = "calm";
         mob_size = 4;
@@ -9880,8 +9881,8 @@ public partial class mob_living_basic_stickman
     // tg: code/modules/mob/living/basic/ruin_defender/stickman.dm:2
     public mob_living_basic_stickman()
     {
-        name = "Angry Stick Man";
-        desc = "A being from a realm with only 2 dimensions. At least it's trying to stay faced towards you.";
+        name = Tt.mob_living_basic_stickman.Text;
+        desc = Tt.mob_living_basic_stickman__desc.Text;
         icon_state = "stickman";
         icon_living = "stickman";
         icon_dead = "stickman_dead";
@@ -9930,8 +9931,8 @@ public partial class mob_living_basic_stickman_dog : mob_living_basic_stickman
     // tg: code/modules/mob/living/basic/ruin_defender/stickman.dm:43
     public mob_living_basic_stickman_dog()
     {
-        name = "Angry Stick Dog";
-        desc = "Stickman's best friend, if he could see him at least.";
+        name = Tt.mob_living_basic_stickman_dog.Text;
+        desc = Tt.mob_living_basic_stickman_dog__desc.Text;
         icon_state = "stickdog";
         icon_living = "stickdog";
         icon_dead = "stickdog_dead";
@@ -9951,8 +9952,8 @@ public partial class mob_living_basic_stickman_ranged
     // tg: code/modules/mob/living/basic/ruin_defender/stickman.dm:56
     public mob_living_basic_stickman_ranged()
     {
-        name = "Angry Stick Gunman";
-        desc = "How do 2 dimensional guns even work??";
+        name = Tt.mob_living_basic_stickman_ranged.Text;
+        desc = Tt.mob_living_basic_stickman_ranged__desc.Text;
         icon_state = "stickmanranged";
         icon_living = "stickmanranged";
         attack_verb_continuous = "whacks";
@@ -9974,8 +9975,8 @@ public partial class mob_living_basic_zombie
     // tg: code/modules/mob/living/basic/ruin_defender/zombie.dm:3
     public mob_living_basic_zombie()
     {
-        name = "Shambling Corpse";
-        desc = "When there is no more room in hell, the dead will walk in outer space.";
+        name = Tt.mob_living_basic_zombie.Text;
+        desc = Tt.mob_living_basic_zombie__desc.Text;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         mob_biotypes = 17;
         sentience_type = 3;
@@ -10012,8 +10013,8 @@ public partial class mob_living_basic_zombie_rotten : mob_living_basic_zombie
     // tg: code/modules/mob/living/basic/ruin_defender/zombie.dm:47
     public mob_living_basic_zombie_rotten()
     {
-        name = "Rotting Carcass";
-        desc = "This undead fiend looks to be badly decomposed.";
+        name = Tt.mob_living_basic_zombie_rotten.Text;
+        desc = Tt.mob_living_basic_zombie_rotten__desc.Text;
         health = 60;
         melee_damage_lower = 11;
         melee_damage_upper = 11;
@@ -10086,8 +10087,8 @@ public partial class mob_living_basic_mimic_crate
     // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:53
     public mob_living_basic_mimic_crate()
     {
-        name = "crate";
-        desc = "A very hostile rectangular steel crate.";
+        name = Tt.mob_living_basic_mimic_crate.Text;
+        desc = Tt.mob_living_basic_mimic_crate__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "crate";
         base_icon_state = "crate";
@@ -10187,8 +10188,8 @@ public partial class mob_living_basic_snail
     // tg: code/modules/mob/living/basic/snails/snail.dm:2
     public mob_living_basic_snail()
     {
-        name = "snail";
-        desc = "Is petting this thing sanitary?";
+        name = Tt.mob_living_basic_snail.Text;
+        desc = Tt.mob_living_basic_snail__desc.Text;
         icon_state = "snail";
         icon_living = "snail";
         icon_dead = "snail_dead";
@@ -10229,7 +10230,7 @@ public partial class mob_living_basic_snail_angry : mob_living_basic_snail
     // tg: code/modules/mob/living/basic/snails/snail.dm:101
     public mob_living_basic_snail_angry()
     {
-        name = "sewer snail";
+        name = Tt.mob_living_basic_snail_angry.Text;
         gold_core_spawnable = 1;
         icon_state = "snail_maints";
         icon_living = "snail_maints";
@@ -10253,8 +10254,8 @@ public partial class mob_living_basic_ant
     // tg: code/modules/mob/living/basic/space_fauna/ant.dm:2
     public mob_living_basic_ant()
     {
-        name = "giant ant";
-        desc = "A writhing mass of ants, glued together to make an adorable pet!";
+        name = Tt.mob_living_basic_ant.Text;
+        desc = Tt.mob_living_basic_ant__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "ant";
         icon_living = "ant";
@@ -10304,8 +10305,8 @@ public partial class mob_living_basic_cat_butcherer
     // tg: code/modules/mob/living/basic/space_fauna/cat_surgeon.dm:8
     public mob_living_basic_cat_butcherer()
     {
-        name = "Cat Surgeon";
-        desc = "A man with the quest of chasing endless feline tail.";
+        name = Tt.mob_living_basic_cat_butcherer.Text;
+        desc = Tt.mob_living_basic_cat_butcherer__desc.Text;
         icon = Dm.resource("icons/mob/simple/simple_human.dmi");
         icon_state = "cat_butcher";
         icon_living = "cat_butcher";
@@ -10347,8 +10348,8 @@ public partial class mob_living_basic_faithless
     // tg: code/modules/mob/living/basic/space_fauna/faithless.dm:2
     public mob_living_basic_faithless()
     {
-        name = "The Faithless";
-        desc = "The Wish Granter's faith in humanity, incarnate.";
+        name = Tt.mob_living_basic_faithless.Text;
+        desc = Tt.mob_living_basic_faithless__desc.Text;
         icon_state = "faithless";
         icon_living = "faithless";
         icon_dead = "faithless_dead";
@@ -10391,8 +10392,8 @@ public partial class mob_living_basic_garden_gnome
     // tg: code/modules/mob/living/basic/space_fauna/garden_gnome.dm:2
     public mob_living_basic_garden_gnome()
     {
-        name = "Garden Gnome";
-        desc = "You have been gnomed.";
+        name = Tt.mob_living_basic_garden_gnome.Text;
+        desc = Tt.mob_living_basic_garden_gnome__desc.Text;
         icon = Dm.resource("icons/mob/simple/garden_gnome.dmi");
         icon_state = "gnome";
         icon_living = "gnome";
@@ -10442,8 +10443,8 @@ public partial class mob_living_basic_ghost
     // tg: code/modules/mob/living/basic/space_fauna/ghost.dm:2
     public mob_living_basic_ghost()
     {
-        name = "ghost";
-        desc = "A soul of the dead, spooky.";
+        name = Tt.mob_living_basic_ghost.Text;
+        desc = Tt.mob_living_basic_ghost__desc.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "ghost";
         icon_living = "ghost";
@@ -10487,8 +10488,8 @@ public partial class mob_living_basic_ghost_swarm : mob_living_basic_ghost
     // tg: code/modules/mob/living/basic/space_fauna/ghost.dm:107
     public mob_living_basic_ghost_swarm()
     {
-        name = "vengeful spirit";
-        desc = "Back from the grave, and not happy about it.";
+        name = Tt.mob_living_basic_ghost_swarm.Text;
+        desc = Tt.mob_living_basic_ghost_swarm__desc.Text;
         maxHealth = 30;
         health = 30;
         attack_verb_continuous = "smashes";
@@ -10507,8 +10508,8 @@ public partial class mob_living_basic_killer_tomato
     // tg: code/modules/mob/living/basic/space_fauna/killer_tomato.dm:8
     public mob_living_basic_killer_tomato()
     {
-        name = "Killer Tomato";
-        desc = "It's a horrifyingly enormous beef tomato, and it's packing extra beef!";
+        name = Tt.mob_living_basic_killer_tomato.Text;
+        desc = Tt.mob_living_basic_killer_tomato__desc.Text;
         icon_state = "tomato";
         icon_living = "tomato";
         icon_dead = "tomato_dead";
@@ -10551,8 +10552,8 @@ public partial class mob_living_basic_lightgeist
     // tg: code/modules/mob/living/basic/space_fauna/lightgeist.dm:8
     public mob_living_basic_lightgeist()
     {
-        name = "lightgeist";
-        desc = "This small floating creature is a completely unknown form of life... being near it fills you with a sense of tranquility.";
+        name = Tt.mob_living_basic_lightgeist.Text;
+        desc = Tt.mob_living_basic_lightgeist__desc.Text;
         icon_state = "lightgeist";
         icon_living = "lightgeist";
         icon_dead = "butterfly_dead";
@@ -10612,9 +10613,9 @@ public partial class mob_living_basic_morph
     // tg: code/modules/mob/living/basic/space_fauna/morph.dm:3
     public mob_living_basic_morph()
     {
-        name = "morph";
+        name = Tt.mob_living_basic_morph.Text;
         real_name = "morph";
-        desc = "A revolting, pulsating pile of flesh.";
+        desc = Tt.mob_living_basic_morph__desc.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "morph";
         icon_living = "morph";
@@ -10662,8 +10663,8 @@ public partial class mob_living_basic_mushroom
     // tg: code/modules/mob/living/basic/space_fauna/mushroom.dm:2
     public mob_living_basic_mushroom()
     {
-        name = "walking mushroom";
-        desc = "It's a massive mushroom... with legs?";
+        name = Tt.mob_living_basic_mushroom.Text;
+        desc = Tt.mob_living_basic_mushroom__desc.Text;
         icon_state = "mushroom_color";
         icon_living = "mushroom_color";
         icon_dead = "mushroom_dead";
@@ -10706,10 +10707,10 @@ public partial class mob_living_basic_robot_customer
     // tg: code/modules/mob/living/basic/space_fauna/robot_customer.dm:3
     public mob_living_basic_robot_customer()
     {
-        name = "tourist bot";
+        name = Tt.mob_living_basic_robot_customer.Text;
         maxHealth = 150;
         health = 150;
-        desc = "I wonder what they'll order...";
+        desc = Tt.mob_living_basic_robot_customer__desc.Text;
         gender = "neuter";
         icon = Dm.resource("icons/mob/simple/tourists.dmi");
         icon_state = "amerifat";
@@ -10741,8 +10742,8 @@ public partial class mob_living_basic_roro
     // tg: code/modules/mob/living/basic/space_fauna/roro.dm:2
     public mob_living_basic_roro()
     {
-        name = "roro";
-        desc = "A little round, sharp beaked alien. It bears a striking resemblance to insulated gloves.";
+        name = Tt.mob_living_basic_roro.Text;
+        desc = Tt.mob_living_basic_roro__desc.Text;
         icon_state = "roro";
         icon_living = "roro";
         icon_dead = "roro_dead";
@@ -10784,8 +10785,8 @@ public partial class mob_living_basic_spaceman
     // tg: code/modules/mob/living/basic/space_fauna/spaceman.dm:2
     public mob_living_basic_spaceman()
     {
-        name = "Spaceman";
-        desc = "What in the actual hell..?";
+        name = Tt.mob_living_basic_spaceman.Text;
+        desc = Tt.mob_living_basic_spaceman__desc.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "old";
         icon_living = "old";
@@ -10822,8 +10823,8 @@ public partial class mob_living_basic_supermatter_spider
     // tg: code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:3
     public mob_living_basic_supermatter_spider()
     {
-        name = "supermatter spider";
-        desc = "A sliver of supermatter placed upon a robotically enhanced pedestal.";
+        name = Tt.mob_living_basic_supermatter_spider.Text;
+        desc = Tt.mob_living_basic_supermatter_spider__desc.Text;
         icon = Dm.resource("icons/mob/simple/smspider.dmi");
         icon_state = "smspider";
         icon_living = "smspider";
@@ -10864,8 +10865,8 @@ public partial class mob_living_basic_supermatter_spider_overcharged : mob_livin
     // tg: code/modules/mob/living/basic/space_fauna/supermatter_spider.dm:78
     public mob_living_basic_supermatter_spider_overcharged()
     {
-        name = "overcharged supermatter spider";
-        desc = "A sliver of overcharged supermatter placed upon a robotically enhanced pedestal. This one seems especially dangerous.";
+        name = Tt.mob_living_basic_supermatter_spider_overcharged.Text;
+        desc = Tt.mob_living_basic_supermatter_spider_overcharged__desc.Text;
         icon_state = "smspideroc";
         icon_living = "smspideroc";
         maxHealth = 25;
@@ -10883,8 +10884,8 @@ public partial class mob_living_basic_bear
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:3
     public mob_living_basic_bear()
     {
-        name = "space bear";
-        desc = "You don't need to be faster than a space bear, you just need to outrun your crewmates.";
+        name = Tt.mob_living_basic_bear.Text;
+        desc = Tt.mob_living_basic_bear__desc.Text;
         icon_state = "bear";
         icon_living = "bear";
         icon_dead = "bear_dead";
@@ -10932,9 +10933,9 @@ public partial class mob_living_basic_bear_hudson : mob_living_basic_bear
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:73
     public mob_living_basic_bear_hudson()
     {
-        name = "Hudson";
+        name = Tt.mob_living_basic_bear_hudson.Text;
         gender = "male";
-        desc = "Feared outlaw, this guy is one bad news bear.";
+        desc = Tt.mob_living_basic_bear_hudson__desc.Text;
     }
 }
 
@@ -10945,11 +10946,11 @@ public partial class mob_living_basic_bear_snow : mob_living_basic_bear
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:78
     public mob_living_basic_bear_snow()
     {
-        name = "space polar bear";
+        name = Tt.mob_living_basic_bear_snow.Text;
         icon_state = "snowbear";
         icon_living = "snowbear";
         icon_dead = "snowbear_dead";
-        desc = "It's a polar bear, in space, but not actually in space.";
+        desc = Tt.mob_living_basic_bear_snow__desc.Text;
     }
 }
 
@@ -10960,9 +10961,9 @@ public partial class mob_living_basic_bear_snow_misha : mob_living_basic_bear_sn
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:85
     public mob_living_basic_bear_snow_misha()
     {
-        name = "Misha";
+        name = Tt.mob_living_basic_bear_snow_misha.Text;
         real_name = "Misha";
-        desc = "Tamed and trained by the Head of Security. Only beasts are above deceit.";
+        desc = Tt.mob_living_basic_bear_snow_misha__desc.Text;
         gold_core_spawnable = 0;
         maxHealth = 250;
         health = 250;
@@ -10984,8 +10985,8 @@ public partial class mob_living_basic_bear_snow_ancient
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:95
     public mob_living_basic_bear_snow_ancient()
     {
-        name = "ancient polar bear";
-        desc = "A grizzled old polar bear, its hide thick enough to make it impervious to almost all weapons.";
+        name = Tt.mob_living_basic_bear_snow_ancient.Text;
+        desc = Tt.mob_living_basic_bear_snow_ancient__desc.Text;
         gold_core_spawnable = 0;
     }
 }
@@ -10997,8 +10998,8 @@ public partial class mob_living_basic_bear_russian : mob_living_basic_bear
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:104
     public mob_living_basic_bear_russian()
     {
-        name = "combat bear";
-        desc = "A ferocious brown bear decked out in armor plating, a red star with yellow outlining details the shoulder plating.";
+        name = Tt.mob_living_basic_bear_russian.Text;
+        desc = Tt.mob_living_basic_bear_russian__desc.Text;
         icon_state = "combatbear";
         icon_living = "combatbear";
         icon_dead = "combatbear_dead";
@@ -11028,11 +11029,11 @@ public partial class mob_living_basic_bear_butter
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:121
     public mob_living_basic_bear_butter()
     {
-        name = "Terrygold";
+        name = Tt.mob_living_basic_bear_butter.Text;
         icon_state = "butterbear";
         icon_living = "butterbear";
         icon_dead = "butterbear_dead";
-        desc = "I can't believe its not a bear!";
+        desc = Tt.mob_living_basic_bear_butter__desc.Text;
         obj_damage = 11;
         melee_damage_lower = 0;
         melee_damage_upper = 0;
@@ -11066,8 +11067,8 @@ public partial class mob_living_basic_bear_fightpit : mob_living_basic_bear
     // tg: code/modules/shuttle/misc/special.dm:388
     public mob_living_basic_bear_fightpit()
     {
-        name = "fight pit bear";
-        desc = "This bear's trained through ancient Russian secrets to fear the walls of its glass prison.";
+        name = Tt.mob_living_basic_bear_fightpit.Text;
+        desc = Tt.mob_living_basic_bear_fightpit__desc.Text;
         environment_smash = 0;
     }
 }
@@ -11086,8 +11087,8 @@ public partial class mob_living_basic_carp
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:14
     public mob_living_basic_carp()
     {
-        name = "space carp";
-        desc = "A ferocious, fang-bearing creature that resembles a fish.";
+        name = Tt.mob_living_basic_carp.Text;
+        desc = Tt.mob_living_basic_carp__desc.Text;
         icon = Dm.resource("icons/mob/simple/carp.dmi");
         icon_state = "base";
         icon_living = "base";
@@ -11175,9 +11176,9 @@ public partial class mob_living_basic_carp_pet_lia : mob_living_basic_carp_pet
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:220
     public mob_living_basic_carp_pet_lia()
     {
-        name = "Lia";
+        name = Tt.mob_living_basic_carp_pet_lia.Text;
         real_name = "Lia";
-        desc = "A failed experiment of Nanotrasen to create weaponised carp technology. This less than intimidating carp now serves as the Head of Security's pet.";
+        desc = Tt.mob_living_basic_carp_pet_lia__desc.Text;
         maxHealth = 200;
         health = 200;
         icon_state = "magicarp";
@@ -11205,9 +11206,9 @@ public partial class mob_living_basic_carp_pet_cayenne
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:241
     public mob_living_basic_carp_pet_cayenne()
     {
-        name = "Cayenne";
+        name = Tt.mob_living_basic_carp_pet_cayenne.Text;
         real_name = "Cayenne";
-        desc = "A failed Syndicate experiment in weaponized space carp technology, it now serves as a lovable mascot.";
+        desc = Tt.mob_living_basic_carp_pet_cayenne__desc.Text;
     }
 
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:244
@@ -11238,9 +11239,9 @@ public partial class mob_living_basic_carp_ella
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:289
     public mob_living_basic_carp_ella()
     {
-        name = "Ella";
+        name = Tt.mob_living_basic_carp_ella.Text;
         real_name = "Ella";
-        desc = "It came out of someone.";
+        desc = Tt.mob_living_basic_carp_ella__desc.Text;
         gold_core_spawnable = 0;
     }
 }
@@ -11252,8 +11253,8 @@ public partial class mob_living_basic_carp_passive
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:300
     public mob_living_basic_carp_passive()
     {
-        name = "false carp";
-        desc = "A close relative of the space carp which is entirely toothless and feeds by stealing its cousin's leftovers.";
+        name = Tt.mob_living_basic_carp_passive.Text;
+        desc = Tt.mob_living_basic_carp_passive__desc.Text;
         icon_state = "base_friend";
         icon_living = "base_friend";
         icon_dead = "base_friend_dead";
@@ -11278,8 +11279,8 @@ public partial class mob_living_basic_carp_magic
     // tg: code/modules/mob/living/basic/space_fauna/carp/magicarp.dm:56
     public mob_living_basic_carp_magic()
     {
-        name = "magicarp";
-        desc = "50% magic, 50% carp, 100% horrible.";
+        name = Tt.mob_living_basic_carp_magic.Text;
+        desc = Tt.mob_living_basic_carp_magic__desc.Text;
         icon_gib = "magicarp_gib";
         maxHealth = 50;
         health = 50;
@@ -11304,8 +11305,8 @@ public partial class mob_living_basic_carp_magic_chaos
     // tg: code/modules/mob/living/basic/space_fauna/carp/magicarp.dm:126
     public mob_living_basic_carp_magic_chaos()
     {
-        name = "chaos magicarp";
-        desc = "50% carp, 100% magic, 150% horrible.";
+        name = Tt.mob_living_basic_carp_magic_chaos.Text;
+        desc = Tt.mob_living_basic_carp_magic_chaos__desc.Text;
         maxHealth = 75;
         health = 75;
     }
@@ -11341,8 +11342,8 @@ public partial class mob_living_basic_carp_mega
     public mob_living_basic_carp_mega()
     {
         icon = Dm.resource("icons/mob/simple/broadMobs.dmi");
-        name = "Mega Space Carp";
-        desc = "A ferocious, fang bearing creature that resembles a shark. This one seems especially ticked off.";
+        name = Tt.mob_living_basic_carp_mega.Text;
+        desc = Tt.mob_living_basic_carp_mega__desc.Text;
         icon_state = "megacarp_greyscale";
         icon_living = "megacarp_greyscale";
         icon_dead = "megacarp_dead_greyscale";
@@ -11375,8 +11376,8 @@ public partial class mob_living_basic_flesh_spider
     // tg: code/modules/mob/living/basic/space_fauna/changeling/flesh_spider.dm:7
     public mob_living_basic_flesh_spider()
     {
-        name = "flesh spider";
-        desc = "A odd fleshy creature in the shape of a spider. Its eyes are pitch black and soulless.";
+        name = Tt.mob_living_basic_flesh_spider.Text;
+        desc = Tt.mob_living_basic_flesh_spider__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "flesh";
         icon_living = "flesh";
@@ -11433,8 +11434,8 @@ public partial class mob_living_basic_headslug
     // tg: code/modules/mob/living/basic/space_fauna/changeling/headslug.dm:7
     public mob_living_basic_headslug()
     {
-        name = "headslug";
-        desc = "A small, slug-like creature with a large, gaping maw. It's covered in a thick, slimy mucus.";
+        name = Tt.mob_living_basic_headslug.Text;
+        desc = Tt.mob_living_basic_headslug__desc.Text;
         icon_state = "headslug";
         icon_living = "headslug";
         icon_dead = "headslug_dead";
@@ -11486,10 +11487,10 @@ public partial class mob_living_basic_demon
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon.dm:3
     public mob_living_basic_demon()
     {
-        name = "imp";
+        name = Tt.mob_living_basic_demon.Text;
         real_name = "imp";
         unique_name = 1;
-        desc = "A large, menacing creature covered in armored black scales.";
+        desc = Tt.mob_living_basic_demon__desc.Text;
         response_help_continuous = "thinks better of touching";
         response_help_simple = "think better of touching";
         response_disarm_continuous = "flails at";
@@ -11547,7 +11548,7 @@ public partial class mob_living_basic_demon_slaughter
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:3
     public mob_living_basic_demon_slaughter()
     {
-        name = "slaughter demon";
+        name = Tt.mob_living_basic_demon_slaughter.Text;
         real_name = "slaughter demon";
         unique_name = 0;
         icon_state = "slaughter_demon";
@@ -11577,9 +11578,9 @@ public partial class mob_living_basic_demon_slaughter_laughter
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:121
     public mob_living_basic_demon_slaughter_laughter()
     {
-        name = "laughter demon";
+        name = Tt.mob_living_basic_demon_slaughter_laughter.Text;
         real_name = "laughter demon";
-        desc = "A large, adorable creature covered in armor with pink bows.";
+        desc = Tt.mob_living_basic_demon_slaughter_laughter__desc.Text;
         response_help_continuous = "hugs";
         attack_verb_continuous = "wildly tickles";
         attack_verb_simple = "wildly tickle";
@@ -11608,7 +11609,7 @@ public partial class mob_living_basic_demon_slaughter_engine_demon : mob_living_
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:168
     public mob_living_basic_demon_slaughter_engine_demon()
     {
-        name = "engine demon";
+        name = Tt.mob_living_basic_demon_slaughter_engine_demon.Text;
     }
 
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:169
@@ -11631,8 +11632,8 @@ public partial class mob_living_basic_eyeball
     // tg: code/modules/mob/living/basic/space_fauna/eyeball/_eyeball.dm:2
     public mob_living_basic_eyeball()
     {
-        name = "eyeball";
-        desc = "An odd looking creature, it won't stop staring...";
+        name = Tt.mob_living_basic_eyeball.Text;
+        desc = Tt.mob_living_basic_eyeball__desc.Text;
         icon = Dm.resource("icons/mob/simple/carp.dmi");
         icon_state = "eyeball";
         icon_living = "eyeball";
@@ -11683,8 +11684,8 @@ public partial class mob_living_basic_hivebot
     // tg: code/modules/mob/living/basic/space_fauna/hivebot/_hivebot.dm:2
     public mob_living_basic_hivebot()
     {
-        name = "hivebot";
-        desc = "A small robot.";
+        name = Tt.mob_living_basic_hivebot.Text;
+        desc = Tt.mob_living_basic_hivebot__desc.Text;
         icon = Dm.resource("icons/mob/simple/hivebot.dmi");
         icon_state = "basic";
         icon_living = "basic";
@@ -11729,8 +11730,8 @@ public partial class mob_living_basic_hivebot_range : mob_living_basic_hivebot
     // tg: code/modules/mob/living/basic/space_fauna/hivebot/_hivebot.dm:55
     public mob_living_basic_hivebot_range()
     {
-        name = "hivebot";
-        desc = "A smallish robot, this one is armed!";
+        name = Tt.mob_living_basic_hivebot_range.Text;
+        desc = Tt.mob_living_basic_hivebot_range__desc.Text;
         icon_state = "ranged";
         icon_living = "ranged";
         icon_dead = "ranged";
@@ -11762,11 +11763,11 @@ public partial class mob_living_basic_hivebot_strong : mob_living_basic_hivebot
     // tg: code/modules/mob/living/basic/space_fauna/hivebot/_hivebot.dm:72
     public mob_living_basic_hivebot_strong()
     {
-        name = "strong hivebot";
+        name = Tt.mob_living_basic_hivebot_strong.Text;
         icon_state = "strong";
         icon_living = "strong";
         icon_dead = "strong";
-        desc = "A robot, this one is armed and looks tough!";
+        desc = Tt.mob_living_basic_hivebot_strong__desc.Text;
         health = 80;
         maxHealth = 80;
         ranged_attacker = 1;
@@ -11783,11 +11784,11 @@ public partial class mob_living_basic_hivebot_mechanic
     // tg: code/modules/mob/living/basic/space_fauna/hivebot/_hivebot.dm:83
     public mob_living_basic_hivebot_mechanic()
     {
-        name = "hivebot mechanic";
+        name = Tt.mob_living_basic_hivebot_mechanic.Text;
         icon_state = "strong";
         icon_living = "strong";
         icon_dead = "strong";
-        desc = "A robot built for base upkeep, intended for use inside hivebot colonies.";
+        desc = Tt.mob_living_basic_hivebot_mechanic__desc.Text;
         health = 60;
         maxHealth = 60;
         gold_core_spawnable = 1;
@@ -11803,8 +11804,8 @@ public partial class mob_living_basic_blankbody
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/blankbody.dm:2
     public mob_living_basic_blankbody()
     {
-        name = "blank body";
-        desc = "This looks human enough, but its flesh has an ashy texture, and it's face is featureless save an eerie smile.";
+        name = Tt.mob_living_basic_blankbody.Text;
+        desc = Tt.mob_living_basic_blankbody__desc.Text;
         icon_state = "blank-body";
         icon_living = "blank-body";
         icon_dead = "blank-dead";
@@ -11848,8 +11849,8 @@ public partial class mob_living_basic_creature
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/creature.dm:2
     public mob_living_basic_creature()
     {
-        name = "creature";
-        desc = "A sanity-destroying otherthing from the netherworld.";
+        name = Tt.mob_living_basic_creature.Text;
+        desc = Tt.mob_living_basic_creature__desc.Text;
         icon_state = "otherthing";
         icon_living = "otherthing";
         icon_dead = "otherthing-dead";
@@ -11892,7 +11893,7 @@ public partial class mob_living_basic_creature_tiggles : mob_living_basic_creatu
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/creature.dm:108
     public mob_living_basic_creature_tiggles()
     {
-        name = "Miss Tiggles";
+        name = Tt.mob_living_basic_creature_tiggles.Text;
         gold_core_spawnable = 0;
     }
 }
@@ -11904,7 +11905,7 @@ public partial class mob_living_basic_creature_hatchling : mob_living_basic_crea
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/creature.dm:112
     public mob_living_basic_creature_hatchling()
     {
-        name = "hatchling";
+        name = Tt.mob_living_basic_creature_hatchling.Text;
         health = 25;
         maxHealth = 25;
         health_scaling = 0;
@@ -11922,8 +11923,8 @@ public partial class mob_living_basic_migo
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/migo.dm:2
     public mob_living_basic_migo()
     {
-        name = "mi-go";
-        desc = "A pinkish, fungoid crustacean-like creature with clawed appendages and a head covered with waving antennae.";
+        name = Tt.mob_living_basic_migo.Text;
+        desc = Tt.mob_living_basic_migo__desc.Text;
         icon_state = "mi-go";
         icon_living = "mi-go";
         icon_dead = "mi-go-dead";
@@ -11967,8 +11968,8 @@ public partial class mob_living_basic_migo_hatsune
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/migo.dm:90
     public mob_living_basic_migo_hatsune()
     {
-        name = "hatsune mi-go";
-        desc = "A pinkish, fungoid crustacean-like creature with clawed appendages and a head covered with waving antennae. This one is wearing a bright blue wig.";
+        name = Tt.mob_living_basic_migo_hatsune.Text;
+        desc = Tt.mob_living_basic_migo_hatsune__desc.Text;
         icon_state = "mi-go-h";
         icon_living = "mi-go-h";
         gender = "female";
@@ -11993,8 +11994,8 @@ public partial class mob_living_basic_regal_rat
     // tg: code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat.dm:5
     public mob_living_basic_regal_rat()
     {
-        name = "feral regal rat";
-        desc = "An evolved rat, created through some strange science. They lead nearby rats with deadly efficiency to protect their kingdom.";
+        name = Tt.mob_living_basic_regal_rat.Text;
+        desc = Tt.mob_living_basic_regal_rat__desc.Text;
         icon_state = "regalrat";
         icon_living = "regalrat";
         icon_dead = "regalrat_dead";
@@ -12069,8 +12070,8 @@ public partial class mob_living_basic_revenant
     // tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:8
     public mob_living_basic_revenant()
     {
-        name = "revenant";
-        desc = "A malevolent spirit.";
+        name = Tt.mob_living_basic_revenant.Text;
+        desc = Tt.mob_living_basic_revenant__desc.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "revenant_idle";
         mob_biotypes = 520;
@@ -12124,8 +12125,8 @@ public partial class mob_living_basic_snake
     // tg: code/modules/mob/living/basic/space_fauna/snake/snake.dm:3
     public mob_living_basic_snake()
     {
-        name = "snake";
-        desc = "A slithery snake. These legless reptiles are the bane of mice and adventurers alike.";
+        name = Tt.mob_living_basic_snake.Text;
+        desc = Tt.mob_living_basic_snake__desc.Text;
         icon_state = "snake";
         icon_living = "snake";
         icon_dead = "snake_dead";
@@ -12173,8 +12174,8 @@ public partial class mob_living_basic_snake_banded
     // tg: code/modules/mob/living/basic/space_fauna/snake/banded_snake.dm:2
     public mob_living_basic_snake_banded()
     {
-        name = "banded snake";
-        desc = "A colourful stripy snake. It's either a harmless asteroid kingsnake or a highly venomous and aggressive nebula viper. There's a mnemonic to tell them apart, you just need to look at the colours and examine them closely...";
+        name = Tt.mob_living_basic_snake_banded.Text;
+        desc = Tt.mob_living_basic_snake_banded__desc.Text;
         icon_state = "bandedsnake";
         icon_living = "bandedsnake";
         icon_dead = "bandedsnake_dead";
@@ -12226,8 +12227,8 @@ public partial class mob_living_basic_space_dragon
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:12
     public mob_living_basic_space_dragon()
     {
-        name = "Space Dragon";
-        desc = "A serpentine leviathan whose flight defies all modern understanding of physics. Said to be the ultimate stage in the life cycle of the Space Carp.";
+        name = Tt.mob_living_basic_space_dragon.Text;
+        desc = Tt.mob_living_basic_space_dragon__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/spacedragon.dmi");
         icon_state = "spacedragon";
         icon_living = "spacedragon";
@@ -12302,8 +12303,8 @@ public partial class mob_living_basic_spider
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:5
     public mob_living_basic_spider()
     {
-        name = "abstract spider";
-        desc = "Furry and abstract, it makes you shudder to look at it. This one should not exist.";
+        name = Tt.mob_living_basic_spider.Text;
+        desc = Tt.mob_living_basic_spider__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         mob_biotypes = 33;
         response_help_continuous = "pets";
@@ -12358,8 +12359,8 @@ public partial class mob_living_basic_spider_growing_spiderling
     // tg: code/modules/mob/living/basic/space_fauna/spider/spiderlings/spiderling.dm:9
     public mob_living_basic_spider_growing_spiderling()
     {
-        name = "spiderling";
-        desc = "It never stays still for long.";
+        name = Tt.mob_living_basic_spider_growing_spiderling.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling__desc.Text;
         icon_state = "spiderling";
         icon_dead = "spiderling_dead";
         density = 0;
@@ -12394,8 +12395,8 @@ public partial class mob_living_basic_spider_growing_spiderling_guard : mob_livi
     public mob_living_basic_spider_growing_spiderling_guard()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_guard);
-        name = "guard spiderling";
-        desc = "Furry and brown, it looks defenseless. This one has sparkling red eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_guard.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_guard__desc.Text;
     }
 }
 
@@ -12407,8 +12408,8 @@ public partial class mob_living_basic_spider_growing_spiderling_ambush : mob_liv
     public mob_living_basic_spider_growing_spiderling_ambush()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_ambush);
-        name = "ambush spiderling";
-        desc = "Furry and white, it looks defenseless. This one has sparkling pink eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_ambush.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_ambush__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "ambush_spiderling";
         icon_dead = "ambush_spiderling_dead";
@@ -12423,8 +12424,8 @@ public partial class mob_living_basic_spider_growing_spiderling_scout : mob_livi
     public mob_living_basic_spider_growing_spiderling_scout()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_scout);
-        name = "scout spiderling";
-        desc = "Furry and black, it looks defenseless. This one has sparkling blue eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_scout.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_scout__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "scout_spiderling";
         icon_dead = "scout_spiderling_dead";
@@ -12440,8 +12441,8 @@ public partial class mob_living_basic_spider_growing_spiderling_hunter : mob_liv
     public mob_living_basic_spider_growing_spiderling_hunter()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_hunter);
-        name = "hunter spiderling";
-        desc = "Furry and black, it looks defenseless. This one has sparkling purple eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_hunter.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_hunter__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "hunter_spiderling";
         icon_dead = "hunter_spiderling_dead";
@@ -12456,8 +12457,8 @@ public partial class mob_living_basic_spider_growing_spiderling_nurse : mob_livi
     public mob_living_basic_spider_growing_spiderling_nurse()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_nurse);
-        name = "nurse spiderling";
-        desc = "Furry and black, it looks defenseless. This one has sparkling green eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_nurse.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_nurse__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "nurse_spiderling";
         icon_dead = "nurse_spiderling_dead";
@@ -12472,8 +12473,8 @@ public partial class mob_living_basic_spider_growing_spiderling_tangle : mob_liv
     public mob_living_basic_spider_growing_spiderling_tangle()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_tangle);
-        name = "tangle spiderling";
-        desc = "Furry and brown, it looks defenseless. This one has dim brown eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_tangle.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_tangle__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "tangle_spiderling";
         icon_dead = "tangle_spiderling_dead";
@@ -12488,8 +12489,8 @@ public partial class mob_living_basic_spider_growing_spiderling_tank : mob_livin
     public mob_living_basic_spider_growing_spiderling_tank()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_tank);
-        name = "tank spiderling";
-        desc = "Furry and purple, it looks defenseless. This one has dim yellow eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_tank.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_tank__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "tank_spiderling";
         icon_dead = "tank_spiderling_dead";
@@ -12504,8 +12505,8 @@ public partial class mob_living_basic_spider_growing_spiderling_breacher : mob_l
     public mob_living_basic_spider_growing_spiderling_breacher()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_breacher);
-        name = "breacher spiderling";
-        desc = "Furry and beige, it looks defenseless. This one has dim red eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_breacher.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_breacher__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "breacher_spiderling";
         icon_dead = "breacher_spiderling_dead";
@@ -12520,8 +12521,8 @@ public partial class mob_living_basic_spider_growing_spiderling_midwife : mob_li
     public mob_living_basic_spider_growing_spiderling_midwife()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_midwife);
-        name = "broodmother spiderling";
-        desc = "Furry and black, it looks defenseless. This one has scintillating green eyes. Might also be hiding a real knife somewhere.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_midwife.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_midwife__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "midwife_spiderling";
         icon_dead = "midwife_spiderling_dead";
@@ -12536,8 +12537,8 @@ public partial class mob_living_basic_spider_growing_spiderling_viper : mob_livi
     public mob_living_basic_spider_growing_spiderling_viper()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_viper);
-        name = "viper spiderling";
-        desc = "Furry and black, it looks defenseless. This one has sparkling magenta eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_viper.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_viper__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "viper_spiderling";
         icon_dead = "viper_spiderling_dead";
@@ -12552,8 +12553,8 @@ public partial class mob_living_basic_spider_growing_spiderling_tarantula : mob_
     public mob_living_basic_spider_growing_spiderling_tarantula()
     {
         grow_as = typeof(mob_living_basic_spider_growing_young_tarantula);
-        name = "tarantula spiderling";
-        desc = "Furry and black, it looks defenseless. This one has abyssal red eyes.";
+        name = Tt.mob_living_basic_spider_growing_spiderling_tarantula.Text;
+        desc = Tt.mob_living_basic_spider_growing_spiderling_tarantula__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "tarantula_spiderling";
         icon_dead = "tarantula_spiderling_dead";
@@ -12567,8 +12568,8 @@ public partial class mob_living_basic_spider_growing_young
     // tg: code/modules/mob/living/basic/space_fauna/spider/young_spider/young_spider.dm:9
     public mob_living_basic_spider_growing_young()
     {
-        name = "young spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has deep red eyes.";
+        name = Tt.mob_living_basic_spider_growing_young.Text;
+        desc = Tt.mob_living_basic_spider_growing_young__desc.Text;
         icon_state = "young_guard";
         icon_living = "young_guard";
         icon_dead = "young_guard_dead";
@@ -12598,8 +12599,8 @@ public partial class mob_living_basic_spider_growing_young_guard
     public mob_living_basic_spider_growing_young_guard()
     {
         grow_as = typeof(mob_living_basic_spider_giant_guard);
-        name = "young guard spider";
-        desc = "Furry and brown, it looks defenseless. This one has sparkling red eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_guard.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_guard__desc.Text;
         maxHealth = 70;
         health = 70;
         melee_damage_lower = 10;
@@ -12616,8 +12617,8 @@ public partial class mob_living_basic_spider_growing_young_ambush
     public mob_living_basic_spider_growing_young_ambush()
     {
         grow_as = typeof(mob_living_basic_spider_giant_ambush);
-        name = "young ambush spider";
-        desc = "Furry and white, it looks defenseless. This one has sparkling pink eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_ambush.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_ambush__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_ambush";
         icon_dead = "young_ambush_dead";
@@ -12637,8 +12638,8 @@ public partial class mob_living_basic_spider_growing_young_scout
     public mob_living_basic_spider_growing_young_scout()
     {
         grow_as = typeof(mob_living_basic_spider_giant_scout);
-        name = "young scout spider";
-        desc = "Furry and black, it looks defenseless. This one has sparkling blue eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_scout.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_scout__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_scout";
         icon_dead = "young_scout_dead";
@@ -12661,8 +12662,8 @@ public partial class mob_living_basic_spider_growing_young_hunter : mob_living_b
     public mob_living_basic_spider_growing_young_hunter()
     {
         grow_as = typeof(mob_living_basic_spider_giant_hunter);
-        name = "young hunter spider";
-        desc = "Furry and black, it looks defenseless. This one has sparkling purple eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_hunter.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_hunter__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_hunter";
         icon_dead = "young_hunter_dead";
@@ -12683,8 +12684,8 @@ public partial class mob_living_basic_spider_growing_young_nurse
     public mob_living_basic_spider_growing_young_nurse()
     {
         grow_as = typeof(mob_living_basic_spider_giant_nurse);
-        name = "young nurse spider";
-        desc = "Furry and black, it looks defenseless. This one has sparkling green eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_nurse.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_nurse__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_nurse";
         icon_dead = "young_nurse_dead";
@@ -12706,8 +12707,8 @@ public partial class mob_living_basic_spider_growing_young_tangle
     public mob_living_basic_spider_growing_young_tangle()
     {
         grow_as = typeof(mob_living_basic_spider_giant_tangle);
-        name = "young tangle spider";
-        desc = "Furry and brown, it looks defenseless. This one has dim brown eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_tangle.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_tangle__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_tangle";
         icon_dead = "young_tangle_dead";
@@ -12731,8 +12732,8 @@ public partial class mob_living_basic_spider_growing_young_tank
     public mob_living_basic_spider_growing_young_tank()
     {
         grow_as = typeof(mob_living_basic_spider_giant_tank);
-        name = "young tank spider";
-        desc = "Furry and purple, it looks defenseless. This one has dim yellow eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_tank.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_tank__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_tank";
         icon_dead = "young_tank_dead";
@@ -12759,8 +12760,8 @@ public partial class mob_living_basic_spider_growing_young_breacher
     public mob_living_basic_spider_growing_young_breacher()
     {
         grow_as = typeof(mob_living_basic_spider_giant_breacher);
-        name = "young breacher spider";
-        desc = "Furry and beige, it looks defenseless. This one has dim red eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_breacher.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_breacher__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_breacher";
         icon_dead = "young_breacher_dead";
@@ -12780,8 +12781,8 @@ public partial class mob_living_basic_spider_growing_young_midwife
     public mob_living_basic_spider_growing_young_midwife()
     {
         grow_as = typeof(mob_living_basic_spider_giant_midwife);
-        name = "young broodmother spider";
-        desc = "Furry and black, it looks defenseless. This one has scintillating green eyes. Might also be hiding a real knife somewhere.";
+        name = Tt.mob_living_basic_spider_growing_young_midwife.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_midwife__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_midwife";
         icon_dead = "young_midwife_dead";
@@ -12803,8 +12804,8 @@ public partial class mob_living_basic_spider_growing_young_viper : mob_living_ba
     public mob_living_basic_spider_growing_young_viper()
     {
         grow_as = typeof(mob_living_basic_spider_giant_viper);
-        name = "young viper spider";
-        desc = "Furry and black, it looks defenseless. This one has sparkling magenta eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_viper.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_viper__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_viper";
         icon_dead = "young_viper_dead";
@@ -12826,8 +12827,8 @@ public partial class mob_living_basic_spider_growing_young_tarantula
     public mob_living_basic_spider_growing_young_tarantula()
     {
         grow_as = typeof(mob_living_basic_spider_giant_tarantula);
-        name = "young tarantula spider";
-        desc = "Furry and black, it looks defenseless. This one has abyssal red eyes.";
+        name = Tt.mob_living_basic_spider_growing_young_tarantula.Text;
+        desc = Tt.mob_living_basic_spider_growing_young_tarantula__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "young_tarantula";
         icon_dead = "young_tarantula_dead";
@@ -12847,8 +12848,8 @@ public partial class mob_living_basic_spider_maintenance
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider.dm:198
     public mob_living_basic_spider_maintenance()
     {
-        name = "duct spider";
-        desc = "Nanotrasen's imported solution to mice, comes with its own problems.";
+        name = Tt.mob_living_basic_spider_maintenance.Text;
+        desc = Tt.mob_living_basic_spider_maintenance__desc.Text;
         icon_state = "maint_spider";
         icon_living = "maint_spider";
         icon_dead = "maint_spider_dead";
@@ -12882,8 +12883,8 @@ public partial class mob_living_basic_spider_giant
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:9
     public mob_living_basic_spider_giant()
     {
-        name = "giant spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has deep red eyes.";
+        name = Tt.mob_living_basic_spider_giant.Text;
+        desc = Tt.mob_living_basic_spider_giant__desc.Text;
         icon_state = "guard";
         icon_living = "guard";
         icon_dead = "guard_dead";
@@ -12907,8 +12908,8 @@ public partial class mob_living_basic_spider_giant_ambush
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:37
     public mob_living_basic_spider_giant_ambush()
     {
-        name = "ambush spider";
-        desc = "Furry and white, it makes you shudder to look at it. This one has sparkling pink eyes.";
+        name = Tt.mob_living_basic_spider_giant_ambush.Text;
+        desc = Tt.mob_living_basic_spider_giant_ambush__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "ambush";
         icon_living = "ambush";
@@ -12939,8 +12940,8 @@ public partial class mob_living_basic_spider_giant_guard
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:67
     public mob_living_basic_spider_giant_guard()
     {
-        name = "guard spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has deep red eyes.";
+        name = Tt.mob_living_basic_spider_giant_guard.Text;
+        desc = Tt.mob_living_basic_spider_giant_guard__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "guard";
         icon_living = "guard";
@@ -12971,8 +12972,8 @@ public partial class mob_living_basic_spider_giant_hunter
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:94
     public mob_living_basic_spider_giant_hunter()
     {
-        name = "hunter spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes.";
+        name = Tt.mob_living_basic_spider_giant_hunter.Text;
+        desc = Tt.mob_living_basic_spider_giant_hunter__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "hunter";
         icon_living = "hunter";
@@ -12995,7 +12996,7 @@ public partial class mob_living_basic_spider_giant_hunter_ice : mob_living_basic
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:493
     public mob_living_basic_spider_giant_hunter_ice()
     {
-        name = "giant ice spider";
+        name = Tt.mob_living_basic_spider_giant_hunter_ice.Text;
         minimum_survivable_temperature = 0;
         maximum_survivable_temperature = 1500;
         poison_type = typeof(datum_reagent_consumable_frostoil);
@@ -13019,12 +13020,12 @@ public partial class mob_living_basic_spider_giant_hunter_scrawny : mob_living_b
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:509
     public mob_living_basic_spider_giant_hunter_scrawny()
     {
-        name = "scrawny spider";
+        name = Tt.mob_living_basic_spider_giant_hunter_scrawny.Text;
         health = 60;
         maxHealth = 60;
         melee_damage_lower = 5;
         melee_damage_upper = 10;
-        desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes, and looks abnormally thin and frail.";
+        desc = Tt.mob_living_basic_spider_giant_hunter_scrawny__desc.Text;
         menu_description = "Fast spider variant specializing in catching running prey and toxin injection, but has less damage than a normal hunter spider at the cost of a little more health.";
         ai_controller = typeof(datum_ai_controller_basic_controller_giant_spider_weak);
     }
@@ -13037,8 +13038,8 @@ public partial class mob_living_basic_spider_giant_scout
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:119
     public mob_living_basic_spider_giant_scout()
     {
-        name = "scout spider";
-        desc = "Furry and blueish black, it makes you shudder to look at it. This one has sparkling blue eyes.";
+        name = Tt.mob_living_basic_spider_giant_scout.Text;
+        desc = Tt.mob_living_basic_spider_giant_scout__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "scout";
         icon_living = "scout";
@@ -13071,8 +13072,8 @@ public partial class mob_living_basic_spider_giant_nurse
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:150
     public mob_living_basic_spider_giant_nurse()
     {
-        name = "nurse spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has brilliant green eyes.";
+        name = Tt.mob_living_basic_spider_giant_nurse.Text;
+        desc = Tt.mob_living_basic_spider_giant_nurse__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "nurse";
         icon_living = "nurse";
@@ -13104,7 +13105,7 @@ public partial class mob_living_basic_spider_giant_nurse_ice : mob_living_basic_
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:479
     public mob_living_basic_spider_giant_nurse_ice()
     {
-        name = "giant ice spider";
+        name = Tt.mob_living_basic_spider_giant_nurse_ice.Text;
         minimum_survivable_temperature = 0;
         maximum_survivable_temperature = 1500;
         poison_type = typeof(datum_reagent_consumable_frostoil);
@@ -13127,10 +13128,10 @@ public partial class mob_living_basic_spider_giant_nurse_scrawny : mob_living_ba
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:542
     public mob_living_basic_spider_giant_nurse_scrawny()
     {
-        name = "scrawny nurse spider";
+        name = Tt.mob_living_basic_spider_giant_nurse_scrawny.Text;
         health = 30;
         maxHealth = 30;
-        desc = "Furry and black, it makes you shudder to look at it. This one has brilliant green eyes, and looks abnormally thin and frail.";
+        desc = Tt.mob_living_basic_spider_giant_nurse_scrawny__desc.Text;
         menu_description = "Weaker version of the nurse spider, specializing in healing their brethren and placing webbings very swiftly, but has very low amount of health and deals low damage.";
         ai_controller = typeof(datum_ai_controller_basic_controller_giant_spider_weak);
     }
@@ -13143,8 +13144,8 @@ public partial class mob_living_basic_spider_giant_tangle
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:192
     public mob_living_basic_spider_giant_tangle()
     {
-        name = "tangle spider";
-        desc = "Furry and brown, it makes you shudder to look at it. This one has dim brown eyes.";
+        name = Tt.mob_living_basic_spider_giant_tangle.Text;
+        desc = Tt.mob_living_basic_spider_giant_tangle__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "tangle";
         icon_living = "tangle";
@@ -13180,8 +13181,8 @@ public partial class mob_living_basic_spider_giant_tank
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:249
     public mob_living_basic_spider_giant_tank()
     {
-        name = "tank spider";
-        desc = "Furry and Purple with a white top, it makes you shudder to look at it. This one has bright yellow eyes.";
+        name = Tt.mob_living_basic_spider_giant_tank.Text;
+        desc = Tt.mob_living_basic_spider_giant_tank__desc.Text;
         icon_state = "tank";
         icon_living = "tank";
         icon_dead = "tank_dead";
@@ -13210,8 +13211,8 @@ public partial class mob_living_basic_spider_giant_breacher
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:299
     public mob_living_basic_spider_giant_breacher()
     {
-        name = "breacher spider";
-        desc = "Furry and light brown with dark brown and red highlights, it makes you shudder to look at it. This one has bright red eyes.";
+        name = Tt.mob_living_basic_spider_giant_breacher.Text;
+        desc = Tt.mob_living_basic_spider_giant_breacher__desc.Text;
         icon_state = "breacher";
         icon_living = "breacher";
         icon_dead = "breacher_dead";
@@ -13247,12 +13248,12 @@ public partial class mob_living_basic_spider_giant_tarantula_scrawny : mob_livin
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:525
     public mob_living_basic_spider_giant_tarantula_scrawny()
     {
-        name = "scrawny tarantula";
+        name = Tt.mob_living_basic_spider_giant_tarantula_scrawny.Text;
         health = 150;
         maxHealth = 150;
         melee_damage_lower = 20;
         melee_damage_upper = 25;
-        desc = "Furry and black, it makes you shudder to look at it. This one has abyssal red eyes, and looks abnormally thin and frail.";
+        desc = Tt.mob_living_basic_spider_giant_tarantula_scrawny__desc.Text;
         menu_description = "A weaker variant of the tarantula with reduced amount of health and damage, very slow when not on webbing. It also has a charge ability to close distance with a target after a small windup.";
         ai_controller = typeof(datum_ai_controller_basic_controller_giant_spider_weak);
     }
@@ -13265,8 +13266,8 @@ public partial class mob_living_basic_spider_giant_viper
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:390
     public mob_living_basic_spider_giant_viper()
     {
-        name = "viper spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has effervescent purple eyes.";
+        name = Tt.mob_living_basic_spider_giant_viper.Text;
+        desc = Tt.mob_living_basic_spider_giant_viper__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "viper";
         icon_living = "viper";
@@ -13298,8 +13299,8 @@ public partial class mob_living_basic_spider_giant_viper_wizard
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:555
     public mob_living_basic_spider_giant_viper_wizard()
     {
-        name = "water spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has effervescent orange eyes.";
+        name = Tt.mob_living_basic_spider_giant_viper_wizard.Text;
+        desc = Tt.mob_living_basic_spider_giant_viper_wizard__desc.Text;
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "water";
         icon_living = "water";
@@ -13328,8 +13329,8 @@ public partial class mob_living_basic_spider_giant_midwife
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:423
     public mob_living_basic_spider_giant_midwife()
     {
-        name = "broodmother spider";
-        desc = "Furry and black, it makes you shudder to look at it. This one has scintillating green eyes. Might also be hiding a real knife somewhere.";
+        name = Tt.mob_living_basic_spider_giant_midwife.Text;
+        desc = Tt.mob_living_basic_spider_giant_midwife__desc.Text;
         gender = "female";
         icon = Dm.resource("icons/mob/simple/arachnoid.dmi");
         icon_state = "midwife";
@@ -13362,7 +13363,7 @@ public partial class mob_living_basic_spider_giant_ice : mob_living_basic_spider
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:465
     public mob_living_basic_spider_giant_ice()
     {
-        name = "giant ice spider";
+        name = Tt.mob_living_basic_spider_giant_ice.Text;
         minimum_survivable_temperature = 0;
         maximum_survivable_temperature = 1500;
         color = "#72e4fa";
@@ -13385,9 +13386,9 @@ public partial class mob_living_basic_spider_giant_sgt_araneus
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:583
     public mob_living_basic_spider_giant_sgt_araneus()
     {
-        name = "Sergeant Araneus";
+        name = Tt.mob_living_basic_spider_giant_sgt_araneus.Text;
         real_name = "Sergeant Araneus";
-        desc = "A fierce companion of the Head of Security, this spider has been carefully trained by Nanotrasen specialists. Its beady, staring eyes send shivers down your spine.";
+        desc = Tt.mob_living_basic_spider_giant_sgt_araneus__desc.Text;
         gold_core_spawnable = 0;
         maxHealth = 250;
         health = 250;
@@ -13411,8 +13412,8 @@ public partial class mob_living_basic_spider_robot
     // tg: code/modules/research/gizmo/gizmodes/gizbad.dm:40
     public mob_living_basic_spider_robot()
     {
-        name = "robot spider";
-        desc = "Beep boop, the robot spider said.";
+        name = Tt.mob_living_basic_spider_robot.Text;
+        desc = Tt.mob_living_basic_spider_robot__desc.Text;
         icon_state = "robot";
         mob_biotypes = 36;
         speed = 5;
@@ -13432,8 +13433,8 @@ public partial class mob_living_basic_statue
     // tg: code/modules/mob/living/basic/space_fauna/statue/statue.dm:4
     public mob_living_basic_statue()
     {
-        name = "statue";
-        desc = "An incredibly lifelike marble carving. Its eyes seem to follow you...";
+        name = Tt.mob_living_basic_statue.Text;
+        desc = Tt.mob_living_basic_statue__desc.Text;
         icon = Dm.resource("icons/obj/art/statue.dmi");
         icon_state = "human_male";
         icon_living = "human_male";
@@ -13494,8 +13495,8 @@ public partial class mob_living_basic_statue_mannequin
     // tg: code/modules/mob/living/basic/space_fauna/statue/mannequin.dm:2
     public mob_living_basic_statue_mannequin()
     {
-        name = "mannequin";
-        desc = "Oh, so this is a dress-up game now.";
+        name = Tt.mob_living_basic_statue_mannequin.Text;
+        desc = Tt.mob_living_basic_statue_mannequin__desc.Text;
         icon = Dm.resource("icons/mob/human/mannequin.dmi");
         icon_state = "mannequin_wood_male";
         icon_living = "mannequin_wood_male";
@@ -13517,8 +13518,8 @@ public partial class mob_living_basic_statue_mannequin_suspicious : mob_living_b
     // tg: code/modules/mob/living/basic/space_fauna/statue/mannequin.dm:41
     public mob_living_basic_statue_mannequin_suspicious()
     {
-        name = "mannequin?";
-        desc = "Their eyes follow you.";
+        name = Tt.mob_living_basic_statue_mannequin_suspicious.Text;
+        desc = Tt.mob_living_basic_statue_mannequin_suspicious__desc.Text;
         health = 1500;
         maxHealth = 1500;
         ai_controller = typeof(datum_ai_controller_basic_controller_suspicious_mannequin);
@@ -13532,8 +13533,8 @@ public partial class mob_living_basic_statue_frosty
     // tg: code/modules/mob/living/basic/space_fauna/statue/statue.dm:142
     public mob_living_basic_statue_frosty()
     {
-        name = "Frosty";
-        desc = "Just a snowman. Just a snowman. Oh god, it's just a snowman.";
+        name = Tt.mob_living_basic_statue_frosty.Text;
+        desc = Tt.mob_living_basic_statue_frosty__desc.Text;
         icon_dead = "snowman";
         icon_living = "snowman";
         icon_state = "snowman";
@@ -13560,8 +13561,8 @@ public partial class mob_living_basic_wumborian_fugu
     // tg: code/modules/mob/living/basic/space_fauna/wumborian_fugu/wumborian_fugu.dm:9
     public mob_living_basic_wumborian_fugu()
     {
-        name = "wumborian fugu";
-        desc = "The wumborian fugu rapidly increases its body mass in order to ward off its prey. Great care should be taken to avoid it while it's in this state as it is nearly invincible, but it cannot maintain its form forever.";
+        name = Tt.mob_living_basic_wumborian_fugu.Text;
+        desc = Tt.mob_living_basic_wumborian_fugu__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/64x64megafauna.dmi");
         icon_state = "Fugu0";
         icon_living = "Fugu0";
@@ -13616,8 +13617,8 @@ public partial class mob_living_basic_stoat
     // tg: code/modules/mob/living/basic/stoats/stoat.dm:2
     public mob_living_basic_stoat()
     {
-        name = "stoat";
-        desc = "A natural born vermin exterminator... a janitor's best friend.";
+        name = Tt.mob_living_basic_stoat.Text;
+        desc = Tt.mob_living_basic_stoat__desc.Text;
         icon_state = "stoat";
         icon_living = "stoat";
         icon_dead = "stoat_dead";
@@ -13657,9 +13658,9 @@ public partial class mob_living_basic_stoat_kit
     // tg: code/modules/mob/living/basic/stoats/stoat.dm:76
     public mob_living_basic_stoat_kit()
     {
-        name = Dm.text("\\improper stoat kit");
+        name = Tt.mob_living_basic_stoat_kit.Text;
         real_name = "stoat";
-        desc = "An apex predator, but friend-shaped, and tiny...";
+        desc = Tt.mob_living_basic_stoat_kit__desc.Text;
         icon_state = "kit_stoat";
         icon_living = "kit_stoat";
         icon_dead = "kit_stoat_dead";
@@ -13678,8 +13679,8 @@ public partial class mob_living_basic_viscerator
     // tg: code/modules/mob/living/basic/trooper/syndicate.dm:217
     public mob_living_basic_viscerator()
     {
-        name = "viscerator";
-        desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations.";
+        name = Tt.mob_living_basic_viscerator.Text;
+        desc = Tt.mob_living_basic_viscerator__desc.Text;
         icon_state = "viscerator_attack";
         icon_living = "viscerator_attack";
         density = 0;
@@ -13732,8 +13733,8 @@ public partial class mob_living_basic_turtle
     // tg: code/modules/mob/living/basic/turtle/turtle.dm:9
     public mob_living_basic_turtle()
     {
-        name = "turtle";
-        desc = "Dog.";
+        name = Tt.mob_living_basic_turtle.Text;
+        desc = Tt.mob_living_basic_turtle__desc.Text;
         icon_state = "turtle";
         icon_living = "turtle";
         icon_dead = "turtle_dead";
@@ -13768,8 +13769,8 @@ public partial class mob_living_basic_axolotl
     // tg: code/modules/mob/living/basic/vermin/axolotl.dm:2
     public mob_living_basic_axolotl()
     {
-        name = "axolotl";
-        desc = "Quite the colorful amphibian!";
+        name = Tt.mob_living_basic_axolotl.Text;
+        desc = Tt.mob_living_basic_axolotl__desc.Text;
         icon_state = "axolotl";
         icon_living = "axolotl";
         icon_dead = "axolotl_dead";
@@ -13811,8 +13812,8 @@ public partial class mob_living_basic_butterfly
     // tg: code/modules/mob/living/basic/vermin/butterfly.dm:2
     public mob_living_basic_butterfly()
     {
-        name = "butterfly";
-        desc = "A colorful butterfly, how'd it get up here?";
+        name = Tt.mob_living_basic_butterfly.Text;
+        desc = Tt.mob_living_basic_butterfly__desc.Text;
         icon_state = "butterfly";
         icon_living = "butterfly";
         icon_dead = "butterfly_dead";
@@ -13865,7 +13866,7 @@ public partial class mob_living_basic_butterfly_lavaland_temporary
     // tg: code/modules/mob/living/basic/vermin/butterfly.dm:48
     public mob_living_basic_butterfly_lavaland_temporary()
     {
-        name = "strange butterfly";
+        name = Tt.mob_living_basic_butterfly_lavaland_temporary.Text;
         basic_mob_flags = 1;
     }
 }
@@ -13877,8 +13878,8 @@ public partial class mob_living_basic_crab
     // tg: code/modules/mob/living/basic/vermin/crab.dm:3
     public mob_living_basic_crab()
     {
-        name = "crab";
-        desc = "Free crabs!";
+        name = Tt.mob_living_basic_crab.Text;
+        desc = Tt.mob_living_basic_crab__desc.Text;
         icon_state = "crab";
         icon_living = "crab";
         icon_dead = "crab_dead";
@@ -13918,9 +13919,9 @@ public partial class mob_living_basic_crab_coffee : mob_living_basic_crab
     // tg: code/modules/mob/living/basic/vermin/crab.dm:42
     public mob_living_basic_crab_coffee()
     {
-        name = "Coffee";
+        name = Tt.mob_living_basic_crab_coffee.Text;
         real_name = "Coffee";
-        desc = "It's Coffee, the other pet!";
+        desc = Tt.mob_living_basic_crab_coffee__desc.Text;
         gender = "female";
         gold_core_spawnable = 0;
     }
@@ -13933,7 +13934,7 @@ public partial class mob_living_basic_crab_jon : mob_living_basic_crab
     // tg: code/modules/mob/living/basic/vermin/crab.dm:49
     public mob_living_basic_crab_jon()
     {
-        name = "Jon";
+        name = Tt.mob_living_basic_crab_jon.Text;
         real_name = "Jon";
         gold_core_spawnable = 0;
     }
@@ -13946,9 +13947,9 @@ public partial class mob_living_basic_crab_evil : mob_living_basic_crab
     // tg: code/modules/mob/living/basic/vermin/crab.dm:54
     public mob_living_basic_crab_evil()
     {
-        name = "Evil Crab";
+        name = Tt.mob_living_basic_crab_evil.Text;
         real_name = "Evil Crab";
-        desc = "Unnerving, isn't it? It has to be planning something nefarious...";
+        desc = Tt.mob_living_basic_crab_evil__desc.Text;
         icon_state = "evilcrab";
         icon_living = "evilcrab";
         icon_dead = "evilcrab_dead";
@@ -13963,7 +13964,7 @@ public partial class mob_living_basic_crab_evil_kreb : mob_living_basic_crab_evi
     // tg: code/modules/mob/living/basic/vermin/crab.dm:72
     public mob_living_basic_crab_evil_kreb()
     {
-        name = "Evil Kreb";
+        name = Tt.mob_living_basic_crab_evil_kreb.Text;
         real_name = "Evil Kreb";
         icon_state = "evilkreb";
         icon_living = "evilkreb";
@@ -13979,8 +13980,8 @@ public partial class mob_living_basic_crab_kreb : mob_living_basic_crab
     // tg: code/modules/mob/living/basic/vermin/crab.dm:63
     public mob_living_basic_crab_kreb()
     {
-        name = "Kreb";
-        desc = "This is a real crab. The other crabs are simply gubbucks in disguise!";
+        name = Tt.mob_living_basic_crab_kreb.Text;
+        desc = Tt.mob_living_basic_crab_kreb__desc.Text;
         real_name = "Kreb";
         icon_state = "kreb";
         icon_living = "kreb";
@@ -14001,8 +14002,8 @@ public partial class mob_living_basic_frog
     // tg: code/modules/mob/living/basic/vermin/frog.dm:2
     public mob_living_basic_frog()
     {
-        name = "frog";
-        desc = "They seem a little sad.";
+        name = Tt.mob_living_basic_frog.Text;
+        desc = Tt.mob_living_basic_frog__desc.Text;
         icon_state = "frog";
         icon_living = "frog";
         icon_dead = "frog_dead";
@@ -14054,8 +14055,8 @@ public partial class mob_living_basic_frog_rare : mob_living_basic_frog
     // tg: code/modules/mob/living/basic/vermin/frog.dm:75
     public mob_living_basic_frog_rare()
     {
-        name = "rare frog";
-        desc = "They seem a little smug.";
+        name = Tt.mob_living_basic_frog_rare.Text;
+        desc = Tt.mob_living_basic_frog_rare__desc.Text;
         icon_state = "rare_frog";
         icon_living = "rare_frog";
         icon_dead = "rare_frog_dead";
@@ -14079,8 +14080,8 @@ public partial class mob_living_basic_frog_crazy : mob_living_basic_frog
     // tg: code/modules/mob/living/basic/vermin/frog.dm:87
     public mob_living_basic_frog_crazy()
     {
-        name = "trash frog";
-        desc = "They seem a little mad.";
+        name = Tt.mob_living_basic_frog_crazy.Text;
+        desc = Tt.mob_living_basic_frog_crazy__desc.Text;
         icon_state = "frog_trash";
         icon_living = "frog_trash";
         icon_dead = "frog_trash_dead";
@@ -14102,8 +14103,8 @@ public partial class mob_living_basic_frog_crazy_rare : mob_living_basic_frog_cr
     // tg: code/modules/mob/living/basic/vermin/frog.dm:102
     public mob_living_basic_frog_crazy_rare()
     {
-        name = "crazy frog";
-        desc = "They look hopping mad.";
+        name = Tt.mob_living_basic_frog_crazy_rare.Text;
+        desc = Tt.mob_living_basic_frog_crazy_rare__desc.Text;
         icon_state = "rare_frog_trash";
         icon_living = "rare_frog_trash";
         icon_dead = "rare_frog_trash_dead";
@@ -14127,8 +14128,8 @@ public partial class mob_living_basic_frog_icemoon_facility : mob_living_basic_f
     // tg: code/modules/mob/living/basic/vermin/frog.dm:114
     public mob_living_basic_frog_icemoon_facility()
     {
-        name = "Peter Jr.";
-        desc = "They seem a little cold.";
+        name = Tt.mob_living_basic_frog_icemoon_facility.Text;
+        desc = Tt.mob_living_basic_frog_icemoon_facility__desc.Text;
         minimum_survivable_temperature = 175;
         pressure_resistance = 200;
         gold_core_spawnable = 0;
@@ -14149,8 +14150,8 @@ public partial class mob_living_basic_frog_icemoon_facility_crazy : mob_living_b
     // tg: code/modules/mob/living/basic/vermin/frog.dm:122
     public mob_living_basic_frog_icemoon_facility_crazy()
     {
-        name = "Crazy Pete";
-        desc = "The cold is really getting to him.";
+        name = Tt.mob_living_basic_frog_icemoon_facility_crazy.Text;
+        desc = Tt.mob_living_basic_frog_icemoon_facility_crazy__desc.Text;
         icon_state = "frog_trash";
         icon_living = "frog_trash";
         icon_dead = "frog_trash_dead";
@@ -14167,8 +14168,8 @@ public partial class mob_living_basic_frog_suicide
     // tg: code/modules/mob/living/basic/vermin/frog.dm:132
     public mob_living_basic_frog_suicide()
     {
-        name = "suicide frog";
-        desc = "Driven by sheer will.";
+        name = Tt.mob_living_basic_frog_suicide.Text;
+        desc = Tt.mob_living_basic_frog_suicide__desc.Text;
         icon_state = "frog_trash";
         icon_living = "frog_trash";
         icon_dead = "frog_trash_dead";
@@ -14186,8 +14187,8 @@ public partial class mob_living_basic_lizard
     // tg: code/modules/mob/living/basic/vermin/lizard.dm:8
     public mob_living_basic_lizard()
     {
-        name = "Lizard";
-        desc = "A cute tiny lizard.";
+        name = Tt.mob_living_basic_lizard.Text;
+        desc = Tt.mob_living_basic_lizard__desc.Text;
         icon_state = "lizard";
         icon_living = "lizard";
         icon_dead = "lizard_dead";
@@ -14235,8 +14236,8 @@ public partial class mob_living_basic_lizard_space : mob_living_basic_lizard
     // tg: code/modules/mob/living/basic/vermin/lizard.dm:80
     public mob_living_basic_lizard_space()
     {
-        name = "Space Lizard";
-        desc = "A cute tiny lizard with a tiny space helmet.";
+        name = Tt.mob_living_basic_lizard_space.Text;
+        desc = Tt.mob_living_basic_lizard_space__desc.Text;
         icon_state = "lizard_space";
         icon_living = "lizard_space";
         unsuitable_atmos_damage = 0;
@@ -14252,8 +14253,8 @@ public partial class mob_living_basic_lizard_wags_his_tail : mob_living_basic_li
     // tg: code/modules/mob/living/basic/vermin/lizard.dm:90
     public mob_living_basic_lizard_wags_his_tail()
     {
-        name = "Wags-His-Tail";
-        desc = "The janitorial department's trusty pet lizard.";
+        name = Tt.mob_living_basic_lizard_wags_his_tail.Text;
+        desc = Tt.mob_living_basic_lizard_wags_his_tail__desc.Text;
     }
 }
 
@@ -14264,8 +14265,8 @@ public partial class mob_living_basic_lizard_eats_the_roaches : mob_living_basic
     // tg: code/modules/mob/living/basic/vermin/lizard.dm:95
     public mob_living_basic_lizard_eats_the_roaches()
     {
-        name = "Eats-The-Roaches";
-        desc = "The janitorial department's less trusty pet lizard.";
+        name = Tt.mob_living_basic_lizard_eats_the_roaches.Text;
+        desc = Tt.mob_living_basic_lizard_eats_the_roaches__desc.Text;
     }
 }
 
@@ -14280,8 +14281,8 @@ public partial class mob_living_basic_mouse
     // tg: code/modules/mob/living/basic/vermin/mouse.dm:2
     public mob_living_basic_mouse()
     {
-        name = "mouse";
-        desc = "This cute little guy just loves the taste of insulated electrical cables. Isn't he adorable?";
+        name = Tt.mob_living_basic_mouse.Text;
+        desc = Tt.mob_living_basic_mouse__desc.Text;
         icon_state = "mouse_gray";
         icon_living = "mouse_gray";
         icon_dead = "mouse_gray_dead";
@@ -14358,8 +14359,8 @@ public partial class mob_living_basic_mouse_brown_tom
     // tg: code/modules/mob/living/basic/vermin/mouse.dm:292
     public mob_living_basic_mouse_brown_tom()
     {
-        name = "Tom";
-        desc = "Jerry the cat is not amused.";
+        name = Tt.mob_living_basic_mouse_brown_tom.Text;
+        desc = Tt.mob_living_basic_mouse_brown_tom__desc.Text;
         response_help_continuous = "pets";
         response_help_simple = "pet";
         response_disarm_continuous = "gently pushes aside";
@@ -14378,8 +14379,8 @@ public partial class mob_living_basic_mouse_rat
     // tg: code/modules/mob/living/basic/vermin/mouse.dm:317
     public mob_living_basic_mouse_rat()
     {
-        name = "rat";
-        desc = "They're a nasty, ugly, evil, disease-ridden rodent with anger issues.";
+        name = Tt.mob_living_basic_mouse_rat.Text;
+        desc = Tt.mob_living_basic_mouse_rat__desc.Text;
         gold_core_spawnable = 1;
         melee_damage_lower = 3;
         melee_damage_upper = 5;
@@ -14397,8 +14398,8 @@ public partial class mob_living_basic_bat
     // tg: code/modules/mob/living/basic/vermin/space_bat.dm:2
     public mob_living_basic_bat()
     {
-        name = "Space Bat";
-        desc = "A rare breed of bat which roosts in spaceships, probably not vampiric.";
+        name = Tt.mob_living_basic_bat.Text;
+        desc = Tt.mob_living_basic_bat__desc.Text;
         icon_state = "bat";
         icon_living = "bat";
         icon_dead = "bat_dead";
@@ -14445,8 +14446,8 @@ public partial class mob_living_basic_cockroach
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:2
     public mob_living_basic_cockroach()
     {
-        name = "cockroach";
-        desc = "This station is just crawling with bugs.";
+        name = Tt.mob_living_basic_cockroach.Text;
+        desc = Tt.mob_living_basic_cockroach__desc.Text;
         icon_state = "cockroach";
         icon_dead = "cockroach_no_animation";
         density = 0;
@@ -14489,9 +14490,9 @@ public partial class mob_living_basic_cockroach_sewer : mob_living_basic_cockroa
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:80
     public mob_living_basic_cockroach_sewer()
     {
-        name = "sewer roach";
+        name = Tt.mob_living_basic_cockroach_sewer.Text;
         icon_state = "cockroach_sewer";
-        desc = "This bug has a really bad attitude.";
+        desc = Tt.mob_living_basic_cockroach_sewer__desc.Text;
         health = 2;
         maxHealth = 2;
         melee_damage_lower = 2;
@@ -14511,8 +14512,8 @@ public partial class mob_living_basic_cockroach_bloodroach
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:94
     public mob_living_basic_cockroach_bloodroach()
     {
-        name = "bloodroach";
-        desc = "This cockroach has gorged itself on maintenance blood, and has a glistening red sheen to its fatty carapace. Incredibly disgusting.";
+        name = Tt.mob_living_basic_cockroach_bloodroach.Text;
+        desc = Tt.mob_living_basic_cockroach_bloodroach__desc.Text;
         icon_state = "bloodroach";
         icon_dead = "bloodroach_no_animation";
         health = 3;
@@ -14527,8 +14528,8 @@ public partial class mob_living_basic_cockroach_hauberoach
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:120
     public mob_living_basic_cockroach_hauberoach()
     {
-        name = "hauberoach";
-        desc = "Is that cockroach wearing a tiny yet immaculate replica 19th century Prussian spiked helmet? ...Is that a bad thing?";
+        name = Tt.mob_living_basic_cockroach_hauberoach.Text;
+        desc = Tt.mob_living_basic_cockroach_hauberoach__desc.Text;
         icon_state = "hauberoach";
         attack_verb_continuous = "rams its spike into";
         attack_verb_simple = "ram your spike into";
@@ -14560,8 +14561,8 @@ public partial class mob_living_basic_cockroach_hauberoach_imperial : mob_living
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:161
     public mob_living_basic_cockroach_hauberoach_imperial()
     {
-        name = "imperial hauberoach";
-        desc = "This cockroach seems to have found employment as a professional royal guard.";
+        name = Tt.mob_living_basic_cockroach_hauberoach_imperial.Text;
+        desc = Tt.mob_living_basic_cockroach_hauberoach_imperial__desc.Text;
         health = 2;
         maxHealth = 2;
         melee_damage_lower = 3;
@@ -14582,8 +14583,8 @@ public partial class mob_living_basic_cockroach_glockroach
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:173
     public mob_living_basic_cockroach_glockroach()
     {
-        name = "glockroach";
-        desc = "HOLY SHIT, THAT COCKROACH HAS A GUN!";
+        name = Tt.mob_living_basic_cockroach_glockroach.Text;
+        desc = Tt.mob_living_basic_cockroach_glockroach__desc.Text;
         icon_state = "glockroach";
         melee_damage_lower = 2.5f;
         melee_damage_upper = 10;
@@ -14609,8 +14610,8 @@ public partial class mob_living_basic_cockroach_glockroach_gang : mob_living_bas
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:211
     public mob_living_basic_cockroach_glockroach_gang()
     {
-        name = "gangroach";
-        desc = "This roach grew up on the wrong side of the streets and has fallen in with the wrong crowd.";
+        name = Tt.mob_living_basic_cockroach_glockroach_gang.Text;
+        desc = Tt.mob_living_basic_cockroach_glockroach_gang__desc.Text;
         icon_state = "glockroach_sewer";
         health = 2;
         maxHealth = 2;
@@ -14626,8 +14627,8 @@ public partial class mob_living_basic_cockroach_glockroach_mobroach : mob_living
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:230
     public mob_living_basic_cockroach_glockroach_mobroach()
     {
-        name = "mobroach";
-        desc = "WE'RE FUCKED, THAT COCKROACH HAS A TOMMYGUN!";
+        name = Tt.mob_living_basic_cockroach_glockroach_mobroach.Text;
+        desc = Tt.mob_living_basic_cockroach_glockroach_mobroach__desc.Text;
         icon_state = "mobroach";
         burst_shots = 4;
         ranged_cooldown = 20;
@@ -14643,8 +14644,8 @@ public partial class mob_living_basic_cockroach_glockroach_mobroach_goon : mob_l
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:240
     public mob_living_basic_cockroach_glockroach_mobroach_goon()
     {
-        name = "goonroach";
-        desc = "You got it, boss.";
+        name = Tt.mob_living_basic_cockroach_glockroach_mobroach_goon.Text;
+        desc = Tt.mob_living_basic_cockroach_glockroach_mobroach_goon__desc.Text;
         icon_state = "mobroach_sewer";
         health = 2;
         maxHealth = 2;
@@ -14660,8 +14661,8 @@ public partial class mob_living_basic_mothroach
     // tg: code/modules/mob/living/basic/vermin/mothroach/mothroach.dm:2
     public mob_living_basic_mothroach()
     {
-        name = "mothroach";
-        desc = "This is the adorable by-product of multiple attempts at genetically mixing mothpeople with cockroaches.";
+        name = Tt.mob_living_basic_mothroach.Text;
+        desc = Tt.mob_living_basic_mothroach__desc.Text;
         icon_state = "mothroach";
         icon_living = "mothroach";
         icon_dead = "mothroach_dead";
@@ -14706,8 +14707,8 @@ public partial class mob_living_basic_mothroach_bar : mob_living_basic_mothroach
     // tg: code/modules/mob/living/basic/vermin/mothroach/mothroach.dm:81
     public mob_living_basic_mothroach_bar()
     {
-        name = "mothroach bartender";
-        desc = "A mothroach serving drinks. Look at him go.";
+        name = Tt.mob_living_basic_mothroach_bar.Text;
+        desc = Tt.mob_living_basic_mothroach_bar__desc.Text;
         icon_state = "barroach";
         icon_living = "barroach";
         icon_dead = "barroach_dead";

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_bodypart;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,8 +87,8 @@ public partial class obj_item_bodypart_head_robot
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:385
     public obj_item_bodypart_head_robot()
     {
-        name = "cyborg head";
-        desc = "A standard reinforced braincase, with spine-plugged neural socket and sensor gimbals.";
+        name = Tt.obj_item_bodypart_head_robot.Text;
+        desc = Tt.obj_item_bodypart_head_robot__desc.Text;
         inhand_icon_state = "buildpipe";
         icon_static = Dm.resource("icons/mob/augmentation/augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/augments.dmi");
@@ -562,8 +563,8 @@ public partial class obj_item_bodypart_leg_left_ghetto
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:54
     public obj_item_bodypart_leg_left_ghetto()
     {
-        name = "left peg leg";
-        desc = "Fashioned from what looks suspiciously like a table leg, this peg leg brings a whole new meaning to 'dining on the go.' It's a bit wobbly and creaks ominously with every step, but at least you can claim to have the most well-balanced diet on the seven seas.";
+        name = Tt.obj_item_bodypart_leg_left_ghetto.Text;
+        desc = Tt.obj_item_bodypart_leg_left_ghetto__desc.Text;
         icon = Dm.resource("icons/mob/human/species/ghetto.dmi");
         icon_static = Dm.resource("icons/mob/human/species/ghetto.dmi");
         limb_id = "peg";
@@ -596,8 +597,8 @@ public partial class obj_item_bodypart_leg_left_robot
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:98
     public obj_item_bodypart_leg_left_robot()
     {
-        name = "cyborg left leg";
-        desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case.";
+        name = Tt.obj_item_bodypart_leg_left_robot.Text;
+        desc = Tt.obj_item_bodypart_leg_left_robot__desc.Text;
         inhand_icon_state = "buildpipe";
         icon_static = Dm.resource("icons/mob/augmentation/augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/augments.dmi");
@@ -642,8 +643,8 @@ public partial class obj_item_bodypart_leg_left_robot_surplus : obj_item_bodypar
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:538
     public obj_item_bodypart_leg_left_robot_surplus()
     {
-        name = "surplus prosthetic left leg";
-        desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing.";
+        name = Tt.obj_item_bodypart_leg_left_robot_surplus.Text;
+        desc = Tt.obj_item_bodypart_leg_left_robot_surplus__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         brute_modifier = 1;
@@ -664,8 +665,8 @@ public partial class obj_item_bodypart_leg_left_robot_advanced : obj_item_bodypa
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:596
     public obj_item_bodypart_leg_left_robot_advanced()
     {
-        name = "advanced robotic left leg";
-        desc = "An advanced cybernetic leg, capable of greater feats of strength and durability.";
+        name = Tt.obj_item_bodypart_leg_left_robot_advanced.Text;
+        desc = Tt.obj_item_bodypart_leg_left_robot_advanced__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         unarmed_damage_low = 7;
@@ -1065,8 +1066,8 @@ public partial class obj_item_bodypart_leg_right_ghetto
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:78
     public obj_item_bodypart_leg_right_ghetto()
     {
-        name = "right peg leg";
-        desc = "Fashioned from what looks suspiciously like a table leg, this peg leg brings a whole new meaning to 'dining on the go.' It's a bit wobbly and creaks ominously with every step, but at least you can claim to have the most well-balanced diet on the seven seas.";
+        name = Tt.obj_item_bodypart_leg_right_ghetto.Text;
+        desc = Tt.obj_item_bodypart_leg_right_ghetto__desc.Text;
         icon = Dm.resource("icons/mob/human/species/ghetto.dmi");
         icon_static = Dm.resource("icons/mob/human/species/ghetto.dmi");
         limb_id = "peg";
@@ -1099,8 +1100,8 @@ public partial class obj_item_bodypart_leg_right_robot
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:155
     public obj_item_bodypart_leg_right_robot()
     {
-        name = "cyborg right leg";
-        desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case.";
+        name = Tt.obj_item_bodypart_leg_right_robot.Text;
+        desc = Tt.obj_item_bodypart_leg_right_robot__desc.Text;
         inhand_icon_state = "buildpipe";
         icon_static = Dm.resource("icons/mob/augmentation/augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/augments.dmi");
@@ -1145,8 +1146,8 @@ public partial class obj_item_bodypart_leg_right_robot_surplus : obj_item_bodypa
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:553
     public obj_item_bodypart_leg_right_robot_surplus()
     {
-        name = "surplus prosthetic right leg";
-        desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing.";
+        name = Tt.obj_item_bodypart_leg_right_robot_surplus.Text;
+        desc = Tt.obj_item_bodypart_leg_right_robot_surplus__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         brute_modifier = 1;
@@ -1167,8 +1168,8 @@ public partial class obj_item_bodypart_leg_right_robot_advanced : obj_item_bodyp
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:609
     public obj_item_bodypart_leg_right_robot_advanced()
     {
-        name = "advanced robotic right leg";
-        desc = "An advanced cybernetic leg, capable of greater feats of strength and durability.";
+        name = Tt.obj_item_bodypart_leg_right_robot_advanced.Text;
+        desc = Tt.obj_item_bodypart_leg_right_robot_advanced__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         unarmed_damage_low = 7;
@@ -1604,8 +1605,8 @@ public partial class obj_item_bodypart_chest_robot
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:212
     public obj_item_bodypart_chest_robot()
     {
-        name = "cyborg torso";
-        desc = "A heavily reinforced case containing cyborg logic boards, with space for a standard power cell.";
+        name = Tt.obj_item_bodypart_chest_robot.Text;
+        desc = Tt.obj_item_bodypart_chest_robot__desc.Text;
         inhand_icon_state = "buildpipe";
         icon_static = Dm.resource("icons/mob/augmentation/augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/augments.dmi");
@@ -2093,8 +2094,8 @@ public partial class obj_item_bodypart_arm_left_ghetto
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:2
     public obj_item_bodypart_arm_left_ghetto()
     {
-        name = "left peg arm";
-        desc = "A roughly hewn wooden peg replaces where a forearm should be. It's simple and sturdy, clearly made in a hurry with whatever materials were at hand. Despite its crude appearance, it gets the job done.";
+        name = Tt.obj_item_bodypart_arm_left_ghetto.Text;
+        desc = Tt.obj_item_bodypart_arm_left_ghetto__desc.Text;
         icon = Dm.resource("icons/mob/human/species/ghetto.dmi");
         icon_static = Dm.resource("icons/mob/human/species/ghetto.dmi");
         limb_id = "peg";
@@ -2129,8 +2130,8 @@ public partial class obj_item_bodypart_arm_left_robot
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:15
     public obj_item_bodypart_arm_left_robot()
     {
-        name = "cyborg left arm";
-        desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case.";
+        name = Tt.obj_item_bodypart_arm_left_robot.Text;
+        desc = Tt.obj_item_bodypart_arm_left_robot__desc.Text;
         limb_id = "robotic";
         inhand_icon_state = "buildpipe";
         icon = Dm.resource("icons/mob/augmentation/augments.dmi");
@@ -2174,8 +2175,8 @@ public partial class obj_item_bodypart_arm_left_robot_surplus : obj_item_bodypar
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:508
     public obj_item_bodypart_arm_left_robot_surplus()
     {
-        name = "surplus prosthetic left arm";
-        desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing.";
+        name = Tt.obj_item_bodypart_arm_left_robot_surplus.Text;
+        desc = Tt.obj_item_bodypart_arm_left_robot_surplus__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         burn_modifier = 1;
@@ -2196,8 +2197,8 @@ public partial class obj_item_bodypart_arm_left_robot_advanced : obj_item_bodypa
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:570
     public obj_item_bodypart_arm_left_robot_advanced()
     {
-        name = "advanced robotic left arm";
-        desc = "An advanced cybernetic arm, capable of greater feats of strength and durability.";
+        name = Tt.obj_item_bodypart_arm_left_robot_advanced.Text;
+        desc = Tt.obj_item_bodypart_arm_left_robot_advanced__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         unarmed_damage_low = 5;
@@ -2684,8 +2685,8 @@ public partial class obj_item_bodypart_arm_right_ghetto
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:28
     public obj_item_bodypart_arm_right_ghetto()
     {
-        name = "right peg arm";
-        desc = "A roughly hewn wooden peg replaces where a forearm should be. It's simple and sturdy, clearly made in a hurry with whatever materials were at hand. Despite its crude appearance, it gets the job done.";
+        name = Tt.obj_item_bodypart_arm_right_ghetto.Text;
+        desc = Tt.obj_item_bodypart_arm_right_ghetto__desc.Text;
         icon = Dm.resource("icons/mob/human/species/ghetto.dmi");
         icon_static = Dm.resource("icons/mob/human/species/ghetto.dmi");
         limb_id = "peg";
@@ -2720,8 +2721,8 @@ public partial class obj_item_bodypart_arm_right_robot
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:56
     public obj_item_bodypart_arm_right_robot()
     {
-        name = "cyborg right arm";
-        desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case.";
+        name = Tt.obj_item_bodypart_arm_right_robot.Text;
+        desc = Tt.obj_item_bodypart_arm_right_robot__desc.Text;
         inhand_icon_state = "buildpipe";
         icon_static = Dm.resource("icons/mob/augmentation/augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/augments.dmi");
@@ -2765,8 +2766,8 @@ public partial class obj_item_bodypart_arm_right_robot_surplus : obj_item_bodypa
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:523
     public obj_item_bodypart_arm_right_robot_surplus()
     {
-        name = "surplus prosthetic right arm";
-        desc = "A skeletal, robotic limb. Outdated and fragile, but it's still better than nothing.";
+        name = Tt.obj_item_bodypart_arm_right_robot_surplus.Text;
+        desc = Tt.obj_item_bodypart_arm_right_robot_surplus__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/surplus_augments.dmi");
         burn_modifier = 1;
@@ -2787,8 +2788,8 @@ public partial class obj_item_bodypart_arm_right_robot_advanced : obj_item_bodyp
     // tg: code/modules/surgery/bodyparts/robot_bodyparts.dm:583
     public obj_item_bodypart_arm_right_robot_advanced()
     {
-        name = "advanced robotic right arm";
-        desc = "An advanced cybernetic arm, capable of greater feats of strength and durability.";
+        name = Tt.obj_item_bodypart_arm_right_robot_advanced.Text;
+        desc = Tt.obj_item_bodypart_arm_right_robot_advanced__desc.Text;
         icon_static = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         icon = Dm.resource("icons/mob/augmentation/advanced_augments.dmi");
         unarmed_damage_low = 5;

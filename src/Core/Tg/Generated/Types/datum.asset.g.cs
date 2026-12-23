@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_asset;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class datum_asset_spritesheet_batched_decals : datum_asset_sprite
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:268
     public datum_asset_spritesheet_batched_decals()
     {
-        name = "paintable_decals";
+        name = Tt.datum_asset_spritesheet_batched_decals.Text;
         ignore_dir_errors = 1;
     }
 }
@@ -83,7 +84,7 @@ public partial class datum_asset_spritesheet_batched_achievements : datum_asset_
     // tg: code/modules/asset_cache/assets/achievements.dm:2
     public datum_asset_spritesheet_batched_achievements()
     {
-        name = "achievements";
+        name = Tt.datum_asset_spritesheet_batched_achievements.Text;
     }
 }
 
@@ -94,7 +95,7 @@ public partial class datum_asset_spritesheet_batched_bibles : datum_asset_sprite
     // tg: code/modules/asset_cache/assets/bibles.dm:2
     public datum_asset_spritesheet_batched_bibles()
     {
-        name = "bibles";
+        name = Tt.datum_asset_spritesheet_batched_bibles.Text;
     }
 }
 
@@ -107,7 +108,7 @@ public partial class datum_asset_spritesheet_batched_chat : datum_asset_spritesh
     // tg: code/modules/asset_cache/assets/chat.dm:2
     public datum_asset_spritesheet_batched_chat()
     {
-        name = "chat";
+        name = Tt.datum_asset_spritesheet_batched_chat.Text;
     }
 }
 
@@ -118,7 +119,7 @@ public partial class datum_asset_spritesheet_batched_chemmaster : datum_asset_sp
     // tg: code/modules/asset_cache/assets/chemmaster.dm:3
     public datum_asset_spritesheet_batched_chemmaster()
     {
-        name = "chemmaster";
+        name = Tt.datum_asset_spritesheet_batched_chemmaster.Text;
     }
 }
 
@@ -129,7 +130,7 @@ public partial class datum_asset_spritesheet_batched_crafting : datum_asset_spri
     // tg: code/modules/asset_cache/assets/crafting.dm:3
     public datum_asset_spritesheet_batched_crafting()
     {
-        name = "crafting";
+        name = Tt.datum_asset_spritesheet_batched_crafting.Text;
     }
 }
 
@@ -140,7 +141,7 @@ public partial class datum_asset_spritesheet_batched_crafting_cooking : datum_as
     // tg: code/modules/asset_cache/assets/crafting.dm:12
     public datum_asset_spritesheet_batched_crafting_cooking()
     {
-        name = "cooking";
+        name = Tt.datum_asset_spritesheet_batched_crafting_cooking.Text;
     }
 }
 
@@ -151,7 +152,7 @@ public partial class datum_asset_spritesheet_batched_emojipedia : datum_asset_sp
     // tg: code/modules/asset_cache/assets/emojipedia.dm:2
     public datum_asset_spritesheet_batched_emojipedia()
     {
-        name = "emojipedia";
+        name = Tt.datum_asset_spritesheet_batched_emojipedia.Text;
     }
 }
 
@@ -162,7 +163,7 @@ public partial class datum_asset_spritesheet_batched_fish : datum_asset_spritesh
     // tg: code/modules/asset_cache/assets/fish.dm:2
     public datum_asset_spritesheet_batched_fish()
     {
-        name = "fish";
+        name = Tt.datum_asset_spritesheet_batched_fish.Text;
     }
 }
 
@@ -173,7 +174,7 @@ public partial class datum_asset_spritesheet_batched_lights : datum_asset_sprite
     // tg: code/modules/asset_cache/assets/light_templates.dm:2
     public datum_asset_spritesheet_batched_lights()
     {
-        name = "lights";
+        name = Tt.datum_asset_spritesheet_batched_lights.Text;
     }
 }
 
@@ -184,7 +185,7 @@ public partial class datum_asset_spritesheet_batched_mafia : datum_asset_sprites
     // tg: code/modules/asset_cache/assets/mafia.dm:2
     public datum_asset_spritesheet_batched_mafia()
     {
-        name = "mafia";
+        name = Tt.datum_asset_spritesheet_batched_mafia.Text;
     }
 }
 
@@ -195,7 +196,7 @@ public partial class datum_asset_spritesheet_batched_mecha_equipment : datum_ass
     // tg: code/modules/asset_cache/assets/mecha.dm:2
     public datum_asset_spritesheet_batched_mecha_equipment()
     {
-        name = "mecha_equipment";
+        name = Tt.datum_asset_spritesheet_batched_mecha_equipment.Text;
     }
 }
 
@@ -206,7 +207,7 @@ public partial class datum_asset_spritesheet_batched_moods : datum_asset_sprites
     // tg: code/modules/asset_cache/assets/moods.dm:2
     public datum_asset_spritesheet_batched_moods()
     {
-        name = "moods";
+        name = Tt.datum_asset_spritesheet_batched_moods.Text;
     }
 }
 
@@ -217,7 +218,7 @@ public partial class datum_asset_spritesheet_batched_pipes : datum_asset_sprites
     // tg: code/modules/asset_cache/assets/pipes.dm:2
     public datum_asset_spritesheet_batched_pipes()
     {
-        name = "pipes";
+        name = Tt.datum_asset_spritesheet_batched_pipes.Text;
         ignore_dir_errors = 1;
     }
 }
@@ -229,7 +230,7 @@ public partial class datum_asset_spritesheet_batched_plumbing : datum_asset_spri
     // tg: code/modules/asset_cache/assets/plumbing.dm:2
     public datum_asset_spritesheet_batched_plumbing()
     {
-        name = "plumbing-tgui";
+        name = Tt.datum_asset_spritesheet_batched_plumbing.Text;
     }
 }
 
@@ -240,7 +241,7 @@ public partial class datum_asset_spritesheet_batched_rcd : datum_asset_spriteshe
     // tg: code/modules/asset_cache/assets/rcd.dm:2
     public datum_asset_spritesheet_batched_rcd()
     {
-        name = "rcd-tgui";
+        name = Tt.datum_asset_spritesheet_batched_rcd.Text;
     }
 }
 
@@ -251,7 +252,7 @@ public partial class datum_asset_spritesheet_batched_rdd : datum_asset_spriteshe
     // tg: code/modules/asset_cache/assets/rdd.dm:2
     public datum_asset_spritesheet_batched_rdd()
     {
-        name = "rdd";
+        name = Tt.datum_asset_spritesheet_batched_rdd.Text;
     }
 }
 
@@ -262,7 +263,7 @@ public partial class datum_asset_spritesheet_batched_research_designs : datum_as
     // tg: code/modules/asset_cache/assets/research_designs.dm:3
     public datum_asset_spritesheet_batched_research_designs()
     {
-        name = "design";
+        name = Tt.datum_asset_spritesheet_batched_research_designs.Text;
     }
 }
 
@@ -273,7 +274,7 @@ public partial class datum_asset_spritesheet_batched_rtd : datum_asset_spriteshe
     // tg: code/modules/asset_cache/assets/rtd.dm:2
     public datum_asset_spritesheet_batched_rtd()
     {
-        name = "rtd";
+        name = Tt.datum_asset_spritesheet_batched_rtd.Text;
     }
 }
 
@@ -284,7 +285,7 @@ public partial class datum_asset_spritesheet_batched_sheetmaterials : datum_asse
     // tg: code/modules/asset_cache/assets/sheetmaterials.dm:2
     public datum_asset_spritesheet_batched_sheetmaterials()
     {
-        name = "sheetmaterials";
+        name = Tt.datum_asset_spritesheet_batched_sheetmaterials.Text;
     }
 }
 
@@ -295,7 +296,7 @@ public partial class datum_asset_spritesheet_batched_slot_machines : datum_asset
     // tg: code/modules/asset_cache/assets/slot_machines.dm:2
     public datum_asset_spritesheet_batched_slot_machines()
     {
-        name = "slotmachines";
+        name = Tt.datum_asset_spritesheet_batched_slot_machines.Text;
     }
 }
 
@@ -306,7 +307,7 @@ public partial class datum_asset_spritesheet_batched_supplypods : datum_asset_sp
     // tg: code/modules/asset_cache/assets/supplypods.dm:2
     public datum_asset_spritesheet_batched_supplypods()
     {
-        name = "supplypods";
+        name = Tt.datum_asset_spritesheet_batched_supplypods.Text;
     }
 }
 
@@ -317,7 +318,7 @@ public partial class datum_asset_spritesheet_batched_telecomms : datum_asset_spr
     // tg: code/modules/asset_cache/assets/tcomms.dm:2
     public datum_asset_spritesheet_batched_telecomms()
     {
-        name = "tcomms";
+        name = Tt.datum_asset_spritesheet_batched_telecomms.Text;
     }
 }
 
@@ -328,7 +329,7 @@ public partial class datum_asset_spritesheet_batched_vending : datum_asset_sprit
     // tg: code/modules/asset_cache/assets/vending.dm:2
     public datum_asset_spritesheet_batched_vending()
     {
-        name = "vending";
+        name = Tt.datum_asset_spritesheet_batched_vending.Text;
     }
 }
 
@@ -339,7 +340,7 @@ public partial class datum_asset_spritesheet_batched_preferences : datum_asset_s
     // tg: code/modules/client/preferences/assets.dm:3
     public datum_asset_spritesheet_batched_preferences()
     {
-        name = "preferences";
+        name = Tt.datum_asset_spritesheet_batched_preferences.Text;
         early = 1;
     }
 }
@@ -353,7 +354,7 @@ public partial class datum_asset_spritesheet_batched_antagonists : datum_asset_s
     // tg: code/modules/client/preferences/middleware/antags.dm:140
     public datum_asset_spritesheet_batched_antagonists()
     {
-        name = "antagonists";
+        name = Tt.datum_asset_spritesheet_batched_antagonists.Text;
         early = 1;
     }
 
@@ -372,7 +373,7 @@ public partial class datum_asset_spritesheet_batched_species : datum_asset_sprit
     // tg: code/modules/client/preferences/middleware/species.dm:10
     public datum_asset_spritesheet_batched_species()
     {
-        name = "species";
+        name = Tt.datum_asset_spritesheet_batched_species.Text;
         early = 1;
     }
 }
@@ -397,7 +398,7 @@ public partial class datum_asset_json_spawn_menu : datum_asset_json
     // tg: code/modules/admin/spawn_menu.dm:79
     public datum_asset_json_spawn_menu()
     {
-        name = "spawn_menu_atom_data";
+        name = Tt.datum_asset_json_spawn_menu.Text;
     }
 }
 
@@ -408,7 +409,7 @@ public partial class datum_asset_json_spawnpanel : datum_asset_json
     // tg: code/modules/admin/spawn_panel/assets.dm:2
     public datum_asset_json_spawnpanel()
     {
-        name = "spawnpanel_atom_data";
+        name = Tt.datum_asset_json_spawnpanel.Text;
     }
 }
 
@@ -419,7 +420,7 @@ public partial class datum_asset_json_icon_ref_map : datum_asset_json
     // tg: code/modules/asset_cache/assets/icon_ref_map.dm:3
     public datum_asset_json_icon_ref_map()
     {
-        name = "icon_ref_map";
+        name = Tt.datum_asset_json_icon_ref_map.Text;
         early = 1;
     }
 }
@@ -431,7 +432,7 @@ public partial class datum_asset_json_uplink : datum_asset_json
     // tg: code/modules/asset_cache/assets/uplink.dm:3
     public datum_asset_json_uplink()
     {
-        name = "uplink";
+        name = Tt.datum_asset_json_uplink.Text;
         early = 1;
     }
 }
@@ -443,7 +444,7 @@ public partial class datum_asset_json_preferences : datum_asset_json
     // tg: code/modules/client/preferences/assets.dm:39
     public datum_asset_json_preferences()
     {
-        name = "preferences";
+        name = Tt.datum_asset_json_preferences.Text;
     }
 }
 
@@ -454,7 +455,7 @@ public partial class datum_asset_json_keybindings : datum_asset_json
     // tg: code/modules/client/preferences/middleware/keybindings.dm:84
     public datum_asset_json_keybindings()
     {
-        name = "keybindings";
+        name = Tt.datum_asset_json_keybindings.Text;
     }
 }
 
@@ -465,7 +466,7 @@ public partial class datum_asset_json_circuit_components : datum_asset_json
     // tg: code/modules/wiremod/core/assets.dm:2
     public datum_asset_json_circuit_components()
     {
-        name = "circuit_components";
+        name = Tt.datum_asset_json_circuit_components.Text;
     }
 }
 
@@ -1047,7 +1048,7 @@ public partial class datum_asset_spritesheet_simple_stamps : datum_asset_sprites
     // tg: code/modules/asset_cache/assets/paper.dm:2
     public datum_asset_spritesheet_simple_stamps()
     {
-        name = "stamps";
+        name = Tt.datum_asset_spritesheet_simple_stamps.Text;
     }
 
     // tg: code/modules/asset_cache/assets/paper.dm:3
@@ -1065,6 +1066,6 @@ public partial class datum_asset_spritesheet_escape_menu_icons : datum_asset_spr
     // tg: code/modules/asset_cache/assets/tgui.dm:54
     public datum_asset_spritesheet_escape_menu_icons()
     {
-        name = "escape-menu-icons";
+        name = Tt.datum_asset_spritesheet_escape_menu_icons.Text;
     }
 }

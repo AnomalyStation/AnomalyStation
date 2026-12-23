@@ -7,11 +7,11 @@ warning-tracking-detected-enter-at-your = {"\u000A"}Внимание: обнар
 # machine draft
 initialize-control-override = [ЗАПУСК ПЕРЕОПРЕДЕЛЕНИЯ УПРАВЛЕНИЯ]
 # machine draft
-unable-to-control-no-ai-tracking-beacons = {"\u000A"}[НЕВОЗМОЖНО УПРАВЛЯТЬ - МАЯКИ ОТСЛЕЖИВАНИЯ ИИ НЕ УСТАНОВЛЕНЫ\]
+unable-to-control-no-ai-tracking-beacons = {"\u000A"}[НЕВОЗМОЖНО УПРАВЛЯТЬ - МАЯКИ ОТСЛЕЖИВАНИЯ ИИ НЕ УСТАНОВЛЕНЫ]
 # machine draft
-unable-to-control-occupied = {"\u000A"}[НЕВОЗМОЖНО УПРАВЛЯТЬ - ЗАНЯТО\]
+unable-to-control-occupied = {"\u000A"}[НЕВОЗМОЖНО УПРАВЛЯТЬ - ЗАНЯТО]
 # machine draft
-take-direct-control = [ВЗЯТЬ ПРЯМОЕ УПРАВЛЕНИЕ\]
+take-direct-control = [ВЗЯТЬ ПРЯМОЕ УПРАВЛЕНИЕ]
 # machine draft
 no-ai-detected-in-s-onboard-computer = В бортовом компьютере { CASE($a1, "gen") } ИИ не обнаружен.
 # machine draft

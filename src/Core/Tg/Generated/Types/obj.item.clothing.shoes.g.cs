@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing_shoes;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,12 +24,12 @@ public partial class obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/_shoes.dm:2
     public obj_item_clothing_shoes()
     {
-        name = "shoes";
+        name = Tt.obj_item_clothing_shoes.Text;
         icon = Dm.resource("icons/obj/clothing/shoes.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/shoes_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/clothing/shoes_righthand.dmi");
         abstract_type = typeof(obj_item_clothing_shoes);
-        desc = "Comfortable-looking shoes.";
+        desc = Tt.obj_item_clothing_shoes__desc.Text;
         pickup_sound = Dm.resource("sound/items/handling/shoes/sneakers_pickup1.ogg");
         drop_sound = Dm.resource("sound/items/handling/shoes/sneakers_drop1.ogg");
         equip_sound = Dm.resource("sound/items/equip/sneakers_equip1.ogg");
@@ -54,8 +55,8 @@ public partial class obj_item_clothing_shoes_clown_shoes
     // tg: code/modules/clothing/shoes/clown.dm:2
     public obj_item_clothing_shoes_clown_shoes()
     {
-        desc = "The prankster's standard-issue clowning shoes. Damn, they're huge! Ctrl-click to toggle waddle dampeners.";
-        name = "clown shoes";
+        desc = Tt.obj_item_clothing_shoes_clown_shoes__desc.Text;
+        name = Tt.obj_item_clothing_shoes_clown_shoes.Text;
         icon_state = "clown";
         inhand_icon_state = "clown_shoes";
         slowdown = 1;
@@ -83,8 +84,8 @@ public partial class obj_item_clothing_shoes_clown_shoes_banana_shoes
     // tg: code/modules/clothing/shoes/bananashoes.dm:4
     public obj_item_clothing_shoes_clown_shoes_banana_shoes()
     {
-        name = "mk-honk prototype shoes";
-        desc = "Lost prototype of advanced clown tech. Powered by bananium, these shoes leave a trail of chaos in their wake.";
+        name = Tt.obj_item_clothing_shoes_clown_shoes_banana_shoes.Text;
+        desc = Tt.obj_item_clothing_shoes_clown_shoes_banana_shoes__desc.Text;
         icon_state = "clown_prototype_off";
     }
 
@@ -103,8 +104,8 @@ public partial class obj_item_clothing_shoes_clown_shoes_banana_shoes_combat
     // tg: code/modules/clothing/shoes/clown.dm:106
     public obj_item_clothing_shoes_clown_shoes_banana_shoes_combat()
     {
-        name = "mk-honk combat shoes";
-        desc = "The culmination of years of clown combat research, these shoes leave a trail of chaos in their wake. They will slowly recharge themselves over time, or can be manually charged with bananium.";
+        name = Tt.obj_item_clothing_shoes_clown_shoes_banana_shoes_combat.Text;
+        desc = Tt.obj_item_clothing_shoes_clown_shoes_banana_shoes_combat__desc.Text;
         slowdown = 0;
         armor_type = typeof(datum_armor_banana_shoes_combat);
         strip_delay = 70;
@@ -121,8 +122,8 @@ public partial class obj_item_clothing_shoes_clown_shoes_jester : obj_item_cloth
     // tg: code/modules/clothing/shoes/clown.dm:50
     public obj_item_clothing_shoes_clown_shoes_jester()
     {
-        name = "jester shoes";
-        desc = "A court jester's shoes, updated with modern squeaking technology.";
+        name = Tt.obj_item_clothing_shoes_clown_shoes_jester.Text;
+        desc = Tt.obj_item_clothing_shoes_clown_shoes_jester__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         icon_state = "/obj/item/clothing/shoes/clown_shoes/jester";
         post_init_icon_state = "jester_map";
@@ -140,8 +141,8 @@ public partial class obj_item_clothing_shoes_clown_shoes_meown_shoes : obj_item_
     // tg: code/modules/clothing/shoes/clown.dm:61
     public obj_item_clothing_shoes_clown_shoes_meown_shoes()
     {
-        name = "meown shoes";
-        desc = "The adorable sound they make when you walk will mean making friends is more likely.";
+        name = Tt.obj_item_clothing_shoes_clown_shoes_meown_shoes.Text;
+        desc = Tt.obj_item_clothing_shoes_clown_shoes_meown_shoes__desc.Text;
         icon_state = "meown_shoes";
     }
 
@@ -160,8 +161,8 @@ public partial class obj_item_clothing_shoes_clown_shoes_moffers : obj_item_clot
     // tg: code/modules/clothing/shoes/clown.dm:67
     public obj_item_clothing_shoes_clown_shoes_moffers()
     {
-        name = "moffers";
-        desc = "No moths were harmed in the making of these slippers.";
+        name = Tt.obj_item_clothing_shoes_clown_shoes_moffers.Text;
+        desc = Tt.obj_item_clothing_shoes_clown_shoes_moffers__desc.Text;
         icon_state = "moffers";
     }
 
@@ -180,8 +181,8 @@ public partial class obj_item_clothing_shoes_clown_shoes_combat
     // tg: code/modules/clothing/shoes/clown.dm:76
     public obj_item_clothing_shoes_clown_shoes_combat()
     {
-        name = "combat clown shoes";
-        desc = "Advanced Clown Shoes that protect the wearer and render them nearly immune to slipping on their own peels. They also squeak at 100% capacity.";
+        name = Tt.obj_item_clothing_shoes_clown_shoes_combat.Text;
+        desc = Tt.obj_item_clothing_shoes_clown_shoes_combat__desc.Text;
         slowdown = 0;
         body_parts_covered = 120;
         armor_type = typeof(datum_armor_clown_shoes_combat);
@@ -212,8 +213,8 @@ public partial class obj_item_clothing_shoes_magboots
     // tg: code/modules/clothing/shoes/magboots.dm:5
     public obj_item_clothing_shoes_magboots()
     {
-        name = "magboots";
-        desc = "Magnetic boots, often used during extravehicular activity to ensure the user remains safely attached to the vehicle.";
+        name = Tt.obj_item_clothing_shoes_magboots.Text;
+        desc = Tt.obj_item_clothing_shoes_magboots__desc.Text;
         icon_state = "magboots0";
         base_icon_state = "magboots";
         inhand_icon_state = "magboots";
@@ -244,8 +245,8 @@ public partial class obj_item_clothing_shoes_magboots_advance
     // tg: code/modules/clothing/shoes/magboots.dm:96
     public obj_item_clothing_shoes_magboots_advance()
     {
-        name = "advanced magboots";
-        desc = "Advanced magnetic boots that have a lighter magnetic pull, placing less burden on the wearer.";
+        name = Tt.obj_item_clothing_shoes_magboots_advance.Text;
+        desc = Tt.obj_item_clothing_shoes_magboots_advance__desc.Text;
         icon_state = "advmag0";
         base_icon_state = "advmag";
         slowdown_active = 0;
@@ -281,8 +282,8 @@ public partial class obj_item_clothing_shoes_magboots_syndie : obj_item_clothing
     // tg: code/modules/clothing/shoes/magboots.dm:108
     public obj_item_clothing_shoes_magboots_syndie()
     {
-        name = "blood-red magboots";
-        desc = "Reverse-engineered magnetic boots that have a heavy magnetic pull. Property of Gorlex Marauders.";
+        name = Tt.obj_item_clothing_shoes_magboots_syndie.Text;
+        desc = Tt.obj_item_clothing_shoes_magboots_syndie__desc.Text;
         icon_state = "syndiemag0";
         base_icon_state = "syndiemag";
         magpulse_fishing_modifier = 6;
@@ -331,7 +332,7 @@ public partial class obj_item_clothing_shoes_sneakers_orange
     // tg: code/modules/clothing/shoes/sneakers.dm:107
     public obj_item_clothing_shoes_sneakers_orange()
     {
-        name = "orange shoes";
+        name = Tt.obj_item_clothing_shoes_sneakers_orange.Text;
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         icon_state = "/obj/item/clothing/shoes/sneakers/orange";
         post_init_icon_state = "sneakers";
@@ -350,8 +351,8 @@ public partial class obj_item_clothing_shoes_sneakers_black
     // tg: code/modules/clothing/shoes/sneakers.dm:36
     public obj_item_clothing_shoes_sneakers_black()
     {
-        name = "black shoes";
-        desc = "A pair of black shoes.";
+        name = Tt.obj_item_clothing_shoes_sneakers_black.Text;
+        desc = Tt.obj_item_clothing_shoes_sneakers_black__desc.Text;
         flags_1 = 270336;
         custom_price = 50;
         cold_protection = 96;
@@ -368,7 +369,7 @@ public partial class obj_item_clothing_shoes_sneakers_black_rogue : obj_item_clo
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:121
     public obj_item_clothing_shoes_sneakers_black_rogue()
     {
-        name = "sneaker of SNEAKING";
+        name = Tt.obj_item_clothing_shoes_sneakers_black_rogue.Text;
     }
 }
 
@@ -390,8 +391,8 @@ public partial class obj_item_clothing_shoes_sneakers_brown : obj_item_clothing_
     // tg: code/modules/clothing/shoes/sneakers.dm:47
     public obj_item_clothing_shoes_sneakers_brown()
     {
-        name = "brown shoes";
-        desc = "A pair of brown shoes.";
+        name = Tt.obj_item_clothing_shoes_sneakers_brown.Text;
+        desc = Tt.obj_item_clothing_shoes_sneakers_brown__desc.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/brown";
         greyscale_colors = "#472c21#ffffff";
     }
@@ -404,7 +405,7 @@ public partial class obj_item_clothing_shoes_sneakers_blue : obj_item_clothing_s
     // tg: code/modules/clothing/shoes/sneakers.dm:53
     public obj_item_clothing_shoes_sneakers_blue()
     {
-        name = "blue shoes";
+        name = Tt.obj_item_clothing_shoes_sneakers_blue.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/blue";
         greyscale_colors = "#4f88df#ffffff";
         armor_type = typeof(datum_armor_sneakers_blue);
@@ -418,7 +419,7 @@ public partial class obj_item_clothing_shoes_sneakers_green : obj_item_clothing_
     // tg: code/modules/clothing/shoes/sneakers.dm:62
     public obj_item_clothing_shoes_sneakers_green()
     {
-        name = "green shoes";
+        name = Tt.obj_item_clothing_shoes_sneakers_green.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/green";
         greyscale_colors = "#3bca5a#ffffff";
     }
@@ -431,7 +432,7 @@ public partial class obj_item_clothing_shoes_sneakers_yellow : obj_item_clothing
     // tg: code/modules/clothing/shoes/sneakers.dm:67
     public obj_item_clothing_shoes_sneakers_yellow()
     {
-        name = "yellow shoes";
+        name = Tt.obj_item_clothing_shoes_sneakers_yellow.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/yellow";
         greyscale_colors = "#deb63d#ffffff";
     }
@@ -444,7 +445,7 @@ public partial class obj_item_clothing_shoes_sneakers_purple : obj_item_clothing
     // tg: code/modules/clothing/shoes/sneakers.dm:72
     public obj_item_clothing_shoes_sneakers_purple()
     {
-        name = "purple shoes";
+        name = Tt.obj_item_clothing_shoes_sneakers_purple.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/purple";
         greyscale_colors = "#7e1980#ffffff";
     }
@@ -457,8 +458,8 @@ public partial class obj_item_clothing_shoes_sneakers_red : obj_item_clothing_sh
     // tg: code/modules/clothing/shoes/sneakers.dm:77
     public obj_item_clothing_shoes_sneakers_red()
     {
-        name = "red shoes";
-        desc = "Stylish red shoes.";
+        name = Tt.obj_item_clothing_shoes_sneakers_red.Text;
+        desc = Tt.obj_item_clothing_shoes_sneakers_red__desc.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/red";
         greyscale_colors = "#a52f29#ffffff";
     }
@@ -471,7 +472,7 @@ public partial class obj_item_clothing_shoes_sneakers_white : obj_item_clothing_
     // tg: code/modules/clothing/shoes/sneakers.dm:83
     public obj_item_clothing_shoes_sneakers_white()
     {
-        name = "white shoes";
+        name = Tt.obj_item_clothing_shoes_sneakers_white.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/white";
         greyscale_colors = "#ffffff#ffffff";
         armor_type = typeof(datum_armor_sneakers_white);
@@ -485,8 +486,8 @@ public partial class obj_item_clothing_shoes_sneakers_rainbow : obj_item_clothin
     // tg: code/modules/clothing/shoes/sneakers.dm:92
     public obj_item_clothing_shoes_sneakers_rainbow()
     {
-        name = "rainbow shoes";
-        desc = "Very gay shoes.";
+        name = Tt.obj_item_clothing_shoes_sneakers_rainbow.Text;
+        desc = Tt.obj_item_clothing_shoes_sneakers_rainbow__desc.Text;
         icon = Dm.resource("icons/obj/clothing/shoes.dmi");
         icon_state = "rain_bow";
         post_init_icon_state = null;
@@ -507,7 +508,7 @@ public partial class obj_item_clothing_shoes_sneakers_mime : obj_item_clothing_s
     // tg: code/modules/clothing/shoes/sneakers.dm:181
     public obj_item_clothing_shoes_sneakers_mime()
     {
-        name = "mime shoes";
+        name = Tt.obj_item_clothing_shoes_sneakers_mime.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/mime";
         greyscale_colors = "#ffffff#ffffff";
     }
@@ -520,8 +521,8 @@ public partial class obj_item_clothing_shoes_sneakers_marisa : obj_item_clothing
     // tg: code/modules/clothing/shoes/sneakers.dm:186
     public obj_item_clothing_shoes_sneakers_marisa()
     {
-        desc = "A pair of magic black shoes.";
-        name = "magic shoes";
+        desc = Tt.obj_item_clothing_shoes_sneakers_marisa__desc.Text;
+        name = Tt.obj_item_clothing_shoes_sneakers_marisa.Text;
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         icon_state = "/obj/item/clothing/shoes/sneakers/marisa";
         post_init_icon_state = "sneakers";
@@ -542,8 +543,8 @@ public partial class obj_item_clothing_shoes_sneakers_cyborg : obj_item_clothing
     // tg: code/modules/clothing/shoes/sneakers.dm:200
     public obj_item_clothing_shoes_sneakers_cyborg()
     {
-        name = "cyborg boots";
-        desc = "Shoes for a cyborg costume.";
+        name = Tt.obj_item_clothing_shoes_sneakers_cyborg.Text;
+        desc = Tt.obj_item_clothing_shoes_sneakers_cyborg__desc.Text;
         icon_state = "/obj/item/clothing/shoes/sneakers/cyborg";
         greyscale_colors = "#4e4e4e#4e4e4e";
     }
@@ -556,8 +557,8 @@ public partial class obj_item_clothing_shoes_plate : obj_item_clothing_shoes
     // tg: code/game/objects/items/religion.dm:386
     public obj_item_clothing_shoes_plate()
     {
-        name = "plate boots";
-        desc = "Metal boots, they look heavy.";
+        name = Tt.obj_item_clothing_shoes_plate.Text;
+        desc = Tt.obj_item_clothing_shoes_plate__desc.Text;
         icon_state = "crusader";
         w_class = 3;
         armor_type = typeof(datum_armor_shoes_plate);
@@ -605,8 +606,8 @@ public partial class obj_item_clothing_shoes_jackboots
     // tg: code/modules/clothing/shoes/boots.dm:46
     public obj_item_clothing_shoes_jackboots()
     {
-        name = "jackboots";
-        desc = "Nanotrasen-issue Security combat boots for combat scenarios or combat situations. All combat, all the time.";
+        name = Tt.obj_item_clothing_shoes_jackboots.Text;
+        desc = Tt.obj_item_clothing_shoes_jackboots__desc.Text;
         icon_state = "jackboots";
         inhand_icon_state = "jackboots";
         supports_variations_flags = 4;
@@ -663,8 +664,8 @@ public partial class obj_item_clothing_shoes_jackboots_floortile
     // tg: code/modules/clothing/shoes/boots.dm:74
     public obj_item_clothing_shoes_jackboots_floortile()
     {
-        name = "floortile camouflage jackboots";
-        desc = "Is it just me or is there a pair of jackboots on the floor?";
+        name = Tt.obj_item_clothing_shoes_jackboots_floortile.Text;
+        desc = Tt.obj_item_clothing_shoes_jackboots_floortile__desc.Text;
         icon_state = "ftc_boots";
         inhand_icon_state = null;
         supports_variations_flags = 0;
@@ -679,8 +680,8 @@ public partial class obj_item_clothing_shoes_jackboots_kim : obj_item_clothing_s
     // tg: code/modules/clothing/shoes/boots.dm:188
     public obj_item_clothing_shoes_jackboots_kim()
     {
-        name = "aerostatic boots";
-        desc = "A crisp, clean set of boots for working long hours on the beat.";
+        name = Tt.obj_item_clothing_shoes_jackboots_kim.Text;
+        desc = Tt.obj_item_clothing_shoes_jackboots_kim__desc.Text;
         icon_state = "aerostatic_boots";
         inhand_icon_state = null;
     }
@@ -693,7 +694,7 @@ public partial class obj_item_clothing_shoes_changeling
     // tg: code/modules/antagonists/changeling/powers/transform.dm:77
     public obj_item_clothing_shoes_changeling()
     {
-        name = "flesh";
+        name = Tt.obj_item_clothing_shoes_changeling.Text;
         spawn_blacklisted = 1;
         item_flags = 524320;
     }
@@ -706,8 +707,8 @@ public partial class obj_item_clothing_shoes_greaves_of_the_prophet : obj_item_c
     // tg: code/modules/antagonists/heretic/items/heretic_shoes.dm:2
     public obj_item_clothing_shoes_greaves_of_the_prophet()
     {
-        name = "joint-snap sabatons";
-        desc = "Sabatons made out of rugged, worn iron. Feels more stable than the ground they tread on. They're caked in a thin layer of rust - and yet, the sight of it fills you with odd relief.";
+        name = Tt.obj_item_clothing_shoes_greaves_of_the_prophet.Text;
+        desc = Tt.obj_item_clothing_shoes_greaves_of_the_prophet__desc.Text;
         icon_state = "hereticgreaves";
         resistance_flags = 35;
     }
@@ -727,8 +728,8 @@ public partial class obj_item_clothing_shoes_combat
     // tg: code/modules/clothing/shoes/boots.dm:2
     public obj_item_clothing_shoes_combat()
     {
-        name = "combat boots";
-        desc = "High speed, low drag combat boots.";
+        name = Tt.obj_item_clothing_shoes_combat.Text;
+        desc = Tt.obj_item_clothing_shoes_combat__desc.Text;
         icon_state = "jackboots";
         inhand_icon_state = "jackboots";
         supports_variations_flags = 4;
@@ -748,8 +749,8 @@ public partial class obj_item_clothing_shoes_combat_coldres : obj_item_clothing_
     // tg: code/modules/awaymissions/cold_stuff.dm:23
     public obj_item_clothing_shoes_combat_coldres()
     {
-        name = "insulated combat boots";
-        desc = "High speed, low drag combat boots, now with an added layer of insulation.";
+        name = Tt.obj_item_clothing_shoes_combat_coldres.Text;
+        desc = Tt.obj_item_clothing_shoes_combat_coldres__desc.Text;
         min_cold_protection_temperature = 60;
     }
 }
@@ -761,8 +762,8 @@ public partial class obj_item_clothing_shoes_combat_swat : obj_item_clothing_sho
     // tg: code/modules/clothing/shoes/boots.dm:30
     public obj_item_clothing_shoes_combat_swat()
     {
-        name = Dm.text("\\improper SWAT boots");
-        desc = "High speed, no drag combat boots.";
+        name = Tt.obj_item_clothing_shoes_combat_swat.Text;
+        desc = Tt.obj_item_clothing_shoes_combat_swat__desc.Text;
         armor_type = typeof(datum_armor_combat_swat);
     }
 
@@ -781,8 +782,8 @@ public partial class obj_item_clothing_shoes_chameleon
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:276
     public obj_item_clothing_shoes_chameleon()
     {
-        name = "black shoes";
-        desc = "A pair of black shoes.";
+        name = Tt.obj_item_clothing_shoes_chameleon.Text;
+        desc = Tt.obj_item_clothing_shoes_chameleon__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         icon_state = "/obj/item/clothing/shoes/chameleon";
         post_init_icon_state = "sneakers";
@@ -848,8 +849,8 @@ public partial class obj_item_clothing_shoes_winterboots
     // tg: code/modules/clothing/shoes/boots.dm:86
     public obj_item_clothing_shoes_winterboots()
     {
-        name = "winter boots";
-        desc = "Boots lined with 'synthetic' animal fur.";
+        name = Tt.obj_item_clothing_shoes_winterboots.Text;
+        desc = Tt.obj_item_clothing_shoes_winterboots__desc.Text;
         icon_state = "winterboots";
         inhand_icon_state = null;
         supports_variations_flags = 4;
@@ -870,8 +871,8 @@ public partial class obj_item_clothing_shoes_winterboots_ice_boots : obj_item_cl
     // tg: code/modules/clothing/shoes/boots.dm:108
     public obj_item_clothing_shoes_winterboots_ice_boots()
     {
-        name = "ice hiking boots";
-        desc = "A pair of winter boots with special grips on the bottom, designed to prevent slipping on frozen surfaces.";
+        name = Tt.obj_item_clothing_shoes_winterboots_ice_boots.Text;
+        desc = Tt.obj_item_clothing_shoes_winterboots_ice_boots__desc.Text;
         icon_state = "iceboots";
         inhand_icon_state = null;
     }
@@ -891,8 +892,8 @@ public partial class obj_item_clothing_shoes_winterboots_ice_boots_eva : obj_ite
     // tg: code/modules/clothing/shoes/boots.dm:116
     public obj_item_clothing_shoes_winterboots_ice_boots_eva()
     {
-        name = Dm.text("\\proper Endotherm hiking boots");
-        desc = "A heavy pair of boots with grips applied to the bottom to keep the wearer vertical while walking in freezing conditions.";
+        name = Tt.obj_item_clothing_shoes_winterboots_ice_boots_eva.Text;
+        desc = Tt.obj_item_clothing_shoes_winterboots_ice_boots_eva__desc.Text;
         icon_state = "iceboots_eva";
         w_class = 4;
         slowdown = 0.25f;
@@ -916,8 +917,8 @@ public partial class obj_item_clothing_shoes_winterboots_ice_boots_ice_trail
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/demonic_frost_miner.dm:40
     public obj_item_clothing_shoes_winterboots_ice_boots_ice_trail()
     {
-        name = "cursed ice hiking boots";
-        desc = "A pair of winter boots contractually made by a devil, they cannot be taken off once put on.";
+        name = Tt.obj_item_clothing_shoes_winterboots_ice_boots_ice_trail.Text;
+        desc = Tt.obj_item_clothing_shoes_winterboots_ice_boots_ice_trail__desc.Text;
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/demonic_frost_miner.dm:42
@@ -935,8 +936,8 @@ public partial class obj_item_clothing_shoes_workboots
     // tg: code/modules/clothing/shoes/boots.dm:137
     public obj_item_clothing_shoes_workboots()
     {
-        name = "work boots";
-        desc = "Nanotrasen-issue Engineering lace-up work boots for the especially blue-collar.";
+        name = Tt.obj_item_clothing_shoes_workboots.Text;
+        desc = Tt.obj_item_clothing_shoes_workboots__desc.Text;
         icon_state = "workboots";
         inhand_icon_state = "jackboots";
         armor_type = typeof(datum_armor_shoes_workboots);
@@ -955,8 +956,8 @@ public partial class obj_item_clothing_shoes_workboots_mining : obj_item_clothin
     // tg: code/modules/clothing/shoes/boots.dm:157
     public obj_item_clothing_shoes_workboots_mining()
     {
-        name = "mining boots";
-        desc = "Steel-toed mining boots for mining in hazardous environments. Very good at keeping toes uncrushed.";
+        name = Tt.obj_item_clothing_shoes_workboots_mining.Text;
+        desc = Tt.obj_item_clothing_shoes_workboots_mining__desc.Text;
         icon_state = "explorer";
         resistance_flags = 2;
     }
@@ -969,8 +970,8 @@ public partial class obj_item_clothing_shoes_workboots_black : obj_item_clothing
     // tg: code/modules/clothing/shoes/boots.dm:163
     public obj_item_clothing_shoes_workboots_black()
     {
-        name = "tactical work boots";
-        desc = "Lace-up work boots to protect the average grey-collar worker from stepping on hazards, from broken glass to dropped pens.";
+        name = Tt.obj_item_clothing_shoes_workboots_black.Text;
+        desc = Tt.obj_item_clothing_shoes_workboots_black__desc.Text;
         icon_state = "workboots_black";
     }
 }
@@ -982,8 +983,8 @@ public partial class obj_item_clothing_shoes_russian
     // tg: code/modules/clothing/shoes/boots.dm:168
     public obj_item_clothing_shoes_russian()
     {
-        name = "russian boots";
-        desc = "Comfy shoes.";
+        name = Tt.obj_item_clothing_shoes_russian.Text;
+        desc = Tt.obj_item_clothing_shoes_russian__desc.Text;
         icon_state = "rus_shoes";
         inhand_icon_state = null;
         lace_time = 80;
@@ -999,8 +1000,8 @@ public partial class obj_item_clothing_shoes_discoshoes : obj_item_clothing_shoe
     // tg: code/modules/clothing/shoes/boots.dm:182
     public obj_item_clothing_shoes_discoshoes()
     {
-        name = "green lizardskin shoes";
-        desc = "They may have lost some of their lustre over the years, but these green lizardskin shoes fit you perfectly.";
+        name = Tt.obj_item_clothing_shoes_discoshoes.Text;
+        desc = Tt.obj_item_clothing_shoes_discoshoes__desc.Text;
         icon_state = "lizardskin_shoes";
         inhand_icon_state = null;
     }
@@ -1013,8 +1014,8 @@ public partial class obj_item_clothing_shoes_pirate
     // tg: code/modules/clothing/shoes/boots.dm:194
     public obj_item_clothing_shoes_pirate()
     {
-        name = "pirate boots";
-        desc = "Yarr.";
+        name = Tt.obj_item_clothing_shoes_pirate.Text;
+        desc = Tt.obj_item_clothing_shoes_pirate__desc.Text;
         icon_state = "pirateboots";
         inhand_icon_state = null;
     }
@@ -1042,8 +1043,8 @@ public partial class obj_item_clothing_shoes_roman : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:2
     public obj_item_clothing_shoes_roman()
     {
-        name = "roman sandals";
-        desc = "Sandals with buckled leather straps on it.";
+        name = Tt.obj_item_clothing_shoes_roman.Text;
+        desc = Tt.obj_item_clothing_shoes_roman__desc.Text;
         icon_state = "roman";
         inhand_icon_state = "wizshoe";
         strip_delay = 100;
@@ -1067,8 +1068,8 @@ public partial class obj_item_clothing_shoes_griffin
     // tg: code/modules/clothing/shoes/costume.dm:13
     public obj_item_clothing_shoes_griffin()
     {
-        name = "griffon boots";
-        desc = "A pair of costume boots fashioned after bird talons.";
+        name = Tt.obj_item_clothing_shoes_griffin.Text;
+        desc = Tt.obj_item_clothing_shoes_griffin__desc.Text;
         icon_state = "griffinboots";
         inhand_icon_state = null;
         lace_time = 80;
@@ -1082,8 +1083,8 @@ public partial class obj_item_clothing_shoes_singery : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:28
     public obj_item_clothing_shoes_singery()
     {
-        name = "yellow performer's boots";
-        desc = "These boots were made for dancing.";
+        name = Tt.obj_item_clothing_shoes_singery.Text;
+        desc = Tt.obj_item_clothing_shoes_singery__desc.Text;
         icon_state = "ysing";
         equip_delay_other = 50;
     }
@@ -1096,8 +1097,8 @@ public partial class obj_item_clothing_shoes_singerb : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:34
     public obj_item_clothing_shoes_singerb()
     {
-        name = "blue performer's boots";
-        desc = "These boots were made for dancing.";
+        name = Tt.obj_item_clothing_shoes_singerb.Text;
+        desc = Tt.obj_item_clothing_shoes_singerb__desc.Text;
         icon_state = "bsing";
         equip_delay_other = 50;
     }
@@ -1110,8 +1111,8 @@ public partial class obj_item_clothing_shoes_singerr : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:40
     public obj_item_clothing_shoes_singerr()
     {
-        name = "red performer's boots";
-        desc = "These boots were made for dancing.";
+        name = Tt.obj_item_clothing_shoes_singerr.Text;
+        desc = Tt.obj_item_clothing_shoes_singerr__desc.Text;
         icon_state = "rsing";
         equip_delay_other = 50;
     }
@@ -1124,8 +1125,8 @@ public partial class obj_item_clothing_shoes_bronze
     // tg: code/modules/clothing/shoes/costume.dm:46
     public obj_item_clothing_shoes_bronze()
     {
-        name = "bronze boots";
-        desc = "A giant, clunky pair of shoes crudely made out of bronze. Why would anyone wear these?";
+        name = Tt.obj_item_clothing_shoes_bronze.Text;
+        desc = Tt.obj_item_clothing_shoes_bronze__desc.Text;
         icon = Dm.resource("icons/obj/clothing/shoes.dmi");
         icon_state = "clockwork_treads";
         fastening_type = "absence of laces";
@@ -1146,8 +1147,8 @@ public partial class obj_item_clothing_shoes_cookflops : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:59
     public obj_item_clothing_shoes_cookflops()
     {
-        desc = "All this talk of antags, greytiding, and griefing... I just wanna grill for god's sake!";
-        name = "grilling sandals";
+        desc = Tt.obj_item_clothing_shoes_cookflops__desc.Text;
+        name = Tt.obj_item_clothing_shoes_cookflops.Text;
         icon_state = "cookflops";
         inhand_icon_state = "cookflops";
         fastening_type = "absence of laces";
@@ -1168,8 +1169,8 @@ public partial class obj_item_clothing_shoes_jackbros : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:67
     public obj_item_clothing_shoes_jackbros()
     {
-        name = "frosty boots";
-        desc = "For when you're stepping on up to the plate.";
+        name = Tt.obj_item_clothing_shoes_jackbros.Text;
+        desc = Tt.obj_item_clothing_shoes_jackbros__desc.Text;
         icon_state = "JackFrostShoes";
         inhand_icon_state = null;
     }
@@ -1182,8 +1183,8 @@ public partial class obj_item_clothing_shoes_swagshoes : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:73
     public obj_item_clothing_shoes_swagshoes()
     {
-        name = "swag shoes";
-        desc = "They got me for my foams!";
+        name = Tt.obj_item_clothing_shoes_swagshoes.Text;
+        desc = Tt.obj_item_clothing_shoes_swagshoes__desc.Text;
         icon_state = "SwagShoes";
         inhand_icon_state = null;
         clothing_flags = 8192;
@@ -1197,8 +1198,8 @@ public partial class obj_item_clothing_shoes_glow
     // tg: code/modules/clothing/shoes/costume.dm:80
     public obj_item_clothing_shoes_glow()
     {
-        name = "glow shoes";
-        desc = "t3h c00L3st sh03z j00'LL 3v3r f1nd.";
+        name = Tt.obj_item_clothing_shoes_glow.Text;
+        desc = Tt.obj_item_clothing_shoes_glow__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         icon_state = "/obj/item/clothing/shoes/glow";
         post_init_icon_state = "glow_shoes";
@@ -1217,8 +1218,8 @@ public partial class obj_item_clothing_shoes_saints : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/costume.dm:106
     public obj_item_clothing_shoes_saints()
     {
-        name = "saints sneakers";
-        desc = "Officially branded Saints sneakers. Incredibly valuable!";
+        name = Tt.obj_item_clothing_shoes_saints.Text;
+        desc = Tt.obj_item_clothing_shoes_saints__desc.Text;
         icon_state = "saints_shoes";
         inhand_icon_state = null;
     }
@@ -1231,8 +1232,8 @@ public partial class obj_item_clothing_shoes_jester_shoes
     // tg: code/modules/clothing/shoes/costume.dm:112
     public obj_item_clothing_shoes_jester_shoes()
     {
-        name = "jester shoes";
-        desc = "Shoes that jingle with every step!!";
+        name = Tt.obj_item_clothing_shoes_jester_shoes.Text;
+        desc = Tt.obj_item_clothing_shoes_jester_shoes__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         icon_state = "/obj/item/clothing/shoes/jester_shoes";
         post_init_icon_state = "jester_map";
@@ -1251,8 +1252,8 @@ public partial class obj_item_clothing_shoes_ducky_shoes
     // tg: code/modules/clothing/shoes/costume.dm:129
     public obj_item_clothing_shoes_ducky_shoes()
     {
-        name = "ducky shoes";
-        desc = "I got boots, that go *quack quack quack quack quack.";
+        name = Tt.obj_item_clothing_shoes_ducky_shoes.Text;
+        desc = Tt.obj_item_clothing_shoes_ducky_shoes__desc.Text;
         icon_state = "ducky_shoes";
         inhand_icon_state = "ducky_shoes";
     }
@@ -1269,8 +1270,8 @@ public partial class obj_item_clothing_shoes_cowboy
     // tg: code/modules/clothing/shoes/cowboy.dm:2
     public obj_item_clothing_shoes_cowboy()
     {
-        name = "cowboy boots";
-        desc = "A small sticker lets you know they've been inspected for snakes, It is unclear how long ago the inspection took place...";
+        name = Tt.obj_item_clothing_shoes_cowboy.Text;
+        desc = Tt.obj_item_clothing_shoes_cowboy__desc.Text;
         icon_state = "cowboy_brown";
         armor_type = typeof(datum_armor_shoes_cowboy);
         custom_price = 50;
@@ -1293,7 +1294,7 @@ public partial class obj_item_clothing_shoes_cowboy_white : obj_item_clothing_sh
     // tg: code/modules/clothing/shoes/cowboy.dm:70
     public obj_item_clothing_shoes_cowboy_white()
     {
-        name = "white cowboy boots";
+        name = Tt.obj_item_clothing_shoes_cowboy_white.Text;
         icon_state = "cowboy_white";
     }
 }
@@ -1316,8 +1317,8 @@ public partial class obj_item_clothing_shoes_cowboy_black : obj_item_clothing_sh
     // tg: code/modules/clothing/shoes/cowboy.dm:74
     public obj_item_clothing_shoes_cowboy_black()
     {
-        name = "black cowboy boots";
-        desc = "You get the feeling someone might have been hanged in these boots.";
+        name = Tt.obj_item_clothing_shoes_cowboy_black.Text;
+        desc = Tt.obj_item_clothing_shoes_cowboy_black__desc.Text;
         icon_state = "cowboy_black";
     }
 }
@@ -1329,8 +1330,8 @@ public partial class obj_item_clothing_shoes_cowboy_black_syndicate : obj_item_c
     // tg: code/modules/clothing/shoes/cowboy.dm:116
     public obj_item_clothing_shoes_cowboy_black_syndicate()
     {
-        name = "black spurred cowboy boots";
-        desc = "And they sing, oh, ain't you glad you're single? And that song ain't so very far from wrong.";
+        name = Tt.obj_item_clothing_shoes_cowboy_black_syndicate.Text;
+        desc = Tt.obj_item_clothing_shoes_cowboy_black_syndicate__desc.Text;
         armor_type = typeof(datum_armor_shoes_combat);
         has_spurs = 1;
         body_parts_covered = 120;
@@ -1355,8 +1356,8 @@ public partial class obj_item_clothing_shoes_cowboy_fancy : obj_item_clothing_sh
     // tg: code/modules/clothing/shoes/cowboy.dm:79
     public obj_item_clothing_shoes_cowboy_fancy()
     {
-        name = "bilton wrangler boots";
-        desc = "A pair of authentic haute couture boots from Japanifornia. You doubt they have ever been close to cattle.";
+        name = Tt.obj_item_clothing_shoes_cowboy_fancy.Text;
+        desc = Tt.obj_item_clothing_shoes_cowboy_fancy__desc.Text;
         icon_state = "cowboy_fancy";
         armor_type = typeof(datum_armor_cowboy_fancy);
     }
@@ -1369,8 +1370,8 @@ public partial class obj_item_clothing_shoes_cowboy_lizard
     // tg: code/modules/clothing/shoes/cowboy.dm:88
     public obj_item_clothing_shoes_cowboy_lizard()
     {
-        name = "lizardskin boots";
-        desc = "You can hear a faint hissing from inside the boots; you hope it is just a mournful ghost.";
+        name = Tt.obj_item_clothing_shoes_cowboy_lizard.Text;
+        desc = Tt.obj_item_clothing_shoes_cowboy_lizard__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         icon_state = "/obj/item/clothing/shoes/cowboy/lizard";
         post_init_icon_state = "lizardboots";
@@ -1388,8 +1389,8 @@ public partial class obj_item_clothing_shoes_cowboy_lizard_masterwork : obj_item
     // tg: code/modules/clothing/shoes/cowboy.dm:110
     public obj_item_clothing_shoes_cowboy_lizard_masterwork()
     {
-        name = Dm.text("\\improper Hugs-The-Feet lizardskin boots");
-        desc = "A pair of masterfully crafted lizard skin boots. Finally a good application for the station's most bothersome inhabitants.";
+        name = Tt.obj_item_clothing_shoes_cowboy_lizard_masterwork.Text;
+        desc = Tt.obj_item_clothing_shoes_cowboy_lizard_masterwork__desc.Text;
         greyscale_colors = "#3e76a7";
     }
 }
@@ -1412,8 +1413,8 @@ public partial class obj_item_clothing_shoes_cult : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/cult.dm:2
     public obj_item_clothing_shoes_cult()
     {
-        name = Dm.text("\\improper Nar'Sian boots");
-        desc = "A pair of boots worn by the followers of Nar'Sie.";
+        name = Tt.obj_item_clothing_shoes_cult.Text;
+        desc = Tt.obj_item_clothing_shoes_cult__desc.Text;
         icon_state = "cult";
         inhand_icon_state = null;
         cold_protection = 96;
@@ -1431,7 +1432,7 @@ public partial class obj_item_clothing_shoes_cult_alt : obj_item_clothing_shoes_
     // tg: code/modules/clothing/shoes/cult.dm:13
     public obj_item_clothing_shoes_cult_alt()
     {
-        name = Dm.text("\\improper Nar'Sian invoker boots");
+        name = Tt.obj_item_clothing_shoes_cult_alt.Text;
         icon_state = "cultalt";
     }
 }
@@ -1456,8 +1457,8 @@ public partial class obj_item_clothing_shoes_galoshes
     // tg: code/modules/clothing/shoes/galoshes.dm:2
     public obj_item_clothing_shoes_galoshes()
     {
-        desc = "A pair of yellow rubber boots, designed to prevent slipping on wet surfaces.";
-        name = "galoshes";
+        desc = Tt.obj_item_clothing_shoes_galoshes__desc.Text;
+        name = Tt.obj_item_clothing_shoes_galoshes.Text;
         icon_state = "galoshes";
         inhand_icon_state = "galoshes";
         slowdown = 1;
@@ -1485,8 +1486,8 @@ public partial class obj_item_clothing_shoes_galoshes_dry
     // tg: code/modules/clothing/shoes/galoshes.dm:23
     public obj_item_clothing_shoes_galoshes_dry()
     {
-        name = "absorbent galoshes";
-        desc = "A pair of purple rubber boots, designed to prevent slipping on wet surfaces while also drying them.";
+        name = Tt.obj_item_clothing_shoes_galoshes_dry.Text;
+        desc = Tt.obj_item_clothing_shoes_galoshes_dry__desc.Text;
         icon_state = "galoshes_dry";
         fishing_modifier = -6;
     }
@@ -1502,8 +1503,8 @@ public partial class obj_item_clothing_shoes_gunboots
     // tg: code/modules/clothing/shoes/gunboots.dm:2
     public obj_item_clothing_shoes_gunboots()
     {
-        name = "gunboots";
-        desc = "This is what all those research points added up to, the ultimate workplace hazard.";
+        name = Tt.obj_item_clothing_shoes_gunboots.Text;
+        desc = Tt.obj_item_clothing_shoes_gunboots__desc.Text;
         icon_state = "jackboots";
         inhand_icon_state = "jackboots";
     }
@@ -1516,7 +1517,7 @@ public partial class obj_item_clothing_shoes_gunboots_disabler : obj_item_clothi
     // tg: code/modules/clothing/shoes/gunboots.dm:70
     public obj_item_clothing_shoes_gunboots_disabler()
     {
-        name = "disaboots";
+        name = Tt.obj_item_clothing_shoes_gunboots_disabler.Text;
         projectile_type = typeof(obj_projectile_beam_disabler);
     }
 }
@@ -1533,8 +1534,8 @@ public partial class obj_item_clothing_shoes_bhop
     // tg: code/modules/clothing/shoes/jumpboots.dm:2
     public obj_item_clothing_shoes_bhop()
     {
-        name = "jump boots";
-        desc = "A specialized pair of combat boots with a built-in propulsion system for rapid forward movement.";
+        name = Tt.obj_item_clothing_shoes_bhop.Text;
+        desc = Tt.obj_item_clothing_shoes_bhop__desc.Text;
         icon_state = "jumpboots";
         inhand_icon_state = null;
         resistance_flags = 2;
@@ -1557,8 +1558,8 @@ public partial class obj_item_clothing_shoes_bhop_rocket : obj_item_clothing_sho
     // tg: code/modules/clothing/shoes/jumpboots.dm:43
     public obj_item_clothing_shoes_bhop_rocket()
     {
-        name = "rocket boots";
-        desc = "Very special boots with built-in rocket thrusters! SHAZBOT!";
+        name = Tt.obj_item_clothing_shoes_bhop_rocket.Text;
+        desc = Tt.obj_item_clothing_shoes_bhop_rocket__desc.Text;
         icon_state = "rocketboots";
         inhand_icon_state = null;
         jumpdistance = 20;
@@ -1582,8 +1583,8 @@ public partial class obj_item_clothing_shoes_bhop_rocket_jet
     // tg: code/modules/clothing/shoes/jumpboots.dm:53
     public obj_item_clothing_shoes_bhop_rocket_jet()
     {
-        name = "jet boots";
-        desc = "Top of the line rocket boots, featuring a precise enough flight mechanism that can enable flight!";
+        name = Tt.obj_item_clothing_shoes_bhop_rocket_jet.Text;
+        desc = Tt.obj_item_clothing_shoes_bhop_rocket_jet__desc.Text;
         icon_state = "jetboots";
     }
 
@@ -1605,8 +1606,8 @@ public partial class obj_item_clothing_shoes_kindle_kicks
     // tg: code/modules/clothing/shoes/kindlekicks.dm:2
     public obj_item_clothing_shoes_kindle_kicks()
     {
-        name = "Kindle Kicks";
-        desc = "They'll sure kindle something in you, and it's not childhood nostalgia...";
+        name = Tt.obj_item_clothing_shoes_kindle_kicks.Text;
+        desc = Tt.obj_item_clothing_shoes_kindle_kicks__desc.Text;
         icon_state = "kindleKicks";
         inhand_icon_state = null;
         light_system = 2;
@@ -1630,8 +1631,8 @@ public partial class obj_item_clothing_shoes_laceup
     // tg: code/modules/clothing/shoes/laceup.dm:2
     public obj_item_clothing_shoes_laceup()
     {
-        name = "laceup shoes";
-        desc = "The height of fashion, and they're pre-polished!";
+        name = Tt.obj_item_clothing_shoes_laceup.Text;
+        desc = Tt.obj_item_clothing_shoes_laceup__desc.Text;
         icon_state = "laceups";
         equip_delay_other = 50;
         clothing_flags = 8192;
@@ -1645,8 +1646,8 @@ public partial class obj_item_clothing_shoes_sandal : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/sandals.dm:2
     public obj_item_clothing_shoes_sandal()
     {
-        desc = "A pair of rather plain wooden sandals.";
-        name = "sandals";
+        desc = Tt.obj_item_clothing_shoes_sandal__desc.Text;
+        name = Tt.obj_item_clothing_shoes_sandal.Text;
         icon_state = "wizard";
         inhand_icon_state = "wizshoe";
         resistance_flags = 4;
@@ -1674,8 +1675,8 @@ public partial class obj_item_clothing_shoes_sandal_alt : obj_item_clothing_shoe
     // tg: code/modules/clothing/shoes/sandals.dm:17
     public obj_item_clothing_shoes_sandal_alt()
     {
-        name = "black sandals";
-        desc = "A pair of shiny black wooden sandals.";
+        name = Tt.obj_item_clothing_shoes_sandal_alt.Text;
+        desc = Tt.obj_item_clothing_shoes_sandal_alt__desc.Text;
         icon_state = "blacksandals";
         inhand_icon_state = "blacksandals";
     }
@@ -1688,8 +1689,8 @@ public partial class obj_item_clothing_shoes_sandal_alt_velcro : obj_item_clothi
     // tg: code/modules/clothing/shoes/sandals.dm:40
     public obj_item_clothing_shoes_sandal_alt_velcro()
     {
-        name = "black velcro sandals";
-        desc = "A pair of shiny black sandals that have been 'upgraded' with velcro straps in order to comply with corporate uniform policy.";
+        name = Tt.obj_item_clothing_shoes_sandal_alt_velcro.Text;
+        desc = Tt.obj_item_clothing_shoes_sandal_alt_velcro__desc.Text;
         fastening_type = "velcro straps";
     }
 }
@@ -1701,8 +1702,8 @@ public partial class obj_item_clothing_shoes_sandal_magic : obj_item_clothing_sh
     // tg: code/modules/clothing/shoes/sandals.dm:26
     public obj_item_clothing_shoes_sandal_magic()
     {
-        name = "magical sandals";
-        desc = "A pair of sandals imbued with magic.";
+        name = Tt.obj_item_clothing_shoes_sandal_magic.Text;
+        desc = Tt.obj_item_clothing_shoes_sandal_magic__desc.Text;
         resistance_flags = 34;
     }
 }
@@ -1714,8 +1715,8 @@ public partial class obj_item_clothing_shoes_sandal_beach : obj_item_clothing_sh
     // tg: code/modules/clothing/shoes/sandals.dm:31
     public obj_item_clothing_shoes_sandal_beach()
     {
-        name = "flip-flops";
-        desc = "A very fashionable pair of flip-flops.";
+        name = Tt.obj_item_clothing_shoes_sandal_beach.Text;
+        desc = Tt.obj_item_clothing_shoes_sandal_beach__desc.Text;
     }
 }
 
@@ -1726,8 +1727,8 @@ public partial class obj_item_clothing_shoes_sandal_velcro : obj_item_clothing_s
     // tg: code/modules/clothing/shoes/sandals.dm:35
     public obj_item_clothing_shoes_sandal_velcro()
     {
-        name = "velcro sandals";
-        desc = "A pair of wooden sandals that have been 'upgraded' with velcro straps in order to comply with corporate uniform policy.";
+        name = Tt.obj_item_clothing_shoes_sandal_velcro.Text;
+        desc = Tt.obj_item_clothing_shoes_sandal_velcro__desc.Text;
         fastening_type = "velcro straps";
     }
 }
@@ -1743,8 +1744,8 @@ public partial class obj_item_clothing_shoes_wheelys_rollerskates : obj_item_clo
     // tg: code/modules/clothing/shoes/wheelys.dm:65
     public obj_item_clothing_shoes_wheelys_rollerskates()
     {
-        name = "roller skates";
-        desc = "An EightO brand pair of roller skates. The wheels are retractable, though're quite bulky to walk in.";
+        name = Tt.obj_item_clothing_shoes_wheelys_rollerskates.Text;
+        desc = Tt.obj_item_clothing_shoes_wheelys_rollerskates__desc.Text;
         icon = Dm.resource("icons/obj/clothing/shoes.dmi");
         icon_state = "rollerskates";
         post_init_icon_state = null;
@@ -1766,8 +1767,8 @@ public partial class obj_item_clothing_shoes_wheelys_skishoes : obj_item_clothin
     // tg: code/modules/clothing/shoes/wheelys.dm:80
     public obj_item_clothing_shoes_wheelys_skishoes()
     {
-        name = "ski shoes";
-        desc = "A pair of shoes equipped with foldable skis! Very handy to move in snowy environments unimpeded.";
+        name = Tt.obj_item_clothing_shoes_wheelys_skishoes.Text;
+        desc = Tt.obj_item_clothing_shoes_wheelys_skishoes__desc.Text;
         icon = Dm.resource("icons/obj/clothing/shoes.dmi");
         icon_state = "skishoes";
         post_init_icon_state = null;
@@ -1796,8 +1797,8 @@ public partial class obj_item_clothing_shoes_divine_archer : obj_item_clothing_s
     // tg: code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:58
     public obj_item_clothing_shoes_divine_archer()
     {
-        name = "divine archer boots";
-        desc = "Boots, For steady footing while aiming.";
+        name = Tt.obj_item_clothing_shoes_divine_archer.Text;
+        desc = Tt.obj_item_clothing_shoes_divine_archer__desc.Text;
         icon_state = "archerboots";
         inhand_icon_state = "archerboots";
         body_parts_covered = 120;
@@ -1816,8 +1817,8 @@ public partial class obj_item_clothing_shoes_mod
     // tg: code/modules/mod/mod_clothes.dm:124
     public obj_item_clothing_shoes_mod()
     {
-        name = Dm.text("\\improper MOD boots");
-        desc = "A pair of boots for a MODsuit.";
+        name = Tt.obj_item_clothing_shoes_mod.Text;
+        desc = Tt.obj_item_clothing_shoes_mod__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_clothing.dmi");
         icon_state = "standard-boots";
         base_icon_state = "boots";

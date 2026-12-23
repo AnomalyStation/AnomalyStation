@@ -1,0 +1,11 @@
+obj-effect-turf_decal-lunar_sand = dusty floor
+obj-effect-turf_decal-lunar_sand-plating = dusty plating
+obj-effect-turf_decal-sand = sandy floor
+obj-effect-turf_decal-sand-plating = sandy plating
+obj-effect-turf_decal-sand-plating-volcanic = ashy plating
+obj-effect-turf_decal-sand-volcanic = ashy floor
+obj-effect-turf_decal-weather = sandy floor
+obj-effect-turf_decal-weather-dirt = dirt siding
+obj-effect-turf_decal-weather-sand = sand siding
+obj-effect-turf_decal-weather-snow = snowy floor
+obj-effect-turf_decal-weather-snow-corner = snow corner piece

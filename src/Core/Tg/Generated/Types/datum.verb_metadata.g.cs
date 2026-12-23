@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_verb_metadata;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_verb_metadata_mob_living_carbon_human_toggle_hotkey_v
     // tg: code/_onclick/hud/human.dm:74
     public datum_verb_metadata_mob_living_carbon_human_toggle_hotkey_verbs()
     {
-        name = "Toggle hotkey buttons";
+        name = Tt.datum_verb_metadata_mob_living_carbon_human_toggle_hotkey_verbs.Text;
         description = "This disables or enables the user interface buttons which can be used with hotkeys.";
         category = "OOC";
         verb_path = "/mob/living/carbon/human/verb/toggle_hotkey_verbs";
@@ -67,7 +68,7 @@ public partial class datum_verb_metadata_mob_living_suicide : datum_verb_metadat
     // tg: code/modules/client/verbs/suicide.dm:4
     public datum_verb_metadata_mob_living_suicide()
     {
-        name = "suicide";
+        name = Tt.datum_verb_metadata_mob_living_suicide.Text;
         description = "";
         category = null;
         verb_path = "/mob/living/verb/suicide";
@@ -82,7 +83,7 @@ public partial class datum_verb_metadata_mob_living_ghost : datum_verb_metadata_
     // tg: code/modules/mob/dead/observer/observer.dm:307
     public datum_verb_metadata_mob_living_ghost()
     {
-        name = "Ghost";
+        name = Tt.datum_verb_metadata_mob_living_ghost.Text;
         description = "Relinquish your life and enter the land of the dead.";
         category = "OOC";
         verb_path = "/mob/living/verb/ghost";
@@ -97,7 +98,7 @@ public partial class datum_verb_metadata_mob_living_pulled
     // tg: code/modules/mob/living/living.dm:532
     public datum_verb_metadata_mob_living_pulled()
     {
-        name = "Pull";
+        name = Tt.datum_verb_metadata_mob_living_pulled.Text;
         description = "";
         category = null;
         verb_path = "/mob/living/verb/pulled";
@@ -112,7 +113,7 @@ public partial class datum_verb_metadata_mob_living_succumb : datum_verb_metadat
     // tg: code/modules/mob/living/living.dm:557
     public datum_verb_metadata_mob_living_succumb()
     {
-        name = "succumb";
+        name = Tt.datum_verb_metadata_mob_living_succumb.Text;
         description = "";
         category = null;
         verb_path = "/mob/living/verb/succumb";
@@ -127,7 +128,7 @@ public partial class datum_verb_metadata_mob_living_mob_sleep : datum_verb_metad
     // tg: code/modules/mob/living/living.dm:616
     public datum_verb_metadata_mob_living_mob_sleep()
     {
-        name = "Sleep";
+        name = Tt.datum_verb_metadata_mob_living_mob_sleep.Text;
         description = "";
         category = null;
         verb_path = "/mob/living/proc/mob_sleep";
@@ -142,7 +143,7 @@ public partial class datum_verb_metadata_mob_living_navigate : datum_verb_metada
     // tg: code/modules/mob/living/navigation.dm:13
     public datum_verb_metadata_mob_living_navigate()
     {
-        name = "Navigate";
+        name = Tt.datum_verb_metadata_mob_living_navigate.Text;
         description = "";
         category = null;
         verb_path = "/mob/living/verb/navigate";
@@ -165,7 +166,7 @@ public partial class datum_verb_metadata_mob_living_basic_drone_check_laws : dat
     // tg: code/modules/mob/living/basic/drone/verbs.dm:6
     public datum_verb_metadata_mob_living_basic_drone_check_laws()
     {
-        name = "Check Laws";
+        name = Tt.datum_verb_metadata_mob_living_basic_drone_check_laws.Text;
         description = "";
         category = "Drone";
         verb_path = "/mob/living/basic/drone/verb/check_laws";
@@ -180,7 +181,7 @@ public partial class datum_verb_metadata_mob_living_basic_drone_drone_ping : dat
     // tg: code/modules/mob/living/basic/drone/verbs.dm:22
     public datum_verb_metadata_mob_living_basic_drone_drone_ping()
     {
-        name = "Drone ping";
+        name = Tt.datum_verb_metadata_mob_living_basic_drone_drone_ping.Text;
         description = "";
         category = "Drone";
         verb_path = "/mob/living/basic/drone/verb/drone_ping";
@@ -203,7 +204,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_pick_icon : datum
     // tg: code/modules/mob/living/silicon/ai/ai.dm:248
     public datum_verb_metadata_mob_living_silicon_ai_pick_icon()
     {
-        name = "Set AI Core Display";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_pick_icon.Text;
         description = "Choose what appears on your AI core display";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/verb/pick_icon";
@@ -218,7 +219,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_pick_status_displ
     // tg: code/modules/mob/living/silicon/ai/ai.dm:262
     public datum_verb_metadata_mob_living_silicon_ai_pick_status_display()
     {
-        name = "Set AI Status Display";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_pick_status_display.Text;
         description = "Choose what appears on status displays around the station";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/verb/pick_status_display";
@@ -233,7 +234,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_ai_camera_track :
     // tg: code/modules/mob/living/silicon/ai/ai.dm:353
     public datum_verb_metadata_mob_living_silicon_ai_ai_camera_track()
     {
-        name = "track";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_ai_camera_track.Text;
         description = "";
         category = null;
         verb_path = "/mob/living/silicon/ai/verb/ai_camera_track";
@@ -248,7 +249,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_toggle_anchor : d
     // tg: code/modules/mob/living/silicon/ai/ai.dm:377
     public datum_verb_metadata_mob_living_silicon_ai_toggle_anchor()
     {
-        name = "Toggle Floor Bolts";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_toggle_anchor.Text;
         description = "";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/verb/toggle_anchor";
@@ -263,7 +264,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_botcall : datum_v
     // tg: code/modules/mob/living/silicon/ai/ai.dm:523
     public datum_verb_metadata_mob_living_silicon_ai_botcall()
     {
-        name = "Access Robot Control";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_botcall.Text;
         description = "Wirelessly control various automatic robots.";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/proc/botcall";
@@ -278,7 +279,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_ai_network_change
     // tg: code/modules/mob/living/silicon/ai/ai.dm:577
     public datum_verb_metadata_mob_living_silicon_ai_ai_network_change()
     {
-        name = "Jump To Network";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_ai_network_change.Text;
         description = "";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/proc/ai_network_change";
@@ -293,7 +294,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_ai_hologram_chang
     // tg: code/modules/mob/living/silicon/ai/ai.dm:618
     public datum_verb_metadata_mob_living_silicon_ai_ai_hologram_change()
     {
-        name = "Change Hologram";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_ai_hologram_change.Text;
         description = "Change the default hologram available to AI to something else.";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/proc/ai_hologram_change";
@@ -308,7 +309,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_control_integrate
     // tg: code/modules/mob/living/silicon/ai/ai.dm:771
     public datum_verb_metadata_mob_living_silicon_ai_control_integrated_radio()
     {
-        name = "Transceiver Settings";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_control_integrated_radio.Text;
         description = "Allows you to change settings of your radio.";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/proc/control_integrated_radio";
@@ -323,7 +324,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_set_automatic_say
     // tg: code/modules/mob/living/silicon/ai/ai.dm:784
     public datum_verb_metadata_mob_living_silicon_ai_set_automatic_say_channel()
     {
-        name = "Set Auto Announce Mode";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_set_automatic_say_channel.Text;
         description = "Modify the default radio setting for your automatic announcements.";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/proc/set_automatic_say_channel";
@@ -338,7 +339,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_deploy_to_shell :
     // tg: code/modules/mob/living/silicon/ai/ai.dm:983
     public datum_verb_metadata_mob_living_silicon_ai_deploy_to_shell()
     {
-        name = "Deploy to Shell";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_deploy_to_shell.Text;
         description = "Transfer to an available remote body.";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/verb/deploy_to_shell";
@@ -353,7 +354,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_announcement_help
     // tg: code/modules/mob/living/silicon/ai/ai_say.dm:71
     public datum_verb_metadata_mob_living_silicon_ai_announcement_help()
     {
-        name = "Announcement Help";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_announcement_help.Text;
         description = "Display a list of vocal words to announce to the crew.";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/verb/announcement_help";
@@ -368,7 +369,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_show_laws_verb : 
     // tg: code/modules/mob/living/silicon/ai/laws.dm:2
     public datum_verb_metadata_mob_living_silicon_ai_show_laws_verb()
     {
-        name = "Show Laws";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_show_laws_verb.Text;
         description = "Check what your laws are privately. Also ensures all synced cyborgs are up to date with your laws, reminds them of your laws.";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/proc/show_laws_verb";
@@ -383,7 +384,7 @@ public partial class datum_verb_metadata_mob_living_silicon_ai_toggle_accelerati
     // tg: code/modules/mob/living/silicon/ai/freelook/eye.dm:214
     public datum_verb_metadata_mob_living_silicon_ai_toggle_acceleration()
     {
-        name = "Toggle Camera Acceleration";
+        name = Tt.datum_verb_metadata_mob_living_silicon_ai_toggle_acceleration.Text;
         description = "";
         category = "AI Commands";
         verb_path = "/mob/living/silicon/ai/verb/toggle_acceleration";
@@ -398,7 +399,7 @@ public partial class datum_verb_metadata_mob_vote : datum_verb_metadata_mob
     // tg: code/controllers/subsystem/vote.dm:444
     public datum_verb_metadata_mob_vote()
     {
-        name = "Vote";
+        name = Tt.datum_verb_metadata_mob_vote.Text;
         description = "";
         category = "OOC";
         verb_path = "/mob/verb/vote";
@@ -413,7 +414,7 @@ public partial class datum_verb_metadata_mob_pray : datum_verb_metadata_mob
     // tg: code/modules/admin/verbs/pray.dm:1
     public datum_verb_metadata_mob_pray()
     {
-        name = "Pray";
+        name = Tt.datum_verb_metadata_mob_pray.Text;
         description = "";
         category = null;
         verb_path = "/mob/verb/pray";
@@ -428,7 +429,7 @@ public partial class datum_verb_metadata_mob_request_internet_sound : datum_verb
     // tg: code/modules/admin/verbs/request_internet_sound.dm:1
     public datum_verb_metadata_mob_request_internet_sound()
     {
-        name = "Request Internet Sound";
+        name = Tt.datum_verb_metadata_mob_request_internet_sound.Text;
         description = "";
         category = "OOC";
         verb_path = "/mob/verb/request_internet_sound";
@@ -451,7 +452,7 @@ public partial class datum_verb_metadata_mob_dead_new_player_open_interview : da
     // tg: code/modules/interview/interview.dm:94
     public datum_verb_metadata_mob_dead_new_player_open_interview()
     {
-        name = "Open Interview";
+        name = Tt.datum_verb_metadata_mob_dead_new_player_open_interview.Text;
         description = "";
         category = "Interview";
         verb_path = "/mob/dead/new_player/proc/open_interview";
@@ -466,7 +467,7 @@ public partial class datum_verb_metadata_mob_dead_server_hop : datum_verb_metada
     // tg: code/modules/mob/dead/dead.dm:36
     public datum_verb_metadata_mob_dead_server_hop()
     {
-        name = "Server Hop";
+        name = Tt.datum_verb_metadata_mob_dead_server_hop.Text;
         description = "Jump to the other server";
         category = "OOC";
         verb_path = "/mob/dead/proc/server_hop";
@@ -485,7 +486,7 @@ public partial class datum_verb_metadata_mob_dead_observer_reenter_corpse : datu
     // tg: code/modules/mob/dead/observer/observer.dm:363
     public datum_verb_metadata_mob_dead_observer_reenter_corpse()
     {
-        name = "Re-enter Corpse";
+        name = Tt.datum_verb_metadata_mob_dead_observer_reenter_corpse.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/reenter_corpse";
@@ -500,7 +501,7 @@ public partial class datum_verb_metadata_mob_dead_observer_do_not_resuscitate : 
     // tg: code/modules/mob/dead/observer/observer.dm:384
     public datum_verb_metadata_mob_dead_observer_do_not_resuscitate()
     {
-        name = "Do Not Resuscitate";
+        name = Tt.datum_verb_metadata_mob_dead_observer_do_not_resuscitate.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/do_not_resuscitate";
@@ -515,7 +516,7 @@ public partial class datum_verb_metadata_mob_dead_observer_dead_tele : datum_ver
     // tg: code/modules/mob/dead/observer/observer.dm:438
     public datum_verb_metadata_mob_dead_observer_dead_tele()
     {
-        name = "Teleport";
+        name = Tt.datum_verb_metadata_mob_dead_observer_dead_tele.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/dead_tele";
@@ -530,7 +531,7 @@ public partial class datum_verb_metadata_mob_dead_observer_follow : datum_verb_m
     // tg: code/modules/mob/dead/observer/observer.dm:465
     public datum_verb_metadata_mob_dead_observer_follow()
     {
-        name = "Orbit";
+        name = Tt.datum_verb_metadata_mob_dead_observer_follow.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/follow";
@@ -545,7 +546,7 @@ public partial class datum_verb_metadata_mob_dead_observer_jumptomob : datum_ver
     // tg: code/modules/mob/dead/observer/observer.dm:469
     public datum_verb_metadata_mob_dead_observer_jumptomob()
     {
-        name = "Jump to Mob";
+        name = Tt.datum_verb_metadata_mob_dead_observer_jumptomob.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/jumptomob";
@@ -560,7 +561,7 @@ public partial class datum_verb_metadata_mob_dead_observer_change_view_range : d
     // tg: code/modules/mob/dead/observer/observer.dm:497
     public datum_verb_metadata_mob_dead_observer_change_view_range()
     {
-        name = "View Range";
+        name = Tt.datum_verb_metadata_mob_dead_observer_change_view_range.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/change_view_range";
@@ -575,7 +576,7 @@ public partial class datum_verb_metadata_mob_dead_observer_toggle_ghostsee : dat
     // tg: code/modules/mob/dead/observer/observer.dm:514
     public datum_verb_metadata_mob_dead_observer_toggle_ghostsee()
     {
-        name = "Toggle Ghost Vision";
+        name = Tt.datum_verb_metadata_mob_dead_observer_toggle_ghostsee.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/toggle_ghostsee";
@@ -590,7 +591,7 @@ public partial class datum_verb_metadata_mob_dead_observer_toggle_darkness : dat
     // tg: code/modules/mob/dead/observer/observer.dm:520
     public datum_verb_metadata_mob_dead_observer_toggle_darkness()
     {
-        name = "Toggle Darkness";
+        name = Tt.datum_verb_metadata_mob_dead_observer_toggle_darkness.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/toggle_darkness";
@@ -605,7 +606,7 @@ public partial class datum_verb_metadata_mob_dead_observer_view_manifest : datum
     // tg: code/modules/mob/dead/observer/observer.dm:534
     public datum_verb_metadata_mob_dead_observer_view_manifest()
     {
-        name = "View Crew Manifest";
+        name = Tt.datum_verb_metadata_mob_dead_observer_view_manifest.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/view_manifest";
@@ -620,7 +621,7 @@ public partial class datum_verb_metadata_mob_dead_observer_observe : datum_verb_
     // tg: code/modules/mob/dead/observer/observer.dm:538
     public datum_verb_metadata_mob_dead_observer_observe()
     {
-        name = "Observe";
+        name = Tt.datum_verb_metadata_mob_dead_observer_observe.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/observe";
@@ -635,7 +636,7 @@ public partial class datum_verb_metadata_mob_dead_observer_tray_view : datum_ver
     // tg: code/modules/mob/dead/observer/observer.dm:567
     public datum_verb_metadata_mob_dead_observer_tray_view()
     {
-        name = "T-ray scan";
+        name = Tt.datum_verb_metadata_mob_dead_observer_tray_view.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/tray_view";
@@ -650,7 +651,7 @@ public partial class datum_verb_metadata_mob_dead_observer_toggle_data_huds : da
     // tg: code/modules/mob/dead/observer/observer.dm:575
     public datum_verb_metadata_mob_dead_observer_toggle_data_huds()
     {
-        name = "Toggle Sec/Med/Diag HUD";
+        name = Tt.datum_verb_metadata_mob_dead_observer_toggle_data_huds.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/toggle_data_huds";
@@ -665,7 +666,7 @@ public partial class datum_verb_metadata_mob_dead_observer_toggle_health_scan : 
     // tg: code/modules/mob/dead/observer/observer.dm:583
     public datum_verb_metadata_mob_dead_observer_toggle_health_scan()
     {
-        name = "Toggle Health Scan";
+        name = Tt.datum_verb_metadata_mob_dead_observer_toggle_health_scan.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/toggle_health_scan";
@@ -680,7 +681,7 @@ public partial class datum_verb_metadata_mob_dead_observer_toggle_chem_scan : da
     // tg: code/modules/mob/dead/observer/observer.dm:591
     public datum_verb_metadata_mob_dead_observer_toggle_chem_scan()
     {
-        name = "Toggle Chem Scan";
+        name = Tt.datum_verb_metadata_mob_dead_observer_toggle_chem_scan.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/toggle_chem_scan";
@@ -695,7 +696,7 @@ public partial class datum_verb_metadata_mob_dead_observer_toggle_gas_scan : dat
     // tg: code/modules/mob/dead/observer/observer.dm:599
     public datum_verb_metadata_mob_dead_observer_toggle_gas_scan()
     {
-        name = "Toggle Gas Scan";
+        name = Tt.datum_verb_metadata_mob_dead_observer_toggle_gas_scan.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/toggle_gas_scan";
@@ -710,7 +711,7 @@ public partial class datum_verb_metadata_mob_dead_observer_restore_ghost_appeara
     // tg: code/modules/mob/dead/observer/observer.dm:607
     public datum_verb_metadata_mob_dead_observer_restore_ghost_appearance()
     {
-        name = "Restore Ghost Character";
+        name = Tt.datum_verb_metadata_mob_dead_observer_restore_ghost_appearance.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/restore_ghost_appearance";
@@ -725,7 +726,7 @@ public partial class datum_verb_metadata_mob_dead_observer_add_view_range : datu
     // tg: code/modules/mob/dead/observer/observer.dm:667
     public datum_verb_metadata_mob_dead_observer_add_view_range()
     {
-        name = "Add View Range";
+        name = Tt.datum_verb_metadata_mob_dead_observer_add_view_range.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/verb/add_view_range";
@@ -740,7 +741,7 @@ public partial class datum_verb_metadata_mob_dead_observer_open_spawners_menu : 
     // tg: code/modules/mob/dead/observer/observer.dm:967
     public datum_verb_metadata_mob_dead_observer_open_spawners_menu()
     {
-        name = "Spawners Menu";
+        name = Tt.datum_verb_metadata_mob_dead_observer_open_spawners_menu.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/proc/open_spawners_menu";
@@ -755,7 +756,7 @@ public partial class datum_verb_metadata_mob_dead_observer_open_minigames_menu :
     // tg: code/modules/mob/dead/observer/observer.dm:973
     public datum_verb_metadata_mob_dead_observer_open_minigames_menu()
     {
-        name = "Minigames Menu";
+        name = Tt.datum_verb_metadata_mob_dead_observer_open_minigames_menu.Text;
         description = "";
         category = null;
         verb_path = "/mob/dead/observer/proc/open_minigames_menu";
@@ -770,7 +771,7 @@ public partial class datum_verb_metadata_mob_quick_equip : datum_verb_metadata_m
     // tg: code/modules/mob/inventory.dm:648
     public datum_verb_metadata_mob_quick_equip()
     {
-        name = "quick-equip";
+        name = Tt.datum_verb_metadata_mob_quick_equip.Text;
         description = "";
         category = null;
         verb_path = "/mob/verb/quick_equip";
@@ -785,7 +786,7 @@ public partial class datum_verb_metadata_mob_Cell : datum_verb_metadata_mob
     // tg: code/modules/mob/mob.dm:202
     public datum_verb_metadata_mob_Cell()
     {
-        name = "Cell";
+        name = Tt.datum_verb_metadata_mob_Cell.Text;
         description = "";
         category = "Admin";
         verb_path = "/mob/proc/Cell";
@@ -800,7 +801,7 @@ public partial class datum_verb_metadata_mob_examinate
     // tg: code/modules/mob/mob.dm:551
     public datum_verb_metadata_mob_examinate()
     {
-        name = "Examine";
+        name = Tt.datum_verb_metadata_mob_examinate.Text;
         description = "";
         category = null;
         verb_path = "/mob/verb/examinate";
@@ -815,7 +816,7 @@ public partial class datum_verb_metadata_mob_abandon_mob : datum_verb_metadata_m
     // tg: code/modules/mob/mob.dm:814
     public datum_verb_metadata_mob_abandon_mob()
     {
-        name = "Respawn";
+        name = Tt.datum_verb_metadata_mob_abandon_mob.Text;
         description = "";
         category = "OOC";
         verb_path = "/mob/verb/abandon_mob";
@@ -830,7 +831,7 @@ public partial class datum_verb_metadata_mob_cancel_camera : datum_verb_metadata
     // tg: code/modules/mob/mob.dm:880
     public datum_verb_metadata_mob_cancel_camera()
     {
-        name = "Cancel Camera View";
+        name = Tt.datum_verb_metadata_mob_cancel_camera.Text;
         description = "";
         category = "OOC";
         verb_path = "/mob/verb/cancel_camera";
@@ -845,7 +846,7 @@ public partial class datum_verb_metadata_mob_reset_ui_positions_for_mob : datum_
     // tg: code/modules/mob/mob.dm:887
     public datum_verb_metadata_mob_reset_ui_positions_for_mob()
     {
-        name = "Reset UI Positions";
+        name = Tt.datum_verb_metadata_mob_reset_ui_positions_for_mob.Text;
         description = "";
         category = "OOC";
         verb_path = "/mob/verb/reset_ui_positions_for_mob";
@@ -860,7 +861,7 @@ public partial class datum_verb_metadata_mob_DisClick : datum_verb_metadata_mob
     // tg: code/modules/mob/mob.dm:891
     public datum_verb_metadata_mob_DisClick()
     {
-        name = ".click";
+        name = Tt.datum_verb_metadata_mob_DisClick.Text;
         category = null;
         verb_path = "/mob/verb/DisClick";
         body_path = "/mob/proc/__gvb_DisClick";
@@ -874,7 +875,7 @@ public partial class datum_verb_metadata_mob_DisDblClick : datum_verb_metadata_m
     // tg: code/modules/mob/mob.dm:894
     public datum_verb_metadata_mob_DisDblClick()
     {
-        name = ".dblclick";
+        name = Tt.datum_verb_metadata_mob_DisDblClick.Text;
         category = null;
         verb_path = "/mob/verb/DisDblClick";
         body_path = "/mob/proc/__gvb_DisDblClick";
@@ -888,7 +889,7 @@ public partial class datum_verb_metadata_mob_say_verb : datum_verb_metadata_mob
     // tg: code/modules/mob/mob_say.dm:4
     public datum_verb_metadata_mob_say_verb()
     {
-        name = "Say";
+        name = Tt.datum_verb_metadata_mob_say_verb.Text;
         description = "";
         category = null;
         verb_path = "/mob/verb/say_verb";
@@ -903,7 +904,7 @@ public partial class datum_verb_metadata_mob_whisper_verb : datum_verb_metadata_
     // tg: code/modules/mob/mob_say.dm:17
     public datum_verb_metadata_mob_whisper_verb()
     {
-        name = "Whisper";
+        name = Tt.datum_verb_metadata_mob_whisper_verb.Text;
         description = "";
         category = null;
         verb_path = "/mob/verb/whisper_verb";
@@ -918,7 +919,7 @@ public partial class datum_verb_metadata_mob_me_verb : datum_verb_metadata_mob
     // tg: code/modules/mob/mob_say.dm:38
     public datum_verb_metadata_mob_me_verb()
     {
-        name = "Me";
+        name = Tt.datum_verb_metadata_mob_me_verb.Text;
         description = "";
         category = null;
         verb_path = "/mob/verb/me_verb";
@@ -937,7 +938,7 @@ public partial class datum_verb_metadata_mob_eye_ghost : datum_verb_metadata_mob
     // tg: code/modules/mob/dead/observer/observer.dm:321
     public datum_verb_metadata_mob_eye_ghost()
     {
-        name = "Ghost";
+        name = Tt.datum_verb_metadata_mob_eye_ghost.Text;
         description = "Relinquish your life and enter the land of the dead.";
         category = "OOC";
         verb_path = "/mob/eye/verb/ghost";
@@ -960,7 +961,7 @@ public partial class datum_verb_metadata_mob_eye_imaginary_friend_dream_projecti
     // tg: code/modules/religion/dreams/dream_projection.dm:171
     public datum_verb_metadata_mob_eye_imaginary_friend_dream_projection_stop_projection()
     {
-        name = "Stop Projection";
+        name = Tt.datum_verb_metadata_mob_eye_imaginary_friend_dream_projection_stop_projection.Text;
         description = "Stop astrally projecting and return to your body.";
         category = "IC";
         verb_path = "/mob/eye/imaginary_friend/dream_projection/verb/stop_projection";
@@ -975,7 +976,7 @@ public partial class datum_verb_metadata_mob_pointed
     // tg: code/modules/point/point.dm:109
     public datum_verb_metadata_mob_pointed()
     {
-        name = "Point To";
+        name = Tt.datum_verb_metadata_mob_pointed.Text;
         description = "";
         category = null;
         verb_path = "/mob/verb/pointed";
@@ -994,7 +995,7 @@ public partial class datum_verb_metadata_client_ClearCredits : datum_verb_metada
     // tg: code/_onclick/hud/screen_objects/credits.dm:27
     public datum_verb_metadata_client_ClearCredits()
     {
-        name = "Hide Credits";
+        name = Tt.datum_verb_metadata_client_ClearCredits.Text;
         description = "";
         category = "OOC";
         verb_path = "/client/proc/ClearCredits";
@@ -1009,7 +1010,7 @@ public partial class datum_verb_metadata_client_handle_popup_close : datum_verb_
     // tg: code/_onclick/hud/screen_objects/map_popups.dm:131
     public datum_verb_metadata_client_handle_popup_close()
     {
-        name = "handle popup close";
+        name = Tt.datum_verb_metadata_client_handle_popup_close.Text;
         category = null;
         verb_path = "/client/verb/handle_popup_close";
         body_path = "/client/proc/__gvb_handle_popup_close";
@@ -1023,7 +1024,7 @@ public partial class datum_verb_metadata_client_windowclose : datum_verb_metadat
     // tg: code/datums/browser.dm:487
     public datum_verb_metadata_client_windowclose()
     {
-        name = ".windowclose";
+        name = Tt.datum_verb_metadata_client_windowclose.Text;
         category = null;
         verb_path = "/client/verb/windowclose";
         body_path = "/client/proc/__gvb_windowclose";
@@ -1037,7 +1038,7 @@ public partial class datum_verb_metadata_client_checkachievements : datum_verb_m
     // tg: code/datums/achievements/_achievement_data.dm:132
     public datum_verb_metadata_client_checkachievements()
     {
-        name = "Check achievements";
+        name = Tt.datum_verb_metadata_client_checkachievements.Text;
         description = "See all of your achievements!";
         category = "OOC";
         verb_path = "/client/verb/checkachievements";
@@ -1052,7 +1053,7 @@ public partial class datum_verb_metadata_client_showrevinfo : datum_verb_metadat
     // tg: code/datums/helper_datums/getrev.dm:74
     public datum_verb_metadata_client_showrevinfo()
     {
-        name = "Show Server Revision";
+        name = Tt.datum_verb_metadata_client_showrevinfo.Text;
         description = "Check the current server code revision";
         category = "OOC";
         verb_path = "/client/verb/showrevinfo";
@@ -1067,7 +1068,7 @@ public partial class datum_verb_metadata_client_cmd_admin_godmode : datum_verb_m
     // tg: code/modules/admin/verbs/admingame.dm:226
     public datum_verb_metadata_client_cmd_admin_godmode()
     {
-        name = "Godmode";
+        name = Tt.datum_verb_metadata_client_cmd_admin_godmode.Text;
         description = "";
         category = "Admin.Game";
         verb_path = "/client/proc/cmd_admin_godmode";
@@ -1082,7 +1083,7 @@ public partial class datum_verb_metadata_client_no_tgui_adminhelp : datum_verb_m
     // tg: code/modules/admin/verbs/adminhelp.dm:795
     public datum_verb_metadata_client_no_tgui_adminhelp()
     {
-        name = "NoTguiAdminhelp";
+        name = Tt.datum_verb_metadata_client_no_tgui_adminhelp.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/no_tgui_adminhelp";
@@ -1097,7 +1098,7 @@ public partial class datum_verb_metadata_client_adminhelp : datum_verb_metadata_
     // tg: code/modules/admin/verbs/adminhelp.dm:804
     public datum_verb_metadata_client_adminhelp()
     {
-        name = "Adminhelp";
+        name = Tt.datum_verb_metadata_client_adminhelp.Text;
         description = "";
         category = "Admin";
         verb_path = "/client/verb/adminhelp";
@@ -1112,7 +1113,7 @@ public partial class datum_verb_metadata_client_view_latest_ticket : datum_verb_
     // tg: code/modules/admin/verbs/adminhelp.dm:808
     public datum_verb_metadata_client_view_latest_ticket()
     {
-        name = "View Latest Ticket";
+        name = Tt.datum_verb_metadata_client_view_latest_ticket.Text;
         description = "";
         category = "Admin";
         verb_path = "/client/verb/view_latest_ticket";
@@ -1127,7 +1128,7 @@ public partial class datum_verb_metadata_client_triple_ai : datum_verb_metadata_
     // tg: code/modules/admin/verbs/ai_triumvirate.dm:31
     public datum_verb_metadata_client_triple_ai()
     {
-        name = "Toggle AI Triumvirate";
+        name = Tt.datum_verb_metadata_client_triple_ai.Text;
         description = "";
         category = "Admin.Events";
         verb_path = "/client/proc/triple_ai";
@@ -1142,7 +1143,7 @@ public partial class datum_verb_metadata_client_anon_names : datum_verb_metadata
     // tg: code/modules/admin/verbs/anonymousnames.dm:10
     public datum_verb_metadata_client_anon_names()
     {
-        name = "Setup Anonymous Names";
+        name = Tt.datum_verb_metadata_client_anon_names.Text;
         description = "";
         category = "Admin.Events";
         verb_path = "/client/proc/anon_names";
@@ -1157,7 +1158,7 @@ public partial class datum_verb_metadata_client_grant_dna_infusion : datum_verb_
     // tg: code/modules/admin/verbs/grant_dna_infusion.dm:6
     public datum_verb_metadata_client_grant_dna_infusion()
     {
-        name = "Apply DNA Infusion";
+        name = Tt.datum_verb_metadata_client_grant_dna_infusion.Text;
         description = "";
         category = "Debug";
         verb_path = "/client/proc/grant_dna_infusion";
@@ -1172,7 +1173,7 @@ public partial class datum_verb_metadata_client_show_verbs : datum_verb_metadata
     // tg: code/modules/admin/verbs/special_verbs.dm:3
     public datum_verb_metadata_client_show_verbs()
     {
-        name = "Adminverbs - Show";
+        name = Tt.datum_verb_metadata_client_show_verbs.Text;
         description = "";
         category = "Admin";
         verb_path = "/client/proc/show_verbs";
@@ -1187,7 +1188,7 @@ public partial class datum_verb_metadata_client_readmin : datum_verb_metadata_cl
     // tg: code/modules/admin/verbs/special_verbs.dm:11
     public datum_verb_metadata_client_readmin()
     {
-        name = "Readmin";
+        name = Tt.datum_verb_metadata_client_readmin.Text;
         description = "Regain your admin powers.";
         category = "Admin";
         verb_path = "/client/proc/readmin";
@@ -1202,7 +1203,7 @@ public partial class datum_verb_metadata_client_admin_2fa_verify : datum_verb_me
     // tg: code/modules/admin/verbs/special_verbs.dm:33
     public datum_verb_metadata_client_admin_2fa_verify()
     {
-        name = "Verify Admin";
+        name = Tt.datum_verb_metadata_client_admin_2fa_verify.Text;
         description = "";
         category = "Admin";
         verb_path = "/client/proc/admin_2fa_verify";
@@ -1217,7 +1218,7 @@ public partial class datum_verb_metadata_client_stop_client_sounds : datum_verb_
     // tg: code/modules/client/client_procs.dm:1241
     public datum_verb_metadata_client_stop_client_sounds()
     {
-        name = "Stop Sounds";
+        name = Tt.datum_verb_metadata_client_stop_client_sounds.Text;
         description = "Stop Current Sounds";
         category = "OOC";
         verb_path = "/client/verb/stop_client_sounds";
@@ -1232,7 +1233,7 @@ public partial class datum_verb_metadata_client_toggle_fullscreen : datum_verb_m
     // tg: code/modules/client/client_procs.dm:1246
     public datum_verb_metadata_client_toggle_fullscreen()
     {
-        name = "Toggle Fullscreen";
+        name = Tt.datum_verb_metadata_client_toggle_fullscreen.Text;
         description = "";
         category = "OOC";
         verb_path = "/client/verb/toggle_fullscreen";
@@ -1247,7 +1248,7 @@ public partial class datum_verb_metadata_client_open_character_preferences : dat
     // tg: code/modules/client/preferences_menu.dm:1
     public datum_verb_metadata_client_open_character_preferences()
     {
-        name = "Open Character Preferences";
+        name = Tt.datum_verb_metadata_client_open_character_preferences.Text;
         description = "Open Character Preferences";
         category = "OOC";
         verb_path = "/client/verb/open_character_preferences";
@@ -1262,7 +1263,7 @@ public partial class datum_verb_metadata_client_open_game_preferences : datum_ve
     // tg: code/modules/client/preferences_menu.dm:9
     public datum_verb_metadata_client_open_game_preferences()
     {
-        name = "Open Game Preferences";
+        name = Tt.datum_verb_metadata_client_open_game_preferences.Text;
         description = "Open Game Preferences";
         category = "OOC";
         verb_path = "/client/verb/open_game_preferences";
@@ -1277,7 +1278,7 @@ public partial class datum_verb_metadata_client_ooc : datum_verb_metadata_client
     // tg: code/modules/client/verbs/ooc.dm:5
     public datum_verb_metadata_client_ooc()
     {
-        name = "OOC";
+        name = Tt.datum_verb_metadata_client_ooc.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/ooc";
@@ -1292,7 +1293,7 @@ public partial class datum_verb_metadata_client_admin_notice : datum_verb_metada
     // tg: code/modules/client/verbs/ooc.dm:167
     public datum_verb_metadata_client_admin_notice()
     {
-        name = "Adminnotice";
+        name = Tt.datum_verb_metadata_client_admin_notice.Text;
         description = "Check the admin notice if it has been set";
         category = "Admin";
         verb_path = "/client/verb/admin_notice";
@@ -1307,7 +1308,7 @@ public partial class datum_verb_metadata_client_motd : datum_verb_metadata_clien
     // tg: code/modules/client/verbs/ooc.dm:173
     public datum_verb_metadata_client_motd()
     {
-        name = "MOTD";
+        name = Tt.datum_verb_metadata_client_motd.Text;
         description = "Check the Message of the Day";
         category = "OOC";
         verb_path = "/client/verb/motd";
@@ -1322,7 +1323,7 @@ public partial class datum_verb_metadata_client_self_notes : datum_verb_metadata
     // tg: code/modules/client/verbs/ooc.dm:180
     public datum_verb_metadata_client_self_notes()
     {
-        name = "View Admin Remarks";
+        name = Tt.datum_verb_metadata_client_self_notes.Text;
         description = "View the notes that admins have written about you";
         category = "OOC";
         verb_path = "/client/proc/self_notes";
@@ -1337,7 +1338,7 @@ public partial class datum_verb_metadata_client_self_playtime : datum_verb_metad
     // tg: code/modules/client/verbs/ooc.dm:188
     public datum_verb_metadata_client_self_playtime()
     {
-        name = "View tracked playtime";
+        name = Tt.datum_verb_metadata_client_self_playtime.Text;
         description = "View the amount of playtime for roles the server has tracked.";
         category = "OOC";
         verb_path = "/client/proc/self_playtime";
@@ -1352,7 +1353,7 @@ public partial class datum_verb_metadata_client_select_ignore : datum_verb_metad
     // tg: code/modules/client/verbs/ooc.dm:197
     public datum_verb_metadata_client_select_ignore()
     {
-        name = "Ignore";
+        name = Tt.datum_verb_metadata_client_select_ignore.Text;
         description = "Ignore a player's messages on the OOC channel";
         category = "OOC";
         verb_path = "/client/verb/select_ignore";
@@ -1367,7 +1368,7 @@ public partial class datum_verb_metadata_client_select_unignore : datum_verb_met
     // tg: code/modules/client/verbs/ooc.dm:275
     public datum_verb_metadata_client_select_unignore()
     {
-        name = "Unignore";
+        name = Tt.datum_verb_metadata_client_select_unignore.Text;
         description = "Stop ignoring a player's messages on the OOC channel";
         category = "OOC";
         verb_path = "/client/verb/select_unignore";
@@ -1382,7 +1383,7 @@ public partial class datum_verb_metadata_client_show_previous_roundend_report : 
     // tg: code/modules/client/verbs/ooc.dm:308
     public datum_verb_metadata_client_show_previous_roundend_report()
     {
-        name = "Your Last Round";
+        name = Tt.datum_verb_metadata_client_show_previous_roundend_report.Text;
         description = "View the last round end report you've seen";
         category = "OOC";
         verb_path = "/client/proc/show_previous_roundend_report";
@@ -1397,7 +1398,7 @@ public partial class datum_verb_metadata_client_show_servers_last_roundend_repor
     // tg: code/modules/client/verbs/ooc.dm:312
     public datum_verb_metadata_client_show_servers_last_roundend_report()
     {
-        name = "Server's Last Round";
+        name = Tt.datum_verb_metadata_client_show_servers_last_roundend_report.Text;
         description = "View the last round end report from this server";
         category = "OOC";
         verb_path = "/client/proc/show_servers_last_roundend_report";
@@ -1412,7 +1413,7 @@ public partial class datum_verb_metadata_client_fit_viewport : datum_verb_metada
     // tg: code/modules/client/verbs/ooc.dm:316
     public datum_verb_metadata_client_fit_viewport()
     {
-        name = "Fit Viewport";
+        name = Tt.datum_verb_metadata_client_fit_viewport.Text;
         description = "Fit the width of the map window to match the viewport";
         category = "OOC";
         verb_path = "/client/verb/fit_viewport";
@@ -1427,7 +1428,7 @@ public partial class datum_verb_metadata_client_policy : datum_verb_metadata_cli
     // tg: code/modules/client/verbs/ooc.dm:395
     public datum_verb_metadata_client_policy()
     {
-        name = "Show Policy";
+        name = Tt.datum_verb_metadata_client_policy.Text;
         description = "Show special server rules related to your current character.";
         category = "OOC";
         verb_path = "/client/verb/policy";
@@ -1442,7 +1443,7 @@ public partial class datum_verb_metadata_client_fix_stat_panel : datum_verb_meta
     // tg: code/modules/client/verbs/ooc.dm:414
     public datum_verb_metadata_client_fix_stat_panel()
     {
-        name = "Fix Stat Panel";
+        name = Tt.datum_verb_metadata_client_fix_stat_panel.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/fix_stat_panel";
@@ -1457,7 +1458,7 @@ public partial class datum_verb_metadata_client_export_preferences : datum_verb_
     // tg: code/modules/client/verbs/ooc.dm:417
     public datum_verb_metadata_client_export_preferences()
     {
-        name = "Export Preferences";
+        name = Tt.datum_verb_metadata_client_export_preferences.Text;
         description = "Export your current preferences to a file.";
         category = "OOC";
         verb_path = "/client/proc/export_preferences";
@@ -1472,7 +1473,7 @@ public partial class datum_verb_metadata_client_map_vote_tally_count : datum_ver
     // tg: code/modules/client/verbs/ooc.dm:423
     public datum_verb_metadata_client_map_vote_tally_count()
     {
-        name = "Show Map Vote Tallies";
+        name = Tt.datum_verb_metadata_client_map_vote_tally_count.Text;
         description = "View the current map vote tally counts.";
         category = "OOC";
         verb_path = "/client/verb/map_vote_tally_count";
@@ -1487,7 +1488,7 @@ public partial class datum_verb_metadata_client_linkforumaccount : datum_verb_me
     // tg: code/modules/client/verbs/ooc.dm:427
     public datum_verb_metadata_client_linkforumaccount()
     {
-        name = "Link Forum Account";
+        name = Tt.datum_verb_metadata_client_linkforumaccount.Text;
         description = "Validates your byond account to your forum account. Required to post on the forums.";
         category = "OOC";
         verb_path = "/client/verb/linkforumaccount";
@@ -1502,7 +1503,7 @@ public partial class datum_verb_metadata_client_toggle_stat_panel : datum_verb_m
     // tg: code/modules/client/verbs/stat_panel.dm:1
     public datum_verb_metadata_client_toggle_stat_panel()
     {
-        name = "Toggle Stat Panel";
+        name = Tt.datum_verb_metadata_client_toggle_stat_panel.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/toggle_stat_panel";
@@ -1517,7 +1518,7 @@ public partial class datum_verb_metadata_client_who : datum_verb_metadata_client
     // tg: code/modules/client/verbs/who.dm:4
     public datum_verb_metadata_client_who()
     {
-        name = "Who";
+        name = Tt.datum_verb_metadata_client_who.Text;
         description = "";
         category = "OOC";
         verb_path = "/client/verb/who";
@@ -1532,7 +1533,7 @@ public partial class datum_verb_metadata_client_adminwho : datum_verb_metadata_c
     // tg: code/modules/client/verbs/who.dm:70
     public datum_verb_metadata_client_adminwho()
     {
-        name = "Adminwho";
+        name = Tt.datum_verb_metadata_client_adminwho.Text;
         description = "";
         category = "Admin";
         verb_path = "/client/verb/adminwho";
@@ -1547,7 +1548,7 @@ public partial class datum_verb_metadata_client_verify_in_discord : datum_verb_m
     // tg: code/modules/discord/accountlink.dm:2
     public datum_verb_metadata_client_verify_in_discord()
     {
-        name = "Verify Discord Account";
+        name = Tt.datum_verb_metadata_client_verify_in_discord.Text;
         description = "Verify your discord account with your BYOND account";
         category = "OOC";
         verb_path = "/client/verb/verify_in_discord";
@@ -1562,7 +1563,7 @@ public partial class datum_verb_metadata_client_notify_restart : datum_verb_meta
     // tg: code/modules/discord/toggle_notify.dm:2
     public datum_verb_metadata_client_notify_restart()
     {
-        name = "Notify Restart";
+        name = Tt.datum_verb_metadata_client_notify_restart.Text;
         description = "Notifies you on Discord when the server restarts.";
         category = "OOC";
         verb_path = "/client/verb/notify_restart";
@@ -1577,7 +1578,7 @@ public partial class datum_verb_metadata_client_reset_held_keys_verb : datum_ver
     // tg: code/modules/escape_menu/escape_menu.dm:28
     public datum_verb_metadata_client_reset_held_keys_verb()
     {
-        name = "Reset Held Keys";
+        name = Tt.datum_verb_metadata_client_reset_held_keys_verb.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/reset_held_keys_verb";
@@ -1592,7 +1593,7 @@ public partial class datum_verb_metadata_client_keyDown : datum_verb_metadata_cl
     // tg: code/modules/keybindings/bindings_client.dm:3
     public datum_verb_metadata_client_keyDown()
     {
-        name = "keyDown";
+        name = Tt.datum_verb_metadata_client_keyDown.Text;
         category = null;
         verb_path = "/client/verb/keyDown";
         body_path = "/client/proc/__gvb_keyDown";
@@ -1606,7 +1607,7 @@ public partial class datum_verb_metadata_client_keyUp : datum_verb_metadata_clie
     // tg: code/modules/keybindings/bindings_client.dm:83
     public datum_verb_metadata_client_keyUp()
     {
-        name = "keyUp";
+        name = Tt.datum_verb_metadata_client_keyUp.Text;
         category = null;
         verb_path = "/client/verb/keyUp";
         body_path = "/client/proc/__gvb_keyUp";
@@ -1620,7 +1621,7 @@ public partial class datum_verb_metadata_client_drop_item : datum_verb_metadata_
     // tg: code/modules/mob/mob_movement.dm:6
     public datum_verb_metadata_client_drop_item()
     {
-        name = "drop item";
+        name = Tt.datum_verb_metadata_client_drop_item.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/drop_item";
@@ -1635,7 +1636,7 @@ public partial class datum_verb_metadata_client_body_toggle_head : datum_verb_me
     // tg: code/modules/mob/mob_movement.dm:407
     public datum_verb_metadata_client_body_toggle_head()
     {
-        name = "body-toggle-head";
+        name = Tt.datum_verb_metadata_client_body_toggle_head.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_toggle_head";
@@ -1650,7 +1651,7 @@ public partial class datum_verb_metadata_client_body_head : datum_verb_metadata_
     // tg: code/modules/mob/mob_movement.dm:425
     public datum_verb_metadata_client_body_head()
     {
-        name = "body-head";
+        name = Tt.datum_verb_metadata_client_body_head.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_head";
@@ -1665,7 +1666,7 @@ public partial class datum_verb_metadata_client_body_eyes : datum_verb_metadata_
     // tg: code/modules/mob/mob_movement.dm:434
     public datum_verb_metadata_client_body_eyes()
     {
-        name = "body-eyes";
+        name = Tt.datum_verb_metadata_client_body_eyes.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_eyes";
@@ -1680,7 +1681,7 @@ public partial class datum_verb_metadata_client_body_mouth : datum_verb_metadata
     // tg: code/modules/mob/mob_movement.dm:443
     public datum_verb_metadata_client_body_mouth()
     {
-        name = "body-mouth";
+        name = Tt.datum_verb_metadata_client_body_mouth.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_mouth";
@@ -1695,7 +1696,7 @@ public partial class datum_verb_metadata_client_body_r_arm : datum_verb_metadata
     // tg: code/modules/mob/mob_movement.dm:452
     public datum_verb_metadata_client_body_r_arm()
     {
-        name = "body-r-arm";
+        name = Tt.datum_verb_metadata_client_body_r_arm.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_r_arm";
@@ -1710,7 +1711,7 @@ public partial class datum_verb_metadata_client_body_chest : datum_verb_metadata
     // tg: code/modules/mob/mob_movement.dm:461
     public datum_verb_metadata_client_body_chest()
     {
-        name = "body-chest";
+        name = Tt.datum_verb_metadata_client_body_chest.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_chest";
@@ -1725,7 +1726,7 @@ public partial class datum_verb_metadata_client_body_l_arm : datum_verb_metadata
     // tg: code/modules/mob/mob_movement.dm:470
     public datum_verb_metadata_client_body_l_arm()
     {
-        name = "body-l-arm";
+        name = Tt.datum_verb_metadata_client_body_l_arm.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_l_arm";
@@ -1740,7 +1741,7 @@ public partial class datum_verb_metadata_client_body_r_leg : datum_verb_metadata
     // tg: code/modules/mob/mob_movement.dm:479
     public datum_verb_metadata_client_body_r_leg()
     {
-        name = "body-r-leg";
+        name = Tt.datum_verb_metadata_client_body_r_leg.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_r_leg";
@@ -1755,7 +1756,7 @@ public partial class datum_verb_metadata_client_body_groin : datum_verb_metadata
     // tg: code/modules/mob/mob_movement.dm:488
     public datum_verb_metadata_client_body_groin()
     {
-        name = "body-groin";
+        name = Tt.datum_verb_metadata_client_body_groin.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_groin";
@@ -1770,7 +1771,7 @@ public partial class datum_verb_metadata_client_body_l_leg : datum_verb_metadata
     // tg: code/modules/mob/mob_movement.dm:497
     public datum_verb_metadata_client_body_l_leg()
     {
-        name = "body-l-leg";
+        name = Tt.datum_verb_metadata_client_body_l_leg.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/body_l_leg";
@@ -1785,7 +1786,7 @@ public partial class datum_verb_metadata_client_toggle_walk_run : datum_verb_met
     // tg: code/modules/mob/mob_movement.dm:506
     public datum_verb_metadata_client_toggle_walk_run()
     {
-        name = "toggle-walk-run";
+        name = Tt.datum_verb_metadata_client_toggle_walk_run.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/toggle_walk_run";
@@ -1800,7 +1801,7 @@ public partial class datum_verb_metadata_client_uiclose : datum_verb_metadata_cl
     // tg: code/modules/tgui/external.dm:186
     public datum_verb_metadata_client_uiclose()
     {
-        name = "uiclose";
+        name = Tt.datum_verb_metadata_client_uiclose.Text;
         category = null;
         verb_path = "/client/verb/uiclose";
         body_path = "/client/proc/__gvb_uiclose";
@@ -1814,7 +1815,7 @@ public partial class datum_verb_metadata_client_fix_tgui_panel : datum_verb_meta
     // tg: code/modules/tgui_panel/external.dm:11
     public datum_verb_metadata_client_fix_tgui_panel()
     {
-        name = "Fix chat";
+        name = Tt.datum_verb_metadata_client_fix_tgui_panel.Text;
         description = "";
         category = "OOC";
         verb_path = "/client/verb/fix_tgui_panel";
@@ -1829,7 +1830,7 @@ public partial class datum_verb_metadata_client_refresh_tgui : datum_verb_metada
     // tg: code/modules/tgui_panel/external.dm:34
     public datum_verb_metadata_client_refresh_tgui()
     {
-        name = "Refresh TGUI";
+        name = Tt.datum_verb_metadata_client_refresh_tgui.Text;
         description = "";
         category = "OOC";
         verb_path = "/client/verb/refresh_tgui";
@@ -1844,7 +1845,7 @@ public partial class datum_verb_metadata_client_wiki : datum_verb_metadata_clien
     // tg: interface/interface.dm:2
     public datum_verb_metadata_client_wiki()
     {
-        name = "wiki";
+        name = Tt.datum_verb_metadata_client_wiki.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/wiki";
@@ -1859,7 +1860,7 @@ public partial class datum_verb_metadata_client_forum : datum_verb_metadata_clie
     // tg: interface/interface.dm:21
     public datum_verb_metadata_client_forum()
     {
-        name = "forum";
+        name = Tt.datum_verb_metadata_client_forum.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/forum";
@@ -1874,7 +1875,7 @@ public partial class datum_verb_metadata_client_rules : datum_verb_metadata_clie
     // tg: interface/interface.dm:29
     public datum_verb_metadata_client_rules()
     {
-        name = "rules";
+        name = Tt.datum_verb_metadata_client_rules.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/rules";
@@ -1889,7 +1890,7 @@ public partial class datum_verb_metadata_client_github : datum_verb_metadata_cli
     // tg: interface/interface.dm:37
     public datum_verb_metadata_client_github()
     {
-        name = "github";
+        name = Tt.datum_verb_metadata_client_github.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/github";
@@ -1904,7 +1905,7 @@ public partial class datum_verb_metadata_client_config : datum_verb_metadata_cli
     // tg: interface/interface.dm:45
     public datum_verb_metadata_client_config()
     {
-        name = "config";
+        name = Tt.datum_verb_metadata_client_config.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/config";
@@ -1919,7 +1920,7 @@ public partial class datum_verb_metadata_client_reportissue : datum_verb_metadat
     // tg: interface/interface.dm:53
     public datum_verb_metadata_client_reportissue()
     {
-        name = "report-issue";
+        name = Tt.datum_verb_metadata_client_reportissue.Text;
         description = "Report an issue";
         category = null;
         verb_path = "/client/verb/reportissue";
@@ -1934,7 +1935,7 @@ public partial class datum_verb_metadata_client_changelog : datum_verb_metadata_
     // tg: interface/interface.dm:95
     public datum_verb_metadata_client_changelog()
     {
-        name = "Changelog";
+        name = Tt.datum_verb_metadata_client_changelog.Text;
         description = "";
         category = "OOC";
         verb_path = "/client/verb/changelog";
@@ -1949,7 +1950,7 @@ public partial class datum_verb_metadata_client_hotkeys_help : datum_verb_metada
     // tg: interface/interface.dm:105
     public datum_verb_metadata_client_hotkeys_help()
     {
-        name = "Hotkeys Help";
+        name = Tt.datum_verb_metadata_client_hotkeys_help.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/hotkeys_help";
@@ -1964,7 +1965,7 @@ public partial class datum_verb_metadata_client_emote_panel : datum_verb_metadat
     // tg: interface/interface.dm:112
     public datum_verb_metadata_client_emote_panel()
     {
-        name = "Emote Panel";
+        name = Tt.datum_verb_metadata_client_emote_panel.Text;
         description = "";
         category = null;
         verb_path = "/client/verb/emote_panel";
@@ -1991,7 +1992,7 @@ public partial class datum_verb_metadata_obj_machinery_iv_drip_eject_beaker : da
     // tg: code/game/machinery/iv_drip.dm:326
     public datum_verb_metadata_obj_machinery_iv_drip_eject_beaker()
     {
-        name = "Remove IV Container";
+        name = Tt.datum_verb_metadata_obj_machinery_iv_drip_eject_beaker.Text;
         description = "";
         category = null;
         verb_path = "/obj/machinery/iv_drip/verb/eject_beaker";
@@ -2007,7 +2008,7 @@ public partial class datum_verb_metadata_obj_machinery_iv_drip_toggle_mode : dat
     // tg: code/game/machinery/iv_drip.dm:343
     public datum_verb_metadata_obj_machinery_iv_drip_toggle_mode()
     {
-        name = "Toggle Mode";
+        name = Tt.datum_verb_metadata_obj_machinery_iv_drip_toggle_mode.Text;
         description = "";
         category = null;
         verb_path = "/obj/machinery/iv_drip/verb/toggle_mode";
@@ -2027,7 +2028,7 @@ public partial class datum_verb_metadata_obj_machinery_gibber_eject : datum_verb
     // tg: code/modules/food_and_drinks/machinery/gibber.dm:148
     public datum_verb_metadata_obj_machinery_gibber_eject()
     {
-        name = "Empty gibber";
+        name = Tt.datum_verb_metadata_obj_machinery_gibber_eject.Text;
         description = "";
         category = null;
         verb_path = "/obj/machinery/gibber/verb/eject";
@@ -2047,7 +2048,7 @@ public partial class datum_verb_metadata_obj_machinery_processor_eject : datum_v
     // tg: code/modules/food_and_drinks/machinery/processor.dm:201
     public datum_verb_metadata_obj_machinery_processor_eject()
     {
-        name = "Eject Contents";
+        name = Tt.datum_verb_metadata_obj_machinery_processor_eject.Text;
         description = "";
         category = null;
         verb_path = "/obj/machinery/processor/verb/eject";
@@ -2071,7 +2072,7 @@ public partial class datum_verb_metadata_obj_item_pipe_flip : datum_verb_metadat
     // tg: code/game/machinery/pipe/construction.dm:220
     public datum_verb_metadata_obj_item_pipe_flip()
     {
-        name = "Invert Pipe";
+        name = Tt.datum_verb_metadata_obj_item_pipe_flip.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/pipe/verb/flip";
@@ -2087,7 +2088,7 @@ public partial class datum_verb_metadata_obj_item_move_to_top : datum_verb_metad
     // tg: code/game/objects/items.dm:404
     public datum_verb_metadata_obj_item_move_to_top()
     {
-        name = "Move To Top";
+        name = Tt.datum_verb_metadata_obj_item_move_to_top.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/verb/move_to_top";
@@ -2103,7 +2104,7 @@ public partial class datum_verb_metadata_obj_item_verb_pickup : datum_verb_metad
     // tg: code/game/objects/items.dm:823
     public datum_verb_metadata_obj_item_verb_pickup()
     {
-        name = "Pick up";
+        name = Tt.datum_verb_metadata_obj_item_verb_pickup.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/verb/verb_pickup";
@@ -2123,7 +2124,7 @@ public partial class datum_verb_metadata_obj_item_taperecorder_ejectverb : datum
     // tg: code/game/objects/items/devices/taperecorder.dm:132
     public datum_verb_metadata_obj_item_taperecorder_ejectverb()
     {
-        name = "Eject Tape";
+        name = Tt.datum_verb_metadata_obj_item_taperecorder_ejectverb.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/taperecorder/verb/ejectverb";
@@ -2138,7 +2139,7 @@ public partial class datum_verb_metadata_obj_item_taperecorder_record : datum_ve
     // tg: code/game/objects/items/devices/taperecorder.dm:166
     public datum_verb_metadata_obj_item_taperecorder_record()
     {
-        name = "Start Recording";
+        name = Tt.datum_verb_metadata_obj_item_taperecorder_record.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/taperecorder/verb/record";
@@ -2153,7 +2154,7 @@ public partial class datum_verb_metadata_obj_item_taperecorder_stop : datum_verb
     // tg: code/game/objects/items/devices/taperecorder.dm:207
     public datum_verb_metadata_obj_item_taperecorder_stop()
     {
-        name = "Stop";
+        name = Tt.datum_verb_metadata_obj_item_taperecorder_stop.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/taperecorder/verb/stop";
@@ -2168,7 +2169,7 @@ public partial class datum_verb_metadata_obj_item_taperecorder_play : datum_verb
     // tg: code/game/objects/items/devices/taperecorder.dm:226
     public datum_verb_metadata_obj_item_taperecorder_play()
     {
-        name = "Play Tape";
+        name = Tt.datum_verb_metadata_obj_item_taperecorder_play.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/taperecorder/verb/play";
@@ -2183,7 +2184,7 @@ public partial class datum_verb_metadata_obj_item_taperecorder_print_transcript 
     // tg: code/game/objects/items/devices/taperecorder.dm:297
     public datum_verb_metadata_obj_item_taperecorder_print_transcript()
     {
-        name = "Print Transcript";
+        name = Tt.datum_verb_metadata_obj_item_taperecorder_print_transcript.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/taperecorder/verb/print_transcript";
@@ -2206,7 +2207,7 @@ public partial class datum_verb_metadata_obj_item_borg_apparatus_verb_dropHeld :
     // tg: code/game/objects/items/robot/items/storage.dm:35
     public datum_verb_metadata_obj_item_borg_apparatus_verb_dropHeld()
     {
-        name = "Drop";
+        name = Tt.datum_verb_metadata_obj_item_borg_apparatus_verb_dropHeld.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/borg/apparatus/verb/verb_dropHeld";
@@ -2225,7 +2226,7 @@ public partial class datum_verb_metadata_obj_item_watertank_toggle_mister_verb :
     // tg: code/game/objects/items/tanks/watertank.dm:62
     public datum_verb_metadata_obj_item_watertank_toggle_mister_verb()
     {
-        name = "Toggle Mister";
+        name = Tt.datum_verb_metadata_obj_item_watertank_toggle_mister_verb.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/watertank/verb/toggle_mister_verb";
@@ -2252,7 +2253,7 @@ public partial class datum_verb_metadata_obj_item_clothing_head_soft_flipcap : d
     // tg: code/modules/clothing/head/soft_caps.dm:24
     public datum_verb_metadata_obj_item_clothing_head_soft_flipcap()
     {
-        name = "Flip cap";
+        name = Tt.datum_verb_metadata_obj_item_clothing_head_soft_flipcap.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/clothing/head/soft/verb/flipcap";
@@ -2279,7 +2280,7 @@ public partial class datum_verb_metadata_obj_item_clothing_mask_gas_sechailer_ha
     // tg: code/modules/clothing/masks/hailer.dm:139
     public datum_verb_metadata_obj_item_clothing_mask_gas_sechailer_halt()
     {
-        name = "HALT";
+        name = Tt.datum_verb_metadata_obj_item_clothing_mask_gas_sechailer_halt.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/clothing/mask/gas/sechailer/verb/halt";
@@ -2303,7 +2304,7 @@ public partial class datum_verb_metadata_obj_item_clothing_shoes_magboots_toggle
     // tg: code/modules/clothing/shoes/magboots.dm:57
     public datum_verb_metadata_obj_item_clothing_shoes_magboots_toggle()
     {
-        name = "Toggle Magboots";
+        name = Tt.datum_verb_metadata_obj_item_clothing_shoes_magboots_toggle.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/clothing/shoes/magboots/verb/toggle";
@@ -2323,7 +2324,7 @@ public partial class datum_verb_metadata_obj_item_clothing_under_toggle : datum_
     // tg: code/modules/clothing/under/_under.dm:454
     public datum_verb_metadata_obj_item_clothing_under_toggle()
     {
-        name = "Adjust Suit Sensors";
+        name = Tt.datum_verb_metadata_obj_item_clothing_under_toggle.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/clothing/under/verb/toggle";
@@ -2339,7 +2340,7 @@ public partial class datum_verb_metadata_obj_item_clothing_under_jumpsuit_adjust
     // tg: code/modules/clothing/under/_under.dm:522
     public datum_verb_metadata_obj_item_clothing_under_jumpsuit_adjust()
     {
-        name = "Adjust Jumpsuit Style";
+        name = Tt.datum_verb_metadata_obj_item_clothing_under_jumpsuit_adjust.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/clothing/under/verb/jumpsuit_adjust";
@@ -2359,7 +2360,7 @@ public partial class datum_verb_metadata_obj_item_brain_processor_Toggle_Listeni
     // tg: code/modules/mob/living/brain/processor/_processor.dm:60
     public datum_verb_metadata_obj_item_brain_processor_Toggle_Listening()
     {
-        name = "Toggle Listening";
+        name = Tt.datum_verb_metadata_obj_item_brain_processor_Toggle_Listening.Text;
         description = "Toggle listening channel on or off.";
         category = "MMI";
         verb_path = "/obj/item/brain_processor/verb/Toggle_Listening";
@@ -2383,7 +2384,7 @@ public partial class datum_verb_metadata_obj_item_modular_computer_laptop_open_c
     // tg: code/modules/modular_computers/computers/item/laptop.dm:74
     public datum_verb_metadata_obj_item_modular_computer_laptop_open_computer()
     {
-        name = "Toggle Open";
+        name = Tt.datum_verb_metadata_obj_item_modular_computer_laptop_open_computer.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/modular_computer/laptop/verb/open_computer";
@@ -2403,7 +2404,7 @@ public partial class datum_verb_metadata_obj_item_paper_rename : datum_verb_meta
     // tg: code/modules/paperwork/paper.dm:328
     public datum_verb_metadata_obj_item_paper_rename()
     {
-        name = "Rename paper";
+        name = Tt.datum_verb_metadata_obj_item_paper_rename.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/paper/verb/rename";
@@ -2423,7 +2424,7 @@ public partial class datum_verb_metadata_obj_item_photo_rename : datum_verb_meta
     // tg: code/modules/photography/photos/photo.dm:115
     public datum_verb_metadata_obj_item_photo_rename()
     {
-        name = "Rename photo";
+        name = Tt.datum_verb_metadata_obj_item_photo_rename.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/photo/verb/rename";
@@ -2451,7 +2452,7 @@ public partial class datum_verb_metadata_obj_item_gun_ballistic_revolver_spin : 
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:60
     public datum_verb_metadata_obj_item_gun_ballistic_revolver_spin()
     {
-        name = "Spin Chamber";
+        name = Tt.datum_verb_metadata_obj_item_gun_ballistic_revolver_spin.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/gun/ballistic/revolver/verb/spin";
@@ -2474,7 +2475,7 @@ public partial class datum_verb_metadata_obj_item_reagent_containers_spray_empty
     // tg: code/modules/reagents/reagent_containers/spray.dm:141
     public datum_verb_metadata_obj_item_reagent_containers_spray_empty()
     {
-        name = "Empty Spray Bottle";
+        name = Tt.datum_verb_metadata_obj_item_reagent_containers_spray_empty.Text;
         description = "";
         category = null;
         verb_path = "/obj/item/reagent_containers/spray/verb/empty";
@@ -2498,7 +2499,7 @@ public partial class datum_verb_metadata_obj_structure_closet_verb_toggleopen : 
     // tg: code/game/objects/structures/crates_lockers/closets.dm:1066
     public datum_verb_metadata_obj_structure_closet_verb_toggleopen()
     {
-        name = "Toggle Open";
+        name = Tt.datum_verb_metadata_obj_structure_closet_verb_toggleopen.Text;
         description = "";
         category = null;
         verb_path = "/obj/structure/closet/verb/verb_toggleopen";
@@ -2514,7 +2515,7 @@ public partial class datum_verb_metadata_togglebuildmode : datum_verb_metadata
     // tg: code/modules/buildmode/buildmode.dm:173
     public datum_verb_metadata_togglebuildmode()
     {
-        name = "Toggle Build Mode";
+        name = Tt.datum_verb_metadata_togglebuildmode.Text;
         description = "";
         category = "Event";
         verb_path = "/proc/togglebuildmode";

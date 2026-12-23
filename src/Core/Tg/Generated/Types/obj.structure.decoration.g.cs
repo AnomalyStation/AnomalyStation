@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_decoration;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,8 +17,8 @@ public partial class obj_structure_decoration
     // tg: code/game/objects/structures/decorations.dm:2
     public obj_structure_decoration()
     {
-        name = "plastic decoration";
-        desc = "A cheap plastic imitation of nature. At least it doesn't need watering.";
+        name = Tt.obj_structure_decoration.Text;
+        desc = Tt.obj_structure_decoration__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         resistance_flags = 4;
         max_integrity = 20;
@@ -34,8 +35,8 @@ public partial class obj_structure_decoration_grass : obj_structure_decoration
     // tg: code/game/objects/structures/decorations.dm:25
     public obj_structure_decoration_grass()
     {
-        name = "plastic grass patch";
-        desc = "Fake grass. Feels like a brillo pad.";
+        name = Tt.obj_structure_decoration_grass.Text;
+        desc = Tt.obj_structure_decoration_grass__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/snowflora.dmi");
         icon_state = "snowgrass1gb";
     }
@@ -120,8 +121,8 @@ public partial class obj_structure_decoration_jungle_grass : obj_structure_decor
     // tg: code/game/objects/structures/decorations.dm:62
     public obj_structure_decoration_jungle_grass()
     {
-        name = "plastic jungle grass";
-        desc = "Plastic alien-looking grass. The jungle vibe without the jungle bugs.";
+        name = Tt.obj_structure_decoration_jungle_grass.Text;
+        desc = Tt.obj_structure_decoration_jungle_grass__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/jungleflora.dmi");
         icon_state = "grassa1";
     }
@@ -250,8 +251,8 @@ public partial class obj_structure_decoration_bush : obj_structure_decoration
     // tg: code/game/objects/structures/decorations.dm:110
     public obj_structure_decoration_bush()
     {
-        name = "plastic bush";
-        desc = "A plastic shrub. Bristly to the touch and slightly off-color.";
+        name = Tt.obj_structure_decoration_bush.Text;
+        desc = Tt.obj_structure_decoration_bush__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "firstbush_1";
     }
@@ -305,7 +306,7 @@ public partial class obj_structure_decoration_bush_reed : obj_structure_decorati
     // tg: code/game/objects/structures/decorations.dm:132
     public obj_structure_decoration_bush_reed()
     {
-        name = "plastic reeds";
+        name = Tt.obj_structure_decoration_bush_reed.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "reedbush_1";
     }
@@ -359,7 +360,7 @@ public partial class obj_structure_decoration_bush_leafy : obj_structure_decorat
     // tg: code/game/objects/structures/decorations.dm:153
     public obj_structure_decoration_bush_leafy()
     {
-        name = "plastic leafy bush";
+        name = Tt.obj_structure_decoration_bush_leafy.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "leafybush_1";
     }
@@ -402,7 +403,7 @@ public partial class obj_structure_decoration_bush_pale : obj_structure_decorati
     // tg: code/game/objects/structures/decorations.dm:171
     public obj_structure_decoration_bush_pale()
     {
-        name = "plastic pale bush";
+        name = Tt.obj_structure_decoration_bush_pale.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "palebush_1";
     }
@@ -456,7 +457,7 @@ public partial class obj_structure_decoration_bush_stalky : obj_structure_decora
     // tg: code/game/objects/structures/decorations.dm:192
     public obj_structure_decoration_bush_stalky()
     {
-        name = "plastic stalky bush";
+        name = Tt.obj_structure_decoration_bush_stalky.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "stalkybush_1";
     }
@@ -499,7 +500,7 @@ public partial class obj_structure_decoration_bush_grassy : obj_structure_decora
     // tg: code/game/objects/structures/decorations.dm:210
     public obj_structure_decoration_bush_grassy()
     {
-        name = "plastic grassy bush";
+        name = Tt.obj_structure_decoration_bush_grassy.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "grassybush_1";
     }
@@ -553,7 +554,7 @@ public partial class obj_structure_decoration_bush_sparsegrass : obj_structure_d
     // tg: code/game/objects/structures/decorations.dm:231
     public obj_structure_decoration_bush_sparsegrass()
     {
-        name = "plastic sparse grass";
+        name = Tt.obj_structure_decoration_bush_sparsegrass.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "sparsegrass_1";
     }
@@ -596,7 +597,7 @@ public partial class obj_structure_decoration_bush_fullgrass : obj_structure_dec
     // tg: code/game/objects/structures/decorations.dm:249
     public obj_structure_decoration_bush_fullgrass()
     {
-        name = "plastic full grass";
+        name = Tt.obj_structure_decoration_bush_fullgrass.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "fullgrass_1";
     }
@@ -639,7 +640,7 @@ public partial class obj_structure_decoration_bush_ferny : obj_structure_decorat
     // tg: code/game/objects/structures/decorations.dm:267
     public obj_structure_decoration_bush_ferny()
     {
-        name = "plastic ferny bush";
+        name = Tt.obj_structure_decoration_bush_ferny.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "fernybush_1";
     }
@@ -682,7 +683,7 @@ public partial class obj_structure_decoration_bush_sunny : obj_structure_decorat
     // tg: code/game/objects/structures/decorations.dm:285
     public obj_structure_decoration_bush_sunny()
     {
-        name = "plastic sunny bush";
+        name = Tt.obj_structure_decoration_bush_sunny.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "sunnybush_1";
     }
@@ -725,7 +726,7 @@ public partial class obj_structure_decoration_bush_generic : obj_structure_decor
     // tg: code/game/objects/structures/decorations.dm:303
     public obj_structure_decoration_bush_generic()
     {
-        name = "plastic generic bush";
+        name = Tt.obj_structure_decoration_bush_generic.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "genericbush_1";
     }
@@ -779,7 +780,7 @@ public partial class obj_structure_decoration_bush_pointy : obj_structure_decora
     // tg: code/game/objects/structures/decorations.dm:324
     public obj_structure_decoration_bush_pointy()
     {
-        name = "plastic pointy bush";
+        name = Tt.obj_structure_decoration_bush_pointy.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "pointybush_1";
     }
@@ -833,7 +834,7 @@ public partial class obj_structure_decoration_bush_lavendergrass : obj_structure
     // tg: code/game/objects/structures/decorations.dm:345
     public obj_structure_decoration_bush_lavendergrass()
     {
-        name = "plastic lavender grass";
+        name = Tt.obj_structure_decoration_bush_lavendergrass.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "lavendergrass_1";
     }
@@ -887,7 +888,7 @@ public partial class obj_structure_decoration_bush_flowers_yw : obj_structure_de
     // tg: code/game/objects/structures/decorations.dm:366
     public obj_structure_decoration_bush_flowers_yw()
     {
-        name = "plastic yellow-white flowers";
+        name = Tt.obj_structure_decoration_bush_flowers_yw.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "ywflowers_1";
     }
@@ -930,7 +931,7 @@ public partial class obj_structure_decoration_bush_flowers_br : obj_structure_de
     // tg: code/game/objects/structures/decorations.dm:384
     public obj_structure_decoration_bush_flowers_br()
     {
-        name = "plastic blue-red flowers";
+        name = Tt.obj_structure_decoration_bush_flowers_br.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "brflowers_1";
     }
@@ -973,7 +974,7 @@ public partial class obj_structure_decoration_bush_flowers_pp : obj_structure_de
     // tg: code/game/objects/structures/decorations.dm:402
     public obj_structure_decoration_bush_flowers_pp()
     {
-        name = "plastic purple flowers";
+        name = Tt.obj_structure_decoration_bush_flowers_pp.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "ppflowers_1";
     }
@@ -1016,8 +1017,8 @@ public partial class obj_structure_decoration_bush_snow : obj_structure_decorati
     // tg: code/game/objects/structures/decorations.dm:420
     public obj_structure_decoration_bush_snow()
     {
-        name = "plastic snowy bush";
-        desc = "A plastic bush dusted with fake snow. Year-round winter cheer.";
+        name = Tt.obj_structure_decoration_bush_snow.Text;
+        desc = Tt.obj_structure_decoration_bush_snow__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/snowflora.dmi");
         icon_state = "snowbush1";
     }
@@ -1093,8 +1094,8 @@ public partial class obj_structure_decoration_bush_jungle : obj_structure_decora
     // tg: code/game/objects/structures/decorations.dm:448
     public obj_structure_decoration_bush_jungle()
     {
-        name = "plastic jungle bush";
-        desc = "Plastic jungle foliage. All the looks, none of the allergens.";
+        name = Tt.obj_structure_decoration_bush_jungle.Text;
+        desc = Tt.obj_structure_decoration_bush_jungle__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/jungleflora.dmi");
         icon_state = "busha1";
     }
@@ -1221,8 +1222,8 @@ public partial class obj_structure_decoration_bush_large : obj_structure_decorat
     // tg: code/game/objects/structures/decorations.dm:501
     public obj_structure_decoration_bush_large()
     {
-        name = "large plastic bush";
-        desc = "A large plastic bush. Dominates the room with its hollow presence.";
+        name = Tt.obj_structure_decoration_bush_large.Text;
+        desc = Tt.obj_structure_decoration_bush_large__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/largejungleflora.dmi");
         icon_state = "bush1";
         pixel_x = -16;
@@ -1270,8 +1271,8 @@ public partial class obj_structure_decoration_rock : obj_structure_decoration
     // tg: code/game/objects/structures/decorations.dm:525
     public obj_structure_decoration_rock()
     {
-        name = "plastic rock";
-        desc = "A hollow plastic boulder. Surprisingly convincing from a distance.";
+        name = Tt.obj_structure_decoration_rock.Text;
+        desc = Tt.obj_structure_decoration_rock__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/rocks.dmi");
         icon_state = "basalt1";
     }
@@ -1325,8 +1326,8 @@ public partial class obj_structure_decoration_rock_pile : obj_structure_decorati
     // tg: code/game/objects/structures/decorations.dm:547
     public obj_structure_decoration_rock_pile()
     {
-        name = "plastic rock pile";
-        desc = "A pile of hollow plastic rocks. Light enough to kick over.";
+        name = Tt.obj_structure_decoration_rock_pile.Text;
+        desc = Tt.obj_structure_decoration_rock_pile__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/rocks.dmi");
         icon_state = "lavarocks1";
     }
@@ -1369,8 +1370,8 @@ public partial class obj_structure_decoration_rock_pile_jungle : obj_structure_d
     // tg: code/game/objects/structures/decorations.dm:566
     public obj_structure_decoration_rock_pile_jungle()
     {
-        name = "plastic jungle rocks";
-        desc = "Fake rocks with a jungle theme. No actual geological history.";
+        name = Tt.obj_structure_decoration_rock_pile_jungle.Text;
+        desc = Tt.obj_structure_decoration_rock_pile_jungle__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/jungleflora.dmi");
         icon_state = "rock1";
     }
@@ -1435,8 +1436,8 @@ public partial class obj_structure_decoration_rock_pile_jungle_large : obj_struc
     // tg: code/game/objects/structures/decorations.dm:591
     public obj_structure_decoration_rock_pile_jungle_large()
     {
-        name = "plastic large rocks";
-        desc = "A pile of large fake jungle rocks. Surprisingly light.";
+        name = Tt.obj_structure_decoration_rock_pile_jungle_large.Text;
+        desc = Tt.obj_structure_decoration_rock_pile_jungle_large__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/largejungleflora.dmi");
         icon_state = "rocks1";
         pixel_x = -16;
@@ -1481,8 +1482,8 @@ public partial class obj_structure_decoration_rock_volcano : obj_structure_decor
     // tg: code/game/objects/structures/decorations.dm:612
     public obj_structure_decoration_rock_volcano()
     {
-        name = "plastic volcano pore";
-        desc = "A lovingly painted miniature plastic volcano.";
+        name = Tt.obj_structure_decoration_rock_volcano.Text;
+        desc = Tt.obj_structure_decoration_rock_volcano__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/rocks.dmi");
         icon_state = "volcano_1";
     }
@@ -1551,8 +1552,8 @@ public partial class obj_structure_decoration_misc_glowgrowth : obj_structure_de
     // tg: code/game/objects/structures/decorations.dm:637
     public obj_structure_decoration_misc_glowgrowth()
     {
-        name = "plastic glowgrowth colony";
-        desc = "A large plastic immitation of bioluminescent fungi colony. Not so bioluminescent.";
+        name = Tt.obj_structure_decoration_misc_glowgrowth.Text;
+        desc = Tt.obj_structure_decoration_misc_glowgrowth__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/ash_flora.dmi");
         icon_state = "glowgrowth1";
     }

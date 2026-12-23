@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_grenade;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,8 +34,8 @@ public partial class obj_item_grenade
     // tg: code/game/objects/items/grenades/_grenade.dm:5
     public obj_item_grenade()
     {
-        name = "grenade";
-        desc = "It has an adjustable timer.";
+        name = Tt.obj_item_grenade.Text;
+        desc = Tt.obj_item_grenade__desc.Text;
         w_class = 2;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "grenade";
@@ -71,8 +72,8 @@ public partial class obj_item_grenade_barrier
     // tg: code/game/machinery/deployable.dm:150
     public obj_item_grenade_barrier()
     {
-        name = "barrier grenade";
-        desc = "Instant cover.";
+        name = Tt.obj_item_grenade_barrier.Text;
+        desc = Tt.obj_item_grenade_barrier__desc.Text;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "wallbang";
         inhand_icon_state = "flashbang";
@@ -97,7 +98,7 @@ public partial class obj_item_grenade_antigravity
     // tg: code/game/objects/items/grenades/antigravity.dm:2
     public obj_item_grenade_antigravity()
     {
-        name = "antigravity grenade";
+        name = Tt.obj_item_grenade_antigravity.Text;
         icon_state = "emp";
         inhand_icon_state = "emp";
     }
@@ -110,8 +111,8 @@ public partial class obj_item_grenade_gas_crystal
     // tg: code/game/objects/items/grenades/atmos_grenades.dm:2
     public obj_item_grenade_gas_crystal()
     {
-        name = "gas crystal";
-        desc = "Some kind of crystal.";
+        name = Tt.obj_item_grenade_gas_crystal.Text;
+        desc = Tt.obj_item_grenade_gas_crystal__desc.Text;
         abstract_type = typeof(obj_item_grenade_gas_crystal);
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "bluefrag";
@@ -129,8 +130,8 @@ public partial class obj_item_grenade_gas_crystal_healium_crystal
     // tg: code/game/objects/items/grenades/atmos_grenades.dm:28
     public obj_item_grenade_gas_crystal_healium_crystal()
     {
-        name = Dm.text("\\improper Healium crystal");
-        desc = "A crystal made from the Healium gas. It's cold to the touch.";
+        name = Tt.obj_item_grenade_gas_crystal_healium_crystal.Text;
+        desc = Tt.obj_item_grenade_gas_crystal_healium_crystal__desc.Text;
         icon_state = "healium_crystal";
     }
 }
@@ -146,8 +147,8 @@ public partial class obj_item_grenade_gas_crystal_proto_nitrate_crystal
     // tg: code/game/objects/items/grenades/atmos_grenades.dm:51
     public obj_item_grenade_gas_crystal_proto_nitrate_crystal()
     {
-        name = Dm.text("\\improper Proto-Nitrate crystal");
-        desc = "A crystal made from the Proto-Nitrate gas. It feels lighter than you'd expect.";
+        name = Tt.obj_item_grenade_gas_crystal_proto_nitrate_crystal.Text;
+        desc = Tt.obj_item_grenade_gas_crystal_proto_nitrate_crystal__desc.Text;
         icon_state = "proto_nitrate_crystal";
     }
 }
@@ -162,8 +163,8 @@ public partial class obj_item_grenade_gas_crystal_nitrous_oxide_crystal
     // tg: code/game/objects/items/grenades/atmos_grenades.dm:77
     public obj_item_grenade_gas_crystal_nitrous_oxide_crystal()
     {
-        name = Dm.text("\\improper N2O crystal");
-        desc = "A crystal made from Nitrous Oxide gas. Looking at it makes you feel sleepy.";
+        name = Tt.obj_item_grenade_gas_crystal_nitrous_oxide_crystal.Text;
+        desc = Tt.obj_item_grenade_gas_crystal_nitrous_oxide_crystal__desc.Text;
         icon_state = "n2o_crystal";
     }
 }
@@ -177,8 +178,8 @@ public partial class obj_item_grenade_gas_crystal_crystal_foam
     // tg: code/game/objects/items/grenades/atmos_grenades.dm:101
     public obj_item_grenade_gas_crystal_crystal_foam()
     {
-        name = "crystal foam";
-        desc = "A crystal with a foggy inside.";
+        name = Tt.obj_item_grenade_gas_crystal_crystal_foam.Text;
+        desc = Tt.obj_item_grenade_gas_crystal_crystal_foam__desc.Text;
         icon_state = "crystal_foam";
     }
 }
@@ -201,8 +202,8 @@ public partial class obj_item_grenade_chem_grenade
     // tg: code/game/objects/items/grenades/chem_grenade.dm:2
     public obj_item_grenade_chem_grenade()
     {
-        name = "chemical grenade";
-        desc = "A custom made grenade.";
+        name = Tt.obj_item_grenade_chem_grenade.Text;
+        desc = Tt.obj_item_grenade_chem_grenade__desc.Text;
         icon_state = "chemg";
         base_icon_state = "chemg";
         inhand_icon_state = "flashbang";
@@ -228,8 +229,8 @@ public partial class obj_item_grenade_chem_grenade_large
     // tg: code/game/objects/items/grenades/chem_grenade.dm:291
     public obj_item_grenade_chem_grenade_large()
     {
-        name = "large grenade";
-        desc = "A custom made large grenade. Larger splash range and increased ignition temperature compared to basic grenades. Fits exotic and bluespace based containers.";
+        name = Tt.obj_item_grenade_chem_grenade_large.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_large__desc.Text;
         casedesc = "This casing affects a larger area than the basic model and can fit exotic containers, including slime cores and bluespace beakers. Heats contents by 25 K upon ignition.";
         icon_state = "large_grenade";
         base_icon_state = "large_grenade";
@@ -255,8 +256,8 @@ public partial class obj_item_grenade_chem_grenade_cryo : obj_item_grenade_chem_
     // tg: code/game/objects/items/grenades/chem_grenade.dm:354
     public obj_item_grenade_chem_grenade_cryo()
     {
-        name = "cryo grenade";
-        desc = "A custom made cryogenic grenade. Rapidly cools contents upon ignition.";
+        name = Tt.obj_item_grenade_chem_grenade_cryo.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_cryo__desc.Text;
         casedesc = "Upon ignition, it rapidly cools contents by 100 K. Smaller splash range than regular casings.";
         icon_state = "cryog";
         base_icon_state = "cryog";
@@ -279,8 +280,8 @@ public partial class obj_item_grenade_chem_grenade_pyro : obj_item_grenade_chem_
     // tg: code/game/objects/items/grenades/chem_grenade.dm:364
     public obj_item_grenade_chem_grenade_pyro()
     {
-        name = "pyro grenade";
-        desc = "A custom made pyrotechnical grenade. Heats up contents upon ignition.";
+        name = Tt.obj_item_grenade_chem_grenade_pyro.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_pyro__desc.Text;
         casedesc = "Upon ignition, it rapidly heats contents by 500 K.";
         icon_state = "pyrog";
         base_icon_state = "pyrog";
@@ -304,8 +305,8 @@ public partial class obj_item_grenade_chem_grenade_adv_release
     // tg: code/game/objects/items/grenades/chem_grenade.dm:373
     public obj_item_grenade_chem_grenade_adv_release()
     {
-        name = "advanced release grenade";
-        desc = "A custom made advanced release grenade. It is able to be detonated more than once. Can be configured using a multitool.";
+        name = Tt.obj_item_grenade_chem_grenade_adv_release.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_adv_release__desc.Text;
         casedesc = "This casing is able to detonate more than once. Can be configured using a multitool.";
         icon_state = "timeg";
         base_icon_state = "timeg";
@@ -326,8 +327,8 @@ public partial class obj_item_grenade_chem_grenade_metalfoam
     // tg: code/game/objects/items/grenades/chem_grenade.dm:427
     public obj_item_grenade_chem_grenade_metalfoam()
     {
-        name = "metal foam grenade";
-        desc = "Used for emergency sealing of hull breaches.";
+        name = Tt.obj_item_grenade_chem_grenade_metalfoam.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_metalfoam__desc.Text;
         stage = 3;
     }
 }
@@ -339,8 +340,8 @@ public partial class obj_item_grenade_chem_grenade_smart_metal_foam
     // tg: code/game/objects/items/grenades/chem_grenade.dm:445
     public obj_item_grenade_chem_grenade_smart_metal_foam()
     {
-        name = "smart metal foam grenade";
-        desc = "Used for emergency sealing of hull breaches, while keeping areas accessible.";
+        name = Tt.obj_item_grenade_chem_grenade_smart_metal_foam.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_smart_metal_foam__desc.Text;
         stage = 3;
     }
 }
@@ -352,8 +353,8 @@ public partial class obj_item_grenade_chem_grenade_incendiary
     // tg: code/game/objects/items/grenades/chem_grenade.dm:463
     public obj_item_grenade_chem_grenade_incendiary()
     {
-        name = "incendiary grenade";
-        desc = "Used for clearing rooms of living things.";
+        name = Tt.obj_item_grenade_chem_grenade_incendiary.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_incendiary__desc.Text;
         stage = 3;
     }
 }
@@ -365,8 +366,8 @@ public partial class obj_item_grenade_chem_grenade_antiweed
     // tg: code/game/objects/items/grenades/chem_grenade.dm:481
     public obj_item_grenade_chem_grenade_antiweed()
     {
-        name = "weedkiller grenade";
-        desc = "Used for purging large areas of invasive plant species. Contents under pressure. Do not directly inhale contents.";
+        name = Tt.obj_item_grenade_chem_grenade_antiweed.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_antiweed__desc.Text;
         stage = 3;
     }
 }
@@ -378,8 +379,8 @@ public partial class obj_item_grenade_chem_grenade_cleaner
     // tg: code/game/objects/items/grenades/chem_grenade.dm:500
     public obj_item_grenade_chem_grenade_cleaner()
     {
-        name = "cleaner grenade";
-        desc = "BLAM!-brand foaming space cleaner. In a special applicator for rapid cleaning of wide areas.";
+        name = Tt.obj_item_grenade_chem_grenade_cleaner.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_cleaner__desc.Text;
         stage = 3;
     }
 }
@@ -391,8 +392,8 @@ public partial class obj_item_grenade_chem_grenade_ez_clean
     // tg: code/game/objects/items/grenades/chem_grenade.dm:518
     public obj_item_grenade_chem_grenade_ez_clean()
     {
-        name = "cleaner grenade";
-        desc = "Waffle Corp. brand foaming space cleaner. In a special applicator for rapid cleaning of wide areas.";
+        name = Tt.obj_item_grenade_chem_grenade_ez_clean.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_ez_clean__desc.Text;
         stage = 3;
     }
 }
@@ -404,8 +405,8 @@ public partial class obj_item_grenade_chem_grenade_teargas
     // tg: code/game/objects/items/grenades/chem_grenade.dm:537
     public obj_item_grenade_chem_grenade_teargas()
     {
-        name = "teargas grenade";
-        desc = "Used for nonlethal riot control. Contents under pressure. Do not directly inhale contents.";
+        name = Tt.obj_item_grenade_chem_grenade_teargas.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_teargas__desc.Text;
         stage = 3;
     }
 }
@@ -421,8 +422,8 @@ public partial class obj_item_grenade_chem_grenade_teargas_moustache
     // tg: code/modules/antagonists/clown_ops/clown_weapons.dm:217
     public obj_item_grenade_chem_grenade_teargas_moustache()
     {
-        name = "tear-stache grenade";
-        desc = "A handsomely-attired teargas grenade.";
+        name = Tt.obj_item_grenade_chem_grenade_teargas_moustache.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_teargas_moustache__desc.Text;
         icon_state = "moustacheg";
         clumsy_check = 2;
     }
@@ -435,8 +436,8 @@ public partial class obj_item_grenade_chem_grenade_facid
     // tg: code/game/objects/items/grenades/chem_grenade.dm:560
     public obj_item_grenade_chem_grenade_facid()
     {
-        name = "acid grenade";
-        desc = "Used for melting armoured opponents.";
+        name = Tt.obj_item_grenade_chem_grenade_facid.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_facid__desc.Text;
         stage = 3;
     }
 }
@@ -448,8 +449,8 @@ public partial class obj_item_grenade_chem_grenade_colorful
     // tg: code/game/objects/items/grenades/chem_grenade.dm:580
     public obj_item_grenade_chem_grenade_colorful()
     {
-        name = "colorful grenade";
-        desc = "Used for wide scale painting projects.";
+        name = Tt.obj_item_grenade_chem_grenade_colorful.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_colorful__desc.Text;
         stage = 3;
     }
 }
@@ -463,8 +464,8 @@ public partial class obj_item_grenade_chem_grenade_glitter
     // tg: code/game/objects/items/grenades/chem_grenade.dm:598
     public obj_item_grenade_chem_grenade_glitter()
     {
-        name = "white glitter grenade";
-        desc = "For that somnolent glittery look.";
+        name = Tt.obj_item_grenade_chem_grenade_glitter.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_glitter__desc.Text;
         stage = 3;
     }
 
@@ -483,8 +484,8 @@ public partial class obj_item_grenade_chem_grenade_glitter_pink : obj_item_grena
     // tg: code/game/objects/items/grenades/chem_grenade.dm:617
     public obj_item_grenade_chem_grenade_glitter_pink()
     {
-        name = "pink glitter bomb";
-        desc = "For that HOT glittery look.";
+        name = Tt.obj_item_grenade_chem_grenade_glitter_pink.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_glitter_pink__desc.Text;
     }
 
     // tg: code/game/objects/items/grenades/chem_grenade.dm:619
@@ -502,8 +503,8 @@ public partial class obj_item_grenade_chem_grenade_glitter_blue : obj_item_grena
     // tg: code/game/objects/items/grenades/chem_grenade.dm:622
     public obj_item_grenade_chem_grenade_glitter_blue()
     {
-        name = "blue glitter bomb";
-        desc = "For that COOL glittery look.";
+        name = Tt.obj_item_grenade_chem_grenade_glitter_blue.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_glitter_blue__desc.Text;
     }
 
     // tg: code/game/objects/items/grenades/chem_grenade.dm:624
@@ -521,8 +522,8 @@ public partial class obj_item_grenade_chem_grenade_clf3
     // tg: code/game/objects/items/grenades/chem_grenade.dm:627
     public obj_item_grenade_chem_grenade_clf3()
     {
-        name = "clf3 grenade";
-        desc = "BURN!-brand foaming clf3. In a special applicator for rapid purging of wide areas.";
+        name = Tt.obj_item_grenade_chem_grenade_clf3.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_clf3__desc.Text;
         stage = 3;
     }
 }
@@ -534,8 +535,8 @@ public partial class obj_item_grenade_chem_grenade_bioterrorfoam
     // tg: code/game/objects/items/grenades/chem_grenade.dm:645
     public obj_item_grenade_chem_grenade_bioterrorfoam()
     {
-        name = "Bio terror foam grenade";
-        desc = "Tiger Cooperative chemical foam grenade. Causes temporary irritation, blindness, confusion, mutism, and mutations to carbon based life forms. Contains additional spore toxin.";
+        name = Tt.obj_item_grenade_chem_grenade_bioterrorfoam.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_bioterrorfoam__desc.Text;
         stage = 3;
     }
 }
@@ -547,8 +548,8 @@ public partial class obj_item_grenade_chem_grenade_tuberculosis
     // tg: code/game/objects/items/grenades/chem_grenade.dm:665
     public obj_item_grenade_chem_grenade_tuberculosis()
     {
-        name = "Fungal tuberculosis grenade";
-        desc = "WARNING: GRENADE WILL RELEASE DEADLY SPORES CONTAINING ACTIVE AGENTS. SEAL SUIT AND AIRFLOW BEFORE USE.";
+        name = Tt.obj_item_grenade_chem_grenade_tuberculosis.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_tuberculosis__desc.Text;
         stage = 3;
     }
 }
@@ -560,8 +561,8 @@ public partial class obj_item_grenade_chem_grenade_holy
     // tg: code/game/objects/items/grenades/chem_grenade.dm:684
     public obj_item_grenade_chem_grenade_holy()
     {
-        name = "holy hand grenade";
-        desc = "A vessel of concentrated religious might.";
+        name = Tt.obj_item_grenade_chem_grenade_holy.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_holy__desc.Text;
         icon_state = "holy_grenade";
         base_icon_state = "holy_grenade";
         stage = 3;
@@ -575,8 +576,8 @@ public partial class obj_item_grenade_chem_grenade_rust_sower
     // tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:7
     public obj_item_grenade_chem_grenade_rust_sower()
     {
-        name = "rust sower";
-        desc = "A nifty little thing that explodes into rust. Causes borgs and mechs to get utterly obliterated.";
+        name = Tt.obj_item_grenade_chem_grenade_rust_sower.Text;
+        desc = Tt.obj_item_grenade_chem_grenade_rust_sower__desc.Text;
         stage = 3;
         base_icon_state = "rustgrenade";
         inhand_icon_state = "rustgrenade";
@@ -606,8 +607,8 @@ public partial class obj_item_grenade_clusterbuster
     // tg: code/game/objects/items/grenades/clusterbuster.dm:9
     public obj_item_grenade_clusterbuster()
     {
-        desc = "Use of this weapon may constitute a war crime in your area, consult your local captain.";
-        name = "clusterbang";
+        desc = Tt.obj_item_grenade_clusterbuster__desc.Text;
+        name = Tt.obj_item_grenade_clusterbuster.Text;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "clusterbang";
     }
@@ -620,8 +621,8 @@ public partial class obj_item_grenade_clusterbuster_segment
     // tg: code/game/objects/items/grenades/clusterbuster.dm:53
     public obj_item_grenade_clusterbuster_segment()
     {
-        desc = "A smaller segment of a clusterbang. Better run!";
-        name = "clusterbang segment";
+        desc = Tt.obj_item_grenade_clusterbuster_segment__desc.Text;
+        name = Tt.obj_item_grenade_clusterbuster_segment.Text;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "clusterbang_segment";
         base_state = "clusterbang_segment";
@@ -635,7 +636,7 @@ public partial class obj_item_grenade_clusterbuster_emp : obj_item_grenade_clust
     // tg: code/game/objects/items/grenades/clusterbuster.dm:129
     public obj_item_grenade_clusterbuster_emp()
     {
-        name = "Electromagnetic Storm";
+        name = Tt.obj_item_grenade_clusterbuster_emp.Text;
         payload = typeof(obj_item_grenade_empgrenade);
     }
 }
@@ -647,7 +648,7 @@ public partial class obj_item_grenade_clusterbuster_smoke : obj_item_grenade_clu
     // tg: code/game/objects/items/grenades/clusterbuster.dm:133
     public obj_item_grenade_clusterbuster_smoke()
     {
-        name = "Ninja Vanish";
+        name = Tt.obj_item_grenade_clusterbuster_smoke.Text;
         payload = typeof(obj_item_grenade_smokebomb);
     }
 }
@@ -659,7 +660,7 @@ public partial class obj_item_grenade_clusterbuster_metalfoam : obj_item_grenade
     // tg: code/game/objects/items/grenades/clusterbuster.dm:137
     public obj_item_grenade_clusterbuster_metalfoam()
     {
-        name = "Instant Concrete";
+        name = Tt.obj_item_grenade_clusterbuster_metalfoam.Text;
         payload = typeof(obj_item_grenade_chem_grenade_metalfoam);
     }
 }
@@ -671,7 +672,7 @@ public partial class obj_item_grenade_clusterbuster_inferno : obj_item_grenade_c
     // tg: code/game/objects/items/grenades/clusterbuster.dm:141
     public obj_item_grenade_clusterbuster_inferno()
     {
-        name = "Inferno";
+        name = Tt.obj_item_grenade_clusterbuster_inferno.Text;
         payload = typeof(obj_item_grenade_chem_grenade_incendiary);
     }
 }
@@ -683,7 +684,7 @@ public partial class obj_item_grenade_clusterbuster_antiweed : obj_item_grenade_
     // tg: code/game/objects/items/grenades/clusterbuster.dm:145
     public obj_item_grenade_clusterbuster_antiweed()
     {
-        name = "RoundDown";
+        name = Tt.obj_item_grenade_clusterbuster_antiweed.Text;
         payload = typeof(obj_item_grenade_chem_grenade_antiweed);
     }
 }
@@ -695,7 +696,7 @@ public partial class obj_item_grenade_clusterbuster_cleaner : obj_item_grenade_c
     // tg: code/game/objects/items/grenades/clusterbuster.dm:149
     public obj_item_grenade_clusterbuster_cleaner()
     {
-        name = "Mr. Proper";
+        name = Tt.obj_item_grenade_clusterbuster_cleaner.Text;
         payload = typeof(obj_item_grenade_chem_grenade_cleaner);
     }
 }
@@ -707,7 +708,7 @@ public partial class obj_item_grenade_clusterbuster_teargas : obj_item_grenade_c
     // tg: code/game/objects/items/grenades/clusterbuster.dm:153
     public obj_item_grenade_clusterbuster_teargas()
     {
-        name = "Oignon Grenade";
+        name = Tt.obj_item_grenade_clusterbuster_teargas.Text;
         payload = typeof(obj_item_grenade_chem_grenade_teargas);
     }
 }
@@ -719,7 +720,7 @@ public partial class obj_item_grenade_clusterbuster_facid : obj_item_grenade_clu
     // tg: code/game/objects/items/grenades/clusterbuster.dm:157
     public obj_item_grenade_clusterbuster_facid()
     {
-        name = "Aciding Rain";
+        name = Tt.obj_item_grenade_clusterbuster_facid.Text;
         payload = typeof(obj_item_grenade_chem_grenade_facid);
     }
 }
@@ -731,7 +732,7 @@ public partial class obj_item_grenade_clusterbuster_syndieminibomb : obj_item_gr
     // tg: code/game/objects/items/grenades/clusterbuster.dm:161
     public obj_item_grenade_clusterbuster_syndieminibomb()
     {
-        name = "SyndiWrath";
+        name = Tt.obj_item_grenade_clusterbuster_syndieminibomb.Text;
         payload = typeof(obj_item_grenade_syndieminibomb);
     }
 }
@@ -743,7 +744,7 @@ public partial class obj_item_grenade_clusterbuster_spawner_manhacks : obj_item_
     // tg: code/game/objects/items/grenades/clusterbuster.dm:165
     public obj_item_grenade_clusterbuster_spawner_manhacks()
     {
-        name = "iViscerator";
+        name = Tt.obj_item_grenade_clusterbuster_spawner_manhacks.Text;
         payload = typeof(obj_item_grenade_spawnergrenade_manhacks);
     }
 }
@@ -755,7 +756,7 @@ public partial class obj_item_grenade_clusterbuster_spawner_spesscarp : obj_item
     // tg: code/game/objects/items/grenades/clusterbuster.dm:169
     public obj_item_grenade_clusterbuster_spawner_spesscarp()
     {
-        name = "Invasion of the Space Carps";
+        name = Tt.obj_item_grenade_clusterbuster_spawner_spesscarp.Text;
         payload = typeof(obj_item_grenade_spawnergrenade_spesscarp);
     }
 }
@@ -767,7 +768,7 @@ public partial class obj_item_grenade_clusterbuster_soap : obj_item_grenade_clus
     // tg: code/game/objects/items/grenades/clusterbuster.dm:173
     public obj_item_grenade_clusterbuster_soap()
     {
-        name = "Slipocalypse";
+        name = Tt.obj_item_grenade_clusterbuster_soap.Text;
         payload = typeof(obj_item_grenade_spawnergrenade_syndiesoap);
     }
 }
@@ -779,7 +780,7 @@ public partial class obj_item_grenade_clusterbuster_clf3 : obj_item_grenade_clus
     // tg: code/game/objects/items/grenades/clusterbuster.dm:177
     public obj_item_grenade_clusterbuster_clf3()
     {
-        name = "WELCOME TO HELL";
+        name = Tt.obj_item_grenade_clusterbuster_clf3.Text;
         payload = typeof(obj_item_grenade_chem_grenade_clf3);
     }
 }
@@ -802,7 +803,7 @@ public partial class obj_item_grenade_clusterbuster_slime : obj_item_grenade_clu
     // tg: code/game/objects/items/grenades/clusterbuster.dm:192
     public obj_item_grenade_clusterbuster_slime()
     {
-        name = "Blorble Blorble";
+        name = Tt.obj_item_grenade_clusterbuster_slime.Text;
         icon_state = "slimebang";
         base_state = "slimebang";
         payload_spawner = typeof(obj_effect_payload_spawner_random_slime);
@@ -832,7 +833,7 @@ public partial class obj_item_grenade_flashbang
     // tg: code/game/objects/items/grenades/flashbang.dm:2
     public obj_item_grenade_flashbang()
     {
-        name = "flashbang";
+        name = Tt.obj_item_grenade_flashbang.Text;
         icon_state = "flashbang";
         inhand_icon_state = "flashbang";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/security_lefthand.dmi");
@@ -865,8 +866,8 @@ public partial class obj_item_grenade_empgrenade
     // tg: code/game/objects/items/grenades/emgrenade.dm:2
     public obj_item_grenade_empgrenade()
     {
-        name = "classic EMP grenade";
-        desc = "It is designed to wreak havoc on electronic systems.";
+        name = Tt.obj_item_grenade_empgrenade.Text;
+        desc = Tt.obj_item_grenade_empgrenade__desc.Text;
         icon_state = "emp";
         inhand_icon_state = "emp";
     }
@@ -879,8 +880,8 @@ public partial class obj_item_grenade_firecracker
     // tg: code/game/objects/items/grenades/festive.dm:63
     public obj_item_grenade_firecracker()
     {
-        name = "large firecracker";
-        desc = "Outlawed in most of the sector. Doubles as an excellent finger remover.";
+        name = Tt.obj_item_grenade_firecracker.Text;
+        desc = Tt.obj_item_grenade_firecracker__desc.Text;
         icon = Dm.resource("icons/obj/holiday/holiday_misc.dmi");
         icon_state = "firecracker";
         lefthand_file = Dm.resource("icons/mob/inhands/items/devices_lefthand.dmi");
@@ -902,7 +903,7 @@ public partial class obj_item_grenade_stingbang
     // tg: code/game/objects/items/grenades/flashbang.dm:93
     public obj_item_grenade_stingbang()
     {
-        name = "stingbang";
+        name = Tt.obj_item_grenade_stingbang.Text;
         icon_state = "timeg_locked";
         base_icon_state = "timeg";
         inhand_icon_state = "flashbang";
@@ -921,7 +922,7 @@ public partial class obj_item_grenade_stingbang_mega : obj_item_grenade_stingban
     // tg: code/game/objects/items/grenades/flashbang.dm:105
     public obj_item_grenade_stingbang_mega()
     {
-        name = "mega stingbang";
+        name = Tt.obj_item_grenade_stingbang_mega.Text;
         icon_state = "timeg_mega_locked";
         base_icon_state = "timeg_mega";
         shrapnel_type = typeof(obj_projectile_bullet_pellet_stingball_mega);
@@ -939,8 +940,8 @@ public partial class obj_item_grenade_primer
     // tg: code/game/objects/items/grenades/flashbang.dm:163
     public obj_item_grenade_primer()
     {
-        name = "rotfrag grenade";
-        desc = "A grenade that generates more shrapnel the more you rotate it in your hand after pulling the pin. This one releases shrapnel shards.";
+        name = Tt.obj_item_grenade_primer.Text;
+        desc = Tt.obj_item_grenade_primer__desc.Text;
         icon_state = "timeg_locked";
         base_icon_state = "timeg";
         inhand_icon_state = "flashbang";
@@ -957,8 +958,8 @@ public partial class obj_item_grenade_primer_stingbang : obj_item_grenade_primer
     // tg: code/game/objects/items/grenades/flashbang.dm:190
     public obj_item_grenade_primer_stingbang()
     {
-        name = "rotsting";
-        desc = "A grenade that generates more shrapnel the more you rotate it in your hand after pulling the pin. This one releases stingballs.";
+        name = Tt.obj_item_grenade_primer_stingbang.Text;
+        desc = Tt.obj_item_grenade_primer_stingbang__desc.Text;
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/security_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/equipment/security_righthand.dmi");
         rots_per_mag = 2;
@@ -997,8 +998,8 @@ public partial class obj_item_grenade_hypnotic
     // tg: code/game/objects/items/grenades/hypno.dm:2
     public obj_item_grenade_hypnotic()
     {
-        name = "flashbang";
-        desc = "A modified flashbang which uses hypnotic flashes and mind-altering soundwaves to induce an instant trance upon detonation.";
+        name = Tt.obj_item_grenade_hypnotic.Text;
+        desc = Tt.obj_item_grenade_hypnotic__desc.Text;
         icon_state = "flashbang";
         inhand_icon_state = "flashbang";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/security_lefthand.dmi");
@@ -1022,8 +1023,8 @@ public partial class obj_item_grenade_c4
     // tg: code/game/objects/items/grenades/plastic.dm:2
     public obj_item_grenade_c4()
     {
-        name = "C-4 charge";
-        desc = "Used to put holes in specific areas without too much extra hole. A saboteur's favorite.";
+        name = Tt.obj_item_grenade_c4.Text;
+        desc = Tt.obj_item_grenade_c4__desc.Text;
         icon_state = "plastic-explosive0";
         inhand_icon_state = "plastic-explosive";
         worn_icon_state = "c4";
@@ -1052,8 +1053,8 @@ public partial class obj_item_grenade_c4_x4 : obj_item_grenade_c4
     // tg: code/game/objects/items/grenades/plastic.dm:187
     public obj_item_grenade_c4_x4()
     {
-        name = "X-4 charge";
-        desc = "A shaped high-explosive breaching charge. Designed to ensure user safety and wall nonsafety.";
+        name = Tt.obj_item_grenade_c4_x4.Text;
+        desc = Tt.obj_item_grenade_c4_x4__desc.Text;
         icon_state = "plasticx40";
         inhand_icon_state = "plasticx4";
         worn_icon_state = "x4";
@@ -1078,8 +1079,8 @@ public partial class obj_item_grenade_c4_ninja
     // tg: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:10
     public obj_item_grenade_c4_ninja()
     {
-        name = "spider charge";
-        desc = "A modified C-4 charge supplied by the Spider Clan. It has great explosive power, but is keyed to only work in one specific area.";
+        name = Tt.obj_item_grenade_c4_ninja.Text;
+        desc = Tt.obj_item_grenade_c4_ninja__desc.Text;
         icon_state = "ninja-explosive0";
         inhand_icon_state = "ninja-explosive";
     }
@@ -1099,8 +1100,8 @@ public partial class obj_item_grenade_smokebomb
     // tg: code/game/objects/items/grenades/smokebomb.dm:7
     public obj_item_grenade_smokebomb()
     {
-        name = "smoke grenade";
-        desc = "Real bruh moment if you ever see this. Probably tell a c*der or something.";
+        name = Tt.obj_item_grenade_smokebomb.Text;
+        desc = Tt.obj_item_grenade_smokebomb__desc.Text;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "smokewhite";
         inhand_icon_state = "smoke";
@@ -1118,8 +1119,8 @@ public partial class obj_item_grenade_spawnergrenade
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:2
     public obj_item_grenade_spawnergrenade()
     {
-        desc = "It will unleash an unspecified anomaly in the surrounding vicinity.";
-        name = "delivery grenade";
+        desc = Tt.obj_item_grenade_spawnergrenade__desc.Text;
+        name = Tt.obj_item_grenade_spawnergrenade.Text;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "delivery";
         inhand_icon_state = "flashbang";
@@ -1133,7 +1134,7 @@ public partial class obj_item_grenade_spawnergrenade_manhacks : obj_item_grenade
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:41
     public obj_item_grenade_spawnergrenade_manhacks()
     {
-        name = "viscerator delivery grenade";
+        name = Tt.obj_item_grenade_spawnergrenade_manhacks.Text;
         spawner_type = typeof(mob_living_basic_viscerator);
         deliveryamt = 10;
     }
@@ -1146,7 +1147,7 @@ public partial class obj_item_grenade_spawnergrenade_spesscarp : obj_item_grenad
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:46
     public obj_item_grenade_spawnergrenade_spesscarp()
     {
-        name = "carp delivery grenade";
+        name = Tt.obj_item_grenade_spawnergrenade_spesscarp.Text;
         spawner_type = typeof(mob_living_basic_carp);
         deliveryamt = 5;
     }
@@ -1159,7 +1160,7 @@ public partial class obj_item_grenade_spawnergrenade_syndiesoap : obj_item_grena
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:51
     public obj_item_grenade_spawnergrenade_syndiesoap()
     {
-        name = "Mister Scrubby";
+        name = Tt.obj_item_grenade_spawnergrenade_syndiesoap.Text;
         spawner_type = typeof(obj_item_soap_syndie);
     }
 }
@@ -1171,8 +1172,8 @@ public partial class obj_item_grenade_spawnergrenade_buzzkill : obj_item_grenade
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:55
     public obj_item_grenade_spawnergrenade_buzzkill()
     {
-        name = "Buzzkill grenade";
-        desc = "The label reads: \"WARNING: DEVICE WILL RELEASE LIVE SPECIMENS UPON ACTIVATION. SEAL SUIT BEFORE USE.\" It is warm to the touch and vibrates faintly.";
+        name = Tt.obj_item_grenade_spawnergrenade_buzzkill.Text;
+        desc = Tt.obj_item_grenade_spawnergrenade_buzzkill__desc.Text;
         icon_state = "holy_grenade";
         spawner_type = typeof(mob_living_basic_bee_toxin);
         deliveryamt = 10;
@@ -1186,8 +1187,8 @@ public partial class obj_item_grenade_spawnergrenade_clown : obj_item_grenade_sp
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:62
     public obj_item_grenade_spawnergrenade_clown()
     {
-        name = "C.L.U.W.N.E.";
-        desc = "A sleek device often given to clowns on their 10th birthdays for protection. You can hear faint scratching coming from within.";
+        name = Tt.obj_item_grenade_spawnergrenade_clown.Text;
+        desc = Tt.obj_item_grenade_spawnergrenade_clown__desc.Text;
         icon_state = "clown_ball";
         inhand_icon_state = null;
         deliveryamt = 1;
@@ -1208,8 +1209,8 @@ public partial class obj_item_grenade_spawnergrenade_clown_broken : obj_item_gre
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:70
     public obj_item_grenade_spawnergrenade_clown_broken()
     {
-        name = "stuffed C.L.U.W.N.E.";
-        desc = "A sleek device often given to clowns on their 10th birthdays for protection. While a typical C.L.U.W.N.E only holds one creature, sometimes foolish young clowns try to cram more in, often to disastrous effect.";
+        name = Tt.obj_item_grenade_spawnergrenade_clown_broken.Text;
+        desc = Tt.obj_item_grenade_spawnergrenade_clown_broken__desc.Text;
         icon_state = "clown_broken";
         inhand_icon_state = null;
         spawner_type = typeof(mob_living_basic_clown_mutant);
@@ -1224,8 +1225,8 @@ public partial class obj_item_grenade_spawnergrenade_cat : obj_item_grenade_spaw
     // tg: code/game/objects/items/grenades/spawnergrenade.dm:78
     public obj_item_grenade_spawnergrenade_cat()
     {
-        name = "Catnade";
-        desc = "You can hear faint meowing and the sounds of claws on metal coming from within.";
+        name = Tt.obj_item_grenade_spawnergrenade_cat.Text;
+        desc = Tt.obj_item_grenade_spawnergrenade_cat__desc.Text;
         spawner_type = typeof(mob_living_basic_pet_cat_feral);
         deliveryamt = 5;
     }
@@ -1238,8 +1239,8 @@ public partial class obj_item_grenade_syndieminibomb
     // tg: code/game/objects/items/grenades/syndieminibomb.dm:2
     public obj_item_grenade_syndieminibomb()
     {
-        desc = "A syndicate manufactured explosive used to sow destruction and chaos.";
-        name = "syndicate minibomb";
+        desc = Tt.obj_item_grenade_syndieminibomb__desc.Text;
+        name = Tt.obj_item_grenade_syndieminibomb.Text;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "syndicate";
         inhand_icon_state = "flashbang";
@@ -1258,8 +1259,8 @@ public partial class obj_item_grenade_syndieminibomb_concussion : obj_item_grena
     // tg: code/game/objects/items/grenades/syndieminibomb.dm:22
     public obj_item_grenade_syndieminibomb_concussion()
     {
-        name = "HE Grenade";
-        desc = "A compact shrapnel grenade meant to devastate nearby organisms and cause some damage in the process. Pull pin and throw opposite direction.";
+        name = Tt.obj_item_grenade_syndieminibomb_concussion.Text;
+        desc = Tt.obj_item_grenade_syndieminibomb_concussion__desc.Text;
         icon_state = "concussion";
         ex_heavy = 2;
         ex_light = 3;
@@ -1274,8 +1275,8 @@ public partial class obj_item_grenade_frag
     // tg: code/game/objects/items/grenades/syndieminibomb.dm:30
     public obj_item_grenade_frag()
     {
-        name = "frag grenade";
-        desc = "An anti-personnel fragmentation grenade, this weapon excels at killing soft targets by shredding them with metal shrapnel.";
+        name = Tt.obj_item_grenade_frag.Text;
+        desc = Tt.obj_item_grenade_frag__desc.Text;
         icon_state = "frag";
         shrapnel_type = typeof(obj_projectile_bullet_shrapnel);
         shrapnel_radius = 4;
@@ -1292,8 +1293,8 @@ public partial class obj_item_grenade_frag_mega : obj_item_grenade_frag
     // tg: code/game/objects/items/grenades/syndieminibomb.dm:40
     public obj_item_grenade_frag_mega()
     {
-        name = "FRAG grenade";
-        desc = "An anti-everything fragmentation grenade, this weapon excels at killing anything any everything by shredding them with metal shrapnel.";
+        name = Tt.obj_item_grenade_frag_mega.Text;
+        desc = Tt.obj_item_grenade_frag_mega__desc.Text;
         shrapnel_type = typeof(obj_projectile_bullet_shrapnel_mega);
         shrapnel_radius = 12;
     }
@@ -1312,8 +1313,8 @@ public partial class obj_item_grenade_gluon
     // tg: code/game/objects/items/grenades/syndieminibomb.dm:54
     public obj_item_grenade_gluon()
     {
-        desc = "An advanced grenade that releases a harmful stream of gluons inducing radiation in those nearby. These gluon streams will also make victims feel exhausted, and induce shivering. This extreme coldness will also likely wet any nearby floors.";
-        name = "gluon frag grenade";
+        desc = Tt.obj_item_grenade_gluon__desc.Text;
+        name = Tt.obj_item_grenade_gluon.Text;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         icon_state = "bluefrag";
         inhand_icon_state = "flashbang";
@@ -1329,8 +1330,8 @@ public partial class obj_item_grenade_mirage
     // tg: code/modules/mod/modules/modules_security.dm:289
     public obj_item_grenade_mirage()
     {
-        name = "mirage grenade";
-        desc = "A special device that, when activated, produces a holographic copy of the user.";
+        name = Tt.obj_item_grenade_mirage.Text;
+        desc = Tt.obj_item_grenade_mirage__desc.Text;
         icon_state = "mirage";
         inhand_icon_state = "flashbang";
         det_time = 30;

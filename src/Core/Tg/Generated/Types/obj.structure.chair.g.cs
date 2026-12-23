@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_chair;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,8 +23,8 @@ public partial class obj_structure_chair
     // tg: code/game/objects/structures/beds_chairs/chair.dm:2
     public obj_structure_chair()
     {
-        name = "chair";
-        desc = "You sit in this. Either by will or force.";
+        name = Tt.obj_structure_chair.Text;
+        desc = Tt.obj_structure_chair__desc.Text;
         icon = Dm.resource("icons/obj/chairs.dmi");
         icon_state = "chair";
         anchored = 1;
@@ -53,8 +54,8 @@ public partial class obj_structure_chair_e_chair
     // tg: code/game/objects/structures/electricchair.dm:3
     public obj_structure_chair_e_chair()
     {
-        name = "electric chair";
-        desc = "Looks absolutely SHOCKING!";
+        name = Tt.obj_structure_chair_e_chair.Text;
+        desc = Tt.obj_structure_chair_e_chair__desc.Text;
         icon_state = "echair0";
         item_chair = null;
     }
@@ -81,8 +82,8 @@ public partial class obj_structure_chair_wood
     public obj_structure_chair_wood()
     {
         icon_state = "wooden_chair";
-        name = "wooden chair";
-        desc = "Old is never too old to not be in fashion.";
+        name = Tt.obj_structure_chair_wood.Text;
+        desc = Tt.obj_structure_chair_wood__desc.Text;
         resistance_flags = 4;
         max_integrity = 40;
         buildstacktype = typeof(obj_item_stack_sheet_mineral_wood);
@@ -118,8 +119,8 @@ public partial class obj_structure_chair_comfy : obj_structure_chair
     // tg: code/game/objects/structures/beds_chairs/chair.dm:201
     public obj_structure_chair_comfy()
     {
-        name = "comfy chair";
-        desc = "It looks comfy.";
+        name = Tt.obj_structure_chair_comfy.Text;
+        desc = Tt.obj_structure_chair_comfy__desc.Text;
         icon_state = "comfychair";
         color = "#ffffff";
         resistance_flags = 4;
@@ -200,8 +201,8 @@ public partial class obj_structure_chair_comfy_shuttle
     // tg: code/game/objects/structures/beds_chairs/chair.dm:229
     public obj_structure_chair_comfy_shuttle()
     {
-        name = "shuttle seat";
-        desc = "A comfortable, secure seat. It has a more sturdy looking buckling system, for smoother flights.";
+        name = Tt.obj_structure_chair_comfy_shuttle.Text;
+        desc = Tt.obj_structure_chair_comfy_shuttle__desc.Text;
         icon_state = "shuttle_chair";
         buildstacktype = typeof(obj_item_stack_sheet_mineral_titanium);
         buckle_sound = "buckle";
@@ -225,7 +226,7 @@ public partial class obj_structure_chair_comfy_shuttle_tactical : obj_structure_
     // tg: code/game/objects/structures/beds_chairs/chair.dm:287
     public obj_structure_chair_comfy_shuttle_tactical()
     {
-        name = "tactical chair";
+        name = Tt.obj_structure_chair_comfy_shuttle_tactical.Text;
     }
 }
 
@@ -236,8 +237,8 @@ public partial class obj_structure_chair_comfy_carp : obj_structure_chair_comfy
     // tg: code/game/objects/structures/beds_chairs/chair.dm:290
     public obj_structure_chair_comfy_carp()
     {
-        name = "carpskin chair";
-        desc = "A luxurious chair, the many purple scales reflect the light in a most pleasing manner.";
+        name = Tt.obj_structure_chair_comfy_carp.Text;
+        desc = Tt.obj_structure_chair_comfy_carp__desc.Text;
         icon_state = "carp_chair";
         buildstacktype = typeof(obj_item_stack_sheet_animalhide_carp);
         fishing_modifier = -12;
@@ -258,7 +259,7 @@ public partial class obj_structure_chair_office
     // tg: code/game/objects/structures/beds_chairs/chair.dm:298
     public obj_structure_chair_office()
     {
-        name = "office chair";
+        name = Tt.obj_structure_chair_office.Text;
         anchored = 0;
         buildstackamount = 5;
         item_chair = null;
@@ -281,7 +282,7 @@ public partial class obj_structure_chair_office_tactical : obj_structure_chair_o
     // tg: code/game/objects/structures/beds_chairs/chair.dm:318
     public obj_structure_chair_office_tactical()
     {
-        name = "tactical swivel chair";
+        name = Tt.obj_structure_chair_office_tactical.Text;
         fishing_modifier = -10;
     }
 }
@@ -293,7 +294,7 @@ public partial class obj_structure_chair_office_light : obj_structure_chair_offi
     // tg: code/game/objects/structures/beds_chairs/chair.dm:322
     public obj_structure_chair_office_light()
     {
-        name = "office chair";
+        name = Tt.obj_structure_chair_office_light.Text;
         icon_state = "officechair_white";
     }
 }
@@ -305,8 +306,8 @@ public partial class obj_structure_chair_stool
     // tg: code/game/objects/structures/beds_chairs/chair.dm:328
     public obj_structure_chair_stool()
     {
-        name = "stool";
-        desc = "Apply butt.";
+        name = Tt.obj_structure_chair_stool.Text;
+        desc = Tt.obj_structure_chair_stool__desc.Text;
         icon_state = "stool";
         buildstackamount = 1;
         item_chair = typeof(obj_item_chair_stool);
@@ -380,8 +381,8 @@ public partial class obj_structure_chair_stool_bar
     // tg: code/game/objects/structures/beds_chairs/chair.dm:369
     public obj_structure_chair_stool_bar()
     {
-        name = "bar stool";
-        desc = "It has some unsavory stains on it...";
+        name = Tt.obj_structure_chair_stool_bar.Text;
+        desc = Tt.obj_structure_chair_stool_bar__desc.Text;
         icon_state = "bar";
         item_chair = typeof(obj_item_chair_stool_bar);
     }
@@ -453,8 +454,8 @@ public partial class obj_structure_chair_stool_bamboo : obj_structure_chair_stoo
     // tg: code/game/objects/structures/beds_chairs/chair.dm:381
     public obj_structure_chair_stool_bamboo()
     {
-        name = "bamboo stool";
-        desc = "A makeshift bamboo stool with a rustic look.";
+        name = Tt.obj_structure_chair_stool_bamboo.Text;
+        desc = Tt.obj_structure_chair_stool_bamboo__desc.Text;
         icon_state = "bamboo_stool";
         resistance_flags = 4;
         max_integrity = 40;
@@ -478,8 +479,8 @@ public partial class obj_structure_chair_old : obj_structure_chair
     // tg: code/game/objects/structures/beds_chairs/chair.dm:564
     public obj_structure_chair_old()
     {
-        name = "strange chair";
-        desc = "You sit in this. Either by will or force. Looks REALLY uncomfortable.";
+        name = Tt.obj_structure_chair_old.Text;
+        desc = Tt.obj_structure_chair_old__desc.Text;
         icon_state = "chairold";
         item_chair = null;
         fishing_modifier = 4;
@@ -495,8 +496,8 @@ public partial class obj_structure_chair_bronze
     // tg: code/game/objects/structures/beds_chairs/chair.dm:571
     public obj_structure_chair_bronze()
     {
-        name = "brass chair";
-        desc = "A spinny chair made of bronze. It has little cogs for wheels!";
+        name = Tt.obj_structure_chair_bronze.Text;
+        desc = Tt.obj_structure_chair_bronze__desc.Text;
         anchored = 0;
         icon_state = "brass_chair";
         buildstacktype = typeof(obj_item_stack_sheet_bronze);
@@ -521,8 +522,8 @@ public partial class obj_structure_chair_mime
     // tg: code/game/objects/structures/beds_chairs/chair.dm:615
     public obj_structure_chair_mime()
     {
-        name = "invisible chair";
-        desc = "The mime needs to sit down and shut up.";
+        name = Tt.obj_structure_chair_mime.Text;
+        desc = Tt.obj_structure_chair_mime__desc.Text;
         anchored = 0;
         icon_state = null;
         buildstacktype = null;
@@ -548,8 +549,8 @@ public partial class obj_structure_chair_plastic
     public obj_structure_chair_plastic()
     {
         icon_state = "plastic_chair";
-        name = "folding plastic chair";
-        desc = "No matter how much you squirm, it'll still be uncomfortable.";
+        name = Tt.obj_structure_chair_plastic.Text;
+        desc = Tt.obj_structure_chair_plastic__desc.Text;
         resistance_flags = 4;
         max_integrity = 70;
         buildstacktype = typeof(obj_item_stack_sheet_plastic);
@@ -573,8 +574,8 @@ public partial class obj_structure_chair_musical : obj_structure_chair
     // tg: code/game/objects/structures/beds_chairs/chair.dm:682
     public obj_structure_chair_musical()
     {
-        name = "musical chair";
-        desc = "You listen to this. Either by will or by force.";
+        name = Tt.obj_structure_chair_musical.Text;
+        desc = Tt.obj_structure_chair_musical__desc.Text;
         item_chair = typeof(obj_item_chair_musical);
     }
 
@@ -593,8 +594,8 @@ public partial class obj_structure_chair_pew
     // tg: code/game/objects/structures/beds_chairs/pew.dm:2
     public obj_structure_chair_pew()
     {
-        name = "wooden pew";
-        desc = "Kneel here and pray.";
+        name = Tt.obj_structure_chair_pew.Text;
+        desc = Tt.obj_structure_chair_pew__desc.Text;
         icon = Dm.resource("icons/obj/chairs_wide.dmi");
         icon_state = "pewmiddle";
         resistance_flags = 4;
@@ -619,7 +620,7 @@ public partial class obj_structure_chair_pew_left : obj_structure_chair_pew
     // tg: code/game/objects/structures/beds_chairs/pew.dm:18
     public obj_structure_chair_pew_left()
     {
-        name = "left wooden pew end";
+        name = Tt.obj_structure_chair_pew_left.Text;
         icon_state = "pewend_left";
         has_armrest = 1;
     }
@@ -632,7 +633,7 @@ public partial class obj_structure_chair_pew_right : obj_structure_chair_pew
     // tg: code/game/objects/structures/beds_chairs/pew.dm:23
     public obj_structure_chair_pew_right()
     {
-        name = "right wooden pew end";
+        name = Tt.obj_structure_chair_pew_right.Text;
         icon_state = "pewend_right";
         has_armrest = 1;
     }
@@ -645,7 +646,7 @@ public partial class obj_structure_chair_sofa
     // tg: code/game/objects/structures/beds_chairs/sofa.dm:17
     public obj_structure_chair_sofa()
     {
-        name = "old ratty sofa";
+        name = Tt.obj_structure_chair_sofa.Text;
         icon_state = "error";
         icon = Dm.resource("icons/obj/chairs_wide.dmi");
         buildstackamount = 1;
@@ -794,8 +795,8 @@ public partial class obj_structure_chair_sofa_corp : obj_structure_chair_sofa
     // tg: code/game/objects/structures/beds_chairs/sofa.dm:77
     public obj_structure_chair_sofa_corp()
     {
-        name = "sofa";
-        desc = "Soft and cushy.";
+        name = Tt.obj_structure_chair_sofa_corp.Text;
+        desc = Tt.obj_structure_chair_sofa_corp__desc.Text;
         icon_state = "corp_sofamiddle";
     }
 }
@@ -840,8 +841,8 @@ public partial class obj_structure_chair_sofa_bench : obj_structure_chair_sofa
     // tg: code/game/objects/structures/beds_chairs/sofa.dm:95
     public obj_structure_chair_sofa_bench()
     {
-        name = "bench";
-        desc = "Perfectly designed to be comfortable to sit on, and hellish to sleep on.";
+        name = Tt.obj_structure_chair_sofa_bench.Text;
+        desc = Tt.obj_structure_chair_sofa_bench__desc.Text;
         icon = Dm.resource("icons/map_icons/objects.dmi");
         icon_state = "/obj/structure/chair/sofa/bench";
         post_init_icon_state = "bench_middle";
@@ -910,8 +911,8 @@ public partial class obj_structure_chair_sofa_bench_tram : obj_structure_chair_s
     // tg: code/modules/transport/tram/tram_structures.dm:606
     public obj_structure_chair_sofa_bench_tram()
     {
-        name = "bench";
-        desc = "Perfectly designed to be comfortable to sit on, and hellish to sleep on.";
+        name = Tt.obj_structure_chair_sofa_bench_tram.Text;
+        desc = Tt.obj_structure_chair_sofa_bench_tram__desc.Text;
         icon_state = "/obj/structure/chair/sofa/bench/tram";
         post_init_icon_state = "bench_middle";
         greyscale_config = typeof(datum_greyscale_config_bench_middle);
@@ -978,8 +979,8 @@ public partial class obj_structure_chair_sofa_bamboo : obj_structure_chair_sofa
     // tg: code/game/objects/structures/beds_chairs/sofa.dm:127
     public obj_structure_chair_sofa_bamboo()
     {
-        name = "bamboo bench";
-        desc = "A makeshift bench with a rustic aesthetic.";
+        name = Tt.obj_structure_chair_sofa_bamboo.Text;
+        desc = Tt.obj_structure_chair_sofa_bamboo__desc.Text;
         icon_state = "bamboo_sofamiddle";
         resistance_flags = 4;
         max_integrity = 60;

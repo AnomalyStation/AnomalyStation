@@ -3,7 +3,7 @@ youre-too-far-away-to-examine-s = Вы слишком далеко, чтобы �
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 contains = { CAPITALIZE(CASE($a1, "nom")) } содержит:
 # machine draft
-text = \A { $a1 }.
+text = { CAPITALIZE($a1) }.
 # BandaStation: code/game/machinery/recharger.dm
 the-status-display-reads = Статус дисплей показывает:
 # BandaStation: code/game/machinery/recharger.dm

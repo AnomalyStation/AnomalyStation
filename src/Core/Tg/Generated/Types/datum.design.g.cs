@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_design;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,8 +49,8 @@ public partial class datum_design_golem_shell : datum_design
     // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:17
     public datum_design_golem_shell()
     {
-        name = "Golem Shell Construction";
-        desc = "Allows for the construction of a Golem Shell.";
+        name = Tt.datum_design_golem_shell.Text;
+        desc = Tt.datum_design_golem_shell__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_golem_shell);
     }
@@ -83,7 +84,7 @@ public partial class datum_design_biogen_milk : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:12
     public datum_design_biogen_milk()
     {
-        name = "Synthetic Milk";
+        name = Tt.datum_design_biogen_milk.Text;
         make_reagent = typeof(datum_reagent_consumable_milk);
     }
 
@@ -103,7 +104,7 @@ public partial class datum_design_biogen_soymilk : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:18
     public datum_design_biogen_soymilk()
     {
-        name = "Synthetic Soy Milk";
+        name = Tt.datum_design_biogen_soymilk.Text;
         make_reagent = typeof(datum_reagent_consumable_soymilk);
     }
 
@@ -123,7 +124,7 @@ public partial class datum_design_biogen_ethanol : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:24
     public datum_design_biogen_ethanol()
     {
-        name = "Synthetic Ethanol";
+        name = Tt.datum_design_biogen_ethanol.Text;
         make_reagent = typeof(datum_reagent_consumable_ethanol);
     }
 
@@ -143,7 +144,7 @@ public partial class datum_design_biogen_cream : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:30
     public datum_design_biogen_cream()
     {
-        name = "Synthetic Cream";
+        name = Tt.datum_design_biogen_cream.Text;
         make_reagent = typeof(datum_reagent_consumable_cream);
     }
 
@@ -163,7 +164,7 @@ public partial class datum_design_biogen_black_pepper : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:36
     public datum_design_biogen_black_pepper()
     {
-        name = "Synthetic Black Pepper";
+        name = Tt.datum_design_biogen_black_pepper.Text;
         make_reagent = typeof(datum_reagent_consumable_blackpepper);
     }
 
@@ -183,7 +184,7 @@ public partial class datum_design_biogen_enzyme : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:42
     public datum_design_biogen_enzyme()
     {
-        name = "Synthetic Enzyme";
+        name = Tt.datum_design_biogen_enzyme.Text;
         make_reagent = typeof(datum_reagent_consumable_enzyme);
     }
 
@@ -203,7 +204,7 @@ public partial class datum_design_biogen_flour : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:48
     public datum_design_biogen_flour()
     {
-        name = "Synthetic Flour";
+        name = Tt.datum_design_biogen_flour.Text;
         make_reagent = typeof(datum_reagent_consumable_flour);
     }
 
@@ -223,7 +224,7 @@ public partial class datum_design_biogen_sugar : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:54
     public datum_design_biogen_sugar()
     {
-        name = "Synthetic Sugar";
+        name = Tt.datum_design_biogen_sugar.Text;
         make_reagent = typeof(datum_reagent_consumable_sugar);
     }
 
@@ -243,7 +244,7 @@ public partial class datum_design_biogen_monkey_cube : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:60
     public datum_design_biogen_monkey_cube()
     {
-        name = "Monkey Cube";
+        name = Tt.datum_design_biogen_monkey_cube.Text;
         build_path = typeof(obj_item_food_monkeycube);
     }
 
@@ -263,7 +264,7 @@ public partial class datum_design_biogen_seaweed_sheet : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:66
     public datum_design_biogen_seaweed_sheet()
     {
-        name = "Seaweed Sheet";
+        name = Tt.datum_design_biogen_seaweed_sheet.Text;
         build_path = typeof(obj_item_food_seaweedsheet);
     }
 
@@ -283,7 +284,7 @@ public partial class datum_design_biogen_ez_nut : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:72
     public datum_design_biogen_ez_nut()
     {
-        name = "E-Z Nutrient";
+        name = Tt.datum_design_biogen_ez_nut.Text;
         make_reagent = typeof(datum_reagent_plantnutriment_eznutriment);
     }
 
@@ -303,7 +304,7 @@ public partial class datum_design_biogen_l4z_nut : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:78
     public datum_design_biogen_l4z_nut()
     {
-        name = "Left 4 Zed";
+        name = Tt.datum_design_biogen_l4z_nut.Text;
         make_reagent = typeof(datum_reagent_plantnutriment_left4zednutriment);
     }
 
@@ -323,7 +324,7 @@ public partial class datum_design_biogen_rh_nut : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:84
     public datum_design_biogen_rh_nut()
     {
-        name = "Robust Harvest";
+        name = Tt.datum_design_biogen_rh_nut.Text;
         make_reagent = typeof(datum_reagent_plantnutriment_robustharvestnutriment);
     }
 
@@ -343,7 +344,7 @@ public partial class datum_design_biogen_end_gro : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:90
     public datum_design_biogen_end_gro()
     {
-        name = "Enduro Grow";
+        name = Tt.datum_design_biogen_end_gro.Text;
         make_reagent = typeof(datum_reagent_plantnutriment_endurogrow);
     }
 
@@ -363,7 +364,7 @@ public partial class datum_design_biogen_liq_earth : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:96
     public datum_design_biogen_liq_earth()
     {
-        name = "Liquid Earthquake";
+        name = Tt.datum_design_biogen_liq_earth.Text;
         make_reagent = typeof(datum_reagent_plantnutriment_liquidearthquake);
     }
 
@@ -383,7 +384,7 @@ public partial class datum_design_biogen_weed_killer : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:102
     public datum_design_biogen_weed_killer()
     {
-        name = "Weed Killer";
+        name = Tt.datum_design_biogen_weed_killer.Text;
         make_reagent = typeof(datum_reagent_toxin_plantbgone_weedkiller);
     }
 
@@ -403,7 +404,7 @@ public partial class datum_design_biogen_pest_spray : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:108
     public datum_design_biogen_pest_spray()
     {
-        name = "Pest Killer";
+        name = Tt.datum_design_biogen_pest_spray.Text;
         make_reagent = typeof(datum_reagent_toxin_pestkiller);
     }
 
@@ -423,7 +424,7 @@ public partial class datum_design_biogen_org_pest_spray : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:114
     public datum_design_biogen_org_pest_spray()
     {
-        name = "Organic Pest Killer";
+        name = Tt.datum_design_biogen_org_pest_spray.Text;
         make_reagent = typeof(datum_reagent_toxin_pestkiller_organic);
     }
 
@@ -443,7 +444,7 @@ public partial class datum_design_biogen_leather : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:120
     public datum_design_biogen_leather()
     {
-        name = "Sheet of Leather";
+        name = Tt.datum_design_biogen_leather.Text;
         build_path = typeof(obj_item_stack_sheet_leather);
     }
 
@@ -463,7 +464,7 @@ public partial class datum_design_biogen_cloth : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:126
     public datum_design_biogen_cloth()
     {
-        name = "Sheet of Cloth";
+        name = Tt.datum_design_biogen_cloth.Text;
         build_path = typeof(obj_item_stack_sheet_cloth);
     }
 
@@ -483,7 +484,7 @@ public partial class datum_design_biogen_cardboard : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:132
     public datum_design_biogen_cardboard()
     {
-        name = "Sheet of Cardboard";
+        name = Tt.datum_design_biogen_cardboard.Text;
         build_path = typeof(obj_item_stack_sheet_cardboard);
     }
 
@@ -503,7 +504,7 @@ public partial class datum_design_biogen_paper : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:138
     public datum_design_biogen_paper()
     {
-        name = "Sheet of Paper";
+        name = Tt.datum_design_biogen_paper.Text;
         build_path = typeof(obj_item_paper);
     }
 
@@ -523,7 +524,7 @@ public partial class datum_design_biogen_rolling_paper : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:144
     public datum_design_biogen_rolling_paper()
     {
-        name = "Sheet of Rolling Paper";
+        name = Tt.datum_design_biogen_rolling_paper.Text;
         build_path = typeof(obj_item_rollingpaper);
     }
 
@@ -543,7 +544,7 @@ public partial class datum_design_biogen_candle : datum_design_biogen
     // tg: code/modules/research/designs/biogenerator_designs.dm:150
     public datum_design_biogen_candle()
     {
-        name = "Candle";
+        name = Tt.datum_design_biogen_candle.Text;
         build_path = typeof(obj_item_flashlight_flare_candle);
     }
 
@@ -563,8 +564,8 @@ public partial class datum_design_beacon : datum_design
     // tg: code/modules/research/designs/bluespace_designs.dm:7
     public datum_design_beacon()
     {
-        name = "Tracking Beacon";
-        desc = "A bluespace tracking beacon. Teleporters can lock onto it.";
+        name = Tt.datum_design_beacon.Text;
+        desc = Tt.datum_design_beacon__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_beacon);
         departmental_flags = 57;
@@ -586,8 +587,8 @@ public partial class datum_design_bag_holding : datum_design
     // tg: code/modules/research/designs/bluespace_designs.dm:18
     public datum_design_bag_holding()
     {
-        name = "Inert Bag of Holding";
-        desc = "A block of metal ready to be transformed into a bag of holding with a bluespace anomaly core.";
+        name = Tt.datum_design_bag_holding.Text;
+        desc = Tt.datum_design_bag_holding__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_bag_of_holding_inert);
         departmental_flags = 32;
@@ -609,8 +610,8 @@ public partial class datum_design_bluespace_crystal : datum_design
     // tg: code/modules/research/designs/bluespace_designs.dm:29
     public datum_design_bluespace_crystal()
     {
-        name = "Artificial Bluespace Crystal";
-        desc = "A small blue crystal with mystical properties.";
+        name = Tt.datum_design_bluespace_crystal.Text;
+        desc = Tt.datum_design_bluespace_crystal__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stack_ore_bluespace_crystal_artificial);
         departmental_flags = 48;
@@ -633,8 +634,8 @@ public partial class datum_design_telesci_gps : datum_design
     // tg: code/modules/research/designs/bluespace_designs.dm:41
     public datum_design_telesci_gps()
     {
-        name = "GPS Device";
-        desc = "Little thingie that can track its position at all times.";
+        name = Tt.datum_design_telesci_gps.Text;
+        desc = Tt.datum_design_telesci_gps__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_gps);
         departmental_flags = 56;
@@ -656,8 +657,8 @@ public partial class datum_design_desynchronizer : datum_design
     // tg: code/modules/research/designs/bluespace_designs.dm:52
     public datum_design_desynchronizer()
     {
-        name = "Desynchronizer";
-        desc = "A device that can desynchronize the user from spacetime.";
+        name = Tt.datum_design_desynchronizer.Text;
+        desc = Tt.datum_design_desynchronizer__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_desynchronizer);
         departmental_flags = 32;
@@ -679,8 +680,8 @@ public partial class datum_design_miningsatchel_holding : datum_design
     // tg: code/modules/research/designs/bluespace_designs.dm:63
     public datum_design_miningsatchel_holding()
     {
-        name = "Mining Satchel of Holding";
-        desc = "A mining satchel that can hold an infinite amount of ores.";
+        name = Tt.datum_design_miningsatchel_holding.Text;
+        desc = Tt.datum_design_miningsatchel_holding__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_bag_ore_holding);
         departmental_flags = 8;
@@ -702,8 +703,8 @@ public partial class datum_design_swapper : datum_design
     // tg: code/modules/research/designs/bluespace_designs.dm:74
     public datum_design_swapper()
     {
-        name = "Quantum Spin Inverter";
-        desc = "An experimental device that is able to swap the locations of two entities by switching their particles' spin values. Must be linked to another device to function.";
+        name = Tt.datum_design_swapper.Text;
+        desc = Tt.datum_design_swapper__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_swapper);
         departmental_flags = 32;
@@ -736,7 +737,7 @@ public partial class datum_design_portabledrive_basic : datum_design_portabledri
     // tg: code/modules/research/designs/computer_part_designs.dm:9
     public datum_design_portabledrive_basic()
     {
-        name = "Data Disk";
+        name = Tt.datum_design_portabledrive_basic.Text;
         build_type = 262;
         build_path = typeof(obj_item_disk_computer);
         departmental_flags = 48;
@@ -758,7 +759,7 @@ public partial class datum_design_portabledrive_advanced : datum_design_portable
     // tg: code/modules/research/designs/computer_part_designs.dm:20
     public datum_design_portabledrive_advanced()
     {
-        name = "Advanced Data Disk";
+        name = Tt.datum_design_portabledrive_advanced.Text;
         build_type = 262;
         build_path = typeof(obj_item_disk_computer_advanced);
         departmental_flags = 48;
@@ -780,7 +781,7 @@ public partial class datum_design_portabledrive_super : datum_design_portabledri
     // tg: code/modules/research/designs/computer_part_designs.dm:31
     public datum_design_portabledrive_super()
     {
-        name = "Super Data Disk";
+        name = Tt.datum_design_portabledrive_super.Text;
         build_type = 262;
         build_path = typeof(obj_item_disk_computer_super);
         departmental_flags = 48;
@@ -802,8 +803,8 @@ public partial class datum_design_intellicard : datum_design
     // tg: code/modules/research/designs/electronics_designs.dm:7
     public datum_design_intellicard()
     {
-        name = "Intellicard AI Transportation System";
-        desc = "Can be used to store AI units and transfer them between systems or networks.";
+        name = Tt.datum_design_intellicard.Text;
+        desc = Tt.datum_design_intellicard__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_aicard);
         departmental_flags = 32;
@@ -825,8 +826,8 @@ public partial class datum_design_paicard : datum_design
     // tg: code/modules/research/designs/electronics_designs.dm:18
     public datum_design_paicard()
     {
-        name = "Personal Artificial Intelligence Card";
-        desc = "Can be activated to gain a companion AI.";
+        name = Tt.datum_design_paicard.Text;
+        desc = Tt.datum_design_paicard__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_pai_card);
         departmental_flags = 36;
@@ -848,8 +849,8 @@ public partial class datum_design_ai_cam_upgrade : datum_design
     // tg: code/modules/research/designs/electronics_designs.dm:29
     public datum_design_ai_cam_upgrade()
     {
-        name = "AI Surveillance Software Update";
-        desc = "A software package that will allow an AI to 'hear' from its cameras via lip reading.";
+        name = Tt.datum_design_ai_cam_upgrade.Text;
+        desc = Tt.datum_design_ai_cam_upgrade__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ai_module_upgrade_surveillance);
         departmental_flags = 32;
@@ -871,8 +872,8 @@ public partial class datum_design_ai_power_transfer : datum_design
     // tg: code/modules/research/designs/electronics_designs.dm:47
     public datum_design_ai_power_transfer()
     {
-        name = "AI Power Transfer Update";
-        desc = "An software package that allows an AI charge an APC, regardless of connection status.";
+        name = Tt.datum_design_ai_power_transfer.Text;
+        desc = Tt.datum_design_ai_power_transfer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ai_module_upgrade_power_transfer);
         departmental_flags = 32;
@@ -894,8 +895,8 @@ public partial class datum_design_tech_disk : datum_design
     // tg: code/modules/research/designs/electronics_designs.dm:64
     public datum_design_tech_disk()
     {
-        name = "Technology Data Storage Disk";
-        desc = "Produce additional disks for storing technology data.";
+        name = Tt.datum_design_tech_disk.Text;
+        desc = Tt.datum_design_tech_disk__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_disk_tech_disk);
         departmental_flags = 32;
@@ -917,8 +918,8 @@ public partial class datum_design_manipulator_task_disk : datum_design
     // tg: code/modules/research/designs/electronics_designs.dm:75
     public datum_design_manipulator_task_disk()
     {
-        name = "Manipulator Task Disk";
-        desc = "Produce additional disks for storing manipulator tasks.";
+        name = Tt.datum_design_manipulator_task_disk.Text;
+        desc = Tt.datum_design_manipulator_task_disk__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_disk_manipulator);
         departmental_flags = 32;
@@ -940,8 +941,8 @@ public partial class datum_design_experi_scanner : datum_design
     // tg: code/modules/research/designs/experisci_designs.dm:2
     public datum_design_experi_scanner()
     {
-        name = "Experimental Scanner";
-        desc = "Experimental scanning unit used for performing scanning experiments.";
+        name = Tt.datum_design_experi_scanner.Text;
+        desc = Tt.datum_design_experi_scanner__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_experi_scanner);
         departmental_flags = 16777215;
@@ -963,7 +964,7 @@ public partial class datum_design_leftarm : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:6
     public datum_design_leftarm()
     {
-        name = "Left Arm";
+        name = Tt.datum_design_leftarm.Text;
         build_type = 32;
         build_path = typeof(obj_item_bodypart_arm_left);
     }
@@ -984,7 +985,7 @@ public partial class datum_design_rightarm : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:13
     public datum_design_rightarm()
     {
-        name = "Right Arm";
+        name = Tt.datum_design_rightarm.Text;
         build_type = 32;
         build_path = typeof(obj_item_bodypart_arm_right);
     }
@@ -1005,7 +1006,7 @@ public partial class datum_design_leftleg : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:20
     public datum_design_leftleg()
     {
-        name = "Left Leg";
+        name = Tt.datum_design_leftleg.Text;
         build_type = 32;
         build_path = typeof(obj_item_bodypart_leg_left);
     }
@@ -1026,7 +1027,7 @@ public partial class datum_design_rightleg : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:27
     public datum_design_rightleg()
     {
-        name = "Right Leg";
+        name = Tt.datum_design_rightleg.Text;
         build_type = 32;
         build_path = typeof(obj_item_bodypart_leg_right);
     }
@@ -1047,7 +1048,7 @@ public partial class datum_design_heart : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:36
     public datum_design_heart()
     {
-        name = "Heart";
+        name = Tt.datum_design_heart.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_heart);
     }
@@ -1068,7 +1069,7 @@ public partial class datum_design_lungs : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:43
     public datum_design_lungs()
     {
-        name = "Lungs";
+        name = Tt.datum_design_lungs.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_lungs);
     }
@@ -1089,7 +1090,7 @@ public partial class datum_design_liver : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:50
     public datum_design_liver()
     {
-        name = "Liver";
+        name = Tt.datum_design_liver.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_liver);
     }
@@ -1110,7 +1111,7 @@ public partial class datum_design_stomach : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:57
     public datum_design_stomach()
     {
-        name = "Stomach";
+        name = Tt.datum_design_stomach.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_stomach);
     }
@@ -1131,7 +1132,7 @@ public partial class datum_design_appendix : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:64
     public datum_design_appendix()
     {
-        name = "Appendix";
+        name = Tt.datum_design_appendix.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_appendix);
     }
@@ -1152,7 +1153,7 @@ public partial class datum_design_eyes : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:71
     public datum_design_eyes()
     {
-        name = "Eyes";
+        name = Tt.datum_design_eyes.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_eyes);
     }
@@ -1173,7 +1174,7 @@ public partial class datum_design_ears : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:78
     public datum_design_ears()
     {
-        name = "Ears";
+        name = Tt.datum_design_ears.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_ears);
     }
@@ -1194,7 +1195,7 @@ public partial class datum_design_tongue : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:85
     public datum_design_tongue()
     {
-        name = "Tongue";
+        name = Tt.datum_design_tongue.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tongue);
     }
@@ -1215,7 +1216,7 @@ public partial class datum_design_lizard_tail : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:93
     public datum_design_lizard_tail()
     {
-        name = "Lizard Tail";
+        name = Tt.datum_design_lizard_tail.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tail_lizard_fake);
     }
@@ -1236,7 +1237,7 @@ public partial class datum_design_lizard_tongue : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:100
     public datum_design_lizard_tongue()
     {
-        name = "Forked Tongue";
+        name = Tt.datum_design_lizard_tongue.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tongue_lizard);
     }
@@ -1257,7 +1258,7 @@ public partial class datum_design_monkey_tail : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:107
     public datum_design_monkey_tail()
     {
-        name = "Monkey Tail";
+        name = Tt.datum_design_monkey_tail.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tail_monkey);
     }
@@ -1278,7 +1279,7 @@ public partial class datum_design_cat_tail : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:114
     public datum_design_cat_tail()
     {
-        name = "Cat Tail";
+        name = Tt.datum_design_cat_tail.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tail_cat);
     }
@@ -1299,7 +1300,7 @@ public partial class datum_design_oversized_fish_tail : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:121
     public datum_design_oversized_fish_tail()
     {
-        name = "oversized fish tail";
+        name = Tt.datum_design_oversized_fish_tail.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tail_fish_cerulean);
     }
@@ -1320,7 +1321,7 @@ public partial class datum_design_cat_ears : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:128
     public datum_design_cat_ears()
     {
-        name = "Cat Ears";
+        name = Tt.datum_design_cat_ears.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_ears_cat);
     }
@@ -1341,7 +1342,7 @@ public partial class datum_design_cat_tongue : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:135
     public datum_design_cat_tongue()
     {
-        name = "Cat Tongue";
+        name = Tt.datum_design_cat_tongue.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tongue_cat);
     }
@@ -1362,7 +1363,7 @@ public partial class datum_design_plasmaman_lungs : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:142
     public datum_design_plasmaman_lungs()
     {
-        name = "Plasma Filter";
+        name = Tt.datum_design_plasmaman_lungs.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_lungs_plasmaman);
     }
@@ -1383,7 +1384,7 @@ public partial class datum_design_fish_lungs : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:149
     public datum_design_fish_lungs()
     {
-        name = "mutated gills";
+        name = Tt.datum_design_fish_lungs.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_lungs_fish);
     }
@@ -1404,7 +1405,7 @@ public partial class datum_design_plasmaman_tongue : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:156
     public datum_design_plasmaman_tongue()
     {
-        name = "Plasma Bone Tongue";
+        name = Tt.datum_design_plasmaman_tongue.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tongue_bone_plasmaman);
     }
@@ -1425,7 +1426,7 @@ public partial class datum_design_fish_tongue : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:163
     public datum_design_fish_tongue()
     {
-        name = "mutated fish-tongue";
+        name = Tt.datum_design_fish_tongue.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tongue_fish);
     }
@@ -1446,7 +1447,7 @@ public partial class datum_design_plasmaman_liver : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:170
     public datum_design_plasmaman_liver()
     {
-        name = "Reagent Processing Crystal";
+        name = Tt.datum_design_plasmaman_liver.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_liver_bone_plasmaman);
     }
@@ -1467,7 +1468,7 @@ public partial class datum_design_fish_liver : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:177
     public datum_design_fish_liver()
     {
-        name = "mutated fish-liver";
+        name = Tt.datum_design_fish_liver.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_liver_fish);
     }
@@ -1488,7 +1489,7 @@ public partial class datum_design_plasmaman_stomach : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:184
     public datum_design_plasmaman_stomach()
     {
-        name = "Digestive Crystal";
+        name = Tt.datum_design_plasmaman_stomach.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_stomach_bone_plasmaman);
     }
@@ -1509,7 +1510,7 @@ public partial class datum_design_ethereal_stomach : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:191
     public datum_design_ethereal_stomach()
     {
-        name = "Biological Battery";
+        name = Tt.datum_design_ethereal_stomach.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_stomach_ethereal);
     }
@@ -1530,7 +1531,7 @@ public partial class datum_design_fish_stomach : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:201
     public datum_design_fish_stomach()
     {
-        name = "mutated fish-stomach";
+        name = Tt.datum_design_fish_stomach.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_stomach_fish);
     }
@@ -1551,7 +1552,7 @@ public partial class datum_design_ethereal_tongue : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:208
     public datum_design_ethereal_tongue()
     {
-        name = "Electrical Discharger";
+        name = Tt.datum_design_ethereal_tongue.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_tongue_ethereal);
     }
@@ -1572,7 +1573,7 @@ public partial class datum_design_ethereal_lungs : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:218
     public datum_design_ethereal_lungs()
     {
-        name = "Aeration Reticulum";
+        name = Tt.datum_design_ethereal_lungs.Text;
         build_type = 32;
         build_path = typeof(obj_item_organ_lungs_ethereal);
     }
@@ -1593,7 +1594,7 @@ public partial class datum_design_armblade : datum_design
     // tg: code/modules/research/designs/limbgrower_designs.dm:228
     public datum_design_armblade()
     {
-        name = "Arm Blade";
+        name = Tt.datum_design_armblade.Text;
         build_type = 32;
         build_path = typeof(obj_item_melee_synthetic_arm_blade);
     }
@@ -1615,8 +1616,8 @@ public partial class datum_design_limb_disk : datum_design
     public datum_design_limb_disk()
     {
         abstract_type = typeof(datum_design_limb_disk);
-        name = "Limb Design Disk";
-        desc = "Contains designs for various limbs.";
+        name = Tt.datum_design_limb_disk.Text;
+        desc = Tt.datum_design_limb_disk__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_disk_design_disk_limbs);
         departmental_flags = 64;
@@ -1638,8 +1639,8 @@ public partial class datum_design_limb_disk_felinid : datum_design_limb_disk
     // tg: code/modules/research/designs/limbgrower_designs.dm:258
     public datum_design_limb_disk_felinid()
     {
-        name = "Felinid Organ Design Disk";
-        desc = "Contains designs for felinid organs for the limbgrower - Felinid ears, tail and tongue.";
+        name = Tt.datum_design_limb_disk_felinid.Text;
+        desc = Tt.datum_design_limb_disk_felinid__desc.Text;
         build_path = typeof(obj_item_disk_design_disk_limbs_felinid);
     }
 }
@@ -1651,8 +1652,8 @@ public partial class datum_design_limb_disk_lizard : datum_design_limb_disk
     // tg: code/modules/research/designs/limbgrower_designs.dm:267
     public datum_design_limb_disk_lizard()
     {
-        name = "Lizard Organ Design Disk";
-        desc = "Contains designs for lizard organs for the limbgrower - Lizard tongue, and tail";
+        name = Tt.datum_design_limb_disk_lizard.Text;
+        desc = Tt.datum_design_limb_disk_lizard__desc.Text;
         build_path = typeof(obj_item_disk_design_disk_limbs_lizard);
     }
 }
@@ -1664,8 +1665,8 @@ public partial class datum_design_limb_disk_plasmaman : datum_design_limb_disk
     // tg: code/modules/research/designs/limbgrower_designs.dm:276
     public datum_design_limb_disk_plasmaman()
     {
-        name = "Plasmaman Organ Design Disk";
-        desc = "Contains designs for plasmaman organs for the limbgrower - Plasmaman tongue, liver, stomach, and lungs.";
+        name = Tt.datum_design_limb_disk_plasmaman.Text;
+        desc = Tt.datum_design_limb_disk_plasmaman__desc.Text;
         build_path = typeof(obj_item_disk_design_disk_limbs_plasmaman);
     }
 }
@@ -1677,8 +1678,8 @@ public partial class datum_design_limb_disk_ethereal : datum_design_limb_disk
     // tg: code/modules/research/designs/limbgrower_designs.dm:285
     public datum_design_limb_disk_ethereal()
     {
-        name = "Ethereal Organ Design Disk";
-        desc = "Contains designs for ethereal organs for the limbgrower - Ethereal tongue and stomach.";
+        name = Tt.datum_design_limb_disk_ethereal.Text;
+        desc = Tt.datum_design_limb_disk_ethereal__desc.Text;
         build_path = typeof(obj_item_disk_design_disk_limbs_ethereal);
     }
 }
@@ -1690,8 +1691,8 @@ public partial class datum_design_limb_disk_cerulean : datum_design_limb_disk
     // tg: code/modules/research/designs/limbgrower_designs.dm:294
     public datum_design_limb_disk_cerulean()
     {
-        name = "Cerulean Organ Design Disk";
-        desc = "Contains designs for fish organs for the limbgrower - Fish liver, lungs, stomach and large tail.";
+        name = Tt.datum_design_limb_disk_cerulean.Text;
+        desc = Tt.datum_design_limb_disk_cerulean__desc.Text;
         build_path = typeof(obj_item_disk_design_disk_limbs_cerulean);
     }
 }
@@ -1703,8 +1704,8 @@ public partial class datum_design_mech_scattershot : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:202
     public datum_design_mech_scattershot()
     {
-        name = "LBX AC 10 \"Scattershot\"";
-        desc = "Allows for the construction of LBX AC 10.";
+        name = Tt.datum_design_mech_scattershot.Text;
+        desc = Tt.datum_design_mech_scattershot__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_scattershot);
         construction_time = 100;
@@ -1727,8 +1728,8 @@ public partial class datum_design_mech_scattershot_ammo : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:220
     public datum_design_mech_scattershot_ammo()
     {
-        name = "LBX AC 10 Ammunition";
-        desc = "Ammunition for the LBX AC 10 exosuit weapon.";
+        name = Tt.datum_design_mech_scattershot_ammo.Text;
+        desc = Tt.datum_design_mech_scattershot_ammo__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_ammo_scattershot);
         construction_time = 20;
@@ -1751,8 +1752,8 @@ public partial class datum_design_mech_carbine : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:238
     public datum_design_mech_carbine()
     {
-        name = "FNX-99 \"Hades\" Carbine";
-        desc = "Allows for the construction of FNX-99 \"Hades\" Carbine.";
+        name = Tt.datum_design_mech_carbine.Text;
+        desc = Tt.datum_design_mech_carbine__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_carbine);
         construction_time = 100;
@@ -1775,8 +1776,8 @@ public partial class datum_design_mech_carbine_ammo : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:256
     public datum_design_mech_carbine_ammo()
     {
-        name = "FNX-99 Carbine Ammunition";
-        desc = "Ammunition for the FNX-99 \"Hades\" Carbine.";
+        name = Tt.datum_design_mech_carbine_ammo.Text;
+        desc = Tt.datum_design_mech_carbine_ammo__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_ammo_incendiary);
         construction_time = 20;
@@ -1799,8 +1800,8 @@ public partial class datum_design_mech_ion : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:274
     public datum_design_mech_ion()
     {
-        name = "MKIV Ion Heavy Cannon";
-        desc = "Allows for the construction of MKIV Ion Heavy Cannon.";
+        name = Tt.datum_design_mech_ion.Text;
+        desc = Tt.datum_design_mech_ion__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_ion);
         construction_time = 100;
@@ -1823,8 +1824,8 @@ public partial class datum_design_mech_tesla : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:292
     public datum_design_mech_tesla()
     {
-        name = "MKI Tesla Cannon";
-        desc = "Allows for the construction of MKI Tesla Cannon.";
+        name = Tt.datum_design_mech_tesla.Text;
+        desc = Tt.datum_design_mech_tesla__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_tesla);
         construction_time = 100;
@@ -1847,8 +1848,8 @@ public partial class datum_design_mech_laser : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:310
     public datum_design_mech_laser()
     {
-        name = "CH-PS \"Immolator\" Laser";
-        desc = "Allows for the construction of CH-PS Laser.";
+        name = Tt.datum_design_mech_laser.Text;
+        desc = Tt.datum_design_mech_laser__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_laser);
         construction_time = 100;
@@ -1871,8 +1872,8 @@ public partial class datum_design_mech_laser_heavy : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:328
     public datum_design_mech_laser_heavy()
     {
-        name = "CH-LC \"Solaris\" Laser Cannon";
-        desc = "Allows for the construction of CH-LC Laser Cannon.";
+        name = Tt.datum_design_mech_laser_heavy.Text;
+        desc = Tt.datum_design_mech_laser_heavy__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_laser_heavy);
         construction_time = 100;
@@ -1895,8 +1896,8 @@ public partial class datum_design_mech_disabler : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:346
     public datum_design_mech_disabler()
     {
-        name = "CH-DS \"Peacemaker\" Disabler";
-        desc = "Allows for the construction of CH-DS Disabler.";
+        name = Tt.datum_design_mech_disabler.Text;
+        desc = Tt.datum_design_mech_disabler__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_disabler);
         construction_time = 100;
@@ -1919,8 +1920,8 @@ public partial class datum_design_mech_grenade_launcher : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:364
     public datum_design_mech_grenade_launcher()
     {
-        name = "SGL-6 Grenade Launcher";
-        desc = "Allows for the construction of SGL-6 Grenade Launcher.";
+        name = Tt.datum_design_mech_grenade_launcher.Text;
+        desc = Tt.datum_design_mech_grenade_launcher__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang);
         construction_time = 100;
@@ -1943,8 +1944,8 @@ public partial class datum_design_mech_grenade_launcher_ammo : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:382
     public datum_design_mech_grenade_launcher_ammo()
     {
-        name = "SGL-6 Grenade Launcher Ammunition";
-        desc = "Ammunition for the SGL-6 Grenade Launcher.";
+        name = Tt.datum_design_mech_grenade_launcher_ammo.Text;
+        desc = Tt.datum_design_mech_grenade_launcher_ammo__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_ammo_flashbang);
         construction_time = 20;
@@ -1967,8 +1968,8 @@ public partial class datum_design_mech_missile_rack : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:400
     public datum_design_mech_missile_rack()
     {
-        name = "PEP-6 Missile Rack";
-        desc = "Allows for the construction of an PEP-6 Breaching Missile Rack.";
+        name = Tt.datum_design_mech_missile_rack.Text;
+        desc = Tt.datum_design_mech_missile_rack__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack_breaching);
         construction_time = 100;
@@ -1991,8 +1992,8 @@ public partial class datum_design_mech_missile_rack_ammo : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:418
     public datum_design_mech_missile_rack_ammo()
     {
-        name = "PEP-6 Missile Rack Ammunition";
-        desc = "Ammunition for the PEP-6 Missile Rack.";
+        name = Tt.datum_design_mech_missile_rack_ammo.Text;
+        desc = Tt.datum_design_mech_missile_rack_ammo__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_ammo_missiles_pep);
         construction_time = 20;
@@ -2015,8 +2016,8 @@ public partial class datum_design_clusterbang_launcher : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:436
     public datum_design_clusterbang_launcher()
     {
-        name = "SOB-3 Clusterbang Launcher";
-        desc = "A weapon that violates the Geneva Convention at 3 rounds per minute.";
+        name = Tt.datum_design_clusterbang_launcher.Text;
+        desc = Tt.datum_design_clusterbang_launcher__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang_clusterbang);
         construction_time = 100;
@@ -2039,8 +2040,8 @@ public partial class datum_design_clusterbang_launcher_ammo : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:454
     public datum_design_clusterbang_launcher_ammo()
     {
-        name = "SOB-3 Clusterbang Launcher Ammunition";
-        desc = "Ammunition for the SOB-3 Clusterbang Launcher";
+        name = Tt.datum_design_clusterbang_launcher_ammo.Text;
+        desc = Tt.datum_design_clusterbang_launcher_ammo__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_ammo_clusterbang);
         construction_time = 20;
@@ -2063,8 +2064,8 @@ public partial class datum_design_mech_wormhole_gen : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:472
     public datum_design_mech_wormhole_gen()
     {
-        name = "Localized Wormhole Generator";
-        desc = "An exosuit module that allows generating of small quasi-stable wormholes.";
+        name = Tt.datum_design_mech_wormhole_gen.Text;
+        desc = Tt.datum_design_mech_wormhole_gen__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_wormhole_generator);
         construction_time = 100;
@@ -2087,8 +2088,8 @@ public partial class datum_design_mech_teleporter : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:493
     public datum_design_mech_teleporter()
     {
-        name = "Teleporter Module";
-        desc = "An exosuit module that allows exosuits to teleport to any position in view.";
+        name = Tt.datum_design_mech_teleporter.Text;
+        desc = Tt.datum_design_mech_teleporter__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_teleporter);
         construction_time = 100;
@@ -2111,8 +2112,8 @@ public partial class datum_design_mech_rcd : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:514
     public datum_design_mech_rcd()
     {
-        name = "RCD Module";
-        desc = "An exosuit-mounted Rapid Construction Device.";
+        name = Tt.datum_design_mech_rcd.Text;
+        desc = Tt.datum_design_mech_rcd__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_rcd);
         construction_time = 1200;
@@ -2135,8 +2136,8 @@ public partial class datum_design_mech_thrusters : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:535
     public datum_design_mech_thrusters()
     {
-        name = "RCS Thruster Package";
-        desc = "A thruster package for exosuits. Expels gas from the internal life-support air tank to generate thrust.";
+        name = Tt.datum_design_mech_thrusters.Text;
+        desc = Tt.datum_design_mech_thrusters__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_thrusters_gas);
         construction_time = 100;
@@ -2159,8 +2160,8 @@ public partial class datum_design_mech_gravcatapult : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:555
     public datum_design_mech_gravcatapult()
     {
-        name = "Gravitational Catapult Module";
-        desc = "An exosuit mounted Gravitational Catapult.";
+        name = Tt.datum_design_mech_gravcatapult.Text;
+        desc = Tt.datum_design_mech_gravcatapult__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_gravcatapult);
         construction_time = 100;
@@ -2183,8 +2184,8 @@ public partial class datum_design_mech_repair_droid : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:576
     public datum_design_mech_repair_droid()
     {
-        name = "Repair Droid Module";
-        desc = "Automated Repair Droid. BEEP BOOP";
+        name = Tt.datum_design_mech_repair_droid.Text;
+        desc = Tt.datum_design_mech_repair_droid__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_repair_droid);
         construction_time = 100;
@@ -2207,8 +2208,8 @@ public partial class datum_design_mech_ccw_armor : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:597
     public datum_design_mech_ccw_armor()
     {
-        name = "Exosuit Impact Cushion Plates";
-        desc = "Exosuit-mounted melee armor booster.";
+        name = Tt.datum_design_mech_ccw_armor.Text;
+        desc = Tt.datum_design_mech_ccw_armor__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_armor_anticcw_armor_booster);
         construction_time = 100;
@@ -2231,8 +2232,8 @@ public partial class datum_design_mech_proj_armor : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:618
     public datum_design_mech_proj_armor()
     {
-        name = "Exosuit Projectile Shielding";
-        desc = "Exosuit-mounted ranged armor booster.";
+        name = Tt.datum_design_mech_proj_armor.Text;
+        desc = Tt.datum_design_mech_proj_armor__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_armor_antiproj_armor_booster);
         construction_time = 100;
@@ -2255,8 +2256,8 @@ public partial class datum_design_mech_emp_armor : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:639
     public datum_design_mech_emp_armor()
     {
-        name = "Exosuit Ablative Insulation";
-        desc = "Exosuit-mounted energy and EMP armor booster. WARNING: This retrofit compromises exosuit hull plating stress points.";
+        name = Tt.datum_design_mech_emp_armor.Text;
+        desc = Tt.datum_design_mech_emp_armor__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_booster);
         construction_time = 100;
@@ -2279,8 +2280,8 @@ public partial class datum_design_mech_diamond_drill : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:660
     public datum_design_mech_diamond_drill()
     {
-        name = "Diamond Mining Drill";
-        desc = "An upgraded version of the standard drill.";
+        name = Tt.datum_design_mech_diamond_drill.Text;
+        desc = Tt.datum_design_mech_diamond_drill__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_drill_diamonddrill);
         construction_time = 100;
@@ -2303,8 +2304,8 @@ public partial class datum_design_mech_plasma_cutter : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:674
     public datum_design_mech_plasma_cutter()
     {
-        name = "217-D Heavy Plasma Cutter";
-        desc = "A device that shoots resonant plasma bursts at extreme velocity. The blasts are capable of crushing rock and demolishing solid obstacles.";
+        name = Tt.datum_design_mech_plasma_cutter.Text;
+        desc = Tt.datum_design_mech_plasma_cutter__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_plasma);
         construction_time = 100;
@@ -2327,8 +2328,8 @@ public partial class datum_design_mecha_kineticgun : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:694
     public datum_design_mecha_kineticgun()
     {
-        name = "Exosuit Proto-Kinetic Accelerator";
-        desc = "An exosuit-mounted mining tool that does increased damage in low pressure. Drawing from an onboard power source allows it to project further than the handheld version.";
+        name = Tt.datum_design_mecha_kineticgun.Text;
+        desc = Tt.datum_design_mecha_kineticgun__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_energy_mecha_kineticgun);
         construction_time = 100;
@@ -2351,8 +2352,8 @@ public partial class datum_design_mech_lmg : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:714
     public datum_design_mech_lmg()
     {
-        name = "Ultra AC 2 LMG";
-        desc = "A weapon for combat exosuits. Shoots a rapid, three shot burst.";
+        name = Tt.datum_design_mech_lmg.Text;
+        desc = Tt.datum_design_mech_lmg__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_lmg);
         construction_time = 100;
@@ -2375,8 +2376,8 @@ public partial class datum_design_mech_lmg_ammo : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:731
     public datum_design_mech_lmg_ammo()
     {
-        name = "Ultra AC 2 Ammunition";
-        desc = "Ammunition for the Ultra AC 2 LMG";
+        name = Tt.datum_design_mech_lmg_ammo.Text;
+        desc = Tt.datum_design_mech_lmg_ammo__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_ammo_lmg);
         construction_time = 20;
@@ -2399,8 +2400,8 @@ public partial class datum_design_mech_sleeper : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:748
     public datum_design_mech_sleeper()
     {
-        name = "Mounted Sleeper";
-        desc = "Equipment for medical exosuits. A mounted sleeper that stabilizes patients and can inject reagents in the exosuit's reserves.";
+        name = Tt.datum_design_mech_sleeper.Text;
+        desc = Tt.datum_design_mech_sleeper__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_sleeper_medical);
         construction_time = 100;
@@ -2423,8 +2424,8 @@ public partial class datum_design_mech_syringe_gun : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:761
     public datum_design_mech_syringe_gun()
     {
-        name = "Exosuit Medical (Syringe Gun)";
-        desc = "Equipment for medical exosuits. A chem synthesizer with syringe gun. Reagents inside are held in stasis, so no reactions will occur.";
+        name = Tt.datum_design_mech_syringe_gun.Text;
+        desc = Tt.datum_design_mech_syringe_gun__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_medical_syringe_gun);
         construction_time = 200;
@@ -2447,8 +2448,8 @@ public partial class datum_design_mech_medical_beamgun : datum_design
     // tg: code/modules/research/designs/mecha_designs.dm:774
     public datum_design_mech_medical_beamgun()
     {
-        name = "Exosuit Medical (Medical Beamgun)";
-        desc = "Equipment for medical exosuits. A mounted medical nanite projector which will treat patients with a focused beam.";
+        name = Tt.datum_design_mech_medical_beamgun.Text;
+        desc = Tt.datum_design_mech_medical_beamgun__desc.Text;
         build_type = 8;
         construction_time = 250;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_medical_mechmedbeam);
@@ -2471,7 +2472,7 @@ public partial class datum_design_borg_suit : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:3
     public datum_design_borg_suit()
     {
-        name = "Cyborg Endoskeleton";
+        name = Tt.datum_design_borg_suit.Text;
         build_type = 8;
         build_path = typeof(obj_item_robot_suit);
         construction_time = 500;
@@ -2493,7 +2494,7 @@ public partial class datum_design_borg_chest : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:13
     public datum_design_borg_chest()
     {
-        name = "Cyborg Torso";
+        name = Tt.datum_design_borg_chest.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_chest_robot);
         construction_time = 350;
@@ -2515,7 +2516,7 @@ public partial class datum_design_borg_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:23
     public datum_design_borg_head()
     {
-        name = "Cyborg Head";
+        name = Tt.datum_design_borg_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_head_robot);
         construction_time = 350;
@@ -2537,7 +2538,7 @@ public partial class datum_design_borg_l_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:33
     public datum_design_borg_l_arm()
     {
-        name = "Cyborg Left Arm";
+        name = Tt.datum_design_borg_l_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_arm_left_robot);
         construction_time = 200;
@@ -2559,7 +2560,7 @@ public partial class datum_design_borg_r_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:43
     public datum_design_borg_r_arm()
     {
-        name = "Cyborg Right Arm";
+        name = Tt.datum_design_borg_r_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_arm_right_robot);
         construction_time = 200;
@@ -2581,7 +2582,7 @@ public partial class datum_design_borg_l_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:53
     public datum_design_borg_l_leg()
     {
-        name = "Cyborg Left Leg";
+        name = Tt.datum_design_borg_l_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_leg_left_robot);
         construction_time = 200;
@@ -2603,7 +2604,7 @@ public partial class datum_design_borg_r_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:63
     public datum_design_borg_r_leg()
     {
-        name = "Cyborg Right Leg";
+        name = Tt.datum_design_borg_r_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_leg_right_robot);
         construction_time = 200;
@@ -2625,7 +2626,7 @@ public partial class datum_design_advanced_l_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:75
     public datum_design_advanced_l_arm()
     {
-        name = "Advanced Left Arm";
+        name = Tt.datum_design_advanced_l_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_arm_left_robot_advanced);
         construction_time = 200;
@@ -2647,7 +2648,7 @@ public partial class datum_design_advanced_r_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:89
     public datum_design_advanced_r_arm()
     {
-        name = "Advanced Right Arm";
+        name = Tt.datum_design_advanced_r_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_arm_right_robot_advanced);
         construction_time = 200;
@@ -2669,7 +2670,7 @@ public partial class datum_design_advanced_l_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:103
     public datum_design_advanced_l_leg()
     {
-        name = "Advanced Left Leg";
+        name = Tt.datum_design_advanced_l_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_leg_left_robot_advanced);
         construction_time = 200;
@@ -2691,7 +2692,7 @@ public partial class datum_design_advanced_r_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:117
     public datum_design_advanced_r_leg()
     {
-        name = "Advanced Right Leg";
+        name = Tt.datum_design_advanced_r_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_bodypart_leg_right_robot_advanced);
         construction_time = 200;
@@ -2713,7 +2714,7 @@ public partial class datum_design_ripley_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:132
     public datum_design_ripley_chassis()
     {
-        name = "Exosuit Chassis (APLU \"Ripley\")";
+        name = Tt.datum_design_ripley_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_ripley);
         construction_time = 100;
@@ -2735,7 +2736,7 @@ public partial class datum_design_ripley_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:142
     public datum_design_ripley_torso()
     {
-        name = "Exosuit Torso (APLU \"Ripley\")";
+        name = Tt.datum_design_ripley_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_ripley_torso);
         construction_time = 200;
@@ -2757,7 +2758,7 @@ public partial class datum_design_ripley_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:155
     public datum_design_ripley_left_arm()
     {
-        name = "Exosuit Left Arm (APLU \"Ripley\")";
+        name = Tt.datum_design_ripley_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_ripley_left_arm);
         construction_time = 150;
@@ -2779,7 +2780,7 @@ public partial class datum_design_ripley_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:165
     public datum_design_ripley_right_arm()
     {
-        name = "Exosuit Right Arm (APLU \"Ripley\")";
+        name = Tt.datum_design_ripley_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_ripley_right_arm);
         construction_time = 150;
@@ -2801,7 +2802,7 @@ public partial class datum_design_ripley_left_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:175
     public datum_design_ripley_left_leg()
     {
-        name = "Exosuit Left Leg (APLU \"Ripley\")";
+        name = Tt.datum_design_ripley_left_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_ripley_left_leg);
         construction_time = 150;
@@ -2823,7 +2824,7 @@ public partial class datum_design_ripley_right_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:185
     public datum_design_ripley_right_leg()
     {
-        name = "Exosuit Right Leg (APLU \"Ripley\")";
+        name = Tt.datum_design_ripley_right_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_ripley_right_leg);
         construction_time = 150;
@@ -2845,7 +2846,7 @@ public partial class datum_design_odysseus_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:196
     public datum_design_odysseus_chassis()
     {
-        name = "Exosuit Chassis (\"Odysseus\")";
+        name = Tt.datum_design_odysseus_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_odysseus);
         construction_time = 100;
@@ -2867,7 +2868,7 @@ public partial class datum_design_odysseus_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:206
     public datum_design_odysseus_torso()
     {
-        name = "Exosuit Torso (\"Odysseus\")";
+        name = Tt.datum_design_odysseus_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_odysseus_torso);
         construction_time = 180;
@@ -2889,7 +2890,7 @@ public partial class datum_design_odysseus_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:216
     public datum_design_odysseus_head()
     {
-        name = "Exosuit Head (\"Odysseus\")";
+        name = Tt.datum_design_odysseus_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_odysseus_head);
         construction_time = 100;
@@ -2911,7 +2912,7 @@ public partial class datum_design_odysseus_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:229
     public datum_design_odysseus_left_arm()
     {
-        name = "Exosuit Left Arm (\"Odysseus\")";
+        name = Tt.datum_design_odysseus_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_odysseus_left_arm);
         construction_time = 120;
@@ -2933,7 +2934,7 @@ public partial class datum_design_odysseus_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:239
     public datum_design_odysseus_right_arm()
     {
-        name = "Exosuit Right Arm (\"Odysseus\")";
+        name = Tt.datum_design_odysseus_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_odysseus_right_arm);
         construction_time = 120;
@@ -2955,7 +2956,7 @@ public partial class datum_design_odysseus_left_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:249
     public datum_design_odysseus_left_leg()
     {
-        name = "Exosuit Left Leg (\"Odysseus\")";
+        name = Tt.datum_design_odysseus_left_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_odysseus_left_leg);
         construction_time = 130;
@@ -2977,7 +2978,7 @@ public partial class datum_design_odysseus_right_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:259
     public datum_design_odysseus_right_leg()
     {
-        name = "Exosuit Right Leg (\"Odysseus\")";
+        name = Tt.datum_design_odysseus_right_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_odysseus_right_leg);
         construction_time = 130;
@@ -2999,7 +3000,7 @@ public partial class datum_design_gygax_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:270
     public datum_design_gygax_chassis()
     {
-        name = "Exosuit Chassis (\"Gygax\")";
+        name = Tt.datum_design_gygax_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_gygax);
         construction_time = 100;
@@ -3021,7 +3022,7 @@ public partial class datum_design_gygax_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:280
     public datum_design_gygax_torso()
     {
-        name = "Exosuit Torso (\"Gygax\")";
+        name = Tt.datum_design_gygax_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_gygax_torso);
         construction_time = 300;
@@ -3043,7 +3044,7 @@ public partial class datum_design_gygax_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:295
     public datum_design_gygax_head()
     {
-        name = "Exosuit Head (\"Gygax\")";
+        name = Tt.datum_design_gygax_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_gygax_head);
         construction_time = 200;
@@ -3065,7 +3066,7 @@ public partial class datum_design_gygax_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:310
     public datum_design_gygax_left_arm()
     {
-        name = "Exosuit Left Arm (\"Gygax\")";
+        name = Tt.datum_design_gygax_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_gygax_left_arm);
         construction_time = 200;
@@ -3087,7 +3088,7 @@ public partial class datum_design_gygax_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:324
     public datum_design_gygax_right_arm()
     {
-        name = "Exosuit Right Arm (\"Gygax\")";
+        name = Tt.datum_design_gygax_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_gygax_right_arm);
         construction_time = 200;
@@ -3109,7 +3110,7 @@ public partial class datum_design_gygax_left_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:338
     public datum_design_gygax_left_leg()
     {
-        name = "Exosuit Left Leg (\"Gygax\")";
+        name = Tt.datum_design_gygax_left_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_gygax_left_leg);
         construction_time = 200;
@@ -3131,7 +3132,7 @@ public partial class datum_design_gygax_right_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:352
     public datum_design_gygax_right_leg()
     {
-        name = "Exosuit Right Leg (\"Gygax\")";
+        name = Tt.datum_design_gygax_right_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_gygax_right_leg);
         construction_time = 200;
@@ -3153,7 +3154,7 @@ public partial class datum_design_gygax_armor : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:366
     public datum_design_gygax_armor()
     {
-        name = "Exosuit Armor (\"Gygax\")";
+        name = Tt.datum_design_gygax_armor.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_gygax_armor);
         construction_time = 600;
@@ -3175,7 +3176,7 @@ public partial class datum_design_durand_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:382
     public datum_design_durand_chassis()
     {
-        name = "Exosuit Chassis (\"Durand\")";
+        name = Tt.datum_design_durand_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_durand);
         construction_time = 100;
@@ -3197,7 +3198,7 @@ public partial class datum_design_durand_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:392
     public datum_design_durand_torso()
     {
-        name = "Exosuit Torso (\"Durand\")";
+        name = Tt.datum_design_durand_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_durand_torso);
         construction_time = 300;
@@ -3219,7 +3220,7 @@ public partial class datum_design_durand_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:406
     public datum_design_durand_head()
     {
-        name = "Exosuit Head (\"Durand\")";
+        name = Tt.datum_design_durand_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_durand_head);
         construction_time = 200;
@@ -3241,7 +3242,7 @@ public partial class datum_design_durand_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:420
     public datum_design_durand_left_arm()
     {
-        name = "Exosuit Left Arm (\"Durand\")";
+        name = Tt.datum_design_durand_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_durand_left_arm);
         construction_time = 200;
@@ -3263,7 +3264,7 @@ public partial class datum_design_durand_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:433
     public datum_design_durand_right_arm()
     {
-        name = "Exosuit Right Arm (\"Durand\")";
+        name = Tt.datum_design_durand_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_durand_right_arm);
         construction_time = 200;
@@ -3285,7 +3286,7 @@ public partial class datum_design_durand_left_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:446
     public datum_design_durand_left_leg()
     {
-        name = "Exosuit Left Leg (\"Durand\")";
+        name = Tt.datum_design_durand_left_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_durand_left_leg);
         construction_time = 200;
@@ -3307,7 +3308,7 @@ public partial class datum_design_durand_right_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:459
     public datum_design_durand_right_leg()
     {
-        name = "Exosuit Right Leg (\"Durand\")";
+        name = Tt.datum_design_durand_right_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_durand_right_leg);
         construction_time = 200;
@@ -3329,7 +3330,7 @@ public partial class datum_design_durand_armor : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:472
     public datum_design_durand_armor()
     {
-        name = "Exosuit Armor (\"Durand\")";
+        name = Tt.datum_design_durand_armor.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_durand_armor);
         construction_time = 600;
@@ -3351,7 +3352,7 @@ public partial class datum_design_honk_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:487
     public datum_design_honk_chassis()
     {
-        name = "Exosuit Chassis (\"H.O.N.K\")";
+        name = Tt.datum_design_honk_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_honker);
         construction_time = 100;
@@ -3373,7 +3374,7 @@ public partial class datum_design_honk_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:497
     public datum_design_honk_torso()
     {
-        name = "Exosuit Torso (\"H.O.N.K\")";
+        name = Tt.datum_design_honk_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_honker_torso);
         construction_time = 300;
@@ -3395,7 +3396,7 @@ public partial class datum_design_honk_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:511
     public datum_design_honk_head()
     {
-        name = "Exosuit Head (\"H.O.N.K\")";
+        name = Tt.datum_design_honk_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_honker_head);
         construction_time = 200;
@@ -3417,7 +3418,7 @@ public partial class datum_design_honk_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:525
     public datum_design_honk_left_arm()
     {
-        name = "Exosuit Left Arm (\"H.O.N.K\")";
+        name = Tt.datum_design_honk_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_honker_left_arm);
         construction_time = 200;
@@ -3439,7 +3440,7 @@ public partial class datum_design_honk_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:538
     public datum_design_honk_right_arm()
     {
-        name = "Exosuit Right Arm (\"H.O.N.K\")";
+        name = Tt.datum_design_honk_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_honker_right_arm);
         construction_time = 200;
@@ -3461,7 +3462,7 @@ public partial class datum_design_honk_left_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:551
     public datum_design_honk_left_leg()
     {
-        name = "Exosuit Left Leg (\"H.O.N.K\")";
+        name = Tt.datum_design_honk_left_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_honker_left_leg);
         construction_time = 200;
@@ -3483,7 +3484,7 @@ public partial class datum_design_honk_right_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:564
     public datum_design_honk_right_leg()
     {
-        name = "Exosuit Right Leg (\"H.O.N.K\")";
+        name = Tt.datum_design_honk_right_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_honker_right_leg);
         construction_time = 200;
@@ -3505,7 +3506,7 @@ public partial class datum_design_phazon_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:578
     public datum_design_phazon_chassis()
     {
-        name = "Exosuit Chassis (\"Phazon\")";
+        name = Tt.datum_design_phazon_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_phazon);
         construction_time = 100;
@@ -3527,7 +3528,7 @@ public partial class datum_design_phazon_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:588
     public datum_design_phazon_torso()
     {
-        name = "Exosuit Torso (\"Phazon\")";
+        name = Tt.datum_design_phazon_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_phazon_torso);
         construction_time = 300;
@@ -3549,7 +3550,7 @@ public partial class datum_design_phazon_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:602
     public datum_design_phazon_head()
     {
-        name = "Exosuit Head (\"Phazon\")";
+        name = Tt.datum_design_phazon_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_phazon_head);
         construction_time = 200;
@@ -3571,7 +3572,7 @@ public partial class datum_design_phazon_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:616
     public datum_design_phazon_left_arm()
     {
-        name = "Exosuit Left Arm (\"Phazon\")";
+        name = Tt.datum_design_phazon_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_phazon_left_arm);
         construction_time = 200;
@@ -3593,7 +3594,7 @@ public partial class datum_design_phazon_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:629
     public datum_design_phazon_right_arm()
     {
-        name = "Exosuit Right Arm (\"Phazon\")";
+        name = Tt.datum_design_phazon_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_phazon_right_arm);
         construction_time = 200;
@@ -3615,7 +3616,7 @@ public partial class datum_design_phazon_left_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:642
     public datum_design_phazon_left_leg()
     {
-        name = "Exosuit Left Leg (\"Phazon\")";
+        name = Tt.datum_design_phazon_left_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_phazon_left_leg);
         construction_time = 200;
@@ -3637,7 +3638,7 @@ public partial class datum_design_phazon_right_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:655
     public datum_design_phazon_right_leg()
     {
-        name = "Exosuit Right Leg (\"Phazon\")";
+        name = Tt.datum_design_phazon_right_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_phazon_right_leg);
         construction_time = 200;
@@ -3659,7 +3660,7 @@ public partial class datum_design_phazon_armor : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:668
     public datum_design_phazon_armor()
     {
-        name = "Exosuit Armor (\"Phazon\")";
+        name = Tt.datum_design_phazon_armor.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_phazon_armor);
         construction_time = 300;
@@ -3681,7 +3682,7 @@ public partial class datum_design_savannah_ivanov_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:739
     public datum_design_savannah_ivanov_chassis()
     {
-        name = "Exosuit Chassis (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_savannah_ivanov);
         construction_time = 100;
@@ -3703,7 +3704,7 @@ public partial class datum_design_savannah_ivanov_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:749
     public datum_design_savannah_ivanov_torso()
     {
-        name = "Exosuit Torso (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_savannah_ivanov_torso);
         construction_time = 300;
@@ -3725,7 +3726,7 @@ public partial class datum_design_savannah_ivanov_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:763
     public datum_design_savannah_ivanov_head()
     {
-        name = "Exosuit Head (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_savannah_ivanov_head);
         construction_time = 200;
@@ -3747,7 +3748,7 @@ public partial class datum_design_savannah_ivanov_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:777
     public datum_design_savannah_ivanov_left_arm()
     {
-        name = "Exosuit Left Arm (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_savannah_ivanov_left_arm);
         construction_time = 200;
@@ -3769,7 +3770,7 @@ public partial class datum_design_savannah_ivanov_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:790
     public datum_design_savannah_ivanov_right_arm()
     {
-        name = "Exosuit Right Arm (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_savannah_ivanov_right_arm);
         construction_time = 200;
@@ -3791,7 +3792,7 @@ public partial class datum_design_savannah_ivanov_left_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:803
     public datum_design_savannah_ivanov_left_leg()
     {
-        name = "Exosuit Left Leg (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_left_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_savannah_ivanov_left_leg);
         construction_time = 200;
@@ -3813,7 +3814,7 @@ public partial class datum_design_savannah_ivanov_right_leg : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:816
     public datum_design_savannah_ivanov_right_leg()
     {
-        name = "Exosuit Right Leg (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_right_leg.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_savannah_ivanov_right_leg);
         construction_time = 200;
@@ -3835,7 +3836,7 @@ public partial class datum_design_savannah_ivanov_armor : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:829
     public datum_design_savannah_ivanov_armor()
     {
-        name = "Exosuit Armor (\"Savannah-Ivanov\")";
+        name = Tt.datum_design_savannah_ivanov_armor.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_savannah_ivanov_armor);
         construction_time = 600;
@@ -3857,7 +3858,7 @@ public partial class datum_design_clarke_chassis : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:844
     public datum_design_clarke_chassis()
     {
-        name = "Exosuit Chassis (\"Clarke\")";
+        name = Tt.datum_design_clarke_chassis.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_chassis_clarke);
         construction_time = 100;
@@ -3879,7 +3880,7 @@ public partial class datum_design_clarke_torso : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:854
     public datum_design_clarke_torso()
     {
-        name = "Exosuit Torso (\"Clarke\")";
+        name = Tt.datum_design_clarke_torso.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_clarke_torso);
         construction_time = 200;
@@ -3901,7 +3902,7 @@ public partial class datum_design_clarke_head : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:867
     public datum_design_clarke_head()
     {
-        name = "Exosuit Head (\"Clarke\")";
+        name = Tt.datum_design_clarke_head.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_clarke_head);
         construction_time = 100;
@@ -3923,7 +3924,7 @@ public partial class datum_design_clarke_left_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:880
     public datum_design_clarke_left_arm()
     {
-        name = "Exosuit Left Arm (\"Clarke\")";
+        name = Tt.datum_design_clarke_left_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_clarke_left_arm);
         construction_time = 150;
@@ -3945,7 +3946,7 @@ public partial class datum_design_clarke_right_arm : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:890
     public datum_design_clarke_right_arm()
     {
-        name = "Exosuit Right Arm (\"Clarke\")";
+        name = Tt.datum_design_clarke_right_arm.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_part_clarke_right_arm);
         construction_time = 150;
@@ -3967,7 +3968,7 @@ public partial class datum_design_ripleyupgrade : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:901
     public datum_design_ripleyupgrade()
     {
-        name = "Ripley MK-I to MK-II Conversion Kit";
+        name = Tt.datum_design_ripleyupgrade.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_ripleyupgrade);
         construction_time = 100;
@@ -3989,7 +3990,7 @@ public partial class datum_design_paddyupgrade : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:915
     public datum_design_paddyupgrade()
     {
-        name = "Ripley MK-I to Paddy Conversion Kit";
+        name = Tt.datum_design_paddyupgrade.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_ripleyupgrade_paddy);
         construction_time = 100;
@@ -4011,7 +4012,7 @@ public partial class datum_design_mech_hydraulic_clamp : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:930
     public datum_design_mech_hydraulic_clamp()
     {
-        name = "Hydraulic Clamp";
+        name = Tt.datum_design_mech_hydraulic_clamp.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_hydraulic_clamp);
         construction_time = 100;
@@ -4033,7 +4034,7 @@ public partial class datum_design_mech_hydraulic_claw : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:941
     public datum_design_mech_hydraulic_claw()
     {
-        name = "Hydraulic Claw";
+        name = Tt.datum_design_mech_hydraulic_claw.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_paddy_claw);
         construction_time = 100;
@@ -4055,7 +4056,7 @@ public partial class datum_design_mech_drill : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:952
     public datum_design_mech_drill()
     {
-        name = "Mining Drill";
+        name = Tt.datum_design_mech_drill.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_drill);
         construction_time = 100;
@@ -4078,7 +4079,7 @@ public partial class datum_design_mech_mining_scanner : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:970
     public datum_design_mech_mining_scanner()
     {
-        name = "Mining Scanner";
+        name = Tt.datum_design_mech_mining_scanner.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_mining_scanner);
         construction_time = 50;
@@ -4100,7 +4101,7 @@ public partial class datum_design_mech_extinguisher : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:985
     public datum_design_mech_extinguisher()
     {
-        name = "Extinguisher";
+        name = Tt.datum_design_mech_extinguisher.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_extinguisher);
         construction_time = 100;
@@ -4122,7 +4123,7 @@ public partial class datum_design_mech_generator : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:997
     public datum_design_mech_generator()
     {
-        name = "Plasma Generator";
+        name = Tt.datum_design_mech_generator.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_generator_printed);
         construction_time = 100;
@@ -4145,7 +4146,7 @@ public partial class datum_design_mech_mousetrap_mortar : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1020
     public datum_design_mech_mousetrap_mortar()
     {
-        name = "Mousetrap Mortar";
+        name = Tt.datum_design_mech_mousetrap_mortar.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_mousetrap_mortar);
         construction_time = 300;
@@ -4168,7 +4169,7 @@ public partial class datum_design_mech_banana_mortar : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1035
     public datum_design_mech_banana_mortar()
     {
-        name = "Banana Mortar";
+        name = Tt.datum_design_mech_banana_mortar.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_banana_mortar);
         construction_time = 300;
@@ -4191,7 +4192,7 @@ public partial class datum_design_mech_honker : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1050
     public datum_design_mech_honker()
     {
-        name = "HoNkER BlAsT 5000";
+        name = Tt.datum_design_mech_honker.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_honker);
         construction_time = 500;
@@ -4214,7 +4215,7 @@ public partial class datum_design_mech_punching_glove : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1065
     public datum_design_mech_punching_glove()
     {
-        name = "Oingo Boingo Punch-face";
+        name = Tt.datum_design_mech_punching_glove.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_punching_glove);
         construction_time = 400;
@@ -4237,7 +4238,7 @@ public partial class datum_design_mech_radio : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1080
     public datum_design_mech_radio()
     {
-        name = "Mech Radio";
+        name = Tt.datum_design_mech_radio.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_radio);
         construction_time = 100;
@@ -4260,7 +4261,7 @@ public partial class datum_design_mech_air_tank : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1098
     public datum_design_mech_air_tank()
     {
-        name = "Mech Air Tank";
+        name = Tt.datum_design_mech_air_tank.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_equipment_air_tank);
         construction_time = 100;
@@ -4283,7 +4284,7 @@ public partial class datum_design_borg_upgrade_rename : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1120
     public datum_design_borg_upgrade_rename()
     {
-        name = "Rename Board";
+        name = Tt.datum_design_borg_upgrade_rename.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_rename);
         construction_time = 120;
@@ -4305,7 +4306,7 @@ public partial class datum_design_borg_upgrade_restart : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1130
     public datum_design_borg_upgrade_restart()
     {
-        name = "Emergency Reboot Board";
+        name = Tt.datum_design_borg_upgrade_restart.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_restart_board);
         construction_time = 120;
@@ -4327,7 +4328,7 @@ public partial class datum_design_borg_upgrade_thrusters : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1143
     public datum_design_borg_upgrade_thrusters()
     {
-        name = "Ion Thrusters";
+        name = Tt.datum_design_borg_upgrade_thrusters.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_thrusters);
         construction_time = 120;
@@ -4349,7 +4350,7 @@ public partial class datum_design_borg_upgrade_disablercooler : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1158
     public datum_design_borg_upgrade_disablercooler()
     {
-        name = "Rapid Disabler Cooling Module";
+        name = Tt.datum_design_borg_upgrade_disablercooler.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_disablercooler);
         construction_time = 120;
@@ -4371,7 +4372,7 @@ public partial class datum_design_borg_upgrade_diamonddrill : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1173
     public datum_design_borg_upgrade_diamonddrill()
     {
-        name = "Diamond Drill";
+        name = Tt.datum_design_borg_upgrade_diamonddrill.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_diamond_drill);
         construction_time = 80;
@@ -4393,7 +4394,7 @@ public partial class datum_design_borg_upgrade_holding : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1187
     public datum_design_borg_upgrade_holding()
     {
-        name = "Ore Satchel of Holding";
+        name = Tt.datum_design_borg_upgrade_holding.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_soh);
         construction_time = 40;
@@ -4415,7 +4416,7 @@ public partial class datum_design_borg_upgrade_lavaproof : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1201
     public datum_design_borg_upgrade_lavaproof()
     {
-        name = "Lavaproof Tracks";
+        name = Tt.datum_design_borg_upgrade_lavaproof.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_lavaproof);
         construction_time = 120;
@@ -4437,7 +4438,7 @@ public partial class datum_design_borg_syndicate_module : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1215
     public datum_design_borg_syndicate_module()
     {
-        name = "Illegal Modules";
+        name = Tt.datum_design_borg_syndicate_module.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_syndicate);
         construction_time = 120;
@@ -4459,7 +4460,7 @@ public partial class datum_design_borg_transform_clown : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1229
     public datum_design_borg_transform_clown()
     {
-        name = "Clown Module";
+        name = Tt.datum_design_borg_transform_clown.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_transform_clown);
         construction_time = 120;
@@ -4481,7 +4482,7 @@ public partial class datum_design_borg_upgrade_selfrepair : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1243
     public datum_design_borg_upgrade_selfrepair()
     {
-        name = "Self-Repair Module";
+        name = Tt.datum_design_borg_upgrade_selfrepair.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_selfrepair);
         construction_time = 80;
@@ -4503,7 +4504,7 @@ public partial class datum_design_borg_upgrade_expandedsynthesiser : datum_desig
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1256
     public datum_design_borg_upgrade_expandedsynthesiser()
     {
-        name = "Expanded Hypospray Synthesiser";
+        name = Tt.datum_design_borg_upgrade_expandedsynthesiser.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_hypospray_expanded);
         construction_time = 80;
@@ -4525,7 +4526,7 @@ public partial class datum_design_borg_upgrade_piercinghypospray : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1271
     public datum_design_borg_upgrade_piercinghypospray()
     {
-        name = "Piercing Hypospray";
+        name = Tt.datum_design_borg_upgrade_piercinghypospray.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_piercing_hypospray);
         construction_time = 80;
@@ -4547,7 +4548,7 @@ public partial class datum_design_borg_upgrade_defibrillator : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1286
     public datum_design_borg_upgrade_defibrillator()
     {
-        name = "Defibrillator";
+        name = Tt.datum_design_borg_upgrade_defibrillator.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_defib);
         construction_time = 80;
@@ -4569,7 +4570,7 @@ public partial class datum_design_borg_upgrade_surgicalprocessor : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1301
     public datum_design_borg_upgrade_surgicalprocessor()
     {
-        name = "Surgical Processor";
+        name = Tt.datum_design_borg_upgrade_surgicalprocessor.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_processor);
         construction_time = 40;
@@ -4591,7 +4592,7 @@ public partial class datum_design_borg_upgrade_surgicalomnitool : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1315
     public datum_design_borg_upgrade_surgicalomnitool()
     {
-        name = "Advanced Surgical Omnitool Upgrade";
+        name = Tt.datum_design_borg_upgrade_surgicalomnitool.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_surgery_omnitool);
         construction_time = 40;
@@ -4613,7 +4614,7 @@ public partial class datum_design_borg_upgrade_engineeringomnitool : datum_desig
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1329
     public datum_design_borg_upgrade_engineeringomnitool()
     {
-        name = "Advanced Engineering Omnitool Upgrade";
+        name = Tt.datum_design_borg_upgrade_engineeringomnitool.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_engineering_omnitool);
         construction_time = 40;
@@ -4635,7 +4636,7 @@ public partial class datum_design_borg_upgrade_trashofholding : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1343
     public datum_design_borg_upgrade_trashofholding()
     {
-        name = "Trash Bag of Holding";
+        name = Tt.datum_design_borg_upgrade_trashofholding.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_tboh);
         construction_time = 40;
@@ -4657,7 +4658,7 @@ public partial class datum_design_borg_upgrade_advancedmop : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1356
     public datum_design_borg_upgrade_advancedmop()
     {
-        name = "Advanced Mop";
+        name = Tt.datum_design_borg_upgrade_advancedmop.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_amop);
         construction_time = 40;
@@ -4679,7 +4680,7 @@ public partial class datum_design_borg_upgrade_prt : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1369
     public datum_design_borg_upgrade_prt()
     {
-        name = "Plating Repair Tool";
+        name = Tt.datum_design_borg_upgrade_prt.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_prt);
         construction_time = 40;
@@ -4701,7 +4702,7 @@ public partial class datum_design_borg_upgrade_plunger : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1382
     public datum_design_borg_upgrade_plunger()
     {
-        name = "Integrated Plunger";
+        name = Tt.datum_design_borg_upgrade_plunger.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_plunger);
         construction_time = 40;
@@ -4723,7 +4724,7 @@ public partial class datum_design_borg_upgrade_high_capacity_replacer : datum_de
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1395
     public datum_design_borg_upgrade_high_capacity_replacer()
     {
-        name = "High Capacity Light Replacer";
+        name = Tt.datum_design_borg_upgrade_high_capacity_replacer.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_high_capacity_light_replacer);
         construction_time = 40;
@@ -4745,7 +4746,7 @@ public partial class datum_design_borg_upgrade_rolling_table : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1408
     public datum_design_borg_upgrade_rolling_table()
     {
-        name = "Rolling Table Dock";
+        name = Tt.datum_design_borg_upgrade_rolling_table.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_rolling_table);
         construction_time = 40;
@@ -4767,7 +4768,7 @@ public partial class datum_design_borg_upgrade_condiment_synthesizer : datum_des
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1421
     public datum_design_borg_upgrade_condiment_synthesizer()
     {
-        name = "Condiment Synthesizer";
+        name = Tt.datum_design_borg_upgrade_condiment_synthesizer.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_condiment_synthesizer);
         construction_time = 40;
@@ -4789,7 +4790,7 @@ public partial class datum_design_borg_upgrade_silicon_knife : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1436
     public datum_design_borg_upgrade_silicon_knife()
     {
-        name = "Kitchen Toolset";
+        name = Tt.datum_design_borg_upgrade_silicon_knife.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_silicon_knife);
         construction_time = 40;
@@ -4811,7 +4812,7 @@ public partial class datum_design_borg_upgrade_botany : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1450
     public datum_design_borg_upgrade_botany()
     {
-        name = "Botany Tools";
+        name = Tt.datum_design_borg_upgrade_botany.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_botany_upgrade);
         construction_time = 40;
@@ -4833,7 +4834,7 @@ public partial class datum_design_borg_upgrade_drink_apparatus : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1464
     public datum_design_borg_upgrade_drink_apparatus()
     {
-        name = "Drink Apparatus";
+        name = Tt.datum_design_borg_upgrade_drink_apparatus.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_drink_app);
         construction_time = 40;
@@ -4855,7 +4856,7 @@ public partial class datum_design_borg_upgrade_service_apparatus : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1477
     public datum_design_borg_upgrade_service_apparatus()
     {
-        name = "Service Apparatus";
+        name = Tt.datum_design_borg_upgrade_service_apparatus.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_service_apparatus);
         construction_time = 40;
@@ -4877,7 +4878,7 @@ public partial class datum_design_borg_upgrade_service_cookbook : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1487
     public datum_design_borg_upgrade_service_cookbook()
     {
-        name = "Service Cookbook";
+        name = Tt.datum_design_borg_upgrade_service_cookbook.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_service_cookbook);
         construction_time = 40;
@@ -4899,7 +4900,7 @@ public partial class datum_design_borg_upgrade_shuttle_blueprints : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1500
     public datum_design_borg_upgrade_shuttle_blueprints()
     {
-        name = "Engineering Shuttle Blueprints";
+        name = Tt.datum_design_borg_upgrade_shuttle_blueprints.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_shuttle_blueprints);
         construction_time = 40;
@@ -4921,7 +4922,7 @@ public partial class datum_design_borg_upgrade_expand : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1513
     public datum_design_borg_upgrade_expand()
     {
-        name = "Expand Module";
+        name = Tt.datum_design_borg_upgrade_expand.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_expand);
         construction_time = 120;
@@ -4943,7 +4944,7 @@ public partial class datum_design_boris_ai_controller : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1526
     public datum_design_boris_ai_controller()
     {
-        name = "B.O.R.I.S. AI-Cyborg Remote Control";
+        name = Tt.datum_design_boris_ai_controller.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_ai);
         construction_time = 50;
@@ -4965,7 +4966,7 @@ public partial class datum_design_borg_upgrade_rped : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1540
     public datum_design_borg_upgrade_rped()
     {
-        name = "Rapid Part Exchange Device Expanded";
+        name = Tt.datum_design_borg_upgrade_rped.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_rped);
         construction_time = 120;
@@ -4987,7 +4988,7 @@ public partial class datum_design_borg_upgrade_inducer : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1554
     public datum_design_borg_upgrade_inducer()
     {
-        name = "Cyborg inducer";
+        name = Tt.datum_design_borg_upgrade_inducer.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_inducer);
         construction_time = 120;
@@ -5009,7 +5010,7 @@ public partial class datum_design_borg_upgrade_engineering_app : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1564
     public datum_design_borg_upgrade_engineering_app()
     {
-        name = "Engineering Apparatus";
+        name = Tt.datum_design_borg_upgrade_engineering_app.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_engineering_app);
         construction_time = 120;
@@ -5031,7 +5032,7 @@ public partial class datum_design_borg_upgrade_beaker_app : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1577
     public datum_design_borg_upgrade_beaker_app()
     {
-        name = "Secondary Beaker Storage";
+        name = Tt.datum_design_borg_upgrade_beaker_app.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_beaker_app);
         construction_time = 120;
@@ -5053,7 +5054,7 @@ public partial class datum_design_borg_upgrade_pinpointer : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1590
     public datum_design_borg_upgrade_pinpointer()
     {
-        name = "Crew Pinpointer";
+        name = Tt.datum_design_borg_upgrade_pinpointer.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_pinpointer);
         construction_time = 120;
@@ -5075,7 +5076,7 @@ public partial class datum_design_borg_upgrade_syringe : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1603
     public datum_design_borg_upgrade_syringe()
     {
-        name = "Advanced Syringe";
+        name = Tt.datum_design_borg_upgrade_syringe.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_bs_syringe);
         construction_time = 120;
@@ -5097,7 +5098,7 @@ public partial class datum_design_borg_upgrade_broomer : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1618
     public datum_design_borg_upgrade_broomer()
     {
-        name = "Experimental Push Broom";
+        name = Tt.datum_design_borg_upgrade_broomer.Text;
         build_type = 8;
         build_path = typeof(obj_item_borg_upgrade_broomer);
         construction_time = 120;
@@ -5119,8 +5120,8 @@ public partial class datum_design_mmi : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1631
     public datum_design_mmi()
     {
-        name = "Man-Machine Interface";
-        desc = "The Warrior's bland acronym, MMI, obscures the true horror of this monstrosity.";
+        name = Tt.datum_design_mmi.Text;
+        desc = Tt.datum_design_mmi__desc.Text;
         build_type = 8;
         construction_time = 75;
         build_path = typeof(obj_item_brain_processor_organic);
@@ -5162,8 +5163,8 @@ public partial class datum_design_posibrain : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1653
     public datum_design_posibrain()
     {
-        name = "Positronic Brain";
-        desc = "The latest in Artificial Intelligences.";
+        name = Tt.datum_design_posibrain.Text;
+        desc = Tt.datum_design_posibrain__desc.Text;
         build_type = 8;
         construction_time = 75;
         build_path = typeof(obj_item_brain_processor_positronic);
@@ -5186,7 +5187,7 @@ public partial class datum_design_mecha_tracking : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1670
     public datum_design_mecha_tracking()
     {
-        name = "Exosuit Tracking Beacon";
+        name = Tt.datum_design_mecha_tracking.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_tracking);
         construction_time = 50;
@@ -5209,7 +5210,7 @@ public partial class datum_design_mecha_tracking_ai_control : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1688
     public datum_design_mecha_tracking_ai_control()
     {
-        name = "AI Control Beacon";
+        name = Tt.datum_design_mecha_tracking_ai_control.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_mecha_tracking_ai_control);
         construction_time = 50;
@@ -5232,8 +5233,8 @@ public partial class datum_design_mecha_camera : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1709
     public datum_design_mecha_camera()
     {
-        name = "Exosuit External Camera Kit";
-        desc = "A durable CCTV camera designed for exosuit operations.";
+        name = Tt.datum_design_mecha_camera.Text;
+        desc = Tt.datum_design_mecha_camera__desc.Text;
         build_type = 8;
         build_path = typeof(obj_item_mecha_parts_camera_kit);
         construction_time = 50;
@@ -5256,8 +5257,8 @@ public partial class datum_design_synthetic_flash : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1733
     public datum_design_synthetic_flash()
     {
-        name = "Flash";
-        desc = "When a problem arises, SCIENCE is the solution.";
+        name = Tt.datum_design_synthetic_flash.Text;
+        desc = Tt.datum_design_synthetic_flash__desc.Text;
         build_type = 8;
         construction_time = 100;
         build_path = typeof(obj_item_assembly_flash_handheld);
@@ -5280,8 +5281,8 @@ public partial class datum_design_mod_shell : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1753
     public datum_design_mod_shell()
     {
-        name = "MOD Shell";
-        desc = "A 'Nakamura Engineering' designed shell for a Modular Suit.";
+        name = Tt.datum_design_mod_shell.Text;
+        desc = Tt.datum_design_mod_shell__desc.Text;
         build_type = 8;
         construction_time = 250;
         build_path = typeof(obj_item_mod_construction_shell);
@@ -5303,8 +5304,8 @@ public partial class datum_design_mod_helmet : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1767
     public datum_design_mod_helmet()
     {
-        name = "MOD Helmet";
-        desc = "A 'Nakamura Engineering' designed helmet for a Modular Suit.";
+        name = Tt.datum_design_mod_helmet.Text;
+        desc = Tt.datum_design_mod_helmet__desc.Text;
         build_type = 8;
         construction_time = 100;
         build_path = typeof(obj_item_mod_construction_helmet);
@@ -5326,8 +5327,8 @@ public partial class datum_design_mod_chestplate : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1778
     public datum_design_mod_chestplate()
     {
-        name = "MOD Chestplate";
-        desc = "A 'Nakamura Engineering' designed chestplate for a Modular Suit.";
+        name = Tt.datum_design_mod_chestplate.Text;
+        desc = Tt.datum_design_mod_chestplate__desc.Text;
         build_type = 8;
         construction_time = 100;
         build_path = typeof(obj_item_mod_construction_chestplate);
@@ -5349,8 +5350,8 @@ public partial class datum_design_mod_gauntlets : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1789
     public datum_design_mod_gauntlets()
     {
-        name = "MOD Gauntlets";
-        desc = "'Nakamura Engineering' designed gauntlets for a Modular Suit.";
+        name = Tt.datum_design_mod_gauntlets.Text;
+        desc = Tt.datum_design_mod_gauntlets__desc.Text;
         build_type = 8;
         construction_time = 100;
         build_path = typeof(obj_item_mod_construction_gauntlets);
@@ -5372,8 +5373,8 @@ public partial class datum_design_mod_boots : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1800
     public datum_design_mod_boots()
     {
-        name = "MOD Boots";
-        desc = "'Nakamura Engineering' designed boots for a Modular Suit.";
+        name = Tt.datum_design_mod_boots.Text;
+        desc = Tt.datum_design_mod_boots__desc.Text;
         build_type = 8;
         construction_time = 100;
         build_path = typeof(obj_item_mod_construction_boots);
@@ -5395,8 +5396,8 @@ public partial class datum_design_mod_plating
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1811
     public datum_design_mod_plating()
     {
-        name = "MOD External Plating";
-        desc = "External plating for a MODsuit.";
+        name = Tt.datum_design_mod_plating.Text;
+        desc = Tt.datum_design_mod_plating__desc.Text;
         build_type = 8;
         construction_time = 150;
         build_path = typeof(obj_item_mod_construction_plating);
@@ -5420,7 +5421,7 @@ public partial class datum_design_mod_plating_civilian : datum_design_mod_platin
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1834
     public datum_design_mod_plating_civilian()
     {
-        name = "MOD Civilian Plating";
+        name = Tt.datum_design_mod_plating_civilian.Text;
         build_path = typeof(obj_item_mod_construction_plating_civilian);
         research_icon_state = "civilian-plating";
     }
@@ -5440,7 +5441,7 @@ public partial class datum_design_mod_plating_portable_suit : datum_design_mod_p
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1844
     public datum_design_mod_plating_portable_suit()
     {
-        name = "MOD Portable Suit Plating";
+        name = Tt.datum_design_mod_plating_portable_suit.Text;
         build_path = typeof(obj_item_mod_construction_plating_portable_suit);
         research_icon_state = "psuit-plating";
     }
@@ -5460,7 +5461,7 @@ public partial class datum_design_mod_plating_engineering : datum_design_mod_pla
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1855
     public datum_design_mod_plating_engineering()
     {
-        name = "MOD Engineering Plating";
+        name = Tt.datum_design_mod_plating_engineering.Text;
         build_path = typeof(obj_item_mod_construction_plating_engineering);
         departmental_flags = 16;
         research_icon_state = "engineering-plating";
@@ -5481,7 +5482,7 @@ public partial class datum_design_mod_plating_atmospheric : datum_design_mod_pla
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1867
     public datum_design_mod_plating_atmospheric()
     {
-        name = "MOD Atmospheric Plating";
+        name = Tt.datum_design_mod_plating_atmospheric.Text;
         build_path = typeof(obj_item_mod_construction_plating_atmospheric);
         departmental_flags = 16;
         research_icon_state = "atmospheric-plating";
@@ -5502,7 +5503,7 @@ public partial class datum_design_mod_plating_medical : datum_design_mod_plating
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1879
     public datum_design_mod_plating_medical()
     {
-        name = "MOD Medical Plating";
+        name = Tt.datum_design_mod_plating_medical.Text;
         build_path = typeof(obj_item_mod_construction_plating_medical);
         departmental_flags = 64;
         research_icon_state = "medical-plating";
@@ -5523,7 +5524,7 @@ public partial class datum_design_mod_plating_cosmohonk : datum_design_mod_plati
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1891
     public datum_design_mod_plating_cosmohonk()
     {
-        name = "MOD Cosmohonk Plating";
+        name = Tt.datum_design_mod_plating_cosmohonk.Text;
         build_path = typeof(obj_item_mod_construction_plating_cosmohonk);
         departmental_flags = 4;
         research_icon_state = "cosmohonk-plating";
@@ -5544,8 +5545,8 @@ public partial class datum_design_mod_paint_kit : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1903
     public datum_design_mod_paint_kit()
     {
-        name = "MOD Paint Kit";
-        desc = "A paint kit for Modular Suits.";
+        name = Tt.datum_design_mod_paint_kit.Text;
+        desc = Tt.datum_design_mod_paint_kit__desc.Text;
         build_type = 8;
         construction_time = 50;
         build_path = typeof(obj_item_mod_paint);
@@ -5567,8 +5568,8 @@ public partial class datum_design_modlink_scryer : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1917
     public datum_design_modlink_scryer()
     {
-        name = "MODlink Scryer";
-        desc = "A neck-worn piece of gear that can call with another MODlink-compatible device.";
+        name = Tt.datum_design_modlink_scryer.Text;
+        desc = Tt.datum_design_modlink_scryer__desc.Text;
         build_type = 8;
         construction_time = 50;
         build_path = typeof(obj_item_clothing_neck_link_scryer);
@@ -5591,7 +5592,7 @@ public partial class datum_design_module
     public datum_design_module()
     {
         abstract_type = typeof(datum_design_module);
-        name = "MOD Module";
+        name = Tt.datum_design_module.Text;
         build_type = 8;
         construction_time = 10;
         build_path = typeof(obj_item_mod_module);
@@ -5613,7 +5614,7 @@ public partial class datum_design_module_mod_storage : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1953
     public datum_design_module_mod_storage()
     {
-        name = "Compact Storage Module";
+        name = Tt.datum_design_module_mod_storage.Text;
         build_path = typeof(obj_item_mod_module_storage);
     }
 
@@ -5632,7 +5633,7 @@ public partial class datum_design_module_mod_storage_expanded : datum_design_mod
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1961
     public datum_design_module_mod_storage_expanded()
     {
-        name = "Storage Module";
+        name = Tt.datum_design_module_mod_storage_expanded.Text;
         build_path = typeof(obj_item_mod_module_storage_large_capacity);
     }
 
@@ -5651,7 +5652,7 @@ public partial class datum_design_module_mod_storage_holding : datum_design_modu
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1969
     public datum_design_module_mod_storage_holding()
     {
-        name = "Storage Module of Holding";
+        name = Tt.datum_design_module_mod_storage_holding.Text;
         build_path = typeof(obj_item_mod_module_storage_holding);
     }
 
@@ -5670,7 +5671,7 @@ public partial class datum_design_module_mod_visor_medhud : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1979
     public datum_design_module_mod_visor_medhud()
     {
-        name = "Medical Visor Module";
+        name = Tt.datum_design_module_mod_visor_medhud.Text;
         build_path = typeof(obj_item_mod_module_visor_medhud);
     }
 
@@ -5690,7 +5691,7 @@ public partial class datum_design_module_mod_visor_diaghud : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:1990
     public datum_design_module_mod_visor_diaghud()
     {
-        name = "Diagnostic Visor Module";
+        name = Tt.datum_design_module_mod_visor_diaghud.Text;
         build_path = typeof(obj_item_mod_module_visor_diaghud);
     }
 
@@ -5710,7 +5711,7 @@ public partial class datum_design_module_mod_visor_sechud : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2000
     public datum_design_module_mod_visor_sechud()
     {
-        name = "Security Visor Module";
+        name = Tt.datum_design_module_mod_visor_sechud.Text;
         build_path = typeof(obj_item_mod_module_visor_sechud);
     }
 
@@ -5730,7 +5731,7 @@ public partial class datum_design_module_mod_visor_meson : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2010
     public datum_design_module_mod_visor_meson()
     {
-        name = "Meson Visor Module";
+        name = Tt.datum_design_module_mod_visor_meson.Text;
         build_path = typeof(obj_item_mod_module_visor_meson);
     }
 
@@ -5750,7 +5751,7 @@ public partial class datum_design_module_mod_visor_welding : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2020
     public datum_design_module_mod_visor_welding()
     {
-        name = "Welding Protection Module";
+        name = Tt.datum_design_module_mod_visor_welding.Text;
         build_path = typeof(obj_item_mod_module_welding);
     }
 
@@ -5770,7 +5771,7 @@ public partial class datum_design_module_mod_head_protection : datum_design_modu
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2030
     public datum_design_module_mod_head_protection()
     {
-        name = "Safety-First Head Protection Module";
+        name = Tt.datum_design_module_mod_head_protection.Text;
         build_path = typeof(obj_item_mod_module_headprotector);
     }
 
@@ -5790,7 +5791,7 @@ public partial class datum_design_module_mod_t_ray : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2040
     public datum_design_module_mod_t_ray()
     {
-        name = "T-Ray Scanner Module";
+        name = Tt.datum_design_module_mod_t_ray.Text;
         build_path = typeof(obj_item_mod_module_t_ray);
     }
 
@@ -5810,7 +5811,7 @@ public partial class datum_design_module_mod_health_analyzer : datum_design_modu
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2050
     public datum_design_module_mod_health_analyzer()
     {
-        name = "Health Analyzer Module";
+        name = Tt.datum_design_module_mod_health_analyzer.Text;
         build_path = typeof(obj_item_mod_module_health_analyzer);
     }
 
@@ -5830,7 +5831,7 @@ public partial class datum_design_module_mod_stealth : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2061
     public datum_design_module_mod_stealth()
     {
-        name = "Cloak Module";
+        name = Tt.datum_design_module_mod_stealth.Text;
         build_path = typeof(obj_item_mod_module_stealth);
     }
 
@@ -5850,7 +5851,7 @@ public partial class datum_design_module_mod_jetpack : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2071
     public datum_design_module_mod_jetpack()
     {
-        name = "Ion Jetpack Module";
+        name = Tt.datum_design_module_mod_jetpack.Text;
         build_path = typeof(obj_item_mod_module_jetpack);
     }
 
@@ -5869,7 +5870,7 @@ public partial class datum_design_module_mod_magboot : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2076
     public datum_design_module_mod_magboot()
     {
-        name = "Magnetic Stabilizator Module";
+        name = Tt.datum_design_module_mod_magboot.Text;
         build_path = typeof(obj_item_mod_module_magboot);
     }
 
@@ -5889,7 +5890,7 @@ public partial class datum_design_module_mod_mag_harness : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2087
     public datum_design_module_mod_mag_harness()
     {
-        name = "Magnetic Harness Module";
+        name = Tt.datum_design_module_mod_mag_harness.Text;
         build_path = typeof(obj_item_mod_module_magnetic_harness);
     }
 
@@ -5909,7 +5910,7 @@ public partial class datum_design_module_mod_tether : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2098
     public datum_design_module_mod_tether()
     {
-        name = "Emergency Tether Module";
+        name = Tt.datum_design_module_mod_tether.Text;
         build_path = typeof(obj_item_mod_module_tether);
     }
 
@@ -5929,7 +5930,7 @@ public partial class datum_design_module_mod_mouthhole : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2109
     public datum_design_module_mod_mouthhole()
     {
-        name = "Eating Apparatus Module";
+        name = Tt.datum_design_module_mod_mouthhole.Text;
         build_path = typeof(obj_item_mod_module_mouthhole);
     }
 
@@ -5948,7 +5949,7 @@ public partial class datum_design_module_mod_rad_protection : datum_design_modul
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2114
     public datum_design_module_mod_rad_protection()
     {
-        name = "Radiation Protection Module";
+        name = Tt.datum_design_module_mod_rad_protection.Text;
         build_path = typeof(obj_item_mod_module_rad_protection);
     }
 
@@ -5968,7 +5969,7 @@ public partial class datum_design_module_mod_emp_shield : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2124
     public datum_design_module_mod_emp_shield()
     {
-        name = "EMP Shield Module";
+        name = Tt.datum_design_module_mod_emp_shield.Text;
         build_path = typeof(obj_item_mod_module_emp_shield);
     }
 
@@ -5987,7 +5988,7 @@ public partial class datum_design_module_mod_flashlight : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2132
     public datum_design_module_mod_flashlight()
     {
-        name = "Flashlight Module";
+        name = Tt.datum_design_module_mod_flashlight.Text;
         build_path = typeof(obj_item_mod_module_flashlight);
     }
 
@@ -6006,7 +6007,7 @@ public partial class datum_design_module_mod_reagent_scanner : datum_design_modu
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2140
     public datum_design_module_mod_reagent_scanner()
     {
-        name = "Reagent Scanner Module";
+        name = Tt.datum_design_module_mod_reagent_scanner.Text;
         build_path = typeof(obj_item_mod_module_reagent_scanner);
     }
 
@@ -6026,7 +6027,7 @@ public partial class datum_design_module_mod_gps : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2148
     public datum_design_module_mod_gps()
     {
-        name = "Internal GPS Module";
+        name = Tt.datum_design_module_mod_gps.Text;
         build_path = typeof(obj_item_mod_module_gps);
     }
 
@@ -6046,7 +6047,7 @@ public partial class datum_design_module_mod_constructor : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2159
     public datum_design_module_mod_constructor()
     {
-        name = "Constructor Module";
+        name = Tt.datum_design_module_mod_constructor.Text;
         build_path = typeof(obj_item_mod_module_constructor);
     }
 
@@ -6066,7 +6067,7 @@ public partial class datum_design_module_mod_quick_carry : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2169
     public datum_design_module_mod_quick_carry()
     {
-        name = "Quick Carry Module";
+        name = Tt.datum_design_module_mod_quick_carry.Text;
         build_path = typeof(obj_item_mod_module_quick_carry);
     }
 
@@ -6086,7 +6087,7 @@ public partial class datum_design_module_mod_longfall : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2180
     public datum_design_module_mod_longfall()
     {
-        name = "Longfall Module";
+        name = Tt.datum_design_module_mod_longfall.Text;
         build_path = typeof(obj_item_mod_module_longfall);
     }
 
@@ -6105,7 +6106,7 @@ public partial class datum_design_module_mod_thermal_regulator : datum_design_mo
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2185
     public datum_design_module_mod_thermal_regulator()
     {
-        name = "Thermal Regulator Module";
+        name = Tt.datum_design_module_mod_thermal_regulator.Text;
         build_path = typeof(obj_item_mod_module_thermal_regulator);
     }
 
@@ -6124,7 +6125,7 @@ public partial class datum_design_module_mod_injector : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2193
     public datum_design_module_mod_injector()
     {
-        name = "Injector Module";
+        name = Tt.datum_design_module_mod_injector.Text;
         build_path = typeof(obj_item_mod_module_injector);
     }
 
@@ -6144,7 +6145,7 @@ public partial class datum_design_module_mod_bikehorn : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2204
     public datum_design_module_mod_bikehorn()
     {
-        name = "Bike Horn Module";
+        name = Tt.datum_design_module_mod_bikehorn.Text;
         build_path = typeof(obj_item_mod_module_bikehorn);
     }
 
@@ -6164,7 +6165,7 @@ public partial class datum_design_module_mod_microwave_beam : datum_design_modul
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2215
     public datum_design_module_mod_microwave_beam()
     {
-        name = "Microwave Beam Module";
+        name = Tt.datum_design_module_mod_microwave_beam.Text;
         build_path = typeof(obj_item_mod_module_microwave_beam);
     }
 
@@ -6184,7 +6185,7 @@ public partial class datum_design_module_mod_waddle : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2226
     public datum_design_module_mod_waddle()
     {
-        name = "Waddle Module";
+        name = Tt.datum_design_module_mod_waddle.Text;
         build_path = typeof(obj_item_mod_module_waddle);
     }
 
@@ -6204,7 +6205,7 @@ public partial class datum_design_module_mod_clamp : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2237
     public datum_design_module_mod_clamp()
     {
-        name = "Crate Clamp Module";
+        name = Tt.datum_design_module_mod_clamp.Text;
         build_path = typeof(obj_item_mod_module_clamp);
     }
 
@@ -6224,7 +6225,7 @@ public partial class datum_design_module_mod_drill : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2245
     public datum_design_module_mod_drill()
     {
-        name = "Drill Module";
+        name = Tt.datum_design_module_mod_drill.Text;
         build_path = typeof(obj_item_mod_module_drill);
     }
 
@@ -6244,7 +6245,7 @@ public partial class datum_design_module_mod_orebag : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2256
     public datum_design_module_mod_orebag()
     {
-        name = "Ore Bag Module";
+        name = Tt.datum_design_module_mod_orebag.Text;
         build_path = typeof(obj_item_mod_module_orebag);
     }
 
@@ -6264,7 +6265,7 @@ public partial class datum_design_module_mod_candela_spool : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2264
     public datum_design_module_mod_candela_spool()
     {
-        name = "Candela Spool Module";
+        name = Tt.datum_design_module_mod_candela_spool.Text;
         build_path = typeof(obj_item_mod_module_candela_spool);
     }
 
@@ -6284,7 +6285,7 @@ public partial class datum_design_module_mod_organizer : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2272
     public datum_design_module_mod_organizer()
     {
-        name = "Organizer Module";
+        name = Tt.datum_design_module_mod_organizer.Text;
         build_path = typeof(obj_item_mod_module_organizer);
     }
 
@@ -6304,7 +6305,7 @@ public partial class datum_design_module_mod_pathfinder : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2283
     public datum_design_module_mod_pathfinder()
     {
-        name = "Pathfinder Module";
+        name = Tt.datum_design_module_mod_pathfinder.Text;
         build_path = typeof(obj_item_mod_module_pathfinder);
     }
 
@@ -6323,7 +6324,7 @@ public partial class datum_design_module_mod_dna_lock : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2291
     public datum_design_module_mod_dna_lock()
     {
-        name = "DNA Lock Module";
+        name = Tt.datum_design_module_mod_dna_lock.Text;
         build_path = typeof(obj_item_mod_module_dna_lock);
     }
 
@@ -6342,7 +6343,7 @@ public partial class datum_design_module_mod_plasma_stabilizer : datum_design_mo
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2299
     public datum_design_module_mod_plasma_stabilizer()
     {
-        name = "Plasma Stabilizer Module";
+        name = Tt.datum_design_module_mod_plasma_stabilizer.Text;
         build_path = typeof(obj_item_mod_module_plasma_stabilizer);
     }
 
@@ -6361,7 +6362,7 @@ public partial class datum_design_module_mod_glove_translator : datum_design_mod
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2307
     public datum_design_module_mod_glove_translator()
     {
-        name = "Glove Translator Module";
+        name = Tt.datum_design_module_mod_glove_translator.Text;
         build_path = typeof(obj_item_mod_module_signlang_radio);
     }
 
@@ -6380,7 +6381,7 @@ public partial class datum_design_module_mister_atmos : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2315
     public datum_design_module_mister_atmos()
     {
-        name = "Resin Mister Module";
+        name = Tt.datum_design_module_mister_atmos.Text;
         build_path = typeof(obj_item_mod_module_mister_atmos);
     }
 
@@ -6400,7 +6401,7 @@ public partial class datum_design_module_mod_holster : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2326
     public datum_design_module_mod_holster()
     {
-        name = "Holster Module";
+        name = Tt.datum_design_module_mod_holster.Text;
         build_path = typeof(obj_item_mod_module_holster);
     }
 
@@ -6420,7 +6421,7 @@ public partial class datum_design_module_mod_sonar : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2337
     public datum_design_module_mod_sonar()
     {
-        name = "Active Sonar Module";
+        name = Tt.datum_design_module_mod_sonar.Text;
         build_path = typeof(obj_item_mod_module_active_sonar);
     }
 
@@ -6440,7 +6441,7 @@ public partial class datum_design_module_projectile_dampener : datum_design_modu
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2350
     public datum_design_module_projectile_dampener()
     {
-        name = "Projectile Dampener Module";
+        name = Tt.datum_design_module_projectile_dampener.Text;
         build_path = typeof(obj_item_mod_module_projectile_dampener);
     }
 
@@ -6460,7 +6461,7 @@ public partial class datum_design_module_surgicalprocessor : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2361
     public datum_design_module_surgicalprocessor()
     {
-        name = "Surgical Processor Module";
+        name = Tt.datum_design_module_surgicalprocessor.Text;
         build_path = typeof(obj_item_mod_module_surgical_processor);
     }
 
@@ -6480,7 +6481,7 @@ public partial class datum_design_module_threadripper : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2373
     public datum_design_module_threadripper()
     {
-        name = "Thread Ripper Module";
+        name = Tt.datum_design_module_threadripper.Text;
         build_path = typeof(obj_item_mod_module_thread_ripper);
     }
 
@@ -6500,7 +6501,7 @@ public partial class datum_design_module_defibrillator : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2385
     public datum_design_module_defibrillator()
     {
-        name = "Defibrillator Module";
+        name = Tt.datum_design_module_defibrillator.Text;
         build_path = typeof(obj_item_mod_module_defibrillator);
     }
 
@@ -6520,7 +6521,7 @@ public partial class datum_design_module_statusreadout : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2397
     public datum_design_module_statusreadout()
     {
-        name = "Status Readout Module";
+        name = Tt.datum_design_module_statusreadout.Text;
         build_path = typeof(obj_item_mod_module_status_readout);
     }
 
@@ -6540,7 +6541,7 @@ public partial class datum_design_module_patienttransport : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2409
     public datum_design_module_patienttransport()
     {
-        name = "Patient Transport Module";
+        name = Tt.datum_design_module_patienttransport.Text;
         build_path = typeof(obj_item_mod_module_criminalcapture_patienttransport);
     }
 
@@ -6560,7 +6561,7 @@ public partial class datum_design_module_criminalcapture : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2420
     public datum_design_module_criminalcapture()
     {
-        name = "Criminal Capture Module";
+        name = Tt.datum_design_module_criminalcapture.Text;
         build_path = typeof(obj_item_mod_module_criminalcapture);
     }
 
@@ -6580,7 +6581,7 @@ public partial class datum_design_module_mirage : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2431
     public datum_design_module_mirage()
     {
-        name = "Mirage Grenade Dispenser Module";
+        name = Tt.datum_design_module_mirage.Text;
         build_path = typeof(obj_item_mod_module_dispenser_mirage);
     }
 
@@ -6600,7 +6601,7 @@ public partial class datum_design_module_disposal : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2443
     public datum_design_module_disposal()
     {
-        name = "Disposal Connector Module";
+        name = Tt.datum_design_module_disposal.Text;
         build_path = typeof(obj_item_mod_module_disposal_connector);
     }
 
@@ -6620,7 +6621,7 @@ public partial class datum_design_module_joint_torsion : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2454
     public datum_design_module_joint_torsion()
     {
-        name = "Joint Torsion Ratchet Module";
+        name = Tt.datum_design_module_joint_torsion.Text;
         build_path = typeof(obj_item_mod_module_joint_torsion);
     }
 
@@ -6640,7 +6641,7 @@ public partial class datum_design_module_recycler : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2466
     public datum_design_module_recycler()
     {
-        name = "Recycler Module";
+        name = Tt.datum_design_module_recycler.Text;
         build_path = typeof(obj_item_mod_module_recycler);
     }
 
@@ -6660,7 +6661,7 @@ public partial class datum_design_module_shooting_assistant : datum_design_modul
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2478
     public datum_design_module_shooting_assistant()
     {
-        name = "Shooting Assistant Module";
+        name = Tt.datum_design_module_shooting_assistant.Text;
         build_path = typeof(obj_item_mod_module_shooting_assistant);
     }
 
@@ -6680,7 +6681,7 @@ public partial class datum_design_module_mod_antigrav : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2492
     public datum_design_module_mod_antigrav()
     {
-        name = "Anti-Gravity Module";
+        name = Tt.datum_design_module_mod_antigrav.Text;
         build_path = typeof(obj_item_mod_module_anomaly_locked_antigrav);
     }
 
@@ -6700,7 +6701,7 @@ public partial class datum_design_module_mod_teleporter : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2504
     public datum_design_module_mod_teleporter()
     {
-        name = "Teleporter Module";
+        name = Tt.datum_design_module_mod_teleporter.Text;
         build_path = typeof(obj_item_mod_module_anomaly_locked_teleporter);
     }
 
@@ -6720,7 +6721,7 @@ public partial class datum_design_module_mod_kinesis : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2516
     public datum_design_module_mod_kinesis()
     {
-        name = "Kinesis Module";
+        name = Tt.datum_design_module_mod_kinesis.Text;
         build_path = typeof(obj_item_mod_module_anomaly_locked_kinesis);
     }
 
@@ -6740,7 +6741,7 @@ public partial class datum_design_module_fishing_glove : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2529
     public datum_design_module_fishing_glove()
     {
-        name = "MOD Fishing Glove Module";
+        name = Tt.datum_design_module_fishing_glove.Text;
         build_path = typeof(obj_item_mod_module_fishing_glove);
     }
 
@@ -6759,7 +6760,7 @@ public partial class datum_design_module_mister_janitor : datum_design_module
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2555
     public datum_design_module_mister_janitor()
     {
-        name = "Cleaning Mister Module";
+        name = Tt.datum_design_module_mister_janitor.Text;
         build_path = typeof(obj_item_mod_module_mister_cleaner);
     }
 
@@ -6779,8 +6780,8 @@ public partial class datum_design_posisphere : datum_design
     // tg: code/modules/research/designs/mechfabricator_designs.dm:2539
     public datum_design_posisphere()
     {
-        name = "Positronic Sphere";
-        desc = "The latest in Artificial Pesterance.";
+        name = Tt.datum_design_posisphere.Text;
+        desc = Tt.datum_design_posisphere__desc.Text;
         build_type = 8;
         construction_time = 75;
         build_path = typeof(obj_item_brain_processor_positronic_sphere);
@@ -6803,7 +6804,7 @@ public partial class datum_design_healthanalyzer : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:6
     public datum_design_healthanalyzer()
     {
-        name = "Health Analyzer";
+        name = Tt.datum_design_healthanalyzer.Text;
         build_type = 258;
         build_path = typeof(obj_item_healthanalyzer);
         departmental_flags = 96;
@@ -6825,7 +6826,7 @@ public partial class datum_design_autopsy_scanner : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:16
     public datum_design_autopsy_scanner()
     {
-        name = "Autopsy Scanner";
+        name = Tt.datum_design_autopsy_scanner.Text;
         build_type = 258;
         build_path = typeof(obj_item_autopsy_scanner);
         departmental_flags = 64;
@@ -6847,8 +6848,8 @@ public partial class datum_design_bluespacebeaker : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:26
     public datum_design_bluespacebeaker()
     {
-        name = "Bluespace Beaker";
-        desc = "A bluespace beaker, powered by experimental bluespace technology and Element Cuban combined with the Compound Pete. Can hold up to 300 units.";
+        name = Tt.datum_design_bluespacebeaker.Text;
+        desc = Tt.datum_design_bluespacebeaker__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_beaker_bluespace);
         departmental_flags = 96;
@@ -6870,8 +6871,8 @@ public partial class datum_design_noreactbeaker : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:37
     public datum_design_noreactbeaker()
     {
-        name = "Cryostasis Beaker";
-        desc = "A cryostasis beaker that allows for chemical storage without reactions. Can hold up to 50 units.";
+        name = Tt.datum_design_noreactbeaker.Text;
+        desc = Tt.datum_design_noreactbeaker__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_beaker_noreact);
         departmental_flags = 96;
@@ -6893,7 +6894,7 @@ public partial class datum_design_xlarge_beaker : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:48
     public datum_design_xlarge_beaker()
     {
-        name = "X-large Beaker";
+        name = Tt.datum_design_xlarge_beaker.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_beaker_plastic);
         departmental_flags = 96;
@@ -6915,7 +6916,7 @@ public partial class datum_design_organ_jar : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:58
     public datum_design_organ_jar()
     {
-        name = "Organ Jar";
+        name = Tt.datum_design_organ_jar.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_beaker_organ_jar);
         departmental_flags = 96;
@@ -6937,7 +6938,7 @@ public partial class datum_design_meta_beaker : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:68
     public datum_design_meta_beaker()
     {
-        name = "Metamaterial Beaker";
+        name = Tt.datum_design_meta_beaker.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_beaker_meta);
         departmental_flags = 96;
@@ -6959,7 +6960,7 @@ public partial class datum_design_ph_meter : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:78
     public datum_design_ph_meter()
     {
-        name = "Chemical Analyzer";
+        name = Tt.datum_design_ph_meter.Text;
         build_type = 258;
         build_path = typeof(obj_item_ph_meter);
         departmental_flags = 96;
@@ -6981,8 +6982,8 @@ public partial class datum_design_bluespacesyringe : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:88
     public datum_design_bluespacesyringe()
     {
-        name = "Bluespace Syringe";
-        desc = "An advanced syringe that can hold 60 units of chemicals";
+        name = Tt.datum_design_bluespacesyringe.Text;
+        desc = Tt.datum_design_bluespacesyringe__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_syringe_bluespace);
         departmental_flags = 96;
@@ -7004,8 +7005,8 @@ public partial class datum_design_dna_disk : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:99
     public datum_design_dna_disk()
     {
-        name = "Genetic Data Disk";
-        desc = "Produce additional disks for storing genetic data.";
+        name = Tt.datum_design_dna_disk.Text;
+        desc = Tt.datum_design_dna_disk__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_disk_data);
         departmental_flags = 32;
@@ -7027,8 +7028,8 @@ public partial class datum_design_piercesyringe : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:110
     public datum_design_piercesyringe()
     {
-        name = "Piercing Syringe";
-        desc = "A diamond-tipped syringe that pierces armor when launched at high velocity. It can hold up to 10 units.";
+        name = Tt.datum_design_piercesyringe.Text;
+        desc = Tt.datum_design_piercesyringe__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_syringe_piercing);
         departmental_flags = 96;
@@ -7050,8 +7051,8 @@ public partial class datum_design_inhaler : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:121
     public datum_design_inhaler()
     {
-        name = "Inhaler";
-        desc = "A small device capable of administering short bursts of aerosolized chemicals. Requires a canister to function.";
+        name = Tt.datum_design_inhaler.Text;
+        desc = Tt.datum_design_inhaler__desc.Text;
         build_path = typeof(obj_item_inhaler_medical);
         build_type = 258;
         departmental_flags = 64;
@@ -7073,8 +7074,8 @@ public partial class datum_design_inhaler_canister : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:132
     public datum_design_inhaler_canister()
     {
-        name = "Inhaler Canister";
-        desc = "A small canister filled with aerosolized reagents for use in a inhaler.";
+        name = Tt.datum_design_inhaler_canister.Text;
+        desc = Tt.datum_design_inhaler_canister__desc.Text;
         build_path = typeof(obj_item_reagent_containers_inhaler_canister);
         build_type = 258;
         departmental_flags = 64;
@@ -7096,8 +7097,8 @@ public partial class datum_design_bluespacebodybag : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:143
     public datum_design_bluespacebodybag()
     {
-        name = "Bluespace Body Bag";
-        desc = "A bluespace body bag, powered by experimental bluespace technology. It can hold loads of bodies and the largest of creatures.";
+        name = Tt.datum_design_bluespacebodybag.Text;
+        desc = Tt.datum_design_bluespacebodybag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_bodybag_bluespace);
         departmental_flags = 96;
@@ -7119,8 +7120,8 @@ public partial class datum_design_stasis_bag : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:154
     public datum_design_stasis_bag()
     {
-        name = "Stasis Body Bag";
-        desc = "A disposal bodybag designed to stabilize patients in the field in critical condition. The bag itself cannot maintain stasis for long, and will eventually fall apart.";
+        name = Tt.datum_design_stasis_bag.Text;
+        desc = Tt.datum_design_stasis_bag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_bodybag_stasis);
         departmental_flags = 64;
@@ -7142,8 +7143,8 @@ public partial class datum_design_plasmarefiller : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:167
     public datum_design_plasmarefiller()
     {
-        name = "Plasmaman Jumpsuit Refill";
-        desc = "A refill pack for the auto-extinguisher on Plasma-man suits.";
+        name = Tt.datum_design_plasmarefiller.Text;
+        desc = Tt.datum_design_plasmarefiller__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_extinguisher_refill);
         departmental_flags = 16777215;
@@ -7165,8 +7166,8 @@ public partial class datum_design_crewpinpointer : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:178
     public datum_design_crewpinpointer()
     {
-        name = "Crew Pinpointer";
-        desc = "Allows tracking of someone's location if their suit sensors are turned to tracking beacon.";
+        name = Tt.datum_design_crewpinpointer.Text;
+        desc = Tt.datum_design_crewpinpointer__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_pinpointer_crew);
         departmental_flags = 64;
@@ -7188,8 +7189,8 @@ public partial class datum_design_defibrillator : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:189
     public datum_design_defibrillator()
     {
-        name = "Defibrillator";
-        desc = "A portable defibrillator, used for resuscitating recently deceased crew.";
+        name = Tt.datum_design_defibrillator.Text;
+        desc = Tt.datum_design_defibrillator__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_defibrillator);
         departmental_flags = 64;
@@ -7211,8 +7212,8 @@ public partial class datum_design_defibrillator_mount : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:200
     public datum_design_defibrillator_mount()
     {
-        name = "Defibrillator Wall Mount";
-        desc = "A mounted frame for holding defibrillators, providing easy security.";
+        name = Tt.datum_design_defibrillator_mount.Text;
+        desc = Tt.datum_design_defibrillator_mount__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_wallframe_defib_mount);
         departmental_flags = 64;
@@ -7234,8 +7235,8 @@ public partial class datum_design_defibrillator_mount_charging : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:211
     public datum_design_defibrillator_mount_charging()
     {
-        name = "PENLITE Defibrillator Wall Mount";
-        desc = "An all-in-one mounted frame for holding defibrillators, complete with ID-locked clamps and recharging cables. The PENLITE version also allows for slow recharging of the defib's battery.";
+        name = Tt.datum_design_defibrillator_mount_charging.Text;
+        desc = Tt.datum_design_defibrillator_mount_charging__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_wallframe_defib_mount_charging);
         departmental_flags = 64;
@@ -7257,8 +7258,8 @@ public partial class datum_design_defibrillator_compact : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:222
     public datum_design_defibrillator_compact()
     {
-        name = "Compact Defibrillator";
-        desc = "A compact defibrillator that can be worn on a belt.";
+        name = Tt.datum_design_defibrillator_compact.Text;
+        desc = Tt.datum_design_defibrillator_compact__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_defibrillator_compact);
         departmental_flags = 64;
@@ -7280,8 +7281,8 @@ public partial class datum_design_genescanner : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:233
     public datum_design_genescanner()
     {
-        name = "Genetic Sequence Analyzer";
-        desc = "A handy hand-held analyzers for quickly determining mutations and collecting the full sequence.";
+        name = Tt.datum_design_genescanner.Text;
+        desc = Tt.datum_design_genescanner__desc.Text;
         build_path = typeof(obj_item_sequence_scanner);
         build_type = 258;
         departmental_flags = 32;
@@ -7303,8 +7304,8 @@ public partial class datum_design_healthanalyzer_advanced : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:244
     public datum_design_healthanalyzer_advanced()
     {
-        name = "Advanced Health Analyzer";
-        desc = "A hand-held body scanner able to distinguish vital signs of the subject with high accuracy.";
+        name = Tt.datum_design_healthanalyzer_advanced.Text;
+        desc = Tt.datum_design_healthanalyzer_advanced__desc.Text;
         build_path = typeof(obj_item_healthanalyzer_advanced);
         build_type = 258;
         departmental_flags = 64;
@@ -7326,8 +7327,8 @@ public partial class datum_design_medigel : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:255
     public datum_design_medigel()
     {
-        name = "Medical Gel";
-        desc = "A medical gel applicator bottle, designed for precision application, with an unscrewable cap.";
+        name = Tt.datum_design_medigel.Text;
+        desc = Tt.datum_design_medigel__desc.Text;
         build_path = typeof(obj_item_reagent_containers_medigel);
         build_type = 258;
         departmental_flags = 64;
@@ -7349,7 +7350,7 @@ public partial class datum_design_surgical_drapes : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:266
     public datum_design_surgical_drapes()
     {
-        name = "Surgical Drapes";
+        name = Tt.datum_design_surgical_drapes.Text;
         build_type = 258;
         build_path = typeof(obj_item_surgical_drapes);
         departmental_flags = 96;
@@ -7371,8 +7372,8 @@ public partial class datum_design_laserscalpel : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:276
     public datum_design_laserscalpel()
     {
-        name = "Laser Scalpel";
-        desc = "A laser scalpel used for precise cutting.";
+        name = Tt.datum_design_laserscalpel.Text;
+        desc = Tt.datum_design_laserscalpel__desc.Text;
         build_path = typeof(obj_item_scalpel_advanced);
         build_type = 258;
         departmental_flags = 64;
@@ -7394,8 +7395,8 @@ public partial class datum_design_mechanicalpinches : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:287
     public datum_design_mechanicalpinches()
     {
-        name = "Mechanical Pinches";
-        desc = "These pinches can be either used as retractor or hemostat.";
+        name = Tt.datum_design_mechanicalpinches.Text;
+        desc = Tt.datum_design_mechanicalpinches__desc.Text;
         build_path = typeof(obj_item_retractor_advanced);
         build_type = 258;
         departmental_flags = 64;
@@ -7417,8 +7418,8 @@ public partial class datum_design_searingtool : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:298
     public datum_design_searingtool()
     {
-        name = "Searing Tool";
-        desc = "Used to mend tissue together. Or drill tissue away.";
+        name = Tt.datum_design_searingtool.Text;
+        desc = Tt.datum_design_searingtool__desc.Text;
         build_path = typeof(obj_item_cautery_advanced);
         build_type = 258;
         departmental_flags = 64;
@@ -7440,8 +7441,8 @@ public partial class datum_design_medical_spray_bottle : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:309
     public datum_design_medical_spray_bottle()
     {
-        name = "Medical Spray Bottle";
-        desc = "A traditional spray bottle used to generate a fine mist. Not to be confused with a medspray.";
+        name = Tt.datum_design_medical_spray_bottle.Text;
+        desc = Tt.datum_design_medical_spray_bottle__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_spray_medical);
         departmental_flags = 64;
@@ -7463,8 +7464,8 @@ public partial class datum_design_chem_pack : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:320
     public datum_design_chem_pack()
     {
-        name = "Intravenous Medicine Bag";
-        desc = "A plastic pressure bag for IV administration of drugs.";
+        name = Tt.datum_design_chem_pack.Text;
+        desc = Tt.datum_design_chem_pack__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_chem_pack);
         departmental_flags = 64;
@@ -7486,8 +7487,8 @@ public partial class datum_design_blood_pack : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:332
     public datum_design_blood_pack()
     {
-        name = "Blood Pack";
-        desc = "Is used to contain blood used for transfusion. Must be attached to an IV drip.";
+        name = Tt.datum_design_blood_pack.Text;
+        desc = Tt.datum_design_blood_pack__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_blood);
         departmental_flags = 64;
@@ -7509,8 +7510,8 @@ public partial class datum_design_portable_chem_mixer : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:344
     public datum_design_portable_chem_mixer()
     {
-        name = "Portable Chemical Mixer";
-        desc = "A portable device that dispenses and mixes chemicals. Reagents have to be supplied with beakers.";
+        name = Tt.datum_design_portable_chem_mixer.Text;
+        desc = Tt.datum_design_portable_chem_mixer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_portable_chem_mixer);
         departmental_flags = 64;
@@ -7532,8 +7533,8 @@ public partial class datum_design_medical_bed : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:356
     public datum_design_medical_bed()
     {
-        name = "Medical Bed";
-        desc = "A bed made of sterile materials ideal for use in the medical field. Patient assistance or joyriding, it'll do it all!";
+        name = Tt.datum_design_medical_bed.Text;
+        desc = Tt.datum_design_medical_bed__desc.Text;
         build_type = 258;
         build_path = typeof(obj_structure_bed_medical);
         departmental_flags = 64;
@@ -7555,8 +7556,8 @@ public partial class datum_design_emergency_bed : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:367
     public datum_design_emergency_bed()
     {
-        name = "Medical Bed (Emergency)";
-        desc = "A portable, foldable version of the medical bed. Perfect for paramedics or whenever you have mass casualties!";
+        name = Tt.datum_design_emergency_bed.Text;
+        desc = Tt.datum_design_emergency_bed__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_emergency_bed);
         departmental_flags = 64;
@@ -7578,7 +7579,7 @@ public partial class datum_design_penlight : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:378
     public datum_design_penlight()
     {
-        name = "Penlight";
+        name = Tt.datum_design_penlight.Text;
         build_type = 258;
         build_path = typeof(obj_item_flashlight_pen);
         departmental_flags = 64;
@@ -7600,7 +7601,7 @@ public partial class datum_design_penlight_paramedic : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:388
     public datum_design_penlight_paramedic()
     {
-        name = "Paramedic Penlight";
+        name = Tt.datum_design_penlight_paramedic.Text;
         build_type = 258;
         build_path = typeof(obj_item_flashlight_pen_paramedic);
         departmental_flags = 64;
@@ -7622,8 +7623,8 @@ public partial class datum_design_flesh_reshapers : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:398
     public datum_design_flesh_reshapers()
     {
-        name = "Flesh Reshaper";
-        desc = "Reshape those external features!";
+        name = Tt.datum_design_flesh_reshapers.Text;
+        desc = Tt.datum_design_flesh_reshapers__desc.Text;
         build_path = typeof(obj_item_flesh_shears);
         build_type = 258;
         departmental_flags = 32;
@@ -7645,7 +7646,7 @@ public partial class datum_design_flesh_reshapers_medical : datum_design_flesh_r
     // tg: code/modules/research/designs/medical_designs.dm:409
     public datum_design_flesh_reshapers_medical()
     {
-        name = "Medical Flesh Reshaper";
+        name = Tt.datum_design_flesh_reshapers_medical.Text;
         build_path = typeof(obj_item_flesh_shears_medical);
         departmental_flags = 64;
     }
@@ -7658,8 +7659,8 @@ public partial class datum_design_cyberimp_breather : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:418
     public datum_design_cyberimp_breather()
     {
-        name = "Breathing Tube Implant";
-        desc = "This simple implant adds an internals connector to your back, allowing you to use internals without a mask and protecting you from being choked.";
+        name = Tt.datum_design_cyberimp_breather.Text;
+        desc = Tt.datum_design_cyberimp_breather__desc.Text;
         build_type = 266;
         construction_time = 35;
         build_path = typeof(obj_item_organ_cyberimp_mouth_breathing_tube);
@@ -7682,8 +7683,8 @@ public partial class datum_design_cyberimp_surgical : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:430
     public datum_design_cyberimp_surgical()
     {
-        name = "Surgical Arm Implant";
-        desc = "A set of surgical tools hidden behind a concealed panel on the user's arm.";
+        name = Tt.datum_design_cyberimp_surgical.Text;
+        desc = Tt.datum_design_cyberimp_surgical__desc.Text;
         build_type = 266;
         construction_time = 20;
         build_path = typeof(obj_item_organ_cyberimp_arm_toolkit_surgery);
@@ -7706,8 +7707,8 @@ public partial class datum_design_cyberimp_toolset : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:446
     public datum_design_cyberimp_toolset()
     {
-        name = "Toolset Arm Implant";
-        desc = "A stripped-down version of engineering cyborg toolset, designed to be installed on subject's arm.";
+        name = Tt.datum_design_cyberimp_toolset.Text;
+        desc = Tt.datum_design_cyberimp_toolset__desc.Text;
         build_type = 266;
         construction_time = 20;
         build_path = typeof(obj_item_organ_cyberimp_arm_toolkit_toolset);
@@ -7730,8 +7731,8 @@ public partial class datum_design_cyberimp_medical_hud : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:462
     public datum_design_cyberimp_medical_hud()
     {
-        name = "Medical HUD Implant";
-        desc = "These cybernetic eyes will display a medical HUD over everything you see. Wiggle eyes to control.";
+        name = Tt.datum_design_cyberimp_medical_hud.Text;
+        desc = Tt.datum_design_cyberimp_medical_hud__desc.Text;
         build_type = 266;
         construction_time = 50;
         build_path = typeof(obj_item_organ_cyberimp_eyes_hud_medical);
@@ -7754,8 +7755,8 @@ public partial class datum_design_cyberimp_security_hud : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:479
     public datum_design_cyberimp_security_hud()
     {
-        name = "Security HUD Implant";
-        desc = "These cybernetic eyes will display a security HUD over everything you see. Wiggle eyes to control.";
+        name = Tt.datum_design_cyberimp_security_hud.Text;
+        desc = Tt.datum_design_cyberimp_security_hud__desc.Text;
         build_type = 266;
         construction_time = 50;
         build_path = typeof(obj_item_organ_cyberimp_eyes_hud_security);
@@ -7778,8 +7779,8 @@ public partial class datum_design_cyberimp_diagnostic_hud : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:496
     public datum_design_cyberimp_diagnostic_hud()
     {
-        name = "Diagnostic HUD Implant";
-        desc = "These cybernetic eyes will display a diagnostic HUD over everything you see. Wiggle eyes to control.";
+        name = Tt.datum_design_cyberimp_diagnostic_hud.Text;
+        desc = Tt.datum_design_cyberimp_diagnostic_hud__desc.Text;
         build_type = 266;
         construction_time = 50;
         build_path = typeof(obj_item_organ_cyberimp_eyes_hud_diagnostic);
@@ -7802,8 +7803,8 @@ public partial class datum_design_cyberimp_xray : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:513
     public datum_design_cyberimp_xray()
     {
-        name = "X-ray Eyes";
-        desc = "These cybernetic eyes will give you X-ray vision. Blinking is futile.";
+        name = Tt.datum_design_cyberimp_xray.Text;
+        desc = Tt.datum_design_cyberimp_xray__desc.Text;
         build_type = 266;
         construction_time = 60;
         build_path = typeof(obj_item_organ_eyes_robotic_xray);
@@ -7826,7 +7827,7 @@ public partial class datum_design_cyberimp_xray_moth : datum_design_cyberimp_xra
     // tg: code/modules/research/designs/medical_designs.dm:534
     public datum_design_cyberimp_xray_moth()
     {
-        name = "Moth X-ray Eyes";
+        name = Tt.datum_design_cyberimp_xray_moth.Text;
         build_path = typeof(obj_item_organ_eyes_robotic_xray_moth);
     }
 }
@@ -7838,8 +7839,8 @@ public partial class datum_design_cyberimp_thermals : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:538
     public datum_design_cyberimp_thermals()
     {
-        name = "Thermal Eyes";
-        desc = "These cybernetic eyes will give you Thermal vision. Vertical slit pupil included.";
+        name = Tt.datum_design_cyberimp_thermals.Text;
+        desc = Tt.datum_design_cyberimp_thermals__desc.Text;
         build_type = 266;
         construction_time = 60;
         build_path = typeof(obj_item_organ_eyes_robotic_thermals);
@@ -7862,7 +7863,7 @@ public partial class datum_design_cyberimp_thermals_moth : datum_design_cyberimp
     // tg: code/modules/research/designs/medical_designs.dm:557
     public datum_design_cyberimp_thermals_moth()
     {
-        name = "Moth Thermal Eyes";
+        name = Tt.datum_design_cyberimp_thermals_moth.Text;
         build_path = typeof(obj_item_organ_eyes_robotic_thermals_moth);
     }
 }
@@ -7874,8 +7875,8 @@ public partial class datum_design_cyberimp_tacvisor : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:561
     public datum_design_cyberimp_tacvisor()
     {
-        name = "Tactical IFF Visor";
-        desc = "A sick IFF visor with an inbuilt LED display. May critically overload the user's prefrontal cortex.";
+        name = Tt.datum_design_cyberimp_tacvisor.Text;
+        desc = Tt.datum_design_cyberimp_tacvisor__desc.Text;
         build_type = 266;
         construction_time = 60;
         build_path = typeof(obj_item_organ_eyes_robotic_tacvisor);
@@ -7898,8 +7899,8 @@ public partial class datum_design_cyberimp_antidrop : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:579
     public datum_design_cyberimp_antidrop()
     {
-        name = "Anti-Drop Implant";
-        desc = "This cybernetic brain implant will allow you to force your hand muscles to contract, preventing item dropping. Twitch ear to toggle.";
+        name = Tt.datum_design_cyberimp_antidrop.Text;
+        desc = Tt.datum_design_cyberimp_antidrop__desc.Text;
         build_type = 266;
         construction_time = 60;
         build_path = typeof(obj_item_organ_cyberimp_brain_anti_drop);
@@ -7922,8 +7923,8 @@ public partial class datum_design_cyberimp_antistun : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:596
     public datum_design_cyberimp_antistun()
     {
-        name = "CNS Rebooter Implant";
-        desc = "This implant will automatically give you back control over your central nervous system, reducing downtime when stunned.";
+        name = Tt.datum_design_cyberimp_antistun.Text;
+        desc = Tt.datum_design_cyberimp_antistun__desc.Text;
         build_type = 266;
         construction_time = 60;
         build_path = typeof(obj_item_organ_cyberimp_brain_anti_stun);
@@ -7946,8 +7947,8 @@ public partial class datum_design_cyberimp_herculean : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:613
     public datum_design_cyberimp_herculean()
     {
-        name = "Herculean Gravitronic Spinal Implant";
-        desc = "This gravitronic spinal interface allows the user to reduce the impact of gravity on their body, effectively improving athletic performance.";
+        name = Tt.datum_design_cyberimp_herculean.Text;
+        desc = Tt.datum_design_cyberimp_herculean__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_cyberimp_chest_spine);
@@ -7970,8 +7971,8 @@ public partial class datum_design_cyberimp_connector : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:630
     public datum_design_cyberimp_connector()
     {
-        name = "CNS Skillchip Connector Implant";
-        desc = "This cybernetic adds a port to the back of your head, where you can remove or add skillchips at will.";
+        name = Tt.datum_design_cyberimp_connector.Text;
+        desc = Tt.datum_design_cyberimp_connector__desc.Text;
         build_type = 266;
         construction_time = 60;
         build_path = typeof(obj_item_organ_cyberimp_brain_connector);
@@ -7994,8 +7995,8 @@ public partial class datum_design_cyberimp_nutriment : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:646
     public datum_design_cyberimp_nutriment()
     {
-        name = "Nutriment Pump Implant";
-        desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are starving.";
+        name = Tt.datum_design_cyberimp_nutriment.Text;
+        desc = Tt.datum_design_cyberimp_nutriment__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_cyberimp_chest_nutriment);
@@ -8018,8 +8019,8 @@ public partial class datum_design_cyberimp_nutriment_plus : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:662
     public datum_design_cyberimp_nutriment_plus()
     {
-        name = "Nutriment Pump Implant PLUS";
-        desc = "This implant will synthesize and pump into your bloodstream a small amount of nutriment when you are hungry.";
+        name = Tt.datum_design_cyberimp_nutriment_plus.Text;
+        desc = Tt.datum_design_cyberimp_nutriment_plus__desc.Text;
         build_type = 266;
         construction_time = 50;
         build_path = typeof(obj_item_organ_cyberimp_chest_nutriment_plus);
@@ -8042,8 +8043,8 @@ public partial class datum_design_cyberimp_reviver : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:679
     public datum_design_cyberimp_reviver()
     {
-        name = "Reviver Implant";
-        desc = "This implant will attempt to revive you if you lose consciousness. For the faint of heart!";
+        name = Tt.datum_design_cyberimp_reviver.Text;
+        desc = Tt.datum_design_cyberimp_reviver__desc.Text;
         build_type = 266;
         construction_time = 60;
         build_path = typeof(obj_item_organ_cyberimp_chest_reviver);
@@ -8066,8 +8067,8 @@ public partial class datum_design_cyberimp_thrusters : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:696
     public datum_design_cyberimp_thrusters()
     {
-        name = "Thrusters Set Implant";
-        desc = "This implant will allow you to use gas from environment or your internals for propulsion in zero-gravity areas.";
+        name = Tt.datum_design_cyberimp_thrusters.Text;
+        desc = Tt.datum_design_cyberimp_thrusters__desc.Text;
         build_type = 266;
         construction_time = 80;
         build_path = typeof(obj_item_organ_cyberimp_chest_thrusters);
@@ -8090,8 +8091,8 @@ public partial class datum_design_cyberimp_surgery_brain : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:713
     public datum_design_cyberimp_surgery_brain()
     {
-        name = "Surgical Processor Implant";
-        desc = "A cybernetic brain implant that provides access to advanced surgeries.";
+        name = Tt.datum_design_cyberimp_surgery_brain.Text;
+        desc = Tt.datum_design_cyberimp_surgery_brain__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_cyberimp_brain_surgical_processor);
@@ -8114,8 +8115,8 @@ public partial class datum_design_implanter : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:733
     public datum_design_implanter()
     {
-        name = "Implanter";
-        desc = "A sterile automatic implant injector.";
+        name = Tt.datum_design_implanter.Text;
+        desc = Tt.datum_design_implanter__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implanter);
         departmental_flags = 65;
@@ -8137,8 +8138,8 @@ public partial class datum_design_implantcase : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:744
     public datum_design_implantcase()
     {
-        name = "Implant Case";
-        desc = "A glass case for containing an implant.";
+        name = Tt.datum_design_implantcase.Text;
+        desc = Tt.datum_design_implantcase__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implantcase);
         departmental_flags = 65;
@@ -8160,8 +8161,8 @@ public partial class datum_design_implant_sadtrombone : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:755
     public datum_design_implant_sadtrombone()
     {
-        name = "Sad Trombone Implant Case";
-        desc = "Makes death amusing.";
+        name = Tt.datum_design_implant_sadtrombone.Text;
+        desc = Tt.datum_design_implant_sadtrombone__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implantcase_sad_trombone);
         departmental_flags = 64;
@@ -8184,8 +8185,8 @@ public partial class datum_design_implant_chem : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:770
     public datum_design_implant_chem()
     {
-        name = "Chemical Implant Case";
-        desc = "A glass case containing a chemical implant.";
+        name = Tt.datum_design_implant_chem.Text;
+        desc = Tt.datum_design_implant_chem__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implantcase_chem);
         departmental_flags = 65;
@@ -8208,8 +8209,8 @@ public partial class datum_design_implant_tracking : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:785
     public datum_design_implant_tracking()
     {
-        name = "Tracking Implant Case";
-        desc = "A glass case containing a tracking implant.";
+        name = Tt.datum_design_implant_tracking.Text;
+        desc = Tt.datum_design_implant_tracking__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implantcase_tracking);
         departmental_flags = 65;
@@ -8232,8 +8233,8 @@ public partial class datum_design_implant_beacon : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:800
     public datum_design_implant_beacon()
     {
-        name = "Beacon Implant Case";
-        desc = "A glass case containing a beacon implant.";
+        name = Tt.datum_design_implant_beacon.Text;
+        desc = Tt.datum_design_implant_beacon__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implantcase_beacon);
         departmental_flags = 1;
@@ -8256,8 +8257,8 @@ public partial class datum_design_implant_bluespace : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:815
     public datum_design_implant_bluespace()
     {
-        name = "Bluespace Grounding Implant Case";
-        desc = "A glass case containing a teleport blocker implant.";
+        name = Tt.datum_design_implant_bluespace.Text;
+        desc = Tt.datum_design_implant_bluespace__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implantcase_teleport_blocker);
         departmental_flags = 1;
@@ -8280,8 +8281,8 @@ public partial class datum_design_implant_exile : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:830
     public datum_design_implant_exile()
     {
-        name = "Exile Implant Case";
-        desc = "A glass case containing an exile implant.";
+        name = Tt.datum_design_implant_exile.Text;
+        desc = Tt.datum_design_implant_exile__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_implantcase_exile);
         departmental_flags = 1;
@@ -8304,8 +8305,8 @@ public partial class datum_design_cybernetic_liver : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:847
     public datum_design_cybernetic_liver()
     {
-        name = "Basic Cybernetic Liver";
-        desc = "A basic cybernetic liver.";
+        name = Tt.datum_design_cybernetic_liver.Text;
+        desc = Tt.datum_design_cybernetic_liver__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_liver_cybernetic);
@@ -8328,8 +8329,8 @@ public partial class datum_design_cybernetic_liver_tier2 : datum_design_cybernet
     // tg: code/modules/research/designs/medical_designs.dm:859
     public datum_design_cybernetic_liver_tier2()
     {
-        name = "Cybernetic Liver";
-        desc = "A cybernetic liver.";
+        name = Tt.datum_design_cybernetic_liver_tier2.Text;
+        desc = Tt.datum_design_cybernetic_liver_tier2__desc.Text;
         build_path = typeof(obj_item_organ_liver_cybernetic_tier2);
         departmental_flags = 64;
     }
@@ -8350,8 +8351,8 @@ public partial class datum_design_cybernetic_liver_tier3 : datum_design_cybernet
     // tg: code/modules/research/designs/medical_designs.dm:869
     public datum_design_cybernetic_liver_tier3()
     {
-        name = "Upgraded Cybernetic Liver";
-        desc = "An upgraded cybernetic liver.";
+        name = Tt.datum_design_cybernetic_liver_tier3.Text;
+        desc = Tt.datum_design_cybernetic_liver_tier3__desc.Text;
         construction_time = 50;
         build_path = typeof(obj_item_organ_liver_cybernetic_tier3);
         departmental_flags = 64;
@@ -8373,8 +8374,8 @@ public partial class datum_design_cybernetic_heart : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:880
     public datum_design_cybernetic_heart()
     {
-        name = "Basic Cybernetic Heart";
-        desc = "A basic cybernetic heart.";
+        name = Tt.datum_design_cybernetic_heart.Text;
+        desc = Tt.datum_design_cybernetic_heart__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_heart_cybernetic);
@@ -8397,8 +8398,8 @@ public partial class datum_design_cybernetic_heart_tier2 : datum_design_cybernet
     // tg: code/modules/research/designs/medical_designs.dm:892
     public datum_design_cybernetic_heart_tier2()
     {
-        name = "Cybernetic Heart";
-        desc = "A cybernetic heart.";
+        name = Tt.datum_design_cybernetic_heart_tier2.Text;
+        desc = Tt.datum_design_cybernetic_heart_tier2__desc.Text;
         build_path = typeof(obj_item_organ_heart_cybernetic_tier2);
         departmental_flags = 64;
     }
@@ -8419,8 +8420,8 @@ public partial class datum_design_cybernetic_heart_tier3 : datum_design_cybernet
     // tg: code/modules/research/designs/medical_designs.dm:902
     public datum_design_cybernetic_heart_tier3()
     {
-        name = "Upgraded Cybernetic Heart";
-        desc = "An upgraded cybernetic heart.";
+        name = Tt.datum_design_cybernetic_heart_tier3.Text;
+        desc = Tt.datum_design_cybernetic_heart_tier3__desc.Text;
         construction_time = 50;
         build_path = typeof(obj_item_organ_heart_cybernetic_tier3);
         departmental_flags = 64;
@@ -8442,8 +8443,8 @@ public partial class datum_design_cybernetic_heart_anomalock : datum_design_cybe
     // tg: code/modules/research/designs/medical_designs.dm:913
     public datum_design_cybernetic_heart_anomalock()
     {
-        name = "Voltaic Combat Cyberheart";
-        desc = "A cutting-edge cyberheart, originally designed for Nanotrasen killsquad usage but later declassified for normal research. Voltaic technology allows the heart to keep the body upright in dire circumstances, alongside redirecting anomalous flux energy to fully shield the user from shocks and the heart from electro-magnetic pulses. Requires a refined Flux core as a power source.";
+        name = Tt.datum_design_cybernetic_heart_anomalock.Text;
+        desc = Tt.datum_design_cybernetic_heart_anomalock__desc.Text;
         construction_time = 50;
         build_path = typeof(obj_item_organ_heart_cybernetic_anomalock);
         departmental_flags = 32;
@@ -8465,8 +8466,8 @@ public partial class datum_design_cybernetic_lungs : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:929
     public datum_design_cybernetic_lungs()
     {
-        name = "Basic Cybernetic Lungs";
-        desc = "A basic pair of cybernetic lungs.";
+        name = Tt.datum_design_cybernetic_lungs.Text;
+        desc = Tt.datum_design_cybernetic_lungs__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_lungs_cybernetic);
@@ -8489,8 +8490,8 @@ public partial class datum_design_cybernetic_lungs_tier2 : datum_design_cybernet
     // tg: code/modules/research/designs/medical_designs.dm:941
     public datum_design_cybernetic_lungs_tier2()
     {
-        name = "Cybernetic Lungs";
-        desc = "A pair of cybernetic lungs.";
+        name = Tt.datum_design_cybernetic_lungs_tier2.Text;
+        desc = Tt.datum_design_cybernetic_lungs_tier2__desc.Text;
         build_path = typeof(obj_item_organ_lungs_cybernetic_tier2);
         departmental_flags = 64;
     }
@@ -8511,8 +8512,8 @@ public partial class datum_design_cybernetic_lungs_tier3 : datum_design_cybernet
     // tg: code/modules/research/designs/medical_designs.dm:951
     public datum_design_cybernetic_lungs_tier3()
     {
-        name = "Upgraded Cybernetic Lungs";
-        desc = "A pair of upgraded cybernetic lungs.";
+        name = Tt.datum_design_cybernetic_lungs_tier3.Text;
+        desc = Tt.datum_design_cybernetic_lungs_tier3__desc.Text;
         construction_time = 50;
         build_path = typeof(obj_item_organ_lungs_cybernetic_tier3);
         departmental_flags = 64;
@@ -8534,8 +8535,8 @@ public partial class datum_design_cybernetic_stomach : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:962
     public datum_design_cybernetic_stomach()
     {
-        name = "Basic Cybernetic Stomach";
-        desc = "A basic cybernetic stomach.";
+        name = Tt.datum_design_cybernetic_stomach.Text;
+        desc = Tt.datum_design_cybernetic_stomach__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_stomach_cybernetic);
@@ -8558,8 +8559,8 @@ public partial class datum_design_cybernetic_stomach_tier2 : datum_design_cybern
     // tg: code/modules/research/designs/medical_designs.dm:974
     public datum_design_cybernetic_stomach_tier2()
     {
-        name = "Cybernetic Stomach";
-        desc = "A cybernetic stomach.";
+        name = Tt.datum_design_cybernetic_stomach_tier2.Text;
+        desc = Tt.datum_design_cybernetic_stomach_tier2__desc.Text;
         build_path = typeof(obj_item_organ_stomach_cybernetic_tier2);
         departmental_flags = 64;
     }
@@ -8580,8 +8581,8 @@ public partial class datum_design_cybernetic_stomach_tier3 : datum_design_cybern
     // tg: code/modules/research/designs/medical_designs.dm:984
     public datum_design_cybernetic_stomach_tier3()
     {
-        name = "Upgraded Cybernetic Stomach";
-        desc = "An upgraded cybernetic stomach.";
+        name = Tt.datum_design_cybernetic_stomach_tier3.Text;
+        desc = Tt.datum_design_cybernetic_stomach_tier3__desc.Text;
         construction_time = 50;
         build_path = typeof(obj_item_organ_stomach_cybernetic_tier3);
         departmental_flags = 64;
@@ -8603,8 +8604,8 @@ public partial class datum_design_cybernetic_ears : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:995
     public datum_design_cybernetic_ears()
     {
-        name = "Basic Cybernetic Ears";
-        desc = "A Basic pair of cybernetic ears.";
+        name = Tt.datum_design_cybernetic_ears.Text;
+        desc = Tt.datum_design_cybernetic_ears__desc.Text;
         build_type = 266;
         construction_time = 30;
         build_path = typeof(obj_item_organ_ears_cybernetic);
@@ -8627,8 +8628,8 @@ public partial class datum_design_cybernetic_ears_cat : datum_design_cybernetic_
     // tg: code/modules/research/designs/medical_designs.dm:1071
     public datum_design_cybernetic_ears_cat()
     {
-        name = "Basic Cybernetic Cat Ears";
-        desc = "A basic pair of cybernetic cat ears";
+        name = Tt.datum_design_cybernetic_ears_cat.Text;
+        desc = Tt.datum_design_cybernetic_ears_cat__desc.Text;
         build_path = typeof(obj_item_organ_ears_cat_cybernetic);
     }
 }
@@ -8640,8 +8641,8 @@ public partial class datum_design_cybernetic_ears_u : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1007
     public datum_design_cybernetic_ears_u()
     {
-        name = "Cybernetic Ears";
-        desc = "A pair of cybernetic ears.";
+        name = Tt.datum_design_cybernetic_ears_u.Text;
+        desc = Tt.datum_design_cybernetic_ears_u__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_ears_cybernetic_upgraded);
@@ -8664,8 +8665,8 @@ public partial class datum_design_cybernetic_ears_u_cat : datum_design_cyberneti
     // tg: code/modules/research/designs/medical_designs.dm:1076
     public datum_design_cybernetic_ears_u_cat()
     {
-        name = "Cybernetic Cat Ears";
-        desc = "A pair of cybernetic cat ears";
+        name = Tt.datum_design_cybernetic_ears_u_cat.Text;
+        desc = Tt.datum_design_cybernetic_ears_u_cat__desc.Text;
         build_path = typeof(obj_item_organ_ears_cat_cybernetic_upgraded);
     }
 }
@@ -8677,8 +8678,8 @@ public partial class datum_design_cybernetic_ears_whisper : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1023
     public datum_design_cybernetic_ears_whisper()
     {
-        name = "Whisper-sensitive Cybernetic Ears";
-        desc = "A pair of whisper-sensitive cybernetic ears.";
+        name = Tt.datum_design_cybernetic_ears_whisper.Text;
+        desc = Tt.datum_design_cybernetic_ears_whisper__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_ears_cybernetic_whisper);
@@ -8701,8 +8702,8 @@ public partial class datum_design_cybernetic_ears_whisper_cat : datum_design_cyb
     // tg: code/modules/research/designs/medical_designs.dm:1081
     public datum_design_cybernetic_ears_whisper_cat()
     {
-        name = "Whisper-sensitive Cybernetic Cat Ears";
-        desc = "A pair of whisper-sensitive cybernetic cat ears";
+        name = Tt.datum_design_cybernetic_ears_whisper_cat.Text;
+        desc = Tt.datum_design_cybernetic_ears_whisper_cat__desc.Text;
         build_path = typeof(obj_item_organ_ears_cat_cybernetic_whisper);
     }
 }
@@ -8714,8 +8715,8 @@ public partial class datum_design_cybernetic_ears_volume : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1039
     public datum_design_cybernetic_ears_volume()
     {
-        name = "Volume-adjusting Cybernetic Ears";
-        desc = "A pair of volume-adjusting cybernetic ears";
+        name = Tt.datum_design_cybernetic_ears_volume.Text;
+        desc = Tt.datum_design_cybernetic_ears_volume__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_ears_cybernetic_volume);
@@ -8738,8 +8739,8 @@ public partial class datum_design_cybernetic_ears_volume_cat : datum_design_cybe
     // tg: code/modules/research/designs/medical_designs.dm:1086
     public datum_design_cybernetic_ears_volume_cat()
     {
-        name = "Volume-adjusting Cybernetic Cat Ears";
-        desc = "A pair of volume-adjusting cybernetic cat ears";
+        name = Tt.datum_design_cybernetic_ears_volume_cat.Text;
+        desc = Tt.datum_design_cybernetic_ears_volume_cat__desc.Text;
         build_path = typeof(obj_item_organ_ears_cat_cybernetic_volume);
     }
 }
@@ -8751,8 +8752,8 @@ public partial class datum_design_cybernetic_ears_xray : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1055
     public datum_design_cybernetic_ears_xray()
     {
-        name = "Wall-penetrating Cybernetic Ears";
-        desc = "A pair of wall-penetrating cybernetic ears.";
+        name = Tt.datum_design_cybernetic_ears_xray.Text;
+        desc = Tt.datum_design_cybernetic_ears_xray__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_ears_cybernetic_xray);
@@ -8775,8 +8776,8 @@ public partial class datum_design_cybernetic_ears_xray_cat : datum_design_cybern
     // tg: code/modules/research/designs/medical_designs.dm:1091
     public datum_design_cybernetic_ears_xray_cat()
     {
-        name = "Wall-penetrating Cybernetic Cat Ears";
-        desc = "A pair of wall-penetrating cybernetic cat ears";
+        name = Tt.datum_design_cybernetic_ears_xray_cat.Text;
+        desc = Tt.datum_design_cybernetic_ears_xray_cat__desc.Text;
         build_path = typeof(obj_item_organ_ears_cat_cybernetic_xray);
     }
 }
@@ -8788,8 +8789,8 @@ public partial class datum_design_cybernetic_eyes : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1096
     public datum_design_cybernetic_eyes()
     {
-        name = "Basic Cybernetic Eyes";
-        desc = "A basic pair of cybernetic eyes.";
+        name = Tt.datum_design_cybernetic_eyes.Text;
+        desc = Tt.datum_design_cybernetic_eyes__desc.Text;
         build_type = 266;
         construction_time = 30;
         build_path = typeof(obj_item_organ_eyes_robotic_basic);
@@ -8812,7 +8813,7 @@ public partial class datum_design_cybernetic_eyes_moth : datum_design_cybernetic
     // tg: code/modules/research/designs/medical_designs.dm:1108
     public datum_design_cybernetic_eyes_moth()
     {
-        name = "Basic Cybernetic Moth Eyes";
+        name = Tt.datum_design_cybernetic_eyes_moth.Text;
         build_path = typeof(obj_item_organ_eyes_robotic_basic_moth);
     }
 }
@@ -8824,8 +8825,8 @@ public partial class datum_design_cybernetic_eyes_improved : datum_design_cybern
     // tg: code/modules/research/designs/medical_designs.dm:1112
     public datum_design_cybernetic_eyes_improved()
     {
-        name = "Cybernetic Eyes";
-        desc = "A pair of cybernetic eyes.";
+        name = Tt.datum_design_cybernetic_eyes_improved.Text;
+        desc = Tt.datum_design_cybernetic_eyes_improved__desc.Text;
         build_path = typeof(obj_item_organ_eyes_robotic);
         departmental_flags = 64;
     }
@@ -8845,7 +8846,7 @@ public partial class datum_design_cybernetic_eyes_improved_moth : datum_design_c
     // tg: code/modules/research/designs/medical_designs.dm:1121
     public datum_design_cybernetic_eyes_improved_moth()
     {
-        name = "Cybernetic Moth Eyes";
+        name = Tt.datum_design_cybernetic_eyes_improved_moth.Text;
         build_path = typeof(obj_item_organ_eyes_robotic_moth);
     }
 }
@@ -8857,8 +8858,8 @@ public partial class datum_design_cybernetic_fangs : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1125
     public datum_design_cybernetic_fangs()
     {
-        name = "Cybernetic Fangs";
-        desc = "A set of plastitanium fangs. For when you want to bite through a ship hull.";
+        name = Tt.datum_design_cybernetic_fangs.Text;
+        desc = Tt.datum_design_cybernetic_fangs__desc.Text;
         build_type = 266;
         construction_time = 30;
         build_path = typeof(obj_item_organ_fangs_cybernetic);
@@ -8881,8 +8882,8 @@ public partial class datum_design_cybernetic_fangs_cat : datum_design_cybernetic
     // tg: code/modules/research/designs/medical_designs.dm:1137
     public datum_design_cybernetic_fangs_cat()
     {
-        name = "Cybernetic Cat Fangs";
-        desc = "A set of plastitanium fangs. For when you want to nom through a ship hull.";
+        name = Tt.datum_design_cybernetic_fangs_cat.Text;
+        desc = Tt.datum_design_cybernetic_fangs_cat__desc.Text;
         build_path = typeof(obj_item_organ_fangs_cat_cybernetic);
     }
 }
@@ -8894,8 +8895,8 @@ public partial class datum_design_cyberimp_welding : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1142
     public datum_design_cyberimp_welding()
     {
-        name = "Welding Shield Eyes";
-        desc = "These reactive micro-shields will protect you from welders and flashes without obscuring your vision.";
+        name = Tt.datum_design_cyberimp_welding.Text;
+        desc = Tt.datum_design_cyberimp_welding__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_eyes_robotic_shield);
@@ -8918,7 +8919,7 @@ public partial class datum_design_cyberimp_welding_moth : datum_design_cyberimp_
     // tg: code/modules/research/designs/medical_designs.dm:1154
     public datum_design_cyberimp_welding_moth()
     {
-        name = "Welding Shield Moth Eyes";
+        name = Tt.datum_design_cyberimp_welding_moth.Text;
         build_path = typeof(obj_item_organ_eyes_robotic_shield_moth);
     }
 }
@@ -8930,8 +8931,8 @@ public partial class datum_design_cyberimp_gloweyes : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1158
     public datum_design_cyberimp_gloweyes()
     {
-        name = "Luminescent Eyes";
-        desc = "A pair of cybernetic eyes that can emit multicolored light";
+        name = Tt.datum_design_cyberimp_gloweyes.Text;
+        desc = Tt.datum_design_cyberimp_gloweyes__desc.Text;
         build_type = 266;
         construction_time = 40;
         build_path = typeof(obj_item_organ_eyes_robotic_glow);
@@ -8954,7 +8955,7 @@ public partial class datum_design_cyberimp_gloweyes_moth : datum_design_cyberimp
     // tg: code/modules/research/designs/medical_designs.dm:1170
     public datum_design_cyberimp_gloweyes_moth()
     {
-        name = "Luminescent Moth Eyes";
+        name = Tt.datum_design_cyberimp_gloweyes_moth.Text;
         build_path = typeof(obj_item_organ_eyes_robotic_glow_moth);
     }
 }
@@ -8968,8 +8969,8 @@ public partial class datum_design_medibot_upgrade : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1174
     public datum_design_medibot_upgrade()
     {
-        name = "Medibot Upgrade";
-        desc = "Automatically upgrades the effectiveness of all medibots linked to the research network.";
+        name = Tt.datum_design_medibot_upgrade.Text;
+        desc = Tt.datum_design_medibot_upgrade__desc.Text;
         research_icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         research_icon_state = "medbot_generic_idle";
     }
@@ -9090,8 +9091,8 @@ public partial class datum_design_surgery_tend_wounds_upgrade : datum_design_sur
     // tg: code/modules/research/designs/medical_designs.dm:1229
     public datum_design_surgery_tend_wounds_upgrade()
     {
-        name = "Tend Wounds Upgrade";
-        desc = "Upgrade the efficiency of the individual tend wound operations.";
+        name = Tt.datum_design_surgery_tend_wounds_upgrade.Text;
+        desc = Tt.datum_design_surgery_tend_wounds_upgrade__desc.Text;
         surgery = typeof(datum_surgery_operation_basic_tend_wounds_upgraded);
         research_icon_state = "surgery_chest";
     }
@@ -9104,7 +9105,7 @@ public partial class datum_design_surgery_tend_wounds_upgrade_femto : datum_desi
     // tg: code/modules/research/designs/medical_designs.dm:1235
     public datum_design_surgery_tend_wounds_upgrade_femto()
     {
-        name = "Tend Wounds Upgrade";
+        name = Tt.datum_design_surgery_tend_wounds_upgrade_femto.Text;
         surgery = typeof(datum_surgery_operation_basic_tend_wounds_upgraded_master);
     }
 }
@@ -9116,8 +9117,8 @@ public partial class datum_design_surgery_tend_wounds_combo : datum_design_surge
     // tg: code/modules/research/designs/medical_designs.dm:1239
     public datum_design_surgery_tend_wounds_combo()
     {
-        name = "Tend Wounds Combo";
-        desc = "An alternative wound treatment operation that treats both bruises and burns at the same time, albeit less effectively than their individual counterparts.";
+        name = Tt.datum_design_surgery_tend_wounds_combo.Text;
+        desc = Tt.datum_design_surgery_tend_wounds_combo__desc.Text;
         surgery = typeof(datum_surgery_operation_basic_tend_wounds_combo);
         research_icon_state = "surgery_chest";
     }
@@ -9130,7 +9131,7 @@ public partial class datum_design_surgery_tend_wounds_combo_upgrade : datum_desi
     // tg: code/modules/research/designs/medical_designs.dm:1245
     public datum_design_surgery_tend_wounds_combo_upgrade()
     {
-        name = "Tend Wounds Combo Upgrade";
+        name = Tt.datum_design_surgery_tend_wounds_combo_upgrade.Text;
         surgery = typeof(datum_surgery_operation_basic_tend_wounds_combo_upgraded);
     }
 }
@@ -9142,8 +9143,8 @@ public partial class datum_design_surgery_tend_wounds_combo_upgrade_femto : datu
     // tg: code/modules/research/designs/medical_designs.dm:1249
     public datum_design_surgery_tend_wounds_combo_upgrade_femto()
     {
-        name = "Tend Wounds Combo Upgrade";
-        desc = "The ultimate in wound treatment operations, treating both bruises and burns simultaneous and faster than their individual counterparts.";
+        name = Tt.datum_design_surgery_tend_wounds_combo_upgrade_femto.Text;
+        desc = Tt.datum_design_surgery_tend_wounds_combo_upgrade_femto__desc.Text;
         surgery = typeof(datum_surgery_operation_basic_tend_wounds_combo_upgraded_master);
     }
 }
@@ -9178,7 +9179,7 @@ public partial class datum_design_surgery_nerve_splicing : datum_design_surgery
     // tg: code/modules/research/designs/medical_designs.dm:1261
     public datum_design_surgery_nerve_splicing()
     {
-        desc = "A surgical procedure which splices the patient's nerves, making them more resistant to stuns.";
+        desc = Tt.datum_design_surgery_nerve_splicing__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_nerve_splicing);
         research_icon_state = "surgery_chest";
     }
@@ -9191,7 +9192,7 @@ public partial class datum_design_surgery_nerve_splicing_mechanic : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1266
     public datum_design_surgery_nerve_splicing_mechanic()
     {
-        desc = "A robotic upgrade which upgrades a robotic patient's automatic systems, making them more resistant to stuns.";
+        desc = Tt.datum_design_surgery_nerve_splicing_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_nerve_splicing_mechanic);
     }
 }
@@ -9203,7 +9204,7 @@ public partial class datum_design_surgery_nerve_grounding : datum_design_surgery
     // tg: code/modules/research/designs/medical_designs.dm:1270
     public datum_design_surgery_nerve_grounding()
     {
-        desc = "A surgical procedure which makes the patient's nerves act as grounding rods, protecting them from electrical shocks.";
+        desc = Tt.datum_design_surgery_nerve_grounding__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_nerve_grounding);
         research_icon_state = "surgery_chest";
     }
@@ -9216,7 +9217,7 @@ public partial class datum_design_surgery_nerve_grounding_mechanic : datum_desig
     // tg: code/modules/research/designs/medical_designs.dm:1275
     public datum_design_surgery_nerve_grounding_mechanic()
     {
-        desc = "A robotic upgrade which installs grounding rods into the robotic patient's system, protecting them from electrical shocks.";
+        desc = Tt.datum_design_surgery_nerve_grounding_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_nerve_grounding_mechanic);
     }
 }
@@ -9228,7 +9229,7 @@ public partial class datum_design_surgery_vein_threading : datum_design_surgery
     // tg: code/modules/research/designs/medical_designs.dm:1279
     public datum_design_surgery_vein_threading()
     {
-        desc = "A surgical procedure which severely reduces the amount of blood lost in case of injury.";
+        desc = Tt.datum_design_surgery_vein_threading__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_vein_threading);
         research_icon_state = "surgery_chest";
     }
@@ -9241,7 +9242,7 @@ public partial class datum_design_surgery_vein_threading_mechanic : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1284
     public datum_design_surgery_vein_threading_mechanic()
     {
-        desc = "A robotic upgrade which severely reduces the amount of hydraulic fluid lost in case of injury.";
+        desc = Tt.datum_design_surgery_vein_threading_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_vein_threading_mechanic);
     }
 }
@@ -9253,7 +9254,7 @@ public partial class datum_design_surgery_muscled_veins : datum_design_surgery
     // tg: code/modules/research/designs/medical_designs.dm:1288
     public datum_design_surgery_muscled_veins()
     {
-        desc = "A surgical procedure which adds a muscled membrane to blood vessels, allowing a patient to pump blood without a heart.";
+        desc = Tt.datum_design_surgery_muscled_veins__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_muscled_veins);
         research_icon_state = "surgery_chest";
     }
@@ -9266,7 +9267,7 @@ public partial class datum_design_surgery_muscled_veins_mechanic : datum_design_
     // tg: code/modules/research/designs/medical_designs.dm:1293
     public datum_design_surgery_muscled_veins_mechanic()
     {
-        desc = "A robotic upgrade which adds sophisticated hydraulics redundancies, allowing a patient to pump hydraulic fluid without an engine.";
+        desc = Tt.datum_design_surgery_muscled_veins_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_muscled_veins_mechanic);
     }
 }
@@ -9278,7 +9279,7 @@ public partial class datum_design_surgery_ligament_hook : datum_design_surgery
     // tg: code/modules/research/designs/medical_designs.dm:1297
     public datum_design_surgery_ligament_hook()
     {
-        desc = "A surgical procedure which reshapes the connections between torso and limbs, making it so limbs can be attached manually if severed. However, this weakens the connection, making them easier to detach as well.";
+        desc = Tt.datum_design_surgery_ligament_hook__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_ligament_hook);
         research_icon_state = "surgery_chest";
     }
@@ -9291,7 +9292,7 @@ public partial class datum_design_surgery_ligament_hook_mechanic : datum_design_
     // tg: code/modules/research/designs/medical_designs.dm:1303
     public datum_design_surgery_ligament_hook_mechanic()
     {
-        desc = "A robotic upgrade which installs rapid detachment anchor points, making it so limbs can be attached manually if detached. However, this weakens the connection, making them easier to detach as well.";
+        desc = Tt.datum_design_surgery_ligament_hook_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_ligament_hook_mechanic);
     }
 }
@@ -9303,7 +9304,7 @@ public partial class datum_design_surgery_ligament_reinforcement : datum_design_
     // tg: code/modules/research/designs/medical_designs.dm:1308
     public datum_design_surgery_ligament_reinforcement()
     {
-        desc = "A surgical procedure which adds a protective tissue and bone cage around the connections between the torso and limbs, preventing dismemberment. However, the nerve connections as a result are more easily interrupted, making it easier to disable limbs with damage.";
+        desc = Tt.datum_design_surgery_ligament_reinforcement__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_ligament_reinforcement);
         research_icon_state = "surgery_chest";
     }
@@ -9316,7 +9317,7 @@ public partial class datum_design_surgery_ligament_reinforcement_mechanic : datu
     // tg: code/modules/research/designs/medical_designs.dm:1314
     public datum_design_surgery_ligament_reinforcement_mechanic()
     {
-        desc = "A surgical procedure which adds reinforced limb anchor points to the patient's chassis, preventing dismemberment. However, the nerve connections as a result are more easily interrupted, making it easier to disable limbs with damage.";
+        desc = Tt.datum_design_surgery_ligament_reinforcement_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_ligament_reinforcement_mechanic);
     }
 }
@@ -9328,7 +9329,7 @@ public partial class datum_design_surgery_cortex_imprint : datum_design_surgery
     // tg: code/modules/research/designs/medical_designs.dm:1319
     public datum_design_surgery_cortex_imprint()
     {
-        desc = "A surgical procedure which modifies the cerebral cortex into a redundant neural pattern, making the brain able to bypass damage caused by minor brain traumas.";
+        desc = Tt.datum_design_surgery_cortex_imprint__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_cortex_imprint);
         research_icon_state = "surgery_head";
     }
@@ -9341,7 +9342,7 @@ public partial class datum_design_surgery_cortex_imprint_mechanic : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1324
     public datum_design_surgery_cortex_imprint_mechanic()
     {
-        desc = "A surgical procedure which updates the patient's operating system to the 'latest version', whatever that means, making the brain able to bypass damage caused by minor brain traumas.";
+        desc = Tt.datum_design_surgery_cortex_imprint_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_cortex_imprint_mechanic);
     }
 }
@@ -9353,7 +9354,7 @@ public partial class datum_design_surgery_cortex_folding : datum_design_surgery
     // tg: code/modules/research/designs/medical_designs.dm:1328
     public datum_design_surgery_cortex_folding()
     {
-        desc = "A surgical procedure which modifies the cerebral cortex into a complex fold, giving space to non-standard neural patterns.";
+        desc = Tt.datum_design_surgery_cortex_folding__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_cortex_folding);
         research_icon_state = "surgery_head";
     }
@@ -9366,7 +9367,7 @@ public partial class datum_design_surgery_cortex_folding_mechanic : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1333
     public datum_design_surgery_cortex_folding_mechanic()
     {
-        desc = "A robotic upgrade which reprograms the patient's neural network in a downright eldritch programming language, giving space to non-standard neural patterns.";
+        desc = Tt.datum_design_surgery_cortex_folding_mechanic__desc.Text;
         surgery = typeof(datum_surgery_operation_limb_bioware_cortex_folding_mechanic);
     }
 }
@@ -9414,8 +9415,8 @@ public partial class datum_design_vitals_monitor : datum_design
     // tg: code/modules/research/designs/medical_designs.dm:1349
     public datum_design_vitals_monitor()
     {
-        name = "Vitals Monitor";
-        desc = "A wall mounted computer that displays the vitals of a patient nearby. Links to stasis beds, operating tables, and other machines that can hold patients such as cryo cells, sleepers, and more.";
+        name = Tt.datum_design_vitals_monitor.Text;
+        desc = Tt.datum_design_vitals_monitor__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_wallframe_status_display_vitals);
         departmental_flags = 64;
@@ -9437,8 +9438,8 @@ public partial class datum_design_vitals_monitor_advanced : datum_design_vitals_
     // tg: code/modules/research/designs/medical_designs.dm:1364
     public datum_design_vitals_monitor_advanced()
     {
-        name = "Advanced Vitals Monitor";
-        desc = "An updated vitals display which performs a more detailed scan of the patient than the basic display.";
+        name = Tt.datum_design_vitals_monitor_advanced.Text;
+        desc = Tt.datum_design_vitals_monitor_advanced__desc.Text;
         build_path = typeof(obj_item_wallframe_status_display_vitals_advanced);
     }
 
@@ -9457,8 +9458,8 @@ public partial class datum_design_cargo_express : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:6
     public datum_design_cargo_express()
     {
-        name = "Express Supply Console Board";
-        desc = "Used to build an express supply console, a method of ordering supplies from Central Command without the use of the slow supply shuttle.";
+        name = Tt.datum_design_cargo_express.Text;
+        desc = Tt.datum_design_cargo_express__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_cargo_express);
         departmental_flags = 8;
@@ -9480,8 +9481,8 @@ public partial class datum_design_bluespace_pod : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:17
     public datum_design_bluespace_pod()
     {
-        name = "Express Supply Drop Pod Upgrade Disk";
-        desc = "Allows an express supply console to call down the bluespace drop pod, greatly increasing user safety.";
+        name = Tt.datum_design_bluespace_pod.Text;
+        desc = Tt.datum_design_bluespace_pod__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_disk_cargo_bluespace_pod);
         departmental_flags = 8;
@@ -9503,7 +9504,7 @@ public partial class datum_design_pickaxe : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:28
     public datum_design_pickaxe()
     {
-        name = "Pickaxe";
+        name = Tt.datum_design_pickaxe.Text;
         build_type = 262;
         build_path = typeof(obj_item_pickaxe);
         departmental_flags = 8;
@@ -9525,8 +9526,8 @@ public partial class datum_design_drill : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:38
     public datum_design_drill()
     {
-        name = "Mining Drill";
-        desc = "Yours is the drill that will pierce through the rock walls.";
+        name = Tt.datum_design_drill.Text;
+        desc = Tt.datum_design_drill__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_pickaxe_drill);
         departmental_flags = 8;
@@ -9548,8 +9549,8 @@ public partial class datum_design_drill_diamond : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:49
     public datum_design_drill_diamond()
     {
-        name = "Diamond-Tipped Mining Drill";
-        desc = "Yours is the drill that will pierce the heavens!";
+        name = Tt.datum_design_drill_diamond.Text;
+        desc = Tt.datum_design_drill_diamond__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_pickaxe_drill_diamonddrill);
         departmental_flags = 8;
@@ -9571,8 +9572,8 @@ public partial class datum_design_plasmacutter : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:64
     public datum_design_plasmacutter()
     {
-        name = "Plasma Cutter";
-        desc = "You could use it to cut limbs off of xenos! Or, you know, mine stuff.";
+        name = Tt.datum_design_plasmacutter.Text;
+        desc = Tt.datum_design_plasmacutter__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_gun_energy_plasmacutter);
         departmental_flags = 24;
@@ -9594,8 +9595,8 @@ public partial class datum_design_plasmacutter_adv : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:79
     public datum_design_plasmacutter_adv()
     {
-        name = "Advanced Plasma Cutter";
-        desc = "It's an advanced plasma cutter, oh my god.";
+        name = Tt.datum_design_plasmacutter_adv.Text;
+        desc = Tt.datum_design_plasmacutter_adv__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_gun_energy_plasmacutter_adv);
         departmental_flags = 8;
@@ -9617,8 +9618,8 @@ public partial class datum_design_jackhammer : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:95
     public datum_design_jackhammer()
     {
-        name = "Sonic Jackhammer";
-        desc = "Essentially a handheld planet-cracker. Rock walls cower in fear when they hear one of these.";
+        name = Tt.datum_design_jackhammer.Text;
+        desc = Tt.datum_design_jackhammer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_pickaxe_drill_jackhammer);
         departmental_flags = 8;
@@ -9640,8 +9641,8 @@ public partial class datum_design_superresonator : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:111
     public datum_design_superresonator()
     {
-        name = "Upgraded Resonator";
-        desc = "An upgraded version of the resonator that allows more fields to be active at once.";
+        name = Tt.datum_design_superresonator.Text;
+        desc = Tt.datum_design_superresonator__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_resonator_upgraded);
         departmental_flags = 8;
@@ -9663,8 +9664,8 @@ public partial class datum_design_trigger_guard_mod : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:127
     public datum_design_trigger_guard_mod()
     {
-        name = "Kinetic Accelerator Trigger Guard Mod";
-        desc = "A device which allows kinetic accelerators to be wielded by any organism.";
+        name = Tt.datum_design_trigger_guard_mod.Text;
+        desc = Tt.datum_design_trigger_guard_mod__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_borg_upgrade_modkit_trigger_guard);
         departmental_flags = 8;
@@ -9686,8 +9687,8 @@ public partial class datum_design_damage_mod : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:143
     public datum_design_damage_mod()
     {
-        name = "Kinetic Accelerator Damage Mod";
-        desc = "A device which allows kinetic accelerators to deal more damage.";
+        name = Tt.datum_design_damage_mod.Text;
+        desc = Tt.datum_design_damage_mod__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_borg_upgrade_modkit_damage);
         departmental_flags = 8;
@@ -9728,8 +9729,8 @@ public partial class datum_design_cooldown_mod : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:166
     public datum_design_cooldown_mod()
     {
-        name = "Kinetic Accelerator Cooldown Mod";
-        desc = "A device which decreases the cooldown of a Kinetic Accelerator.";
+        name = Tt.datum_design_cooldown_mod.Text;
+        desc = Tt.datum_design_cooldown_mod__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_borg_upgrade_modkit_cooldown);
         departmental_flags = 8;
@@ -9770,8 +9771,8 @@ public partial class datum_design_range_mod : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:184
     public datum_design_range_mod()
     {
-        name = "Kinetic Accelerator Range Mod";
-        desc = "A device which allows kinetic accelerators to fire at a further range.";
+        name = Tt.datum_design_range_mod.Text;
+        desc = Tt.datum_design_range_mod__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_borg_upgrade_modkit_range);
         departmental_flags = 8;
@@ -9812,8 +9813,8 @@ public partial class datum_design_hyperaccelerator : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:202
     public datum_design_hyperaccelerator()
     {
-        name = "Kinetic Accelerator Mining AoE Mod";
-        desc = "A modification kit for Kinetic Accelerators which causes it to fire AoE blasts that destroy rock.";
+        name = Tt.datum_design_hyperaccelerator.Text;
+        desc = Tt.datum_design_hyperaccelerator__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_borg_upgrade_modkit_cooldown_aoe_turfs);
         departmental_flags = 8;
@@ -9854,7 +9855,7 @@ public partial class datum_design_mining_scanner : datum_design
     // tg: code/modules/research/designs/mining_designs.dm:226
     public datum_design_mining_scanner()
     {
-        name = "Mining Scanner";
+        name = Tt.datum_design_mining_scanner.Text;
         build_type = 258;
         build_path = typeof(obj_item_t_scanner_adv_mining_scanner_lesser);
         departmental_flags = 8;
@@ -9896,8 +9897,8 @@ public partial class datum_design_unique_modkit_offensive_turf_aoe : datum_desig
     // tg: code/modules/research/designs/mining_designs.dm:248
     public datum_design_unique_modkit_offensive_turf_aoe()
     {
-        name = "Kinetic Accelerator Offensive Mining Explosion Mod";
-        desc = "A device which causes kinetic accelerators to fire AoE blasts that destroy rock and damage creatures.";
+        name = Tt.datum_design_unique_modkit_offensive_turf_aoe.Text;
+        desc = Tt.datum_design_unique_modkit_offensive_turf_aoe__desc.Text;
         build_path = typeof(obj_item_borg_upgrade_modkit_cooldown_aoe_mobs_andturfs);
     }
 
@@ -9916,8 +9917,8 @@ public partial class datum_design_unique_modkit_rapid_repeater : datum_design_un
     // tg: code/modules/research/designs/mining_designs.dm:254
     public datum_design_unique_modkit_rapid_repeater()
     {
-        name = "Kinetic Accelerator Rapid Repeater Mod";
-        desc = "A device which greatly reduces a kinetic accelerator's cooldown on striking a living target or rock, but greatly increases its base cooldown.";
+        name = Tt.datum_design_unique_modkit_rapid_repeater.Text;
+        desc = Tt.datum_design_unique_modkit_rapid_repeater__desc.Text;
         build_path = typeof(obj_item_borg_upgrade_modkit_cooldown_repeater);
     }
 
@@ -9936,8 +9937,8 @@ public partial class datum_design_unique_modkit_resonator_blast : datum_design_u
     // tg: code/modules/research/designs/mining_designs.dm:260
     public datum_design_unique_modkit_resonator_blast()
     {
-        name = "Kinetic Accelerator Resonator Blast Mod";
-        desc = "A device which causes kinetic accelerators to fire shots that leave and detonate resonator blasts.";
+        name = Tt.datum_design_unique_modkit_resonator_blast.Text;
+        desc = Tt.datum_design_unique_modkit_resonator_blast__desc.Text;
         build_path = typeof(obj_item_borg_upgrade_modkit_resonator_blasts);
     }
 
@@ -9956,8 +9957,8 @@ public partial class datum_design_unique_modkit_bounty : datum_design_unique_mod
     // tg: code/modules/research/designs/mining_designs.dm:266
     public datum_design_unique_modkit_bounty()
     {
-        name = "Kinetic Accelerator Death Syphon Mod";
-        desc = "A device which causes kinetic accelerators to permanently gain damage against creature types killed with it.";
+        name = Tt.datum_design_unique_modkit_bounty.Text;
+        desc = Tt.datum_design_unique_modkit_bounty__desc.Text;
         build_path = typeof(obj_item_borg_upgrade_modkit_bounty);
     }
 
@@ -9976,8 +9977,8 @@ public partial class datum_design_health_hud : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:4
     public datum_design_health_hud()
     {
-        name = "Health Scanner HUD";
-        desc = "A heads-up display that scans the humans in view and provides accurate data about their health status.";
+        name = Tt.datum_design_health_hud.Text;
+        desc = Tt.datum_design_health_hud__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_hud_health);
         departmental_flags = 64;
@@ -9999,8 +10000,8 @@ public partial class datum_design_health_hud_night : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:15
     public datum_design_health_hud_night()
     {
-        name = "Night Vision Health Scanner HUD";
-        desc = "An advanced medical head-up display that allows doctors to find patients in complete darkness.";
+        name = Tt.datum_design_health_hud_night.Text;
+        desc = Tt.datum_design_health_hud_night__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_hud_health_night);
         departmental_flags = 64;
@@ -10022,8 +10023,8 @@ public partial class datum_design_security_hud : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:31
     public datum_design_security_hud()
     {
-        name = "Security HUD";
-        desc = "A heads-up display that scans the humans in view and provides accurate data about their ID status.";
+        name = Tt.datum_design_security_hud.Text;
+        desc = Tt.datum_design_security_hud__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_hud_security);
         departmental_flags = 1;
@@ -10045,8 +10046,8 @@ public partial class datum_design_security_hud_night : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:42
     public datum_design_security_hud_night()
     {
-        name = "Night Vision Security HUD";
-        desc = "A heads-up display which provides id data and vision in complete darkness.";
+        name = Tt.datum_design_security_hud_night.Text;
+        desc = Tt.datum_design_security_hud_night__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_hud_security_night);
         departmental_flags = 1;
@@ -10068,8 +10069,8 @@ public partial class datum_design_diagnostic_hud : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:58
     public datum_design_diagnostic_hud()
     {
-        name = "Diagnostic HUD";
-        desc = "A HUD used to analyze and determine faults within robotic machinery.";
+        name = Tt.datum_design_diagnostic_hud.Text;
+        desc = Tt.datum_design_diagnostic_hud__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_hud_diagnostic);
         departmental_flags = 32;
@@ -10091,8 +10092,8 @@ public partial class datum_design_diagnostic_hud_night : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:69
     public datum_design_diagnostic_hud_night()
     {
-        name = "Night Vision Diagnostic HUD";
-        desc = "Upgraded version of the diagnostic HUD designed to function during a power failure.";
+        name = Tt.datum_design_diagnostic_hud_night.Text;
+        desc = Tt.datum_design_diagnostic_hud_night__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_hud_diagnostic_night);
         departmental_flags = 32;
@@ -10114,8 +10115,8 @@ public partial class datum_design_welding_goggles : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:87
     public datum_design_welding_goggles()
     {
-        name = "Welding Goggles";
-        desc = "Protects the eyes from bright flashes; approved by the mad scientist association.";
+        name = Tt.datum_design_welding_goggles.Text;
+        desc = Tt.datum_design_welding_goggles__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_welding);
         departmental_flags = 48;
@@ -10137,8 +10138,8 @@ public partial class datum_design_welding_mask : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:98
     public datum_design_welding_mask()
     {
-        name = "Welding Gas Mask";
-        desc = "A gas mask with built in welding goggles and face shield. Looks like a skull, clearly designed by a nerd.";
+        name = Tt.datum_design_welding_mask.Text;
+        desc = Tt.datum_design_welding_mask__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_mask_gas_welding);
         departmental_flags = 48;
@@ -10161,8 +10162,8 @@ public partial class datum_design_bright_helmet : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:113
     public datum_design_bright_helmet()
     {
-        name = "Workplace-Ready Firefighter Helmet";
-        desc = "By applying state of the art lighting technology to a fire helmet with industry standard photo-chemical hardening methods, this hardhat will protect you from robust workplace hazards.";
+        name = Tt.datum_design_bright_helmet.Text;
+        desc = Tt.datum_design_bright_helmet__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_head_utility_hardhat_red_upgraded);
         departmental_flags = 48;
@@ -10184,8 +10185,8 @@ public partial class datum_design_mauna_mug : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:129
     public datum_design_mauna_mug()
     {
-        name = "Mauna Mug";
-        desc = "This awesome mug will ensure your coffee never stays cold!";
+        name = Tt.datum_design_mauna_mug.Text;
+        desc = Tt.datum_design_mauna_mug__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_maunamug);
         departmental_flags = 32;
@@ -10208,8 +10209,8 @@ public partial class datum_design_rolling_table : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:144
     public datum_design_rolling_table()
     {
-        name = "Rolly poly";
-        desc = "We duct-taped some wheels to the bottom of a table. It's goddamn science alright?";
+        name = Tt.datum_design_rolling_table.Text;
+        desc = Tt.datum_design_rolling_table__desc.Text;
         build_type = 258;
         build_path = typeof(obj_structure_table_rolling);
         departmental_flags = 32;
@@ -10231,8 +10232,8 @@ public partial class datum_design_portaseeder : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:155
     public datum_design_portaseeder()
     {
-        name = "Portable Seed Extractor";
-        desc = "For the enterprising botanist on the go. Less efficient than the stationary model, it creates one seed per plant.";
+        name = Tt.datum_design_portaseeder.Text;
+        desc = Tt.datum_design_portaseeder__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_bag_plants_portaseeder);
         departmental_flags = 4;
@@ -10254,7 +10255,7 @@ public partial class datum_design_clown_firing_pin : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:166
     public datum_design_clown_firing_pin()
     {
-        name = "Hilarious Firing Pin";
+        name = Tt.datum_design_clown_firing_pin.Text;
         build_type = 258;
         build_path = typeof(obj_item_firing_pin_clown);
         departmental_flags = 4;
@@ -10276,7 +10277,7 @@ public partial class datum_design_water_balloon : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:176
     public datum_design_water_balloon()
     {
-        name = "Water Balloon";
+        name = Tt.datum_design_water_balloon.Text;
         build_type = 258;
         build_path = typeof(obj_item_toy_waterballoon);
         departmental_flags = 4;
@@ -10298,8 +10299,8 @@ public partial class datum_design_mesons : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:186
     public datum_design_mesons()
     {
-        name = "Optical Meson Scanners";
-        desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting condition.";
+        name = Tt.datum_design_mesons.Text;
+        desc = Tt.datum_design_mesons__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_meson);
         departmental_flags = 24;
@@ -10321,8 +10322,8 @@ public partial class datum_design_engine_goggles : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:197
     public datum_design_engine_goggles()
     {
-        name = "Engineering Scanner Goggles";
-        desc = "Goggles used by engineers. The Meson Scanner mode lets you see basic structural and terrain layouts through walls, regardless of lighting condition. The T-ray Scanner mode lets you see underfloor objects such as cables and pipes.";
+        name = Tt.datum_design_engine_goggles.Text;
+        desc = Tt.datum_design_engine_goggles__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_meson_engine);
         departmental_flags = 16;
@@ -10344,8 +10345,8 @@ public partial class datum_design_tray_goggles : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:208
     public datum_design_tray_goggles()
     {
-        name = "Optical T-Ray Scanners";
-        desc = "Used by engineering staff to see underfloor objects such as cables and pipes.";
+        name = Tt.datum_design_tray_goggles.Text;
+        desc = Tt.datum_design_tray_goggles__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_meson_engine_tray);
         departmental_flags = 16;
@@ -10367,8 +10368,8 @@ public partial class datum_design_atmos_thermal : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:219
     public datum_design_atmos_thermal()
     {
-        name = "Atmospheric thermal imaging goggles";
-        desc = "Used by Atmospheric Technician to determine the temperature of the air";
+        name = Tt.datum_design_atmos_thermal.Text;
+        desc = Tt.datum_design_atmos_thermal__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_meson_engine_atmos_imaging);
         departmental_flags = 16;
@@ -10390,8 +10391,8 @@ public partial class datum_design_nvgmesons : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:230
     public datum_design_nvgmesons()
     {
-        name = "Night Vision Optical Meson Scanners";
-        desc = "Prototype meson scanners fitted with an extra sensor which amplifies the visible light spectrum and overlays it to the UHD display.";
+        name = Tt.datum_design_nvgmesons.Text;
+        desc = Tt.datum_design_nvgmesons__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_meson_night);
         departmental_flags = 24;
@@ -10413,8 +10414,8 @@ public partial class datum_design_night_vision_goggles : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:246
     public datum_design_night_vision_goggles()
     {
-        name = "Night Vision Goggles";
-        desc = "Goggles that let you see through darkness unhindered.";
+        name = Tt.datum_design_night_vision_goggles.Text;
+        desc = Tt.datum_design_night_vision_goggles__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_night);
         departmental_flags = 33;
@@ -10436,8 +10437,8 @@ public partial class datum_design_magboots : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:262
     public datum_design_magboots()
     {
-        name = "Magnetic Boots";
-        desc = "Magnetic boots, often used during extravehicular activity to ensure the user remains safely attached to the vehicle.";
+        name = Tt.datum_design_magboots.Text;
+        desc = Tt.datum_design_magboots__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_shoes_magboots);
         departmental_flags = 16;
@@ -10459,8 +10460,8 @@ public partial class datum_design_forcefield_projector : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:277
     public datum_design_forcefield_projector()
     {
-        name = "Forcefield Projector";
-        desc = "A device which can project temporary forcefields to seal off an area.";
+        name = Tt.datum_design_forcefield_projector.Text;
+        desc = Tt.datum_design_forcefield_projector__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_forcefield_projector);
         departmental_flags = 16;
@@ -10482,8 +10483,8 @@ public partial class datum_design_sci_goggles : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:291
     public datum_design_sci_goggles()
     {
-        name = "Science Goggles";
-        desc = "Goggles fitted with a portable analyzer capable of determining the research worth of an item or components of a machine.";
+        name = Tt.datum_design_sci_goggles.Text;
+        desc = Tt.datum_design_sci_goggles__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_science);
         departmental_flags = 96;
@@ -10505,8 +10506,8 @@ public partial class datum_design_nv_sci_goggles : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:302
     public datum_design_nv_sci_goggles()
     {
-        name = "Night Vision Science Goggles";
-        desc = "Goggles that lets the user see in the dark and recognize chemical compounds at a glance.";
+        name = Tt.datum_design_nv_sci_goggles.Text;
+        desc = Tt.datum_design_nv_sci_goggles__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_glasses_science_night);
         departmental_flags = 96;
@@ -10528,8 +10529,8 @@ public partial class datum_design_roastingstick : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:318
     public datum_design_roastingstick()
     {
-        name = "Advanced Roasting Stick";
-        desc = "A roasting stick for cooking sausages in exotic ovens.";
+        name = Tt.datum_design_roastingstick.Text;
+        desc = Tt.datum_design_roastingstick__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_melee_roastingstick);
         departmental_flags = 4;
@@ -10551,8 +10552,8 @@ public partial class datum_design_locator : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:333
     public datum_design_locator()
     {
-        name = "Bluespace Locator";
-        desc = "Used to track portable teleportation beacons and targets with embedded tracking implants.";
+        name = Tt.datum_design_locator.Text;
+        desc = Tt.datum_design_locator__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_locator);
         departmental_flags = 1;
@@ -10574,8 +10575,8 @@ public partial class datum_design_quantum_keycard : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:344
     public datum_design_quantum_keycard()
     {
-        name = "Quantum Keycard";
-        desc = "Used to link quantum pads.";
+        name = Tt.datum_design_quantum_keycard.Text;
+        desc = Tt.datum_design_quantum_keycard__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_quantum_keycard);
         departmental_flags = 32;
@@ -10597,8 +10598,8 @@ public partial class datum_design_botpad_remote : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:355
     public datum_design_botpad_remote()
     {
-        name = "Bot Launchpad Controller";
-        desc = "Allows you to control a connected bot launchpad.";
+        name = Tt.datum_design_botpad_remote.Text;
+        desc = Tt.datum_design_botpad_remote__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_botpad_remote);
         departmental_flags = 32;
@@ -10620,8 +10621,8 @@ public partial class datum_design_anomaly_neutralizer : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:366
     public datum_design_anomaly_neutralizer()
     {
-        name = "Anomaly Neutralizer";
-        desc = "An advanced tool capable of instantly neutralizing anomalies, designed to capture the fleeting aberrations created by the engine. Also capable of stabilizing rifts in reality caused by Heretics or Wizards.";
+        name = Tt.datum_design_anomaly_neutralizer.Text;
+        desc = Tt.datum_design_anomaly_neutralizer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_anomaly_neutralizer);
         departmental_flags = 32;
@@ -10643,8 +10644,8 @@ public partial class datum_design_donksoft_refill : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:378
     public datum_design_donksoft_refill()
     {
-        name = "Donksoft Toy Vendor Refill";
-        desc = "A refill canister for Donksoft Toy Vendors.";
+        name = Tt.datum_design_donksoft_refill.Text;
+        desc = Tt.datum_design_donksoft_refill__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_vending_refill_donksoft);
         departmental_flags = 20;
@@ -10666,8 +10667,8 @@ public partial class datum_design_oxygen_tank : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:395
     public datum_design_oxygen_tank()
     {
-        name = "Oxygen Tank";
-        desc = "An empty oxygen tank.";
+        name = Tt.datum_design_oxygen_tank.Text;
+        desc = Tt.datum_design_oxygen_tank__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_tank_internals_oxygen_empty);
         departmental_flags = 56;
@@ -10689,8 +10690,8 @@ public partial class datum_design_plasma_tank : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:406
     public datum_design_plasma_tank()
     {
-        name = "Plasma Tank";
-        desc = "An empty oxygen tank.";
+        name = Tt.datum_design_plasma_tank.Text;
+        desc = Tt.datum_design_plasma_tank__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_tank_internals_plasma_empty);
         departmental_flags = 48;
@@ -10712,8 +10713,8 @@ public partial class datum_design_id : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:417
     public datum_design_id()
     {
-        name = "Identification Card";
-        desc = "A card used to provide ID and determine access across the station. Has an integrated digital display and advanced microchips.";
+        name = Tt.datum_design_id.Text;
+        desc = Tt.datum_design_id__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_card_id_advanced);
         departmental_flags = 4;
@@ -10735,8 +10736,8 @@ public partial class datum_design_eng_gloves : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:428
     public datum_design_eng_gloves()
     {
-        name = "Tinkers Gloves";
-        desc = "Overdesigned engineering gloves that have automated construction subroutines dialed in, allowing for faster construction while worn.";
+        name = Tt.datum_design_eng_gloves.Text;
+        desc = Tt.datum_design_eng_gloves__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_gloves_tinkerer);
         departmental_flags = 16;
@@ -10758,7 +10759,7 @@ public partial class datum_design_lavarods : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:439
     public datum_design_lavarods()
     {
-        name = "Lava-Resistant Iron Rods";
+        name = Tt.datum_design_lavarods.Text;
         build_type = 258;
         build_path = typeof(obj_item_stack_rods_lava);
         departmental_flags = 56;
@@ -10780,8 +10781,8 @@ public partial class datum_design_plasticducky : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:449
     public datum_design_plasticducky()
     {
-        name = "Rubber Ducky";
-        desc = "The classic Nanotrasen design for competitively priced bath based duck toys. No need for fancy Waffle Corp. rubber, buy Plastic Ducks today!";
+        name = Tt.datum_design_plasticducky.Text;
+        desc = Tt.datum_design_plasticducky__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_bikehorn_rubberducky_plasticducky);
         departmental_flags = 4;
@@ -10803,8 +10804,8 @@ public partial class datum_design_pneumatic_seal : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:460
     public datum_design_pneumatic_seal()
     {
-        name = "Pneumatic Airlock Seal";
-        desc = "A heavy brace used to seal airlocks. Useful for keeping out people without the dexterity to remove it.";
+        name = Tt.datum_design_pneumatic_seal.Text;
+        desc = Tt.datum_design_pneumatic_seal__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_door_seal);
         departmental_flags = 49;
@@ -10826,8 +10827,8 @@ public partial class datum_design_advmop : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:473
     public datum_design_advmop()
     {
-        name = "Advanced Mop";
-        desc = "An upgraded mop with a large internal capacity for holding water or other cleaning chemicals.";
+        name = Tt.datum_design_advmop.Text;
+        desc = Tt.datum_design_advmop__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_mop_advanced);
         departmental_flags = 4;
@@ -10849,8 +10850,8 @@ public partial class datum_design_normtrash : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:484
     public datum_design_normtrash()
     {
-        name = "Trashbag";
-        desc = "It's a bag for trash, you put garbage in it.";
+        name = Tt.datum_design_normtrash.Text;
+        desc = Tt.datum_design_normtrash__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_bag_trash);
         departmental_flags = 4;
@@ -10872,8 +10873,8 @@ public partial class datum_design_blutrash : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:495
     public datum_design_blutrash()
     {
-        name = "Trashbag of Holding";
-        desc = "An advanced trash bag with bluespace properties; capable of holding a plethora of garbage.";
+        name = Tt.datum_design_blutrash.Text;
+        desc = Tt.datum_design_blutrash__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_bag_trash_bluespace);
         departmental_flags = 4;
@@ -10895,8 +10896,8 @@ public partial class datum_design_light_replacer : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:506
     public datum_design_light_replacer()
     {
-        name = "Light Replacer";
-        desc = "A device to automatically replace lights. Refill with working light bulbs.";
+        name = Tt.datum_design_light_replacer.Text;
+        desc = Tt.datum_design_light_replacer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_lightreplacer);
         departmental_flags = 4;
@@ -10918,8 +10919,8 @@ public partial class datum_design_light_replacer_blue : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:517
     public datum_design_light_replacer_blue()
     {
-        name = "Bluespace Light Replacer";
-        desc = "A device to automatically replace lights at a distance. Refill with working light bulbs.";
+        name = Tt.datum_design_light_replacer_blue.Text;
+        desc = Tt.datum_design_light_replacer_blue__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_lightreplacer_blue);
         departmental_flags = 20;
@@ -10941,8 +10942,8 @@ public partial class datum_design_buffer_upgrade : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:528
     public datum_design_buffer_upgrade()
     {
-        name = "Floor Buffer Upgrade";
-        desc = "A floor buffer that can be attached to vehicular janicarts.";
+        name = Tt.datum_design_buffer_upgrade.Text;
+        desc = Tt.datum_design_buffer_upgrade__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_janicart_upgrade_buffer);
         departmental_flags = 4;
@@ -10964,8 +10965,8 @@ public partial class datum_design_vacuum_upgrade : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:539
     public datum_design_vacuum_upgrade()
     {
-        name = "Vacuum Upgrade";
-        desc = "A vacuum that can be attached to vehicular janicarts.";
+        name = Tt.datum_design_vacuum_upgrade.Text;
+        desc = Tt.datum_design_vacuum_upgrade__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_janicart_upgrade_vacuum);
         departmental_flags = 4;
@@ -10987,8 +10988,8 @@ public partial class datum_design_paint_remover : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:550
     public datum_design_paint_remover()
     {
-        name = "Paint Remover";
-        desc = "Removes stains from the floor, and not much else.";
+        name = Tt.datum_design_paint_remover.Text;
+        desc = Tt.datum_design_paint_remover__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_paint_paint_remover);
         departmental_flags = 4;
@@ -11010,8 +11011,8 @@ public partial class datum_design_spraybottle : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:561
     public datum_design_spraybottle()
     {
-        name = "Spray Bottle";
-        desc = "A spray bottle, with an unscrewable top.";
+        name = Tt.datum_design_spraybottle.Text;
+        desc = Tt.datum_design_spraybottle__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_spray);
         departmental_flags = 4;
@@ -11033,8 +11034,8 @@ public partial class datum_design_beartrap : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:572
     public datum_design_beartrap()
     {
-        name = "Bear Trap";
-        desc = "A trap used to catch space bears and other legged creatures.";
+        name = Tt.datum_design_beartrap.Text;
+        desc = Tt.datum_design_beartrap__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_restraints_legcuffs_beartrap);
         departmental_flags = 4;
@@ -11056,7 +11057,7 @@ public partial class datum_design_adv_watering_can : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:586
     public datum_design_adv_watering_can()
     {
-        name = "Advanced Watering Can";
+        name = Tt.datum_design_adv_watering_can.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_watering_can_advanced);
         departmental_flags = 4;
@@ -11078,8 +11079,8 @@ public partial class datum_design_holosign : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:598
     public datum_design_holosign()
     {
-        name = "Holographic Sign Projector";
-        desc = "A holographic projector used to project various warning signs.";
+        name = Tt.datum_design_holosign.Text;
+        desc = Tt.datum_design_holosign__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_holosign_creator);
         departmental_flags = 4;
@@ -11101,8 +11102,8 @@ public partial class datum_design_holosign_restaurant : datum_design_holosign
     // tg: code/modules/research/designs/misc_designs.dm:879
     public datum_design_holosign_restaurant()
     {
-        name = "Restaurant Seating Projector";
-        desc = "A holographic projector that creates seating designation for restaurants.";
+        name = Tt.datum_design_holosign_restaurant.Text;
+        desc = Tt.datum_design_holosign_restaurant__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_holosign_creator_robot_seat_restaurant);
         departmental_flags = 4;
@@ -11124,8 +11125,8 @@ public partial class datum_design_holosign_bar : datum_design_holosign
     // tg: code/modules/research/designs/misc_designs.dm:890
     public datum_design_holosign_bar()
     {
-        name = "Bar Seating Projector";
-        desc = "A holographic projector that creates seating designation for bars.";
+        name = Tt.datum_design_holosign_bar.Text;
+        desc = Tt.datum_design_holosign_bar__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_holosign_creator_robot_seat_bar);
         departmental_flags = 4;
@@ -11147,8 +11148,8 @@ public partial class datum_design_holobarrier_jani : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:609
     public datum_design_holobarrier_jani()
     {
-        name = "Custodial Holobarrier Projector";
-        desc = "A holographic projector used to project hard light wet floor barriers.";
+        name = Tt.datum_design_holobarrier_jani.Text;
+        desc = Tt.datum_design_holobarrier_jani__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_holosign_creator_janibarrier);
         departmental_flags = 4;
@@ -11170,8 +11171,8 @@ public partial class datum_design_holosignsec : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:620
     public datum_design_holosignsec()
     {
-        name = "Security Holobarrier Projector";
-        desc = "A holographic projector that creates holographic security barriers.";
+        name = Tt.datum_design_holosignsec.Text;
+        desc = Tt.datum_design_holosignsec__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_holosign_creator_security);
         departmental_flags = 1;
@@ -11193,8 +11194,8 @@ public partial class datum_design_holosignengi : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:631
     public datum_design_holosignengi()
     {
-        name = "Engineering Holobarrier Projector";
-        desc = "A holographic projector that creates holographic engineering barriers.";
+        name = Tt.datum_design_holosignengi.Text;
+        desc = Tt.datum_design_holosignengi__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_holosign_creator_engineering);
         departmental_flags = 16;
@@ -11216,8 +11217,8 @@ public partial class datum_design_holosignatmos : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:642
     public datum_design_holosignatmos()
     {
-        name = "ATMOS Holofan Projector";
-        desc = "A holographic projector that creates holographic barriers that prevent changes in atmospheric conditions.";
+        name = Tt.datum_design_holosignatmos.Text;
+        desc = Tt.datum_design_holosignatmos__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_holosign_creator_atmos);
         departmental_flags = 16;
@@ -11239,8 +11240,8 @@ public partial class datum_design_holobarrier_med : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:653
     public datum_design_holobarrier_med()
     {
-        name = "PENLITE Holobarrier Projector";
-        desc = "PENLITE holobarriers, a device that halts individuals with malicious diseases.";
+        name = Tt.datum_design_holobarrier_med.Text;
+        desc = Tt.datum_design_holobarrier_med__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_holosign_creator_medical);
         departmental_flags = 64;
@@ -11262,8 +11263,8 @@ public partial class datum_design_reactive_armour : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:666
     public datum_design_reactive_armour()
     {
-        name = "Reactive Armor Shell";
-        desc = "An experimental suit of armour capable of utilizing an implanted anomaly core to protect the user.";
+        name = Tt.datum_design_reactive_armour.Text;
+        desc = Tt.datum_design_reactive_armour__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reactive_armor_shell);
         departmental_flags = 32;
@@ -11285,8 +11286,8 @@ public partial class datum_design_knight_armour : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:683
     public datum_design_knight_armour()
     {
-        name = "Knight Armour";
-        desc = "A royal knight's favorite garments. Can be trimmed by any friendly person.";
+        name = Tt.datum_design_knight_armour.Text;
+        desc = Tt.datum_design_knight_armour__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_clothing_suit_armor_riot_knight_greyscale);
     }
@@ -11307,8 +11308,8 @@ public partial class datum_design_knight_helmet : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:691
     public datum_design_knight_helmet()
     {
-        name = "Knight Helmet";
-        desc = "A royal knight's favorite hat. If you hold it upside down it's actually a bucket.";
+        name = Tt.datum_design_knight_helmet.Text;
+        desc = Tt.datum_design_knight_helmet__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_clothing_head_helmet_knight_greyscale);
     }
@@ -11329,8 +11330,8 @@ public partial class datum_design_seclite : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:701
     public datum_design_seclite()
     {
-        name = "Seclite";
-        desc = "A robust flashlight used by security.";
+        name = Tt.datum_design_seclite.Text;
+        desc = Tt.datum_design_seclite__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_flashlight_seclite);
         departmental_flags = 1;
@@ -11352,8 +11353,8 @@ public partial class datum_design_pepperspray : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:712
     public datum_design_pepperspray()
     {
-        name = "Pepper Spray";
-        desc = "Manufactured by UhangInc, used to blind and down an opponent quickly. Printed pepper sprays do not contain reagents.";
+        name = Tt.datum_design_pepperspray.Text;
+        desc = Tt.datum_design_pepperspray__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_spray_pepper_empty);
         departmental_flags = 1;
@@ -11375,8 +11376,8 @@ public partial class datum_design_bola_energy : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:723
     public datum_design_bola_energy()
     {
-        name = "Energy Bola";
-        desc = "A specialized hard-light bola designed to ensnare fleeing criminals and aid in arrests.";
+        name = Tt.datum_design_bola_energy.Text;
+        desc = Tt.datum_design_bola_energy__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_restraints_legcuffs_bola_energy);
         departmental_flags = 1;
@@ -11398,8 +11399,8 @@ public partial class datum_design_zipties : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:734
     public datum_design_zipties()
     {
-        name = "Zipties";
-        desc = "Plastic, disposable zipties that can be used to restrain temporarily but are destroyed after use.";
+        name = Tt.datum_design_zipties.Text;
+        desc = Tt.datum_design_zipties__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_restraints_handcuffs_cable_zipties);
         departmental_flags = 1;
@@ -11421,8 +11422,8 @@ public partial class datum_design_evidencebag : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:745
     public datum_design_evidencebag()
     {
-        name = "Evidence Bag";
-        desc = "An empty evidence bag.";
+        name = Tt.datum_design_evidencebag.Text;
+        desc = Tt.datum_design_evidencebag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_evidencebag);
         departmental_flags = 1;
@@ -11444,8 +11445,8 @@ public partial class datum_design_dragnet_beacon : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:757
     public datum_design_dragnet_beacon()
     {
-        name = "DRAGnet Beacon";
-        desc = "A beacon that can be used as a teleport destination for DRAGnet snare rounds. Remember to sync it with your DRAGnet first!";
+        name = Tt.datum_design_dragnet_beacon.Text;
+        desc = Tt.datum_design_dragnet_beacon__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_dragnet_beacon);
         departmental_flags = 1;
@@ -11467,8 +11468,8 @@ public partial class datum_design_inspector : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:768
     public datum_design_inspector()
     {
-        name = "N-Spect Scanner";
-        desc = "Central Command-issued inspection device. Performs inspections according to Nanotrasen protocols when activated, then prints an encrypted report regarding the maintenance of the station. Definitely not giving you cancer.";
+        name = Tt.datum_design_inspector.Text;
+        desc = Tt.datum_design_inspector__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_inspector);
         departmental_flags = 1;
@@ -11491,7 +11492,7 @@ public partial class datum_design_sec_pen : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:783
     public datum_design_sec_pen()
     {
-        name = "Security Pen";
+        name = Tt.datum_design_sec_pen.Text;
         build_type = 6;
         build_path = typeof(obj_item_pen_red_security);
         departmental_flags = 1;
@@ -11513,7 +11514,7 @@ public partial class datum_design_plumbing_rcd : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:793
     public datum_design_plumbing_rcd()
     {
-        name = "Plumbing Constructor";
+        name = Tt.datum_design_plumbing_rcd.Text;
         build_type = 258;
         build_path = typeof(obj_item_construction_plumbing);
         departmental_flags = 64;
@@ -11535,7 +11536,7 @@ public partial class datum_design_gas_filter : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:803
     public datum_design_gas_filter()
     {
-        name = "Gas Filter";
+        name = Tt.datum_design_gas_filter.Text;
         build_type = 6;
         build_path = typeof(obj_item_gas_filter);
         departmental_flags = 16777215;
@@ -11557,7 +11558,7 @@ public partial class datum_design_plasmaman_gas_filter : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:813
     public datum_design_plasmaman_gas_filter()
     {
-        name = "Plasmaman Gas Filter";
+        name = Tt.datum_design_plasmaman_gas_filter.Text;
         build_type = 6;
         build_path = typeof(obj_item_gas_filter_plasmaman);
         departmental_flags = 16777215;
@@ -11579,7 +11580,7 @@ public partial class datum_design_super_sticky_tape : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:825
     public datum_design_super_sticky_tape()
     {
-        name = "Super Sticky Tape";
+        name = Tt.datum_design_super_sticky_tape.Text;
         build_type = 258;
         build_path = typeof(obj_item_stack_medical_wrap_sticky_tape_super);
         departmental_flags = 4;
@@ -11601,7 +11602,7 @@ public partial class datum_design_pointy_tape : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:835
     public datum_design_pointy_tape()
     {
-        name = "Pointy Tape";
+        name = Tt.datum_design_pointy_tape.Text;
         build_type = 258;
         build_path = typeof(obj_item_stack_medical_wrap_sticky_tape_pointy);
         departmental_flags = 4;
@@ -11623,7 +11624,7 @@ public partial class datum_design_super_pointy_tape : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:845
     public datum_design_super_pointy_tape()
     {
-        name = "Super Pointy Tape";
+        name = Tt.datum_design_super_pointy_tape.Text;
         build_type = 258;
         build_path = typeof(obj_item_stack_medical_wrap_sticky_tape_pointy_super);
         departmental_flags = 4;
@@ -11645,7 +11646,7 @@ public partial class datum_design_tackle_dolphin : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:857
     public datum_design_tackle_dolphin()
     {
-        name = "Dolphin Gloves";
+        name = Tt.datum_design_tackle_dolphin.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_gloves_tackler_dolphin);
         departmental_flags = 1;
@@ -11667,7 +11668,7 @@ public partial class datum_design_tackle_rocket : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:867
     public datum_design_tackle_rocket()
     {
-        name = "Rocket Gloves";
+        name = Tt.datum_design_tackle_rocket.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_gloves_tackler_rocket);
         departmental_flags = 1;
@@ -11689,8 +11690,8 @@ public partial class datum_design_oven_tray : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:901
     public datum_design_oven_tray()
     {
-        name = "Oven Tray";
-        desc = "Gotta shove something in!";
+        name = Tt.datum_design_oven_tray.Text;
+        desc = Tt.datum_design_oven_tray__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_plate_oven_tray);
         departmental_flags = 4;
@@ -11712,8 +11713,8 @@ public partial class datum_design_fishing_rod_tech : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:914
     public datum_design_fishing_rod_tech()
     {
-        name = "Advanced Fishing Rod";
-        desc = "A fishing rod with an embedded generator dispensing an infinite supply of fishing baits.";
+        name = Tt.datum_design_fishing_rod_tech.Text;
+        desc = Tt.datum_design_fishing_rod_tech__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_fishing_rod_tech);
         departmental_flags = 44;
@@ -11735,8 +11736,8 @@ public partial class datum_design_fishing_gloves : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:925
     public datum_design_fishing_gloves()
     {
-        name = "Athletic Fishing Gloves";
-        desc = "A pair of gloves to fish without a fishing rod and train your athletics with.";
+        name = Tt.datum_design_fishing_gloves.Text;
+        desc = Tt.datum_design_fishing_gloves__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_gloves_fishing);
         departmental_flags = 44;
@@ -11758,8 +11759,8 @@ public partial class datum_design_stabilized_hook : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:936
     public datum_design_stabilized_hook()
     {
-        name = "Gyro-Stabilized Hook";
-        desc = "An advanced fishing hook that gives the user a tighter control on the fish when reeling in.";
+        name = Tt.datum_design_stabilized_hook.Text;
+        desc = Tt.datum_design_stabilized_hook__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_fishing_hook_stabilized);
         departmental_flags = 44;
@@ -11781,8 +11782,8 @@ public partial class datum_design_auto_reel : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:947
     public datum_design_auto_reel()
     {
-        name = "Fishing Line Auto-Reel";
-        desc = "An advanced line reel which can be used speed up fishing or casually snag other items in your direction.";
+        name = Tt.datum_design_auto_reel.Text;
+        desc = Tt.datum_design_auto_reel__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_fishing_line_auto_reel);
         departmental_flags = 44;
@@ -11804,8 +11805,8 @@ public partial class datum_design_bluespace_reel : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:958
     public datum_design_bluespace_reel()
     {
-        name = "Bluespace Fishing Line";
-        desc = "An advanced line reel that can be used to reach distant fishing spots as well as other things whereas a normal fishing line cannot.";
+        name = Tt.datum_design_bluespace_reel.Text;
+        desc = Tt.datum_design_bluespace_reel__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_fishing_line_bluespace);
         departmental_flags = 44;
@@ -11827,8 +11828,8 @@ public partial class datum_design_fish_analyzer : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:969
     public datum_design_fish_analyzer()
     {
-        name = "Fish Analyzer";
-        desc = "An analyzer used to monitor fish's status and traits with.";
+        name = Tt.datum_design_fish_analyzer.Text;
+        desc = Tt.datum_design_fish_analyzer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_fish_analyzer);
         departmental_flags = 44;
@@ -11850,8 +11851,8 @@ public partial class datum_design_bluespace_fish_case : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:980
     public datum_design_bluespace_fish_case()
     {
-        name = "Bluespace Fish Case";
-        desc = "An improved fish case to keep large fish in stasis in a compact little space.";
+        name = Tt.datum_design_bluespace_fish_case.Text;
+        desc = Tt.datum_design_bluespace_fish_case__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_fish_case_bluespace);
         departmental_flags = 44;
@@ -11873,8 +11874,8 @@ public partial class datum_design_bluespace_fish_tank : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:991
     public datum_design_bluespace_fish_tank()
     {
-        name = "Bluespace Fish Tank Kit";
-        desc = "The required components to upgrade the capacity of a fish tank.";
+        name = Tt.datum_design_bluespace_fish_tank.Text;
+        desc = Tt.datum_design_bluespace_fish_tank__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_aquarium_upgrade_bluespace_tank);
         departmental_flags = 44;
@@ -11896,8 +11897,8 @@ public partial class datum_design_fish_genegun : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1002
     public datum_design_fish_genegun()
     {
-        name = "Fish Gene Gun";
-        desc = "A device designed to inject or extract traits to and from fish. Also compatible with most aquatic-adjacent creatures.";
+        name = Tt.datum_design_fish_genegun.Text;
+        desc = Tt.datum_design_fish_genegun__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_fish_genegun);
         departmental_flags = 44;
@@ -11919,7 +11920,7 @@ public partial class datum_design_coffeepot : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1015
     public datum_design_coffeepot()
     {
-        name = "Coffeepot";
+        name = Tt.datum_design_coffeepot.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_coffeepot);
         departmental_flags = 4;
@@ -11941,7 +11942,7 @@ public partial class datum_design_coffeepot_bluespace : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1025
     public datum_design_coffeepot_bluespace()
     {
-        name = "Bluespace Coffeepot";
+        name = Tt.datum_design_coffeepot_bluespace.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_coffeepot_bluespace);
         departmental_flags = 4;
@@ -11963,7 +11964,7 @@ public partial class datum_design_coffee_cartridge : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1035
     public datum_design_coffee_cartridge()
     {
-        name = "Blank Coffee Cartridge";
+        name = Tt.datum_design_coffee_cartridge.Text;
         build_type = 258;
         build_path = typeof(obj_item_blank_coffee_cartridge);
         departmental_flags = 4;
@@ -11985,7 +11986,7 @@ public partial class datum_design_syrup_bottle : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1045
     public datum_design_syrup_bottle()
     {
-        name = "Syrup bottle";
+        name = Tt.datum_design_syrup_bottle.Text;
         build_type = 258;
         build_path = typeof(obj_item_reagent_containers_cup_bottle_syrup_bottle);
         departmental_flags = 4;
@@ -12007,7 +12008,7 @@ public partial class datum_design_radio_navigation_beacon : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1055
     public datum_design_radio_navigation_beacon()
     {
-        name = "Compact Radio Navigation Gigabeacon";
+        name = Tt.datum_design_radio_navigation_beacon.Text;
         build_type = 258;
         build_path = typeof(obj_item_folded_navigation_gigabeacon);
         departmental_flags = 56;
@@ -12029,7 +12030,7 @@ public partial class datum_design_shuttle_rods : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1066
     public datum_design_shuttle_rods()
     {
-        name = "Shuttle Frame Rods";
+        name = Tt.datum_design_shuttle_rods.Text;
         build_type = 2;
         build_path = typeof(obj_item_stack_rods_shuttle);
         departmental_flags = 56;
@@ -12051,8 +12052,8 @@ public partial class datum_design_polymorph_belt : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1078
     public datum_design_polymorph_belt()
     {
-        name = "Polymorphic Field Inverter";
-        desc = "This device can scan and store DNA from other life forms, and use it to transform its wearer. It requires a Bioscrambler Anomaly Core in order to function.";
+        name = Tt.datum_design_polymorph_belt.Text;
+        desc = Tt.datum_design_polymorph_belt__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_polymorph_belt);
         departmental_flags = 32;
@@ -12074,8 +12075,8 @@ public partial class datum_design_perceptomatrix : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1093
     public datum_design_perceptomatrix()
     {
-        name = "Perceptomatrix Helm";
-        desc = "This helm harnesses hallucinatory energies to shield its owner from perceptual anomalies. It requires a Hallucination Anomaly Core in order to function.";
+        name = Tt.datum_design_perceptomatrix.Text;
+        desc = Tt.datum_design_perceptomatrix__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_clothing_head_helmet_perceptomatrix);
         departmental_flags = 32;
@@ -12097,8 +12098,8 @@ public partial class datum_design_space_furnace : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1112
     public datum_design_space_furnace()
     {
-        name = "Space Furnace";
-        desc = "A heavy furnace capable of forming a temporary bubble that holds in breathable air. Requires a pyroclastic anomaly core to function.";
+        name = Tt.datum_design_space_furnace.Text;
+        desc = Tt.datum_design_space_furnace__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_flashlight_lamp_space_bubble);
         departmental_flags = 32;
@@ -12120,8 +12121,8 @@ public partial class datum_design_anomalous_fishing_hook : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1127
     public datum_design_anomalous_fishing_hook()
     {
-        name = "Anomalous Fishing Hook";
-        desc = "A fishing hook with a slot for an anomaly core. Depending on the core inserted, it can have various effects on the rod or the fish caught.";
+        name = Tt.datum_design_anomalous_fishing_hook.Text;
+        desc = Tt.datum_design_anomalous_fishing_hook__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_fishing_hook_anomaly);
         departmental_flags = 44;
@@ -12143,8 +12144,8 @@ public partial class datum_design_producepad : datum_design
     // tg: code/modules/research/designs/misc_designs.dm:1138
     public datum_design_producepad()
     {
-        name = "Producepad";
-        desc = "This lightweight contraption acts as a beacon for produceporters, teleporting freshly grown food to this location.";
+        name = Tt.datum_design_producepad.Text;
+        desc = Tt.datum_design_producepad__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_producepad);
         departmental_flags = 5;
@@ -12166,8 +12167,8 @@ public partial class datum_design_basic_cell : datum_design
     // tg: code/modules/research/designs/power_designs.dm:6
     public datum_design_basic_cell()
     {
-        name = "Basic Power Cell";
-        desc = "A basic power cell that holds 10 KW of energy.";
+        name = Tt.datum_design_basic_cell.Text;
+        desc = Tt.datum_design_basic_cell__desc.Text;
         build_type = 270;
         build_path = typeof(obj_item_stock_parts_power_store_cell_empty);
         departmental_flags = 48;
@@ -12189,8 +12190,8 @@ public partial class datum_design_high_cell : datum_design
     // tg: code/modules/research/designs/power_designs.dm:17
     public datum_design_high_cell()
     {
-        name = "High-Capacity Power Cell";
-        desc = "A power cell that holds 100 KW of energy.";
+        name = Tt.datum_design_high_cell.Text;
+        desc = Tt.datum_design_high_cell__desc.Text;
         build_type = 270;
         build_path = typeof(obj_item_stock_parts_power_store_cell_high_empty);
         departmental_flags = 48;
@@ -12212,8 +12213,8 @@ public partial class datum_design_super_cell : datum_design
     // tg: code/modules/research/designs/power_designs.dm:28
     public datum_design_super_cell()
     {
-        name = "Super-Capacity Power Cell";
-        desc = "A power cell that holds 200 KW of energy.";
+        name = Tt.datum_design_super_cell.Text;
+        desc = Tt.datum_design_super_cell__desc.Text;
         build_type = 266;
         build_path = typeof(obj_item_stock_parts_power_store_cell_super_empty);
         departmental_flags = 48;
@@ -12235,8 +12236,8 @@ public partial class datum_design_hyper_cell : datum_design
     // tg: code/modules/research/designs/power_designs.dm:39
     public datum_design_hyper_cell()
     {
-        name = "Hyper-Capacity Power Cell";
-        desc = "A power cell that holds 300 KW of energy.";
+        name = Tt.datum_design_hyper_cell.Text;
+        desc = Tt.datum_design_hyper_cell__desc.Text;
         build_type = 266;
         build_path = typeof(obj_item_stock_parts_power_store_cell_hyper_empty);
         departmental_flags = 48;
@@ -12258,8 +12259,8 @@ public partial class datum_design_bluespace_cell : datum_design
     // tg: code/modules/research/designs/power_designs.dm:50
     public datum_design_bluespace_cell()
     {
-        name = "Bluespace Power Cell";
-        desc = "A power cell that holds 400 KW of energy.";
+        name = Tt.datum_design_bluespace_cell.Text;
+        desc = Tt.datum_design_bluespace_cell__desc.Text;
         build_type = 266;
         build_path = typeof(obj_item_stock_parts_power_store_cell_bluespace_empty);
         departmental_flags = 48;
@@ -12281,8 +12282,8 @@ public partial class datum_design_basic_battery : datum_design
     // tg: code/modules/research/designs/power_designs.dm:61
     public datum_design_basic_battery()
     {
-        name = "Basic Megacell";
-        desc = "A basic megacell that holds 1 MJ of energy.";
+        name = Tt.datum_design_basic_battery.Text;
+        desc = Tt.datum_design_basic_battery__desc.Text;
         build_type = 270;
         construction_time = 50;
         build_path = typeof(obj_item_stock_parts_power_store_battery_empty);
@@ -12305,8 +12306,8 @@ public partial class datum_design_high_battery : datum_design
     // tg: code/modules/research/designs/power_designs.dm:73
     public datum_design_high_battery()
     {
-        name = "High-Capacity Megacell";
-        desc = "A megacell that holds 10 MJ of energy.";
+        name = Tt.datum_design_high_battery.Text;
+        desc = Tt.datum_design_high_battery__desc.Text;
         build_type = 270;
         construction_time = 50;
         build_path = typeof(obj_item_stock_parts_power_store_battery_high_empty);
@@ -12329,8 +12330,8 @@ public partial class datum_design_super_battery : datum_design
     // tg: code/modules/research/designs/power_designs.dm:85
     public datum_design_super_battery()
     {
-        name = "Super-Capacity Megacell";
-        desc = "A megacell that holds 20 MJ of energy.";
+        name = Tt.datum_design_super_battery.Text;
+        desc = Tt.datum_design_super_battery__desc.Text;
         build_type = 266;
         construction_time = 50;
         build_path = typeof(obj_item_stock_parts_power_store_battery_super_empty);
@@ -12353,8 +12354,8 @@ public partial class datum_design_hyper_battery : datum_design
     // tg: code/modules/research/designs/power_designs.dm:97
     public datum_design_hyper_battery()
     {
-        name = "Hyper-Capacity Megacell";
-        desc = "A megacell that holds 30 MJ of energy.";
+        name = Tt.datum_design_hyper_battery.Text;
+        desc = Tt.datum_design_hyper_battery__desc.Text;
         build_type = 266;
         construction_time = 50;
         build_path = typeof(obj_item_stock_parts_power_store_battery_hyper_empty);
@@ -12377,8 +12378,8 @@ public partial class datum_design_bluespace_battery : datum_design
     // tg: code/modules/research/designs/power_designs.dm:109
     public datum_design_bluespace_battery()
     {
-        name = "Bluespace Megacell";
-        desc = "A megacell that holds 40 MJ of energy.";
+        name = Tt.datum_design_bluespace_battery.Text;
+        desc = Tt.datum_design_bluespace_battery__desc.Text;
         build_type = 266;
         construction_time = 50;
         build_path = typeof(obj_item_stock_parts_power_store_battery_bluespace_empty);
@@ -12401,8 +12402,8 @@ public partial class datum_design_inducer : datum_design
     // tg: code/modules/research/designs/power_designs.dm:122
     public datum_design_inducer()
     {
-        name = "Inducer";
-        desc = "The NT-75 Electromagnetic Power Inducer can wirelessly induce electric charge in an object, allowing you to recharge power cells without having to remove them.";
+        name = Tt.datum_design_inducer.Text;
+        desc = Tt.datum_design_inducer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_inducer_sci);
         departmental_flags = 32;
@@ -12424,8 +12425,8 @@ public partial class datum_design_inducerengi : datum_design
     // tg: code/modules/research/designs/power_designs.dm:133
     public datum_design_inducerengi()
     {
-        name = "Inducer";
-        desc = "The NT-75 Electromagnetic Power Inducer can wirelessly induce electric charge in an object, allowing you to recharge power cells without having to remove them.";
+        name = Tt.datum_design_inducerengi.Text;
+        desc = Tt.datum_design_inducerengi__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_inducer_empty);
         departmental_flags = 16;
@@ -12447,8 +12448,8 @@ public partial class datum_design_bioelec_gen : datum_design
     // tg: code/modules/research/designs/power_designs.dm:162
     public datum_design_bioelec_gen()
     {
-        name = "Aquarium Bioelectricity Kit";
-        desc = "The required components to convert an aquarium into a bioelectricity generator.";
+        name = Tt.datum_design_bioelec_gen.Text;
+        desc = Tt.datum_design_bioelec_gen__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_aquarium_upgrade_bioelec_gen);
         departmental_flags = 52;
@@ -12470,8 +12471,8 @@ public partial class datum_design_turbine_part_compressor : datum_design
     // tg: code/modules/research/designs/power_designs.dm:173
     public datum_design_turbine_part_compressor()
     {
-        name = "Turbine Compressor";
-        desc = "The basic tier of a compressor blade.";
+        name = Tt.datum_design_turbine_part_compressor.Text;
+        desc = Tt.datum_design_turbine_part_compressor__desc.Text;
         build_type = 258;
         construction_time = 100;
         build_path = typeof(obj_item_turbine_parts_compressor);
@@ -12494,8 +12495,8 @@ public partial class datum_design_turbine_part_rotor : datum_design
     // tg: code/modules/research/designs/power_designs.dm:185
     public datum_design_turbine_part_rotor()
     {
-        name = "Turbine Rotor";
-        desc = "The basic tier of a rotor shaft.";
+        name = Tt.datum_design_turbine_part_rotor.Text;
+        desc = Tt.datum_design_turbine_part_rotor__desc.Text;
         build_type = 258;
         construction_time = 100;
         build_path = typeof(obj_item_turbine_parts_rotor);
@@ -12518,8 +12519,8 @@ public partial class datum_design_turbine_part_stator : datum_design
     // tg: code/modules/research/designs/power_designs.dm:197
     public datum_design_turbine_part_stator()
     {
-        name = "Turbine Stator";
-        desc = "The basic tier of a stator.";
+        name = Tt.datum_design_turbine_part_stator.Text;
+        desc = Tt.datum_design_turbine_part_stator__desc.Text;
         build_type = 258;
         construction_time = 100;
         build_path = typeof(obj_item_turbine_parts_stator);
@@ -12542,8 +12543,8 @@ public partial class datum_design_diode_disk_stamina : datum_design
     // tg: code/modules/research/designs/power_designs.dm:209
     public datum_design_diode_disk_stamina()
     {
-        name = "Electrodisruptive Diode Disk";
-        desc = "A stamina damaging and supermatter crystal healing diode disk. Should be placed within an emitter.";
+        name = Tt.datum_design_diode_disk_stamina.Text;
+        desc = Tt.datum_design_diode_disk_stamina__desc.Text;
         build_type = 258;
         construction_time = 5;
         build_path = typeof(obj_item_emitter_disk_stamina);
@@ -12566,8 +12567,8 @@ public partial class datum_design_diode_disk_healing : datum_design
     // tg: code/modules/research/designs/power_designs.dm:221
     public datum_design_diode_disk_healing()
     {
-        name = "Bioregenerative Diode Disk";
-        desc = "A living creature healing diode disk. Should be placed within an emitter.";
+        name = Tt.datum_design_diode_disk_healing.Text;
+        desc = Tt.datum_design_diode_disk_healing__desc.Text;
         build_type = 258;
         construction_time = 5;
         build_path = typeof(obj_item_emitter_disk_healing);
@@ -12590,8 +12591,8 @@ public partial class datum_design_diode_disk_incendiary : datum_design
     // tg: code/modules/research/designs/power_designs.dm:233
     public datum_design_diode_disk_incendiary()
     {
-        name = "Conflagratory Diode Disk";
-        desc = "A high energy incendiary diode disk. Should be placed within an emitter.";
+        name = Tt.datum_design_diode_disk_incendiary.Text;
+        desc = Tt.datum_design_diode_disk_incendiary__desc.Text;
         build_type = 258;
         construction_time = 5;
         build_path = typeof(obj_item_emitter_disk_incendiary);
@@ -12614,8 +12615,8 @@ public partial class datum_design_diode_disk_sanity : datum_design
     // tg: code/modules/research/designs/power_designs.dm:245
     public datum_design_diode_disk_sanity()
     {
-        name = "Psychosiphoning Diode Disk";
-        desc = "An supermatter comforting creature depressing diode disk. Should be placed within an emitter.";
+        name = Tt.datum_design_diode_disk_sanity.Text;
+        desc = Tt.datum_design_diode_disk_sanity__desc.Text;
         build_type = 258;
         construction_time = 5;
         build_path = typeof(obj_item_emitter_disk_sanity);
@@ -12638,8 +12639,8 @@ public partial class datum_design_diode_disk_magnetic : datum_design
     // tg: code/modules/research/designs/power_designs.dm:257
     public datum_design_diode_disk_magnetic()
     {
-        name = "Magnetogenerative Diode Disk";
-        desc = "A mol absorbing item attracting diode disk. Should be placed within an emitter.";
+        name = Tt.datum_design_diode_disk_magnetic.Text;
+        desc = Tt.datum_design_diode_disk_magnetic__desc.Text;
         build_type = 258;
         construction_time = 5;
         build_path = typeof(obj_item_emitter_disk_magnetic);
@@ -12683,7 +12684,7 @@ public partial class datum_design_alloy_plasteel_alloy : datum_design_alloy
     // tg: code/modules/research/designs/smelting_designs.dm:14
     public datum_design_alloy_plasteel_alloy()
     {
-        name = "Plasteel";
+        name = Tt.datum_design_alloy_plasteel_alloy.Text;
         build_path = typeof(obj_item_stack_sheet_plasteel);
     }
 
@@ -12702,7 +12703,7 @@ public partial class datum_design_alloy_plastitanium : datum_design_alloy
     // tg: code/modules/research/designs/smelting_designs.dm:19
     public datum_design_alloy_plastitanium()
     {
-        name = "Plastitanium";
+        name = Tt.datum_design_alloy_plastitanium.Text;
         build_path = typeof(obj_item_stack_sheet_mineral_plastitanium);
     }
 
@@ -12721,7 +12722,7 @@ public partial class datum_design_alloy_plaglass : datum_design_alloy
     // tg: code/modules/research/designs/smelting_designs.dm:24
     public datum_design_alloy_plaglass()
     {
-        name = "Plasma Glass";
+        name = Tt.datum_design_alloy_plaglass.Text;
         build_path = typeof(obj_item_stack_sheet_plasmaglass);
     }
 
@@ -12740,7 +12741,7 @@ public partial class datum_design_alloy_plasmarglass : datum_design_alloy
     // tg: code/modules/research/designs/smelting_designs.dm:29
     public datum_design_alloy_plasmarglass()
     {
-        name = "Reinforced Plasma Glass";
+        name = Tt.datum_design_alloy_plasmarglass.Text;
         build_path = typeof(obj_item_stack_sheet_plasmarglass);
     }
 
@@ -12759,7 +12760,7 @@ public partial class datum_design_alloy_titaniumglass : datum_design_alloy
     // tg: code/modules/research/designs/smelting_designs.dm:34
     public datum_design_alloy_titaniumglass()
     {
-        name = "Titanium Glass";
+        name = Tt.datum_design_alloy_titaniumglass.Text;
         build_path = typeof(obj_item_stack_sheet_titaniumglass);
     }
 
@@ -12778,7 +12779,7 @@ public partial class datum_design_alloy_plastitaniumglass : datum_design_alloy
     // tg: code/modules/research/designs/smelting_designs.dm:39
     public datum_design_alloy_plastitaniumglass()
     {
-        name = "Plastitanium Glass";
+        name = Tt.datum_design_alloy_plastitaniumglass.Text;
         build_path = typeof(obj_item_stack_sheet_plastitaniumglass);
     }
 
@@ -12797,8 +12798,8 @@ public partial class datum_design_alloy_alien : datum_design_alloy
     // tg: code/modules/research/designs/smelting_designs.dm:44
     public datum_design_alloy_alien()
     {
-        name = "Alien Alloy";
-        desc = "A sheet of reverse-engineered alien alloy.";
+        name = Tt.datum_design_alloy_alien.Text;
+        desc = Tt.datum_design_alloy_alien__desc.Text;
         build_path = typeof(obj_item_stack_sheet_mineral_abductor);
     }
 
@@ -12817,8 +12818,8 @@ public partial class datum_design_rped : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:6
     public datum_design_rped()
     {
-        name = "Rapid Part Exchange Device";
-        desc = "Special mechanical module made to store, sort, and apply standard machine parts.";
+        name = Tt.datum_design_rped.Text;
+        desc = Tt.datum_design_rped__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_part_replacer);
         departmental_flags = 48;
@@ -12840,8 +12841,8 @@ public partial class datum_design_bs_rped : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:17
     public datum_design_bs_rped()
     {
-        name = "Bluespace RPED";
-        desc = "Powered by bluespace technology, this RPED variant can upgrade buildings from a distance, without needing to remove the panel first.";
+        name = Tt.datum_design_bs_rped.Text;
+        desc = Tt.datum_design_bs_rped__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_storage_part_replacer_bluespace);
         departmental_flags = 48;
@@ -12863,8 +12864,8 @@ public partial class datum_design_basic_capacitor : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:29
     public datum_design_basic_capacitor()
     {
-        name = "Basic Capacitor";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_basic_capacitor.Text;
+        desc = Tt.datum_design_basic_capacitor__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_stock_parts_capacitor);
         lathe_time_factor = 0.2f;
@@ -12887,8 +12888,8 @@ public partial class datum_design_adv_capacitor : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:41
     public datum_design_adv_capacitor()
     {
-        name = "Advanced Capacitor";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_adv_capacitor.Text;
+        desc = Tt.datum_design_adv_capacitor__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_capacitor_adv);
         lathe_time_factor = 0.2f;
@@ -12911,8 +12912,8 @@ public partial class datum_design_super_capacitor : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:53
     public datum_design_super_capacitor()
     {
-        name = "Super Capacitor";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_super_capacitor.Text;
+        desc = Tt.datum_design_super_capacitor__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_capacitor_super);
         lathe_time_factor = 0.2f;
@@ -12935,8 +12936,8 @@ public partial class datum_design_quadratic_capacitor : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:65
     public datum_design_quadratic_capacitor()
     {
-        name = "Quadratic Capacitor";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_quadratic_capacitor.Text;
+        desc = Tt.datum_design_quadratic_capacitor__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_capacitor_quadratic);
         lathe_time_factor = 0.2f;
@@ -12959,8 +12960,8 @@ public partial class datum_design_basic_scanning : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:78
     public datum_design_basic_scanning()
     {
-        name = "Basic Scanning Module";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_basic_scanning.Text;
+        desc = Tt.datum_design_basic_scanning__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_stock_parts_scanning_module);
         lathe_time_factor = 0.2f;
@@ -12983,8 +12984,8 @@ public partial class datum_design_adv_scanning : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:90
     public datum_design_adv_scanning()
     {
-        name = "Advanced Scanning Module";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_adv_scanning.Text;
+        desc = Tt.datum_design_adv_scanning__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_scanning_module_adv);
         lathe_time_factor = 0.2f;
@@ -13007,8 +13008,8 @@ public partial class datum_design_phasic_scanning : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:102
     public datum_design_phasic_scanning()
     {
-        name = "Phasic Scanning Module";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_phasic_scanning.Text;
+        desc = Tt.datum_design_phasic_scanning__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_scanning_module_phasic);
         lathe_time_factor = 0.2f;
@@ -13031,8 +13032,8 @@ public partial class datum_design_triphasic_scanning : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:114
     public datum_design_triphasic_scanning()
     {
-        name = "Triphasic Scanning Module";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_triphasic_scanning.Text;
+        desc = Tt.datum_design_triphasic_scanning__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_scanning_module_triphasic);
         lathe_time_factor = 0.2f;
@@ -13055,8 +13056,8 @@ public partial class datum_design_micro_servo : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:127
     public datum_design_micro_servo()
     {
-        name = "Micro Servo";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_micro_servo.Text;
+        desc = Tt.datum_design_micro_servo__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_stock_parts_servo);
         lathe_time_factor = 0.2f;
@@ -13079,8 +13080,8 @@ public partial class datum_design_nano_servo : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:139
     public datum_design_nano_servo()
     {
-        name = "Nano Servo";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_nano_servo.Text;
+        desc = Tt.datum_design_nano_servo__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_servo_nano);
         lathe_time_factor = 0.2f;
@@ -13103,8 +13104,8 @@ public partial class datum_design_pico_servo : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:151
     public datum_design_pico_servo()
     {
-        name = "Pico Servo";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_pico_servo.Text;
+        desc = Tt.datum_design_pico_servo__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_servo_pico);
         lathe_time_factor = 0.2f;
@@ -13127,8 +13128,8 @@ public partial class datum_design_femto_servo : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:163
     public datum_design_femto_servo()
     {
-        name = "Femto Servo";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_femto_servo.Text;
+        desc = Tt.datum_design_femto_servo__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_servo_femto);
         lathe_time_factor = 0.2f;
@@ -13151,8 +13152,8 @@ public partial class datum_design_basic_micro_laser : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:176
     public datum_design_basic_micro_laser()
     {
-        name = "Basic Micro-Laser";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_basic_micro_laser.Text;
+        desc = Tt.datum_design_basic_micro_laser__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_stock_parts_micro_laser);
         lathe_time_factor = 0.2f;
@@ -13175,8 +13176,8 @@ public partial class datum_design_high_micro_laser : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:188
     public datum_design_high_micro_laser()
     {
-        name = "High-Power Micro-Laser";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_high_micro_laser.Text;
+        desc = Tt.datum_design_high_micro_laser__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_micro_laser_high);
         lathe_time_factor = 0.2f;
@@ -13199,8 +13200,8 @@ public partial class datum_design_ultra_micro_laser : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:200
     public datum_design_ultra_micro_laser()
     {
-        name = "Ultra-High-Power Micro-Laser";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_ultra_micro_laser.Text;
+        desc = Tt.datum_design_ultra_micro_laser__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_micro_laser_ultra);
         lathe_time_factor = 0.2f;
@@ -13223,8 +13224,8 @@ public partial class datum_design_quadultra_micro_laser : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:212
     public datum_design_quadultra_micro_laser()
     {
-        name = "Quad-Ultra Micro-Laser";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_quadultra_micro_laser.Text;
+        desc = Tt.datum_design_quadultra_micro_laser__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_micro_laser_quadultra);
         lathe_time_factor = 0.2f;
@@ -13247,8 +13248,8 @@ public partial class datum_design_basic_matter_bin : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:224
     public datum_design_basic_matter_bin()
     {
-        name = "Basic Matter Bin";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_basic_matter_bin.Text;
+        desc = Tt.datum_design_basic_matter_bin__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_stock_parts_matter_bin);
         lathe_time_factor = 0.2f;
@@ -13271,8 +13272,8 @@ public partial class datum_design_adv_matter_bin : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:236
     public datum_design_adv_matter_bin()
     {
-        name = "Advanced Matter Bin";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_adv_matter_bin.Text;
+        desc = Tt.datum_design_adv_matter_bin__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_matter_bin_adv);
         lathe_time_factor = 0.2f;
@@ -13295,8 +13296,8 @@ public partial class datum_design_super_matter_bin : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:248
     public datum_design_super_matter_bin()
     {
-        name = "Super Matter Bin";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_super_matter_bin.Text;
+        desc = Tt.datum_design_super_matter_bin__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_matter_bin_super);
         lathe_time_factor = 0.2f;
@@ -13319,8 +13320,8 @@ public partial class datum_design_bluespace_matter_bin : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:260
     public datum_design_bluespace_matter_bin()
     {
-        name = "Bluespace Matter Bin";
-        desc = "A stock part used in the construction of various devices.";
+        name = Tt.datum_design_bluespace_matter_bin.Text;
+        desc = Tt.datum_design_bluespace_matter_bin__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_matter_bin_bluespace);
         lathe_time_factor = 0.2f;
@@ -13343,8 +13344,8 @@ public partial class datum_design_subspace_ansible : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:273
     public datum_design_subspace_ansible()
     {
-        name = "Subspace Ansible";
-        desc = "A compact module capable of sensing extradimensional activity.";
+        name = Tt.datum_design_subspace_ansible.Text;
+        desc = Tt.datum_design_subspace_ansible__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_subspace_ansible);
         departmental_flags = 48;
@@ -13366,8 +13367,8 @@ public partial class datum_design_hyperwave_filter : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:284
     public datum_design_hyperwave_filter()
     {
-        name = "Hyperwave Filter";
-        desc = "A tiny device capable of filtering and converting super-intense radio waves.";
+        name = Tt.datum_design_hyperwave_filter.Text;
+        desc = Tt.datum_design_hyperwave_filter__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_subspace_filter);
         departmental_flags = 48;
@@ -13389,8 +13390,8 @@ public partial class datum_design_subspace_amplifier : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:295
     public datum_design_subspace_amplifier()
     {
-        name = "Subspace Amplifier";
-        desc = "A compact micro-machine capable of amplifying weak subspace transmissions.";
+        name = Tt.datum_design_subspace_amplifier.Text;
+        desc = Tt.datum_design_subspace_amplifier__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_subspace_amplifier);
         departmental_flags = 48;
@@ -13412,8 +13413,8 @@ public partial class datum_design_subspace_treatment : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:306
     public datum_design_subspace_treatment()
     {
-        name = "Subspace Treatment Disk";
-        desc = "A compact micro-machine capable of stretching out hyper-compressed radio waves.";
+        name = Tt.datum_design_subspace_treatment.Text;
+        desc = Tt.datum_design_subspace_treatment__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_subspace_treatment);
         departmental_flags = 48;
@@ -13435,8 +13436,8 @@ public partial class datum_design_subspace_analyzer : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:317
     public datum_design_subspace_analyzer()
     {
-        name = "Subspace Analyzer";
-        desc = "A sophisticated analyzer capable of analyzing cryptic subspace wavelengths.";
+        name = Tt.datum_design_subspace_analyzer.Text;
+        desc = Tt.datum_design_subspace_analyzer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_subspace_analyzer);
         departmental_flags = 48;
@@ -13458,8 +13459,8 @@ public partial class datum_design_subspace_crystal : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:328
     public datum_design_subspace_crystal()
     {
-        name = "Ansible Crystal";
-        desc = "A sophisticated analyzer capable of analyzing cryptic subspace wavelengths.";
+        name = Tt.datum_design_subspace_crystal.Text;
+        desc = Tt.datum_design_subspace_crystal__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_subspace_crystal);
         departmental_flags = 48;
@@ -13481,8 +13482,8 @@ public partial class datum_design_subspace_transmitter : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:339
     public datum_design_subspace_transmitter()
     {
-        name = "Subspace Transmitter";
-        desc = "A large piece of equipment used to open a window into the subspace dimension.";
+        name = Tt.datum_design_subspace_transmitter.Text;
+        desc = Tt.datum_design_subspace_transmitter__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_subspace_transmitter);
         departmental_flags = 48;
@@ -13504,8 +13505,8 @@ public partial class datum_design_card_reader : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:350
     public datum_design_card_reader()
     {
-        name = "Card Reader";
-        desc = "A small magnetic card reader, used for devices that take and transmit holocredits.";
+        name = Tt.datum_design_card_reader.Text;
+        desc = Tt.datum_design_card_reader__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_stock_parts_card_reader);
         departmental_flags = 56;
@@ -13527,8 +13528,8 @@ public partial class datum_design_water_recycler : datum_design
     // tg: code/modules/research/designs/stock_parts_designs.dm:361
     public datum_design_water_recycler()
     {
-        name = "Water Recycler";
-        desc = "A small hydrostatic reclaimer, it takes moisture out of the air and returns it back to the source.";
+        name = Tt.datum_design_water_recycler.Text;
+        desc = Tt.datum_design_water_recycler__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_stock_parts_water_recycler);
         departmental_flags = 48;
@@ -13550,7 +13551,7 @@ public partial class datum_design_fire_extinguisher_advanced : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:7
     public datum_design_fire_extinguisher_advanced()
     {
-        name = "Advanced Fire Extinguisher";
+        name = Tt.datum_design_fire_extinguisher_advanced.Text;
         build_type = 258;
         build_path = typeof(obj_item_extinguisher_advanced_empty);
         departmental_flags = 16;
@@ -13572,8 +13573,8 @@ public partial class datum_design_handdrill : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:17
     public datum_design_handdrill()
     {
-        name = "Hand Drill";
-        desc = "A small electric hand drill with an interchangeable screwdriver and bolt bit.";
+        name = Tt.datum_design_handdrill.Text;
+        desc = Tt.datum_design_handdrill__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_screwdriver_power);
         departmental_flags = 16;
@@ -13595,8 +13596,8 @@ public partial class datum_design_jawsoflife : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:28
     public datum_design_jawsoflife()
     {
-        name = "Jaws of Life";
-        desc = "A small, compact Jaws of Life with an interchangeable pry jaws and cutting jaws.";
+        name = Tt.datum_design_jawsoflife.Text;
+        desc = Tt.datum_design_jawsoflife__desc.Text;
         build_path = typeof(obj_item_crowbar_power);
         build_type = 258;
         departmental_flags = 16;
@@ -13618,8 +13619,8 @@ public partial class datum_design_exwelder : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:39
     public datum_design_exwelder()
     {
-        name = "Experimental Welding Tool";
-        desc = "An experimental welder capable of self-fuel generation.";
+        name = Tt.datum_design_exwelder.Text;
+        desc = Tt.datum_design_exwelder__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weldingtool_experimental);
         departmental_flags = 16;
@@ -13641,8 +13642,8 @@ public partial class datum_design_rangedanalyzer : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:50
     public datum_design_rangedanalyzer()
     {
-        name = "Long-range Gas Analyzer";
-        desc = "An gas analyzer capable of operating at long distance.";
+        name = Tt.datum_design_rangedanalyzer.Text;
+        desc = Tt.datum_design_rangedanalyzer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_analyzer_ranged);
         departmental_flags = 48;
@@ -13664,8 +13665,8 @@ public partial class datum_design_rpd : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:61
     public datum_design_rpd()
     {
-        name = "Rapid Pipe Dispenser (RPD)";
-        desc = "A tool that can rapidly dispense or disperse any variety of pipe.";
+        name = Tt.datum_design_rpd.Text;
+        desc = Tt.datum_design_rpd__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_pipe_dispenser);
         departmental_flags = 16;
@@ -13687,8 +13688,8 @@ public partial class datum_design_rcd_loaded : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:72
     public datum_design_rcd_loaded()
     {
-        name = "Rapid Construction Device (RCD)";
-        desc = "A tool that can construct and deconstruct walls, airlocks and floors on the fly.";
+        name = Tt.datum_design_rcd_loaded.Text;
+        desc = Tt.datum_design_rcd_loaded__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_construction_rcd_loaded);
         departmental_flags = 16;
@@ -13711,8 +13712,8 @@ public partial class datum_design_rtd_loaded : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:86
     public datum_design_rtd_loaded()
     {
-        name = "Rapid Tiling Device (RTD)";
-        desc = "A tool that can lay or destroy floor tiles on the fly.";
+        name = Tt.datum_design_rtd_loaded.Text;
+        desc = Tt.datum_design_rtd_loaded__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_construction_rtd_loaded);
         departmental_flags = 16;
@@ -13734,8 +13735,8 @@ public partial class datum_design_rcd_ammo : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:97
     public datum_design_rcd_ammo()
     {
-        name = "RCD Matter Cartridge";
-        desc = "A more compact and efficient method of reloading the RCD with new matter.";
+        name = Tt.datum_design_rcd_ammo.Text;
+        desc = Tt.datum_design_rcd_ammo__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rcd_ammo);
         departmental_flags = 16;
@@ -13768,8 +13769,8 @@ public partial class datum_design_rcd_upgrade_frames : datum_design_rcd_upgrade
     // tg: code/modules/research/designs/tool_designs.dm:111
     public datum_design_rcd_upgrade_frames()
     {
-        name = "RCD frames designs upgrade";
-        desc = "Adds computer and machine frame designs to the RCD.";
+        name = Tt.datum_design_rcd_upgrade_frames.Text;
+        desc = Tt.datum_design_rcd_upgrade_frames__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rcd_upgrade_frames);
         departmental_flags = 16;
@@ -13791,8 +13792,8 @@ public partial class datum_design_rcd_upgrade_simple_circuits : datum_design_rcd
     // tg: code/modules/research/designs/tool_designs.dm:122
     public datum_design_rcd_upgrade_simple_circuits()
     {
-        name = "RCD simple circuits designs upgrade";
-        desc = "Adds the ability to produce simple circuits using the RCD.";
+        name = Tt.datum_design_rcd_upgrade_simple_circuits.Text;
+        desc = Tt.datum_design_rcd_upgrade_simple_circuits__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rcd_upgrade_simple_circuits);
         departmental_flags = 16;
@@ -13814,8 +13815,8 @@ public partial class datum_design_rcd_upgrade_anti_interrupt : datum_design_rcd_
     // tg: code/modules/research/designs/tool_designs.dm:133
     public datum_design_rcd_upgrade_anti_interrupt()
     {
-        name = "RCD anti disruption designs upgrade";
-        desc = "Prevents interruption of RCD construction and deconstruction.";
+        name = Tt.datum_design_rcd_upgrade_anti_interrupt.Text;
+        desc = Tt.datum_design_rcd_upgrade_anti_interrupt__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rcd_upgrade_anti_interrupt);
         departmental_flags = 16;
@@ -13837,8 +13838,8 @@ public partial class datum_design_rcd_upgrade_cooling : datum_design_rcd_upgrade
     // tg: code/modules/research/designs/tool_designs.dm:149
     public datum_design_rcd_upgrade_cooling()
     {
-        name = "RCD cooling upgrade";
-        desc = "Allows the RCD to more quickly perform multiple actions at once.";
+        name = Tt.datum_design_rcd_upgrade_cooling.Text;
+        desc = Tt.datum_design_rcd_upgrade_cooling__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rcd_upgrade_cooling);
         departmental_flags = 16;
@@ -13860,8 +13861,8 @@ public partial class datum_design_rcd_upgrade_furnishing : datum_design_rcd_upgr
     // tg: code/modules/research/designs/tool_designs.dm:164
     public datum_design_rcd_upgrade_furnishing()
     {
-        name = "RCD furnishing upgrade";
-        desc = "Adds the ability to furnish areas using the RCD.";
+        name = Tt.datum_design_rcd_upgrade_furnishing.Text;
+        desc = Tt.datum_design_rcd_upgrade_furnishing__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rcd_upgrade_furnishing);
         departmental_flags = 16;
@@ -13883,8 +13884,8 @@ public partial class datum_design_rcd_upgrade_silo_link : datum_design_rcd_upgra
     // tg: code/modules/research/designs/tool_designs.dm:175
     public datum_design_rcd_upgrade_silo_link()
     {
-        name = "Advanced RCD silo link upgrade";
-        desc = "Upgrades the RCD to be able to pull materials from the ore silo. The RCD must be linked to the silo using a multitool before it will function.";
+        name = Tt.datum_design_rcd_upgrade_silo_link.Text;
+        desc = Tt.datum_design_rcd_upgrade_silo_link__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rcd_upgrade_silo_link);
         departmental_flags = 16;
@@ -13917,8 +13918,8 @@ public partial class datum_design_rpd_upgrade_unwrench : datum_design_rpd_upgrad
     // tg: code/modules/research/designs/tool_designs.dm:189
     public datum_design_rpd_upgrade_unwrench()
     {
-        name = "RPD unwrenching upgrade";
-        desc = "Adds reverse wrench mode to the RPD. Attention, due to budget cuts, the mode is hard linked to the destroy mode control button.";
+        name = Tt.datum_design_rpd_upgrade_unwrench.Text;
+        desc = Tt.datum_design_rpd_upgrade_unwrench__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_rpd_upgrade_unwrench);
         departmental_flags = 16;
@@ -13940,8 +13941,8 @@ public partial class datum_design_rld_mini : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:200
     public datum_design_rld_mini()
     {
-        name = "Mini Rapid Light Device (MRLD)";
-        desc = "A tool that can deploy portable and standing lighting orbs and glowsticks.";
+        name = Tt.datum_design_rld_mini.Text;
+        desc = Tt.datum_design_rld_mini__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_construction_rld_mini);
         departmental_flags = 28;
@@ -13963,8 +13964,8 @@ public partial class datum_design_geneshears : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:211
     public datum_design_geneshears()
     {
-        name = "Botanogenetic Plant Shears";
-        desc = "A high tech, high fidelity pair of plant shears, capable of cutting genetic traits out of a plant.";
+        name = Tt.datum_design_geneshears.Text;
+        desc = Tt.datum_design_geneshears__desc.Text;
         build_path = typeof(obj_item_geneshears);
         build_type = 258;
         departmental_flags = 4;
@@ -13986,7 +13987,7 @@ public partial class datum_design_plumbing_rcd_service : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:222
     public datum_design_plumbing_rcd_service()
     {
-        name = "Service Plumbing Constructor";
+        name = Tt.datum_design_plumbing_rcd_service.Text;
         build_type = 258;
         build_path = typeof(obj_item_construction_plumbing_service);
         departmental_flags = 4;
@@ -14008,8 +14009,8 @@ public partial class datum_design_biopsy_tool : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:232
     public datum_design_biopsy_tool()
     {
-        name = "Biopsy Tool";
-        desc = "A tool used to extract tissue samples from organisms for cytological use.";
+        name = Tt.datum_design_biopsy_tool.Text;
+        desc = Tt.datum_design_biopsy_tool__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_biopsy_tool);
         departmental_flags = 32;
@@ -14031,8 +14032,8 @@ public partial class datum_design_alienwrench : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:247
     public datum_design_alienwrench()
     {
-        name = "Alien Wrench";
-        desc = "An advanced wrench obtained through Abductor technology.";
+        name = Tt.datum_design_alienwrench.Text;
+        desc = Tt.datum_design_alienwrench__desc.Text;
         build_path = typeof(obj_item_wrench_abductor);
         build_type = 258;
         departmental_flags = 16;
@@ -14054,8 +14055,8 @@ public partial class datum_design_alienwirecutters : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:258
     public datum_design_alienwirecutters()
     {
-        name = "Alien Wirecutters";
-        desc = "Advanced wirecutters obtained through Abductor technology.";
+        name = Tt.datum_design_alienwirecutters.Text;
+        desc = Tt.datum_design_alienwirecutters__desc.Text;
         build_path = typeof(obj_item_wirecutters_abductor);
         build_type = 258;
         departmental_flags = 16;
@@ -14077,8 +14078,8 @@ public partial class datum_design_alienscrewdriver : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:269
     public datum_design_alienscrewdriver()
     {
-        name = "Alien Screwdriver";
-        desc = "An advanced screwdriver obtained through Abductor technology.";
+        name = Tt.datum_design_alienscrewdriver.Text;
+        desc = Tt.datum_design_alienscrewdriver__desc.Text;
         build_path = typeof(obj_item_screwdriver_abductor);
         build_type = 258;
         departmental_flags = 16;
@@ -14100,8 +14101,8 @@ public partial class datum_design_aliencrowbar : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:280
     public datum_design_aliencrowbar()
     {
-        name = "Alien Crowbar";
-        desc = "An advanced crowbar obtained through Abductor technology.";
+        name = Tt.datum_design_aliencrowbar.Text;
+        desc = Tt.datum_design_aliencrowbar__desc.Text;
         build_path = typeof(obj_item_crowbar_abductor);
         build_type = 258;
         departmental_flags = 16;
@@ -14123,8 +14124,8 @@ public partial class datum_design_alienwelder : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:291
     public datum_design_alienwelder()
     {
-        name = "Alien Welding Tool";
-        desc = "An advanced welding tool obtained through Abductor technology.";
+        name = Tt.datum_design_alienwelder.Text;
+        desc = Tt.datum_design_alienwelder__desc.Text;
         build_path = typeof(obj_item_weldingtool_abductor);
         build_type = 258;
         departmental_flags = 16;
@@ -14146,8 +14147,8 @@ public partial class datum_design_alienmultitool : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:302
     public datum_design_alienmultitool()
     {
-        name = "Alien Multitool";
-        desc = "An advanced multitool obtained through Abductor technology.";
+        name = Tt.datum_design_alienmultitool.Text;
+        desc = Tt.datum_design_alienmultitool__desc.Text;
         build_path = typeof(obj_item_multitool_abductor);
         build_type = 258;
         departmental_flags = 16;
@@ -14169,8 +14170,8 @@ public partial class datum_design_alienscalpel : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:317
     public datum_design_alienscalpel()
     {
-        name = "Alien Scalpel";
-        desc = "An advanced scalpel obtained through Abductor technology.";
+        name = Tt.datum_design_alienscalpel.Text;
+        desc = Tt.datum_design_alienscalpel__desc.Text;
         build_path = typeof(obj_item_scalpel_alien);
         build_type = 258;
         departmental_flags = 64;
@@ -14192,8 +14193,8 @@ public partial class datum_design_alienhemostat : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:328
     public datum_design_alienhemostat()
     {
-        name = "Alien Hemostat";
-        desc = "An advanced hemostat obtained through Abductor technology.";
+        name = Tt.datum_design_alienhemostat.Text;
+        desc = Tt.datum_design_alienhemostat__desc.Text;
         build_path = typeof(obj_item_hemostat_alien);
         build_type = 258;
         departmental_flags = 64;
@@ -14215,8 +14216,8 @@ public partial class datum_design_alienretractor : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:339
     public datum_design_alienretractor()
     {
-        name = "Alien Retractor";
-        desc = "An advanced retractor obtained through Abductor technology.";
+        name = Tt.datum_design_alienretractor.Text;
+        desc = Tt.datum_design_alienretractor__desc.Text;
         build_path = typeof(obj_item_retractor_alien);
         build_type = 258;
         departmental_flags = 64;
@@ -14238,8 +14239,8 @@ public partial class datum_design_aliensaw : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:350
     public datum_design_aliensaw()
     {
-        name = "Alien Circular Saw";
-        desc = "An advanced surgical saw obtained through Abductor technology.";
+        name = Tt.datum_design_aliensaw.Text;
+        desc = Tt.datum_design_aliensaw__desc.Text;
         build_path = typeof(obj_item_circular_saw_alien);
         build_type = 258;
         departmental_flags = 64;
@@ -14261,8 +14262,8 @@ public partial class datum_design_aliendrill : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:361
     public datum_design_aliendrill()
     {
-        name = "Alien Drill";
-        desc = "An advanced drill obtained through Abductor technology.";
+        name = Tt.datum_design_aliendrill.Text;
+        desc = Tt.datum_design_aliendrill__desc.Text;
         build_path = typeof(obj_item_surgicaldrill_alien);
         build_type = 258;
         departmental_flags = 64;
@@ -14284,8 +14285,8 @@ public partial class datum_design_aliencautery : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:372
     public datum_design_aliencautery()
     {
-        name = "Alien Cautery";
-        desc = "An advanced cautery obtained through Abductor technology.";
+        name = Tt.datum_design_aliencautery.Text;
+        desc = Tt.datum_design_aliencautery__desc.Text;
         build_path = typeof(obj_item_cautery_alien);
         build_type = 258;
         departmental_flags = 64;
@@ -14307,8 +14308,8 @@ public partial class datum_design_wirebrush : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:383
     public datum_design_wirebrush()
     {
-        name = "Wirebrush";
-        desc = "A tool to remove rust from walls.";
+        name = Tt.datum_design_wirebrush.Text;
+        desc = Tt.datum_design_wirebrush__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_wirebrush);
         departmental_flags = 4;
@@ -14330,8 +14331,8 @@ public partial class datum_design_bolter_wrench : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:396
     public datum_design_bolter_wrench()
     {
-        name = "Bolter Wrench";
-        desc = "A wrench that can unbolt airlocks regardless of power status.";
+        name = Tt.datum_design_bolter_wrench.Text;
+        desc = Tt.datum_design_bolter_wrench__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_wrench_bolter);
         departmental_flags = 16;
@@ -14353,8 +14354,8 @@ public partial class datum_design_shuttle_blueprints : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:407
     public datum_design_shuttle_blueprints()
     {
-        name = "Shuttle Blueprints";
-        desc = "A set of blueprints that aid in the construction of shuttles.";
+        name = Tt.datum_design_shuttle_blueprints.Text;
+        desc = Tt.datum_design_shuttle_blueprints__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_shuttle_blueprints);
         departmental_flags = 56;
@@ -14376,8 +14377,8 @@ public partial class datum_design_shuttle_remote : datum_design
     // tg: code/modules/research/designs/tool_designs.dm:416
     public datum_design_shuttle_remote()
     {
-        name = "Shuttle Remote Control";
-        desc = "A remote which can send away or try to dock shuttles once linked to a navigation console.";
+        name = Tt.datum_design_shuttle_remote.Text;
+        desc = Tt.datum_design_shuttle_remote__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_shuttle_remote);
         departmental_flags = 56;
@@ -14399,7 +14400,7 @@ public partial class datum_design_c38 : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:24
     public datum_design_c38()
     {
-        name = "Speed Loader (.38) (Lethal)";
+        name = Tt.datum_design_c38.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_box_speedloader_c38);
         departmental_flags = 1;
@@ -14440,8 +14441,8 @@ public partial class datum_design_c38_trac : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:13
     public datum_design_c38_trac()
     {
-        name = "Speed Loader (.38 TRAC) (Less Lethal)";
-        desc = "Designed to quickly reload revolvers. TRAC bullets embed a tracking implant within the target's body. The implant's signal is incompatible with teleporters.";
+        name = Tt.datum_design_c38_trac.Text;
+        desc = Tt.datum_design_c38_trac__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_speedloader_c38_trac);
         departmental_flags = 1;
@@ -14463,8 +14464,8 @@ public partial class datum_design_c38_hotshot : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:28
     public datum_design_c38_hotshot()
     {
-        name = "Speed Loader (.38 Hot Shot) (Very Lethal)";
-        desc = "Designed to quickly reload revolvers. Hot Shot bullets contain an incendiary payload.";
+        name = Tt.datum_design_c38_hotshot.Text;
+        desc = Tt.datum_design_c38_hotshot__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_speedloader_c38_hotshot);
         departmental_flags = 1;
@@ -14486,8 +14487,8 @@ public partial class datum_design_c38_iceblox : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:42
     public datum_design_c38_iceblox()
     {
-        name = "Speed Loader (.38 Iceblox) (Lethal/Very Lethal (Lizardpeople))";
-        desc = "Designed to quickly reload revolvers. Iceblox bullets contain a cryogenic payload.";
+        name = Tt.datum_design_c38_iceblox.Text;
+        desc = Tt.datum_design_c38_iceblox__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_speedloader_c38_iceblox);
         departmental_flags = 1;
@@ -14509,8 +14510,8 @@ public partial class datum_design_c38_rubber : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:56
     public datum_design_c38_rubber()
     {
-        name = "Speed Loader (.38 Rubber) (Less Lethal)";
-        desc = "Designed to quickly reload revolvers. Rubber bullets are bouncy and less-than-lethal.";
+        name = Tt.datum_design_c38_rubber.Text;
+        desc = Tt.datum_design_c38_rubber__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_speedloader_c38_match_bouncy);
         departmental_flags = 1;
@@ -14532,8 +14533,8 @@ public partial class datum_design_c38_true : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:67
     public datum_design_c38_true()
     {
-        name = "Speedloader (.38 True Strike) (Lethal)";
-        desc = "Designed to quickly reload revolvers. Bullets bounce towards new targets with surprising accuracy and can strike through armored target";
+        name = Tt.datum_design_c38_true.Text;
+        desc = Tt.datum_design_c38_true__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_speedloader_c38_true);
         departmental_flags = 1;
@@ -14555,8 +14556,8 @@ public partial class datum_design_c38_flare : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:81
     public datum_design_c38_flare()
     {
-        name = "Speedloader (.38 Flare) (VERY Lethal)";
-        desc = "Designed to quickly reload revolvers. Flare casings launch a concentrated particle beam towards a target, lighting them up for everyone to see.";
+        name = Tt.datum_design_c38_flare.Text;
+        desc = Tt.datum_design_c38_flare__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_speedloader_c38_flare);
         departmental_flags = 1;
@@ -14578,8 +14579,8 @@ public partial class datum_design_c38_mag : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:96
     public datum_design_c38_mag()
     {
-        name = "Magazine (.38) (Lethal)";
-        desc = "Designed to tactically reload a NT BR-38 Battle Rifle. Less powerful by design, guns chambered in .38 caliber rounds are still quite popular for use by police forces, private security firms and organizations unable to access energy-based nonlethal weaponry. The lower (relative) penetrative power is useful for preventing potential hull damage aboard space stations and shuttles.";
+        name = Tt.datum_design_c38_mag.Text;
+        desc = Tt.datum_design_c38_mag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_m38);
         departmental_flags = 1;
@@ -14601,8 +14602,8 @@ public partial class datum_design_c38_trac_mag : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:112
     public datum_design_c38_trac_mag()
     {
-        name = "Magazine (.38 TRAC) (Less Lethal)";
-        desc = "Designed to tactically reload a NT BR-38 Battle Rifle. TRAC bullets embed a tracking implant within the target's body. The implant's signal is incompatible with teleporters.";
+        name = Tt.datum_design_c38_trac_mag.Text;
+        desc = Tt.datum_design_c38_trac_mag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_m38_trac);
         departmental_flags = 1;
@@ -14624,8 +14625,8 @@ public partial class datum_design_c38_hotshot_mag : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:128
     public datum_design_c38_hotshot_mag()
     {
-        name = "Magazine (.38 Hot Shot) (Very Lethal)";
-        desc = "Designed to tactically reload a NT BR-38 Battle Rifle. Hot Shot bullets contain an incendiary payload.";
+        name = Tt.datum_design_c38_hotshot_mag.Text;
+        desc = Tt.datum_design_c38_hotshot_mag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_m38_hotshot);
         departmental_flags = 1;
@@ -14647,8 +14648,8 @@ public partial class datum_design_c38_iceblox_mag : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:143
     public datum_design_c38_iceblox_mag()
     {
-        name = "Magazine (.38 Iceblox) (Lethal/Very Lethal (Lizardpeople))";
-        desc = "Designed to tactically reload a NT BR-38 Battle Rifle. Iceblox bullets contain a cryogenic payload.";
+        name = Tt.datum_design_c38_iceblox_mag.Text;
+        desc = Tt.datum_design_c38_iceblox_mag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_m38_iceblox);
         departmental_flags = 1;
@@ -14670,8 +14671,8 @@ public partial class datum_design_c38_rubber_mag : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:158
     public datum_design_c38_rubber_mag()
     {
-        name = "Magazine (.38 Rubber) (Less Lethal)";
-        desc = "Designed to tactically reload a NT BR-38 Battle Rifle. Rubber bullets are bouncy and less-than-lethal.";
+        name = Tt.datum_design_c38_rubber_mag.Text;
+        desc = Tt.datum_design_c38_rubber_mag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_m38_match_bouncy);
         departmental_flags = 1;
@@ -14693,8 +14694,8 @@ public partial class datum_design_c38_true_mag : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:172
     public datum_design_c38_true_mag()
     {
-        name = "Magazine (.38 True Strike) (Lethal)";
-        desc = "Designed to tactically reload a NT BR-38 Battle Rifle. Bullets bounce towards new targets with surprising accuracy and can strike through armored target";
+        name = Tt.datum_design_c38_true_mag.Text;
+        desc = Tt.datum_design_c38_true_mag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_m38_true);
         departmental_flags = 1;
@@ -14716,8 +14717,8 @@ public partial class datum_design_c38_flare_mag : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:187
     public datum_design_c38_flare_mag()
     {
-        name = "Magazine (.38 Flare) (VERY Lethal)";
-        desc = "Designed to tactically reload a NT BR-38 Battle Rifle. Flare casings launch a concentrated particle beam towards a target, lighting them up for everyone to see.";
+        name = Tt.datum_design_c38_flare_mag.Text;
+        desc = Tt.datum_design_c38_flare_mag__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_m38_flare);
         departmental_flags = 1;
@@ -14739,7 +14740,7 @@ public partial class datum_design_rubbershot : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:13
     public datum_design_rubbershot()
     {
-        name = "Rubber Shot (Less Lethal)";
+        name = Tt.datum_design_rubbershot.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_shotgun_rubbershot);
         departmental_flags = 1;
@@ -14761,7 +14762,7 @@ public partial class datum_design_rubbershot_sec : datum_design_rubbershot
     // tg: code/modules/research/designs/weapon_designs.dm:204
     public datum_design_rubbershot_sec()
     {
-        desc = "Rubbershot shotgun shells. Fires a cloud of pellets. Rubber bullets are bouncy and less-than-lethal.";
+        desc = Tt.datum_design_rubbershot_sec__desc.Text;
         build_type = 258;
         departmental_flags = 1;
     }
@@ -14781,7 +14782,7 @@ public partial class datum_design_beanbag_slug : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:2
     public datum_design_beanbag_slug()
     {
-        name = "Beanbag Slug (Less Lethal)";
+        name = Tt.datum_design_beanbag_slug.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_shotgun_beanbag);
         departmental_flags = 1;
@@ -14803,7 +14804,7 @@ public partial class datum_design_beanbag_slug_sec : datum_design_beanbag_slug
     // tg: code/modules/research/designs/weapon_designs.dm:212
     public datum_design_beanbag_slug_sec()
     {
-        desc = "Beanbag slug shotgun shells. Fires a single slug (a beanbag). Less-than-lethal.";
+        desc = Tt.datum_design_beanbag_slug_sec__desc.Text;
         build_type = 258;
         departmental_flags = 1;
     }
@@ -14823,7 +14824,7 @@ public partial class datum_design_shotgun_dart : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:119
     public datum_design_shotgun_dart()
     {
-        name = "Shotgun Dart (Lethal)";
+        name = Tt.datum_design_shotgun_dart.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_shotgun_dart);
         departmental_flags = 1;
@@ -14845,7 +14846,7 @@ public partial class datum_design_shotgun_dart_sec : datum_design_shotgun_dart
     // tg: code/modules/research/designs/weapon_designs.dm:220
     public datum_design_shotgun_dart_sec()
     {
-        desc = "Dart shotgun shells. Fires a single projectile (a dart). Can be filled with chemicals, which it injects upon striking a target. Otherwise, very weak.";
+        desc = Tt.datum_design_shotgun_dart_sec__desc.Text;
         build_type = 258;
         departmental_flags = 1;
     }
@@ -14865,7 +14866,7 @@ public partial class datum_design_incendiary_slug : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:130
     public datum_design_incendiary_slug()
     {
-        name = "Incendiary Slug (Lethal)";
+        name = Tt.datum_design_incendiary_slug.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_shotgun_incendiary);
         departmental_flags = 1;
@@ -14887,7 +14888,7 @@ public partial class datum_design_incendiary_slug_sec : datum_design_incendiary_
     // tg: code/modules/research/designs/weapon_designs.dm:229
     public datum_design_incendiary_slug_sec()
     {
-        desc = "Dart shotgun shells. Fires a single slug. Ignites a target upon hit, and leaves a trail of fire as it flies through the air. Very user unfriendly, but effective.";
+        desc = Tt.datum_design_incendiary_slug_sec__desc.Text;
         build_type = 258;
         departmental_flags = 1;
     }
@@ -14907,8 +14908,8 @@ public partial class datum_design_mag_autorifle : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:238
     public datum_design_mag_autorifle()
     {
-        name = "WT-550 Autorifle Magazine (4.6x30mm) (Lethal)";
-        desc = "A 20 round magazine for the out of date WT-550 Autorifle.";
+        name = Tt.datum_design_mag_autorifle.Text;
+        desc = Tt.datum_design_mag_autorifle__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_box_magazine_wt550m9);
         departmental_flags = 1;
@@ -14930,8 +14931,8 @@ public partial class datum_design_mag_autorifle_ap_mag : datum_design_mag_autori
     // tg: code/modules/research/designs/weapon_designs.dm:249
     public datum_design_mag_autorifle_ap_mag()
     {
-        name = "WT-550 Autorifle Armour Piercing Magazine (4.6x30mm AP) (Lethal)";
-        desc = "A 20 round armour piercing magazine for the out of date WT-550 Autorifle.";
+        name = Tt.datum_design_mag_autorifle_ap_mag.Text;
+        desc = Tt.datum_design_mag_autorifle_ap_mag__desc.Text;
         build_path = typeof(obj_item_ammo_box_magazine_wt550m9_wtap);
         departmental_flags = 1;
     }
@@ -14951,8 +14952,8 @@ public partial class datum_design_mag_autorifle_ic_mag : datum_design_mag_autori
     // tg: code/modules/research/designs/weapon_designs.dm:256
     public datum_design_mag_autorifle_ic_mag()
     {
-        name = "WT-550 Autorifle Incendiary Magazine (4.6x30mm IC) (Lethal/Highly Destructive)";
-        desc = "A 20 round armour piercing magazine for the out of date WT-550 Autorifle.";
+        name = Tt.datum_design_mag_autorifle_ic_mag.Text;
+        desc = Tt.datum_design_mag_autorifle_ic_mag__desc.Text;
         build_path = typeof(obj_item_ammo_box_magazine_wt550m9_wtic);
         departmental_flags = 1;
     }
@@ -14972,8 +14973,8 @@ public partial class datum_design_pin_testing : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:263
     public datum_design_pin_testing()
     {
-        name = "Test-Range Firing Pin";
-        desc = "This safety firing pin allows firearms to be operated within proximity to a firing range.";
+        name = Tt.datum_design_pin_testing.Text;
+        desc = Tt.datum_design_pin_testing__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_firing_pin_test_range);
         departmental_flags = 1;
@@ -14995,8 +14996,8 @@ public partial class datum_design_pin_mindshield : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:274
     public datum_design_pin_mindshield()
     {
-        name = "Mindshield Firing Pin";
-        desc = "This is a security firing pin which only authorizes users who are mindshield-implanted.";
+        name = Tt.datum_design_pin_mindshield.Text;
+        desc = Tt.datum_design_pin_mindshield__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_firing_pin_implant_mindshield);
         departmental_flags = 1;
@@ -15018,8 +15019,8 @@ public partial class datum_design_pin_explorer : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:285
     public datum_design_pin_explorer()
     {
-        name = "Outback Firing Pin";
-        desc = "This firing pin only shoots while ya ain't on station, fair dinkum!";
+        name = Tt.datum_design_pin_explorer.Text;
+        desc = Tt.datum_design_pin_explorer__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_firing_pin_explorer);
         departmental_flags = 1;
@@ -15041,8 +15042,8 @@ public partial class datum_design_stunrevolver : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:296
     public datum_design_stunrevolver()
     {
-        name = "Tesla Cannon Part Kit (Lethal)";
-        desc = "The kit for a high-tech cannon that fires internal, reusable bolt cartridges in a revolving cylinder. The cartridges can be recharged using conventional rechargers.";
+        name = Tt.datum_design_stunrevolver.Text;
+        desc = Tt.datum_design_stunrevolver__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_tesla);
         departmental_flags = 1;
@@ -15064,8 +15065,8 @@ public partial class datum_design_nuclear_gun : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:307
     public datum_design_nuclear_gun()
     {
-        name = "Advanced Energy Gun Part Kit (Lethal/Nonlethal)";
-        desc = "The kit for an energy gun with an experimental miniaturized reactor.";
+        name = Tt.datum_design_nuclear_gun.Text;
+        desc = Tt.datum_design_nuclear_gun__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_nuclear);
         departmental_flags = 1;
@@ -15087,8 +15088,8 @@ public partial class datum_design_tele_shield : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:318
     public datum_design_tele_shield()
     {
-        name = "Telescopic Riot Shield";
-        desc = "An advanced riot shield made of lightweight materials that collapses for easy storage.";
+        name = Tt.datum_design_tele_shield.Text;
+        desc = Tt.datum_design_tele_shield__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_shield_riot_tele);
         departmental_flags = 1;
@@ -15110,8 +15111,8 @@ public partial class datum_design_ballistic_shield : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:329
     public datum_design_ballistic_shield()
     {
-        name = "Ballistic Shield";
-        desc = "A heavy shield designed for blocking projectiles, weaker to melee.";
+        name = Tt.datum_design_ballistic_shield.Text;
+        desc = Tt.datum_design_ballistic_shield__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_shield_ballistic);
         departmental_flags = 1;
@@ -15133,8 +15134,8 @@ public partial class datum_design_beamrifle : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:340
     public datum_design_beamrifle()
     {
-        name = "Event Horizon Anti-Existential Beam Rifle Part Kit (DOOMSDAY DEVICE)";
-        desc = "The kit that produces a weapon made to end your foes on an existential level. Why the fuck can you make this?";
+        name = Tt.datum_design_beamrifle.Text;
+        desc = Tt.datum_design_beamrifle__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_beam_rifle);
         departmental_flags = 1;
@@ -15156,8 +15157,8 @@ public partial class datum_design_rapidsyringe : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:351
     public datum_design_rapidsyringe()
     {
-        name = "Rapid Syringe Gun";
-        desc = "A gun that fires many syringes.";
+        name = Tt.datum_design_rapidsyringe.Text;
+        desc = Tt.datum_design_rapidsyringe__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_gun_syringe_rapidsyringe);
         departmental_flags = 64;
@@ -15179,8 +15180,8 @@ public partial class datum_design_temp_gun : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:362
     public datum_design_temp_gun()
     {
-        name = "Temperature Gun Part Kit (Less Lethal/Very Lethal (Lizardpeople))";
-        desc = "A gun that shoots temperature bullet energythings to change temperature.";
+        name = Tt.datum_design_temp_gun.Text;
+        desc = Tt.datum_design_temp_gun__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_temperature);
         departmental_flags = 1;
@@ -15202,8 +15203,8 @@ public partial class datum_design_flora_gun : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:373
     public datum_design_flora_gun()
     {
-        name = "Floral Somatoray";
-        desc = "A tool that discharges controlled radiation which induces mutation in plant cells. Harmless to other organic life.";
+        name = Tt.datum_design_flora_gun.Text;
+        desc = Tt.datum_design_flora_gun__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_gun_energy_floragun);
         departmental_flags = 4;
@@ -15225,8 +15226,8 @@ public partial class datum_design_large_grenade : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:384
     public datum_design_large_grenade()
     {
-        name = "Large Grenade Casing";
-        desc = "A grenade that affects a larger area and use larger containers.";
+        name = Tt.datum_design_large_grenade.Text;
+        desc = Tt.datum_design_large_grenade__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_grenade_chem_grenade_large);
         departmental_flags = 64;
@@ -15248,8 +15249,8 @@ public partial class datum_design_pyro_grenade : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:395
     public datum_design_pyro_grenade()
     {
-        name = "Pyro Grenade Casing";
-        desc = "An advanced grenade that is able to self ignite its mixture.";
+        name = Tt.datum_design_pyro_grenade.Text;
+        desc = Tt.datum_design_pyro_grenade__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_grenade_chem_grenade_pyro);
         departmental_flags = 64;
@@ -15271,8 +15272,8 @@ public partial class datum_design_cryo_grenade : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:406
     public datum_design_cryo_grenade()
     {
-        name = "Cryo Grenade Casing";
-        desc = "An advanced grenade that rapidly cools its contents upon detonation.";
+        name = Tt.datum_design_cryo_grenade.Text;
+        desc = Tt.datum_design_cryo_grenade__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_grenade_chem_grenade_cryo);
         departmental_flags = 64;
@@ -15294,8 +15295,8 @@ public partial class datum_design_adv_grenade : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:417
     public datum_design_adv_grenade()
     {
-        name = "Advanced Release Grenade Casing";
-        desc = "An advanced grenade that can be detonated several times, best used with a repeating igniter.";
+        name = Tt.datum_design_adv_grenade.Text;
+        desc = Tt.datum_design_adv_grenade__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_grenade_chem_grenade_adv_release);
         departmental_flags = 64;
@@ -15317,8 +15318,8 @@ public partial class datum_design_xray : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:428
     public datum_design_xray()
     {
-        name = "X-ray Laser Gun Part Kit (Lethal)";
-        desc = "Not quite as menacing as it sounds";
+        name = Tt.datum_design_xray.Text;
+        desc = Tt.datum_design_xray__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_xray);
         departmental_flags = 1;
@@ -15340,8 +15341,8 @@ public partial class datum_design_ioncarbine : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:439
     public datum_design_ioncarbine()
     {
-        name = "Ion Carbine Part Kit (Nonlethal/Highly Destructive/Lethal (Silicons))";
-        desc = "How to Dismantle a Cyborg: The Gun.";
+        name = Tt.datum_design_ioncarbine.Text;
+        desc = Tt.datum_design_ioncarbine__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_ion);
         departmental_flags = 1;
@@ -15363,8 +15364,8 @@ public partial class datum_design_wormhole_projector : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:450
     public datum_design_wormhole_projector()
     {
-        name = "Bluespace Wormhole Projector";
-        desc = "A projector that emits high density quantum-coupled bluespace beams. Requires a bluespace anomaly core to function.";
+        name = Tt.datum_design_wormhole_projector.Text;
+        desc = Tt.datum_design_wormhole_projector__desc.Text;
         build_type = 2;
         build_path = typeof(obj_item_gun_energy_wormhole_projector);
         departmental_flags = 32;
@@ -15386,8 +15387,8 @@ public partial class datum_design_lasershell : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:461
     public datum_design_lasershell()
     {
-        name = "Scatter Laser Shotgun Shell (Lethal)";
-        desc = "A high-tech shotgun shell which houses an internal capacitor and laser focusing crystal inside of a shell casing. Able to be fired from conventional ballistic shotguns with minimal rifling degradation. Also leaves most targets covered in grotesque burns.";
+        name = Tt.datum_design_lasershell.Text;
+        desc = Tt.datum_design_lasershell__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_casing_shotgun_scatterlaser);
         departmental_flags = 1;
@@ -15409,8 +15410,8 @@ public partial class datum_design_techshell : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:474
     public datum_design_techshell()
     {
-        name = "Unloaded Technological Shotshell";
-        desc = "A high-tech shotgun shell which can be crafted into more advanced shells to produce unique effects. Does nothing on its own.";
+        name = Tt.datum_design_techshell.Text;
+        desc = Tt.datum_design_techshell__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_casing_shotgun_techshell);
         departmental_flags = 1;
@@ -15432,8 +15433,8 @@ public partial class datum_design_flechette : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:486
     public datum_design_flechette()
     {
-        name = "Flechette Shotgun Shell (Lethal)";
-        desc = "A shotgun casing filled with small metal darts. Pokes many tiny holes into meat and kevlar alike. Useful for turning someone's insides into outsides.";
+        name = Tt.datum_design_flechette.Text;
+        desc = Tt.datum_design_flechette__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_casing_shotgun_flechette);
         departmental_flags = 1;
@@ -15455,8 +15456,8 @@ public partial class datum_design_donkflechette : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:498
     public datum_design_donkflechette()
     {
-        name = "Donk Co. 'Donk Spike' Flechette Shotgun Shell (Lethal)";
-        desc = "A shotgun casing filled with small plastic darts. That's right, plastic. Do you really think plastic is that scary? Sure, it would hurt to be shot by this, but is it really going to do that much damage? You decide, pal, I'm not your mother. I'm just a computer.";
+        name = Tt.datum_design_donkflechette.Text;
+        desc = Tt.datum_design_donkflechette__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_ammo_casing_shotgun_flechette_donk);
         departmental_flags = 1;
@@ -15478,8 +15479,8 @@ public partial class datum_design_tear_gas_40mm : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:510
     public datum_design_tear_gas_40mm()
     {
-        name = "40mm Tear Gas Grenade Shell (Less Lethal)";
-        desc = "Looking to stop a riot or put down those damn space hippies in their beat up space caravan? We've got the grenade for you!";
+        name = Tt.datum_design_tear_gas_40mm.Text;
+        desc = Tt.datum_design_tear_gas_40mm__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_a40mm_tear_gas);
     }
@@ -15500,8 +15501,8 @@ public partial class datum_design_rubber_40mm : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:520
     public datum_design_rubber_40mm()
     {
-        name = "40mm Rubber Shell (Less Lethal)";
-        desc = "Launch a rubber puck straight into an assistant's head at high velocities today!";
+        name = Tt.datum_design_rubber_40mm.Text;
+        desc = Tt.datum_design_rubber_40mm__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_a40mm_rubber);
     }
@@ -15522,8 +15523,8 @@ public partial class datum_design_suppressor : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:530
     public datum_design_suppressor()
     {
-        name = "Suppressor";
-        desc = "A reverse-engineered suppressor that fits on most small arms with threaded barrels.";
+        name = Tt.datum_design_suppressor.Text;
+        desc = Tt.datum_design_suppressor__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_suppressor);
         departmental_flags = 1;
@@ -15545,8 +15546,8 @@ public partial class datum_design_gravitygun : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:541
     public datum_design_gravitygun()
     {
-        name = "One-point Gravitational Manipulator";
-        desc = "A multi-mode device that blasts one-point bluespace-gravitational bolts that locally distort gravity. Requires a gravitational anomaly core to function.";
+        name = Tt.datum_design_gravitygun.Text;
+        desc = Tt.datum_design_gravitygun__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_gun_energy_gravity_gun);
         departmental_flags = 32;
@@ -15568,8 +15569,8 @@ public partial class datum_design_largecrossbow : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:552
     public datum_design_largecrossbow()
     {
-        name = "Energy Crossbow Part Kit (Less Lethal/Contraband)";
-        desc = "A kit to reverse-engineer a proto-kinetic accelerator into an energy crossbow, favored by syndicate infiltration teams and carp hunters.";
+        name = Tt.datum_design_largecrossbow.Text;
+        desc = Tt.datum_design_largecrossbow__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_ebow);
         departmental_flags = 1;
@@ -15591,8 +15592,8 @@ public partial class datum_design_cleric_mace : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:563
     public datum_design_cleric_mace()
     {
-        name = "Cleric Mace";
-        desc = "A mace fit for a cleric. Useful for bypassing plate armor, but too bulky for much else.";
+        name = Tt.datum_design_cleric_mace.Text;
+        desc = Tt.datum_design_cleric_mace__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_melee_cleric_mace);
     }
@@ -15613,8 +15614,8 @@ public partial class datum_design_liberator_gun : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:571
     public datum_design_liberator_gun()
     {
-        name = "The Liberator";
-        desc = "A dirt cheap 3D printed gun. Only holds one bullet, and is infamous for sometimes exploding on it's user.";
+        name = Tt.datum_design_liberator_gun.Text;
+        desc = Tt.datum_design_liberator_gun__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_gun_ballistic_automatic_pistol_doohickey);
     }
@@ -15635,8 +15636,8 @@ public partial class datum_design_stun_boomerang : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:579
     public datum_design_stun_boomerang()
     {
-        name = "OZtek Boomerang";
-        desc = "Uses reverse flow gravitodynamics to flip its personal gravity back to the thrower mid-flight. Also functions similar to a stun baton.";
+        name = Tt.datum_design_stun_boomerang.Text;
+        desc = Tt.datum_design_stun_boomerang__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_melee_baton_security_boomerang);
         departmental_flags = 1;
@@ -15658,8 +15659,8 @@ public partial class datum_design_photon_cannon : datum_design
     // tg: code/modules/research/designs/weapon_designs.dm:590
     public datum_design_photon_cannon()
     {
-        name = "Photon Cannon Part Kit (Nonlethal)";
-        desc = "A kit to reverse-engineer a photon cannon, a weapon that generates a shortly-lived miniature sun. Technically brightens up the room, effectively blinds everyone in it. Requires a flux anomaly core to finish.";
+        name = Tt.datum_design_photon_cannon.Text;
+        desc = Tt.datum_design_photon_cannon__desc.Text;
         build_type = 258;
         build_path = typeof(obj_item_weaponcrafting_gunkit_photon);
         departmental_flags = 1;
@@ -15681,7 +15682,7 @@ public partial class datum_design_solar : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:2
     public datum_design_solar()
     {
-        name = "Solar Panel Frame";
+        name = Tt.datum_design_solar.Text;
         build_type = 262;
         build_path = typeof(obj_item_solar_assembly);
         departmental_flags = 16;
@@ -15703,7 +15704,7 @@ public partial class datum_design_tracker_electronics : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:13
     public datum_design_tracker_electronics()
     {
-        name = "Solar Tracking Electronics";
+        name = Tt.datum_design_tracker_electronics.Text;
         build_type = 262;
         build_path = typeof(obj_item_electronics_tracker);
         departmental_flags = 16;
@@ -15725,7 +15726,7 @@ public partial class datum_design_control : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:24
     public datum_design_control()
     {
-        name = "Blast Door Controller";
+        name = Tt.datum_design_control.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_control_blast_door);
         departmental_flags = 16;
@@ -15747,7 +15748,7 @@ public partial class datum_design_ignition_control : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:35
     public datum_design_ignition_control()
     {
-        name = "Ignition Switch Controller";
+        name = Tt.datum_design_ignition_control.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_control_igniter);
         departmental_flags = 16;
@@ -15769,7 +15770,7 @@ public partial class datum_design_custom_vendor_refill : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:46
     public datum_design_custom_vendor_refill()
     {
-        name = "Custom Vendor Refill";
+        name = Tt.datum_design_custom_vendor_refill.Text;
         build_type = 262;
         build_path = typeof(obj_item_vending_refill_custom);
         departmental_flags = 16;
@@ -15791,7 +15792,7 @@ public partial class datum_design_miniature_power_cell : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:58
     public datum_design_miniature_power_cell()
     {
-        name = "Light Fixture Battery";
+        name = Tt.datum_design_miniature_power_cell.Text;
         build_type = 262;
         build_path = typeof(obj_item_stock_parts_power_store_cell_emergency_light);
         departmental_flags = 16;
@@ -15813,7 +15814,7 @@ public partial class datum_design_geiger : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:69
     public datum_design_geiger()
     {
-        name = "Geiger Counter";
+        name = Tt.datum_design_geiger.Text;
         build_type = 262;
         build_path = typeof(obj_item_geiger_counter);
         departmental_flags = 16;
@@ -15835,7 +15836,7 @@ public partial class datum_design_large_welding_tool : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:80
     public datum_design_large_welding_tool()
     {
-        name = "Industrial Welding Tool";
+        name = Tt.datum_design_large_welding_tool.Text;
         build_type = 262;
         build_path = typeof(obj_item_weldingtool_largetank_empty);
         departmental_flags = 16;
@@ -15857,7 +15858,7 @@ public partial class datum_design_earmuffs : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:91
     public datum_design_earmuffs()
     {
-        name = "Earmuffs";
+        name = Tt.datum_design_earmuffs.Text;
         build_type = 262;
         build_path = typeof(obj_item_clothing_ears_earmuffs);
         departmental_flags = 16;
@@ -15879,7 +15880,7 @@ public partial class datum_design_pipe_painter : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:102
     public datum_design_pipe_painter()
     {
-        name = "Pipe Painter";
+        name = Tt.datum_design_pipe_painter.Text;
         build_type = 262;
         build_path = typeof(obj_item_pipe_painter);
         departmental_flags = 16;
@@ -15901,7 +15902,7 @@ public partial class datum_design_airlock_painter : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:113
     public datum_design_airlock_painter()
     {
-        name = "Airlock Painter";
+        name = Tt.datum_design_airlock_painter.Text;
         build_type = 262;
         build_path = typeof(obj_item_airlock_painter);
         departmental_flags = 16;
@@ -15923,7 +15924,7 @@ public partial class datum_design_airlock_painter_decal : datum_design_airlock_p
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:124
     public datum_design_airlock_painter_decal()
     {
-        name = "Decal Painter";
+        name = Tt.datum_design_airlock_painter_decal.Text;
         build_type = 262;
         build_path = typeof(obj_item_airlock_painter_decal);
         departmental_flags = 16;
@@ -15945,7 +15946,7 @@ public partial class datum_design_apc_board : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:135
     public datum_design_apc_board()
     {
-        name = "APC Module";
+        name = Tt.datum_design_apc_board.Text;
         build_type = 262;
         build_path = typeof(obj_item_electronics_apc);
         departmental_flags = 16;
@@ -15967,7 +15968,7 @@ public partial class datum_design_airlock_board : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:146
     public datum_design_airlock_board()
     {
-        name = "Airlock Electronics";
+        name = Tt.datum_design_airlock_board.Text;
         build_type = 262;
         build_path = typeof(obj_item_electronics_airlock);
         departmental_flags = 16;
@@ -15989,7 +15990,7 @@ public partial class datum_design_firelock_board : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:157
     public datum_design_firelock_board()
     {
-        name = "Firelock Circuitry";
+        name = Tt.datum_design_firelock_board.Text;
         build_type = 262;
         build_path = typeof(obj_item_electronics_firelock);
         departmental_flags = 16;
@@ -16011,7 +16012,7 @@ public partial class datum_design_airalarm_electronics : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:168
     public datum_design_airalarm_electronics()
     {
-        name = "Air Alarm Electronics";
+        name = Tt.datum_design_airalarm_electronics.Text;
         build_type = 262;
         build_path = typeof(obj_item_electronics_airalarm);
         departmental_flags = 16;
@@ -16033,7 +16034,7 @@ public partial class datum_design_firealarm_electronics : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:179
     public datum_design_firealarm_electronics()
     {
-        name = "Fire Alarm Electronics";
+        name = Tt.datum_design_firealarm_electronics.Text;
         build_type = 262;
         build_path = typeof(obj_item_electronics_firealarm);
         departmental_flags = 16;
@@ -16055,7 +16056,7 @@ public partial class datum_design_trapdoor_electronics : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:190
     public datum_design_trapdoor_electronics()
     {
-        name = "Trapdoor Controller Electronics";
+        name = Tt.datum_design_trapdoor_electronics.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_trapdoor);
         departmental_flags = 16;
@@ -16077,7 +16078,7 @@ public partial class datum_design_extinguisher : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:201
     public datum_design_extinguisher()
     {
-        name = "Fire Extinguisher";
+        name = Tt.datum_design_extinguisher.Text;
         build_type = 262;
         build_path = typeof(obj_item_extinguisher_empty);
         departmental_flags = 16;
@@ -16099,7 +16100,7 @@ public partial class datum_design_pocketfireextinguisher : datum_design
     // tg: code/modules/research/designs/autolathe/engineering_designs.dm:212
     public datum_design_pocketfireextinguisher()
     {
-        name = "Pocket Fire Extinguisher";
+        name = Tt.datum_design_pocketfireextinguisher.Text;
         build_type = 262;
         build_path = typeof(obj_item_extinguisher_mini_empty);
         departmental_flags = 16;
@@ -16141,7 +16142,7 @@ public partial class datum_design_material_iron : datum_design_material
     // tg: code/modules/research/designs/autolathe/materials.dm:12
     public datum_design_material_iron()
     {
-        name = "Iron";
+        name = Tt.datum_design_material_iron.Text;
         build_path = typeof(obj_item_stack_sheet_iron);
     }
 
@@ -16160,7 +16161,7 @@ public partial class datum_design_material_rods : datum_design_material
     // tg: code/modules/research/designs/autolathe/materials.dm:17
     public datum_design_material_rods()
     {
-        name = "Iron Rod";
+        name = Tt.datum_design_material_rods.Text;
         build_path = typeof(obj_item_stack_rods);
     }
 
@@ -16180,7 +16181,7 @@ public partial class datum_design_material_rglass : datum_design_material
     // tg: code/modules/research/designs/autolathe/materials.dm:26
     public datum_design_material_rglass()
     {
-        name = "Reinforced Glass";
+        name = Tt.datum_design_material_rglass.Text;
         build_type = 326;
         build_path = typeof(obj_item_stack_sheet_rglass);
         departmental_flags = 48;
@@ -16201,7 +16202,7 @@ public partial class datum_design_pillbottle : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:3
     public datum_design_pillbottle()
     {
-        name = "Pill Bottle";
+        name = Tt.datum_design_pillbottle.Text;
         build_type = 262;
         build_path = typeof(obj_item_storage_pill_bottle);
         departmental_flags = 64;
@@ -16223,7 +16224,7 @@ public partial class datum_design_reflexhammer : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:14
     public datum_design_reflexhammer()
     {
-        name = "Reflex Hammer";
+        name = Tt.datum_design_reflexhammer.Text;
         build_type = 262;
         build_path = typeof(obj_item_reflexhammer);
         departmental_flags = 96;
@@ -16245,7 +16246,7 @@ public partial class datum_design_blood_scanner : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:25
     public datum_design_blood_scanner()
     {
-        name = "Hemoanalytic Scanner";
+        name = Tt.datum_design_blood_scanner.Text;
         build_type = 262;
         build_path = typeof(obj_item_blood_scanner);
         departmental_flags = 96;
@@ -16267,7 +16268,7 @@ public partial class datum_design_stethoscope : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:36
     public datum_design_stethoscope()
     {
-        name = "Stethoscope";
+        name = Tt.datum_design_stethoscope.Text;
         build_type = 262;
         build_path = typeof(obj_item_clothing_neck_stethoscope);
         departmental_flags = 64;
@@ -16289,7 +16290,7 @@ public partial class datum_design_sticky_tape : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:442
     public datum_design_sticky_tape()
     {
-        name = "Sticky Tape";
+        name = Tt.datum_design_sticky_tape.Text;
         build_type = 262;
         build_path = typeof(obj_item_stack_medical_wrap_sticky_tape);
         departmental_flags = 4;
@@ -16311,7 +16312,7 @@ public partial class datum_design_sticky_tape_surgical : datum_design_sticky_tap
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:47
     public datum_design_sticky_tape_surgical()
     {
-        name = "Surgical Tape";
+        name = Tt.datum_design_sticky_tape_surgical.Text;
         build_type = 258;
         build_path = typeof(obj_item_stack_medical_wrap_sticky_tape_surgical);
         departmental_flags = 64;
@@ -16333,7 +16334,7 @@ public partial class datum_design_slime_scanner : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:59
     public datum_design_slime_scanner()
     {
-        name = "Slime Scanner";
+        name = Tt.datum_design_slime_scanner.Text;
         build_type = 262;
         build_path = typeof(obj_item_slime_scanner);
         departmental_flags = 32;
@@ -16355,7 +16356,7 @@ public partial class datum_design_petridish : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:70
     public datum_design_petridish()
     {
-        name = "Petri Dish";
+        name = Tt.datum_design_petridish.Text;
         build_type = 262;
         build_path = typeof(obj_item_petri_dish);
         departmental_flags = 32;
@@ -16377,7 +16378,7 @@ public partial class datum_design_swab : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:81
     public datum_design_swab()
     {
-        name = "Sterile Swab";
+        name = Tt.datum_design_swab.Text;
         build_type = 262;
         build_path = typeof(obj_item_swab);
         departmental_flags = 32;
@@ -16399,7 +16400,7 @@ public partial class datum_design_telescreen_research : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:92
     public datum_design_telescreen_research()
     {
-        name = "Research Telescreen";
+        name = Tt.datum_design_telescreen_research.Text;
         build_type = 2;
         build_path = typeof(obj_item_wallframe_telescreen_research);
         departmental_flags = 32;
@@ -16421,7 +16422,7 @@ public partial class datum_design_telescreen_ordnance : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:106
     public datum_design_telescreen_ordnance()
     {
-        name = "Ordnance Telescreen";
+        name = Tt.datum_design_telescreen_ordnance.Text;
         build_type = 2;
         build_path = typeof(obj_item_wallframe_telescreen_ordnance);
         departmental_flags = 32;
@@ -16443,7 +16444,7 @@ public partial class datum_design_syringe : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:121
     public datum_design_syringe()
     {
-        name = "Syringe";
+        name = Tt.datum_design_syringe.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_syringe);
         departmental_flags = 96;
@@ -16465,7 +16466,7 @@ public partial class datum_design_dropper : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:132
     public datum_design_dropper()
     {
-        name = "Dropper";
+        name = Tt.datum_design_dropper.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_dropper);
         departmental_flags = 96;
@@ -16487,7 +16488,7 @@ public partial class datum_design_blood_filter : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:143
     public datum_design_blood_filter()
     {
-        name = "Blood Filter";
+        name = Tt.datum_design_blood_filter.Text;
         build_type = 262;
         build_path = typeof(obj_item_blood_filter);
         departmental_flags = 96;
@@ -16509,7 +16510,7 @@ public partial class datum_design_scalpel : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:154
     public datum_design_scalpel()
     {
-        name = "Scalpel";
+        name = Tt.datum_design_scalpel.Text;
         build_type = 262;
         build_path = typeof(obj_item_scalpel);
         departmental_flags = 96;
@@ -16531,7 +16532,7 @@ public partial class datum_design_circular_saw : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:165
     public datum_design_circular_saw()
     {
-        name = "Circular Saw";
+        name = Tt.datum_design_circular_saw.Text;
         build_type = 262;
         build_path = typeof(obj_item_circular_saw);
         departmental_flags = 96;
@@ -16553,7 +16554,7 @@ public partial class datum_design_bonesetter : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:176
     public datum_design_bonesetter()
     {
-        name = "Bonesetter";
+        name = Tt.datum_design_bonesetter.Text;
         build_type = 262;
         build_path = typeof(obj_item_bonesetter);
         departmental_flags = 96;
@@ -16575,7 +16576,7 @@ public partial class datum_design_surgicaldrill : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:187
     public datum_design_surgicaldrill()
     {
-        name = "Surgical Drill";
+        name = Tt.datum_design_surgicaldrill.Text;
         build_type = 262;
         build_path = typeof(obj_item_surgicaldrill);
         departmental_flags = 96;
@@ -16597,7 +16598,7 @@ public partial class datum_design_retractor : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:198
     public datum_design_retractor()
     {
-        name = "Retractor";
+        name = Tt.datum_design_retractor.Text;
         build_type = 262;
         build_path = typeof(obj_item_retractor);
         departmental_flags = 96;
@@ -16619,7 +16620,7 @@ public partial class datum_design_cautery : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:209
     public datum_design_cautery()
     {
-        name = "Cautery";
+        name = Tt.datum_design_cautery.Text;
         build_type = 262;
         build_path = typeof(obj_item_cautery);
         departmental_flags = 96;
@@ -16641,7 +16642,7 @@ public partial class datum_design_hemostat : datum_design
     // tg: code/modules/research/designs/autolathe/medsci_designs.dm:220
     public datum_design_hemostat()
     {
-        name = "Hemostat";
+        name = Tt.datum_design_hemostat.Text;
         build_type = 262;
         build_path = typeof(obj_item_hemostat);
         departmental_flags = 96;
@@ -16663,7 +16664,7 @@ public partial class datum_design_flashlight : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:2
     public datum_design_flashlight()
     {
-        name = "Flashlight";
+        name = Tt.datum_design_flashlight.Text;
         build_type = 262;
         build_path = typeof(obj_item_flashlight);
     }
@@ -16684,7 +16685,7 @@ public partial class datum_design_flare : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:12
     public datum_design_flare()
     {
-        name = "Flare";
+        name = Tt.datum_design_flare.Text;
         build_type = 262;
         build_path = typeof(obj_item_flashlight_flare);
     }
@@ -16705,7 +16706,7 @@ public partial class datum_design_crowbar : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:26
     public datum_design_crowbar()
     {
-        name = "Pocket Crowbar";
+        name = Tt.datum_design_crowbar.Text;
         build_type = 262;
         build_path = typeof(obj_item_crowbar);
         departmental_flags = 48;
@@ -16727,7 +16728,7 @@ public partial class datum_design_multitool : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:37
     public datum_design_multitool()
     {
-        name = "Multitool";
+        name = Tt.datum_design_multitool.Text;
         build_type = 262;
         build_path = typeof(obj_item_multitool);
         departmental_flags = 48;
@@ -16749,7 +16750,7 @@ public partial class datum_design_tscanner : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:52
     public datum_design_tscanner()
     {
-        name = "T-Ray Scanner";
+        name = Tt.datum_design_tscanner.Text;
         build_type = 262;
         build_path = typeof(obj_item_t_scanner);
         departmental_flags = 48;
@@ -16771,7 +16772,7 @@ public partial class datum_design_rwd : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:63
     public datum_design_rwd()
     {
-        name = "Rapid Wiring Device";
+        name = Tt.datum_design_rwd.Text;
         build_type = 262;
         build_path = typeof(obj_item_rwd_loaded);
         departmental_flags = 48;
@@ -16795,7 +16796,7 @@ public partial class datum_design_analyzer : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:79
     public datum_design_analyzer()
     {
-        name = "Gas Analyzer";
+        name = Tt.datum_design_analyzer.Text;
         build_type = 262;
         build_path = typeof(obj_item_analyzer);
         departmental_flags = 56;
@@ -16817,7 +16818,7 @@ public partial class datum_design_weldingtool : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:90
     public datum_design_weldingtool()
     {
-        name = "Welding Tool";
+        name = Tt.datum_design_weldingtool.Text;
         build_type = 262;
         build_path = typeof(obj_item_weldingtool_empty);
         departmental_flags = 48;
@@ -16839,7 +16840,7 @@ public partial class datum_design_mini_weldingtool : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:101
     public datum_design_mini_weldingtool()
     {
-        name = "Emergency Welding Tool";
+        name = Tt.datum_design_mini_weldingtool.Text;
         build_type = 262;
         build_path = typeof(obj_item_weldingtool_mini_empty);
     }
@@ -16860,7 +16861,7 @@ public partial class datum_design_screwdriver : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:111
     public datum_design_screwdriver()
     {
-        name = "Screwdriver";
+        name = Tt.datum_design_screwdriver.Text;
         build_type = 262;
         build_path = typeof(obj_item_screwdriver);
         departmental_flags = 48;
@@ -16882,7 +16883,7 @@ public partial class datum_design_wirecutters : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:122
     public datum_design_wirecutters()
     {
-        name = "Wirecutters";
+        name = Tt.datum_design_wirecutters.Text;
         build_type = 262;
         build_path = typeof(obj_item_wirecutters);
         departmental_flags = 48;
@@ -16904,7 +16905,7 @@ public partial class datum_design_wrench : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:133
     public datum_design_wrench()
     {
-        name = "Wrench";
+        name = Tt.datum_design_wrench.Text;
         build_type = 262;
         build_path = typeof(obj_item_wrench);
         departmental_flags = 48;
@@ -16926,7 +16927,7 @@ public partial class datum_design_plunger : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:144
     public datum_design_plunger()
     {
-        name = "Plunger";
+        name = Tt.datum_design_plunger.Text;
         build_type = 262;
         build_path = typeof(obj_item_plunger);
         departmental_flags = 100;
@@ -16948,7 +16949,7 @@ public partial class datum_design_welding_helmet : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:155
     public datum_design_welding_helmet()
     {
-        name = "Welding Helmet";
+        name = Tt.datum_design_welding_helmet.Text;
         build_type = 262;
         build_path = typeof(obj_item_clothing_head_utility_welding);
         departmental_flags = 48;
@@ -16970,7 +16971,7 @@ public partial class datum_design_cable_coil : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:166
     public datum_design_cable_coil()
     {
-        name = "Cable (x5)";
+        name = Tt.datum_design_cable_coil.Text;
         build_type = 262;
         build_path = typeof(obj_item_stack_cable_coil_five);
         departmental_flags = 48;
@@ -16992,7 +16993,7 @@ public partial class datum_design_toolbox
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:177
     public datum_design_toolbox()
     {
-        name = "Toolbox";
+        name = Tt.datum_design_toolbox.Text;
         build_type = 4;
         build_path = typeof(obj_item_storage_toolbox);
     }
@@ -17013,7 +17014,7 @@ public partial class datum_design_emergency_oxygen : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:200
     public datum_design_emergency_oxygen()
     {
-        name = "Emergency Oxygen Tank";
+        name = Tt.datum_design_emergency_oxygen.Text;
         build_type = 262;
         build_path = typeof(obj_item_tank_internals_emergency_oxygen_empty);
     }
@@ -17034,7 +17035,7 @@ public partial class datum_design_emergency_oxygen_engi : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:210
     public datum_design_emergency_oxygen_engi()
     {
-        name = "Extended-Capacity Emergency Oxygen Tank";
+        name = Tt.datum_design_emergency_oxygen_engi.Text;
         build_type = 262;
         build_path = typeof(obj_item_tank_internals_emergency_oxygen_engi_empty);
         departmental_flags = 24;
@@ -17056,7 +17057,7 @@ public partial class datum_design_plasmaman_tank_belt : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:221
     public datum_design_plasmaman_tank_belt()
     {
-        name = "Plasmaman Belt Tank";
+        name = Tt.datum_design_plasmaman_tank_belt.Text;
         build_type = 262;
         build_path = typeof(obj_item_tank_internals_plasmaman_belt_empty);
     }
@@ -17077,7 +17078,7 @@ public partial class datum_design_generic_gas_tank : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:231
     public datum_design_generic_gas_tank()
     {
-        name = "Generic Gas Tank";
+        name = Tt.datum_design_generic_gas_tank.Text;
         build_type = 262;
         build_path = typeof(obj_item_tank_internals_generic);
         departmental_flags = 24;
@@ -17099,7 +17100,7 @@ public partial class datum_design_cerulean_vaporizer : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:242
     public datum_design_cerulean_vaporizer()
     {
-        name = "hydro-vaporizer";
+        name = Tt.datum_design_cerulean_vaporizer.Text;
         build_type = 262;
         build_path = typeof(obj_item_vaporizer);
         departmental_flags = 48;
@@ -17121,7 +17122,7 @@ public partial class datum_design_boxcutter : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:253
     public datum_design_boxcutter()
     {
-        name = "Boxcutter";
+        name = Tt.datum_design_boxcutter.Text;
         build_type = 6;
         build_path = typeof(obj_item_boxcutter);
         departmental_flags = 8;
@@ -17143,7 +17144,7 @@ public partial class datum_design_foilhat : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:264
     public datum_design_foilhat()
     {
-        name = "Tinfoil Hat";
+        name = Tt.datum_design_foilhat.Text;
         build_type = 4;
         build_path = typeof(obj_item_clothing_head_costume_foilhat);
     }
@@ -17164,7 +17165,7 @@ public partial class datum_design_beaker : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:274
     public datum_design_beaker()
     {
-        name = "Beaker";
+        name = Tt.datum_design_beaker.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_beaker);
         departmental_flags = 100;
@@ -17186,7 +17187,7 @@ public partial class datum_design_large_beaker : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:285
     public datum_design_large_beaker()
     {
-        name = "Large Beaker";
+        name = Tt.datum_design_large_beaker.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_beaker_large);
         departmental_flags = 100;
@@ -17208,7 +17209,7 @@ public partial class datum_design_jerrycan : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:296
     public datum_design_jerrycan()
     {
-        name = "Jerrycan";
+        name = Tt.datum_design_jerrycan.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_jerrycan);
         departmental_flags = 100;
@@ -17230,7 +17231,7 @@ public partial class datum_design_igniter : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:307
     public datum_design_igniter()
     {
-        name = "Igniter";
+        name = Tt.datum_design_igniter.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_igniter);
         departmental_flags = 48;
@@ -17252,7 +17253,7 @@ public partial class datum_design_condenser : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:318
     public datum_design_condenser()
     {
-        name = "Condenser";
+        name = Tt.datum_design_condenser.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_igniter_condenser);
         departmental_flags = 48;
@@ -17274,7 +17275,7 @@ public partial class datum_design_signaler : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:329
     public datum_design_signaler()
     {
-        name = "Remote Signaling Device";
+        name = Tt.datum_design_signaler.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_signaler);
         departmental_flags = 48;
@@ -17296,7 +17297,7 @@ public partial class datum_design_infrared_emitter : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:339
     public datum_design_infrared_emitter()
     {
-        name = "Infrared Emitter";
+        name = Tt.datum_design_infrared_emitter.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_infra);
         departmental_flags = 48;
@@ -17318,7 +17319,7 @@ public partial class datum_design_health_sensor : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:350
     public datum_design_health_sensor()
     {
-        name = "Health Sensor";
+        name = Tt.datum_design_health_sensor.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_health);
         departmental_flags = 48;
@@ -17340,7 +17341,7 @@ public partial class datum_design_timer : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:361
     public datum_design_timer()
     {
-        name = "Timer";
+        name = Tt.datum_design_timer.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_timer);
         departmental_flags = 48;
@@ -17362,7 +17363,7 @@ public partial class datum_design_voice_analyzer : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:372
     public datum_design_voice_analyzer()
     {
-        name = "Voice Analyzer";
+        name = Tt.datum_design_voice_analyzer.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_voice);
         departmental_flags = 48;
@@ -17384,7 +17385,7 @@ public partial class datum_design_light_tube : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:383
     public datum_design_light_tube()
     {
-        name = "Light Tube";
+        name = Tt.datum_design_light_tube.Text;
         build_type = 262;
         build_path = typeof(obj_item_light_tube);
         departmental_flags = 20;
@@ -17406,7 +17407,7 @@ public partial class datum_design_light_bulb : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:394
     public datum_design_light_bulb()
     {
-        name = "Light Bulb";
+        name = Tt.datum_design_light_bulb.Text;
         build_type = 262;
         build_path = typeof(obj_item_light_bulb);
         departmental_flags = 20;
@@ -17428,7 +17429,7 @@ public partial class datum_design_prox_sensor : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:405
     public datum_design_prox_sensor()
     {
-        name = "Proximity Sensor";
+        name = Tt.datum_design_prox_sensor.Text;
         build_type = 262;
         build_path = typeof(obj_item_assembly_prox_sensor);
         departmental_flags = 48;
@@ -17450,7 +17451,7 @@ public partial class datum_design_cleaver : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:416
     public datum_design_cleaver()
     {
-        name = "Butcher's Cleaver";
+        name = Tt.datum_design_cleaver.Text;
         build_type = 4;
         build_path = typeof(obj_item_knife_butcher);
     }
@@ -17471,7 +17472,7 @@ public partial class datum_design_spraycan : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:426
     public datum_design_spraycan()
     {
-        name = "Spraycan";
+        name = Tt.datum_design_spraycan.Text;
         build_type = 262;
         build_path = typeof(obj_item_toy_crayon_spraycan);
         departmental_flags = 20;
@@ -17493,7 +17494,7 @@ public partial class datum_design_desttagger : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:437
     public datum_design_desttagger()
     {
-        name = "Destination Tagger";
+        name = Tt.datum_design_desttagger.Text;
         build_type = 262;
         build_path = typeof(obj_item_dest_tagger);
         departmental_flags = 12;
@@ -17515,7 +17516,7 @@ public partial class datum_design_ducts : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:448
     public datum_design_ducts()
     {
-        name = "Fluid Duct";
+        name = Tt.datum_design_ducts.Text;
         build_type = 262;
         build_path = typeof(obj_item_stack_ducts);
         departmental_flags = 100;
@@ -17537,7 +17538,7 @@ public partial class datum_design_digital_clock_frame : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:459
     public datum_design_digital_clock_frame()
     {
-        name = "Digital Clock Frame";
+        name = Tt.datum_design_digital_clock_frame.Text;
         build_type = 262;
         build_path = typeof(obj_item_wallframe_digital_clock);
         departmental_flags = 20;
@@ -17559,7 +17560,7 @@ public partial class datum_design_razor : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:470
     public datum_design_razor()
     {
-        name = "Electric Razor";
+        name = Tt.datum_design_razor.Text;
         build_type = 262;
         build_path = typeof(obj_item_razor);
         departmental_flags = 69;
@@ -17581,7 +17582,7 @@ public partial class datum_design_package_wrap : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:481
     public datum_design_package_wrap()
     {
-        name = "Package Wrapping";
+        name = Tt.datum_design_package_wrap.Text;
         build_type = 262;
         build_path = typeof(obj_item_stack_package_wrap);
         departmental_flags = 12;
@@ -17603,7 +17604,7 @@ public partial class datum_design_holodisk : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:492
     public datum_design_holodisk()
     {
-        name = "Holodisk";
+        name = Tt.datum_design_holodisk.Text;
         build_type = 262;
         build_path = typeof(obj_item_disk_holodisk);
         departmental_flags = 48;
@@ -17625,7 +17626,7 @@ public partial class datum_design_suit_sensor : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:503
     public datum_design_suit_sensor()
     {
-        name = "Suit Sensor";
+        name = Tt.datum_design_suit_sensor.Text;
         build_type = 262;
         build_path = typeof(obj_item_suit_sensor);
         departmental_flags = 65;
@@ -17647,7 +17648,7 @@ public partial class datum_design_conveyor_belt : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:514
     public datum_design_conveyor_belt()
     {
-        name = "Conveyor Belt";
+        name = Tt.datum_design_conveyor_belt.Text;
         build_type = 262;
         build_path = typeof(obj_item_stack_conveyor);
         departmental_flags = 56;
@@ -17669,7 +17670,7 @@ public partial class datum_design_conveyor_switch : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:525
     public datum_design_conveyor_switch()
     {
-        name = "Conveyor Belt Switch";
+        name = Tt.datum_design_conveyor_switch.Text;
         build_type = 262;
         build_path = typeof(obj_item_conveyor_switch_construct);
         departmental_flags = 56;
@@ -17691,7 +17692,7 @@ public partial class datum_design_laptop : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:536
     public datum_design_laptop()
     {
-        name = "Laptop Frame";
+        name = Tt.datum_design_laptop.Text;
         build_type = 262;
         build_path = typeof(obj_item_modular_computer_laptop_buildable);
         departmental_flags = 48;
@@ -17714,8 +17715,8 @@ public partial class datum_design_universal_scanner : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:551
     public datum_design_universal_scanner()
     {
-        name = "Universal Scanner";
-        desc = "A utility scanner that fills multiple roles: Exports, sales, and vendor price tags.";
+        name = Tt.datum_design_universal_scanner.Text;
+        desc = Tt.datum_design_universal_scanner__desc.Text;
         build_type = 262;
         build_path = typeof(obj_item_universal_scanner);
         departmental_flags = 8;
@@ -17737,8 +17738,8 @@ public partial class datum_design_paper_biscuit : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:563
     public datum_design_paper_biscuit()
     {
-        name = "Paper Biscuit";
-        desc = "A paper biscuit which can seal paperwork inside. After sealing it the only way to open is through cracking it, cracking is irreversible and makes it permanently open. Not actually a biscuit.";
+        name = Tt.datum_design_paper_biscuit.Text;
+        desc = Tt.datum_design_paper_biscuit__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_folder_biscuit_unsealed);
         departmental_flags = 12;
@@ -17760,8 +17761,8 @@ public partial class datum_design_paper_biscuit_confidential : datum_design
     // tg: code/modules/research/designs/autolathe/multi-department_designs.dm:575
     public datum_design_paper_biscuit_confidential()
     {
-        name = "Confidential Paper Biscuit";
-        desc = "A paper biscuit which can seal paperwork inside, this one is used for confidential Nanotrasen documents. After sealing it the only way to open is through cracking it, cracking is irreversible and makes it permanently open. Not actually a biscuit.";
+        name = Tt.datum_design_paper_biscuit_confidential.Text;
+        desc = Tt.datum_design_paper_biscuit_confidential__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_folder_biscuit_unsealed_confidential);
         departmental_flags = 12;
@@ -17783,7 +17784,7 @@ public partial class datum_design_recorder : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:35
     public datum_design_recorder()
     {
-        name = "Universal Recorder";
+        name = Tt.datum_design_recorder.Text;
         build_type = 262;
         build_path = typeof(obj_item_taperecorder_empty);
         departmental_flags = 1;
@@ -17805,7 +17806,7 @@ public partial class datum_design_tape : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:46
     public datum_design_tape()
     {
-        name = "Universal Recorder Tape";
+        name = Tt.datum_design_tape.Text;
         build_type = 262;
         build_path = typeof(obj_item_tape_random);
         departmental_flags = 1;
@@ -17827,7 +17828,7 @@ public partial class datum_design_foam_dart : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:57
     public datum_design_foam_dart()
     {
-        name = "Box of Foam Darts (Harmless)";
+        name = Tt.datum_design_foam_dart.Text;
         build_type = 262;
         build_path = typeof(obj_item_ammo_box_foambox);
         departmental_flags = 1;
@@ -17849,7 +17850,7 @@ public partial class datum_design_flamethrower : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:68
     public datum_design_flamethrower()
     {
-        name = "Flamethrower (Lethal/Highly Destructive)";
+        name = Tt.datum_design_flamethrower.Text;
         build_type = 4;
         build_path = typeof(obj_item_flamethrower_full);
         departmental_flags = 1;
@@ -17871,7 +17872,7 @@ public partial class datum_design_electropack : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:79
     public datum_design_electropack()
     {
-        name = "Electropack";
+        name = Tt.datum_design_electropack.Text;
         build_type = 262;
         build_path = typeof(obj_item_electropack);
         departmental_flags = 1;
@@ -17893,7 +17894,7 @@ public partial class datum_design_handcuffs : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:90
     public datum_design_handcuffs()
     {
-        name = "Handcuffs";
+        name = Tt.datum_design_handcuffs.Text;
         build_type = 4;
         build_path = typeof(obj_item_restraints_handcuffs);
         departmental_flags = 1;
@@ -17933,7 +17934,7 @@ public partial class datum_design_receiver : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:107
     public datum_design_receiver()
     {
-        name = "Modular Receiver";
+        name = Tt.datum_design_receiver.Text;
         build_type = 4;
         build_path = typeof(obj_item_weaponcrafting_receiver);
         departmental_flags = 1;
@@ -17956,7 +17957,7 @@ public partial class datum_design_riot_dart : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:141
     public datum_design_riot_dart()
     {
-        name = "Foam Riot Dart (Nonlethal)";
+        name = Tt.datum_design_riot_dart.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_foam_dart_riot);
         departmental_flags = 1;
@@ -17978,7 +17979,7 @@ public partial class datum_design_riot_darts : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:152
     public datum_design_riot_darts()
     {
-        name = "Foam Riot Dart Box (Nonlethal)";
+        name = Tt.datum_design_riot_darts.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_box_foambox_riot);
         departmental_flags = 1;
@@ -18000,7 +18001,7 @@ public partial class datum_design_a357 : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:163
     public datum_design_a357()
     {
-        name = ".357 Casing (VERY Lethal)";
+        name = Tt.datum_design_a357.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_c357);
         departmental_flags = 1;
@@ -18022,7 +18023,7 @@ public partial class datum_design_strilka310_surplus : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:174
     public datum_design_strilka310_surplus()
     {
-        name = ".310 Surplus Bullet Casing (VERY Lethal)";
+        name = Tt.datum_design_strilka310_surplus.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_casing_strilka310_surplus);
         departmental_flags = 1;
@@ -18044,7 +18045,7 @@ public partial class datum_design_c10mm : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:185
     public datum_design_c10mm()
     {
-        name = "Ammo Box (10mm) (Lethal)";
+        name = Tt.datum_design_c10mm.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_box_c10mm);
         departmental_flags = 1;
@@ -18067,7 +18068,7 @@ public partial class datum_design_c45 : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:199
     public datum_design_c45()
     {
-        name = "Ammo Box (.45) (Lethal)";
+        name = Tt.datum_design_c45.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_box_c45);
         departmental_flags = 1;
@@ -18090,7 +18091,7 @@ public partial class datum_design_c9mm : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:213
     public datum_design_c9mm()
     {
-        name = "Ammo Box (9mm) (Lethal)";
+        name = Tt.datum_design_c9mm.Text;
         build_type = 4;
         build_path = typeof(obj_item_ammo_box_c9mm);
         departmental_flags = 1;
@@ -18113,7 +18114,7 @@ public partial class datum_design_telescreen_interrogation : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:227
     public datum_design_telescreen_interrogation()
     {
-        name = "Interrogation Telescreen";
+        name = Tt.datum_design_telescreen_interrogation.Text;
         build_type = 2;
         build_path = typeof(obj_item_wallframe_telescreen_interrogation);
         departmental_flags = 1;
@@ -18135,7 +18136,7 @@ public partial class datum_design_telescreen_prison : datum_design
     // tg: code/modules/research/designs/autolathe/security_designs.dm:241
     public datum_design_telescreen_prison()
     {
-        name = "Prison Telescreen";
+        name = Tt.datum_design_telescreen_prison.Text;
         build_type = 2;
         build_path = typeof(obj_item_wallframe_telescreen_prison);
         departmental_flags = 1;
@@ -18157,7 +18158,7 @@ public partial class datum_design_bucket : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:2
     public datum_design_bucket()
     {
-        name = "Bucket";
+        name = Tt.datum_design_bucket.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_bucket);
         departmental_flags = 4;
@@ -18179,7 +18180,7 @@ public partial class datum_design_wet_floor_sign : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:13
     public datum_design_wet_floor_sign()
     {
-        name = "Wet Floor Sign";
+        name = Tt.datum_design_wet_floor_sign.Text;
         build_type = 262;
         build_path = typeof(obj_item_clothing_suit_caution);
         departmental_flags = 4;
@@ -18201,7 +18202,7 @@ public partial class datum_design_watering_can : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:24
     public datum_design_watering_can()
     {
-        name = "Watering Can";
+        name = Tt.datum_design_watering_can.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_watering_can);
         departmental_flags = 4;
@@ -18223,7 +18224,7 @@ public partial class datum_design_mop : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:35
     public datum_design_mop()
     {
-        name = "Mop";
+        name = Tt.datum_design_mop.Text;
         build_type = 262;
         build_path = typeof(obj_item_mop);
         departmental_flags = 4;
@@ -18245,7 +18246,7 @@ public partial class datum_design_broom : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:46
     public datum_design_broom()
     {
-        name = "Push Broom";
+        name = Tt.datum_design_broom.Text;
         build_type = 262;
         build_path = typeof(obj_item_pushbroom);
         departmental_flags = 4;
@@ -18267,7 +18268,7 @@ public partial class datum_design_camera : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:57
     public datum_design_camera()
     {
-        name = "Camera";
+        name = Tt.datum_design_camera.Text;
         build_type = 262;
         build_path = typeof(obj_item_camera);
         departmental_flags = 4;
@@ -18289,7 +18290,7 @@ public partial class datum_design_camera_film : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:68
     public datum_design_camera_film()
     {
-        name = "Camera Film Cartridge";
+        name = Tt.datum_design_camera_film.Text;
         build_type = 262;
         build_path = typeof(obj_item_camera_film);
         departmental_flags = 4;
@@ -18311,7 +18312,7 @@ public partial class datum_design_kitchen_knife : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:79
     public datum_design_kitchen_knife()
     {
-        name = "Kitchen Knife";
+        name = Tt.datum_design_kitchen_knife.Text;
         build_type = 262;
         build_path = typeof(obj_item_knife_kitchen);
         departmental_flags = 4;
@@ -18333,7 +18334,7 @@ public partial class datum_design_plastic_knife : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:90
     public datum_design_plastic_knife()
     {
-        name = "Plastic Knife";
+        name = Tt.datum_design_plastic_knife.Text;
         build_type = 262;
         build_path = typeof(obj_item_knife_plastic);
         departmental_flags = 4;
@@ -18355,7 +18356,7 @@ public partial class datum_design_fork : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:101
     public datum_design_fork()
     {
-        name = "Fork";
+        name = Tt.datum_design_fork.Text;
         build_type = 262;
         build_path = typeof(obj_item_kitchen_fork);
         departmental_flags = 4;
@@ -18377,7 +18378,7 @@ public partial class datum_design_plastic_fork : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:112
     public datum_design_plastic_fork()
     {
-        name = "Plastic Fork";
+        name = Tt.datum_design_plastic_fork.Text;
         build_type = 262;
         build_path = typeof(obj_item_kitchen_fork_plastic);
         departmental_flags = 4;
@@ -18399,7 +18400,7 @@ public partial class datum_design_spoon : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:123
     public datum_design_spoon()
     {
-        name = "Spoon";
+        name = Tt.datum_design_spoon.Text;
         build_type = 262;
         build_path = typeof(obj_item_kitchen_spoon);
         departmental_flags = 4;
@@ -18421,7 +18422,7 @@ public partial class datum_design_plastic_spoon : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:134
     public datum_design_plastic_spoon()
     {
-        name = "Plastic Spoon";
+        name = Tt.datum_design_plastic_spoon.Text;
         build_type = 262;
         build_path = typeof(obj_item_kitchen_spoon_plastic);
         departmental_flags = 4;
@@ -18443,7 +18444,7 @@ public partial class datum_design_tongs : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:145
     public datum_design_tongs()
     {
-        name = "Tongs";
+        name = Tt.datum_design_tongs.Text;
         build_type = 262;
         build_path = typeof(obj_item_kitchen_tongs);
         departmental_flags = 4;
@@ -18465,7 +18466,7 @@ public partial class datum_design_tray : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:156
     public datum_design_tray()
     {
-        name = "Serving Tray";
+        name = Tt.datum_design_tray.Text;
         build_type = 262;
         build_path = typeof(obj_item_storage_bag_tray);
         departmental_flags = 4;
@@ -18487,7 +18488,7 @@ public partial class datum_design_plate : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:167
     public datum_design_plate()
     {
-        name = "Plate";
+        name = Tt.datum_design_plate.Text;
         build_type = 262;
         build_path = typeof(obj_item_plate_iron);
         departmental_flags = 4;
@@ -18509,7 +18510,7 @@ public partial class datum_design_cafeteria_tray : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:178
     public datum_design_cafeteria_tray()
     {
-        name = "Cafeteria Tray";
+        name = Tt.datum_design_cafeteria_tray.Text;
         build_type = 262;
         build_path = typeof(obj_item_storage_bag_tray_cafeteria);
         departmental_flags = 4;
@@ -18531,7 +18532,7 @@ public partial class datum_design_bowl : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:189
     public datum_design_bowl()
     {
-        name = "Bowl";
+        name = Tt.datum_design_bowl.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_bowl);
         departmental_flags = 4;
@@ -18553,7 +18554,7 @@ public partial class datum_design_drinking_glass : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:200
     public datum_design_drinking_glass()
     {
-        name = "Drinking Glass";
+        name = Tt.datum_design_drinking_glass.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_glass_drinkingglass);
         departmental_flags = 4;
@@ -18575,7 +18576,7 @@ public partial class datum_design_shot_glass : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:211
     public datum_design_shot_glass()
     {
-        name = "Shot Glass";
+        name = Tt.datum_design_shot_glass.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_glass_drinkingglass_shotglass);
         departmental_flags = 4;
@@ -18597,7 +18598,7 @@ public partial class datum_design_shaker : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:222
     public datum_design_shaker()
     {
-        name = "Shaker";
+        name = Tt.datum_design_shaker.Text;
         build_type = 262;
         build_path = typeof(obj_item_reagent_containers_cup_glass_shaker);
         departmental_flags = 4;
@@ -18619,7 +18620,7 @@ public partial class datum_design_cultivator : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:233
     public datum_design_cultivator()
     {
-        name = "Cultivator";
+        name = Tt.datum_design_cultivator.Text;
         build_type = 262;
         build_path = typeof(obj_item_cultivator);
         departmental_flags = 4;
@@ -18641,7 +18642,7 @@ public partial class datum_design_plant_analyzer : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:244
     public datum_design_plant_analyzer()
     {
-        name = "Plant Analyzer";
+        name = Tt.datum_design_plant_analyzer.Text;
         build_type = 262;
         build_path = typeof(obj_item_plant_analyzer);
         departmental_flags = 4;
@@ -18663,7 +18664,7 @@ public partial class datum_design_shovel : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:255
     public datum_design_shovel()
     {
-        name = "Shovel";
+        name = Tt.datum_design_shovel.Text;
         build_type = 262;
         build_path = typeof(obj_item_shovel);
         departmental_flags = 12;
@@ -18685,7 +18686,7 @@ public partial class datum_design_spade : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:266
     public datum_design_spade()
     {
-        name = "Spade";
+        name = Tt.datum_design_spade.Text;
         build_type = 262;
         build_path = typeof(obj_item_shovel_spade);
         departmental_flags = 4;
@@ -18707,7 +18708,7 @@ public partial class datum_design_hatchet : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:277
     public datum_design_hatchet()
     {
-        name = "Hatchet";
+        name = Tt.datum_design_hatchet.Text;
         build_type = 262;
         build_path = typeof(obj_item_hatchet);
         departmental_flags = 4;
@@ -18729,7 +18730,7 @@ public partial class datum_design_secateurs : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:288
     public datum_design_secateurs()
     {
-        name = "Secateurs";
+        name = Tt.datum_design_secateurs.Text;
         build_type = 262;
         build_path = typeof(obj_item_secateurs);
         departmental_flags = 4;
@@ -18751,7 +18752,7 @@ public partial class datum_design_radio_headset : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:299
     public datum_design_radio_headset()
     {
-        name = "Radio Headset";
+        name = Tt.datum_design_radio_headset.Text;
         build_type = 262;
         build_path = typeof(obj_item_radio_headset);
         departmental_flags = 4;
@@ -18773,7 +18774,7 @@ public partial class datum_design_bounced_radio : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:310
     public datum_design_bounced_radio()
     {
-        name = "Station Bounced Radio";
+        name = Tt.datum_design_bounced_radio.Text;
         build_type = 262;
         build_path = typeof(obj_item_radio_off);
         departmental_flags = 4;
@@ -18795,7 +18796,7 @@ public partial class datum_design_handlabeler : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:321
     public datum_design_handlabeler()
     {
-        name = "Hand Labeler";
+        name = Tt.datum_design_handlabeler.Text;
         build_type = 262;
         build_path = typeof(obj_item_hand_labeler);
         departmental_flags = 4;
@@ -18817,7 +18818,7 @@ public partial class datum_design_pet_carrier : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:332
     public datum_design_pet_carrier()
     {
-        name = "Pet Carrier";
+        name = Tt.datum_design_pet_carrier.Text;
         build_type = 262;
         build_path = typeof(obj_item_pet_carrier);
         departmental_flags = 4;
@@ -18839,7 +18840,7 @@ public partial class datum_design_toygun : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:343
     public datum_design_toygun()
     {
-        name = "Cap Gun";
+        name = Tt.datum_design_toygun.Text;
         build_type = 262;
         build_path = typeof(obj_item_toy_gun);
         departmental_flags = 4;
@@ -18861,7 +18862,7 @@ public partial class datum_design_capbox : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:354
     public datum_design_capbox()
     {
-        name = "Box of Cap Gun Shots";
+        name = Tt.datum_design_capbox.Text;
         build_type = 262;
         build_path = typeof(obj_item_toy_ammo_gun);
         departmental_flags = 4;
@@ -18883,7 +18884,7 @@ public partial class datum_design_toy_balloon : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:365
     public datum_design_toy_balloon()
     {
-        name = "Plastic Balloon";
+        name = Tt.datum_design_toy_balloon.Text;
         build_type = 262;
         build_path = typeof(obj_item_toy_balloon);
         departmental_flags = 4;
@@ -18905,7 +18906,7 @@ public partial class datum_design_toy_armblade : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:376
     public datum_design_toy_armblade()
     {
-        name = "Plastic Armblade";
+        name = Tt.datum_design_toy_armblade.Text;
         build_type = 262;
         build_path = typeof(obj_item_toy_foamblade);
         departmental_flags = 4;
@@ -18927,7 +18928,7 @@ public partial class datum_design_toy_katana : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:387
     public datum_design_toy_katana()
     {
-        name = "Plastic Katana";
+        name = Tt.datum_design_toy_katana.Text;
         build_type = 262;
         build_path = typeof(obj_item_toy_katana);
         departmental_flags = 4;
@@ -18949,7 +18950,7 @@ public partial class datum_design_plastic_tree : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:398
     public datum_design_plastic_tree()
     {
-        name = "Plastic Potted Plant";
+        name = Tt.datum_design_plastic_tree.Text;
         build_type = 4;
         build_path = typeof(obj_item_kirbyplants_random_fullysynthetic);
         departmental_flags = 4;
@@ -18971,7 +18972,7 @@ public partial class datum_design_beads : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:409
     public datum_design_beads()
     {
-        name = "Plastic Bead Necklace";
+        name = Tt.datum_design_beads.Text;
         build_type = 4;
         build_path = typeof(obj_item_clothing_neck_beads);
         departmental_flags = 4;
@@ -18993,7 +18994,7 @@ public partial class datum_design_plastic_ring : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:420
     public datum_design_plastic_ring()
     {
-        name = "Plastic Can Rings";
+        name = Tt.datum_design_plastic_ring.Text;
         build_type = 4;
         build_path = typeof(obj_item_storage_cans);
         departmental_flags = 4;
@@ -19015,7 +19016,7 @@ public partial class datum_design_plastic_box : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:431
     public datum_design_plastic_box()
     {
-        name = "Plastic Box";
+        name = Tt.datum_design_plastic_box.Text;
         build_type = 4;
         build_path = typeof(obj_item_storage_box_plastic);
         departmental_flags = 4;
@@ -19037,7 +19038,7 @@ public partial class datum_design_chisel : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:453
     public datum_design_chisel()
     {
-        name = "Chisel";
+        name = Tt.datum_design_chisel.Text;
         build_type = 262;
         build_path = typeof(obj_item_chisel);
         departmental_flags = 4;
@@ -19059,7 +19060,7 @@ public partial class datum_design_paperroll : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:464
     public datum_design_paperroll()
     {
-        name = "Hand Labeler Paper Roll";
+        name = Tt.datum_design_paperroll.Text;
         build_type = 262;
         build_path = typeof(obj_item_hand_labeler_refill);
         departmental_flags = 4;
@@ -19081,7 +19082,7 @@ public partial class datum_design_toner : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:475
     public datum_design_toner()
     {
-        name = "Toner Cartridge";
+        name = Tt.datum_design_toner.Text;
         build_type = 262;
         build_path = typeof(obj_item_toner);
         departmental_flags = 4;
@@ -19103,7 +19104,7 @@ public partial class datum_design_toner_large : datum_design_toner
     // tg: code/modules/research/designs/autolathe/service_designs.dm:486
     public datum_design_toner_large()
     {
-        name = "Toner Cartridge (Large)";
+        name = Tt.datum_design_toner_large.Text;
         build_type = 262;
         build_path = typeof(obj_item_toner_large);
         departmental_flags = 4;
@@ -19125,7 +19126,7 @@ public partial class datum_design_fishing_rod_basic : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:497
     public datum_design_fishing_rod_basic()
     {
-        name = "Fishing Rod";
+        name = Tt.datum_design_fishing_rod_basic.Text;
         build_type = 262;
         build_path = typeof(obj_item_fishing_rod);
         departmental_flags = 44;
@@ -19147,7 +19148,7 @@ public partial class datum_design_fishing_rod_material : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:508
     public datum_design_fishing_rod_material()
     {
-        name = "Material Fishing Rod";
+        name = Tt.datum_design_fishing_rod_material.Text;
         build_type = 4;
         build_path = typeof(obj_item_fishing_rod_material);
     }
@@ -19168,7 +19169,7 @@ public partial class datum_design_fish_case : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:518
     public datum_design_fish_case()
     {
-        name = "Stasis Fish Case";
+        name = Tt.datum_design_fish_case.Text;
         build_type = 262;
         build_path = typeof(obj_item_storage_fish_case);
         departmental_flags = 44;
@@ -19190,7 +19191,7 @@ public partial class datum_design_aquarium_kit : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:529
     public datum_design_aquarium_kit()
     {
-        name = "Aquarium Kit";
+        name = Tt.datum_design_aquarium_kit.Text;
         build_type = 262;
         build_path = typeof(obj_item_aquarium_kit);
         departmental_flags = 44;
@@ -19212,7 +19213,7 @@ public partial class datum_design_ticket_machine : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:540
     public datum_design_ticket_machine()
     {
-        name = "Ticket Machine Frame";
+        name = Tt.datum_design_ticket_machine.Text;
         build_type = 262;
         build_path = typeof(obj_item_wallframe_ticket_machine);
         departmental_flags = 4;
@@ -19234,7 +19235,7 @@ public partial class datum_design_telescreen_bar : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:551
     public datum_design_telescreen_bar()
     {
-        name = "Bar Telescreen";
+        name = Tt.datum_design_telescreen_bar.Text;
         build_type = 2;
         build_path = typeof(obj_item_wallframe_telescreen_bar);
         departmental_flags = 4;
@@ -19256,7 +19257,7 @@ public partial class datum_design_telescreen_entertainment : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:565
     public datum_design_telescreen_entertainment()
     {
-        name = "Entertainment Telescreen";
+        name = Tt.datum_design_telescreen_entertainment.Text;
         build_type = 6;
         build_path = typeof(obj_item_wallframe_telescreen_entertainment);
         departmental_flags = 4;
@@ -19278,7 +19279,7 @@ public partial class datum_design_telescreen_monastery
     // tg: code/modules/research/designs/autolathe/service_designs.dm:579
     public datum_design_telescreen_monastery()
     {
-        name = "Monastery Telescreen";
+        name = Tt.datum_design_telescreen_monastery.Text;
         build_type = 2;
         build_path = typeof(obj_item_wallframe_telescreen_monastery);
         departmental_flags = 4;
@@ -19300,7 +19301,7 @@ public partial class datum_design_entertainment_radio : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:599
     public datum_design_entertainment_radio()
     {
-        name = "Entertainment Radio";
+        name = Tt.datum_design_entertainment_radio.Text;
         build_type = 6;
         build_path = typeof(obj_item_radio_entertainment_speakers_physical);
         departmental_flags = 4;
@@ -19322,7 +19323,7 @@ public partial class datum_design_barcode_scanner : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:613
     public datum_design_barcode_scanner()
     {
-        name = "Barcode Scanner";
+        name = Tt.datum_design_barcode_scanner.Text;
         build_type = 258;
         build_path = typeof(obj_item_barcodescanner);
         departmental_flags = 4;
@@ -19344,7 +19345,7 @@ public partial class datum_design_rdd : datum_design
     // tg: code/modules/research/designs/autolathe/service_designs.dm:623
     public datum_design_rdd()
     {
-        name = "Rapid Decoration Device (RDD)";
+        name = Tt.datum_design_rdd.Text;
         build_type = 258;
         build_path = typeof(obj_item_construction_rdd_loaded);
         departmental_flags = 4;
@@ -19367,8 +19368,8 @@ public partial class datum_design_integrated_circuit : datum_design
     // tg: code/modules/research/designs/wiremod/_core_designs.dm:2
     public datum_design_integrated_circuit()
     {
-        name = "Integrated Circuit";
-        desc = "The foundation of all circuits. All Circuitry go onto this.";
+        name = Tt.datum_design_integrated_circuit.Text;
+        desc = Tt.datum_design_integrated_circuit__desc.Text;
         build_path = typeof(obj_item_integrated_circuit);
         build_type = 1024;
         departmental_flags = 32;
@@ -19390,8 +19391,8 @@ public partial class datum_design_circuit_multitool : datum_design
     // tg: code/modules/research/designs/wiremod/_core_designs.dm:13
     public datum_design_circuit_multitool()
     {
-        name = "Circuit Multitool";
-        desc = "A circuit multitool to mark entities and load them into.";
+        name = Tt.datum_design_circuit_multitool.Text;
+        desc = Tt.datum_design_circuit_multitool__desc.Text;
         build_path = typeof(obj_item_multitool_circuit);
         build_type = 1024;
         departmental_flags = 32;
@@ -19413,8 +19414,8 @@ public partial class datum_design_usb_cable : datum_design
     // tg: code/modules/research/designs/wiremod/_core_designs.dm:24
     public datum_design_usb_cable()
     {
-        name = "USB Cable";
-        desc = "A cable that allows certain shells to connect to nearby computers and machines.";
+        name = Tt.datum_design_usb_cable.Text;
+        desc = Tt.datum_design_usb_cable__desc.Text;
         build_path = typeof(obj_item_usb_cable);
         build_type = 1024;
         departmental_flags = 32;
@@ -19455,8 +19456,8 @@ public partial class datum_design_wiremod_shell_compact_remote : datum_design_wi
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:9
     public datum_design_wiremod_shell_compact_remote()
     {
-        name = "Compact Remote Shell";
-        desc = "A handheld shell with one big button.";
+        name = Tt.datum_design_wiremod_shell_compact_remote.Text;
+        desc = Tt.datum_design_wiremod_shell_compact_remote__desc.Text;
         build_path = typeof(obj_item_compact_remote);
     }
 
@@ -19475,8 +19476,8 @@ public partial class datum_design_wiremod_shell_controller : datum_design_wiremo
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:15
     public datum_design_wiremod_shell_controller()
     {
-        name = "Controller Shell";
-        desc = "A handheld shell with several buttons.";
+        name = Tt.datum_design_wiremod_shell_controller.Text;
+        desc = Tt.datum_design_wiremod_shell_controller__desc.Text;
         build_path = typeof(obj_item_controller);
     }
 
@@ -19495,8 +19496,8 @@ public partial class datum_design_wiremod_shell_scanner : datum_design_wiremod_s
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:21
     public datum_design_wiremod_shell_scanner()
     {
-        name = "Scanner Shell";
-        desc = "A handheld scanner shell that can scan entities.";
+        name = Tt.datum_design_wiremod_shell_scanner.Text;
+        desc = Tt.datum_design_wiremod_shell_scanner__desc.Text;
         build_path = typeof(obj_item_wiremod_scanner);
     }
 
@@ -19515,8 +19516,8 @@ public partial class datum_design_wiremod_shell_keyboard : datum_design_wiremod_
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:27
     public datum_design_wiremod_shell_keyboard()
     {
-        name = "Keyboard Shell";
-        desc = "A handheld shell that allows the user to input a string";
+        name = Tt.datum_design_wiremod_shell_keyboard.Text;
+        desc = Tt.datum_design_wiremod_shell_keyboard__desc.Text;
         build_path = typeof(obj_item_keyboard_shell);
     }
 
@@ -19535,8 +19536,8 @@ public partial class datum_design_wiremod_shell_gun : datum_design_wiremod_shell
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:33
     public datum_design_wiremod_shell_gun()
     {
-        name = "Gun Shell";
-        desc = "A handheld shell that can fire projectiles to output entities.";
+        name = Tt.datum_design_wiremod_shell_gun.Text;
+        desc = Tt.datum_design_wiremod_shell_gun__desc.Text;
         build_path = typeof(obj_item_gun_energy_wiremod_gun);
     }
 
@@ -19555,8 +19556,8 @@ public partial class datum_design_wiremod_shell_bot : datum_design_wiremod_shell
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:39
     public datum_design_wiremod_shell_bot()
     {
-        name = "Bot Shell";
-        desc = "An immobile shell that can store more components. Has a USB port to be able to connect to computers and machines.";
+        name = Tt.datum_design_wiremod_shell_bot.Text;
+        desc = Tt.datum_design_wiremod_shell_bot__desc.Text;
         build_path = typeof(obj_item_shell_bot);
     }
 
@@ -19575,8 +19576,8 @@ public partial class datum_design_wiremod_shell_money_bot : datum_design_wiremod
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:45
     public datum_design_wiremod_shell_money_bot()
     {
-        name = "Money Bot Shell";
-        desc = "An immobile shell that is similar to a regular bot shell, but accepts monetary inputs and can also dispense money.";
+        name = Tt.datum_design_wiremod_shell_money_bot.Text;
+        desc = Tt.datum_design_wiremod_shell_money_bot__desc.Text;
         build_path = typeof(obj_item_shell_money_bot);
     }
 
@@ -19595,8 +19596,8 @@ public partial class datum_design_wiremod_shell_drone : datum_design_wiremod_she
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:51
     public datum_design_wiremod_shell_drone()
     {
-        name = "Drone Shell";
-        desc = "A shell with the ability to move itself around.";
+        name = Tt.datum_design_wiremod_shell_drone.Text;
+        desc = Tt.datum_design_wiremod_shell_drone__desc.Text;
         build_path = typeof(obj_item_shell_drone);
     }
 
@@ -19615,8 +19616,8 @@ public partial class datum_design_wiremod_shell_server : datum_design_wiremod_sh
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:61
     public datum_design_wiremod_shell_server()
     {
-        name = "Server Shell";
-        desc = "A very large shell that cannot be moved around. Stores the most components.";
+        name = Tt.datum_design_wiremod_shell_server.Text;
+        desc = Tt.datum_design_wiremod_shell_server__desc.Text;
         build_path = typeof(obj_item_shell_server);
     }
 
@@ -19635,8 +19636,8 @@ public partial class datum_design_wiremod_shell_airlock : datum_design_wiremod_s
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:71
     public datum_design_wiremod_shell_airlock()
     {
-        name = "Airlock Shell";
-        desc = "A door shell that cannot be moved around when assembled.";
+        name = Tt.datum_design_wiremod_shell_airlock.Text;
+        desc = Tt.datum_design_wiremod_shell_airlock__desc.Text;
         build_path = typeof(obj_item_shell_airlock);
     }
 
@@ -19655,8 +19656,8 @@ public partial class datum_design_wiremod_shell_dispenser : datum_design_wiremod
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:80
     public datum_design_wiremod_shell_dispenser()
     {
-        name = "Dispenser Shell";
-        desc = "A dispenser shell that can dispense items.";
+        name = Tt.datum_design_wiremod_shell_dispenser.Text;
+        desc = Tt.datum_design_wiremod_shell_dispenser__desc.Text;
         build_path = typeof(obj_item_shell_dispenser);
     }
 
@@ -19675,8 +19676,8 @@ public partial class datum_design_wiremod_shell_bci : datum_design_wiremod_shell
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:89
     public datum_design_wiremod_shell_bci()
     {
-        name = "Brain-Computer Interface Shell";
-        desc = "An implant that can be placed in a user's head to control circuits using their brain.";
+        name = Tt.datum_design_wiremod_shell_bci.Text;
+        desc = Tt.datum_design_wiremod_shell_bci__desc.Text;
         build_path = typeof(obj_item_shell_bci);
     }
 
@@ -19695,8 +19696,8 @@ public partial class datum_design_wiremod_shell_scanner_gate : datum_design_wire
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:98
     public datum_design_wiremod_shell_scanner_gate()
     {
-        name = "Scanner Gate Shell";
-        desc = "A scanner gate shell that performs mid-depth scans on people when they pass through it.";
+        name = Tt.datum_design_wiremod_shell_scanner_gate.Text;
+        desc = Tt.datum_design_wiremod_shell_scanner_gate__desc.Text;
         build_path = typeof(obj_item_shell_scanner_gate);
     }
 
@@ -19715,8 +19716,8 @@ public partial class datum_design_wiremod_shell_assembly : datum_design_wiremod_
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:107
     public datum_design_wiremod_shell_assembly()
     {
-        name = "Assembly Shell";
-        desc = "An assembly shell that can be attached to wires and other assemblies.";
+        name = Tt.datum_design_wiremod_shell_assembly.Text;
+        desc = Tt.datum_design_wiremod_shell_assembly__desc.Text;
         build_path = typeof(obj_item_assembly_wiremod);
     }
 
@@ -19735,8 +19736,8 @@ public partial class datum_design_wiremod_shell_mod_module : datum_design_wiremo
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:113
     public datum_design_wiremod_shell_mod_module()
     {
-        name = "MOD Module Shell";
-        desc = "A module shell that allows a circuit to be inserted into, and interface with, a MODsuit.";
+        name = Tt.datum_design_wiremod_shell_mod_module.Text;
+        desc = Tt.datum_design_wiremod_shell_mod_module__desc.Text;
         build_path = typeof(obj_item_mod_module_circuit);
     }
 
@@ -19755,8 +19756,8 @@ public partial class datum_design_wiremod_shell_undertile : datum_design_wiremod
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:119
     public datum_design_wiremod_shell_undertile()
     {
-        name = "Under-tile Shell";
-        desc = "A small shell that can fit under the floor.";
+        name = Tt.datum_design_wiremod_shell_undertile.Text;
+        desc = Tt.datum_design_wiremod_shell_undertile__desc.Text;
         build_path = typeof(obj_item_undertile_circuit);
     }
 
@@ -19775,8 +19776,8 @@ public partial class datum_design_wiremod_shell_wallmount : datum_design_wiremod
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:129
     public datum_design_wiremod_shell_wallmount()
     {
-        name = "Wall-mounted Shell";
-        desc = "A large shell that can be mounted on a wall.";
+        name = Tt.datum_design_wiremod_shell_wallmount.Text;
+        desc = Tt.datum_design_wiremod_shell_wallmount__desc.Text;
         build_path = typeof(obj_item_wallframe_circuit);
     }
 
@@ -19795,8 +19796,8 @@ public partial class datum_design_wiremod_shell_implant : datum_design_wiremod_s
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:138
     public datum_design_wiremod_shell_implant()
     {
-        name = "Implant Shell Case";
-        desc = "A tiny shell that can be implanted in a living being.";
+        name = Tt.datum_design_wiremod_shell_implant.Text;
+        desc = Tt.datum_design_wiremod_shell_implant__desc.Text;
         build_path = typeof(obj_item_implantcase_circuit);
     }
 

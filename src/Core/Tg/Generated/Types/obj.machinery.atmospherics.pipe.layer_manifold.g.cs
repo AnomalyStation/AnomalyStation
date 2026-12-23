@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_atmospherics_pipe_layer_manifold;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,10 +20,10 @@ public partial class obj_machinery_atmospherics_pipe_layer_manifold
     // tg: code/modules/atmospherics/machinery/pipes/layermanifold.dm:2
     public obj_machinery_atmospherics_pipe_layer_manifold()
     {
-        name = "layer adaptor";
+        name = Tt.obj_machinery_atmospherics_pipe_layer_manifold.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/manifold.dmi");
         icon_state = "manifoldlayer";
-        desc = "A special pipe to bridge pipe layers with.";
+        desc = Tt.obj_machinery_atmospherics_pipe_layer_manifold__desc.Text;
         dir = 2;
         initialize_directions = 3;
         pipe_flags = 45;
@@ -1367,7 +1368,7 @@ public partial class obj_machinery_atmospherics_pipe_layer_manifold_scrubbers : 
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_layer_manifold_scrubbers.Text;
     }
 }
 
@@ -1499,7 +1500,7 @@ public partial class obj_machinery_atmospherics_pipe_layer_manifold_supply : obj
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_layer_manifold_supply.Text;
     }
 }
 

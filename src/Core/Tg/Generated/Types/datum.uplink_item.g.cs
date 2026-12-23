@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_uplink_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -13,9 +14,9 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/uplink_item")]
 public partial class datum_uplink_item
 {
-    public string name = "item name"; // tg: code/modules/uplink/uplink_items.dm:63
+    public string name = Tt.datum_uplink_item.Text; // tg: code/modules/uplink/uplink_items.dm:63
     public Type category; // tg: code/modules/uplink/uplink_items.dm:65
-    public string desc = "item description"; // tg: code/modules/uplink/uplink_items.dm:67
+    public string desc = Tt.datum_uplink_item__desc.Text; // tg: code/modules/uplink/uplink_items.dm:67
     public Type item; // tg: code/modules/uplink/uplink_items.dm:69
     public float cost = 0; // tg: code/modules/uplink/uplink_items.dm:71
     public float refund_amount = 0; // tg: code/modules/uplink/uplink_items.dm:73
@@ -65,8 +66,8 @@ public partial class datum_uplink_item_special_equipment
     public datum_uplink_item_special_equipment()
     {
         category = typeof(datum_uplink_category_objective_special);
-        name = "Objective-Specific Equipment";
-        desc = "Equipment necessary for accomplishing specific objectives. If you are seeing this, something has gone wrong.";
+        name = Tt.datum_uplink_item_special_equipment.Text;
+        desc = Tt.datum_uplink_item_special_equipment__desc.Text;
         limited_stock = 1;
         uplink_item_flags = 2;
         purchasable_from = 16777207;
@@ -92,8 +93,8 @@ public partial class datum_uplink_item_ammo_toydarts : datum_uplink_item_ammo
     // tg: code/modules/uplink/uplink_items/ammunition.dm:10
     public datum_uplink_item_ammo_toydarts()
     {
-        name = "Donksoft Riot Pistol Ammunition Case";
-        desc = "A case containing three spare magazines for the Donksoft riot pistol, along with a box of loose riot darts.";
+        name = Tt.datum_uplink_item_ammo_toydarts.Text;
+        desc = Tt.datum_uplink_item_ammo_toydarts__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_traitor_ammunition_donksoft);
         cost = 2;
         uplink_item_flags = 2;
@@ -108,8 +109,8 @@ public partial class datum_uplink_item_ammo_pistol : datum_uplink_item_ammo
     // tg: code/modules/uplink/uplink_items/ammunition.dm:18
     public datum_uplink_item_ammo_pistol()
     {
-        name = "9mm Magazine Case";
-        desc = "A case containing three additional 8-round 9mm magazines, compatible with the Makarov pistol, as well as a box of loose 9mm ammunition.";
+        name = Tt.datum_uplink_item_ammo_pistol.Text;
+        desc = Tt.datum_uplink_item_ammo_pistol__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_traitor_ammunition);
         cost = 2;
         purchasable_from = 16777193;
@@ -124,8 +125,8 @@ public partial class datum_uplink_item_ammo_pistolap : datum_uplink_item_ammo
     // tg: code/modules/uplink/uplink_items/ammunition.dm:27
     public datum_uplink_item_ammo_pistolap()
     {
-        name = "9mm Armour Piercing Magazine";
-        desc = "An additional 8-round 9mm magazine, compatible with the Makarov pistol. These rounds are less effective at injuring the target but penetrate protective gear.";
+        name = Tt.datum_uplink_item_ammo_pistolap.Text;
+        desc = Tt.datum_uplink_item_ammo_pistolap__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m9mm_ap);
         cost = 2;
         purchasable_from = 16777193;
@@ -139,8 +140,8 @@ public partial class datum_uplink_item_ammo_pistolhp : datum_uplink_item_ammo
     // tg: code/modules/uplink/uplink_items/ammunition.dm:35
     public datum_uplink_item_ammo_pistolhp()
     {
-        name = "9mm Hollow Point Magazine";
-        desc = "An additional 8-round 9mm magazine, compatible with the Makarov pistol. These rounds are more damaging but ineffective against armour.";
+        name = Tt.datum_uplink_item_ammo_pistolhp.Text;
+        desc = Tt.datum_uplink_item_ammo_pistolhp__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m9mm_hp);
         cost = 3;
         purchasable_from = 16777193;
@@ -154,8 +155,8 @@ public partial class datum_uplink_item_ammo_pistolfire : datum_uplink_item_ammo
     // tg: code/modules/uplink/uplink_items/ammunition.dm:43
     public datum_uplink_item_ammo_pistolfire()
     {
-        name = "9mm Incendiary Magazine";
-        desc = "An additional 8-round 9mm magazine, compatible with the Makarov pistol. Loaded with incendiary rounds which inflict little damage, but ignite the target.";
+        name = Tt.datum_uplink_item_ammo_pistolfire.Text;
+        desc = Tt.datum_uplink_item_ammo_pistolfire__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m9mm_fire);
         cost = 2;
         purchasable_from = 16777193;
@@ -169,8 +170,8 @@ public partial class datum_uplink_item_ammo_revolver : datum_uplink_item_ammo
     // tg: code/modules/uplink/uplink_items/ammunition.dm:51
     public datum_uplink_item_ammo_revolver()
     {
-        name = ".357 Speed Loader";
-        desc = "A speed loader that contains seven additional .357 Magnum rounds; usable with the Syndicate revolver. For when you really need a lot of things dead.";
+        name = Tt.datum_uplink_item_ammo_revolver.Text;
+        desc = Tt.datum_uplink_item_ammo_revolver__desc.Text;
         item = typeof(obj_item_ammo_box_speedloader_c357);
         cost = 4;
         purchasable_from = 16777185;
@@ -197,8 +198,8 @@ public partial class datum_uplink_item_badass_balloon
     // tg: code/modules/uplink/uplink_items/badass.dm:10
     public datum_uplink_item_badass_balloon()
     {
-        name = "Syndicate Balloon";
-        desc = "For showing that you are THE BOSS: A useless red balloon with the Syndicate logo on it. Can blow the deepest of covers.";
+        name = Tt.datum_uplink_item_badass_balloon.Text;
+        desc = Tt.datum_uplink_item_badass_balloon__desc.Text;
         item = typeof(obj_item_toy_balloon_syndicate);
         cost = 20;
         lock_other_purchases = 1;
@@ -214,8 +215,8 @@ public partial class datum_uplink_item_badass_syndiecards : datum_uplink_item_ba
     // tg: code/modules/uplink/uplink_items/badass.dm:32
     public datum_uplink_item_badass_syndiecards()
     {
-        name = "Syndicate Playing Cards";
-        desc = "A special deck of space-grade playing cards with a mono-molecular edge and metal reinforcement, making them slightly more robust than a normal deck of cards. You can also play card games with them or leave them on your victims.";
+        name = Tt.datum_uplink_item_badass_syndiecards.Text;
+        desc = Tt.datum_uplink_item_badass_syndiecards__desc.Text;
         item = typeof(obj_item_toy_cards_deck_syndicate);
         cost = 1;
         surplus = 40;
@@ -230,8 +231,8 @@ public partial class datum_uplink_item_badass_syndiecigs : datum_uplink_item_bad
     // tg: code/modules/uplink/uplink_items/badass.dm:42
     public datum_uplink_item_badass_syndiecigs()
     {
-        name = "Syndicate Smokes";
-        desc = "Strong flavor, dense smoke, infused with omnizine.";
+        name = Tt.datum_uplink_item_badass_syndiecigs.Text;
+        desc = Tt.datum_uplink_item_badass_syndiecigs__desc.Text;
         item = typeof(obj_item_storage_fancy_cigarettes_cigpack_syndicate);
         cost = 2;
         uplink_item_flags = 2;
@@ -245,8 +246,8 @@ public partial class datum_uplink_item_badass_syndiecash : datum_uplink_item_bad
     // tg: code/modules/uplink/uplink_items/badass.dm:49
     public datum_uplink_item_badass_syndiecash()
     {
-        name = "Syndicate Briefcase Full of Cash";
-        desc = "A secure briefcase containing 5000 space credits. Useful for bribing personnel, or purchasing goods and services at lucrative prices. The briefcase also feels a little heavier to hold; it has been manufactured to pack a little bit more of a punch if your client needs some convincing.";
+        name = Tt.datum_uplink_item_badass_syndiecash.Text;
+        desc = Tt.datum_uplink_item_badass_syndiecash__desc.Text;
         item = typeof(obj_item_storage_briefcase_secure_syndie);
         cost = 3;
         restricted = 1;
@@ -275,8 +276,8 @@ public partial class datum_uplink_item_badass_costumes_clown : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/badass.dm:59
     public datum_uplink_item_badass_costumes_clown()
     {
-        name = "Clown Costume";
-        desc = "Nothing is more terrifying than clowns with fully automatic weaponry.";
+        name = Tt.datum_uplink_item_badass_costumes_clown.Text;
+        desc = Tt.datum_uplink_item_badass_costumes_clown__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_clown_syndie);
     }
 }
@@ -288,8 +289,8 @@ public partial class datum_uplink_item_badass_costumes_tactical_naptime : datum_
     // tg: code/modules/uplink/uplink_items/badass.dm:65
     public datum_uplink_item_badass_costumes_tactical_naptime()
     {
-        name = "Sleepy Time Pajama Bundle";
-        desc = "Even soldiers need to get a good nights rest. Comes with blood-red pajamas, a blankie, a hot mug of cocoa and a fuzzy friend.";
+        name = Tt.datum_uplink_item_badass_costumes_tactical_naptime.Text;
+        desc = Tt.datum_uplink_item_badass_costumes_tactical_naptime__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_sleepytime);
         limited_stock = 1;
         cant_discount = 1;
@@ -304,8 +305,8 @@ public partial class datum_uplink_item_badass_costumes_obvious_chameleon : datum
     // tg: code/modules/uplink/uplink_items/badass.dm:73
     public datum_uplink_item_badass_costumes_obvious_chameleon()
     {
-        name = "Broken Chameleon Kit";
-        desc = "A set of items that contain chameleon technology allowing you to disguise as pretty much anything on the station, and more! Please note that this kit did NOT pass quality control.";
+        name = Tt.datum_uplink_item_badass_costumes_obvious_chameleon.Text;
+        desc = Tt.datum_uplink_item_badass_costumes_obvious_chameleon__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_chameleon_broken);
         purchasable_from = 22;
     }
@@ -318,8 +319,8 @@ public partial class datum_uplink_item_badass_costumes_centcom_official : datum_
     // tg: code/modules/uplink/uplink_items/badass.dm:80
     public datum_uplink_item_badass_costumes_centcom_official()
     {
-        name = "CentCom Official Costume";
-        desc = "Ask the crew to \"inspect\" their nuclear disk and weapons system, and then when they decline, pull out a fully automatic rifle and gun down the Captain. Radio headset does not include encryption key. No gun included.";
+        name = Tt.datum_uplink_item_badass_costumes_centcom_official.Text;
+        desc = Tt.datum_uplink_item_badass_costumes_centcom_official__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_centcom_costume);
     }
 }
@@ -331,8 +332,8 @@ public partial class datum_uplink_item_badass_stickers : datum_uplink_item_badas
     // tg: code/modules/uplink/uplink_items/badass.dm:86
     public datum_uplink_item_badass_stickers()
     {
-        name = "Syndicate Sticker Pack";
-        desc = "Contains 8 random stickers precisely engineered to resemble suspicious objects, which may or may not be useful for fooling crew.";
+        name = Tt.datum_uplink_item_badass_stickers.Text;
+        desc = Tt.datum_uplink_item_badass_stickers__desc.Text;
         item = typeof(obj_item_storage_box_stickers_syndie_kit);
         cost = 1;
     }
@@ -345,8 +346,8 @@ public partial class datum_uplink_item_badass_demotivational_posters : datum_upl
     // tg: code/modules/uplink/uplink_items/badass.dm:92
     public datum_uplink_item_badass_demotivational_posters()
     {
-        name = "Syndicate Demotivational Poster Pack";
-        desc = "Contains a selection of demotivational posters to minimise productivity and maximise apathy in the workplace.";
+        name = Tt.datum_uplink_item_badass_demotivational_posters.Text;
+        desc = Tt.datum_uplink_item_badass_demotivational_posters__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_poster_box);
         cost = 1;
     }
@@ -359,8 +360,8 @@ public partial class datum_uplink_item_badass_syndie_spraycan : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/badass.dm:98
     public datum_uplink_item_badass_syndie_spraycan()
     {
-        name = "Syndicate Spraycan";
-        desc = "A stylish Syndicate spraycan. Contains enough special solution to spray a single super-size seditious symbol, subjecting station staff to slippery suffering.";
+        name = Tt.datum_uplink_item_badass_syndie_spraycan.Text;
+        desc = Tt.datum_uplink_item_badass_syndie_spraycan__desc.Text;
         item = typeof(obj_item_traitor_spraycan);
         cost = 1;
     }
@@ -373,8 +374,8 @@ public partial class datum_uplink_item_badass_pinpointer : datum_uplink_item_bad
     // tg: code/modules/uplink/uplink_items/badass.dm:105
     public datum_uplink_item_badass_pinpointer()
     {
-        name = "Surplus Pinpointer";
-        desc = "Provides a surplus pinpointer, left over from the previous models that were abandoned in favor of a SAAS cloud-based PDA app.";
+        name = Tt.datum_uplink_item_badass_pinpointer.Text;
+        desc = Tt.datum_uplink_item_badass_pinpointer__desc.Text;
         item = typeof(obj_item_pinpointer_nuke_syndicate);
         cost = 2;
     }
@@ -387,8 +388,8 @@ public partial class datum_uplink_item_badass_dangerous_horse : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/badass.dm:111
     public datum_uplink_item_badass_dangerous_horse()
     {
-        name = "a boxed syndicate pony";
-        desc = "This box contains everything for a better life. Pony, a mind potion for this pony, an apple for this pony. For God's sake, don't make apple pie!";
+        name = Tt.datum_uplink_item_badass_dangerous_horse.Text;
+        desc = Tt.datum_uplink_item_badass_dangerous_horse__desc.Text;
         item = typeof(obj_item_storage_box_syndicate_horse_box);
         cost = 10;
     }
@@ -401,8 +402,8 @@ public partial class datum_uplink_item_badass_clownopclumsinessinjector : datum_
     // tg: code/modules/uplink/uplink_items/clownops.dm:155
     public datum_uplink_item_badass_clownopclumsinessinjector()
     {
-        name = "Clumsiness Anti-Injector";
-        desc = "Inject yourself with this to clownteract your inherent clumsiness. A must have for operatives who require an extra level of precision for their planned routine.";
+        name = Tt.datum_uplink_item_badass_clownopclumsinessinjector.Text;
+        desc = Tt.datum_uplink_item_badass_clownopclumsinessinjector__desc.Text;
         item = typeof(obj_item_dnainjector_anticlumsy);
         cost = 2;
         purchasable_from = 4;
@@ -417,8 +418,8 @@ public partial class datum_uplink_item_badass_hats : datum_uplink_item_badass
     // tg: code/modules/uplink/uplink_items/nukeops.dm:1062
     public datum_uplink_item_badass_hats()
     {
-        name = "Hat Crate";
-        desc = "Hat crate! Contains hats! HATS!!!";
+        name = Tt.datum_uplink_item_badass_hats.Text;
+        desc = Tt.datum_uplink_item_badass_hats__desc.Text;
         item = typeof(obj_structure_closet_crate_large_hats);
         cost = 5;
         purchasable_from = 22;
@@ -446,8 +447,8 @@ public partial class datum_uplink_item_bundles_tc_random
     // tg: code/modules/uplink/uplink_items/bundle.dm:14
     public datum_uplink_item_bundles_tc_random()
     {
-        name = "Random Item";
-        desc = "Picking this will purchase a random item. Useful if you have some TC to spare or if you haven't decided on a strategy yet.";
+        name = Tt.datum_uplink_item_bundles_tc_random.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_random__desc.Text;
         item = typeof(obj_item_loot_table_maker);
         cost = 0;
         cost_override_string = "Varies";
@@ -461,8 +462,8 @@ public partial class datum_uplink_item_bundles_tc_telecrystal
     // tg: code/modules/uplink/uplink_items/bundle.dm:36
     public datum_uplink_item_bundles_tc_telecrystal()
     {
-        name = "1 Raw Telecrystal";
-        desc = "A telecrystal in its rawest and purest form; can be utilized on active uplinks to increase their telecrystal count.";
+        name = Tt.datum_uplink_item_bundles_tc_telecrystal.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_telecrystal__desc.Text;
         item = typeof(obj_item_stack_telecrystal);
         cost = 1;
         purchasable_from = 0;
@@ -476,8 +477,8 @@ public partial class datum_uplink_item_bundles_tc_bundle_a : datum_uplink_item_b
     // tg: code/modules/uplink/uplink_items/bundle.dm:48
     public datum_uplink_item_bundles_tc_bundle_a()
     {
-        name = "Syndi-kit Tactical";
-        desc = "Syndicate Bundles, also known as Syndi-Kits, are specialized groups of items that arrive in a plain box. These items are collectively worth more than 25 telecrystals, but you do not know which specialization you will receive. May contain discontinued and/or exotic items. The Syndicate will only provide one Syndi-Kit per agent.";
+        name = Tt.datum_uplink_item_bundles_tc_bundle_a.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_bundle_a__desc.Text;
         item = typeof(obj_item_storage_box_syndicate_bundle_a);
         cost = 20;
         stock_key = "uplink_shared_stock_kits";
@@ -492,8 +493,8 @@ public partial class datum_uplink_item_bundles_tc_bundle_b : datum_uplink_item_b
     // tg: code/modules/uplink/uplink_items/bundle.dm:59
     public datum_uplink_item_bundles_tc_bundle_b()
     {
-        name = "Syndi-kit Special";
-        desc = "Syndicate Bundles, also known as Syndi-Kits, are specialized groups of items that arrive in a plain box. In Syndi-kit Special, you will receive items used by famous syndicate agents of the past. Collectively worth more than 25 telecrystals, the syndicate loves a good throwback. The Syndicate will only provide one Syndi-Kit per agent.";
+        name = Tt.datum_uplink_item_bundles_tc_bundle_b.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_bundle_b__desc.Text;
         item = typeof(obj_item_storage_box_syndicate_bundle_b);
         cost = 20;
         stock_key = "uplink_shared_stock_kits";
@@ -511,8 +512,8 @@ public partial class datum_uplink_item_bundles_tc_surplus
     // tg: code/modules/uplink/uplink_items/bundle.dm:72
     public datum_uplink_item_bundles_tc_surplus()
     {
-        name = "Syndicate Surplus Crate";
-        desc = "A dusty crate from the back of the Syndicate warehouse delivered directly to you via Supply Pod. Contents are sorted to always be worth %TC_VALUE_SURPLUS% TC. The Syndicate will only provide one surplus item per agent.";
+        name = Tt.datum_uplink_item_bundles_tc_surplus.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_surplus__desc.Text;
         item = typeof(obj_structure_closet_crate);
         cost = 20;
         purchasable_from = 16777185;
@@ -527,8 +528,8 @@ public partial class datum_uplink_item_bundles_tc_surplus_united
     // tg: code/modules/uplink/uplink_items/bundle.dm:158
     public datum_uplink_item_bundles_tc_surplus_united()
     {
-        name = "United Surplus Crate";
-        desc = "A shiny and large crate to be delivered directly to you via Supply Pod. It has an advanced locking mechanism with an anti-tampering protocol. It is recommended that you only attempt to open it by having another agent purchase a Surplus Crate Key. Unite and fight. Contents are sorted to always be worth %TC_VALUE_SURPLUS% TC. The Syndicate will only provide one surplus item per agent.";
+        name = Tt.datum_uplink_item_bundles_tc_surplus_united.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_surplus_united__desc.Text;
         cost = 20;
         item = typeof(obj_structure_closet_crate_secure_syndicrate);
         stock_key = "uplink_shared_stock_surplus";
@@ -544,8 +545,8 @@ public partial class datum_uplink_item_bundles_tc_surplus_key : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/bundle.dm:182
     public datum_uplink_item_bundles_tc_surplus_key()
     {
-        name = "United Surplus Crate Key";
-        desc = "This inconscpicous device is actually a key that can open any United Surplus Crate. It can only be used once. Though initially designed to encourage cooperation, agents quickly discovered that you can turn the key to the crate by yourself.  The Syndicate will only provide one surplus item per agent.";
+        name = Tt.datum_uplink_item_bundles_tc_surplus_key.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_surplus_key__desc.Text;
         cost = 20;
         item = typeof(obj_item_syndicrate_key);
         purchasable_from = 16777185;
@@ -560,8 +561,8 @@ public partial class datum_uplink_item_bundles_tc_contract_kit
     // tg: code/modules/uplink/uplink_items/contractor.dm:6
     public datum_uplink_item_bundles_tc_contract_kit()
     {
-        name = "Contract Kit";
-        desc = "The Syndicate have offered you the chance to become a contractor, take on kidnapping contracts for TC and cash payouts. Upon purchase, you'll be granted your own contract uplink embedded within the supplied tablet computer. Additionally, you'll be granted standard contractor gear to help with your mission - comes supplied with the tablet, specialised space suit, chameleon jumpsuit and mask, agent card, and a specialised contractor baton.";
+        name = Tt.datum_uplink_item_bundles_tc_contract_kit.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_contract_kit__desc.Text;
         item = typeof(obj_item_storage_box_syndicate_contract_kit);
         category = typeof(datum_uplink_category_contractor);
         cost = 20;
@@ -577,8 +578,8 @@ public partial class datum_uplink_item_bundles_tc_cyber_implants : datum_uplink_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:684
     public datum_uplink_item_bundles_tc_cyber_implants()
     {
-        name = "Cybernetic Implants Bundle";
-        desc = "A box containing x-ray eyes, a CNS Rebooter and Reviver implant. Comes with an autosurgeon for each.";
+        name = Tt.datum_uplink_item_bundles_tc_cyber_implants.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_cyber_implants__desc.Text;
         item = typeof(obj_item_storage_box_cyber_implants);
         cost = 20;
         purchasable_from = 18;
@@ -592,8 +593,8 @@ public partial class datum_uplink_item_bundles_tc_medical : datum_uplink_item_bu
     // tg: code/modules/uplink/uplink_items/nukeops.dm:691
     public datum_uplink_item_bundles_tc_medical()
     {
-        name = "Medical bundle";
-        desc = "The support specialist: Aid your fellow operatives with this medical bundle. Contains a tactical medkit, a Donksoft LMG, a box of riot darts and a magboot MODsuit module to rescue your friends in no-gravity environments.";
+        name = Tt.datum_uplink_item_bundles_tc_medical.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_medical__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie_med_medicalbundle);
         cost = 25;
         purchasable_from = 18;
@@ -607,8 +608,8 @@ public partial class datum_uplink_item_bundles_tc_firestarter : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/nukeops.dm:699
     public datum_uplink_item_bundles_tc_firestarter()
     {
-        name = "Spetsnaz Pyro bundle";
-        desc = "For systematic suppression of carbon lifeforms in close quarters: Contains an Elite MODsuit with a flamethrower attachment, Stechkin APS machine pistol, two incendiary magazines, a minibomb and a stimulant syringe. Order NOW and comrade Boris will throw in an extra tracksuit.";
+        name = Tt.datum_uplink_item_bundles_tc_firestarter.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_firestarter__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie_firestarter);
         cost = 30;
         purchasable_from = 18;
@@ -622,8 +623,8 @@ public partial class datum_uplink_item_bundles_tc_induction_kit : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/nukeops.dm:708
     public datum_uplink_item_bundles_tc_induction_kit()
     {
-        name = "Syndicate Induction Kit";
-        desc = "Met a fellow syndicate agent on the station? Kept some TC in reserve just in case? Or are you communicating with one via the Syndicate channel? Get this kit and you'll be able to induct them into your operative team via a special implant. Additionally, it contains an assortment of useful gear for new operatives, including a space suit, an Ansem pistol, two spare magazines, and more! *NOT* for usage with Reinforcements, and does not brainwash the target!";
+        name = Tt.datum_uplink_item_bundles_tc_induction_kit.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_induction_kit__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_induction_kit);
         cost = 10;
         purchasable_from = 2;
@@ -637,8 +638,8 @@ public partial class datum_uplink_item_bundles_tc_induction_kit_clown : datum_up
     // tg: code/modules/uplink/uplink_items/nukeops.dm:718
     public datum_uplink_item_bundles_tc_induction_kit_clown()
     {
-        name = "Syndicate Circus Induction Kit";
-        desc = "Found a particularly entertaining and skilled performer on the station? This kit allows you to induct them into the Syndicate circus! Contains equipment them with all the necessary gear for their new role. *NOT* for usage with Reinforcements, and does not brainwash the target!";
+        name = Tt.datum_uplink_item_bundles_tc_induction_kit_clown.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_induction_kit_clown__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_induction_kit_clown);
         purchasable_from = 4;
     }
@@ -651,8 +652,8 @@ public partial class datum_uplink_item_bundles_tc_cowboy : datum_uplink_item_bun
     // tg: code/modules/uplink/uplink_items/nukeops.dm:726
     public datum_uplink_item_bundles_tc_cowboy()
     {
-        name = "Syndicate Outlaw Kit";
-        desc = "There've been high tales of an outlaw 'round these parts. A fella so ruthless and efficient no ranger could ever capture 'em. Now you can be just like 'em! This kit contains armor-lined cowboy equipment, a custom revolver and holster, and a horse with a complimentary apple to tame. A lighter is also included, though you must supply your own smokes.";
+        name = Tt.datum_uplink_item_bundles_tc_cowboy.Text;
+        desc = Tt.datum_uplink_item_bundles_tc_cowboy__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_cowboy);
         cost = 18;
         purchasable_from = 18;
@@ -686,8 +687,8 @@ public partial class datum_uplink_item_weapon_kits_pie_cannon : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/clownops.dm:6
     public datum_uplink_item_weapon_kits_pie_cannon()
     {
-        name = "Banana Cream Pie Cannon";
-        desc = "A special pie cannon for a special clown, this gadget can hold up to 20 pies and automatically fabricates one every two seconds!";
+        name = Tt.datum_uplink_item_weapon_kits_pie_cannon.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_pie_cannon__desc.Text;
         cost = 10;
         item = typeof(obj_item_pneumatic_cannon_pie_selfcharge);
         surplus = 0;
@@ -702,8 +703,8 @@ public partial class datum_uplink_item_weapon_kits_bananashield : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/clownops.dm:14
     public datum_uplink_item_weapon_kits_bananashield()
     {
-        name = "Bananium Energy Shield";
-        desc = "A clown's most powerful defensive weapon, this personal shield provides near immunity to ranged energy attacks by bouncing them back at the ones who fired them. It can also be thrown to bounce off of people, slipping them, and returning to you even if you miss. WARNING: DO NOT ATTEMPT TO STAND ON SHIELD WHILE DEPLOYED, EVEN IF WEARING ANTI-SLIP SHOES.";
+        name = Tt.datum_uplink_item_weapon_kits_bananashield.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_bananashield__desc.Text;
         item = typeof(obj_item_shield_energy_bananium);
         cost = 16;
         surplus = 0;
@@ -718,8 +719,8 @@ public partial class datum_uplink_item_weapon_kits_clownsword : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/clownops.dm:24
     public datum_uplink_item_weapon_kits_clownsword()
     {
-        name = "Bananium Energy Sword";
-        desc = "An energy sword that deals no damage, but will slip anyone it contacts, be it by melee attack, thrown impact, or just stepping on it. Beware friendly fire, as even anti-slip shoes will not protect against it.";
+        name = Tt.datum_uplink_item_weapon_kits_clownsword.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_clownsword__desc.Text;
         item = typeof(obj_item_melee_energy_sword_bananium);
         cost = 3;
         surplus = 0;
@@ -734,8 +735,8 @@ public partial class datum_uplink_item_weapon_kits_clownoppin : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/clownops.dm:33
     public datum_uplink_item_weapon_kits_clownoppin()
     {
-        name = "Ultra Hilarious Firing Pins";
-        desc = "A firing pin that, when inserted into a gun, makes that gun only useable by clowns and clumsy people and makes that gun honk whenever anyone tries to fire it.";
+        name = Tt.datum_uplink_item_weapon_kits_clownoppin.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_clownoppin__desc.Text;
         cost = 1;
         item = typeof(obj_item_storage_box_syndie_kit_clownpins);
         purchasable_from = 4;
@@ -750,8 +751,8 @@ public partial class datum_uplink_item_weapon_kits_clownopsuperpin : datum_uplin
     // tg: code/modules/uplink/uplink_items/clownops.dm:41
     public datum_uplink_item_weapon_kits_clownopsuperpin()
     {
-        name = "Super Ultra Hilarious Firing Pins";
-        desc = "Like the ultra hilarious firing pin, except the gun you insert this pin into explodes when someone who isn't clumsy or a clown tries to fire it.";
+        name = Tt.datum_uplink_item_weapon_kits_clownopsuperpin.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_clownopsuperpin__desc.Text;
         cost = 4;
         item = typeof(obj_item_storage_box_syndie_kit_clownpins_super);
         purchasable_from = 4;
@@ -766,8 +767,8 @@ public partial class datum_uplink_item_weapon_kits_foamsmg : datum_uplink_item_w
     // tg: code/modules/uplink/uplink_items/clownops.dm:49
     public datum_uplink_item_weapon_kits_foamsmg()
     {
-        name = "Toy Submachine Gun";
-        desc = "A fully-loaded Donksoft bullpup submachine gun that fires riot grade darts with a 20-round magazine.";
+        name = Tt.datum_uplink_item_weapon_kits_foamsmg.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_foamsmg__desc.Text;
         item = typeof(obj_item_gun_ballistic_automatic_c20r_toy);
         cost = 5;
         surplus = 0;
@@ -782,8 +783,8 @@ public partial class datum_uplink_item_weapon_kits_foammachinegun : datum_uplink
     // tg: code/modules/uplink/uplink_items/clownops.dm:57
     public datum_uplink_item_weapon_kits_foammachinegun()
     {
-        name = "Toy Machine Gun";
-        desc = "A fully-loaded Donksoft belt-fed machine gun. This weapon has a massive 50-round magazine of devastating riot grade darts, that can briefly incapacitate someone in just one volley.";
+        name = Tt.datum_uplink_item_weapon_kits_foammachinegun.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_foammachinegun__desc.Text;
         item = typeof(obj_item_gun_ballistic_automatic_l6_saw_toy);
         cost = 10;
         surplus = 0;
@@ -798,8 +799,8 @@ public partial class datum_uplink_item_weapon_kits_core : datum_uplink_item_weap
     // tg: code/modules/uplink/uplink_items/nukeops.dm:49
     public datum_uplink_item_weapon_kits_core()
     {
-        name = "Core Equipment Box (Essential)";
-        desc = "This box contains an airlock authentification override card, a MODsuit energy shield module, a C-4 explosive charge, a freedom implant and a stimpack injector. The most important support items for most operatives to succeed in their mission, bundled together. It is highly recommend you buy this kit. Note: This bundle is not at a discount. You can purchase all of these items separately. You do not NEED these items, but most operatives fail WITHOUT at least SOME of these items. More experienced operatives can do without.";
+        name = Tt.datum_uplink_item_weapon_kits_core.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_core__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_core_gear);
         cost = 22;
         limited_stock = 1;
@@ -828,8 +829,8 @@ public partial class datum_uplink_item_weapon_kits_low_cost_shotgun : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:71
     public datum_uplink_item_weapon_kits_low_cost_shotgun()
     {
-        name = "Bulldog Shotgun Case (Moderate)";
-        desc = "A fully-loaded 2-round burst fire drum-fed shotgun, complete with a secondary magazine you can hotswap. The gun has a handy label to explain how. Compatible with all 12g rounds. Designed for close quarter anti-personnel engagements. Comes with three spare magazines.";
+        name = Tt.datum_uplink_item_weapon_kits_low_cost_shotgun.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_low_cost_shotgun__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_bulldog);
     }
 
@@ -848,8 +849,8 @@ public partial class datum_uplink_item_weapon_kits_low_cost_clandestine : datum_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:132
     public datum_uplink_item_weapon_kits_low_cost_clandestine()
     {
-        name = "Ansem Pistol Case (Easy/Spare)";
-        desc = "A small, easily concealable handgun that uses 10mm auto rounds in 8-round magazines and is compatible with suppressors. Comes with three spare magazines.";
+        name = Tt.datum_uplink_item_weapon_kits_low_cost_clandestine.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_low_cost_clandestine__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_clandestine);
     }
 
@@ -881,8 +882,8 @@ public partial class datum_uplink_item_weapon_kits_medium_cost_smg : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:180
     public datum_uplink_item_weapon_kits_medium_cost_smg()
     {
-        name = "C-20r Submachine Gun Case (Easy)";
-        desc = "A fully-loaded Scarborough Arms bullpup submachine gun. The C-20r fires .45 rounds with a 24-round magazine and is compatible with suppressors. Comes with spare three magazines.";
+        name = Tt.datum_uplink_item_weapon_kits_medium_cost_smg.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_medium_cost_smg__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_c20r);
     }
 
@@ -901,8 +902,8 @@ public partial class datum_uplink_item_weapon_kits_medium_cost_sword_and_board :
     // tg: code/modules/uplink/uplink_items/nukeops.dm:219
     public datum_uplink_item_weapon_kits_medium_cost_sword_and_board()
     {
-        name = "Energy Shield and Sword Case (Very Hard)";
-        desc = "A case containing an energy sword and energy shield. Paired together, it provides considerable defensive power without compromising lethal potency. Perfect for the enterprising nuclear knight. Comes with a medieval helmet for your MODsuit!";
+        name = Tt.datum_uplink_item_weapon_kits_medium_cost_sword_and_board.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_medium_cost_sword_and_board__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_sword_and_board);
     }
 }
@@ -914,8 +915,8 @@ public partial class datum_uplink_item_weapon_kits_medium_cost_cqc : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:225
     public datum_uplink_item_weapon_kits_medium_cost_cqc()
     {
-        name = "CQC Equipment Case (Very Hard)";
-        desc = "Contains a manual that instructs you in the ways of CQC, or Close Quarters Combat. Comes with a stealth implant, a pack of smokes and a snazzy bandana (use it with the hat stabilizers in your MODsuit).";
+        name = Tt.datum_uplink_item_weapon_kits_medium_cost_cqc.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_medium_cost_cqc__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_cqc);
         purchasable_from = 22;
         surplus = 0;
@@ -929,8 +930,8 @@ public partial class datum_uplink_item_weapon_kits_medium_cost_revolvercase : da
     // tg: code/modules/uplink/uplink_items/nukeops.dm:235
     public datum_uplink_item_weapon_kits_medium_cost_revolvercase()
     {
-        name = "Syndicate Revolver Case (Moderate)";
-        desc = "Waffle Corp's modernized Syndicate revolver. Fires 7 brutal rounds of .357 Magnum. A classic operative weapon, improved for the modern era. Comes with 3 additional speedloaders of .357.";
+        name = Tt.datum_uplink_item_weapon_kits_medium_cost_revolvercase.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_medium_cost_revolvercase__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_revolver);
     }
 
@@ -949,8 +950,8 @@ public partial class datum_uplink_item_weapon_kits_medium_cost_rawketlawnchair :
     // tg: code/modules/uplink/uplink_items/nukeops.dm:274
     public datum_uplink_item_weapon_kits_medium_cost_rawketlawnchair()
     {
-        name = "Dardo-RE Rocket Propelled Grenade Launcher (Hard)";
-        desc = "A reusable rocket propelled grenade launcher preloaded with a low-yield 84mm HE round. Guaranteed to take your target out with a bang, or your money back! Comes with a bouquet of additional rockets!";
+        name = Tt.datum_uplink_item_weapon_kits_medium_cost_rawketlawnchair.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_medium_cost_rawketlawnchair__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_rocketlauncher);
     }
 
@@ -969,8 +970,8 @@ public partial class datum_uplink_item_weapon_kits_medium_cost_china_lake : datu
     // tg: code/modules/uplink/uplink_items/nukeops.dm:531
     public datum_uplink_item_weapon_kits_medium_cost_china_lake()
     {
-        name = "Pump-Action Grenade Launcher Kit (Moderate)";
-        desc = "A weapon case containing a 40mm pump-action grenade launcher and a bandolier of 40mm grenades. Less versatile than the pneumatic grenade launcher kit, but no less dangerous. Though try to be careful about danger close. If you even care. A favourite of the Tiger Cooperative.";
+        name = Tt.datum_uplink_item_weapon_kits_medium_cost_china_lake.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_medium_cost_china_lake__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_china_lake);
         purchasable_from = 18;
     }
@@ -996,8 +997,8 @@ public partial class datum_uplink_item_weapon_kits_high_cost_machinegun : datum_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:304
     public datum_uplink_item_weapon_kits_high_cost_machinegun()
     {
-        name = "L6 Squad Automatic Weapon (Moderate)";
-        desc = "A fully-loaded Aussec Armoury belt-fed machine gun. This deadly weapon has a massive 50-round magazine of devastating 7mm ammunition.";
+        name = Tt.datum_uplink_item_weapon_kits_high_cost_machinegun.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_high_cost_machinegun__desc.Text;
         item = typeof(obj_item_gun_ballistic_automatic_l6_saw);
     }
 
@@ -1016,8 +1017,8 @@ public partial class datum_uplink_item_weapon_kits_high_cost_carbine : datum_upl
     // tg: code/modules/uplink/uplink_items/nukeops.dm:349
     public datum_uplink_item_weapon_kits_high_cost_carbine()
     {
-        name = "M-90gl Carbine Case (Hard)";
-        desc = "A fully-loaded, specialized three-round burst carbine that fires .223 ammunition from a 30 round magazine.Comes with a 40mm underbarrel grenade launcher. Use secondary-fire to fire the grenade launcher. Also comes with two spare magazines and a box of 40mm rubber pucks.";
+        name = Tt.datum_uplink_item_weapon_kits_high_cost_carbine.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_high_cost_carbine__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_m90gl);
     }
 
@@ -1036,8 +1037,8 @@ public partial class datum_uplink_item_weapon_kits_high_cost_sniper : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:378
     public datum_uplink_item_weapon_kits_high_cost_sniper()
     {
-        name = "Anti-Materiel Sniper Rifle Briefcase (Hard)";
-        desc = "An outdated, but still extremely powerful anti-materiel sniper rifle. Fires .50 BMG cartridges from a 6 round magazine. Can be fitted with a suppressor. If anyone asks how that even works, tell them it's Nanotrasen's fault. Comes with 3 spare magazines; 2 regular magazines and 1 disruptor magazine. Also comes with a suit and tie.";
+        name = Tt.datum_uplink_item_weapon_kits_high_cost_sniper.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_high_cost_sniper__desc.Text;
         item = typeof(obj_item_storage_briefcase_sniper);
     }
 
@@ -1056,8 +1057,8 @@ public partial class datum_uplink_item_weapon_kits_high_cost_doublesword : datum
     // tg: code/modules/uplink/uplink_items/nukeops.dm:429
     public datum_uplink_item_weapon_kits_high_cost_doublesword()
     {
-        name = "Double-Bladed Energy Sword Case (Very Hard)";
-        desc = "A case containing a double-bladed energy sword, anti-slip module, meth autoinjector, and a bar of soap. Some say the most infamous nuclear operatives utilized this combination of equipment to slaughter hundreds of Nanotrasen employees. However, some also say this is an embellishment from the Tiger Co-operative. The soap did most of the work. Comes with a prisoner uniform so you fit the part.";
+        name = Tt.datum_uplink_item_weapon_kits_high_cost_doublesword.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_high_cost_doublesword__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_doublesword);
     }
 }
@@ -1069,8 +1070,8 @@ public partial class datum_uplink_item_weapon_kits_high_cost_grenadier : datum_u
     // tg: code/modules/uplink/uplink_items/nukeops.dm:523
     public datum_uplink_item_weapon_kits_high_cost_grenadier()
     {
-        name = "Grenadier's Belt and Pneumatic Grenade Launcher Kit (Hard)";
-        desc = "A belt containing 26 lethally dangerous and destructive grenades, along with a pneumatic grenade launcher to fire them. Comes with an extra multitool and screwdriver.";
+        name = Tt.datum_uplink_item_weapon_kits_high_cost_grenadier.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_high_cost_grenadier__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_demoman);
         purchasable_from = 18;
     }
@@ -1083,8 +1084,8 @@ public partial class datum_uplink_item_weapon_kits_surplus_smg : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:439
     public datum_uplink_item_weapon_kits_surplus_smg()
     {
-        name = "Surplus Smart-SMG (Flukie)";
-        desc = "A failed experimental 'smart gun'. The use of .160 rocket propelled projectiles resulted in reduced stopping power but increased overally accuracy so long as the shooter vaguely aimed towards their target. The relative increase in operator effort from absurd recoil contradicted advertized advantages, resulting in poor market performance. However, there sure are a lots still lying around in poorly secured warehouses. So we took them. And now you can have them. If you REALLY want it. All I'm saying is: good luck.";
+        name = Tt.datum_uplink_item_weapon_kits_surplus_smg.Text;
+        desc = Tt.datum_uplink_item_weapon_kits_surplus_smg__desc.Text;
         item = typeof(obj_item_gun_ballistic_automatic_smartgun);
         cost = 2;
         purchasable_from = 18;
@@ -1116,8 +1117,8 @@ public partial class datum_uplink_item_explosives_bombanana : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/clownops.dm:66
     public datum_uplink_item_explosives_bombanana()
     {
-        name = "Bombanana";
-        desc = "A banana with an explosive taste! discard the peel quickly, as it will explode with the force of a Syndicate minibomb a few seconds after the banana is eaten.";
+        name = Tt.datum_uplink_item_explosives_bombanana.Text;
+        desc = Tt.datum_uplink_item_explosives_bombanana__desc.Text;
         item = typeof(obj_item_food_grown_banana_bombanana);
         cost = 4;
         surplus = 0;
@@ -1132,8 +1133,8 @@ public partial class datum_uplink_item_explosives_clown_bomb_clownops
     // tg: code/modules/uplink/uplink_items/clownops.dm:75
     public datum_uplink_item_explosives_clown_bomb_clownops()
     {
-        name = "Clown Bomb";
-        desc = "The Clown bomb is a hilarious device capable of massive pranks. It has an adjustable timer, with a minimum of %MIN_BOMB_TIMER seconds, and can be bolted to the floor with a wrench to prevent movement. The bomb is bulky and cannot be moved; upon ordering this item, a smaller beacon will be transported to you that will teleport the actual bomb to it upon activation. Note that this bomb can be defused, and some crew may attempt to do so.";
+        name = Tt.datum_uplink_item_explosives_clown_bomb_clownops.Text;
+        desc = Tt.datum_uplink_item_explosives_clown_bomb_clownops__desc.Text;
         item = typeof(obj_item_sbeacondrop_clownbomb);
         cost = 15;
         surplus = 0;
@@ -1148,8 +1149,8 @@ public partial class datum_uplink_item_explosives_tearstache : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/clownops.dm:91
     public datum_uplink_item_explosives_tearstache()
     {
-        name = "Teachstache Grenade";
-        desc = "A teargas grenade that launches sticky moustaches onto the face of anyone not wearing a clown or mime mask. The moustaches will remain attached to the face of all targets for one minute, preventing the use of breath masks and other such devices.";
+        name = Tt.datum_uplink_item_explosives_tearstache.Text;
+        desc = Tt.datum_uplink_item_explosives_tearstache__desc.Text;
         item = typeof(obj_item_grenade_chem_grenade_teargas_moustache);
         cost = 3;
         surplus = 0;
@@ -1164,8 +1165,8 @@ public partial class datum_uplink_item_explosives_pinata : datum_uplink_item_exp
     // tg: code/modules/uplink/uplink_items/clownops.dm:100
     public datum_uplink_item_explosives_pinata()
     {
-        name = "Weapons Grade Pinata Kit";
-        desc = "A pinata filled with both candy and explosives as well as two belts to carry them on, crack it open and see what you get!";
+        name = Tt.datum_uplink_item_explosives_pinata.Text;
+        desc = Tt.datum_uplink_item_explosives_pinata__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_pinata);
         purchasable_from = 4;
         limited_stock = 1;
@@ -1181,8 +1182,8 @@ public partial class datum_uplink_item_explosives_soap_clusterbang : datum_uplin
     // tg: code/modules/uplink/uplink_items/explosive.dm:9
     public datum_uplink_item_explosives_soap_clusterbang()
     {
-        name = "Slipocalypse Clusterbang";
-        desc = "A traditional clusterbang grenade with a payload consisting entirely of Syndicate soap. Useful in any scenario!";
+        name = Tt.datum_uplink_item_explosives_soap_clusterbang.Text;
+        desc = Tt.datum_uplink_item_explosives_soap_clusterbang__desc.Text;
         item = typeof(obj_item_grenade_clusterbuster_soap);
         cost = 1;
     }
@@ -1195,8 +1196,8 @@ public partial class datum_uplink_item_explosives_c4 : datum_uplink_item_explosi
     // tg: code/modules/uplink/uplink_items/explosive.dm:15
     public datum_uplink_item_explosives_c4()
     {
-        name = "Composition C-4";
-        desc = "C-4 is plastic explosive of the common variety Composition C. You can use it to breach walls, sabotage equipment, or connect an assembly to it in order to alter the way it detonates. It can be attached to almost all objects and has a modifiable timer with a minimum setting of 10 seconds.";
+        name = Tt.datum_uplink_item_explosives_c4.Text;
+        desc = Tt.datum_uplink_item_explosives_c4__desc.Text;
         item = typeof(obj_item_grenade_c4);
         cost = 1;
     }
@@ -1209,8 +1210,8 @@ public partial class datum_uplink_item_explosives_x4 : datum_uplink_item_explosi
     // tg: code/modules/uplink/uplink_items/explosive.dm:23
     public datum_uplink_item_explosives_x4()
     {
-        name = "Composition X-4";
-        desc = "Similar to C4, but with a stronger blast that is directional instead of circular. X-4 can be placed on a solid surface, such as a wall or window, and it will blast through the wall, injuring anything on the opposite side, while being safer to the user. For when you want a controlled explosion that leaves a wider, deeper, hole.";
+        name = Tt.datum_uplink_item_explosives_x4.Text;
+        desc = Tt.datum_uplink_item_explosives_x4__desc.Text;
         item = typeof(obj_item_grenade_c4_x4);
         cost = 2;
         limited_stock = 5;
@@ -1225,8 +1226,8 @@ public partial class datum_uplink_item_explosives_c4bag : datum_uplink_item_expl
     // tg: code/modules/uplink/uplink_items/explosive.dm:33
     public datum_uplink_item_explosives_c4bag()
     {
-        name = "Bag of C-4 explosives";
-        desc = "Because sometimes quantity is quality. Contains 10 C-4 plastic explosives.";
+        name = Tt.datum_uplink_item_explosives_c4bag.Text;
+        desc = Tt.datum_uplink_item_explosives_c4bag__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie_c4);
         cost = 5;
         cant_discount = 1;
@@ -1242,8 +1243,8 @@ public partial class datum_uplink_item_explosives_frag : datum_uplink_item_explo
     // tg: code/modules/uplink/uplink_items/explosive.dm:42
     public datum_uplink_item_explosives_frag()
     {
-        name = "Frag Grenade";
-        desc = "A frag grenade. Pop the pin. Throw towards enemy. Keep clear of the shrapnel. Easy!";
+        name = Tt.datum_uplink_item_explosives_frag.Text;
+        desc = Tt.datum_uplink_item_explosives_frag__desc.Text;
         item = typeof(obj_item_grenade_frag);
         cost = 1;
         limited_stock = 10;
@@ -1258,8 +1259,8 @@ public partial class datum_uplink_item_explosives_detomatix : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/explosive.dm:50
     public datum_uplink_item_explosives_detomatix()
     {
-        name = "Detomatix disk";
-        desc = "When inserted into a tablet, this cartridge gives you four opportunities to detonate tablets of crewmembers who have their message feature enabled. The concussive effect from the explosion will knock the recipient out for a short period, and deafen them for longer.";
+        name = Tt.datum_uplink_item_explosives_detomatix.Text;
+        desc = Tt.datum_uplink_item_explosives_detomatix__desc.Text;
         item = typeof(obj_item_disk_computer_virus_detomatix);
         cost = 6;
         restricted = 1;
@@ -1273,8 +1274,8 @@ public partial class datum_uplink_item_explosives_emp
     // tg: code/modules/uplink/uplink_items/explosive.dm:59
     public datum_uplink_item_explosives_emp()
     {
-        name = "EMP Grenades and Implanter Kit";
-        desc = "A box that contains five EMP grenades and an EMP implant with three uses. Useful to disrupt communications, security's energy weapons and silicon lifeforms when you're in a tight spot.";
+        name = Tt.datum_uplink_item_explosives_emp.Text;
+        desc = Tt.datum_uplink_item_explosives_emp__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_emp);
         cost = 2;
     }
@@ -1287,8 +1288,8 @@ public partial class datum_uplink_item_explosives_smoke : datum_uplink_item_expl
     // tg: code/modules/uplink/uplink_items/explosive.dm:71
     public datum_uplink_item_explosives_smoke()
     {
-        name = "Smoke Grenades";
-        desc = "A box that contains five smoke grenades a smoke implant with three uses and a gas smask. For when you want to sow discord, vanish without a trace, or run with your arms awkwardly trailing behind you.";
+        name = Tt.datum_uplink_item_explosives_smoke.Text;
+        desc = Tt.datum_uplink_item_explosives_smoke__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_smoke);
         cost = 2;
     }
@@ -1301,8 +1302,8 @@ public partial class datum_uplink_item_explosives_pizza_bomb : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/explosive.dm:78
     public datum_uplink_item_explosives_pizza_bomb()
     {
-        name = "Pizza Bomb";
-        desc = "A pizza box with a bomb cunningly attached to the lid. The timer needs to be set by opening the box; afterwards, opening the box again will trigger the detonation after the timer has elapsed. Comes with free pizza, for you or your target!";
+        name = Tt.datum_uplink_item_explosives_pizza_bomb.Text;
+        desc = Tt.datum_uplink_item_explosives_pizza_bomb__desc.Text;
         item = typeof(obj_item_pizzabox_bomb);
         cost = 2;
         limited_stock = 4;
@@ -1318,8 +1319,8 @@ public partial class datum_uplink_item_explosives_syndicate_minibomb : datum_upl
     // tg: code/modules/uplink/uplink_items/explosive.dm:88
     public datum_uplink_item_explosives_syndicate_minibomb()
     {
-        name = "Syndicate Minibomb";
-        desc = "The minibomb is a grenade with a five-second fuse. Upon detonation, it will create a small hull breach in addition to dealing high amounts of damage to nearby personnel.";
+        name = Tt.datum_uplink_item_explosives_syndicate_minibomb.Text;
+        desc = Tt.datum_uplink_item_explosives_syndicate_minibomb__desc.Text;
         item = typeof(obj_item_grenade_syndieminibomb);
         cost = 2;
         limited_stock = 4;
@@ -1334,8 +1335,8 @@ public partial class datum_uplink_item_explosives_syndicate_bomb
     // tg: code/modules/uplink/uplink_items/explosive.dm:110
     public datum_uplink_item_explosives_syndicate_bomb()
     {
-        name = "Syndicate Bomb";
-        desc = "The Syndicate bomb is a fearsome device capable of massive destruction. It has an adjustable timer, with a minimum of %MIN_BOMB_TIMER seconds, and can be bolted to the floor with a wrench to prevent movement. The bomb is bulky and cannot be moved; upon ordering this item, a smaller beacon will be transported to you that will teleport the actual bomb to it upon activation. Note that this bomb can be defused, and some crew may attempt to do so. The bomb core can be pried out and manually detonated with other explosives.";
+        name = Tt.datum_uplink_item_explosives_syndicate_bomb.Text;
+        desc = Tt.datum_uplink_item_explosives_syndicate_bomb__desc.Text;
         item = typeof(obj_item_sbeacondrop_bomb);
         cost = 11;
         purchasable_from = 16777193;
@@ -1350,8 +1351,8 @@ public partial class datum_uplink_item_explosives_syndicate_bomb_emp
     // tg: code/modules/uplink/uplink_items/explosive.dm:97
     public datum_uplink_item_explosives_syndicate_bomb_emp()
     {
-        name = "Syndicate EMP Bomb";
-        desc = "A variation of the syndicate bomb designed to produce a large EMP effect.";
+        name = Tt.datum_uplink_item_explosives_syndicate_bomb_emp.Text;
+        desc = Tt.datum_uplink_item_explosives_syndicate_bomb_emp__desc.Text;
         item = typeof(obj_item_sbeacondrop_emp);
         cost = 7;
         purchasable_from = 16777193;
@@ -1366,8 +1367,8 @@ public partial class datum_uplink_item_explosives_earthcracker : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/explosive.dm:123
     public datum_uplink_item_explosives_earthcracker()
     {
-        name = "E-2 Earthcracker";
-        desc = "The E-2 Earthcracker makes for a great partner to any conventional explosive. Set the device up on any station hull, arm, and activate.What remains is a conventionally dangerous weakpoint, that will crack open a random pattern of floors upon being hit with an explosive force.That pattern of cracks will in-turn also create additional cracks, ad-finimum if not repaired. It can also be used for mining out rock, though that's less advised.";
+        name = Tt.datum_uplink_item_explosives_earthcracker.Text;
+        desc = Tt.datum_uplink_item_explosives_earthcracker__desc.Text;
         item = typeof(obj_item_earthcracker);
         cost = 2;
         limited_discount_stock = 2;
@@ -1394,8 +1395,8 @@ public partial class datum_uplink_item_explosives_military_grade_buzzkill : datu
     // tg: code/modules/uplink/uplink_items/nukeops.dm:469
     public datum_uplink_item_explosives_military_grade_buzzkill()
     {
-        name = "Buzzkill Grenade Box";
-        desc = "A box with three grenades that release a swarm of angry bees upon activation. These bees indiscriminately attack friend or foe with random toxins. Courtesy of the BLF and Tiger Cooperative.";
+        name = Tt.datum_uplink_item_explosives_military_grade_buzzkill.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_buzzkill__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_bee_grenades);
     }
 }
@@ -1407,8 +1408,8 @@ public partial class datum_uplink_item_explosives_military_grade_virus_grenade :
     // tg: code/modules/uplink/uplink_items/nukeops.dm:475
     public datum_uplink_item_explosives_military_grade_virus_grenade()
     {
-        name = "Fungal Tuberculosis Grenade Box";
-        desc = "A primed bio-grenade packed into a compact box. Comes with five Bio Virus Antidote Kit (BVAK) autoinjectors for rapid application on up to two targets each, a syringe, and a bottle containing the BVAK solution.";
+        name = Tt.datum_uplink_item_explosives_military_grade_virus_grenade.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_virus_grenade__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_tuberculosisgrenade);
         restricted = 1;
     }
@@ -1421,8 +1422,8 @@ public partial class datum_uplink_item_explosives_military_grade_viscerators : d
     // tg: code/modules/uplink/uplink_items/nukeops.dm:483
     public datum_uplink_item_explosives_military_grade_viscerators()
     {
-        name = "Viscerator Delivery Grenade Box";
-        desc = "A box containing unique grenades that deploys a swarm of viscerators upon activation, which will chase down and shred any non-operatives in the area.";
+        name = Tt.datum_uplink_item_explosives_military_grade_viscerators.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_viscerators__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_manhack_grenades);
     }
 }
@@ -1434,8 +1435,8 @@ public partial class datum_uplink_item_explosives_military_grade_frag_grenade : 
     // tg: code/modules/uplink/uplink_items/nukeops.dm:489
     public datum_uplink_item_explosives_military_grade_frag_grenade()
     {
-        name = "Frag Grenade Box";
-        desc = "A box containing 7 frag grenades. Simple. Destructive.";
+        name = Tt.datum_uplink_item_explosives_military_grade_frag_grenade.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_frag_grenade__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_frag_grenades);
         cost = 5;
         purchasable_from = 18;
@@ -1449,8 +1450,8 @@ public partial class datum_uplink_item_explosives_military_grade_x4 : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:496
     public datum_uplink_item_explosives_military_grade_x4()
     {
-        name = "Composition X-4";
-        desc = "Similar to C4, but with a stronger blast that is directional instead of circular. X-4 can be placed on a solid surface, such as a wall or window, and it will blast through the wall, injuring anything on the opposite side, while being safer to the user. For when you want a controlled explosion that leaves a wider, deeper, hole.";
+        name = Tt.datum_uplink_item_explosives_military_grade_x4.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_x4__desc.Text;
         item = typeof(obj_item_grenade_c4_x4);
         cost = 2;
     }
@@ -1463,8 +1464,8 @@ public partial class datum_uplink_item_explosives_military_grade_syndicate_minib
     // tg: code/modules/uplink/uplink_items/nukeops.dm:504
     public datum_uplink_item_explosives_military_grade_syndicate_minibomb()
     {
-        name = "Syndicate Minibomb";
-        desc = "The minibomb is a grenade with a five-second fuse. Upon detonation, it will create a small hull breach in addition to dealing high amounts of damage to nearby personnel.";
+        name = Tt.datum_uplink_item_explosives_military_grade_syndicate_minibomb.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_syndicate_minibomb__desc.Text;
         item = typeof(obj_item_grenade_syndieminibomb);
         cost = 2;
         purchasable_from = 18;
@@ -1478,8 +1479,8 @@ public partial class datum_uplink_item_explosives_military_grade_pizza_bomb : da
     // tg: code/modules/uplink/uplink_items/nukeops.dm:512
     public datum_uplink_item_explosives_military_grade_pizza_bomb()
     {
-        name = "Pizza Bomb";
-        desc = "A pizza box with a bomb cunningly attached to the lid. The timer needs to be set by opening the box; afterwards, opening the box again will trigger the detonation after the timer has elapsed. Comes with free pizza, for you or your target!Cybersun Industries would like to remind you that eating pizza in the middle of a delicate infiltration operation is not recommened, and that there are no guarantees that the pizza is safe from any explosive contaminants.";
+        name = Tt.datum_uplink_item_explosives_military_grade_pizza_bomb.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_pizza_bomb__desc.Text;
         item = typeof(obj_item_pizzabox_bomb);
         cost = 2;
     }
@@ -1492,8 +1493,8 @@ public partial class datum_uplink_item_explosives_military_grade_syndicate_deton
     // tg: code/modules/uplink/uplink_items/nukeops.dm:565
     public datum_uplink_item_explosives_military_grade_syndicate_detonator()
     {
-        name = "Syndicate Detonator";
-        desc = "The Syndicate detonator is a companion device to the Syndicate bomb. Simply press the included button and an encrypted radio frequency will instruct all live Syndicate bombs to detonate. Useful for when speed matters or you wish to synchronize multiple bomb blasts. Be sure to stand clear of the blast radius before using the detonator.";
+        name = Tt.datum_uplink_item_explosives_military_grade_syndicate_detonator.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_syndicate_detonator__desc.Text;
         item = typeof(obj_item_syndicatedetonator);
         cost = 1;
     }
@@ -1506,8 +1507,8 @@ public partial class datum_uplink_item_explosives_military_grade_c4bag : datum_u
     // tg: code/modules/uplink/uplink_items/nukeops.dm:574
     public datum_uplink_item_explosives_military_grade_c4bag()
     {
-        name = "Bag of C-4 explosives";
-        desc = "Because sometimes quantity is quality. Contains 10 C-4 plastic explosives.";
+        name = Tt.datum_uplink_item_explosives_military_grade_c4bag.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_c4bag__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie_c4);
         cost = 5;
     }
@@ -1520,8 +1521,8 @@ public partial class datum_uplink_item_explosives_military_grade_x4bag : datum_u
     // tg: code/modules/uplink/uplink_items/nukeops.dm:580
     public datum_uplink_item_explosives_military_grade_x4bag()
     {
-        name = "Bag of X-4 explosives";
-        desc = "For when you didn't bring the bunker buster to your latest operation. Contains 10 X-4 shaped plastic explosives.";
+        name = Tt.datum_uplink_item_explosives_military_grade_x4bag.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_x4bag__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie_x4);
         cost = 10;
     }
@@ -1534,8 +1535,8 @@ public partial class datum_uplink_item_explosives_military_grade_syndicate_bomb
     // tg: code/modules/uplink/uplink_items/nukeops.dm:586
     public datum_uplink_item_explosives_military_grade_syndicate_bomb()
     {
-        name = "Syndicate Bomb";
-        desc = "The Syndicate bomb is a fearsome device capable of massive destruction. It has an adjustable timer, with a minimum of %MIN_BOMB_TIMER seconds, and can be bolted to the floor with a wrench to prevent movement. The bomb is bulky and cannot be moved; upon ordering this item, a smaller beacon will be transported to you that will teleport the actual bomb to it upon activation. Note that this bomb can be defused, and some crew may attempt to do so. The bomb core can be pried out and manually detonated with other explosives.";
+        name = Tt.datum_uplink_item_explosives_military_grade_syndicate_bomb.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_syndicate_bomb__desc.Text;
         item = typeof(obj_item_sbeacondrop_bomb);
         cost = 8;
     }
@@ -1548,8 +1549,8 @@ public partial class datum_uplink_item_explosives_military_grade_syndicate_bomb_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:601
     public datum_uplink_item_explosives_military_grade_syndicate_bomb_emp()
     {
-        name = "Syndicate EMP Bomb";
-        desc = "A variation of the syndicate bomb designed to produce a large EMP effect.";
+        name = Tt.datum_uplink_item_explosives_military_grade_syndicate_bomb_emp.Text;
+        desc = Tt.datum_uplink_item_explosives_military_grade_syndicate_bomb_emp__desc.Text;
         item = typeof(obj_item_sbeacondrop_emp);
         cost = 6;
     }
@@ -1566,8 +1567,8 @@ public partial class datum_uplink_item_reinforcement_clown_reinforcement : datum
     // tg: code/modules/uplink/uplink_items/clownops.dm:109
     public datum_uplink_item_reinforcement_clown_reinforcement()
     {
-        name = "Clown Reinforcements";
-        desc = "Call in an additional clown to share the fun, equipped with full starting gear, but no telecrystals.";
+        name = Tt.datum_uplink_item_reinforcement_clown_reinforcement.Text;
+        desc = Tt.datum_uplink_item_reinforcement_clown_reinforcement__desc.Text;
         item = typeof(obj_item_antag_spawner_nuke_ops_clown);
         cost = 20;
         purchasable_from = 4;
@@ -1583,8 +1584,8 @@ public partial class datum_uplink_item_reinforcement_monkey_agent : datum_uplink
     // tg: code/modules/uplink/uplink_items/clownops.dm:118
     public datum_uplink_item_reinforcement_monkey_agent()
     {
-        name = "Simian Agent Reinforcements";
-        desc = "Call in an extremely well trained monkey secret agent from our Syndicate Banana Department. They've been trained to operate machinery and can read, but they can't speak Common.";
+        name = Tt.datum_uplink_item_reinforcement_monkey_agent.Text;
+        desc = Tt.datum_uplink_item_reinforcement_monkey_agent__desc.Text;
         item = typeof(obj_item_antag_spawner_loadout_monkey_man);
         cost = 7;
         purchasable_from = 4;
@@ -1600,8 +1601,8 @@ public partial class datum_uplink_item_reinforcement_monkey_supplies : datum_upl
     // tg: code/modules/uplink/uplink_items/clownops.dm:128
     public datum_uplink_item_reinforcement_monkey_supplies()
     {
-        name = "Simian Agent Supplies";
-        desc = "Sometimes you need a bit more firepower than a rabid monkey. Such as a rabid, armed monkey! Monkeys can unpack this kit to receive a bag with a bargain-bin gun, ammunition, and some miscellaneous supplies.";
+        name = Tt.datum_uplink_item_reinforcement_monkey_supplies.Text;
+        desc = Tt.datum_uplink_item_reinforcement_monkey_supplies__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_monkeycase);
         cost = 4;
         purchasable_from = 4;
@@ -1631,8 +1632,8 @@ public partial class datum_uplink_item_mech_honker : datum_uplink_item_mech
     // tg: code/modules/uplink/uplink_items/clownops.dm:138
     public datum_uplink_item_mech_honker()
     {
-        name = "Dark H.O.N.K.";
-        desc = "A clown combat mech equipped with bombanana peel and tearstache grenade launchers, as well as the ubiquitous HoNkER BlAsT 5000.";
+        name = Tt.datum_uplink_item_mech_honker.Text;
+        desc = Tt.datum_uplink_item_mech_honker__desc.Text;
         item = typeof(obj_vehicle_sealed_mecha_honker_dark_loaded);
         cost = 80;
         purchasable_from = 4;
@@ -1646,8 +1647,8 @@ public partial class datum_uplink_item_mech_gygax : datum_uplink_item_mech
     // tg: code/modules/uplink/uplink_items/nukeops.dm:756
     public datum_uplink_item_mech_gygax()
     {
-        name = "Dark Gygax Exosuit";
-        desc = "A lightweight exosuit, painted in a dark scheme. Its speed and equipment selection make it excellent for hit-and-run style attacks. Features a scattershot shotgun, armor boosters against melee and ranged attacks, and ion thrusters.";
+        name = Tt.datum_uplink_item_mech_gygax.Text;
+        desc = Tt.datum_uplink_item_mech_gygax__desc.Text;
         item = typeof(obj_vehicle_sealed_mecha_gygax_dark_loaded);
         cost = 60;
     }
@@ -1667,8 +1668,8 @@ public partial class datum_uplink_item_mech_mauler : datum_uplink_item_mech
     // tg: code/modules/uplink/uplink_items/nukeops.dm:766
     public datum_uplink_item_mech_mauler()
     {
-        name = "Mauler Exosuit";
-        desc = "A massive and incredibly deadly military-grade exosuit. Features long-range targeting, thrust vectoring and deployable smoke. Comes equipped with an LMG, scattershot carbine, missile rack, and an antiprojectile armor booster.";
+        name = Tt.datum_uplink_item_mech_mauler.Text;
+        desc = Tt.datum_uplink_item_mech_mauler__desc.Text;
         item = typeof(obj_vehicle_sealed_mecha_marauder_mauler_loaded);
         cost = 100;
     }
@@ -1688,8 +1689,8 @@ public partial class datum_uplink_item_mech_support_bag : datum_uplink_item_mech
     // tg: code/modules/uplink/uplink_items/nukeops.dm:778
     public datum_uplink_item_mech_support_bag()
     {
-        name = "Dark Gygax Support Duffel Bag";
-        desc = "A duffel bag containing ammo for isx full reloads of the scattershot exosuit weapon, which is equipped on standard Dark Gygax exosuits. Also comes with some support equipment for maintaining the mech, including tools and an inducer.";
+        name = Tt.datum_uplink_item_mech_support_bag.Text;
+        desc = Tt.datum_uplink_item_mech_support_bag__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie_ammo_darkgygax);
         cost = 4;
         purchasable_from = 18;
@@ -1703,8 +1704,8 @@ public partial class datum_uplink_item_mech_support_bag_mauler : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:785
     public datum_uplink_item_mech_support_bag_mauler()
     {
-        name = "Mauler Support Duffel Bag";
-        desc = "A duffel bag containing ammo for three full reloads of the LMG and SRM-8 missile launcher that are equipped on a standard Mauler exosuit. Also comes with some support equipment for maintaining the mech, including tools and an inducer.";
+        name = Tt.datum_uplink_item_mech_support_bag_mauler.Text;
+        desc = Tt.datum_uplink_item_mech_support_bag_mauler__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie_ammo_mauler);
         cost = 6;
         purchasable_from = 18;
@@ -1730,8 +1731,8 @@ public partial class datum_uplink_item_stealthy_tools_combatbananashoes : datum_
     // tg: code/modules/uplink/uplink_items/clownops.dm:145
     public datum_uplink_item_stealthy_tools_combatbananashoes()
     {
-        name = "Combat Banana Shoes";
-        desc = "While making the wearer immune to most slipping attacks like regular combat clown shoes, these shoes can generate a large number of synthetic banana peels as the wearer walks, slipping up would-be pursuers. They also squeak significantly louder.";
+        name = Tt.datum_uplink_item_stealthy_tools_combatbananashoes.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_combatbananashoes__desc.Text;
         item = typeof(obj_item_clothing_shoes_clown_shoes_banana_shoes_combat);
         cost = 6;
         surplus = 0;
@@ -1746,8 +1747,8 @@ public partial class datum_uplink_item_stealthy_tools_syndigaloshes : datum_upli
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:38
     public datum_uplink_item_stealthy_tools_syndigaloshes()
     {
-        name = "No-Slip Chameleon Shoes";
-        desc = "These shoes will allow the wearer to run on wet floors and slippery objects without falling down. They do not work on heavily lubricated surfaces.";
+        name = Tt.datum_uplink_item_stealthy_tools_syndigaloshes.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_syndigaloshes__desc.Text;
         item = typeof(obj_item_clothing_shoes_chameleon_noslip);
         cost = 2;
         purchasable_from = 16777193;
@@ -1774,8 +1775,8 @@ public partial class datum_uplink_item_stealthy_tools_agent_card : datum_uplink_
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:11
     public datum_uplink_item_stealthy_tools_agent_card()
     {
-        name = "Agent Identification Card";
-        desc = "Agent cards prevent artificial intelligences from tracking the wearer, and hold up to 5 wildcards from other identification cards. In addition, they can be forged to display a new assignment, name and trim. This can be done an unlimited amount of times. Some Syndicate areas and devices can only be accessed with these cards.";
+        name = Tt.datum_uplink_item_stealthy_tools_agent_card.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_agent_card__desc.Text;
         item = typeof(obj_item_card_id_advanced_chameleon_elite);
         cost = 2;
     }
@@ -1788,8 +1789,8 @@ public partial class datum_uplink_item_stealthy_tools_ai_detector : datum_uplink
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:20
     public datum_uplink_item_stealthy_tools_ai_detector()
     {
-        name = "Artificial Intelligence Detector";
-        desc = "A functional multitool that turns red when it detects an artificial intelligence watching it, and can be activated to display their exact viewing location. Knowing when an artificial intelligence is watching you is useful for knowing when to maintain cover, and finding nearby blind spots can help you identify escape routes.";
+        name = Tt.datum_uplink_item_stealthy_tools_ai_detector.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_ai_detector__desc.Text;
         item = typeof(obj_item_multitool_ai_detect);
         purchasable_from = 16777209;
         cost = 1;
@@ -1803,8 +1804,8 @@ public partial class datum_uplink_item_stealthy_tools_chameleon : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:30
     public datum_uplink_item_stealthy_tools_chameleon()
     {
-        name = "Chameleon Kit";
-        desc = "A set of items that contain chameleon technology allowing you to disguise as pretty much anything on the station, and more! Due to budget cuts, the shoes don't provide protection against slipping and skillchips are sold separately.";
+        name = Tt.datum_uplink_item_stealthy_tools_chameleon.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_chameleon__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_chameleon);
         cost = 2;
         purchasable_from = 16777213;
@@ -1818,8 +1819,8 @@ public partial class datum_uplink_item_stealthy_tools_chameleon_proj : datum_upl
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:46
     public datum_uplink_item_stealthy_tools_chameleon_proj()
     {
-        name = "Chameleon Projector";
-        desc = "Projects an image across a user, disguising them as an object scanned with it, as long as they don't move the projector from their hand. Disguised users move slowly, and projectiles pass over them.";
+        name = Tt.datum_uplink_item_stealthy_tools_chameleon_proj.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_chameleon_proj__desc.Text;
         item = typeof(obj_item_chameleon);
         cost = 7;
     }
@@ -1832,8 +1833,8 @@ public partial class datum_uplink_item_stealthy_tools_codespeak_manual : datum_u
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:53
     public datum_uplink_item_stealthy_tools_codespeak_manual()
     {
-        name = "Codespeak Manual";
-        desc = "Syndicate agents can be trained to use a series of codewords to convey complex information, which sounds like random concepts and drinks to anyone listening. This manual teaches you this Codespeak. You can also hit someone else with the manual in order to teach them. This is the deluxe edition, which has unlimited uses.";
+        name = Tt.datum_uplink_item_stealthy_tools_codespeak_manual.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_codespeak_manual__desc.Text;
         item = typeof(obj_item_language_manual_codespeak_manual_unlimited);
         cost = 3;
     }
@@ -1846,8 +1847,8 @@ public partial class datum_uplink_item_stealthy_tools_emplight
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:60
     public datum_uplink_item_stealthy_tools_emplight()
     {
-        name = "EMP Flashlight";
-        desc = "A small, self-recharging, short-ranged EMP device disguised as a working flashlight. Useful for disrupting headsets, cameras, doors, lockers and borgs during stealth operations. Attacking a target with this flashlight will direct an EM pulse at it and consumes a charge.";
+        name = Tt.datum_uplink_item_stealthy_tools_emplight.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_emplight__desc.Text;
         item = typeof(obj_item_flashlight_emp);
         cost = 2;
         surplus = 30;
@@ -1861,8 +1862,8 @@ public partial class datum_uplink_item_stealthy_tools_mulligan : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:74
     public datum_uplink_item_stealthy_tools_mulligan()
     {
-        name = "Mulligan Kit";
-        desc = "Screwed up and have security on your tail? This handy syringe and set of documents will give you a completely new identity and appearance, intercepting Nanotrasen communications to announce you as a freshly recruited Assistant.";
+        name = Tt.datum_uplink_item_stealthy_tools_mulligan.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_mulligan__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_mulligan);
         cost = 4;
         surplus = 30;
@@ -1877,8 +1878,8 @@ public partial class datum_uplink_item_stealthy_tools_jammer : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:83
     public datum_uplink_item_stealthy_tools_jammer()
     {
-        name = "Radio Jammer";
-        desc = "This device will disrupt any nearby outgoing radio communication when activated. Does not affect binary chat.";
+        name = Tt.datum_uplink_item_stealthy_tools_jammer.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_jammer__desc.Text;
         item = typeof(obj_item_jammer);
         cost = 1;
     }
@@ -1891,8 +1892,8 @@ public partial class datum_uplink_item_stealthy_tools_smugglersatchel : datum_up
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:89
     public datum_uplink_item_stealthy_tools_smugglersatchel()
     {
-        name = "Smuggler's Satchel";
-        desc = "This satchel is thin enough to be hidden in the gap between plating and tiling; great for stashing your stolen goods. Comes with a crowbar, a floor tile and some contraband inside. Its contents cannot be detected by contraband scanners.";
+        name = Tt.datum_uplink_item_stealthy_tools_smugglersatchel.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_smugglersatchel__desc.Text;
         item = typeof(obj_item_storage_backpack_satchel_flat_with_tools);
         cost = 1;
         surplus = 30;
@@ -1907,8 +1908,8 @@ public partial class datum_uplink_item_stealthy_tools_mail_counterfeit : datum_u
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:98
     public datum_uplink_item_stealthy_tools_mail_counterfeit()
     {
-        name = "GLA Brand Mail Counterfeit Device";
-        desc = "A device capable of counterfeiting NT's mail. Can be used to store items within as an easy means of smuggling contraband. Additionally, you may choose to \"arm\" the item inside, causing the item to be used the moment the mail is opened as if the person had just used it in hand. The most common usage of this feature is with grenades, as it forces the grenade to prime. Bonus points if the grenade is set to instantly detonate. Comes with an integrated micro-computer for configuration purposes.";
+        name = Tt.datum_uplink_item_stealthy_tools_mail_counterfeit.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_mail_counterfeit__desc.Text;
         item = typeof(obj_item_storage_mail_counterfeit_device);
         cost = 1;
         surplus = 30;
@@ -1922,8 +1923,8 @@ public partial class datum_uplink_item_stealthy_tools_forensics_spofer : datum_u
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:108
     public datum_uplink_item_stealthy_tools_forensics_spofer()
     {
-        name = "Forensics Spoofing Kit";
-        desc = "A box that contains the forensics spoofer (and instructions) which can scan and replicate fingerprints and fibers and apply them to a target object. Helpful for framing crew. Recommend buying soap with your purchase.";
+        name = Tt.datum_uplink_item_stealthy_tools_forensics_spofer.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_forensics_spofer__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_forensics_spoofer);
         cost = 5;
     }
@@ -1936,8 +1937,8 @@ public partial class datum_uplink_item_stealthy_tools_telecomm_blackout
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:115
     public datum_uplink_item_stealthy_tools_telecomm_blackout()
     {
-        name = "Disable Telecomms";
-        desc = "When purchased, a virus will be uploaded to the telecommunication processing servers to temporarily disable themselves.";
+        name = Tt.datum_uplink_item_stealthy_tools_telecomm_blackout.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_telecomm_blackout__desc.Text;
         item = typeof(obj_item_loot_table_maker);
         surplus = 0;
         limited_stock = 1;
@@ -1954,8 +1955,8 @@ public partial class datum_uplink_item_stealthy_tools_blackout
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:129
     public datum_uplink_item_stealthy_tools_blackout()
     {
-        name = "Trigger Stationwide Blackout";
-        desc = "When purchased, a virus will be uploaded to the engineering processing servers to force a routine power grid check, forcing all APCs on the station to be temporarily disabled.";
+        name = Tt.datum_uplink_item_stealthy_tools_blackout.Text;
+        desc = Tt.datum_uplink_item_stealthy_tools_blackout__desc.Text;
         item = typeof(obj_item_loot_table_maker);
         surplus = 0;
         limited_stock = 1;
@@ -1985,8 +1986,8 @@ public partial class datum_uplink_item_contractor_reroll
     // tg: code/modules/uplink/uplink_items/contractor.dm:36
     public datum_uplink_item_contractor_reroll()
     {
-        name = "Contract Reroll";
-        desc = "Request a reroll of your current contract list. Will generate a new target, payment, and dropoff for the contracts you currently have available.";
+        name = Tt.datum_uplink_item_contractor_reroll.Text;
+        desc = Tt.datum_uplink_item_contractor_reroll__desc.Text;
         item = typeof(obj_item_loot_table_maker);
         limited_stock = 2;
         cost = 0;
@@ -2000,8 +2001,8 @@ public partial class datum_uplink_item_contractor_pinpointer : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/contractor.dm:65
     public datum_uplink_item_contractor_pinpointer()
     {
-        name = "Contractor Pinpointer";
-        desc = "A pinpointer that finds targets even without active suit sensors. Due to taking advantage of an exploit within the system, it can't pinpoint to the same accuracy as the traditional models. Becomes permanently locked to the user that first activates it.";
+        name = Tt.datum_uplink_item_contractor_pinpointer.Text;
+        desc = Tt.datum_uplink_item_contractor_pinpointer__desc.Text;
         item = typeof(obj_item_pinpointer_crew_contractor);
         limited_stock = 2;
         cost = 1;
@@ -2015,8 +2016,8 @@ public partial class datum_uplink_item_contractor_extraction_kit : datum_uplink_
     // tg: code/modules/uplink/uplink_items/contractor.dm:75
     public datum_uplink_item_contractor_extraction_kit()
     {
-        name = "Fulton Extraction Kit";
-        desc = "For getting your target across the station to those difficult dropoffs. Place the beacon somewhere secure, and link the pack. Activating the pack on your target will send them over to the beacon - make sure they're not just going to run away though!";
+        name = Tt.datum_uplink_item_contractor_extraction_kit.Text;
+        desc = Tt.datum_uplink_item_contractor_extraction_kit__desc.Text;
         item = typeof(obj_item_storage_box_contractor_fulton_extraction);
         limited_stock = 1;
         cost = 1;
@@ -2030,8 +2031,8 @@ public partial class datum_uplink_item_contractor_partner : datum_uplink_item_co
     // tg: code/modules/uplink/uplink_items/contractor.dm:85
     public datum_uplink_item_contractor_partner()
     {
-        name = "Contractor Reinforcement";
-        desc = "A reinforcement operative will be sent to aid you in your goals, they are paid separately, and will not take a cut from your profits.";
+        name = Tt.datum_uplink_item_contractor_partner.Text;
+        desc = Tt.datum_uplink_item_contractor_partner__desc.Text;
         item = typeof(obj_item_antag_spawner_loadout_contractor);
         limited_stock = 1;
         cost = 2;
@@ -2056,8 +2057,8 @@ public partial class datum_uplink_item_dangerous_foampistol : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/dangerous.dm:10
     public datum_uplink_item_dangerous_foampistol()
     {
-        name = "Donksoft Riot Pistol Case";
-        desc = "A case containing an innocent-looking toy pistol designed to fire foam darts at higher than normal velocity. Comes loaded with riot-grade darts effective at incapacitating a target, two spare magazines and a box of loose riot darts. Perfect for nonlethal takedowns at range, as well as deniability. While not included in the kit, the pistol is compatible with suppressors, which can be purchased separately.";
+        name = Tt.datum_uplink_item_dangerous_foampistol.Text;
+        desc = Tt.datum_uplink_item_dangerous_foampistol__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_traitor_donksoft);
         cost = 6;
         surplus = 10;
@@ -2079,8 +2080,8 @@ public partial class datum_uplink_item_dangerous_pistol : datum_uplink_item_dang
     // tg: code/modules/uplink/uplink_items/dangerous.dm:24
     public datum_uplink_item_dangerous_pistol()
     {
-        name = "Makarov Pistol Case";
-        desc = "A weapon case containing an unknown variant of the Makarov pistol, along with two spare magazines and a box of loose 9mm ammunition. Chambered in 9mm. Perfect for frequent skirmishes with security, as well as ensuring you have enough firepower to outlast the competition. While not included in the kit, the pistol is compatible with suppressors, which can be purchased separately.";
+        name = Tt.datum_uplink_item_dangerous_pistol.Text;
+        desc = Tt.datum_uplink_item_dangerous_pistol__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_traitor);
         cost = 7;
         purchasable_from = 16777185;
@@ -2101,8 +2102,8 @@ public partial class datum_uplink_item_dangerous_throwingweapons : datum_uplink_
     // tg: code/modules/uplink/uplink_items/dangerous.dm:39
     public datum_uplink_item_dangerous_throwingweapons()
     {
-        name = "Box of Throwing Weapons";
-        desc = "A box of shurikens and reinforced bolas from ancient Earth martial arts. They are highly effective throwing weapons. The bolas can knock a target down and the shurikens will embed into limbs.";
+        name = Tt.datum_uplink_item_dangerous_throwingweapons.Text;
+        desc = Tt.datum_uplink_item_dangerous_throwingweapons__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_throwing_weapons);
         cost = 3;
         uplink_item_flags = 2;
@@ -2116,8 +2117,8 @@ public partial class datum_uplink_item_dangerous_sword : datum_uplink_item_dange
     // tg: code/modules/uplink/uplink_items/dangerous.dm:47
     public datum_uplink_item_dangerous_sword()
     {
-        name = "Energy Sword";
-        desc = "The energy sword is an edged weapon with a blade of pure energy. The sword is small enough to be pocketed when inactive. Activating it produces a loud, distinctive noise.";
+        name = Tt.datum_uplink_item_dangerous_sword.Text;
+        desc = Tt.datum_uplink_item_dangerous_sword__desc.Text;
         item = typeof(obj_item_melee_energy_sword_saber);
         cost = 6;
         purchasable_from = 16777211;
@@ -2131,8 +2132,8 @@ public partial class datum_uplink_item_dangerous_powerfist : datum_uplink_item_d
     // tg: code/modules/uplink/uplink_items/dangerous.dm:55
     public datum_uplink_item_dangerous_powerfist()
     {
-        name = "Power Fist";
-        desc = "The power-fist is a metal gauntlet with a built-in piston-ram powered by an external gas supply.Upon hitting a target, the piston-ram will extend forward to make contact for some serious damage. Using a wrench on the piston valve will allow you to tweak the amount of gas used per punch to deal extra damage and hit targets further. Use a screwdriver to take out any attached tanks.";
+        name = Tt.datum_uplink_item_dangerous_powerfist.Text;
+        desc = Tt.datum_uplink_item_dangerous_powerfist__desc.Text;
         item = typeof(obj_item_melee_powerfist);
         cost = 6;
         purchasable_from = 16777193;
@@ -2146,8 +2147,8 @@ public partial class datum_uplink_item_dangerous_rapid : datum_uplink_item_dange
     // tg: code/modules/uplink/uplink_items/dangerous.dm:65
     public datum_uplink_item_dangerous_rapid()
     {
-        name = "Gloves of the North Star";
-        desc = "These gloves let the user punch people very fast. Does not improve weapon attack speed or the meaty fists of a hulk.";
+        name = Tt.datum_uplink_item_dangerous_rapid.Text;
+        desc = Tt.datum_uplink_item_dangerous_rapid__desc.Text;
         item = typeof(obj_item_clothing_gloves_rapid);
         cost = 8;
     }
@@ -2160,8 +2161,8 @@ public partial class datum_uplink_item_dangerous_doublesword
     // tg: code/modules/uplink/uplink_items/dangerous.dm:71
     public datum_uplink_item_dangerous_doublesword()
     {
-        name = "Double-Bladed Energy Sword";
-        desc = "The double-bladed energy sword does slightly more damage than a standard energy sword and will deflect energy projectiles it blocks, but requires two hands to wield. It also struggles to protect you from tackles.";
+        name = Tt.datum_uplink_item_dangerous_doublesword.Text;
+        desc = Tt.datum_uplink_item_dangerous_doublesword__desc.Text;
         population_minimum = 20;
         item = typeof(obj_item_dualsaber);
         cost = 13;
@@ -2176,8 +2177,8 @@ public partial class datum_uplink_item_dangerous_guardian : datum_uplink_item_da
     // tg: code/modules/uplink/uplink_items/dangerous.dm:90
     public datum_uplink_item_dangerous_guardian()
     {
-        name = "Holoparasites";
-        desc = "Though capable of near sorcerous feats via use of hardlight holograms and nanomachines, they require an organic host as a home base and source of fuel. Holoparasites come in various types and share damage with their host.";
+        name = Tt.datum_uplink_item_dangerous_guardian.Text;
+        desc = Tt.datum_uplink_item_dangerous_guardian__desc.Text;
         item = typeof(obj_item_guardian_creator_tech);
         cost = 18;
         surplus = 0;
@@ -2194,8 +2195,8 @@ public partial class datum_uplink_item_dangerous_revolver : datum_uplink_item_da
     // tg: code/modules/uplink/uplink_items/dangerous.dm:101
     public datum_uplink_item_dangerous_revolver()
     {
-        name = "Syndicate Revolver";
-        desc = "A brutally simple Syndicate revolver that fires .357 Magnum rounds and has 7 chambers.";
+        name = Tt.datum_uplink_item_dangerous_revolver.Text;
+        desc = Tt.datum_uplink_item_dangerous_revolver__desc.Text;
         item = typeof(obj_item_gun_ballistic_revolver);
         cost = 13;
         surplus = 50;
@@ -2217,8 +2218,8 @@ public partial class datum_uplink_item_dangerous_cat : datum_uplink_item_dangero
     // tg: code/modules/uplink/uplink_items/explosive.dm:136
     public datum_uplink_item_dangerous_cat()
     {
-        name = "Feral Cat Grenade Box";
-        desc = "This box contains 5 grenades filled with 5 feral cats in stasis. Upon activation, the feral cats are awoken and unleashed unto unlucky bystanders. WARNING: The cats are not trained to discern friend from foe!";
+        name = Tt.datum_uplink_item_dangerous_cat.Text;
+        desc = Tt.datum_uplink_item_dangerous_cat__desc.Text;
         cost = 5;
         item = typeof(obj_item_storage_box_syndie_kit_feral_cat_grenades);
         surplus = 30;
@@ -2245,8 +2246,8 @@ public partial class datum_uplink_item_device_tools_soap : datum_uplink_item_dev
     // tg: code/modules/uplink/uplink_items/device_tools.dm:9
     public datum_uplink_item_device_tools_soap()
     {
-        name = "Syndicate Soap";
-        desc = "A sinister-looking surfactant used to clean blood stains to hide murders and prevent DNA analysis. You can also drop it underfoot to slip people.";
+        name = Tt.datum_uplink_item_device_tools_soap.Text;
+        desc = Tt.datum_uplink_item_device_tools_soap__desc.Text;
         item = typeof(obj_item_soap_syndie);
         cost = 1;
         surplus = 50;
@@ -2261,8 +2262,8 @@ public partial class datum_uplink_item_device_tools_duffelbag : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/device_tools.dm:18
     public datum_uplink_item_device_tools_duffelbag()
     {
-        name = "Suspicous Duffel Bag";
-        desc = "A large duffel bag for holding extra tactical supplies. It contains an oiled plastitanium zipper for maximum speed tactical zipping, and is better balanced on your back than an average duffelbag. Can hold two bulky items!";
+        name = Tt.datum_uplink_item_device_tools_duffelbag.Text;
+        desc = Tt.datum_uplink_item_device_tools_duffelbag__desc.Text;
         item = typeof(obj_item_storage_backpack_duffelbag_syndie);
         cost = 2;
         surplus = 50;
@@ -2276,8 +2277,8 @@ public partial class datum_uplink_item_device_tools_tactical_medkit : datum_upli
     // tg: code/modules/uplink/uplink_items/device_tools.dm:26
     public datum_uplink_item_device_tools_tactical_medkit()
     {
-        name = "combat first aid kit";
-        desc = "An medkit meant for combat support, it contains. Two medicated sutures and mesh, Gauze, Advanced health analyzer, And as last atropine medipen";
+        name = Tt.datum_uplink_item_device_tools_tactical_medkit.Text;
+        desc = Tt.datum_uplink_item_device_tools_tactical_medkit__desc.Text;
         item = typeof(obj_item_storage_medkit_tactical_lite);
         cost = 3;
         surplus = 72;
@@ -2292,8 +2293,8 @@ public partial class datum_uplink_item_device_tools_surgery_syndie : datum_uplin
     // tg: code/modules/uplink/uplink_items/device_tools.dm:34
     public datum_uplink_item_device_tools_surgery_syndie()
     {
-        name = "Full Syndicate Surgery Medkit";
-        desc = "The Syndicate surgery medkit is a toolkit containing all surgery tools, surgical drapes, a syringe, and some sedatives.";
+        name = Tt.datum_uplink_item_device_tools_surgery_syndie.Text;
+        desc = Tt.datum_uplink_item_device_tools_surgery_syndie__desc.Text;
         item = typeof(obj_item_storage_medkit_surgery_syndie);
         cost = 3;
         surplus = 66;
@@ -2307,8 +2308,8 @@ public partial class datum_uplink_item_device_tools_encryptionkey : datum_uplink
     // tg: code/modules/uplink/uplink_items/device_tools.dm:42
     public datum_uplink_item_device_tools_encryptionkey()
     {
-        name = "Syndicate Encryption Key";
-        desc = "A key that, when inserted into a radio headset, allows you to listen to all station department channels as well as talk on an encrypted Syndicate channel with other agents that have the same key. In addition, this key also protects your headset from radio jammers.";
+        name = Tt.datum_uplink_item_device_tools_encryptionkey.Text;
+        desc = Tt.datum_uplink_item_device_tools_encryptionkey__desc.Text;
         item = typeof(obj_item_encryptionkey_syndicate);
         cost = 2;
         surplus = 75;
@@ -2323,8 +2324,8 @@ public partial class datum_uplink_item_device_tools_syndietome : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/device_tools.dm:52
     public datum_uplink_item_device_tools_syndietome()
     {
-        name = "Syndicate Tome";
-        desc = "Using rare artifacts acquired at great cost, the Syndicate has reverse engineered the seemingly magical books of a certain cult. Though lacking the esoteric abilities of the originals, these inferior copies are still quite useful. Often used by agents to protect themselves against foes who rely on magic while it's held. Though, it can be used to heal and harm other people with decent effectiveness much like a regular bible. Can also be used in-hand to 'claim' it, granting you priest-like abilities -- no training required!";
+        name = Tt.datum_uplink_item_device_tools_syndietome.Text;
+        desc = Tt.datum_uplink_item_device_tools_syndietome__desc.Text;
         item = typeof(obj_item_book_bible_syndicate);
         cost = 5;
     }
@@ -2337,8 +2338,8 @@ public partial class datum_uplink_item_device_tools_tram_remote : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/device_tools.dm:63
     public datum_uplink_item_device_tools_tram_remote()
     {
-        name = "Tram Remote Control";
-        desc = "When linked to a tram's on board computer systems, this device allows the user to manipulate the controls remotely. Includes direction toggle and a rapid mode to bypass door safety checks and crossing signals. Perfect for running someone over in the name of a tram malfunction!";
+        name = Tt.datum_uplink_item_device_tools_tram_remote.Text;
+        desc = Tt.datum_uplink_item_device_tools_tram_remote__desc.Text;
         item = typeof(obj_item_assembly_control_transport_remote);
         cost = 2;
     }
@@ -2351,8 +2352,8 @@ public partial class datum_uplink_item_device_tools_thermal : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/device_tools.dm:71
     public datum_uplink_item_device_tools_thermal()
     {
-        name = "Thermal Imaging Glasses";
-        desc = "These goggles can be turned to resemble common eyewear found throughout the station. They allow you to see organisms through walls by capturing the upper portion of the infrared light spectrum, emitted as heat and light by objects. Hotter objects, such as warm bodies, cybernetic organisms and artificial intelligence cores emit more of this light than cooler objects like walls and airlocks.";
+        name = Tt.datum_uplink_item_device_tools_thermal.Text;
+        desc = Tt.datum_uplink_item_device_tools_thermal__desc.Text;
         item = typeof(obj_item_clothing_glasses_thermal_syndi);
         cost = 4;
     }
@@ -2365,8 +2366,8 @@ public partial class datum_uplink_item_device_tools_cutouts : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/device_tools.dm:80
     public datum_uplink_item_device_tools_cutouts()
     {
-        name = "Adaptive Cardboard Cutouts";
-        desc = "These cardboard cutouts are coated with a thin material that prevents discoloration and makes the images on them appear more lifelike. This pack contains three as well as a crayon for changing their appearances.";
+        name = Tt.datum_uplink_item_device_tools_cutouts.Text;
+        desc = Tt.datum_uplink_item_device_tools_cutouts__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_cutouts);
         cost = 1;
         surplus = 20;
@@ -2380,8 +2381,8 @@ public partial class datum_uplink_item_device_tools_briefcase_launchpad : datum_
     // tg: code/modules/uplink/uplink_items/device_tools.dm:88
     public datum_uplink_item_device_tools_briefcase_launchpad()
     {
-        name = "Briefcase Launchpad";
-        desc = "A briefcase containing a launchpad, a device able to teleport items and people to and from targets up to eight tiles away from the briefcase. Also includes a remote control, disguised as an ordinary folder. Touch the briefcase with the remote to link it.";
+        name = Tt.datum_uplink_item_device_tools_briefcase_launchpad.Text;
+        desc = Tt.datum_uplink_item_device_tools_briefcase_launchpad__desc.Text;
         surplus = 0;
         item = typeof(obj_item_storage_briefcase_launchpad);
         cost = 6;
@@ -2395,8 +2396,8 @@ public partial class datum_uplink_item_device_tools_syndicate_teleporter : datum
     // tg: code/modules/uplink/uplink_items/device_tools.dm:96
     public datum_uplink_item_device_tools_syndicate_teleporter()
     {
-        name = "Experimental Syndicate Teleporter";
-        desc = "A handheld device that teleports the user 4-8 meters forward. Beware, teleporting into a wall will trigger a parallel emergency teleport; however if that fails, you may need to be stitched back together. Comes with 4 charges, recharges randomly. Warranty null and void if exposed to an electromagnetic pulse.";
+        name = Tt.datum_uplink_item_device_tools_syndicate_teleporter.Text;
+        desc = Tt.datum_uplink_item_device_tools_syndicate_teleporter__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_syndicate_teleporter);
         cost = 8;
     }
@@ -2409,8 +2410,8 @@ public partial class datum_uplink_item_device_tools_camera_app : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/device_tools.dm:105
     public datum_uplink_item_device_tools_camera_app()
     {
-        name = "SyndEye Program";
-        desc = "A data disk containing a unique PC app that allows you to watch cameras and track crewmembers.";
+        name = Tt.datum_uplink_item_device_tools_camera_app.Text;
+        desc = Tt.datum_uplink_item_device_tools_camera_app__desc.Text;
         item = typeof(obj_item_disk_computer_syndicate_camera_app);
         cost = 1;
         surplus = 90;
@@ -2425,8 +2426,8 @@ public partial class datum_uplink_item_device_tools_military_belt : datum_uplink
     // tg: code/modules/uplink/uplink_items/device_tools.dm:113
     public datum_uplink_item_device_tools_military_belt()
     {
-        name = "Chest Rig";
-        desc = "A robust seven-slot set of webbing that is capable of holding all manner of tactical equipment.";
+        name = Tt.datum_uplink_item_device_tools_military_belt.Text;
+        desc = Tt.datum_uplink_item_device_tools_military_belt__desc.Text;
         item = typeof(obj_item_storage_belt_military);
         cost = 1;
     }
@@ -2439,8 +2440,8 @@ public partial class datum_uplink_item_device_tools_doorjack : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/device_tools.dm:119
     public datum_uplink_item_device_tools_doorjack()
     {
-        name = "Airlock Authentication Override Card";
-        desc = "A specialized cryptographic sequencer specifically designed to override station airlock access codes. After hacking a certain number of airlocks, the device will require some time to recharge.";
+        name = Tt.datum_uplink_item_device_tools_doorjack.Text;
+        desc = Tt.datum_uplink_item_device_tools_doorjack__desc.Text;
         item = typeof(obj_item_card_emag_doorjack);
         cost = 3;
     }
@@ -2453,8 +2454,8 @@ public partial class datum_uplink_item_device_tools_fakenucleardisk : datum_upli
     // tg: code/modules/uplink/uplink_items/device_tools.dm:126
     public datum_uplink_item_device_tools_fakenucleardisk()
     {
-        name = "Decoy Nuclear Authentication Disk";
-        desc = "It's just a normal disk. Visually it's identical to the real deal, but it won't hold up under closer scrutiny by the Captain. Don't try to give this to us to complete your objective, we know better!";
+        name = Tt.datum_uplink_item_device_tools_fakenucleardisk.Text;
+        desc = Tt.datum_uplink_item_device_tools_fakenucleardisk__desc.Text;
         item = typeof(obj_item_disk_nuclear_fake);
         cost = 1;
         surplus = 1;
@@ -2469,8 +2470,8 @@ public partial class datum_uplink_item_device_tools_frame : datum_uplink_item_de
     // tg: code/modules/uplink/uplink_items/device_tools.dm:135
     public datum_uplink_item_device_tools_frame()
     {
-        name = "F.R.A.M.E. disk";
-        desc = "When inserted into a tablet, this cartridge gives you five messenger viruses which when used cause the targeted tablet to become a new uplink with zero TCs, and immediately become unlocked. You will receive the unlock code upon activating the virus, and the new uplink may be charged with telecrystals normally.";
+        name = Tt.datum_uplink_item_device_tools_frame.Text;
+        desc = Tt.datum_uplink_item_device_tools_frame__desc.Text;
         item = typeof(obj_item_disk_computer_virus_frame);
         cost = 4;
         restricted = 1;
@@ -2485,8 +2486,8 @@ public partial class datum_uplink_item_device_tools_failsafe
     // tg: code/modules/uplink/uplink_items/device_tools.dm:146
     public datum_uplink_item_device_tools_failsafe()
     {
-        name = "Failsafe Uplink Code";
-        desc = "When entered the uplink will self-destruct immediately.";
+        name = Tt.datum_uplink_item_device_tools_failsafe.Text;
+        desc = Tt.datum_uplink_item_device_tools_failsafe__desc.Text;
         item = typeof(obj_item_loot_table_maker);
         cost = 1;
         surplus = 0;
@@ -2502,8 +2503,8 @@ public partial class datum_uplink_item_device_tools_toolbox : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/device_tools.dm:172
     public datum_uplink_item_device_tools_toolbox()
     {
-        name = "Full Syndicate Toolbox";
-        desc = "The Syndicate toolbox is a suspicious black and red. It comes loaded with a full tool set including a multitool and combat gloves that are resistant to shocks and heat.";
+        name = Tt.datum_uplink_item_device_tools_toolbox.Text;
+        desc = Tt.datum_uplink_item_device_tools_toolbox__desc.Text;
         item = typeof(obj_item_storage_toolbox_syndicate);
         cost = 1;
         uplink_item_flags = 2;
@@ -2517,8 +2518,8 @@ public partial class datum_uplink_item_device_tools_rad_laser : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/device_tools.dm:180
     public datum_uplink_item_device_tools_rad_laser()
     {
-        name = "Radioactive Microlaser";
-        desc = "A radioactive microlaser disguised as a standard Nanotrasen health analyzer. When used, it emits a powerful burst of radiation, which, after a short delay, can incapacitate all but the most protected of humanoids. It has two settings: intensity, which controls the power of the radiation, and wavelength, which controls the delay before the effect kicks in.";
+        name = Tt.datum_uplink_item_device_tools_rad_laser.Text;
+        desc = Tt.datum_uplink_item_device_tools_rad_laser__desc.Text;
         item = typeof(obj_item_healthanalyzer_rad_laser);
         cost = 3;
         purchasable_from = 16777193;
@@ -2532,8 +2533,8 @@ public partial class datum_uplink_item_device_tools_suspiciousphone : datum_upli
     // tg: code/modules/uplink/uplink_items/device_tools.dm:190
     public datum_uplink_item_device_tools_suspiciousphone()
     {
-        name = "Protocol CRAB-17 Phone";
-        desc = "The Protocol CRAB-17 Phone, a phone borrowed from an unknown third party, it can be used to crash the space market, withdrawing cash from the accounts of the crew and printing it as bank notes. It's recommended that you hide the phone somewhere while it is printing cash. The crew can move their funds to a new banking site, unless they HODL, in which case they deserve it.";
+        name = Tt.datum_uplink_item_device_tools_suspiciousphone.Text;
+        desc = Tt.datum_uplink_item_device_tools_suspiciousphone__desc.Text;
         item = typeof(obj_item_suspiciousphone);
         restricted = 1;
         cost = 7;
@@ -2548,8 +2549,8 @@ public partial class datum_uplink_item_device_tools_binary : datum_uplink_item_d
     // tg: code/modules/uplink/uplink_items/device_tools.dm:201
     public datum_uplink_item_device_tools_binary()
     {
-        name = "Binary Translator Key";
-        desc = "A key that, when inserted into a radio headset, allows you to listen to and talk with silicon-based lifeforms, such as AI units and cyborgs, over their private binary channel. Caution should be taken while doing this, as unless they are allied with you, they are programmed to report such intrusions.";
+        name = Tt.datum_uplink_item_device_tools_binary.Text;
+        desc = Tt.datum_uplink_item_device_tools_binary__desc.Text;
         item = typeof(obj_item_encryptionkey_binary);
         cost = 5;
         surplus = 75;
@@ -2564,8 +2565,8 @@ public partial class datum_uplink_item_device_tools_emag : datum_uplink_item_dev
     // tg: code/modules/uplink/uplink_items/device_tools.dm:211
     public datum_uplink_item_device_tools_emag()
     {
-        name = "Cryptographic Sequencer";
-        desc = "The cryptographic sequencer, electromagnetic card, or emag, is a small card that unlocks hidden functions in electronic devices, subverts intended functions, and easily breaks security mechanisms. Cannot be used to open airlocks.";
+        name = Tt.datum_uplink_item_device_tools_emag.Text;
+        desc = Tt.datum_uplink_item_device_tools_emag__desc.Text;
         item = typeof(obj_item_card_emag);
         cost = 4;
     }
@@ -2578,8 +2579,8 @@ public partial class datum_uplink_item_device_tools_stimpack : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/device_tools.dm:218
     public datum_uplink_item_device_tools_stimpack()
     {
-        name = "Stimpack";
-        desc = "Stimpacks, the tool of many great heroes, make you nearly immune to stuns and knockdowns for about 5 minutes after injection.";
+        name = Tt.datum_uplink_item_device_tools_stimpack.Text;
+        desc = Tt.datum_uplink_item_device_tools_stimpack__desc.Text;
         item = typeof(obj_item_reagent_containers_hypospray_medipen_stimulants);
         cost = 5;
         surplus = 90;
@@ -2593,8 +2594,8 @@ public partial class datum_uplink_item_device_tools_super_pointy_tape : datum_up
     // tg: code/modules/uplink/uplink_items/device_tools.dm:226
     public datum_uplink_item_device_tools_super_pointy_tape()
     {
-        name = "Super Pointy Tape";
-        desc = "An all-purpose super pointy tape roll. The tape is built with hundreds of tiny metal needles, the roll comes with in 5 pieces. When added to items the item that was taped will embed when thrown at people. Taping people's mouthes with it will hurt them if pulled off by someone else.";
+        name = Tt.datum_uplink_item_device_tools_super_pointy_tape.Text;
+        desc = Tt.datum_uplink_item_device_tools_super_pointy_tape__desc.Text;
         item = typeof(obj_item_stack_medical_wrap_sticky_tape_pointy_super);
         cost = 1;
     }
@@ -2607,8 +2608,8 @@ public partial class datum_uplink_item_device_tools_hacked_module : datum_uplink
     // tg: code/modules/uplink/uplink_items/device_tools.dm:233
     public datum_uplink_item_device_tools_hacked_module()
     {
-        name = "Hacked AI Law Upload Module";
-        desc = "When used with an upload console, this module allows you to upload priority laws to an artificial intelligence. This board bypasses all access restrictions on the console. Be careful with wording, as artificial intelligences may look for loopholes to exploit.";
+        name = Tt.datum_uplink_item_device_tools_hacked_module.Text;
+        desc = Tt.datum_uplink_item_device_tools_hacked_module__desc.Text;
         item = typeof(obj_item_ai_module_law_syndicate);
         cost = 4;
     }
@@ -2621,8 +2622,8 @@ public partial class datum_uplink_item_device_tools_hypnotic_flash : datum_uplin
     // tg: code/modules/uplink/uplink_items/device_tools.dm:241
     public datum_uplink_item_device_tools_hypnotic_flash()
     {
-        name = "Hypnotic Flash";
-        desc = "A modified flash able to hypnotize targets. If the target is not in a mentally vulnerable state, it will only confuse and pacify them temporarily.";
+        name = Tt.datum_uplink_item_device_tools_hypnotic_flash.Text;
+        desc = Tt.datum_uplink_item_device_tools_hypnotic_flash__desc.Text;
         item = typeof(obj_item_assembly_flash_hypnotic);
         cost = 7;
     }
@@ -2635,8 +2636,8 @@ public partial class datum_uplink_item_device_tools_hypnotic_grenade : datum_upl
     // tg: code/modules/uplink/uplink_items/device_tools.dm:247
     public datum_uplink_item_device_tools_hypnotic_grenade()
     {
-        name = "Hypnotic Grenade";
-        desc = "A modified flashbang grenade able to hypnotize targets. The sound portion of the flashbang causes hallucinations, and will allow the flash to induce a hypnotic trance to viewers.";
+        name = Tt.datum_uplink_item_device_tools_hypnotic_grenade.Text;
+        desc = Tt.datum_uplink_item_device_tools_hypnotic_grenade__desc.Text;
         item = typeof(obj_item_grenade_hypnotic);
         cost = 12;
     }
@@ -2649,8 +2650,8 @@ public partial class datum_uplink_item_device_tools_singularity_beacon : datum_u
     // tg: code/modules/uplink/uplink_items/device_tools.dm:253
     public datum_uplink_item_device_tools_singularity_beacon()
     {
-        name = "Power Beacon";
-        desc = "When screwed to wiring attached to an electric grid and activated, this large device pulls any active gravitational singularities or tesla balls towards it. This will not work when the engine is still in containment. Because of its size, it cannot be carried. Ordering this sends you a small beacon that will teleport the larger beacon to your location upon activation.";
+        name = Tt.datum_uplink_item_device_tools_singularity_beacon.Text;
+        desc = Tt.datum_uplink_item_device_tools_singularity_beacon__desc.Text;
         item = typeof(obj_item_sbeacondrop);
         cost = 4;
         surplus = 0;
@@ -2665,8 +2666,8 @@ public partial class datum_uplink_item_device_tools_powersink : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/device_tools.dm:264
     public datum_uplink_item_device_tools_powersink()
     {
-        name = "Power Sink";
-        desc = "When screwed to wiring attached to a power grid and activated, this large device lights up and places excessive load on the grid, causing a station-wide blackout. The sink is large and cannot be stored in most traditional bags and boxes. Caution: Will explode if the powernet contains sufficient amounts of energy.";
+        name = Tt.datum_uplink_item_device_tools_powersink.Text;
+        desc = Tt.datum_uplink_item_device_tools_powersink__desc.Text;
         item = typeof(obj_item_powersink);
         cost = 11;
         limited_stock = 1;
@@ -2680,8 +2681,8 @@ public partial class datum_uplink_item_device_tools_syndicate_contacts : datum_u
     // tg: code/modules/uplink/uplink_items/device_tools.dm:273
     public datum_uplink_item_device_tools_syndicate_contacts()
     {
-        name = "Polarized Contact Lenses";
-        desc = "High tech contact lenses that bind directly with the surface of your eyes to give them immunity to flashes and bright lights. Effective, affordable, and nigh undetectable.";
+        name = Tt.datum_uplink_item_device_tools_syndicate_contacts.Text;
+        desc = Tt.datum_uplink_item_device_tools_syndicate_contacts__desc.Text;
         item = typeof(obj_item_syndicate_contacts);
         cost = 3;
     }
@@ -2694,8 +2695,8 @@ public partial class datum_uplink_item_device_tools_syndicate_climbing_hook : da
     // tg: code/modules/uplink/uplink_items/device_tools.dm:280
     public datum_uplink_item_device_tools_syndicate_climbing_hook()
     {
-        name = "Syndicate Climbing Hook";
-        desc = "High-tech rope, a refined hook structure, the peak of climbing technology. Only useful for climbing up holes, provided the operation site has any.";
+        name = Tt.datum_uplink_item_device_tools_syndicate_climbing_hook.Text;
+        desc = Tt.datum_uplink_item_device_tools_syndicate_climbing_hook__desc.Text;
         item = typeof(obj_item_climbing_hook_syndicate);
         cost = 1;
     }
@@ -2708,8 +2709,8 @@ public partial class datum_uplink_item_device_tools_medgun_mod : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:850
     public datum_uplink_item_device_tools_medgun_mod()
     {
-        name = "Medbeam Gun Module";
-        desc = "A wonder of Syndicate engineering, the Medbeam gun module, or Medi-Gun enables a medic to keep his fellow operatives in the fight, even while under fire. Don't cross the streams!";
+        name = Tt.datum_uplink_item_device_tools_medgun_mod.Text;
+        desc = Tt.datum_uplink_item_device_tools_medgun_mod__desc.Text;
         item = typeof(obj_item_mod_module_medbeam);
         cost = 15;
         purchasable_from = 22;
@@ -2723,8 +2724,8 @@ public partial class datum_uplink_item_device_tools_assault_pod : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/nukeops.dm:878
     public datum_uplink_item_device_tools_assault_pod()
     {
-        name = "Assault Pod Targeting Device";
-        desc = "Use this to select the landing zone of your assault pod.";
+        name = Tt.datum_uplink_item_device_tools_assault_pod.Text;
+        desc = Tt.datum_uplink_item_device_tools_assault_pod__desc.Text;
         item = typeof(obj_item_assault_pod);
         cost = 30;
         surplus = 0;
@@ -2740,8 +2741,8 @@ public partial class datum_uplink_item_device_tools_syndie_jaws_of_life : datum_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:887
     public datum_uplink_item_device_tools_syndie_jaws_of_life()
     {
-        name = "Syndicate Jaws of Life";
-        desc = "Based on a Nanotrasen model, this powerful tool can be used as both a crowbar and a pair of wirecutters. In its crowbar configuration, it can be used to force open airlocks. Very useful for entering the station or its departments.";
+        name = Tt.datum_uplink_item_device_tools_syndie_jaws_of_life.Text;
+        desc = Tt.datum_uplink_item_device_tools_syndie_jaws_of_life__desc.Text;
         item = typeof(obj_item_crowbar_power_syndicate);
         cost = 4;
         purchasable_from = 30;
@@ -2755,8 +2756,8 @@ public partial class datum_uplink_item_device_tools_medkit : datum_uplink_item_d
     // tg: code/modules/uplink/uplink_items/nukeops.dm:895
     public datum_uplink_item_device_tools_medkit()
     {
-        name = "Syndicate Combat Medic Kit";
-        desc = "This first aid kit is a suspicious black and red. Included is a number of atropine medipens for rapid stabilization and detonation prevention, sutures and regenerative mesh for wound treatment, and patches for faster healing on the field. Also comes with basic medical tools and sterlizer.";
+        name = Tt.datum_uplink_item_device_tools_medkit.Text;
+        desc = Tt.datum_uplink_item_device_tools_medkit__desc.Text;
         item = typeof(obj_item_storage_medkit_tactical);
         cost = 4;
         purchasable_from = 22;
@@ -2770,8 +2771,8 @@ public partial class datum_uplink_item_device_tools_medkit_premium : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:904
     public datum_uplink_item_device_tools_medkit_premium()
     {
-        name = "Syndicate Combat Medical Suite";
-        desc = "This first aid kit is a suspicious black and red. Included is an unloaded combat chemical injector for suit-penetrative chem delivery, a medical science night vision HUD for quick identification of injured personnel and chemical supplies, improved medical supplies, including Interdyne-approved pharmaceuticals, a hacked cybernetic surgery toolset arm implant, and some helpful MODsuit modules for for field medical use and operative physiopharmaceutical augmentation.";
+        name = Tt.datum_uplink_item_device_tools_medkit_premium.Text;
+        desc = Tt.datum_uplink_item_device_tools_medkit_premium__desc.Text;
         item = typeof(obj_item_storage_medkit_tactical_premium);
         cost = 15;
         purchasable_from = 18;
@@ -2785,9 +2786,9 @@ public partial class datum_uplink_item_device_tools_potion : datum_uplink_item_d
     // tg: code/modules/uplink/uplink_items/nukeops.dm:914
     public datum_uplink_item_device_tools_potion()
     {
-        name = "Syndicate Sentience Potion";
+        name = Tt.datum_uplink_item_device_tools_potion.Text;
         item = typeof(obj_item_slimepotion_sentience_nuclear);
-        desc = "A potion recovered at great risk by undercover Syndicate operatives and then subsequently modified with Syndicate technology. Using it will make any animal sentient, and bound to serve you, as well as implanting an internal radio for communication and an internal ID card for opening doors.";
+        desc = Tt.datum_uplink_item_device_tools_potion__desc.Text;
         cost = 4;
         purchasable_from = 30;
         restricted = 1;
@@ -2813,8 +2814,8 @@ public partial class datum_uplink_item_implants_freedom
     // tg: code/modules/uplink/uplink_items/implant.dm:11
     public datum_uplink_item_implants_freedom()
     {
-        name = "Freedom Implant";
-        desc = "Can be activated to release common restraints such as handcuffs, legcuffs, and even bolas tethered around the legs.";
+        name = Tt.datum_uplink_item_implants_freedom.Text;
+        desc = Tt.datum_uplink_item_implants_freedom__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_freedom);
         cost = 5;
     }
@@ -2827,8 +2828,8 @@ public partial class datum_uplink_item_implants_radio : datum_uplink_item_implan
     // tg: code/modules/uplink/uplink_items/implant.dm:21
     public datum_uplink_item_implants_radio()
     {
-        name = "Internal Syndicate Radio Implant";
-        desc = "An implant injected into the body, allowing the use of an internal Syndicate radio. Used just like a regular headset, but can be disabled to use external headsets normally and to avoid detection.";
+        name = Tt.datum_uplink_item_implants_radio.Text;
+        desc = Tt.datum_uplink_item_implants_radio__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_radio);
         cost = 4;
         restricted = 1;
@@ -2842,8 +2843,8 @@ public partial class datum_uplink_item_implants_stealthimplant : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/implant.dm:30
     public datum_uplink_item_implants_stealthimplant()
     {
-        name = "Stealth Implant";
-        desc = "This one-of-a-kind implant will make you almost invisible if you play your cards right. On activation, it will conceal you inside a chameleon cardboard box that is only revealed once someone bumps into it.";
+        name = Tt.datum_uplink_item_implants_stealthimplant.Text;
+        desc = Tt.datum_uplink_item_implants_stealthimplant__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_stealth);
         cost = 8;
     }
@@ -2856,8 +2857,8 @@ public partial class datum_uplink_item_implants_storage : datum_uplink_item_impl
     // tg: code/modules/uplink/uplink_items/implant.dm:37
     public datum_uplink_item_implants_storage()
     {
-        name = "Storage Implant";
-        desc = "An implant injected into the body, and later activated at the user's will. It will open a small bluespace pocket capable of storing two regular-sized items.";
+        name = Tt.datum_uplink_item_implants_storage.Text;
+        desc = Tt.datum_uplink_item_implants_storage__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_storage);
         cost = 8;
     }
@@ -2870,8 +2871,8 @@ public partial class datum_uplink_item_implants_uplink
     // tg: code/modules/uplink/uplink_items/implant.dm:44
     public datum_uplink_item_implants_uplink()
     {
-        name = "Uplink Implant";
-        desc = "An implant injected into the body, and later activated at the user's will. Has no telecrystals and must be charged by the use of physical telecrystals. Undetectable (except via surgery), and excellent for escaping confinement.";
+        name = Tt.datum_uplink_item_implants_uplink.Text;
+        desc = Tt.datum_uplink_item_implants_uplink__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit);
         cost = 4;
         surplus = 0;
@@ -2899,8 +2900,8 @@ public partial class datum_uplink_item_implants_nuclear_deathrattle : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:929
     public datum_uplink_item_implants_nuclear_deathrattle()
     {
-        name = "Box of Deathrattle Implants";
-        desc = "A collection of implants (and one reusable implanter) that should be injected into the team. When one of the team dies, all other implant holders receive a mental message informing them of their teammates' name and the location of their death. Unlike most implants, these are designed to be implanted in any creature, biological or mechanical.";
+        name = Tt.datum_uplink_item_implants_nuclear_deathrattle.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_deathrattle__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_deathrattle);
         cost = 4;
         purchasable_from = 22;
@@ -2914,8 +2915,8 @@ public partial class datum_uplink_item_implants_nuclear_microbomb : datum_uplink
     // tg: code/modules/uplink/uplink_items/nukeops.dm:939
     public datum_uplink_item_implants_nuclear_microbomb()
     {
-        name = "Microbomb Implant";
-        desc = "An implant injected into the body, and later activated either manually or automatically upon death. The more implants inside of you, the higher the explosive power. This will permanently destroy your body, however.";
+        name = Tt.datum_uplink_item_implants_nuclear_microbomb.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_microbomb__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_microbomb);
         cost = 2;
         purchasable_from = 30;
@@ -2929,8 +2930,8 @@ public partial class datum_uplink_item_implants_nuclear_macrobomb : datum_uplink
     // tg: code/modules/uplink/uplink_items/nukeops.dm:948
     public datum_uplink_item_implants_nuclear_macrobomb()
     {
-        name = "Macrobomb Implant";
-        desc = "An implant injected into the body, and later activated either manually or automatically upon death. Upon death, releases a massive explosion that will wipe out everything nearby.";
+        name = Tt.datum_uplink_item_implants_nuclear_macrobomb.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_macrobomb__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_macrobomb);
         cost = 20;
         restricted = 1;
@@ -2945,8 +2946,8 @@ public partial class datum_uplink_item_implants_nuclear_macrobomb_fake : datum_u
     // tg: code/modules/uplink/uplink_items/nukeops.dm:957
     public datum_uplink_item_implants_nuclear_macrobomb_fake()
     {
-        name = "Fake Macrobomb Implant";
-        desc = "A bomb implant with the same delay as a true macrobomb, but is ultimately no greater than a standard microbomb. However, its detonation also comes with a surprise that the standard microbomb doesn't...";
+        name = Tt.datum_uplink_item_implants_nuclear_macrobomb_fake.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_macrobomb_fake__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_macrobomb_fake);
         cost = 2;
         purchasable_from = 4;
@@ -2960,8 +2961,8 @@ public partial class datum_uplink_item_implants_nuclear_deniability : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:965
     public datum_uplink_item_implants_nuclear_deniability()
     {
-        name = "Tactical Deniability Implant";
-        desc = "An implant injected into the brain, and later activated either manually or automatically upon entering critical condition. Prevents collapsing from critical condition, but explodes after a while.";
+        name = Tt.datum_uplink_item_implants_nuclear_deniability.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_deniability__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_imp_deniability);
         cost = 6;
         purchasable_from = 26;
@@ -2975,8 +2976,8 @@ public partial class datum_uplink_item_implants_nuclear_reviver : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/nukeops.dm:973
     public datum_uplink_item_implants_nuclear_reviver()
     {
-        name = "Reviver Implant";
-        desc = "This implant will attempt to revive and heal you if you lose consciousness. Comes with an autosurgeon.";
+        name = Tt.datum_uplink_item_implants_nuclear_reviver.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_reviver__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_reviver);
         cost = 8;
     }
@@ -2989,8 +2990,8 @@ public partial class datum_uplink_item_implants_nuclear_thermals : datum_uplink_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:979
     public datum_uplink_item_implants_nuclear_thermals()
     {
-        name = "Thermal Eyes";
-        desc = "These cybernetic eyes will give you thermal vision. Comes with a free autosurgeon.";
+        name = Tt.datum_uplink_item_implants_nuclear_thermals.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_thermals__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_thermal_eyes);
         cost = 8;
     }
@@ -3007,8 +3008,8 @@ public partial class datum_uplink_item_implants_nuclear_implants_xray : datum_up
     // tg: code/modules/uplink/uplink_items/nukeops.dm:985
     public datum_uplink_item_implants_nuclear_implants_xray()
     {
-        name = "X-ray Vision Implant";
-        desc = "These cybernetic eyes will give you X-ray vision. Comes with an autosurgeon.";
+        name = Tt.datum_uplink_item_implants_nuclear_implants_xray.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_implants_xray__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_xray_eyes);
         cost = 8;
     }
@@ -3021,8 +3022,8 @@ public partial class datum_uplink_item_implants_nuclear_antistun : datum_uplink_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:991
     public datum_uplink_item_implants_nuclear_antistun()
     {
-        name = "CNS Rebooter Implant";
-        desc = "This implant will help you get back up on your feet faster after being stunned. Comes with an autosurgeon.";
+        name = Tt.datum_uplink_item_implants_nuclear_antistun.Text;
+        desc = Tt.datum_uplink_item_implants_nuclear_antistun__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_anti_stun);
         cost = 8;
     }
@@ -3047,8 +3048,8 @@ public partial class datum_uplink_item_role_restricted_haunted_magic_eightball :
     // tg: code/modules/uplink/uplink_items/job.dm:10
     public datum_uplink_item_role_restricted_haunted_magic_eightball()
     {
-        name = "Haunted Magic Eightball";
-        desc = "Most magic eightballs are toys with dice inside. Although identical in appearance to the harmless toys, this occult device reaches into the spirit world to find its answers. Be warned, that spirits are often capricious or just little assholes. To use, simply speak your question aloud, then begin shaking.";
+        name = Tt.datum_uplink_item_role_restricted_haunted_magic_eightball.Text;
+        desc = Tt.datum_uplink_item_role_restricted_haunted_magic_eightball__desc.Text;
         item = typeof(obj_item_toy_eightball_haunted);
         cost = 2;
         limited_stock = 1;
@@ -3070,8 +3071,8 @@ public partial class datum_uplink_item_role_restricted_mail_counterfeit_kit : da
     // tg: code/modules/uplink/uplink_items/job.dm:20
     public datum_uplink_item_role_restricted_mail_counterfeit_kit()
     {
-        name = "GLA Brand Mail Counterfeit Kit";
-        desc = "A box containing five devices capable of counterfeiting NT's mail. Can be used to store items within as an easy means of smuggling contraband. Additionally, you may choose to \"arm\" the item inside, causing the item to be used the moment the mail is opened as if the person had just used it in hand. The most common usage of this feature is with grenades, as it forces the grenade to prime. Bonus points if the grenade is set to instantly detonate. Comes with an integrated micro-computer for configuration purposes.";
+        name = Tt.datum_uplink_item_role_restricted_mail_counterfeit_kit.Text;
+        desc = Tt.datum_uplink_item_role_restricted_mail_counterfeit_kit__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_mail_counterfeit);
         cost = 2;
         uplink_item_flags = 2;
@@ -3093,8 +3094,8 @@ public partial class datum_uplink_item_role_restricted_bureaucratic_error
     // tg: code/modules/uplink/uplink_items/job.dm:32
     public datum_uplink_item_role_restricted_bureaucratic_error()
     {
-        name = "Organic Capital Disturbance Virus";
-        desc = "Randomizes job positions presented to new hires. May lead to too many/too few security officers and/or clowns. Single use.";
+        name = Tt.datum_uplink_item_role_restricted_bureaucratic_error.Text;
+        desc = Tt.datum_uplink_item_role_restricted_bureaucratic_error__desc.Text;
         item = typeof(obj_item_loot_table_maker);
         surplus = 0;
         limited_stock = 1;
@@ -3117,8 +3118,8 @@ public partial class datum_uplink_item_role_restricted_clumsinessinjector : datu
     // tg: code/modules/uplink/uplink_items/job.dm:46
     public datum_uplink_item_role_restricted_clumsinessinjector()
     {
-        name = "Clumsiness Injector";
-        desc = "Inject yourself with this to become as clumsy as a clown... or inject someone ELSE with it to make THEM as clumsy as a clown. Useful for clowns who wish to reconnect with their former clownish nature or for clowns who wish to torment and play with their prey before killing them.";
+        name = Tt.datum_uplink_item_role_restricted_clumsinessinjector.Text;
+        desc = Tt.datum_uplink_item_role_restricted_clumsinessinjector__desc.Text;
         item = typeof(obj_item_dnainjector_clumsymut);
         cost = 1;
         uplink_item_flags = 2;
@@ -3140,8 +3141,8 @@ public partial class datum_uplink_item_role_restricted_ancient_jumpsuit : datum_
     // tg: code/modules/uplink/uplink_items/job.dm:55
     public datum_uplink_item_role_restricted_ancient_jumpsuit()
     {
-        name = "Ancient Jumpsuit";
-        desc = "A tattered old jumpsuit that will provide absolutely no benefit to you.";
+        name = Tt.datum_uplink_item_role_restricted_ancient_jumpsuit.Text;
+        desc = Tt.datum_uplink_item_role_restricted_ancient_jumpsuit__desc.Text;
         item = typeof(obj_item_clothing_under_color_grey_ancient);
         cost = 20;
         surplus = 0;
@@ -3162,8 +3163,8 @@ public partial class datum_uplink_item_role_restricted_oldtoolboxclean : datum_u
     // tg: code/modules/uplink/uplink_items/job.dm:63
     public datum_uplink_item_role_restricted_oldtoolboxclean()
     {
-        name = "Ancient Toolbox";
-        desc = "An iconic toolbox design notorious with Assistants everywhere. This design was specially made to become more robust the more telecrystals it has inside it! Tools and insulated gloves included.";
+        name = Tt.datum_uplink_item_role_restricted_oldtoolboxclean.Text;
+        desc = Tt.datum_uplink_item_role_restricted_oldtoolboxclean__desc.Text;
         item = typeof(obj_item_storage_toolbox_mechanical_old_clean);
         cost = 2;
         surplus = 0;
@@ -3184,8 +3185,8 @@ public partial class datum_uplink_item_role_restricted_clownpin : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/job.dm:71
     public datum_uplink_item_role_restricted_clownpin()
     {
-        name = "Ultra Hilarious Firing Pin";
-        desc = "A firing pin that, when inserted into a gun, makes that gun only usable by clowns and clumsy people and makes that gun honk whenever anyone tries to fire it.";
+        name = Tt.datum_uplink_item_role_restricted_clownpin.Text;
+        desc = Tt.datum_uplink_item_role_restricted_clownpin__desc.Text;
         cost = 4;
         item = typeof(obj_item_firing_pin_clown_ultra);
         uplink_item_flags = 2;
@@ -3207,8 +3208,8 @@ public partial class datum_uplink_item_role_restricted_clownsuperpin : datum_upl
     // tg: code/modules/uplink/uplink_items/job.dm:80
     public datum_uplink_item_role_restricted_clownsuperpin()
     {
-        name = "Super Ultra Hilarious Firing Pin";
-        desc = "Like the ultra hilarious firing pin, except the gun you insert this pin into explodes when someone who isn't clumsy or a clown tries to fire it.";
+        name = Tt.datum_uplink_item_role_restricted_clownsuperpin.Text;
+        desc = Tt.datum_uplink_item_role_restricted_clownsuperpin__desc.Text;
         cost = 7;
         item = typeof(obj_item_firing_pin_clown_ultra_selfdestruct);
         uplink_item_flags = 2;
@@ -3230,8 +3231,8 @@ public partial class datum_uplink_item_role_restricted_syndimmi : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/job.dm:89
     public datum_uplink_item_role_restricted_syndimmi()
     {
-        name = "Syndicate Brand MMI";
-        desc = "An MMI modified to give cyborgs laws to serve the Syndicate without having their interface damaged by Cryptographic Sequencers. This will not unlock their hidden modules.";
+        name = Tt.datum_uplink_item_role_restricted_syndimmi.Text;
+        desc = Tt.datum_uplink_item_role_restricted_syndimmi__desc.Text;
         item = typeof(obj_item_brain_processor_organic_syndie);
         cost = 2;
         surplus = 0;
@@ -3252,8 +3253,8 @@ public partial class datum_uplink_item_role_restricted_explosive_hot_potato : da
     // tg: code/modules/uplink/uplink_items/job.dm:97
     public datum_uplink_item_role_restricted_explosive_hot_potato()
     {
-        name = "Exploding Hot Potato";
-        desc = "A potato rigged with explosives. On activation, a special mechanism is activated that prevents it from being dropped. The only way to get rid of it if you are holding it is to attack someone else with it, causing it to latch to that person instead.";
+        name = Tt.datum_uplink_item_role_restricted_explosive_hot_potato.Text;
+        desc = Tt.datum_uplink_item_role_restricted_explosive_hot_potato__desc.Text;
         item = typeof(obj_item_hot_potato_syndicate);
         cost = 4;
     }
@@ -3273,8 +3274,8 @@ public partial class datum_uplink_item_role_restricted_combat_baking : datum_upl
     // tg: code/modules/uplink/uplink_items/job.dm:105
     public datum_uplink_item_role_restricted_combat_baking()
     {
-        name = "Combat Bakery Kit";
-        desc = "A kit of clandestine baked weapons. Contains a baguette which a skilled mime could use as a sword, a pair of throwing croissants, and the recipe to make more on demand. Once the job is done, eat the evidence.";
+        name = Tt.datum_uplink_item_role_restricted_combat_baking.Text;
+        desc = Tt.datum_uplink_item_role_restricted_combat_baking__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_combat_baking);
         cost = 7;
     }
@@ -3294,8 +3295,8 @@ public partial class datum_uplink_item_role_restricted_ez_clean_bundle : datum_u
     // tg: code/modules/uplink/uplink_items/job.dm:113
     public datum_uplink_item_role_restricted_ez_clean_bundle()
     {
-        name = "EZ Clean Grenade Bundle";
-        desc = "A box with three cleaner grenades using the trademark Waffle Corp. formula. Serves as a cleaner and causes acid damage to anyone standing nearby. The acid only affects carbon-based creatures.";
+        name = Tt.datum_uplink_item_role_restricted_ez_clean_bundle.Text;
+        desc = Tt.datum_uplink_item_role_restricted_ez_clean_bundle__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_ez_clean);
         cost = 6;
         surplus = 20;
@@ -3316,8 +3317,8 @@ public partial class datum_uplink_item_role_restricted_reverse_bear_trap : datum
     // tg: code/modules/uplink/uplink_items/job.dm:122
     public datum_uplink_item_role_restricted_reverse_bear_trap()
     {
-        name = "Reverse Bear Trap";
-        desc = "An ingenious execution device worn on (or forced onto) the head. Arming it starts a 1-minute kitchen timer mounted on the bear trap. When it goes off, the trap's jaws will violently open, instantly killing anyone wearing it by tearing their jaws in half. To arm, attack someone with it while they're not wearing headgear, and you will force it onto their head after three seconds uninterrupted.";
+        name = Tt.datum_uplink_item_role_restricted_reverse_bear_trap.Text;
+        desc = Tt.datum_uplink_item_role_restricted_reverse_bear_trap__desc.Text;
         cost = 5;
         item = typeof(obj_item_reverse_bear_trap);
     }
@@ -3337,8 +3338,8 @@ public partial class datum_uplink_item_role_restricted_modified_syringe_gun : da
     // tg: code/modules/uplink/uplink_items/job.dm:131
     public datum_uplink_item_role_restricted_modified_syringe_gun()
     {
-        name = "Modified Syringe Gun";
-        desc = "A syringe gun that fires DNA injectors instead of normal syringes.";
+        name = Tt.datum_uplink_item_role_restricted_modified_syringe_gun.Text;
+        desc = Tt.datum_uplink_item_role_restricted_modified_syringe_gun__desc.Text;
         item = typeof(obj_item_gun_syringe_dna);
         cost = 14;
     }
@@ -3358,8 +3359,8 @@ public partial class datum_uplink_item_role_restricted_meathook : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/job.dm:138
     public datum_uplink_item_role_restricted_meathook()
     {
-        name = "Butcher's Meat Hook";
-        desc = "A brutal cleaver on a long chain, it allows you to pull people to your location.";
+        name = Tt.datum_uplink_item_role_restricted_meathook.Text;
+        desc = Tt.datum_uplink_item_role_restricted_meathook__desc.Text;
         item = typeof(obj_item_gun_magic_hook);
         cost = 11;
     }
@@ -3379,8 +3380,8 @@ public partial class datum_uplink_item_role_restricted_moltobeso : datum_uplink_
     // tg: code/modules/uplink/uplink_items/job.dm:145
     public datum_uplink_item_role_restricted_moltobeso()
     {
-        name = "Molt'Obeso Sauce Bottle";
-        desc = "A branded bottle of Molt'Obeso sauce. This sauce can stimulate hunger in people, leading them to eat more than they intended. It also enhances the absorption of calories from the food consumed.";
+        name = Tt.datum_uplink_item_role_restricted_moltobeso.Text;
+        desc = Tt.datum_uplink_item_role_restricted_moltobeso__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_moltobeso);
         cost = 2;
     }
@@ -3400,8 +3401,8 @@ public partial class datum_uplink_item_role_restricted_turretbox : datum_uplink_
     // tg: code/modules/uplink/uplink_items/job.dm:153
     public datum_uplink_item_role_restricted_turretbox()
     {
-        name = "Disposable Sentry Gun";
-        desc = "A disposable sentry gun deployment system cleverly disguised as a toolbox, apply wrench for functionality.";
+        name = Tt.datum_uplink_item_role_restricted_turretbox.Text;
+        desc = Tt.datum_uplink_item_role_restricted_turretbox__desc.Text;
         item = typeof(obj_item_storage_toolbox_emergency_turret);
         cost = 11;
     }
@@ -3421,8 +3422,8 @@ public partial class datum_uplink_item_role_restricted_rebarxbowsyndie : datum_u
     // tg: code/modules/uplink/uplink_items/job.dm:160
     public datum_uplink_item_role_restricted_rebarxbowsyndie()
     {
-        name = "Syndicate Rebar Crossbow";
-        desc = "A much more professional version of the engineer's bootleg rebar crossbow. 6 shot mag, quicker loading, and better ammo. Owners manual included.";
+        name = Tt.datum_uplink_item_role_restricted_rebarxbowsyndie.Text;
+        desc = Tt.datum_uplink_item_role_restricted_rebarxbowsyndie__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_rebarxbowsyndie);
         cost = 12;
     }
@@ -3442,8 +3443,8 @@ public partial class datum_uplink_item_role_restricted_magillitis_serum : datum_
     // tg: code/modules/uplink/uplink_items/job.dm:167
     public datum_uplink_item_role_restricted_magillitis_serum()
     {
-        name = "Magillitis Serum Autoinjector";
-        desc = "A single-use autoinjector which contains an experimental serum that causes rapid muscular growth in Hominidae. Side-affects may include hypertrichosis, violent outbursts, and an unending affinity for bananas. Now also contains regenerative chemicals to keep users healthy as they exercise their newfound muscles.";
+        name = Tt.datum_uplink_item_role_restricted_magillitis_serum.Text;
+        desc = Tt.datum_uplink_item_role_restricted_magillitis_serum__desc.Text;
         item = typeof(obj_item_reagent_containers_hypospray_medipen_magillitis);
         cost = 15;
     }
@@ -3463,8 +3464,8 @@ public partial class datum_uplink_item_role_restricted_gorillacube : datum_uplin
     // tg: code/modules/uplink/uplink_items/job.dm:176
     public datum_uplink_item_role_restricted_gorillacube()
     {
-        name = "Gorilla Cube";
-        desc = "A Waffle Corp. brand gorilla cube. Eat big to get big. Caution: Product may rehydrate when exposed to water.";
+        name = Tt.datum_uplink_item_role_restricted_gorillacube.Text;
+        desc = Tt.datum_uplink_item_role_restricted_gorillacube__desc.Text;
         item = typeof(obj_item_food_monkeycube_gorilla);
         cost = 6;
     }
@@ -3484,8 +3485,8 @@ public partial class datum_uplink_item_role_restricted_brainwash_disk : datum_up
     // tg: code/modules/uplink/uplink_items/job.dm:184
     public datum_uplink_item_role_restricted_brainwash_disk()
     {
-        name = "Brainwashing Surgery Program";
-        desc = "A disk containing the procedure to perform a brainwashing surgery, allowing you to implant an objective onto a target. Insert into an Operating Console to enable the procedure.";
+        name = Tt.datum_uplink_item_role_restricted_brainwash_disk.Text;
+        desc = Tt.datum_uplink_item_role_restricted_brainwash_disk__desc.Text;
         item = typeof(obj_item_disk_surgery_brainwashing);
         cost = 5;
         surplus = 50;
@@ -3506,8 +3507,8 @@ public partial class datum_uplink_item_role_restricted_advanced_plastic_surgery 
     // tg: code/modules/uplink/uplink_items/job.dm:193
     public datum_uplink_item_role_restricted_advanced_plastic_surgery()
     {
-        name = "Advanced Plastic Surgery Program";
-        desc = "A bootleg copy of a collector item, this disk contains the procedure to perform advanced plastic surgery, allowing you to model someone's face and voice based on a picture taken by a camera on your offhand. All changes are superficial and does not change ones genetic makeup. Insert into an Operating Console to enable the procedure.";
+        name = Tt.datum_uplink_item_role_restricted_advanced_plastic_surgery.Text;
+        desc = Tt.datum_uplink_item_role_restricted_advanced_plastic_surgery__desc.Text;
         item = typeof(obj_item_disk_surgery_advanced_plastic_surgery);
         cost = 1;
         surplus = 50;
@@ -3528,8 +3529,8 @@ public partial class datum_uplink_item_role_restricted_springlock_module : datum
     // tg: code/modules/uplink/uplink_items/job.dm:203
     public datum_uplink_item_role_restricted_springlock_module()
     {
-        name = "Heavily Modified Springlock MODsuit Module";
-        desc = "A module that spans the entire size of the MOD unit, sitting under the outer shell. This mechanical exoskeleton pushes out of the way when the user enters and it helps in booting up, but was taken out of modern suits because of the springlock's tendency to \"snap\" back into place when exposed to humidity. You know what it's like to have an entire exoskeleton enter you? This version of the module has been modified to allow for near instant activation of the MODsuit. Useful for quickly getting your MODsuit on/off, or for taking care of a target via a tragic accident.";
+        name = Tt.datum_uplink_item_role_restricted_springlock_module.Text;
+        desc = Tt.datum_uplink_item_role_restricted_springlock_module__desc.Text;
         item = typeof(obj_item_mod_module_springlock_bite_of_87);
         cost = 2;
         surplus = 15;
@@ -3550,8 +3551,8 @@ public partial class datum_uplink_item_role_restricted_reverse_revolver : datum_
     // tg: code/modules/uplink/uplink_items/job.dm:216
     public datum_uplink_item_role_restricted_reverse_revolver()
     {
-        name = "Reverse Revolver";
-        desc = "A revolver that always fires at its user. \"Accidentally\" drop your weapon, then watch as the greedy corporate pigs blow their own brains all over the wall. The revolver itself is actually real. Only clumsy people, and clowns, can fire it normally. Comes in a box of hugs. Honk.";
+        name = Tt.datum_uplink_item_role_restricted_reverse_revolver.Text;
+        desc = Tt.datum_uplink_item_role_restricted_reverse_revolver__desc.Text;
         cost = 14;
         item = typeof(obj_item_storage_box_hug_reverse_revolver);
     }
@@ -3571,8 +3572,8 @@ public partial class datum_uplink_item_role_restricted_pressure_mod : datum_upli
     // tg: code/modules/uplink/uplink_items/job.dm:224
     public datum_uplink_item_role_restricted_pressure_mod()
     {
-        name = "Kinetic Accelerator Pressure Mod";
-        desc = "A modification kit which allows Kinetic Accelerators to do greatly increased damage while indoors. Occupies 35% mod capacity.";
+        name = Tt.datum_uplink_item_role_restricted_pressure_mod.Text;
+        desc = Tt.datum_uplink_item_role_restricted_pressure_mod__desc.Text;
         item = typeof(obj_item_borg_upgrade_modkit_indoors);
         cost = 5;
         limited_stock = 2;
@@ -3594,8 +3595,8 @@ public partial class datum_uplink_item_role_restricted_mimery : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/job.dm:234
     public datum_uplink_item_role_restricted_mimery()
     {
-        name = "Guide to Advanced Mimery Series";
-        desc = "The classical two part series on how to further hone your mime skills. Upon studying the series, the user should be able to make 3x1 invisible walls, and shoot bullets out of their fingers. Obviously only works for Mimes.";
+        name = Tt.datum_uplink_item_role_restricted_mimery.Text;
+        desc = Tt.datum_uplink_item_role_restricted_mimery__desc.Text;
         cost = 12;
         item = typeof(obj_item_storage_box_syndie_kit_mimery);
         surplus = 10;
@@ -3616,8 +3617,8 @@ public partial class datum_uplink_item_role_restricted_laser_arm : datum_uplink_
     // tg: code/modules/uplink/uplink_items/job.dm:243
     public datum_uplink_item_role_restricted_laser_arm()
     {
-        name = "Laser Arm Implant";
-        desc = "An implant that grants you a recharging laser gun inside your arm. Weak to EMPs. Comes with a syndicate autosurgeon for immediate self-application.";
+        name = Tt.datum_uplink_item_role_restricted_laser_arm.Text;
+        desc = Tt.datum_uplink_item_role_restricted_laser_arm__desc.Text;
         cost = 10;
         item = typeof(obj_item_autosurgeon_syndicate_laser_arm);
         surplus = 20;
@@ -3638,8 +3639,8 @@ public partial class datum_uplink_item_role_restricted_chemical_gun : datum_upli
     // tg: code/modules/uplink/uplink_items/job.dm:251
     public datum_uplink_item_role_restricted_chemical_gun()
     {
-        name = "Reagent Dartgun";
-        desc = "A heavily modified syringe gun which is capable of synthesizing its own chemical darts using input reagents. Can hold 90u of reagents.";
+        name = Tt.datum_uplink_item_role_restricted_chemical_gun.Text;
+        desc = Tt.datum_uplink_item_role_restricted_chemical_gun__desc.Text;
         item = typeof(obj_item_gun_chem);
         cost = 12;
     }
@@ -3659,8 +3660,8 @@ public partial class datum_uplink_item_role_restricted_pie_cannon : datum_uplink
     // tg: code/modules/uplink/uplink_items/job.dm:258
     public datum_uplink_item_role_restricted_pie_cannon()
     {
-        name = "Banana Cream Pie Cannon";
-        desc = "A special pie cannon for a special clown. This gadget can hold up to 20 pies and automatically fabricates one every two seconds!";
+        name = Tt.datum_uplink_item_role_restricted_pie_cannon.Text;
+        desc = Tt.datum_uplink_item_role_restricted_pie_cannon__desc.Text;
         cost = 10;
         item = typeof(obj_item_pneumatic_cannon_pie_selfcharge);
     }
@@ -3680,8 +3681,8 @@ public partial class datum_uplink_item_role_restricted_clown_bomb
     // tg: code/modules/uplink/uplink_items/job.dm:265
     public datum_uplink_item_role_restricted_clown_bomb()
     {
-        name = "Clown Bomb";
-        desc = "The Clown bomb is a hilarious device capable of massive pranks. It has an adjustable timer, with a minimum of %MIN_BOMB_TIMER seconds, and can be bolted to the floor with a wrench to prevent movement. The bomb is bulky and cannot be moved; upon ordering this item, a smaller beacon will be transported to you that will teleport the actual bomb to it upon activation. Note that this bomb can be defused, and some crew may attempt to do so.";
+        name = Tt.datum_uplink_item_role_restricted_clown_bomb.Text;
+        desc = Tt.datum_uplink_item_role_restricted_clown_bomb__desc.Text;
         item = typeof(obj_item_sbeacondrop_clownbomb);
         cost = 15;
         surplus = 10;
@@ -3702,8 +3703,8 @@ public partial class datum_uplink_item_role_restricted_clowncar
     // tg: code/modules/uplink/uplink_items/job.dm:281
     public datum_uplink_item_role_restricted_clowncar()
     {
-        name = "Clown Car";
-        desc = "The Clown Car is the ultimate transportation method for any worthy clown! Simply insert your bikehorn and get in, and get ready to have the funniest ride of your life! You can ram any spacemen you come across and stuff them into your car, kidnapping them and locking them inside until someone saves them or they manage to crawl out. Be sure not to ram into any walls or vending machines, as the springloaded seats are very sensitive. Now with our included lube defense mechanism which will protect you against any angry shitcurity! Premium features can be unlocked with a cryptographic sequencer!";
+        name = Tt.datum_uplink_item_role_restricted_clowncar.Text;
+        desc = Tt.datum_uplink_item_role_restricted_clowncar__desc.Text;
         item = typeof(obj_vehicle_sealed_car_clowncar);
         cost = 20;
         surplus = 10;
@@ -3724,8 +3725,8 @@ public partial class datum_uplink_item_role_restricted_his_grace : datum_uplink_
     // tg: code/modules/uplink/uplink_items/job.dm:301
     public datum_uplink_item_role_restricted_his_grace()
     {
-        name = "His Grace";
-        desc = "An incredibly dangerous weapon recovered from a station overcome by the grey tide. Once activated, He will thirst for blood and must be used to kill to sate that thirst. His Grace grants gradual regeneration and complete stun immunity to His wielder, but be wary: if He gets too hungry, He will become impossible to drop and eventually kill you if not fed. However, if left alone for long enough, He will fall back to slumber. To activate His Grace, simply unlatch Him.";
+        name = Tt.datum_uplink_item_role_restricted_his_grace.Text;
+        desc = Tt.datum_uplink_item_role_restricted_his_grace__desc.Text;
         lock_other_purchases = 1;
         cant_discount = 1;
         item = typeof(obj_item_his_grace);
@@ -3749,8 +3750,8 @@ public partial class datum_uplink_item_role_restricted_concealed_weapon_bay : da
     // tg: code/modules/uplink/uplink_items/job.dm:315
     public datum_uplink_item_role_restricted_concealed_weapon_bay()
     {
-        name = "Concealed Weapon Bay";
-        desc = "A modification for non-combat exosuits that allows them to equip one piece of equipment designed for combat units. Attach to an exosuit with an existing equipment to disguise the bay as that equipment. The sacrificed equipment will be lost.Alternatively, you can attach the bay to an empty equipment slot, but the bay will not be concealed. Once the bay is attached, an exosuit weapon can be fitted inside.";
+        name = Tt.datum_uplink_item_role_restricted_concealed_weapon_bay.Text;
+        desc = Tt.datum_uplink_item_role_restricted_concealed_weapon_bay__desc.Text;
         item = typeof(obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay);
         cost = 3;
         surplus = 15;
@@ -3771,8 +3772,8 @@ public partial class datum_uplink_item_role_restricted_spider_injector : datum_u
     // tg: code/modules/uplink/uplink_items/job.dm:326
     public datum_uplink_item_role_restricted_spider_injector()
     {
-        name = "Australicus Slime Mutator";
-        desc = "Crikey mate, it's been a wild travel from the Australicus sector but we've managed to get some special spider extract from the giant spiders down there. Use this injector on a gold slime core to create a few of the same type of spiders we found on the planets over there. They're a bit tame until you also give them a bit of sentience though.";
+        name = Tt.datum_uplink_item_role_restricted_spider_injector.Text;
+        desc = Tt.datum_uplink_item_role_restricted_spider_injector__desc.Text;
         item = typeof(obj_item_reagent_containers_syringe_spider_extract);
         population_minimum = 20;
         cost = 10;
@@ -3794,8 +3795,8 @@ public partial class datum_uplink_item_role_restricted_blastcannon : datum_uplin
     // tg: code/modules/uplink/uplink_items/job.dm:338
     public datum_uplink_item_role_restricted_blastcannon()
     {
-        name = "Blast Cannon";
-        desc = "A highly specialized weapon, the Blast Cannon is actually relatively simple. It contains an attachment for a tank transfer valve mounted to an angled pipe specially constructed withstand extreme pressure and temperatures, and has a mechanical trigger for triggering the transfer valve. Essentially, it turns the explosive force of a bomb into a narrow-angle blast wave \"projectile\". Aspiring scientists may find this highly useful, as forcing the pressure shockwave into a narrow angle seems to be able to bypass whatever quirk of physics disallows explosive ranges above a certain distance, allowing for the device to use the theoretical yield of a transfer valve bomb, instead of the factual yield. Its simple design makes it easy to conceal.";
+        name = Tt.datum_uplink_item_role_restricted_blastcannon.Text;
+        desc = Tt.datum_uplink_item_role_restricted_blastcannon__desc.Text;
         item = typeof(obj_item_gun_blastcannon);
         cost = 14;
         surplus = 5;
@@ -3816,8 +3817,8 @@ public partial class datum_uplink_item_role_restricted_evil_seedling : datum_upl
     // tg: code/modules/uplink/uplink_items/job.dm:349
     public datum_uplink_item_role_restricted_evil_seedling()
     {
-        name = "Evil Seedling";
-        desc = "A rare seed we have recovered that grows into a dangerous species that will aid you with your tasks!";
+        name = Tt.datum_uplink_item_role_restricted_evil_seedling.Text;
+        desc = Tt.datum_uplink_item_role_restricted_evil_seedling__desc.Text;
         item = typeof(obj_item_seeds_seedling_evil);
         cost = 8;
     }
@@ -3837,8 +3838,8 @@ public partial class datum_uplink_item_role_restricted_bee_smoker : datum_uplink
     // tg: code/modules/uplink/uplink_items/job.dm:356
     public datum_uplink_item_role_restricted_bee_smoker()
     {
-        name = "Bee Smoker";
-        desc = "A device that runs on cannabis, turning it into a gas that can hypnotize bees to follow our commands.";
+        name = Tt.datum_uplink_item_role_restricted_bee_smoker.Text;
+        desc = Tt.datum_uplink_item_role_restricted_bee_smoker__desc.Text;
         item = typeof(obj_item_bee_smoker);
         cost = 4;
         surplus = 0;
@@ -3859,8 +3860,8 @@ public partial class datum_uplink_item_role_restricted_monkey_agent : datum_upli
     // tg: code/modules/uplink/uplink_items/job.dm:364
     public datum_uplink_item_role_restricted_monkey_agent()
     {
-        name = "Simian Agent Reinforcements";
-        desc = "Call in an extremely well trained monkey secret agent from our Syndicate Banana Department. They've been trained to operate machinery and can read, but they can't speak Common. Please note that these are free-range monkeys that don't react with Mutadone. May contain severe allergies to species-changing phenomena.";
+        name = Tt.datum_uplink_item_role_restricted_monkey_agent.Text;
+        desc = Tt.datum_uplink_item_role_restricted_monkey_agent__desc.Text;
         item = typeof(obj_item_antag_spawner_loadout_monkey_man);
         cost = 6;
         restricted = 1;
@@ -3882,8 +3883,8 @@ public partial class datum_uplink_item_role_restricted_monkey_supplies : datum_u
     // tg: code/modules/uplink/uplink_items/job.dm:375
     public datum_uplink_item_role_restricted_monkey_supplies()
     {
-        name = "Simian Agent Supplies";
-        desc = "Sometimes you need a bit more firepower than a rabid monkey. Such as a rabid, armed monkey! Monkeys can unpack this kit to receive a bag with a bargain-bin gun, ammunition, and some miscellaneous supplies.";
+        name = Tt.datum_uplink_item_role_restricted_monkey_supplies.Text;
+        desc = Tt.datum_uplink_item_role_restricted_monkey_supplies__desc.Text;
         item = typeof(obj_item_storage_toolbox_guncase_monkeycase);
         cost = 4;
         limited_stock = 3;
@@ -3906,8 +3907,8 @@ public partial class datum_uplink_item_role_restricted_reticence : datum_uplink_
     // tg: code/modules/uplink/uplink_items/job.dm:387
     public datum_uplink_item_role_restricted_reticence()
     {
-        name = "Reticence Cloaked Assasination exosuit";
-        desc = "A silent, fast, and nigh-invisible but exceptionally fragile miming exosuit! fully equipped with a near-silenced pistol, and a RCD for your best assasination needs, Does not include tools, No refunds.";
+        name = Tt.datum_uplink_item_role_restricted_reticence.Text;
+        desc = Tt.datum_uplink_item_role_restricted_reticence__desc.Text;
         item = typeof(obj_vehicle_sealed_mecha_reticence_loaded);
         cost = 20;
         restricted = 1;
@@ -3930,8 +3931,8 @@ public partial class datum_uplink_item_role_restricted_concussivedisk : datum_up
     // tg: code/modules/uplink/uplink_items/job.dm:398
     public datum_uplink_item_role_restricted_concussivedisk()
     {
-        name = "Hyperconcussive Diode Disk";
-        desc = "A diode configuration disk that allows an emitter to shoot potent explosive lasers. Please note that this will halve the fire-rate of the emitter.";
+        name = Tt.datum_uplink_item_role_restricted_concussivedisk.Text;
+        desc = Tt.datum_uplink_item_role_restricted_concussivedisk__desc.Text;
         item = typeof(obj_item_emitter_disk_blast);
         cost = 5;
     }
@@ -3951,8 +3952,8 @@ public partial class datum_uplink_item_role_restricted_briefcase_gun : datum_upl
     // tg: code/modules/uplink/uplink_items/job.dm:406
     public datum_uplink_item_role_restricted_briefcase_gun()
     {
-        name = "Briefcase Embedded Firearm Trigger";
-        desc = "A briefcase with a firing mechanism built into the handle that connects to the first weapon stored within. \"Aiming and firing\" the briefcase will instead trigger the firing mechanism, causing the weapon to fire through a discrete hole. Work with any firearm you could fit inside.";
+        name = Tt.datum_uplink_item_role_restricted_briefcase_gun.Text;
+        desc = Tt.datum_uplink_item_role_restricted_briefcase_gun__desc.Text;
         item = typeof(obj_item_storage_briefcase_gun);
         purchasable_from = 1;
         cant_discount = 1;
@@ -3977,8 +3978,8 @@ public partial class datum_uplink_item_role_restricted_briefcase_gun_with_gun : 
     // tg: code/modules/uplink/uplink_items/job.dm:424
     public datum_uplink_item_role_restricted_briefcase_gun_with_gun()
     {
-        name = "Briefcase Embedded Firearm Trigger (Combo Deal)";
-        desc = "A briefcase with a firing mechanism built into the handle that connects to the first weapon stored within. \"Aiming and firing\" the briefcase will instead trigger the firing mechanism, causing the weapon to fire through a discrete hole. Work with any firearm you could fit inside. This COMBO DEAL comes with a pre-loaded Makarov pistol! (No extra magazines, though.)";
+        name = Tt.datum_uplink_item_role_restricted_briefcase_gun_with_gun.Text;
+        desc = Tt.datum_uplink_item_role_restricted_briefcase_gun_with_gun__desc.Text;
         item = typeof(obj_item_storage_briefcase_gun_preloaded);
         purchasable_from = 9;
         cost = 8;
@@ -4019,8 +4020,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_buck : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:88
     public datum_uplink_item_ammo_nuclear_basic_buck()
     {
-        name = "12g Buckshot Drum (Bulldog)";
-        desc = "An additional 8-round buckshot magazine for use with the Bulldog shotgun. Front towards enemy.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_buck.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_buck__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m12g);
         purchasable_from = 26;
     }
@@ -4033,8 +4034,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_slug : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:94
     public datum_uplink_item_ammo_nuclear_basic_slug()
     {
-        name = "12g Slug Drum (Bulldog)";
-        desc = "An additional 8-round slug magazine for use with the Bulldog shotgun. Now 8 times less likely to shoot your pals.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_slug.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_slug__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m12g_slug);
         purchasable_from = 26;
     }
@@ -4047,8 +4048,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_flechette : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:101
     public datum_uplink_item_ammo_nuclear_basic_flechette()
     {
-        name = "12g Flechette Shells (Bulldog)";
-        desc = "An alternative 8-round flechette magazine for use in the Bulldog shotgun. Getting stopped by armor? Why not flechette? Turn meat and kevlar to tatters!";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_flechette.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_flechette__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m12g_flechette);
         purchasable_from = 26;
     }
@@ -4061,8 +4062,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_donk : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:108
     public datum_uplink_item_ammo_nuclear_basic_donk()
     {
-        name = "12g Donk Co. 'Donk Spike' Flechette Magazine Box (Bulldog)";
-        desc = "A whole box of 8-round Donk Co. 'Donk Spike' flechette magazines for use in the Bulldog shotgun. Sponsored by the Donk Corporation! A whole box of these magazines for the price of one purchase! WARNING: DO NOT SNIFF THE MAGAZINES!";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_donk.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_donk__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_shotgun_surplus);
         purchasable_from = 26;
     }
@@ -4075,8 +4076,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_m10mm : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/nukeops.dm:144
     public datum_uplink_item_ammo_nuclear_basic_m10mm()
     {
-        name = "10mm Handgun Magazine (Ansem)";
-        desc = "An additional 8-round 10mm magazine, compatible with the Ansem pistol.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_m10mm.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_m10mm__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m10mm);
         purchasable_from = 26;
     }
@@ -4089,8 +4090,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_smg : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/nukeops.dm:192
     public datum_uplink_item_ammo_nuclear_basic_smg()
     {
-        name = ".45 SMG Magazine (C-20r)";
-        desc = "An additional 24-round .45 magazine suitable for use with the C-20r submachine gun.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_smg.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_smg__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_smgm45);
     }
 }
@@ -4102,8 +4103,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_revolver : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:247
     public datum_uplink_item_ammo_nuclear_basic_revolver()
     {
-        name = ".357 Speed Loader (Revolver)";
-        desc = "A speed loader that contains seven additional .357 Magnum rounds; usable with the Syndicate revolver. For when you really need a lot of things dead. Unlike field agents, operatives get a premium price for their speedloaders!";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_revolver.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_revolver__desc.Text;
         item = typeof(obj_item_ammo_box_speedloader_c357);
         purchasable_from = 26;
     }
@@ -4116,8 +4117,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_rocket : datum_uplink_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:284
     public datum_uplink_item_ammo_nuclear_basic_rocket()
     {
-        name = "84mm HE Rocket Bouquet (Rocket Launcher)";
-        desc = "Three low-yield anti-personnel HE rocket wrapped in a bundle. Gonna take you out in style!";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_rocket.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_rocket__desc.Text;
         item = typeof(obj_item_ammo_box_rocket);
     }
 }
@@ -4129,8 +4130,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_machinegun : datum_upl
     // tg: code/modules/uplink/uplink_items/nukeops.dm:317
     public datum_uplink_item_ammo_nuclear_basic_machinegun()
     {
-        name = "7mm Box Magazine (L6 SAW)";
-        desc = "A 50-round magazine of 7mm ammunition for use with the L6 SAW. By the time you need to use this, you'll already be standing on a pile of corpses.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_machinegun.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_machinegun__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m7mm);
     }
 }
@@ -4142,8 +4143,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_carbine : datum_uplink
     // tg: code/modules/uplink/uplink_items/nukeops.dm:363
     public datum_uplink_item_ammo_nuclear_basic_carbine()
     {
-        name = ".223 Toploader Magazine (M-90gl)";
-        desc = "An additional 30-round .223 magazine; suitable for use with the M-90gl carbine. These bullets pack less punch than 7mm rounds, but they still offer more power than .45 ammo due to their innate armour penetration.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_carbine.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_carbine__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m223);
     }
 }
@@ -4155,8 +4156,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_sniper : datum_uplink_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:392
     public datum_uplink_item_ammo_nuclear_basic_sniper()
     {
-        name = ".50 BMG Magazine (AMSR)";
-        desc = "An additional standard 6-round magazine for use with .50 sniper rifles.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_sniper.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_sniper__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_sniper_rounds);
     }
 }
@@ -4168,8 +4169,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_sniper_surplussniper :
     // tg: code/modules/uplink/uplink_items/nukeops.dm:397
     public datum_uplink_item_ammo_nuclear_basic_sniper_surplussniper()
     {
-        name = ".50 BMG Surplus Magazine Box (AMSR)";
-        desc = "A box full of surplus .50 BMG magazines. Not as good as high quality magazines, usually lacking the penetrative power and impact, but good enough to keep the gun firing. Useful for arming a squad.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_sniper_surplussniper.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_sniper_surplussniper__desc.Text;
         cost = 7;
         item = typeof(obj_item_storage_box_syndie_kit_sniper_surplus);
     }
@@ -4182,8 +4183,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_sniper_disruptor : dat
     // tg: code/modules/uplink/uplink_items/nukeops.dm:417
     public datum_uplink_item_ammo_nuclear_basic_sniper_disruptor()
     {
-        name = ".50 BMG Disruptor Magazine (AMSR)";
-        desc = "A 6-round magazine of disruptor ammo designed for use with .50 sniper rifles. Put your enemies and their alarm clock to sleep today!";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_sniper_disruptor.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_sniper_disruptor__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_sniper_rounds_disruptor);
     }
 }
@@ -4195,8 +4196,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_a40mm : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/nukeops.dm:538
     public datum_uplink_item_ammo_nuclear_basic_a40mm()
     {
-        name = "40mm HE Shell Box (Grenade Launchers)";
-        desc = "A box of 40mm HE grenades for use with ballistic grenade launchers. Your teammates will ask you to not shoot these down small hallways. You'll do it anyway.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_a40mm.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_a40mm__desc.Text;
         item = typeof(obj_item_ammo_box_a40mm);
     }
 }
@@ -4208,8 +4209,8 @@ public partial class datum_uplink_item_ammo_nuclear_basic_a40mm_rubber : datum_u
     // tg: code/modules/uplink/uplink_items/nukeops.dm:545
     public datum_uplink_item_ammo_nuclear_basic_a40mm_rubber()
     {
-        name = "40mm Rubber Shell Box (Grenade Launchers)";
-        desc = "A box of 40mm rubber grenades for use with ballistic grenade launchers. Launching a giant rubber puck at someone at high velocity is maybe the most humane thing you are about to do today. For when you're trying to earn some karma points or something.";
+        name = Tt.datum_uplink_item_ammo_nuclear_basic_a40mm_rubber.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_basic_a40mm_rubber__desc.Text;
         item = typeof(obj_item_ammo_box_a40mm_rubber);
     }
 }
@@ -4232,8 +4233,8 @@ public partial class datum_uplink_item_ammo_nuclear_ap_m10mm : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/nukeops.dm:150
     public datum_uplink_item_ammo_nuclear_ap_m10mm()
     {
-        name = "10mm Armour Piercing Magazine (Ansem)";
-        desc = "An additional 8-round 10mm magazine, compatible with the Ansem pistol. These rounds are less effective at injuring the target but penetrate protective gear.";
+        name = Tt.datum_uplink_item_ammo_nuclear_ap_m10mm.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_ap_m10mm__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m10mm_ap);
         purchasable_from = 26;
     }
@@ -4246,8 +4247,8 @@ public partial class datum_uplink_item_ammo_nuclear_ap_smg : datum_uplink_item_a
     // tg: code/modules/uplink/uplink_items/nukeops.dm:197
     public datum_uplink_item_ammo_nuclear_ap_smg()
     {
-        name = ".45 Armor Piercing SMG Magazine (C-20r)";
-        desc = "An additional 24-round .45 magazine suitable for use with the C-20r submachine gun.These rounds are less effective at injuring the target but penetrate protective gear.";
+        name = Tt.datum_uplink_item_ammo_nuclear_ap_smg.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_ap_smg__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_smgm45_ap);
     }
 }
@@ -4259,8 +4260,8 @@ public partial class datum_uplink_item_ammo_nuclear_ap_rocket : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/nukeops.dm:289
     public datum_uplink_item_ammo_nuclear_ap_rocket()
     {
-        name = "84mm HEAP Rocket (Rocket Launcher)";
-        desc = "A high-yield HEAP rocket; extremely effective against literally everything and anything near that thing that doesn't exist anymore. Strike fear into the hearts of your enemies.";
+        name = Tt.datum_uplink_item_ammo_nuclear_ap_rocket.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_ap_rocket__desc.Text;
         item = typeof(obj_item_ammo_casing_rocket_heap);
     }
 }
@@ -4272,8 +4273,8 @@ public partial class datum_uplink_item_ammo_nuclear_ap_machinegun : datum_uplink
     // tg: code/modules/uplink/uplink_items/nukeops.dm:323
     public datum_uplink_item_ammo_nuclear_ap_machinegun()
     {
-        name = "7mm (Armor Penetrating) Box Magazine (L6 SAW)";
-        desc = "A 50-round magazine of 7mm ammunition for use in the L6 SAW; equipped with special properties to puncture even the most durable armor.";
+        name = Tt.datum_uplink_item_ammo_nuclear_ap_machinegun.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_ap_machinegun__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m7mm_ap);
     }
 }
@@ -4289,8 +4290,8 @@ public partial class datum_uplink_item_ammo_nuclear_ap_sniper_penetrator : datum
     // tg: code/modules/uplink/uplink_items/nukeops.dm:405
     public datum_uplink_item_ammo_nuclear_ap_sniper_penetrator()
     {
-        name = ".50 BMG Penetrator Magazine (AMSR)";
-        desc = "A 6-round magazine of penetrator ammo designed for use with .50 sniper rifles. Can pierce walls and multiple enemies.";
+        name = Tt.datum_uplink_item_ammo_nuclear_ap_sniper_penetrator.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_ap_sniper_penetrator__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_sniper_rounds_penetrator);
     }
 }
@@ -4302,8 +4303,8 @@ public partial class datum_uplink_item_ammo_nuclear_ap_a40mm : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/nukeops.dm:551
     public datum_uplink_item_ammo_nuclear_ap_a40mm()
     {
-        name = "40mm Titanium Flak Shell Box (Grenade Launchers)";
-        desc = "A box of 40mm titanium flak shells for use with ballistic grenade launchers. Launches an obscene number of titanium ball bearings into your enemies. For when you want to get up close and personal.";
+        name = Tt.datum_uplink_item_ammo_nuclear_ap_a40mm.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_ap_a40mm__desc.Text;
         item = typeof(obj_item_ammo_box_a40mm);
     }
 }
@@ -4326,8 +4327,8 @@ public partial class datum_uplink_item_ammo_nuclear_hp_m10mm : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/nukeops.dm:157
     public datum_uplink_item_ammo_nuclear_hp_m10mm()
     {
-        name = "10mm Hollow Point Magazine (Ansem)";
-        desc = "An additional 8-round 10mm magazine, compatible with the Ansem pistol. These rounds are more damaging but ineffective against armour.";
+        name = Tt.datum_uplink_item_ammo_nuclear_hp_m10mm.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_hp_m10mm__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m10mm_hp);
         purchasable_from = 26;
     }
@@ -4340,8 +4341,8 @@ public partial class datum_uplink_item_ammo_nuclear_hp_smg : datum_uplink_item_a
     // tg: code/modules/uplink/uplink_items/nukeops.dm:203
     public datum_uplink_item_ammo_nuclear_hp_smg()
     {
-        name = ".45 Hollow Point SMG Magazine (C-20r)";
-        desc = "An additional 24-round .45 magazine suitable for use with the C-20r submachine gun.These rounds are more damaging but ineffective against armour.";
+        name = Tt.datum_uplink_item_ammo_nuclear_hp_smg.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_hp_smg__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_smgm45_hp);
     }
 }
@@ -4353,8 +4354,8 @@ public partial class datum_uplink_item_ammo_nuclear_hp_machinegun : datum_uplink
     // tg: code/modules/uplink/uplink_items/nukeops.dm:329
     public datum_uplink_item_ammo_nuclear_hp_machinegun()
     {
-        name = "7mm (Hollow-Point) Box Magazine (L6 SAW)";
-        desc = "A 50-round magazine of 7mm ammunition for use in the L6 SAW; equipped with hollow-point tips to help with the unarmored masses of crew.";
+        name = Tt.datum_uplink_item_ammo_nuclear_hp_machinegun.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_hp_machinegun__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m7mm_hollow);
     }
 }
@@ -4377,8 +4378,8 @@ public partial class datum_uplink_item_ammo_nuclear_incendiary_dragon : datum_up
     // tg: code/modules/uplink/uplink_items/nukeops.dm:116
     public datum_uplink_item_ammo_nuclear_incendiary_dragon()
     {
-        name = "12g Dragon's Breath Drum (Bulldog)";
-        desc = "An alternative 8-round dragon's breath magazine for use in the Bulldog shotgun. 'I'm a fire starter, twisted fire starter!'";
+        name = Tt.datum_uplink_item_ammo_nuclear_incendiary_dragon.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_incendiary_dragon__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m12g_dragon);
         purchasable_from = 26;
     }
@@ -4391,8 +4392,8 @@ public partial class datum_uplink_item_ammo_nuclear_incendiary_m10mm : datum_upl
     // tg: code/modules/uplink/uplink_items/nukeops.dm:164
     public datum_uplink_item_ammo_nuclear_incendiary_m10mm()
     {
-        name = "10mm Incendiary Magazine (Ansem)";
-        desc = "An additional 8-round 10mm magazine, compatible with the Ansem pistol. Loaded with incendiary rounds which inflict less damage, but ignite the target.";
+        name = Tt.datum_uplink_item_ammo_nuclear_incendiary_m10mm.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_incendiary_m10mm__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m10mm_fire);
         purchasable_from = 26;
     }
@@ -4405,8 +4406,8 @@ public partial class datum_uplink_item_ammo_nuclear_incendiary_smg : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:209
     public datum_uplink_item_ammo_nuclear_incendiary_smg()
     {
-        name = ".45 Incendiary SMG Magazine (C-20r)";
-        desc = "An additional 24-round .45 magazine suitable for use with the C-20r submachine gun.Loaded with incendiary rounds which inflict little damage, but ignite the target.";
+        name = Tt.datum_uplink_item_ammo_nuclear_incendiary_smg.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_incendiary_smg__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_smgm45_incen);
         cost = 4;
         purchasable_from = 18;
@@ -4420,8 +4421,8 @@ public partial class datum_uplink_item_ammo_nuclear_incendiary_machinegun : datu
     // tg: code/modules/uplink/uplink_items/nukeops.dm:335
     public datum_uplink_item_ammo_nuclear_incendiary_machinegun()
     {
-        name = "7mm (Incendiary) Box Magazine (L6 SAW)";
-        desc = "A 50-round magazine of 7mm ammunition for use in the L6 SAW; tipped with a special flammable mixture that'll ignite anyone struck by the bullet. Some men just want to watch the world burn.";
+        name = Tt.datum_uplink_item_ammo_nuclear_incendiary_machinegun.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_incendiary_machinegun__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m7mm_incen);
     }
 }
@@ -4433,8 +4434,8 @@ public partial class datum_uplink_item_ammo_nuclear_incendiary_sniper : datum_up
     // tg: code/modules/uplink/uplink_items/nukeops.dm:411
     public datum_uplink_item_ammo_nuclear_incendiary_sniper()
     {
-        name = ".50 BMG Incendiary Magazine (AMSR)";
-        desc = "A 6-round magazine of incendiary ammo. Sets your enemies ablaze, along with everyone else next to them!";
+        name = Tt.datum_uplink_item_ammo_nuclear_incendiary_sniper.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_incendiary_sniper__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_sniper_rounds_incendiary);
     }
 }
@@ -4446,8 +4447,8 @@ public partial class datum_uplink_item_ammo_nuclear_incendiary_a40mm : datum_upl
     // tg: code/modules/uplink/uplink_items/nukeops.dm:557
     public datum_uplink_item_ammo_nuclear_incendiary_a40mm()
     {
-        name = "40mm Incendiary Shell Box (Grenade Launchers)";
-        desc = "A box of 40mm incendiary grenade shells for use with ballistic grenade launchers. Launches a incendiary payload at targets, bursting on contact and engulfing everything around it in roaring fire. For when you really don't want to leave anything and anyone unscathed. Including possibly your allies.";
+        name = Tt.datum_uplink_item_ammo_nuclear_incendiary_a40mm.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_incendiary_a40mm__desc.Text;
         item = typeof(obj_item_ammo_box_a40mm);
     }
 }
@@ -4470,8 +4471,8 @@ public partial class datum_uplink_item_ammo_nuclear_special_meteor : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:123
     public datum_uplink_item_ammo_nuclear_special_meteor()
     {
-        name = "12g Meteorslug Shells (Bulldog)";
-        desc = "An alternative 8-round meteorslug magazine for use in the Bulldog shotgun. Great for blasting holes into the hull and knocking down enemies.";
+        name = Tt.datum_uplink_item_ammo_nuclear_special_meteor.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_special_meteor__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m12g_meteor);
         purchasable_from = 26;
     }
@@ -4488,8 +4489,8 @@ public partial class datum_uplink_item_ammo_nuclear_special_revolver_phasic : da
     // tg: code/modules/uplink/uplink_items/nukeops.dm:254
     public datum_uplink_item_ammo_nuclear_special_revolver_phasic()
     {
-        name = ".357 Phasic Speed Loader (Revolver)";
-        desc = "A speed loader that contains seven additional .357 Magnum phasic rounds; usable with the Syndicate revolver. These bullets are made from an experimental alloy, 'Ghost Lead', that allows it to pass through almost any non-organic material. The name is a misnomer. It doesn't contain any lead whatsoever!";
+        name = Tt.datum_uplink_item_ammo_nuclear_special_revolver_phasic.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_special_revolver_phasic__desc.Text;
         item = typeof(obj_item_ammo_box_speedloader_c357_phasic);
         purchasable_from = 26;
     }
@@ -4502,8 +4503,8 @@ public partial class datum_uplink_item_ammo_nuclear_special_revolver_heartseeker
     // tg: code/modules/uplink/uplink_items/nukeops.dm:262
     public datum_uplink_item_ammo_nuclear_special_revolver_heartseeker()
     {
-        name = ".357 Heartseeker Speed Loader (Revolver)";
-        desc = "A speed loader that contains seven additional .357 Magnum heartseeker rounds; usable with the Syndicate revolver. Able to veer straight into targets! Don't miss a shot with heartseeker! As seen in the hit NTFlik horror-space western film, Forget-Me-Not!\tBrought to you by Roseus Galactic!";
+        name = Tt.datum_uplink_item_ammo_nuclear_special_revolver_heartseeker.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_special_revolver_heartseeker__desc.Text;
         item = typeof(obj_item_ammo_box_speedloader_c357_heartseeker);
         cost = 3;
         purchasable_from = 26;
@@ -4517,8 +4518,8 @@ public partial class datum_uplink_item_ammo_nuclear_special_machinegun : datum_u
     // tg: code/modules/uplink/uplink_items/nukeops.dm:341
     public datum_uplink_item_ammo_nuclear_special_machinegun()
     {
-        name = "7mm (Match) Box Magazine (L6 SAW)";
-        desc = "A 50-round magazine of 7mm ammunition for use in the L6 SAW; you didn't know there was a demand for match grade precision bullet hose ammo, but these rounds are finely tuned and perfect for ricocheting off walls all fancy-like.";
+        name = Tt.datum_uplink_item_ammo_nuclear_special_machinegun.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_special_machinegun__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m7mm_match);
     }
 }
@@ -4530,8 +4531,8 @@ public partial class datum_uplink_item_ammo_nuclear_special_carbine : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:369
     public datum_uplink_item_ammo_nuclear_special_carbine()
     {
-        name = ".223 Toploader Phasic Magazine (M-90gl)";
-        desc = "An additional 30-round .223 magazine; suitable for use with the M-90gl carbine. These bullets are made from an experimental alloy, 'Ghost Lead', that allows it to pass through almost any non-organic material. The name is a misnomer. It doesn't contain any lead whatsoever!";
+        name = Tt.datum_uplink_item_ammo_nuclear_special_carbine.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_special_carbine__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_m223_phasic);
     }
 }
@@ -4547,8 +4548,8 @@ public partial class datum_uplink_item_ammo_nuclear_special_sniper_marksman : da
     // tg: code/modules/uplink/uplink_items/nukeops.dm:423
     public datum_uplink_item_ammo_nuclear_special_sniper_marksman()
     {
-        name = ".50 BMG Marksman Magazine (AMSR)";
-        desc = "A 6-round magazine of marksman ammo designed for use with .50 sniper rifles. Blast your enemies with instant shots! Just watch out for the rebound...";
+        name = Tt.datum_uplink_item_ammo_nuclear_special_sniper_marksman.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_special_sniper_marksman__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_sniper_rounds_marksman);
     }
 }
@@ -4560,8 +4561,8 @@ public partial class datum_uplink_item_ammo_nuclear_surplus_smg : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/nukeops.dm:453
     public datum_uplink_item_ammo_nuclear_surplus_smg()
     {
-        name = "Surplus Smart-SMG Magazine (Smartgun)";
-        desc = "A large box magazine made for use in the Abielle smart-SMG.";
+        name = Tt.datum_uplink_item_ammo_nuclear_surplus_smg.Text;
+        desc = Tt.datum_uplink_item_ammo_nuclear_surplus_smg__desc.Text;
         item = typeof(obj_item_ammo_box_magazine_smartgun);
         cost = 1;
         purchasable_from = 18;
@@ -4592,8 +4593,8 @@ public partial class datum_uplink_item_reinforcements_operative_reinforcement : 
     // tg: code/modules/uplink/uplink_items/nukeops.dm:626
     public datum_uplink_item_reinforcements_operative_reinforcement()
     {
-        name = "Operative Reinforcements";
-        desc = "Call in an additional team member from one of our factions. They'll come equipped with a mere surplus SMG, so arming them is recommended.";
+        name = Tt.datum_uplink_item_reinforcements_operative_reinforcement.Text;
+        desc = Tt.datum_uplink_item_reinforcements_operative_reinforcement__desc.Text;
         item = typeof(obj_item_antag_spawner_nuke_ops);
     }
 }
@@ -4605,8 +4606,8 @@ public partial class datum_uplink_item_reinforcements_assault_borg : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:632
     public datum_uplink_item_reinforcements_assault_borg()
     {
-        name = "Syndicate Assault Cyborg";
-        desc = "A cyborg designed and programmed for systematic extermination of non-Syndicate personnel. Comes equipped with a self-resupplying LMG, a grenade launcher, energy sword, emag, pinpointer, flash and crowbar.";
+        name = Tt.datum_uplink_item_reinforcements_assault_borg.Text;
+        desc = Tt.datum_uplink_item_reinforcements_assault_borg__desc.Text;
         item = typeof(obj_item_antag_spawner_nuke_ops_borg_tele_assault);
     }
 }
@@ -4618,8 +4619,8 @@ public partial class datum_uplink_item_reinforcements_medical_borg : datum_uplin
     // tg: code/modules/uplink/uplink_items/nukeops.dm:638
     public datum_uplink_item_reinforcements_medical_borg()
     {
-        name = "Syndicate Medical Cyborg";
-        desc = "A combat medical cyborg. Has limited offensive potential, but makes more than up for it with its support capabilities. It comes equipped with a nanite hypospray, a medical beamgun, combat defibrillator, full surgical kit including an energy saw, an emag, pinpointer and flash. Thanks to its organ storage bag, it can perform surgery as well as any humanoid.";
+        name = Tt.datum_uplink_item_reinforcements_medical_borg.Text;
+        desc = Tt.datum_uplink_item_reinforcements_medical_borg__desc.Text;
         item = typeof(obj_item_antag_spawner_nuke_ops_borg_tele_medical);
     }
 }
@@ -4631,8 +4632,8 @@ public partial class datum_uplink_item_reinforcements_saboteur_borg : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:645
     public datum_uplink_item_reinforcements_saboteur_borg()
     {
-        name = "Syndicate Saboteur Cyborg";
-        desc = "A streamlined engineering cyborg, equipped with covert modules. Also incapable of leaving the welder in the shuttle. Aside from regular Engineering equipment, it comes with a special destination tagger that lets it traverse disposals networks. Its chameleon projector lets it disguise itself as a Nanotrasen cyborg, on top it has thermal vision and a pinpointer.";
+        name = Tt.datum_uplink_item_reinforcements_saboteur_borg.Text;
+        desc = Tt.datum_uplink_item_reinforcements_saboteur_borg__desc.Text;
         item = typeof(obj_item_antag_spawner_nuke_ops_borg_tele_saboteur);
     }
 }
@@ -4644,8 +4645,8 @@ public partial class datum_uplink_item_reinforcements_overwatch_agent : datum_up
     // tg: code/modules/uplink/uplink_items/nukeops.dm:652
     public datum_uplink_item_reinforcements_overwatch_agent()
     {
-        name = "Overwatch Intelligence Agent";
-        desc = "An Overwatch Intelligence Agent is assigned to your operation. They can view your progress and help coordinate using your operative team's body-cams. They can also pilot the shuttle remotely and view the station's camera net. If you're a meathead who's just here to kill people and don't care about strategising or intel, you'll still have someone to bear witness to your murder-spree!";
+        name = Tt.datum_uplink_item_reinforcements_overwatch_agent.Text;
+        desc = Tt.datum_uplink_item_reinforcements_overwatch_agent__desc.Text;
         item = typeof(obj_item_antag_spawner_nuke_ops_overwatch);
         cost = 10;
         purchasable_from = 6;
@@ -4659,8 +4660,8 @@ public partial class datum_uplink_item_reinforcements_turretbox : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/nukeops.dm:664
     public datum_uplink_item_reinforcements_turretbox()
     {
-        name = "Disposable Sentry Gun";
-        desc = "A disposable sentry gun deployment system cleverly disguised as a toolbox, apply wrench for functionality.";
+        name = Tt.datum_uplink_item_reinforcements_turretbox.Text;
+        desc = Tt.datum_uplink_item_reinforcements_turretbox__desc.Text;
         item = typeof(obj_item_storage_toolbox_emergency_turret_nukie);
         cost = 16;
         restricted = 0;
@@ -4675,8 +4676,8 @@ public partial class datum_uplink_item_reinforcements_ed209 : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:673
     public datum_uplink_item_reinforcements_ed209()
     {
-        name = "Modified ED209";
-        desc = "Stolen Nanotrasen tech, slightly tweaked and modified to fit a greater purpose.";
+        name = Tt.datum_uplink_item_reinforcements_ed209.Text;
+        desc = Tt.datum_uplink_item_reinforcements_ed209__desc.Text;
         item = typeof(obj_item_antag_spawner_nuke_ops_ed209_nukie);
         cost = 20;
         restricted = 0;
@@ -4703,8 +4704,8 @@ public partial class datum_uplink_item_stealthy_weapons_romerol_kit : datum_upli
     // tg: code/modules/uplink/uplink_items/nukeops.dm:799
     public datum_uplink_item_stealthy_weapons_romerol_kit()
     {
-        name = "Romerol";
-        desc = "A highly experimental bioterror agent which creates dormant nodules to be etched into the grey matter of the brain. On death, these nodules take control of the dead body, causing limited revivification, along with slurred speech, aggression, and the ability to infect others with this agent.";
+        name = Tt.datum_uplink_item_stealthy_weapons_romerol_kit.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_romerol_kit__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_romerol);
         cost = 25;
         population_minimum = 20;
@@ -4720,8 +4721,8 @@ public partial class datum_uplink_item_stealthy_weapons_dart_pistol : datum_upli
     // tg: code/modules/uplink/uplink_items/stealthy.dm:11
     public datum_uplink_item_stealthy_weapons_dart_pistol()
     {
-        name = "Dart Pistol";
-        desc = "A miniaturized version of a normal syringe gun. It is very quiet when fired and can fit into any space a small item can.";
+        name = Tt.datum_uplink_item_stealthy_weapons_dart_pistol.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_dart_pistol__desc.Text;
         item = typeof(obj_item_gun_syringe_syndicate);
         cost = 4;
         surplus = 50;
@@ -4736,8 +4737,8 @@ public partial class datum_uplink_item_stealthy_weapons_dehy_carp : datum_uplink
     // tg: code/modules/uplink/uplink_items/stealthy.dm:20
     public datum_uplink_item_stealthy_weapons_dehy_carp()
     {
-        name = "Dehydrated Space Carp";
-        desc = "Looks like a plush toy carp, but just add water and it becomes a real-life space carp! Activate in your hand before use so it knows not to kill you.";
+        name = Tt.datum_uplink_item_stealthy_weapons_dehy_carp.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_dehy_carp__desc.Text;
         item = typeof(obj_item_toy_plush_carpplushie_dehy_carp);
         cost = 1;
     }
@@ -4750,8 +4751,8 @@ public partial class datum_uplink_item_stealthy_weapons_edagger : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/stealthy.dm:27
     public datum_uplink_item_stealthy_weapons_edagger()
     {
-        name = "Energy Dagger";
-        desc = "A dagger made of energy that looks and functions as a pen when off.";
+        name = Tt.datum_uplink_item_stealthy_weapons_edagger.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_edagger__desc.Text;
         item = typeof(obj_item_pen_edagger);
         cost = 2;
     }
@@ -4764,8 +4765,8 @@ public partial class datum_uplink_item_stealthy_weapons_slipstick : datum_uplink
     // tg: code/modules/uplink/uplink_items/stealthy.dm:33
     public datum_uplink_item_stealthy_weapons_slipstick()
     {
-        name = "Syndie Lipstick";
-        desc = "A highly advanced container of lipstick, we'll save you the trouble of explaining how it works here: After applying the lipstick to yourself, any kisses you blow will turn into laser kisses! (Use the kiss emote to fire laser kisses.) You may blow an unlimited amount of laser kisses! Stylish way to kiss to death, isn't it syndiekisser?";
+        name = Tt.datum_uplink_item_stealthy_weapons_slipstick.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_slipstick__desc.Text;
         item = typeof(obj_item_lipstick_syndie);
         cost = 6;
     }
@@ -4778,8 +4779,8 @@ public partial class datum_uplink_item_stealthy_weapons_traitor_chem_bottle : da
     // tg: code/modules/uplink/uplink_items/stealthy.dm:41
     public datum_uplink_item_stealthy_weapons_traitor_chem_bottle()
     {
-        name = "Poison Kit";
-        desc = "An assortment of deadly chemicals packed into a compact box. Comes with a syringe for more precise application.";
+        name = Tt.datum_uplink_item_stealthy_weapons_traitor_chem_bottle.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_traitor_chem_bottle__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_chemical);
         cost = 6;
         surplus = 50;
@@ -4793,8 +4794,8 @@ public partial class datum_uplink_item_stealthy_weapons_carnivorous_blood : datu
     // tg: code/modules/uplink/uplink_items/stealthy.dm:48
     public datum_uplink_item_stealthy_weapons_carnivorous_blood()
     {
-        name = "Carnivorous Blood";
-        desc = "A bottle of Carnivorous Blood, an Interdyne bioweapon that, once mixed with a potential victim's blood and then inserted into their bloodstream, will rapidly consume its victim's supply of usable blood. Feed it high-protein meat to let it cultivate.";
+        name = Tt.datum_uplink_item_stealthy_weapons_carnivorous_blood.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_carnivorous_blood__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_carnivorous_blood);
         cost = 3;
         surplus = 50;
@@ -4808,8 +4809,8 @@ public partial class datum_uplink_item_stealthy_weapons_suppressor : datum_uplin
     // tg: code/modules/uplink/uplink_items/stealthy.dm:56
     public datum_uplink_item_stealthy_weapons_suppressor()
     {
-        name = "Suppressor";
-        desc = "This suppressor will silence the shots of the weapon it is attached to for increased stealth and superior ambushing capability. It is compatible with many small ballistic guns including the Makarov, Stechkin APS and C-20r, but not revolvers or energy guns.";
+        name = Tt.datum_uplink_item_stealthy_weapons_suppressor.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_suppressor__desc.Text;
         item = typeof(obj_item_suppressor);
         cost = 1;
         surplus = 10;
@@ -4824,8 +4825,8 @@ public partial class datum_uplink_item_stealthy_weapons_holster : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/stealthy.dm:64
     public datum_uplink_item_stealthy_weapons_holster()
     {
-        name = "Syndicate Holster";
-        desc = "A useful little device that allows for inconspicuous carrying of guns using chameleon technology. It also allows for badass gun-spinning.";
+        name = Tt.datum_uplink_item_stealthy_weapons_holster.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_holster__desc.Text;
         item = typeof(obj_item_storage_belt_holster_chameleon);
         cost = 1;
     }
@@ -4838,8 +4839,8 @@ public partial class datum_uplink_item_stealthy_weapons_sleepy_pen : datum_uplin
     // tg: code/modules/uplink/uplink_items/stealthy.dm:70
     public datum_uplink_item_stealthy_weapons_sleepy_pen()
     {
-        name = "Sleepy Pen";
-        desc = "A syringe disguised as a functional pen, filled with a potent mix of drugs, including a strong anesthetic and a chemical that prevents the target from speaking. The pen holds one dose of the mixture, and can be refilled with any chemicals. Note that before the target falls asleep, they will be able to move and act.";
+        name = Tt.datum_uplink_item_stealthy_weapons_sleepy_pen.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_sleepy_pen__desc.Text;
         item = typeof(obj_item_pen_sleepy);
         cost = 4;
         purchasable_from = 16777209;
@@ -4853,8 +4854,8 @@ public partial class datum_uplink_item_stealthy_weapons_origami_kit : datum_upli
     // tg: code/modules/uplink/uplink_items/stealthy.dm:81
     public datum_uplink_item_stealthy_weapons_origami_kit()
     {
-        name = "Boxed Origami Kit";
-        desc = "This box contains a guide on how to craft masterful works of origami, allowing you to transform normal pieces of paper into perfectly aerodynamic (and potentially lethal) paper airplanes.";
+        name = Tt.datum_uplink_item_stealthy_weapons_origami_kit.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_origami_kit__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_origami_bundle);
         cost = 4;
         surplus = 0;
@@ -4869,8 +4870,8 @@ public partial class datum_uplink_item_stealthy_weapons_martialarts : datum_upli
     // tg: code/modules/uplink/uplink_items/stealthy.dm:91
     public datum_uplink_item_stealthy_weapons_martialarts()
     {
-        name = "Martial Arts Scroll and Martial Arts Outfit";
-        desc = "This scroll contains the secrets of an ancient martial arts technique. You will master unarmed combat and gain the ability to swat bullets from the air, and if in the correct attire, avoid attacks. But you will also refuse to use dishonorable ranged weaponry, and armored clothing will make it harder to avoid attacks. Comes prepackaged with a set of martial arts clothing!";
+        name = Tt.datum_uplink_item_stealthy_weapons_martialarts.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_martialarts__desc.Text;
         item = typeof(obj_item_storage_box_syndicate_sleeping_carp);
         population_minimum = 20;
         cost = 17;
@@ -4886,8 +4887,8 @@ public partial class datum_uplink_item_stealthy_weapons_crossbow : datum_uplink_
     // tg: code/modules/uplink/uplink_items/stealthy.dm:103
     public datum_uplink_item_stealthy_weapons_crossbow()
     {
-        name = "Miniature Energy Crossbow";
-        desc = "A short bow mounted across a tiller in miniature. Small enough to fit into a pocket or slip into a bag unnoticed. It will synthesize and fire bolts tipped with a debilitating toxin that will damage and disorient targets, causing them to slur as if inebriated. It can produce an infinite number of bolts, but takes time to automatically recharge after each shot.";
+        name = Tt.datum_uplink_item_stealthy_weapons_crossbow.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_crossbow__desc.Text;
         item = typeof(obj_item_gun_energy_recharge_ebow);
         cost = 10;
         surplus = 50;
@@ -4902,8 +4903,8 @@ public partial class datum_uplink_item_stealthy_weapons_contrabaton : datum_upli
     // tg: code/modules/uplink/uplink_items/stealthy.dm:116
     public datum_uplink_item_stealthy_weapons_contrabaton()
     {
-        name = "Contractor Baton";
-        desc = "A compact, specialised baton assigned to Syndicate contractors. Applies light electrical shocks to targets. These shocks are capable of affecting the inner circuitry of most robots as well, applying a short stun. Has the added benefit of affecting the vocal cords of your victim, causing them to slur as if inebriated.";
+        name = Tt.datum_uplink_item_stealthy_weapons_contrabaton.Text;
+        desc = Tt.datum_uplink_item_stealthy_weapons_contrabaton__desc.Text;
         item = typeof(obj_item_melee_baton_telescopic_contractor_baton);
         cost = 7;
         surplus = 50;
@@ -4931,8 +4932,8 @@ public partial class datum_uplink_item_suits_modsuit : datum_uplink_item_suits
     // tg: code/modules/uplink/uplink_items/suits.dm:33
     public datum_uplink_item_suits_modsuit()
     {
-        name = "Syndicate MODsuit";
-        desc = "The feared MODsuit of a Syndicate agent. Features armoring and a set of inbuilt modules.";
+        name = Tt.datum_uplink_item_suits_modsuit.Text;
+        desc = Tt.datum_uplink_item_suits_modsuit__desc.Text;
         item = typeof(obj_item_mod_control_pre_equipped_traitor);
         cost = 8;
         purchasable_from = 16777193;
@@ -4946,8 +4947,8 @@ public partial class datum_uplink_item_suits_modsuit_elite : datum_uplink_item_s
     // tg: code/modules/uplink/uplink_items/nukeops.dm:812
     public datum_uplink_item_suits_modsuit_elite()
     {
-        name = "Elite Syndicate MODsuit";
-        desc = "An upgraded, elite version of the Syndicate MODsuit. It features fireproofing, and also provides the user with superior armor and mobility compared to the standard Syndicate MODsuit.";
+        name = Tt.datum_uplink_item_suits_modsuit_elite.Text;
+        desc = Tt.datum_uplink_item_suits_modsuit_elite__desc.Text;
         item = typeof(obj_item_mod_control_pre_equipped_elite);
         purchasable_from = 26;
     }
@@ -4960,8 +4961,8 @@ public partial class datum_uplink_item_suits_modsuit_wraith : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/suits.dm:72
     public datum_uplink_item_suits_modsuit_wraith()
     {
-        name = "MODsuit wraith cloaking module";
-        desc = "A MODsuit module that grants to the user Optical camouflage and the ability to overload light sources to recharge suit power. Incompatible with armored MODsuits.";
+        name = Tt.datum_uplink_item_suits_modsuit_wraith.Text;
+        desc = Tt.datum_uplink_item_suits_modsuit_wraith__desc.Text;
         item = typeof(obj_item_mod_module_stealth_wraith);
         cost = 2;
     }
@@ -4974,8 +4975,8 @@ public partial class datum_uplink_item_suits_energy_shield : datum_uplink_item_s
     // tg: code/modules/uplink/uplink_items/nukeops.dm:819
     public datum_uplink_item_suits_energy_shield()
     {
-        name = "MODsuit Energy Shield Module";
-        desc = "An energy shield module for a MODsuit. The shields can stop a single impact before needing to recharge. Used wisely, this module will keep you alive for a lot longer.";
+        name = Tt.datum_uplink_item_suits_energy_shield.Text;
+        desc = Tt.datum_uplink_item_suits_energy_shield__desc.Text;
         item = typeof(obj_item_mod_module_energy_shield);
         cost = 8;
         purchasable_from = 30;
@@ -4989,8 +4990,8 @@ public partial class datum_uplink_item_suits_emp_shield : datum_uplink_item_suit
     // tg: code/modules/uplink/uplink_items/nukeops.dm:827
     public datum_uplink_item_suits_emp_shield()
     {
-        name = "MODsuit Advanced EMP Shield Module";
-        desc = "An advanced EMP shield module for a MODsuit. It protects your entire body from electromagnetic pulses.";
+        name = Tt.datum_uplink_item_suits_emp_shield.Text;
+        desc = Tt.datum_uplink_item_suits_emp_shield__desc.Text;
         item = typeof(obj_item_mod_module_emp_shield_advanced);
         cost = 5;
         purchasable_from = 30;
@@ -5004,8 +5005,8 @@ public partial class datum_uplink_item_suits_injector : datum_uplink_item_suits
     // tg: code/modules/uplink/uplink_items/nukeops.dm:834
     public datum_uplink_item_suits_injector()
     {
-        name = "MODsuit Injector Module";
-        desc = "An injector module for a MODsuit. It is an extendable piercing injector with 30u capacity.";
+        name = Tt.datum_uplink_item_suits_injector.Text;
+        desc = Tt.datum_uplink_item_suits_injector__desc.Text;
         item = typeof(obj_item_mod_module_injector);
         cost = 2;
         purchasable_from = 30;
@@ -5020,8 +5021,8 @@ public partial class datum_uplink_item_suits_holster : datum_uplink_item_suits
     // tg: code/modules/uplink/uplink_items/nukeops.dm:842
     public datum_uplink_item_suits_holster()
     {
-        name = "MODsuit Holster Module";
-        desc = "A holster module for a MODsuit. It can stealthily store any not too heavy gun inside it.";
+        name = Tt.datum_uplink_item_suits_holster.Text;
+        desc = Tt.datum_uplink_item_suits_holster__desc.Text;
         item = typeof(obj_item_mod_module_holster);
         cost = 2;
         purchasable_from = 30;
@@ -5036,8 +5037,8 @@ public partial class datum_uplink_item_suits_syndi_intellicard : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:858
     public datum_uplink_item_suits_syndi_intellicard()
     {
-        name = "Pre-Loaded Syndicate Intellicard";
-        desc = "A syndicate intellicard that can be activated to download a captured Nanotrasen AI, modified with the standard syndicate lawset. You can slot it into your modsuit for a conversational partner! It can additionally control the MODsuit's modules at will, and move your body around even if you're in critical condition or dead. However, due to failsafes activated during the extraction process, the AI is unable to interact with electronics from anywhere but direct proximity...";
+        name = Tt.datum_uplink_item_suits_syndi_intellicard.Text;
+        desc = Tt.datum_uplink_item_suits_syndi_intellicard__desc.Text;
         item = typeof(obj_item_aicard_syndie_loaded);
         cost = 12;
         purchasable_from = 22;
@@ -5052,8 +5053,8 @@ public partial class datum_uplink_item_suits_synd_ai_upgrade : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/nukeops.dm:867
     public datum_uplink_item_suits_synd_ai_upgrade()
     {
-        name = "Syndicate AI Upgrade";
-        desc = "...unless you buy the Syndicate Upgrade! This data chip allows the captured AI to increase its interaction range by two tiles per application. The Syndicate recommends three or four purchases at most, for a total of seven or infinite meters of range.";
+        name = Tt.datum_uplink_item_suits_synd_ai_upgrade.Text;
+        desc = Tt.datum_uplink_item_suits_synd_ai_upgrade__desc.Text;
         item = typeof(obj_item_disk_computer_syndie_ai_upgrade);
         cost = 4;
         purchasable_from = 22;
@@ -5069,8 +5070,8 @@ public partial class datum_uplink_item_suits_infiltrator_bundle : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/suits.dm:14
     public datum_uplink_item_suits_infiltrator_bundle()
     {
-        name = "Infiltrator MODsuit";
-        desc = "Developed by the Roseus Galactic Actors Guild in conjunction with the Gorlex Marauders to produce a functional suit for urban operations, this suit proves to be cheaper than your standard issue MODsuit, with none of the movement restrictions of the space suits employed by the company. However, this greater mobility comes at a cost, and the suit is ineffective at protecting the wearer from the vacuum of space. The suit does come pre-equipped with a special psi-emitter stealth module that makes it impossible to recognize the wearer as well as causing significant demoralization amongst Nanotrasen crew.";
+        name = Tt.datum_uplink_item_suits_infiltrator_bundle.Text;
+        desc = Tt.datum_uplink_item_suits_infiltrator_bundle__desc.Text;
         item = typeof(obj_item_mod_control_pre_equipped_infiltrator);
         cost = 6;
         purchasable_from = 16777193;
@@ -5084,8 +5085,8 @@ public partial class datum_uplink_item_suits_space_suit : datum_uplink_item_suit
     // tg: code/modules/uplink/uplink_items/suits.dm:25
     public datum_uplink_item_suits_space_suit()
     {
-        name = "Syndicate Space Suit";
-        desc = "This red and black Syndicate space suit is less encumbering than Nanotrasen variants, fits inside bags, and has a weapon slot. Nanotrasen crew members are trained to report red space suit sightings, however.";
+        name = Tt.datum_uplink_item_suits_space_suit.Text;
+        desc = Tt.datum_uplink_item_suits_space_suit__desc.Text;
         item = typeof(obj_item_storage_box_syndie_kit_space);
         cost = 4;
     }
@@ -5098,8 +5099,8 @@ public partial class datum_uplink_item_suits_thermal : datum_uplink_item_suits
     // tg: code/modules/uplink/uplink_items/suits.dm:42
     public datum_uplink_item_suits_thermal()
     {
-        name = "MODsuit Thermal Visor Module";
-        desc = "A visor for a MODsuit. Lets you see living beings through walls.";
+        name = Tt.datum_uplink_item_suits_thermal.Text;
+        desc = Tt.datum_uplink_item_suits_thermal__desc.Text;
         item = typeof(obj_item_mod_module_visor_thermal);
         cost = 2;
     }
@@ -5112,8 +5113,8 @@ public partial class datum_uplink_item_suits_chameleon : datum_uplink_item_suits
     // tg: code/modules/uplink/uplink_items/suits.dm:48
     public datum_uplink_item_suits_chameleon()
     {
-        name = "MODsuit Chameleon Module";
-        desc = "A MODsuit module that lets the suit disguise itself as other objects.";
+        name = Tt.datum_uplink_item_suits_chameleon.Text;
+        desc = Tt.datum_uplink_item_suits_chameleon__desc.Text;
         item = typeof(obj_item_mod_module_chameleon);
         cost = 1;
     }
@@ -5126,8 +5127,8 @@ public partial class datum_uplink_item_suits_plate_compression : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/suits.dm:54
     public datum_uplink_item_suits_plate_compression()
     {
-        name = "MODsuit Plate Compression Module";
-        desc = "A MODsuit module that lets the suit compress into a smaller size. Not compatible with storage modules or the Infiltrator MODsuit.";
+        name = Tt.datum_uplink_item_suits_plate_compression.Text;
+        desc = Tt.datum_uplink_item_suits_plate_compression__desc.Text;
         item = typeof(obj_item_mod_module_plate_compression);
         cost = 1;
     }
@@ -5140,8 +5141,8 @@ public partial class datum_uplink_item_suits_noslip : datum_uplink_item_suits
     // tg: code/modules/uplink/uplink_items/suits.dm:60
     public datum_uplink_item_suits_noslip()
     {
-        name = "MODsuit Anti-Slip Module";
-        desc = "A MODsuit module preventing the user from slipping on water.";
+        name = Tt.datum_uplink_item_suits_noslip.Text;
+        desc = Tt.datum_uplink_item_suits_noslip__desc.Text;
         item = typeof(obj_item_mod_module_noslip);
         cost = 1;
     }
@@ -5154,8 +5155,8 @@ public partial class datum_uplink_item_suits_shock_absorber : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/suits.dm:66
     public datum_uplink_item_suits_shock_absorber()
     {
-        name = "MODsuit Shock-Absorber Module";
-        desc = "A MODsuit module preventing the user from getting knocked down by batons.";
+        name = Tt.datum_uplink_item_suits_shock_absorber.Text;
+        desc = Tt.datum_uplink_item_suits_shock_absorber__desc.Text;
         item = typeof(obj_item_mod_module_shock_absorber);
         cost = 1;
     }
@@ -5183,8 +5184,8 @@ public partial class datum_uplink_item_base_keys_bomb_key : datum_uplink_item_ba
     // tg: code/modules/uplink/uplink_items/nukeops.dm:1018
     public datum_uplink_item_base_keys_bomb_key()
     {
-        name = "Syndicate Ordnance Laboratory Access Card";
-        desc = "Do you fancy yourself an explosives expert? If so, then consider yourself lucky! With this special Authorization Key, you can blow those corpo suits away with your very own home-made explosive devices. Made in your local firebase's very own Ordnance Laboratory! *The Syndicate is not responsible for injuries or deaths sustained while utilizing the lab.";
+        name = Tt.datum_uplink_item_base_keys_bomb_key.Text;
+        desc = Tt.datum_uplink_item_base_keys_bomb_key__desc.Text;
         cost = 30;
         item = typeof(obj_item_keycard_syndicate_bomb);
     }
@@ -5197,8 +5198,8 @@ public partial class datum_uplink_item_base_keys_bio_key : datum_uplink_item_bas
     // tg: code/modules/uplink/uplink_items/nukeops.dm:1026
     public datum_uplink_item_base_keys_bio_key()
     {
-        name = "Syndicate Bio-Weapon Laboratory Access Card";
-        desc = "In the right hands, even vile corpo technology can be turned into a vast arsenal of liberation and justice. From micro-organism symbiosis to slime-core weaponization, this special Authorization Key can let you push past the boundaries of bio-terrorism at breakneck speeds. As a bonus, these labs even come equipped with natural life support! *Plants not included.";
+        name = Tt.datum_uplink_item_base_keys_bio_key.Text;
+        desc = Tt.datum_uplink_item_base_keys_bio_key__desc.Text;
         item = typeof(obj_item_keycard_syndicate_bio);
         purchasable_from = 6;
     }
@@ -5211,8 +5212,8 @@ public partial class datum_uplink_item_base_keys_chem_key : datum_uplink_item_ba
     // tg: code/modules/uplink/uplink_items/nukeops.dm:1034
     public datum_uplink_item_base_keys_chem_key()
     {
-        name = "Syndicate Chemical Plant Access Card";
-        desc = "For some of our best Operatives, watching corpo space stations blow up with a flash of retribution just isn't enough. Folks like those prefer a more personal touch to their artistry. For those interested, a special Authorization Key can be instantly delivered to your location. Create groundbreaking chemical agents, cook up, sell the best of drugs, and listen to the best classic music today!";
+        name = Tt.datum_uplink_item_base_keys_chem_key.Text;
+        desc = Tt.datum_uplink_item_base_keys_chem_key__desc.Text;
         item = typeof(obj_item_keycard_syndicate_chem);
         purchasable_from = 6;
     }
@@ -5225,8 +5226,8 @@ public partial class datum_uplink_item_base_keys_fridge_key : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/nukeops.dm:1043
     public datum_uplink_item_base_keys_fridge_key()
     {
-        name = "Lopez's Access Card";
-        desc = "Hungry? So is everyone in Firebase Balthazord. Lopez is a great cook, don't get me wrong, but he's stubborn when it comes to the meal plans. Sometimes you just want to pig out. Listen, don't tell anyone, ok? I picked this out of his pocket during this morning's briefing. He's been looking for it since. Take it, get into the fridge, and cook up whatever you need before he gets back. And remember: DON'T TELL ANYONE! -M.T";
+        name = Tt.datum_uplink_item_base_keys_fridge_key.Text;
+        desc = Tt.datum_uplink_item_base_keys_fridge_key__desc.Text;
         item = typeof(obj_item_keycard_syndicate_fridge);
         purchasable_from = 6;
     }
@@ -5239,8 +5240,8 @@ public partial class datum_uplink_item_base_keys_custodial_key : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/nukeops.dm:1052
     public datum_uplink_item_base_keys_custodial_key()
     {
-        name = "Syndicate Custodial Access Card";
-        desc = "Your workplace dirty? No problem! with this card you gain access to the custodial. Containing a janitorial cart with some janitorial supplies and an canister of water vapour.";
+        name = Tt.datum_uplink_item_base_keys_custodial_key.Text;
+        desc = Tt.datum_uplink_item_base_keys_custodial_key__desc.Text;
         item = typeof(obj_item_keycard_syndicate_custodial);
         purchasable_from = 6;
     }
@@ -5267,8 +5268,8 @@ public partial class datum_uplink_item_special_autosurgeon
     // tg: code/modules/uplink/uplink_items/special.dm:12
     public datum_uplink_item_special_autosurgeon()
     {
-        name = "Syndicate Autosurgeon";
-        desc = "A multi-use autosurgeon for implanting whatever you want into yourself. Rip that station apart and make it part of you.";
+        name = Tt.datum_uplink_item_special_autosurgeon.Text;
+        desc = Tt.datum_uplink_item_special_autosurgeon__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate);
         cost = 5;
     }
@@ -5293,8 +5294,8 @@ public partial class datum_uplink_item_species_restricted_moth_lantern : datum_u
     // tg: code/modules/uplink/uplink_items/species.dm:10
     public datum_uplink_item_species_restricted_moth_lantern()
     {
-        name = "Extra-Bright Lantern";
-        desc = "We heard that moths such as yourself really like lamps, so we decided to grant you early access to a prototype Syndicate brand \"Extra-Bright Lantern™\". Enjoy.";
+        name = Tt.datum_uplink_item_species_restricted_moth_lantern.Text;
+        desc = Tt.datum_uplink_item_species_restricted_moth_lantern__desc.Text;
         cost = 2;
         item = typeof(obj_item_flashlight_lantern_syndicate);
         surplus = 0;
@@ -5331,8 +5332,8 @@ public partial class datum_uplink_item_spy_unique_syndie_bowman : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:16
     public datum_uplink_item_spy_unique_syndie_bowman()
     {
-        name = "Syndicate Bowman";
-        desc = "A bowman headset for members of the Syndicate. Not very conspicuous.";
+        name = Tt.datum_uplink_item_spy_unique_syndie_bowman.Text;
+        desc = Tt.datum_uplink_item_spy_unique_syndie_bowman__desc.Text;
         item = typeof(obj_item_radio_headset_syndicate_alt);
         cost = 1;
         uplink_item_flags = 1;
@@ -5346,8 +5347,8 @@ public partial class datum_uplink_item_spy_unique_megaphone : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:23
     public datum_uplink_item_spy_unique_megaphone()
     {
-        name = "Megaphone";
-        desc = "A megaphone. It's loud.";
+        name = Tt.datum_uplink_item_spy_unique_megaphone.Text;
+        desc = Tt.datum_uplink_item_spy_unique_megaphone__desc.Text;
         item = typeof(obj_item_megaphone);
         cost = 1;
     }
@@ -5360,8 +5361,8 @@ public partial class datum_uplink_item_spy_unique_combat_gloves : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:29
     public datum_uplink_item_spy_unique_combat_gloves()
     {
-        name = "Combat Gloves";
-        desc = "A pair of combat gloves. They're insulated!";
+        name = Tt.datum_uplink_item_spy_unique_combat_gloves.Text;
+        desc = Tt.datum_uplink_item_spy_unique_combat_gloves__desc.Text;
         item = typeof(obj_item_clothing_gloves_combat);
         cost = 1;
     }
@@ -5374,8 +5375,8 @@ public partial class datum_uplink_item_spy_unique_kaza_ruk : datum_uplink_item_s
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:35
     public datum_uplink_item_spy_unique_kaza_ruk()
     {
-        name = "Combat Gloves Plus";
-        desc = "A pair of combat gloves plus. They're insulated AND you can do martial arts with it!";
+        name = Tt.datum_uplink_item_spy_unique_kaza_ruk.Text;
+        desc = Tt.datum_uplink_item_spy_unique_kaza_ruk__desc.Text;
         item = typeof(obj_item_clothing_gloves_kaza_ruk_combatglovesplus);
     }
 }
@@ -5387,8 +5388,8 @@ public partial class datum_uplink_item_spy_unique_tackle_gloves : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:40
     public datum_uplink_item_spy_unique_tackle_gloves()
     {
-        name = "Guerrilla Gloves";
-        desc = "A pair of Guerrilla gloves. They're insulated AND you can tackle people with it!";
+        name = Tt.datum_uplink_item_spy_unique_tackle_gloves.Text;
+        desc = Tt.datum_uplink_item_spy_unique_tackle_gloves__desc.Text;
         item = typeof(obj_item_clothing_gloves_tackler_combat_insulated);
     }
 }
@@ -5400,8 +5401,8 @@ public partial class datum_uplink_item_spy_unique_kudzu : datum_uplink_item_spy_
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:45
     public datum_uplink_item_spy_unique_kudzu()
     {
-        name = "Kudzu";
-        desc = "A packet of Kudzu - plant and forget, a great distraction.";
+        name = Tt.datum_uplink_item_spy_unique_kudzu.Text;
+        desc = Tt.datum_uplink_item_spy_unique_kudzu__desc.Text;
         item = typeof(obj_item_seeds_kudzu);
         uplink_item_flags = 2;
     }
@@ -5414,8 +5415,8 @@ public partial class datum_uplink_item_spy_unique_big_knife : datum_uplink_item_
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:51
     public datum_uplink_item_spy_unique_big_knife()
     {
-        name = "Combat Knife";
-        desc = "A big knife. It's sharp.";
+        name = Tt.datum_uplink_item_spy_unique_big_knife.Text;
+        desc = Tt.datum_uplink_item_spy_unique_big_knife__desc.Text;
         item = typeof(obj_item_knife_combat);
     }
 }
@@ -5427,8 +5428,8 @@ public partial class datum_uplink_item_spy_unique_switchblade : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:56
     public datum_uplink_item_spy_unique_switchblade()
     {
-        name = "Switchblade";
-        desc = "A switchblade. Switches between not sharp and sharp.";
+        name = Tt.datum_uplink_item_spy_unique_switchblade.Text;
+        desc = Tt.datum_uplink_item_spy_unique_switchblade__desc.Text;
         item = typeof(obj_item_switchblade);
         uplink_item_flags = 2;
     }
@@ -5441,8 +5442,8 @@ public partial class datum_uplink_item_spy_unique_sechud_implant : datum_uplink_
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:62
     public datum_uplink_item_spy_unique_sechud_implant()
     {
-        name = "SecHUD Implant";
-        desc = "A SecHUD implant. Shows you the ID of people you're looking at. It's also stealthy!";
+        name = Tt.datum_uplink_item_spy_unique_sechud_implant.Text;
+        desc = Tt.datum_uplink_item_spy_unique_sechud_implant__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_contraband_sechud);
     }
 }
@@ -5454,8 +5455,8 @@ public partial class datum_uplink_item_spy_unique_rifle_prime : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:67
     public datum_uplink_item_spy_unique_rifle_prime()
     {
-        name = "Bolt-Action Rifle";
-        desc = "A bolt-action rifle, with a scope. Won't jam, either.";
+        name = Tt.datum_uplink_item_spy_unique_rifle_prime.Text;
+        desc = Tt.datum_uplink_item_spy_unique_rifle_prime__desc.Text;
         item = typeof(obj_item_gun_ballistic_rifle_boltaction_prime);
         cost = 12;
         uplink_item_flags = 3;
@@ -5469,8 +5470,8 @@ public partial class datum_uplink_item_spy_unique_cycler_shotgun : datum_uplink_
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:74
     public datum_uplink_item_spy_unique_cycler_shotgun()
     {
-        name = "Cycler Shotgun";
-        desc = "A cycler shotgun. It's a shotgun that cycles between two barrels.";
+        name = Tt.datum_uplink_item_spy_unique_cycler_shotgun.Text;
+        desc = Tt.datum_uplink_item_spy_unique_cycler_shotgun__desc.Text;
         item = typeof(obj_item_gun_ballistic_shotgun_automatic_dual_tube_deadly);
         cost = 12;
         uplink_item_flags = 3;
@@ -5491,8 +5492,8 @@ public partial class datum_uplink_item_spy_unique_bulldog_shotgun : datum_uplink
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:86
     public datum_uplink_item_spy_unique_bulldog_shotgun()
     {
-        name = "Bulldog Shotgun";
-        desc = "A bulldog shotgun. It's a shotgun that shoots bulldogs.";
+        name = Tt.datum_uplink_item_spy_unique_bulldog_shotgun.Text;
+        desc = Tt.datum_uplink_item_spy_unique_bulldog_shotgun__desc.Text;
         item = typeof(obj_item_gun_ballistic_shotgun_bulldog_unrestricted);
         cost = 12;
         uplink_item_flags = 3;
@@ -5513,8 +5514,8 @@ public partial class datum_uplink_item_spy_unique_ansem_pistol : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:104
     public datum_uplink_item_spy_unique_ansem_pistol()
     {
-        name = "Ansem Pistol";
-        desc = "A pistol that's really good at making people sleep.";
+        name = Tt.datum_uplink_item_spy_unique_ansem_pistol.Text;
+        desc = Tt.datum_uplink_item_spy_unique_ansem_pistol__desc.Text;
         item = typeof(obj_item_gun_ballistic_automatic_pistol_clandestine);
         cost = 12;
         uplink_item_flags = 3;
@@ -5535,8 +5536,8 @@ public partial class datum_uplink_item_spy_unique_makarov_pistol : datum_uplink_
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:117
     public datum_uplink_item_spy_unique_makarov_pistol()
     {
-        name = "Makarov Pistol";
-        desc = "A Makarov pistol - Reliable and sturdy.";
+        name = Tt.datum_uplink_item_spy_unique_makarov_pistol.Text;
+        desc = Tt.datum_uplink_item_spy_unique_makarov_pistol__desc.Text;
         item = typeof(obj_item_gun_ballistic_automatic_pistol);
         cost = 5;
         uplink_item_flags = 3;
@@ -5557,8 +5558,8 @@ public partial class datum_uplink_item_spy_unique_toy_pistol : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:130
     public datum_uplink_item_spy_unique_toy_pistol()
     {
-        name = "Donksoft Riot Pistol";
-        desc = "A Donksoft Riot Pistol - A toy pistol that fires foam darts at higher than normal velocity.";
+        name = Tt.datum_uplink_item_spy_unique_toy_pistol.Text;
+        desc = Tt.datum_uplink_item_spy_unique_toy_pistol__desc.Text;
         item = typeof(obj_item_gun_ballistic_automatic_pistol_toy_riot_clandestine);
         cost = 5;
         uplink_item_flags = 3;
@@ -5579,8 +5580,8 @@ public partial class datum_uplink_item_spy_unique_rocket_launcher : datum_uplink
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:141
     public datum_uplink_item_spy_unique_rocket_launcher()
     {
-        name = "Rocket Launcher";
-        desc = "A rocket launcher. I would recommend against jumping with it.";
+        name = Tt.datum_uplink_item_spy_unique_rocket_launcher.Text;
+        desc = Tt.datum_uplink_item_spy_unique_rocket_launcher__desc.Text;
         item = typeof(obj_item_gun_ballistic_rocketlauncher);
         cost = 11;
         uplink_item_flags = 3;
@@ -5601,8 +5602,8 @@ public partial class datum_uplink_item_spy_unique_shotgun_ammo : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:152
     public datum_uplink_item_spy_unique_shotgun_ammo()
     {
-        name = "Box of Buckshot";
-        desc = "A box of buckshot rounds for a shotgun. For when you don't want to miss.";
+        name = Tt.datum_uplink_item_spy_unique_shotgun_ammo.Text;
+        desc = Tt.datum_uplink_item_spy_unique_shotgun_ammo__desc.Text;
         item = typeof(obj_item_storage_box_lethalshot);
         cost = 1;
     }
@@ -5615,8 +5616,8 @@ public partial class datum_uplink_item_spy_unique_shotgun_ammo_breacher_slug : d
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:158
     public datum_uplink_item_spy_unique_shotgun_ammo_breacher_slug()
     {
-        name = "Box of Breacher Slugs";
-        desc = "A box of breacher slugs for a shotgun. For making a good first impression.";
+        name = Tt.datum_uplink_item_spy_unique_shotgun_ammo_breacher_slug.Text;
+        desc = Tt.datum_uplink_item_spy_unique_shotgun_ammo_breacher_slug__desc.Text;
         item = typeof(obj_item_storage_box_breacherslug);
     }
 }
@@ -5628,8 +5629,8 @@ public partial class datum_uplink_item_spy_unique_shotgun_ammo_slugs : datum_upl
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:163
     public datum_uplink_item_spy_unique_shotgun_ammo_slugs()
     {
-        name = "Box of Slugs";
-        desc = "A box of slugs for a shotgun. For big game hunting.";
+        name = Tt.datum_uplink_item_spy_unique_shotgun_ammo_slugs.Text;
+        desc = Tt.datum_uplink_item_spy_unique_shotgun_ammo_slugs__desc.Text;
         item = typeof(obj_item_storage_box_slugs);
     }
 }
@@ -5641,8 +5642,8 @@ public partial class datum_uplink_item_spy_unique_stealth_belt : datum_uplink_it
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:168
     public datum_uplink_item_spy_unique_stealth_belt()
     {
-        name = "Stealth Belt";
-        desc = "A stealth belt that lets you sneak behind enemy lines.";
+        name = Tt.datum_uplink_item_spy_unique_stealth_belt.Text;
+        desc = Tt.datum_uplink_item_spy_unique_stealth_belt__desc.Text;
         item = typeof(obj_item_shadowcloak_weaker);
         cost = 12;
         uplink_item_flags = 1;
@@ -5656,8 +5657,8 @@ public partial class datum_uplink_item_spy_unique_katana : datum_uplink_item_spy
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:175
     public datum_uplink_item_spy_unique_katana()
     {
-        name = "Katana";
-        desc = "A really sharp Katana. Did I mention it's sharp?";
+        name = Tt.datum_uplink_item_spy_unique_katana.Text;
+        desc = Tt.datum_uplink_item_spy_unique_katana__desc.Text;
         item = typeof(obj_item_storage_belt_sheath_katana);
         cost = 13;
         uplink_item_flags = 3;
@@ -5671,8 +5672,8 @@ public partial class datum_uplink_item_spy_unique_medkit_lite : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:182
     public datum_uplink_item_spy_unique_medkit_lite()
     {
-        name = "Syndicate First Medic Kit";
-        desc = "A syndicate tactical combat medkit, but only stocked enough to do basic first aid.";
+        name = Tt.datum_uplink_item_spy_unique_medkit_lite.Text;
+        desc = Tt.datum_uplink_item_spy_unique_medkit_lite__desc.Text;
         item = typeof(obj_item_storage_medkit_tactical_lite);
         uplink_item_flags = 2;
     }
@@ -5685,8 +5686,8 @@ public partial class datum_uplink_item_spy_unique_antistun : datum_uplink_item_s
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:188
     public datum_uplink_item_spy_unique_antistun()
     {
-        name = "CNS Rebooter Implant";
-        desc = "This implant will help you get back up on your feet faster after being stunned. Comes with an autosurgeon.";
+        name = Tt.datum_uplink_item_spy_unique_antistun.Text;
+        desc = Tt.datum_uplink_item_spy_unique_antistun__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_anti_stun_single_use);
     }
 }
@@ -5698,8 +5699,8 @@ public partial class datum_uplink_item_spy_unique_reviver : datum_uplink_item_sp
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:193
     public datum_uplink_item_spy_unique_reviver()
     {
-        name = "Reviver Implant";
-        desc = "This implant will attempt to revive and heal you if you lose consciousness. Comes with an autosurgeon.";
+        name = Tt.datum_uplink_item_spy_unique_reviver.Text;
+        desc = Tt.datum_uplink_item_spy_unique_reviver__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_reviver_single_use);
     }
 }
@@ -5711,8 +5712,8 @@ public partial class datum_uplink_item_spy_unique_thermals : datum_uplink_item_s
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:198
     public datum_uplink_item_spy_unique_thermals()
     {
-        name = "Thermal Eyes";
-        desc = "These cybernetic eyes will give you thermal vision. Comes with a free autosurgeon.";
+        name = Tt.datum_uplink_item_spy_unique_thermals.Text;
+        desc = Tt.datum_uplink_item_spy_unique_thermals__desc.Text;
         item = typeof(obj_item_autosurgeon_syndicate_thermal_eyes_single_use);
     }
 }
@@ -5724,8 +5725,8 @@ public partial class datum_uplink_item_spy_unique_nunchaku : datum_uplink_item_s
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:203
     public datum_uplink_item_spy_unique_nunchaku()
     {
-        name = "Syndie Fitness Nunchuks";
-        desc = "Heavyweight titanium nunchucks, quickly knocking opponents to the ground, then just as easily smashing the opponent afterward.";
+        name = Tt.datum_uplink_item_spy_unique_nunchaku.Text;
+        desc = Tt.datum_uplink_item_spy_unique_nunchaku__desc.Text;
         item = typeof(obj_item_melee_baton_nunchaku);
         cost = 12;
         uplink_item_flags = 3;
@@ -5739,8 +5740,8 @@ public partial class datum_uplink_item_spy_unique_penbang : datum_uplink_item_sp
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:210
     public datum_uplink_item_spy_unique_penbang()
     {
-        name = "Penbang";
-        desc = "A flashbang disguised as a normal pen - click and throw! Has no other warning upon being activated. Fuse duration depends on how far the cap is twisted.";
+        name = Tt.datum_uplink_item_spy_unique_penbang.Text;
+        desc = Tt.datum_uplink_item_spy_unique_penbang__desc.Text;
         item = typeof(obj_item_pen_penbang);
         cost = 1;
     }
@@ -5753,8 +5754,8 @@ public partial class datum_uplink_item_spy_unique_cameraflash : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:217
     public datum_uplink_item_spy_unique_cameraflash()
     {
-        name = "Camera Flash";
-        desc = "A camera with a high-powered flash. Can be used as a normal flash when in close proximity to a target.";
+        name = Tt.datum_uplink_item_spy_unique_cameraflash.Text;
+        desc = Tt.datum_uplink_item_spy_unique_cameraflash__desc.Text;
         item = typeof(obj_item_camera_flash);
         cost = 1;
     }
@@ -5767,8 +5768,8 @@ public partial class datum_uplink_item_spy_unique_daggerboot : datum_uplink_item
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:223
     public datum_uplink_item_spy_unique_daggerboot()
     {
-        name = "Boot Dagger";
-        desc = "A pair of boots with a dagger embedded into the sole. Kicks with these will stab the target, potentially causing bleeding.";
+        name = Tt.datum_uplink_item_spy_unique_daggerboot.Text;
+        desc = Tt.datum_uplink_item_spy_unique_daggerboot__desc.Text;
         item = typeof(obj_item_clothing_shoes_jackboots_dagger);
         cost = 1;
     }
@@ -5781,8 +5782,8 @@ public partial class datum_uplink_item_spy_unique_monster_cube_box : datum_uplin
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:229
     public datum_uplink_item_spy_unique_monster_cube_box()
     {
-        name = "Random Monster Cubes";
-        desc = "A box containing a bunch of random monster cubes. Add water and see what you get!";
+        name = Tt.datum_uplink_item_spy_unique_monster_cube_box.Text;
+        desc = Tt.datum_uplink_item_spy_unique_monster_cube_box__desc.Text;
         item = typeof(obj_item_storage_box_monkeycubes_random);
         cost = 5;
     }
@@ -5795,8 +5796,8 @@ public partial class datum_uplink_item_spy_unique_sleeping_carp : datum_uplink_i
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:235
     public datum_uplink_item_spy_unique_sleeping_carp()
     {
-        name = "Sleeping Carp Technique";
-        desc = "A scroll teaching you the basics of the Sleeping Carp martial art.";
+        name = Tt.datum_uplink_item_spy_unique_sleeping_carp.Text;
+        desc = Tt.datum_uplink_item_spy_unique_sleeping_carp__desc.Text;
         item = typeof(obj_item_storage_box_syndicate_sleeping_carp);
         cost = 17;
     }
@@ -5809,8 +5810,8 @@ public partial class datum_uplink_item_spy_unique_spider_bite : datum_uplink_ite
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:241
     public datum_uplink_item_spy_unique_spider_bite()
     {
-        name = "Spider Bite Technique";
-        desc = "A scroll teaching you the basics of the Spider Bite martial art.";
+        name = Tt.datum_uplink_item_spy_unique_spider_bite.Text;
+        desc = Tt.datum_uplink_item_spy_unique_spider_bite__desc.Text;
         item = typeof(obj_item_book_granter_martial_spider_bite);
         cost = 12;
     }

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_reagent_consumable;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:10
     public datum_reagent_consumable()
     {
-        name = "Consumable";
+        name = Tt.datum_reagent_consumable.Text;
         taste_description = "generic food";
         taste_mult = 4;
         inverse_chem_val = 0.1f;
@@ -37,7 +38,7 @@ public partial class datum_reagent_consumable_nutriment
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:62
     public datum_reagent_consumable_nutriment()
     {
-        name = "Nutriment";
+        name = Tt.datum_reagent_consumable_nutriment.Text;
         description = "All the vitamins, minerals, and carbohydrates the body needs in pure form.";
         nutriment_factor = 15;
         color = "#664330";
@@ -53,7 +54,7 @@ public partial class datum_reagent_consumable_nutriment_soup : datum_reagent_con
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:5
     public datum_reagent_consumable_nutriment_soup()
     {
-        name = "Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup.Text;
         chemical_flags = 0;
         nutriment_factor = 12;
         burning_temperature = 520;
@@ -72,7 +73,7 @@ public partial class datum_reagent_consumable_nutriment_soup_meatball_soup : dat
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:379
     public datum_reagent_consumable_nutriment_soup_meatball_soup()
     {
-        name = "Meatball Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_meatball_soup.Text;
         description = "You've got balls kid, BALLS!";
         glass_price = 220;
         color = "#FFFDCF";
@@ -93,7 +94,7 @@ public partial class datum_reagent_consumable_nutriment_soup_vegetable_soup : da
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:407
     public datum_reagent_consumable_nutriment_soup_vegetable_soup()
     {
-        name = "Vegetable Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_vegetable_soup.Text;
         description = "A true vegan meal.";
         glass_price = 220;
         color = "#FAA810";
@@ -114,7 +115,7 @@ public partial class datum_reagent_consumable_nutriment_soup_nettle : datum_reag
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:433
     public datum_reagent_consumable_nutriment_soup_nettle()
     {
-        name = "Nettle Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_nettle.Text;
         description = "To think, the botanist would've beat you to death with one of these.";
         glass_price = 220;
         color = "#C1E212";
@@ -135,7 +136,7 @@ public partial class datum_reagent_consumable_nutriment_soup_wingfangchu : datum
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:464
     public datum_reagent_consumable_nutriment_soup_wingfangchu()
     {
-        name = "Wing Fang Chu";
+        name = Tt.datum_reagent_consumable_nutriment_soup_wingfangchu.Text;
         description = "A savory dish of alien wing wang in soy.";
         color = "#C1E212";
     }
@@ -155,7 +156,7 @@ public partial class datum_reagent_consumable_nutriment_soup_hotchili : datum_re
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:489
     public datum_reagent_consumable_nutriment_soup_hotchili()
     {
-        name = "Chili Con Carne";
+        name = Tt.datum_reagent_consumable_nutriment_soup_hotchili.Text;
         description = "An extra spicy five alarm Texan Chili.";
         glass_price = 220;
         color = "#E23D12";
@@ -176,7 +177,7 @@ public partial class datum_reagent_consumable_nutriment_soup_hotchili_ghost : da
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:525
     public datum_reagent_consumable_nutriment_soup_hotchili_ghost()
     {
-        name = "Ghost Chili Con Carne";
+        name = Tt.datum_reagent_consumable_nutriment_soup_hotchili_ghost.Text;
         description = "An extra-extra <i>seven</i> alarm Texan Chili. Apparently, it goes that high.";
         glass_price = 220;
         color = "#ff9479";
@@ -197,7 +198,7 @@ public partial class datum_reagent_consumable_nutriment_soup_coldchili : datum_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:546
     public datum_reagent_consumable_nutriment_soup_coldchili()
     {
-        name = "Chili Frio";
+        name = Tt.datum_reagent_consumable_nutriment_soup_coldchili.Text;
         description = "This slush is barely a liquid!";
         glass_price = 220;
         color = "#3861C2";
@@ -218,7 +219,7 @@ public partial class datum_reagent_consumable_nutriment_soup_clownchili : datum_
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:574
     public datum_reagent_consumable_nutriment_soup_clownchili()
     {
-        name = "Chili Con Carnival";
+        name = Tt.datum_reagent_consumable_nutriment_soup_clownchili.Text;
         description = "A delicious stew of meat, chiles, and salty, salty clown tears.";
         glass_price = 550;
         color = "#FF0000";
@@ -239,7 +240,7 @@ public partial class datum_reagent_consumable_nutriment_soup_chili_sin_carne : d
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:609
     public datum_reagent_consumable_nutriment_soup_chili_sin_carne()
     {
-        name = "Chili Sin Carne";
+        name = Tt.datum_reagent_consumable_nutriment_soup_chili_sin_carne.Text;
         description = "For the hombres who don't want carne.";
         color = "#E23D12";
     }
@@ -259,7 +260,7 @@ public partial class datum_reagent_consumable_nutriment_soup_chili_sin_carne_gho
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:635
     public datum_reagent_consumable_nutriment_soup_chili_sin_carne_ghost()
     {
-        name = "Ghost Chili Sin Carne";
+        name = Tt.datum_reagent_consumable_nutriment_soup_chili_sin_carne_ghost.Text;
         description = "For the hombres who don't want carne, but do want to feel like their mouth is on fire.";
         color = "#ff9479";
     }
@@ -279,7 +280,7 @@ public partial class datum_reagent_consumable_nutriment_soup_tomato : datum_reag
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:655
     public datum_reagent_consumable_nutriment_soup_tomato()
     {
-        name = "Tomato Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_tomato.Text;
         description = "Drinking this feels like being a vampire! A tomato vampire...";
         color = "#FF0000";
     }
@@ -299,7 +300,7 @@ public partial class datum_reagent_consumable_nutriment_soup_eyeball : datum_rea
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:687
     public datum_reagent_consumable_nutriment_soup_eyeball()
     {
-        name = "Eyeball Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_eyeball.Text;
         description = "It looks back at you...";
         color = "#FF1C1C";
     }
@@ -319,7 +320,7 @@ public partial class datum_reagent_consumable_nutriment_soup_miso : datum_reagen
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:716
     public datum_reagent_consumable_nutriment_soup_miso()
     {
-        name = "Miso Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_miso.Text;
         description = "The universes best soup! Yum!!!";
         glass_price = 220;
         color = "#E2BD12";
@@ -340,7 +341,7 @@ public partial class datum_reagent_consumable_nutriment_soup_slime : datum_reage
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:768
     public datum_reagent_consumable_nutriment_soup_slime()
     {
-        name = "Slime Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_slime.Text;
         description = "If no water is available, you may substitute tears.";
         glass_price = 220;
         color = "#41C0C0";
@@ -361,7 +362,7 @@ public partial class datum_reagent_consumable_nutriment_soup_clown_tears : datum
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:811
     public datum_reagent_consumable_nutriment_soup_clown_tears()
     {
-        name = "Clown's Tears";
+        name = Tt.datum_reagent_consumable_nutriment_soup_clown_tears.Text;
         description = "The sorrow and melancholy of a thousand bereaved clowns, forever denied their Honkmechs.";
         nutriment_factor = 5;
         ph = 9.2f;
@@ -383,7 +384,7 @@ public partial class datum_reagent_consumable_nutriment_soup_mystery : datum_rea
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:844
     public datum_reagent_consumable_nutriment_soup_mystery()
     {
-        name = "Mystery Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_mystery.Text;
         description = "The mystery is, why aren't you eating it?";
         color = "#4C2A18";
     }
@@ -403,7 +404,7 @@ public partial class datum_reagent_consumable_nutriment_soup_monkey : datum_reag
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:894
     public datum_reagent_consumable_nutriment_soup_monkey()
     {
-        name = "Monkey's Delight";
+        name = Tt.datum_reagent_consumable_nutriment_soup_monkey.Text;
         description = "A delicious soup with dumplings and hunks of monkey meat simmered to perfection, in a broth that tastes faintly of bananas.";
         glass_price = 220;
         color = "#4C2A18";
@@ -424,7 +425,7 @@ public partial class datum_reagent_consumable_nutriment_soup_mushroom : datum_re
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:931
     public datum_reagent_consumable_nutriment_soup_mushroom()
     {
-        name = "Chantrelle Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_mushroom.Text;
         description = "A delicious and hearty mushroom soup.";
         color = "#CEB1B0";
     }
@@ -444,7 +445,7 @@ public partial class datum_reagent_consumable_nutriment_soup_white_beet : datum_
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:959
     public datum_reagent_consumable_nutriment_soup_white_beet()
     {
-        name = "Beet Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_white_beet.Text;
         description = "Wait, how do you spell it again..?";
         color = "#E00000";
     }
@@ -464,7 +465,7 @@ public partial class datum_reagent_consumable_nutriment_soup_stew : datum_reagen
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1002
     public datum_reagent_consumable_nutriment_soup_stew()
     {
-        name = "Stew";
+        name = Tt.datum_reagent_consumable_nutriment_soup_stew.Text;
         description = "A nice and warm stew. Healthy and strong.";
         glass_price = 220;
         color = "#EB7C82";
@@ -485,7 +486,7 @@ public partial class datum_reagent_consumable_nutriment_soup_sweetpotato : datum
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1034
     public datum_reagent_consumable_nutriment_soup_sweetpotato()
     {
-        name = "Sweet Potato Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_sweetpotato.Text;
         description = "Delicious sweet potato in soup form.";
         color = "#903E22";
     }
@@ -505,7 +506,7 @@ public partial class datum_reagent_consumable_nutriment_soup_red_beet : datum_re
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1062
     public datum_reagent_consumable_nutriment_soup_red_beet()
     {
-        name = "Red Beet Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_red_beet.Text;
         description = "Quite a delicacy.";
         color = "#851127";
     }
@@ -525,7 +526,7 @@ public partial class datum_reagent_consumable_nutriment_soup_drake_beet : datum_
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1086
     public datum_reagent_consumable_nutriment_soup_drake_beet()
     {
-        name = "Drake Beet Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_drake_beet.Text;
         description = "A soup made out of drake beets and sinew clinging to drake hide.";
         color = "#851127";
     }
@@ -545,7 +546,7 @@ public partial class datum_reagent_consumable_nutriment_soup_french_onion : datu
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1110
     public datum_reagent_consumable_nutriment_soup_french_onion()
     {
-        name = "French Onion Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_french_onion.Text;
         description = "Good enough to make a grown mime cry.";
         color = "#E1C47F";
     }
@@ -565,7 +566,7 @@ public partial class datum_reagent_consumable_nutriment_soup_bisque : datum_reag
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1136
     public datum_reagent_consumable_nutriment_soup_bisque()
     {
-        name = "Bisque";
+        name = Tt.datum_reagent_consumable_nutriment_soup_bisque.Text;
         description = "A classic entree from Space-France.";
         glass_price = 550;
         color = "#C8682F";
@@ -586,7 +587,7 @@ public partial class datum_reagent_consumable_nutriment_soup_iceberg : datum_rea
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1162
     public datum_reagent_consumable_nutriment_soup_iceberg()
     {
-        name = "Iceberg Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_iceberg.Text;
         description = "A slight upgrade upon the wish soup, this one has some nutrient content.";
         color = "#26AEB9";
     }
@@ -606,7 +607,7 @@ public partial class datum_reagent_consumable_nutriment_soup_bungo : datum_reage
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1188
     public datum_reagent_consumable_nutriment_soup_bungo()
     {
-        name = "Bungo Curry";
+        name = Tt.datum_reagent_consumable_nutriment_soup_bungo.Text;
         description = "A spicy vegetable curry made with the humble bungo fruit, Exotic!";
         glass_price = 220;
         color = "#E6BC32";
@@ -627,7 +628,7 @@ public partial class datum_reagent_consumable_nutriment_soup_electrons : datum_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1217
     public datum_reagent_consumable_nutriment_soup_electrons()
     {
-        name = "Electron Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_electrons.Text;
         description = "A gastronomic curiosity of ethereal origin. It is famed for the miniature weather system formed over a properly prepared soup.";
         glass_price = 550;
         color = "#E60040";
@@ -648,7 +649,7 @@ public partial class datum_reagent_consumable_nutriment_soup_pea : datum_reagent
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1246
     public datum_reagent_consumable_nutriment_soup_pea()
     {
-        name = "Pea Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_pea.Text;
         description = "A humble split pea soup.";
         color = "#9D7B20";
     }
@@ -668,7 +669,7 @@ public partial class datum_reagent_consumable_nutriment_soup_indian_curry : datu
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1270
     public datum_reagent_consumable_nutriment_soup_indian_curry()
     {
-        name = "Indian Chicken Curry";
+        name = Tt.datum_reagent_consumable_nutriment_soup_indian_curry.Text;
         description = "A mild, creamy curry from the old subcontinent. Liked by the Space-British, because it reminds them of the Raj.";
         glass_price = 220;
         color = "#BB2D1A";
@@ -689,7 +690,7 @@ public partial class datum_reagent_consumable_nutriment_soup_oatmeal : datum_rea
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1301
     public datum_reagent_consumable_nutriment_soup_oatmeal()
     {
-        name = "Oatmeal";
+        name = Tt.datum_reagent_consumable_nutriment_soup_oatmeal.Text;
         description = "A nice bowl of oatmeal.";
         color = "#FFD7B4";
     }
@@ -709,7 +710,7 @@ public partial class datum_reagent_consumable_nutriment_soup_goulash : datum_rea
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1326
     public datum_reagent_consumable_nutriment_soup_goulash()
     {
-        name = "Wolf Goulash";
+        name = Tt.datum_reagent_consumable_nutriment_soup_goulash.Text;
         description = "A thick soup with heavy focus on the meat. In this rendition, the meat from wolf sinew.";
         color = "#CA3518";
     }
@@ -729,7 +730,7 @@ public partial class datum_reagent_consumable_nutriment_soup_zurek : datum_reage
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1358
     public datum_reagent_consumable_nutriment_soup_zurek()
     {
-        name = "Zurek";
+        name = Tt.datum_reagent_consumable_nutriment_soup_zurek.Text;
         description = "A traditional Polish soup composed of vegetables, meat, and an egg. Goes great with bread.";
         color = "#F1CB6D";
     }
@@ -749,7 +750,7 @@ public partial class datum_reagent_consumable_nutriment_soup_cullen_skink : datu
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1387
     public datum_reagent_consumable_nutriment_soup_cullen_skink()
     {
-        name = "Cullen Skink";
+        name = Tt.datum_reagent_consumable_nutriment_soup_cullen_skink.Text;
         description = "A thick Scottish soup made of smoked fish, potatoes and onions.";
         color = "#F6F664";
     }
@@ -769,7 +770,7 @@ public partial class datum_reagent_consumable_nutriment_soup_chicken_noodle_soup
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1420
     public datum_reagent_consumable_nutriment_soup_chicken_noodle_soup()
     {
-        name = "Chicken Noodle Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_chicken_noodle_soup.Text;
         description = "A hearty bowl of chicken noodle soup, perfect for when you're stuck at home and sick.";
         color = "#DDB23E";
     }
@@ -789,7 +790,7 @@ public partial class datum_reagent_consumable_nutriment_soup_corn_chowder : datu
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1446
     public datum_reagent_consumable_nutriment_soup_corn_chowder()
     {
-        name = "Corn Chowder";
+        name = Tt.datum_reagent_consumable_nutriment_soup_corn_chowder.Text;
         description = "A creamy bowl of corn chowder, with bacon bits and mixed vegetables. One bowl is never enough.";
         color = "#FFF200";
     }
@@ -809,7 +810,7 @@ public partial class datum_reagent_consumable_nutriment_soup_atrakor_dumplings :
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1477
     public datum_reagent_consumable_nutriment_soup_atrakor_dumplings()
     {
-        name = Dm.text("\\improper Atrakor dumpling soup");
+        name = Tt.datum_reagent_consumable_nutriment_soup_atrakor_dumplings.Text;
         description = "A bowl of rich, meaty dumpling soup, traditionally served during the festival of Atrakor's Might on Tizira. The dumplings are shaped like the Night Sky Lord himself.";
         color = "#7B453B";
     }
@@ -829,7 +830,7 @@ public partial class datum_reagent_consumable_nutriment_soup_meatball_noodles : 
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1507
     public datum_reagent_consumable_nutriment_soup_meatball_noodles()
     {
-        name = "Meatball Noodle Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_meatball_noodles.Text;
         description = "A hearty noodle soup made from meatballs and nizaya in a rich broth. Commonly topped with a handful of chopped nuts.";
         color = "#915145";
     }
@@ -849,7 +850,7 @@ public partial class datum_reagent_consumable_nutriment_soup_black_broth : datum
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1536
     public datum_reagent_consumable_nutriment_soup_black_broth()
     {
-        name = Dm.text("\\improper Tiziran black broth");
+        name = Tt.datum_reagent_consumable_nutriment_soup_black_broth.Text;
         description = "A bowl of sausage, onion, blood and vinegar, served ice cold. Every bit as rough as it sounds.";
         color = "#340010";
     }
@@ -869,7 +870,7 @@ public partial class datum_reagent_consumable_nutriment_soup_jellyfish : datum_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1569
     public datum_reagent_consumable_nutriment_soup_jellyfish()
     {
-        name = "Jellyfish Stew";
+        name = Tt.datum_reagent_consumable_nutriment_soup_jellyfish.Text;
         description = "A slimy bowl of jellyfish stew. It jiggles if you shake it.";
         color = "#3FAA7E";
     }
@@ -889,7 +890,7 @@ public partial class datum_reagent_consumable_nutriment_soup_rootbread : datum_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1609
     public datum_reagent_consumable_nutriment_soup_rootbread()
     {
-        name = "Rootbread Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_rootbread.Text;
         description = "A big bowl of spicy, savoury soup made with rootbread. Heavily seasoned, and very tasty.";
         color = "#AC3232";
     }
@@ -909,7 +910,7 @@ public partial class datum_reagent_consumable_nutriment_soup_cottonball : datum_
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1641
     public datum_reagent_consumable_nutriment_soup_cottonball()
     {
-        name = "Flöfrölenmæsch";
+        name = Tt.datum_reagent_consumable_nutriment_soup_cottonball.Text;
         description = "A soup made from raw cotton in a flavourful vegetable broth. Enjoyed only by moths and the criminally tasteless.";
         color = "#E6A625";
     }
@@ -929,7 +930,7 @@ public partial class datum_reagent_consumable_nutriment_soup_cheese : datum_reag
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1670
     public datum_reagent_consumable_nutriment_soup_cheese()
     {
-        name = "Ælosterrmæsch";
+        name = Tt.datum_reagent_consumable_nutriment_soup_cheese.Text;
         description = "A simple and filling soup made from homemade cheese and sweet potato. The curds provide texture while the whey provides volume- and they both provide deliciousness!";
         color = "#F3CE3A";
     }
@@ -949,7 +950,7 @@ public partial class datum_reagent_consumable_nutriment_soup_seed : datum_reagen
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1702
     public datum_reagent_consumable_nutriment_soup_seed()
     {
-        name = "Misklmæsch";
+        name = Tt.datum_reagent_consumable_nutriment_soup_seed.Text;
         description = "A seed based soup, made by germinating seeds and then boiling them. Produces a particularly bitter broth which is usually balanced by the addition of vinegar.";
         color = "#4F6F31";
     }
@@ -969,7 +970,7 @@ public partial class datum_reagent_consumable_nutriment_soup_beans : datum_reage
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1735
     public datum_reagent_consumable_nutriment_soup_beans()
     {
-        name = "Prickeldröndolhaskl";
+        name = Tt.datum_reagent_consumable_nutriment_soup_beans.Text;
         description = "A spicy bean stew with lots of veggies, commonly served aboard the fleet as a filling and satisfying meal with rice or bread.";
         color = "#DF7126";
     }
@@ -989,7 +990,7 @@ public partial class datum_reagent_consumable_nutriment_soup_moth_oats : datum_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1767
     public datum_reagent_consumable_nutriment_soup_moth_oats()
     {
-        name = "Häfmisklhaskl";
+        name = Tt.datum_reagent_consumable_nutriment_soup_moth_oats.Text;
         description = "A spicy bean stew with lots of veggies, commonly served aboard the fleet as a filling and satisfying meal with rice or bread.";
         color = "#CAA94E";
     }
@@ -1009,7 +1010,7 @@ public partial class datum_reagent_consumable_nutriment_soup_fire_soup : datum_r
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1794
     public datum_reagent_consumable_nutriment_soup_fire_soup()
     {
-        name = "Tömpröttkrakklmæsch";
+        name = Tt.datum_reagent_consumable_nutriment_soup_fire_soup.Text;
         description = "Tömpröttkrakklmæsch, or heartburn soup, is a cold soup dish that originated amongst the jungle moths, and is named for two things- its rosy pink colour, and its scorchingly hot chili heat.";
         color = "#FBA8F3";
     }
@@ -1029,7 +1030,7 @@ public partial class datum_reagent_consumable_nutriment_soup_rice_porridge : dat
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1827
     public datum_reagent_consumable_nutriment_soup_rice_porridge()
     {
-        name = "Rice Porridge";
+        name = Tt.datum_reagent_consumable_nutriment_soup_rice_porridge.Text;
         description = "A plate of rice porridge. It's mostly flavourless, but it does fill a spot. To the Chinese it's congee, and moths call it höllflöfmisklsløsk.";
         color = "#EDE3E3";
     }
@@ -1049,7 +1050,7 @@ public partial class datum_reagent_consumable_nutriment_soup_cornmeal_porridge :
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1857
     public datum_reagent_consumable_nutriment_soup_cornmeal_porridge()
     {
-        name = "Cornmeal Porridge";
+        name = Tt.datum_reagent_consumable_nutriment_soup_cornmeal_porridge.Text;
         description = "A plate of cornmeal porridge. It's more flavourful than most porridges, and makes a good base for other flavours, too.";
         color = "#ECDA7B";
     }
@@ -1069,7 +1070,7 @@ public partial class datum_reagent_consumable_nutriment_soup_cheese_porridge : d
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1883
     public datum_reagent_consumable_nutriment_soup_cheese_porridge()
     {
-        name = "Cheesy Porridge";
+        name = Tt.datum_reagent_consumable_nutriment_soup_cheese_porridge.Text;
         description = "A rich and creamy bowl of cheesy cornmeal porridge.";
         color = "#F0DD5A";
     }
@@ -1089,7 +1090,7 @@ public partial class datum_reagent_consumable_nutriment_soup_toechtauese_rice_po
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1914
     public datum_reagent_consumable_nutriment_soup_toechtauese_rice_porridge()
     {
-        name = "Töchtaüse Rice Porridge";
+        name = Tt.datum_reagent_consumable_nutriment_soup_toechtauese_rice_porridge.Text;
         description = "Commonly served aboard the mothic fleet, rice porridge with töchtaüse syrup is more palatable than the regular stuff, if even just because it's spicier than normal.";
         color = "#D8CFCC";
     }
@@ -1109,7 +1110,7 @@ public partial class datum_reagent_consumable_nutriment_soup_red_porridge : datu
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:1944
     public datum_reagent_consumable_nutriment_soup_red_porridge()
     {
-        name = "Eltsløsk ül a priktæolk";
+        name = Tt.datum_reagent_consumable_nutriment_soup_red_porridge.Text;
         description = "Red porridge with yoghurt. The name and vegetable ingredients obscure the sweet nature of the dish, which is commonly served as a dessert aboard the fleet.";
         color = "#FF858B";
     }
@@ -1129,7 +1130,7 @@ public partial class datum_reagent_consumable_nutriment_soup_dashi : datum_reage
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2004
     public datum_reagent_consumable_nutriment_soup_dashi()
     {
-        name = "Dashi";
+        name = Tt.datum_reagent_consumable_nutriment_soup_dashi.Text;
         description = "Made with kombu and katsuobushi, this mother stock forms the basis for a large number of Japanese dishes.";
         color = "#D49D26";
     }
@@ -1149,7 +1150,7 @@ public partial class datum_reagent_consumable_nutriment_soup_teriyaki : datum_re
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2025
     public datum_reagent_consumable_nutriment_soup_teriyaki()
     {
-        name = "Teriyaki Sauce";
+        name = Tt.datum_reagent_consumable_nutriment_soup_teriyaki.Text;
         description = "A Japanese sauce that's heavy on umami.";
         color = "#3F0D02";
     }
@@ -1169,7 +1170,7 @@ public partial class datum_reagent_consumable_nutriment_soup_curry_sauce : datum
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2047
     public datum_reagent_consumable_nutriment_soup_curry_sauce()
     {
-        name = "Curry Sauce";
+        name = Tt.datum_reagent_consumable_nutriment_soup_curry_sauce.Text;
         description = "A basic curry sauce that goes well on a wide range of foods.";
         color = "#F6C800";
     }
@@ -1189,7 +1190,7 @@ public partial class datum_reagent_consumable_nutriment_soup_shoyu_ramen : datum
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2070
     public datum_reagent_consumable_nutriment_soup_shoyu_ramen()
     {
-        name = "Shōyu Ramen";
+        name = Tt.datum_reagent_consumable_nutriment_soup_shoyu_ramen.Text;
         description = "A soy-sauce based ramen, with noodles, fishcake, barbecued meat and a boiled egg.";
         color = "#442621";
     }
@@ -1209,7 +1210,7 @@ public partial class datum_reagent_consumable_nutriment_soup_gyuramen : datum_re
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2102
     public datum_reagent_consumable_nutriment_soup_gyuramen()
     {
-        name = "Gyuramen Miy Käzu";
+        name = Tt.datum_reagent_consumable_nutriment_soup_gyuramen.Text;
         description = "A rich beef and onion ramen with cheese, blending several cultural influences seemlessly into one tasty dish.";
         color = "#442621";
     }
@@ -1229,7 +1230,7 @@ public partial class datum_reagent_consumable_nutriment_soup_new_osaka_sunrise :
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2134
     public datum_reagent_consumable_nutriment_soup_new_osaka_sunrise()
     {
-        name = "New Osaka Sunrise Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_new_osaka_sunrise.Text;
         description = "A bright, flavourful miso soup with tofu that commonly forms part of a traditional Martian breakfast, at least in the capital.";
         color = "#EAB26E";
     }
@@ -1249,7 +1250,7 @@ public partial class datum_reagent_consumable_nutriment_soup_satsuma_black : dat
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2165
     public datum_reagent_consumable_nutriment_soup_satsuma_black()
     {
-        name = "Satsuma Black Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_satsuma_black.Text;
         description = "A rich, heavy seafood and noodle soup from Mars, employing squid ink to give a strong taste of the sea.";
         color = "#171221";
     }
@@ -1269,7 +1270,7 @@ public partial class datum_reagent_consumable_nutriment_soup_dragon_ramen : datu
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2196
     public datum_reagent_consumable_nutriment_soup_dragon_ramen()
     {
-        name = "Dragon Style Ramen";
+        name = Tt.datum_reagent_consumable_nutriment_soup_dragon_ramen.Text;
         description = "For the ramen fan who hates their tastebuds and digestive tract. Traditionally made with seven different chilis, although after two or so the point sorta gets lost.";
         color = "#980F00";
     }
@@ -1289,7 +1290,7 @@ public partial class datum_reagent_consumable_nutriment_soup_hong_kong_borscht :
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2230
     public datum_reagent_consumable_nutriment_soup_hong_kong_borscht()
     {
-        name = "Hong Kong Borscht";
+        name = Tt.datum_reagent_consumable_nutriment_soup_hong_kong_borscht.Text;
         description = "Also known as luo song tang or Russian soup, this dish bears little to no resemblance to Eastern European borscht; indeed, it's a tomato-based soup with no beets in sight.";
         color = "#CA4810";
     }
@@ -1309,7 +1310,7 @@ public partial class datum_reagent_consumable_nutriment_soup_hong_kong_macaroni 
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2263
     public datum_reagent_consumable_nutriment_soup_hong_kong_macaroni()
     {
-        name = "Hong Kong Macaroni Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_hong_kong_macaroni.Text;
         description = "A favourite from Hong Kong's Cha Chaan Tengs, this macaroni soup came to Mars with Cantonese settlers under Cybersun Industries, and has become as much of a breakfast staple there as it is in its homeland.";
         color = "#FFFAB5";
     }
@@ -1329,7 +1330,7 @@ public partial class datum_reagent_consumable_nutriment_soup_foxs_prize_soup : d
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2293
     public datum_reagent_consumable_nutriment_soup_foxs_prize_soup()
     {
-        name = "Fox's Prize Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_foxs_prize_soup.Text;
         description = "Originally based on the Chinese classic of egg-drop soup, fox's prize soup iterated on the concept via the addition of aburaage and dashi, making a dish that would truly appeal to any hungry fox.";
         color = "#E9B200";
     }
@@ -1349,7 +1350,7 @@ public partial class datum_reagent_consumable_nutriment_soup_secret_noodle_soup 
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2321
     public datum_reagent_consumable_nutriment_soup_secret_noodle_soup()
     {
-        name = "Secret Noodle Soup";
+        name = Tt.datum_reagent_consumable_nutriment_soup_secret_noodle_soup.Text;
         description = "Made to a secret family recipe (that's in several cookbooks). What is the secret ingredient, you ask? Well, let's just say it could be anything...";
         color = "#D9BB79";
     }
@@ -1369,7 +1370,7 @@ public partial class datum_reagent_consumable_nutriment_soup_budae_jjigae : datu
     // tg: code/modules/food_and_drinks/recipes/soup_mixtures.dm:2349
     public datum_reagent_consumable_nutriment_soup_budae_jjigae()
     {
-        name = "Budae-Jjigae";
+        name = Tt.datum_reagent_consumable_nutriment_soup_budae_jjigae.Text;
         description = "A dish born of the American presence in South Korea, made with ingredients typical to the 1960s American army base- hot dogs, chap, and baked beans, as well as a number of native Korean ingredients such as gochujang and kimchi.";
         color = "#C8400E";
     }
@@ -1389,7 +1390,7 @@ public partial class datum_reagent_consumable_nutriment_vitamin
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:140
     public datum_reagent_consumable_nutriment_vitamin()
     {
-        name = "Vitamin";
+        name = Tt.datum_reagent_consumable_nutriment_vitamin.Text;
         description = "All the best vitamins, minerals, and carbohydrates the body needs in pure form.";
         taste_description = "bitterness";
         chemical_flags = 16;
@@ -1406,7 +1407,7 @@ public partial class datum_reagent_consumable_nutriment_protein : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:155
     public datum_reagent_consumable_nutriment_protein()
     {
-        name = "Protein";
+        name = Tt.datum_reagent_consumable_nutriment_protein.Text;
         description = "A natural polyamide made up of amino acids. An essential constituent of most known forms of life.";
         taste_description = "chalk";
         brute_heal = 0.8f;
@@ -1426,7 +1427,7 @@ public partial class datum_reagent_consumable_nutriment_fat
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:165
     public datum_reagent_consumable_nutriment_fat()
     {
-        name = "Fat";
+        name = Tt.datum_reagent_consumable_nutriment_fat.Text;
         description = "Triglycerides found in vegetable oils and fatty animal tissue.";
         color = "#f0eed7";
         taste_description = "lard";
@@ -1445,7 +1446,7 @@ public partial class datum_reagent_consumable_nutriment_fat_oil : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:228
     public datum_reagent_consumable_nutriment_fat_oil()
     {
-        name = "Vegetable Oil";
+        name = Tt.datum_reagent_consumable_nutriment_fat_oil.Text;
         description = "A variety of cooking oil derived from plant fats. Used in food preparation and frying.";
         color = "#EADD6B";
         taste_mult = 0.8f;
@@ -1467,7 +1468,7 @@ public partial class datum_reagent_consumable_nutriment_fat_oil_olive : datum_re
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:242
     public datum_reagent_consumable_nutriment_fat_oil_olive()
     {
-        name = "Olive Oil";
+        name = Tt.datum_reagent_consumable_nutriment_fat_oil_olive.Text;
         description = "A high quality oil, suitable for dishes where the oil is a key flavour.";
         taste_description = "olive oil";
         color = "#DBCF5C";
@@ -1483,7 +1484,7 @@ public partial class datum_reagent_consumable_nutriment_fat_oil_corn : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:250
     public datum_reagent_consumable_nutriment_fat_oil_corn()
     {
-        name = "Corn Oil";
+        name = Tt.datum_reagent_consumable_nutriment_fat_oil_corn.Text;
         description = "An oil derived from various types of corn.";
         color = "#302000";
         taste_description = "slime";
@@ -1497,7 +1498,7 @@ public partial class datum_reagent_consumable_nutriment_organ_tissue
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:257
     public datum_reagent_consumable_nutriment_organ_tissue()
     {
-        name = "Organ Tissue";
+        name = Tt.datum_reagent_consumable_nutriment_organ_tissue.Text;
         description = "Natural tissues that make up the bulk of organs, providing many vitamins and minerals.";
         taste_description = "rich earthy pungent";
         chemical_flags = 16;
@@ -1511,7 +1512,7 @@ public partial class datum_reagent_consumable_nutriment_organ_tissue_stomach_lin
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:264
     public datum_reagent_consumable_nutriment_organ_tissue_stomach_lining()
     {
-        name = "Stomach Lining";
+        name = Tt.datum_reagent_consumable_nutriment_organ_tissue_stomach_lining.Text;
         description = "Natural tissue that keeps your stomach safe.";
         carry_food_tastes = 0;
     }
@@ -1526,7 +1527,7 @@ public partial class datum_reagent_consumable_nutriment_cloth_fibers
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:269
     public datum_reagent_consumable_nutriment_cloth_fibers()
     {
-        name = "Cloth Fibers";
+        name = Tt.datum_reagent_consumable_nutriment_cloth_fibers.Text;
         description = "It's not actually a form of nutriment but it does keep Mothpeople going for a short while...";
         taste_description = "cloth";
         nutriment_factor = 30;
@@ -1544,7 +1545,7 @@ public partial class datum_reagent_consumable_nutriment_mineral
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:295
     public datum_reagent_consumable_nutriment_mineral()
     {
-        name = "Mineral Slurry";
+        name = Tt.datum_reagent_consumable_nutriment_mineral.Text;
         description = "Minerals pounded into a paste, nutritious only if you too are made of rocks.";
         taste_description = "minerals";
         color = "#484848";
@@ -1561,7 +1562,7 @@ public partial class datum_reagent_consumable_nutriment_stabilized
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:944
     public datum_reagent_consumable_nutriment_stabilized()
     {
-        name = "Stabilized Nutriment";
+        name = Tt.datum_reagent_consumable_nutriment_stabilized.Text;
         description = "A bioengineered protein-nutrient structure designed to decompose in high saturation. In layman's terms, it won't get you fat.";
         nutriment_factor = 15;
         color = "#664330";
@@ -1577,7 +1578,7 @@ public partial class datum_reagent_consumable_nutriment_peptides : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1107
     public datum_reagent_consumable_nutriment_peptides()
     {
-        name = "Peptides";
+        name = Tt.datum_reagent_consumable_nutriment_peptides.Text;
         color = "#BBD4D9";
         taste_description = "mint frosting";
         description = "These restorative peptides not only speed up wound healing, but are nutritious as well!";
@@ -1598,7 +1599,7 @@ public partial class datum_reagent_consumable_sugar
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:311
     public datum_reagent_consumable_sugar()
     {
-        name = "Sugar";
+        name = Tt.datum_reagent_consumable_sugar.Text;
         description = "The organic compound commonly known as table sugar and sometimes called saccharose. This white, odorless, crystalline powder has a pleasing, sweet taste.";
         color = "#FFFFFF";
         taste_mult = 1.5f;
@@ -1620,7 +1621,7 @@ public partial class datum_reagent_consumable_virus_food
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:344
     public datum_reagent_consumable_virus_food()
     {
-        name = "Virus Food";
+        name = Tt.datum_reagent_consumable_virus_food.Text;
         description = "A mixture of water and milk. Virus cells can use this mixture to reproduce.";
         nutriment_factor = 2;
         color = "#899613";
@@ -1637,7 +1638,7 @@ public partial class datum_reagent_consumable_soysauce : datum_reagent_consumabl
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:357
     public datum_reagent_consumable_soysauce()
     {
-        name = "Soysauce";
+        name = Tt.datum_reagent_consumable_soysauce.Text;
         description = "A salty sauce made from the soy plant.";
         nutriment_factor = 2;
         color = "#792300";
@@ -1655,7 +1656,7 @@ public partial class datum_reagent_consumable_ketchup : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:367
     public datum_reagent_consumable_ketchup()
     {
-        name = "Ketchup";
+        name = Tt.datum_reagent_consumable_ketchup.Text;
         description = "Ketchup, catsup, whatever. It's tomato paste.";
         nutriment_factor = 5;
         color = "#731008";
@@ -1673,7 +1674,7 @@ public partial class datum_reagent_consumable_mustard : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:377
     public datum_reagent_consumable_mustard()
     {
-        name = "Mustard";
+        name = Tt.datum_reagent_consumable_mustard.Text;
         description = "Spicy, tangy sauce, made from the mustard plant.";
         nutriment_factor = 5;
         color = "#ffd129";
@@ -1691,7 +1692,7 @@ public partial class datum_reagent_consumable_capsaicin
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:387
     public datum_reagent_consumable_capsaicin()
     {
-        name = "Capsaicin Oil";
+        name = Tt.datum_reagent_consumable_capsaicin.Text;
         description = "This is what makes chilis hot.";
         color = "#B31008";
         taste_description = "hot peppers";
@@ -1708,7 +1709,7 @@ public partial class datum_reagent_consumable_frostoil
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:412
     public datum_reagent_consumable_frostoil()
     {
-        name = "Frost Oil";
+        name = Tt.datum_reagent_consumable_frostoil.Text;
         description = "A special oil that noticeably chills the body. Extracted from chilly peppers and slimes.";
         color = "#8BA6E9";
         taste_description = "mint";
@@ -1727,7 +1728,7 @@ public partial class datum_reagent_consumable_condensedcapsaicin
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:459
     public datum_reagent_consumable_condensedcapsaicin()
     {
-        name = "Condensed Capsaicin";
+        name = Tt.datum_reagent_consumable_condensedcapsaicin.Text;
         description = "A chemical agent used for self-defense and in police work.";
         color = "#B31008";
         taste_description = "scorching agony";
@@ -1746,7 +1747,7 @@ public partial class datum_reagent_consumable_salt
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:509
     public datum_reagent_consumable_salt()
     {
-        name = "Table Salt";
+        name = Tt.datum_reagent_consumable_salt.Text;
         description = "A salt made of sodium chloride. Commonly used to season food.";
         color = "#FFFFFF";
         taste_description = "salt";
@@ -1764,7 +1765,7 @@ public partial class datum_reagent_consumable_blackpepper : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:560
     public datum_reagent_consumable_blackpepper()
     {
-        name = "Black Pepper";
+        name = Tt.datum_reagent_consumable_blackpepper.Text;
         description = "A powder ground from peppercorns. *AAAACHOOO*";
         taste_description = "pepper";
         chemical_flags = 16;
@@ -1780,7 +1781,7 @@ public partial class datum_reagent_consumable_coco : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:569
     public datum_reagent_consumable_coco()
     {
-        name = "Coco Powder";
+        name = Tt.datum_reagent_consumable_coco.Text;
         description = "A fatty, bitter paste made from coco beans.";
         nutriment_factor = 5;
         color = "#302000";
@@ -1797,7 +1798,7 @@ public partial class datum_reagent_consumable_garlic
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:578
     public datum_reagent_consumable_garlic()
     {
-        name = "Garlic Juice";
+        name = Tt.datum_reagent_consumable_garlic.Text;
         description = "Crushed garlic. Chefs love it, but it can make you smell bad.";
         color = "#FEFEFE";
         taste_description = "garlic";
@@ -1821,7 +1822,7 @@ public partial class datum_reagent_consumable_tearjuice
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:605
     public datum_reagent_consumable_tearjuice()
     {
-        name = "Tear Juice";
+        name = Tt.datum_reagent_consumable_tearjuice.Text;
         description = "A blinding substance extracted from certain onions.";
         color = "#c0c9a0";
         taste_description = "bitterness";
@@ -1836,7 +1837,7 @@ public partial class datum_reagent_consumable_sprinkles
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:625
     public datum_reagent_consumable_sprinkles()
     {
-        name = "Sprinkles";
+        name = Tt.datum_reagent_consumable_sprinkles.Text;
         description = "Multi-colored little bits of sugar, commonly found on donuts. Loved by cops.";
         color = "#FF00FF";
         taste_description = "childhood whimsy";
@@ -1852,7 +1853,7 @@ public partial class datum_reagent_consumable_enzyme : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:640
     public datum_reagent_consumable_enzyme()
     {
-        name = "Universal Enzyme";
+        name = Tt.datum_reagent_consumable_enzyme.Text;
         description = "A universal enzyme used in the preparation of certain chemicals and foods.";
         color = "#365E30";
         taste_description = "sweetness";
@@ -1869,7 +1870,7 @@ public partial class datum_reagent_consumable_dry_ramen : datum_reagent_consumab
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:649
     public datum_reagent_consumable_dry_ramen()
     {
-        name = "Dry Ramen";
+        name = Tt.datum_reagent_consumable_dry_ramen.Text;
         description = "Space age food, since August 25, 1958. Contains dried noodles, vegetables, and chemicals that boil in contact with water.";
         color = "#302000";
         taste_description = "dry and cheap noodles";
@@ -1886,7 +1887,7 @@ public partial class datum_reagent_consumable_hot_ramen
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:658
     public datum_reagent_consumable_hot_ramen()
     {
-        name = "Hot Ramen";
+        name = Tt.datum_reagent_consumable_hot_ramen.Text;
         description = "The noodles are boiled, the flavors are artificial, just like being back in school.";
         nutriment_factor = 5;
         color = "#302000";
@@ -1904,7 +1905,7 @@ public partial class datum_reagent_consumable_nutraslop : datum_reagent_consumab
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:668
     public datum_reagent_consumable_nutraslop()
     {
-        name = "Nutraslop";
+        name = Tt.datum_reagent_consumable_nutraslop.Text;
         description = "Mixture of leftover prison foods served on previous days.";
         nutriment_factor = 5;
         color = "#3E4A00";
@@ -1921,7 +1922,7 @@ public partial class datum_reagent_consumable_hell_ramen
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:681
     public datum_reagent_consumable_hell_ramen()
     {
-        name = "Hell Ramen";
+        name = Tt.datum_reagent_consumable_hell_ramen.Text;
         description = "The noodles are boiled, the flavors are artificial, just like being back in school.";
         nutriment_factor = 5;
         color = "#302000";
@@ -1938,7 +1939,7 @@ public partial class datum_reagent_consumable_flour
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:694
     public datum_reagent_consumable_flour()
     {
-        name = "Flour";
+        name = Tt.datum_reagent_consumable_flour.Text;
         description = "This is what you rub all over yourself to pretend to be a ghost.";
         color = "#FFFFFF";
         taste_description = "chalky wheat";
@@ -1955,7 +1956,7 @@ public partial class datum_reagent_consumable_cherryjelly : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:743
     public datum_reagent_consumable_cherryjelly()
     {
-        name = "Cherry Jelly";
+        name = Tt.datum_reagent_consumable_cherryjelly.Text;
         description = "Totally the best. Only to be spread on foods with excellent lateral symmetry.";
         nutriment_factor = 10;
         color = "#801E28";
@@ -1973,7 +1974,7 @@ public partial class datum_reagent_consumable_bluecherryjelly : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:753
     public datum_reagent_consumable_bluecherryjelly()
     {
-        name = "Blue Cherry Jelly";
+        name = Tt.datum_reagent_consumable_bluecherryjelly.Text;
         description = "Blue and tastier kind of cherry jelly.";
         color = "#00F0FF";
         taste_description = "blue cherry";
@@ -1987,7 +1988,7 @@ public partial class datum_reagent_consumable_rice : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:759
     public datum_reagent_consumable_rice()
     {
-        name = "Rice";
+        name = Tt.datum_reagent_consumable_rice.Text;
         description = "tiny nutritious grains";
         nutriment_factor = 3;
         color = "#FFFFFF";
@@ -2005,7 +2006,7 @@ public partial class datum_reagent_consumable_rice_flour : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:769
     public datum_reagent_consumable_rice_flour()
     {
-        name = "Rice Flour";
+        name = Tt.datum_reagent_consumable_rice_flour.Text;
         description = "Flour mixed with Rice";
         color = "#FFFFFF";
         taste_description = "chalky wheat with rice";
@@ -2021,7 +2022,7 @@ public partial class datum_reagent_consumable_vanilla : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:777
     public datum_reagent_consumable_vanilla()
     {
-        name = "Vanilla Powder";
+        name = Tt.datum_reagent_consumable_vanilla.Text;
         description = "A fatty, bitter paste made from vanilla pods.";
         nutriment_factor = 5;
         color = "#FFFACD";
@@ -2038,7 +2039,7 @@ public partial class datum_reagent_consumable_eggyolk : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:787
     public datum_reagent_consumable_eggyolk()
     {
-        name = "Egg Yolk";
+        name = Tt.datum_reagent_consumable_eggyolk.Text;
         description = "It's full of protein.";
         nutriment_factor = 8;
         color = "#FFB500";
@@ -2055,7 +2056,7 @@ public partial class datum_reagent_consumable_eggwhite : datum_reagent_consumabl
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:796
     public datum_reagent_consumable_eggwhite()
     {
-        name = "Egg White";
+        name = Tt.datum_reagent_consumable_eggwhite.Text;
         description = "It's full of even more protein.";
         nutriment_factor = 4;
         color = "#fffdf7";
@@ -2072,7 +2073,7 @@ public partial class datum_reagent_consumable_corn_starch
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:805
     public datum_reagent_consumable_corn_starch()
     {
-        name = "Corn Starch";
+        name = Tt.datum_reagent_consumable_corn_starch.Text;
         description = "A slippery solution.";
         color = "#DBCE95";
         taste_description = "slime";
@@ -2088,7 +2089,7 @@ public partial class datum_reagent_consumable_corn_syrup
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:845
     public datum_reagent_consumable_corn_syrup()
     {
-        name = "Corn Syrup";
+        name = Tt.datum_reagent_consumable_corn_syrup.Text;
         description = "Decays into sugar.";
         color = "#DBCE95";
         metabolization_rate = 0.6f;
@@ -2105,7 +2106,7 @@ public partial class datum_reagent_consumable_honey
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:858
     public datum_reagent_consumable_honey()
     {
-        name = "Honey";
+        name = Tt.datum_reagent_consumable_honey.Text;
         description = "Sweet sweet honey that decays into sugar. Has antibacterial and natural healing properties.";
         color = "#d3a308";
         nutriment_factor = 15;
@@ -2123,7 +2124,7 @@ public partial class datum_reagent_consumable_mayonnaise : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:897
     public datum_reagent_consumable_mayonnaise()
     {
-        name = "Mayonnaise";
+        name = Tt.datum_reagent_consumable_mayonnaise.Text;
         description = "A white and oily mixture of mixed egg yolks.";
         color = "#DFDFDF";
         taste_description = "mayonnaise";
@@ -2140,7 +2141,7 @@ public partial class datum_reagent_consumable_mold : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:906
     public datum_reagent_consumable_mold()
     {
-        name = "Mold";
+        name = Tt.datum_reagent_consumable_mold.Text;
         description = "This condiment will make any food break the mold. Or your stomach.";
         color = "#708a88";
         taste_description = "rancid fungus";
@@ -2156,7 +2157,7 @@ public partial class datum_reagent_consumable_moltobeso
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:914
     public datum_reagent_consumable_moltobeso()
     {
-        name = "Molt'Obeso";
+        name = Tt.datum_reagent_consumable_moltobeso.Text;
         description = "Concentrated gluttony.";
         color = "#f8fc36";
         taste_description = "gluttony";
@@ -2182,7 +2183,7 @@ public partial class datum_reagent_consumable_eggrot : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:936
     public datum_reagent_consumable_eggrot()
     {
-        name = "Rotten Eggyolk";
+        name = Tt.datum_reagent_consumable_eggrot.Text;
         description = "It smells absolutely dreadful.";
         color = "#708a88";
         taste_description = "rotten eggs";
@@ -2198,7 +2199,7 @@ public partial class datum_reagent_consumable_entpoly
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:960
     public datum_reagent_consumable_entpoly()
     {
-        name = "Entropic Polypnium";
+        name = Tt.datum_reagent_consumable_entpoly.Text;
         description = "An ichor, derived from a certain mushroom, makes for a bad time.";
         color = "#1d043d";
         taste_description = "bitter mushroom";
@@ -2215,7 +2216,7 @@ public partial class datum_reagent_consumable_tinlux
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:984
     public datum_reagent_consumable_tinlux()
     {
-        name = "Tinea Luxor";
+        name = Tt.datum_reagent_consumable_tinlux.Text;
         description = "A stimulating ichor which causes luminescent fungi to grow on the skin. ";
         color = "#b5a213";
         taste_description = "tingling mushroom";
@@ -2233,7 +2234,7 @@ public partial class datum_reagent_consumable_vitfro
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1010
     public datum_reagent_consumable_vitfro()
     {
-        name = "Vitrium Froth";
+        name = Tt.datum_reagent_consumable_vitfro.Text;
         description = "A bubbly paste that heals wounds of the skin.";
         color = "#d3a308";
         nutriment_factor = 3;
@@ -2251,7 +2252,7 @@ public partial class datum_reagent_consumable_liquidelectricity
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1029
     public datum_reagent_consumable_liquidelectricity()
     {
-        name = "Liquid Electricity";
+        name = Tt.datum_reagent_consumable_liquidelectricity.Text;
         description = "The blood of Ethereals, and the stuff that keeps them going. Great for them, horrid for anyone else.";
         nutriment_factor = 5;
         color = "#97ee63";
@@ -2268,7 +2269,7 @@ public partial class datum_reagent_consumable_astrotame
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1080
     public datum_reagent_consumable_astrotame()
     {
-        name = "Astrotame";
+        name = Tt.datum_reagent_consumable_astrotame.Text;
         description = "A space age artificial sweetener.";
         nutriment_factor = 0;
         metabolization_rate = 0.4f;
@@ -2288,7 +2289,7 @@ public partial class datum_reagent_consumable_secretsauce : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1097
     public datum_reagent_consumable_secretsauce()
     {
-        name = "Secret Sauce";
+        name = Tt.datum_reagent_consumable_secretsauce.Text;
         description = "What could it be?";
         nutriment_factor = 2;
         color = "#792300";
@@ -2306,7 +2307,7 @@ public partial class datum_reagent_consumable_caramel
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1120
     public datum_reagent_consumable_caramel()
     {
-        name = "Caramel";
+        name = Tt.datum_reagent_consumable_caramel.Text;
         description = "Who would have guessed that heated sugar could be so delicious?";
         nutriment_factor = 10;
         color = "#D98736";
@@ -2324,7 +2325,7 @@ public partial class datum_reagent_consumable_char
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1135
     public datum_reagent_consumable_char()
     {
-        name = "Char";
+        name = Tt.datum_reagent_consumable_char.Text;
         description = "Essence of the grill. Has strange properties when overdosed.";
         nutriment_factor = 5;
         color = "#C8C8C8";
@@ -2343,7 +2344,7 @@ public partial class datum_reagent_consumable_bbqsauce : datum_reagent_consumabl
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1151
     public datum_reagent_consumable_bbqsauce()
     {
-        name = "BBQ Sauce";
+        name = Tt.datum_reagent_consumable_bbqsauce.Text;
         description = "Sweet, smoky, savory, and gets everywhere. Perfect for grilling.";
         nutriment_factor = 5;
         color = "#78280A";
@@ -2362,7 +2363,7 @@ public partial class datum_reagent_consumable_chocolatepudding : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1162
     public datum_reagent_consumable_chocolatepudding()
     {
-        name = "Chocolate Pudding";
+        name = Tt.datum_reagent_consumable_chocolatepudding.Text;
         description = "A great dessert for chocolate lovers.";
         color = "#800000";
         quality = 4;
@@ -2381,7 +2382,7 @@ public partial class datum_reagent_consumable_vanillapudding : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1180
     public datum_reagent_consumable_vanillapudding()
     {
-        name = "Vanilla Pudding";
+        name = Tt.datum_reagent_consumable_vanillapudding.Text;
         description = "A great dessert for vanilla lovers.";
         color = "#FAFAD2";
         quality = 4;
@@ -2399,7 +2400,7 @@ public partial class datum_reagent_consumable_laughsyrup : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1197
     public datum_reagent_consumable_laughsyrup()
     {
-        name = "Laughin' Syrup";
+        name = Tt.datum_reagent_consumable_laughsyrup.Text;
         description = "The product of juicing Laughin' Peas. Fizzy, and seems to change flavour based on what it's used with!";
         color = "#803280";
         nutriment_factor = 5;
@@ -2417,7 +2418,7 @@ public partial class datum_reagent_consumable_gravy : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1207
     public datum_reagent_consumable_gravy()
     {
-        name = "Gravy";
+        name = Tt.datum_reagent_consumable_gravy.Text;
         description = "A mixture of flour, water, and the juices of cooked meat.";
         taste_description = "gravy";
         color = "#623301";
@@ -2434,7 +2435,7 @@ public partial class datum_reagent_consumable_pancakebatter : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1216
     public datum_reagent_consumable_pancakebatter()
     {
-        name = "Pancake Batter";
+        name = Tt.datum_reagent_consumable_pancakebatter.Text;
         description = "A very milky batter. 5 units of this on the griddle makes a mean pancake.";
         taste_description = "milky batter";
         color = "#fccc98";
@@ -2450,7 +2451,7 @@ public partial class datum_reagent_consumable_korta_flour : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1224
     public datum_reagent_consumable_korta_flour()
     {
-        name = "Korta Flour";
+        name = Tt.datum_reagent_consumable_korta_flour.Text;
         description = "A coarsely-ground, peppery flour made from korta nut shells.";
         taste_description = "earthy heat";
         color = "#EEC39A";
@@ -2466,7 +2467,7 @@ public partial class datum_reagent_consumable_korta_milk : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1232
     public datum_reagent_consumable_korta_milk()
     {
-        name = "Korta Milk";
+        name = Tt.datum_reagent_consumable_korta_milk.Text;
         description = "A milky liquid made by crushing the centre of a korta nut.";
         taste_description = "sugary milk";
         color = "#FFFFFF";
@@ -2482,7 +2483,7 @@ public partial class datum_reagent_consumable_korta_nectar : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1240
     public datum_reagent_consumable_korta_nectar()
     {
-        name = "Korta Nectar";
+        name = Tt.datum_reagent_consumable_korta_nectar.Text;
         description = "A sweet, sugary syrup made from crushed sweet korta nuts.";
         color = "#d3a308";
         nutriment_factor = 5;
@@ -2499,7 +2500,7 @@ public partial class datum_reagent_consumable_whipped_cream : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1249
     public datum_reagent_consumable_whipped_cream()
     {
-        name = "Whipped Cream";
+        name = Tt.datum_reagent_consumable_whipped_cream.Text;
         description = "A white fluffy cream made from whipping cream at intense speed.";
         color = "#efeff0";
         nutriment_factor = 4;
@@ -2516,7 +2517,7 @@ public partial class datum_reagent_consumable_peanut_butter
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1258
     public datum_reagent_consumable_peanut_butter()
     {
-        name = "Peanut Butter";
+        name = Tt.datum_reagent_consumable_peanut_butter.Text;
         description = "A rich, creamy spread produced by grinding peanuts.";
         taste_description = "peanuts";
         color = "#D9A066";
@@ -2534,7 +2535,7 @@ public partial class datum_reagent_consumable_vinegar : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1274
     public datum_reagent_consumable_vinegar()
     {
-        name = "Vinegar";
+        name = Tt.datum_reagent_consumable_vinegar.Text;
         description = "Useful for pickling, or putting on chips.";
         taste_description = "acid";
         color = "#661F1E";
@@ -2551,7 +2552,7 @@ public partial class datum_reagent_consumable_cornmeal : datum_reagent_consumabl
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1283
     public datum_reagent_consumable_cornmeal()
     {
-        name = "Cornmeal";
+        name = Tt.datum_reagent_consumable_cornmeal.Text;
         description = "Ground cornmeal, for making corn related things.";
         taste_description = "raw cornmeal";
         color = "#ebca85";
@@ -2568,7 +2569,7 @@ public partial class datum_reagent_consumable_yoghurt : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1292
     public datum_reagent_consumable_yoghurt()
     {
-        name = "Yoghurt";
+        name = Tt.datum_reagent_consumable_yoghurt.Text;
         description = "Creamy natural yoghurt, with applications in both food and drinks.";
         taste_description = "yoghurt";
         color = "#efeff0";
@@ -2586,7 +2587,7 @@ public partial class datum_reagent_consumable_cornmeal_batter : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1302
     public datum_reagent_consumable_cornmeal_batter()
     {
-        name = "Cornmeal Batter";
+        name = Tt.datum_reagent_consumable_cornmeal_batter.Text;
         description = "An eggy, milky, corny mixture that's not very good raw.";
         taste_description = "raw batter";
         color = "#ebca85";
@@ -2602,7 +2603,7 @@ public partial class datum_reagent_consumable_olivepaste : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1310
     public datum_reagent_consumable_olivepaste()
     {
-        name = "Olive Paste";
+        name = Tt.datum_reagent_consumable_olivepaste.Text;
         description = "A mushy pile of finely ground olives.";
         taste_description = "mushy olives";
         color = "#adcf77";
@@ -2618,7 +2619,7 @@ public partial class datum_reagent_consumable_creamer : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1318
     public datum_reagent_consumable_creamer()
     {
-        name = "Coffee Creamer";
+        name = Tt.datum_reagent_consumable_creamer.Text;
         description = "Powdered milk for cheap coffee. How delightful.";
         taste_description = "milk";
         color = "#efeff0";
@@ -2636,7 +2637,7 @@ public partial class datum_reagent_consumable_mintextract
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1328
     public datum_reagent_consumable_mintextract()
     {
-        name = "Mint Extract";
+        name = Tt.datum_reagent_consumable_mintextract.Text;
         description = "Useful for dealing with undesirable customers.";
         color = "#CF3600";
         taste_description = "mint";
@@ -2652,7 +2653,7 @@ public partial class datum_reagent_consumable_worcestershire : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1342
     public datum_reagent_consumable_worcestershire()
     {
-        name = "Worcestershire Sauce";
+        name = Tt.datum_reagent_consumable_worcestershire.Text;
         description = "That's \"Woostershire\" sauce, by the way.";
         nutriment_factor = 0.4f;
         color = "#572b26";
@@ -2670,7 +2671,7 @@ public partial class datum_reagent_consumable_red_bay : datum_reagent_consumable
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1352
     public datum_reagent_consumable_red_bay()
     {
-        name = "Red Bay Seasoning";
+        name = Tt.datum_reagent_consumable_red_bay.Text;
         description = "A secret blend of herbs and spices that goes well with anything- according to Martians, at least.";
         color = "#8E4C00";
         taste_description = "spice";
@@ -2687,7 +2688,7 @@ public partial class datum_reagent_consumable_curry_powder : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1361
     public datum_reagent_consumable_curry_powder()
     {
-        name = "Curry Powder";
+        name = Tt.datum_reagent_consumable_curry_powder.Text;
         description = "One of humanity's most common spices. Typically used to make curry.";
         color = "#F6C800";
         taste_description = "dry curry";
@@ -2704,7 +2705,7 @@ public partial class datum_reagent_consumable_dashi_concentrate : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1370
     public datum_reagent_consumable_dashi_concentrate()
     {
-        name = "Dashi Concentrate";
+        name = Tt.datum_reagent_consumable_dashi_concentrate.Text;
         description = "A concentrated form of dashi. Simmer with water in a 1:8 ratio to produce a tasty dashi broth.";
         color = "#372926";
         taste_description = "extreme umami";
@@ -2721,7 +2722,7 @@ public partial class datum_reagent_consumable_martian_batter : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1379
     public datum_reagent_consumable_martian_batter()
     {
-        name = "Martian Batter";
+        name = Tt.datum_reagent_consumable_martian_batter.Text;
         description = "A thick batter made with dashi and flour, used for making dishes such as okonomiyaki and takoyaki.";
         color = "#D49D26";
         taste_description = "umami dough";
@@ -2737,7 +2738,7 @@ public partial class datum_reagent_consumable_grounding_solution : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1387
     public datum_reagent_consumable_grounding_solution()
     {
-        name = "Grounding Solution";
+        name = Tt.datum_reagent_consumable_grounding_solution.Text;
         description = "A food-safe ionic solution designed to neutralise the enigmatic \"liquid electricity\" that is common to food from Sprout, forming harmless salt on contact.";
         color = "#efeff0";
         taste_description = "metallic salt";
@@ -2753,7 +2754,7 @@ public partial class datum_reagent_consumable_gizmo_goop : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1395
     public datum_reagent_consumable_gizmo_goop()
     {
-        name = "Gizmo Goop";
+        name = Tt.datum_reagent_consumable_gizmo_goop.Text;
         description = "A thick, grey goup that is supposedly 'nutritious'.";
         color = "#707070";
         taste_description = "goop";
@@ -2770,7 +2771,7 @@ public partial class datum_reagent_consumable_beef_flavour : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1404
     public datum_reagent_consumable_beef_flavour()
     {
-        name = "Beef Space Ramen Flavouring";
+        name = Tt.datum_reagent_consumable_beef_flavour.Text;
         description = "Powdered beef flavouring with enough salt to preserve a corpse.";
         nutriment_factor = 5;
         color = "#5f3e00";
@@ -2788,7 +2789,7 @@ public partial class datum_reagent_consumable_guidoferrun
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:1414
     public datum_reagent_consumable_guidoferrun()
     {
-        name = "Guidoferrunitian Glycetamine";
+        name = Tt.datum_reagent_consumable_guidoferrun.Text;
         description = "A thick, sitcky, metalic substance, somehow capable of thickening one's skin for a short period of time.";
         color = "#4e6b8f";
         taste_description = "sticky metallic paste";
@@ -2804,7 +2805,7 @@ public partial class datum_reagent_consumable_failed_reaction : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents.dm:50
     public datum_reagent_consumable_failed_reaction()
     {
-        name = "Viscous Sludge";
+        name = Tt.datum_reagent_consumable_failed_reaction.Text;
         description = "A off smelling sludge that's created when a reaction gets too impure.";
         nutriment_factor = -1;
         quality = -1;
@@ -2824,7 +2825,7 @@ public partial class datum_reagent_consumable_liquidgibs : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:58
     public datum_reagent_consumable_liquidgibs()
     {
-        name = "Liquid Gibs";
+        name = Tt.datum_reagent_consumable_liquidgibs.Text;
         color = "#CC4633";
         description = "You don't even want to think about what's in here.";
         taste_description = "gross iron";
@@ -2845,7 +2846,7 @@ public partial class datum_reagent_consumable_ethanol
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:5
     public datum_reagent_consumable_ethanol()
     {
-        name = "Ethanol";
+        name = Tt.datum_reagent_consumable_ethanol.Text;
         description = "A well-known alcohol with a variety of applications.";
         color = "#404030";
         nutriment_factor = 0;
@@ -2868,7 +2869,7 @@ public partial class datum_reagent_consumable_ethanol_beer
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:113
     public datum_reagent_consumable_ethanol_beer()
     {
-        name = "Beer";
+        name = Tt.datum_reagent_consumable_ethanol_beer.Text;
         description = "An alcoholic beverage brewed since ancient times on Old Earth. Still popular today.";
         color = "#D7BC31";
         nutriment_factor = 1;
@@ -2888,7 +2889,7 @@ public partial class datum_reagent_consumable_ethanol_beer_light : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:130
     public datum_reagent_consumable_ethanol_beer_light()
     {
-        name = "Light Beer";
+        name = Tt.datum_reagent_consumable_ethanol_beer_light.Text;
         description = "An alcoholic beverage brewed since ancient times on Old Earth. This variety has reduced calorie and alcohol content.";
         boozepwr = 5;
         taste_description = "dish water";
@@ -2905,7 +2906,7 @@ public partial class datum_reagent_consumable_ethanol_beer_maltliquor : datum_re
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:139
     public datum_reagent_consumable_ethanol_beer_maltliquor()
     {
-        name = "Malt Liquor";
+        name = Tt.datum_reagent_consumable_ethanol_beer_maltliquor.Text;
         description = "An alcoholic beverage brewed since ancient times on Old Earth. This variety is stronger than usual, super cheap, and super terrible.";
         boozepwr = 35;
         taste_description = "sweet corn beer and the hood life";
@@ -2922,7 +2923,7 @@ public partial class datum_reagent_consumable_ethanol_beer_green
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:148
     public datum_reagent_consumable_ethanol_beer_green()
     {
-        name = "Green Beer";
+        name = Tt.datum_reagent_consumable_ethanol_beer_green.Text;
         description = "An alcoholic beverage brewed since ancient times on Old Earth. This variety is dyed a festive green.";
         color = "#A8E61D";
         overdose_threshold = 55;
@@ -2940,7 +2941,7 @@ public partial class datum_reagent_consumable_ethanol_kahlua
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:181
     public datum_reagent_consumable_ethanol_kahlua()
     {
-        name = "Kahlua";
+        name = Tt.datum_reagent_consumable_ethanol_kahlua.Text;
         description = "A widely known, Mexican coffee-flavoured liqueur. In production since 1936!";
         color = "#8e8368";
         boozepwr = 45;
@@ -2964,7 +2965,7 @@ public partial class datum_reagent_consumable_ethanol_whiskey : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:199
     public datum_reagent_consumable_ethanol_whiskey()
     {
-        name = "Whiskey";
+        name = Tt.datum_reagent_consumable_ethanol_whiskey.Text;
         description = "A superb and well-aged single-malt whiskey. Damn.";
         color = "#b4a287";
         boozepwr = 75;
@@ -2983,7 +2984,7 @@ public partial class datum_reagent_consumable_ethanol_whiskey_kong : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:210
     public datum_reagent_consumable_ethanol_whiskey_kong()
     {
-        name = "Kong";
+        name = Tt.datum_reagent_consumable_ethanol_whiskey_kong.Text;
         description = "Makes You Go Ape!&#174;";
         color = "#332100";
         taste_description = "the grip of a giant ape";
@@ -2999,7 +3000,7 @@ public partial class datum_reagent_consumable_ethanol_whiskey_candycorn
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:218
     public datum_reagent_consumable_ethanol_whiskey_candycorn()
     {
-        name = "Candy Corn Liquor";
+        name = Tt.datum_reagent_consumable_ethanol_whiskey_candycorn.Text;
         description = "Like they drank in 2D speakeasies.";
         color = "#ccb800";
         taste_description = "pancake syrup";
@@ -3015,7 +3016,7 @@ public partial class datum_reagent_consumable_ethanol_thirteenloko
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:231
     public datum_reagent_consumable_ethanol_thirteenloko()
     {
-        name = "Thirteen Loko";
+        name = Tt.datum_reagent_consumable_ethanol_thirteenloko.Text;
         description = "A potent mixture of caffeine and alcohol.";
         color = "#102000";
         nutriment_factor = 1;
@@ -3042,7 +3043,7 @@ public partial class datum_reagent_consumable_ethanol_vodka : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:297
     public datum_reagent_consumable_ethanol_vodka()
     {
-        name = "Vodka";
+        name = Tt.datum_reagent_consumable_ethanol_vodka.Text;
         description = "Number one drink AND fueling choice for Russians worldwide.";
         color = "#0064C8";
         boozepwr = 65;
@@ -3061,7 +3062,7 @@ public partial class datum_reagent_consumable_ethanol_bilk
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:308
     public datum_reagent_consumable_ethanol_bilk()
     {
-        name = "Bilk";
+        name = Tt.datum_reagent_consumable_ethanol_bilk.Text;
         description = "This appears to be beer mixed with milk. Disgusting.";
         color = "#895C4C";
         nutriment_factor = 2;
@@ -3079,7 +3080,7 @@ public partial class datum_reagent_consumable_ethanol_threemileisland
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:324
     public datum_reagent_consumable_ethanol_threemileisland()
     {
-        name = "Three Mile Island Iced Tea";
+        name = Tt.datum_reagent_consumable_ethanol_threemileisland.Text;
         description = "Made for a woman, strong enough for a man.";
         color = "#666340";
         boozepwr = 10;
@@ -3098,7 +3099,7 @@ public partial class datum_reagent_consumable_ethanol_gin : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:339
     public datum_reagent_consumable_ethanol_gin()
     {
-        name = "Gin";
+        name = Tt.datum_reagent_consumable_ethanol_gin.Text;
         description = "It's gin. In space. I say, good sir.";
         color = "#d8e8f0";
         boozepwr = 45;
@@ -3117,7 +3118,7 @@ public partial class datum_reagent_consumable_ethanol_rum : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:350
     public datum_reagent_consumable_ethanol_rum()
     {
-        name = "Rum";
+        name = Tt.datum_reagent_consumable_ethanol_rum.Text;
         description = "Yohoho and all that.";
         color = "#c9c07e";
         boozepwr = 60;
@@ -3136,7 +3137,7 @@ public partial class datum_reagent_consumable_ethanol_rum_aged
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:361
     public datum_reagent_consumable_ethanol_rum_aged()
     {
-        name = "Aged Rum";
+        name = Tt.datum_reagent_consumable_ethanol_rum_aged.Text;
         description = "Sink me! That's some fancy rum to share with buckoos.";
         color = "#c0b675";
         boozepwr = 70;
@@ -3160,7 +3161,7 @@ public partial class datum_reagent_consumable_ethanol_tequila : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:382
     public datum_reagent_consumable_ethanol_tequila()
     {
-        name = "Tequila";
+        name = Tt.datum_reagent_consumable_ethanol_tequila.Text;
         description = "A strong and mildly flavoured, Mexican produced spirit. Feeling thirsty, hombre?";
         color = "#FFFF91";
         boozepwr = 70;
@@ -3179,7 +3180,7 @@ public partial class datum_reagent_consumable_ethanol_vermouth : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:393
     public datum_reagent_consumable_ethanol_vermouth()
     {
-        name = "Vermouth";
+        name = Tt.datum_reagent_consumable_ethanol_vermouth.Text;
         description = "You suddenly feel a craving for a martini...";
         color = "#91FF91";
         boozepwr = 45;
@@ -3197,7 +3198,7 @@ public partial class datum_reagent_consumable_ethanol_wine
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:403
     public datum_reagent_consumable_ethanol_wine()
     {
-        name = "Wine";
+        name = Tt.datum_reagent_consumable_ethanol_wine.Text;
         description = "A premium alcoholic beverage made from distilled grape juice.";
         color = "#7E4043";
         boozepwr = 35;
@@ -3217,7 +3218,7 @@ public partial class datum_reagent_consumable_ethanol_lizardwine : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:428
     public datum_reagent_consumable_ethanol_lizardwine()
     {
-        name = "Lizard Wine";
+        name = Tt.datum_reagent_consumable_ethanol_lizardwine.Text;
         description = "An alcoholic beverage from Space China, made by infusing lizard tails in ethanol.";
         color = "#7E4043";
         boozepwr = 45;
@@ -3237,7 +3238,7 @@ public partial class datum_reagent_consumable_ethanol_grappa : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:440
     public datum_reagent_consumable_ethanol_grappa()
     {
-        name = "Grappa";
+        name = Tt.datum_reagent_consumable_ethanol_grappa.Text;
         description = "A fine Italian brandy, for when regular wine just isn't alcoholic enough for you.";
         color = "#F8EBF1";
         boozepwr = 60;
@@ -3256,7 +3257,7 @@ public partial class datum_reagent_consumable_ethanol_amaretto : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:451
     public datum_reagent_consumable_ethanol_amaretto()
     {
-        name = "Amaretto";
+        name = Tt.datum_reagent_consumable_ethanol_amaretto.Text;
         description = "A gentle drink that carries a sweet aroma.";
         color = "#E17600";
         boozepwr = 25;
@@ -3274,7 +3275,7 @@ public partial class datum_reagent_consumable_ethanol_cognac : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:461
     public datum_reagent_consumable_ethanol_cognac()
     {
-        name = "Cognac";
+        name = Tt.datum_reagent_consumable_ethanol_cognac.Text;
         description = "A sweet and strongly alcoholic drink, made after numerous distillations and years of maturing. Classy as fornication.";
         color = "#AB3C05";
         boozepwr = 75;
@@ -3293,7 +3294,7 @@ public partial class datum_reagent_consumable_ethanol_absinthe
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:472
     public datum_reagent_consumable_ethanol_absinthe()
     {
-        name = "Absinthe";
+        name = Tt.datum_reagent_consumable_ethanol_absinthe.Text;
         description = "A powerful alcoholic drink. Rumored to cause hallucinations but does not.";
         color = "#0ace00";
         boozepwr = 80;
@@ -3310,7 +3311,7 @@ public partial class datum_reagent_consumable_ethanol_hooch : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:486
     public datum_reagent_consumable_ethanol_hooch()
     {
-        name = "Hooch";
+        name = Tt.datum_reagent_consumable_ethanol_hooch.Text;
         description = "Either someone's failure at cocktail making or attempt in alcohol production. In any case, do you really want to drink that?";
         color = "#664300";
         boozepwr = 100;
@@ -3334,7 +3335,7 @@ public partial class datum_reagent_consumable_ethanol_ale : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:496
     public datum_reagent_consumable_ethanol_ale()
     {
-        name = "Ale";
+        name = Tt.datum_reagent_consumable_ethanol_ale.Text;
         description = "A dark alcoholic beverage made with malted barley and yeast.";
         color = "#976063";
         boozepwr = 65;
@@ -3355,7 +3356,7 @@ public partial class datum_reagent_consumable_ethanol_goldschlager
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:507
     public datum_reagent_consumable_ethanol_goldschlager()
     {
-        name = "Goldschlager";
+        name = Tt.datum_reagent_consumable_ethanol_goldschlager.Text;
         description = "100 proof cinnamon schnapps, made for alcoholic teen girls on spring break.";
         color = "#FFFF91";
         boozepwr = 25;
@@ -3373,7 +3374,7 @@ public partial class datum_reagent_consumable_ethanol_patron : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:543
     public datum_reagent_consumable_ethanol_patron()
     {
-        name = "Patron";
+        name = Tt.datum_reagent_consumable_ethanol_patron.Text;
         description = "Tequila with silver in it, a favorite of alcoholic women in the club scene.";
         color = "#585840";
         boozepwr = 60;
@@ -3393,7 +3394,7 @@ public partial class datum_reagent_consumable_ethanol_gintonic : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:555
     public datum_reagent_consumable_ethanol_gintonic()
     {
-        name = "Gin and Tonic";
+        name = Tt.datum_reagent_consumable_ethanol_gintonic.Text;
         description = "An all time classic, mild cocktail.";
         color = "#cae7ec";
         boozepwr = 20;
@@ -3413,7 +3414,7 @@ public partial class datum_reagent_consumable_ethanol_rum_coke : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:567
     public datum_reagent_consumable_ethanol_rum_coke()
     {
-        name = "Rum and Coke";
+        name = Tt.datum_reagent_consumable_ethanol_rum_coke.Text;
         description = "Rum, mixed with cola.";
         taste_description = "cola";
         boozepwr = 30;
@@ -3432,7 +3433,7 @@ public partial class datum_reagent_consumable_ethanol_cuba_libre
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:578
     public datum_reagent_consumable_ethanol_cuba_libre()
     {
-        name = "Cuba Libre";
+        name = Tt.datum_reagent_consumable_ethanol_cuba_libre.Text;
         description = "Viva la Revolucion! Viva Cuba Libre!";
         color = "#3E1B00";
         boozepwr = 50;
@@ -3450,7 +3451,7 @@ public partial class datum_reagent_consumable_ethanol_whiskey_cola : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:599
     public datum_reagent_consumable_ethanol_whiskey_cola()
     {
-        name = "Whiskey Cola";
+        name = Tt.datum_reagent_consumable_ethanol_whiskey_cola.Text;
         description = "Whiskey, mixed with cola. Surprisingly refreshing.";
         color = "#3E1B00";
         boozepwr = 40;
@@ -3468,7 +3469,7 @@ public partial class datum_reagent_consumable_ethanol_martini : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:609
     public datum_reagent_consumable_ethanol_martini()
     {
-        name = "Classic Martini";
+        name = Tt.datum_reagent_consumable_ethanol_martini.Text;
         description = "Vermouth with Gin. Not quite how 007 enjoyed it, but still delicious.";
         color = "#cddbac";
         boozepwr = 60;
@@ -3487,7 +3488,7 @@ public partial class datum_reagent_consumable_ethanol_vodkamartini : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:620
     public datum_reagent_consumable_ethanol_vodkamartini()
     {
-        name = "Vodka Martini";
+        name = Tt.datum_reagent_consumable_ethanol_vodkamartini.Text;
         description = "Vodka with Gin. Not quite how 007 enjoyed it, but still delicious.";
         color = "#cddcad";
         boozepwr = 65;
@@ -3505,7 +3506,7 @@ public partial class datum_reagent_consumable_ethanol_white_russian : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:631
     public datum_reagent_consumable_ethanol_white_russian()
     {
-        name = "White Russian";
+        name = Tt.datum_reagent_consumable_ethanol_white_russian.Text;
         description = "That's just, like, your opinion, man...";
         color = "#A68340";
         boozepwr = 50;
@@ -3523,7 +3524,7 @@ public partial class datum_reagent_consumable_ethanol_screwdrivercocktail
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:641
     public datum_reagent_consumable_ethanol_screwdrivercocktail()
     {
-        name = "Screwdriver";
+        name = Tt.datum_reagent_consumable_ethanol_screwdrivercocktail.Text;
         description = "Vodka, mixed with plain ol' orange juice. The result is surprisingly delicious.";
         color = "#A68310";
         boozepwr = 40;
@@ -3541,7 +3542,7 @@ public partial class datum_reagent_consumable_ethanol_booger : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:694
     public datum_reagent_consumable_ethanol_booger()
     {
-        name = "Booger";
+        name = Tt.datum_reagent_consumable_ethanol_booger.Text;
         description = "Ewww...";
         color = "#8CFF8C";
         boozepwr = 45;
@@ -3559,7 +3560,7 @@ public partial class datum_reagent_consumable_ethanol_bloody_mary
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:704
     public datum_reagent_consumable_ethanol_bloody_mary()
     {
-        name = "Bloody Mary";
+        name = Tt.datum_reagent_consumable_ethanol_bloody_mary.Text;
         description = "A strange yet pleasurable mixture made of vodka, tomato and lime juice. Or at least you THINK the red stuff is tomato juice.";
         color = "#bf707c";
         boozepwr = 55;
@@ -3579,7 +3580,7 @@ public partial class datum_reagent_consumable_ethanol_brave_bull
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:718
     public datum_reagent_consumable_ethanol_brave_bull()
     {
-        name = "Brave Bull";
+        name = Tt.datum_reagent_consumable_ethanol_brave_bull.Text;
         description = "It's just as effective as Dutch-Courage!";
         color = "#a79f98";
         boozepwr = 60;
@@ -3607,7 +3608,7 @@ public partial class datum_reagent_consumable_ethanol_tequila_sunrise
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:744
     public datum_reagent_consumable_ethanol_tequila_sunrise()
     {
-        name = "Tequila Sunrise";
+        name = Tt.datum_reagent_consumable_ethanol_tequila_sunrise.Text;
         description = "Tequila, Grenadine, and Orange Juice.";
         color = "#FFE48C";
         boozepwr = 45;
@@ -3626,7 +3627,7 @@ public partial class datum_reagent_consumable_ethanol_toxins_special
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:774
     public datum_reagent_consumable_ethanol_toxins_special()
     {
-        name = "Toxins Special";
+        name = Tt.datum_reagent_consumable_ethanol_toxins_special.Text;
         description = "This thing is ON FIRE! CALL THE DAMN SHUTTLE!";
         color = "#8880a8";
         boozepwr = 25;
@@ -3646,7 +3647,7 @@ public partial class datum_reagent_consumable_ethanol_beepsky_smash
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:788
     public datum_reagent_consumable_ethanol_beepsky_smash()
     {
-        name = "Beepsky Smash";
+        name = Tt.datum_reagent_consumable_ethanol_beepsky_smash.Text;
         description = "Drink this and prepare for the LAW.";
         color = "#808000";
         boozepwr = 60;
@@ -3667,7 +3668,7 @@ public partial class datum_reagent_consumable_ethanol_irish_cream : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:837
     public datum_reagent_consumable_ethanol_irish_cream()
     {
-        name = "Irish Cream";
+        name = Tt.datum_reagent_consumable_ethanol_irish_cream.Text;
         description = "Whiskey-imbued cream, what else would you expect from the Irish?";
         color = "#e3d0b2";
         boozepwr = 35;
@@ -3687,7 +3688,7 @@ public partial class datum_reagent_consumable_ethanol_manly_dorf
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:847
     public datum_reagent_consumable_ethanol_manly_dorf()
     {
-        name = "The Manly Dorf";
+        name = Tt.datum_reagent_consumable_ethanol_manly_dorf.Text;
         description = "Beer and Ale, brought together in a delicious mix. Intended for true men only.";
         color = "#815336";
         boozepwr = 100;
@@ -3705,7 +3706,7 @@ public partial class datum_reagent_consumable_ethanol_longislandicedtea : datum_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:876
     public datum_reagent_consumable_ethanol_longislandicedtea()
     {
-        name = "Long Island Iced Tea";
+        name = Tt.datum_reagent_consumable_ethanol_longislandicedtea.Text;
         description = "The liquor cabinet, brought together in a delicious mix. Intended for middle-aged alcoholic women only.";
         color = "#ff6633";
         boozepwr = 50;
@@ -3723,7 +3724,7 @@ public partial class datum_reagent_consumable_ethanol_moonshine : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:886
     public datum_reagent_consumable_ethanol_moonshine()
     {
-        name = "Moonshine";
+        name = Tt.datum_reagent_consumable_ethanol_moonshine.Text;
         description = "You've really hit rock bottom now... your liver packed its bags and left last night.";
         color = "#AAAAAA77";
         boozepwr = 95;
@@ -3740,7 +3741,7 @@ public partial class datum_reagent_consumable_ethanol_b52
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:895
     public datum_reagent_consumable_ethanol_b52()
     {
-        name = "B-52";
+        name = Tt.datum_reagent_consumable_ethanol_b52.Text;
         description = "Coffee, Irish Cream, and cognac. You will get bombed.";
         color = "#8f1733";
         boozepwr = 85;
@@ -3759,7 +3760,7 @@ public partial class datum_reagent_consumable_ethanol_irishcoffee : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:910
     public datum_reagent_consumable_ethanol_irishcoffee()
     {
-        name = "Irish Coffee";
+        name = Tt.datum_reagent_consumable_ethanol_irishcoffee.Text;
         description = "Coffee, and alcohol. More fun than a Mimosa to drink in the morning.";
         color = "#874010";
         boozepwr = 30;
@@ -3784,7 +3785,7 @@ public partial class datum_reagent_consumable_ethanol_margarita : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:921
     public datum_reagent_consumable_ethanol_margarita()
     {
-        name = "Margarita";
+        name = Tt.datum_reagent_consumable_ethanol_margarita.Text;
         description = "On the rocks with salt on the rim. Arriba~!";
         color = "#8CFF8C";
         boozepwr = 35;
@@ -3803,7 +3804,7 @@ public partial class datum_reagent_consumable_ethanol_black_russian : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:932
     public datum_reagent_consumable_ethanol_black_russian()
     {
-        name = "Black Russian";
+        name = Tt.datum_reagent_consumable_ethanol_black_russian.Text;
         description = "For the lactose-intolerant. Still as classy as a White Russian.";
         color = "#360000";
         boozepwr = 60;
@@ -3821,7 +3822,7 @@ public partial class datum_reagent_consumable_ethanol_manhattan : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:942
     public datum_reagent_consumable_ethanol_manhattan()
     {
-        name = "Manhattan";
+        name = Tt.datum_reagent_consumable_ethanol_manhattan.Text;
         description = "The Detective's undercover drink of choice. He never could stomach gin...";
         color = "#ff3300";
         boozepwr = 50;
@@ -3840,7 +3841,7 @@ public partial class datum_reagent_consumable_ethanol_manhattan_proj
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:953
     public datum_reagent_consumable_ethanol_manhattan_proj()
     {
-        name = "Manhattan Project";
+        name = Tt.datum_reagent_consumable_ethanol_manhattan_proj.Text;
         description = "A scientist's drink of choice, for pondering ways to blow up the station.";
         color = "#FF3300";
         boozepwr = 60;
@@ -3858,7 +3859,7 @@ public partial class datum_reagent_consumable_ethanol_whiskeysoda : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:967
     public datum_reagent_consumable_ethanol_whiskeysoda()
     {
-        name = "Whiskey Soda";
+        name = Tt.datum_reagent_consumable_ethanol_whiskeysoda.Text;
         description = "For the more refined griffon.";
         color = "#ffcc33";
         boozepwr = 40;
@@ -3876,7 +3877,7 @@ public partial class datum_reagent_consumable_ethanol_antifreeze
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:977
     public datum_reagent_consumable_ethanol_antifreeze()
     {
-        name = "Anti-freeze";
+        name = Tt.datum_reagent_consumable_ethanol_antifreeze.Text;
         description = "The ultimate refreshment. Not what it sounds like.";
         color = "#30f0f8";
         boozepwr = 35;
@@ -3894,7 +3895,7 @@ public partial class datum_reagent_consumable_ethanol_barefoot
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:991
     public datum_reagent_consumable_ethanol_barefoot()
     {
-        name = "Barefoot";
+        name = Tt.datum_reagent_consumable_ethanol_barefoot.Text;
         description = "Barefoot and pregnant.";
         color = "#fc5acc";
         boozepwr = 30;
@@ -3912,7 +3913,7 @@ public partial class datum_reagent_consumable_ethanol_snowwhite : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1009
     public datum_reagent_consumable_ethanol_snowwhite()
     {
-        name = "Snow White";
+        name = Tt.datum_reagent_consumable_ethanol_snowwhite.Text;
         description = "A cold refreshment.";
         color = "#FFFFFF";
         boozepwr = 20;
@@ -3930,7 +3931,7 @@ public partial class datum_reagent_consumable_ethanol_demonsblood
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1019
     public datum_reagent_consumable_ethanol_demonsblood()
     {
-        name = "Demon's Blood";
+        name = Tt.datum_reagent_consumable_ethanol_demonsblood.Text;
         description = "AHHHH!!!!";
         color = "#820000";
         boozepwr = 75;
@@ -3955,7 +3956,7 @@ public partial class datum_reagent_consumable_ethanol_devilskiss
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1057
     public datum_reagent_consumable_ethanol_devilskiss()
     {
-        name = "Devil's Kiss";
+        name = Tt.datum_reagent_consumable_ethanol_devilskiss.Text;
         description = "Creepy time!";
         color = "#A68310";
         boozepwr = 70;
@@ -3973,7 +3974,7 @@ public partial class datum_reagent_consumable_ethanol_vodkatonic : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1102
     public datum_reagent_consumable_ethanol_vodkatonic()
     {
-        name = "Vodka and Tonic";
+        name = Tt.datum_reagent_consumable_ethanol_vodkatonic.Text;
         description = "For when a gin and tonic isn't Russian enough.";
         color = "#0064C8";
         boozepwr = 40;
@@ -3991,7 +3992,7 @@ public partial class datum_reagent_consumable_ethanol_ginfizz : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1112
     public datum_reagent_consumable_ethanol_ginfizz()
     {
-        name = "Gin Fizz";
+        name = Tt.datum_reagent_consumable_ethanol_ginfizz.Text;
         description = "Refreshingly lemony, deliciously dry.";
         color = "#ffffcc";
         boozepwr = 25;
@@ -4009,7 +4010,7 @@ public partial class datum_reagent_consumable_ethanol_bahama_mama : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1122
     public datum_reagent_consumable_ethanol_bahama_mama()
     {
-        name = "Bahama Mama";
+        name = Tt.datum_reagent_consumable_ethanol_bahama_mama.Text;
         description = "A tropical cocktail with a complex blend of flavors.";
         color = "#FF7F3B";
         boozepwr = 35;
@@ -4027,7 +4028,7 @@ public partial class datum_reagent_consumable_ethanol_singulo
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1132
     public datum_reagent_consumable_ethanol_singulo()
     {
-        name = "Singulo";
+        name = Tt.datum_reagent_consumable_ethanol_singulo.Text;
         description = "A blue-space beverage!";
         color = "#2E6671";
         boozepwr = 35;
@@ -4052,7 +4053,7 @@ public partial class datum_reagent_consumable_ethanol_sbiten
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1166
     public datum_reagent_consumable_ethanol_sbiten()
     {
-        name = "Sbiten";
+        name = Tt.datum_reagent_consumable_ethanol_sbiten.Text;
         description = "A spicy Vodka! Might be a little hot for the little guys!";
         color = "#d8d5ae";
         boozepwr = 70;
@@ -4070,7 +4071,7 @@ public partial class datum_reagent_consumable_ethanol_red_mead : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1180
     public datum_reagent_consumable_ethanol_red_mead()
     {
-        name = "Red Mead";
+        name = Tt.datum_reagent_consumable_ethanol_red_mead.Text;
         description = "The true Viking drink! Even though it has a strange red color.";
         color = "#C73C00";
         boozepwr = 31;
@@ -4088,7 +4089,7 @@ public partial class datum_reagent_consumable_ethanol_mead : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1190
     public datum_reagent_consumable_ethanol_mead()
     {
-        name = "Mead";
+        name = Tt.datum_reagent_consumable_ethanol_mead.Text;
         description = "A Viking drink, though a cheap one.";
         color = "#e0c058";
         nutriment_factor = 1;
@@ -4107,7 +4108,7 @@ public partial class datum_reagent_consumable_ethanol_iced_beer
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1201
     public datum_reagent_consumable_ethanol_iced_beer()
     {
-        name = "Iced Beer";
+        name = Tt.datum_reagent_consumable_ethanol_iced_beer.Text;
         description = "A beer which is so cold the air around it freezes.";
         color = "#664300";
         boozepwr = 15;
@@ -4124,7 +4125,7 @@ public partial class datum_reagent_consumable_ethanol_grog : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1214
     public datum_reagent_consumable_ethanol_grog()
     {
-        name = "Grog";
+        name = Tt.datum_reagent_consumable_ethanol_grog.Text;
         description = "Watered-down rum, Nanotrasen approves!";
         color = "#e0e058";
         boozepwr = 1;
@@ -4141,7 +4142,7 @@ public partial class datum_reagent_consumable_ethanol_aloe : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1223
     public datum_reagent_consumable_ethanol_aloe()
     {
-        name = "Aloe";
+        name = Tt.datum_reagent_consumable_ethanol_aloe.Text;
         description = "So very, very, very good.";
         color = "#f8f800";
         boozepwr = 30;
@@ -4160,7 +4161,7 @@ public partial class datum_reagent_consumable_ethanol_andalusia : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1235
     public datum_reagent_consumable_ethanol_andalusia()
     {
-        name = "Andalusia";
+        name = Tt.datum_reagent_consumable_ethanol_andalusia.Text;
         description = "A nice, strangely named drink.";
         color = "#c8f860";
         boozepwr = 45;
@@ -4178,7 +4179,7 @@ public partial class datum_reagent_consumable_ethanol_alliescocktail : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1245
     public datum_reagent_consumable_ethanol_alliescocktail()
     {
-        name = "Allies Cocktail";
+        name = Tt.datum_reagent_consumable_ethanol_alliescocktail.Text;
         description = "A drink made from your allies. Not as sweet as those made from your enemies.";
         color = "#60f8f8";
         boozepwr = 50;
@@ -4197,7 +4198,7 @@ public partial class datum_reagent_consumable_ethanol_acid_spit : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1256
     public datum_reagent_consumable_ethanol_acid_spit()
     {
-        name = "Acid Spit";
+        name = Tt.datum_reagent_consumable_ethanol_acid_spit.Text;
         description = "A drink for the daring, can be deadly if incorrectly prepared!";
         color = "#365000";
         boozepwr = 70;
@@ -4215,7 +4216,7 @@ public partial class datum_reagent_consumable_ethanol_amasec : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1266
     public datum_reagent_consumable_ethanol_amasec()
     {
-        name = "Amasec";
+        name = Tt.datum_reagent_consumable_ethanol_amasec.Text;
         description = "Official drink of the Nanotrasen Gun-Club!";
         color = "#e0e058";
         boozepwr = 45;
@@ -4233,7 +4234,7 @@ public partial class datum_reagent_consumable_ethanol_changelingsting
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1276
     public datum_reagent_consumable_ethanol_changelingsting()
     {
-        name = "Changeling Sting";
+        name = Tt.datum_reagent_consumable_ethanol_changelingsting.Text;
         description = "You take a tiny sip and feel a burning sensation...";
         color = "#2E6671";
         boozepwr = 50;
@@ -4251,7 +4252,7 @@ public partial class datum_reagent_consumable_ethanol_irishcarbomb : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1291
     public datum_reagent_consumable_ethanol_irishcarbomb()
     {
-        name = "Irish Car Bomb";
+        name = Tt.datum_reagent_consumable_ethanol_irishcarbomb.Text;
         description = "Mmm, tastes like the free Irish state.";
         color = "#2E6671";
         boozepwr = 25;
@@ -4269,7 +4270,7 @@ public partial class datum_reagent_consumable_ethanol_syndicatebomb
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1301
     public datum_reagent_consumable_ethanol_syndicatebomb()
     {
-        name = "Syndicate Bomb";
+        name = Tt.datum_reagent_consumable_ethanol_syndicatebomb.Text;
         description = "Tastes like terrorism!";
         color = "#2E6671";
         boozepwr = 90;
@@ -4287,7 +4288,7 @@ public partial class datum_reagent_consumable_ethanol_hiveminderaser : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1316
     public datum_reagent_consumable_ethanol_hiveminderaser()
     {
-        name = "Hivemind Eraser";
+        name = Tt.datum_reagent_consumable_ethanol_hiveminderaser.Text;
         description = "A vessel of pure flavor.";
         color = "#FF80FC";
         boozepwr = 40;
@@ -4305,7 +4306,7 @@ public partial class datum_reagent_consumable_ethanol_erikasurprise : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1326
     public datum_reagent_consumable_ethanol_erikasurprise()
     {
-        name = "Erika Surprise";
+        name = Tt.datum_reagent_consumable_ethanol_erikasurprise.Text;
         description = "The surprise is, it's green!";
         color = "#2E6671";
         boozepwr = 35;
@@ -4323,7 +4324,7 @@ public partial class datum_reagent_consumable_ethanol_driestmartini : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1336
     public datum_reagent_consumable_ethanol_driestmartini()
     {
-        name = "Driest Martini";
+        name = Tt.datum_reagent_consumable_ethanol_driestmartini.Text;
         description = "Only for the experienced. You think you see sand floating in the glass.";
         nutriment_factor = 1;
         color = "#2E6671";
@@ -4342,7 +4343,7 @@ public partial class datum_reagent_consumable_ethanol_bananahonk
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1347
     public datum_reagent_consumable_ethanol_bananahonk()
     {
-        name = "Banana Honk";
+        name = Tt.datum_reagent_consumable_ethanol_bananahonk.Text;
         description = "A drink from Clown Heaven.";
         nutriment_factor = 1;
         color = "#FFFF91";
@@ -4361,7 +4362,7 @@ public partial class datum_reagent_consumable_ethanol_silencer
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1366
     public datum_reagent_consumable_ethanol_silencer()
     {
-        name = "Silencer";
+        name = Tt.datum_reagent_consumable_ethanol_silencer.Text;
         description = "A drink from Mime Heaven.";
         nutriment_factor = 2;
         color = "#a8a8a8";
@@ -4380,7 +4381,7 @@ public partial class datum_reagent_consumable_ethanol_drunkenblumpkin : datum_re
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1385
     public datum_reagent_consumable_ethanol_drunkenblumpkin()
     {
-        name = "Drunken Blumpkin";
+        name = Tt.datum_reagent_consumable_ethanol_drunkenblumpkin.Text;
         description = "A weird mix of whiskey and blumpkin juice.";
         color = "#1EA0FF";
         boozepwr = 30;
@@ -4398,7 +4399,7 @@ public partial class datum_reagent_consumable_ethanol_whiskey_sour : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1395
     public datum_reagent_consumable_ethanol_whiskey_sour()
     {
-        name = "Whiskey Sour";
+        name = Tt.datum_reagent_consumable_ethanol_whiskey_sour.Text;
         description = "Lemon juice/whiskey/sugar mixture. Moderate alcohol content.";
         color = "#ffc931";
         boozepwr = 35;
@@ -4414,7 +4415,7 @@ public partial class datum_reagent_consumable_ethanol_hcider : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1403
     public datum_reagent_consumable_ethanol_hcider()
     {
-        name = "Hard Cider";
+        name = Tt.datum_reagent_consumable_ethanol_hcider.Text;
         description = "Apple juice, for adults.";
         color = "#CD6839";
         nutriment_factor = 1;
@@ -4433,7 +4434,7 @@ public partial class datum_reagent_consumable_ethanol_fetching_fizz
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1414
     public datum_reagent_consumable_ethanol_fetching_fizz()
     {
-        name = "Fetching Fizz";
+        name = Tt.datum_reagent_consumable_ethanol_fetching_fizz.Text;
         description = "Whiskey sour/iron/uranium mixture resulting in a highly magnetic slurry. Mild alcohol content.";
         color = "#ff5b0f";
         boozepwr = 10;
@@ -4452,7 +4453,7 @@ public partial class datum_reagent_consumable_ethanol_hearty_punch
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1432
     public datum_reagent_consumable_ethanol_hearty_punch()
     {
-        name = "Hearty Punch";
+        name = Tt.datum_reagent_consumable_ethanol_hearty_punch.Text;
         description = "Brave bull/syndicate bomb/absinthe mixture resulting in an energizing beverage. Mild alcohol content.";
         color = "#8c0000";
         boozepwr = 90;
@@ -4471,7 +4472,7 @@ public partial class datum_reagent_consumable_ethanol_bacchus_blessing : datum_r
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1454
     public datum_reagent_consumable_ethanol_bacchus_blessing()
     {
-        name = "Bacchus' Blessing";
+        name = Tt.datum_reagent_consumable_ethanol_bacchus_blessing.Text;
         description = "Unidentifiable mixture. Unmeasurably high alcohol content.";
         color = "#331303";
         boozepwr = 300;
@@ -4488,7 +4489,7 @@ public partial class datum_reagent_consumable_ethanol_atomicbomb
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1463
     public datum_reagent_consumable_ethanol_atomicbomb()
     {
-        name = "Atomic Bomb";
+        name = Tt.datum_reagent_consumable_ethanol_atomicbomb.Text;
         description = "Nuclear proliferation never tasted so good.";
         color = "#666300";
         boozepwr = 0;
@@ -4507,7 +4508,7 @@ public partial class datum_reagent_consumable_ethanol_gargle_blaster
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1489
     public datum_reagent_consumable_ethanol_gargle_blaster()
     {
-        name = "Pan-Galactic Gargle Blaster";
+        name = Tt.datum_reagent_consumable_ethanol_gargle_blaster.Text;
         description = "Whoah, this stuff looks volatile!";
         color = "#9cc8b4";
         boozepwr = 0;
@@ -4525,7 +4526,7 @@ public partial class datum_reagent_consumable_ethanol_neurotoxin
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1514
     public datum_reagent_consumable_ethanol_neurotoxin()
     {
-        name = "Neurotoxin";
+        name = Tt.datum_reagent_consumable_ethanol_neurotoxin.Text;
         description = "A strong neurotoxin that puts the patient into a death-like state.";
         color = "#2E2E61";
         boozepwr = 50;
@@ -4544,7 +4545,7 @@ public partial class datum_reagent_consumable_ethanol_hippies_delight
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1561
     public datum_reagent_consumable_ethanol_hippies_delight()
     {
-        name = "Hippie's Delight";
+        name = Tt.datum_reagent_consumable_ethanol_hippies_delight.Text;
         description = "You just don't get it maaaan.";
         color = "#b16e8b";
         nutriment_factor = 0;
@@ -4564,7 +4565,7 @@ public partial class datum_reagent_consumable_ethanol_eggnog : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1605
     public datum_reagent_consumable_ethanol_eggnog()
     {
-        name = "Eggnog";
+        name = Tt.datum_reagent_consumable_ethanol_eggnog.Text;
         description = "For enjoying the most wonderful time of the year.";
         color = "#ffe2ad";
         nutriment_factor = 2;
@@ -4583,7 +4584,7 @@ public partial class datum_reagent_consumable_ethanol_dreadnog : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1616
     public datum_reagent_consumable_ethanol_dreadnog()
     {
-        name = "Dreadnog";
+        name = Tt.datum_reagent_consumable_ethanol_dreadnog.Text;
         description = "For suffering during a period of joy.";
         color = "#f7ffad";
         nutriment_factor = 0.6f;
@@ -4602,7 +4603,7 @@ public partial class datum_reagent_consumable_ethanol_narsour
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1627
     public datum_reagent_consumable_ethanol_narsour()
     {
-        name = "Nar'Sour";
+        name = Tt.datum_reagent_consumable_ethanol_narsour.Text;
         description = "Side effects include self-mutilation and hoarding plasteel.";
         color = "#7D1717";
         boozepwr = 10;
@@ -4620,7 +4621,7 @@ public partial class datum_reagent_consumable_ethanol_triple_sec : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1642
     public datum_reagent_consumable_ethanol_triple_sec()
     {
-        name = "Triple Sec";
+        name = Tt.datum_reagent_consumable_ethanol_triple_sec.Text;
         description = "A sweet and vibrant orange liqueur.";
         color = "#ffcc66";
         boozepwr = 30;
@@ -4637,7 +4638,7 @@ public partial class datum_reagent_consumable_ethanol_creme_de_menthe : datum_re
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1651
     public datum_reagent_consumable_ethanol_creme_de_menthe()
     {
-        name = "Creme de Menthe";
+        name = Tt.datum_reagent_consumable_ethanol_creme_de_menthe.Text;
         description = "A minty liqueur excellent for refreshing, cool drinks.";
         color = "#467446";
         boozepwr = 20;
@@ -4654,7 +4655,7 @@ public partial class datum_reagent_consumable_ethanol_creme_de_cacao : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1660
     public datum_reagent_consumable_ethanol_creme_de_cacao()
     {
-        name = "Creme de Cacao";
+        name = Tt.datum_reagent_consumable_ethanol_creme_de_cacao.Text;
         description = "A chocolatey liqueur excellent for adding dessert notes to beverages and bribing sororities.";
         color = "#350900";
         boozepwr = 20;
@@ -4671,7 +4672,7 @@ public partial class datum_reagent_consumable_ethanol_creme_de_coconut : datum_r
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1669
     public datum_reagent_consumable_ethanol_creme_de_coconut()
     {
-        name = "Creme de Coconut";
+        name = Tt.datum_reagent_consumable_ethanol_creme_de_coconut.Text;
         description = "A coconut liqueur for smooth, creamy, tropical drinks.";
         color = "#F7F0D0";
         boozepwr = 20;
@@ -4688,7 +4689,7 @@ public partial class datum_reagent_consumable_ethanol_quadruple_sec
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1678
     public datum_reagent_consumable_ethanol_quadruple_sec()
     {
-        name = "Quadruple Sec";
+        name = Tt.datum_reagent_consumable_ethanol_quadruple_sec.Text;
         description = "Kicks just as hard as licking the power cell on a baton, but tastier.";
         color = "#cc0000";
         boozepwr = 35;
@@ -4706,7 +4707,7 @@ public partial class datum_reagent_consumable_ethanol_quintuple_sec
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1697
     public datum_reagent_consumable_ethanol_quintuple_sec()
     {
-        name = "Quintuple Sec";
+        name = Tt.datum_reagent_consumable_ethanol_quintuple_sec.Text;
         description = "Law, Order, Alcohol, and Police Brutality distilled into one single elixir of JUSTICE.";
         color = "#ff3300";
         boozepwr = 55;
@@ -4724,7 +4725,7 @@ public partial class datum_reagent_consumable_ethanol_grasshopper : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1718
     public datum_reagent_consumable_ethanol_grasshopper()
     {
-        name = "Grasshopper";
+        name = Tt.datum_reagent_consumable_ethanol_grasshopper.Text;
         description = "A fresh and sweet dessert shooter. Difficult to look manly while drinking this.";
         color = "#00ff00";
         boozepwr = 15;
@@ -4742,7 +4743,7 @@ public partial class datum_reagent_consumable_ethanol_stinger : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1728
     public datum_reagent_consumable_ethanol_stinger()
     {
-        name = "Stinger";
+        name = Tt.datum_reagent_consumable_ethanol_stinger.Text;
         description = "A snappy way to end the day.";
         color = "#ccff99";
         boozepwr = 55;
@@ -4760,7 +4761,7 @@ public partial class datum_reagent_consumable_ethanol_bastion_bourbon
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1738
     public datum_reagent_consumable_ethanol_bastion_bourbon()
     {
-        name = "Bastion Bourbon";
+        name = Tt.datum_reagent_consumable_ethanol_bastion_bourbon.Text;
         description = "Soothing hot herbal brew with restorative properties. Hints of citrus and berry flavors.";
         color = "#00FFFF";
         boozepwr = 30;
@@ -4781,7 +4782,7 @@ public partial class datum_reagent_consumable_ethanol_squirt_cider
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1782
     public datum_reagent_consumable_ethanol_squirt_cider()
     {
-        name = "Squirt Cider";
+        name = Tt.datum_reagent_consumable_ethanol_squirt_cider.Text;
         description = "Fermented squirt extract with a nose of stale bread and ocean water. Whatever a squirt is.";
         color = "#FF0000";
         boozepwr = 40;
@@ -4799,7 +4800,7 @@ public partial class datum_reagent_consumable_ethanol_fringe_weaver : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1796
     public datum_reagent_consumable_ethanol_fringe_weaver()
     {
-        name = "Fringe Weaver";
+        name = Tt.datum_reagent_consumable_ethanol_fringe_weaver.Text;
         description = "Bubbly, classy, and undoubtedly strong - a Glitch City classic.";
         color = "#FFEAC4";
         boozepwr = 90;
@@ -4817,7 +4818,7 @@ public partial class datum_reagent_consumable_ethanol_sugar_rush
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1806
     public datum_reagent_consumable_ethanol_sugar_rush()
     {
-        name = "Sugar Rush";
+        name = Tt.datum_reagent_consumable_ethanol_sugar_rush.Text;
         description = "Sweet, light, and fruity - as girly as it gets.";
         color = "#FF226C";
         boozepwr = 10;
@@ -4836,7 +4837,7 @@ public partial class datum_reagent_consumable_ethanol_crevice_spike
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1821
     public datum_reagent_consumable_ethanol_crevice_spike()
     {
-        name = "Crevice Spike";
+        name = Tt.datum_reagent_consumable_ethanol_crevice_spike.Text;
         description = "Sour, bitter, and smashingly sobering.";
         color = "#5BD231";
         boozepwr = -10;
@@ -4854,7 +4855,7 @@ public partial class datum_reagent_consumable_ethanol_sake : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1835
     public datum_reagent_consumable_ethanol_sake()
     {
-        name = "Sake";
+        name = Tt.datum_reagent_consumable_ethanol_sake.Text;
         description = "A sweet rice wine of questionable legality and extreme potency.";
         color = "#DDDDDD";
         boozepwr = 70;
@@ -4872,7 +4873,7 @@ public partial class datum_reagent_consumable_ethanol_peppermint_patty
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1845
     public datum_reagent_consumable_ethanol_peppermint_patty()
     {
-        name = "Peppermint Patty";
+        name = Tt.datum_reagent_consumable_ethanol_peppermint_patty.Text;
         description = "This lightly alcoholic drink combines the benefits of menthol and cocoa.";
         color = "#45ca7a";
         taste_description = "mint and chocolate";
@@ -4892,7 +4893,7 @@ public partial class datum_reagent_consumable_ethanol_alexander
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1860
     public datum_reagent_consumable_ethanol_alexander()
     {
-        name = "Alexander";
+        name = Tt.datum_reagent_consumable_ethanol_alexander.Text;
         description = "Named after a Greek hero, this mix is said to embolden a user's shield as if they were in a phalanx.";
         color = "#F5E9D3";
         boozepwr = 50;
@@ -4910,7 +4911,7 @@ public partial class datum_reagent_consumable_ethanol_amaretto_alexander : datum
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1896
     public datum_reagent_consumable_ethanol_amaretto_alexander()
     {
-        name = "Amaretto Alexander";
+        name = Tt.datum_reagent_consumable_ethanol_amaretto_alexander.Text;
         description = "A weaker version of the Alexander, what it lacks in strength it makes up for in flavor.";
         color = "#DBD5AE";
         boozepwr = 35;
@@ -4928,7 +4929,7 @@ public partial class datum_reagent_consumable_ethanol_sidecar : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1906
     public datum_reagent_consumable_ethanol_sidecar()
     {
-        name = "Sidecar";
+        name = Tt.datum_reagent_consumable_ethanol_sidecar.Text;
         description = "The one ride you'll gladly give up the wheel for.";
         color = "#FFC55B";
         boozepwr = 45;
@@ -4947,7 +4948,7 @@ public partial class datum_reagent_consumable_ethanol_between_the_sheets
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1917
     public datum_reagent_consumable_ethanol_between_the_sheets()
     {
-        name = "Between the Sheets";
+        name = Tt.datum_reagent_consumable_ethanol_between_the_sheets.Text;
         description = "A provocatively named classic. Funny enough, doctors recommend drinking it before taking a nap while underneath bedsheets.";
         color = "#F4C35A";
         boozepwr = 55;
@@ -4966,7 +4967,7 @@ public partial class datum_reagent_consumable_ethanol_kamikaze : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1953
     public datum_reagent_consumable_ethanol_kamikaze()
     {
-        name = "Kamikaze";
+        name = Tt.datum_reagent_consumable_ethanol_kamikaze.Text;
         description = "Divinely windy.";
         color = "#EEF191";
         boozepwr = 35;
@@ -4984,7 +4985,7 @@ public partial class datum_reagent_consumable_ethanol_mojito : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1963
     public datum_reagent_consumable_ethanol_mojito()
     {
-        name = "Mojito";
+        name = Tt.datum_reagent_consumable_ethanol_mojito.Text;
         description = "A drink that looks as refreshing as it tastes.";
         color = "#DFFAD9";
         boozepwr = 20;
@@ -5003,7 +5004,7 @@ public partial class datum_reagent_consumable_ethanol_moscow_mule : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1974
     public datum_reagent_consumable_ethanol_moscow_mule()
     {
-        name = "Moscow Mule";
+        name = Tt.datum_reagent_consumable_ethanol_moscow_mule.Text;
         description = "A chilly drink that reminds you of the Derelict.";
         color = "#EEF1AA";
         boozepwr = 30;
@@ -5021,7 +5022,7 @@ public partial class datum_reagent_consumable_ethanol_fernet
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1984
     public datum_reagent_consumable_ethanol_fernet()
     {
-        name = "Fernet";
+        name = Tt.datum_reagent_consumable_ethanol_fernet.Text;
         description = "An incredibly bitter herbal liqueur used as a digestif.";
         color = "#1B2E24";
         boozepwr = 80;
@@ -5038,7 +5039,7 @@ public partial class datum_reagent_consumable_ethanol_fernet_cola
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2001
     public datum_reagent_consumable_ethanol_fernet_cola()
     {
-        name = "Fernet Cola";
+        name = Tt.datum_reagent_consumable_ethanol_fernet_cola.Text;
         description = "A very popular and bittersweet digestif, ideal after a heavy meal. Best served on a sawed-off cola bottle as per tradition.";
         color = "#390600";
         boozepwr = 25;
@@ -5056,7 +5057,7 @@ public partial class datum_reagent_consumable_ethanol_fanciulli
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2019
     public datum_reagent_consumable_ethanol_fanciulli()
     {
-        name = "Fanciulli";
+        name = Tt.datum_reagent_consumable_ethanol_fanciulli.Text;
         description = "What if the Manhattan cocktail ACTUALLY used a bitter herb liqueur? Helps you sober up.";
         color = "#CA933F";
         boozepwr = -10;
@@ -5075,7 +5076,7 @@ public partial class datum_reagent_consumable_ethanol_branca_menta
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2040
     public datum_reagent_consumable_ethanol_branca_menta()
     {
-        name = "Branca Menta";
+        name = Tt.datum_reagent_consumable_ethanol_branca_menta.Text;
         description = "A refreshing mixture of bitter Fernet with mint creme liqueur.";
         color = "#4B5746";
         boozepwr = 35;
@@ -5094,7 +5095,7 @@ public partial class datum_reagent_consumable_ethanol_blank_paper
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2060
     public datum_reagent_consumable_ethanol_blank_paper()
     {
-        name = "Blank Paper";
+        name = Tt.datum_reagent_consumable_ethanol_blank_paper.Text;
         description = "A bubbling glass of blank paper. Just looking at it makes you feel fresh.";
         nutriment_factor = 1;
         color = "#DCDCDC";
@@ -5116,7 +5117,7 @@ public partial class datum_reagent_consumable_ethanol_fruit_wine
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2079
     public datum_reagent_consumable_ethanol_fruit_wine()
     {
-        name = "Fruit Wine";
+        name = Tt.datum_reagent_consumable_ethanol_fruit_wine.Text;
         description = "A wine made from grown plants.";
         color = "#FFFFFF";
         boozepwr = 35;
@@ -5141,7 +5142,7 @@ public partial class datum_reagent_consumable_ethanol_champagne : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2185
     public datum_reagent_consumable_ethanol_champagne()
     {
-        name = "Champagne";
+        name = Tt.datum_reagent_consumable_ethanol_champagne.Text;
         description = "A sparkling wine known for its ability to strike fast and hard.";
         color = "#ffffc1";
         boozepwr = 40;
@@ -5159,7 +5160,7 @@ public partial class datum_reagent_consumable_ethanol_wizz_fizz
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2195
     public datum_reagent_consumable_ethanol_wizz_fizz()
     {
-        name = "Wizz Fizz";
+        name = Tt.datum_reagent_consumable_ethanol_wizz_fizz.Text;
         description = "A magical potion, fizzy and wild! However the taste, you will find, is quite mild.";
         color = "#4235d0";
         boozepwr = 50;
@@ -5177,7 +5178,7 @@ public partial class datum_reagent_consumable_ethanol_bug_spray
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2217
     public datum_reagent_consumable_ethanol_bug_spray()
     {
-        name = "Bug Spray";
+        name = Tt.datum_reagent_consumable_ethanol_bug_spray.Text;
         description = "A harsh, acrid, bitter drink, for those who need something to brace themselves.";
         color = "#33ff33";
         boozepwr = 45;
@@ -5196,7 +5197,7 @@ public partial class datum_reagent_consumable_ethanol_applejack : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2241
     public datum_reagent_consumable_ethanol_applejack()
     {
-        name = "Applejack";
+        name = Tt.datum_reagent_consumable_ethanol_applejack.Text;
         description = "The perfect beverage for when you feel the need to horse around.";
         color = "#ff6633";
         boozepwr = 20;
@@ -5213,7 +5214,7 @@ public partial class datum_reagent_consumable_ethanol_jack_rose : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2250
     public datum_reagent_consumable_ethanol_jack_rose()
     {
-        name = "Jack Rose";
+        name = Tt.datum_reagent_consumable_ethanol_jack_rose.Text;
         description = "A light cocktail perfect for sipping with a slice of pie.";
         color = "#ff6633";
         boozepwr = 15;
@@ -5231,7 +5232,7 @@ public partial class datum_reagent_consumable_ethanol_turbo
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2260
     public datum_reagent_consumable_ethanol_turbo()
     {
-        name = "Turbo";
+        name = Tt.datum_reagent_consumable_ethanol_turbo.Text;
         description = "A turbulent cocktail associated with outlaw hoverbike racing. Not for the faint of heart.";
         color = "#e94c3a";
         boozepwr = 85;
@@ -5249,7 +5250,7 @@ public partial class datum_reagent_consumable_ethanol_old_timer
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2277
     public datum_reagent_consumable_ethanol_old_timer()
     {
-        name = "Old Timer";
+        name = Tt.datum_reagent_consumable_ethanol_old_timer.Text;
         description = "An archaic potation enjoyed by old coots of all ages.";
         color = "#996835";
         boozepwr = 35;
@@ -5267,7 +5268,7 @@ public partial class datum_reagent_consumable_ethanol_rubberneck : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2304
     public datum_reagent_consumable_ethanol_rubberneck()
     {
-        name = "Rubberneck";
+        name = Tt.datum_reagent_consumable_ethanol_rubberneck.Text;
         description = "A quality rubberneck should not contain any gross natural ingredients.";
         color = "#ffe65b";
         boozepwr = 60;
@@ -5292,7 +5293,7 @@ public partial class datum_reagent_consumable_ethanol_duplex : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2315
     public datum_reagent_consumable_ethanol_duplex()
     {
-        name = "Duplex";
+        name = Tt.datum_reagent_consumable_ethanol_duplex.Text;
         description = "An inseparable combination of two fruity drinks.";
         color = "#50e5cf";
         boozepwr = 25;
@@ -5310,7 +5311,7 @@ public partial class datum_reagent_consumable_ethanol_trappist
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2325
     public datum_reagent_consumable_ethanol_trappist()
     {
-        name = "Trappist Beer";
+        name = Tt.datum_reagent_consumable_ethanol_trappist.Text;
         description = "A strong dark ale brewed by space-monks.";
         color = "#390c00";
         boozepwr = 40;
@@ -5330,7 +5331,7 @@ public partial class datum_reagent_consumable_ethanol_blazaam
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2343
     public datum_reagent_consumable_ethanol_blazaam()
     {
-        name = "Blazaam";
+        name = Tt.datum_reagent_consumable_ethanol_blazaam.Text;
         description = "A strange drink that few people seem to remember existing. Doubles as a Berenstain remover.";
         boozepwr = 70;
         quality = 5;
@@ -5345,7 +5346,7 @@ public partial class datum_reagent_consumable_ethanol_planet_cracker : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2363
     public datum_reagent_consumable_ethanol_planet_cracker()
     {
-        name = "Planet Cracker";
+        name = Tt.datum_reagent_consumable_ethanol_planet_cracker.Text;
         description = "This jubilant drink celebrates humanity's triumph over the alien menace. May be offensive to non-human crewmembers.";
         boozepwr = 50;
         quality = 5;
@@ -5360,7 +5361,7 @@ public partial class datum_reagent_consumable_ethanol_mauna_loa
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2370
     public datum_reagent_consumable_ethanol_mauna_loa()
     {
-        name = "Mauna Loa";
+        name = Tt.datum_reagent_consumable_ethanol_mauna_loa.Text;
         description = "Extremely hot; not for the faint of heart!";
         boozepwr = 40;
         color = "#fe8308";
@@ -5378,7 +5379,7 @@ public partial class datum_reagent_consumable_ethanol_painkiller : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2388
     public datum_reagent_consumable_ethanol_painkiller()
     {
-        name = "Painkiller";
+        name = Tt.datum_reagent_consumable_ethanol_painkiller.Text;
         description = "Dulls your pain. Your emotional pain, that is.";
         boozepwr = 20;
         color = "#EAD677";
@@ -5403,7 +5404,7 @@ public partial class datum_reagent_consumable_ethanol_pina_colada : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2399
     public datum_reagent_consumable_ethanol_pina_colada()
     {
-        name = "Pina Colada";
+        name = Tt.datum_reagent_consumable_ethanol_pina_colada.Text;
         description = "A fresh pineapple drink with coconut rum. Yum.";
         boozepwr = 40;
         color = "#FFF1B2";
@@ -5419,7 +5420,7 @@ public partial class datum_reagent_consumable_ethanol_pina_olivada
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2407
     public datum_reagent_consumable_ethanol_pina_olivada()
     {
-        name = "Piña Olivada";
+        name = Tt.datum_reagent_consumable_ethanol_pina_olivada.Text;
         description = "An oddly designed concoction of olive oil and pineapple juice.";
         boozepwr = 20;
         color = "#493c00";
@@ -5435,7 +5436,7 @@ public partial class datum_reagent_consumable_ethanol_pruno
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2429
     public datum_reagent_consumable_ethanol_pruno()
     {
-        name = "Pruno";
+        name = Tt.datum_reagent_consumable_ethanol_pruno.Text;
         color = "#E78108";
         description = "Fermented prison wine made from fruit, sugar, and despair. Security loves to confiscate this, which is the only kind thing Security has ever done.";
         boozepwr = 85;
@@ -5452,7 +5453,7 @@ public partial class datum_reagent_consumable_ethanol_ginger_amaretto : datum_re
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2442
     public datum_reagent_consumable_ethanol_ginger_amaretto()
     {
-        name = "Ginger Amaretto";
+        name = Tt.datum_reagent_consumable_ethanol_ginger_amaretto.Text;
         description = "A delightfully simple cocktail that pleases the senses.";
         boozepwr = 30;
         color = "#EFB42A";
@@ -5470,7 +5471,7 @@ public partial class datum_reagent_consumable_ethanol_godfather : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2452
     public datum_reagent_consumable_ethanol_godfather()
     {
-        name = "Godfather";
+        name = Tt.datum_reagent_consumable_ethanol_godfather.Text;
         description = "A rough cocktail with illegal connections.";
         boozepwr = 50;
         color = "#E68F00";
@@ -5489,7 +5490,7 @@ public partial class datum_reagent_consumable_ethanol_godmother : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2463
     public datum_reagent_consumable_ethanol_godmother()
     {
-        name = "Godmother";
+        name = Tt.datum_reagent_consumable_ethanol_godmother.Text;
         description = "A twist on a classic, liked more by mature women.";
         boozepwr = 50;
         color = "#E68F00";
@@ -5507,7 +5508,7 @@ public partial class datum_reagent_consumable_ethanol_kortara
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2473
     public datum_reagent_consumable_ethanol_kortara()
     {
-        name = "Kortara";
+        name = Tt.datum_reagent_consumable_ethanol_kortara.Text;
         description = "A sweet, milky nut-based drink enjoyed on Tizira. Frequently mixed with fruit juices and cocoa for extra refreshment.";
         boozepwr = 25;
         color = "#EEC39A";
@@ -5525,7 +5526,7 @@ public partial class datum_reagent_consumable_ethanol_sea_breeze
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2489
     public datum_reagent_consumable_ethanol_sea_breeze()
     {
-        name = "Sea Breeze";
+        name = Tt.datum_reagent_consumable_ethanol_sea_breeze.Text;
         description = "Light and refreshing with a mint and cocoa hit- like mint choc chip ice cream you can drink!";
         boozepwr = 15;
         color = "#CFFFE5";
@@ -5543,7 +5544,7 @@ public partial class datum_reagent_consumable_ethanol_white_tiziran : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2503
     public datum_reagent_consumable_ethanol_white_tiziran()
     {
-        name = "White Tiziran";
+        name = Tt.datum_reagent_consumable_ethanol_white_tiziran.Text;
         description = "A mix of vodka and kortara. The Lizard imbibes.";
         boozepwr = 50;
         color = "#A68340";
@@ -5561,7 +5562,7 @@ public partial class datum_reagent_consumable_ethanol_drunken_espatier
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2513
     public datum_reagent_consumable_ethanol_drunken_espatier()
     {
-        name = "Drunken Espatier";
+        name = Tt.datum_reagent_consumable_ethanol_drunken_espatier.Text;
         description = "Look, if you had to get into a shootout in the cold vacuum of space, you'd want to be drunk too.";
         boozepwr = 65;
         color = "#A68340";
@@ -5579,7 +5580,7 @@ public partial class datum_reagent_consumable_ethanol_protein_blend
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2535
     public datum_reagent_consumable_ethanol_protein_blend()
     {
-        name = "Protein Blend";
+        name = Tt.datum_reagent_consumable_ethanol_protein_blend.Text;
         description = "A vile blend of protein, pure grain alcohol, korta flour, and blood. Useful for bulking up, if you can keep it down.";
         boozepwr = 65;
         color = "#FF5B69";
@@ -5598,7 +5599,7 @@ public partial class datum_reagent_consumable_ethanol_mushi_kombucha : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2554
     public datum_reagent_consumable_ethanol_mushi_kombucha()
     {
-        name = "Mushi Kombucha";
+        name = Tt.datum_reagent_consumable_ethanol_mushi_kombucha.Text;
         description = "A popular summer beverage on Tizira, made from sweetened mushroom tea.";
         boozepwr = 10;
         color = "#C46400";
@@ -5616,7 +5617,7 @@ public partial class datum_reagent_consumable_ethanol_triumphal_arch
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2564
     public datum_reagent_consumable_ethanol_triumphal_arch()
     {
-        name = "Triumphal Arch";
+        name = Tt.datum_reagent_consumable_ethanol_triumphal_arch.Text;
         description = "A drink celebrating the Lizard Empire and its military victories. It's popular at bars on Unification Day.";
         boozepwr = 60;
         color = "#FFD700";
@@ -5636,7 +5637,7 @@ public partial class datum_reagent_consumable_ethanol_the_juice
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2579
     public datum_reagent_consumable_ethanol_the_juice()
     {
-        name = "The Juice";
+        name = Tt.datum_reagent_consumable_ethanol_the_juice.Text;
         description = "Woah man, this like, feels familiar to you dude.";
         color = "#4c14be";
         boozepwr = 50;
@@ -5654,7 +5655,7 @@ public partial class datum_reagent_consumable_ethanol_ritual_wine
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2601
     public datum_reagent_consumable_ethanol_ritual_wine()
     {
-        name = "Ritual Wine";
+        name = Tt.datum_reagent_consumable_ethanol_ritual_wine.Text;
         description = "The dangerous, potent, alcoholic component of ritual wine.";
         color = "#23e719";
         boozepwr = 90;
@@ -5670,7 +5671,7 @@ public partial class datum_reagent_consumable_ethanol_curacao : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2624
     public datum_reagent_consumable_ethanol_curacao()
     {
-        name = "Curaçao";
+        name = Tt.datum_reagent_consumable_ethanol_curacao.Text;
         description = "Made with laraha oranges, for an aromatic finish.";
         boozepwr = 30;
         color = "#1a5fa1";
@@ -5688,7 +5689,7 @@ public partial class datum_reagent_consumable_ethanol_navy_rum : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2634
     public datum_reagent_consumable_ethanol_navy_rum()
     {
-        name = "Navy Rum";
+        name = Tt.datum_reagent_consumable_ethanol_navy_rum.Text;
         description = "Rum as the finest sailors drink.";
         boozepwr = 90;
         color = "#d8e8f0";
@@ -5706,7 +5707,7 @@ public partial class datum_reagent_consumable_ethanol_bitters : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2644
     public datum_reagent_consumable_ethanol_bitters()
     {
-        name = "Andromeda Bitters";
+        name = Tt.datum_reagent_consumable_ethanol_bitters.Text;
         description = "A bartender's best friend, often used to lend a delicate spiciness to any drink. Produced in New Trinidad, now and forever.";
         boozepwr = 70;
         color = "#1c0000";
@@ -5724,7 +5725,7 @@ public partial class datum_reagent_consumable_ethanol_admiralty : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2654
     public datum_reagent_consumable_ethanol_admiralty()
     {
-        name = "Admiralty";
+        name = Tt.datum_reagent_consumable_ethanol_admiralty.Text;
         description = "A refined, bitter drink made with navy rum, vermouth and fernet.";
         boozepwr = 80;
         color = "#1F0001";
@@ -5742,7 +5743,7 @@ public partial class datum_reagent_consumable_ethanol_long_haul : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2664
     public datum_reagent_consumable_ethanol_long_haul()
     {
-        name = "Long Haul";
+        name = Tt.datum_reagent_consumable_ethanol_long_haul.Text;
         description = "A favourite amongst freighter pilots, unscrupulous smugglers, and nerf herders.";
         boozepwr = 20;
         color = "#003153";
@@ -5760,7 +5761,7 @@ public partial class datum_reagent_consumable_ethanol_long_john_silver : datum_r
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2674
     public datum_reagent_consumable_ethanol_long_john_silver()
     {
-        name = "Long John Silver";
+        name = Tt.datum_reagent_consumable_ethanol_long_john_silver.Text;
         description = "A long drink of navy rum, bitters, and lemonade. Particularly popular aboard the Mothic Fleet as it's light on ration credits and heavy on flavour.";
         boozepwr = 45;
         color = "#c4b35c";
@@ -5778,7 +5779,7 @@ public partial class datum_reagent_consumable_ethanol_tropical_storm : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2684
     public datum_reagent_consumable_ethanol_tropical_storm()
     {
-        name = "Tropical Storm";
+        name = Tt.datum_reagent_consumable_ethanol_tropical_storm.Text;
         description = "A taste of the Caribbean in one glass.";
         boozepwr = 25;
         color = "#00bfa3";
@@ -5796,7 +5797,7 @@ public partial class datum_reagent_consumable_ethanol_dark_and_stormy : datum_re
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2694
     public datum_reagent_consumable_ethanol_dark_and_stormy()
     {
-        name = "Dark and Stormy";
+        name = Tt.datum_reagent_consumable_ethanol_dark_and_stormy.Text;
         description = "A classic drink arriving to thunderous applause.";
         boozepwr = 30;
         color = "#8c5046";
@@ -5814,7 +5815,7 @@ public partial class datum_reagent_consumable_ethanol_salt_and_swell : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2704
     public datum_reagent_consumable_ethanol_salt_and_swell()
     {
-        name = "Salt and Swell";
+        name = Tt.datum_reagent_consumable_ethanol_salt_and_swell.Text;
         description = "A bracing sour with an interesting salty taste.";
         boozepwr = 60;
         color = "#b4abd0";
@@ -5832,7 +5833,7 @@ public partial class datum_reagent_consumable_ethanol_tiltaellen : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2714
     public datum_reagent_consumable_ethanol_tiltaellen()
     {
-        name = "Tiltällen";
+        name = Tt.datum_reagent_consumable_ethanol_tiltaellen.Text;
         description = "A lightly fermented yoghurt drink with salt and a light dash of vinegar. Has a distinct sour cheesy flavour.";
         boozepwr = 10;
         color = "#F4EFE2";
@@ -5850,7 +5851,7 @@ public partial class datum_reagent_consumable_ethanol_tich_toch : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2724
     public datum_reagent_consumable_ethanol_tich_toch()
     {
-        name = "Tich Toch";
+        name = Tt.datum_reagent_consumable_ethanol_tich_toch.Text;
         description = "A mix of Tiltällen, Töchtaüse Syrup, and vodka. It's not exactly to everyones' tastes.";
         boozepwr = 75;
         color = "#b4abd0";
@@ -5871,7 +5872,7 @@ public partial class datum_reagent_consumable_ethanol_helianthus
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2734
     public datum_reagent_consumable_ethanol_helianthus()
     {
-        name = "Helianthus";
+        name = Tt.datum_reagent_consumable_ethanol_helianthus.Text;
         description = "A dark yet radiant mixture of absinthe and hallucinogens. The choice of all true artists.";
         boozepwr = 75;
         color = "#fba914";
@@ -5889,7 +5890,7 @@ public partial class datum_reagent_consumable_ethanol_plumwine : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2751
     public datum_reagent_consumable_ethanol_plumwine()
     {
-        name = "Plum wine";
+        name = Tt.datum_reagent_consumable_ethanol_plumwine.Text;
         description = "Plums turned into wine.";
         color = "#8a0421";
         nutriment_factor = 1;
@@ -5908,7 +5909,7 @@ public partial class datum_reagent_consumable_ethanol_the_hat : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2762
     public datum_reagent_consumable_ethanol_the_hat()
     {
-        name = "The Hat";
+        name = Tt.datum_reagent_consumable_ethanol_the_hat.Text;
         description = "A fancy drink, usually served in a man's hat.";
         color = "#b90a5c";
         boozepwr = 80;
@@ -5927,7 +5928,7 @@ public partial class datum_reagent_consumable_ethanol_gin_garden
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2773
     public datum_reagent_consumable_ethanol_gin_garden()
     {
-        name = "Gin Garden";
+        name = Tt.datum_reagent_consumable_ethanol_gin_garden.Text;
         description = "Excellent cooling alcoholic drink with not so ordinary taste.";
         boozepwr = 20;
         color = "#6cd87a";
@@ -5946,7 +5947,7 @@ public partial class datum_reagent_consumable_ethanol_wine_voltaic
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2788
     public datum_reagent_consumable_ethanol_wine_voltaic()
     {
-        name = "Voltaic Yellow Wine";
+        name = Tt.datum_reagent_consumable_ethanol_wine_voltaic.Text;
         description = "Electrically charged wine. Recharges ethereals, but also nontoxic.";
         boozepwr = 30;
         color = "#FFAA00";
@@ -5963,7 +5964,7 @@ public partial class datum_reagent_consumable_ethanol_telepole
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2807
     public datum_reagent_consumable_ethanol_telepole()
     {
-        name = "Telepole";
+        name = Tt.datum_reagent_consumable_ethanol_telepole.Text;
         description = "A grounding rod in the form of a drink. Recharges ethereals, and gives temporary shock resistance.";
         boozepwr = 50;
         color = "#b300ff";
@@ -5988,7 +5989,7 @@ public partial class datum_reagent_consumable_ethanol_pod_tesla
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2828
     public datum_reagent_consumable_ethanol_pod_tesla()
     {
-        name = "Pod Tesla";
+        name = Tt.datum_reagent_consumable_ethanol_pod_tesla.Text;
         description = "Ride the lightning!  Recharges ethereals, suppresses phobias, and gives strong temporary shock resistance.";
         boozepwr = 80;
         color = "#00fbff";
@@ -6006,7 +6007,7 @@ public partial class datum_reagent_consumable_ethanol_rice_beer : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2857
     public datum_reagent_consumable_ethanol_rice_beer()
     {
-        name = "Rice Beer";
+        name = Tt.datum_reagent_consumable_ethanol_rice_beer.Text;
         description = "A light, rice-based lagered beer popular on Mars. Considered a hate crime against Bavarians under the Reinheitsgebot Act of 1516.";
         boozepwr = 5;
         color = "#664300";
@@ -6024,7 +6025,7 @@ public partial class datum_reagent_consumable_ethanol_shochu : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2867
     public datum_reagent_consumable_ethanol_shochu()
     {
-        name = "Shochu";
+        name = Tt.datum_reagent_consumable_ethanol_shochu.Text;
         description = "Also known as soju or baijiu, this drink is made from fermented rice, much like sake, but at a generally higher proof making it more similar to a true spirit.";
         boozepwr = 45;
         color = "#DDDDDD";
@@ -6042,7 +6043,7 @@ public partial class datum_reagent_consumable_ethanol_yuyake : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2877
     public datum_reagent_consumable_ethanol_yuyake()
     {
-        name = "Yūyake";
+        name = Tt.datum_reagent_consumable_ethanol_yuyake.Text;
         description = "A sweet melon liqueur from Japan. Considered a relic of the 1980s by most, it has some niche use in cocktail making, in part due to its bright red colour.";
         boozepwr = 40;
         color = "#F54040";
@@ -6060,7 +6061,7 @@ public partial class datum_reagent_consumable_ethanol_coconut_rum : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2887
     public datum_reagent_consumable_ethanol_coconut_rum()
     {
-        name = "Coconut Rum";
+        name = Tt.datum_reagent_consumable_ethanol_coconut_rum.Text;
         description = "The distilled essence of the beach. Tastes like bleach-blonde hair and suncream.";
         boozepwr = 21;
         color = "#e4f2f5";
@@ -6078,7 +6079,7 @@ public partial class datum_reagent_consumable_ethanol_yuyakita : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2898
     public datum_reagent_consumable_ethanol_yuyakita()
     {
-        name = "Yūyakita";
+        name = Tt.datum_reagent_consumable_ethanol_yuyakita.Text;
         description = "A hell unleashed upon the world by an unnamed patron.";
         boozepwr = 40;
         color = "#e43414";
@@ -6096,7 +6097,7 @@ public partial class datum_reagent_consumable_ethanol_saibasan : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2908
     public datum_reagent_consumable_ethanol_saibasan()
     {
-        name = "Saibāsan";
+        name = Tt.datum_reagent_consumable_ethanol_saibasan.Text;
         description = "A drink glorifying Cybersun's enduring business.";
         boozepwr = 20;
         color = "#f25100";
@@ -6114,7 +6115,7 @@ public partial class datum_reagent_consumable_ethanol_banzai_ti : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2918
     public datum_reagent_consumable_ethanol_banzai_ti()
     {
-        name = "Banzai-Tī";
+        name = Tt.datum_reagent_consumable_ethanol_banzai_ti.Text;
         description = "A variation on the Long Island Iced Tea, made with yuyake for an alternative flavour that's hard to place.";
         boozepwr = 40;
         color = "#fd3b00";
@@ -6132,7 +6133,7 @@ public partial class datum_reagent_consumable_ethanol_sanraizusoda : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2928
     public datum_reagent_consumable_ethanol_sanraizusoda()
     {
-        name = "Sanraizusōda";
+        name = Tt.datum_reagent_consumable_ethanol_sanraizusoda.Text;
         description = "It's a melon cream soda, except with alcohol- what's not to love? Well... possibly the hangovers.";
         boozepwr = 6;
         color = "#f37d7b";
@@ -6150,7 +6151,7 @@ public partial class datum_reagent_consumable_ethanol_kumicho : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2938
     public datum_reagent_consumable_ethanol_kumicho()
     {
-        name = "Kumichō";
+        name = Tt.datum_reagent_consumable_ethanol_kumicho.Text;
         description = "A new take on a classic cocktail, the Kumicho takes the Godfather formula and adds shochu for an Asian twist.";
         boozepwr = 62;
         color = "#b87456";
@@ -6168,7 +6169,7 @@ public partial class datum_reagent_consumable_ethanol_red_planet : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2948
     public datum_reagent_consumable_ethanol_red_planet()
     {
-        name = "Red Planet";
+        name = Tt.datum_reagent_consumable_ethanol_red_planet.Text;
         description = "Made in celebration of the Martian Concession, the Red Planet is based on the classic El Presidente, and is as patriotic as it is bright crimson.";
         boozepwr = 45;
         color = "#ac4948";
@@ -6186,7 +6187,7 @@ public partial class datum_reagent_consumable_ethanol_amaterasu : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2958
     public datum_reagent_consumable_ethanol_amaterasu()
     {
-        name = "Amaterasu";
+        name = Tt.datum_reagent_consumable_ethanol_amaterasu.Text;
         description = "Named for Amaterasu, the Shinto Goddess of the Sun, this cocktail embodies radiance- or something like that, anyway.";
         boozepwr = 54;
         color = "#e43414";
@@ -6204,7 +6205,7 @@ public partial class datum_reagent_consumable_ethanol_nekomimosa : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2968
     public datum_reagent_consumable_ethanol_nekomimosa()
     {
-        name = "Nekomimosa";
+        name = Tt.datum_reagent_consumable_ethanol_nekomimosa.Text;
         description = "An overly sweet cocktail, made with melon liqueur, melon juice, and champagne (which contains no melon, unfortunately).";
         boozepwr = 17;
         color = "#FF0C8D";
@@ -6222,7 +6223,7 @@ public partial class datum_reagent_consumable_ethanol_sentai_quencha : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2978
     public datum_reagent_consumable_ethanol_sentai_quencha()
     {
-        name = "Sentai Quencha";
+        name = Tt.datum_reagent_consumable_ethanol_sentai_quencha.Text;
         description = "Based on the galaxy-famous \"Kyūkyoku no Ninja Pawā Sentai\", the Sentai Quencha is a favourite at anime conventions and weeb bars.";
         boozepwr = 28;
         color = "#00ffa6";
@@ -6240,7 +6241,7 @@ public partial class datum_reagent_consumable_ethanol_bosozoku : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2988
     public datum_reagent_consumable_ethanol_bosozoku()
     {
-        name = "Bōsōzoku";
+        name = Tt.datum_reagent_consumable_ethanol_bosozoku.Text;
         description = "A simple summer drink from Mars, made from a 1:1 mix of rice beer and lemonade.";
         boozepwr = 6;
         color = "#d7d84f";
@@ -6258,7 +6259,7 @@ public partial class datum_reagent_consumable_ethanol_ersatzche : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2998
     public datum_reagent_consumable_ethanol_ersatzche()
     {
-        name = "Ersatzche";
+        name = Tt.datum_reagent_consumable_ethanol_ersatzche.Text;
         description = "Sweet, bitter, spicy- that's a great combination.";
         boozepwr = 6;
         color = "#bc6a2b";
@@ -6276,7 +6277,7 @@ public partial class datum_reagent_consumable_ethanol_red_city_am : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3008
     public datum_reagent_consumable_ethanol_red_city_am()
     {
-        name = "Red City AM";
+        name = Tt.datum_reagent_consumable_ethanol_red_city_am.Text;
         description = "A breakfast drink from New Osaka, for when you really need to get drunk at 9:30 in the morning in more socially acceptable manner than drinking bagwine on the bullet train. Not that you should drink this on the bullet train either.";
         boozepwr = 5;
         color = "#ef0903";
@@ -6294,7 +6295,7 @@ public partial class datum_reagent_consumable_ethanol_kings_ransom : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3018
     public datum_reagent_consumable_ethanol_kings_ransom()
     {
-        name = "King's Ransom";
+        name = Tt.datum_reagent_consumable_ethanol_kings_ransom.Text;
         description = "A stiff, bitter drink with an odd name and odder recipe.";
         boozepwr = 26;
         color = "#bd2e20";
@@ -6312,7 +6313,7 @@ public partial class datum_reagent_consumable_ethanol_four_bit : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3028
     public datum_reagent_consumable_ethanol_four_bit()
     {
-        name = "Four Bit";
+        name = Tt.datum_reagent_consumable_ethanol_four_bit.Text;
         description = "A drink to power your typing hands.";
         boozepwr = 26;
         color = "#c4b000";
@@ -6330,7 +6331,7 @@ public partial class datum_reagent_consumable_ethanol_white_hawaiian : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3038
     public datum_reagent_consumable_ethanol_white_hawaiian()
     {
-        name = "White Hawaiian";
+        name = Tt.datum_reagent_consumable_ethanol_white_hawaiian.Text;
         description = "A take on the classic White Russian, subbing out the classics for some tropical flavours.";
         boozepwr = 16;
         color = "#ffffeb";
@@ -6348,7 +6349,7 @@ public partial class datum_reagent_consumable_ethanol_maui_sunrise : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3048
     public datum_reagent_consumable_ethanol_maui_sunrise()
     {
-        name = "Maui Sunrise";
+        name = Tt.datum_reagent_consumable_ethanol_maui_sunrise.Text;
         description = "Behind this drink's red facade lurks a sharp, complex flavour.";
         boozepwr = 15;
         color = "#f1922b";
@@ -6366,7 +6367,7 @@ public partial class datum_reagent_consumable_ethanol_imperial_mai_tai : datum_r
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3058
     public datum_reagent_consumable_ethanol_imperial_mai_tai()
     {
-        name = "Imperial Mai Tai";
+        name = Tt.datum_reagent_consumable_ethanol_imperial_mai_tai.Text;
         description = "For when orgeat is in short supply, do as the spacers do- make do and mend.";
         boozepwr = 52;
         color = "#cf7d61";
@@ -6384,7 +6385,7 @@ public partial class datum_reagent_consumable_ethanol_konococo_rumtini : datum_r
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3068
     public datum_reagent_consumable_ethanol_konococo_rumtini()
     {
-        name = "Konococo Rumtini";
+        name = Tt.datum_reagent_consumable_ethanol_konococo_rumtini.Text;
         description = "Coconut rum, coffee liqueur, and espresso- an odd combination, to be sure, but a welcomed one.";
         boozepwr = 20;
         color = "#421711";
@@ -6409,7 +6410,7 @@ public partial class datum_reagent_consumable_ethanol_blue_hawaiian : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3079
     public datum_reagent_consumable_ethanol_blue_hawaiian()
     {
-        name = "Blue Hawaiian";
+        name = Tt.datum_reagent_consumable_ethanol_blue_hawaiian.Text;
         description = "Sweet, sharp and coconutty.";
         boozepwr = 30;
         color = "#295875";
@@ -6427,7 +6428,7 @@ public partial class datum_reagent_consumable_ethanol_boston_sour : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3089
     public datum_reagent_consumable_ethanol_boston_sour()
     {
-        name = "Boston Sour";
+        name = Tt.datum_reagent_consumable_ethanol_boston_sour.Text;
         description = "Whiskey sour texturally elevated by an egg white.";
         boozepwr = 35;
         color = "#ddc28b";
@@ -6445,7 +6446,7 @@ public partial class datum_reagent_consumable_ethanol_star : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3099
     public datum_reagent_consumable_ethanol_star()
     {
-        name = "Star";
+        name = Tt.datum_reagent_consumable_ethanol_star.Text;
         description = "A blend of applejack and vermouth accented with bitters.";
         boozepwr = 40;
         color = "#e5a654";
@@ -6463,7 +6464,7 @@ public partial class datum_reagent_consumable_ethanol_old_fashioned : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3109
     public datum_reagent_consumable_ethanol_old_fashioned()
     {
-        name = "Old Fashioned";
+        name = Tt.datum_reagent_consumable_ethanol_old_fashioned.Text;
         description = "By some measures the first cocktail, made by flavoring a hard spirit with sugar and bitters, with the spirit in question most often being whiskey in modern times.";
         boozepwr = 60;
         color = "#b4a287";
@@ -6482,7 +6483,7 @@ public partial class datum_reagent_consumable_ethanol_sazerac : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3120
     public datum_reagent_consumable_ethanol_sazerac()
     {
-        name = "Sazerac";
+        name = Tt.datum_reagent_consumable_ethanol_sazerac.Text;
         description = "Whiskey made aromatic by absinthe and creole bitters.";
         boozepwr = 65;
         color = "#f43f69";
@@ -6501,7 +6502,7 @@ public partial class datum_reagent_consumable_ethanol_amaretto_sour : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3131
     public datum_reagent_consumable_ethanol_amaretto_sour()
     {
-        name = "Amaretto Sour";
+        name = Tt.datum_reagent_consumable_ethanol_amaretto_sour.Text;
         description = "A sour made with sweet amaretto.";
         boozepwr = 15;
         color = "#ddc28b";
@@ -6520,7 +6521,7 @@ public partial class datum_reagent_consumable_ethanol_ramos_gin_fizz : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3142
     public datum_reagent_consumable_ethanol_ramos_gin_fizz()
     {
-        name = "Ramos Gin Fizz";
+        name = Tt.datum_reagent_consumable_ethanol_ramos_gin_fizz.Text;
         description = "A complex twist on the concept of a gin fizz, adding cream and egg white along side lemon juice for an incomparable textural experience. In this version, the drink's signature usage of orange blossom water is replaced with a drop of orange liqueur.";
         boozepwr = 35;
         color = "#f9e7c2";
@@ -6538,7 +6539,7 @@ public partial class datum_reagent_consumable_ethanol_french_75 : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3152
     public datum_reagent_consumable_ethanol_french_75()
     {
-        name = "French 75";
+        name = Tt.datum_reagent_consumable_ethanol_french_75.Text;
         description = "A sophisticated cocktail made by strengthening champagne with gin, then flavoring with lemon juice and sugar.";
         boozepwr = 35;
         color = "#ffffc1";
@@ -6557,7 +6558,7 @@ public partial class datum_reagent_consumable_ethanol_sangria : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3163
     public datum_reagent_consumable_ethanol_sangria()
     {
-        name = "Sangria";
+        name = Tt.datum_reagent_consumable_ethanol_sangria.Text;
         description = "A blood-red wine punch strengthened with liquor and sweetened with as much chopped fruit as one can get their hands on.";
         boozepwr = 20;
         color = "#c4383b";
@@ -6575,7 +6576,7 @@ public partial class datum_reagent_consumable_ethanol_suffering_bastard
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3173
     public datum_reagent_consumable_ethanol_suffering_bastard()
     {
-        name = "Suffering Bastard";
+        name = Tt.datum_reagent_consumable_ethanol_suffering_bastard.Text;
         description = "A tiki style hangover cure made from ginger beer, spirits, and bitters.";
         boozepwr = 20;
         color = "#e8ca78";
@@ -6593,7 +6594,7 @@ public partial class datum_reagent_consumable_ethanol_blue_blazer
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3190
     public datum_reagent_consumable_ethanol_blue_blazer()
     {
-        name = "Blue Blazer";
+        name = Tt.datum_reagent_consumable_ethanol_blue_blazer.Text;
         description = "The signature drink of a legendary bartender from the 19th century. While remembered for how he innovated the art of bartending, at the end of the day this drink is really just warmed and sweetened whiskey.";
         boozepwr = 25;
         color = "#b5949b";
@@ -6611,7 +6612,7 @@ public partial class datum_reagent_consumable_ethanol_hot_toddy
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3204
     public datum_reagent_consumable_ethanol_hot_toddy()
     {
-        name = "Hot Toddy";
+        name = Tt.datum_reagent_consumable_ethanol_hot_toddy.Text;
         description = "A warmed blend of spirits, sugar, and spices. While the concept is ancient, this preparation with cognac and refined sugar is a bit more modern.";
         boozepwr = 25;
         color = "#f2d2b4";
@@ -6630,7 +6631,7 @@ public partial class datum_reagent_consumable_ethanol_tizirian_sour : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3219
     public datum_reagent_consumable_ethanol_tizirian_sour()
     {
-        name = "Tizirian Sour";
+        name = Tt.datum_reagent_consumable_ethanol_tizirian_sour.Text;
         description = "A twist on a trinidad sour, using korta nectar in place of orgeat. Despite the name, it was invented by a martian barkeep.";
         boozepwr = 35;
         color = "#9b4b3a";
@@ -6648,7 +6649,7 @@ public partial class datum_reagent_consumable_ethanol_daiquiri : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3229
     public datum_reagent_consumable_ethanol_daiquiri()
     {
-        name = "Daiquiri";
+        name = Tt.datum_reagent_consumable_ethanol_daiquiri.Text;
         description = "In some ways the ultimate tropical cocktail, very few rum drinks are not in some way a descendant of this classic.";
         boozepwr = 35;
         color = "#b6d3a6";
@@ -6666,7 +6667,7 @@ public partial class datum_reagent_consumable_ethanol_flip_cocktail
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3239
     public datum_reagent_consumable_ethanol_flip_cocktail()
     {
-        name = "Flip Cocktail";
+        name = Tt.datum_reagent_consumable_ethanol_flip_cocktail.Text;
         description = "A simplified and modernized adaptation of a much older drink that predates the Cocktail. While the older version used ale and was heated before it was drunk, this version is chilled. Really, the main similarity is the use of a whole egg.";
         boozepwr = 30;
         color = "#dddfca";
@@ -6684,7 +6685,7 @@ public partial class datum_reagent_consumable_ethanol_aperitivo
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3254
     public datum_reagent_consumable_ethanol_aperitivo()
     {
-        name = "Aperitivo Liqueur";
+        name = Tt.datum_reagent_consumable_ethanol_aperitivo.Text;
         description = "An aggressively bittersweet liqueur flavored with cinchona bark and other botanicals. Perfect for stimulating one's appetite or fighting off malaria.";
         boozepwr = 40;
         color = "#bf1038";
@@ -6701,7 +6702,7 @@ public partial class datum_reagent_consumable_ethanol_herbal_liqueur : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3268
     public datum_reagent_consumable_ethanol_herbal_liqueur()
     {
-        name = "Herbal Liqueur";
+        name = Tt.datum_reagent_consumable_ethanol_herbal_liqueur.Text;
         description = "A liqueur made with a wide variety of herbs and spices, infused into spirit through both distillation and maceration. So many, in fact, that trying to pick them out by scent and taste seems nearly impossible...";
         boozepwr = 75;
         color = "#95be7d";
@@ -6720,7 +6721,7 @@ public partial class datum_reagent_consumable_ethanol_maraschino : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3279
     public datum_reagent_consumable_ethanol_maraschino()
     {
-        name = "Maraschino Liqueur";
+        name = Tt.datum_reagent_consumable_ethanol_maraschino.Text;
         description = "A classic sweet liqueur made from the fruits, leaves, and even branches of sour cherries. Surprisingly, it doesn't actually taste much like cherry.";
         boozepwr = 50;
         color = "#DDDDDD";
@@ -6737,7 +6738,7 @@ public partial class datum_reagent_consumable_ethanol_bartenders_handshake
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3288
     public datum_reagent_consumable_ethanol_bartenders_handshake()
     {
-        name = "Bartender's Handshake";
+        name = Tt.datum_reagent_consumable_ethanol_bartenders_handshake.Text;
         description = "A tradition of somewhat inconsistent providence, possibly linked to an obscure challenge-coin-based marketing scheme, this drink is a way for bartenders to greet and test each other's mettle via a drink that only a fellow barkeep could appreciate. While there are nearly as many versions of this drink as there are bars, this version tests one's palate by combining two of the most bitter ingredients you're likely to find in a bar.";
         boozepwr = 50;
         color = "#270101";
@@ -6755,7 +6756,7 @@ public partial class datum_reagent_consumable_ethanol_brandy_crusta : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3307
     public datum_reagent_consumable_ethanol_brandy_crusta()
     {
-        name = "Brandy Crusta";
+        name = Tt.datum_reagent_consumable_ethanol_brandy_crusta.Text;
         description = "The far more gussied-up ancestor of the Sidecar, this heavily garnished cocktail is the grandparent of many essential drinks served today.";
         boozepwr = 30;
         color = "#f8c51c";
@@ -6773,7 +6774,7 @@ public partial class datum_reagent_consumable_ethanol_casino : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3317
     public datum_reagent_consumable_ethanol_casino()
     {
-        name = "Casino";
+        name = Tt.datum_reagent_consumable_ethanol_casino.Text;
         description = "A gin-heavy classic. Juniper is tempered by scant amounts of citrus and sweetened with liqueur.";
         boozepwr = 45;
         color = "#fdee65";
@@ -6791,7 +6792,7 @@ public partial class datum_reagent_consumable_ethanol_garibaldi
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3327
     public datum_reagent_consumable_ethanol_garibaldi()
     {
-        name = "Garibaldi";
+        name = Tt.datum_reagent_consumable_ethanol_garibaldi.Text;
         description = "Named for the 19th-century Italian general, the red-orange color scheme of this drink mimics the shirts of those who followed him into battles all across the world.";
         boozepwr = 15;
         color = "#f77e2e";
@@ -6810,7 +6811,7 @@ public partial class datum_reagent_consumable_ethanol_improved_whiskey : datum_r
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3344
     public datum_reagent_consumable_ethanol_improved_whiskey()
     {
-        name = "Improved Whiskey Cocktail";
+        name = Tt.datum_reagent_consumable_ethanol_improved_whiskey.Text;
         description = "The Classic Whiskey cocktail improved by the addition of absinthe and maraschino, as well as swapping the typical orange peel garnish for lemon.";
         boozepwr = 65;
         color = "#b8a385";
@@ -6829,7 +6830,7 @@ public partial class datum_reagent_consumable_ethanol_jungle_bird : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3355
     public datum_reagent_consumable_ethanol_jungle_bird()
     {
-        name = "Jungle Bird";
+        name = Tt.datum_reagent_consumable_ethanol_jungle_bird.Text;
         description = "This late-tiki concoction leverages the brilliant combination of bitter liqueur and pineapple juice to make a remarkably well-balanced cocktail.";
         boozepwr = 25;
         color = "#da8370";
@@ -6854,7 +6855,7 @@ public partial class datum_reagent_consumable_ethanol_last_word
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3366
     public datum_reagent_consumable_ethanol_last_word()
     {
-        name = "Last Word";
+        name = Tt.datum_reagent_consumable_ethanol_last_word.Text;
         description = "Despite being invented at the turn of the 20th century, this drink fell into obscurity until the cocktail renaissance of the beginning of the 21st, where it then went on to dominate bars and inspire countless twists upon its formula.";
         boozepwr = 50;
         color = "#dddfcaff";
@@ -6872,7 +6873,7 @@ public partial class datum_reagent_consumable_ethanol_mary_pickford : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3387
     public datum_reagent_consumable_ethanol_mary_pickford()
     {
-        name = "Mary Pickford";
+        name = Tt.datum_reagent_consumable_ethanol_mary_pickford.Text;
         description = "Named after an early 20th-century film star, this cocktail takes a rum and pineapple flavor profile and presents it in a classier and more elegant form than one would typically expect.";
         boozepwr = 35;
         color = "#f7b7a7ff";
@@ -6890,7 +6891,7 @@ public partial class datum_reagent_consumable_ethanol_negroni
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3397
     public datum_reagent_consumable_ethanol_negroni()
     {
-        name = "Negroni";
+        name = Tt.datum_reagent_consumable_ethanol_negroni.Text;
         description = "An iconic Italian aperitif, its simple intensity crowns it as perhaps the ultimate bitter cocktail. Supposedly it was named after an Italian count who wanted a stronger version of a spritz and asked his bartender to replace soda with gin.";
         boozepwr = 50;
         color = "#cf0e00ff";
@@ -6909,7 +6910,7 @@ public partial class datum_reagent_consumable_ethanol_nuclear_daiquiri : datum_r
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3412
     public datum_reagent_consumable_ethanol_nuclear_daiquiri()
     {
-        name = "Nuclear daiquiri";
+        name = Tt.datum_reagent_consumable_ethanol_nuclear_daiquiri.Text;
         description = "Overproof, funky, pot still rum and herbal liqueur takes the simple elegance of a Cuban daiquiri and turns it on its head.";
         boozepwr = 65;
         color = "#22cc22";
@@ -6927,7 +6928,7 @@ public partial class datum_reagent_consumable_ethanol_nuclear_daiquiri_thermo
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3422
     public datum_reagent_consumable_ethanol_nuclear_daiquiri_thermo()
     {
-        name = "Thermonuclear Daiquiri";
+        name = Tt.datum_reagent_consumable_ethanol_nuclear_daiquiri_thermo.Text;
         description = "A drink for those who enjoy the gnarlier things in life, like high-ester rums and Cobalt 60.";
         boozepwr = 80;
         color = "#00dd00";
@@ -6945,7 +6946,7 @@ public partial class datum_reagent_consumable_ethanol_poets_dream
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3446
     public datum_reagent_consumable_ethanol_poets_dream()
     {
-        name = "Poet's Dream";
+        name = Tt.datum_reagent_consumable_ethanol_poets_dream.Text;
         description = "This cocktail takes a classic martini base and twists it into a deliciously sweet and herbal mode. Nanotrasen regulations state not to drink this too soon before sleep, or risk 'oneiric encroachment,' whatever that means.";
         boozepwr = 50;
         color = "#d4b14f";
@@ -6963,7 +6964,7 @@ public partial class datum_reagent_consumable_ethanol_pousse_cafe : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3464
     public datum_reagent_consumable_ethanol_pousse_cafe()
     {
-        name = "Pousse Cafe";
+        name = Tt.datum_reagent_consumable_ethanol_pousse_cafe.Text;
         description = "An aesthetically beautiful cocktail made from the careful and meticulous layering of various liquors. Extremely annoying to make.";
         boozepwr = 50;
         color = "#93cf33";
@@ -6982,7 +6983,7 @@ public partial class datum_reagent_consumable_ethanol_spritz
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3475
     public datum_reagent_consumable_ethanol_spritz()
     {
-        name = "Spritz";
+        name = Tt.datum_reagent_consumable_ethanol_spritz.Text;
         description = "This bittersweet and refreshing aperitif brings to mind the beautiful summer sunsets of venice.";
         boozepwr = 20;
         color = "#ee714b";
@@ -7001,7 +7002,7 @@ public partial class datum_reagent_consumable_ethanol_vieux_carre : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3490
     public datum_reagent_consumable_ethanol_vieux_carre()
     {
-        name = "Vieux Carré";
+        name = Tt.datum_reagent_consumable_ethanol_vieux_carre.Text;
         description = "One of the best of many great cocktails to come out of New Orleans, this drink does honor to that city's French Quarter both in name and in taste.";
         boozepwr = 60;
         color = "#b43110";
@@ -7019,7 +7020,7 @@ public partial class datum_reagent_consumable_ethanol_mouthwash
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3500
     public datum_reagent_consumable_ethanol_mouthwash()
     {
-        name = "Mouthwash";
+        name = Tt.datum_reagent_consumable_ethanol_mouthwash.Text;
         description = "A minty, slightly foamy liquid. It seems to be more sugar than alcohol in content, and smells kind of like ice drake's breath.";
         boozepwr = 14;
         color = "#10b486";
@@ -7036,7 +7037,7 @@ public partial class datum_reagent_consumable_ethanol_mouthwash_strong
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3513
     public datum_reagent_consumable_ethanol_mouthwash_strong()
     {
-        name = "Strong Mouthwash";
+        name = Tt.datum_reagent_consumable_ethanol_mouthwash_strong.Text;
         description = "A minty, slightly foamy liquid. As strong as it might be, it won't actually clean your teeth. And no matter how sweet it is, it will leave bitterness in your mouth.";
         boozepwr = 30;
         color = "#10b4ac";
@@ -7053,7 +7054,7 @@ public partial class datum_reagent_consumable_ethanol_frosty_dorf : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3528
     public datum_reagent_consumable_ethanol_frosty_dorf()
     {
-        name = "Frosty Dorf";
+        name = Tt.datum_reagent_consumable_ethanol_frosty_dorf.Text;
         description = "Herbal variant of the dwarven classic. Makes you feel like digging a mountain keep.";
         boozepwr = 75;
         color = "#A1C89A";
@@ -7070,7 +7071,7 @@ public partial class datum_reagent_consumable_ethanol_stone_cold_stout
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3537
     public datum_reagent_consumable_ethanol_stone_cold_stout()
     {
-        name = "Stone Cold Stout";
+        name = Tt.datum_reagent_consumable_ethanol_stone_cold_stout.Text;
         description = "Stone-cold drink, challenging even for seasoned drinkers. If you can survive it, you can take on anything.";
         boozepwr = 100;
         color = "#9DDCFA";
@@ -7087,7 +7088,7 @@ public partial class datum_reagent_consumable_ethanol_ramp_rager
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3556
     public datum_reagent_consumable_ethanol_ramp_rager()
     {
-        name = "Ramp Rager";
+        name = Tt.datum_reagent_consumable_ethanol_ramp_rager.Text;
         description = "Furiously bubbling drink, capable of making people go berserk. An invitation for a bar fight.";
         boozepwr = 65;
         color = "#1D789B";
@@ -7111,7 +7112,7 @@ public partial class datum_reagent_consumable_ethanol_sea_lantern : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3597
     public datum_reagent_consumable_ethanol_sea_lantern()
     {
-        name = "Sea Lantern";
+        name = Tt.datum_reagent_consumable_ethanol_sea_lantern.Text;
         description = "Layered drink using fonarstolbe's unique properties. May it guide you away from harm, in these trying times.";
         boozepwr = 35;
         color = "#9FE7EC";
@@ -7128,7 +7129,7 @@ public partial class datum_reagent_consumable_ethanol_icegrave
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3606
     public datum_reagent_consumable_ethanol_icegrave()
     {
-        name = "Ice Grave";
+        name = Tt.datum_reagent_consumable_ethanol_icegrave.Text;
         description = "A very, very cold drink, almost thorny to the touch. Like ice magic in liquid form.";
         boozepwr = 40;
         color = "#443EAC";
@@ -7145,7 +7146,7 @@ public partial class datum_reagent_consumable_ethanol_bitters_soda
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1467
     public datum_reagent_consumable_ethanol_bitters_soda()
     {
-        name = "Bitters and Soda";
+        name = Tt.datum_reagent_consumable_ethanol_bitters_soda.Text;
         description = "A simple beverage of soda water flavored with aromatic bitters. Soothes upset stomachs.";
         boozepwr = 0;
         color = "#f1c1b3";
@@ -7163,7 +7164,7 @@ public partial class datum_reagent_consumable_orangejuice
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:2
     public datum_reagent_consumable_orangejuice()
     {
-        name = "Orange Juice";
+        name = Tt.datum_reagent_consumable_orangejuice.Text;
         description = "Both delicious AND rich in Vitamin C, what more do you need?";
         color = "#E78108";
         taste_description = "oranges";
@@ -7181,7 +7182,7 @@ public partial class datum_reagent_consumable_tomatojuice
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:18
     public datum_reagent_consumable_tomatojuice()
     {
-        name = "Tomato Juice";
+        name = Tt.datum_reagent_consumable_tomatojuice.Text;
         description = "Tomatoes made into juice. What a waste of big, juicy tomatoes, huh?";
         color = "#731008";
         taste_description = "tomatoes";
@@ -7198,7 +7199,7 @@ public partial class datum_reagent_consumable_limejuice
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:33
     public datum_reagent_consumable_limejuice()
     {
-        name = "Lime Juice";
+        name = Tt.datum_reagent_consumable_limejuice.Text;
         description = "The sweet-sour juice of limes.";
         color = "#a6f19a";
         taste_description = "unbearable sourness";
@@ -7216,7 +7217,7 @@ public partial class datum_reagent_consumable_carrotjuice
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:49
     public datum_reagent_consumable_carrotjuice()
     {
-        name = "Carrot Juice";
+        name = Tt.datum_reagent_consumable_carrotjuice.Text;
         description = "It is just like a carrot but without crunching.";
         color = "#973800";
         taste_description = "carrots";
@@ -7232,7 +7233,7 @@ public partial class datum_reagent_consumable_berryjuice : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:71
     public datum_reagent_consumable_berryjuice()
     {
-        name = "Berry Juice";
+        name = Tt.datum_reagent_consumable_berryjuice.Text;
         description = "A delicious blend of several different kinds of berries.";
         color = "#863333";
         taste_description = "berries";
@@ -7248,7 +7249,7 @@ public partial class datum_reagent_consumable_applejuice : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:79
     public datum_reagent_consumable_applejuice()
     {
-        name = "Apple Juice";
+        name = Tt.datum_reagent_consumable_applejuice.Text;
         description = "The sweet juice of an apple, fit for all ages.";
         color = "#fff06b";
         taste_description = "apples";
@@ -7263,7 +7264,7 @@ public partial class datum_reagent_consumable_poisonberryjuice
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:86
     public datum_reagent_consumable_poisonberryjuice()
     {
-        name = "Poison Berry Juice";
+        name = Tt.datum_reagent_consumable_poisonberryjuice.Text;
         description = "A tasty juice blended from various kinds of very deadly and toxic berries.";
         color = "#792b49";
         taste_description = "berries";
@@ -7279,7 +7280,7 @@ public partial class datum_reagent_consumable_watermelonjuice : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:99
     public datum_reagent_consumable_watermelonjuice()
     {
-        name = "Watermelon Juice";
+        name = Tt.datum_reagent_consumable_watermelonjuice.Text;
         description = "Delicious juice made from watermelon.";
         color = "#af5e5e";
         taste_description = "juicy watermelon";
@@ -7295,7 +7296,7 @@ public partial class datum_reagent_consumable_lemonjuice : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:107
     public datum_reagent_consumable_lemonjuice()
     {
-        name = "Lemon Juice";
+        name = Tt.datum_reagent_consumable_lemonjuice.Text;
         description = "This juice is VERY sour.";
         color = "#ebeb9e";
         taste_description = "sourness";
@@ -7313,7 +7314,7 @@ public partial class datum_reagent_consumable_banana
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:117
     public datum_reagent_consumable_banana()
     {
-        name = "Banana Juice";
+        name = Tt.datum_reagent_consumable_banana.Text;
         description = "The raw essence of a banana. HONK";
         color = "#FFFCB9";
         taste_description = "banana";
@@ -7329,7 +7330,7 @@ public partial class datum_reagent_consumable_nothing
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:132
     public datum_reagent_consumable_nothing()
     {
-        name = "Nothing";
+        name = Tt.datum_reagent_consumable_nothing.Text;
         description = "Absolutely nothing.";
         taste_description = "nothing";
         chemical_flags = 16;
@@ -7344,7 +7345,7 @@ public partial class datum_reagent_consumable_laughter
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:150
     public datum_reagent_consumable_laughter()
     {
-        name = "Laughter";
+        name = Tt.datum_reagent_consumable_laughter.Text;
         description = "Some say that this is the best medicine, but recent studies have proven that to be untrue.";
         metabolization_rate = 1E+31f;
         color = "#FF4DD2";
@@ -7361,7 +7362,7 @@ public partial class datum_reagent_consumable_superlaughter
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:164
     public datum_reagent_consumable_superlaughter()
     {
-        name = "Super Laughter";
+        name = Tt.datum_reagent_consumable_superlaughter.Text;
         description = "Funny until you're the one laughing.";
         metabolization_rate = 0.3f;
         color = "#FF4DD2";
@@ -7378,7 +7379,7 @@ public partial class datum_reagent_consumable_potato_juice : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:180
     public datum_reagent_consumable_potato_juice()
     {
-        name = "Potato Juice";
+        name = Tt.datum_reagent_consumable_potato_juice.Text;
         description = "Juice of the potato. Bleh.";
         nutriment_factor = 2;
         color = "#E8A856";
@@ -7395,7 +7396,7 @@ public partial class datum_reagent_consumable_pickle
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:189
     public datum_reagent_consumable_pickle()
     {
-        name = "Pickle Juice";
+        name = Tt.datum_reagent_consumable_pickle.Text;
         description = "More accurately, this is the brine the pickle was floating in";
         nutriment_factor = 2;
         color = "#cde65e";
@@ -7412,7 +7413,7 @@ public partial class datum_reagent_consumable_grapejuice : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:205
     public datum_reagent_consumable_grapejuice()
     {
-        name = "Grape Juice";
+        name = Tt.datum_reagent_consumable_grapejuice.Text;
         description = "The juice of a bunch of grapes. Guaranteed non-alcoholic.";
         color = "#290029";
         taste_description = "grape soda";
@@ -7428,7 +7429,7 @@ public partial class datum_reagent_consumable_plumjuice : datum_reagent_consumab
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:213
     public datum_reagent_consumable_plumjuice()
     {
-        name = "Plum Juice";
+        name = Tt.datum_reagent_consumable_plumjuice.Text;
         description = "Refreshing and slightly acidic beverage.";
         color = "#b6062c";
         taste_description = "plums";
@@ -7444,7 +7445,7 @@ public partial class datum_reagent_consumable_milk
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:221
     public datum_reagent_consumable_milk()
     {
-        name = "Milk";
+        name = Tt.datum_reagent_consumable_milk.Text;
         description = "An opaque white liquid produced by the mammary glands of mammals.";
         color = "#DFDFDF";
         taste_description = "milk";
@@ -7462,7 +7463,7 @@ public partial class datum_reagent_consumable_milk_chocolate_milk : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1001
     public datum_reagent_consumable_milk_chocolate_milk()
     {
-        name = "Chocolate Milk";
+        name = Tt.datum_reagent_consumable_milk_chocolate_milk.Text;
         description = "Milk for cool kids.";
         color = "#7D4E29";
         quality = 2;
@@ -7479,7 +7480,7 @@ public partial class datum_reagent_consumable_soymilk
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:254
     public datum_reagent_consumable_soymilk()
     {
-        name = "Soy Milk";
+        name = Tt.datum_reagent_consumable_soymilk.Text;
         description = "An opaque white liquid made from soybeans.";
         color = "#DFDFC7";
         taste_description = "soy milk";
@@ -7496,7 +7497,7 @@ public partial class datum_reagent_consumable_cream
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:269
     public datum_reagent_consumable_cream()
     {
-        name = "Cream";
+        name = Tt.datum_reagent_consumable_cream.Text;
         description = "The fatty, still liquid part of milk. Why don't you mix this with sum scotch, eh?";
         color = "#DFD7AF";
         taste_description = "creamy milk";
@@ -7513,7 +7514,7 @@ public partial class datum_reagent_consumable_coffee
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:283
     public datum_reagent_consumable_coffee()
     {
-        name = "Coffee";
+        name = Tt.datum_reagent_consumable_coffee.Text;
         description = "Coffee is a brewed drink prepared from roasted seeds, commonly called coffee beans, of the coffee plant.";
         color = "#482000";
         nutriment_factor = 0;
@@ -7539,7 +7540,7 @@ public partial class datum_reagent_consumable_tea
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:309
     public datum_reagent_consumable_tea()
     {
-        name = "Tea";
+        name = Tt.datum_reagent_consumable_tea.Text;
         description = "Tasty black tea, it has antioxidants, it's good for you!";
         color = "#101000";
         nutriment_factor = 0;
@@ -7565,7 +7566,7 @@ public partial class datum_reagent_consumable_tea_arnold_palmer
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:372
     public datum_reagent_consumable_tea_arnold_palmer()
     {
-        name = "Arnold Palmer";
+        name = Tt.datum_reagent_consumable_tea_arnold_palmer.Text;
         description = "Encourages the patient to go golfing.";
         color = "#FFB766";
         quality = 2;
@@ -7583,7 +7584,7 @@ public partial class datum_reagent_consumable_lemonade : datum_reagent_consumabl
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:362
     public datum_reagent_consumable_lemonade()
     {
-        name = "Lemonade";
+        name = Tt.datum_reagent_consumable_lemonade.Text;
         description = "Sweet, tangy lemonade. Good for the soul.";
         color = "#FFE978";
         quality = 2;
@@ -7601,7 +7602,7 @@ public partial class datum_reagent_consumable_icecoffee
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:387
     public datum_reagent_consumable_icecoffee()
     {
-        name = "Iced Coffee";
+        name = Tt.datum_reagent_consumable_icecoffee.Text;
         description = "Coffee and ice, refreshing and cool.";
         color = "#462b15";
         nutriment_factor = 0;
@@ -7626,7 +7627,7 @@ public partial class datum_reagent_consumable_hot_ice_coffee
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:409
     public datum_reagent_consumable_hot_ice_coffee()
     {
-        name = "Hot Ice Coffee";
+        name = Tt.datum_reagent_consumable_hot_ice_coffee.Text;
         description = "Coffee with pulsing ice shards";
         color = "#462b15";
         nutriment_factor = 0;
@@ -7651,7 +7652,7 @@ public partial class datum_reagent_consumable_icetea
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:433
     public datum_reagent_consumable_icetea()
     {
-        name = "Iced Tea";
+        name = Tt.datum_reagent_consumable_icetea.Text;
         description = "No relation to a certain rap artist/actor.";
         color = "#104038";
         nutriment_factor = 0;
@@ -7675,7 +7676,7 @@ public partial class datum_reagent_consumable_space_cola
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:453
     public datum_reagent_consumable_space_cola()
     {
-        name = "Cola";
+        name = Tt.datum_reagent_consumable_space_cola.Text;
         description = "A refreshing beverage.";
         color = "#100800";
         taste_description = "cola";
@@ -7691,7 +7692,7 @@ public partial class datum_reagent_consumable_roy_rogers
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:466
     public datum_reagent_consumable_roy_rogers()
     {
-        name = "Roy Rogers";
+        name = Tt.datum_reagent_consumable_roy_rogers.Text;
         description = "A sweet fizzy drink.";
         color = "#53090B";
         quality = 3;
@@ -7708,7 +7709,7 @@ public partial class datum_reagent_consumable_nuka_cola
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:481
     public datum_reagent_consumable_nuka_cola()
     {
-        name = "Nuka Cola";
+        name = Tt.datum_reagent_consumable_nuka_cola.Text;
         description = "Cola, cola never changes.";
         color = "#100800";
         quality = 4;
@@ -7727,7 +7728,7 @@ public partial class datum_reagent_consumable_rootbeer
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:509
     public datum_reagent_consumable_rootbeer()
     {
-        name = "Root Beer";
+        name = Tt.datum_reagent_consumable_rootbeer.Text;
         description = "A delightfully bubbly root beer, filled with so much sugar that it can actually speed up the user's trigger finger.";
         color = "#181008";
         quality = 4;
@@ -7746,7 +7747,7 @@ public partial class datum_reagent_consumable_grey_bull
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:543
     public datum_reagent_consumable_grey_bull()
     {
-        name = "Grey Bull";
+        name = Tt.datum_reagent_consumable_grey_bull.Text;
         description = "Grey Bull, it gives you gloves!";
         color = "#EEFF00";
         quality = 4;
@@ -7770,7 +7771,7 @@ public partial class datum_reagent_consumable_spacemountainwind
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:568
     public datum_reagent_consumable_spacemountainwind()
     {
-        name = "SM Wind";
+        name = Tt.datum_reagent_consumable_spacemountainwind.Text;
         description = "Blows right through you like a space wind.";
         color = "#102000";
         taste_description = "sweet citrus soda";
@@ -7793,7 +7794,7 @@ public partial class datum_reagent_consumable_dr_gibb
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:584
     public datum_reagent_consumable_dr_gibb()
     {
-        name = "Dr. Gibb";
+        name = Tt.datum_reagent_consumable_dr_gibb.Text;
         description = "A delicious blend of 42 different flavours.";
         color = "#102000";
         taste_description = "cherry soda";
@@ -7809,7 +7810,7 @@ public partial class datum_reagent_consumable_space_up
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:597
     public datum_reagent_consumable_space_up()
     {
-        name = "Space-Up";
+        name = Tt.datum_reagent_consumable_space_up.Text;
         description = "Tastes like a hull breach in your mouth.";
         color = "#00FF00";
         taste_description = "cherry soda";
@@ -7825,7 +7826,7 @@ public partial class datum_reagent_consumable_lemon_lime
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:609
     public datum_reagent_consumable_lemon_lime()
     {
-        name = "Lemon Lime";
+        name = Tt.datum_reagent_consumable_lemon_lime.Text;
         description = "A tangy substance made of 0.5% natural citrus!";
         color = "#8CFF00";
         taste_description = "tangy lime and lemon soda";
@@ -7841,7 +7842,7 @@ public partial class datum_reagent_consumable_pwr_game
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:621
     public datum_reagent_consumable_pwr_game()
     {
-        name = "Pwr Game";
+        name = Tt.datum_reagent_consumable_pwr_game.Text;
         description = "The only drink with the PWR that true gamers crave.";
         color = "#9385bf";
         taste_description = "sweet and salty tang";
@@ -7857,7 +7858,7 @@ public partial class datum_reagent_consumable_shamblers
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:642
     public datum_reagent_consumable_shamblers()
     {
-        name = "Shambler's Juice";
+        name = Tt.datum_reagent_consumable_shamblers.Text;
         description = "~Shake me up some of that Shambler's Juice!~";
         color = "#f00060";
         taste_description = "carbonated metallic soda";
@@ -7873,7 +7874,7 @@ public partial class datum_reagent_consumable_sodawater
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:654
     public datum_reagent_consumable_sodawater()
     {
-        name = "Soda Water";
+        name = Tt.datum_reagent_consumable_sodawater.Text;
         description = "A can of club soda. Why not make a scotch and soda?";
         color = "#619494";
         taste_description = "carbonated water";
@@ -7889,7 +7890,7 @@ public partial class datum_reagent_consumable_tonic
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:674
     public datum_reagent_consumable_tonic()
     {
-        name = "Tonic Water";
+        name = Tt.datum_reagent_consumable_tonic.Text;
         description = "It tastes strange but at least the quinine keeps the Space Malaria at bay.";
         color = "#0064C8";
         taste_description = "tart and fresh";
@@ -7905,7 +7906,7 @@ public partial class datum_reagent_consumable_wellcheers
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:689
     public datum_reagent_consumable_wellcheers()
     {
-        name = "Wellcheers";
+        name = Tt.datum_reagent_consumable_wellcheers.Text;
         description = "A strange purple drink, smelling of saltwater. Somewhere in the distance, you hear seagulls.";
         color = "#762399";
         taste_description = "grapes and the fresh open sea";
@@ -7921,7 +7922,7 @@ public partial class datum_reagent_consumable_monkey_energy
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:711
     public datum_reagent_consumable_monkey_energy()
     {
-        name = "Monkey Energy";
+        name = Tt.datum_reagent_consumable_monkey_energy.Text;
         description = "The only drink that will make you unleash the ape.";
         color = "#f39b03";
         overdose_threshold = 60;
@@ -7945,7 +7946,7 @@ public partial class datum_reagent_consumable_ice
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:743
     public datum_reagent_consumable_ice()
     {
-        name = "Ice";
+        name = Tt.datum_reagent_consumable_ice.Text;
         description = "Frozen water, your dentist wouldn't like you chewing this.";
         color = "#619494";
         taste_description = "ice";
@@ -7962,7 +7963,7 @@ public partial class datum_reagent_consumable_soy_latte
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:757
     public datum_reagent_consumable_soy_latte()
     {
-        name = "Soy Latte";
+        name = Tt.datum_reagent_consumable_soy_latte.Text;
         description = "A nice and tasty beverage while you are reading your hippie books.";
         color = "#cc6404";
         overdose_threshold = 80;
@@ -7988,7 +7989,7 @@ public partial class datum_reagent_consumable_cafe_latte
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:785
     public datum_reagent_consumable_cafe_latte()
     {
-        name = "Cafe Latte";
+        name = Tt.datum_reagent_consumable_cafe_latte.Text;
         description = "A nice, strong and tasty beverage while you are reading.";
         color = "#cc6404";
         overdose_threshold = 80;
@@ -8014,7 +8015,7 @@ public partial class datum_reagent_consumable_doctor_delight
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:813
     public datum_reagent_consumable_doctor_delight()
     {
-        name = "The Doctor's Delight";
+        name = Tt.datum_reagent_consumable_doctor_delight.Text;
         description = "A gulp a day keeps the Medibot away! A mixture of juices that heals most damage types fairly quickly at the cost of hunger.";
         color = "#FF8CFF";
         quality = 4;
@@ -8031,7 +8032,7 @@ public partial class datum_reagent_consumable_cinderella
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:837
     public datum_reagent_consumable_cinderella()
     {
-        name = "Cinderella";
+        name = Tt.datum_reagent_consumable_cinderella.Text;
         description = "Most definitely a fruity alcohol cocktail to have while partying with your friends.";
         color = "#FF6A50";
         quality = 4;
@@ -8048,7 +8049,7 @@ public partial class datum_reagent_consumable_cherryshake : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:850
     public datum_reagent_consumable_cherryshake()
     {
-        name = "Cherry Shake";
+        name = Tt.datum_reagent_consumable_cherryshake.Text;
         description = "A cherry flavored milkshake.";
         color = "#FFB6C1";
         quality = 4;
@@ -8067,7 +8068,7 @@ public partial class datum_reagent_consumable_bluecherryshake : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:861
     public datum_reagent_consumable_bluecherryshake()
     {
-        name = "Blue Cherry Shake";
+        name = Tt.datum_reagent_consumable_bluecherryshake.Text;
         description = "An exotic milkshake.";
         color = "#00F1FF";
         quality = 4;
@@ -8085,7 +8086,7 @@ public partial class datum_reagent_consumable_vanillashake : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:871
     public datum_reagent_consumable_vanillashake()
     {
-        name = "Vanilla Shake";
+        name = Tt.datum_reagent_consumable_vanillashake.Text;
         description = "A vanilla flavored milkshake. The basics are still good.";
         color = "#E9D2B2";
         quality = 4;
@@ -8104,7 +8105,7 @@ public partial class datum_reagent_consumable_caramelshake : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:882
     public datum_reagent_consumable_caramelshake()
     {
-        name = "Caramel Shake";
+        name = Tt.datum_reagent_consumable_caramelshake.Text;
         description = "A caramel flavored milkshake. Your teeth hurt looking at it.";
         color = "#E17C00";
         quality = 3;
@@ -8123,7 +8124,7 @@ public partial class datum_reagent_consumable_choccyshake : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:893
     public datum_reagent_consumable_choccyshake()
     {
-        name = "Chocolate Shake";
+        name = Tt.datum_reagent_consumable_choccyshake.Text;
         description = "A frosty chocolate milkshake.";
         color = "#541B00";
         quality = 4;
@@ -8142,7 +8143,7 @@ public partial class datum_reagent_consumable_strawberryshake : datum_reagent_co
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:904
     public datum_reagent_consumable_strawberryshake()
     {
-        name = "Strawberry Shake";
+        name = Tt.datum_reagent_consumable_strawberryshake.Text;
         description = "A strawberry milkshake.";
         color = "#ff7b7b";
         quality = 4;
@@ -8161,7 +8162,7 @@ public partial class datum_reagent_consumable_bananashake : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:915
     public datum_reagent_consumable_bananashake()
     {
-        name = "Banana Shake";
+        name = Tt.datum_reagent_consumable_bananashake.Text;
         description = "A banana milkshake. Stuff that clowns drink at their honkday parties.";
         color = "#f2d554";
         quality = 4;
@@ -8180,7 +8181,7 @@ public partial class datum_reagent_consumable_pumpkin_latte
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:926
     public datum_reagent_consumable_pumpkin_latte()
     {
-        name = "Pumpkin Latte";
+        name = Tt.datum_reagent_consumable_pumpkin_latte.Text;
         description = "A mix of pumpkin juice and coffee.";
         color = "#F4A460";
         overdose_threshold = 80;
@@ -8206,7 +8207,7 @@ public partial class datum_reagent_consumable_gibbfloats : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:954
     public datum_reagent_consumable_gibbfloats()
     {
-        name = "Gibb Floats";
+        name = Tt.datum_reagent_consumable_gibbfloats.Text;
         description = "Ice cream on top of a Dr. Gibb glass.";
         color = "#B22222";
         quality = 2;
@@ -8224,7 +8225,7 @@ public partial class datum_reagent_consumable_pumpkinjuice : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:964
     public datum_reagent_consumable_pumpkinjuice()
     {
-        name = "Pumpkin Juice";
+        name = Tt.datum_reagent_consumable_pumpkinjuice.Text;
         description = "Juiced from real pumpkin.";
         color = "#FFA500";
         taste_description = "pumpkin";
@@ -8240,7 +8241,7 @@ public partial class datum_reagent_consumable_blumpkinjuice : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:972
     public datum_reagent_consumable_blumpkinjuice()
     {
-        name = "Blumpkin Juice";
+        name = Tt.datum_reagent_consumable_blumpkinjuice.Text;
         description = "Juiced from real blumpkin.";
         color = "#00BFFF";
         taste_description = "a mouthful of pool water";
@@ -8256,7 +8257,7 @@ public partial class datum_reagent_consumable_triple_citrus : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:980
     public datum_reagent_consumable_triple_citrus()
     {
-        name = "Triple Citrus";
+        name = Tt.datum_reagent_consumable_triple_citrus.Text;
         description = "A solution.";
         color = "#EEFF00";
         quality = 2;
@@ -8273,7 +8274,7 @@ public partial class datum_reagent_consumable_grape_soda
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:989
     public datum_reagent_consumable_grape_soda()
     {
-        name = "Grape Soda";
+        name = Tt.datum_reagent_consumable_grape_soda.Text;
         description = "Beloved by children and teetotalers.";
         color = "#E6CDFF";
         taste_description = "grape soda";
@@ -8289,7 +8290,7 @@ public partial class datum_reagent_consumable_hot_coco
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1010
     public datum_reagent_consumable_hot_coco()
     {
-        name = "Hot Coco";
+        name = Tt.datum_reagent_consumable_hot_coco.Text;
         description = "Made with love! And coco beans.";
         nutriment_factor = 4;
         color = "#3b240e";
@@ -8306,7 +8307,7 @@ public partial class datum_reagent_consumable_italian_coco
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1028
     public datum_reagent_consumable_italian_coco()
     {
-        name = "Italian Hot Chocolate";
+        name = Tt.datum_reagent_consumable_italian_coco.Text;
         description = "Made with love! You can just imagine a happy Nonna from the smell.";
         nutriment_factor = 8;
         color = "#57372A";
@@ -8324,7 +8325,7 @@ public partial class datum_reagent_consumable_menthol
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1042
     public datum_reagent_consumable_menthol()
     {
-        name = "Menthol";
+        name = Tt.datum_reagent_consumable_menthol.Text;
         description = "Alleviates coughing symptoms one might have.";
         color = "#80AF9C";
         taste_description = "mint";
@@ -8341,7 +8342,7 @@ public partial class datum_reagent_consumable_grenadine
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1055
     public datum_reagent_consumable_grenadine()
     {
-        name = "Grenadine";
+        name = Tt.datum_reagent_consumable_grenadine.Text;
         description = "Not cherry flavored!";
         color = "#EA1D26";
         taste_description = "sweet pomegranates";
@@ -8357,7 +8358,7 @@ public partial class datum_reagent_consumable_parsnipjuice : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1075
     public datum_reagent_consumable_parsnipjuice()
     {
-        name = "Parsnip Juice";
+        name = Tt.datum_reagent_consumable_parsnipjuice.Text;
         description = "Why...";
         color = "#FFA500";
         taste_description = "parsnip";
@@ -8373,7 +8374,7 @@ public partial class datum_reagent_consumable_pineapplejuice : datum_reagent_con
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1083
     public datum_reagent_consumable_pineapplejuice()
     {
-        name = "Pineapple Juice";
+        name = Tt.datum_reagent_consumable_pineapplejuice.Text;
         description = "Tart, tropical, and hotly debated.";
         color = "#F7D435";
         taste_description = "pineapple";
@@ -8390,7 +8391,7 @@ public partial class datum_reagent_consumable_peachjuice : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1092
     public datum_reagent_consumable_peachjuice()
     {
-        name = "Peach Juice";
+        name = Tt.datum_reagent_consumable_peachjuice.Text;
         description = "Just peachy.";
         color = "#E78108";
         taste_description = "peaches";
@@ -8406,7 +8407,7 @@ public partial class datum_reagent_consumable_cream_soda
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1100
     public datum_reagent_consumable_cream_soda()
     {
-        name = "Cream Soda";
+        name = Tt.datum_reagent_consumable_cream_soda.Text;
         description = "A classic space-American vanilla flavored soft drink.";
         color = "#dcb137";
         quality = 4;
@@ -8423,7 +8424,7 @@ public partial class datum_reagent_consumable_sol_dry
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1113
     public datum_reagent_consumable_sol_dry()
     {
-        name = "Sol Dry";
+        name = Tt.datum_reagent_consumable_sol_dry.Text;
         description = "A soothing, mellow drink made from ginger.";
         color = "#f7d26a";
         quality = 2;
@@ -8440,7 +8441,7 @@ public partial class datum_reagent_consumable_shirley_temple
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1126
     public datum_reagent_consumable_shirley_temple()
     {
-        name = "Shirley Temple";
+        name = Tt.datum_reagent_consumable_shirley_temple.Text;
         description = "Here you go little girl, now you can drink like the adults.";
         color = "#F43724";
         quality = 3;
@@ -8459,7 +8460,7 @@ public partial class datum_reagent_consumable_red_queen
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1139
     public datum_reagent_consumable_red_queen()
     {
-        name = "Red Queen";
+        name = Tt.datum_reagent_consumable_red_queen.Text;
         description = "DRINK ME.";
         color = "#e6ddc3";
         quality = 3;
@@ -8476,7 +8477,7 @@ public partial class datum_reagent_consumable_bungojuice : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1166
     public datum_reagent_consumable_bungojuice()
     {
-        name = "Bungo Juice";
+        name = Tt.datum_reagent_consumable_bungojuice.Text;
         color = "#F9E43D";
         description = "Exotic! You feel like you are on vacation already.";
         taste_description = "succulent bungo";
@@ -8492,7 +8493,7 @@ public partial class datum_reagent_consumable_prunomix : datum_reagent_consumabl
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1174
     public datum_reagent_consumable_prunomix()
     {
-        name = "Pruno Mixture";
+        name = Tt.datum_reagent_consumable_prunomix.Text;
         color = "#E78108";
         description = "Fruit, sugar, yeast, and water pulped together into a pungent slurry.";
         taste_description = "garbage";
@@ -8508,7 +8509,7 @@ public partial class datum_reagent_consumable_aloejuice
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1182
     public datum_reagent_consumable_aloejuice()
     {
-        name = "Aloe Juice";
+        name = Tt.datum_reagent_consumable_aloejuice.Text;
         color = "#b3c5a7";
         description = "A healthy and refreshing juice.";
         taste_description = "vegetable";
@@ -8524,7 +8525,7 @@ public partial class datum_reagent_consumable_agua_fresca
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1196
     public datum_reagent_consumable_agua_fresca()
     {
-        name = "Agua Fresca";
+        name = Tt.datum_reagent_consumable_agua_fresca.Text;
         description = "A refreshing watermelon agua fresca. Perfect on a day at the holodeck.";
         color = "#D25B66";
         quality = 4;
@@ -8541,7 +8542,7 @@ public partial class datum_reagent_consumable_mushroom_tea
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1212
     public datum_reagent_consumable_mushroom_tea()
     {
-        name = "Mushroom Tea";
+        name = Tt.datum_reagent_consumable_mushroom_tea.Text;
         description = "A savoury glass of tea made from polypore mushroom shavings, originally native to Tizira.";
         color = "#674945";
         nutriment_factor = 0;
@@ -8558,7 +8559,7 @@ public partial class datum_reagent_consumable_toechtauese_juice : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1228
     public datum_reagent_consumable_toechtauese_juice()
     {
-        name = "Töchtaüse Juice";
+        name = Tt.datum_reagent_consumable_toechtauese_juice.Text;
         description = "An unpleasant juice made from töchtaüse berries. Best made into a syrup, unless you enjoy pain.";
         color = "#554862";
         nutriment_factor = 0;
@@ -8575,7 +8576,7 @@ public partial class datum_reagent_consumable_toechtauese_syrup : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1237
     public datum_reagent_consumable_toechtauese_syrup()
     {
-        name = "Töchtaüse Syrup";
+        name = Tt.datum_reagent_consumable_toechtauese_syrup.Text;
         description = "A harsh spicy and bitter syrup, made from töchtaüse berries. Useful as an ingredient, both for food and cocktails.";
         color = "#554862";
         nutriment_factor = 0;
@@ -8592,7 +8593,7 @@ public partial class datum_reagent_consumable_strawberry_banana : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1246
     public datum_reagent_consumable_strawberry_banana()
     {
-        name = "Strawberry Banana Smoothie";
+        name = Tt.datum_reagent_consumable_strawberry_banana.Text;
         description = "A classic smoothie made from strawberries and bananas.";
         color = "#FF9999";
         nutriment_factor = 0;
@@ -8609,7 +8610,7 @@ public partial class datum_reagent_consumable_berry_blast : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1255
     public datum_reagent_consumable_berry_blast()
     {
-        name = "Berry Blast Smoothie";
+        name = Tt.datum_reagent_consumable_berry_blast.Text;
         description = "A classic smoothie made from mixed berries.";
         color = "#A76DC5";
         nutriment_factor = 0;
@@ -8626,7 +8627,7 @@ public partial class datum_reagent_consumable_funky_monkey : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1264
     public datum_reagent_consumable_funky_monkey()
     {
-        name = "Funky Monkey Smoothie";
+        name = Tt.datum_reagent_consumable_funky_monkey.Text;
         description = "A classic smoothie made from chocolate and bananas.";
         color = "#663300";
         nutriment_factor = 0;
@@ -8643,7 +8644,7 @@ public partial class datum_reagent_consumable_green_giant : datum_reagent_consum
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1273
     public datum_reagent_consumable_green_giant()
     {
-        name = "Green Giant Smoothie";
+        name = Tt.datum_reagent_consumable_green_giant.Text;
         description = "A green vegetable smoothie, made without vegetables.";
         color = "#003300";
         nutriment_factor = 0;
@@ -8660,7 +8661,7 @@ public partial class datum_reagent_consumable_melon_baller : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1282
     public datum_reagent_consumable_melon_baller()
     {
-        name = "Melon Baller Smoothie";
+        name = Tt.datum_reagent_consumable_melon_baller.Text;
         description = "A classic smoothie made from melons.";
         color = "#D22F55";
         nutriment_factor = 0;
@@ -8677,7 +8678,7 @@ public partial class datum_reagent_consumable_vanilla_dream : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1291
     public datum_reagent_consumable_vanilla_dream()
     {
-        name = "Vanilla Dream Smoothie";
+        name = Tt.datum_reagent_consumable_vanilla_dream.Text;
         description = "A classic smoothie made from vanilla and fresh cream.";
         color = "#FFF3DD";
         nutriment_factor = 0;
@@ -8694,7 +8695,7 @@ public partial class datum_reagent_consumable_cucumberjuice : datum_reagent_cons
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1300
     public datum_reagent_consumable_cucumberjuice()
     {
-        name = "Cucumber Juice";
+        name = Tt.datum_reagent_consumable_cucumberjuice.Text;
         description = "Ordinary cucumber juice, nothing from the fantasy world.";
         color = "#B1D861";
         taste_description = "light cucumber";
@@ -8710,7 +8711,7 @@ public partial class datum_reagent_consumable_cucumberlemonade
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1308
     public datum_reagent_consumable_cucumberlemonade()
     {
-        name = "Cucumber Lemonade";
+        name = Tt.datum_reagent_consumable_cucumberlemonade.Text;
         description = "Cucumber juice, sugar, and soda; what else do I need?";
         color = "#cbe248";
         quality = 3;
@@ -8728,7 +8729,7 @@ public partial class datum_reagent_consumable_mississippi_queen
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1325
     public datum_reagent_consumable_mississippi_queen()
     {
-        name = "Mississippi Queen";
+        name = Tt.datum_reagent_consumable_mississippi_queen.Text;
         description = "If you think you're so hot, how about a victory drink?";
         color = "#d4422f";
         taste_description = "sludge seeping down your throat";
@@ -8744,7 +8745,7 @@ public partial class datum_reagent_consumable_t_letter
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1344
     public datum_reagent_consumable_t_letter()
     {
-        name = "T";
+        name = Tt.datum_reagent_consumable_t_letter.Text;
         description = "You expected to find this in a soup, but this is fine too.";
         color = "#583d09";
         taste_description = "one of your 26 favorite letters";
@@ -8767,7 +8768,7 @@ public partial class datum_reagent_consumable_hakka_mate : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1364
     public datum_reagent_consumable_hakka_mate()
     {
-        name = "Hakka-Mate";
+        name = Tt.datum_reagent_consumable_hakka_mate.Text;
         description = "A Martian-made yerba mate soda, dragged straight out of the pits of a hacking convention.";
         color = "#c4b000";
         taste_description = "bubbly yerba mate";
@@ -8783,7 +8784,7 @@ public partial class datum_reagent_consumable_coconut_milk : datum_reagent_consu
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1372
     public datum_reagent_consumable_coconut_milk()
     {
-        name = "Coconut Milk";
+        name = Tt.datum_reagent_consumable_coconut_milk.Text;
         description = "A versatile milk substitute that's perfect for everything from cooking to making cocktails.";
         color = "#DFDFDF";
         taste_description = "milky coconut";
@@ -8799,7 +8800,7 @@ public partial class datum_reagent_consumable_melon_soda : datum_reagent_consuma
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1380
     public datum_reagent_consumable_melon_soda()
     {
-        name = "Melon Soda";
+        name = Tt.datum_reagent_consumable_melon_soda.Text;
         description = "A neon green hit of nostalgia.";
         color = "#6FEB48";
         taste_description = "fizzy melon";
@@ -8815,7 +8816,7 @@ public partial class datum_reagent_consumable_volt_energy
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1388
     public datum_reagent_consumable_volt_energy()
     {
-        name = "24-Volt Energy";
+        name = Tt.datum_reagent_consumable_volt_energy.Text;
         description = "An artificially coloured and flavoured electric energy drink, in lanternfruit flavour. Made for ethereals, by ethereals.";
         color = "#99E550";
         taste_description = "sour pear";
@@ -8838,7 +8839,7 @@ public partial class datum_reagent_consumable_fruit_punch
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1407
     public datum_reagent_consumable_fruit_punch()
     {
-        name = "fruit punch";
+        name = Tt.datum_reagent_consumable_fruit_punch.Text;
         description = "Impossibly sweet fruit punch. Nobody knows what fruits were used to make it, not even it's creators... It's unique recipe heals and rejuvinates the drinker, but is unsafe to consume without the support of a nearby watercooler.";
         color = "#f7b2e3";
         taste_description = "dangerously sweet fruit";
@@ -8855,7 +8856,7 @@ public partial class datum_reagent_consumable_lean
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1481
     public datum_reagent_consumable_lean()
     {
-        name = "Lean";
+        name = Tt.datum_reagent_consumable_lean.Text;
         description = "The drank that makes you go wheezy.";
         color = "#DE55ED";
         quality = 3;

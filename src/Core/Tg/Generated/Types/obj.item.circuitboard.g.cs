@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_circuitboard;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_circuitboard
     // tg: code/game/objects/items/circuitboards/circuitboard.dm:7
     public obj_item_circuitboard()
     {
-        name = "circuit board";
+        name = Tt.obj_item_circuitboard.Text;
         icon = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         icon_state = "circuit_map";
         inhand_icon_state = "electronic";
@@ -65,7 +66,7 @@ public partial class obj_item_circuitboard_machine_gulag_teleporter : obj_item_c
     // tg: code/game/machinery/gulag_teleporter.dm:170
     public obj_item_circuitboard_machine_gulag_teleporter()
     {
-        name = "Labor Camp Teleporter";
+        name = Tt.obj_item_circuitboard_machine_gulag_teleporter.Text;
         build_path = typeof(obj_machinery_gulag_teleporter);
     }
 
@@ -89,7 +90,7 @@ public partial class obj_item_circuitboard_machine_bsa_back : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:4
     public obj_item_circuitboard_machine_bsa_back()
     {
-        name = "Bluespace Artillery Generator";
+        name = Tt.obj_item_circuitboard_machine_bsa_back.Text;
         greyscale_colors = "#1B4594";
         build_path = typeof(obj_machinery_bsa_back);
         specific_parts = 1;
@@ -110,7 +111,7 @@ public partial class obj_item_circuitboard_machine_bsa_front : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:13
     public obj_item_circuitboard_machine_bsa_front()
     {
-        name = "Bluespace Artillery Bore";
+        name = Tt.obj_item_circuitboard_machine_bsa_front.Text;
         greyscale_colors = "#1B4594";
         build_path = typeof(obj_machinery_bsa_front);
         specific_parts = 1;
@@ -131,7 +132,7 @@ public partial class obj_item_circuitboard_machine_bsa_middle : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:22
     public obj_item_circuitboard_machine_bsa_middle()
     {
-        name = "Bluespace Artillery Fusor";
+        name = Tt.obj_item_circuitboard_machine_bsa_middle.Text;
         greyscale_colors = "#1B4594";
         build_path = typeof(obj_machinery_bsa_middle);
     }
@@ -151,7 +152,7 @@ public partial class obj_item_circuitboard_machine_dna_vault
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:30
     public obj_item_circuitboard_machine_dna_vault()
     {
-        name = "DNA Vault";
+        name = Tt.obj_item_circuitboard_machine_dna_vault.Text;
         greyscale_colors = "#1B4594";
         build_path = typeof(obj_machinery_dna_vault);
         specific_parts = 1;
@@ -172,7 +173,7 @@ public partial class obj_item_circuitboard_machine_announcement_system : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:54
     public obj_item_circuitboard_machine_announcement_system()
     {
-        name = "Announcement System";
+        name = Tt.obj_item_circuitboard_machine_announcement_system.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_announcement_system);
     }
@@ -192,7 +193,7 @@ public partial class obj_item_circuitboard_machine_suit_storage_unit : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:62
     public obj_item_circuitboard_machine_suit_storage_unit()
     {
-        name = "Suit Storage Unit";
+        name = Tt.obj_item_circuitboard_machine_suit_storage_unit.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_suit_storage_unit);
     }
@@ -212,7 +213,7 @@ public partial class obj_item_circuitboard_machine_mass_driver : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:72
     public obj_item_circuitboard_machine_mass_driver()
     {
-        name = "Mass Driver";
+        name = Tt.obj_item_circuitboard_machine_mass_driver.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_mass_driver);
     }
@@ -232,7 +233,7 @@ public partial class obj_item_circuitboard_machine_autolathe : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:79
     public obj_item_circuitboard_machine_autolathe()
     {
-        name = "Autolathe";
+        name = Tt.obj_item_circuitboard_machine_autolathe.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_autolathe);
     }
@@ -252,7 +253,7 @@ public partial class obj_item_circuitboard_machine_grounding_rod : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:88
     public obj_item_circuitboard_machine_grounding_rod()
     {
-        name = "Grounding Rod";
+        name = Tt.obj_item_circuitboard_machine_grounding_rod.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_energy_accumulator_grounding_rod);
         needs_anchored = 0;
@@ -277,7 +278,7 @@ public partial class obj_item_circuitboard_machine_telecomms_broadcaster : obj_i
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:95
     public obj_item_circuitboard_machine_telecomms_broadcaster()
     {
-        name = "Subspace Broadcaster";
+        name = Tt.obj_item_circuitboard_machine_telecomms_broadcaster.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_broadcaster);
     }
@@ -297,7 +298,7 @@ public partial class obj_item_circuitboard_machine_telecomms_bus : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:107
     public obj_item_circuitboard_machine_telecomms_bus()
     {
-        name = "Bus Mainframe";
+        name = Tt.obj_item_circuitboard_machine_telecomms_bus.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_bus);
     }
@@ -317,7 +318,7 @@ public partial class obj_item_circuitboard_machine_telecomms_hub : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:117
     public obj_item_circuitboard_machine_telecomms_hub()
     {
-        name = "Hub Mainframe";
+        name = Tt.obj_item_circuitboard_machine_telecomms_hub.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_hub);
     }
@@ -337,7 +338,7 @@ public partial class obj_item_circuitboard_machine_telecomms_message_server : ob
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:127
     public obj_item_circuitboard_machine_telecomms_message_server()
     {
-        name = "Messaging Server";
+        name = Tt.obj_item_circuitboard_machine_telecomms_message_server.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_message_server);
     }
@@ -357,7 +358,7 @@ public partial class obj_item_circuitboard_machine_telecomms_processor : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:137
     public obj_item_circuitboard_machine_telecomms_processor()
     {
-        name = "Processor Unit";
+        name = Tt.obj_item_circuitboard_machine_telecomms_processor.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_processor);
     }
@@ -377,7 +378,7 @@ public partial class obj_item_circuitboard_machine_telecomms_receiver : obj_item
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:150
     public obj_item_circuitboard_machine_telecomms_receiver()
     {
-        name = "Subspace Receiver";
+        name = Tt.obj_item_circuitboard_machine_telecomms_receiver.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_receiver);
     }
@@ -397,7 +398,7 @@ public partial class obj_item_circuitboard_machine_telecomms_relay : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:161
     public obj_item_circuitboard_machine_telecomms_relay()
     {
-        name = "Relay Mainframe";
+        name = Tt.obj_item_circuitboard_machine_telecomms_relay.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_relay);
     }
@@ -417,7 +418,7 @@ public partial class obj_item_circuitboard_machine_telecomms_server : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:171
     public obj_item_circuitboard_machine_telecomms_server()
     {
-        name = "Telecommunication Server";
+        name = Tt.obj_item_circuitboard_machine_telecomms_server.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_telecomms_server);
     }
@@ -437,9 +438,9 @@ public partial class obj_item_circuitboard_machine_tesla_coil : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:181
     public obj_item_circuitboard_machine_tesla_coil()
     {
-        name = "Tesla Controller";
+        name = Tt.obj_item_circuitboard_machine_tesla_coil.Text;
         greyscale_colors = "#F8D700";
-        desc = "Does not let you shoot lightning from your hands.";
+        desc = Tt.obj_item_circuitboard_machine_tesla_coil__desc.Text;
         build_path = typeof(obj_machinery_power_energy_accumulator_tesla_coil);
         needs_anchored = 0;
     }
@@ -459,7 +460,7 @@ public partial class obj_item_circuitboard_machine_modular_shield_generator : ob
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:200
     public obj_item_circuitboard_machine_modular_shield_generator()
     {
-        name = "Modular Shield Generator";
+        name = Tt.obj_item_circuitboard_machine_modular_shield_generator.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_modular_shield_generator);
     }
@@ -479,7 +480,7 @@ public partial class obj_item_circuitboard_machine_modular_shield_generator_gate
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:189
     public obj_item_circuitboard_machine_modular_shield_generator_gate()
     {
-        name = "Modular Shield Gate";
+        name = Tt.obj_item_circuitboard_machine_modular_shield_generator_gate.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_modular_shield_generator_gate);
     }
@@ -499,7 +500,7 @@ public partial class obj_item_circuitboard_machine_modular_shield_node : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:211
     public obj_item_circuitboard_machine_modular_shield_node()
     {
-        name = "Modular Shield Node";
+        name = Tt.obj_item_circuitboard_machine_modular_shield_node.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_modular_shield_module_node);
     }
@@ -519,7 +520,7 @@ public partial class obj_item_circuitboard_machine_modular_shield_cable : obj_it
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:220
     public obj_item_circuitboard_machine_modular_shield_cable()
     {
-        name = "Modular Shield Cable";
+        name = Tt.obj_item_circuitboard_machine_modular_shield_cable.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_modular_shield_module_node_cable);
     }
@@ -539,7 +540,7 @@ public partial class obj_item_circuitboard_machine_modular_shield_well : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:228
     public obj_item_circuitboard_machine_modular_shield_well()
     {
-        name = "Modular Shield Well";
+        name = Tt.obj_item_circuitboard_machine_modular_shield_well.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_modular_shield_module_well);
     }
@@ -559,7 +560,7 @@ public partial class obj_item_circuitboard_machine_modular_shield_relay : obj_it
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:237
     public obj_item_circuitboard_machine_modular_shield_relay()
     {
-        name = "Modular Shield Relay";
+        name = Tt.obj_item_circuitboard_machine_modular_shield_relay.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_modular_shield_module_relay);
     }
@@ -579,7 +580,7 @@ public partial class obj_item_circuitboard_machine_modular_shield_charger : obj_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:246
     public obj_item_circuitboard_machine_modular_shield_charger()
     {
-        name = "Modular Shield Charger";
+        name = Tt.obj_item_circuitboard_machine_modular_shield_charger.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_modular_shield_module_charger);
     }
@@ -599,7 +600,7 @@ public partial class obj_item_circuitboard_machine_cell_charger : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:255
     public obj_item_circuitboard_machine_cell_charger()
     {
-        name = "Cell Charger";
+        name = Tt.obj_item_circuitboard_machine_cell_charger.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_cell_charger);
         needs_anchored = 0;
@@ -620,7 +621,7 @@ public partial class obj_item_circuitboard_machine_circulator : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:262
     public obj_item_circuitboard_machine_circulator()
     {
-        name = "Circulator/Heat Exchanger";
+        name = Tt.obj_item_circuitboard_machine_circulator.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmospherics_components_binary_circulator);
     }
@@ -640,7 +641,7 @@ public partial class obj_item_circuitboard_machine_emitter : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:268
     public obj_item_circuitboard_machine_emitter()
     {
-        name = "Emitter";
+        name = Tt.obj_item_circuitboard_machine_emitter.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_emitter);
         needs_anchored = 0;
@@ -661,7 +662,7 @@ public partial class obj_item_circuitboard_machine_thermoelectric_generator : ob
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:277
     public obj_item_circuitboard_machine_thermoelectric_generator()
     {
-        name = "Thermo-Electric Generator";
+        name = Tt.obj_item_circuitboard_machine_thermoelectric_generator.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_thermoelectric_generator);
     }
@@ -681,7 +682,7 @@ public partial class obj_item_circuitboard_machine_ntnet_relay : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:283
     public obj_item_circuitboard_machine_ntnet_relay()
     {
-        name = "NTNet Relay";
+        name = Tt.obj_item_circuitboard_machine_ntnet_relay.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_ntnet_relay);
     }
@@ -703,7 +704,7 @@ public partial class obj_item_circuitboard_machine_pacman
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:292
     public obj_item_circuitboard_machine_pacman()
     {
-        name = "PACMAN-type Generator";
+        name = Tt.obj_item_circuitboard_machine_pacman.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_port_gen_pacman);
         needs_anchored = 0;
@@ -724,7 +725,7 @@ public partial class obj_item_circuitboard_machine_plankman : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:314
     public obj_item_circuitboard_machine_plankman()
     {
-        name = "PLANKMAN-type Generator";
+        name = Tt.obj_item_circuitboard_machine_plankman.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_port_gen_pacman_wood);
         needs_anchored = 0;
@@ -745,7 +746,7 @@ public partial class obj_item_circuitboard_machine_turbine_compressor : obj_item
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:324
     public obj_item_circuitboard_machine_turbine_compressor()
     {
-        name = "Turbine - Inlet Compressor";
+        name = Tt.obj_item_circuitboard_machine_turbine_compressor.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_turbine_inlet_compressor);
     }
@@ -765,7 +766,7 @@ public partial class obj_item_circuitboard_machine_turbine_rotor : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:332
     public obj_item_circuitboard_machine_turbine_rotor()
     {
-        name = "Turbine - Core Rotor";
+        name = Tt.obj_item_circuitboard_machine_turbine_rotor.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_turbine_core_rotor);
     }
@@ -785,7 +786,7 @@ public partial class obj_item_circuitboard_machine_turbine_stator : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:340
     public obj_item_circuitboard_machine_turbine_stator()
     {
-        name = "Turbine - Turbine Outlet";
+        name = Tt.obj_item_circuitboard_machine_turbine_stator.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_turbine_turbine_outlet);
     }
@@ -805,7 +806,7 @@ public partial class obj_item_circuitboard_machine_protolathe : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:562
     public obj_item_circuitboard_machine_protolathe()
     {
-        name = "Protolathe";
+        name = Tt.obj_item_circuitboard_machine_protolathe.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_rnd_production_protolathe);
     }
@@ -825,7 +826,7 @@ public partial class obj_item_circuitboard_machine_protolathe_department : obj_i
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:575
     public obj_item_circuitboard_machine_protolathe_department()
     {
-        name = "Departmental Protolathe";
+        name = Tt.obj_item_circuitboard_machine_protolathe_department.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_rnd_production_protolathe_department);
     }
@@ -838,7 +839,7 @@ public partial class obj_item_circuitboard_machine_protolathe_department_enginee
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:348
     public obj_item_circuitboard_machine_protolathe_department_engineering()
     {
-        name = "Departmental Protolathe - Engineering";
+        name = Tt.obj_item_circuitboard_machine_protolathe_department_engineering.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_rnd_production_protolathe_department_engineering);
     }
@@ -851,7 +852,7 @@ public partial class obj_item_circuitboard_machine_protolathe_department_medical
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:918
     public obj_item_circuitboard_machine_protolathe_department_medical()
     {
-        name = "Departmental Protolathe - Medical";
+        name = Tt.obj_item_circuitboard_machine_protolathe_department_medical.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_rnd_production_protolathe_department_medical);
     }
@@ -864,7 +865,7 @@ public partial class obj_item_circuitboard_machine_protolathe_department_science
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1061
     public obj_item_circuitboard_machine_protolathe_department_science()
     {
-        name = "Departmental Protolathe - Science";
+        name = Tt.obj_item_circuitboard_machine_protolathe_department_science.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_rnd_production_protolathe_department_science);
     }
@@ -877,7 +878,7 @@ public partial class obj_item_circuitboard_machine_protolathe_department_securit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1173
     public obj_item_circuitboard_machine_protolathe_department_security()
     {
-        name = "Departmental Protolathe - Security";
+        name = Tt.obj_item_circuitboard_machine_protolathe_department_security.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_rnd_production_protolathe_department_security);
     }
@@ -890,7 +891,7 @@ public partial class obj_item_circuitboard_machine_protolathe_department_service
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1403
     public obj_item_circuitboard_machine_protolathe_department_service()
     {
-        name = "Departmental Protolathe - Service";
+        name = Tt.obj_item_circuitboard_machine_protolathe_department_service.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_rnd_production_protolathe_department_service);
     }
@@ -903,7 +904,7 @@ public partial class obj_item_circuitboard_machine_protolathe_department_cargo :
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1465
     public obj_item_circuitboard_machine_protolathe_department_cargo()
     {
-        name = "Departmental Protolathe - Cargo";
+        name = Tt.obj_item_circuitboard_machine_protolathe_department_cargo.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_rnd_production_protolathe_department_cargo);
     }
@@ -916,7 +917,7 @@ public partial class obj_item_circuitboard_machine_protolathe_offstation : obj_i
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:571
     public obj_item_circuitboard_machine_protolathe_offstation()
     {
-        name = "Ancient Protolathe";
+        name = Tt.obj_item_circuitboard_machine_protolathe_offstation.Text;
         build_path = typeof(obj_machinery_rnd_production_protolathe_offstation);
     }
 }
@@ -928,7 +929,7 @@ public partial class obj_item_circuitboard_machine_rtg : obj_item_circuitboard_m
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:353
     public obj_item_circuitboard_machine_rtg()
     {
-        name = "RTG";
+        name = Tt.obj_item_circuitboard_machine_rtg.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_rtg);
     }
@@ -948,7 +949,7 @@ public partial class obj_item_circuitboard_machine_rtg_advanced : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:362
     public obj_item_circuitboard_machine_rtg_advanced()
     {
-        name = "Advanced RTG";
+        name = Tt.obj_item_circuitboard_machine_rtg_advanced.Text;
         build_path = typeof(obj_machinery_power_rtg_advanced);
     }
 
@@ -967,7 +968,7 @@ public partial class obj_item_circuitboard_machine_scanner_gate : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:372
     public obj_item_circuitboard_machine_scanner_gate()
     {
-        name = "Scanner Gate";
+        name = Tt.obj_item_circuitboard_machine_scanner_gate.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_scanner_gate);
     }
@@ -987,7 +988,7 @@ public partial class obj_item_circuitboard_machine_smes : obj_item_circuitboard_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:379
     public obj_item_circuitboard_machine_smes()
     {
-        name = "SMES";
+        name = Tt.obj_item_circuitboard_machine_smes.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_smes);
     }
@@ -1008,7 +1009,7 @@ public partial class obj_item_circuitboard_machine_smes_connector : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:389
     public obj_item_circuitboard_machine_smes_connector()
     {
-        name = "power connector";
+        name = Tt.obj_item_circuitboard_machine_smes_connector.Text;
         build_path = typeof(obj_machinery_power_smes_connector);
     }
 
@@ -1039,7 +1040,7 @@ public partial class obj_item_circuitboard_machine_smesbank : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:396
     public obj_item_circuitboard_machine_smesbank()
     {
-        name = "portable SMES";
+        name = Tt.obj_item_circuitboard_machine_smesbank.Text;
         greyscale_colors = "#F8D700";
         needs_anchored = 0;
         build_path = typeof(obj_machinery_smesbank);
@@ -1073,7 +1074,7 @@ public partial class obj_item_circuitboard_machine_techfab : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:657
     public obj_item_circuitboard_machine_techfab()
     {
-        name = Dm.text("\\improper Techfab");
+        name = Tt.obj_item_circuitboard_machine_techfab.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_rnd_production_techfab);
     }
@@ -1093,7 +1094,7 @@ public partial class obj_item_circuitboard_machine_techfab_department : obj_item
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:666
     public obj_item_circuitboard_machine_techfab_department()
     {
-        name = Dm.text("\\improper Departmental Techfab");
+        name = Tt.obj_item_circuitboard_machine_techfab_department.Text;
         build_path = typeof(obj_machinery_rnd_production_techfab_department);
     }
 }
@@ -1105,7 +1106,7 @@ public partial class obj_item_circuitboard_machine_techfab_department_engineerin
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:406
     public obj_item_circuitboard_machine_techfab_department_engineering()
     {
-        name = Dm.text("\\improper Departmental Techfab - Engineering");
+        name = Tt.obj_item_circuitboard_machine_techfab_department_engineering.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_rnd_production_techfab_department_engineering);
     }
@@ -1118,7 +1119,7 @@ public partial class obj_item_circuitboard_machine_techfab_department_medical : 
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:975
     public obj_item_circuitboard_machine_techfab_department_medical()
     {
-        name = Dm.text("\\improper Departmental Techfab - Medical");
+        name = Tt.obj_item_circuitboard_machine_techfab_department_medical.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_rnd_production_techfab_department_medical);
     }
@@ -1131,7 +1132,7 @@ public partial class obj_item_circuitboard_machine_techfab_department_science : 
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1090
     public obj_item_circuitboard_machine_techfab_department_science()
     {
-        name = Dm.text("\\improper Departmental Techfab - Science");
+        name = Tt.obj_item_circuitboard_machine_techfab_department_science.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_rnd_production_techfab_department_science);
     }
@@ -1144,7 +1145,7 @@ public partial class obj_item_circuitboard_machine_techfab_department_security :
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1186
     public obj_item_circuitboard_machine_techfab_department_security()
     {
-        name = Dm.text("\\improper Departmental Techfab - Security");
+        name = Tt.obj_item_circuitboard_machine_techfab_department_security.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_rnd_production_techfab_department_security);
     }
@@ -1157,7 +1158,7 @@ public partial class obj_item_circuitboard_machine_techfab_department_service : 
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1425
     public obj_item_circuitboard_machine_techfab_department_service()
     {
-        name = Dm.text("\\improper Departmental Techfab - Service");
+        name = Tt.obj_item_circuitboard_machine_techfab_department_service.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_rnd_production_techfab_department_service);
     }
@@ -1170,7 +1171,7 @@ public partial class obj_item_circuitboard_machine_techfab_department_cargo : ob
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1486
     public obj_item_circuitboard_machine_techfab_department_cargo()
     {
-        name = Dm.text("\\improper Departmental Techfab - Cargo");
+        name = Tt.obj_item_circuitboard_machine_techfab_department_cargo.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_rnd_production_techfab_department_cargo);
     }
@@ -1185,7 +1186,7 @@ public partial class obj_item_circuitboard_machine_thermomachine
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:417
     public obj_item_circuitboard_machine_thermomachine()
     {
-        name = "Thermomachine";
+        name = Tt.obj_item_circuitboard_machine_thermomachine.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmospherics_components_unary_thermomachine_freezer);
     }
@@ -1205,7 +1206,7 @@ public partial class obj_item_circuitboard_machine_HFR_fuel_input : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:437
     public obj_item_circuitboard_machine_HFR_fuel_input()
     {
-        name = "HFR Fuel Input";
+        name = Tt.obj_item_circuitboard_machine_HFR_fuel_input.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmospherics_components_unary_hypertorus_fuel_input);
     }
@@ -1225,7 +1226,7 @@ public partial class obj_item_circuitboard_machine_HFR_waste_output : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:444
     public obj_item_circuitboard_machine_HFR_waste_output()
     {
-        name = "HFR Waste Output";
+        name = Tt.obj_item_circuitboard_machine_HFR_waste_output.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmospherics_components_unary_hypertorus_waste_output);
     }
@@ -1245,7 +1246,7 @@ public partial class obj_item_circuitboard_machine_HFR_moderator_input : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:451
     public obj_item_circuitboard_machine_HFR_moderator_input()
     {
-        name = "HFR Moderator Input";
+        name = Tt.obj_item_circuitboard_machine_HFR_moderator_input.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmospherics_components_unary_hypertorus_moderator_input);
     }
@@ -1265,7 +1266,7 @@ public partial class obj_item_circuitboard_machine_HFR_core : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:458
     public obj_item_circuitboard_machine_HFR_core()
     {
-        name = "HFR core";
+        name = Tt.obj_item_circuitboard_machine_HFR_core.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmospherics_components_unary_hypertorus_core);
     }
@@ -1285,7 +1286,7 @@ public partial class obj_item_circuitboard_machine_HFR_corner : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:467
     public obj_item_circuitboard_machine_HFR_corner()
     {
-        name = "HFR Corner";
+        name = Tt.obj_item_circuitboard_machine_HFR_corner.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_hypertorus_corner);
     }
@@ -1305,7 +1306,7 @@ public partial class obj_item_circuitboard_machine_HFR_interface : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:474
     public obj_item_circuitboard_machine_HFR_interface()
     {
-        name = "HFR Interface";
+        name = Tt.obj_item_circuitboard_machine_HFR_interface.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_hypertorus_interface);
     }
@@ -1325,7 +1326,7 @@ public partial class obj_item_circuitboard_machine_crystallizer : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:483
     public obj_item_circuitboard_machine_crystallizer()
     {
-        name = "Crystallizer";
+        name = Tt.obj_item_circuitboard_machine_crystallizer.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmospherics_components_binary_crystallizer);
     }
@@ -1345,7 +1346,7 @@ public partial class obj_item_circuitboard_machine_component_printer : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:493
     public obj_item_circuitboard_machine_component_printer()
     {
-        name = Dm.text("\\improper Component Printer");
+        name = Tt.obj_item_circuitboard_machine_component_printer.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_component_printer);
     }
@@ -1365,7 +1366,7 @@ public partial class obj_item_circuitboard_machine_module_duplicator : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:502
     public obj_item_circuitboard_machine_module_duplicator()
     {
-        name = Dm.text("\\improper Module Duplicator");
+        name = Tt.obj_item_circuitboard_machine_module_duplicator.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_module_duplicator);
     }
@@ -1385,7 +1386,7 @@ public partial class obj_item_circuitboard_machine_circuit_imprinter : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:511
     public obj_item_circuitboard_machine_circuit_imprinter()
     {
-        name = "Circuit Imprinter";
+        name = Tt.obj_item_circuitboard_machine_circuit_imprinter.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_rnd_production_circuit_imprinter);
     }
@@ -1405,7 +1406,7 @@ public partial class obj_item_circuitboard_machine_circuit_imprinter_offstation 
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:520
     public obj_item_circuitboard_machine_circuit_imprinter_offstation()
     {
-        name = "Ancient Circuit Imprinter";
+        name = Tt.obj_item_circuitboard_machine_circuit_imprinter_offstation.Text;
         build_path = typeof(obj_machinery_rnd_production_circuit_imprinter_offstation);
     }
 }
@@ -1417,7 +1418,7 @@ public partial class obj_item_circuitboard_machine_circuit_imprinter_department 
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:524
     public obj_item_circuitboard_machine_circuit_imprinter_department()
     {
-        name = "Departmental Circuit Imprinter";
+        name = Tt.obj_item_circuitboard_machine_circuit_imprinter_department.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_rnd_production_circuit_imprinter_department);
     }
@@ -1430,7 +1431,7 @@ public partial class obj_item_circuitboard_machine_circuit_imprinter_department_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:982
     public obj_item_circuitboard_machine_circuit_imprinter_department_science()
     {
-        name = "Departmental Circuit Imprinter - Science";
+        name = Tt.obj_item_circuitboard_machine_circuit_imprinter_department_science.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_rnd_production_circuit_imprinter_department_science);
     }
@@ -1445,7 +1446,7 @@ public partial class obj_item_circuitboard_machine_holopad
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:529
     public obj_item_circuitboard_machine_holopad()
     {
-        name = "Holopad";
+        name = Tt.obj_item_circuitboard_machine_holopad.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_holopad);
         needs_anchored = 0;
@@ -1466,7 +1467,7 @@ public partial class obj_item_circuitboard_machine_launchpad : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:553
     public obj_item_circuitboard_machine_launchpad()
     {
-        name = "Bluespace Launchpad";
+        name = Tt.obj_item_circuitboard_machine_launchpad.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_launchpad);
     }
@@ -1487,7 +1488,7 @@ public partial class obj_item_circuitboard_machine_reagentgrinder : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:580
     public obj_item_circuitboard_machine_reagentgrinder()
     {
-        name = "All-In-One Grinder";
+        name = Tt.obj_item_circuitboard_machine_reagentgrinder.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_reagentgrinder);
         needs_anchored = 0;
@@ -1510,7 +1511,7 @@ public partial class obj_item_circuitboard_machine_smartfridge
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:590
     public obj_item_circuitboard_machine_smartfridge()
     {
-        name = "Smartfridge";
+        name = Tt.obj_item_circuitboard_machine_smartfridge.Text;
         build_path = typeof(obj_machinery_smartfridge);
         needs_anchored = 0;
     }
@@ -1530,7 +1531,7 @@ public partial class obj_item_circuitboard_machine_dehydrator : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:628
     public obj_item_circuitboard_machine_dehydrator()
     {
-        name = "Dehydrator";
+        name = Tt.obj_item_circuitboard_machine_dehydrator.Text;
         build_path = typeof(obj_machinery_smartfridge_drying);
         needs_anchored = 0;
     }
@@ -1550,7 +1551,7 @@ public partial class obj_item_circuitboard_machine_space_heater : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:634
     public obj_item_circuitboard_machine_space_heater()
     {
-        name = "Space Heater";
+        name = Tt.obj_item_circuitboard_machine_space_heater.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_space_heater);
         needs_anchored = 0;
@@ -1571,7 +1572,7 @@ public partial class obj_item_circuitboard_machine_electrolyzer : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:644
     public obj_item_circuitboard_machine_electrolyzer()
     {
-        name = "Electrolyzer";
+        name = Tt.obj_item_circuitboard_machine_electrolyzer.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_electrolyzer);
         needs_anchored = 0;
@@ -1592,8 +1593,8 @@ public partial class obj_item_circuitboard_machine_vendor
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:670
     public obj_item_circuitboard_machine_vendor()
     {
-        name = "Custom Vendor";
-        desc = "You can turn the \"brand selection\" dial using a screwdriver.";
+        name = Tt.obj_item_circuitboard_machine_vendor.Text;
+        desc = Tt.obj_item_circuitboard_machine_vendor__desc.Text;
         custom_premium_price = 75;
         build_path = typeof(obj_machinery_vending_custom);
     }
@@ -1613,7 +1614,7 @@ public partial class obj_item_circuitboard_machine_bountypad : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:716
     public obj_item_circuitboard_machine_bountypad()
     {
-        name = "Civilian Bounty Pad";
+        name = Tt.obj_item_circuitboard_machine_bountypad.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_piratepad_civilian);
     }
@@ -1633,7 +1634,7 @@ public partial class obj_item_circuitboard_machine_fax : obj_item_circuitboard_m
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:726
     public obj_item_circuitboard_machine_fax()
     {
-        name = "Fax Machine";
+        name = Tt.obj_item_circuitboard_machine_fax.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_fax);
     }
@@ -1653,7 +1654,7 @@ public partial class obj_item_circuitboard_machine_bookbinder : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:736
     public obj_item_circuitboard_machine_bookbinder()
     {
-        name = "Book Binder";
+        name = Tt.obj_item_circuitboard_machine_bookbinder.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_bookbinder);
     }
@@ -1673,7 +1674,7 @@ public partial class obj_item_circuitboard_machine_libraryscanner : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:744
     public obj_item_circuitboard_machine_libraryscanner()
     {
-        name = "Book Scanner";
+        name = Tt.obj_item_circuitboard_machine_libraryscanner.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_libraryscanner);
     }
@@ -1693,7 +1694,7 @@ public partial class obj_item_circuitboard_machine_photocopier : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:752
     public obj_item_circuitboard_machine_photocopier()
     {
-        name = "Photocopier";
+        name = Tt.obj_item_circuitboard_machine_photocopier.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_photocopier);
     }
@@ -1713,7 +1714,7 @@ public partial class obj_item_circuitboard_machine_chem_dispenser : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:764
     public obj_item_circuitboard_machine_chem_dispenser()
     {
-        name = "Chem Dispenser";
+        name = Tt.obj_item_circuitboard_machine_chem_dispenser.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_chem_dispenser);
         needs_anchored = 0;
@@ -1773,7 +1774,7 @@ public partial class obj_item_circuitboard_machine_chem_dispenser_abductor : obj
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:799
     public obj_item_circuitboard_machine_chem_dispenser_abductor()
     {
-        name = "Reagent Synthesizer";
+        name = Tt.obj_item_circuitboard_machine_chem_dispenser_abductor.Text;
         name_extension = "(Abductor Machine Board)";
         icon_state = "abductor_mod";
         build_path = typeof(obj_machinery_chem_dispenser_abductor);
@@ -1796,7 +1797,7 @@ public partial class obj_item_circuitboard_machine_chem_dispenser_drinks : obj_i
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1216
     public obj_item_circuitboard_machine_chem_dispenser_drinks()
     {
-        name = "Soda Dispenser";
+        name = Tt.obj_item_circuitboard_machine_chem_dispenser_drinks.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_chem_dispenser_drinks);
     }
@@ -1827,7 +1828,7 @@ public partial class obj_item_circuitboard_machine_chem_dispenser_drinks_beer : 
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1231
     public obj_item_circuitboard_machine_chem_dispenser_drinks_beer()
     {
-        name = "Booze Dispenser";
+        name = Tt.obj_item_circuitboard_machine_chem_dispenser_drinks_beer.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_chem_dispenser_drinks_beer);
     }
@@ -1858,7 +1859,7 @@ public partial class obj_item_circuitboard_machine_chem_heater : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:814
     public obj_item_circuitboard_machine_chem_heater()
     {
-        name = "Chemical Heater";
+        name = Tt.obj_item_circuitboard_machine_chem_heater.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_chem_heater);
     }
@@ -1878,7 +1879,7 @@ public partial class obj_item_circuitboard_machine_chem_mass_spec : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:822
     public obj_item_circuitboard_machine_chem_mass_spec()
     {
-        name = "High-Performance Liquid Chromatography Machine";
+        name = Tt.obj_item_circuitboard_machine_chem_mass_spec.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_chem_mass_spec);
     }
@@ -1898,10 +1899,10 @@ public partial class obj_item_circuitboard_machine_chem_master
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:830
     public obj_item_circuitboard_machine_chem_master()
     {
-        name = "ChemMaster 3000";
+        name = Tt.obj_item_circuitboard_machine_chem_master.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_chem_master);
-        desc = "You can turn the \"mode selection\" dial using a screwdriver.";
+        desc = Tt.obj_item_circuitboard_machine_chem_master__desc.Text;
         needs_anchored = 0;
     }
 
@@ -1920,7 +1921,7 @@ public partial class obj_item_circuitboard_machine_chem_master_condi : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1246
     public obj_item_circuitboard_machine_chem_master_condi()
     {
-        name = "CondiMaster 3000";
+        name = Tt.obj_item_circuitboard_machine_chem_master_condi.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_chem_master_condimaster);
     }
@@ -1933,7 +1934,7 @@ public partial class obj_item_circuitboard_machine_cryo_tube : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:854
     public obj_item_circuitboard_machine_cryo_tube()
     {
-        name = "Cryotube";
+        name = Tt.obj_item_circuitboard_machine_cryo_tube.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_cryo_cell);
     }
@@ -1953,7 +1954,7 @@ public partial class obj_item_circuitboard_machine_fat_sucker : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:863
     public obj_item_circuitboard_machine_fat_sucker()
     {
-        name = "Lipid Extractor";
+        name = Tt.obj_item_circuitboard_machine_fat_sucker.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_fat_sucker);
     }
@@ -1973,7 +1974,7 @@ public partial class obj_item_circuitboard_machine_harvester : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:870
     public obj_item_circuitboard_machine_harvester()
     {
-        name = "Harvester";
+        name = Tt.obj_item_circuitboard_machine_harvester.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_harvester);
     }
@@ -1995,7 +1996,7 @@ public partial class obj_item_circuitboard_machine_medical_kiosk
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:876
     public obj_item_circuitboard_machine_medical_kiosk()
     {
-        name = "Medical Kiosk";
+        name = Tt.obj_item_circuitboard_machine_medical_kiosk.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_medical_kiosk);
     }
@@ -2015,7 +2016,7 @@ public partial class obj_item_circuitboard_machine_limbgrower : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:900
     public obj_item_circuitboard_machine_limbgrower()
     {
-        name = "Limb Grower";
+        name = Tt.obj_item_circuitboard_machine_limbgrower.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_limbgrower);
     }
@@ -2035,7 +2036,7 @@ public partial class obj_item_circuitboard_machine_limbgrower_fullupgrade : obj_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:909
     public obj_item_circuitboard_machine_limbgrower_fullupgrade()
     {
-        name = "Limb Grower";
+        name = Tt.obj_item_circuitboard_machine_limbgrower_fullupgrade.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_limbgrower);
     }
@@ -2055,7 +2056,7 @@ public partial class obj_item_circuitboard_machine_sleeper : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:923
     public obj_item_circuitboard_machine_sleeper()
     {
-        name = "Sleeper";
+        name = Tt.obj_item_circuitboard_machine_sleeper.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_sleeper);
     }
@@ -2104,7 +2105,7 @@ public partial class obj_item_circuitboard_machine_sleeper_party : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:944
     public obj_item_circuitboard_machine_sleeper_party()
     {
-        name = "Party Pod";
+        name = Tt.obj_item_circuitboard_machine_sleeper_party.Text;
         build_path = typeof(obj_machinery_sleeper_party);
     }
 }
@@ -2116,7 +2117,7 @@ public partial class obj_item_circuitboard_machine_smoke_machine : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:948
     public obj_item_circuitboard_machine_smoke_machine()
     {
-        name = "Smoke Machine";
+        name = Tt.obj_item_circuitboard_machine_smoke_machine.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_smoke_machine);
         needs_anchored = 0;
@@ -2137,7 +2138,7 @@ public partial class obj_item_circuitboard_machine_stasis : obj_item_circuitboar
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:959
     public obj_item_circuitboard_machine_stasis()
     {
-        name = Dm.text("\\improper Lifeform Stasis Unit");
+        name = Tt.obj_item_circuitboard_machine_stasis.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_stasis);
     }
@@ -2157,7 +2158,7 @@ public partial class obj_item_circuitboard_machine_medipen_refiller : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:968
     public obj_item_circuitboard_machine_medipen_refiller()
     {
-        name = "Medipen Refiller";
+        name = Tt.obj_item_circuitboard_machine_medipen_refiller.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_medipen_refiller);
     }
@@ -2177,7 +2178,7 @@ public partial class obj_item_circuitboard_machine_cyborgrecharger : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:987
     public obj_item_circuitboard_machine_cyborgrecharger()
     {
-        name = "Cyborg Recharger";
+        name = Tt.obj_item_circuitboard_machine_cyborgrecharger.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_recharge_station);
     }
@@ -2198,7 +2199,7 @@ public partial class obj_item_circuitboard_machine_destructive_analyzer : obj_it
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:997
     public obj_item_circuitboard_machine_destructive_analyzer()
     {
-        name = "Destructive Analyzer";
+        name = Tt.obj_item_circuitboard_machine_destructive_analyzer.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_rnd_destructive_analyzer);
     }
@@ -2218,7 +2219,7 @@ public partial class obj_item_circuitboard_machine_experimentor : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1007
     public obj_item_circuitboard_machine_experimentor()
     {
-        name = "E.X.P.E.R.I-MENTOR";
+        name = Tt.obj_item_circuitboard_machine_experimentor.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_rnd_experimentor);
     }
@@ -2238,7 +2239,7 @@ public partial class obj_item_circuitboard_machine_mech_recharger : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1016
     public obj_item_circuitboard_machine_mech_recharger()
     {
-        name = "Mechbay Recharger";
+        name = Tt.obj_item_circuitboard_machine_mech_recharger.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_mech_bay_recharge_port);
     }
@@ -2258,7 +2259,7 @@ public partial class obj_item_circuitboard_machine_mechfab : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1024
     public obj_item_circuitboard_machine_mechfab()
     {
-        name = "Exosuit Fabricator";
+        name = Tt.obj_item_circuitboard_machine_mechfab.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_mecha_part_fabricator);
     }
@@ -2278,7 +2279,7 @@ public partial class obj_item_circuitboard_machine_vatgrower : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1034
     public obj_item_circuitboard_machine_vatgrower()
     {
-        name = "Growing Vat";
+        name = Tt.obj_item_circuitboard_machine_vatgrower.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_vatgrower);
     }
@@ -2291,7 +2292,7 @@ public partial class obj_item_circuitboard_machine_monkey_recycler : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1039
     public obj_item_circuitboard_machine_monkey_recycler()
     {
-        name = "Monkey Recycler";
+        name = Tt.obj_item_circuitboard_machine_monkey_recycler.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_monkey_recycler);
         needs_anchored = 0;
@@ -2312,7 +2313,7 @@ public partial class obj_item_circuitboard_machine_processor
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1383
     public obj_item_circuitboard_machine_processor()
     {
-        name = "Food Processor";
+        name = Tt.obj_item_circuitboard_machine_processor.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_processor);
         needs_anchored = 0;
@@ -2333,7 +2334,7 @@ public partial class obj_item_circuitboard_machine_processor_slime : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1048
     public obj_item_circuitboard_machine_processor_slime()
     {
-        name = "Slime Processor";
+        name = Tt.obj_item_circuitboard_machine_processor_slime.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_processor_slime);
     }
@@ -2365,7 +2366,7 @@ public partial class obj_item_circuitboard_machine_quantumpad : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1066
     public obj_item_circuitboard_machine_quantumpad()
     {
-        name = "Quantum Pad";
+        name = Tt.obj_item_circuitboard_machine_quantumpad.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_quantumpad);
     }
@@ -2386,7 +2387,7 @@ public partial class obj_item_circuitboard_machine_rdserver : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1077
     public obj_item_circuitboard_machine_rdserver()
     {
-        name = "R&D Server";
+        name = Tt.obj_item_circuitboard_machine_rdserver.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_rnd_server);
     }
@@ -2406,7 +2407,7 @@ public partial class obj_item_circuitboard_machine_rdserver_oldstation : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1086
     public obj_item_circuitboard_machine_rdserver_oldstation()
     {
-        name = "Ancient R&D Server";
+        name = Tt.obj_item_circuitboard_machine_rdserver_oldstation.Text;
         build_path = typeof(obj_machinery_rnd_server_oldstation);
     }
 }
@@ -2418,7 +2419,7 @@ public partial class obj_item_circuitboard_machine_teleporter_hub : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1095
     public obj_item_circuitboard_machine_teleporter_hub()
     {
-        name = "Teleporter Hub";
+        name = Tt.obj_item_circuitboard_machine_teleporter_hub.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_teleport_hub);
     }
@@ -2439,7 +2440,7 @@ public partial class obj_item_circuitboard_machine_teleporter_station : obj_item
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1104
     public obj_item_circuitboard_machine_teleporter_station()
     {
-        name = "Teleporter Station";
+        name = Tt.obj_item_circuitboard_machine_teleporter_station.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_teleport_station);
     }
@@ -2460,7 +2461,7 @@ public partial class obj_item_circuitboard_machine_dnascanner : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1114
     public obj_item_circuitboard_machine_dnascanner()
     {
-        name = "DNA Scanner";
+        name = Tt.obj_item_circuitboard_machine_dnascanner.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_dna_scannernew);
     }
@@ -2480,7 +2481,7 @@ public partial class obj_item_circuitboard_machine_dna_infuser : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1126
     public obj_item_circuitboard_machine_dna_infuser()
     {
-        name = "DNA Infuser";
+        name = Tt.obj_item_circuitboard_machine_dna_infuser.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_dna_infuser);
     }
@@ -2500,7 +2501,7 @@ public partial class obj_item_circuitboard_machine_experimental_cloner_scanner :
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1137
     public obj_item_circuitboard_machine_experimental_cloner_scanner()
     {
-        name = "Experimental Cloning Scanner";
+        name = Tt.obj_item_circuitboard_machine_experimental_cloner_scanner.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_experimental_cloner_scanner);
     }
@@ -2520,7 +2521,7 @@ public partial class obj_item_circuitboard_machine_experimental_cloner : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1149
     public obj_item_circuitboard_machine_experimental_cloner()
     {
-        name = "Experimental Cloning Pod";
+        name = Tt.obj_item_circuitboard_machine_experimental_cloner.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_experimental_cloner);
     }
@@ -2540,7 +2541,7 @@ public partial class obj_item_circuitboard_machine_mechpad : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1159
     public obj_item_circuitboard_machine_mechpad()
     {
-        name = "Mecha Orbital Pad";
+        name = Tt.obj_item_circuitboard_machine_mechpad.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_mechpad);
     }
@@ -2560,7 +2561,7 @@ public partial class obj_item_circuitboard_machine_botpad : obj_item_circuitboar
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1165
     public obj_item_circuitboard_machine_botpad()
     {
-        name = "Bot launchpad";
+        name = Tt.obj_item_circuitboard_machine_botpad.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_botpad);
     }
@@ -2580,7 +2581,7 @@ public partial class obj_item_circuitboard_machine_recharger : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1178
     public obj_item_circuitboard_machine_recharger()
     {
-        name = "Weapon Recharger";
+        name = Tt.obj_item_circuitboard_machine_recharger.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_recharger);
         needs_anchored = 0;
@@ -2602,7 +2603,7 @@ public partial class obj_item_circuitboard_machine_photobooth : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1192
     public obj_item_circuitboard_machine_photobooth()
     {
-        name = "Photobooth";
+        name = Tt.obj_item_circuitboard_machine_photobooth.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_photobooth);
     }
@@ -2622,7 +2623,7 @@ public partial class obj_item_circuitboard_machine_photobooth_security : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1201
     public obj_item_circuitboard_machine_photobooth_security()
     {
-        name = "Security Photobooth";
+        name = Tt.obj_item_circuitboard_machine_photobooth_security.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_photobooth_security);
     }
@@ -2635,7 +2636,7 @@ public partial class obj_item_circuitboard_machine_biogenerator : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1206
     public obj_item_circuitboard_machine_biogenerator()
     {
-        name = "Biogenerator";
+        name = Tt.obj_item_circuitboard_machine_biogenerator.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_biogenerator);
     }
@@ -2655,7 +2656,7 @@ public partial class obj_item_circuitboard_machine_deep_fryer : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1251
     public obj_item_circuitboard_machine_deep_fryer()
     {
-        name = "Deep Fryer";
+        name = Tt.obj_item_circuitboard_machine_deep_fryer.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_deepfryer);
         needs_anchored = 0;
@@ -2676,7 +2677,7 @@ public partial class obj_item_circuitboard_machine_griddle : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1258
     public obj_item_circuitboard_machine_griddle()
     {
-        name = "Griddle";
+        name = Tt.obj_item_circuitboard_machine_griddle.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_griddle);
         needs_anchored = 0;
@@ -2697,7 +2698,7 @@ public partial class obj_item_circuitboard_machine_oven : obj_item_circuitboard_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1265
     public obj_item_circuitboard_machine_oven()
     {
-        name = "Oven";
+        name = Tt.obj_item_circuitboard_machine_oven.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_oven);
         needs_anchored = 1;
@@ -2718,7 +2719,7 @@ public partial class obj_item_circuitboard_machine_stove : obj_item_circuitboard
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1272
     public obj_item_circuitboard_machine_stove()
     {
-        name = "Stove";
+        name = Tt.obj_item_circuitboard_machine_stove.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_stove);
         needs_anchored = 1;
@@ -2739,7 +2740,7 @@ public partial class obj_item_circuitboard_machine_range : obj_item_circuitboard
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1279
     public obj_item_circuitboard_machine_range()
     {
-        name = "Range (Oven & Stove)";
+        name = Tt.obj_item_circuitboard_machine_range.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_oven_range);
         needs_anchored = 1;
@@ -2763,7 +2764,7 @@ public partial class obj_item_circuitboard_machine_dish_drive
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1286
     public obj_item_circuitboard_machine_dish_drive()
     {
-        name = "Dish Drive";
+        name = Tt.obj_item_circuitboard_machine_dish_drive.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_dish_drive);
         needs_anchored = 0;
@@ -2784,7 +2785,7 @@ public partial class obj_item_circuitboard_machine_gibber : obj_item_circuitboar
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1312
     public obj_item_circuitboard_machine_gibber()
     {
-        name = "Gibber";
+        name = Tt.obj_item_circuitboard_machine_gibber.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_gibber);
         needs_anchored = 0;
@@ -2805,7 +2806,7 @@ public partial class obj_item_circuitboard_machine_hydroponics
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1321
     public obj_item_circuitboard_machine_hydroponics()
     {
-        name = "Hydroponics Tray";
+        name = Tt.obj_item_circuitboard_machine_hydroponics.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_hydroponics_constructable);
         needs_anchored = 0;
@@ -2845,7 +2846,7 @@ public partial class obj_item_circuitboard_machine_microwave : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1360
     public obj_item_circuitboard_machine_microwave()
     {
-        name = "Microwave";
+        name = Tt.obj_item_circuitboard_machine_microwave.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_microwave);
         needs_anchored = 0;
@@ -2866,7 +2867,7 @@ public partial class obj_item_circuitboard_machine_microwave_engineering : obj_i
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1372
     public obj_item_circuitboard_machine_microwave_engineering()
     {
-        name = "Wireless Microwave Oven";
+        name = Tt.obj_item_circuitboard_machine_microwave_engineering.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_microwave_engineering);
     }
@@ -2886,7 +2887,7 @@ public partial class obj_item_circuitboard_machine_recycler : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1408
     public obj_item_circuitboard_machine_recycler()
     {
-        name = "Recycler";
+        name = Tt.obj_item_circuitboard_machine_recycler.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_recycler);
         needs_anchored = 0;
@@ -2907,7 +2908,7 @@ public partial class obj_item_circuitboard_machine_seed_extractor : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1416
     public obj_item_circuitboard_machine_seed_extractor()
     {
-        name = "Seed Extractor";
+        name = Tt.obj_item_circuitboard_machine_seed_extractor.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_seed_extractor);
         needs_anchored = 0;
@@ -2928,7 +2929,7 @@ public partial class obj_item_circuitboard_machine_fishing_portal_generator : ob
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1430
     public obj_item_circuitboard_machine_fishing_portal_generator()
     {
-        name = "Fishing Portal Generator";
+        name = Tt.obj_item_circuitboard_machine_fishing_portal_generator.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_fishing_portal_generator);
         needs_anchored = 0;
@@ -2949,7 +2950,7 @@ public partial class obj_item_circuitboard_machine_fishing_portal_generator_emag
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1439
     public obj_item_circuitboard_machine_fishing_portal_generator_emagged()
     {
-        name = "Emagged Fishing Portal Generator";
+        name = Tt.obj_item_circuitboard_machine_fishing_portal_generator_emagged.Text;
         build_path = typeof(obj_machinery_fishing_portal_generator_emagged);
     }
 }
@@ -2961,7 +2962,7 @@ public partial class obj_item_circuitboard_machine_ore_redemption : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1444
     public obj_item_circuitboard_machine_ore_redemption()
     {
-        name = "Ore Redemption";
+        name = Tt.obj_item_circuitboard_machine_ore_redemption.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_mineral_ore_redemption);
         needs_anchored = 0;
@@ -2993,7 +2994,7 @@ public partial class obj_item_circuitboard_machine_ore_silo : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1459
     public obj_item_circuitboard_machine_ore_silo()
     {
-        name = "Ore Silo";
+        name = Tt.obj_item_circuitboard_machine_ore_silo.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_ore_silo);
     }
@@ -3013,7 +3014,7 @@ public partial class obj_item_circuitboard_machine_stacking_machine : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1470
     public obj_item_circuitboard_machine_stacking_machine()
     {
-        name = "Stacking Machine";
+        name = Tt.obj_item_circuitboard_machine_stacking_machine.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_mineral_stacking_machine);
     }
@@ -3033,7 +3034,7 @@ public partial class obj_item_circuitboard_machine_stacking_unit_console : obj_i
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1478
     public obj_item_circuitboard_machine_stacking_unit_console()
     {
-        name = "Stacking Machine Console";
+        name = Tt.obj_item_circuitboard_machine_stacking_unit_console.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_mineral_stacking_unit_console);
     }
@@ -3053,7 +3054,7 @@ public partial class obj_item_circuitboard_machine_materials_market : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1491
     public obj_item_circuitboard_machine_materials_market()
     {
-        name = "Galactic Materials Market";
+        name = Tt.obj_item_circuitboard_machine_materials_market.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_materials_market);
     }
@@ -3073,7 +3074,7 @@ public partial class obj_item_circuitboard_machine_mailsorter : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1500
     public obj_item_circuitboard_machine_mailsorter()
     {
-        name = "Mail Sorter";
+        name = Tt.obj_item_circuitboard_machine_mailsorter.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_mailsorter);
         needs_anchored = 1;
@@ -3094,7 +3095,7 @@ public partial class obj_item_circuitboard_machine_crossing_signal : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1511
     public obj_item_circuitboard_machine_crossing_signal()
     {
-        name = "Crossing Signal";
+        name = Tt.obj_item_circuitboard_machine_crossing_signal.Text;
         build_path = typeof(obj_machinery_transport_crossing_signal);
     }
 
@@ -3113,7 +3114,7 @@ public partial class obj_item_circuitboard_machine_guideway_sensor : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1518
     public obj_item_circuitboard_machine_guideway_sensor()
     {
-        name = "Guideway Sensor";
+        name = Tt.obj_item_circuitboard_machine_guideway_sensor.Text;
         build_path = typeof(obj_machinery_transport_guideway_sensor);
     }
 
@@ -3132,7 +3133,7 @@ public partial class obj_item_circuitboard_machine_sheetifier : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1526
     public obj_item_circuitboard_machine_sheetifier()
     {
-        name = "Sheet-meister 2000";
+        name = Tt.obj_item_circuitboard_machine_sheetifier.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_sheetifier);
         needs_anchored = 0;
@@ -3155,7 +3156,7 @@ public partial class obj_item_circuitboard_machine_restaurant_portal
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1535
     public obj_item_circuitboard_machine_restaurant_portal()
     {
-        name = "Restaurant Portal";
+        name = Tt.obj_item_circuitboard_machine_restaurant_portal.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_restaurant_portal);
         needs_anchored = 1;
@@ -3176,7 +3177,7 @@ public partial class obj_item_circuitboard_machine_abductor : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1576
     public obj_item_circuitboard_machine_abductor()
     {
-        name = "alien board (Report This)";
+        name = Tt.obj_item_circuitboard_machine_abductor.Text;
         icon_state = "abductor_mod";
     }
 }
@@ -3188,7 +3189,7 @@ public partial class obj_item_circuitboard_machine_abductor_core : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1580
     public obj_item_circuitboard_machine_abductor_core()
     {
-        name = "alien board";
+        name = Tt.obj_item_circuitboard_machine_abductor_core.Text;
         name_extension = "(Void Core)";
         build_path = typeof(obj_machinery_power_rtg_abductor);
     }
@@ -3209,7 +3210,7 @@ public partial class obj_item_circuitboard_machine_hypnochair : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1592
     public obj_item_circuitboard_machine_hypnochair()
     {
-        name = "Enhanced Interrogation Chamber";
+        name = Tt.obj_item_circuitboard_machine_hypnochair.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_hypnochair);
     }
@@ -3229,7 +3230,7 @@ public partial class obj_item_circuitboard_machine_plumbing_receiver : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1601
     public obj_item_circuitboard_machine_plumbing_receiver()
     {
-        name = "Chemical Recipient";
+        name = Tt.obj_item_circuitboard_machine_plumbing_receiver.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_plumbing_receiver);
         needs_anchored = 0;
@@ -3251,7 +3252,7 @@ public partial class obj_item_circuitboard_machine_skill_station : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1612
     public obj_item_circuitboard_machine_skill_station()
     {
-        name = "Skill Station";
+        name = Tt.obj_item_circuitboard_machine_skill_station.Text;
         build_path = typeof(obj_machinery_skill_station);
     }
 
@@ -3270,7 +3271,7 @@ public partial class obj_item_circuitboard_machine_destructive_scanner : obj_ite
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1621
     public obj_item_circuitboard_machine_destructive_scanner()
     {
-        name = "Experimental Destructive Scanner";
+        name = Tt.obj_item_circuitboard_machine_destructive_scanner.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_destructive_scanner);
     }
@@ -3290,7 +3291,7 @@ public partial class obj_item_circuitboard_machine_doppler_array : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1630
     public obj_item_circuitboard_machine_doppler_array()
     {
-        name = "Tachyon-Doppler Research Array";
+        name = Tt.obj_item_circuitboard_machine_doppler_array.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_doppler_array);
     }
@@ -3310,7 +3311,7 @@ public partial class obj_item_circuitboard_machine_exoscanner : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1638
     public obj_item_circuitboard_machine_exoscanner()
     {
-        name = "Exoscanner";
+        name = Tt.obj_item_circuitboard_machine_exoscanner.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_exoscanner);
     }
@@ -3330,7 +3331,7 @@ public partial class obj_item_circuitboard_machine_exodrone_launcher : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1646
     public obj_item_circuitboard_machine_exodrone_launcher()
     {
-        name = "Exploration Drone Launcher";
+        name = Tt.obj_item_circuitboard_machine_exodrone_launcher.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_exodrone_launcher);
     }
@@ -3350,7 +3351,7 @@ public partial class obj_item_circuitboard_machine_ecto_sniffer : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1654
     public obj_item_circuitboard_machine_ecto_sniffer()
     {
-        name = "Ectoscopic Sniffer";
+        name = Tt.obj_item_circuitboard_machine_ecto_sniffer.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_ecto_sniffer);
     }
@@ -3370,7 +3371,7 @@ public partial class obj_item_circuitboard_machine_anomaly_refinery : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1661
     public obj_item_circuitboard_machine_anomaly_refinery()
     {
-        name = "Anomaly Refinery";
+        name = Tt.obj_item_circuitboard_machine_anomaly_refinery.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_research_anomaly_refinery);
     }
@@ -3390,7 +3391,7 @@ public partial class obj_item_circuitboard_machine_tank_compressor : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1671
     public obj_item_circuitboard_machine_tank_compressor()
     {
-        name = "Tank Compressor";
+        name = Tt.obj_item_circuitboard_machine_tank_compressor.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_atmospherics_components_binary_tank_compressor);
     }
@@ -3410,7 +3411,7 @@ public partial class obj_item_circuitboard_machine_coffeemaker : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1680
     public obj_item_circuitboard_machine_coffeemaker()
     {
-        name = "Coffeemaker";
+        name = Tt.obj_item_circuitboard_machine_coffeemaker.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_coffeemaker);
     }
@@ -3430,7 +3431,7 @@ public partial class obj_item_circuitboard_machine_coffeemaker_impressa : obj_it
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1692
     public obj_item_circuitboard_machine_coffeemaker_impressa()
     {
-        name = "Impressa Coffeemaker";
+        name = Tt.obj_item_circuitboard_machine_coffeemaker_impressa.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_coffeemaker_impressa);
     }
@@ -3450,7 +3451,7 @@ public partial class obj_item_circuitboard_machine_navbeacon : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1704
     public obj_item_circuitboard_machine_navbeacon()
     {
-        name = "Bot Navigational Beacon";
+        name = Tt.obj_item_circuitboard_machine_navbeacon.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_navbeacon);
     }
@@ -3470,7 +3471,7 @@ public partial class obj_item_circuitboard_machine_radioactive_nebula_shielding 
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1710
     public obj_item_circuitboard_machine_radioactive_nebula_shielding()
     {
-        name = "Radioactive Nebula Shielding";
+        name = Tt.obj_item_circuitboard_machine_radioactive_nebula_shielding.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_nebula_shielding_radiation);
     }
@@ -3490,7 +3491,7 @@ public partial class obj_item_circuitboard_machine_brm : obj_item_circuitboard_m
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1720
     public obj_item_circuitboard_machine_brm()
     {
-        name = "Boulder Retrieval Matrix";
+        name = Tt.obj_item_circuitboard_machine_brm.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_brm);
     }
@@ -3511,7 +3512,7 @@ public partial class obj_item_circuitboard_machine_refinery : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1731
     public obj_item_circuitboard_machine_refinery()
     {
-        name = "Boulder Refinery";
+        name = Tt.obj_item_circuitboard_machine_refinery.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_bouldertech_refinery);
     }
@@ -3532,7 +3533,7 @@ public partial class obj_item_circuitboard_machine_smelter : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1743
     public obj_item_circuitboard_machine_smelter()
     {
-        name = "Boulder Smelter";
+        name = Tt.obj_item_circuitboard_machine_smelter.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_bouldertech_refinery_smelter);
     }
@@ -3553,7 +3554,7 @@ public partial class obj_item_circuitboard_machine_shieldwallgen : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1755
     public obj_item_circuitboard_machine_shieldwallgen()
     {
-        name = "Shield Wall Generator";
+        name = Tt.obj_item_circuitboard_machine_shieldwallgen.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_power_shieldwallgen);
     }
@@ -3573,7 +3574,7 @@ public partial class obj_item_circuitboard_machine_flatpacker : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1765
     public obj_item_circuitboard_machine_flatpacker()
     {
-        name = "Flatpacker";
+        name = Tt.obj_item_circuitboard_machine_flatpacker.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_flatpacker);
     }
@@ -3593,7 +3594,7 @@ public partial class obj_item_circuitboard_machine_scrubber : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1776
     public obj_item_circuitboard_machine_scrubber()
     {
-        name = "Portable Air Scrubber";
+        name = Tt.obj_item_circuitboard_machine_scrubber.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_portable_atmospherics_scrubber);
         needs_anchored = 0;
@@ -3614,7 +3615,7 @@ public partial class obj_item_circuitboard_machine_bluespace_scrubber : obj_item
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1785
     public obj_item_circuitboard_machine_bluespace_scrubber()
     {
-        name = "Portable Bluespace Scrubber";
+        name = Tt.obj_item_circuitboard_machine_bluespace_scrubber.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_portable_atmospherics_scrubber_bluespace);
         needs_anchored = 0;
@@ -3635,7 +3636,7 @@ public partial class obj_item_circuitboard_machine_gas_receiver : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1795
     public obj_item_circuitboard_machine_gas_receiver()
     {
-        name = "Gas Receiver";
+        name = Tt.obj_item_circuitboard_machine_gas_receiver.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_portable_atmospherics_gas_receiver);
         needs_anchored = 0;
@@ -3656,7 +3657,7 @@ public partial class obj_item_circuitboard_machine_pump : obj_item_circuitboard_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1805
     public obj_item_circuitboard_machine_pump()
     {
-        name = "Portable Air Pump";
+        name = Tt.obj_item_circuitboard_machine_pump.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_portable_atmospherics_pump);
         needs_anchored = 0;
@@ -3677,7 +3678,7 @@ public partial class obj_item_circuitboard_machine_pipe_scrubber : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1814
     public obj_item_circuitboard_machine_pipe_scrubber()
     {
-        name = "Portable Pipe Scrubber";
+        name = Tt.obj_item_circuitboard_machine_pipe_scrubber.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_portable_atmospherics_pipe_scrubber);
         needs_anchored = 0;
@@ -3698,7 +3699,7 @@ public partial class obj_item_circuitboard_machine_portagrav : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1823
     public obj_item_circuitboard_machine_portagrav()
     {
-        name = "Portable Gravity Unit";
+        name = Tt.obj_item_circuitboard_machine_portagrav.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_portagrav);
     }
@@ -3718,7 +3719,7 @@ public partial class obj_item_circuitboard_machine_big_manipulator : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1832
     public obj_item_circuitboard_machine_big_manipulator()
     {
-        name = "Big Manipulator";
+        name = Tt.obj_item_circuitboard_machine_big_manipulator.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_big_manipulator);
     }
@@ -3738,7 +3739,7 @@ public partial class obj_item_circuitboard_machine_manucrafter : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1840
     public obj_item_circuitboard_machine_manucrafter()
     {
-        name = "manufacturing assembling machine";
+        name = Tt.obj_item_circuitboard_machine_manucrafter.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_manufacturing_crafter);
     }
@@ -3758,7 +3759,7 @@ public partial class obj_item_circuitboard_machine_manulathe : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1849
     public obj_item_circuitboard_machine_manulathe()
     {
-        name = "manufacturing lathe";
+        name = Tt.obj_item_circuitboard_machine_manulathe.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_manufacturing_lathe);
     }
@@ -3778,7 +3779,7 @@ public partial class obj_item_circuitboard_machine_manucrusher : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1858
     public obj_item_circuitboard_machine_manucrusher()
     {
-        name = "manufacturing crusher";
+        name = Tt.obj_item_circuitboard_machine_manucrusher.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_manufacturing_crusher);
     }
@@ -3798,7 +3799,7 @@ public partial class obj_item_circuitboard_machine_manuunloader : obj_item_circu
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1867
     public obj_item_circuitboard_machine_manuunloader()
     {
-        name = "manufacturing crate unloader";
+        name = Tt.obj_item_circuitboard_machine_manuunloader.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_manufacturing_unloader);
     }
@@ -3818,7 +3819,7 @@ public partial class obj_item_circuitboard_machine_manusorter : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1876
     public obj_item_circuitboard_machine_manusorter()
     {
-        name = "conveyor sort-router";
+        name = Tt.obj_item_circuitboard_machine_manusorter.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_manufacturing_sorter);
     }
@@ -3838,7 +3839,7 @@ public partial class obj_item_circuitboard_machine_manusmelter : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1885
     public obj_item_circuitboard_machine_manusmelter()
     {
-        name = "manufacturing smelter";
+        name = Tt.obj_item_circuitboard_machine_manusmelter.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_manufacturing_smelter);
     }
@@ -3858,7 +3859,7 @@ public partial class obj_item_circuitboard_machine_manurouter : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1894
     public obj_item_circuitboard_machine_manurouter()
     {
-        name = "manufacturing router";
+        name = Tt.obj_item_circuitboard_machine_manurouter.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_manufacturing_router);
     }
@@ -3878,7 +3879,7 @@ public partial class obj_item_circuitboard_machine_atmos_shield_gen : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1902
     public obj_item_circuitboard_machine_atmos_shield_gen()
     {
-        name = "atmospheric shield generator";
+        name = Tt.obj_item_circuitboard_machine_atmos_shield_gen.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_atmos_shield_gen);
     }
@@ -3898,7 +3899,7 @@ public partial class obj_item_circuitboard_machine_engine : obj_item_circuitboar
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1911
     public obj_item_circuitboard_machine_engine()
     {
-        name = "Shuttle Engine";
+        name = Tt.obj_item_circuitboard_machine_engine.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_shuttle_engine);
         needs_anchored = 0;
@@ -3919,7 +3920,7 @@ public partial class obj_item_circuitboard_machine_engine_heater : obj_item_circ
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1921
     public obj_item_circuitboard_machine_engine_heater()
     {
-        name = "Shuttle Engine Heater";
+        name = Tt.obj_item_circuitboard_machine_engine_heater.Text;
         build_path = typeof(obj_machinery_power_shuttle_engine_heater);
     }
 }
@@ -3931,7 +3932,7 @@ public partial class obj_item_circuitboard_machine_engine_propulsion : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1925
     public obj_item_circuitboard_machine_engine_propulsion()
     {
-        name = "Shuttle Engine Propulsion";
+        name = Tt.obj_item_circuitboard_machine_engine_propulsion.Text;
         build_path = typeof(obj_machinery_power_shuttle_engine_propulsion);
     }
 }
@@ -3943,7 +3944,7 @@ public partial class obj_item_circuitboard_machine_ai_law_rack : obj_item_circui
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1929
     public obj_item_circuitboard_machine_ai_law_rack()
     {
-        name = "Standard Rack";
+        name = Tt.obj_item_circuitboard_machine_ai_law_rack.Text;
         name_extension = "(Module Rack Board)";
         build_path = typeof(obj_machinery_ai_law_rack_base);
     }
@@ -3963,7 +3964,7 @@ public partial class obj_item_circuitboard_machine_ai_law_rack_small : obj_item_
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1939
     public obj_item_circuitboard_machine_ai_law_rack_small()
     {
-        name = "Portable Rack";
+        name = Tt.obj_item_circuitboard_machine_ai_law_rack_small.Text;
         build_path = typeof(obj_machinery_ai_law_rack_base_small);
     }
 }
@@ -3975,7 +3976,7 @@ public partial class obj_item_circuitboard_machine_ai_law_rack_core : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1943
     public obj_item_circuitboard_machine_ai_law_rack_core()
     {
-        name = "Core Rack";
+        name = Tt.obj_item_circuitboard_machine_ai_law_rack_core.Text;
         build_path = typeof(obj_machinery_ai_law_rack_base_core);
     }
 }
@@ -3987,7 +3988,7 @@ public partial class obj_item_circuitboard_machine_ai_law_rack_broadcaster : obj
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1947
     public obj_item_circuitboard_machine_ai_law_rack_broadcaster()
     {
-        name = "Broadcaster Rack";
+        name = Tt.obj_item_circuitboard_machine_ai_law_rack_broadcaster.Text;
         build_path = typeof(obj_machinery_ai_law_rack_broadcaster);
     }
 }
@@ -3999,7 +4000,7 @@ public partial class obj_item_circuitboard_machine_quantum_server : obj_item_cir
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1951
     public obj_item_circuitboard_machine_quantum_server()
     {
-        name = "Quantum Server";
+        name = Tt.obj_item_circuitboard_machine_quantum_server.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_quantum_server);
     }
@@ -4019,7 +4020,7 @@ public partial class obj_item_circuitboard_machine_netpod : obj_item_circuitboar
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1961
     public obj_item_circuitboard_machine_netpod()
     {
-        name = "Netpod";
+        name = Tt.obj_item_circuitboard_machine_netpod.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_netpod);
     }
@@ -4039,7 +4040,7 @@ public partial class obj_item_circuitboard_machine_byteforge : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1975
     public obj_item_circuitboard_machine_byteforge()
     {
-        name = "Byteforge";
+        name = Tt.obj_item_circuitboard_machine_byteforge.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_byteforge);
     }
@@ -4059,7 +4060,7 @@ public partial class obj_item_circuitboard_machine_washing_machine : obj_item_ci
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1983
     public obj_item_circuitboard_machine_washing_machine()
     {
-        name = "Washing Machine";
+        name = Tt.obj_item_circuitboard_machine_washing_machine.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_washing_machine);
     }
@@ -4079,7 +4080,7 @@ public partial class obj_item_circuitboard_machine_wall_healer
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1994
     public obj_item_circuitboard_machine_wall_healer()
     {
-        name = "DeForest First Aid Station";
+        name = Tt.obj_item_circuitboard_machine_wall_healer.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_wall_healer);
     }
@@ -4099,7 +4100,7 @@ public partial class obj_item_circuitboard_machine_wall_healer_free : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:2033
     public obj_item_circuitboard_machine_wall_healer_free()
     {
-        name = "DeForest Emergency First Aid Station";
+        name = Tt.obj_item_circuitboard_machine_wall_healer_free.Text;
         build_path = typeof(obj_machinery_wall_healer_free);
     }
 }
@@ -4111,7 +4112,7 @@ public partial class obj_item_circuitboard_machine_ltsrbt : obj_item_circuitboar
     // tg: code/modules/cargo/markets/market_telepad.dm:5
     public obj_item_circuitboard_machine_ltsrbt()
     {
-        name = "Long-To-Short-Range Bluespace Transceiver";
+        name = Tt.obj_item_circuitboard_machine_ltsrbt.Text;
         icon_state = "bluespacearray";
         build_path = typeof(obj_machinery_ltsrbt);
     }
@@ -4132,7 +4133,7 @@ public partial class obj_item_circuitboard_machine_bci_implanter : obj_item_circ
     // tg: code/modules/wiremod/shell/brain_computer_interface.dm:475
     public obj_item_circuitboard_machine_bci_implanter()
     {
-        name = "Brain-Computer Interface Manipulation Chamber";
+        name = Tt.obj_item_circuitboard_machine_bci_implanter.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_bci_implanter);
     }
@@ -4154,7 +4155,7 @@ public partial class obj_item_circuitboard_aicore
     // tg: code/game/machinery/ai_core/_core.dm:235
     public obj_item_circuitboard_aicore()
     {
-        name = "AI Core";
+        name = Tt.obj_item_circuitboard_aicore.Text;
         name_extension = "(AI Core Board)";
     }
 }
@@ -4166,7 +4167,7 @@ public partial class obj_item_circuitboard_computer
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:2
     public obj_item_circuitboard_computer()
     {
-        name = "Generic";
+        name = Tt.obj_item_circuitboard_computer.Text;
         abstract_type = typeof(obj_item_circuitboard_computer);
         name_extension = "(Computer Board)";
     }
@@ -4179,7 +4180,7 @@ public partial class obj_item_circuitboard_computer_bsa_control : obj_item_circu
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:14
     public obj_item_circuitboard_computer_bsa_control()
     {
-        name = "Bluespace Artillery Controls";
+        name = Tt.obj_item_circuitboard_computer_bsa_control.Text;
         build_path = typeof(obj_machinery_computer_bsa_control);
     }
 }
@@ -4191,7 +4192,7 @@ public partial class obj_item_circuitboard_computer_accounting : obj_item_circui
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:18
     public obj_item_circuitboard_computer_accounting()
     {
-        name = "Account Lookup Console";
+        name = Tt.obj_item_circuitboard_computer_accounting.Text;
         greyscale_colors = "#1B4594";
         build_path = typeof(obj_machinery_computer_accounting);
     }
@@ -4204,7 +4205,7 @@ public partial class obj_item_circuitboard_computer_bankmachine : obj_item_circu
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:23
     public obj_item_circuitboard_computer_bankmachine()
     {
-        name = "Bank Machine Console";
+        name = Tt.obj_item_circuitboard_computer_bankmachine.Text;
         greyscale_colors = "#1B4594";
         build_path = typeof(obj_machinery_computer_bank_machine);
     }
@@ -4217,7 +4218,7 @@ public partial class obj_item_circuitboard_computer_apc_control : obj_item_circu
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:30
     public obj_item_circuitboard_computer_apc_control()
     {
-        name = Dm.text("\\improper Power Flow Control Console");
+        name = Tt.obj_item_circuitboard_computer_apc_control.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_apc_control);
     }
@@ -4232,7 +4233,7 @@ public partial class obj_item_circuitboard_computer_atmos_alert
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:35
     public obj_item_circuitboard_computer_atmos_alert()
     {
-        name = "Atmospheric Alert";
+        name = Tt.obj_item_circuitboard_computer_atmos_alert.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_atmos_alert);
     }
@@ -4256,7 +4257,7 @@ public partial class obj_item_circuitboard_computer_atmos_control : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:54
     public obj_item_circuitboard_computer_atmos_control()
     {
-        name = "Atmospheric Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_atmos_control);
     }
@@ -4269,7 +4270,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_nocontrol : ob
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:59
     public obj_item_circuitboard_computer_atmos_control_nocontrol()
     {
-        name = "Atmospheric Monitor";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_nocontrol.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_nocontrol);
     }
 }
@@ -4281,7 +4282,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_nocontrol_mast
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:71
     public obj_item_circuitboard_computer_atmos_control_nocontrol_master()
     {
-        name = "Station Atmospheric Monitor";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_nocontrol_master.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_nocontrol_master);
     }
 }
@@ -4293,7 +4294,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_nocontrol_inci
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:75
     public obj_item_circuitboard_computer_atmos_control_nocontrol_incinerator()
     {
-        name = "Incinerator Chamber Monitor";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_nocontrol_incinerator.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_nocontrol_incinerator);
     }
 }
@@ -4305,7 +4306,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_noreconnect : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:63
     public obj_item_circuitboard_computer_atmos_control_noreconnect()
     {
-        name = "Atmospheric Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_noreconnect.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_noreconnect);
     }
 }
@@ -4317,7 +4318,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_fixed : obj_it
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:67
     public obj_item_circuitboard_computer_atmos_control_fixed()
     {
-        name = "Atmospheric Monitor";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_fixed.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_fixed);
     }
 }
@@ -4329,7 +4330,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_ordnancemix : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:79
     public obj_item_circuitboard_computer_atmos_control_ordnancemix()
     {
-        name = "Ordnance Chamber Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_ordnancemix.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_ordnancemix);
     }
 }
@@ -4341,7 +4342,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_oxygen_tank : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:83
     public obj_item_circuitboard_computer_atmos_control_oxygen_tank()
     {
-        name = "Oxygen Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_oxygen_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_oxygen_tank);
     }
 }
@@ -4353,7 +4354,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_plasma_tank : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:87
     public obj_item_circuitboard_computer_atmos_control_plasma_tank()
     {
-        name = "Plasma Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_plasma_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_plasma_tank);
     }
 }
@@ -4365,7 +4366,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_air_tank : obj
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:91
     public obj_item_circuitboard_computer_atmos_control_air_tank()
     {
-        name = "Mixed Air Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_air_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_air_tank);
     }
 }
@@ -4377,7 +4378,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_mix_tank : obj
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:95
     public obj_item_circuitboard_computer_atmos_control_mix_tank()
     {
-        name = "Gas Mix Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_mix_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_mix_tank);
     }
 }
@@ -4389,7 +4390,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_nitrous_tank :
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:99
     public obj_item_circuitboard_computer_atmos_control_nitrous_tank()
     {
-        name = "Nitrous Oxide Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_nitrous_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_nitrous_tank);
     }
 }
@@ -4401,7 +4402,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_nitrogen_tank 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:103
     public obj_item_circuitboard_computer_atmos_control_nitrogen_tank()
     {
-        name = "Nitrogen Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_nitrogen_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_nitrogen_tank);
     }
 }
@@ -4413,7 +4414,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_carbon_tank : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:107
     public obj_item_circuitboard_computer_atmos_control_carbon_tank()
     {
-        name = "Carbon Dioxide Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_carbon_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_carbon_tank);
     }
 }
@@ -4425,7 +4426,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_bz_tank : obj_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:111
     public obj_item_circuitboard_computer_atmos_control_bz_tank()
     {
-        name = "BZ Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_bz_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_bz_tank);
     }
 }
@@ -4437,7 +4438,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_freon_tank : o
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:115
     public obj_item_circuitboard_computer_atmos_control_freon_tank()
     {
-        name = "Freon Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_freon_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_freon_tank);
     }
 }
@@ -4449,7 +4450,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_halon_tank : o
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:119
     public obj_item_circuitboard_computer_atmos_control_halon_tank()
     {
-        name = "Halon Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_halon_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_halon_tank);
     }
 }
@@ -4461,7 +4462,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_healium_tank :
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:123
     public obj_item_circuitboard_computer_atmos_control_healium_tank()
     {
-        name = "Healium Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_healium_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_healium_tank);
     }
 }
@@ -4473,7 +4474,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_hydrogen_tank 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:127
     public obj_item_circuitboard_computer_atmos_control_hydrogen_tank()
     {
-        name = "Hydrogen Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_hydrogen_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_hydrogen_tank);
     }
 }
@@ -4485,7 +4486,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_hypernoblium_t
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:131
     public obj_item_circuitboard_computer_atmos_control_hypernoblium_tank()
     {
-        name = "Hypernoblium Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_hypernoblium_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_hypernoblium_tank);
     }
 }
@@ -4497,7 +4498,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_miasma_tank : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:135
     public obj_item_circuitboard_computer_atmos_control_miasma_tank()
     {
-        name = "Miasma Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_miasma_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_miasma_tank);
     }
 }
@@ -4509,7 +4510,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_nitrium_tank :
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:139
     public obj_item_circuitboard_computer_atmos_control_nitrium_tank()
     {
-        name = "Nitrium Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_nitrium_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_nitrium_tank);
     }
 }
@@ -4521,7 +4522,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_pluoxium_tank 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:143
     public obj_item_circuitboard_computer_atmos_control_pluoxium_tank()
     {
-        name = "Pluoxium Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_pluoxium_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_pluoxium_tank);
     }
 }
@@ -4533,7 +4534,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_proto_nitrate_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:147
     public obj_item_circuitboard_computer_atmos_control_proto_nitrate_tank()
     {
-        name = "Proto-Nitrate Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_proto_nitrate_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_proto_nitrate_tank);
     }
 }
@@ -4545,7 +4546,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_tritium_tank :
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:151
     public obj_item_circuitboard_computer_atmos_control_tritium_tank()
     {
-        name = "Tritium Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_tritium_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_tritium_tank);
     }
 }
@@ -4557,7 +4558,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_water_vapor : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:155
     public obj_item_circuitboard_computer_atmos_control_water_vapor()
     {
-        name = "Water Vapor Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_water_vapor.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_water_vapor);
     }
 }
@@ -4569,7 +4570,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_zauker_tank : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:159
     public obj_item_circuitboard_computer_atmos_control_zauker_tank()
     {
-        name = "Zauker Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_zauker_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_zauker_tank);
     }
 }
@@ -4581,7 +4582,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_helium_tank : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:163
     public obj_item_circuitboard_computer_atmos_control_helium_tank()
     {
-        name = "Helium Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_helium_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_helium_tank);
     }
 }
@@ -4593,7 +4594,7 @@ public partial class obj_item_circuitboard_computer_atmos_control_antinoblium_ta
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:167
     public obj_item_circuitboard_computer_atmos_control_antinoblium_tank()
     {
-        name = "Antinoblium Supply Control";
+        name = Tt.obj_item_circuitboard_computer_atmos_control_antinoblium_tank.Text;
         build_path = typeof(obj_machinery_computer_atmos_control_antinoblium_tank);
     }
 }
@@ -4605,7 +4606,7 @@ public partial class obj_item_circuitboard_computer_auxiliary_base : obj_item_ci
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:171
     public obj_item_circuitboard_computer_auxiliary_base()
     {
-        name = "Auxiliary Base Management Console";
+        name = Tt.obj_item_circuitboard_computer_auxiliary_base.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_auxiliary_base);
     }
@@ -4618,7 +4619,7 @@ public partial class obj_item_circuitboard_computer_base_construction : obj_item
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:176
     public obj_item_circuitboard_computer_base_construction()
     {
-        name = "Generic Base Construction Console";
+        name = Tt.obj_item_circuitboard_computer_base_construction.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_camera_advanced_base_construction);
     }
@@ -4631,7 +4632,7 @@ public partial class obj_item_circuitboard_computer_base_construction_aux : obj_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:181
     public obj_item_circuitboard_computer_base_construction_aux()
     {
-        name = "Aux Mining Base Construction Console";
+        name = Tt.obj_item_circuitboard_computer_base_construction_aux.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_camera_advanced_base_construction_aux);
     }
@@ -4644,7 +4645,7 @@ public partial class obj_item_circuitboard_computer_base_construction_centcom : 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:186
     public obj_item_circuitboard_computer_base_construction_centcom()
     {
-        name = "Centcom Base Construction Console";
+        name = Tt.obj_item_circuitboard_computer_base_construction_centcom.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_camera_advanced_base_construction_centcom);
     }
@@ -4657,7 +4658,7 @@ public partial class obj_item_circuitboard_computer_comm_monitor : obj_item_circ
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:191
     public obj_item_circuitboard_computer_comm_monitor()
     {
-        name = "Telecommunications Monitor";
+        name = Tt.obj_item_circuitboard_computer_comm_monitor.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_telecomms_monitor);
     }
@@ -4670,7 +4671,7 @@ public partial class obj_item_circuitboard_computer_comm_server : obj_item_circu
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:196
     public obj_item_circuitboard_computer_comm_server()
     {
-        name = "Telecommunications Server Monitor";
+        name = Tt.obj_item_circuitboard_computer_comm_server.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_telecomms_server);
     }
@@ -4683,7 +4684,7 @@ public partial class obj_item_circuitboard_computer_communications : obj_item_ci
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:201
     public obj_item_circuitboard_computer_communications()
     {
-        name = "Communications";
+        name = Tt.obj_item_circuitboard_computer_communications.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_communications);
     }
@@ -4696,7 +4697,7 @@ public partial class obj_item_circuitboard_computer_communications_syndicate : o
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:206
     public obj_item_circuitboard_computer_communications_syndicate()
     {
-        name = "Syndicate Communications";
+        name = Tt.obj_item_circuitboard_computer_communications_syndicate.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_communications_syndicate);
     }
@@ -4709,7 +4710,7 @@ public partial class obj_item_circuitboard_computer_message_monitor : obj_item_c
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:212
     public obj_item_circuitboard_computer_message_monitor()
     {
-        name = "Message Monitor";
+        name = Tt.obj_item_circuitboard_computer_message_monitor.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_message_monitor);
     }
@@ -4722,7 +4723,7 @@ public partial class obj_item_circuitboard_computer_modular_shield_console : obj
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:217
     public obj_item_circuitboard_computer_modular_shield_console()
     {
-        name = "Modular Shield Generator Console";
+        name = Tt.obj_item_circuitboard_computer_modular_shield_console.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_modular_shield);
     }
@@ -4735,7 +4736,7 @@ public partial class obj_item_circuitboard_computer_powermonitor : obj_item_circ
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:222
     public obj_item_circuitboard_computer_powermonitor()
     {
-        name = "Power Monitor";
+        name = Tt.obj_item_circuitboard_computer_powermonitor.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_monitor);
     }
@@ -4748,7 +4749,7 @@ public partial class obj_item_circuitboard_computer_sat_control : obj_item_circu
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:227
     public obj_item_circuitboard_computer_sat_control()
     {
-        name = "Satellite Network Control";
+        name = Tt.obj_item_circuitboard_computer_sat_control.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_sat_control);
     }
@@ -4761,7 +4762,7 @@ public partial class obj_item_circuitboard_computer_solar_control : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:232
     public obj_item_circuitboard_computer_solar_control()
     {
-        name = "Solar Control";
+        name = Tt.obj_item_circuitboard_computer_solar_control.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_power_solar_control);
     }
@@ -4774,7 +4775,7 @@ public partial class obj_item_circuitboard_computer_station_alert : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:237
     public obj_item_circuitboard_computer_station_alert()
     {
-        name = "Station Alerts";
+        name = Tt.obj_item_circuitboard_computer_station_alert.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_station_alert);
     }
@@ -4787,7 +4788,7 @@ public partial class obj_item_circuitboard_computer_turbine_computer : obj_item_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:242
     public obj_item_circuitboard_computer_turbine_computer()
     {
-        name = "Turbine Computer";
+        name = Tt.obj_item_circuitboard_computer_turbine_computer.Text;
         greyscale_colors = "#F8D700";
         build_path = typeof(obj_machinery_computer_turbine_computer);
     }
@@ -4804,7 +4805,7 @@ public partial class obj_item_circuitboard_computer_arcade_amputation : obj_item
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:249
     public obj_item_circuitboard_computer_arcade_amputation()
     {
-        name = "Mediborg's Amputation Adventure";
+        name = Tt.obj_item_circuitboard_computer_arcade_amputation.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_arcade_amputation);
     }
@@ -4817,7 +4818,7 @@ public partial class obj_item_circuitboard_computer_arcade_battle : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:254
     public obj_item_circuitboard_computer_arcade_battle()
     {
-        name = "Arcade Battle";
+        name = Tt.obj_item_circuitboard_computer_arcade_battle.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_arcade_battle);
     }
@@ -4830,7 +4831,7 @@ public partial class obj_item_circuitboard_computer_arcade_orion_trail : obj_ite
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:259
     public obj_item_circuitboard_computer_arcade_orion_trail()
     {
-        name = "Orion Trail";
+        name = Tt.obj_item_circuitboard_computer_arcade_orion_trail.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_arcade_orion_trail);
     }
@@ -4843,7 +4844,7 @@ public partial class obj_item_circuitboard_computer_holodeck : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:264
     public obj_item_circuitboard_computer_holodeck()
     {
-        name = "Holodeck Control";
+        name = Tt.obj_item_circuitboard_computer_holodeck.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_holodeck);
     }
@@ -4856,7 +4857,7 @@ public partial class obj_item_circuitboard_computer_libraryconsole
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:269
     public obj_item_circuitboard_computer_libraryconsole()
     {
-        name = "Library Visitor Console";
+        name = Tt.obj_item_circuitboard_computer_libraryconsole.Text;
         build_path = typeof(obj_machinery_computer_libraryconsole);
     }
 }
@@ -4868,7 +4869,7 @@ public partial class obj_item_circuitboard_computer_libraryconsole_bookconsole :
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:273
     public obj_item_circuitboard_computer_libraryconsole_bookconsole()
     {
-        name = "Book Inventory Management Console";
+        name = Tt.obj_item_circuitboard_computer_libraryconsole_bookconsole.Text;
         build_path = typeof(obj_machinery_computer_libraryconsole_bookmanagement);
     }
 }
@@ -4880,7 +4881,7 @@ public partial class obj_item_circuitboard_computer_monastery_shuttle : obj_item
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:288
     public obj_item_circuitboard_computer_monastery_shuttle()
     {
-        name = "Monastery Shuttle";
+        name = Tt.obj_item_circuitboard_computer_monastery_shuttle.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_shuttle_monastery_shuttle);
     }
@@ -4893,7 +4894,7 @@ public partial class obj_item_circuitboard_computer_olddoor : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:293
     public obj_item_circuitboard_computer_olddoor()
     {
-        name = "DoorMex";
+        name = Tt.obj_item_circuitboard_computer_olddoor.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_pod_old);
     }
@@ -4906,7 +4907,7 @@ public partial class obj_item_circuitboard_computer_pod : obj_item_circuitboard_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:298
     public obj_item_circuitboard_computer_pod()
     {
-        name = "Massdriver control";
+        name = Tt.obj_item_circuitboard_computer_pod.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_pod);
     }
@@ -4919,10 +4920,10 @@ public partial class obj_item_circuitboard_computer_slot_machine
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:303
     public obj_item_circuitboard_computer_slot_machine()
     {
-        name = "Slot Machine";
+        name = Tt.obj_item_circuitboard_computer_slot_machine.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_slot_machine);
-        desc = "You can change the theme using a screwdriver.";
+        desc = Tt.obj_item_circuitboard_computer_slot_machine__desc.Text;
     }
 }
 
@@ -4933,7 +4934,7 @@ public partial class obj_item_circuitboard_computer_swfdoor : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:352
     public obj_item_circuitboard_computer_swfdoor()
     {
-        name = "Magix";
+        name = Tt.obj_item_circuitboard_computer_swfdoor.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_pod_old_swf);
     }
@@ -4949,7 +4950,7 @@ public partial class obj_item_circuitboard_computer_syndicate_shuttle
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:357
     public obj_item_circuitboard_computer_syndicate_shuttle()
     {
-        name = "Syndicate Shuttle";
+        name = Tt.obj_item_circuitboard_computer_syndicate_shuttle.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_shuttle_syndicate);
     }
@@ -4962,7 +4963,7 @@ public partial class obj_item_circuitboard_computer_syndicatedoor : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:373
     public obj_item_circuitboard_computer_syndicatedoor()
     {
-        name = "ProComp Executive";
+        name = Tt.obj_item_circuitboard_computer_syndicatedoor.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_pod_old_syndicate);
     }
@@ -4975,7 +4976,7 @@ public partial class obj_item_circuitboard_computer_white_ship : obj_item_circui
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:378
     public obj_item_circuitboard_computer_white_ship()
     {
-        name = "White Ship";
+        name = Tt.obj_item_circuitboard_computer_white_ship.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_shuttle_white_ship);
     }
@@ -4988,7 +4989,7 @@ public partial class obj_item_circuitboard_computer_white_ship_bridge : obj_item
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:383
     public obj_item_circuitboard_computer_white_ship_bridge()
     {
-        name = "White Ship Bridge";
+        name = Tt.obj_item_circuitboard_computer_white_ship_bridge.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_shuttle_white_ship_bridge);
     }
@@ -5012,7 +5013,7 @@ public partial class obj_item_circuitboard_computer_bountypad : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:388
     public obj_item_circuitboard_computer_bountypad()
     {
-        name = "Bounty Pad";
+        name = Tt.obj_item_circuitboard_computer_bountypad.Text;
         build_path = typeof(obj_machinery_computer_piratepad_control_civilian);
     }
 }
@@ -5027,7 +5028,7 @@ public partial class obj_item_circuitboard_computer_tram_controls
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:392
     public obj_item_circuitboard_computer_tram_controls()
     {
-        name = "Tram Controls";
+        name = Tt.obj_item_circuitboard_computer_tram_controls.Text;
         build_path = typeof(obj_machinery_computer_tram_controls);
     }
 }
@@ -5039,7 +5040,7 @@ public partial class obj_item_circuitboard_computer_terminal : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:419
     public obj_item_circuitboard_computer_terminal()
     {
-        name = "Terminal";
+        name = Tt.obj_item_circuitboard_computer_terminal.Text;
         build_path = typeof(obj_machinery_computer_terminal);
     }
 }
@@ -5051,7 +5052,7 @@ public partial class obj_item_circuitboard_computer_crew : obj_item_circuitboard
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:425
     public obj_item_circuitboard_computer_crew()
     {
-        name = "Crew Monitoring Console";
+        name = Tt.obj_item_circuitboard_computer_crew.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_computer_crew);
     }
@@ -5064,7 +5065,7 @@ public partial class obj_item_circuitboard_computer_med_data : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:430
     public obj_item_circuitboard_computer_med_data()
     {
-        name = "Medical Records Console";
+        name = Tt.obj_item_circuitboard_computer_med_data.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_computer_records_medical);
     }
@@ -5077,7 +5078,7 @@ public partial class obj_item_circuitboard_computer_operating : obj_item_circuit
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:435
     public obj_item_circuitboard_computer_operating()
     {
-        name = "Operating Computer";
+        name = Tt.obj_item_circuitboard_computer_operating.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_computer_operating);
     }
@@ -5090,7 +5091,7 @@ public partial class obj_item_circuitboard_computer_pandemic : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:440
     public obj_item_circuitboard_computer_pandemic()
     {
-        name = "PanD.E.M.I.C. 2200";
+        name = Tt.obj_item_circuitboard_computer_pandemic.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_computer_pandemic);
     }
@@ -5103,7 +5104,7 @@ public partial class obj_item_circuitboard_computer_experimental_cloner : obj_it
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:445
     public obj_item_circuitboard_computer_experimental_cloner()
     {
-        name = "Experimental Cloner Control Console";
+        name = Tt.obj_item_circuitboard_computer_experimental_cloner.Text;
         greyscale_colors = "#00CCFF";
         build_path = typeof(obj_machinery_computer_experimental_cloner);
     }
@@ -5116,7 +5117,7 @@ public partial class obj_item_circuitboard_computer_aifixer : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:452
     public obj_item_circuitboard_computer_aifixer()
     {
-        name = "AI Integrity Restorer";
+        name = Tt.obj_item_circuitboard_computer_aifixer.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_aifixer);
     }
@@ -5129,7 +5130,7 @@ public partial class obj_item_circuitboard_computer_launchpad_console : obj_item
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:457
     public obj_item_circuitboard_computer_launchpad_console()
     {
-        name = "Launchpad Control Console";
+        name = Tt.obj_item_circuitboard_computer_launchpad_console.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_launchpad);
     }
@@ -5142,7 +5143,7 @@ public partial class obj_item_circuitboard_computer_mech_bay_power_console : obj
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:462
     public obj_item_circuitboard_computer_mech_bay_power_console()
     {
-        name = "Mech Bay Power Control Console";
+        name = Tt.obj_item_circuitboard_computer_mech_bay_power_console.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_mech_bay_power_console);
     }
@@ -5155,7 +5156,7 @@ public partial class obj_item_circuitboard_computer_mecha_control : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:467
     public obj_item_circuitboard_computer_mecha_control()
     {
-        name = "Exosuit Control Console";
+        name = Tt.obj_item_circuitboard_computer_mecha_control.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_mecha);
     }
@@ -5171,7 +5172,7 @@ public partial class obj_item_circuitboard_computer_rdconsole
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:472
     public obj_item_circuitboard_computer_rdconsole()
     {
-        name = "R&D Console";
+        name = Tt.obj_item_circuitboard_computer_rdconsole.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_rdconsole);
     }
@@ -5202,7 +5203,7 @@ public partial class obj_item_circuitboard_computer_rdservercontrol : obj_item_c
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:528
     public obj_item_circuitboard_computer_rdservercontrol()
     {
-        name = "R&D Server Control";
+        name = Tt.obj_item_circuitboard_computer_rdservercontrol.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_rdservercontrol);
     }
@@ -5215,7 +5216,7 @@ public partial class obj_item_circuitboard_computer_research : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:533
     public obj_item_circuitboard_computer_research()
     {
-        name = "Research Monitor";
+        name = Tt.obj_item_circuitboard_computer_research.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_security_research);
     }
@@ -5228,7 +5229,7 @@ public partial class obj_item_circuitboard_computer_robotics : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:538
     public obj_item_circuitboard_computer_robotics()
     {
-        name = "Robotics Control";
+        name = Tt.obj_item_circuitboard_computer_robotics.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_robotics);
     }
@@ -5248,7 +5249,7 @@ public partial class obj_item_circuitboard_computer_teleporter : obj_item_circui
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:544
     public obj_item_circuitboard_computer_teleporter()
     {
-        name = "Teleporter";
+        name = Tt.obj_item_circuitboard_computer_teleporter.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_teleporter);
     }
@@ -5261,7 +5262,7 @@ public partial class obj_item_circuitboard_computer_xenobiology : obj_item_circu
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:549
     public obj_item_circuitboard_computer_xenobiology()
     {
-        name = "Xenobiology Console";
+        name = Tt.obj_item_circuitboard_computer_xenobiology.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_camera_advanced_xenobio);
     }
@@ -5274,7 +5275,7 @@ public partial class obj_item_circuitboard_computer_scan_consolenew : obj_item_c
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:554
     public obj_item_circuitboard_computer_scan_consolenew()
     {
-        name = "DNA Console";
+        name = Tt.obj_item_circuitboard_computer_scan_consolenew.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_dna_console);
     }
@@ -5287,7 +5288,7 @@ public partial class obj_item_circuitboard_computer_mechpad : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:559
     public obj_item_circuitboard_computer_mechpad()
     {
-        name = "Mecha Orbital Pad Console";
+        name = Tt.obj_item_circuitboard_computer_mechpad.Text;
         greyscale_colors = "#BC4A9B";
         build_path = typeof(obj_machinery_computer_mechpad);
     }
@@ -5300,7 +5301,7 @@ public partial class obj_item_circuitboard_computer_labor_shuttle : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:566
     public obj_item_circuitboard_computer_labor_shuttle()
     {
-        name = "Labor Shuttle";
+        name = Tt.obj_item_circuitboard_computer_labor_shuttle.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_shuttle_labor);
     }
@@ -5313,7 +5314,7 @@ public partial class obj_item_circuitboard_computer_labor_shuttle_one_way : obj_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:571
     public obj_item_circuitboard_computer_labor_shuttle_one_way()
     {
-        name = "Prisoner Shuttle Console";
+        name = Tt.obj_item_circuitboard_computer_labor_shuttle_one_way.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_shuttle_labor_one_way);
     }
@@ -5326,7 +5327,7 @@ public partial class obj_item_circuitboard_computer_gulag_teleporter_console : o
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:576
     public obj_item_circuitboard_computer_gulag_teleporter_console()
     {
-        name = "Labor Camp teleporter console";
+        name = Tt.obj_item_circuitboard_computer_gulag_teleporter_console.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_prisoner_gulag_teleporter_computer);
     }
@@ -5339,7 +5340,7 @@ public partial class obj_item_circuitboard_computer_prisoner : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:581
     public obj_item_circuitboard_computer_prisoner()
     {
-        name = "Prisoner Management Console";
+        name = Tt.obj_item_circuitboard_computer_prisoner.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_prisoner_management);
     }
@@ -5352,7 +5353,7 @@ public partial class obj_item_circuitboard_computer_secure_data : obj_item_circu
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:586
     public obj_item_circuitboard_computer_secure_data()
     {
-        name = "Security Records Console";
+        name = Tt.obj_item_circuitboard_computer_secure_data.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_records_security);
     }
@@ -5365,7 +5366,7 @@ public partial class obj_item_circuitboard_computer_warrant : obj_item_circuitbo
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:591
     public obj_item_circuitboard_computer_warrant()
     {
-        name = "Security Warrant Viewer";
+        name = Tt.obj_item_circuitboard_computer_warrant.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_warrant);
     }
@@ -5378,7 +5379,7 @@ public partial class obj_item_circuitboard_computer_security : obj_item_circuitb
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:596
     public obj_item_circuitboard_computer_security()
     {
-        name = "Security Cameras";
+        name = Tt.obj_item_circuitboard_computer_security.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_security);
     }
@@ -5391,7 +5392,7 @@ public partial class obj_item_circuitboard_computer_advanced_camera : obj_item_c
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:601
     public obj_item_circuitboard_computer_advanced_camera()
     {
-        name = "Advanced Camera Console";
+        name = Tt.obj_item_circuitboard_computer_advanced_camera.Text;
         greyscale_colors = "#9A151E";
         build_path = typeof(obj_machinery_computer_camera_advanced_syndie);
     }
@@ -5404,7 +5405,7 @@ public partial class obj_item_circuitboard_computer_order_console : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:607
     public obj_item_circuitboard_computer_order_console()
     {
-        name = "Produce Orders Console";
+        name = Tt.obj_item_circuitboard_computer_order_console.Text;
         greyscale_colors = "#92DCBA";
         build_path = typeof(obj_machinery_computer_order_console_cook);
     }
@@ -5417,7 +5418,7 @@ public partial class obj_item_circuitboard_computer_order_console_mining : obj_i
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:675
     public obj_item_circuitboard_computer_order_console_mining()
     {
-        name = "Mining Vending Console";
+        name = Tt.obj_item_circuitboard_computer_order_console_mining.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_computer_order_console_mining);
     }
@@ -5430,7 +5431,7 @@ public partial class obj_item_circuitboard_computer_order_console_mining_golem :
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:680
     public obj_item_circuitboard_computer_order_console_mining_golem()
     {
-        name = "Golem Ship Equipment Vendor Console";
+        name = Tt.obj_item_circuitboard_computer_order_console_mining_golem.Text;
         build_path = typeof(obj_machinery_computer_order_console_mining_golem);
     }
 }
@@ -5442,7 +5443,7 @@ public partial class obj_item_circuitboard_computer_order_console_bitrunning : o
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:684
     public obj_item_circuitboard_computer_order_console_bitrunning()
     {
-        name = "Bitrunning Vendor Console";
+        name = Tt.obj_item_circuitboard_computer_order_console_bitrunning.Text;
         build_path = typeof(obj_machinery_computer_order_console_bitrunning);
     }
 }
@@ -5456,7 +5457,7 @@ public partial class obj_item_circuitboard_computer_cargo
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:614
     public obj_item_circuitboard_computer_cargo()
     {
-        name = "Supply Console";
+        name = Tt.obj_item_circuitboard_computer_cargo.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_computer_cargo);
     }
@@ -5469,7 +5470,7 @@ public partial class obj_item_circuitboard_computer_cargo_express
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:647
     public obj_item_circuitboard_computer_cargo_express()
     {
-        name = "Express Supply Console";
+        name = Tt.obj_item_circuitboard_computer_cargo_express.Text;
         build_path = typeof(obj_machinery_computer_cargo_express);
     }
 }
@@ -5481,7 +5482,7 @@ public partial class obj_item_circuitboard_computer_cargo_request : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:671
     public obj_item_circuitboard_computer_cargo_request()
     {
-        name = "Supply Request Console";
+        name = Tt.obj_item_circuitboard_computer_cargo_request.Text;
         build_path = typeof(obj_machinery_computer_cargo_request);
     }
 }
@@ -5493,7 +5494,7 @@ public partial class obj_item_circuitboard_computer_ferry : obj_item_circuitboar
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:688
     public obj_item_circuitboard_computer_ferry()
     {
-        name = "Transport Ferry";
+        name = Tt.obj_item_circuitboard_computer_ferry.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_computer_shuttle_ferry);
     }
@@ -5506,7 +5507,7 @@ public partial class obj_item_circuitboard_computer_ferry_request : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:693
     public obj_item_circuitboard_computer_ferry_request()
     {
-        name = "Transport Ferry Console";
+        name = Tt.obj_item_circuitboard_computer_ferry_request.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_computer_shuttle_ferry_request);
     }
@@ -5519,7 +5520,7 @@ public partial class obj_item_circuitboard_computer_mining : obj_item_circuitboa
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:698
     public obj_item_circuitboard_computer_mining()
     {
-        name = "Outpost Status Display";
+        name = Tt.obj_item_circuitboard_computer_mining.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_computer_security_mining);
     }
@@ -5532,7 +5533,7 @@ public partial class obj_item_circuitboard_computer_mining_shuttle : obj_item_ci
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:703
     public obj_item_circuitboard_computer_mining_shuttle()
     {
-        name = "Mining Shuttle";
+        name = Tt.obj_item_circuitboard_computer_mining_shuttle.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_computer_shuttle_mining);
     }
@@ -5545,7 +5546,7 @@ public partial class obj_item_circuitboard_computer_mining_shuttle_common : obj_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:708
     public obj_item_circuitboard_computer_mining_shuttle_common()
     {
-        name = "Lavaland Shuttle";
+        name = Tt.obj_item_circuitboard_computer_mining_shuttle_common.Text;
         build_path = typeof(obj_machinery_computer_shuttle_mining_common);
     }
 }
@@ -5557,7 +5558,7 @@ public partial class obj_item_circuitboard_computer_emergency_pod : obj_item_cir
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:712
     public obj_item_circuitboard_computer_emergency_pod()
     {
-        name = "Emergency Pod Controls";
+        name = Tt.obj_item_circuitboard_computer_emergency_pod.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_shuttle_pod);
     }
@@ -5570,7 +5571,7 @@ public partial class obj_item_circuitboard_computer_exoscanner_console : obj_ite
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:717
     public obj_item_circuitboard_computer_exoscanner_console()
     {
-        name = "Scanner Array Control Console";
+        name = Tt.obj_item_circuitboard_computer_exoscanner_console.Text;
         build_path = typeof(obj_machinery_computer_exoscanner_control);
     }
 }
@@ -5582,7 +5583,7 @@ public partial class obj_item_circuitboard_computer_exodrone_console : obj_item_
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:721
     public obj_item_circuitboard_computer_exodrone_console()
     {
-        name = "Exploration Drone Control Console";
+        name = Tt.obj_item_circuitboard_computer_exodrone_console.Text;
         build_path = typeof(obj_machinery_computer_exodrone_control_console);
     }
 }
@@ -5601,7 +5602,7 @@ public partial class obj_item_circuitboard_computer_shuttle_flight_control
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:738
     public obj_item_circuitboard_computer_shuttle_flight_control()
     {
-        name = "Shuttle Flight Control";
+        name = Tt.obj_item_circuitboard_computer_shuttle_flight_control.Text;
         build_path = typeof(obj_machinery_computer_shuttle_custom_shuttle);
     }
 }
@@ -5613,7 +5614,7 @@ public partial class obj_item_circuitboard_computer_shuttle_docker
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:742
     public obj_item_circuitboard_computer_shuttle_docker()
     {
-        name = "Shuttle Navigation Computer";
+        name = Tt.obj_item_circuitboard_computer_shuttle_docker.Text;
         build_path = typeof(obj_machinery_computer_camera_advanced_shuttle_docker_custom);
     }
 }
@@ -5625,7 +5626,7 @@ public partial class obj_item_circuitboard_computer_quantum_console : obj_item_c
     // tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1970
     public obj_item_circuitboard_computer_quantum_console()
     {
-        name = "Quantum Console";
+        name = Tt.obj_item_circuitboard_computer_quantum_console.Text;
         greyscale_colors = "#C47749";
         build_path = typeof(obj_machinery_computer_quantum_console);
     }
@@ -5638,7 +5639,7 @@ public partial class obj_item_circuitboard_computer_overwatch : obj_item_circuit
     // tg: code/modules/antagonists/nukeop/equipment/overwatch_tools.dm:30
     public obj_item_circuitboard_computer_overwatch()
     {
-        name = "Overwatch Body Cameras";
+        name = Tt.obj_item_circuitboard_computer_overwatch.Text;
         build_path = typeof(obj_machinery_computer_security_overwatch);
         greyscale_colors = "#9A151E";
     }
@@ -5651,7 +5652,7 @@ public partial class obj_item_circuitboard_computer_syndicate_shuttle_docker : o
     // tg: code/modules/antagonists/nukeop/equipment/overwatch_tools.dm:35
     public obj_item_circuitboard_computer_syndicate_shuttle_docker()
     {
-        name = "Shuttle Controller";
+        name = Tt.obj_item_circuitboard_computer_syndicate_shuttle_docker.Text;
         build_path = typeof(obj_machinery_computer_camera_advanced_shuttle_docker_syndicate);
         greyscale_colors = "#9A151E";
     }
@@ -5730,7 +5731,7 @@ public partial class obj_item_circuitboard_computer_cyborg_mothership : obj_item
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:22
     public obj_item_circuitboard_computer_cyborg_mothership()
     {
-        name = "#101011";
+        name = Tt.obj_item_circuitboard_computer_cyborg_mothership.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_shuttle_cyborg_mothership);
     }
@@ -5743,7 +5744,7 @@ public partial class obj_item_circuitboard_computer_cyborg_mothership_bridge : o
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:27
     public obj_item_circuitboard_computer_cyborg_mothership_bridge()
     {
-        name = "#101011 Bridge";
+        name = Tt.obj_item_circuitboard_computer_cyborg_mothership_bridge.Text;
         greyscale_colors = "#1A7A13";
         build_path = typeof(obj_machinery_computer_shuttle_cyborg_mothership_bridge);
     }
@@ -5756,7 +5757,7 @@ public partial class obj_item_circuitboard_mecha : obj_item_circuitboard
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:394
     public obj_item_circuitboard_mecha()
     {
-        name = "exosuit circuit board";
+        name = Tt.obj_item_circuitboard_mecha.Text;
         icon = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         icon_state = "std_mod";
         inhand_icon_state = "electronic";
@@ -5782,7 +5783,7 @@ public partial class obj_item_circuitboard_mecha_ripley_peripherals : obj_item_c
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:408
     public obj_item_circuitboard_mecha_ripley_peripherals()
     {
-        name = "Ripley Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_ripley_peripherals.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5794,7 +5795,7 @@ public partial class obj_item_circuitboard_mecha_ripley_main : obj_item_circuitb
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:412
     public obj_item_circuitboard_mecha_ripley_main()
     {
-        name = "Ripley Central Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_ripley_main.Text;
         icon_state = "mainboard";
     }
 }
@@ -5810,7 +5811,7 @@ public partial class obj_item_circuitboard_mecha_gygax_peripherals : obj_item_ci
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:417
     public obj_item_circuitboard_mecha_gygax_peripherals()
     {
-        name = "Gygax Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_gygax_peripherals.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5822,7 +5823,7 @@ public partial class obj_item_circuitboard_mecha_gygax_targeting : obj_item_circ
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:421
     public obj_item_circuitboard_mecha_gygax_targeting()
     {
-        name = "Gygax Weapon Control and Targeting module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_gygax_targeting.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5834,7 +5835,7 @@ public partial class obj_item_circuitboard_mecha_gygax_main : obj_item_circuitbo
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:425
     public obj_item_circuitboard_mecha_gygax_main()
     {
-        name = "Gygax Central Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_gygax_main.Text;
         icon_state = "mainboard";
     }
 }
@@ -5850,7 +5851,7 @@ public partial class obj_item_circuitboard_mecha_durand_peripherals : obj_item_c
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:429
     public obj_item_circuitboard_mecha_durand_peripherals()
     {
-        name = "Durand Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_durand_peripherals.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5862,7 +5863,7 @@ public partial class obj_item_circuitboard_mecha_durand_targeting : obj_item_cir
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:433
     public obj_item_circuitboard_mecha_durand_targeting()
     {
-        name = "Durand Weapon Control and Targeting module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_durand_targeting.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5874,7 +5875,7 @@ public partial class obj_item_circuitboard_mecha_durand_main : obj_item_circuitb
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:437
     public obj_item_circuitboard_mecha_durand_main()
     {
-        name = "Durand Central Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_durand_main.Text;
         icon_state = "mainboard";
     }
 }
@@ -5890,7 +5891,7 @@ public partial class obj_item_circuitboard_mecha_honker_peripherals : obj_item_c
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:441
     public obj_item_circuitboard_mecha_honker_peripherals()
     {
-        name = "H.O.N.K Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_honker_peripherals.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5902,7 +5903,7 @@ public partial class obj_item_circuitboard_mecha_honker_targeting : obj_item_cir
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:445
     public obj_item_circuitboard_mecha_honker_targeting()
     {
-        name = "H.O.N.K Weapon Control and Targeting module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_honker_targeting.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5914,7 +5915,7 @@ public partial class obj_item_circuitboard_mecha_honker_main : obj_item_circuitb
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:449
     public obj_item_circuitboard_mecha_honker_main()
     {
-        name = "H.O.N.K Central Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_honker_main.Text;
         icon_state = "mainboard";
     }
 }
@@ -5930,7 +5931,7 @@ public partial class obj_item_circuitboard_mecha_odysseus_peripherals : obj_item
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:453
     public obj_item_circuitboard_mecha_odysseus_peripherals()
     {
-        name = "Odysseus Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_odysseus_peripherals.Text;
         icon_state = "mcontroller";
     }
 }
@@ -5942,7 +5943,7 @@ public partial class obj_item_circuitboard_mecha_odysseus_main : obj_item_circui
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:457
     public obj_item_circuitboard_mecha_odysseus_main()
     {
-        name = "Odysseus Central Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_odysseus_main.Text;
         icon_state = "mainboard";
     }
 }
@@ -5958,7 +5959,7 @@ public partial class obj_item_circuitboard_mecha_phazon_peripherals : obj_item_c
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:461
     public obj_item_circuitboard_mecha_phazon_peripherals()
     {
-        name = "Phazon Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_phazon_peripherals.Text;
         icon_state = "mcontroller";
     }
 
@@ -5977,7 +5978,7 @@ public partial class obj_item_circuitboard_mecha_phazon_targeting : obj_item_cir
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:466
     public obj_item_circuitboard_mecha_phazon_targeting()
     {
-        name = "Phazon Weapon Control and Targeting module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_phazon_targeting.Text;
         icon_state = "mcontroller";
     }
 
@@ -5996,7 +5997,7 @@ public partial class obj_item_circuitboard_mecha_phazon_main : obj_item_circuitb
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:471
     public obj_item_circuitboard_mecha_phazon_main()
     {
-        name = "Phazon Central Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_phazon_main.Text;
     }
 
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:472
@@ -6018,7 +6019,7 @@ public partial class obj_item_circuitboard_mecha_clarke_peripherals : obj_item_c
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:475
     public obj_item_circuitboard_mecha_clarke_peripherals()
     {
-        name = "Clarke Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_clarke_peripherals.Text;
         icon_state = "mcontroller";
     }
 }
@@ -6030,7 +6031,7 @@ public partial class obj_item_circuitboard_mecha_clarke_main : obj_item_circuitb
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:479
     public obj_item_circuitboard_mecha_clarke_main()
     {
-        name = "Clarke Central Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_clarke_main.Text;
         icon_state = "mainboard";
     }
 }
@@ -6046,7 +6047,7 @@ public partial class obj_item_circuitboard_mecha_savannah_ivanov_peripherals : o
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:483
     public obj_item_circuitboard_mecha_savannah_ivanov_peripherals()
     {
-        name = "Savannah Peripherals Control module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_savannah_ivanov_peripherals.Text;
         icon_state = "mcontroller";
     }
 }
@@ -6058,7 +6059,7 @@ public partial class obj_item_circuitboard_mecha_savannah_ivanov_targeting : obj
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:487
     public obj_item_circuitboard_mecha_savannah_ivanov_targeting()
     {
-        name = "Ivanov Weapon Control and Targeting module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_savannah_ivanov_targeting.Text;
         icon_state = "mcontroller";
     }
 }
@@ -6070,7 +6071,7 @@ public partial class obj_item_circuitboard_mecha_savannah_ivanov_main : obj_item
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:491
     public obj_item_circuitboard_mecha_savannah_ivanov_main()
     {
-        name = "Savannah-Ivanov Combination Control Lock module (Exosuit Board)";
+        name = Tt.obj_item_circuitboard_mecha_savannah_ivanov_main.Text;
         icon_state = "mainboard";
     }
 }

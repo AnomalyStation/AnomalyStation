@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_closet;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,8 +71,8 @@ public partial class obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets.dm:8
     public obj_structure_closet()
     {
-        name = "closet";
-        desc = "It's a basic storage unit.";
+        name = Tt.obj_structure_closet.Text;
+        desc = Tt.obj_structure_closet__desc.Text;
         icon = Dm.resource("icons/obj/storage/closet.dmi");
         icon_state = "generic";
         density = 1;
@@ -158,8 +159,8 @@ public partial class obj_structure_closet_supplypod
     // tg: code/modules/cargo/supplypod.dm:4
     public obj_structure_closet_supplypod()
     {
-        name = "supply pod";
-        desc = "A Nanotrasen supply drop pod.";
+        name = Tt.obj_structure_closet_supplypod.Text;
+        desc = Tt.obj_structure_closet_supplypod__desc.Text;
         icon = Dm.resource("icons/obj/supplypods.dmi");
         icon_state = "pod";
         pixel_x = -16;
@@ -309,7 +310,7 @@ public partial class obj_structure_closet_supplypod_podspawn_deathmatch
     // tg: code/modules/cargo/supplypod.dm:88
     public obj_structure_closet_supplypod_podspawn_deathmatch()
     {
-        desc = "A blood-red styled drop pod.";
+        desc = Tt.obj_structure_closet_supplypod_podspawn_deathmatch__desc.Text;
         specialised = 1;
     }
 }
@@ -321,8 +322,8 @@ public partial class obj_structure_closet_supplypod_extractionpod
     // tg: code/modules/cargo/supplypod.dm:97
     public obj_structure_closet_supplypod_extractionpod()
     {
-        name = "Syndicate Extraction Pod";
-        desc = "A specialised, blood-red styled pod for extracting high-value targets out of active mission areas. <b>Targets must be manually stuffed inside the pod for proper delivery.</b>";
+        name = Tt.obj_structure_closet_supplypod_extractionpod.Text;
+        desc = Tt.obj_structure_closet_supplypod_extractionpod__desc.Text;
         specialised = 1;
         style = typeof(datum_pod_style_syndicate);
         bluespace = 1;
@@ -391,8 +392,8 @@ public partial class obj_structure_closet_supplypod_back_to_station : obj_struct
     // tg: code/modules/cargo/supplypod.dm:134
     public obj_structure_closet_supplypod_back_to_station()
     {
-        name = "blood-red supply pod";
-        desc = "An intimidating supply pod, covered in the blood-red markings";
+        name = Tt.obj_structure_closet_supplypod_back_to_station.Text;
+        desc = Tt.obj_structure_closet_supplypod_back_to_station__desc.Text;
         bluespace = 1;
         style = typeof(datum_pod_style_syndicate);
         specialised = 1;
@@ -413,8 +414,8 @@ public partial class obj_structure_closet_supplypod_deadmatch_missile : obj_stru
     // tg: code/modules/cargo/supplypod.dm:142
     public obj_structure_closet_supplypod_deadmatch_missile()
     {
-        name = "cruise missile";
-        desc = "A big ass missile, likely launched from some far-off deep space missile silo.";
+        name = Tt.obj_structure_closet_supplypod_deadmatch_missile.Text;
+        desc = Tt.obj_structure_closet_supplypod_deadmatch_missile__desc.Text;
         style = typeof(datum_pod_style_missile_syndicate);
         effectShrapnel = 1;
         specialised = 1;
@@ -449,8 +450,8 @@ public partial class obj_structure_closet_crate
     // tg: code/game/objects/structures/crates_lockers/crates.dm:2
     public obj_structure_closet_crate()
     {
-        name = "crate";
-        desc = "A rectangular steel crate.";
+        name = Tt.obj_structure_closet_crate.Text;
+        desc = Tt.obj_structure_closet_crate__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "crate";
         base_icon_state = "crate";
@@ -481,8 +482,8 @@ public partial class obj_structure_closet_crate_mail
     // tg: code/game/objects/items/mail.dm:256
     public obj_structure_closet_crate_mail()
     {
-        name = "mail crate";
-        desc = "A certified post crate from CentCom.";
+        name = Tt.obj_structure_closet_crate_mail.Text;
+        desc = Tt.obj_structure_closet_crate_mail__desc.Text;
         icon_state = "mail";
         base_icon_state = "mail";
         can_install_electronics = 0;
@@ -506,8 +507,8 @@ public partial class obj_structure_closet_crate_mail_full
     // tg: code/game/objects/items/mail.dm:322
     public obj_structure_closet_crate_mail_full()
     {
-        name = "brimming mail crate";
-        desc = "A certified post crate from CentCom. Looks stuffed to the gills.";
+        name = Tt.obj_structure_closet_crate_mail_full.Text;
+        desc = Tt.obj_structure_closet_crate_mail_full__desc.Text;
     }
 }
 
@@ -518,7 +519,7 @@ public partial class obj_structure_closet_crate_mail_full_mail_strike
     // tg: code/game/objects/items/mail.dm:331
     public obj_structure_closet_crate_mail_full_mail_strike()
     {
-        desc = "A post crate from somewhere else. It has no NT logo on it.";
+        desc = Tt.obj_structure_closet_crate_mail_full_mail_strike__desc.Text;
         postmarked = 0;
     }
 }
@@ -554,8 +555,8 @@ public partial class obj_structure_closet_crate_coffin : obj_structure_closet_cr
     // tg: code/game/objects/structures/crates_lockers/crates.dm:171
     public obj_structure_closet_crate_coffin()
     {
-        name = "coffin";
-        desc = "It's a burial receptacle for the dearly departed.";
+        name = Tt.obj_structure_closet_crate_coffin.Text;
+        desc = Tt.obj_structure_closet_crate_coffin__desc.Text;
         icon_state = "coffin";
         base_icon_state = "coffin";
         resistance_flags = 4;
@@ -587,8 +588,8 @@ public partial class obj_structure_closet_crate_trashcart
     // tg: code/game/objects/structures/crates_lockers/crates.dm:190
     public obj_structure_closet_crate_trashcart()
     {
-        desc = "A heavy, metal trashcart with wheels.";
-        name = "trash cart";
+        desc = Tt.obj_structure_closet_crate_trashcart__desc.Text;
+        name = Tt.obj_structure_closet_crate_trashcart.Text;
         icon_state = "trashcart";
         base_icon_state = "trashcart";
         can_install_electronics = 0;
@@ -604,8 +605,8 @@ public partial class obj_structure_closet_crate_trashcart_laundry : obj_structur
     // tg: code/game/objects/structures/crates_lockers/crates.dm:199
     public obj_structure_closet_crate_trashcart_laundry()
     {
-        name = "laundry cart";
-        desc = "A large cart for hauling around large amounts of laundry.";
+        name = Tt.obj_structure_closet_crate_trashcart_laundry.Text;
+        desc = Tt.obj_structure_closet_crate_trashcart_laundry__desc.Text;
         icon_state = "laundry";
         base_icon_state = "laundry";
         elevation = 14;
@@ -625,8 +626,8 @@ public partial class obj_structure_closet_crate_internals : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/crates.dm:227
     public obj_structure_closet_crate_internals()
     {
-        desc = "An internals crate.";
-        name = "internals crate";
+        desc = Tt.obj_structure_closet_crate_internals__desc.Text;
+        name = Tt.obj_structure_closet_crate_internals.Text;
         icon_state = "o2crate";
         base_icon_state = "o2crate";
     }
@@ -639,8 +640,8 @@ public partial class obj_structure_closet_crate_medical : obj_structure_closet_c
     // tg: code/game/objects/structures/crates_lockers/crates.dm:233
     public obj_structure_closet_crate_medical()
     {
-        desc = "A medical crate.";
-        name = "medical crate";
+        desc = Tt.obj_structure_closet_crate_medical__desc.Text;
+        name = Tt.obj_structure_closet_crate_medical.Text;
         icon_state = "medicalcrate";
         base_icon_state = "medicalcrate";
     }
@@ -665,8 +666,8 @@ public partial class obj_structure_closet_crate_deforest : obj_structure_closet_
     // tg: code/game/objects/structures/crates_lockers/crates.dm:239
     public obj_structure_closet_crate_deforest()
     {
-        name = Dm.text("\\improper DeForest Medical crate");
-        desc = "A DeForest brand crate of medical supplies.";
+        name = Tt.obj_structure_closet_crate_deforest.Text;
+        desc = Tt.obj_structure_closet_crate_deforest__desc.Text;
         icon_state = "deforest";
         base_icon_state = "deforest";
     }
@@ -679,8 +680,8 @@ public partial class obj_structure_closet_crate_interdyne_normal : obj_structure
     // tg: code/game/objects/structures/crates_lockers/crates.dm:245
     public obj_structure_closet_crate_interdyne_normal()
     {
-        name = Dm.text("\\improper Interdyne Pharmaceutics crate");
-        desc = "An Interdyne Pharmaceutics brand crate. Probably contains helpful chemicals? Hopefully contains helpful chemicals.";
+        name = Tt.obj_structure_closet_crate_interdyne_normal.Text;
+        desc = Tt.obj_structure_closet_crate_interdyne_normal__desc.Text;
         icon_state = "interdynecrate";
         base_icon_state = "interdynecrate";
     }
@@ -696,8 +697,8 @@ public partial class obj_structure_closet_crate_freezer
     // tg: code/game/objects/structures/crates_lockers/crates.dm:255
     public obj_structure_closet_crate_freezer()
     {
-        desc = "A freezer.";
-        name = "freezer";
+        desc = Tt.obj_structure_closet_crate_freezer__desc.Text;
+        name = Tt.obj_structure_closet_crate_freezer.Text;
         icon_state = "freezer";
         base_icon_state = "freezer";
         paint_jobs = null;
@@ -712,8 +713,8 @@ public partial class obj_structure_closet_crate_freezer_blood
     // tg: code/game/objects/structures/crates_lockers/crates.dm:281
     public obj_structure_closet_crate_freezer_blood()
     {
-        name = "blood freezer";
-        desc = "A freezer containing packs of blood.";
+        name = Tt.obj_structure_closet_crate_freezer_blood.Text;
+        desc = Tt.obj_structure_closet_crate_freezer_blood__desc.Text;
     }
 }
 
@@ -724,8 +725,8 @@ public partial class obj_structure_closet_crate_freezer_surplus_limbs
     // tg: code/game/objects/structures/crates_lockers/crates.dm:300
     public obj_structure_closet_crate_freezer_surplus_limbs()
     {
-        name = "surplus prosthetic limbs";
-        desc = "A crate containing an assortment of cheap prosthetic limbs.";
+        name = Tt.obj_structure_closet_crate_freezer_surplus_limbs.Text;
+        desc = Tt.obj_structure_closet_crate_freezer_surplus_limbs__desc.Text;
     }
 }
 
@@ -736,8 +737,8 @@ public partial class obj_structure_closet_crate_freezer_organ
     // tg: code/game/objects/structures/crates_lockers/crates.dm:315
     public obj_structure_closet_crate_freezer_organ()
     {
-        name = "organ freezer";
-        desc = "A freezer containing a set of organic organs.";
+        name = Tt.obj_structure_closet_crate_freezer_organ.Text;
+        desc = Tt.obj_structure_closet_crate_freezer_organ__desc.Text;
     }
 }
 
@@ -748,7 +749,7 @@ public partial class obj_structure_closet_crate_freezer_food : obj_structure_clo
     // tg: code/game/objects/structures/crates_lockers/crates.dm:330
     public obj_structure_closet_crate_freezer_food()
     {
-        name = "food icebox";
+        name = Tt.obj_structure_closet_crate_freezer_food.Text;
         icon_state = "food";
         base_icon_state = "food";
     }
@@ -761,8 +762,8 @@ public partial class obj_structure_closet_crate_freezer_donk : obj_structure_clo
     // tg: code/game/objects/structures/crates_lockers/crates.dm:335
     public obj_structure_closet_crate_freezer_donk()
     {
-        name = Dm.text("\\improper Donk Co. fridge");
-        desc = "A Donk Co. brand fridge, keeps your donkpockets and foam ammunition fresh!";
+        name = Tt.obj_structure_closet_crate_freezer_donk.Text;
+        desc = Tt.obj_structure_closet_crate_freezer_donk__desc.Text;
         icon_state = "donkcocrate";
         base_icon_state = "donkcocrate";
     }
@@ -775,8 +776,8 @@ public partial class obj_structure_closet_crate_self : obj_structure_closet_crat
     // tg: code/game/objects/structures/crates_lockers/crates.dm:341
     public obj_structure_closet_crate_self()
     {
-        name = Dm.text("\\improper S.E.L.F. crate");
-        desc = "A robust-looking crate with a seemingly decorative holographic display. The front of the crate proudly declares its allegiance to the notorious terrorist group 'S.E.L.F'.";
+        name = Tt.obj_structure_closet_crate_self.Text;
+        desc = Tt.obj_structure_closet_crate_self__desc.Text;
         icon_state = "selfcrate";
         base_icon_state = "selfcrate";
     }
@@ -789,8 +790,8 @@ public partial class obj_structure_closet_crate_radiation : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/crates.dm:347
     public obj_structure_closet_crate_radiation()
     {
-        desc = "A crate with a radiation sign on it.";
-        name = "radiation crate";
+        desc = Tt.obj_structure_closet_crate_radiation__desc.Text;
+        name = Tt.obj_structure_closet_crate_radiation.Text;
         icon_state = "radiation";
         base_icon_state = "radiation";
     }
@@ -803,8 +804,8 @@ public partial class obj_structure_closet_crate_hydroponics : obj_structure_clos
     // tg: code/game/objects/structures/crates_lockers/crates.dm:353
     public obj_structure_closet_crate_hydroponics()
     {
-        name = "hydroponics crate";
-        desc = "All you need to destroy those pesky weeds and pests.";
+        name = Tt.obj_structure_closet_crate_hydroponics.Text;
+        desc = Tt.obj_structure_closet_crate_hydroponics__desc.Text;
         icon_state = "hydrocrate";
         base_icon_state = "hydrocrate";
     }
@@ -817,7 +818,7 @@ public partial class obj_structure_closet_crate_centcom : obj_structure_closet_c
     // tg: code/game/objects/structures/crates_lockers/crates.dm:359
     public obj_structure_closet_crate_centcom()
     {
-        name = "centcom crate";
+        name = Tt.obj_structure_closet_crate_centcom.Text;
         icon_state = "centcom";
         base_icon_state = "centcom";
     }
@@ -830,7 +831,7 @@ public partial class obj_structure_closet_crate_cargo : obj_structure_closet_cra
     // tg: code/game/objects/structures/crates_lockers/crates.dm:364
     public obj_structure_closet_crate_cargo()
     {
-        name = "cargo crate";
+        name = Tt.obj_structure_closet_crate_cargo.Text;
         icon_state = "cargo";
         base_icon_state = "cargo";
     }
@@ -843,7 +844,7 @@ public partial class obj_structure_closet_crate_cargo_mining : obj_structure_clo
     // tg: code/game/objects/structures/crates_lockers/crates.dm:375
     public obj_structure_closet_crate_cargo_mining()
     {
-        name = "mining crate";
+        name = Tt.obj_structure_closet_crate_cargo_mining.Text;
         icon_state = "mining";
         base_icon_state = "mining";
     }
@@ -856,8 +857,8 @@ public partial class obj_structure_closet_crate_robust : obj_structure_closet_cr
     // tg: code/game/objects/structures/crates_lockers/crates.dm:369
     public obj_structure_closet_crate_robust()
     {
-        name = "robust industries crate";
-        desc = "Robust Industries LLC. crate. Feels oddly nostalgic.";
+        name = Tt.obj_structure_closet_crate_robust.Text;
+        desc = Tt.obj_structure_closet_crate_robust__desc.Text;
         icon_state = "robust";
         base_icon_state = "robust";
     }
@@ -870,7 +871,7 @@ public partial class obj_structure_closet_crate_engineering : obj_structure_clos
     // tg: code/game/objects/structures/crates_lockers/crates.dm:380
     public obj_structure_closet_crate_engineering()
     {
-        name = "engineering crate";
+        name = Tt.obj_structure_closet_crate_engineering.Text;
         icon_state = "engi_crate";
         base_icon_state = "engi_crate";
     }
@@ -895,7 +896,7 @@ public partial class obj_structure_closet_crate_engineering_atmos : obj_structur
     // tg: code/game/objects/structures/crates_lockers/crates.dm:395
     public obj_structure_closet_crate_engineering_atmos()
     {
-        name = "atmospherics crate";
+        name = Tt.obj_structure_closet_crate_engineering_atmos.Text;
         icon_state = "atmos";
         base_icon_state = "atmos";
     }
@@ -908,8 +909,8 @@ public partial class obj_structure_closet_crate_nakamura : obj_structure_closet_
     // tg: code/game/objects/structures/crates_lockers/crates.dm:385
     public obj_structure_closet_crate_nakamura()
     {
-        name = "nakamura engineering crate";
-        desc = "Crate from Nakamura Engineering, most likely containing engineering supplies or MODcores.";
+        name = Tt.obj_structure_closet_crate_nakamura.Text;
+        desc = Tt.obj_structure_closet_crate_nakamura__desc.Text;
         icon_state = "nakamura";
         base_icon_state = "nakamura";
     }
@@ -922,8 +923,8 @@ public partial class obj_structure_closet_crate_rcd
     // tg: code/game/objects/structures/crates_lockers/crates.dm:400
     public obj_structure_closet_crate_rcd()
     {
-        desc = "A crate for the storage of an RCD.";
-        name = Dm.text("\\improper RCD crate");
+        desc = Tt.obj_structure_closet_crate_rcd__desc.Text;
+        name = Tt.obj_structure_closet_crate_rcd.Text;
         icon_state = "engi_crate";
         base_icon_state = "engi_crate";
     }
@@ -936,8 +937,8 @@ public partial class obj_structure_closet_crate_science : obj_structure_closet_c
     // tg: code/game/objects/structures/crates_lockers/crates.dm:412
     public obj_structure_closet_crate_science()
     {
-        name = "science crate";
-        desc = "A science crate.";
+        name = Tt.obj_structure_closet_crate_science.Text;
+        desc = Tt.obj_structure_closet_crate_science__desc.Text;
         icon_state = "scicrate";
         base_icon_state = "scicrate";
     }
@@ -950,7 +951,7 @@ public partial class obj_structure_closet_crate_science_robo : obj_structure_clo
     // tg: code/game/objects/structures/crates_lockers/crates.dm:418
     public obj_structure_closet_crate_science_robo()
     {
-        name = "robotics crate";
+        name = Tt.obj_structure_closet_crate_science_robo.Text;
         icon_state = "robo";
         base_icon_state = "robo";
     }
@@ -963,7 +964,7 @@ public partial class obj_structure_closet_crate_mod
     // tg: code/game/objects/structures/crates_lockers/crates.dm:423
     public obj_structure_closet_crate_mod()
     {
-        name = Dm.text("\\improper MOD crate");
+        name = Tt.obj_structure_closet_crate_mod.Text;
         icon_state = "robo";
         base_icon_state = "robo";
     }
@@ -976,7 +977,7 @@ public partial class obj_structure_closet_crate_solarpanel_small
     // tg: code/game/objects/structures/crates_lockers/crates.dm:435
     public obj_structure_closet_crate_solarpanel_small()
     {
-        name = "budget solar panel crate";
+        name = Tt.obj_structure_closet_crate_solarpanel_small.Text;
         icon_state = "engi_e_crate";
         base_icon_state = "engi_e_crate";
     }
@@ -989,8 +990,8 @@ public partial class obj_structure_closet_crate_goldcrate : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/crates.dm:448
     public obj_structure_closet_crate_goldcrate()
     {
-        name = "gold crate";
-        desc = "A rectangular steel crate. It seems to be painted to look like gold.";
+        name = Tt.obj_structure_closet_crate_goldcrate.Text;
+        desc = Tt.obj_structure_closet_crate_goldcrate__desc.Text;
         icon_state = "gold";
         base_icon_state = "gold";
     }
@@ -1007,8 +1008,8 @@ public partial class obj_structure_closet_crate_silvercrate
     // tg: code/game/objects/structures/crates_lockers/crates.dm:464
     public obj_structure_closet_crate_silvercrate()
     {
-        name = "silver crate";
-        desc = "A rectangular steel crate. It seems to be painted to look like silver.";
+        name = Tt.obj_structure_closet_crate_silvercrate.Text;
+        desc = Tt.obj_structure_closet_crate_silvercrate__desc.Text;
         icon_state = "silver";
         base_icon_state = "silver";
     }
@@ -1036,8 +1037,8 @@ public partial class obj_structure_closet_crate_glitter
     // tg: code/game/objects/structures/crates_lockers/crates.dm:487
     public obj_structure_closet_crate_glitter()
     {
-        name = "pink crate";
-        desc = "A glittery pink crate.";
+        name = Tt.obj_structure_closet_crate_glitter.Text;
+        desc = Tt.obj_structure_closet_crate_glitter__desc.Text;
         icon_state = "pink";
         base_icon_state = "pink";
     }
@@ -1050,8 +1051,8 @@ public partial class obj_structure_closet_crate_glitter_lavender : obj_structure
     // tg: code/game/objects/structures/crates_lockers/crates.dm:504
     public obj_structure_closet_crate_glitter_lavender()
     {
-        name = "lavender crate";
-        desc = "A glittery purple... no, lavender crate.";
+        name = Tt.obj_structure_closet_crate_glitter_lavender.Text;
+        desc = Tt.obj_structure_closet_crate_glitter_lavender__desc.Text;
         icon_state = "lavender";
         base_icon_state = "lavender";
         glitter_color = "#db80ff";
@@ -1065,8 +1066,8 @@ public partial class obj_structure_closet_crate_market
     // tg: code/game/objects/structures/crates_lockers/crates.dm:511
     public obj_structure_closet_crate_market()
     {
-        name = "shield bubble";
-        desc = "A rippling blue energy bubble, capable of sustaining itself until it hits a solid wall.";
+        name = Tt.obj_structure_closet_crate_market.Text;
+        desc = Tt.obj_structure_closet_crate_market__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shield2";
         base_icon_state = "shield2";
@@ -1080,8 +1081,8 @@ public partial class obj_structure_closet_crate_bin
     // tg: code/game/objects/structures/crates_lockers/crates/bins.dm:2
     public obj_structure_closet_crate_bin()
     {
-        desc = "A trash bin, place your trash here for the janitor to collect.";
-        name = "trash bin";
+        desc = Tt.obj_structure_closet_crate_bin__desc.Text;
+        name = Tt.obj_structure_closet_crate_bin.Text;
         icon_state = "trashbin";
         base_icon_state = "trashbin";
         open_sound = Dm.resource("sound/effects/bin/bin_open.ogg");
@@ -1104,8 +1105,8 @@ public partial class obj_structure_closet_crate_cardboard
     // tg: code/game/objects/structures/crates_lockers/crates/cardboard.dm:2
     public obj_structure_closet_crate_cardboard()
     {
-        name = "cardboard box";
-        desc = "A box, in which you can place things. Revolutionary, I know.";
+        name = Tt.obj_structure_closet_crate_cardboard.Text;
+        desc = Tt.obj_structure_closet_crate_cardboard__desc.Text;
         material_drop = typeof(obj_item_stack_sheet_cardboard);
         material_drop_amount = 4;
         icon_state = "cardboard";
@@ -1135,8 +1136,8 @@ public partial class obj_structure_closet_crate_cardboard_mothic : obj_structure
     // tg: code/game/objects/structures/crates_lockers/crates/cardboard.dm:19
     public obj_structure_closet_crate_cardboard_mothic()
     {
-        name = Dm.text("\\improper Mothic Fleet box");
-        desc = "For holding moths, presumably.";
+        name = Tt.obj_structure_closet_crate_cardboard_mothic.Text;
+        desc = Tt.obj_structure_closet_crate_cardboard_mothic__desc.Text;
         icon_state = "cardboard_moth";
         base_icon_state = "cardboard_moth";
     }
@@ -1149,8 +1150,8 @@ public partial class obj_structure_closet_crate_cardboard_tiziran : obj_structur
     // tg: code/game/objects/structures/crates_lockers/crates/cardboard.dm:25
     public obj_structure_closet_crate_cardboard_tiziran()
     {
-        name = Dm.text("\\improper Tiziran shipment box");
-        desc = "For holding lizards, presumably.";
+        name = Tt.obj_structure_closet_crate_cardboard_tiziran.Text;
+        desc = Tt.obj_structure_closet_crate_cardboard_tiziran__desc.Text;
         icon_state = "cardboard_tiziran";
         base_icon_state = "cardboard_tiziran";
     }
@@ -1169,8 +1170,8 @@ public partial class obj_structure_closet_crate_critter_stasis
     // tg: code/game/objects/structures/crates_lockers/crates/critter.dm:63
     public obj_structure_closet_crate_critter_stasis()
     {
-        name = "stasis critter crate";
-        desc = "A crate designed for safe transport of specific animals in stasis to prevent them from aging or starving.";
+        name = Tt.obj_structure_closet_crate_critter_stasis.Text;
+        desc = Tt.obj_structure_closet_crate_critter_stasis__desc.Text;
     }
 }
 
@@ -1181,8 +1182,8 @@ public partial class obj_structure_closet_crate_large
     // tg: code/game/objects/structures/crates_lockers/crates/large.dm:2
     public obj_structure_closet_crate_large()
     {
-        name = "large crate";
-        desc = "A hefty wooden crate. You'll need a crowbar to get it open.";
+        name = Tt.obj_structure_closet_crate_large.Text;
+        desc = Tt.obj_structure_closet_crate_large__desc.Text;
         icon_state = "largecrate";
         base_icon_state = "largecrate";
         density = 1;
@@ -1215,8 +1216,8 @@ public partial class obj_structure_closet_crate_secure
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:2
     public obj_structure_closet_crate_secure()
     {
-        desc = "A secure crate.";
-        name = "secure crate";
+        desc = Tt.obj_structure_closet_crate_secure__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure.Text;
         icon_state = "securecrate";
         base_icon_state = "securecrate";
         secure = 1;
@@ -1234,8 +1235,8 @@ public partial class obj_structure_closet_crate_secure_weapon : obj_structure_cl
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:42
     public obj_structure_closet_crate_secure_weapon()
     {
-        desc = "A secure weapons crate.";
-        name = "weapons crate";
+        desc = Tt.obj_structure_closet_crate_secure_weapon__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_weapon.Text;
         icon_state = "weaponcrate";
         base_icon_state = "weaponcrate";
     }
@@ -1248,8 +1249,8 @@ public partial class obj_structure_closet_crate_secure_plasma : obj_structure_cl
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:48
     public obj_structure_closet_crate_secure_plasma()
     {
-        desc = "A secure plasma crate.";
-        name = "plasma crate";
+        desc = Tt.obj_structure_closet_crate_secure_plasma__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_plasma.Text;
         icon_state = "plasmacrate";
         base_icon_state = "plasmacrate";
     }
@@ -1262,8 +1263,8 @@ public partial class obj_structure_closet_crate_secure_gear : obj_structure_clos
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:54
     public obj_structure_closet_crate_secure_gear()
     {
-        desc = "A secure gear crate.";
-        name = "gear crate";
+        desc = Tt.obj_structure_closet_crate_secure_gear__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_gear.Text;
         icon_state = "secgearcrate";
         base_icon_state = "secgearcrate";
     }
@@ -1276,8 +1277,8 @@ public partial class obj_structure_closet_crate_secure_hydroponics : obj_structu
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:60
     public obj_structure_closet_crate_secure_hydroponics()
     {
-        desc = "A crate with a lock on it, painted in the scheme of the station's botanists.";
-        name = "secure hydroponics crate";
+        desc = Tt.obj_structure_closet_crate_secure_hydroponics__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_hydroponics.Text;
         icon_state = "hydrosecurecrate";
         base_icon_state = "hydrosecurecrate";
     }
@@ -1290,8 +1291,8 @@ public partial class obj_structure_closet_crate_secure_freezer : obj_structure_c
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:66
     public obj_structure_closet_crate_secure_freezer()
     {
-        desc = "An icebox with a lock on it, used to secure perishables.";
-        name = "secure kitchen icebox";
+        desc = Tt.obj_structure_closet_crate_secure_freezer__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_freezer.Text;
         icon_state = "kitchen_secure_crate";
         base_icon_state = "kitchen_secure_crate";
         paint_jobs = null;
@@ -1305,8 +1306,8 @@ public partial class obj_structure_closet_crate_secure_freezer_pizza
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:73
     public obj_structure_closet_crate_secure_freezer_pizza()
     {
-        name = "secure pizza crate";
-        desc = "An insulated crate with a lock on it, used to secure pizza.";
+        name = Tt.obj_structure_closet_crate_secure_freezer_pizza.Text;
+        desc = Tt.obj_structure_closet_crate_secure_freezer_pizza__desc.Text;
         tamperproof = 10;
     }
 
@@ -1325,8 +1326,8 @@ public partial class obj_structure_closet_crate_secure_freezer_interdyne : obj_s
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:150
     public obj_structure_closet_crate_secure_freezer_interdyne()
     {
-        name = Dm.text("\\improper Interdyne freezer");
-        desc = "This is an Interdyne Pharmaceuticals branded freezer. May or may not contain fresh organs.";
+        name = Tt.obj_structure_closet_crate_secure_freezer_interdyne.Text;
+        desc = Tt.obj_structure_closet_crate_secure_freezer_interdyne__desc.Text;
         icon_state = "interdynefreezer";
         base_icon_state = "interdynefreezer";
     }
@@ -1346,8 +1347,8 @@ public partial class obj_structure_closet_crate_secure_freezer_interdyne_blood
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:157
     public obj_structure_closet_crate_secure_freezer_interdyne_blood()
     {
-        name = Dm.text("\\improper Interdyne blood freezer");
-        desc = "This is an Interdyne Pharmaceuticals branded freezer. It's made to contain fresh, high-quality blood.";
+        name = Tt.obj_structure_closet_crate_secure_freezer_interdyne_blood.Text;
+        desc = Tt.obj_structure_closet_crate_secure_freezer_interdyne_blood__desc.Text;
     }
 }
 
@@ -1358,8 +1359,8 @@ public partial class obj_structure_closet_crate_secure_freezer_donk : obj_struct
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:166
     public obj_structure_closet_crate_secure_freezer_donk()
     {
-        name = Dm.text("\\improper Donk Co. fridge");
-        desc = "A Donk Co. brand fridge, keeps your donkpockets and foam ammunition fresh!";
+        name = Tt.obj_structure_closet_crate_secure_freezer_donk.Text;
+        desc = Tt.obj_structure_closet_crate_secure_freezer_donk__desc.Text;
         icon_state = "donkcocrate_secure";
         base_icon_state = "donkcocrate_secure";
     }
@@ -1379,8 +1380,8 @@ public partial class obj_structure_closet_crate_secure_freezer_commsagent
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/syndicate_base.dm:6
     public obj_structure_closet_crate_secure_freezer_commsagent()
     {
-        name = "Assorted Tongues And Tongue Accessories";
-        desc = "Unearthing this was probably a mistake.";
+        name = Tt.obj_structure_closet_crate_secure_freezer_commsagent.Text;
+        desc = Tt.obj_structure_closet_crate_secure_freezer_commsagent__desc.Text;
     }
 }
 
@@ -1391,7 +1392,7 @@ public partial class obj_structure_closet_crate_secure_centcom : obj_structure_c
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:83
     public obj_structure_closet_crate_secure_centcom()
     {
-        name = "secure centcom crate";
+        name = Tt.obj_structure_closet_crate_secure_centcom.Text;
         icon_state = "centcom_secure";
         base_icon_state = "centcom_secure";
     }
@@ -1404,7 +1405,7 @@ public partial class obj_structure_closet_crate_secure_cargo : obj_structure_clo
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:88
     public obj_structure_closet_crate_secure_cargo()
     {
-        name = "secure cargo crate";
+        name = Tt.obj_structure_closet_crate_secure_cargo.Text;
         icon_state = "cargo_secure";
         base_icon_state = "cargo_secure";
     }
@@ -1417,7 +1418,7 @@ public partial class obj_structure_closet_crate_secure_cargo_mining : obj_struct
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:93
     public obj_structure_closet_crate_secure_cargo_mining()
     {
-        name = "secure mining crate";
+        name = Tt.obj_structure_closet_crate_secure_cargo_mining.Text;
         icon_state = "mining_secure";
         base_icon_state = "mining_secure";
     }
@@ -1430,7 +1431,7 @@ public partial class obj_structure_closet_crate_secure_radiation : obj_structure
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:98
     public obj_structure_closet_crate_secure_radiation()
     {
-        name = "secure radioation crate";
+        name = Tt.obj_structure_closet_crate_secure_radiation.Text;
         icon_state = "radiation_secure";
         base_icon_state = "radiation_secure";
     }
@@ -1443,8 +1444,8 @@ public partial class obj_structure_closet_crate_secure_engineering : obj_structu
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:103
     public obj_structure_closet_crate_secure_engineering()
     {
-        desc = "A crate with a lock on it, painted in the scheme of the station's engineers.";
-        name = "secure engineering crate";
+        desc = Tt.obj_structure_closet_crate_secure_engineering__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_engineering.Text;
         icon_state = "engi_secure_crate";
         base_icon_state = "engi_secure_crate";
     }
@@ -1457,8 +1458,8 @@ public partial class obj_structure_closet_crate_secure_engineering_atmos : obj_s
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:109
     public obj_structure_closet_crate_secure_engineering_atmos()
     {
-        name = "secure atmospherics crate";
-        desc = "A crate with a lock on it, painted in the scheme of the station's atmospherics engineers.";
+        name = Tt.obj_structure_closet_crate_secure_engineering_atmos.Text;
+        desc = Tt.obj_structure_closet_crate_secure_engineering_atmos__desc.Text;
         icon_state = "atmos_secure";
         base_icon_state = "atmos_secure";
     }
@@ -1471,8 +1472,8 @@ public partial class obj_structure_closet_crate_secure_science : obj_structure_c
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:116
     public obj_structure_closet_crate_secure_science()
     {
-        name = "secure science crate";
-        desc = "A crate with a lock on it, painted in the scheme of the station's scientists.";
+        name = Tt.obj_structure_closet_crate_secure_science.Text;
+        desc = Tt.obj_structure_closet_crate_secure_science__desc.Text;
         icon_state = "scisecurecrate";
         base_icon_state = "scisecurecrate";
     }
@@ -1485,7 +1486,7 @@ public partial class obj_structure_closet_crate_secure_science_robo : obj_struct
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:122
     public obj_structure_closet_crate_secure_science_robo()
     {
-        name = "robotics science crate";
+        name = Tt.obj_structure_closet_crate_secure_science_robo.Text;
         icon_state = "robo_secure";
         base_icon_state = "robo_secure";
     }
@@ -1498,8 +1499,8 @@ public partial class obj_structure_closet_crate_secure_trashcart : obj_structure
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:127
     public obj_structure_closet_crate_secure_trashcart()
     {
-        desc = "A heavy, metal trashcart with wheels. It has an electronic lock on it.";
-        name = "secure trash cart";
+        desc = Tt.obj_structure_closet_crate_secure_trashcart__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_trashcart.Text;
         max_integrity = 250;
         damage_deflection = 10;
         icon_state = "securetrashcart";
@@ -1527,8 +1528,8 @@ public partial class obj_structure_closet_crate_secure_syndicate : obj_structure
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:173
     public obj_structure_closet_crate_secure_syndicate()
     {
-        name = Dm.text("\\improper Syndicate crate");
-        desc = "A secure crate with the Syndicate's branding on it.";
+        name = Tt.obj_structure_closet_crate_secure_syndicate.Text;
+        desc = Tt.obj_structure_closet_crate_secure_syndicate__desc.Text;
         icon_state = "syndicrate";
         base_icon_state = "syndicrate";
     }
@@ -1548,8 +1549,8 @@ public partial class obj_structure_closet_crate_secure_syndicate_interdyne : obj
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:180
     public obj_structure_closet_crate_secure_syndicate_interdyne()
     {
-        name = Dm.text("\\improper Interdyne crate");
-        desc = "Crate belonging to Interdyne Pharmaceutics. Hopefully doesn't have bioweapons inside...";
+        name = Tt.obj_structure_closet_crate_secure_syndicate_interdyne.Text;
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_interdyne__desc.Text;
         icon_state = "interdynecrate";
         base_icon_state = "interdynecrate";
     }
@@ -1562,7 +1563,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_tiger : obj_str
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:186
     public obj_structure_closet_crate_secure_syndicate_tiger()
     {
-        name = Dm.text("\\improper Tiger Co-Op crate");
+        name = Tt.obj_structure_closet_crate_secure_syndicate_tiger.Text;
         icon_state = "tigercrate";
         base_icon_state = "tigercrate";
     }
@@ -1575,8 +1576,8 @@ public partial class obj_structure_closet_crate_secure_syndicate_self : obj_stru
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:191
     public obj_structure_closet_crate_secure_syndicate_self()
     {
-        name = Dm.text("\\improper S.E.L.F. crate");
-        desc = "A secure crate locked from the inside with a scanning panel above it and holographic display of lock's status. Sentient Engine Liberation Front engineers are quite the show-offs.";
+        name = Tt.obj_structure_closet_crate_secure_syndicate_self.Text;
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_self__desc.Text;
         icon_state = "selfcrate_secure";
         base_icon_state = "selfcrate_secure";
     }
@@ -1589,8 +1590,8 @@ public partial class obj_structure_closet_crate_secure_syndicate_mi13 : obj_stru
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:197
     public obj_structure_closet_crate_secure_syndicate_mi13()
     {
-        name = "mysterious secure crate";
-        desc = "A secure crate. Lacks any obvious logos or even codes for where it arrived from, but looks like taken straight from a spy movie.";
+        name = Tt.obj_structure_closet_crate_secure_syndicate_mi13.Text;
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_mi13__desc.Text;
         icon_state = "mithirteencrate";
         base_icon_state = "mithirteencrate";
         open_sound_volume = 15;
@@ -1605,7 +1606,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_arc : obj_struc
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:205
     public obj_structure_closet_crate_secure_syndicate_arc()
     {
-        name = Dm.text("\\improper Animal Rights Consortium crate");
+        name = Tt.obj_structure_closet_crate_secure_syndicate_arc.Text;
         icon_state = "arccrate";
         base_icon_state = "arccrate";
     }
@@ -1618,7 +1619,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_cybersun : obj_
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:210
     public obj_structure_closet_crate_secure_syndicate_cybersun()
     {
-        name = Dm.text("\\improper Cybersun crate");
+        name = Tt.obj_structure_closet_crate_secure_syndicate_cybersun.Text;
     }
 }
 
@@ -1629,7 +1630,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_cybersun_dawn :
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:213
     public obj_structure_closet_crate_secure_syndicate_cybersun_dawn()
     {
-        desc = "A secure crate from Cybersun Industries. It has distinct orange-green colouring, probably of some departament or division, but you cannot tell what is it.";
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_cybersun_dawn__desc.Text;
         icon_state = "cyber_dawncrate";
         base_icon_state = "cyber_dawncrate";
     }
@@ -1642,7 +1643,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_cybersun_noon :
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:218
     public obj_structure_closet_crate_secure_syndicate_cybersun_noon()
     {
-        desc = "A secure crate from Cybersun Industries. It has distinct yellow-orange colouring, probably of some departament or division, but you cannot tell what is it.";
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_cybersun_noon__desc.Text;
         icon_state = "cyber_nooncrate";
         base_icon_state = "cyber_nooncrate";
     }
@@ -1655,7 +1656,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_cybersun_dusk :
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:223
     public obj_structure_closet_crate_secure_syndicate_cybersun_dusk()
     {
-        desc = "A secure crate from Cybersun Industries. It has distinct purple-green colouring, probably of some departament or division, but you cannot tell what is it.";
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_cybersun_dusk__desc.Text;
         icon_state = "cyber_duskcrate";
         base_icon_state = "cyber_duskcrate";
     }
@@ -1668,7 +1669,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_cybersun_night 
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:228
     public obj_structure_closet_crate_secure_syndicate_cybersun_night()
     {
-        desc = "A secure crate from Cybersun Industries. This one blatantly adorns syndicate colours. You can only guess it contains equipment for syndicate operatives.";
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_cybersun_night__desc.Text;
         icon_state = "cyber_nightcrate";
         base_icon_state = "cyber_nightcrate";
     }
@@ -1681,8 +1682,8 @@ public partial class obj_structure_closet_crate_secure_syndicate_wafflecorp : ob
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:233
     public obj_structure_closet_crate_secure_syndicate_wafflecorp()
     {
-        name = Dm.text("\\improper Waffle corp. crate");
-        desc = "A very outdated model and design of shipment crate with a modern lock strapped on it, how befitting of its brand owner, Waffle Corporation. Golden lettering written in cursive by the logo reads 'bringing you consecutively top five world-wide rated* breakfast since 2055. A much smaller fine print, also in cursive, clarifies: '*in years 2099-2126'... It's year 2563 now, however.";
+        name = Tt.obj_structure_closet_crate_secure_syndicate_wafflecorp.Text;
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_wafflecorp__desc.Text;
         icon_state = "wafflecrate";
         base_icon_state = "wafflecrate";
     }
@@ -1695,7 +1696,7 @@ public partial class obj_structure_closet_crate_secure_syndicate_gorlex : obj_st
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:239
     public obj_structure_closet_crate_secure_syndicate_gorlex()
     {
-        name = Dm.text("\\improper Gorlex Marauders crate");
+        name = Tt.obj_structure_closet_crate_secure_syndicate_gorlex.Text;
         icon_state = "gorlexcrate";
         base_icon_state = "gorlexcrate";
     }
@@ -1708,8 +1709,8 @@ public partial class obj_structure_closet_crate_secure_syndicate_gorlex_weapons 
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:244
     public obj_structure_closet_crate_secure_syndicate_gorlex_weapons()
     {
-        desc = "A secure weapons crate of Gorlex Marauders.";
-        name = "weapons crate";
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_gorlex_weapons__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_syndicate_gorlex_weapons.Text;
         icon_state = "gorlex_weaponcrate";
         base_icon_state = "gorlex_weaponcrate";
     }
@@ -1722,8 +1723,8 @@ public partial class obj_structure_closet_crate_secure_syndicate_gorlex_weapons_
     // tg: code/game/objects/structures/crates_lockers/crates/secure.dm:250
     public obj_structure_closet_crate_secure_syndicate_gorlex_weapons_bustedlock()
     {
-        desc = "A beaten up weapon crate with Gorlex Marauders branding. Its lock looks broken.";
-        name = "damaged weapons crate";
+        desc = Tt.obj_structure_closet_crate_secure_syndicate_gorlex_weapons_bustedlock__desc.Text;
+        name = Tt.obj_structure_closet_crate_secure_syndicate_gorlex_weapons_bustedlock.Text;
         secure = 0;
         locked = 0;
         max_integrity = 400;
@@ -1741,8 +1742,8 @@ public partial class obj_structure_closet_crate_secure_syndicrate
     // tg: code/game/objects/structures/crates_lockers/crates/syndicrate.dm:2
     public obj_structure_closet_crate_secure_syndicrate()
     {
-        name = "surplus syndicrate";
-        desc = "A conspicuous crate with the Syndicate logo on it. You don't know how to open it.";
+        name = Tt.obj_structure_closet_crate_secure_syndicrate.Text;
+        desc = Tt.obj_structure_closet_crate_secure_syndicrate__desc.Text;
         icon_state = "syndicrate";
         base_icon_state = "syndicrate";
         max_integrity = 500;
@@ -1775,8 +1776,8 @@ public partial class obj_structure_closet_crate_secure_loot
     // tg: code/game/objects/structures/crates_lockers/crates/abandoned_crates/abandoned_crates.dm:4
     public obj_structure_closet_crate_secure_loot()
     {
-        name = "abandoned crate";
-        desc = "What could be inside?";
+        name = Tt.obj_structure_closet_crate_secure_loot.Text;
+        desc = Tt.obj_structure_closet_crate_secure_loot__desc.Text;
         icon_state = "securecrate";
         base_icon_state = "securecrate";
         integrity_failure = 0;
@@ -1801,8 +1802,8 @@ public partial class obj_structure_closet_crate_secure_bitrunning : obj_structur
     // tg: code/modules/bitrunning/objects/loot_crate.dm:12
     public obj_structure_closet_crate_secure_bitrunning()
     {
-        name = "base class cache";
-        desc = "Talk to a coder.";
+        name = Tt.obj_structure_closet_crate_secure_bitrunning.Text;
+        desc = Tt.obj_structure_closet_crate_secure_bitrunning__desc.Text;
         icon_state = "bitrunning";
         base_icon_state = "bitrunning";
     }
@@ -1815,8 +1816,8 @@ public partial class obj_structure_closet_crate_secure_bitrunning_encrypted
     // tg: code/modules/bitrunning/objects/loot_crate.dm:19
     public obj_structure_closet_crate_secure_bitrunning_encrypted()
     {
-        name = "encrypted cache";
-        desc = "Needs to be decrypted at the safehouse to be opened.";
+        name = Tt.obj_structure_closet_crate_secure_bitrunning_encrypted.Text;
+        desc = Tt.obj_structure_closet_crate_secure_bitrunning_encrypted__desc.Text;
         locked = 1;
         damage_deflection = 30;
         resistance_flags = 115;
@@ -1841,8 +1842,8 @@ public partial class obj_structure_closet_crate_secure_bitrunning_decrypted
     // tg: code/modules/bitrunning/objects/loot_crate.dm:30
     public obj_structure_closet_crate_secure_bitrunning_decrypted()
     {
-        name = "decrypted cache";
-        desc = "Compiled from the virtual domain. The reward of a successful bitrunner.";
+        name = Tt.obj_structure_closet_crate_secure_bitrunning_decrypted.Text;
+        desc = Tt.obj_structure_closet_crate_secure_bitrunning_decrypted__desc.Text;
         locked = 0;
     }
 }
@@ -1854,8 +1855,8 @@ public partial class obj_structure_closet_crate_wooden : obj_structure_closet_cr
     // tg: code/game/objects/structures/crates_lockers/crates/wooden.dm:2
     public obj_structure_closet_crate_wooden()
     {
-        name = "wooden crate";
-        desc = "Works just as well as a metal one.";
+        name = Tt.obj_structure_closet_crate_wooden.Text;
+        desc = Tt.obj_structure_closet_crate_wooden__desc.Text;
         material_drop = typeof(obj_item_stack_sheet_mineral_wood);
         material_drop_amount = 6;
         icon_state = "wooden";
@@ -1883,8 +1884,8 @@ public partial class obj_structure_closet_crate_wooden_toy
     // tg: code/game/objects/structures/crates_lockers/crates/wooden.dm:18
     public obj_structure_closet_crate_wooden_toy()
     {
-        name = "toy box";
-        desc = "It has the words \"Clown + Mime\" written underneath of it with marker.";
+        name = Tt.obj_structure_closet_crate_wooden_toy.Text;
+        desc = Tt.obj_structure_closet_crate_wooden_toy__desc.Text;
     }
 }
 
@@ -1895,7 +1896,7 @@ public partial class obj_structure_closet_crate_eva
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:52
     public obj_structure_closet_crate_eva()
     {
-        name = "EVA crate";
+        name = Tt.obj_structure_closet_crate_eva.Text;
         icon_state = "o2crate";
         base_icon_state = "o2crate";
     }
@@ -1913,8 +1914,8 @@ public partial class obj_structure_closet_crate_grave
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:133
     public obj_structure_closet_crate_grave()
     {
-        name = "burial mound";
-        desc = "A marked patch of soil, showing signs of a burial long ago. You wouldn't disturb a grave... right?";
+        name = Tt.obj_structure_closet_crate_grave.Text;
+        desc = Tt.obj_structure_closet_crate_grave__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "grave";
         base_icon_state = "grave";
@@ -1954,8 +1955,8 @@ public partial class obj_structure_closet_crate_grave_filled_lead_researcher
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:322
     public obj_structure_closet_crate_grave_filled_lead_researcher()
     {
-        name = "ominous burial mound";
-        desc = "Even in a place filled to the brim with graves, this one shows a level of preparation and planning that fills you with dread.";
+        name = Tt.obj_structure_closet_crate_grave_filled_lead_researcher.Text;
+        desc = Tt.obj_structure_closet_crate_grave_filled_lead_researcher__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "grave_lead";
         lead_tomb = 1;
@@ -1970,8 +1971,8 @@ public partial class obj_structure_closet_crate_grave_fresh : obj_structure_clos
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:314
     public obj_structure_closet_crate_grave_fresh()
     {
-        name = "makeshift grave";
-        desc = "A hastily-dug grave. This is definitely not six feet deep, but it'll hold a body.";
+        name = Tt.obj_structure_closet_crate_grave_fresh.Text;
+        desc = Tt.obj_structure_closet_crate_grave_fresh__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "grave_fresh";
         base_icon_state = "grave_fresh";
@@ -1989,8 +1990,8 @@ public partial class obj_structure_closet_crate_miningcar
     // tg: code/modules/mining/mine_items.dm:158
     public obj_structure_closet_crate_miningcar()
     {
-        name = "mine cart";
-        desc = "A cart for use on rails. Or off rails, if you're so inclined.";
+        name = Tt.obj_structure_closet_crate_miningcar.Text;
+        desc = Tt.obj_structure_closet_crate_miningcar__desc.Text;
         icon_state = "miningcar";
         base_icon_state = "miningcar";
         drag_slowdown = 2;
@@ -2009,8 +2010,8 @@ public partial class obj_structure_closet_crate_necropolis : obj_structure_close
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:4
     public obj_structure_closet_crate_necropolis()
     {
-        name = "necropolis chest";
-        desc = "It's watching you closely.";
+        name = Tt.obj_structure_closet_crate_necropolis.Text;
+        desc = Tt.obj_structure_closet_crate_necropolis__desc.Text;
         icon_state = "necrocrate";
         base_icon_state = "necrocrate";
         resistance_flags = 35;
@@ -2030,7 +2031,7 @@ public partial class obj_structure_closet_crate_necropolis_tendril
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:14
     public obj_structure_closet_crate_necropolis_tendril()
     {
-        desc = "It's watching you suspiciously. You need a skeleton key to open it.";
+        desc = Tt.obj_structure_closet_crate_necropolis_tendril__desc.Text;
         integrity_failure = 0;
     }
 }
@@ -2042,7 +2043,7 @@ public partial class obj_structure_closet_crate_necropolis_tendril_demonic : obj
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:45
     public obj_structure_closet_crate_necropolis_tendril_demonic()
     {
-        name = "demonic chest";
+        name = Tt.obj_structure_closet_crate_necropolis_tendril_demonic.Text;
         loot_to_spawn = typeof(obj_effect_spawner_random_mining_loot_demonic);
     }
 }
@@ -2054,7 +2055,7 @@ public partial class obj_structure_closet_crate_necropolis_dragon
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:49
     public obj_structure_closet_crate_necropolis_dragon()
     {
-        name = "dragon chest";
+        name = Tt.obj_structure_closet_crate_necropolis_dragon.Text;
     }
 }
 
@@ -2065,7 +2066,7 @@ public partial class obj_structure_closet_crate_necropolis_dragon_crusher
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:64
     public obj_structure_closet_crate_necropolis_dragon_crusher()
     {
-        name = "firey dragon chest";
+        name = Tt.obj_structure_closet_crate_necropolis_dragon_crusher.Text;
     }
 }
 
@@ -2076,8 +2077,8 @@ public partial class obj_structure_closet_crate_necropolis_bubblegum
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:71
     public obj_structure_closet_crate_necropolis_bubblegum()
     {
-        name = Dm.text("\\improper Ancient Sarcophagus");
-        desc = "Once guarded by the King of Demons, this sarcophagus contains the relics of an ancient soldier.";
+        name = Tt.obj_structure_closet_crate_necropolis_bubblegum.Text;
+        desc = Tt.obj_structure_closet_crate_necropolis_bubblegum__desc.Text;
         icon_state = "necro_bubblegum";
         base_icon_state = "necro_bubblegum";
         lid_icon_state = "necro_bubblegum_lid";
@@ -2093,7 +2094,7 @@ public partial class obj_structure_closet_crate_necropolis_bubblegum_crusher
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:89
     public obj_structure_closet_crate_necropolis_bubblegum_crusher()
     {
-        name = "bloody bubblegum chest";
+        name = Tt.obj_structure_closet_crate_necropolis_bubblegum_crusher.Text;
     }
 }
 
@@ -2104,7 +2105,7 @@ public partial class obj_structure_closet_crate_necropolis_colossus
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:96
     public obj_structure_closet_crate_necropolis_colossus()
     {
-        name = "colossus chest";
+        name = Tt.obj_structure_closet_crate_necropolis_colossus.Text;
     }
 }
 
@@ -2115,7 +2116,7 @@ public partial class obj_structure_closet_crate_necropolis_colossus_crusher
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:111
     public obj_structure_closet_crate_necropolis_colossus_crusher()
     {
-        name = "angelic colossus chest";
+        name = Tt.obj_structure_closet_crate_necropolis_colossus_crusher.Text;
     }
 }
 
@@ -2126,7 +2127,7 @@ public partial class obj_structure_closet_crate_necropolis_puzzle
     // tg: code/modules/mining/lavaland/necropolis_chests.dm:120
     public obj_structure_closet_crate_necropolis_puzzle()
     {
-        name = "puzzling chest";
+        name = Tt.obj_structure_closet_crate_necropolis_puzzle.Text;
     }
 }
 
@@ -2143,8 +2144,8 @@ public partial class obj_structure_closet_cardboard
     // tg: code/game/objects/structures/crates_lockers/closets/cardboardbox.dm:2
     public obj_structure_closet_cardboard()
     {
-        name = "large cardboard box";
-        desc = "Just a box...";
+        name = Tt.obj_structure_closet_cardboard.Text;
+        desc = Tt.obj_structure_closet_cardboard__desc.Text;
         icon_state = "cardboard";
         mob_storage_capacity = 1;
         resistance_flags = 4;
@@ -2181,8 +2182,8 @@ public partial class obj_structure_closet_cardboard_agent
     // tg: code/game/objects/items/implants/implant_stealth.dm:22
     public obj_structure_closet_cardboard_agent()
     {
-        name = "inconspicious box";
-        desc = "It's so normal that you didn't notice it before.";
+        name = Tt.obj_structure_closet_cardboard_agent.Text;
+        desc = Tt.obj_structure_closet_cardboard_agent__desc.Text;
         icon_state = "agentbox";
         max_integrity = 1;
         move_speed_multiplier = 0.5f;
@@ -2197,8 +2198,8 @@ public partial class obj_structure_closet_cardboard_metal : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/cardboardbox.dm:113
     public obj_structure_closet_cardboard_metal()
     {
-        name = "large metal box";
-        desc = "THE COWARDS! THE FOOLS!";
+        name = Tt.obj_structure_closet_cardboard_metal.Text;
+        desc = Tt.obj_structure_closet_cardboard_metal__desc.Text;
         icon_state = "metalbox";
         max_integrity = 500;
         mob_storage_capacity = 5;
@@ -2249,8 +2250,8 @@ public partial class obj_structure_closet_secure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/secure/secure_closets.dm:2
     public obj_structure_closet_secure_closet()
     {
-        name = "secure locker";
-        desc = "It's a card-locked storage unit.";
+        name = Tt.obj_structure_closet_secure_closet.Text;
+        desc = Tt.obj_structure_closet_secure_closet__desc.Text;
         locked = 1;
         icon_state = "secure";
         max_integrity = 250;
@@ -2275,7 +2276,7 @@ public partial class obj_structure_closet_secure_closet_bar
     // tg: code/game/objects/structures/crates_lockers/closets/secure/bar.dm:2
     public obj_structure_closet_secure_closet_bar()
     {
-        name = "booze storage";
+        name = Tt.obj_structure_closet_secure_closet_bar.Text;
         icon_state = "cabinet";
         resistance_flags = 4;
         max_integrity = 70;
@@ -2318,7 +2319,7 @@ public partial class obj_structure_closet_secure_closet_bar_lavaland_bartender_c
     // tg: code/game/objects/structures/crates_lockers/closets/secure/bar.dm:35
     public obj_structure_closet_secure_closet_bar_lavaland_bartender_clothes()
     {
-        name = "bartender's closet";
+        name = Tt.obj_structure_closet_secure_closet_bar_lavaland_bartender_clothes.Text;
     }
 }
 
@@ -2329,7 +2330,7 @@ public partial class obj_structure_closet_secure_closet_quartermaster
     // tg: code/game/objects/structures/crates_lockers/closets/secure/cargo.dm:2
     public obj_structure_closet_secure_closet_quartermaster()
     {
-        name = "quartermaster's locker";
+        name = Tt.obj_structure_closet_secure_closet_quartermaster.Text;
         icon_state = "qm";
     }
 
@@ -2348,7 +2349,7 @@ public partial class obj_structure_closet_secure_closet_engineering_chief
     // tg: code/game/objects/structures/crates_lockers/closets/secure/engineering.dm:2
     public obj_structure_closet_secure_closet_engineering_chief()
     {
-        name = "chief engineer's locker";
+        name = Tt.obj_structure_closet_secure_closet_engineering_chief.Text;
         icon_state = "ce";
     }
 
@@ -2367,7 +2368,7 @@ public partial class obj_structure_closet_secure_closet_engineering_electrical
     // tg: code/game/objects/structures/crates_lockers/closets/secure/engineering.dm:32
     public obj_structure_closet_secure_closet_engineering_electrical()
     {
-        name = "electrical supplies locker";
+        name = Tt.obj_structure_closet_secure_closet_engineering_electrical.Text;
         icon_state = "eng";
         icon_door = "eng_elec";
     }
@@ -2387,7 +2388,7 @@ public partial class obj_structure_closet_secure_closet_engineering_welding
     // tg: code/game/objects/structures/crates_lockers/closets/secure/engineering.dm:53
     public obj_structure_closet_secure_closet_engineering_welding()
     {
-        name = "welding supplies locker";
+        name = Tt.obj_structure_closet_secure_closet_engineering_welding.Text;
         icon_state = "eng";
         icon_door = "eng_weld";
     }
@@ -2407,7 +2408,7 @@ public partial class obj_structure_closet_secure_closet_engineering_personal
     // tg: code/game/objects/structures/crates_lockers/closets/secure/engineering.dm:66
     public obj_structure_closet_secure_closet_engineering_personal()
     {
-        name = "engineer's locker";
+        name = Tt.obj_structure_closet_secure_closet_engineering_personal.Text;
         icon_state = "eng_secure";
     }
 
@@ -2426,7 +2427,7 @@ public partial class obj_structure_closet_secure_closet_atmospherics
     // tg: code/game/objects/structures/crates_lockers/closets/secure/engineering.dm:83
     public obj_structure_closet_secure_closet_atmospherics()
     {
-        name = "atmospheric technician's locker";
+        name = Tt.obj_structure_closet_secure_closet_atmospherics.Text;
         icon_state = "atmos";
     }
 
@@ -2474,7 +2475,7 @@ public partial class obj_structure_closet_secure_closet_freezer_empty : obj_stru
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:44
     public obj_structure_closet_secure_closet_freezer_empty()
     {
-        name = "freezer";
+        name = Tt.obj_structure_closet_secure_closet_freezer_empty.Text;
     }
 }
 
@@ -2497,7 +2498,7 @@ public partial class obj_structure_closet_secure_closet_freezer_kitchen
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:51
     public obj_structure_closet_secure_closet_freezer_kitchen()
     {
-        name = "kitchen cabinet";
+        name = Tt.obj_structure_closet_secure_closet_freezer_kitchen.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:52
@@ -2527,8 +2528,8 @@ public partial class obj_structure_closet_secure_closet_freezer_kitchen_maintena
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:66
     public obj_structure_closet_secure_closet_freezer_kitchen_maintenance()
     {
-        name = "maintenance refrigerator";
-        desc = "This refrigerator looks quite dusty, is there anything edible still inside?";
+        name = Tt.obj_structure_closet_secure_closet_freezer_kitchen_maintenance.Text;
+        desc = Tt.obj_structure_closet_secure_closet_freezer_kitchen_maintenance__desc.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:68
@@ -2558,7 +2559,7 @@ public partial class obj_structure_closet_secure_closet_freezer_meat
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:83
     public obj_structure_closet_secure_closet_freezer_meat()
     {
-        name = "meat fridge";
+        name = Tt.obj_structure_closet_secure_closet_freezer_meat.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:84
@@ -2606,7 +2607,7 @@ public partial class obj_structure_closet_secure_closet_freezer_gulag_fridge
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:105
     public obj_structure_closet_secure_closet_freezer_gulag_fridge()
     {
-        name = "refrigerator";
+        name = Tt.obj_structure_closet_secure_closet_freezer_gulag_fridge.Text;
     }
 }
 
@@ -2617,7 +2618,7 @@ public partial class obj_structure_closet_secure_closet_freezer_fridge
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:113
     public obj_structure_closet_secure_closet_freezer_fridge()
     {
-        name = "refrigerator";
+        name = Tt.obj_structure_closet_secure_closet_freezer_fridge.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:114
@@ -2684,8 +2685,8 @@ public partial class obj_structure_closet_secure_closet_freezer_money
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:138
     public obj_structure_closet_secure_closet_freezer_money()
     {
-        name = "freezer";
-        desc = "This contains cold hard cash.";
+        name = Tt.obj_structure_closet_secure_closet_freezer_money.Text;
+        desc = Tt.obj_structure_closet_secure_closet_freezer_money__desc.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:140
@@ -2703,8 +2704,8 @@ public partial class obj_structure_closet_secure_closet_freezer_cream_pie
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:152
     public obj_structure_closet_secure_closet_freezer_cream_pie()
     {
-        name = "cream pie closet";
-        desc = "Contains pies filled with cream and/or custard, you sickos.";
+        name = Tt.obj_structure_closet_secure_closet_freezer_cream_pie.Text;
+        desc = Tt.obj_structure_closet_secure_closet_freezer_cream_pie__desc.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/freezer.dm:154
@@ -2722,7 +2723,7 @@ public partial class obj_structure_closet_secure_closet_hydroponics
     // tg: code/game/objects/structures/crates_lockers/closets/secure/hydroponics.dm:2
     public obj_structure_closet_secure_closet_hydroponics()
     {
-        name = "botanist's locker";
+        name = Tt.obj_structure_closet_secure_closet_hydroponics.Text;
         icon_state = "hydro";
     }
 
@@ -2741,8 +2742,8 @@ public partial class obj_structure_closet_secure_closet_medical1
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:2
     public obj_structure_closet_secure_closet_medical1()
     {
-        name = "medicine closet";
-        desc = "Filled to the brim with medical junk.";
+        name = Tt.obj_structure_closet_secure_closet_medical1.Text;
+        desc = Tt.obj_structure_closet_secure_closet_medical1__desc.Text;
         icon_state = "med";
     }
 
@@ -2761,8 +2762,8 @@ public partial class obj_structure_closet_secure_closet_medical2
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:22
     public obj_structure_closet_secure_closet_medical2()
     {
-        name = "anesthetic closet";
-        desc = "Used to knock people out.";
+        name = Tt.obj_structure_closet_secure_closet_medical2.Text;
+        desc = Tt.obj_structure_closet_secure_closet_medical2__desc.Text;
         icon_state = "med_secure";
     }
 
@@ -2781,7 +2782,7 @@ public partial class obj_structure_closet_secure_closet_medical3
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:35
     public obj_structure_closet_secure_closet_medical3()
     {
-        name = "medical doctor's locker";
+        name = Tt.obj_structure_closet_secure_closet_medical3.Text;
         icon_state = "med_secure";
     }
 
@@ -2800,7 +2801,7 @@ public partial class obj_structure_closet_secure_closet_psychology
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:49
     public obj_structure_closet_secure_closet_psychology()
     {
-        name = "psychology locker";
+        name = Tt.obj_structure_closet_secure_closet_psychology.Text;
         icon_state = "cabinet";
         door_anim_time = 0;
         open_sound = Dm.resource("sound/machines/closet/wooden_closet_open.ogg");
@@ -2824,7 +2825,7 @@ public partial class obj_structure_closet_secure_closet_chief_medical
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:73
     public obj_structure_closet_secure_closet_chief_medical()
     {
-        name = "chief medical officer's locker";
+        name = Tt.obj_structure_closet_secure_closet_chief_medical.Text;
         icon_state = "cmo";
     }
 
@@ -2843,7 +2844,7 @@ public partial class obj_structure_closet_secure_closet_animal
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:104
     public obj_structure_closet_secure_closet_animal()
     {
-        name = "animal control locker";
+        name = Tt.obj_structure_closet_secure_closet_animal.Text;
         icon_door = "chemical";
     }
 
@@ -2862,8 +2863,8 @@ public partial class obj_structure_closet_secure_closet_chemical
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:115
     public obj_structure_closet_secure_closet_chemical()
     {
-        name = "chemical closet";
-        desc = "Store dangerous chemicals in here.";
+        name = Tt.obj_structure_closet_secure_closet_chemical.Text;
+        desc = Tt.obj_structure_closet_secure_closet_chemical__desc.Text;
         icon_state = "chem_secure";
     }
 
@@ -2882,7 +2883,7 @@ public partial class obj_structure_closet_secure_closet_chemical_heisenberg
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:131
     public obj_structure_closet_secure_closet_chemical_heisenberg()
     {
-        name = "advanced chemical closet";
+        name = Tt.obj_structure_closet_secure_closet_chemical_heisenberg.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:132
@@ -2900,7 +2901,7 @@ public partial class obj_structure_closet_secure_closet_paramedic
     // tg: code/game/objects/structures/crates_lockers/closets/secure/medical.dm:143
     public obj_structure_closet_secure_closet_paramedic()
     {
-        name = "emergency medical team locker";
+        name = Tt.obj_structure_closet_secure_closet_paramedic.Text;
         icon_state = "paramed_secure";
     }
 
@@ -2919,8 +2920,8 @@ public partial class obj_structure_closet_secure_closet_ert_com
     // tg: code/game/objects/structures/crates_lockers/closets/secure/misc.dm:2
     public obj_structure_closet_secure_closet_ert_com()
     {
-        name = "emergency response team commander's locker";
-        desc = "A storage unit containing equipment for an Emergency Response Team Commander.";
+        name = Tt.obj_structure_closet_secure_closet_ert_com.Text;
+        desc = Tt.obj_structure_closet_secure_closet_ert_com__desc.Text;
         icon_state = "cap";
     }
 
@@ -2939,8 +2940,8 @@ public partial class obj_structure_closet_secure_closet_ert_sec
     // tg: code/game/objects/structures/crates_lockers/closets/secure/misc.dm:28
     public obj_structure_closet_secure_closet_ert_sec()
     {
-        name = "emergency response team security locker";
-        desc = "A storage unit containing equipment for an Emergency Response Team Security Officer.";
+        name = Tt.obj_structure_closet_secure_closet_ert_sec.Text;
+        desc = Tt.obj_structure_closet_secure_closet_ert_sec__desc.Text;
         icon_state = "hos";
     }
 
@@ -2959,8 +2960,8 @@ public partial class obj_structure_closet_secure_closet_ert_med
     // tg: code/game/objects/structures/crates_lockers/closets/secure/misc.dm:42
     public obj_structure_closet_secure_closet_ert_med()
     {
-        name = "emergency response team medical locker";
-        desc = "A storage unit containing equipment for an Emergency Response Team Medical Officer.";
+        name = Tt.obj_structure_closet_secure_closet_ert_med.Text;
+        desc = Tt.obj_structure_closet_secure_closet_ert_med__desc.Text;
         icon_state = "cmo";
     }
 
@@ -2979,8 +2980,8 @@ public partial class obj_structure_closet_secure_closet_ert_engi
     // tg: code/game/objects/structures/crates_lockers/closets/secure/misc.dm:58
     public obj_structure_closet_secure_closet_ert_engi()
     {
-        name = "emergency response team engineer locker";
-        desc = "A storage unit containing equipment for an Emergency Response Team Engineer.";
+        name = Tt.obj_structure_closet_secure_closet_ert_engi.Text;
+        desc = Tt.obj_structure_closet_secure_closet_ert_engi__desc.Text;
         icon_state = "ce";
     }
 
@@ -2999,8 +3000,8 @@ public partial class obj_structure_closet_secure_closet_personal
     // tg: code/game/objects/structures/crates_lockers/closets/secure/personal.dm:2
     public obj_structure_closet_secure_closet_personal()
     {
-        desc = "It's a secure locker for personnel. The first person to swipe their ID gains control.";
-        name = "personal closet";
+        desc = Tt.obj_structure_closet_secure_closet_personal__desc.Text;
+        name = Tt.obj_structure_closet_secure_closet_personal.Text;
         card_reader_installed = 1;
     }
 
@@ -3019,7 +3020,7 @@ public partial class obj_structure_closet_secure_closet_personal_patient
     // tg: code/game/objects/structures/crates_lockers/closets/secure/personal.dm:33
     public obj_structure_closet_secure_closet_personal_patient()
     {
-        name = "patient's closet";
+        name = Tt.obj_structure_closet_secure_closet_personal_patient.Text;
     }
 }
 
@@ -3056,7 +3057,7 @@ public partial class obj_structure_closet_secure_closet_research_director
     // tg: code/game/objects/structures/crates_lockers/closets/secure/scientist.dm:2
     public obj_structure_closet_secure_closet_research_director()
     {
-        name = "research director's locker";
+        name = Tt.obj_structure_closet_secure_closet_research_director.Text;
         icon_state = "rd";
     }
 
@@ -3075,7 +3076,7 @@ public partial class obj_structure_closet_secure_closet_cytology
     // tg: code/game/objects/structures/crates_lockers/closets/secure/scientist.dm:31
     public obj_structure_closet_secure_closet_cytology()
     {
-        name = "cytology equipment locker";
+        name = Tt.obj_structure_closet_secure_closet_cytology.Text;
         icon_state = "science";
     }
 
@@ -3094,7 +3095,7 @@ public partial class obj_structure_closet_secure_closet_captains
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:2
     public obj_structure_closet_secure_closet_captains()
     {
-        name = "captain's locker";
+        name = Tt.obj_structure_closet_secure_closet_captains.Text;
         icon_state = "cap";
     }
 
@@ -3113,7 +3114,7 @@ public partial class obj_structure_closet_secure_closet_hop
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:24
     public obj_structure_closet_secure_closet_hop()
     {
-        name = "head of personnel's locker";
+        name = Tt.obj_structure_closet_secure_closet_hop.Text;
         icon_state = "hop";
     }
 
@@ -3132,7 +3133,7 @@ public partial class obj_structure_closet_secure_closet_hos
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:52
     public obj_structure_closet_secure_closet_hos()
     {
-        name = "head of security's locker";
+        name = Tt.obj_structure_closet_secure_closet_hos.Text;
         icon_state = "hos";
     }
 
@@ -3151,7 +3152,7 @@ public partial class obj_structure_closet_secure_closet_warden
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:82
     public obj_structure_closet_secure_closet_warden()
     {
-        name = "warden's locker";
+        name = Tt.obj_structure_closet_secure_closet_warden.Text;
         icon_state = "warden";
     }
 
@@ -3170,7 +3171,7 @@ public partial class obj_structure_closet_secure_closet_security
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:107
     public obj_structure_closet_secure_closet_security()
     {
-        name = "security officer's locker";
+        name = Tt.obj_structure_closet_secure_closet_security.Text;
         icon_state = "sec";
     }
 
@@ -3209,7 +3210,7 @@ public partial class obj_structure_closet_secure_closet_detective
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:156
     public obj_structure_closet_secure_closet_detective()
     {
-        name = Dm.text("\\improper detective's cabinet");
+        name = Tt.obj_structure_closet_secure_closet_detective.Text;
         icon_state = "cabinet";
         resistance_flags = 4;
         max_integrity = 70;
@@ -3233,7 +3234,7 @@ public partial class obj_structure_closet_secure_closet_injection
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:181
     public obj_structure_closet_secure_closet_injection()
     {
-        name = "lethal injections locker";
+        name = Tt.obj_structure_closet_secure_closet_injection.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:182
@@ -3253,7 +3254,7 @@ public partial class obj_structure_closet_secure_closet_brig
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:190
     public obj_structure_closet_secure_closet_brig()
     {
-        name = "brig locker";
+        name = Tt.obj_structure_closet_secure_closet_brig.Text;
         anchored = 1;
     }
 
@@ -3284,8 +3285,8 @@ public partial class obj_structure_closet_secure_closet_brig_genpop
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:199
     public obj_structure_closet_secure_closet_brig_genpop()
     {
-        name = "genpop storage locker";
-        desc = "Used for storing the belongings of genpop's tourists visiting the locals.";
+        name = Tt.obj_structure_closet_secure_closet_brig_genpop.Text;
+        desc = Tt.obj_structure_closet_secure_closet_brig_genpop__desc.Text;
         access_choices = 0;
         paint_jobs = null;
     }
@@ -3299,7 +3300,7 @@ public partial class obj_structure_closet_secure_closet_evidence : obj_structure
     public obj_structure_closet_secure_closet_evidence()
     {
         anchored = 1;
-        name = "secure evidence closet";
+        name = Tt.obj_structure_closet_secure_closet_evidence.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:238
@@ -3317,7 +3318,7 @@ public partial class obj_structure_closet_secure_closet_courtroom
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:248
     public obj_structure_closet_secure_closet_courtroom()
     {
-        name = "courtroom locker";
+        name = Tt.obj_structure_closet_secure_closet_courtroom.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:249
@@ -3340,7 +3341,7 @@ public partial class obj_structure_closet_secure_closet_contraband_armory : obj_
     public obj_structure_closet_secure_closet_contraband_armory()
     {
         anchored = 1;
-        name = "contraband locker";
+        name = Tt.obj_structure_closet_secure_closet_contraband_armory.Text;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:266
@@ -3358,7 +3359,7 @@ public partial class obj_structure_closet_secure_closet_contraband_heads : obj_s
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:269
     public obj_structure_closet_secure_closet_contraband_heads()
     {
-        name = "contraband locker";
+        name = Tt.obj_structure_closet_secure_closet_contraband_heads.Text;
         anchored = 1;
     }
 
@@ -3377,7 +3378,7 @@ public partial class obj_structure_closet_secure_closet_armory1
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:274
     public obj_structure_closet_secure_closet_armory1()
     {
-        name = "armory armor locker";
+        name = Tt.obj_structure_closet_secure_closet_armory1.Text;
         icon_state = "armory";
     }
 
@@ -3396,7 +3397,7 @@ public partial class obj_structure_closet_secure_closet_armory2
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:294
     public obj_structure_closet_secure_closet_armory2()
     {
-        name = "armory ballistics locker";
+        name = Tt.obj_structure_closet_secure_closet_armory2.Text;
         icon_state = "tac";
         icon_door = "armory_shotgun";
     }
@@ -3416,7 +3417,7 @@ public partial class obj_structure_closet_secure_closet_armory3
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:310
     public obj_structure_closet_secure_closet_armory3()
     {
-        name = "armory energy gun locker";
+        name = Tt.obj_structure_closet_secure_closet_armory3.Text;
         icon_state = "tac";
         icon_door = "armory_energy";
     }
@@ -3436,7 +3437,7 @@ public partial class obj_structure_closet_secure_closet_tac
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:329
     public obj_structure_closet_secure_closet_tac()
     {
-        name = "armory tac locker";
+        name = Tt.obj_structure_closet_secure_closet_tac.Text;
         icon_state = "tac";
     }
 
@@ -3455,7 +3456,7 @@ public partial class obj_structure_closet_secure_closet_labor_camp_security
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:341
     public obj_structure_closet_secure_closet_labor_camp_security()
     {
-        name = "labor camp security locker";
+        name = Tt.obj_structure_closet_secure_closet_labor_camp_security.Text;
         icon_state = "sec";
     }
 
@@ -3474,7 +3475,7 @@ public partial class obj_structure_closet_secure_closet_exile
     // tg: code/modules/awaymissions/exile.dm:3
     public obj_structure_closet_secure_closet_exile()
     {
-        name = "exile implants locker";
+        name = Tt.obj_structure_closet_secure_closet_exile.Text;
     }
 
     // tg: code/modules/awaymissions/exile.dm:4
@@ -3492,7 +3493,7 @@ public partial class obj_structure_closet_secure_closet_miner
     // tg: code/modules/mining/mine_items.dm:58
     public obj_structure_closet_secure_closet_miner()
     {
-        name = "miner's equipment locker";
+        name = Tt.obj_structure_closet_secure_closet_miner.Text;
         icon_state = "mining";
     }
 
@@ -3528,8 +3529,8 @@ public partial class obj_structure_closet_body_bag
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:2
     public obj_structure_closet_body_bag()
     {
-        name = "body bag";
-        desc = "A plastic bag designed for the storage and transportation of cadavers.";
+        name = Tt.obj_structure_closet_body_bag.Text;
+        desc = Tt.obj_structure_closet_body_bag__desc.Text;
         icon = Dm.resource("icons/obj/medical/bodybag.dmi");
         icon_state = "bodybag";
         density = 0;
@@ -3560,8 +3561,8 @@ public partial class obj_structure_closet_body_bag_bluespace
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:123
     public obj_structure_closet_body_bag_bluespace()
     {
-        name = "bluespace body bag";
-        desc = "A bluespace body bag designed for the storage and transportation of cadavers.";
+        name = Tt.obj_structure_closet_body_bag_bluespace.Text;
+        desc = Tt.obj_structure_closet_body_bag_bluespace__desc.Text;
         icon = Dm.resource("icons/obj/medical/bodybag.dmi");
         icon_state = "bluebodybag";
         foldedbag_path = typeof(obj_item_bodybag_bluespace);
@@ -3580,8 +3581,8 @@ public partial class obj_structure_closet_body_bag_environmental
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:252
     public obj_structure_closet_body_bag_environmental()
     {
-        name = "environmental protection bag";
-        desc = "An insulated, reinforced bag designed to protect against exoplanetary storms and other environmental factors.";
+        name = Tt.obj_structure_closet_body_bag_environmental.Text;
+        desc = Tt.obj_structure_closet_body_bag_environmental__desc.Text;
         icon = Dm.resource("icons/obj/medical/bodybag.dmi");
         icon_state = "envirobag";
         mob_storage_capacity = 1;
@@ -3605,8 +3606,8 @@ public partial class obj_structure_closet_body_bag_environmental_nanotrasen : ob
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:302
     public obj_structure_closet_body_bag_environmental_nanotrasen()
     {
-        name = "elite environmental protection bag";
-        desc = "A heavily reinforced and insulated bag, capable of fully isolating its contents from external factors.";
+        name = Tt.obj_structure_closet_body_bag_environmental_nanotrasen.Text;
+        desc = Tt.obj_structure_closet_body_bag_environmental_nanotrasen__desc.Text;
         icon = Dm.resource("icons/obj/medical/bodybag.dmi");
         icon_state = "ntenvirobag";
         contents_pressure_protection = 1;
@@ -3633,8 +3634,8 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:314
     public obj_structure_closet_body_bag_environmental_prisoner()
     {
-        name = "prisoner transport bag";
-        desc = "Intended for transport of prisoners through hazardous environments, this environmental protection bag comes with straps to keep an occupant secure.";
+        name = Tt.obj_structure_closet_body_bag_environmental_prisoner.Text;
+        desc = Tt.obj_structure_closet_body_bag_environmental_prisoner__desc.Text;
         icon = Dm.resource("icons/obj/medical/bodybag.dmi");
         icon_state = "prisonerenvirobag";
         foldedbag_path = typeof(obj_item_bodybag_environmental_prisoner);
@@ -3649,8 +3650,8 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner_syndic
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:411
     public obj_structure_closet_body_bag_environmental_prisoner_syndicate()
     {
-        name = "syndicate prisoner transport bag";
-        desc = "An alteration of Nanotrasen's environmental protection bag which has been used in several high-profile kidnappings. Designed to keep a victim unconscious, alive, and secured during transport.";
+        name = Tt.obj_structure_closet_body_bag_environmental_prisoner_syndicate.Text;
+        desc = Tt.obj_structure_closet_body_bag_environmental_prisoner_syndicate__desc.Text;
         icon = Dm.resource("icons/obj/medical/bodybag.dmi");
         icon_state = "syndieenvirobag";
         contents_pressure_protection = 1;
@@ -3683,8 +3684,8 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner_hardli
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:445
     public obj_structure_closet_body_bag_environmental_prisoner_hardlight()
     {
-        name = "hardlight prisoner body bag";
-        desc = "A hardlight bag for storing bodies. Resistant to space, can be cinched to prevent escape.";
+        name = Tt.obj_structure_closet_body_bag_environmental_prisoner_hardlight.Text;
+        desc = Tt.obj_structure_closet_body_bag_environmental_prisoner_hardlight__desc.Text;
         icon_state = "holobag_sec";
         resistance_flags = 35;
         foldedbag_path = null;
@@ -3706,8 +3707,8 @@ public partial class obj_structure_closet_body_bag_environmental_hardlight
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:432
     public obj_structure_closet_body_bag_environmental_hardlight()
     {
-        name = "hardlight body bag";
-        desc = "A hardlight bag for storing bodies. Resistant to space.";
+        name = Tt.obj_structure_closet_body_bag_environmental_hardlight.Text;
+        desc = Tt.obj_structure_closet_body_bag_environmental_hardlight__desc.Text;
         icon_state = "holobag_med";
         resistance_flags = 35;
         foldedbag_path = null;
@@ -3733,8 +3734,8 @@ public partial class obj_structure_closet_body_bag_environmental_stasis
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:458
     public obj_structure_closet_body_bag_environmental_stasis()
     {
-        name = "stasis body bag";
-        desc = "A disposable bodybag designed to keep its contents in stasis, preventing decay and further injury. The bag itself cannot maintain stasis for long, and will eventually fall apart.";
+        name = Tt.obj_structure_closet_body_bag_environmental_stasis.Text;
+        desc = Tt.obj_structure_closet_body_bag_environmental_stasis__desc.Text;
         max_integrity = 300;
         icon_state = "holobag_med";
         breakout_time = 50;
@@ -3752,8 +3753,8 @@ public partial class obj_structure_closet_body_bag_lost_crew : obj_structure_clo
     // tg: code/modules/lost_crew/body_bags.dm:8
     public obj_structure_closet_body_bag_lost_crew()
     {
-        name = "long-term body bag";
-        desc = "A plastic bag designed for the long-term storage and transportation of cadavers.";
+        name = Tt.obj_structure_closet_body_bag_lost_crew.Text;
+        desc = Tt.obj_structure_closet_body_bag_lost_crew__desc.Text;
         icon_state = "bodybag_lost";
         foldedbag_path = typeof(obj_item_bodybag_lost_crew);
     }
@@ -3785,8 +3786,8 @@ public partial class obj_structure_closet_athletic_mixed
     // tg: code/game/objects/structures/crates_lockers/closets/fitness.dm:2
     public obj_structure_closet_athletic_mixed()
     {
-        name = "athletic wardrobe";
-        desc = "It's a storage unit for athletic wear.";
+        name = Tt.obj_structure_closet_athletic_mixed.Text;
+        desc = Tt.obj_structure_closet_athletic_mixed__desc.Text;
         icon_door = "mixed";
     }
 }
@@ -3798,8 +3799,8 @@ public partial class obj_structure_closet_boxinggloves
     // tg: code/game/objects/structures/crates_lockers/closets/fitness.dm:17
     public obj_structure_closet_boxinggloves()
     {
-        name = "boxing gloves closet";
-        desc = "It's a storage unit for gloves for use in the boxing ring.";
+        name = Tt.obj_structure_closet_boxinggloves.Text;
+        desc = Tt.obj_structure_closet_boxinggloves__desc.Text;
         icon_door = "mixed";
     }
 }
@@ -3811,8 +3812,8 @@ public partial class obj_structure_closet_masks
     // tg: code/game/objects/structures/crates_lockers/closets/fitness.dm:29
     public obj_structure_closet_masks()
     {
-        name = "mask closet";
-        desc = "IT'S A STORAGE UNIT FOR FIGHTER MASKS OLE!";
+        name = Tt.obj_structure_closet_masks.Text;
+        desc = Tt.obj_structure_closet_masks__desc.Text;
     }
 }
 
@@ -3827,8 +3828,8 @@ public partial class obj_structure_closet_lasertag_red
     // tg: code/game/objects/structures/crates_lockers/closets/fitness.dm:39
     public obj_structure_closet_lasertag_red()
     {
-        name = "red laser tag equipment";
-        desc = "It's a storage unit for laser tag equipment.";
+        name = Tt.obj_structure_closet_lasertag_red.Text;
+        desc = Tt.obj_structure_closet_lasertag_red__desc.Text;
         icon_door = "red";
         icon_state = "rack";
     }
@@ -3841,8 +3842,8 @@ public partial class obj_structure_closet_lasertag_blue
     // tg: code/game/objects/structures/crates_lockers/closets/fitness.dm:54
     public obj_structure_closet_lasertag_blue()
     {
-        name = "blue laser tag equipment";
-        desc = "It's a storage unit for laser tag equipment.";
+        name = Tt.obj_structure_closet_lasertag_blue.Text;
+        desc = Tt.obj_structure_closet_lasertag_blue__desc.Text;
         icon_door = "blue";
         icon_state = "rack";
     }
@@ -3855,8 +3856,8 @@ public partial class obj_structure_closet_cabinet : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:2
     public obj_structure_closet_cabinet()
     {
-        name = "cabinet";
-        desc = "Old will forever be in fashion.";
+        name = Tt.obj_structure_closet_cabinet.Text;
+        desc = Tt.obj_structure_closet_cabinet__desc.Text;
         icon_state = "cabinet";
         resistance_flags = 4;
         open_sound = Dm.resource("sound/machines/closet/wooden_closet_open.ogg");
@@ -3883,8 +3884,8 @@ public partial class obj_structure_closet_acloset : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:16
     public obj_structure_closet_acloset()
     {
-        name = "strange closet";
-        desc = "It looks alien!";
+        name = Tt.obj_structure_closet_acloset.Text;
+        desc = Tt.obj_structure_closet_acloset__desc.Text;
         icon_state = "alien";
         material_drop = typeof(obj_item_stack_sheet_mineral_abductor);
     }
@@ -3904,8 +3905,8 @@ public partial class obj_structure_closet_gimmick : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:23
     public obj_structure_closet_gimmick()
     {
-        name = "administrative supply closet";
-        desc = "It's a storage unit for things that have no right being here.";
+        name = Tt.obj_structure_closet_gimmick.Text;
+        desc = Tt.obj_structure_closet_gimmick__desc.Text;
         icon_state = "syndicate";
     }
 }
@@ -3917,8 +3918,8 @@ public partial class obj_structure_closet_gimmick_russian
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:28
     public obj_structure_closet_gimmick_russian()
     {
-        name = Dm.text("\\improper Russian surplus closet");
-        desc = "It's a storage unit for Russian standard-issue surplus.";
+        name = Tt.obj_structure_closet_gimmick_russian.Text;
+        desc = Tt.obj_structure_closet_gimmick_russian__desc.Text;
     }
 }
 
@@ -3929,8 +3930,8 @@ public partial class obj_structure_closet_gimmick_tacticool
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:39
     public obj_structure_closet_gimmick_tacticool()
     {
-        name = "tacticool gear closet";
-        desc = "It's a storage unit for Tacticool gear.";
+        name = Tt.obj_structure_closet_gimmick_tacticool.Text;
+        desc = Tt.obj_structure_closet_gimmick_tacticool__desc.Text;
     }
 }
 
@@ -3941,8 +3942,8 @@ public partial class obj_structure_closet_thunderdome : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:62
     public obj_structure_closet_thunderdome()
     {
-        name = Dm.text("\\improper Thunderdome closet");
-        desc = "Everything you need!";
+        name = Tt.obj_structure_closet_thunderdome.Text;
+        desc = Tt.obj_structure_closet_thunderdome__desc.Text;
         anchored = 1;
     }
 }
@@ -3954,7 +3955,7 @@ public partial class obj_structure_closet_thunderdome_tdred
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:67
     public obj_structure_closet_thunderdome_tdred()
     {
-        name = "red-team Thunderdome closet";
+        name = Tt.obj_structure_closet_thunderdome_tdred.Text;
         icon_door = "red";
     }
 }
@@ -3966,7 +3967,7 @@ public partial class obj_structure_closet_thunderdome_tdgreen
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:88
     public obj_structure_closet_thunderdome_tdgreen()
     {
-        name = "green-team Thunderdome closet";
+        name = Tt.obj_structure_closet_thunderdome_tdgreen.Text;
         icon_door = "green";
     }
 }
@@ -3982,7 +3983,7 @@ public partial class obj_structure_closet_malf_suits
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:109
     public obj_structure_closet_malf_suits()
     {
-        desc = "It's a storage unit for operational gear.";
+        desc = Tt.obj_structure_closet_malf_suits__desc.Text;
         icon_state = "syndicate";
     }
 }
@@ -3994,8 +3995,8 @@ public partial class obj_structure_closet_mini_fridge
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:123
     public obj_structure_closet_mini_fridge()
     {
-        name = "grimy mini-fridge";
-        desc = "A small contraption designed to imbue a few drinks with a pleasant chill.";
+        name = Tt.obj_structure_closet_mini_fridge.Text;
+        desc = Tt.obj_structure_closet_mini_fridge__desc.Text;
         icon_state = "mini_fridge";
         icon_welded = "welded_small";
         max_mob_size = 1;
@@ -4013,8 +4014,8 @@ public partial class obj_structure_closet_mini_fridge_grimy
     // tg: code/game/objects/structures/crates_lockers/closets/gimmick.dm:143
     public obj_structure_closet_mini_fridge_grimy()
     {
-        name = "grimy mini-fridge";
-        desc = "A small contraption designed to imbue a few drinks with a pleasant chill. This antiquated unit however seems to serve no purpose other than keeping the roaches company.";
+        name = Tt.obj_structure_closet_mini_fridge_grimy.Text;
+        desc = Tt.obj_structure_closet_mini_fridge_grimy__desc.Text;
     }
 }
 
@@ -4029,8 +4030,8 @@ public partial class obj_structure_closet_infinite
     // tg: code/game/objects/structures/crates_lockers/closets/infinite.dm:2
     public obj_structure_closet_infinite()
     {
-        name = "infinite closet";
-        desc = "It's closets, all the way down.";
+        name = Tt.obj_structure_closet_infinite.Text;
+        desc = Tt.obj_structure_closet_infinite__desc.Text;
     }
 }
 
@@ -4041,8 +4042,8 @@ public partial class obj_structure_closet_gmcloset
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:4
     public obj_structure_closet_gmcloset()
     {
-        name = "formal closet";
-        desc = "It's a storage unit for formal clothing.";
+        name = Tt.obj_structure_closet_gmcloset.Text;
+        desc = Tt.obj_structure_closet_gmcloset__desc.Text;
         icon_door = "bar_wardrobe";
     }
 }
@@ -4054,8 +4055,8 @@ public partial class obj_structure_closet_chefcloset
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:27
     public obj_structure_closet_chefcloset()
     {
-        name = "chef's closet";
-        desc = "It's a storage unit for food service garments and mousetraps.";
+        name = Tt.obj_structure_closet_chefcloset.Text;
+        desc = Tt.obj_structure_closet_chefcloset__desc.Text;
         icon_door = "chef_wardrobe";
     }
 }
@@ -4067,8 +4068,8 @@ public partial class obj_structure_closet_jcloset
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:48
     public obj_structure_closet_jcloset()
     {
-        name = "custodial closet";
-        desc = "It's a storage unit for janitorial clothes and gear.";
+        name = Tt.obj_structure_closet_jcloset.Text;
+        desc = Tt.obj_structure_closet_jcloset__desc.Text;
         icon_door = "jani_wardrobe";
     }
 }
@@ -4080,8 +4081,8 @@ public partial class obj_structure_closet_lawcloset
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:72
     public obj_structure_closet_lawcloset()
     {
-        name = "legal closet";
-        desc = "It's a storage unit for courtroom apparel and items.";
+        name = Tt.obj_structure_closet_lawcloset.Text;
+        desc = Tt.obj_structure_closet_lawcloset__desc.Text;
         icon_door = "law_wardrobe";
     }
 }
@@ -4093,8 +4094,8 @@ public partial class obj_structure_closet_wardrobe
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:2
     public obj_structure_closet_wardrobe()
     {
-        name = "wardrobe";
-        desc = "It's a storage unit for standard-issue Nanotrasen attire.";
+        name = Tt.obj_structure_closet_wardrobe.Text;
+        desc = Tt.obj_structure_closet_wardrobe__desc.Text;
         icon_door = "blue";
     }
 }
@@ -4106,8 +4107,8 @@ public partial class obj_structure_closet_wardrobe_chaplain_black
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:99
     public obj_structure_closet_wardrobe_chaplain_black()
     {
-        name = "chapel wardrobe";
-        desc = "It's a storage unit for Nanotrasen-approved religious attire.";
+        name = Tt.obj_structure_closet_wardrobe_chaplain_black.Text;
+        desc = Tt.obj_structure_closet_wardrobe_chaplain_black__desc.Text;
         icon_door = "chap_wardrobe";
     }
 }
@@ -4119,7 +4120,7 @@ public partial class obj_structure_closet_wardrobe_red
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:118
     public obj_structure_closet_wardrobe_red()
     {
-        name = "security wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_red.Text;
         icon_door = "sec_wardrobe";
     }
 }
@@ -4131,7 +4132,7 @@ public partial class obj_structure_closet_wardrobe_cargotech
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:138
     public obj_structure_closet_wardrobe_cargotech()
     {
-        name = "cargo wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_cargotech.Text;
         icon_door = "cargo_wardrobe";
     }
 }
@@ -4143,7 +4144,7 @@ public partial class obj_structure_closet_wardrobe_atmospherics_yellow
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:152
     public obj_structure_closet_wardrobe_atmospherics_yellow()
     {
-        name = "atmospherics wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_atmospherics_yellow.Text;
         icon_door = "atmos_wardrobe";
     }
 }
@@ -4155,7 +4156,7 @@ public partial class obj_structure_closet_wardrobe_engineering_yellow
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:170
     public obj_structure_closet_wardrobe_engineering_yellow()
     {
-        name = "engineering wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_engineering_yellow.Text;
         icon_door = "engi_wardrobe";
     }
 }
@@ -4167,7 +4168,7 @@ public partial class obj_structure_closet_wardrobe_white
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:99
     public obj_structure_closet_wardrobe_white()
     {
-        name = "white wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_white.Text;
         icon_door = "white";
     }
 }
@@ -4179,7 +4180,7 @@ public partial class obj_structure_closet_wardrobe_white_medical
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:189
     public obj_structure_closet_wardrobe_white_medical()
     {
-        name = "medical doctor's wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_white_medical.Text;
         icon_door = "med_wardrobe";
     }
 }
@@ -4191,7 +4192,7 @@ public partial class obj_structure_closet_wardrobe_robotics_black
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:212
     public obj_structure_closet_wardrobe_robotics_black()
     {
-        name = "robotics wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_robotics_black.Text;
         icon_door = "robo_wardrobe";
     }
 }
@@ -4203,7 +4204,7 @@ public partial class obj_structure_closet_wardrobe_chemistry_white
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:232
     public obj_structure_closet_wardrobe_chemistry_white()
     {
-        name = "chemistry wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_chemistry_white.Text;
         icon_door = "chem_wardrobe";
     }
 }
@@ -4215,7 +4216,7 @@ public partial class obj_structure_closet_wardrobe_genetics_white
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:250
     public obj_structure_closet_wardrobe_genetics_white()
     {
-        name = "genetics wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_genetics_white.Text;
         icon_door = "gen_wardrobe";
     }
 }
@@ -4227,7 +4228,7 @@ public partial class obj_structure_closet_wardrobe_virology_white
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:267
     public obj_structure_closet_wardrobe_virology_white()
     {
-        name = "virology wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_virology_white.Text;
         icon_door = "viro_wardrobe";
     }
 }
@@ -4239,7 +4240,7 @@ public partial class obj_structure_closet_wardrobe_science_white
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:284
     public obj_structure_closet_wardrobe_science_white()
     {
-        name = "science wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_science_white.Text;
         icon_door = "sci_wardrobe";
     }
 }
@@ -4251,7 +4252,7 @@ public partial class obj_structure_closet_wardrobe_botanist
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:303
     public obj_structure_closet_wardrobe_botanist()
     {
-        name = "botanist wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_botanist.Text;
         icon_door = "botany_wardrobe";
     }
 }
@@ -4263,7 +4264,7 @@ public partial class obj_structure_closet_wardrobe_curator
     // tg: code/game/objects/structures/crates_lockers/closets/job_closets.dm:320
     public obj_structure_closet_wardrobe_curator()
     {
-        name = "treasure hunting wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_curator.Text;
         icon_door = "curator_wardrobe";
     }
 }
@@ -4275,7 +4276,7 @@ public partial class obj_structure_closet_wardrobe_pink
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:17
     public obj_structure_closet_wardrobe_pink()
     {
-        name = "pink wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_pink.Text;
         icon_door = "pink";
     }
 }
@@ -4287,7 +4288,7 @@ public partial class obj_structure_closet_wardrobe_black
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:30
     public obj_structure_closet_wardrobe_black()
     {
-        name = "black wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_black.Text;
         icon_door = "black";
     }
 }
@@ -4299,7 +4300,7 @@ public partial class obj_structure_closet_wardrobe_green
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:55
     public obj_structure_closet_wardrobe_green()
     {
-        name = "green wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_green.Text;
         icon_door = "green";
     }
 }
@@ -4311,8 +4312,8 @@ public partial class obj_structure_closet_wardrobe_orange
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:70
     public obj_structure_closet_wardrobe_orange()
     {
-        name = "prison wardrobe";
-        desc = "It's a storage unit for Nanotrasen-regulation prisoner attire.";
+        name = Tt.obj_structure_closet_wardrobe_orange.Text;
+        desc = Tt.obj_structure_closet_wardrobe_orange__desc.Text;
         icon_door = "orange";
     }
 }
@@ -4324,7 +4325,7 @@ public partial class obj_structure_closet_wardrobe_yellow
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:84
     public obj_structure_closet_wardrobe_yellow()
     {
-        name = "yellow wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_yellow.Text;
         icon_door = "yellow";
     }
 }
@@ -4336,7 +4337,7 @@ public partial class obj_structure_closet_wardrobe_pjs
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:116
     public obj_structure_closet_wardrobe_pjs()
     {
-        name = "pajama wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_pjs.Text;
         icon_door = "white";
     }
 }
@@ -4348,7 +4349,7 @@ public partial class obj_structure_closet_wardrobe_grey
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:133
     public obj_structure_closet_wardrobe_grey()
     {
-        name = "grey wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_grey.Text;
         icon_door = "grey";
     }
 }
@@ -4360,7 +4361,7 @@ public partial class obj_structure_closet_wardrobe_mixed
     // tg: code/game/objects/structures/crates_lockers/closets/wardrobe.dm:162
     public obj_structure_closet_wardrobe_mixed()
     {
-        name = "mixed wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_mixed.Text;
         icon_door = "mixed";
     }
 }
@@ -4372,7 +4373,7 @@ public partial class obj_structure_closet_wardrobe_miner
     // tg: code/modules/mining/mine_items.dm:36
     public obj_structure_closet_wardrobe_miner()
     {
-        name = "mining wardrobe";
+        name = Tt.obj_structure_closet_wardrobe_miner.Text;
         icon_door = "mining_wardrobe";
     }
 }
@@ -4384,8 +4385,8 @@ public partial class obj_structure_closet_l3closet
     // tg: code/game/objects/structures/crates_lockers/closets/l3closet.dm:2
     public obj_structure_closet_l3closet()
     {
-        name = "level 3 biohazard gear closet";
-        desc = "It's a storage unit for level 3 biohazard gear.";
+        name = Tt.obj_structure_closet_l3closet.Text;
+        desc = Tt.obj_structure_closet_l3closet__desc.Text;
         icon_state = "bio";
     }
 }
@@ -4441,8 +4442,8 @@ public partial class obj_structure_closet_syndicate : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/syndicate.dm:2
     public obj_structure_closet_syndicate()
     {
-        name = "armory closet";
-        desc = "Why is this here?";
+        name = Tt.obj_structure_closet_syndicate.Text;
+        desc = Tt.obj_structure_closet_syndicate__desc.Text;
         icon_state = "syndicate";
         armor_type = typeof(datum_armor_closet_syndicate);
         paint_jobs = null;
@@ -4456,7 +4457,7 @@ public partial class obj_structure_closet_syndicate_personal
     // tg: code/game/objects/structures/crates_lockers/closets/syndicate.dm:18
     public obj_structure_closet_syndicate_personal()
     {
-        desc = "It's a personal storage unit for operative gear.";
+        desc = Tt.obj_structure_closet_syndicate_personal__desc.Text;
     }
 }
 
@@ -4467,7 +4468,7 @@ public partial class obj_structure_closet_syndicate_nuclear
     // tg: code/game/objects/structures/crates_lockers/closets/syndicate.dm:37
     public obj_structure_closet_syndicate_nuclear()
     {
-        desc = "It's a storage unit for a Syndicate boarding party.";
+        desc = Tt.obj_structure_closet_syndicate_nuclear__desc.Text;
     }
 }
 
@@ -4478,8 +4479,8 @@ public partial class obj_structure_closet_syndicate_chemical
     // tg: code/game/objects/structures/crates_lockers/closets/syndicate.dm:48
     public obj_structure_closet_syndicate_chemical()
     {
-        name = "chemical supplies closet";
-        desc = "full of omninous chemical supplies";
+        name = Tt.obj_structure_closet_syndicate_chemical.Text;
+        desc = Tt.obj_structure_closet_syndicate_chemical__desc.Text;
         icon_state = "syndicate_chemical";
     }
 }
@@ -4491,7 +4492,7 @@ public partial class obj_structure_closet_syndicate_resources
     // tg: code/game/objects/structures/crates_lockers/closets/syndicate.dm:65
     public obj_structure_closet_syndicate_resources()
     {
-        desc = "An old, dusty locker.";
+        desc = Tt.obj_structure_closet_syndicate_resources__desc.Text;
     }
 }
 
@@ -4502,7 +4503,7 @@ public partial class obj_structure_closet_syndicate_resources_everything
     // tg: code/game/objects/structures/crates_lockers/closets/syndicate.dm:130
     public obj_structure_closet_syndicate_resources_everything()
     {
-        desc = "It's an emergency storage closet for repairs.";
+        desc = Tt.obj_structure_closet_syndicate_resources_everything__desc.Text;
         storage_capacity = 60;
     }
 }
@@ -4514,8 +4515,8 @@ public partial class obj_structure_closet_emcloset
     // tg: code/game/objects/structures/crates_lockers/closets/utility_closets.dm:16
     public obj_structure_closet_emcloset()
     {
-        name = "emergency closet";
-        desc = "It's a storage unit for emergency breath masks and O2 tanks.";
+        name = Tt.obj_structure_closet_emcloset.Text;
+        desc = Tt.obj_structure_closet_emcloset__desc.Text;
         icon_state = "emergency";
     }
 }
@@ -4538,8 +4539,8 @@ public partial class obj_structure_closet_firecloset
     // tg: code/game/objects/structures/crates_lockers/closets/utility_closets.dm:67
     public obj_structure_closet_firecloset()
     {
-        name = "fire-safety closet";
-        desc = "It's a storage unit for fire-fighting supplies.";
+        name = Tt.obj_structure_closet_firecloset.Text;
+        desc = Tt.obj_structure_closet_firecloset__desc.Text;
         icon_state = "fire";
     }
 }
@@ -4555,8 +4556,8 @@ public partial class obj_structure_closet_toolcloset
     // tg: code/game/objects/structures/crates_lockers/closets/utility_closets.dm:94
     public obj_structure_closet_toolcloset()
     {
-        name = "tool closet";
-        desc = "It's a storage unit for tools.";
+        name = Tt.obj_structure_closet_toolcloset.Text;
+        desc = Tt.obj_structure_closet_toolcloset__desc.Text;
         icon_state = "eng";
         icon_door = "eng_tool";
     }
@@ -4569,8 +4570,8 @@ public partial class obj_structure_closet_radiation
     // tg: code/game/objects/structures/crates_lockers/closets/utility_closets.dm:143
     public obj_structure_closet_radiation()
     {
-        name = "radiation suit closet";
-        desc = "It's a storage unit for rad-protective suits.";
+        name = Tt.obj_structure_closet_radiation.Text;
+        desc = Tt.obj_structure_closet_radiation__desc.Text;
         icon_state = "eng";
         icon_door = "eng_rad";
     }
@@ -4583,8 +4584,8 @@ public partial class obj_structure_closet_bombcloset
     // tg: code/game/objects/structures/crates_lockers/closets/utility_closets.dm:158
     public obj_structure_closet_bombcloset()
     {
-        name = Dm.text("\\improper EOD closet");
-        desc = "It's a storage unit for explosion-protective suits.";
+        name = Tt.obj_structure_closet_bombcloset.Text;
+        desc = Tt.obj_structure_closet_bombcloset__desc.Text;
         icon_state = "bomb";
     }
 }
@@ -4604,8 +4605,8 @@ public partial class obj_structure_closet_abductor : obj_structure_closet
     // tg: code/modules/antagonists/abductor/abductor_structures.dm:88
     public obj_structure_closet_abductor()
     {
-        name = "alien locker";
-        desc = "Contains secrets of the universe.";
+        name = Tt.obj_structure_closet_abductor.Text;
+        desc = Tt.obj_structure_closet_abductor__desc.Text;
         icon_state = "abductor";
         icon_door = "abductor";
         can_weld_shut = 0;
@@ -4630,8 +4631,8 @@ public partial class obj_structure_closet_stasis
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:364
     public obj_structure_closet_stasis()
     {
-        name = "quantum entanglement stasis warp field";
-        desc = "You can hardly comprehend this thing... which is why you can't see it.";
+        name = Tt.obj_structure_closet_stasis.Text;
+        desc = Tt.obj_structure_closet_stasis__desc.Text;
         icon_state = null;
         enable_door_overlay = 0;
         density = 1;

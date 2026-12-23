@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_stack_sheet;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/sheets.dm:2
     public obj_item_stack_sheet()
     {
-        name = "sheet";
+        name = Tt.obj_item_stack_sheet.Text;
         lefthand_file = Dm.resource("icons/mob/inhands/items/sheets_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/sheets_righthand.dmi");
         icon_state = "sheet-metal_3";
@@ -56,8 +57,8 @@ public partial class obj_item_stack_sheet_hairlesshide
     // tg: code/game/objects/items/stacks/sheets/leather.dm:457
     public obj_item_stack_sheet_hairlesshide()
     {
-        name = "hairless hide";
-        desc = "This hide was stripped of its hair, but still needs washing and tanning.";
+        name = Tt.obj_item_stack_sheet_hairlesshide.Text;
+        desc = Tt.obj_item_stack_sheet_hairlesshide__desc.Text;
         singular_name = "hairless hide piece";
         icon_state = "sheet-hairlesshide";
         worn_icon_state = null;
@@ -77,9 +78,9 @@ public partial class obj_item_stack_sheet_bluespace_crystal
     // tg: code/game/objects/items/stacks/bscrystal.dm:78
     public obj_item_stack_sheet_bluespace_crystal()
     {
-        name = "bluespace polycrystal";
+        name = Tt.obj_item_stack_sheet_bluespace_crystal.Text;
         singular_name = "bluespace polycrystal";
-        desc = "A stable polycrystal, made of fused-together bluespace crystals. You could probably break one off.";
+        desc = Tt.obj_item_stack_sheet_bluespace_crystal__desc.Text;
         icon_state = "polycrystal";
         inhand_icon_state = null;
         material_flags = 256;
@@ -117,9 +118,9 @@ public partial class obj_item_stack_sheet_telepolycrystal : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/telecrystal.dm:48
     public obj_item_stack_sheet_telepolycrystal()
     {
-        name = "telelocational podcrystal";
+        name = Tt.obj_item_stack_sheet_telepolycrystal.Text;
         singular_name = "telelocational podcrystal";
-        desc = "A \"somewhat\" stable chunk of telecrystal. It lacks the precision-carved tuning channels, making it useless for long-range matter teleportation.";
+        desc = Tt.obj_item_stack_sheet_telepolycrystal__desc.Text;
         icon_state = "telepolycrystal";
         inhand_icon_state = null;
         full_w_class = 1;
@@ -145,8 +146,8 @@ public partial class obj_item_stack_sheet_glass
     // tg: code/game/objects/items/stacks/sheets/glass.dm:19
     public obj_item_stack_sheet_glass()
     {
-        name = "glass";
-        desc = "HOLY SHEET! That is a lot of glass.";
+        name = Tt.obj_item_stack_sheet_glass.Text;
+        desc = Tt.obj_item_stack_sheet_glass__desc.Text;
         singular_name = "glass sheet";
         icon_state = "sheet-glass";
         worn_icon_state = "sheet-glass";
@@ -190,8 +191,8 @@ public partial class obj_item_stack_sheet_plasmaglass
     // tg: code/game/objects/items/stacks/sheets/glass.dm:99
     public obj_item_stack_sheet_plasmaglass()
     {
-        name = "plasma glass";
-        desc = "A glass sheet made out of a plasma-silicate alloy. It looks extremely tough and heavily fire resistant.";
+        name = Tt.obj_item_stack_sheet_plasmaglass.Text;
+        desc = Tt.obj_item_stack_sheet_plasmaglass__desc.Text;
         singular_name = "plasma glass sheet";
         icon_state = "sheet-pglass";
         worn_icon_state = "sheet-pglass";
@@ -232,8 +233,8 @@ public partial class obj_item_stack_sheet_rglass
     // tg: code/game/objects/items/stacks/sheets/glass.dm:162
     public obj_item_stack_sheet_rglass()
     {
-        name = "reinforced glass";
-        desc = "Glass which seems to have rods or something stuck in them.";
+        name = Tt.obj_item_stack_sheet_rglass.Text;
+        desc = Tt.obj_item_stack_sheet_rglass__desc.Text;
         singular_name = "reinforced glass sheet";
         icon_state = "sheet-rglass";
         worn_icon_state = "sheet-rglass";
@@ -273,8 +274,8 @@ public partial class obj_item_stack_sheet_plasmarglass
     // tg: code/game/objects/items/stacks/sheets/glass.dm:203
     public obj_item_stack_sheet_plasmarglass()
     {
-        name = "reinforced plasma glass";
-        desc = "A glass sheet made out of a plasma-silicate alloy and a rod matrix. It looks hopelessly tough and nearly fire-proof!";
+        name = Tt.obj_item_stack_sheet_plasmarglass.Text;
+        desc = Tt.obj_item_stack_sheet_plasmarglass__desc.Text;
         singular_name = "reinforced plasma glass sheet";
         icon_state = "sheet-prglass";
         worn_icon_state = "sheet-prglass";
@@ -316,8 +317,8 @@ public partial class obj_item_stack_sheet_titaniumglass
     // tg: code/game/objects/items/stacks/sheets/glass.dm:243
     public obj_item_stack_sheet_titaniumglass()
     {
-        name = "titanium glass";
-        desc = "A glass sheet made out of a titanium-silicate alloy.";
+        name = Tt.obj_item_stack_sheet_titaniumglass.Text;
+        desc = Tt.obj_item_stack_sheet_titaniumglass__desc.Text;
         singular_name = "titanium glass sheet";
         icon_state = "sheet-titaniumglass";
         worn_icon_state = "sheet-tglass";
@@ -357,8 +358,8 @@ public partial class obj_item_stack_sheet_plastitaniumglass
     // tg: code/game/objects/items/stacks/sheets/glass.dm:279
     public obj_item_stack_sheet_plastitaniumglass()
     {
-        name = "plastitanium glass";
-        desc = "A glass sheet made out of a plasma-titanium-silicate alloy.";
+        name = Tt.obj_item_stack_sheet_plastitaniumglass.Text;
+        desc = Tt.obj_item_stack_sheet_plastitaniumglass__desc.Text;
         singular_name = "plastitanium glass sheet";
         icon_state = "sheet-plastitaniumglass";
         worn_icon_state = "sheet-ptglass";
@@ -399,7 +400,7 @@ public partial class obj_item_stack_sheet_hot_ice
     // tg: code/game/objects/items/stacks/sheets/hot_ice.dm:2
     public obj_item_stack_sheet_hot_ice()
     {
-        name = "hot ice";
+        name = Tt.obj_item_stack_sheet_hot_ice.Text;
         icon_state = "hot-ice";
         inhand_icon_state = null;
         singular_name = "hot ice piece";
@@ -422,8 +423,8 @@ public partial class obj_item_stack_sheet_animalhide
     // tg: code/game/objects/items/stacks/sheets/leather.dm:2
     public obj_item_stack_sheet_animalhide()
     {
-        name = "hide";
-        desc = "Something went wrong.";
+        name = Tt.obj_item_stack_sheet_animalhide.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide__desc.Text;
         icon_state = "sheet-hide";
         inhand_icon_state = null;
         worn_icon_state = null;
@@ -454,8 +455,8 @@ public partial class obj_item_stack_sheet_animalhide_carbon_human
     // tg: code/game/objects/items/stacks/sheets/leather.dm:51
     public obj_item_stack_sheet_animalhide_carbon_human()
     {
-        name = "human skin";
-        desc = "The by-product of human farming.";
+        name = Tt.obj_item_stack_sheet_animalhide_carbon_human.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_carbon_human__desc.Text;
         singular_name = "human skin piece";
         novariants = 0;
         merge_type = typeof(obj_item_stack_sheet_animalhide_carbon_human);
@@ -480,8 +481,8 @@ public partial class obj_item_stack_sheet_animalhide_carbon_monkey
     // tg: code/game/objects/items/stacks/sheets/leather.dm:145
     public obj_item_stack_sheet_animalhide_carbon_monkey()
     {
-        name = "monkey hide";
-        desc = "The by-product of monkey farming.";
+        name = Tt.obj_item_stack_sheet_animalhide_carbon_monkey.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_carbon_monkey__desc.Text;
         singular_name = "monkey hide piece";
         icon_state = "sheet-monkey";
         inhand_icon_state = null;
@@ -507,8 +508,8 @@ public partial class obj_item_stack_sheet_animalhide_carbon_lizard
     // tg: code/game/objects/items/stacks/sheets/leather.dm:165
     public obj_item_stack_sheet_animalhide_carbon_lizard()
     {
-        name = "lizard skin";
-        desc = "Sssssss...";
+        name = Tt.obj_item_stack_sheet_animalhide_carbon_lizard.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_carbon_lizard__desc.Text;
         singular_name = "lizard skin piece";
         icon_state = "sheet-lizard";
         inhand_icon_state = null;
@@ -535,8 +536,8 @@ public partial class obj_item_stack_sheet_animalhide_generic : obj_item_stack_sh
     // tg: code/game/objects/items/stacks/sheets/leather.dm:71
     public obj_item_stack_sheet_animalhide_generic()
     {
-        name = "skin";
-        desc = "A piece of skin.";
+        name = Tt.obj_item_stack_sheet_animalhide_generic.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_generic__desc.Text;
         singular_name = "skin piece";
         novariants = 0;
         merge_type = typeof(obj_item_stack_sheet_animalhide_generic);
@@ -550,8 +551,8 @@ public partial class obj_item_stack_sheet_animalhide_corgi
     // tg: code/game/objects/items/stacks/sheets/leather.dm:78
     public obj_item_stack_sheet_animalhide_corgi()
     {
-        name = "corgi hide";
-        desc = "The by-product of corgi farming.";
+        name = Tt.obj_item_stack_sheet_animalhide_corgi.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_corgi__desc.Text;
         singular_name = "corgi hide piece";
         icon_state = "sheet-corgi";
         inhand_icon_state = null;
@@ -577,8 +578,8 @@ public partial class obj_item_stack_sheet_animalhide_mothroach
     // tg: code/game/objects/items/stacks/sheets/leather.dm:89
     public obj_item_stack_sheet_animalhide_mothroach()
     {
-        name = "mothroach hide";
-        desc = "A thin layer of mothroach hide.";
+        name = Tt.obj_item_stack_sheet_animalhide_mothroach.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_mothroach__desc.Text;
         singular_name = "mothroach hide piece";
         icon_state = "sheet-mothroach";
         inhand_icon_state = null;
@@ -604,8 +605,8 @@ public partial class obj_item_stack_sheet_animalhide_gondola
     // tg: code/game/objects/items/stacks/sheets/leather.dm:114
     public obj_item_stack_sheet_animalhide_gondola()
     {
-        name = "gondola hide";
-        desc = "The extremely valuable product of gondola hunting.";
+        name = Tt.obj_item_stack_sheet_animalhide_gondola.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_gondola__desc.Text;
         singular_name = "gondola hide piece";
         icon_state = "sheet-gondola";
         inhand_icon_state = null;
@@ -620,8 +621,8 @@ public partial class obj_item_stack_sheet_animalhide_cat : obj_item_stack_sheet_
     // tg: code/game/objects/items/stacks/sheets/leather.dm:134
     public obj_item_stack_sheet_animalhide_cat()
     {
-        name = "cat hide";
-        desc = "The by-product of cat farming.";
+        name = Tt.obj_item_stack_sheet_animalhide_cat.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_cat__desc.Text;
         singular_name = "cat hide piece";
         icon_state = "sheet-cat";
         inhand_icon_state = null;
@@ -647,9 +648,9 @@ public partial class obj_item_stack_sheet_animalhide_xeno
     // tg: code/game/objects/items/stacks/sheets/leather.dm:188
     public obj_item_stack_sheet_animalhide_xeno()
     {
-        name = "alien chitin";
+        name = Tt.obj_item_stack_sheet_animalhide_xeno.Text;
         singular_name = "alien chitin piece";
-        desc = "The skin of a terrible creature.";
+        desc = Tt.obj_item_stack_sheet_animalhide_xeno__desc.Text;
         icon_state = "sheet-xeno";
         inhand_icon_state = null;
         merge_type = typeof(obj_item_stack_sheet_animalhide_xeno);
@@ -674,8 +675,8 @@ public partial class obj_item_stack_sheet_animalhide_carp
     // tg: code/game/objects/items/stacks/sheets/leather.dm:208
     public obj_item_stack_sheet_animalhide_carp()
     {
-        name = "carp scales";
-        desc = "The scaly skin of a space carp. It looks quite beautiful when detached from the foul creature who once wore it.";
+        name = Tt.obj_item_stack_sheet_animalhide_carp.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_carp__desc.Text;
         singular_name = "carp scale";
         icon_state = "sheet-carp";
         inhand_icon_state = null;
@@ -690,8 +691,8 @@ public partial class obj_item_stack_sheet_animalhide_carp_fish : obj_item_stack_
     // tg: code/game/objects/items/stacks/sheets/leather.dm:216
     public obj_item_stack_sheet_animalhide_carp_fish()
     {
-        name = "fish scales";
-        desc = "The scales of a fish, or fish person. It reminds you about the importance of sharing.";
+        name = Tt.obj_item_stack_sheet_animalhide_carp_fish.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_carp_fish__desc.Text;
         singular_name = "fish scale";
     }
 }
@@ -714,8 +715,8 @@ public partial class obj_item_stack_sheet_animalhide_goliath_hide : obj_item_sta
     // tg: code/game/objects/items/stacks/sheets/leather.dm:368
     public obj_item_stack_sheet_animalhide_goliath_hide()
     {
-        name = "goliath hide plates";
-        desc = "Pieces of a goliath's rocky hide, these might be able to make your suit a bit more durable to attack from the local fauna.";
+        name = Tt.obj_item_stack_sheet_animalhide_goliath_hide.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_goliath_hide__desc.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "goliath_hide";
         singular_name = "hide plate";
@@ -736,8 +737,8 @@ public partial class obj_item_stack_sheet_animalhide_goliath_hide_polar_bear_hid
     // tg: code/game/objects/items/stacks/sheets/leather.dm:382
     public obj_item_stack_sheet_animalhide_goliath_hide_polar_bear_hide()
     {
-        name = "polar bear hides";
-        desc = "Pieces of a polar bear's fur, these might be able to make your suit a bit more durable to attack from the local fauna.";
+        name = Tt.obj_item_stack_sheet_animalhide_goliath_hide_polar_bear_hide.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_goliath_hide_polar_bear_hide__desc.Text;
         icon_state = "polar_bear_hide";
         singular_name = "polar bear hide";
         merge_type = typeof(obj_item_stack_sheet_animalhide_goliath_hide_polar_bear_hide);
@@ -751,8 +752,8 @@ public partial class obj_item_stack_sheet_animalhide_ashdrake
     // tg: code/game/objects/items/stacks/sheets/leather.dm:397
     public obj_item_stack_sheet_animalhide_ashdrake()
     {
-        name = "ash drake hide";
-        desc = "The strong, scaled hide of an ash drake.";
+        name = Tt.obj_item_stack_sheet_animalhide_ashdrake.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_ashdrake__desc.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "dragon_hide";
         singular_name = "drake plate";
@@ -772,8 +773,8 @@ public partial class obj_item_stack_sheet_animalhide_bear
     // tg: code/game/objects/items/stacks/sheets/leather.dm:420
     public obj_item_stack_sheet_animalhide_bear()
     {
-        name = "bear hide";
-        desc = "Fuzzy pelts from a bear. Imagine how warm you could be, wrapped up in a coat of this stuff.";
+        name = Tt.obj_item_stack_sheet_animalhide_bear.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_bear__desc.Text;
         icon_state = "bear_hide";
         singular_name = "bear pelt";
         merge_type = typeof(obj_item_stack_sheet_animalhide_bear);
@@ -788,8 +789,8 @@ public partial class obj_item_stack_sheet_animalhide_bileworm : obj_item_stack_s
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_loot.dm:5
     public obj_item_stack_sheet_animalhide_bileworm()
     {
-        name = "bileworm skin";
-        desc = "The slushy, squishy and slightly shiny skin of a postmortem bileworm.";
+        name = Tt.obj_item_stack_sheet_animalhide_bileworm.Text;
+        desc = Tt.obj_item_stack_sheet_animalhide_bileworm__desc.Text;
         singular_name = "bileworm skin piece";
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "sheet-bileworm";
@@ -805,8 +806,8 @@ public partial class obj_item_stack_sheet_leather
     // tg: code/game/objects/items/stacks/sheets/leather.dm:247
     public obj_item_stack_sheet_leather()
     {
-        name = "leather";
-        desc = "The by-product of mob grinding.";
+        name = Tt.obj_item_stack_sheet_leather.Text;
+        desc = Tt.obj_item_stack_sheet_leather__desc.Text;
         singular_name = "leather piece";
         icon_state = "sheet-leather";
         worn_icon_state = null;
@@ -837,9 +838,9 @@ public partial class obj_item_stack_sheet_sinew
     // tg: code/game/objects/items/stacks/sheets/leather.dm:304
     public obj_item_stack_sheet_sinew()
     {
-        name = "watcher sinew";
+        name = Tt.obj_item_stack_sheet_sinew.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
-        desc = "Long stringy filaments which presumably came from a watcher's wings.";
+        desc = Tt.obj_item_stack_sheet_sinew__desc.Text;
         singular_name = "watcher sinew";
         icon_state = "sinew";
         novariants = 1;
@@ -857,8 +858,8 @@ public partial class obj_item_stack_sheet_sinew_icewing : obj_item_stack_sheet_s
     // tg: code/game/objects/items/stacks/sheets/leather.dm:334
     public obj_item_stack_sheet_sinew_icewing()
     {
-        name = "icewing watcher sinew";
-        desc = "Ice-cold filaments which presumably came from an icewing watcher's wings.";
+        name = Tt.obj_item_stack_sheet_sinew_icewing.Text;
+        desc = Tt.obj_item_stack_sheet_sinew_icewing__desc.Text;
         singular_name = "icewing watcher sinew";
         icon_state = "sinew_icewing";
         novariants = 1;
@@ -874,8 +875,8 @@ public partial class obj_item_stack_sheet_sinew_magmawing : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/leather.dm:343
     public obj_item_stack_sheet_sinew_magmawing()
     {
-        name = "magmawing watcher sinew";
-        desc = "Fiery filaments which presumably came from a magmawing watcher's wings.";
+        name = Tt.obj_item_stack_sheet_sinew_magmawing.Text;
+        desc = Tt.obj_item_stack_sheet_sinew_magmawing__desc.Text;
         singular_name = "magmawing watcher sinew";
         icon_state = "sinew_magmawing";
         novariants = 1;
@@ -891,8 +892,8 @@ public partial class obj_item_stack_sheet_sinew_wolf : obj_item_stack_sheet_sine
     // tg: code/game/objects/items/stacks/sheets/leather.dm:352
     public obj_item_stack_sheet_sinew_wolf()
     {
-        name = "wolf sinew";
-        desc = "Long stringy filaments which came from the insides of a wolf.";
+        name = Tt.obj_item_stack_sheet_sinew_wolf.Text;
+        desc = Tt.obj_item_stack_sheet_sinew_wolf__desc.Text;
         singular_name = "wolf sinew";
         merge_type = typeof(obj_item_stack_sheet_sinew_wolf);
         trophy_type = null;
@@ -909,8 +910,8 @@ public partial class obj_item_stack_sheet_wethide
     // tg: code/game/objects/items/stacks/sheets/leather.dm:473
     public obj_item_stack_sheet_wethide()
     {
-        name = "wet hide";
-        desc = "This hide has been cleaned but still needs to be dried.";
+        name = Tt.obj_item_stack_sheet_wethide.Text;
+        desc = Tt.obj_item_stack_sheet_wethide__desc.Text;
         singular_name = "wet hide piece";
         icon_state = "sheet-wetleather";
         worn_icon_state = null;
@@ -938,8 +939,8 @@ public partial class obj_item_stack_sheet_mineral_sandstone
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:37
     public obj_item_stack_sheet_mineral_sandstone()
     {
-        name = "sandstone brick";
-        desc = "This appears to be a combination of both sand and stone.";
+        name = Tt.obj_item_stack_sheet_mineral_sandstone.Text;
+        desc = Tt.obj_item_stack_sheet_mineral_sandstone__desc.Text;
         singular_name = "sandstone brick";
         icon_state = "sheet-sandstone";
         worn_icon_state = null;
@@ -980,7 +981,7 @@ public partial class obj_item_stack_sheet_mineral_sandbags
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:65
     public obj_item_stack_sheet_mineral_sandbags()
     {
-        name = "sandbags";
+        name = Tt.obj_item_stack_sheet_mineral_sandbags.Text;
         icon_state = "sandbags";
         singular_name = "sandbag";
         layer = 2.95f;
@@ -1007,7 +1008,7 @@ public partial class obj_item_stack_sheet_mineral_diamond
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:106
     public obj_item_stack_sheet_mineral_diamond()
     {
-        name = "diamond";
+        name = Tt.obj_item_stack_sheet_mineral_diamond.Text;
         icon_state = "sheet-diamond";
         worn_icon_state = "purified_soulstone";
         inhand_icon_state = "sheet-diamond";
@@ -1056,7 +1057,7 @@ public partial class obj_item_stack_sheet_mineral_uranium
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:137
     public obj_item_stack_sheet_mineral_uranium()
     {
-        name = "uranium";
+        name = Tt.obj_item_stack_sheet_mineral_uranium.Text;
         icon_state = "sheet-uranium";
         worn_icon_state = "sheet-uranium";
         inhand_icon_state = "sheet-uranium";
@@ -1116,7 +1117,7 @@ public partial class obj_item_stack_sheet_mineral_plasma
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:172
     public obj_item_stack_sheet_mineral_plasma()
     {
-        name = "solid plasma";
+        name = Tt.obj_item_stack_sheet_mineral_plasma.Text;
         icon_state = "sheet-plasma";
         worn_icon_state = "sheet-plasma";
         inhand_icon_state = "sheet-plasma";
@@ -1178,7 +1179,7 @@ public partial class obj_item_stack_sheet_mineral_gold
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:212
     public obj_item_stack_sheet_mineral_gold()
     {
-        name = "gold";
+        name = Tt.obj_item_stack_sheet_mineral_gold.Text;
         icon_state = "sheet-gold";
         worn_icon_state = "sheet-gold";
         inhand_icon_state = "sheet-gold";
@@ -1216,7 +1217,7 @@ public partial class obj_item_stack_sheet_mineral_silver
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:243
     public obj_item_stack_sheet_mineral_silver()
     {
-        name = "silver";
+        name = Tt.obj_item_stack_sheet_mineral_silver.Text;
         icon_state = "sheet-silver";
         worn_icon_state = "sheet-silver";
         inhand_icon_state = "sheet-silver";
@@ -1255,7 +1256,7 @@ public partial class obj_item_stack_sheet_mineral_bananium
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:273
     public obj_item_stack_sheet_mineral_bananium()
     {
-        name = "bananium";
+        name = Tt.obj_item_stack_sheet_mineral_bananium.Text;
         icon_state = "sheet-bananium";
         lefthand_file = Dm.resource("icons/mob/inhands/items/food_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/food_righthand.dmi");
@@ -1293,7 +1294,7 @@ public partial class obj_item_stack_sheet_mineral_titanium
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:301
     public obj_item_stack_sheet_mineral_titanium()
     {
-        name = "titanium";
+        name = Tt.obj_item_stack_sheet_mineral_titanium.Text;
         icon_state = "sheet-titanium";
         worn_icon_state = "sheet-titanium";
         inhand_icon_state = "sheet-titanium";
@@ -1336,7 +1337,7 @@ public partial class obj_item_stack_sheet_mineral_plastitanium
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:359
     public obj_item_stack_sheet_mineral_plastitanium()
     {
-        name = "plastitanium";
+        name = Tt.obj_item_stack_sheet_mineral_plastitanium.Text;
         icon_state = "sheet-plastitanium";
         worn_icon_state = "sheet-plastitanium";
         inhand_icon_state = "sheet-plastitanium";
@@ -1369,7 +1370,7 @@ public partial class obj_item_stack_sheet_mineral_snow
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:393
     public obj_item_stack_sheet_mineral_snow()
     {
-        name = "snow";
+        name = Tt.obj_item_stack_sheet_mineral_snow.Text;
         icon_state = "sheet-snow";
         worn_icon_state = null;
         inhand_icon_state = null;
@@ -1398,7 +1399,7 @@ public partial class obj_item_stack_sheet_mineral_adamantine
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:434
     public obj_item_stack_sheet_mineral_adamantine()
     {
-        name = "adamantine";
+        name = Tt.obj_item_stack_sheet_mineral_adamantine.Text;
         icon_state = "sheet-adamantine";
         worn_icon_state = "sheet-adamantine";
         inhand_icon_state = "sheet-adamantine";
@@ -1421,8 +1422,8 @@ public partial class obj_item_stack_sheet_mineral_runite
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:454
     public obj_item_stack_sheet_mineral_runite()
     {
-        name = "runite";
-        desc = "Rare material found in distant lands.";
+        name = Tt.obj_item_stack_sheet_mineral_runite.Text;
+        desc = Tt.obj_item_stack_sheet_mineral_runite__desc.Text;
         singular_name = "runite bar";
         icon_state = "sheet-runite";
         worn_icon_state = "sheet-runite";
@@ -1446,7 +1447,7 @@ public partial class obj_item_stack_sheet_mineral_mythril
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:476
     public obj_item_stack_sheet_mineral_mythril()
     {
-        name = "mythril";
+        name = Tt.obj_item_stack_sheet_mineral_mythril.Text;
         icon_state = "sheet-mythril";
         worn_icon_state = "sheet-mythril";
         inhand_icon_state = "sheet-mythril";
@@ -1470,7 +1471,7 @@ public partial class obj_item_stack_sheet_mineral_abductor
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:493
     public obj_item_stack_sheet_mineral_abductor()
     {
-        name = "alien alloy";
+        name = Tt.obj_item_stack_sheet_mineral_abductor.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "sheet-abductor";
         worn_icon_state = "sheet-abductor";
@@ -1497,8 +1498,8 @@ public partial class obj_item_stack_sheet_mineral_coal
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:523
     public obj_item_stack_sheet_mineral_coal()
     {
-        name = "coal";
-        desc = "Someone's gotten on the naughty list.";
+        name = Tt.obj_item_stack_sheet_mineral_coal.Text;
+        desc = Tt.obj_item_stack_sheet_mineral_coal__desc.Text;
         icon = Dm.resource("icons/obj/ore.dmi");
         icon_state = "slag";
         singular_name = "coal lump";
@@ -1536,7 +1537,7 @@ public partial class obj_item_stack_sheet_mineral_metal_hydrogen
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:567
     public obj_item_stack_sheet_mineral_metal_hydrogen()
     {
-        name = "metal hydrogen";
+        name = Tt.obj_item_stack_sheet_mineral_metal_hydrogen.Text;
         icon_state = "sheet-metalhydrogen";
         worn_icon_state = "sheet-metalhydrogen";
         inhand_icon_state = "sheet-metalhydrogen";
@@ -1564,7 +1565,7 @@ public partial class obj_item_stack_sheet_mineral_zaukerite
     // tg: code/game/objects/items/stacks/sheets/mineral.dm:599
     public obj_item_stack_sheet_mineral_zaukerite()
     {
-        name = "zaukerite";
+        name = Tt.obj_item_stack_sheet_mineral_zaukerite.Text;
         icon_state = "zaukerite";
         inhand_icon_state = "sheet-zaukerite";
         worn_icon_state = "shard_white";
@@ -1590,8 +1591,8 @@ public partial class obj_item_stack_sheet_mineral_wood
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:409
     public obj_item_stack_sheet_mineral_wood()
     {
-        name = "wooden plank";
-        desc = "One can only guess that this is a bunch of wood.";
+        name = Tt.obj_item_stack_sheet_mineral_wood.Text;
+        desc = Tt.obj_item_stack_sheet_mineral_wood__desc.Text;
         singular_name = "wood plank";
         icon_state = "sheet-wood";
         worn_icon_state = "sheet-wood";
@@ -1634,8 +1635,8 @@ public partial class obj_item_stack_sheet_mineral_bamboo
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:475
     public obj_item_stack_sheet_mineral_bamboo()
     {
-        name = "bamboo cuttings";
-        desc = "Finely cut bamboo sticks.";
+        name = Tt.obj_item_stack_sheet_mineral_bamboo.Text;
+        desc = Tt.obj_item_stack_sheet_mineral_bamboo__desc.Text;
         singular_name = "cut bamboo stick";
         icon_state = "sheet-bamboo";
         inhand_icon_state = "sheet-bamboo";
@@ -1677,8 +1678,8 @@ public partial class obj_item_stack_sheet_runed_metal
     // tg: code/game/objects/items/stacks/sheets/runed_metal.dm:72
     public obj_item_stack_sheet_runed_metal()
     {
-        name = "runed metal";
-        desc = "Sheets of cold metal with shifting inscriptions writ upon them.";
+        name = Tt.obj_item_stack_sheet_runed_metal.Text;
+        desc = Tt.obj_item_stack_sheet_runed_metal__desc.Text;
         singular_name = "runed metal sheet";
         icon_state = "sheet-runed";
         worn_icon_state = "sheet-runed";
@@ -1739,8 +1740,8 @@ public partial class obj_item_stack_sheet_iron
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:162
     public obj_item_stack_sheet_iron()
     {
-        name = "iron";
-        desc = "Sheets made out of iron.";
+        name = Tt.obj_item_stack_sheet_iron.Text;
+        desc = Tt.obj_item_stack_sheet_iron__desc.Text;
         singular_name = "iron sheet";
         icon_state = "sheet-metal";
         worn_icon_state = "sheet-metal";
@@ -1818,9 +1819,9 @@ public partial class obj_item_stack_sheet_plasteel
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:309
     public obj_item_stack_sheet_plasteel()
     {
-        name = "plasteel";
+        name = Tt.obj_item_stack_sheet_plasteel.Text;
         singular_name = "plasteel sheet";
-        desc = "This sheet is an alloy of iron and plasma.";
+        desc = Tt.obj_item_stack_sheet_plasteel__desc.Text;
         icon_state = "sheet-plasteel";
         worn_icon_state = "sheet-plasteel";
         inhand_icon_state = "sheet-plasteel";
@@ -1872,8 +1873,8 @@ public partial class obj_item_stack_sheet_cloth
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:545
     public obj_item_stack_sheet_cloth()
     {
-        name = "cloth";
-        desc = "Is it cotton? Linen? Denim? Burlap? Canvas? You can't tell.";
+        name = Tt.obj_item_stack_sheet_cloth.Text;
+        desc = Tt.obj_item_stack_sheet_cloth__desc.Text;
         singular_name = "cloth roll";
         icon_state = "sheet-cloth";
         inhand_icon_state = null;
@@ -1915,8 +1916,8 @@ public partial class obj_item_stack_sheet_durathread
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:580
     public obj_item_stack_sheet_durathread()
     {
-        name = "durathread";
-        desc = "A fabric sown from incredibly durable threads, known for its usefulness in armor production.";
+        name = Tt.obj_item_stack_sheet_durathread.Text;
+        desc = Tt.obj_item_stack_sheet_durathread__desc.Text;
         singular_name = "durathread roll";
         icon_state = "sheet-durathread";
         inhand_icon_state = null;
@@ -1939,8 +1940,8 @@ public partial class obj_item_stack_sheet_cotton
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:610
     public obj_item_stack_sheet_cotton()
     {
-        name = "raw cotton bundle";
-        desc = "A bundle of raw cotton ready to be spun on the loom.";
+        name = Tt.obj_item_stack_sheet_cotton.Text;
+        desc = Tt.obj_item_stack_sheet_cotton__desc.Text;
         singular_name = "raw cotton ball";
         icon_state = "sheet-cotton";
         resistance_flags = 4;
@@ -1959,8 +1960,8 @@ public partial class obj_item_stack_sheet_cotton_durathread : obj_item_stack_she
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:632
     public obj_item_stack_sheet_cotton_durathread()
     {
-        name = "raw durathread bundle";
-        desc = "A bundle of raw durathread ready to be spun on the loom.";
+        name = Tt.obj_item_stack_sheet_cotton_durathread.Text;
+        desc = Tt.obj_item_stack_sheet_cotton_durathread__desc.Text;
         singular_name = "raw durathread ball";
         icon_state = "sheet-durathreadraw";
         merge_type = typeof(obj_item_stack_sheet_cotton_durathread);
@@ -1975,8 +1976,8 @@ public partial class obj_item_stack_sheet_cotton_wool : obj_item_stack_sheet_cot
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:640
     public obj_item_stack_sheet_cotton_wool()
     {
-        name = "raw wool bundle";
-        desc = "A bundle of raw wool ready to be spun on the loom.";
+        name = Tt.obj_item_stack_sheet_cotton_wool.Text;
+        desc = Tt.obj_item_stack_sheet_cotton_wool__desc.Text;
         singular_name = "raw wool ball";
         icon_state = "sheet-wool";
         merge_type = typeof(obj_item_stack_sheet_cotton_wool);
@@ -1991,8 +1992,8 @@ public partial class obj_item_stack_sheet_cardboard
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:721
     public obj_item_stack_sheet_cardboard()
     {
-        name = "cardboard";
-        desc = "Large sheets of card, like boxes folded flat.";
+        name = Tt.obj_item_stack_sheet_cardboard.Text;
+        desc = Tt.obj_item_stack_sheet_cardboard__desc.Text;
         singular_name = "cardboard sheet";
         icon_state = "sheet-card";
         worn_icon_state = "sheet-card";
@@ -2032,8 +2033,8 @@ public partial class obj_item_stack_sheet_bronze
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:792
     public obj_item_stack_sheet_bronze()
     {
-        name = "bronze";
-        desc = "On closer inspection, what appears to be wholly-unsuitable-for-building brass is actually more structurally stable bronze.";
+        name = Tt.obj_item_stack_sheet_bronze.Text;
+        desc = Tt.obj_item_stack_sheet_bronze__desc.Text;
         singular_name = "bronze sheet";
         icon_state = "sheet-brass";
         worn_icon_state = "sheet-brass";
@@ -2082,8 +2083,8 @@ public partial class obj_item_stack_sheet_lessergem : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:827
     public obj_item_stack_sheet_lessergem()
     {
-        name = "lesser gems";
-        desc = "Rare kind of gems which are only gained by blood sacrifice to minor deities. They are needed in crafting powerful objects.";
+        name = Tt.obj_item_stack_sheet_lessergem.Text;
+        desc = Tt.obj_item_stack_sheet_lessergem__desc.Text;
         singular_name = "lesser gem";
         icon_state = "sheet-lessergem";
         inhand_icon_state = null;
@@ -2099,8 +2100,8 @@ public partial class obj_item_stack_sheet_greatergem : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:836
     public obj_item_stack_sheet_greatergem()
     {
-        name = "greater gems";
-        desc = "Rare kind of gems which are only gained by blood sacrifice to minor deities. They are needed in crafting powerful objects.";
+        name = Tt.obj_item_stack_sheet_greatergem.Text;
+        desc = Tt.obj_item_stack_sheet_greatergem__desc.Text;
         singular_name = "greater gem";
         icon_state = "sheet-greatergem";
         inhand_icon_state = null;
@@ -2116,12 +2117,12 @@ public partial class obj_item_stack_sheet_bone
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:848
     public obj_item_stack_sheet_bone()
     {
-        name = "bones";
+        name = Tt.obj_item_stack_sheet_bone.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "bone";
         inhand_icon_state = null;
         singular_name = "bone";
-        desc = "Someone's been drinking their milk.";
+        desc = Tt.obj_item_stack_sheet_bone__desc.Text;
         force = 7;
         throwforce = 5;
         max_amount = 12;
@@ -2150,8 +2151,8 @@ public partial class obj_item_stack_sheet_plastic
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:907
     public obj_item_stack_sheet_plastic()
     {
-        name = "plastic";
-        desc = "Compress dinosaur over millions of years, then refine, split and mold, and voila! You have plastic.";
+        name = Tt.obj_item_stack_sheet_plastic.Text;
+        desc = Tt.obj_item_stack_sheet_plastic__desc.Text;
         singular_name = "plastic sheet";
         icon_state = "sheet-plastic";
         worn_icon_state = "sheet-plastic";
@@ -2200,8 +2201,8 @@ public partial class obj_item_stack_sheet_paperframes
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:940
     public obj_item_stack_sheet_paperframes()
     {
-        name = "paper frames";
-        desc = "A thin wooden frame with paper attached.";
+        name = Tt.obj_item_stack_sheet_paperframes.Text;
+        desc = Tt.obj_item_stack_sheet_paperframes__desc.Text;
         singular_name = "paper frame";
         icon_state = "sheet-paper";
         worn_icon_state = "sheet-paper";
@@ -2261,8 +2262,8 @@ public partial class obj_item_stack_sheet_meat : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:967
     public obj_item_stack_sheet_meat()
     {
-        name = "meat sheets";
-        desc = "Something's bloody meat compressed into a nice solid sheet.";
+        name = Tt.obj_item_stack_sheet_meat.Text;
+        desc = Tt.obj_item_stack_sheet_meat__desc.Text;
         singular_name = "meat sheet";
         icon_state = "sheet-meat";
         material_flags = 259;
@@ -2321,8 +2322,8 @@ public partial class obj_item_stack_sheet_pizza
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:994
     public obj_item_stack_sheet_pizza()
     {
-        name = "sheet pizza";
-        desc = "It's a deliciously rectangular sheet of pizza!";
+        name = Tt.obj_item_stack_sheet_pizza.Text;
+        desc = Tt.obj_item_stack_sheet_pizza__desc.Text;
         singular_name = "sheet pizza";
         icon_state = "sheet-pizza";
         merge_type = typeof(obj_item_stack_sheet_pizza);
@@ -2380,8 +2381,8 @@ public partial class obj_item_stack_sheet_hauntium
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:1028
     public obj_item_stack_sheet_hauntium()
     {
-        name = "haunted sheets";
-        desc = "These sheets seem cursed.";
+        name = Tt.obj_item_stack_sheet_hauntium.Text;
+        desc = Tt.obj_item_stack_sheet_hauntium__desc.Text;
         singular_name = "haunted sheet";
         icon_state = "sheet-meat";
         material_flags = 259;

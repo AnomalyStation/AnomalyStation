@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_projectile;
 
 namespace Anomaly.Core.Tg;
 
@@ -141,7 +142,7 @@ public partial class obj_projectile_beam : obj_projectile
     // tg: code/modules/projectiles/projectile/beams.dm:2
     public obj_projectile_beam()
     {
-        name = "laser";
+        name = Tt.obj_projectile_beam.Text;
         icon_state = "laser";
         pass_flags = 7;
         damage = 20;
@@ -170,7 +171,7 @@ public partial class obj_projectile_beam_legion : obj_projectile_beam
     // tg: code/datums/actions/mobs/create_legion_turrets.dm:95
     public obj_projectile_beam_legion()
     {
-        name = "blood pulse";
+        name = Tt.obj_projectile_beam_legion.Text;
         icon_state = null;
         hitsound = Dm.resource("sound/effects/magic/magic_missile.ogg");
         damage = 19;
@@ -208,7 +209,7 @@ public partial class obj_projectile_beam_laser_laser_eyes : obj_projectile_beam_
     // tg: code/datums/mutations/sight.dm:170
     public obj_projectile_beam_laser_laser_eyes()
     {
-        name = "beam";
+        name = Tt.obj_projectile_beam_laser_laser_eyes.Text;
         icon = Dm.resource("icons/mob/effects/genetics.dmi");
         icon_state = "eyelasers";
     }
@@ -221,8 +222,8 @@ public partial class obj_projectile_beam_laser_cybersun : obj_projectile_beam_la
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:364
     public obj_projectile_beam_laser_cybersun()
     {
-        desc = "A big red plasma beam, currently in flight.";
-        name = "red plasma beam";
+        desc = Tt.obj_projectile_beam_laser_cybersun__desc.Text;
+        name = Tt.obj_projectile_beam_laser_cybersun.Text;
         icon_state = "lava";
         light_color = "#A50824";
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_red_laser);
@@ -250,7 +251,7 @@ public partial class obj_projectile_beam_laser_rapid : obj_projectile_beam_laser
     // tg: code/modules/projectiles/projectile/beams.dm:32
     public obj_projectile_beam_laser_rapid()
     {
-        name = "rapid fire laser";
+        name = Tt.obj_projectile_beam_laser_rapid.Text;
         icon_state = "carbine_laser";
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_yellow_laser);
         damage = 20;
@@ -264,7 +265,7 @@ public partial class obj_projectile_beam_laser_rapid_practice : obj_projectile_b
     // tg: code/modules/projectiles/projectile/beams.dm:38
     public obj_projectile_beam_laser_rapid_practice()
     {
-        name = "practice rapid fire laser";
+        name = Tt.obj_projectile_beam_laser_rapid_practice.Text;
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_yellow_laser);
         damage = 0;
     }
@@ -280,7 +281,7 @@ public partial class obj_projectile_beam_laser_accelerator
     // tg: code/modules/projectiles/projectile/beams.dm:52
     public obj_projectile_beam_laser_accelerator()
     {
-        name = "accelerator laser";
+        name = Tt.obj_projectile_beam_laser_accelerator.Text;
         icon_state = "scatterlaser";
         range = 255;
         damage = 6;
@@ -294,7 +295,7 @@ public partial class obj_projectile_beam_laser_hellfire : obj_projectile_beam_la
     // tg: code/modules/projectiles/projectile/beams.dm:67
     public obj_projectile_beam_laser_hellfire()
     {
-        name = "hellfire laser";
+        name = Tt.obj_projectile_beam_laser_hellfire.Text;
         icon_state = "hellfire";
         wound_bonus = 0;
         damage = 30;
@@ -310,7 +311,7 @@ public partial class obj_projectile_beam_laser_flare
     // tg: code/modules/projectiles/projectile/beams.dm:75
     public obj_projectile_beam_laser_flare()
     {
-        name = "flare particle";
+        name = Tt.obj_projectile_beam_laser_flare.Text;
         icon_state = "flare";
         light_range = 2;
         light_power = 3;
@@ -327,7 +328,7 @@ public partial class obj_projectile_beam_laser_heavylaser : obj_projectile_beam_
     // tg: code/modules/projectiles/projectile/beams.dm:91
     public obj_projectile_beam_laser_heavylaser()
     {
-        name = "heavy laser";
+        name = Tt.obj_projectile_beam_laser_heavylaser.Text;
         icon_state = "heavylaser";
         damage = 40;
         tracer_type = typeof(obj_effect_projectile_tracer_heavy_laser);
@@ -343,7 +344,7 @@ public partial class obj_projectile_beam_laser_musket : obj_projectile_beam_lase
     // tg: code/modules/projectiles/projectile/beams.dm:107
     public obj_projectile_beam_laser_musket()
     {
-        name = "low-power laser";
+        name = Tt.obj_projectile_beam_laser_musket.Text;
         icon_state = "laser_musket";
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_purple_laser);
         damage = 28;
@@ -360,7 +361,7 @@ public partial class obj_projectile_beam_laser_musket_prime : obj_projectile_bea
     // tg: code/modules/projectiles/projectile/beams.dm:116
     public obj_projectile_beam_laser_musket_prime()
     {
-        name = "mid-power laser";
+        name = Tt.obj_projectile_beam_laser_musket_prime.Text;
         damage = 25;
         stamina = 20;
         weak_against_armour = 0;
@@ -374,7 +375,7 @@ public partial class obj_projectile_beam_laser_repeater : obj_projectile_beam_la
     // tg: code/modules/projectiles/projectile/beams.dm:122
     public obj_projectile_beam_laser_repeater()
     {
-        name = "clockwork laser";
+        name = Tt.obj_projectile_beam_laser_repeater.Text;
         icon_state = "laser_repeater";
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_yellow_laser);
         damage = 15;
@@ -606,7 +607,7 @@ public partial class obj_projectile_beam_instakill
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:178
     public obj_projectile_beam_instakill()
     {
-        name = "instagib laser";
+        name = Tt.obj_projectile_beam_instakill.Text;
         icon_state = "purple_laser";
         damage = 200;
         damage_type = "burn";
@@ -674,7 +675,7 @@ public partial class obj_projectile_beam_event_horizon
     // tg: code/modules/projectiles/guns/energy/beam_rifle.dm:53
     public obj_projectile_beam_event_horizon()
     {
-        name = "anti-existential beam";
+        name = Tt.obj_projectile_beam_event_horizon.Text;
         icon_state = null;
         hitsound = Dm.resource("sound/effects/explosion/explosion3.ogg");
         damage = 100;
@@ -716,7 +717,7 @@ public partial class obj_projectile_beam_practice : obj_projectile_beam
     // tg: code/modules/projectiles/projectile/beams.dm:136
     public obj_projectile_beam_practice()
     {
-        name = "practice laser";
+        name = Tt.obj_projectile_beam_practice.Text;
         damage = 0;
     }
 }
@@ -728,7 +729,7 @@ public partial class obj_projectile_beam_scatter : obj_projectile_beam
     // tg: code/modules/projectiles/projectile/beams.dm:140
     public obj_projectile_beam_scatter()
     {
-        name = "laser pellet";
+        name = Tt.obj_projectile_beam_scatter.Text;
         icon_state = "scatterlaser";
         damage = 7.5f;
         wound_bonus = 5;
@@ -759,7 +760,7 @@ public partial class obj_projectile_beam_scatter_pathetic : obj_projectile_beam_
     // tg: code/modules/projectiles/projectile/beams.dm:155
     public obj_projectile_beam_scatter_pathetic()
     {
-        name = "extremely weak laser pellet";
+        name = Tt.obj_projectile_beam_scatter_pathetic.Text;
         damage = 1;
         wound_bonus = 0;
         damage_falloff_tile = -0.1f;
@@ -776,7 +777,7 @@ public partial class obj_projectile_beam_xray : obj_projectile_beam
     // tg: code/modules/projectiles/projectile/beams.dm:164
     public obj_projectile_beam_xray()
     {
-        name = Dm.text("\\improper X-ray beam");
+        name = Tt.obj_projectile_beam_xray.Text;
         icon_state = "xray";
         damage = 15;
         range = 15;
@@ -797,7 +798,7 @@ public partial class obj_projectile_beam_disabler : obj_projectile_beam
     // tg: code/modules/projectiles/projectile/beams.dm:178
     public obj_projectile_beam_disabler()
     {
-        name = "disabler beam";
+        name = Tt.obj_projectile_beam_disabler.Text;
         icon_state = "omnilaser";
         damage = 30;
         speed = 1.6f;
@@ -830,7 +831,7 @@ public partial class obj_projectile_beam_disabler_scatter : obj_projectile_beam_
     // tg: code/modules/projectiles/projectile/beams.dm:195
     public obj_projectile_beam_disabler_scatter()
     {
-        name = "scatter disabler";
+        name = Tt.obj_projectile_beam_disabler_scatter.Text;
         icon_state = "scatterdisabler";
         damage = 5.5f;
         damage_falloff_tile = -0.5f;
@@ -849,7 +850,7 @@ public partial class obj_projectile_beam_disabler_smoothbore : obj_projectile_be
     // tg: code/modules/projectiles/projectile/beams.dm:206
     public obj_projectile_beam_disabler_smoothbore()
     {
-        name = "unfocused disabler beam";
+        name = Tt.obj_projectile_beam_disabler_smoothbore.Text;
         weak_against_armour = 1;
     }
 }
@@ -861,7 +862,7 @@ public partial class obj_projectile_beam_disabler_smoothbore_prime : obj_project
     // tg: code/modules/projectiles/projectile/beams.dm:210
     public obj_projectile_beam_disabler_smoothbore_prime()
     {
-        name = "focused disabler beam";
+        name = Tt.obj_projectile_beam_disabler_smoothbore_prime.Text;
         weak_against_armour = 0;
         damage = 35;
     }
@@ -874,7 +875,7 @@ public partial class obj_projectile_beam_pulse
     // tg: code/modules/projectiles/projectile/beams.dm:215
     public obj_projectile_beam_pulse()
     {
-        name = "pulse";
+        name = Tt.obj_projectile_beam_pulse.Text;
         icon_state = "u_laser";
         damage = 50;
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_blue_laser);
@@ -906,7 +907,7 @@ public partial class obj_projectile_beam_pulse_heavy
     // tg: code/modules/projectiles/projectile/beams.dm:237
     public obj_projectile_beam_pulse_heavy()
     {
-        name = "heavy pulse laser";
+        name = Tt.obj_projectile_beam_pulse_heavy.Text;
         icon_state = "pulse1_bl";
         projectile_piercing = 16777215;
     }
@@ -919,7 +920,7 @@ public partial class obj_projectile_beam_emitter
     // tg: code/modules/projectiles/projectile/beams.dm:249
     public obj_projectile_beam_emitter()
     {
-        name = "emitter beam";
+        name = Tt.obj_projectile_beam_emitter.Text;
         icon_state = "emitter";
         damage = 30;
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_green_laser);
@@ -965,7 +966,7 @@ public partial class obj_projectile_beam_emitter_hitscan_bluelens : obj_projecti
     // tg: code/modules/projectiles/projectile/beams.dm:284
     public obj_projectile_beam_emitter_hitscan_bluelens()
     {
-        name = "electrodisruptive beam";
+        name = Tt.obj_projectile_beam_emitter_hitscan_bluelens.Text;
         light_color = "#6496FA";
         muzzle_type = typeof(obj_effect_projectile_muzzle_pulse);
         tracer_type = typeof(obj_effect_projectile_tracer_laser_emitter_bluelens);
@@ -988,7 +989,7 @@ public partial class obj_projectile_beam_emitter_hitscan_bioregen
     // tg: code/modules/projectiles/projectile/beams.dm:297
     public obj_projectile_beam_emitter_hitscan_bioregen()
     {
-        name = "bioregenerative beam";
+        name = Tt.obj_projectile_beam_emitter_hitscan_bioregen.Text;
         light_color = "#FFFF99";
         muzzle_type = typeof(obj_effect_projectile_muzzle_solar);
         tracer_type = typeof(obj_effect_projectile_tracer_laser_emitter_bioregen);
@@ -1008,7 +1009,7 @@ public partial class obj_projectile_beam_emitter_hitscan_incend
     // tg: code/modules/projectiles/projectile/beams.dm:317
     public obj_projectile_beam_emitter_hitscan_incend()
     {
-        name = "conflagratory beam";
+        name = Tt.obj_projectile_beam_emitter_hitscan_incend.Text;
         light_color = "#FA9632";
         muzzle_type = typeof(obj_effect_projectile_muzzle_heavy_laser);
         tracer_type = typeof(obj_effect_projectile_tracer_laser_emitter_redlens);
@@ -1030,7 +1031,7 @@ public partial class obj_projectile_beam_emitter_hitscan_psy
     // tg: code/modules/projectiles/projectile/beams.dm:339
     public obj_projectile_beam_emitter_hitscan_psy()
     {
-        name = "psychosiphoning beam";
+        name = Tt.obj_projectile_beam_emitter_hitscan_psy.Text;
         light_color = "#E17DE1";
         muzzle_type = typeof(obj_effect_projectile_muzzle_laser_emitter_psy);
         tracer_type = typeof(obj_effect_projectile_tracer_laser_emitter_psy);
@@ -1051,7 +1052,7 @@ public partial class obj_projectile_beam_emitter_hitscan_magnetic
     // tg: code/modules/projectiles/projectile/beams.dm:360
     public obj_projectile_beam_emitter_hitscan_magnetic()
     {
-        name = "magnetogenerative beam";
+        name = Tt.obj_projectile_beam_emitter_hitscan_magnetic.Text;
         light_color = "#C0C0C0";
         muzzle_type = typeof(obj_effect_projectile_muzzle_laser_emitter_magnetic);
         tracer_type = typeof(obj_effect_projectile_tracer_laser_emitter_magnetic);
@@ -1070,7 +1071,7 @@ public partial class obj_projectile_beam_emitter_hitscan_blast
     // tg: code/modules/projectiles/projectile/beams.dm:376
     public obj_projectile_beam_emitter_hitscan_blast()
     {
-        name = "hyperconcussive beam";
+        name = Tt.obj_projectile_beam_emitter_hitscan_blast.Text;
         light_color = "#FA9632";
         muzzle_type = typeof(obj_effect_projectile_muzzle_laser_emitter_magnetic);
         tracer_type = typeof(obj_effect_projectile_tracer_laser_emitter_magnetic);
@@ -1094,7 +1095,7 @@ public partial class obj_projectile_beam_lasertag : obj_projectile_beam
     // tg: code/modules/projectiles/projectile/beams.dm:396
     public obj_projectile_beam_lasertag()
     {
-        name = "laser tag beam";
+        name = Tt.obj_projectile_beam_lasertag.Text;
         icon_state = "omnilaser";
         hitsound = null;
         damage = 0;
@@ -1167,7 +1168,7 @@ public partial class obj_projectile_beam_mindflayer
     // tg: code/modules/projectiles/projectile/special/mindflayer.dm:2
     public obj_projectile_beam_mindflayer()
     {
-        name = "flayer ray";
+        name = Tt.obj_projectile_beam_mindflayer.Text;
     }
 }
 
@@ -1180,7 +1181,7 @@ public partial class obj_projectile_beam_wormhole
     // tg: code/modules/projectiles/projectile/special/wormhole.dm:2
     public obj_projectile_beam_wormhole()
     {
-        name = "bluespace beam";
+        name = Tt.obj_projectile_beam_wormhole.Text;
         icon_state = null;
         hitsound = "sparks";
         damage = 0;
@@ -1200,7 +1201,7 @@ public partial class obj_projectile_beam_wormhole_orange : obj_projectile_beam_w
     // tg: code/modules/projectiles/projectile/special/wormhole.dm:16
     public obj_projectile_beam_wormhole_orange()
     {
-        name = "orange bluespace beam";
+        name = Tt.obj_projectile_beam_wormhole_orange.Text;
         color = "#FF6600";
     }
 }
@@ -1214,7 +1215,7 @@ public partial class obj_projectile_kiss
     // tg: code/game/objects/items/hand_items.dm:568
     public obj_projectile_kiss()
     {
-        name = "kiss";
+        name = Tt.obj_projectile_kiss.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "heart";
         hitsound = Dm.resource("sound/effects/emotes/kiss.ogg");
@@ -1234,7 +1235,7 @@ public partial class obj_projectile_kiss_death
     // tg: code/game/objects/items/hand_items.dm:653
     public obj_projectile_kiss_death()
     {
-        name = "kiss of death";
+        name = Tt.obj_projectile_kiss_death.Text;
         damage = 35;
         wound_bonus = 0;
         sharpness = 2;
@@ -1249,7 +1250,7 @@ public partial class obj_projectile_kiss_ink
     // tg: code/game/objects/items/hand_items.dm:668
     public obj_projectile_kiss_ink()
     {
-        name = "ink kiss";
+        name = Tt.obj_projectile_kiss_ink.Text;
         color = "#333333";
         damage = 5;
         damage_type = "stamina";
@@ -1268,7 +1269,7 @@ public partial class obj_projectile_kiss_syndie : obj_projectile_kiss
     // tg: code/game/objects/items/hand_items.dm:687
     public obj_projectile_kiss_syndie()
     {
-        name = "syndie kiss";
+        name = Tt.obj_projectile_kiss_syndie.Text;
         color = "#F10303";
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_red_laser);
         damage_type = "burn";
@@ -1288,7 +1289,7 @@ public partial class obj_projectile_kiss_french
     // tg: code/game/objects/items/hand_items.dm:699
     public obj_projectile_kiss_french()
     {
-        name = "french kiss (is that a hint of garlic?)";
+        name = Tt.obj_projectile_kiss_french.Text;
         color = "#f2e9d2";
     }
 }
@@ -1300,7 +1301,7 @@ public partial class obj_projectile_kiss_chef
     // tg: code/game/objects/items/hand_items.dm:713
     public obj_projectile_kiss_chef()
     {
-        name = "chef's kiss";
+        name = Tt.obj_projectile_kiss_chef.Text;
     }
 }
 
@@ -1311,7 +1312,7 @@ public partial class obj_projectile_bullet : obj_projectile
     // tg: code/modules/projectiles/projectile/bullets.dm:2
     public obj_projectile_bullet()
     {
-        name = "bullet";
+        name = Tt.obj_projectile_bullet.Text;
         icon_state = "bullet_tracer";
         damage = 60;
         damage_type = "brute";
@@ -1334,7 +1335,7 @@ public partial class obj_projectile_bullet_shrapnel : obj_projectile_bullet
     // tg: code/game/objects/items/shrapnel.dm:31
     public obj_projectile_bullet_shrapnel()
     {
-        name = "flying shrapnel shard";
+        name = Tt.obj_projectile_bullet_shrapnel.Text;
         damage = 14;
         range = 20;
         weak_against_armour = 1;
@@ -1369,7 +1370,7 @@ public partial class obj_projectile_bullet_shrapnel_mega : obj_projectile_bullet
     // tg: code/game/objects/items/shrapnel.dm:56
     public obj_projectile_bullet_shrapnel_mega()
     {
-        name = "flying shrapnel hunk";
+        name = Tt.obj_projectile_bullet_shrapnel_mega.Text;
         range = 45;
         dismemberment = 15;
         ricochets_max = 6;
@@ -1386,7 +1387,7 @@ public partial class obj_projectile_bullet_shrapnel_ied : obj_projectile_bullet_
     // tg: code/game/objects/items/shrapnel.dm:65
     public obj_projectile_bullet_shrapnel_ied()
     {
-        name = "flying glass shrapnel";
+        name = Tt.obj_projectile_bullet_shrapnel_ied.Text;
         damage = 15;
         range = 6;
         ricochets_max = 1;
@@ -1415,7 +1416,7 @@ public partial class obj_projectile_bullet_pellet_stingball
     // tg: code/game/objects/items/shrapnel.dm:74
     public obj_projectile_bullet_pellet_stingball()
     {
-        name = "stingball pellet";
+        name = Tt.obj_projectile_bullet_pellet_stingball.Text;
         damage = 3;
         stamina = 8;
         ricochets_max = 4;
@@ -1438,7 +1439,7 @@ public partial class obj_projectile_bullet_pellet_stingball_mega : obj_projectil
     // tg: code/game/objects/items/shrapnel.dm:103
     public obj_projectile_bullet_pellet_stingball_mega()
     {
-        name = "megastingball pellet";
+        name = Tt.obj_projectile_bullet_pellet_stingball_mega.Text;
         ricochets_max = 6;
         ricochet_chance = 110;
     }
@@ -1451,7 +1452,7 @@ public partial class obj_projectile_bullet_pellet_capmine : obj_projectile_bulle
     // tg: code/game/objects/items/shrapnel.dm:108
     public obj_projectile_bullet_pellet_capmine()
     {
-        name = Dm.text("\\improper AP shrapnel shard");
+        name = Tt.obj_projectile_bullet_pellet_capmine.Text;
         range = 7;
         damage = 8;
         stamina = 8;
@@ -1474,7 +1475,7 @@ public partial class obj_projectile_bullet_pellet_shotgun_buckshot : obj_project
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:89
     public obj_projectile_bullet_pellet_shotgun_buckshot()
     {
-        name = "buckshot pellet";
+        name = Tt.obj_projectile_bullet_pellet_shotgun_buckshot.Text;
         damage = 5;
         wound_bonus = 5;
         exposed_wound_bonus = 5;
@@ -1505,7 +1506,7 @@ public partial class obj_projectile_bullet_pellet_shotgun_buckshot_milspec : obj
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:108
     public obj_projectile_bullet_pellet_shotgun_buckshot_milspec()
     {
-        name = "milspec buckshot pellet";
+        name = Tt.obj_projectile_bullet_pellet_shotgun_buckshot_milspec.Text;
         damage = 7.5f;
     }
 }
@@ -1517,7 +1518,7 @@ public partial class obj_projectile_bullet_pellet_shotgun_buckshot_milspec_flak 
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:112
     public obj_projectile_bullet_pellet_shotgun_buckshot_milspec_flak()
     {
-        name = "titanium ball bearing";
+        name = Tt.obj_projectile_bullet_pellet_shotgun_buckshot_milspec_flak.Text;
         damage = 10;
         damage_falloff_tile = -0.5f;
         wound_bonus = 0;
@@ -1534,7 +1535,7 @@ public partial class obj_projectile_bullet_pellet_shotgun_rubbershot
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:119
     public obj_projectile_bullet_pellet_shotgun_rubbershot()
     {
-        name = "rubber shot pellet";
+        name = Tt.obj_projectile_bullet_pellet_shotgun_rubbershot.Text;
         icon_state = "pellet";
         damage = 3;
         stamina = 10;
@@ -1559,7 +1560,7 @@ public partial class obj_projectile_bullet_pellet_shotgun_incapacitate : obj_pro
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:143
     public obj_projectile_bullet_pellet_shotgun_incapacitate()
     {
-        name = "incapacitating pellet";
+        name = Tt.obj_projectile_bullet_pellet_shotgun_incapacitate.Text;
         icon_state = "pellet";
         damage = 1;
         stamina = 6;
@@ -1574,7 +1575,7 @@ public partial class obj_projectile_bullet_pellet_flechette : obj_projectile_bul
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:150
     public obj_projectile_bullet_pellet_flechette()
     {
-        name = "flechette";
+        name = Tt.obj_projectile_bullet_pellet_flechette.Text;
         icon_state = "flechette";
         damage = 2;
         wound_bonus = 5;
@@ -1595,8 +1596,8 @@ public partial class obj_projectile_bullet_pellet_flechette_donk : obj_projectil
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:174
     public obj_projectile_bullet_pellet_flechette_donk()
     {
-        name = Dm.text("\\improper Donk Co. 'Donk Spike' flechette");
-        desc = "Your internal evisceration! As sponsored by the Donk Corporation!";
+        name = Tt.obj_projectile_bullet_pellet_flechette_donk.Text;
+        desc = Tt.obj_projectile_bullet_pellet_flechette_donk__desc.Text;
         icon_state = "flechette_plastic";
         damage = 1;
         wound_bonus = 20;
@@ -1627,8 +1628,8 @@ public partial class obj_projectile_bullet_gumball
     // tg: code/game/objects/items/robot/items/food.dm:198
     public obj_projectile_bullet_gumball()
     {
-        name = "gumball";
-        desc = "Oh noes! A fast-moving gumball!";
+        name = Tt.obj_projectile_bullet_gumball.Text;
+        desc = Tt.obj_projectile_bullet_gumball__desc.Text;
         icon_state = "gumball";
         damage = 0;
         speed = 2;
@@ -1656,8 +1657,8 @@ public partial class obj_projectile_bullet_lollipop
     // tg: code/game/objects/items/robot/items/food.dm:231
     public obj_projectile_bullet_lollipop()
     {
-        name = "lollipop";
-        desc = "Oh noes! A fast-moving lollipop!";
+        name = Tt.obj_projectile_bullet_lollipop.Text;
+        desc = Tt.obj_projectile_bullet_lollipop__desc.Text;
         icon_state = "lollipop_1";
         damage = 0;
         speed = 2;
@@ -1686,7 +1687,7 @@ public partial class obj_projectile_bullet_strilka310 : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:22
     public obj_projectile_bullet_strilka310()
     {
-        name = ".310 Strilka bullet";
+        name = Tt.obj_projectile_bullet_strilka310.Text;
         damage = 60;
         armour_penetration = 10;
         wound_bonus = -45;
@@ -1703,7 +1704,7 @@ public partial class obj_projectile_bullet_strilka310_lionhunter
     // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:129
     public obj_projectile_bullet_strilka310_lionhunter()
     {
-        name = "hunter's .310 bullet";
+        name = Tt.obj_projectile_bullet_strilka310_lionhunter.Text;
         damage = 30;
         stamina = 30;
         projectile_phasing = 1447;
@@ -1717,7 +1718,7 @@ public partial class obj_projectile_bullet_strilka310_surplus : obj_projectile_b
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:29
     public obj_projectile_bullet_strilka310_surplus()
     {
-        name = ".310 Strilka surplus bullet";
+        name = Tt.obj_projectile_bullet_strilka310_surplus.Text;
         weak_against_armour = 1;
         armour_penetration = 0;
     }
@@ -1730,7 +1731,7 @@ public partial class obj_projectile_bullet_strilka310_enchanted : obj_projectile
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:34
     public obj_projectile_bullet_strilka310_enchanted()
     {
-        name = "enchanted .310 bullet";
+        name = Tt.obj_projectile_bullet_strilka310_enchanted.Text;
         damage = 20;
         stamina = 80;
     }
@@ -1743,7 +1744,7 @@ public partial class obj_projectile_bullet_strilka310_phasic : obj_projectile_bu
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:39
     public obj_projectile_bullet_strilka310_phasic()
     {
-        name = "phasic .310 bullet";
+        name = Tt.obj_projectile_bullet_strilka310_phasic.Text;
         projectile_phasing = 1447;
     }
 }
@@ -1755,7 +1756,7 @@ public partial class obj_projectile_bullet_mm40
     // tg: code/modules/awaymissions/mission_code/heretic/naval_cannon.dm:25
     public obj_projectile_bullet_mm40()
     {
-        name = "40mm shell";
+        name = Tt.obj_projectile_bullet_mm40.Text;
         icon_state = "40mm";
         speed = 2;
         range = 400;
@@ -1772,7 +1773,7 @@ public partial class obj_projectile_bullet_c9mm : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:4
     public obj_projectile_bullet_c9mm()
     {
-        name = "9mm bullet";
+        name = Tt.obj_projectile_bullet_c9mm.Text;
         damage = 30;
         embed_type = typeof(datum_embedding_bullet_c9mm);
     }
@@ -1796,7 +1797,7 @@ public partial class obj_projectile_bullet_c9mm_ap : obj_projectile_bullet_c9mm
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:19
     public obj_projectile_bullet_c9mm_ap()
     {
-        name = "9mm armor-piercing bullet";
+        name = Tt.obj_projectile_bullet_c9mm_ap.Text;
         damage = 27;
         armour_penetration = 40;
         embed_type = null;
@@ -1811,7 +1812,7 @@ public partial class obj_projectile_bullet_c9mm_hp : obj_projectile_bullet_c9mm
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:26
     public obj_projectile_bullet_c9mm_hp()
     {
-        name = "9mm hollow-point bullet";
+        name = Tt.obj_projectile_bullet_c9mm_hp.Text;
         damage = 40;
         weak_against_armour = 1;
     }
@@ -1826,8 +1827,8 @@ public partial class obj_projectile_bullet_mining_missile
     // tg: code/modules/mod/modules/modules_supply.dm:739
     public obj_projectile_bullet_mining_missile()
     {
-        name = "mining micromissile";
-        desc = "A missile. Why are you examining this?";
+        name = Tt.obj_projectile_bullet_mining_missile.Text;
+        desc = Tt.obj_projectile_bullet_mining_missile__desc.Text;
         icon_state = "mine_missile";
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_modules.dmi");
         damage = 3;
@@ -1851,8 +1852,8 @@ public partial class obj_projectile_bullet_arrow : obj_projectile_bullet
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:29
     public obj_projectile_bullet_arrow()
     {
-        name = "arrow";
-        desc = "Ow! Get it out of me!";
+        name = Tt.obj_projectile_bullet_arrow.Text;
+        desc = Tt.obj_projectile_bullet_arrow__desc.Text;
         icon = Dm.resource("icons/obj/weapons/bows/arrows.dmi");
         icon_state = "arrow_projectile";
         damage = 50;
@@ -1870,8 +1871,8 @@ public partial class obj_projectile_bullet_arrow_sticky : obj_projectile_bullet_
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:60
     public obj_projectile_bullet_arrow_sticky()
     {
-        name = "sticky arrow";
-        desc = "Quite the sticky situation...";
+        name = Tt.obj_projectile_bullet_arrow_sticky.Text;
+        desc = Tt.obj_projectile_bullet_arrow_sticky__desc.Text;
         icon_state = "sticky_arrow_projectile";
         damage = 30;
         speed = 1.3f;
@@ -1887,8 +1888,8 @@ public partial class obj_projectile_bullet_arrow_poison
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:89
     public obj_projectile_bullet_arrow_poison()
     {
-        name = "poisonous arrow";
-        desc = "Better to not get hit with this!";
+        name = Tt.obj_projectile_bullet_arrow_poison.Text;
+        desc = Tt.obj_projectile_bullet_arrow_poison__desc.Text;
         icon_state = "poison_arrow_projectile";
         damage = 40;
         embed_type = typeof(datum_embedding_arrow);
@@ -1902,8 +1903,8 @@ public partial class obj_projectile_bullet_arrow_holy
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:114
     public obj_projectile_bullet_arrow_holy()
     {
-        name = "holy arrow";
-        desc = "Here it comes, cultist scum!";
+        name = Tt.obj_projectile_bullet_arrow_holy.Text;
+        desc = Tt.obj_projectile_bullet_arrow_holy__desc.Text;
         icon_state = "holy_arrow_projectile";
     }
 }
@@ -1915,8 +1916,8 @@ public partial class obj_projectile_bullet_arrow_plastic : obj_projectile_bullet
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:139
     public obj_projectile_bullet_arrow_plastic()
     {
-        name = "plastic arrow";
-        desc = "If this is about to kill you, you should feel genuine shame.";
+        name = Tt.obj_projectile_bullet_arrow_plastic.Text;
+        desc = Tt.obj_projectile_bullet_arrow_plastic__desc.Text;
         damage = 5;
         stamina = 50;
         weak_against_armour = 1;
@@ -1931,8 +1932,8 @@ public partial class obj_projectile_bullet_arrow_blazing
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:157
     public obj_projectile_bullet_arrow_blazing()
     {
-        name = "blazing arrow";
-        desc = "THE UNMATCHED POWER OF THE SUN";
+        name = Tt.obj_projectile_bullet_arrow_blazing.Text;
+        desc = Tt.obj_projectile_bullet_arrow_blazing__desc.Text;
         icon_state = "flaming_arrow_projectile";
         damage_type = "burn";
         embed_type = null;
@@ -1946,7 +1947,7 @@ public partial class obj_projectile_bullet_arrow_ashen
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:188
     public obj_projectile_bullet_arrow_ashen()
     {
-        name = "ashen arrow";
+        name = Tt.obj_projectile_bullet_arrow_ashen.Text;
         icon_state = "ashen_arrow_projectile";
     }
 }
@@ -1958,7 +1959,7 @@ public partial class obj_projectile_bullet_smite : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets.dm:17
     public obj_projectile_bullet_smite()
     {
-        name = "divine retribution";
+        name = Tt.obj_projectile_bullet_smite.Text;
         damage = 10;
     }
 }
@@ -2027,7 +2028,7 @@ public partial class obj_projectile_bullet_incendiary_fire_junk : obj_projectile
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:43
     public obj_projectile_bullet_incendiary_fire_junk()
     {
-        name = "burning oil";
+        name = Tt.obj_projectile_bullet_incendiary_fire_junk.Text;
         damage = 40;
         fire_stacks = 5;
         suppressed = 0;
@@ -2052,7 +2053,7 @@ public partial class obj_projectile_bullet_incendiary_a7mm : obj_projectile_bull
     // tg: code/modules/projectiles/projectile/bullets/lmg.dm:51
     public obj_projectile_bullet_incendiary_a7mm()
     {
-        name = "7mm incendiary bullet";
+        name = Tt.obj_projectile_bullet_incendiary_a7mm.Text;
         damage = 15;
         fire_stacks = 3;
     }
@@ -2065,7 +2066,7 @@ public partial class obj_projectile_bullet_incendiary_c9mm : obj_projectile_bull
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:31
     public obj_projectile_bullet_incendiary_c9mm()
     {
-        name = "9mm incendiary bullet";
+        name = Tt.obj_projectile_bullet_incendiary_c9mm.Text;
         damage = 15;
         fire_stacks = 2;
     }
@@ -2078,7 +2079,7 @@ public partial class obj_projectile_bullet_incendiary_c10mm : obj_projectile_bul
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:52
     public obj_projectile_bullet_incendiary_c10mm()
     {
-        name = "10mm incendiary bullet";
+        name = Tt.obj_projectile_bullet_incendiary_c10mm.Text;
         damage = 20;
         fire_stacks = 3;
     }
@@ -2091,7 +2092,7 @@ public partial class obj_projectile_bullet_incendiary_shotgun : obj_projectile_b
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:49
     public obj_projectile_bullet_incendiary_shotgun()
     {
-        name = "incendiary slug";
+        name = Tt.obj_projectile_bullet_incendiary_shotgun.Text;
         damage = 20;
     }
 }
@@ -2103,7 +2104,7 @@ public partial class obj_projectile_bullet_incendiary_shotgun_no_trail : obj_pro
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:53
     public obj_projectile_bullet_incendiary_shotgun_no_trail()
     {
-        name = "precision incendiary slug";
+        name = Tt.obj_projectile_bullet_incendiary_shotgun_no_trail.Text;
         damage = 35;
         leaves_fire_trail = 0;
     }
@@ -2116,7 +2117,7 @@ public partial class obj_projectile_bullet_incendiary_shotgun_dragonsbreath : ob
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:58
     public obj_projectile_bullet_incendiary_shotgun_dragonsbreath()
     {
-        name = "dragonsbreath pellet";
+        name = Tt.obj_projectile_bullet_incendiary_shotgun_dragonsbreath.Text;
         icon_state = "pellet_tracer";
         damage = 5;
     }
@@ -2129,7 +2130,7 @@ public partial class obj_projectile_bullet_incendiary_c45 : obj_projectile_bulle
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:19
     public obj_projectile_bullet_incendiary_c45()
     {
-        name = ".45 incendiary bullet";
+        name = Tt.obj_projectile_bullet_incendiary_c45.Text;
         damage = 15;
         fire_stacks = 2;
     }
@@ -2142,7 +2143,7 @@ public partial class obj_projectile_bullet_incendiary_c46x30mm : obj_projectile_
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:59
     public obj_projectile_bullet_incendiary_c46x30mm()
     {
-        name = "4.6x30mm incendiary bullet";
+        name = Tt.obj_projectile_bullet_incendiary_c46x30mm.Text;
         damage = 10;
         fire_stacks = 1;
     }
@@ -2161,7 +2162,7 @@ public partial class obj_projectile_bullet_cannonball
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:2
     public obj_projectile_bullet_cannonball()
     {
-        name = "cannonball";
+        name = Tt.obj_projectile_bullet_cannonball.Text;
         icon_state = "cannonball";
         damage = 110;
         sharpness = 0;
@@ -2183,7 +2184,7 @@ public partial class obj_projectile_bullet_cannonball_explosive
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:44
     public obj_projectile_bullet_cannonball_explosive()
     {
-        name = "explosive shell";
+        name = Tt.obj_projectile_bullet_cannonball_explosive.Text;
         color = "#FF0000";
         projectile_piercing = 0;
         damage = 40;
@@ -2197,7 +2198,7 @@ public partial class obj_projectile_bullet_cannonball_emp
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:54
     public obj_projectile_bullet_cannonball_emp()
     {
-        name = "malfunction shot";
+        name = Tt.obj_projectile_bullet_cannonball_emp.Text;
         icon_state = "emp_cannonball";
         projectile_piercing = 0;
         damage = 15;
@@ -2211,7 +2212,7 @@ public partial class obj_projectile_bullet_cannonball_biggest_one
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:64
     public obj_projectile_bullet_cannonball_biggest_one()
     {
-        name = "\"The Biggest One\"";
+        name = Tt.obj_projectile_bullet_cannonball_biggest_one.Text;
         icon_state = "biggest_one";
         damage = 70;
     }
@@ -2224,7 +2225,7 @@ public partial class obj_projectile_bullet_cannonball_trashball : obj_projectile
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:74
     public obj_projectile_bullet_cannonball_trashball()
     {
-        name = "trashball";
+        name = Tt.obj_projectile_bullet_cannonball_trashball.Text;
         icon_state = "trashball";
         damage = 90;
     }
@@ -2237,7 +2238,7 @@ public partial class obj_projectile_bullet_cannonball_meteorslug : obj_projectil
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:79
     public obj_projectile_bullet_cannonball_meteorslug()
     {
-        name = "meteorslug";
+        name = Tt.obj_projectile_bullet_cannonball_meteorslug.Text;
         icon = Dm.resource("icons/obj/meteor.dmi");
         icon_state = "small";
         damage = 40;
@@ -2258,7 +2259,7 @@ public partial class obj_projectile_bullet_ballista_spear
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:94
     public obj_projectile_bullet_ballista_spear()
     {
-        name = "ballista spear";
+        name = Tt.obj_projectile_bullet_ballista_spear.Text;
         icon_state = "ballista_spear";
         damage = 60;
         speed = 3;
@@ -2280,7 +2281,7 @@ public partial class obj_projectile_bullet_ballista_spear_dragonator
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:116
     public obj_projectile_bullet_ballista_spear_dragonator()
     {
-        name = "dragon-slaying ballista spear";
+        name = Tt.obj_projectile_bullet_ballista_spear_dragonator.Text;
         icon_state = "ballista_spear_dragon";
         damage = 120;
         speed = 4;
@@ -2299,7 +2300,7 @@ public partial class obj_projectile_bullet_ballista_spear_prod
     // tg: code/modules/projectiles/projectile/bullets/cannonball.dm:133
     public obj_projectile_bullet_ballista_spear_prod()
     {
-        name = "ballistic prod";
+        name = Tt.obj_projectile_bullet_ballista_spear_prod.Text;
         icon_state = "ballista_prod";
         damage = 40;
         projectile_piercing = 0;
@@ -2319,7 +2320,7 @@ public partial class obj_projectile_bullet_dart
     // tg: code/modules/projectiles/projectile/bullets/dart_syringe.dm:2
     public obj_projectile_bullet_dart()
     {
-        name = "dart";
+        name = Tt.obj_projectile_bullet_dart.Text;
         icon_state = "cbbolt";
         damage = 6;
         embed_type = null;
@@ -2340,7 +2341,7 @@ public partial class obj_projectile_bullet_dart_syringe
     // tg: code/modules/projectiles/projectile/bullets/dart_syringe.dm:38
     public obj_projectile_bullet_dart_syringe()
     {
-        name = "syringe";
+        name = Tt.obj_projectile_bullet_dart_syringe.Text;
         icon_state = "syringeproj";
     }
 }
@@ -2363,7 +2364,7 @@ public partial class obj_projectile_bullet_dart_ants
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:49
     public obj_projectile_bullet_dart_ants()
     {
-        name = "a ball of ants";
+        name = Tt.obj_projectile_bullet_dart_ants.Text;
         icon_state = "trashball";
         damage = 40;
         inject_flags = 1;
@@ -2379,7 +2380,7 @@ public partial class obj_projectile_bullet_dnainjector
     // tg: code/modules/projectiles/projectile/bullets/dnainjector.dm:2
     public obj_projectile_bullet_dnainjector()
     {
-        name = Dm.text("\\improper DNA injector");
+        name = Tt.obj_projectile_bullet_dnainjector.Text;
         icon_state = "syringeproj";
         damage = 5;
         hitsound_wall = "shatter";
@@ -2397,8 +2398,8 @@ public partial class obj_projectile_bullet_foam_dart
     // tg: code/modules/projectiles/projectile/bullets/foam_dart.dm:2
     public obj_projectile_bullet_foam_dart()
     {
-        name = "foam dart";
-        desc = "I hope you're wearing eye protection.";
+        name = Tt.obj_projectile_bullet_foam_dart.Text;
+        desc = Tt.obj_projectile_bullet_foam_dart__desc.Text;
         damage = 0;
         damage_type = "oxygen";
         icon = Dm.resource("icons/obj/weapons/guns/toy.dmi");
@@ -2418,7 +2419,7 @@ public partial class obj_projectile_bullet_foam_dart_riot : obj_projectile_bulle
     // tg: code/modules/projectiles/projectile/bullets/foam_dart.dm:38
     public obj_projectile_bullet_foam_dart_riot()
     {
-        name = "riot foam dart";
+        name = Tt.obj_projectile_bullet_foam_dart_riot.Text;
         icon_state = "foamdart_riot_proj";
         base_icon_state = "foamdart_riot";
         shrapnel_type = typeof(obj_item_ammo_casing_foam_dart_riot);
@@ -2437,8 +2438,8 @@ public partial class obj_projectile_bullet_a40mm
     // tg: code/modules/projectiles/projectile/bullets/grenade.dm:4
     public obj_projectile_bullet_a40mm()
     {
-        name = "40mm grenade";
-        desc = "USE A WEEL GUN";
+        name = Tt.obj_projectile_bullet_a40mm.Text;
+        desc = Tt.obj_projectile_bullet_a40mm__desc.Text;
         icon_state = "bolter";
         damage = 60;
         embed_type = null;
@@ -2453,8 +2454,8 @@ public partial class obj_projectile_bullet_a40mm_incendiary
     // tg: code/modules/projectiles/projectile/bullets/grenade.dm:34
     public obj_projectile_bullet_a40mm_incendiary()
     {
-        name = "40mm incendiary grenade";
-        desc = "Hell is approaching.";
+        name = Tt.obj_projectile_bullet_a40mm_incendiary.Text;
+        desc = Tt.obj_projectile_bullet_a40mm_incendiary__desc.Text;
         damage = 10;
         ex_light_range = 1;
         ex_flame_range = 4;
@@ -2468,8 +2469,8 @@ public partial class obj_projectile_bullet_a40mm_tear_gas
     // tg: code/modules/projectiles/projectile/bullets/grenade.dm:49
     public obj_projectile_bullet_a40mm_tear_gas()
     {
-        name = "40mm tear gas grenade";
-        desc = "MY EYES!!";
+        name = Tt.obj_projectile_bullet_a40mm_tear_gas.Text;
+        desc = Tt.obj_projectile_bullet_a40mm_tear_gas__desc.Text;
         damage = 10;
         ex_light_range = 0;
         ex_flame_range = 0;
@@ -2488,7 +2489,7 @@ public partial class obj_projectile_bullet_junk
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:4
     public obj_projectile_bullet_junk()
     {
-        name = "junk bullet";
+        name = Tt.obj_projectile_bullet_junk.Text;
         icon_state = "trashball";
         damage = 40;
         embed_type = typeof(datum_embedding_bullet_junk);
@@ -2502,7 +2503,7 @@ public partial class obj_projectile_bullet_junk_phasic : obj_projectile_bullet_j
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:59
     public obj_projectile_bullet_junk_phasic()
     {
-        name = "junk phasic bullet";
+        name = Tt.obj_projectile_bullet_junk_phasic.Text;
         icon_state = "gaussphase";
         projectile_phasing = 1447;
     }
@@ -2515,7 +2516,7 @@ public partial class obj_projectile_bullet_junk_shock
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:64
     public obj_projectile_bullet_junk_shock()
     {
-        name = "bundle of live electrical parts";
+        name = Tt.obj_projectile_bullet_junk_shock.Text;
         icon_state = "tesla_projectile";
         damage = 20;
         embed_type = null;
@@ -2532,7 +2533,7 @@ public partial class obj_projectile_bullet_junk_hunter : obj_projectile_bullet_j
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:79
     public obj_projectile_bullet_junk_hunter()
     {
-        name = "junk hunter bullet";
+        name = Tt.obj_projectile_bullet_junk_hunter.Text;
         icon_state = "gauss";
         extra_damage_mob_biotypes = 8388;
         extra_damage_multiplier = 0;
@@ -2547,7 +2548,7 @@ public partial class obj_projectile_bullet_junk_ripper : obj_projectile_bullet_j
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:86
     public obj_projectile_bullet_junk_ripper()
     {
-        name = "junk ripper bullet";
+        name = Tt.obj_projectile_bullet_junk_ripper.Text;
         icon_state = "redtrac";
         damage = 20;
         embed_type = typeof(datum_embedding_bullet_junk_ripper);
@@ -2563,7 +2564,7 @@ public partial class obj_projectile_bullet_junk_reaper : obj_projectile_bullet_j
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:104
     public obj_projectile_bullet_junk_reaper()
     {
-        name = "junk reaper bullet";
+        name = Tt.obj_projectile_bullet_junk_reaper.Text;
         icon_state = null;
         tracer_type = typeof(obj_effect_projectile_tracer_sniper);
         impact_type = typeof(obj_effect_projectile_impact_sniper);
@@ -2644,7 +2645,7 @@ public partial class obj_projectile_bullet_a7mm : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/lmg.dm:30
     public obj_projectile_bullet_a7mm()
     {
-        name = "7mm bullet";
+        name = Tt.obj_projectile_bullet_a7mm.Text;
         damage = 30;
         armour_penetration = 5;
         wound_bonus = -50;
@@ -2659,7 +2660,7 @@ public partial class obj_projectile_bullet_a7mm_ap : obj_projectile_bullet_a7mm
     // tg: code/modules/projectiles/projectile/bullets/lmg.dm:37
     public obj_projectile_bullet_a7mm_ap()
     {
-        name = "7mm armor-piercing bullet";
+        name = Tt.obj_projectile_bullet_a7mm_ap.Text;
         damage = 25;
         armour_penetration = 75;
     }
@@ -2672,7 +2673,7 @@ public partial class obj_projectile_bullet_a7mm_hp : obj_projectile_bullet_a7mm
     // tg: code/modules/projectiles/projectile/bullets/lmg.dm:42
     public obj_projectile_bullet_a7mm_hp()
     {
-        name = "7mm hollow-point bullet";
+        name = Tt.obj_projectile_bullet_a7mm_hp.Text;
         damage = 50;
         sharpness = 1;
         weak_against_armour = 1;
@@ -2689,7 +2690,7 @@ public partial class obj_projectile_bullet_a7mm_match : obj_projectile_bullet_a7
     // tg: code/modules/projectiles/projectile/bullets/lmg.dm:56
     public obj_projectile_bullet_a7mm_match()
     {
-        name = "7mm match bullet";
+        name = Tt.obj_projectile_bullet_a7mm_match.Text;
         ricochets_max = 2;
         ricochet_chance = 60;
         ricochet_auto_aim_range = 4;
@@ -2704,7 +2705,7 @@ public partial class obj_projectile_bullet_a7mm_bouncy : obj_projectile_bullet_a
     // tg: code/modules/projectiles/projectile/bullets/lmg.dm:63
     public obj_projectile_bullet_a7mm_bouncy()
     {
-        name = "7mm rubber bullet";
+        name = Tt.obj_projectile_bullet_a7mm_bouncy.Text;
         damage = 20;
         ricochets_max = 40;
         ricochet_chance = 500;
@@ -2721,7 +2722,7 @@ public partial class obj_projectile_bullet_c10mm : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:38
     public obj_projectile_bullet_c10mm()
     {
-        name = "10mm bullet";
+        name = Tt.obj_projectile_bullet_c10mm.Text;
         damage = 40;
     }
 }
@@ -2733,7 +2734,7 @@ public partial class obj_projectile_bullet_c10mm_ap : obj_projectile_bullet_c10m
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:42
     public obj_projectile_bullet_c10mm_ap()
     {
-        name = "10mm armor-piercing bullet";
+        name = Tt.obj_projectile_bullet_c10mm_ap.Text;
         damage = 35;
         armour_penetration = 40;
     }
@@ -2746,7 +2747,7 @@ public partial class obj_projectile_bullet_c10mm_hp : obj_projectile_bullet_c10m
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:47
     public obj_projectile_bullet_c10mm_hp()
     {
-        name = "10mm hollow-point bullet";
+        name = Tt.obj_projectile_bullet_c10mm_hp.Text;
         damage = 50;
         weak_against_armour = 1;
     }
@@ -2759,7 +2760,7 @@ public partial class obj_projectile_bullet_c160smart : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/pistol.dm:59
     public obj_projectile_bullet_c160smart()
     {
-        name = ".160 smart bullet";
+        name = Tt.obj_projectile_bullet_c160smart.Text;
         icon_state = "smartgun";
         damage = 10;
         embed_type = typeof(datum_embedding_bullet_c160smart);
@@ -2777,7 +2778,7 @@ public partial class obj_projectile_bullet_n762 : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:4
     public obj_projectile_bullet_n762()
     {
-        name = "7.62x38mmR bullet";
+        name = Tt.obj_projectile_bullet_n762.Text;
         damage = 60;
     }
 }
@@ -2789,7 +2790,7 @@ public partial class obj_projectile_bullet_a50ae : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:10
     public obj_projectile_bullet_a50ae()
     {
-        name = ".50AE bullet";
+        name = Tt.obj_projectile_bullet_a50ae.Text;
         damage = 60;
     }
 }
@@ -2801,7 +2802,7 @@ public partial class obj_projectile_bullet_c38 : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:16
     public obj_projectile_bullet_c38()
     {
-        name = ".38 bullet";
+        name = Tt.obj_projectile_bullet_c38.Text;
         damage = 25;
         ricochets_max = 2;
         ricochet_chance = 50;
@@ -2821,7 +2822,7 @@ public partial class obj_projectile_bullet_c38_match : obj_projectile_bullet_c38
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:38
     public obj_projectile_bullet_c38_match()
     {
-        name = ".38 Match bullet";
+        name = Tt.obj_projectile_bullet_c38_match.Text;
         ricochets_max = 4;
         ricochet_chance = 100;
         ricochet_auto_aim_angle = 40;
@@ -2839,7 +2840,7 @@ public partial class obj_projectile_bullet_c38_match_bouncy : obj_projectile_bul
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:48
     public obj_projectile_bullet_c38_match_bouncy()
     {
-        name = ".38 Rubber bullet";
+        name = Tt.obj_projectile_bullet_c38_match_bouncy.Text;
         damage = 10;
         stamina = 30;
         ricochets_max = 6;
@@ -2859,7 +2860,7 @@ public partial class obj_projectile_bullet_c38_match_true : obj_projectile_bulle
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:60
     public obj_projectile_bullet_c38_match_true()
     {
-        name = ".38 True Strike bullet";
+        name = Tt.obj_projectile_bullet_c38_match_true.Text;
         damage = 20;
         ricochet_auto_aim_range = 4;
         ricochet_auto_aim_angle = 100;
@@ -2878,7 +2879,7 @@ public partial class obj_projectile_bullet_c38_dumdum : obj_projectile_bullet_c3
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:72
     public obj_projectile_bullet_c38_dumdum()
     {
-        name = ".38 DumDum bullet";
+        name = Tt.obj_projectile_bullet_c38_dumdum.Text;
         damage = 15;
         weak_against_armour = 1;
         ricochets_max = 0;
@@ -2898,7 +2899,7 @@ public partial class obj_projectile_bullet_c38_trac
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:94
     public obj_projectile_bullet_c38_trac()
     {
-        name = ".38 TRAC bullet";
+        name = Tt.obj_projectile_bullet_c38_trac.Text;
         damage = 10;
         ricochets_max = 0;
     }
@@ -2911,7 +2912,7 @@ public partial class obj_projectile_bullet_c38_hotshot
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:112
     public obj_projectile_bullet_c38_hotshot()
     {
-        name = ".38 Hot Shot bullet";
+        name = Tt.obj_projectile_bullet_c38_hotshot.Text;
         damage = 20;
         ricochets_max = 0;
     }
@@ -2926,7 +2927,7 @@ public partial class obj_projectile_bullet_c38_iceblox
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:124
     public obj_projectile_bullet_c38_iceblox()
     {
-        name = ".38 Iceblox bullet";
+        name = Tt.obj_projectile_bullet_c38_iceblox.Text;
         damage = 20;
         ricochets_max = 0;
     }
@@ -2939,7 +2940,7 @@ public partial class obj_projectile_bullet_c38_holy
     // tg: code/modules/religion/burdened/psyker.dm:231
     public obj_projectile_bullet_c38_holy()
     {
-        name = "lucky .38 bullet";
+        name = Tt.obj_projectile_bullet_c38_holy.Text;
         ricochets_max = 2;
         ricochet_chance = 50;
         ricochet_auto_aim_angle = 10;
@@ -2956,7 +2957,7 @@ public partial class obj_projectile_bullet_c357 : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:138
     public obj_projectile_bullet_c357()
     {
-        name = ".357 bullet";
+        name = Tt.obj_projectile_bullet_c357.Text;
         icon_state = "bullet";
         damage = 60;
         wound_bonus = -30;
@@ -2970,7 +2971,7 @@ public partial class obj_projectile_bullet_c357_phasic : obj_projectile_bullet_c
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:144
     public obj_projectile_bullet_c357_phasic()
     {
-        name = ".357 phasic bullet";
+        name = Tt.obj_projectile_bullet_c357_phasic.Text;
         icon_state = "gaussphase";
         damage = 35;
         armour_penetration = 100;
@@ -2985,7 +2986,7 @@ public partial class obj_projectile_bullet_c357_heartseeker : obj_projectile_bul
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:151
     public obj_projectile_bullet_c357_heartseeker()
     {
-        name = ".357 heartseeker bullet";
+        name = Tt.obj_projectile_bullet_c357_heartseeker.Text;
         icon_state = "gauss";
         damage = 50;
         homing_turn_speed = 120;
@@ -2999,7 +3000,7 @@ public partial class obj_projectile_bullet_c357_match : obj_projectile_bullet_c3
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:158
     public obj_projectile_bullet_c357_match()
     {
-        name = ".357 match bullet";
+        name = Tt.obj_projectile_bullet_c357_match.Text;
         ricochets_max = 5;
         ricochet_chance = 140;
         ricochet_auto_aim_angle = 50;
@@ -3016,7 +3017,7 @@ public partial class obj_projectile_bullet_pea
     // tg: code/modules/projectiles/projectile/bullets/revolver.dm:168
     public obj_projectile_bullet_pea()
     {
-        name = "pea bullet";
+        name = Tt.obj_projectile_bullet_pea.Text;
         damage = 15;
         weak_against_armour = 1;
         ricochets_max = 3;
@@ -3032,7 +3033,7 @@ public partial class obj_projectile_bullet_a223 : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:4
     public obj_projectile_bullet_a223()
     {
-        name = ".223 bullet";
+        name = Tt.obj_projectile_bullet_a223.Text;
         damage = 35;
         armour_penetration = 30;
         wound_bonus = -40;
@@ -3057,7 +3058,7 @@ public partial class obj_projectile_bullet_a223_phasic : obj_projectile_bullet_a
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:13
     public obj_projectile_bullet_a223_phasic()
     {
-        name = ".223 phasic bullet";
+        name = Tt.obj_projectile_bullet_a223_phasic.Text;
         icon_state = "gaussphase";
         damage = 30;
         armour_penetration = 100;
@@ -3072,7 +3073,7 @@ public partial class obj_projectile_bullet_harpoon : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:45
     public obj_projectile_bullet_harpoon()
     {
-        name = "harpoon";
+        name = Tt.obj_projectile_bullet_harpoon.Text;
         icon_state = "gauss";
         damage = 60;
         armour_penetration = 50;
@@ -3091,7 +3092,7 @@ public partial class obj_projectile_bullet_rebar
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:67
     public obj_projectile_bullet_rebar()
     {
-        name = "rebar";
+        name = Tt.obj_projectile_bullet_rebar.Text;
         icon_state = "rebar";
         damage = 40;
         speed = 2.5f;
@@ -3113,7 +3114,7 @@ public partial class obj_projectile_bullet_rebar_syndie : obj_projectile_bullet_
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:93
     public obj_projectile_bullet_rebar_syndie()
     {
-        name = "rebar";
+        name = Tt.obj_projectile_bullet_rebar_syndie.Text;
         icon_state = "rebar";
         damage = 50;
         dismemberment = 2;
@@ -3133,7 +3134,7 @@ public partial class obj_projectile_bullet_rebar_zaukerite : obj_projectile_bull
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:115
     public obj_projectile_bullet_rebar_zaukerite()
     {
-        name = "zaukerite shard";
+        name = Tt.obj_projectile_bullet_rebar_zaukerite.Text;
         icon_state = "rebar_zaukerite";
         damage = 60;
         speed = 1.6f;
@@ -3156,7 +3157,7 @@ public partial class obj_projectile_bullet_rebar_hydrogen
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:140
     public obj_projectile_bullet_rebar_hydrogen()
     {
-        name = "metallic hydrogen bolt";
+        name = Tt.obj_projectile_bullet_rebar_hydrogen.Text;
         icon_state = "rebar_hydrogen";
         damage = 40;
         speed = 3;
@@ -3185,7 +3186,7 @@ public partial class obj_projectile_bullet_rebar_healium
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:171
     public obj_projectile_bullet_rebar_healium()
     {
-        name = "healium bolt";
+        name = Tt.obj_projectile_bullet_rebar_healium.Text;
         icon_state = "rebar_healium";
         damage = 0;
         dismemberment = 0;
@@ -3206,7 +3207,7 @@ public partial class obj_projectile_bullet_rebar_supermatter
     // tg: code/modules/projectiles/projectile/bullets/rifle.dm:194
     public obj_projectile_bullet_rebar_supermatter()
     {
-        name = "supermatter bolt";
+        name = Tt.obj_projectile_bullet_rebar_supermatter.Text;
         icon_state = "rebar_supermatter";
         damage = 0;
         dismemberment = 0;
@@ -3228,8 +3229,8 @@ public partial class obj_projectile_bullet_paperball : obj_projectile_bullet
         range = 10;
         shrapnel_type = null;
         embed_type = null;
-        name = "paper ball";
-        desc = "doink!";
+        name = Tt.obj_projectile_bullet_paperball.Text;
+        desc = Tt.obj_projectile_bullet_paperball__desc.Text;
         damage_type = "brute";
         icon_state = "paperball";
     }
@@ -3242,7 +3243,7 @@ public partial class obj_projectile_bullet_shotgun_slug : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:2
     public obj_projectile_bullet_shotgun_slug()
     {
-        name = "12g shotgun slug";
+        name = Tt.obj_projectile_bullet_shotgun_slug.Text;
         icon_state = "bullet_tracer";
         damage = 25;
         armour_penetration = 30;
@@ -3259,7 +3260,7 @@ public partial class obj_projectile_bullet_shotgun_slug_milspec : obj_projectile
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:11
     public obj_projectile_bullet_shotgun_slug_milspec()
     {
-        name = "12g shotgun milspec slug";
+        name = Tt.obj_projectile_bullet_shotgun_slug_milspec.Text;
         damage = 50;
     }
 }
@@ -3271,7 +3272,7 @@ public partial class obj_projectile_bullet_shotgun_slug_executioner : obj_projec
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:15
     public obj_projectile_bullet_shotgun_slug_executioner()
     {
-        name = "executioner slug";
+        name = Tt.obj_projectile_bullet_shotgun_slug_executioner.Text;
         sharpness = 1;
         wound_bonus = 80;
     }
@@ -3284,7 +3285,7 @@ public partial class obj_projectile_bullet_shotgun_slug_pulverizer : obj_project
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:20
     public obj_projectile_bullet_shotgun_slug_pulverizer()
     {
-        name = "pulverizer slug";
+        name = Tt.obj_projectile_bullet_shotgun_slug_pulverizer.Text;
         sharpness = 0;
         wound_bonus = 80;
     }
@@ -3297,7 +3298,7 @@ public partial class obj_projectile_bullet_shotgun_beanbag : obj_projectile_bull
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:25
     public obj_projectile_bullet_shotgun_beanbag()
     {
-        name = "beanbag slug";
+        name = Tt.obj_projectile_bullet_shotgun_beanbag.Text;
         icon_state = "pellet";
         damage = 10;
         stamina = 55;
@@ -3314,7 +3315,7 @@ public partial class obj_projectile_bullet_shotgun_beanbag_a40mm : obj_projectil
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:34
     public obj_projectile_bullet_shotgun_beanbag_a40mm()
     {
-        name = "rubber puck";
+        name = Tt.obj_projectile_bullet_shotgun_beanbag_a40mm.Text;
         icon_state = "cannonball";
         damage = 10;
         stamina = 80;
@@ -3337,7 +3338,7 @@ public partial class obj_projectile_bullet_shotgun_stunslug : obj_projectile_bul
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:63
     public obj_projectile_bullet_shotgun_stunslug()
     {
-        name = "stunslug";
+        name = Tt.obj_projectile_bullet_shotgun_stunslug.Text;
         damage = 5;
         paralyze = 100;
         stutter = 100;
@@ -3356,7 +3357,7 @@ public partial class obj_projectile_bullet_shotgun_frag12
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:74
     public obj_projectile_bullet_shotgun_frag12()
     {
-        name = "frag12 slug";
+        name = Tt.obj_projectile_bullet_shotgun_frag12.Text;
         icon_state = "bullet_tracer";
         damage = 15;
         paralyze = 10;
@@ -3382,8 +3383,8 @@ public partial class obj_projectile_bullet_shotgun_breaching : obj_projectile_bu
     // tg: code/modules/projectiles/projectile/bullets/shotgun.dm:203
     public obj_projectile_bullet_shotgun_breaching()
     {
-        name = "12g breaching round";
-        desc = "A breaching round designed to destroy airlocks and windows with only a few shots. Ineffective against other targets.";
+        name = Tt.obj_projectile_bullet_shotgun_breaching.Text;
+        desc = Tt.obj_projectile_bullet_shotgun_breaching__desc.Text;
         hitsound = Dm.resource("sound/items/weapons/sonic_jackhammer.ogg");
         damage = 5;
         demolition_mod = 200;
@@ -3397,7 +3398,7 @@ public partial class obj_projectile_bullet_c45 : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:4
     public obj_projectile_bullet_c45()
     {
-        name = ".45 bullet";
+        name = Tt.obj_projectile_bullet_c45.Text;
         damage = 30;
         wound_bonus = -10;
         wound_falloff_tile = -10;
@@ -3411,7 +3412,7 @@ public partial class obj_projectile_bullet_c45_ap : obj_projectile_bullet_c45
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:10
     public obj_projectile_bullet_c45_ap()
     {
-        name = ".45 armor-piercing bullet";
+        name = Tt.obj_projectile_bullet_c45_ap.Text;
         armour_penetration = 50;
     }
 }
@@ -3423,7 +3424,7 @@ public partial class obj_projectile_bullet_c45_hp : obj_projectile_bullet_c45
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:14
     public obj_projectile_bullet_c45_hp()
     {
-        name = ".45 hollow point bullet";
+        name = Tt.obj_projectile_bullet_c45_hp.Text;
         damage = 50;
         weak_against_armour = 1;
     }
@@ -3436,7 +3437,7 @@ public partial class obj_projectile_bullet_c45_reaper : obj_projectile_bullet_c4
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:24
     public obj_projectile_bullet_c45_reaper()
     {
-        name = ".45 reaper pellet";
+        name = Tt.obj_projectile_bullet_c45_reaper.Text;
         icon_state = null;
         damage = 50;
         armour_penetration = 40;
@@ -3464,7 +3465,7 @@ public partial class obj_projectile_bullet_c46x30mm : obj_projectile_bullet
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:46
     public obj_projectile_bullet_c46x30mm()
     {
-        name = "4.6x30mm bullet";
+        name = Tt.obj_projectile_bullet_c46x30mm.Text;
         damage = 20;
         wound_bonus = -5;
         exposed_wound_bonus = 5;
@@ -3479,7 +3480,7 @@ public partial class obj_projectile_bullet_c46x30mm_ap : obj_projectile_bullet_c
     // tg: code/modules/projectiles/projectile/bullets/smg.dm:53
     public obj_projectile_bullet_c46x30mm_ap()
     {
-        name = "4.6x30mm armor-piercing bullet";
+        name = Tt.obj_projectile_bullet_c46x30mm_ap.Text;
         damage = 15;
         armour_penetration = 40;
         embed_type = null;
@@ -3496,7 +3497,7 @@ public partial class obj_projectile_bullet_p50
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:4
     public obj_projectile_bullet_p50()
     {
-        name = ".50 BMG bullet";
+        name = Tt.obj_projectile_bullet_p50.Text;
         speed = 2.5f;
         range = 400;
         damage = 70;
@@ -3515,7 +3516,7 @@ public partial class obj_projectile_bullet_p50_surplus : obj_projectile_bullet_p
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:29
     public obj_projectile_bullet_p50_surplus()
     {
-        name = ".50 BMG surplus bullet";
+        name = Tt.obj_projectile_bullet_p50_surplus.Text;
         armour_penetration = 0;
         paralyze = 0;
         dismemberment = 0;
@@ -3532,7 +3533,7 @@ public partial class obj_projectile_bullet_p50_disruptor
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:36
     public obj_projectile_bullet_p50_disruptor()
     {
-        name = ".50 BMG disruptor bullet";
+        name = Tt.obj_projectile_bullet_p50_disruptor.Text;
         damage_type = "stamina";
         paralyze = 0;
         dismemberment = 0;
@@ -3549,7 +3550,7 @@ public partial class obj_projectile_bullet_p50_incendiary
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:56
     public obj_projectile_bullet_p50_incendiary()
     {
-        name = ".50 BMG incendiary bullet";
+        name = Tt.obj_projectile_bullet_p50_incendiary.Text;
         icon_state = "infernoshot";
         damage_type = "burn";
         paralyze = 0;
@@ -3567,7 +3568,7 @@ public partial class obj_projectile_bullet_p50_penetrator : obj_projectile_bulle
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:75
     public obj_projectile_bullet_p50_penetrator()
     {
-        name = ".50 BMG penetrator round";
+        name = Tt.obj_projectile_bullet_p50_penetrator.Text;
         icon_state = "gauss";
         damage = 60;
         range = 50;
@@ -3588,7 +3589,7 @@ public partial class obj_projectile_bullet_p50_penetrator_shuttle : obj_projecti
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:88
     public obj_projectile_bullet_p50_penetrator_shuttle()
     {
-        name = ".50 BMG aggression dissuasion round";
+        name = Tt.obj_projectile_bullet_p50_penetrator_shuttle.Text;
         icon_state = "gaussstrong";
         damage = 25;
         speed = 3;
@@ -3603,7 +3604,7 @@ public partial class obj_projectile_bullet_p50_marksman : obj_projectile_bullet_
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:95
     public obj_projectile_bullet_p50_marksman()
     {
-        name = ".50 BMG marksman round";
+        name = Tt.obj_projectile_bullet_p50_marksman.Text;
         icon_state = null;
         damage = 50;
         range = 50;
@@ -3642,7 +3643,7 @@ public partial class obj_projectile_bullet_mm20x138
     // tg: code/modules/projectiles/projectile/bullets/sniper.dm:125
     public obj_projectile_bullet_mm20x138()
     {
-        name = "20x138mm bullet";
+        name = Tt.obj_projectile_bullet_mm20x138.Text;
         speed = 3.5f;
         range = 400;
         damage = 400;
@@ -3661,7 +3662,7 @@ public partial class obj_projectile_bullet_honker
     // tg: code/modules/projectiles/projectile/bullets/special.dm:4
     public obj_projectile_bullet_honker()
     {
-        name = "banana";
+        name = Tt.obj_projectile_bullet_honker.Text;
         damage = 0;
         movement_type = 2;
         projectile_piercing = 16777215;
@@ -3694,7 +3695,7 @@ public partial class obj_projectile_bullet_marksman
     // tg: code/modules/projectiles/projectile/bullets/special.dm:46
     public obj_projectile_bullet_marksman()
     {
-        name = "marksman nanoshot";
+        name = Tt.obj_projectile_bullet_marksman.Text;
         icon_state = null;
         hitscan = 1;
         damage = 30;
@@ -3718,7 +3719,7 @@ public partial class obj_projectile_bullet_coin
     // tg: code/modules/projectiles/projectile/bullets/special.dm:81
     public obj_projectile_bullet_coin()
     {
-        name = "marksman coin";
+        name = Tt.obj_projectile_bullet_coin.Text;
         icon_state = "coinshot";
         speed = 0.33f;
         damage = 5;
@@ -3733,7 +3734,7 @@ public partial class obj_projectile_bullet_gyro
     // tg: code/modules/projectiles/projectile/special/rocket.dm:2
     public obj_projectile_bullet_gyro()
     {
-        name = "explosive bolt";
+        name = Tt.obj_projectile_bullet_gyro.Text;
         icon_state = "bolter";
         damage = 50;
         embed_type = null;
@@ -3751,8 +3752,8 @@ public partial class obj_projectile_bullet_rocket
     // tg: code/modules/projectiles/projectile/special/rocket.dm:15
     public obj_projectile_bullet_rocket()
     {
-        name = Dm.text("\\improper HE rocket");
-        desc = "Boom.";
+        name = Tt.obj_projectile_bullet_rocket.Text;
+        desc = Tt.obj_projectile_bullet_rocket__desc.Text;
         icon_state = "missile";
         damage = 50;
         sharpness = 0;
@@ -3769,8 +3770,8 @@ public partial class obj_projectile_bullet_rocket_heap
     // tg: code/modules/projectiles/projectile/special/rocket.dm:60
     public obj_projectile_bullet_rocket_heap()
     {
-        name = Dm.text("\\improper HEAP rocket");
-        desc = "I am become death.";
+        name = Tt.obj_projectile_bullet_rocket_heap.Text;
+        desc = Tt.obj_projectile_bullet_rocket_heap__desc.Text;
         icon_state = "84mm-heap";
         damage = 80;
         armour_penetration = 100;
@@ -3786,8 +3787,8 @@ public partial class obj_projectile_bullet_rocket_weak
     // tg: code/modules/projectiles/projectile/special/rocket.dm:73
     public obj_projectile_bullet_rocket_weak()
     {
-        name = "low-yield rocket";
-        desc = "Boom, but less so.";
+        name = Tt.obj_projectile_bullet_rocket_weak.Text;
+        desc = Tt.obj_projectile_bullet_rocket_weak__desc.Text;
         icon_state = "low_yield_rocket";
         damage = 30;
     }
@@ -3800,8 +3801,8 @@ public partial class obj_projectile_bullet_rocket_srm : obj_projectile_bullet_ro
     // tg: code/modules/projectiles/projectile/special/rocket.dm:90
     public obj_projectile_bullet_rocket_srm()
     {
-        name = "short range missile";
-        desc = "Today's not your day, pal.";
+        name = Tt.obj_projectile_bullet_rocket_srm.Text;
+        desc = Tt.obj_projectile_bullet_rocket_srm__desc.Text;
     }
 }
 
@@ -3812,8 +3813,8 @@ public partial class obj_projectile_bullet_rocket_pep
     // tg: code/modules/projectiles/projectile/special/rocket.dm:103
     public obj_projectile_bullet_rocket_pep()
     {
-        name = "precise explosive missile";
-        desc = "Human friendly, metal unfriendly.";
+        name = Tt.obj_projectile_bullet_rocket_pep.Text;
+        desc = Tt.obj_projectile_bullet_rocket_pep__desc.Text;
         icon_state = "low_yield_rocket";
         damage = 30;
         anti_armour_damage = 80;
@@ -3828,7 +3829,7 @@ public partial class obj_projectile_bullet_rocket_reverse
     // tg: code/modules/projectiles/projectile/special/rocket.dm:133
     public obj_projectile_bullet_rocket_reverse()
     {
-        name = "faulty rocket";
+        name = Tt.obj_projectile_bullet_rocket_reverse.Text;
     }
 }
 
@@ -3841,7 +3842,7 @@ public partial class obj_projectile_bullet_champagne_cork
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:763
     public obj_projectile_bullet_champagne_cork()
     {
-        name = "champagne cork";
+        name = Tt.obj_projectile_bullet_champagne_cork.Text;
         icon = Dm.resource("icons/obj/drinks/drink_effects.dmi");
         icon_state = "champagne_cork";
         hitsound = Dm.resource("sound/items/weapons/genhit.ogg");
@@ -3881,8 +3882,8 @@ public partial class obj_projectile_flaming_slash
     // tg: code/game/objects/items/v8_engine.dm:168
     public obj_projectile_flaming_slash()
     {
-        name = "flaming slash";
-        desc = "Someone is about to cash out.";
+        name = Tt.obj_projectile_flaming_slash.Text;
+        desc = Tt.obj_projectile_flaming_slash__desc.Text;
         icon_state = "flaming_slash";
         damage_type = "burn";
         armor_flag = "melee";
@@ -3902,7 +3903,7 @@ public partial class obj_projectile_soulscythe
     // tg: code/game/objects/items/weaponry/melee/soulscythe.dm:274
     public obj_projectile_soulscythe()
     {
-        name = "soulslash";
+        name = Tt.obj_projectile_soulscythe.Text;
         icon_state = "soulslash";
         armor_flag = "melee";
         damage = 15;
@@ -3919,7 +3920,7 @@ public partial class obj_projectile_blood_worm_spit : obj_projectile
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:245
     public obj_projectile_blood_worm_spit()
     {
-        name = "corrosive blood spit";
+        name = Tt.obj_projectile_blood_worm_spit.Text;
         icon_state = "blood_spit";
         damage_type = "burn";
         armor_flag = "bullet";
@@ -3979,7 +3980,7 @@ public partial class obj_projectile_tentacle
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:351
     public obj_projectile_tentacle()
     {
-        name = "tentacle";
+        name = Tt.obj_projectile_tentacle.Text;
         icon_state = "tentacle_end";
         pass_flags = 1;
         damage = 0;
@@ -3999,7 +4000,7 @@ public partial class obj_projectile_magic
     // tg: code/modules/projectiles/projectile/magic.dm:2
     public obj_projectile_magic()
     {
-        name = "bolt";
+        name = Tt.obj_projectile_magic.Text;
         icon_state = "energy";
         damage = 0;
         damage_type = "oxygen";
@@ -4015,7 +4016,7 @@ public partial class obj_projectile_magic_arcane_barrage : obj_projectile_magic
     // tg: code/modules/projectiles/projectile/magic.dm:200
     public obj_projectile_magic_arcane_barrage()
     {
-        name = "arcane bolt";
+        name = Tt.obj_projectile_magic_arcane_barrage.Text;
         icon_state = "arcane_barrage";
         damage = 20;
         damage_type = "burn";
@@ -4030,7 +4031,7 @@ public partial class obj_projectile_magic_arcane_barrage_blood
     // tg: code/modules/antagonists/cult/cult_items.dm:932
     public obj_projectile_magic_arcane_barrage_blood()
     {
-        name = "blood bolt";
+        name = Tt.obj_projectile_magic_arcane_barrage_blood.Text;
         icon_state = "blood_bolt";
         nondirectional_sprite = 1;
         damage_type = "brute";
@@ -4064,7 +4065,7 @@ public partial class obj_projectile_magic_aoe_rust_wave
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:89
     public obj_projectile_magic_aoe_rust_wave()
     {
-        name = "Patron's Reach";
+        name = Tt.obj_projectile_magic_aoe_rust_wave.Text;
         icon_state = "eldritch_projectile";
         alpha = 180;
         damage = 30;
@@ -4107,7 +4108,7 @@ public partial class obj_projectile_magic_aoe_lightning
     // tg: code/modules/projectiles/projectile/magic.dm:458
     public obj_projectile_magic_aoe_lightning()
     {
-        name = "lightning bolt";
+        name = Tt.obj_projectile_magic_aoe_lightning.Text;
         icon_state = "tesla_projectile";
         damage = 15;
         damage_type = "burn";
@@ -4135,7 +4136,7 @@ public partial class obj_projectile_magic_aoe_magic_missile : obj_projectile_mag
     // tg: code/modules/projectiles/projectile/magic.dm:530
     public obj_projectile_magic_aoe_magic_missile()
     {
-        name = "magic missile";
+        name = Tt.obj_projectile_magic_aoe_magic_missile.Text;
         icon_state = "magicm";
         range = 100;
         speed = 0.2f;
@@ -4168,7 +4169,7 @@ public partial class obj_projectile_magic_aoe_juggernaut
     // tg: code/modules/projectiles/projectile/magic.dm:549
     public obj_projectile_magic_aoe_juggernaut()
     {
-        name = "Gauntlet Echo";
+        name = Tt.obj_projectile_magic_aoe_juggernaut.Text;
         icon_state = "cultfist";
         alpha = 180;
         damage = 30;
@@ -4192,7 +4193,7 @@ public partial class obj_projectile_magic_star_ball
     // tg: code/modules/antagonists/heretic/magic/star_blast.dm:81
     public obj_projectile_magic_star_ball()
     {
-        name = "star ball";
+        name = Tt.obj_projectile_magic_star_ball.Text;
         icon_state = "star_ball";
         damage = 0;
         speed = 0.2f;
@@ -4213,7 +4214,7 @@ public partial class obj_projectile_magic_teleport
     // tg: code/modules/projectiles/projectile/magic.dm:86
     public obj_projectile_magic_teleport()
     {
-        name = "bolt of teleportation";
+        name = Tt.obj_projectile_magic_teleport.Text;
         icon_state = "bluespace";
     }
 }
@@ -4241,7 +4242,7 @@ public partial class obj_projectile_magic_fireball
     // tg: code/modules/projectiles/projectile/magic.dm:493
     public obj_projectile_magic_fireball()
     {
-        name = "bolt of fireball";
+        name = Tt.obj_projectile_magic_fireball.Text;
         icon_state = "fireball";
         damage = 10;
         damage_type = "burn";
@@ -4267,7 +4268,7 @@ public partial class obj_projectile_magic_bald
     // tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:42
     public obj_projectile_magic_bald()
     {
-        name = "bolt of baldness";
+        name = Tt.obj_projectile_magic_bald.Text;
         icon = Dm.resource("icons/obj/cosmetic.dmi");
         icon_state = "razor";
         damage = 5;
@@ -4283,7 +4284,7 @@ public partial class obj_projectile_magic_booze
     // tg: code/modules/projectiles/guns/magic/wands/wand_booze.dm:51
     public obj_projectile_magic_booze()
     {
-        name = "bolt of inebriation";
+        name = Tt.obj_projectile_magic_booze.Text;
         icon_state = "energy";
     }
 }
@@ -4297,7 +4298,7 @@ public partial class obj_projectile_magic_freeze
     // tg: code/modules/projectiles/guns/magic/wands/wand_freeze.dm:42
     public obj_projectile_magic_freeze()
     {
-        name = "bolt of freezing";
+        name = Tt.obj_projectile_magic_freeze.Text;
         icon_state = "ice_1";
     }
 }
@@ -4309,7 +4310,7 @@ public partial class obj_projectile_magic_hallucination
     // tg: code/modules/projectiles/guns/magic/wands/wand_hallucination.dm:66
     public obj_projectile_magic_hallucination()
     {
-        name = "bolt of chaos";
+        name = Tt.obj_projectile_magic_hallucination.Text;
         icon_state = "ice_1";
     }
 }
@@ -4321,7 +4322,7 @@ public partial class obj_projectile_magic_levitate
     // tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:42
     public obj_projectile_magic_levitate()
     {
-        name = "bolt of levitation";
+        name = Tt.obj_projectile_magic_levitate.Text;
         icon_state = "bluespace";
     }
 }
@@ -4333,7 +4334,7 @@ public partial class obj_projectile_magic_pax
     // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:35
     public obj_projectile_magic_pax()
     {
-        name = "bolt of compassion";
+        name = Tt.obj_projectile_magic_pax.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "heart";
     }
@@ -4346,7 +4347,7 @@ public partial class obj_projectile_magic_pizza
     // tg: code/modules/projectiles/guns/magic/wands/wand_pizza.dm:41
     public obj_projectile_magic_pizza()
     {
-        name = "bolt of snacking";
+        name = Tt.obj_projectile_magic_pizza.Text;
         icon = Dm.resource("icons/obj/food/pizza.dmi");
         icon_state = "pizzamargherita";
     }
@@ -4359,7 +4360,7 @@ public partial class obj_projectile_magic_plague
     // tg: code/modules/projectiles/guns/magic/wands/wand_plague.dm:35
     public obj_projectile_magic_plague()
     {
-        name = "pestilent bolt";
+        name = Tt.obj_projectile_magic_plague.Text;
         icon_state = "blastwave";
         damage = 20;
         damage_type = "toxin";
@@ -4373,7 +4374,7 @@ public partial class obj_projectile_magic_prank
     // tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:37
     public obj_projectile_magic_prank()
     {
-        name = "bolt of pratfalls";
+        name = Tt.obj_projectile_magic_prank.Text;
         icon = Dm.resource("icons/obj/food/piecake.dmi");
         icon_state = "pie";
     }
@@ -4388,7 +4389,7 @@ public partial class obj_projectile_magic_rebellion
     // tg: code/modules/projectiles/guns/magic/wands/wand_rebel.dm:34
     public obj_projectile_magic_rebellion()
     {
-        name = "bolt of rebellion";
+        name = Tt.obj_projectile_magic_rebellion.Text;
         icon_state = "soulslash";
         damage = 15;
         damage_type = "brute";
@@ -4402,7 +4403,7 @@ public partial class obj_projectile_magic_repulse
     // tg: code/modules/projectiles/guns/magic/wands/wand_repulse.dm:49
     public obj_projectile_magic_repulse()
     {
-        name = "bolt of repulsion";
+        name = Tt.obj_projectile_magic_repulse.Text;
         icon_state = "blastwave";
     }
 }
@@ -4414,7 +4415,7 @@ public partial class obj_projectile_magic_swap
     // tg: code/modules/projectiles/guns/magic/wands/wand_swap.dm:31
     public obj_projectile_magic_swap()
     {
-        name = "bolt of switching";
+        name = Tt.obj_projectile_magic_swap.Text;
         icon_state = "magicm";
         projectile_phasing = 7;
     }
@@ -4427,7 +4428,7 @@ public partial class obj_projectile_magic_tentacle_staff
     // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:32
     public obj_projectile_magic_tentacle_staff()
     {
-        name = "bolt of binding";
+        name = Tt.obj_projectile_magic_tentacle_staff.Text;
         icon_state = "tentacle_end";
     }
 }
@@ -4439,7 +4440,7 @@ public partial class obj_projectile_magic_zap
     // tg: code/modules/projectiles/guns/magic/wands/wand_zap.dm:36
     public obj_projectile_magic_zap()
     {
-        name = "spark";
+        name = Tt.obj_projectile_magic_zap.Text;
         icon_state = "spark";
         color = "#FFFF00";
         paralyze = 100;
@@ -4462,8 +4463,8 @@ public partial class obj_projectile_magic_midas_round
     // tg: code/modules/projectiles/guns/special/hand_of_midas.dm:126
     public obj_projectile_magic_midas_round()
     {
-        name = "gold pellet";
-        desc = "A typical flintlock ball, save for the fact it's made of cursed Egyptian gold.";
+        name = Tt.obj_projectile_magic_midas_round.Text;
+        desc = Tt.obj_projectile_magic_midas_round__desc.Text;
         damage_type = "brute";
         damage = 10;
         stamina = 20;
@@ -4483,7 +4484,7 @@ public partial class obj_projectile_magic_shrink
     // tg: code/modules/projectiles/projectile/magic.dm:599
     public obj_projectile_magic_shrink()
     {
-        name = "shrink ray";
+        name = Tt.obj_projectile_magic_shrink.Text;
         icon_state = "blue_laser";
         hitsound = Dm.resource("sound/items/weapons/shrink_hit.ogg");
         damage = 0;
@@ -4524,7 +4525,7 @@ public partial class obj_projectile_magic_death
     // tg: code/modules/projectiles/projectile/magic.dm:32
     public obj_projectile_magic_death()
     {
-        name = "bolt of death";
+        name = Tt.obj_projectile_magic_death.Text;
         icon_state = "pulse1_bl";
     }
 }
@@ -4536,7 +4537,7 @@ public partial class obj_projectile_magic_resurrection
     // tg: code/modules/projectiles/projectile/magic.dm:59
     public obj_projectile_magic_resurrection()
     {
-        name = "bolt of resurrection";
+        name = Tt.obj_projectile_magic_resurrection.Text;
         icon_state = "ion";
     }
 }
@@ -4548,7 +4549,7 @@ public partial class obj_projectile_magic_safety
     // tg: code/modules/projectiles/projectile/magic.dm:108
     public obj_projectile_magic_safety()
     {
-        name = "bolt of safety";
+        name = Tt.obj_projectile_magic_safety.Text;
         icon_state = "bluespace";
     }
 }
@@ -4562,7 +4563,7 @@ public partial class obj_projectile_magic_door
     // tg: code/modules/projectiles/projectile/magic.dm:127
     public obj_projectile_magic_door()
     {
-        name = "bolt of door creation";
+        name = Tt.obj_projectile_magic_door.Text;
         icon_state = "energy";
     }
 
@@ -4584,7 +4585,7 @@ public partial class obj_projectile_magic_change
     // tg: code/modules/projectiles/projectile/magic.dm:154
     public obj_projectile_magic_change()
     {
-        name = "bolt of change";
+        name = Tt.obj_projectile_magic_change.Text;
         icon_state = "ice_1";
         damage_type = "burn";
     }
@@ -4597,7 +4598,7 @@ public partial class obj_projectile_magic_animate
     // tg: code/modules/projectiles/projectile/magic.dm:177
     public obj_projectile_magic_animate()
     {
-        name = "bolt of animation";
+        name = Tt.obj_projectile_magic_animate.Text;
         icon_state = "red_1";
         damage_type = "burn";
     }
@@ -4610,7 +4611,7 @@ public partial class obj_projectile_magic_spellblade : obj_projectile_magic
     // tg: code/modules/projectiles/projectile/magic.dm:192
     public obj_projectile_magic_spellblade()
     {
-        name = "blade energy";
+        name = Tt.obj_projectile_magic_spellblade.Text;
         icon_state = "lavastaff";
         damage = 15;
         damage_type = "burn";
@@ -4630,7 +4631,7 @@ public partial class obj_projectile_magic_locker
     // tg: code/modules/projectiles/projectile/magic.dm:208
     public obj_projectile_magic_locker()
     {
-        name = "locker bolt";
+        name = Tt.obj_projectile_magic_locker.Text;
         icon_state = "locker";
     }
 }
@@ -4642,7 +4643,7 @@ public partial class obj_projectile_magic_flying
     // tg: code/modules/projectiles/projectile/magic.dm:297
     public obj_projectile_magic_flying()
     {
-        name = "bolt of flying";
+        name = Tt.obj_projectile_magic_flying.Text;
         icon_state = "flight";
     }
 }
@@ -4654,7 +4655,7 @@ public partial class obj_projectile_magic_bounty
     // tg: code/modules/projectiles/projectile/magic.dm:308
     public obj_projectile_magic_bounty()
     {
-        name = "bolt of bounty";
+        name = Tt.obj_projectile_magic_bounty.Text;
         icon_state = "bounty";
     }
 }
@@ -4666,7 +4667,7 @@ public partial class obj_projectile_magic_antimagic
     // tg: code/modules/projectiles/projectile/magic.dm:318
     public obj_projectile_magic_antimagic()
     {
-        name = "bolt of antimagic";
+        name = Tt.obj_projectile_magic_antimagic.Text;
         icon_state = "antimagic";
     }
 }
@@ -4678,7 +4679,7 @@ public partial class obj_projectile_magic_fetch
     // tg: code/modules/projectiles/projectile/magic.dm:328
     public obj_projectile_magic_fetch()
     {
-        name = "bolt of fetching";
+        name = Tt.obj_projectile_magic_fetch.Text;
         icon_state = "fetch";
     }
 }
@@ -4690,7 +4691,7 @@ public partial class obj_projectile_magic_babel
     // tg: code/modules/projectiles/projectile/magic.dm:339
     public obj_projectile_magic_babel()
     {
-        name = "bolt of babel";
+        name = Tt.obj_projectile_magic_babel.Text;
         icon_state = "babel";
     }
 }
@@ -4702,7 +4703,7 @@ public partial class obj_projectile_magic_necropotence
     // tg: code/modules/projectiles/projectile/magic.dm:350
     public obj_projectile_magic_necropotence()
     {
-        name = "bolt of necropotence";
+        name = Tt.obj_projectile_magic_necropotence.Text;
         icon_state = "necropotence";
     }
 }
@@ -4714,7 +4715,7 @@ public partial class obj_projectile_magic_wipe
     // tg: code/modules/projectiles/projectile/magic.dm:368
     public obj_projectile_magic_wipe()
     {
-        name = "bolt of possession";
+        name = Tt.obj_projectile_magic_wipe.Text;
         icon_state = "wipe";
     }
 }
@@ -4726,7 +4727,7 @@ public partial class obj_projectile_magic_nothing : obj_projectile_magic
     // tg: code/modules/projectiles/projectile/magic.dm:586
     public obj_projectile_magic_nothing()
     {
-        name = "bolt of nothing";
+        name = Tt.obj_projectile_magic_nothing.Text;
     }
 }
 
@@ -4737,8 +4738,8 @@ public partial class obj_projectile_magic_spellcard : obj_projectile_magic
     // tg: code/modules/projectiles/projectile/magic.dm:590
     public obj_projectile_magic_spellcard()
     {
-        name = "enchanted card";
-        desc = "A piece of paper enchanted to give it extreme durability and stiffness, along with a very hot burn to anyone unfortunate enough to get hit by a charged one.";
+        name = Tt.obj_projectile_magic_spellcard.Text;
+        desc = Tt.obj_projectile_magic_spellcard__desc.Text;
         icon_state = "spellcard";
         damage_type = "burn";
         damage = 2;
@@ -4753,7 +4754,7 @@ public partial class obj_projectile_magic_bloodchill
     // tg: code/modules/research/xenobiology/crossbreeding/_weapons.dm:128
     public obj_projectile_magic_bloodchill()
     {
-        name = "blood ball";
+        name = Tt.obj_projectile_magic_bloodchill.Text;
         icon_state = "pulse0_bl";
         hitsound = Dm.resource("sound/effects/splat.ogg");
     }
@@ -4768,7 +4769,7 @@ public partial class obj_projectile_floating_blade
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:101
     public obj_projectile_floating_blade()
     {
-        name = "blade";
+        name = Tt.obj_projectile_floating_blade.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "dio_knife";
         speed = 0.5f;
@@ -4787,7 +4788,7 @@ public partial class obj_projectile_floating_blade_haunted : obj_projectile_floa
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:136
     public obj_projectile_floating_blade_haunted()
     {
-        name = "ritual blade";
+        name = Tt.obj_projectile_floating_blade_haunted.Text;
         icon = Dm.resource("icons/obj/weapons/khopesh.dmi");
         icon_state = "render";
         damage = 35;
@@ -4806,7 +4807,7 @@ public partial class obj_projectile_moon_parade
     // tg: code/modules/antagonists/heretic/magic/moon_parade.dm:25
     public obj_projectile_moon_parade()
     {
-        name = "Lunar parade";
+        name = Tt.obj_projectile_moon_parade.Text;
         icon_state = "lunar_parade";
         damage = 0;
         damage_type = "burn";
@@ -4835,7 +4836,7 @@ public partial class obj_projectile_fishing_cast
     // tg: code/modules/fishing/fishing_rod.dm:839
     public obj_projectile_fishing_cast()
     {
-        name = "fishing hook";
+        name = Tt.obj_projectile_fishing_cast.Text;
         icon = Dm.resource("icons/obj/fishing.dmi");
         icon_state = "hook";
         damage = 0;
@@ -4865,7 +4866,7 @@ public partial class obj_projectile_hallucination
     // tg: code/modules/hallucination/stray_bullet.dm:28
     public obj_projectile_hallucination()
     {
-        name = "bullet";
+        name = Tt.obj_projectile_hallucination.Text;
         icon = null;
         icon_state = null;
         hitsound = "";
@@ -4885,7 +4886,7 @@ public partial class obj_projectile_hallucination_bullet
     // tg: code/modules/hallucination/stray_bullet.dm:188
     public obj_projectile_hallucination_bullet()
     {
-        name = "bullet";
+        name = Tt.obj_projectile_hallucination_bullet.Text;
         hal_icon_state = "bullet";
         hal_fire_sound = "gunshot";
         hal_hitsound = Dm.resource("sound/items/weapons/pierce.ogg");
@@ -4904,7 +4905,7 @@ public partial class obj_projectile_hallucination_laser
     // tg: code/modules/hallucination/stray_bullet.dm:202
     public obj_projectile_hallucination_laser()
     {
-        name = "laser";
+        name = Tt.obj_projectile_hallucination_laser.Text;
         damage_type = "burn";
         hal_icon_state = "laser";
         hal_fire_sound = Dm.resource("sound/items/weapons/laser.ogg");
@@ -4928,7 +4929,7 @@ public partial class obj_projectile_hallucination_disabler
     // tg: code/modules/hallucination/stray_bullet.dm:223
     public obj_projectile_hallucination_disabler()
     {
-        name = "disabler beam";
+        name = Tt.obj_projectile_hallucination_disabler.Text;
         damage_type = "stamina";
         hal_icon_state = "omnilaser";
         hal_fire_sound = Dm.resource("sound/items/weapons/taser2.ogg");
@@ -4951,7 +4952,7 @@ public partial class obj_projectile_hallucination_ebow
     // tg: code/modules/hallucination/stray_bullet.dm:242
     public obj_projectile_hallucination_ebow()
     {
-        name = "bolt";
+        name = Tt.obj_projectile_hallucination_ebow.Text;
         damage_type = "toxin";
         hal_icon_state = "cbbolt";
         hal_fire_sound = Dm.resource("sound/items/weapons/genhit.ogg");
@@ -4969,7 +4970,7 @@ public partial class obj_projectile_hallucination_change
     // tg: code/modules/hallucination/stray_bullet.dm:258
     public obj_projectile_hallucination_change()
     {
-        name = "bolt of change";
+        name = Tt.obj_projectile_hallucination_change.Text;
         damage_type = "burn";
         hal_icon_state = "ice_1";
         hal_fire_sound = Dm.resource("sound/effects/magic/staff_change.ogg");
@@ -4987,7 +4988,7 @@ public partial class obj_projectile_hallucination_death
     // tg: code/modules/hallucination/stray_bullet.dm:280
     public obj_projectile_hallucination_death()
     {
-        name = "bolt of death";
+        name = Tt.obj_projectile_hallucination_death.Text;
         damage_type = "burn";
         hal_icon_state = "pulse1_bl";
         hal_fire_sound = Dm.resource("sound/effects/magic/wandodeath.ogg");
@@ -5005,7 +5006,7 @@ public partial class obj_projectile_baby_watcher_blast
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:262
     public obj_projectile_baby_watcher_blast()
     {
-        name = "hatchling beam";
+        name = Tt.obj_projectile_baby_watcher_blast.Text;
         icon_state = "ice_2";
         damage = 10;
         damage_type = "brute";
@@ -5020,7 +5021,7 @@ public partial class obj_projectile_grapple_hook : obj_projectile
     // tg: code/modules/mining/equipment/grapple_gun.dm:178
     public obj_projectile_grapple_hook()
     {
-        name = "grapple hook";
+        name = Tt.obj_projectile_grapple_hook.Text;
         icon_state = "grapple_hook";
         damage = 0;
         range = 9;
@@ -5041,7 +5042,7 @@ public partial class obj_projectile_destabilizer
     // tg: code/modules/mining/equipment/kinetic_crusher/kinetic_crusher.dm:295
     public obj_projectile_destabilizer()
     {
-        name = "destabilizing force";
+        name = Tt.obj_projectile_destabilizer.Text;
         damage = 0;
         damage_type = "brute";
         armor_flag = "bomb";
@@ -5057,7 +5058,7 @@ public partial class obj_projectile_bileworm_acid
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_fauna.dm:264
     public obj_projectile_bileworm_acid()
     {
-        name = "acidic bile";
+        name = Tt.obj_projectile_bileworm_acid.Text;
         damage = 20;
         speed = 0.5f;
         range = 20;
@@ -5080,7 +5081,7 @@ public partial class obj_projectile_dagger
     // tg: code/modules/mining/lavaland/cain_and_abel/dagger_effects.dm:33
     public obj_projectile_dagger()
     {
-        name = "Cain";
+        name = Tt.obj_projectile_dagger.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "cain_abel_attack";
         damage = 10;
@@ -5123,7 +5124,7 @@ public partial class obj_projectile_dagger_wisp
     // tg: code/modules/mining/lavaland/cain_and_abel/dagger_effects.dm:194
     public obj_projectile_dagger_wisp()
     {
-        name = "dagger wisp";
+        name = Tt.obj_projectile_dagger_wisp.Text;
         damage = 25;
         armor_flag = "bomb";
         light_power = 2;
@@ -5145,7 +5146,7 @@ public partial class obj_projectile_kinetic
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:203
     public obj_projectile_kinetic()
     {
-        name = "kinetic force";
+        name = Tt.obj_projectile_kinetic.Text;
         icon_state = null;
         damage = 40;
         damage_type = "brute";
@@ -5187,7 +5188,7 @@ public partial class obj_projectile_guardian : obj_projectile
     // tg: code/modules/mob/living/basic/guardian/guardian_types/ranged.dm:217
     public obj_projectile_guardian()
     {
-        name = "crystal spray";
+        name = Tt.obj_projectile_guardian.Text;
         icon_state = "guardian";
         damage = 5;
         damage_type = "brute";
@@ -5204,7 +5205,7 @@ public partial class obj_projectile_temp
     // tg: code/modules/projectiles/projectile/special/temperature.dm:2
     public obj_projectile_temp()
     {
-        name = "freeze beam";
+        name = Tt.obj_projectile_temp.Text;
         icon_state = "ice_2";
         damage = 0;
         damage_type = "burn";
@@ -5219,7 +5220,7 @@ public partial class obj_projectile_temp_ice_demon : obj_projectile_temp
     // tg: code/modules/mob/living/basic/icemoon/ice_demon/ice_demon_abilities.dm:2
     public obj_projectile_temp_ice_demon()
     {
-        name = "ice blast";
+        name = Tt.obj_projectile_temp_ice_demon.Text;
         icon_state = "ice_2";
         damage = 5;
         damage_type = "burn";
@@ -5236,7 +5237,7 @@ public partial class obj_projectile_temp_watcher
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_projectiles.dm:3
     public obj_projectile_temp_watcher()
     {
-        name = "chilling blast";
+        name = Tt.obj_projectile_temp_watcher.Text;
         icon_state = "ice_2";
         damage = 10;
         damage_type = "burn";
@@ -5252,7 +5253,7 @@ public partial class obj_projectile_temp_watcher_magma_wing
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_projectiles.dm:26
     public obj_projectile_temp_watcher_magma_wing()
     {
-        name = "scorching blast";
+        name = Tt.obj_projectile_temp_watcher_magma_wing.Text;
         icon_state = "lava";
         damage = 5;
         temperature = 200;
@@ -5266,7 +5267,7 @@ public partial class obj_projectile_temp_watcher_ice_wing
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_projectiles.dm:37
     public obj_projectile_temp_watcher_ice_wing()
     {
-        name = "freezing blast";
+        name = Tt.obj_projectile_temp_watcher_ice_wing.Text;
         damage = 5;
     }
 }
@@ -5278,7 +5279,7 @@ public partial class obj_projectile_temp_earth_bolt : obj_projectile_temp
     // tg: code/modules/mob/living/basic/ruin_defender/dark_wizard.dm:69
     public obj_projectile_temp_earth_bolt()
     {
-        name = "earth bolt";
+        name = Tt.obj_projectile_temp_earth_bolt.Text;
         icon_state = "declone";
         damage = 4;
         damage_type = "burn";
@@ -5294,7 +5295,7 @@ public partial class obj_projectile_temp_chill : obj_projectile_temp
     // tg: code/modules/projectiles/projectile/magic.dm:578
     public obj_projectile_temp_chill()
     {
-        name = "bolt of chills";
+        name = Tt.obj_projectile_temp_chill.Text;
         icon_state = "ice_2";
         damage_type = "burn";
         armour_penetration = 100;
@@ -5309,7 +5310,7 @@ public partial class obj_projectile_temp_hot
     // tg: code/modules/projectiles/projectile/special/temperature.dm:35
     public obj_projectile_temp_hot()
     {
-        name = "heat beam";
+        name = Tt.obj_projectile_temp_hot.Text;
         icon_state = "lava";
         temperature = 100;
     }
@@ -5322,7 +5323,7 @@ public partial class obj_projectile_temp_cryo
     // tg: code/modules/projectiles/projectile/special/temperature.dm:47
     public obj_projectile_temp_cryo()
     {
-        name = "cryo beam";
+        name = Tt.obj_projectile_temp_cryo.Text;
         range = 9;
         temperature = -350;
     }
@@ -5335,7 +5336,7 @@ public partial class obj_projectile_temp_pyro
     // tg: code/modules/projectiles/projectile/special/temperature.dm:66
     public obj_projectile_temp_pyro()
     {
-        name = "hot beam";
+        name = Tt.obj_projectile_temp_pyro.Text;
         icon_state = "firebeam";
         range = 9;
         temperature = 350;
@@ -5349,7 +5350,7 @@ public partial class obj_projectile_leaper
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:16
     public obj_projectile_leaper()
     {
-        name = "leaper bubble";
+        name = Tt.obj_projectile_leaper.Text;
         icon_state = "leaper";
         paralyze = 50;
         damage = 0;
@@ -5367,7 +5368,7 @@ public partial class obj_projectile_mega_arachnid
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:16
     public obj_projectile_mega_arachnid()
     {
-        name = "flesh snare";
+        name = Tt.obj_projectile_mega_arachnid.Text;
         icon_state = "tentacle_end";
         damage = 0;
     }
@@ -5380,7 +5381,7 @@ public partial class obj_projectile_seedling
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:2
     public obj_projectile_seedling()
     {
-        name = "solar energy";
+        name = Tt.obj_projectile_seedling.Text;
         icon_state = "seedling";
         damage = 10;
         damage_type = "burn";
@@ -5401,7 +5402,7 @@ public partial class obj_projectile_basilisk_hot : obj_projectile
     // tg: code/modules/mob/living/basic/lavaland/basilisk/basilisk_overheat.dm:74
     public obj_projectile_basilisk_hot()
     {
-        name = "energy blast";
+        name = Tt.obj_projectile_basilisk_hot.Text;
         icon_state = "chronobolt";
         damage = 40;
         damage_type = "brute";
@@ -5421,7 +5422,7 @@ public partial class obj_projectile_tentacle_lash
     // tg: code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:55
     public obj_projectile_tentacle_lash()
     {
-        name = "tentacle spike";
+        name = Tt.obj_projectile_tentacle_lash.Text;
         icon_state = "tentacle_spike";
         pass_flags = 1;
         damage = 10;
@@ -5479,7 +5480,7 @@ public partial class obj_projectile_globule : obj_projectile
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:391
     public obj_projectile_globule()
     {
-        name = "mending globule";
+        name = Tt.obj_projectile_globule.Text;
         icon_state = "glob_projectile";
         shrapnel_type = typeof(obj_item_mending_globule);
         embed_type = typeof(datum_embedding_mending_globule);
@@ -5496,7 +5497,7 @@ public partial class obj_projectile_colossus
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/colossus.dm:183
     public obj_projectile_colossus()
     {
-        name = "death bolt";
+        name = Tt.obj_projectile_colossus.Text;
         icon_state = "chronobolt";
         damage = 25;
         armour_penetration = 100;
@@ -5514,7 +5515,7 @@ public partial class obj_projectile_colossus_frost_orb
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:197
     public obj_projectile_colossus_frost_orb()
     {
-        name = "frost orb";
+        name = Tt.obj_projectile_colossus_frost_orb.Text;
         icon_state = "ice_1";
         damage = 20;
         armour_penetration = 100;
@@ -5532,7 +5533,7 @@ public partial class obj_projectile_colossus_snowball : obj_projectile_colossus
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:212
     public obj_projectile_colossus_snowball()
     {
-        name = "machine-gun snowball";
+        name = Tt.obj_projectile_colossus_snowball.Text;
         icon_state = "nuclear_particle";
         damage = 5;
         armour_penetration = 100;
@@ -5550,7 +5551,7 @@ public partial class obj_projectile_colossus_ice_blast
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:222
     public obj_projectile_colossus_ice_blast()
     {
-        name = "ice blast";
+        name = Tt.obj_projectile_colossus_ice_blast.Text;
         icon_state = "ice_2";
         damage = 15;
         armour_penetration = 100;
@@ -5570,7 +5571,7 @@ public partial class obj_projectile_colossus_wendigo_shockwave
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/wendigo.dm:200
     public obj_projectile_colossus_wendigo_shockwave()
     {
-        name = "wendigo shockwave";
+        name = Tt.obj_projectile_colossus_wendigo_shockwave.Text;
         speed = 0.5f;
     }
 }
@@ -5616,7 +5617,7 @@ public partial class obj_projectile_herald
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:228
     public obj_projectile_herald()
     {
-        name = "death bolt";
+        name = Tt.obj_projectile_herald.Text;
         icon_state = "chronobolt";
         damage = 20;
         armour_penetration = 60;
@@ -5633,7 +5634,7 @@ public partial class obj_projectile_herald_teleshot
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:252
     public obj_projectile_herald_teleshot()
     {
-        name = "golden bolt";
+        name = Tt.obj_projectile_herald_teleshot.Text;
         damage = 0;
         color = "#ffff66";
     }
@@ -5650,7 +5651,7 @@ public partial class obj_projectile_tether
     // tg: code/modules/mod/modules/modules_engineering.dm:170
     public obj_projectile_tether()
     {
-        name = "tether";
+        name = Tt.obj_projectile_tether.Text;
         icon_state = "tether_projectile";
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_modules.dmi");
         damage = 0;
@@ -5673,7 +5674,7 @@ public partial class obj_projectile_organ
     // tg: code/modules/mod/modules/modules_medical.dm:180
     public obj_projectile_organ()
     {
-        name = "organ";
+        name = Tt.obj_projectile_organ.Text;
         damage = 0;
         hitsound = Dm.resource("sound/effects/blob/attackblob.ogg");
         hitsound_wall = Dm.resource("sound/effects/blob/attackblob.ogg");
@@ -5690,7 +5691,7 @@ public partial class obj_projectile_energy_net
     // tg: code/modules/mod/modules/modules_ninja.dm:868
     public obj_projectile_energy_net()
     {
-        name = "energy net";
+        name = Tt.obj_projectile_energy_net.Text;
         icon_state = "net_projectile";
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_modules.dmi");
         damage = 0;
@@ -5707,7 +5708,7 @@ public partial class obj_projectile_energy : obj_projectile
     // tg: code/modules/projectiles/projectile/energy/_energy.dm:2
     public obj_projectile_energy()
     {
-        name = "energy";
+        name = Tt.obj_projectile_energy.Text;
         icon_state = "spark";
         damage = 0;
         damage_type = "burn";
@@ -5726,7 +5727,7 @@ public partial class obj_projectile_energy_chrono_beam
     // tg: code/modules/mod/modules/modules_timeline.dm:297
     public obj_projectile_energy_chrono_beam()
     {
-        name = "eradication beam";
+        name = Tt.obj_projectile_energy_chrono_beam.Text;
         icon_state = "chronobolt";
         range = 3;
     }
@@ -5741,7 +5742,7 @@ public partial class obj_projectile_energy_duel
     // tg: code/modules/projectiles/guns/energy/dueling.dm:315
     public obj_projectile_energy_duel()
     {
-        name = "dueling beam";
+        name = Tt.obj_projectile_energy_duel.Text;
         icon_state = "declone";
         reflectable = 0;
     }
@@ -5758,7 +5759,7 @@ public partial class obj_projectile_energy_bolt : obj_projectile_energy
     // tg: code/modules/projectiles/projectile/energy/ebow.dm:2
     public obj_projectile_energy_bolt()
     {
-        name = "bolt";
+        name = Tt.obj_projectile_energy_bolt.Text;
         icon_state = "cbbolt";
         damage = 15;
         damage_type = "toxin";
@@ -5776,7 +5777,7 @@ public partial class obj_projectile_energy_bolt_halloween : obj_projectile_energ
     // tg: code/modules/projectiles/projectile/energy/ebow.dm:12
     public obj_projectile_energy_bolt_halloween()
     {
-        name = "candy corn";
+        name = Tt.obj_projectile_energy_bolt_halloween.Text;
         icon_state = "candy_corn";
         icon = Dm.resource("icons/obj/food/food.dmi");
     }
@@ -5800,7 +5801,7 @@ public partial class obj_projectile_energy_snare
     // tg: code/modules/projectiles/projectile/energy/net_snare.dm:2
     public obj_projectile_energy_snare()
     {
-        name = "energy snare";
+        name = Tt.obj_projectile_energy_snare.Text;
         icon_state = "e_netting";
         damage = 30;
         damage_type = "stamina";
@@ -5816,7 +5817,7 @@ public partial class obj_projectile_energy_dart : obj_projectile_energy
     // tg: code/modules/projectiles/projectile/energy/ninja.dm:2
     public obj_projectile_energy_dart()
     {
-        name = "dart";
+        name = Tt.obj_projectile_energy_dart.Text;
         icon_state = "toxin";
         damage = 5;
         damage_type = "toxin";
@@ -5832,7 +5833,7 @@ public partial class obj_projectile_energy_nuclear_particle
     // tg: code/modules/projectiles/projectile/energy/nuclear_particle.dm:3
     public obj_projectile_energy_nuclear_particle()
     {
-        name = "nuclear particle";
+        name = Tt.obj_projectile_energy_nuclear_particle.Text;
         icon_state = "nuclear_particle";
         pass_flags = 7;
         armor_flag = "energy";
@@ -5851,7 +5852,7 @@ public partial class obj_projectile_energy_photon
     // tg: code/modules/projectiles/projectile/energy/photon.dm:4
     public obj_projectile_energy_photon()
     {
-        name = "photon bolt";
+        name = Tt.obj_projectile_energy_photon.Text;
         icon_state = "solarflare";
         damage_type = "stamina";
         armor_flag = "energy";
@@ -5876,7 +5877,7 @@ public partial class obj_projectile_energy_radiation
     // tg: code/modules/projectiles/projectile/energy/radiation.dm:2
     public obj_projectile_energy_radiation()
     {
-        name = "radiation beam";
+        name = Tt.obj_projectile_energy_radiation.Text;
         icon_state = "declone";
         damage = 20;
         damage_type = "toxin";
@@ -5907,7 +5908,7 @@ public partial class obj_projectile_energy_electrode
     // tg: code/modules/projectiles/projectile/energy/stun.dm:2
     public obj_projectile_energy_electrode()
     {
-        name = "electrode";
+        name = Tt.obj_projectile_energy_electrode.Text;
         icon_state = "spark";
         color = "#FFFF00";
         hitsound = Dm.resource("sound/items/weapons/taserhit.ogg");
@@ -5941,7 +5942,7 @@ public partial class obj_projectile_energy_tesla
     // tg: code/modules/projectiles/projectile/energy/tesla.dm:2
     public obj_projectile_energy_tesla()
     {
-        name = "tesla bolt";
+        name = Tt.obj_projectile_energy_tesla.Text;
         icon_state = "tesla_projectile";
         impact_effect_type = typeof(obj_effect_temp_visual_impact_effect_blue_laser);
         damage = 10;
@@ -5955,7 +5956,7 @@ public partial class obj_projectile_energy_tesla_revolver : obj_projectile_energ
     // tg: code/modules/projectiles/projectile/energy/tesla.dm:21
     public obj_projectile_energy_tesla_revolver()
     {
-        name = "energy orb";
+        name = Tt.obj_projectile_energy_tesla_revolver.Text;
     }
 }
 
@@ -5966,7 +5967,7 @@ public partial class obj_projectile_energy_tesla_cannon : obj_projectile_energy_
     // tg: code/modules/projectiles/projectile/energy/tesla.dm:24
     public obj_projectile_energy_tesla_cannon()
     {
-        name = "tesla orb";
+        name = Tt.obj_projectile_energy_tesla_cannon.Text;
         power = 20000;
         damage = 15;
     }
@@ -5981,7 +5982,7 @@ public partial class obj_projectile_energy_tesla_cannon__2 : obj_projectile_ener
     // tg: code/modules/projectiles/projectile/energy/tesla.dm:29
     public obj_projectile_energy_tesla_cannon__2()
     {
-        name = "tesla bolt";
+        name = Tt.obj_projectile_energy_tesla_cannon__2.Text;
         icon_state = null;
         hitscan = 1;
         impact_effect_type = null;
@@ -5996,7 +5997,7 @@ public partial class obj_projectile_energy_inferno
     // tg: code/modules/projectiles/projectile/energy/thermal.dm:2
     public obj_projectile_energy_inferno()
     {
-        name = "molten nanite bullet";
+        name = Tt.obj_projectile_energy_inferno.Text;
         icon_state = "infernoshot";
         damage = 20;
         damage_type = "burn";
@@ -6016,7 +6017,7 @@ public partial class obj_projectile_energy_cryo
     // tg: code/modules/projectiles/projectile/energy/thermal.dm:30
     public obj_projectile_energy_cryo()
     {
-        name = "frozen nanite bullet";
+        name = Tt.obj_projectile_energy_cryo.Text;
         icon_state = "cryoshot";
         damage = 20;
         damage_type = "brute";
@@ -6049,7 +6050,7 @@ public partial class obj_projectile_energy_flora_mut
     // tg: code/modules/projectiles/projectile/special/floral.dm:26
     public obj_projectile_energy_flora_mut()
     {
-        name = "alpha somatoray";
+        name = Tt.obj_projectile_energy_flora_mut.Text;
         icon_state = "energy";
     }
 }
@@ -6061,7 +6062,7 @@ public partial class obj_projectile_energy_flora_yield
     // tg: code/modules/projectiles/projectile/special/floral.dm:53
     public obj_projectile_energy_flora_yield()
     {
-        name = "beta somatoray";
+        name = Tt.obj_projectile_energy_flora_yield.Text;
         icon_state = "energy2";
     }
 }
@@ -6073,7 +6074,7 @@ public partial class obj_projectile_energy_flora_evolution
     // tg: code/modules/projectiles/projectile/special/floral.dm:60
     public obj_projectile_energy_flora_evolution()
     {
-        name = "gamma somatoray";
+        name = Tt.obj_projectile_energy_flora_evolution.Text;
         icon_state = "energy3";
     }
 }
@@ -6087,7 +6088,7 @@ public partial class obj_projectile_energy_fisher
     // tg: code/modules/projectiles/projectile/special/saboteur.dm:8
     public obj_projectile_energy_fisher()
     {
-        name = "attenuated kinetic force";
+        name = Tt.obj_projectile_energy_fisher.Text;
         icon_state = null;
         damage = 0;
         damage_type = "brute";
@@ -6119,7 +6120,7 @@ public partial class obj_projectile_energy_wiremod_gun : obj_projectile_energy
     // tg: code/modules/wiremod/shell/gun.dm:28
     public obj_projectile_energy_wiremod_gun()
     {
-        name = "scanning beam";
+        name = Tt.obj_projectile_energy_wiremod_gun.Text;
         icon_state = "energy";
         damage = 0;
         range = 7;
@@ -6138,7 +6139,7 @@ public partial class obj_projectile_blastwave
     // tg: code/modules/projectiles/guns/special/blastcannon.dm:288
     public obj_projectile_blastwave()
     {
-        name = "blast wave";
+        name = Tt.obj_projectile_blastwave.Text;
         icon_state = "blastwave";
         damage = 0;
         armor_flag = "bomb";
@@ -6157,7 +6158,7 @@ public partial class obj_projectile_hook
     // tg: code/modules/projectiles/guns/special/meat_hook.dm:56
     public obj_projectile_hook()
     {
-        name = "hook";
+        name = Tt.obj_projectile_hook.Text;
         icon_state = "hook";
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         pass_flags = 1;
@@ -6191,7 +6192,7 @@ public partial class obj_projectile_curse_hand
     // tg: code/modules/projectiles/projectile/special/curse.dm:5
     public obj_projectile_curse_hand()
     {
-        name = "curse hand";
+        name = Tt.obj_projectile_curse_hand.Text;
         icon_state = "cursehand0";
         base_icon_state = "cursehand";
         hitsound = Dm.resource("sound/effects/curse/curse4.ogg");
@@ -6211,7 +6212,7 @@ public partial class obj_projectile_curse_hand_hel : obj_projectile_curse_hand
     // tg: code/modules/projectiles/projectile/special/curse.dm:69
     public obj_projectile_curse_hand_hel()
     {
-        name = "Hel's grasp";
+        name = Tt.obj_projectile_curse_hand_hel.Text;
         damage = 5;
         paralyze = 0;
         speed = 1;
@@ -6231,7 +6232,7 @@ public partial class obj_projectile_gravityrepulse
     // tg: code/modules/projectiles/projectile/special/gravity.dm:2
     public obj_projectile_gravityrepulse()
     {
-        name = "repulsion bolt";
+        name = Tt.obj_projectile_gravityrepulse.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "chronofield";
         hitsound = Dm.resource("sound/items/weapons/wave.ogg");
@@ -6259,7 +6260,7 @@ public partial class obj_projectile_gravityattract
     // tg: code/modules/projectiles/projectile/special/gravity.dm:36
     public obj_projectile_gravityattract()
     {
-        name = "attraction bolt";
+        name = Tt.obj_projectile_gravityattract.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "chronofield";
         hitsound = Dm.resource("sound/items/weapons/wave.ogg");
@@ -6287,7 +6288,7 @@ public partial class obj_projectile_gravitychaos
     // tg: code/modules/projectiles/projectile/special/gravity.dm:69
     public obj_projectile_gravitychaos()
     {
-        name = "gravitational blast";
+        name = Tt.obj_projectile_gravitychaos.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "chronofield";
         hitsound = Dm.resource("sound/items/weapons/wave.ogg");
@@ -6313,7 +6314,7 @@ public partial class obj_projectile_ion
     // tg: code/modules/projectiles/projectile/special/ion.dm:2
     public obj_projectile_ion()
     {
-        name = "ion bolt";
+        name = Tt.obj_projectile_ion.Text;
         icon_state = "ion";
         damage = 0;
         damage_type = "burn";
@@ -6340,7 +6341,7 @@ public partial class obj_projectile_meteor
     // tg: code/modules/projectiles/projectile/special/meteor.dm:2
     public obj_projectile_meteor()
     {
-        name = "meteor";
+        name = Tt.obj_projectile_meteor.Text;
         icon = Dm.resource("icons/obj/meteor.dmi");
         icon_state = "small1";
         damage = 90;
@@ -6363,7 +6364,7 @@ public partial class obj_projectile_plasma
     // tg: code/modules/projectiles/projectile/special/plasma.dm:2
     public obj_projectile_plasma()
     {
-        name = "plasma blast";
+        name = Tt.obj_projectile_plasma.Text;
         icon_state = "plasmacutter";
         damage_type = "burn";
         armor_flag = "energy";
@@ -6410,7 +6411,7 @@ public partial class obj_projectile_plasma_turret : obj_projectile_plasma
     // tg: code/modules/projectiles/projectile/special/plasma.dm:41
     public obj_projectile_plasma_turret()
     {
-        name = "plasma beam";
+        name = Tt.obj_projectile_plasma_turret.Text;
         damage = 24;
         range = 7;
         pass_flags = 7;
@@ -6424,7 +6425,7 @@ public partial class obj_projectile_neurotoxin
     // tg: code/modules/projectiles/projectile/special/spit.dm:2
     public obj_projectile_neurotoxin()
     {
-        name = "neurotoxin spit";
+        name = Tt.obj_projectile_neurotoxin.Text;
         icon_state = "neurotoxin";
         damage = 65;
         damage_type = "stamina";
@@ -6453,7 +6454,7 @@ public partial class obj_projectile_ink_spit
     // tg: code/modules/projectiles/projectile/special/spit.dm:20
     public obj_projectile_ink_spit()
     {
-        name = "ink spit";
+        name = Tt.obj_projectile_ink_spit.Text;
         icon_state = "ink_spit";
         damage = 5;
         damage_type = "stamina";

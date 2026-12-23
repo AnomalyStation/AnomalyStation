@@ -1,6 +1,4 @@
 # machine draft
-text = { $a1 }\Roman{ $a2 }
-# machine draft
 extremely-light = очень лёгкий
 # machine draft
 very-light = очень лёгкий

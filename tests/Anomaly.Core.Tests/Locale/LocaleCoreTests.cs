@@ -3,36 +3,9 @@ using Xunit;
 
 namespace Anomaly.Core.Tests.Locale;
 
-/// <summary>The language-neutral locale core: PO files, name forms, plural rules and translated templates.</summary>
+/// <summary>The language-neutral locale core: PO files, a language's folder, and the forms of names in its messages.</summary>
 public class LocaleCoreTests
 {
-    const string RussianPlural = "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);";
-
-    static LocaleData Russian()
-    {
-        var lang = new LocaleData { Code = "ru" };
-        lang.ReadLanguage("name = \"Русский\"\nplural = \"" + RussianPlural + "\"\ngenders = \"male female neuter plural\"\n");
-        lang.AddNames(NamesFile.Parse("""
-            ["crowbar"]
-            nominative = "лом"
-            genitive = "лома"
-            accusative = "лом"
-            instrumental = "ломом"
-            gender = "male"
-
-            ["airlock"]
-            nominative = "шлюз"
-            accusative = "шлюз"
-            gender = "male"
-
-            ["'Asimov' Core AI Module"]
-            nominative = "плата \"Азимов\""
-            accusative = "плату \"Азимов\""
-            gender = "female"
-            """));
-        return lang;
-    }
-
     [Fact]
     public void PoFile_ReadsEntriesFlagsAndMultilineText()
     {
@@ -82,60 +55,14 @@ public class LocaleCoreTests
         Assert.Equal(po.Header, again.Header);
     }
 
-    [Theory]
-    [InlineData(1, 0), InlineData(21, 0), InlineData(2, 1), InlineData(4, 1), InlineData(22, 1)]
-    [InlineData(0, 2), InlineData(5, 2), InlineData(11, 2), InlineData(12, 2), InlineData(14, 2), InlineData(111, 2), InlineData(100, 2)]
-    public void PluralRule_Russian(int n, int form) => Assert.Equal(form, new PluralRule(RussianPlural).Index(n));
-
     [Fact]
-    public void PluralRule_OtherLanguagesAreData()
+    public void Text_CapitalizesTheEntryOfTheSameTextWithoutACapital()
     {
-        Assert.Equal(0, new PluralRule(PluralRule.OneOther).Index(1));
-        Assert.Equal(1, new PluralRule(PluralRule.OneOther).Index(0));
-        var none = new PluralRule("nplurals=1; plural=0;");                    // Japanese, Chinese
-        Assert.Equal(0, none.Index(7));
-        var french = new PluralRule("nplurals=2; plural=(n > 1);");
-        Assert.Equal(0, french.Index(0));
-        Assert.Equal(1, french.Index(2));
-        var polish = new PluralRule("nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);");
-        Assert.Equal(1, polish.Index(23));
-        Assert.Equal(2, polish.Index(25));
-        Assert.Throws<FormatException>(() => new PluralRule("nplurals=2; plural=(n +);"));
-    }
-
-    [Fact]
-    public void Names_FormsByPrefixAndFallback()
-    {
-        LocaleData lang = Russian();
-        NameForms crowbar = lang.NameOf("crowbar");
-        Assert.Equal("ломом", crowbar.Form("ins"));
-        Assert.Equal("лома", crowbar.Form("genitive"));
-        Assert.Equal("лом", crowbar.Form("dative"));                           // a form the entry lacks: the plain one
-        Assert.Equal("male", crowbar.Gender);
-        Assert.Same(crowbar, lang.NameOf("Crowbar"));
-        Assert.Null(lang.NameOf("unknown thing"));
-        Assert.Equal("плату \"Азимов\"", lang.NameOf("'Asimov' Core AI Module").Form("acc"));
-    }
-
-    [Fact]
-    public void Names_WriteRoundTrips()
-    {
-        var names = NamesFile.Parse("[\"a \\\"b\\\"\"]\nnominative = \"х\"\ngender = \"neuter\"\n");
-        var again = NamesFile.Parse(NamesFile.Write(names));
-        Assert.Equal("х", again["a \"b\""].Plain);
-        Assert.Equal("neuter", again["a \"b\""].Gender);
-    }
-
-    [Fact]
-    public void Text_FallsBackToNamesAndCapitalizes()
-    {
-        LocaleData lang = Russian();
+        var lang = new LocaleData { Code = "ru" };
         lang.Add("can't reach!", "не дотянуться!");
         lang.Add(PoFile.Parse("msgctxt \"verb\"\nmsgid \"Open\"\nmsgstr \"Открыть\"\n\nmsgid \"Open\"\nmsgstr \"Открыто\"\n"));
         Assert.Equal("не дотянуться!", lang.Text("can't reach!"));
         Assert.Equal("Не дотянуться!", lang.Text("Can't reach!"));
-        Assert.Equal("лом", lang.Text("crowbar"));
-        Assert.Equal("Лом", lang.Text("Crowbar"));
         Assert.Equal("Открыть", lang.Text("Open", "verb"));
         Assert.Equal("Открыто", lang.Text("Open"));
         Assert.Null(lang.Text("no such text"));
@@ -143,33 +70,28 @@ public class LocaleCoreTests
     }
 
     [Fact]
-    public void Template_PositionsFormsGenderAndNumber()
+    public void Message_TakesANamesFormsAndGenderFromTheAttributesOfItsEntry()
     {
-        LocaleData lang = Russian();
-        var args = new[] { new LocaleArg("airlock"), new LocaleArg("crowbar") };
-        Assert.Equal("Вы начинаете вскрывать шлюз с помощью лома...",
-            LocaleTemplate.Render("Вы начинаете вскрывать [1:acc] с помощью [2:gen]...", args, lang));
-        Assert.Equal("Ломом по шлюз", LocaleTemplate.Render("[2:Ins] по [1]", args, lang));
-        Assert.Equal("шлюз, лом", LocaleTemplate.Render("[], []", args, lang));
+        string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "anomaly-names-" + Guid.NewGuid().ToString("N"));
+        System.IO.Directory.CreateDirectory(folder);
+        try
+        {
+            System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "names.ftl"), "saw = пила\n    .acc = пилу\n    .gender = female\nbox = ящик\n");
+            System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "said.ftl"),
+                "takes = { CASE($a1, \"accusative\") }, { CASE($a1, \"gen\") }, { CASE($a1, \"nom\") }, { $a1 }: { GENDER($a1) ->\n   *[male] взят\n    [female] взята\n }\n");
+            var fluent = new FluentMessages(folder, "ru", english => english is "saw" or "box" ? ("names", english) : null);
+            string Takes(LocaleArg arg) => fluent.Render("said", "takes", new[] { arg });
 
-        // the name's own gender wins; a name without forms uses the gender the game gives
-        Assert.Equal("лом упал", LocaleTemplate.Render("[1] упал[1?|а|о|и]", new[] { new LocaleArg("crowbar") }, lang));
-        Assert.Equal("Ann упала", LocaleTemplate.Render("[1] упал[1?|а|о|и]", new[] { new LocaleArg("Ann", gender: "female") }, lang));
-        Assert.Equal("They упали", LocaleTemplate.Render("[1] упал[1?|а|о|и]", new[] { new LocaleArg("They", gender: "plural") }, lang));
-
-        Assert.Equal("1 лист", LocaleTemplate.Render("[1] [1#лист|листа|листов]", new[] { new LocaleArg("1", 1) }, lang));
-        Assert.Equal("3 листа", LocaleTemplate.Render("[1] [1#лист|листа|листов]", new[] { new LocaleArg("3", 3) }, lang));
-        Assert.Equal("25 листов", LocaleTemplate.Render("[1] [1#лист|листа|листов]", new[] { new LocaleArg("25") }, lang));
-    }
-
-    [Fact]
-    public void Template_LeavesWhatItDoesNotUnderstand()
-    {
-        LocaleData lang = Russian();
-        var args = new[] { new LocaleArg("crowbar") };
-        Assert.Equal("[лом] [x] [2] [", LocaleTemplate.Render("\\[[1]] [x] [2] [", args, lang));
-        Assert.Equal("без скобок", LocaleTemplate.Render("без скобок", null, lang));
-        Assert.Equal(new[] { 1, 2, 1 }, LocaleTemplate.Positions("[] [] [1:acc] \\[ [x]"));
+            // a form the entry lacks is its plain form
+            Assert.Equal("пилу, пила, пила, пила: взята", Takes(new LocaleArg("saw", gender: "male")));
+            // an entry with no gender uses the gender the game gives
+            Assert.Equal("ящик, ящик, ящик, ящик: взята", Takes(new LocaleArg("box", gender: "female")));
+            // a name with no entry, and text that is never looked up, stay as they are
+            Assert.Equal("Ann, Ann, Ann, Ann: взята", Takes(new LocaleArg("Ann", gender: "female")));
+            Assert.Equal("saw, saw, saw, saw: взят", Takes(new LocaleArg("saw") { Raw = true }));
+            Assert.Empty(fluent.Problems);
+        }
+        finally { System.IO.Directory.Delete(folder, true); }
     }
 
     [Fact]
@@ -180,17 +102,14 @@ public class LocaleCoreTests
         System.IO.Directory.CreateDirectory(ru);
         try
         {
-            System.IO.File.WriteAllText(System.IO.Path.Combine(ru, "language.toml"), "name = \"Русский\"\nplural = \"" + RussianPlural + "\"\ngenders = \"male female neuter plural\"\n");
+            System.IO.File.WriteAllText(System.IO.Path.Combine(ru, "language.toml"), "name = \"Русский\"\ngenders = \"male female neuter plural\"\n");
             System.IO.File.WriteAllText(System.IO.Path.Combine(ru, "ui.po"), "msgid \"Settings\"\nmsgstr \"Настройки\"\n");
-            System.IO.File.WriteAllText(System.IO.Path.Combine(ru, "names.toml"), "[\"crowbar\"]\nnominative = \"лом\"\n");
             System.IO.Directory.CreateDirectory(System.IO.Path.Combine(root, "not-a-language"));
 
             Assert.Equal(new[] { ("ru", "Русский") }, LocaleData.List(root));
             LocaleData lang = LocaleData.Load(ru);
             Assert.Equal("ru", lang.Code);
             Assert.Equal("Настройки", lang.Text("Settings"));
-            Assert.Equal("лом", lang.Text("crowbar"));
-            Assert.Equal(3, lang.Plural.Count);
             Assert.Equal(4, lang.Genders.Length);
         }
         finally { System.IO.Directory.Delete(root, true); }
@@ -251,14 +170,6 @@ public class LocaleRecordSupportTests
         Assert.Equal(html, LocaleHtml.Translate(html, s => { seen.Add(s); return null; }));
         Assert.Equal(new[] { html, "One <b>two</b>", "One", "two", "three" }, seen);
     }
-
-    [Fact]
-    public void Template_ARawArgumentIsNeverLookedUp()
-    {
-        var lang = new LocaleData { Code = "ru" };
-        lang.Add("crowbar", "лом");
-        Assert.Equal("лом / crowbar", LocaleTemplate.Render("[1] / [2:acc]", new[] { new LocaleArg("crowbar"), new LocaleArg("crowbar") { Raw = true } }, lang));
-    }
 }
 
 /// <summary>What <c>I18n.T</c> remembers about a text while its world records.</summary>
@@ -310,6 +221,41 @@ public class I18nRecordTests
     }
 }
 
+/// <summary>The key a name argument carries: that of its type's name, while the atom still has that name.</summary>
+public class NameKeyTests
+{
+    [Fact]
+    public void AnAtomWithItsTypesOwnNameCarriesThatNamesKey()
+    {
+        var world = new Anomaly.Core.Kernel.World(115);
+        using (world.Enter())
+        {
+            Anomaly.Core.DmShim.I18n.SetRecording(world, true);
+            var told = new Anomaly.Core.DmShim.TextKey("test/told", "zw-told: []", null);
+            Anomaly.Core.DmShim.I18n.Arg Told(Anomaly.Core.Tg.atom thing)
+                => Assert.Single(Anomaly.Core.DmShim.I18n.Find(Anomaly.Core.DmShim.I18n.T(told, thing)).Args);
+
+            var screwdriver = new Anomaly.Core.Tg.obj_item_screwdriver();
+            Assert.Same(Anomaly.Core.Tg.Texts.types_obj_item.obj_item_screwdriver, Told(screwdriver).Key);
+            // another type of the same English name has its own key; a type with no name of its own has its parent's
+            Assert.Same(Anomaly.Core.Tg.Texts.types_obj_item.obj_item_screwdriver_nuke, Told(new Anomaly.Core.Tg.obj_item_screwdriver_nuke()).Key);
+            Assert.Same(Anomaly.Core.Tg.Texts.types_obj_item.obj_item_screwdriver, Told(new Anomaly.Core.Tg.obj_item_screwdriver_red()).Key);
+            // \improper is no part of the name shown
+            Assert.Same(Anomaly.Core.Tg.Texts.types_obj_item.obj_item_ai_module, Told(new Anomaly.Core.Tg.obj_item_ai_module()).Key);
+            // named by hand-written code, or renamed: no key
+            Assert.Null(Told(new Anomaly.Core.Tg.obj_item_radio()).Key);
+            screwdriver.name = "zw-driver";
+            Anomaly.Core.DmShim.I18n.Arg renamed = Told(screwdriver);
+            Assert.Equal((Anomaly.Core.DmShim.I18n.ArgKind.Name, "zw-driver"), (renamed.Kind, renamed.Text));
+            Assert.Null(renamed.Key);
+
+            // a message of the same text made earlier does not take the name's place
+            Anomaly.Core.DmShim.I18n.T(new Anomaly.Core.DmShim.TextKey("test/same", "screwdriver", null));
+            Assert.Equal(Anomaly.Core.DmShim.I18n.ArgKind.Name, Told(new Anomaly.Core.Tg.obj_item_screwdriver()).Kind);
+        }
+    }
+}
+
 /// <summary>The text keys and the English files behind them (docs/ai/specs/localization.md 3.1 to 3.3).</summary>
 public class TextKeyTests
 {
@@ -318,9 +264,8 @@ public class TextKeyTests
     {
         int keys = 0;
         var missing = new List<string>();
-        foreach (Type type in typeof(Anomaly.Core.Tg.TgState).Assembly.GetTypes())
+        foreach (Type type in Anomaly.Core.Tg.Texts.TextKeyClasses.All)
         {
-            if (type.Namespace != "Anomaly.Core.Tg.Texts") continue;
             foreach (System.Reflection.FieldInfo field in type.GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
             {
                 var key = (Anomaly.Core.DmShim.TextKey)field.GetValue(null);
@@ -331,7 +276,7 @@ public class TextKeyTests
         Assert.True(keys > 20000, "the generated key classes were not found");
         Assert.Empty(missing);
         // the wire names a key by its hash: two keys with one hash would show one's text for the other
-        Assert.Equal(keys, Anomaly.Core.DmShim.TextKey.All(typeof(Anomaly.Core.Tg.TgState).Assembly).Count);
+        Assert.Equal(keys, Anomaly.Core.DmShim.TextKey.All(Anomaly.Core.Tg.Texts.TextKeyClasses.All).Count);
     }
 
     [Fact]

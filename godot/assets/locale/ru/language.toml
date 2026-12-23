@@ -1,8 +1,6 @@
 # The language's own name, as the Settings list shows it.
 name = "Русский"
-# gettext's Plural-Forms expression: which of the forms in [1#лист|листа|листов] a number takes.
-plural = "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
-# The order of the words in a gender choice: [1?он|она|оно|они].
+# What the .gender of a name may be (locale/ru/types).
 genders = "male female neuter plural"
 # The keyboard: this language's letters and the Latin keys in their places, so a say-mode key typed in this layout
 # (":у" for ":e") selects the same channel.

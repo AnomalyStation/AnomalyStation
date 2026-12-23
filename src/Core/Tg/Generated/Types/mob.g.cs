@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class mob_dview
     // tg: code/__HELPERS/mobs.dm:676
     public mob_dview()
     {
-        name = "INTERNAL DVIEW MOB";
+        name = Tt.mob_dview.Text;
         invisibility = 101;
         density = 0;
         move_resist = 1E+31f;
@@ -108,8 +109,8 @@ public partial class mob_dead_observer
     // tg: code/modules/mob/dead/observer/observer.dm:7
     public mob_dead_observer()
     {
-        name = "ghost";
-        desc = "It's a g-g-g-g-ghooooost!";
+        name = Tt.mob_dead_observer.Text;
+        desc = Tt.mob_dead_observer__desc.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "ghost";
         plane = 5;
@@ -158,7 +159,7 @@ public partial class mob_eye
     // tg: code/modules/mob/eye/eye.dm:3
     public mob_eye()
     {
-        name = "eye mob";
+        name = Tt.mob_eye.Text;
         density = 0;
         move_force = 1E+31f;
         move_resist = 1E+31f;
@@ -217,7 +218,7 @@ public partial class mob_eye_camera
     // tg: code/modules/mob/eye/camera/camera.dm:6
     public mob_eye_camera()
     {
-        name = "Inactive Camera Eye";
+        name = Tt.mob_eye_camera.Text;
         icon = Dm.resource("icons/mob/eyemob.dmi");
         icon_state = "generic_camera";
         invisibility = 60;
@@ -267,7 +268,7 @@ public partial class mob_eye_camera_remote_base_construction
     // tg: code/game/objects/structures/construction_console/construction_console.dm:100
     public mob_eye_camera_remote_base_construction()
     {
-        name = "construction holo-drone";
+        name = Tt.mob_eye_camera_remote_base_construction.Text;
         move_on_shuttle = 1;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "construction_drone";
@@ -319,7 +320,7 @@ public partial class mob_eye_camera_ai
     // tg: code/modules/mob/living/silicon/ai/freelook/eye.dm:2
     public mob_eye_camera_ai()
     {
-        name = "Inactive AI Eye";
+        name = Tt.mob_eye_camera_ai.Text;
         icon_state = "ai_camera";
     }
 
@@ -343,7 +344,7 @@ public partial class mob_eye_camera_ai_pic_in_pic
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:132
     public mob_eye_camera_ai_pic_in_pic()
     {
-        name = "Secondary AI Eye";
+        name = Tt.mob_eye_camera_ai_pic_in_pic.Text;
         icon_state = "ai_pip_camera";
         invisibility = 60;
         mouse_opacity = 1;
@@ -375,10 +376,10 @@ public partial class mob_eye_imaginary_friend
     // tg: code/datums/brain_damage/imaginary_friend.dm:83
     public mob_eye_imaginary_friend()
     {
-        name = "imaginary friend";
+        name = Tt.mob_eye_imaginary_friend.Text;
         real_name = "imaginary friend";
         move_on_shuttle = 1;
-        desc = "A wonderful yet fake friend.";
+        desc = Tt.mob_eye_imaginary_friend__desc.Text;
         sight = 0;
         mouse_opacity = 1;
         see_invisible = 25;
@@ -394,9 +395,9 @@ public partial class mob_eye_imaginary_friend_trapped
     // tg: code/datums/brain_damage/imaginary_friend.dm:534
     public mob_eye_imaginary_friend_trapped()
     {
-        name = "figment of imagination?";
+        name = Tt.mob_eye_imaginary_friend_trapped.Text;
         real_name = "figment of imagination?";
-        desc = "The previous host of this body.";
+        desc = Tt.mob_eye_imaginary_friend_trapped__desc.Text;
     }
 }
 
@@ -409,8 +410,8 @@ public partial class mob_eye_imaginary_friend_hivemind
     // tg: code/modules/antagonists/changeling/powers/absorb.dm:173
     public mob_eye_imaginary_friend_hivemind()
     {
-        name = "hivemind member";
-        desc = "A drifting thought in the ocean that is the changeling hivemind.";
+        name = Tt.mob_eye_imaginary_friend_hivemind.Text;
+        desc = Tt.mob_eye_imaginary_friend_hivemind__desc.Text;
         distance_allowance = 5;
         require_los = 1;
         hidden = 1;
@@ -424,7 +425,7 @@ public partial class mob_eye_imaginary_friend_dream_projection
     // tg: code/modules/religion/dreams/dream_projection.dm:155
     public mob_eye_imaginary_friend_dream_projection()
     {
-        name = "dream projection";
+        name = Tt.mob_eye_imaginary_friend_dream_projection.Text;
     }
 }
 
@@ -436,8 +437,8 @@ public partial class mob_proccall_handler
     // tg: code/modules/admin/callproc/callproc.dm:9
     public mob_proccall_handler()
     {
-        name = "ProcCall Handler";
-        desc = "If you are seeing this, tell a coder.";
+        name = Tt.mob_proccall_handler.Text;
+        desc = Tt.mob_proccall_handler__desc.Text;
         invisibility = 101;
         density = 0;
     }

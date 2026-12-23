@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_crafting_recipe_food;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_crafting_recipe_food_hotcrossbun : datum_crafting_rec
     // tg: code/modules/events/holiday/easter.dm:140
     public datum_crafting_recipe_food_hotcrossbun()
     {
-        name = "Hot Cross Bun";
+        name = Tt.datum_crafting_recipe_food_hotcrossbun.Text;
         result = typeof(obj_item_food_hotcrossbun);
         added_foodtypes = 8704;
         dish_category = "Bread";
@@ -64,7 +65,7 @@ public partial class datum_crafting_recipe_food_briochecake : datum_crafting_rec
     // tg: code/modules/events/holiday/easter.dm:151
     public datum_crafting_recipe_food_briochecake()
     {
-        name = "Brioche cake";
+        name = Tt.datum_crafting_recipe_food_briochecake.Text;
         result = typeof(obj_item_food_cake_brioche);
         dish_category = "Pastry";
         meal_category = "Dessert";
@@ -85,7 +86,7 @@ public partial class datum_crafting_recipe_food_scotchegg : datum_crafting_recip
     // tg: code/modules/events/holiday/easter.dm:172
     public datum_crafting_recipe_food_scotchegg()
     {
-        name = "Scotch egg";
+        name = Tt.datum_crafting_recipe_food_scotchegg.Text;
         result = typeof(obj_item_food_scotchegg);
         removed_foodtypes = 8192;
         dish_category = "Meat";
@@ -107,7 +108,7 @@ public partial class datum_crafting_recipe_food_mammi : datum_crafting_recipe_fo
     // tg: code/modules/events/holiday/easter.dm:185
     public datum_crafting_recipe_food_mammi()
     {
-        name = "Mammi";
+        name = Tt.datum_crafting_recipe_food_mammi.Text;
         result = typeof(obj_item_food_bowled_mammi);
         added_foodtypes = 64;
         dish_category = "Candy";
@@ -129,7 +130,7 @@ public partial class datum_crafting_recipe_food_chocolatebunny : datum_crafting_
     // tg: code/modules/events/holiday/easter.dm:205
     public datum_crafting_recipe_food_chocolatebunny()
     {
-        name = "Chocolate bunny";
+        name = Tt.datum_crafting_recipe_food_chocolatebunny.Text;
         result = typeof(obj_item_food_chocolatebunny);
         dish_category = "Candy";
         meal_category = "Dessert";
@@ -150,7 +151,7 @@ public partial class datum_crafting_recipe_food_wishsoup : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/soup_guide.dm:159
     public datum_crafting_recipe_food_wishsoup()
     {
-        name = "Wish soup";
+        name = Tt.datum_crafting_recipe_food_wishsoup.Text;
         result = typeof(obj_item_food_bowled_wish);
         dish_category = "Soup";
     }
@@ -170,7 +171,7 @@ public partial class datum_crafting_recipe_food_meatbread : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:7
     public datum_crafting_recipe_food_meatbread()
     {
-        name = "Meat bread";
+        name = Tt.datum_crafting_recipe_food_meatbread.Text;
         result = typeof(obj_item_food_bread_meat);
         dish_category = "Bread";
     }
@@ -190,7 +191,7 @@ public partial class datum_crafting_recipe_food_xenomeatbread : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:17
     public datum_crafting_recipe_food_xenomeatbread()
     {
-        name = "Xenomeat bread";
+        name = Tt.datum_crafting_recipe_food_xenomeatbread.Text;
         result = typeof(obj_item_food_bread_xenomeat);
         dish_category = "Bread";
     }
@@ -210,7 +211,7 @@ public partial class datum_crafting_recipe_food_spidermeatbread : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:27
     public datum_crafting_recipe_food_spidermeatbread()
     {
-        name = "Spidermeat bread";
+        name = Tt.datum_crafting_recipe_food_spidermeatbread.Text;
         result = typeof(obj_item_food_bread_spidermeat);
         dish_category = "Bread";
     }
@@ -230,7 +231,7 @@ public partial class datum_crafting_recipe_food_sausagebread : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:37
     public datum_crafting_recipe_food_sausagebread()
     {
-        name = "Sausage bread";
+        name = Tt.datum_crafting_recipe_food_sausagebread.Text;
         result = typeof(obj_item_food_bread_sausage);
         removed_foodtypes = 8192;
         dish_category = "Bread";
@@ -251,7 +252,7 @@ public partial class datum_crafting_recipe_food_banananutbread : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:47
     public datum_crafting_recipe_food_banananutbread()
     {
-        name = "Banana nut bread";
+        name = Tt.datum_crafting_recipe_food_banananutbread.Text;
         result = typeof(obj_item_food_bread_banana);
         removed_foodtypes = 2105344;
         dish_category = "Bread";
@@ -272,7 +273,7 @@ public partial class datum_crafting_recipe_food_tofubread : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:59
     public datum_crafting_recipe_food_tofubread()
     {
-        name = "Tofu bread";
+        name = Tt.datum_crafting_recipe_food_tofubread.Text;
         result = typeof(obj_item_food_bread_tofu);
         dish_category = "Bread";
     }
@@ -292,7 +293,7 @@ public partial class datum_crafting_recipe_food_creamcheesebread : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:69
     public datum_crafting_recipe_food_creamcheesebread()
     {
-        name = "Cream cheese bread";
+        name = Tt.datum_crafting_recipe_food_creamcheesebread.Text;
         result = typeof(obj_item_food_bread_creamcheese);
         dish_category = "Bread";
     }
@@ -312,7 +313,7 @@ public partial class datum_crafting_recipe_food_mimanabread : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:79
     public datum_crafting_recipe_food_mimanabread()
     {
-        name = "Mimana bread";
+        name = Tt.datum_crafting_recipe_food_mimanabread.Text;
         result = typeof(obj_item_food_bread_mimana);
         dish_category = "Bread";
     }
@@ -332,7 +333,7 @@ public partial class datum_crafting_recipe_food_garlicbread : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:90
     public datum_crafting_recipe_food_garlicbread()
     {
-        name = "Garlic Bread";
+        name = Tt.datum_crafting_recipe_food_garlicbread.Text;
         time = 40;
         result = typeof(obj_item_food_garlicbread);
         dish_category = "Bread";
@@ -354,7 +355,7 @@ public partial class datum_crafting_recipe_food_butterbiscuit : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:101
     public datum_crafting_recipe_food_butterbiscuit()
     {
-        name = "Butter Biscuit";
+        name = Tt.datum_crafting_recipe_food_butterbiscuit.Text;
         result = typeof(obj_item_food_butterbiscuit);
         added_foodtypes = 8192;
         dish_category = "Bread";
@@ -375,7 +376,7 @@ public partial class datum_crafting_recipe_food_butterdog : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:111
     public datum_crafting_recipe_food_butterdog()
     {
-        name = "Butterdog";
+        name = Tt.datum_crafting_recipe_food_butterdog.Text;
         result = typeof(obj_item_food_butterdog);
         dish_category = "Sandwich";
     }
@@ -395,7 +396,7 @@ public partial class datum_crafting_recipe_food_baguette : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:120
     public datum_crafting_recipe_food_baguette()
     {
-        name = "Baguette";
+        name = Tt.datum_crafting_recipe_food_baguette.Text;
         time = 40;
         result = typeof(obj_item_food_baguette);
         dish_category = "Bread";
@@ -417,7 +418,7 @@ public partial class datum_crafting_recipe_food_raw_breadstick : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:131
     public datum_crafting_recipe_food_raw_breadstick()
     {
-        name = "Raw breadstick";
+        name = Tt.datum_crafting_recipe_food_raw_breadstick.Text;
         result = typeof(obj_item_food_raw_breadstick);
         dish_category = "Bread";
         meal_category = "Component";
@@ -438,7 +439,7 @@ public partial class datum_crafting_recipe_food_raw_croissant : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:142
     public datum_crafting_recipe_food_raw_croissant()
     {
-        name = "Raw croissant";
+        name = Tt.datum_crafting_recipe_food_raw_croissant.Text;
         result = typeof(obj_item_food_raw_croissant);
         dish_category = "Bread";
         meal_category = "Component";
@@ -459,7 +460,7 @@ public partial class datum_crafting_recipe_food_throwing_croissant : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:153
     public datum_crafting_recipe_food_throwing_croissant()
     {
-        name = "Throwing croissant";
+        name = Tt.datum_crafting_recipe_food_throwing_croissant.Text;
         result = typeof(obj_item_food_croissant_throwing);
         dish_category = "Bread";
         crafting_flags = 33;
@@ -480,7 +481,7 @@ public partial class datum_crafting_recipe_food_breaddog : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:163
     public datum_crafting_recipe_food_breaddog()
     {
-        name = "Living dog/bread hybrid";
+        name = Tt.datum_crafting_recipe_food_breaddog.Text;
         result = typeof(mob_living_basic_pet_dog_breaddog);
         dish_category = "Bread";
         meal_category = "Uncategorized";
@@ -502,7 +503,7 @@ public partial class datum_crafting_recipe_food_slimetoast : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:184
     public datum_crafting_recipe_food_slimetoast()
     {
-        name = "Slime toast";
+        name = Tt.datum_crafting_recipe_food_slimetoast.Text;
         result = typeof(obj_item_food_jelliedtoast_slime);
         added_foodtypes = 10240;
         dish_category = "Bread";
@@ -523,7 +524,7 @@ public partial class datum_crafting_recipe_food_jelliedyoast : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:194
     public datum_crafting_recipe_food_jelliedyoast()
     {
-        name = "Jellied toast";
+        name = Tt.datum_crafting_recipe_food_jelliedyoast.Text;
         result = typeof(obj_item_food_jelliedtoast_cherry);
         added_foodtypes = 8736;
         dish_category = "Bread";
@@ -544,7 +545,7 @@ public partial class datum_crafting_recipe_food_butteredtoast : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:204
     public datum_crafting_recipe_food_butteredtoast()
     {
-        name = "Buttered Toast";
+        name = Tt.datum_crafting_recipe_food_butteredtoast.Text;
         result = typeof(obj_item_food_butteredtoast);
         added_foodtypes = 8192;
         dish_category = "Bread";
@@ -565,7 +566,7 @@ public partial class datum_crafting_recipe_food_twobread : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:214
     public datum_crafting_recipe_food_twobread()
     {
-        name = "Two bread";
+        name = Tt.datum_crafting_recipe_food_twobread.Text;
         result = typeof(obj_item_food_twobread);
         dish_category = "Bread";
     }
@@ -585,7 +586,7 @@ public partial class datum_crafting_recipe_food_moldybread : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:223
     public datum_crafting_recipe_food_moldybread()
     {
-        name = "Moldy Bread";
+        name = Tt.datum_crafting_recipe_food_moldybread.Text;
         result = typeof(obj_item_food_breadslice_moldy);
         removed_foodtypes = 18;
         added_foodtypes = 1024;
@@ -607,7 +608,7 @@ public partial class datum_crafting_recipe_food_breadcat : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:234
     public datum_crafting_recipe_food_breadcat()
     {
-        name = "Bread cat/bread hybrid";
+        name = Tt.datum_crafting_recipe_food_breadcat.Text;
         result = typeof(mob_living_basic_pet_cat_breadcat);
         dish_category = "Bread";
         meal_category = "Uncategorized";
@@ -628,7 +629,7 @@ public partial class datum_crafting_recipe_food_frenchtoast : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_bread.dm:248
     public datum_crafting_recipe_food_frenchtoast()
     {
-        name = "Raw french toast";
+        name = Tt.datum_crafting_recipe_food_frenchtoast.Text;
         result = typeof(obj_item_food_raw_frenchtoast);
         dish_category = "Bread";
         meal_category = "Component";
@@ -649,7 +650,7 @@ public partial class datum_crafting_recipe_food_humanburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:8
     public datum_crafting_recipe_food_humanburger()
     {
-        name = "Human burger";
+        name = Tt.datum_crafting_recipe_food_humanburger.Text;
         result = typeof(obj_item_food_burger_human);
         dish_category = "Burger";
     }
@@ -669,7 +670,7 @@ public partial class datum_crafting_recipe_food_burger : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:17
     public datum_crafting_recipe_food_burger()
     {
-        name = "Plain Burger";
+        name = Tt.datum_crafting_recipe_food_burger.Text;
         result = typeof(obj_item_food_burger_plain);
         dish_category = "Burger";
     }
@@ -689,7 +690,7 @@ public partial class datum_crafting_recipe_food_corgiburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:27
     public datum_crafting_recipe_food_corgiburger()
     {
-        name = "Corgi burger";
+        name = Tt.datum_crafting_recipe_food_corgiburger.Text;
         result = typeof(obj_item_food_burger_corgi);
         dish_category = "Burger";
     }
@@ -709,7 +710,7 @@ public partial class datum_crafting_recipe_food_appendixburger : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:37
     public datum_crafting_recipe_food_appendixburger()
     {
-        name = "Appendix burger";
+        name = Tt.datum_crafting_recipe_food_appendixburger.Text;
         result = typeof(obj_item_food_burger_appendix);
         added_foodtypes = 524289;
         dish_category = "Burger";
@@ -730,7 +731,7 @@ public partial class datum_crafting_recipe_food_brainburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:47
     public datum_crafting_recipe_food_brainburger()
     {
-        name = "Brain burger";
+        name = Tt.datum_crafting_recipe_food_brainburger.Text;
         result = typeof(obj_item_food_burger_brain);
         added_foodtypes = 524289;
         dish_category = "Burger";
@@ -751,7 +752,7 @@ public partial class datum_crafting_recipe_food_xenoburger : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:57
     public datum_crafting_recipe_food_xenoburger()
     {
-        name = "Xeno burger";
+        name = Tt.datum_crafting_recipe_food_xenoburger.Text;
         result = typeof(obj_item_food_burger_xeno);
         dish_category = "Burger";
     }
@@ -771,7 +772,7 @@ public partial class datum_crafting_recipe_food_bearger : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:66
     public datum_crafting_recipe_food_bearger()
     {
-        name = "Bearger";
+        name = Tt.datum_crafting_recipe_food_bearger.Text;
         result = typeof(obj_item_food_burger_bearger);
         dish_category = "Burger";
     }
@@ -791,7 +792,7 @@ public partial class datum_crafting_recipe_food_fishburger : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:75
     public datum_crafting_recipe_food_fishburger()
     {
-        name = "Fish burger";
+        name = Tt.datum_crafting_recipe_food_fishburger.Text;
         result = typeof(obj_item_food_burger_fish);
         dish_category = "Burger";
     }
@@ -811,7 +812,7 @@ public partial class datum_crafting_recipe_food_tofuburger : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:85
     public datum_crafting_recipe_food_tofuburger()
     {
-        name = "Tofu burger";
+        name = Tt.datum_crafting_recipe_food_tofuburger.Text;
         result = typeof(obj_item_food_burger_tofu);
         dish_category = "Burger";
     }
@@ -831,7 +832,7 @@ public partial class datum_crafting_recipe_food_ghostburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:94
     public datum_crafting_recipe_food_ghostburger()
     {
-        name = "Ghost burger";
+        name = Tt.datum_crafting_recipe_food_ghostburger.Text;
         result = typeof(obj_item_food_burger_ghost);
         dish_category = "Burger";
     }
@@ -851,7 +852,7 @@ public partial class datum_crafting_recipe_food_clownburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:104
     public datum_crafting_recipe_food_clownburger()
     {
-        name = "Clown burger";
+        name = Tt.datum_crafting_recipe_food_clownburger.Text;
         result = typeof(obj_item_food_burger_clown);
         dish_category = "Burger";
     }
@@ -871,7 +872,7 @@ public partial class datum_crafting_recipe_food_mimeburger : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:113
     public datum_crafting_recipe_food_mimeburger()
     {
-        name = "Mime burger";
+        name = Tt.datum_crafting_recipe_food_mimeburger.Text;
         result = typeof(obj_item_food_burger_mime);
         dish_category = "Burger";
     }
@@ -891,7 +892,7 @@ public partial class datum_crafting_recipe_food_redburger : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:122
     public datum_crafting_recipe_food_redburger()
     {
-        name = "Red burger";
+        name = Tt.datum_crafting_recipe_food_redburger.Text;
         result = typeof(obj_item_food_burger_red);
         dish_category = "Burger";
     }
@@ -911,7 +912,7 @@ public partial class datum_crafting_recipe_food_orangeburger : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:132
     public datum_crafting_recipe_food_orangeburger()
     {
-        name = "Orange burger";
+        name = Tt.datum_crafting_recipe_food_orangeburger.Text;
         result = typeof(obj_item_food_burger_orange);
         dish_category = "Burger";
     }
@@ -931,7 +932,7 @@ public partial class datum_crafting_recipe_food_yellowburger : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:142
     public datum_crafting_recipe_food_yellowburger()
     {
-        name = "Yellow burger";
+        name = Tt.datum_crafting_recipe_food_yellowburger.Text;
         result = typeof(obj_item_food_burger_yellow);
         dish_category = "Burger";
     }
@@ -951,7 +952,7 @@ public partial class datum_crafting_recipe_food_greenburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:152
     public datum_crafting_recipe_food_greenburger()
     {
-        name = "Green burger";
+        name = Tt.datum_crafting_recipe_food_greenburger.Text;
         result = typeof(obj_item_food_burger_green);
         dish_category = "Burger";
     }
@@ -971,7 +972,7 @@ public partial class datum_crafting_recipe_food_blueburger : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:162
     public datum_crafting_recipe_food_blueburger()
     {
-        name = "Blue burger";
+        name = Tt.datum_crafting_recipe_food_blueburger.Text;
         result = typeof(obj_item_food_burger_blue);
         dish_category = "Burger";
     }
@@ -991,7 +992,7 @@ public partial class datum_crafting_recipe_food_purpleburger : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:172
     public datum_crafting_recipe_food_purpleburger()
     {
-        name = "Purple burger";
+        name = Tt.datum_crafting_recipe_food_purpleburger.Text;
         result = typeof(obj_item_food_burger_purple);
         dish_category = "Burger";
     }
@@ -1011,7 +1012,7 @@ public partial class datum_crafting_recipe_food_blackburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:182
     public datum_crafting_recipe_food_blackburger()
     {
-        name = "Black burger";
+        name = Tt.datum_crafting_recipe_food_blackburger.Text;
         result = typeof(obj_item_food_burger_black);
         dish_category = "Burger";
     }
@@ -1031,7 +1032,7 @@ public partial class datum_crafting_recipe_food_whiteburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:192
     public datum_crafting_recipe_food_whiteburger()
     {
-        name = "White burger";
+        name = Tt.datum_crafting_recipe_food_whiteburger.Text;
         result = typeof(obj_item_food_burger_white);
         dish_category = "Burger";
     }
@@ -1051,7 +1052,7 @@ public partial class datum_crafting_recipe_food_spellburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:202
     public datum_crafting_recipe_food_spellburger()
     {
-        name = "Spell burger";
+        name = Tt.datum_crafting_recipe_food_spellburger.Text;
         result = typeof(obj_item_food_burger_spell);
         dish_category = "Burger";
     }
@@ -1071,7 +1072,7 @@ public partial class datum_crafting_recipe_food_bigbiteburger : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:211
     public datum_crafting_recipe_food_bigbiteburger()
     {
-        name = "Big bite burger";
+        name = Tt.datum_crafting_recipe_food_bigbiteburger.Text;
         result = typeof(obj_item_food_burger_bigbite);
         dish_category = "Burger";
     }
@@ -1091,7 +1092,7 @@ public partial class datum_crafting_recipe_food_superbiteburger : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:221
     public datum_crafting_recipe_food_superbiteburger()
     {
-        name = "Super bite burger";
+        name = Tt.datum_crafting_recipe_food_superbiteburger.Text;
         result = typeof(obj_item_food_burger_superbite);
         removed_foodtypes = 8192;
         dish_category = "Burger";
@@ -1112,7 +1113,7 @@ public partial class datum_crafting_recipe_food_slimeburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:239
     public datum_crafting_recipe_food_slimeburger()
     {
-        name = "Jelly burger";
+        name = Tt.datum_crafting_recipe_food_slimeburger.Text;
         result = typeof(obj_item_food_burger_jelly_slime);
         added_foodtypes = 2048;
         dish_category = "Burger";
@@ -1133,7 +1134,7 @@ public partial class datum_crafting_recipe_food_jellyburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:249
     public datum_crafting_recipe_food_jellyburger()
     {
-        name = "Jelly burger";
+        name = Tt.datum_crafting_recipe_food_jellyburger.Text;
         result = typeof(obj_item_food_burger_jelly_cherry);
         added_foodtypes = 32;
         dish_category = "Burger";
@@ -1154,7 +1155,7 @@ public partial class datum_crafting_recipe_food_fivealarmburger : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:259
     public datum_crafting_recipe_food_fivealarmburger()
     {
-        name = "Five alarm burger";
+        name = Tt.datum_crafting_recipe_food_fivealarmburger.Text;
         result = typeof(obj_item_food_burger_fivealarm);
         dish_category = "Burger";
     }
@@ -1174,7 +1175,7 @@ public partial class datum_crafting_recipe_food_ratburger : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:269
     public datum_crafting_recipe_food_ratburger()
     {
-        name = "Rat burger";
+        name = Tt.datum_crafting_recipe_food_ratburger.Text;
         result = typeof(obj_item_food_burger_rat);
         dish_category = "Burger";
     }
@@ -1194,7 +1195,7 @@ public partial class datum_crafting_recipe_food_baseballburger : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:278
     public datum_crafting_recipe_food_baseballburger()
     {
-        name = "Home run baseball burger";
+        name = Tt.datum_crafting_recipe_food_baseballburger.Text;
         result = typeof(obj_item_food_burger_baseball);
         added_foodtypes = 1024;
         dish_category = "Burger";
@@ -1215,7 +1216,7 @@ public partial class datum_crafting_recipe_food_baconburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:288
     public datum_crafting_recipe_food_baconburger()
     {
-        name = "Bacon Burger";
+        name = Tt.datum_crafting_recipe_food_baconburger.Text;
         result = typeof(obj_item_food_burger_baconburger);
         removed_foodtypes = 8192;
         dish_category = "Burger";
@@ -1236,7 +1237,7 @@ public partial class datum_crafting_recipe_food_empoweredburger : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:299
     public datum_crafting_recipe_food_empoweredburger()
     {
-        name = "Empowered Burger";
+        name = Tt.datum_crafting_recipe_food_empoweredburger.Text;
         result = typeof(obj_item_food_burger_empoweredburger);
         added_foodtypes = 2048;
         dish_category = "Burger";
@@ -1258,7 +1259,7 @@ public partial class datum_crafting_recipe_food_catburger : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:310
     public datum_crafting_recipe_food_catburger()
     {
-        name = "Cat burger";
+        name = Tt.datum_crafting_recipe_food_catburger.Text;
         result = typeof(obj_item_food_burger_catburger);
         added_foodtypes = 524288;
         dish_category = "Burger";
@@ -1279,7 +1280,7 @@ public partial class datum_crafting_recipe_food_crabburger : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:322
     public datum_crafting_recipe_food_crabburger()
     {
-        name = "Crab Burger";
+        name = Tt.datum_crafting_recipe_food_crabburger.Text;
         result = typeof(obj_item_food_burger_crab);
         dish_category = "Burger";
     }
@@ -1299,7 +1300,7 @@ public partial class datum_crafting_recipe_food_cheeseburger : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:332
     public datum_crafting_recipe_food_cheeseburger()
     {
-        name = "Cheese Burger";
+        name = Tt.datum_crafting_recipe_food_cheeseburger.Text;
         result = typeof(obj_item_food_burger_cheese);
         dish_category = "Burger";
     }
@@ -1319,7 +1320,7 @@ public partial class datum_crafting_recipe_food_soylentburger : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:342
     public datum_crafting_recipe_food_soylentburger()
     {
-        name = "Soylent Burger";
+        name = Tt.datum_crafting_recipe_food_soylentburger.Text;
         result = typeof(obj_item_food_burger_soylent);
         dish_category = "Burger";
     }
@@ -1339,7 +1340,7 @@ public partial class datum_crafting_recipe_food_ribburger : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:352
     public datum_crafting_recipe_food_ribburger()
     {
-        name = "McRib";
+        name = Tt.datum_crafting_recipe_food_ribburger.Text;
         result = typeof(obj_item_food_burger_rib);
         dish_category = "Burger";
     }
@@ -1359,7 +1360,7 @@ public partial class datum_crafting_recipe_food_mcguffin : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:362
     public datum_crafting_recipe_food_mcguffin()
     {
-        name = "McGuffin";
+        name = Tt.datum_crafting_recipe_food_mcguffin.Text;
         result = typeof(obj_item_food_burger_mcguffin);
         dish_category = "Burger";
     }
@@ -1379,7 +1380,7 @@ public partial class datum_crafting_recipe_food_chickenburger : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:372
     public datum_crafting_recipe_food_chickenburger()
     {
-        name = "Chicken Sandwich";
+        name = Tt.datum_crafting_recipe_food_chickenburger.Text;
         result = typeof(obj_item_food_burger_chicken);
         dish_category = "Burger";
     }
@@ -1399,7 +1400,7 @@ public partial class datum_crafting_recipe_food_crazyhamburger : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:382
     public datum_crafting_recipe_food_crazyhamburger()
     {
-        name = "Crazy hamburger";
+        name = Tt.datum_crafting_recipe_food_crazyhamburger.Text;
         result = typeof(obj_item_food_burger_crazy);
         dish_category = "Burger";
     }
@@ -1419,7 +1420,7 @@ public partial class datum_crafting_recipe_food_sloppy_moe : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:397
     public datum_crafting_recipe_food_sloppy_moe()
     {
-        name = "Sloppy moe";
+        name = Tt.datum_crafting_recipe_food_sloppy_moe.Text;
         result = typeof(obj_item_food_burger_sloppy_moe);
         dish_category = "Burger";
     }
@@ -1439,7 +1440,7 @@ public partial class datum_crafting_recipe_food_kortaburger : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:408
     public datum_crafting_recipe_food_kortaburger()
     {
-        name = "Plain Rootburger";
+        name = Tt.datum_crafting_recipe_food_kortaburger.Text;
         result = typeof(obj_item_food_burger_plain_korta);
         dish_category = "Burger";
     }
@@ -1459,7 +1460,7 @@ public partial class datum_crafting_recipe_food_ratkorta : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:417
     public datum_crafting_recipe_food_ratkorta()
     {
-        name = "Rat Rootburger";
+        name = Tt.datum_crafting_recipe_food_ratkorta.Text;
         result = typeof(obj_item_food_burger_rat_korta);
         dish_category = "Burger";
     }
@@ -1479,7 +1480,7 @@ public partial class datum_crafting_recipe_food_rootguffin : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:426
     public datum_crafting_recipe_food_rootguffin()
     {
-        name = "Root-Guffin";
+        name = Tt.datum_crafting_recipe_food_rootguffin.Text;
         result = typeof(obj_item_food_burger_rootguffin);
         dish_category = "Burger";
     }
@@ -1499,7 +1500,7 @@ public partial class datum_crafting_recipe_food_rootrib : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:436
     public datum_crafting_recipe_food_rootrib()
     {
-        name = "RootRib";
+        name = Tt.datum_crafting_recipe_food_rootrib.Text;
         result = typeof(obj_item_food_burger_rootrib);
         dish_category = "Burger";
     }
@@ -1519,7 +1520,7 @@ public partial class datum_crafting_recipe_food_rootchicken : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:446
     public datum_crafting_recipe_food_rootchicken()
     {
-        name = "Chicken Rootwich";
+        name = Tt.datum_crafting_recipe_food_rootchicken.Text;
         result = typeof(obj_item_food_burger_rootchicken);
         dish_category = "Burger";
     }
@@ -1539,7 +1540,7 @@ public partial class datum_crafting_recipe_food_rootfish : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:456
     public datum_crafting_recipe_food_rootfish()
     {
-        name = "Fish rootburger";
+        name = Tt.datum_crafting_recipe_food_rootfish.Text;
         result = typeof(obj_item_food_burger_rootfish);
         dish_category = "Burger";
     }
@@ -1559,7 +1560,7 @@ public partial class datum_crafting_recipe_food_sloppyroot : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_burger.dm:465
     public datum_crafting_recipe_food_sloppyroot()
     {
-        name = "Sssloppy moe";
+        name = Tt.datum_crafting_recipe_food_sloppyroot.Text;
         result = typeof(obj_item_food_burger_sloppyroot);
         dish_category = "Burger";
     }
@@ -1579,7 +1580,7 @@ public partial class datum_crafting_recipe_food_carrotcake : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:7
     public datum_crafting_recipe_food_carrotcake()
     {
-        name = "Carrot cake";
+        name = Tt.datum_crafting_recipe_food_carrotcake.Text;
         result = typeof(obj_item_food_cake_carrot);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1600,7 +1601,7 @@ public partial class datum_crafting_recipe_food_cheesecake : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:17
     public datum_crafting_recipe_food_cheesecake()
     {
-        name = "Cheese cake";
+        name = Tt.datum_crafting_recipe_food_cheesecake.Text;
         result = typeof(obj_item_food_cake_cheese);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1621,7 +1622,7 @@ public partial class datum_crafting_recipe_food_applecake : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:27
     public datum_crafting_recipe_food_applecake()
     {
-        name = "Apple cake";
+        name = Tt.datum_crafting_recipe_food_applecake.Text;
         result = typeof(obj_item_food_cake_apple);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1642,7 +1643,7 @@ public partial class datum_crafting_recipe_food_orangecake : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:37
     public datum_crafting_recipe_food_orangecake()
     {
-        name = "Orange cake";
+        name = Tt.datum_crafting_recipe_food_orangecake.Text;
         result = typeof(obj_item_food_cake_orange);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1663,7 +1664,7 @@ public partial class datum_crafting_recipe_food_limecake : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:47
     public datum_crafting_recipe_food_limecake()
     {
-        name = "Lime cake";
+        name = Tt.datum_crafting_recipe_food_limecake.Text;
         result = typeof(obj_item_food_cake_lime);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1684,7 +1685,7 @@ public partial class datum_crafting_recipe_food_lemoncake : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:57
     public datum_crafting_recipe_food_lemoncake()
     {
-        name = "Lemon cake";
+        name = Tt.datum_crafting_recipe_food_lemoncake.Text;
         result = typeof(obj_item_food_cake_lemon);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1705,7 +1706,7 @@ public partial class datum_crafting_recipe_food_chocolatecake : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:67
     public datum_crafting_recipe_food_chocolatecake()
     {
-        name = "Chocolate cake";
+        name = Tt.datum_crafting_recipe_food_chocolatecake.Text;
         result = typeof(obj_item_food_cake_chocolate);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1726,7 +1727,7 @@ public partial class datum_crafting_recipe_food_birthdaycake : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:77
     public datum_crafting_recipe_food_birthdaycake()
     {
-        name = "Birthday cake";
+        name = Tt.datum_crafting_recipe_food_birthdaycake.Text;
         result = typeof(obj_item_food_cake_birthday);
         added_foodtypes = 8;
         dish_category = "Cake";
@@ -1748,7 +1749,7 @@ public partial class datum_crafting_recipe_food_energycake : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:90
     public datum_crafting_recipe_food_energycake()
     {
-        name = "Energy cake";
+        name = Tt.datum_crafting_recipe_food_energycake.Text;
         result = typeof(obj_item_food_cake_birthday_energy);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1770,7 +1771,7 @@ public partial class datum_crafting_recipe_food_braincake : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:101
     public datum_crafting_recipe_food_braincake()
     {
-        name = "Brain cake";
+        name = Tt.datum_crafting_recipe_food_braincake.Text;
         result = typeof(obj_item_food_cake_brain);
         added_foodtypes = 524289;
         dish_category = "Cake";
@@ -1792,7 +1793,7 @@ public partial class datum_crafting_recipe_food_slimecake : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:112
     public datum_crafting_recipe_food_slimecake()
     {
-        name = "Slime cake";
+        name = Tt.datum_crafting_recipe_food_slimecake.Text;
         result = typeof(obj_item_food_cake_slimecake);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1813,7 +1814,7 @@ public partial class datum_crafting_recipe_food_pumpkinspicecake : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:122
     public datum_crafting_recipe_food_pumpkinspicecake()
     {
-        name = "Pumpkin spice cake";
+        name = Tt.datum_crafting_recipe_food_pumpkinspicecake.Text;
         result = typeof(obj_item_food_cake_pumpkinspice);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1834,7 +1835,7 @@ public partial class datum_crafting_recipe_food_holycake : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:132
     public datum_crafting_recipe_food_holycake()
     {
-        name = "Angel food cake";
+        name = Tt.datum_crafting_recipe_food_holycake.Text;
         result = typeof(obj_item_food_cake_holy_cake);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1855,7 +1856,7 @@ public partial class datum_crafting_recipe_food_poundcake : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:142
     public datum_crafting_recipe_food_poundcake()
     {
-        name = "Pound cake";
+        name = Tt.datum_crafting_recipe_food_poundcake.Text;
         result = typeof(obj_item_food_cake_pound_cake);
         added_foodtypes = 8;
         dish_category = "Cake";
@@ -1877,7 +1878,7 @@ public partial class datum_crafting_recipe_food_hardwarecake : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:152
     public datum_crafting_recipe_food_hardwarecake()
     {
-        name = "Hardware cake";
+        name = Tt.datum_crafting_recipe_food_hardwarecake.Text;
         result = typeof(obj_item_food_cake_hardware_cake);
         added_foodtypes = 1024;
         dish_category = "Cake";
@@ -1900,7 +1901,7 @@ public partial class datum_crafting_recipe_food_berry_chocolate_cake : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:165
     public datum_crafting_recipe_food_berry_chocolate_cake()
     {
-        name = "strawberry chocolate cake";
+        name = Tt.datum_crafting_recipe_food_berry_chocolate_cake.Text;
         result = typeof(obj_item_food_cake_berry_chocolate_cake);
         removed_foodtypes = 8;
         dish_category = "Cake";
@@ -1922,7 +1923,7 @@ public partial class datum_crafting_recipe_food_pavlovacream : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:177
     public datum_crafting_recipe_food_pavlovacream()
     {
-        name = "Pavlova with cream";
+        name = Tt.datum_crafting_recipe_food_pavlovacream.Text;
         result = typeof(obj_item_food_cake_pavlova);
         added_foodtypes = 576;
         dish_category = "Cake";
@@ -1944,7 +1945,7 @@ public partial class datum_crafting_recipe_food_pavlovakorta : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:190
     public datum_crafting_recipe_food_pavlovakorta()
     {
-        name = "Pavlova with korta cream";
+        name = Tt.datum_crafting_recipe_food_pavlovakorta.Text;
         result = typeof(obj_item_food_cake_pavlova_nuts);
         added_foodtypes = 33280;
         dish_category = "Cake";
@@ -1966,7 +1967,7 @@ public partial class datum_crafting_recipe_food_berry_vanilla_cake : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:203
     public datum_crafting_recipe_food_berry_vanilla_cake()
     {
-        name = "blackberry and strawberry vanilla cake";
+        name = Tt.datum_crafting_recipe_food_berry_vanilla_cake.Text;
         result = typeof(obj_item_food_cake_berry_vanilla_cake);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -1987,7 +1988,7 @@ public partial class datum_crafting_recipe_food_clowncake : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:213
     public datum_crafting_recipe_food_clowncake()
     {
-        name = "clown cake";
+        name = Tt.datum_crafting_recipe_food_clowncake.Text;
         result = typeof(obj_item_food_cake_clown_cake);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -2009,7 +2010,7 @@ public partial class datum_crafting_recipe_food_vanillacake : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:225
     public datum_crafting_recipe_food_vanillacake()
     {
-        name = "vanilla cake";
+        name = Tt.datum_crafting_recipe_food_vanillacake.Text;
         result = typeof(obj_item_food_cake_vanilla_cake);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -2031,7 +2032,7 @@ public partial class datum_crafting_recipe_food_trumpetcake : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:236
     public datum_crafting_recipe_food_trumpetcake()
     {
-        name = "Spaceman's Cake";
+        name = Tt.datum_crafting_recipe_food_trumpetcake.Text;
         result = typeof(obj_item_food_cake_trumpet);
         added_foodtypes = 32;
         dish_category = "Cake";
@@ -2053,7 +2054,7 @@ public partial class datum_crafting_recipe_food_cak : datum_crafting_recipe_food
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:250
     public datum_crafting_recipe_food_cak()
     {
-        name = "Living cat/cake hybrid";
+        name = Tt.datum_crafting_recipe_food_cak.Text;
         result = typeof(mob_living_basic_pet_cat_cak);
         dish_category = "Cake";
         meal_category = "Uncategorized";
@@ -2075,7 +2076,7 @@ public partial class datum_crafting_recipe_food_fruitcake : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:270
     public datum_crafting_recipe_food_fruitcake()
     {
-        name = "English Fruitcake";
+        name = Tt.datum_crafting_recipe_food_fruitcake.Text;
         result = typeof(obj_item_food_cake_fruit);
         removed_foodtypes = 8;
         dish_category = "Cake";
@@ -2097,7 +2098,7 @@ public partial class datum_crafting_recipe_food_plumcake : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:283
     public datum_crafting_recipe_food_plumcake()
     {
-        name = "Plum cake";
+        name = Tt.datum_crafting_recipe_food_plumcake.Text;
         result = typeof(obj_item_food_cake_plum);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -2118,7 +2119,7 @@ public partial class datum_crafting_recipe_food_weddingcake : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:293
     public datum_crafting_recipe_food_weddingcake()
     {
-        name = "Wedding cake";
+        name = Tt.datum_crafting_recipe_food_weddingcake.Text;
         result = typeof(obj_item_food_cake_wedding);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -2139,7 +2140,7 @@ public partial class datum_crafting_recipe_food_pineapple_cream_cake : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_cake.dm:303
     public datum_crafting_recipe_food_pineapple_cream_cake()
     {
-        name = "Pineapple cream cake";
+        name = Tt.datum_crafting_recipe_food_pineapple_cream_cake.Text;
         result = typeof(obj_item_food_cake_pineapple_cream_cake);
         dish_category = "Cake";
         meal_category = "Dessert";
@@ -2160,7 +2161,7 @@ public partial class datum_crafting_recipe_food_sausageegg : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_egg.dm:7
     public datum_crafting_recipe_food_sausageegg()
     {
-        name = "Egg with sausage";
+        name = Tt.datum_crafting_recipe_food_sausageegg.Text;
         result = typeof(obj_item_food_eggsausage);
         dish_category = "Meat";
     }
@@ -2180,7 +2181,7 @@ public partial class datum_crafting_recipe_food_omelette : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_egg.dm:16
     public datum_crafting_recipe_food_omelette()
     {
-        name = "Omelette du fromage";
+        name = Tt.datum_crafting_recipe_food_omelette.Text;
         result = typeof(obj_item_food_omelette);
         added_foodtypes = 8192;
         removed_foodtypes = 4;
@@ -2201,7 +2202,7 @@ public partial class datum_crafting_recipe_food_chocolateegg : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_egg.dm:26
     public datum_crafting_recipe_food_chocolateegg()
     {
-        name = "Chocolate egg";
+        name = Tt.datum_crafting_recipe_food_chocolateegg.Text;
         result = typeof(obj_item_food_chocolateegg);
         removed_foodtypes = 8193;
         dish_category = "Candy";
@@ -2223,7 +2224,7 @@ public partial class datum_crafting_recipe_food_eggsbenedict : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_egg.dm:37
     public datum_crafting_recipe_food_eggsbenedict()
     {
-        name = "Eggs benedict";
+        name = Tt.datum_crafting_recipe_food_eggsbenedict.Text;
         result = typeof(obj_item_food_benedict);
         dish_category = "Meat";
     }
@@ -2243,7 +2244,7 @@ public partial class datum_crafting_recipe_food_eggbowl : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_egg.dm:47
     public datum_crafting_recipe_food_eggbowl()
     {
-        name = "Egg bowl";
+        name = Tt.datum_crafting_recipe_food_eggbowl.Text;
         result = typeof(obj_item_food_salad_eggbowl);
         removed_foodtypes = 8192;
         dish_category = "Rice";
@@ -2264,7 +2265,7 @@ public partial class datum_crafting_recipe_food_wrap : datum_crafting_recipe_foo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_egg.dm:60
     public datum_crafting_recipe_food_wrap()
     {
-        name = "Egg Wrap";
+        name = Tt.datum_crafting_recipe_food_wrap.Text;
         result = typeof(obj_item_food_eggwrap);
         removed_foodtypes = 8192;
         cuisine_category = "Mexican";
@@ -2286,7 +2287,7 @@ public partial class datum_crafting_recipe_food_chawanmushi : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_egg.dm:71
     public datum_crafting_recipe_food_chawanmushi()
     {
-        name = "Chawanmushi";
+        name = Tt.datum_crafting_recipe_food_chawanmushi.Text;
         result = typeof(obj_item_food_chawanmushi);
         removed_foodtypes = 8192;
         cuisine_category = "Japanese";
@@ -2307,7 +2308,7 @@ public partial class datum_crafting_recipe_food_icecreamsandwich : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:7
     public datum_crafting_recipe_food_icecreamsandwich()
     {
-        name = "Icecream sandwich";
+        name = Tt.datum_crafting_recipe_food_icecreamsandwich.Text;
         result = typeof(obj_item_food_icecreamsandwich);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2328,7 +2329,7 @@ public partial class datum_crafting_recipe_food_strawberryicecreamsandwich : dat
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:18
     public datum_crafting_recipe_food_strawberryicecreamsandwich()
     {
-        name = "Strawberry ice cream sandwich";
+        name = Tt.datum_crafting_recipe_food_strawberryicecreamsandwich.Text;
         result = typeof(obj_item_food_strawberryicecreamsandwich);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2349,7 +2350,7 @@ public partial class datum_crafting_recipe_food_spacefreezy : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:30
     public datum_crafting_recipe_food_spacefreezy()
     {
-        name = "Space freezy";
+        name = Tt.datum_crafting_recipe_food_spacefreezy.Text;
         result = typeof(obj_item_food_spacefreezy);
         added_foodtypes = 32;
         dish_category = "Frozen";
@@ -2371,7 +2372,7 @@ public partial class datum_crafting_recipe_food_sundae : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:42
     public datum_crafting_recipe_food_sundae()
     {
-        name = "Sundae";
+        name = Tt.datum_crafting_recipe_food_sundae.Text;
         result = typeof(obj_item_food_sundae);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2392,7 +2393,7 @@ public partial class datum_crafting_recipe_food_honkdae : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:54
     public datum_crafting_recipe_food_honkdae()
     {
-        name = "Honkdae";
+        name = Tt.datum_crafting_recipe_food_honkdae.Text;
         result = typeof(obj_item_food_honkdae);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2413,7 +2414,7 @@ public partial class datum_crafting_recipe_food_cornuto : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:67
     public datum_crafting_recipe_food_cornuto()
     {
-        name = "Cornuto";
+        name = Tt.datum_crafting_recipe_food_cornuto.Text;
         result = typeof(obj_item_food_cornuto);
         removed_foodtypes = 8;
         dish_category = "Frozen";
@@ -2435,7 +2436,7 @@ public partial class datum_crafting_recipe_food_snowcone : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:83
     public datum_crafting_recipe_food_snowcone()
     {
-        name = "Flavorless snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone.Text;
         result = typeof(obj_item_food_snowcones);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2456,7 +2457,7 @@ public partial class datum_crafting_recipe_food_snowcone_pineapple : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:93
     public datum_crafting_recipe_food_snowcone_pineapple()
     {
-        name = "Pineapple snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_pineapple.Text;
         result = typeof(obj_item_food_snowcones_pineapple);
     }
 
@@ -2475,7 +2476,7 @@ public partial class datum_crafting_recipe_food_snowcone_lime : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:102
     public datum_crafting_recipe_food_snowcone_lime()
     {
-        name = "Lime snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_lime.Text;
         result = typeof(obj_item_food_snowcones_lime);
     }
 
@@ -2494,7 +2495,7 @@ public partial class datum_crafting_recipe_food_snowcone_lemon : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:111
     public datum_crafting_recipe_food_snowcone_lemon()
     {
-        name = "Lemon snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_lemon.Text;
         result = typeof(obj_item_food_snowcones_lemon);
     }
 
@@ -2513,7 +2514,7 @@ public partial class datum_crafting_recipe_food_snowcone_apple : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:120
     public datum_crafting_recipe_food_snowcone_apple()
     {
-        name = "Apple snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_apple.Text;
         result = typeof(obj_item_food_snowcones_apple);
     }
 
@@ -2532,7 +2533,7 @@ public partial class datum_crafting_recipe_food_snowcone_grape : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:129
     public datum_crafting_recipe_food_snowcone_grape()
     {
-        name = "Grape snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_grape.Text;
         result = typeof(obj_item_food_snowcones_grape);
     }
 
@@ -2551,7 +2552,7 @@ public partial class datum_crafting_recipe_food_snowcone_orange : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:138
     public datum_crafting_recipe_food_snowcone_orange()
     {
-        name = "Orange snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_orange.Text;
         result = typeof(obj_item_food_snowcones_orange);
     }
 
@@ -2570,7 +2571,7 @@ public partial class datum_crafting_recipe_food_snowcone_blue : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:147
     public datum_crafting_recipe_food_snowcone_blue()
     {
-        name = "Bluecherry snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_blue.Text;
         result = typeof(obj_item_food_snowcones_blue);
     }
 
@@ -2589,7 +2590,7 @@ public partial class datum_crafting_recipe_food_snowcone_red : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:156
     public datum_crafting_recipe_food_snowcone_red()
     {
-        name = "Cherry snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_red.Text;
         result = typeof(obj_item_food_snowcones_red);
     }
 
@@ -2608,7 +2609,7 @@ public partial class datum_crafting_recipe_food_snowcone_berry : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:165
     public datum_crafting_recipe_food_snowcone_berry()
     {
-        name = "Berry snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_berry.Text;
         result = typeof(obj_item_food_snowcones_berry);
     }
 
@@ -2627,7 +2628,7 @@ public partial class datum_crafting_recipe_food_snowcone_fruitsalad : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:174
     public datum_crafting_recipe_food_snowcone_fruitsalad()
     {
-        name = "Fruit Salad snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_fruitsalad.Text;
         result = typeof(obj_item_food_snowcones_fruitsalad);
     }
 
@@ -2646,7 +2647,7 @@ public partial class datum_crafting_recipe_food_snowcone_mime : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:186
     public datum_crafting_recipe_food_snowcone_mime()
     {
-        name = "Mime snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_mime.Text;
         result = typeof(obj_item_food_snowcones_mime);
     }
 
@@ -2665,7 +2666,7 @@ public partial class datum_crafting_recipe_food_snowcone_clown : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:195
     public datum_crafting_recipe_food_snowcone_clown()
     {
-        name = "Clown snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_clown.Text;
         result = typeof(obj_item_food_snowcones_clown);
     }
 
@@ -2684,7 +2685,7 @@ public partial class datum_crafting_recipe_food_snowcone_soda : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:204
     public datum_crafting_recipe_food_snowcone_soda()
     {
-        name = "Space Cola snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_soda.Text;
         result = typeof(obj_item_food_snowcones_soda);
     }
 
@@ -2703,7 +2704,7 @@ public partial class datum_crafting_recipe_food_snowcone_spacemountainwind : dat
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:213
     public datum_crafting_recipe_food_snowcone_spacemountainwind()
     {
-        name = "Space Mountain Wind snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_spacemountainwind.Text;
         result = typeof(obj_item_food_snowcones_spacemountainwind);
     }
 
@@ -2722,7 +2723,7 @@ public partial class datum_crafting_recipe_food_snowcone_pwrgame : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:222
     public datum_crafting_recipe_food_snowcone_pwrgame()
     {
-        name = "Pwrgame snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_pwrgame.Text;
         result = typeof(obj_item_food_snowcones_pwrgame);
     }
 
@@ -2741,7 +2742,7 @@ public partial class datum_crafting_recipe_food_snowcone_honey : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:231
     public datum_crafting_recipe_food_snowcone_honey()
     {
-        name = "Honey snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_honey.Text;
         result = typeof(obj_item_food_snowcones_honey);
     }
 
@@ -2760,7 +2761,7 @@ public partial class datum_crafting_recipe_food_snowcone_rainbow : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:240
     public datum_crafting_recipe_food_snowcone_rainbow()
     {
-        name = "Rainbow snowcone";
+        name = Tt.datum_crafting_recipe_food_snowcone_rainbow.Text;
         result = typeof(obj_item_food_snowcones_rainbow);
     }
 
@@ -2779,7 +2780,7 @@ public partial class datum_crafting_recipe_food_orange_popsicle : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:254
     public datum_crafting_recipe_food_orange_popsicle()
     {
-        name = "Orange popsicle";
+        name = Tt.datum_crafting_recipe_food_orange_popsicle.Text;
         result = typeof(obj_item_food_popsicle_creamsicle_orange);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2800,7 +2801,7 @@ public partial class datum_crafting_recipe_food_berry_popsicle : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:268
     public datum_crafting_recipe_food_berry_popsicle()
     {
-        name = "Berry popsicle";
+        name = Tt.datum_crafting_recipe_food_berry_popsicle.Text;
         result = typeof(obj_item_food_popsicle_creamsicle_berry);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2821,7 +2822,7 @@ public partial class datum_crafting_recipe_food_jumbo : datum_crafting_recipe_fo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:282
     public datum_crafting_recipe_food_jumbo()
     {
-        name = "Jumbo icecream";
+        name = Tt.datum_crafting_recipe_food_jumbo.Text;
         result = typeof(obj_item_food_popsicle_jumbo);
         added_foodtypes = 64;
         removed_foodtypes = 8;
@@ -2844,7 +2845,7 @@ public partial class datum_crafting_recipe_food_licorice_creamsicle : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:298
     public datum_crafting_recipe_food_licorice_creamsicle()
     {
-        name = "Licorice popsicle";
+        name = Tt.datum_crafting_recipe_food_licorice_creamsicle.Text;
         result = typeof(obj_item_food_popsicle_licorice_creamsicle);
         dish_category = "Frozen";
         meal_category = "Dessert";
@@ -2865,7 +2866,7 @@ public partial class datum_crafting_recipe_food_meatsicle : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_frozen.dm:313
     public datum_crafting_recipe_food_meatsicle()
     {
-        name = "Meatsicle";
+        name = Tt.datum_crafting_recipe_food_meatsicle.Text;
         result = typeof(obj_item_food_popsicle_meatsicle);
         added_foodtypes = 512;
         dish_category = "Frozen";
@@ -4394,7 +4395,7 @@ public partial class datum_crafting_recipe_food_grinder_flour : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:787
     public datum_crafting_recipe_food_grinder_flour()
     {
-        name = "Fresh Wheat Flour";
+        name = Tt.datum_crafting_recipe_food_grinder_flour.Text;
         result = typeof(datum_reagent_consumable_flour);
     }
 
@@ -4413,7 +4414,7 @@ public partial class datum_crafting_recipe_food_grinder_flour_oat : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:792
     public datum_crafting_recipe_food_grinder_flour_oat()
     {
-        name = "Fresh Oat Flour";
+        name = Tt.datum_crafting_recipe_food_grinder_flour_oat.Text;
         result = typeof(datum_reagent_consumable_flour);
     }
 
@@ -4432,7 +4433,7 @@ public partial class datum_crafting_recipe_food_grinder_rice : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:797
     public datum_crafting_recipe_food_grinder_rice()
     {
-        name = "Fresh Rice";
+        name = Tt.datum_crafting_recipe_food_grinder_rice.Text;
         result = typeof(datum_reagent_consumable_rice);
     }
 
@@ -4734,7 +4735,7 @@ public partial class datum_crafting_recipe_food_grinder_apple_juice : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:875
     public datum_crafting_recipe_food_grinder_apple_juice()
     {
-        name = "Fresh Apple Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_apple_juice.Text;
         result = typeof(datum_reagent_consumable_applejuice);
     }
 
@@ -4754,7 +4755,7 @@ public partial class datum_crafting_recipe_food_grinder_tomato_juice : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:881
     public datum_crafting_recipe_food_grinder_tomato_juice()
     {
-        name = "Fresh Tomato Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_tomato_juice.Text;
         result = typeof(datum_reagent_consumable_tomatojuice);
     }
 
@@ -4774,7 +4775,7 @@ public partial class datum_crafting_recipe_food_grinder_lemon_juice : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:887
     public datum_crafting_recipe_food_grinder_lemon_juice()
     {
-        name = "Fresh Lemon Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_lemon_juice.Text;
         result = typeof(datum_reagent_consumable_lemonjuice);
     }
 
@@ -4794,7 +4795,7 @@ public partial class datum_crafting_recipe_food_grinder_lime_juice : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:893
     public datum_crafting_recipe_food_grinder_lime_juice()
     {
-        name = "Fresh Lime Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_lime_juice.Text;
         result = typeof(datum_reagent_consumable_limejuice);
     }
 
@@ -4814,7 +4815,7 @@ public partial class datum_crafting_recipe_food_grinder_orange_juice : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:899
     public datum_crafting_recipe_food_grinder_orange_juice()
     {
-        name = "Fresh Orange Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_orange_juice.Text;
         result = typeof(datum_reagent_consumable_orangejuice);
     }
 
@@ -4834,7 +4835,7 @@ public partial class datum_crafting_recipe_food_grinder_pineapple_juice : datum_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:905
     public datum_crafting_recipe_food_grinder_pineapple_juice()
     {
-        name = "Fresh Pineapple Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_pineapple_juice.Text;
         result = typeof(datum_reagent_consumable_pineapplejuice);
     }
 
@@ -4854,7 +4855,7 @@ public partial class datum_crafting_recipe_food_grinder_berry_juice : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:911
     public datum_crafting_recipe_food_grinder_berry_juice()
     {
-        name = "Fresh Berry Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_berry_juice.Text;
         result = typeof(datum_reagent_consumable_berryjuice);
     }
 
@@ -4874,7 +4875,7 @@ public partial class datum_crafting_recipe_food_grinder_blumpkin_juice : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:917
     public datum_crafting_recipe_food_grinder_blumpkin_juice()
     {
-        name = "Fresh Blumpkin Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_blumpkin_juice.Text;
         result = typeof(datum_reagent_consumable_blumpkinjuice);
     }
 
@@ -4894,7 +4895,7 @@ public partial class datum_crafting_recipe_food_grinder_bungo_juice : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:923
     public datum_crafting_recipe_food_grinder_bungo_juice()
     {
-        name = "Fresh Bungo Juice";
+        name = Tt.datum_crafting_recipe_food_grinder_bungo_juice.Text;
         result = typeof(datum_reagent_consumable_bungojuice);
     }
 
@@ -4914,7 +4915,7 @@ public partial class datum_crafting_recipe_food_grinder_honey : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:929
     public datum_crafting_recipe_food_grinder_honey()
     {
-        name = "Fresh Honey";
+        name = Tt.datum_crafting_recipe_food_grinder_honey.Text;
         result = typeof(datum_reagent_consumable_honey);
         dish_category = "Condiment";
     }
@@ -5008,7 +5009,7 @@ public partial class datum_crafting_recipe_food_grinder_milk : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:953
     public datum_crafting_recipe_food_grinder_milk()
     {
-        name = "Fresh Plant-Based Milk";
+        name = Tt.datum_crafting_recipe_food_grinder_milk.Text;
         result = typeof(datum_reagent_consumable_milk);
     }
 
@@ -5027,7 +5028,7 @@ public partial class datum_crafting_recipe_food_grinder_cream : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:959
     public datum_crafting_recipe_food_grinder_cream()
     {
-        name = "Fresh Plant-Based Cream";
+        name = Tt.datum_crafting_recipe_food_grinder_cream.Text;
         result = typeof(datum_reagent_consumable_cream);
     }
 
@@ -5046,7 +5047,7 @@ public partial class datum_crafting_recipe_food_grinder_vege_oil : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:964
     public datum_crafting_recipe_food_grinder_vege_oil()
     {
-        name = "Fresh Plant-Based Vegetable Oil";
+        name = Tt.datum_crafting_recipe_food_grinder_vege_oil.Text;
         result = typeof(datum_reagent_consumable_nutriment_fat_oil);
     }
 
@@ -5831,7 +5832,7 @@ public partial class datum_crafting_recipe_food_oven_stuffed_peppers : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1184
     public datum_crafting_recipe_food_oven_stuffed_peppers()
     {
-        name = "Voltölpapriken (Stuffed peppers)";
+        name = Tt.datum_crafting_recipe_food_oven_stuffed_peppers.Text;
         result = typeof(obj_item_food_stuffed_peppers);
         cuisine_category = "Mothic";
     }
@@ -6586,7 +6587,7 @@ public partial class datum_crafting_recipe_food_egg_chicken : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1408
     public datum_crafting_recipe_food_egg_chicken()
     {
-        name = "Fresh Eggs";
+        name = Tt.datum_crafting_recipe_food_egg_chicken.Text;
         result = typeof(obj_item_food_egg);
         non_craftable = 1;
         meal_category = "Component";
@@ -6608,7 +6609,7 @@ public partial class datum_crafting_recipe_food_milk_cow : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1416
     public datum_crafting_recipe_food_milk_cow()
     {
-        name = "Fresh Cow Milk";
+        name = Tt.datum_crafting_recipe_food_milk_cow.Text;
         result = typeof(datum_reagent_consumable_milk);
         non_craftable = 1;
         meal_category = "Component";
@@ -6630,7 +6631,7 @@ public partial class datum_crafting_recipe_food_milk_goat : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1424
     public datum_crafting_recipe_food_milk_goat()
     {
-        name = "Fresh Goat Milk";
+        name = Tt.datum_crafting_recipe_food_milk_goat.Text;
         result = typeof(datum_reagent_consumable_milk);
         non_craftable = 1;
         meal_category = "Component";
@@ -6954,7 +6955,7 @@ public partial class datum_crafting_recipe_food_distill_enzyme : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1521
     public datum_crafting_recipe_food_distill_enzyme()
     {
-        name = "Fresh Universal Enzyme";
+        name = Tt.datum_crafting_recipe_food_distill_enzyme.Text;
         result = typeof(datum_reagent_consumable_enzyme);
     }
 
@@ -6973,7 +6974,7 @@ public partial class datum_crafting_recipe_food_distill_soysauce : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1526
     public datum_crafting_recipe_food_distill_soysauce()
     {
-        name = "Fresh Soy Sauce";
+        name = Tt.datum_crafting_recipe_food_distill_soysauce.Text;
         result = typeof(datum_reagent_consumable_soysauce);
     }
 
@@ -6992,7 +6993,7 @@ public partial class datum_crafting_recipe_food_distill_yoghurt : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1531
     public datum_crafting_recipe_food_distill_yoghurt()
     {
-        name = "Fresh Yoghurt";
+        name = Tt.datum_crafting_recipe_food_distill_yoghurt.Text;
         result = typeof(datum_reagent_consumable_yoghurt);
     }
 
@@ -7011,7 +7012,7 @@ public partial class datum_crafting_recipe_food_icecream : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1536
     public datum_crafting_recipe_food_icecream()
     {
-        name = "Waffle Cone";
+        name = Tt.datum_crafting_recipe_food_icecream.Text;
         result = typeof(obj_item_food_icecream);
         non_craftable = 1;
     }
@@ -7032,7 +7033,7 @@ public partial class datum_crafting_recipe_food_egg_from_egg_plant : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1543
     public datum_crafting_recipe_food_egg_from_egg_plant()
     {
-        name = "Fresh Plant-Based Eggs";
+        name = Tt.datum_crafting_recipe_food_egg_from_egg_plant.Text;
         result = typeof(obj_item_food_egg);
         non_craftable = 1;
         meal_category = "Component";
@@ -7054,7 +7055,7 @@ public partial class datum_crafting_recipe_food_butter_from_plant : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:1551
     public datum_crafting_recipe_food_butter_from_plant()
     {
-        name = "Fresh Plant-Based Butter";
+        name = Tt.datum_crafting_recipe_food_butter_from_plant.Text;
         result = typeof(obj_item_food_butterslice);
         non_craftable = 1;
         meal_category = "Component";
@@ -7077,7 +7078,7 @@ public partial class datum_crafting_recipe_food_tiziran_sausage : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:2
     public datum_crafting_recipe_food_tiziran_sausage()
     {
-        name = "Raw Tiziran blood sausage";
+        name = Tt.datum_crafting_recipe_food_tiziran_sausage.Text;
         result = typeof(obj_item_food_raw_tiziran_sausage);
         cuisine_category = "Lizard";
         dish_category = "Meat";
@@ -7098,7 +7099,7 @@ public partial class datum_crafting_recipe_food_headcheese : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:14
     public datum_crafting_recipe_food_headcheese()
     {
-        name = "Raw headcheese";
+        name = Tt.datum_crafting_recipe_food_headcheese.Text;
         result = typeof(obj_item_food_raw_headcheese);
         added_foodtypes = 524288;
         cuisine_category = "Lizard";
@@ -7120,7 +7121,7 @@ public partial class datum_crafting_recipe_food_shredded_lungs : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:26
     public datum_crafting_recipe_food_shredded_lungs()
     {
-        name = "Crispy shredded lung stirfry";
+        name = Tt.datum_crafting_recipe_food_shredded_lungs.Text;
         result = typeof(obj_item_food_shredded_lungs);
         added_foodtypes = 524289;
         cuisine_category = "Lizard";
@@ -7143,7 +7144,7 @@ public partial class datum_crafting_recipe_food_tsatsikh : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:43
     public datum_crafting_recipe_food_tsatsikh()
     {
-        name = "Tsatsikh";
+        name = Tt.datum_crafting_recipe_food_tsatsikh.Text;
         result = typeof(obj_item_food_tsatsikh);
         cuisine_category = "Lizard";
         dish_category = "Meat";
@@ -7164,7 +7165,7 @@ public partial class datum_crafting_recipe_food_liver_pate : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:57
     public datum_crafting_recipe_food_liver_pate()
     {
-        name = "Liver pate";
+        name = Tt.datum_crafting_recipe_food_liver_pate.Text;
         result = typeof(obj_item_food_liver_pate);
         removed_foodtypes = 4;
         cuisine_category = "Lizard";
@@ -7186,7 +7187,7 @@ public partial class datum_crafting_recipe_food_moonfish_caviar : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:69
     public datum_crafting_recipe_food_moonfish_caviar()
     {
-        name = "Moonfish caviar paste";
+        name = Tt.datum_crafting_recipe_food_moonfish_caviar.Text;
         result = typeof(obj_item_food_moonfish_caviar);
         cuisine_category = "Lizard";
         meal_category = "Appetizer";
@@ -7207,7 +7208,7 @@ public partial class datum_crafting_recipe_food_lizard_escargot : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:79
     public datum_crafting_recipe_food_lizard_escargot()
     {
-        name = "Desert snail cocleas";
+        name = Tt.datum_crafting_recipe_food_lizard_escargot.Text;
         result = typeof(obj_item_food_lizard_escargot);
         removed_foodtypes = 524288;
         cuisine_category = "Lizard";
@@ -7229,7 +7230,7 @@ public partial class datum_crafting_recipe_food_fried_blood_sausage : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:94
     public datum_crafting_recipe_food_fried_blood_sausage()
     {
-        name = "Fried blood sausage";
+        name = Tt.datum_crafting_recipe_food_fried_blood_sausage.Text;
         result = typeof(obj_item_food_fried_blood_sausage);
         added_foodtypes = 32896;
         removed_foodtypes = 4;
@@ -7252,7 +7253,7 @@ public partial class datum_crafting_recipe_food_lizard_fries : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:107
     public datum_crafting_recipe_food_lizard_fries()
     {
-        name = "Loaded poms-franzisks";
+        name = Tt.datum_crafting_recipe_food_lizard_fries.Text;
         result = typeof(obj_item_food_lizard_fries);
         cuisine_category = "Lizard";
         meal_category = "Appetizer";
@@ -7273,7 +7274,7 @@ public partial class datum_crafting_recipe_food_brain_pate : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:118
     public datum_crafting_recipe_food_brain_pate()
     {
-        name = "Eyeball-and-brain pate";
+        name = Tt.datum_crafting_recipe_food_brain_pate.Text;
         result = typeof(obj_item_food_brain_pate);
         added_foodtypes = 524289;
         cuisine_category = "Lizard";
@@ -7295,7 +7296,7 @@ public partial class datum_crafting_recipe_food_crispy_headcheese : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:131
     public datum_crafting_recipe_food_crispy_headcheese()
     {
-        name = "Crispy breaded headcheese";
+        name = Tt.datum_crafting_recipe_food_crispy_headcheese.Text;
         result = typeof(obj_item_food_crispy_headcheese);
         cuisine_category = "Lizard";
         meal_category = "Appetizer";
@@ -7316,7 +7317,7 @@ public partial class datum_crafting_recipe_food_picoss_skewers : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:141
     public datum_crafting_recipe_food_picoss_skewers()
     {
-        name = "Picoss skewers";
+        name = Tt.datum_crafting_recipe_food_picoss_skewers.Text;
         result = typeof(obj_item_food_kebab_picoss_skewers);
         cuisine_category = "Lizard";
         dish_category = "Meat";
@@ -7337,7 +7338,7 @@ public partial class datum_crafting_recipe_food_nectar_larvae : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:154
     public datum_crafting_recipe_food_nectar_larvae()
     {
-        name = "Nectar larvae";
+        name = Tt.datum_crafting_recipe_food_nectar_larvae.Text;
         result = typeof(obj_item_food_nectar_larvae);
         cuisine_category = "Lizard";
         meal_category = "Appetizer";
@@ -7358,7 +7359,7 @@ public partial class datum_crafting_recipe_food_mushroomy_stirfry : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:166
     public datum_crafting_recipe_food_mushroomy_stirfry()
     {
-        name = "Mushroomy Stirfry";
+        name = Tt.datum_crafting_recipe_food_mushroomy_stirfry.Text;
         result = typeof(obj_item_food_mushroomy_stirfry);
         cuisine_category = "Lizard";
         dish_category = "Salad";
@@ -7379,7 +7380,7 @@ public partial class datum_crafting_recipe_food_moonfish_demiglace : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:178
     public datum_crafting_recipe_food_moonfish_demiglace()
     {
-        name = "Moonfish demiglace";
+        name = Tt.datum_crafting_recipe_food_moonfish_demiglace.Text;
         result = typeof(obj_item_food_moonfish_demiglace);
         cuisine_category = "Lizard";
         dish_category = "Meat";
@@ -7400,7 +7401,7 @@ public partial class datum_crafting_recipe_food_lizard_surf_n_turf : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:191
     public datum_crafting_recipe_food_lizard_surf_n_turf()
     {
-        name = "Zagosk surf n turf smorgasbord";
+        name = Tt.datum_crafting_recipe_food_lizard_surf_n_turf.Text;
         removed_foodtypes = 512;
         result = typeof(obj_item_food_lizard_surf_n_turf);
         cuisine_category = "Lizard";
@@ -7422,7 +7423,7 @@ public partial class datum_crafting_recipe_food_rootdough : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:204
     public datum_crafting_recipe_food_rootdough()
     {
-        name = "Rootdough (Without Eggs)";
+        name = Tt.datum_crafting_recipe_food_rootdough.Text;
         result = typeof(obj_item_food_rootdough);
         added_foodtypes = 32768;
         cuisine_category = "Lizard";
@@ -7445,7 +7446,7 @@ public partial class datum_crafting_recipe_food_rootdough_with_eggs : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:218
     public datum_crafting_recipe_food_rootdough_with_eggs()
     {
-        name = "Rootdough (With Eggs)";
+        name = Tt.datum_crafting_recipe_food_rootdough_with_eggs.Text;
         result = typeof(obj_item_food_rootdough_egg);
         removed_foodtypes = 2097156;
         crafting_flags = 160;
@@ -7467,7 +7468,7 @@ public partial class datum_crafting_recipe_food_snail_nizaya : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:244
     public datum_crafting_recipe_food_snail_nizaya()
     {
-        name = "Desert snail nizaya";
+        name = Tt.datum_crafting_recipe_food_snail_nizaya.Text;
         result = typeof(obj_item_food_spaghetti_snail_nizaya);
         removed_foodtypes = 524288;
         cuisine_category = "Lizard";
@@ -7489,7 +7490,7 @@ public partial class datum_crafting_recipe_food_garlic_nizaya : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:257
     public datum_crafting_recipe_food_garlic_nizaya()
     {
-        name = "Garlic nizaya";
+        name = Tt.datum_crafting_recipe_food_garlic_nizaya.Text;
         result = typeof(obj_item_food_spaghetti_garlic_nizaya);
         cuisine_category = "Lizard";
         dish_category = "Noodles";
@@ -7510,7 +7511,7 @@ public partial class datum_crafting_recipe_food_demit_nizaya : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:269
     public datum_crafting_recipe_food_demit_nizaya()
     {
-        name = "Demit nizaya";
+        name = Tt.datum_crafting_recipe_food_demit_nizaya.Text;
         result = typeof(obj_item_food_spaghetti_demit_nizaya);
         added_foodtypes = 512;
         cuisine_category = "Lizard";
@@ -7532,7 +7533,7 @@ public partial class datum_crafting_recipe_food_mushroom_nizaya : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:284
     public datum_crafting_recipe_food_mushroom_nizaya()
     {
-        name = "Mushroom nizaya";
+        name = Tt.datum_crafting_recipe_food_mushroom_nizaya.Text;
         result = typeof(obj_item_food_spaghetti_mushroom_nizaya);
         cuisine_category = "Lizard";
         dish_category = "Noodles";
@@ -7553,7 +7554,7 @@ public partial class datum_crafting_recipe_food_rustic_flatbread : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:296
     public datum_crafting_recipe_food_rustic_flatbread()
     {
-        name = "Rustic flatbread";
+        name = Tt.datum_crafting_recipe_food_rustic_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_rustic);
         cuisine_category = "Lizard";
         dish_category = "Bread";
@@ -7574,7 +7575,7 @@ public partial class datum_crafting_recipe_food_italic_flatbread : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:308
     public datum_crafting_recipe_food_italic_flatbread()
     {
-        name = "Italic flatbread";
+        name = Tt.datum_crafting_recipe_food_italic_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_italic);
         cuisine_category = "Lizard";
         dish_category = "Bread";
@@ -7595,7 +7596,7 @@ public partial class datum_crafting_recipe_food_imperial_flatbread : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:321
     public datum_crafting_recipe_food_imperial_flatbread()
     {
-        name = "Imperial flatbread";
+        name = Tt.datum_crafting_recipe_food_imperial_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_imperial);
         cuisine_category = "Lizard";
         dish_category = "Bread";
@@ -7616,7 +7617,7 @@ public partial class datum_crafting_recipe_food_rawmeat_flatbread : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:333
     public datum_crafting_recipe_food_rawmeat_flatbread()
     {
-        name = "Meatlovers flatbread";
+        name = Tt.datum_crafting_recipe_food_rawmeat_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_rawmeat);
         cuisine_category = "Lizard";
         dish_category = "Bread";
@@ -7637,7 +7638,7 @@ public partial class datum_crafting_recipe_food_stinging_flatbread : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:343
     public datum_crafting_recipe_food_stinging_flatbread()
     {
-        name = "Stinging flatbread";
+        name = Tt.datum_crafting_recipe_food_stinging_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_stinging);
         cuisine_category = "Lizard";
         dish_category = "Bread";
@@ -7658,7 +7659,7 @@ public partial class datum_crafting_recipe_food_zmorgast_flatbread : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:354
     public datum_crafting_recipe_food_zmorgast_flatbread()
     {
-        name = "Zmorgast flatbread";
+        name = Tt.datum_crafting_recipe_food_zmorgast_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_zmorgast);
         removed_foodtypes = 4;
         cuisine_category = "Lizard";
@@ -7680,7 +7681,7 @@ public partial class datum_crafting_recipe_food_fish_flatbread : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:367
     public datum_crafting_recipe_food_fish_flatbread()
     {
-        name = "BBQ fish flatbread";
+        name = Tt.datum_crafting_recipe_food_fish_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_fish);
         cuisine_category = "Lizard";
         dish_category = "Bread";
@@ -7701,7 +7702,7 @@ public partial class datum_crafting_recipe_food_mushroom_flatbread : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:378
     public datum_crafting_recipe_food_mushroom_flatbread()
     {
-        name = "Mushroom and tomato flatbread";
+        name = Tt.datum_crafting_recipe_food_mushroom_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_mushroom);
         cuisine_category = "Lizard";
         dish_category = "Bread";
@@ -7723,7 +7724,7 @@ public partial class datum_crafting_recipe_food_nutty_flatbread : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:391
     public datum_crafting_recipe_food_nutty_flatbread()
     {
-        name = "Nut paste flatbread";
+        name = Tt.datum_crafting_recipe_food_nutty_flatbread.Text;
         result = typeof(obj_item_food_pizza_flatbread_nutty);
         removed_foodtypes = 2;
         cuisine_category = "Lizard";
@@ -7745,7 +7746,7 @@ public partial class datum_crafting_recipe_food_emperor_roll : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:403
     public datum_crafting_recipe_food_emperor_roll()
     {
-        name = "Emperor roll";
+        name = Tt.datum_crafting_recipe_food_emperor_roll.Text;
         result = typeof(obj_item_food_emperor_roll);
         cuisine_category = "Lizard";
         dish_category = "Pastry";
@@ -7766,7 +7767,7 @@ public partial class datum_crafting_recipe_food_honey_sweetroll : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:415
     public datum_crafting_recipe_food_honey_sweetroll()
     {
-        name = "Honey sweetroll";
+        name = Tt.datum_crafting_recipe_food_honey_sweetroll.Text;
         result = typeof(obj_item_food_honey_roll);
         cuisine_category = "Lizard";
         dish_category = "Pastry";
@@ -7787,7 +7788,7 @@ public partial class datum_crafting_recipe_food_black_eggs : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:427
     public datum_crafting_recipe_food_black_eggs()
     {
-        name = "Black scrambled eggs";
+        name = Tt.datum_crafting_recipe_food_black_eggs.Text;
         result = typeof(obj_item_food_black_eggs);
         added_foodtypes = 532480;
         removed_foodtypes = 4;
@@ -7810,7 +7811,7 @@ public partial class datum_crafting_recipe_food_patzikula : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:440
     public datum_crafting_recipe_food_patzikula()
     {
-        name = "Patzikula";
+        name = Tt.datum_crafting_recipe_food_patzikula.Text;
         result = typeof(obj_item_food_patzikula);
         removed_foodtypes = 4;
         added_foodtypes = 8192;
@@ -7833,7 +7834,7 @@ public partial class datum_crafting_recipe_food_korta_brittle : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:454
     public datum_crafting_recipe_food_korta_brittle()
     {
-        name = "Korta brittle slab";
+        name = Tt.datum_crafting_recipe_food_korta_brittle.Text;
         result = typeof(obj_item_food_cake_korta_brittle);
         added_foodtypes = 512;
         cuisine_category = "Lizard";
@@ -7855,7 +7856,7 @@ public partial class datum_crafting_recipe_food_korta_ice : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:468
     public datum_crafting_recipe_food_korta_ice()
     {
-        name = "Korta ice";
+        name = Tt.datum_crafting_recipe_food_korta_ice.Text;
         result = typeof(obj_item_food_snowcones_korta_ice);
         added_foodtypes = 33280;
         cuisine_category = "Lizard";
@@ -7877,7 +7878,7 @@ public partial class datum_crafting_recipe_food_candied_mushrooms : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:481
     public datum_crafting_recipe_food_candied_mushrooms()
     {
-        name = "Candied mushrooms";
+        name = Tt.datum_crafting_recipe_food_candied_mushrooms.Text;
         result = typeof(obj_item_food_kebab_candied_mushrooms);
         added_foodtypes = 512;
         cuisine_category = "Lizard";
@@ -7900,7 +7901,7 @@ public partial class datum_crafting_recipe_food_sauerkraut : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:495
     public datum_crafting_recipe_food_sauerkraut()
     {
-        name = "Sauerkraut";
+        name = Tt.datum_crafting_recipe_food_sauerkraut.Text;
         result = typeof(obj_item_food_sauerkraut);
         cuisine_category = "Lizard";
         dish_category = "Condiment";
@@ -7922,7 +7923,7 @@ public partial class datum_crafting_recipe_food_lizard_dumplings : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:506
     public datum_crafting_recipe_food_lizard_dumplings()
     {
-        name = "Tiziran dumplings";
+        name = Tt.datum_crafting_recipe_food_lizard_dumplings.Text;
         result = typeof(obj_item_food_lizard_dumplings);
         added_foodtypes = 32768;
         cuisine_category = "Lizard";
@@ -7944,7 +7945,7 @@ public partial class datum_crafting_recipe_food_steeped_mushrooms : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:517
     public datum_crafting_recipe_food_steeped_mushrooms()
     {
-        name = "Steeped mushrooms";
+        name = Tt.datum_crafting_recipe_food_steeped_mushrooms.Text;
         result = typeof(obj_item_food_steeped_mushrooms);
         cuisine_category = "Lizard";
         meal_category = "Component";
@@ -7965,7 +7966,7 @@ public partial class datum_crafting_recipe_food_rootbreadpbj : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:527
     public datum_crafting_recipe_food_rootbreadpbj()
     {
-        name = "Peanut butter and jelly rootwich";
+        name = Tt.datum_crafting_recipe_food_rootbreadpbj.Text;
         result = typeof(obj_item_food_rootbread_peanut_butter_jelly);
         added_foodtypes = 32;
         cuisine_category = "Lizard";
@@ -7987,7 +7988,7 @@ public partial class datum_crafting_recipe_food_rootbreadpbb : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_lizard.dm:539
     public datum_crafting_recipe_food_rootbreadpbb()
     {
-        name = "Peanut butter and banana rootwich";
+        name = Tt.datum_crafting_recipe_food_rootbreadpbb.Text;
         result = typeof(obj_item_food_rootbread_peanut_butter_banana);
         added_foodtypes = 32;
         cuisine_category = "Lizard";
@@ -8009,7 +8010,7 @@ public partial class datum_crafting_recipe_food_kimchi : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:2
     public datum_crafting_recipe_food_kimchi()
     {
-        name = "Kimchi";
+        name = Tt.datum_crafting_recipe_food_kimchi.Text;
         result = typeof(obj_item_food_kimchi);
         cuisine_category = "Martian";
         meal_category = "Appetizer";
@@ -8030,7 +8031,7 @@ public partial class datum_crafting_recipe_food_inferno_kimchi : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:13
     public datum_crafting_recipe_food_inferno_kimchi()
     {
-        name = "Inferno kimchi";
+        name = Tt.datum_crafting_recipe_food_inferno_kimchi.Text;
         result = typeof(obj_item_food_inferno_kimchi);
         cuisine_category = "Martian";
         meal_category = "Appetizer";
@@ -8051,7 +8052,7 @@ public partial class datum_crafting_recipe_food_garlic_kimchi : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:24
     public datum_crafting_recipe_food_garlic_kimchi()
     {
-        name = "Garlic kimchi";
+        name = Tt.datum_crafting_recipe_food_garlic_kimchi.Text;
         result = typeof(obj_item_food_garlic_kimchi);
         cuisine_category = "Martian";
         meal_category = "Appetizer";
@@ -8072,7 +8073,7 @@ public partial class datum_crafting_recipe_food_surimi : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:36
     public datum_crafting_recipe_food_surimi()
     {
-        name = "Surimi";
+        name = Tt.datum_crafting_recipe_food_surimi.Text;
         result = typeof(obj_item_food_surimi);
         cuisine_category = "Martian";
         meal_category = "Component";
@@ -8093,7 +8094,7 @@ public partial class datum_crafting_recipe_food_sambal : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:45
     public datum_crafting_recipe_food_sambal()
     {
-        name = "Sambal";
+        name = Tt.datum_crafting_recipe_food_sambal.Text;
         result = typeof(obj_item_food_sambal);
         added_foodtypes = 65536;
         cuisine_category = "Martian";
@@ -8115,7 +8116,7 @@ public partial class datum_crafting_recipe_food_katsu_fillet : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:60
     public datum_crafting_recipe_food_katsu_fillet()
     {
-        name = "Katsu fillet";
+        name = Tt.datum_crafting_recipe_food_katsu_fillet.Text;
         result = typeof(obj_item_food_katsu_fillet);
         removed_foodtypes = 4;
         added_foodtypes = 128;
@@ -8138,7 +8139,7 @@ public partial class datum_crafting_recipe_food_rice_dough : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:72
     public datum_crafting_recipe_food_rice_dough()
     {
-        name = "Rice dough";
+        name = Tt.datum_crafting_recipe_food_rice_dough.Text;
         result = typeof(obj_item_food_rice_dough);
         crafting_flags = 32;
         cuisine_category = "Martian";
@@ -8160,7 +8161,7 @@ public partial class datum_crafting_recipe_food_hurricane_rice : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:84
     public datum_crafting_recipe_food_hurricane_rice()
     {
-        name = "Hurricane fried rice";
+        name = Tt.datum_crafting_recipe_food_hurricane_rice.Text;
         result = typeof(obj_item_food_salad_hurricane_rice);
         removed_foodtypes = 8196;
         cuisine_category = "Martian";
@@ -8182,7 +8183,7 @@ public partial class datum_crafting_recipe_food_hua_mulan_congee : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:101
     public datum_crafting_recipe_food_hua_mulan_congee()
     {
-        name = "Hua Mulan congee";
+        name = Tt.datum_crafting_recipe_food_hua_mulan_congee.Text;
         result = typeof(obj_item_food_bowled_hua_mulan_congee);
         removed_foodtypes = 8192;
         added_foodtypes = 16;
@@ -8205,7 +8206,7 @@ public partial class datum_crafting_recipe_food_ikareis : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:115
     public datum_crafting_recipe_food_ikareis()
     {
-        name = "Ikareis";
+        name = Tt.datum_crafting_recipe_food_ikareis.Text;
         result = typeof(obj_item_food_salad_ikareis);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8227,7 +8228,7 @@ public partial class datum_crafting_recipe_food_hawaiian_fried_rice : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:131
     public datum_crafting_recipe_food_hawaiian_fried_rice()
     {
-        name = "Hawaiian fried rice";
+        name = Tt.datum_crafting_recipe_food_hawaiian_fried_rice.Text;
         result = typeof(obj_item_food_salad_hawaiian_fried_rice);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8249,7 +8250,7 @@ public partial class datum_crafting_recipe_food_ketchup_fried_rice : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:147
     public datum_crafting_recipe_food_ketchup_fried_rice()
     {
-        name = "Ketchup fried rice";
+        name = Tt.datum_crafting_recipe_food_ketchup_fried_rice.Text;
         result = typeof(obj_item_food_salad_ketchup_fried_rice);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8271,7 +8272,7 @@ public partial class datum_crafting_recipe_food_mediterranean_fried_rice : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:164
     public datum_crafting_recipe_food_mediterranean_fried_rice()
     {
-        name = "Mediterranean fried rice";
+        name = Tt.datum_crafting_recipe_food_mediterranean_fried_rice.Text;
         result = typeof(obj_item_food_salad_mediterranean_fried_rice);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8293,7 +8294,7 @@ public partial class datum_crafting_recipe_food_egg_fried_rice : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:180
     public datum_crafting_recipe_food_egg_fried_rice()
     {
-        name = "Egg fried rice";
+        name = Tt.datum_crafting_recipe_food_egg_fried_rice.Text;
         result = typeof(obj_item_food_salad_egg_fried_rice);
         removed_foodtypes = 8196;
         cuisine_category = "Martian";
@@ -8315,7 +8316,7 @@ public partial class datum_crafting_recipe_food_bibimbap : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:193
     public datum_crafting_recipe_food_bibimbap()
     {
-        name = "Bibimbap";
+        name = Tt.datum_crafting_recipe_food_bibimbap.Text;
         result = typeof(obj_item_food_salad_bibimbap);
         removed_foodtypes = 8196;
         cuisine_category = "Martian";
@@ -8338,7 +8339,7 @@ public partial class datum_crafting_recipe_food_bulgogi_noodles : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:210
     public datum_crafting_recipe_food_bulgogi_noodles()
     {
-        name = "Bulgogi noodles";
+        name = Tt.datum_crafting_recipe_food_bulgogi_noodles.Text;
         result = typeof(obj_item_food_salad_bulgogi_noodles);
         cuisine_category = "Martian";
         dish_category = "Noodles";
@@ -8359,7 +8360,7 @@ public partial class datum_crafting_recipe_food_yakisoba_katsu : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:225
     public datum_crafting_recipe_food_yakisoba_katsu()
     {
-        name = "Yakisoba katsu";
+        name = Tt.datum_crafting_recipe_food_yakisoba_katsu.Text;
         result = typeof(obj_item_food_salad_yakisoba_katsu);
         cuisine_category = "Martian";
         dish_category = "Noodles";
@@ -8380,7 +8381,7 @@ public partial class datum_crafting_recipe_food_martian_fried_noodles : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:240
     public datum_crafting_recipe_food_martian_fried_noodles()
     {
-        name = "Martian fried noodles";
+        name = Tt.datum_crafting_recipe_food_martian_fried_noodles.Text;
         result = typeof(obj_item_food_salad_martian_fried_noodles);
         removed_foodtypes = 4;
         cuisine_category = "Martian";
@@ -8402,7 +8403,7 @@ public partial class datum_crafting_recipe_food_simple_fried_noodles : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:257
     public datum_crafting_recipe_food_simple_fried_noodles()
     {
-        name = "Simple fried noodles";
+        name = Tt.datum_crafting_recipe_food_simple_fried_noodles.Text;
         result = typeof(obj_item_food_salad_simple_fried_noodles);
         cuisine_category = "Martian";
         dish_category = "Noodles";
@@ -8423,7 +8424,7 @@ public partial class datum_crafting_recipe_food_setagaya_curry : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:268
     public datum_crafting_recipe_food_setagaya_curry()
     {
-        name = "Setagaya curry";
+        name = Tt.datum_crafting_recipe_food_setagaya_curry.Text;
         result = typeof(obj_item_food_salad_setagaya_curry);
         removed_foodtypes = 8204;
         cuisine_category = "Martian";
@@ -8445,7 +8446,7 @@ public partial class datum_crafting_recipe_food_big_blue_burger : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:290
     public datum_crafting_recipe_food_big_blue_burger()
     {
-        name = "Big Blue Burger";
+        name = Tt.datum_crafting_recipe_food_big_blue_burger.Text;
         result = typeof(obj_item_food_burger_big_blue);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8467,7 +8468,7 @@ public partial class datum_crafting_recipe_food_chappy_patty : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:306
     public datum_crafting_recipe_food_chappy_patty()
     {
-        name = "Chappy Patty";
+        name = Tt.datum_crafting_recipe_food_chappy_patty.Text;
         result = typeof(obj_item_food_burger_chappy);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8489,7 +8490,7 @@ public partial class datum_crafting_recipe_food_king_katsu_sandwich : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:320
     public datum_crafting_recipe_food_king_katsu_sandwich()
     {
-        name = "King Katsu sandwich";
+        name = Tt.datum_crafting_recipe_food_king_katsu_sandwich.Text;
         result = typeof(obj_item_food_king_katsu_sandwich);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8511,7 +8512,7 @@ public partial class datum_crafting_recipe_food_marte_cubano_sandwich : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:335
     public datum_crafting_recipe_food_marte_cubano_sandwich()
     {
-        name = "Marte Cubano sandwich";
+        name = Tt.datum_crafting_recipe_food_marte_cubano_sandwich.Text;
         result = typeof(obj_item_food_marte_cubano_sandwich);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8533,7 +8534,7 @@ public partial class datum_crafting_recipe_food_little_shiro_sandwich : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:348
     public datum_crafting_recipe_food_little_shiro_sandwich()
     {
-        name = "Little Shiro sandwich";
+        name = Tt.datum_crafting_recipe_food_little_shiro_sandwich.Text;
         result = typeof(obj_item_food_little_shiro_sandwich);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8555,7 +8556,7 @@ public partial class datum_crafting_recipe_food_croque_martienne : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:363
     public datum_crafting_recipe_food_croque_martienne()
     {
-        name = "Croque-Martienne sandwich";
+        name = Tt.datum_crafting_recipe_food_croque_martienne.Text;
         result = typeof(obj_item_food_croque_martienne);
         cuisine_category = "Martian";
         dish_category = "Sandwich";
@@ -8576,7 +8577,7 @@ public partial class datum_crafting_recipe_food_prospect_sunrise : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:376
     public datum_crafting_recipe_food_prospect_sunrise()
     {
-        name = "Prospect Sunrise sandwich";
+        name = Tt.datum_crafting_recipe_food_prospect_sunrise.Text;
         result = typeof(obj_item_food_prospect_sunrise);
         cuisine_category = "Martian";
         dish_category = "Sandwich";
@@ -8597,7 +8598,7 @@ public partial class datum_crafting_recipe_food_takoyaki : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:389
     public datum_crafting_recipe_food_takoyaki()
     {
-        name = "Takoyaki";
+        name = Tt.datum_crafting_recipe_food_takoyaki.Text;
         result = typeof(obj_item_food_takoyaki);
         added_foodtypes = 144;
         cuisine_category = "Martian";
@@ -8620,7 +8621,7 @@ public partial class datum_crafting_recipe_food_russian_takoyaki : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:403
     public datum_crafting_recipe_food_russian_takoyaki()
     {
-        name = "Russian takoyaki";
+        name = Tt.datum_crafting_recipe_food_russian_takoyaki.Text;
         result = typeof(obj_item_food_takoyaki_russian);
         added_foodtypes = 144;
         cuisine_category = "Martian";
@@ -8643,7 +8644,7 @@ public partial class datum_crafting_recipe_food_tacoyaki : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:417
     public datum_crafting_recipe_food_tacoyaki()
     {
-        name = "Tacoyaki";
+        name = Tt.datum_crafting_recipe_food_tacoyaki.Text;
         result = typeof(obj_item_food_takoyaki_taco);
         added_foodtypes = 65680;
         cuisine_category = "Martian";
@@ -8666,7 +8667,7 @@ public partial class datum_crafting_recipe_food_okonomiyaki : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:432
     public datum_crafting_recipe_food_okonomiyaki()
     {
-        name = "Okonomiyaki";
+        name = Tt.datum_crafting_recipe_food_okonomiyaki.Text;
         result = typeof(obj_item_food_okonomiyaki);
         added_foodtypes = 65680;
         cuisine_category = "Martian";
@@ -8689,7 +8690,7 @@ public partial class datum_crafting_recipe_food_brat_kimchi : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:447
     public datum_crafting_recipe_food_brat_kimchi()
     {
-        name = "Brat-kimchi";
+        name = Tt.datum_crafting_recipe_food_brat_kimchi.Text;
         result = typeof(obj_item_food_brat_kimchi);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8711,7 +8712,7 @@ public partial class datum_crafting_recipe_food_tonkatsuwurst : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:459
     public datum_crafting_recipe_food_tonkatsuwurst()
     {
-        name = "Tonkatsuwurst";
+        name = Tt.datum_crafting_recipe_food_tonkatsuwurst.Text;
         result = typeof(obj_item_food_tonkatsuwurst);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8734,7 +8735,7 @@ public partial class datum_crafting_recipe_food_ti_hoeh_koe : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:473
     public datum_crafting_recipe_food_ti_hoeh_koe()
     {
-        name = "Ti hoeh koe";
+        name = Tt.datum_crafting_recipe_food_ti_hoeh_koe.Text;
         result = typeof(obj_item_food_kebab_ti_hoeh_koe);
         removed_foodtypes = 8202;
         added_foodtypes = 129;
@@ -8756,7 +8757,7 @@ public partial class datum_crafting_recipe_food_kitzushi : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:486
     public datum_crafting_recipe_food_kitzushi()
     {
-        name = "Kitzushi";
+        name = Tt.datum_crafting_recipe_food_kitzushi.Text;
         result = typeof(obj_item_food_kitzushi);
         removed_foodtypes = 8192;
         added_foodtypes = 128;
@@ -8779,7 +8780,7 @@ public partial class datum_crafting_recipe_food_epok_epok : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:500
     public datum_crafting_recipe_food_epok_epok()
     {
-        name = "Epok-epok";
+        name = Tt.datum_crafting_recipe_food_epok_epok.Text;
         result = typeof(obj_item_food_epok_epok);
         removed_foodtypes = 8192;
         added_foodtypes = 128;
@@ -8802,7 +8803,7 @@ public partial class datum_crafting_recipe_food_roti_john : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:515
     public datum_crafting_recipe_food_roti_john()
     {
-        name = "Roti John";
+        name = Tt.datum_crafting_recipe_food_roti_john.Text;
         result = typeof(obj_item_food_roti_john);
         added_foodtypes = 8192;
         removed_foodtypes = 4;
@@ -8825,7 +8826,7 @@ public partial class datum_crafting_recipe_food_izakaya_fries : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:531
     public datum_crafting_recipe_food_izakaya_fries()
     {
-        name = "Izakaya fries";
+        name = Tt.datum_crafting_recipe_food_izakaya_fries.Text;
         result = typeof(obj_item_food_izakaya_fries);
         cuisine_category = "Martian";
         meal_category = "Appetizer";
@@ -8846,7 +8847,7 @@ public partial class datum_crafting_recipe_food_kurry_ok_subsando : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:543
     public datum_crafting_recipe_food_kurry_ok_subsando()
     {
-        name = "Kurry-OK subsando";
+        name = Tt.datum_crafting_recipe_food_kurry_ok_subsando.Text;
         result = typeof(obj_item_food_kurry_ok_subsando);
         cuisine_category = "Martian";
         dish_category = "Sandwich";
@@ -8867,7 +8868,7 @@ public partial class datum_crafting_recipe_food_loco_moco : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:555
     public datum_crafting_recipe_food_loco_moco()
     {
-        name = "Loco moco";
+        name = Tt.datum_crafting_recipe_food_loco_moco.Text;
         result = typeof(obj_item_food_loco_moco);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -8889,7 +8890,7 @@ public partial class datum_crafting_recipe_food_wild_duck_fries : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:569
     public datum_crafting_recipe_food_wild_duck_fries()
     {
-        name = "Wild duck fries";
+        name = Tt.datum_crafting_recipe_food_wild_duck_fries.Text;
         result = typeof(obj_item_food_wild_duck_fries);
         cuisine_category = "Martian";
         meal_category = "Appetizer";
@@ -8910,7 +8911,7 @@ public partial class datum_crafting_recipe_food_little_hawaii_hotdog : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:580
     public datum_crafting_recipe_food_little_hawaii_hotdog()
     {
-        name = "Little Hawaii hotdog";
+        name = Tt.datum_crafting_recipe_food_little_hawaii_hotdog.Text;
         result = typeof(obj_item_food_little_hawaii_hotdog);
         cuisine_category = "Martian";
         dish_category = "Sandwich";
@@ -8931,7 +8932,7 @@ public partial class datum_crafting_recipe_food_salt_chilli_fries : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:592
     public datum_crafting_recipe_food_salt_chilli_fries()
     {
-        name = "Salt n' chilli fries";
+        name = Tt.datum_crafting_recipe_food_salt_chilli_fries.Text;
         result = typeof(obj_item_food_salt_chilli_fries);
         cuisine_category = "Martian";
         meal_category = "Appetizer";
@@ -8952,7 +8953,7 @@ public partial class datum_crafting_recipe_food_steak_croquette : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:605
     public datum_crafting_recipe_food_steak_croquette()
     {
-        name = "Steak croquette";
+        name = Tt.datum_crafting_recipe_food_steak_croquette.Text;
         result = typeof(obj_item_food_steak_croquette);
         added_foodtypes = 128;
         cuisine_category = "Martian";
@@ -8974,7 +8975,7 @@ public partial class datum_crafting_recipe_food_chapsilog : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:617
     public datum_crafting_recipe_food_chapsilog()
     {
-        name = "Chapsilog";
+        name = Tt.datum_crafting_recipe_food_chapsilog.Text;
         result = typeof(obj_item_food_chapsilog);
         cuisine_category = "Martian";
     }
@@ -8994,7 +8995,7 @@ public partial class datum_crafting_recipe_food_chap_hash : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:628
     public datum_crafting_recipe_food_chap_hash()
     {
-        name = "Chap hash";
+        name = Tt.datum_crafting_recipe_food_chap_hash.Text;
         result = typeof(obj_item_food_chap_hash);
         removed_foodtypes = 4;
         added_foodtypes = 8192;
@@ -9016,7 +9017,7 @@ public partial class datum_crafting_recipe_food_agedashi_tofu : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:642
     public datum_crafting_recipe_food_agedashi_tofu()
     {
-        name = "Agedashi tofu";
+        name = Tt.datum_crafting_recipe_food_agedashi_tofu.Text;
         result = typeof(obj_item_food_salad_agedashi_tofu);
         added_foodtypes = 65536;
         cuisine_category = "Martian";
@@ -9038,7 +9039,7 @@ public partial class datum_crafting_recipe_food_po_kok_gai : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:655
     public datum_crafting_recipe_food_po_kok_gai()
     {
-        name = "Po kok gai";
+        name = Tt.datum_crafting_recipe_food_po_kok_gai.Text;
         result = typeof(obj_item_food_salad_po_kok_gai);
         added_foodtypes = 32;
         removed_foodtypes = 8196;
@@ -9061,7 +9062,7 @@ public partial class datum_crafting_recipe_food_huoxing_tofu : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:670
     public datum_crafting_recipe_food_huoxing_tofu()
     {
-        name = "Huoxing tofu";
+        name = Tt.datum_crafting_recipe_food_huoxing_tofu.Text;
         result = typeof(obj_item_food_salad_huoxing_tofu);
         removed_foodtypes = 4;
         cuisine_category = "Martian";
@@ -9083,7 +9084,7 @@ public partial class datum_crafting_recipe_food_feizhou_ji : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:684
     public datum_crafting_recipe_food_feizhou_ji()
     {
-        name = "Fēizhōu jī";
+        name = Tt.datum_crafting_recipe_food_feizhou_ji.Text;
         result = typeof(obj_item_food_feizhou_ji);
         removed_foodtypes = 4;
         cuisine_category = "Martian";
@@ -9105,7 +9106,7 @@ public partial class datum_crafting_recipe_food_galinha_de_cabidela : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:697
     public datum_crafting_recipe_food_galinha_de_cabidela()
     {
-        name = "Galinha de cabidela";
+        name = Tt.datum_crafting_recipe_food_galinha_de_cabidela.Text;
         result = typeof(obj_item_food_salad_galinha_de_cabidela);
         removed_foodtypes = 4;
         cuisine_category = "Martian";
@@ -9127,7 +9128,7 @@ public partial class datum_crafting_recipe_food_katsu_curry : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:711
     public datum_crafting_recipe_food_katsu_curry()
     {
-        name = "Katsu curry";
+        name = Tt.datum_crafting_recipe_food_katsu_curry.Text;
         result = typeof(obj_item_food_salad_katsu_curry);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -9149,7 +9150,7 @@ public partial class datum_crafting_recipe_food_beef_bowl : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:724
     public datum_crafting_recipe_food_beef_bowl()
     {
-        name = "Beef bowl";
+        name = Tt.datum_crafting_recipe_food_beef_bowl.Text;
         result = typeof(obj_item_food_salad_beef_bowl);
         removed_foodtypes = 8192;
         added_foodtypes = 65536;
@@ -9172,7 +9173,7 @@ public partial class datum_crafting_recipe_food_salt_chilli_bowl : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:739
     public datum_crafting_recipe_food_salt_chilli_bowl()
     {
-        name = "Salt n' chilli octopus bowl";
+        name = Tt.datum_crafting_recipe_food_salt_chilli_bowl.Text;
         result = typeof(obj_item_food_salad_salt_chilli_bowl);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -9194,7 +9195,7 @@ public partial class datum_crafting_recipe_food_kansai_bowl : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:755
     public datum_crafting_recipe_food_kansai_bowl()
     {
-        name = "Kansai bowl";
+        name = Tt.datum_crafting_recipe_food_kansai_bowl.Text;
         result = typeof(obj_item_food_salad_kansai_bowl);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -9216,7 +9217,7 @@ public partial class datum_crafting_recipe_food_eigamudo_curry : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:770
     public datum_crafting_recipe_food_eigamudo_curry()
     {
-        name = "Eigamudo curry";
+        name = Tt.datum_crafting_recipe_food_eigamudo_curry.Text;
         result = typeof(obj_item_food_salad_eigamudo_curry);
         removed_foodtypes = 8192;
         added_foodtypes = 3072;
@@ -9239,7 +9240,7 @@ public partial class datum_crafting_recipe_food_cilbir : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:786
     public datum_crafting_recipe_food_cilbir()
     {
-        name = "Çilbir";
+        name = Tt.datum_crafting_recipe_food_cilbir.Text;
         result = typeof(obj_item_food_cilbir);
         added_foodtypes = 64;
         cuisine_category = "Martian";
@@ -9261,7 +9262,7 @@ public partial class datum_crafting_recipe_food_peking_duck_crepes : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:800
     public datum_crafting_recipe_food_peking_duck_crepes()
     {
-        name = "Peking duck crepes a l'orange";
+        name = Tt.datum_crafting_recipe_food_peking_duck_crepes.Text;
         result = typeof(obj_item_food_peking_duck_crepes);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -9284,7 +9285,7 @@ public partial class datum_crafting_recipe_food_vulgaris_spekkoek : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:814
     public datum_crafting_recipe_food_vulgaris_spekkoek()
     {
-        name = "Vulgaris spekkoek";
+        name = Tt.datum_crafting_recipe_food_vulgaris_spekkoek.Text;
         result = typeof(obj_item_food_cake_spekkoek);
         cuisine_category = "Martian";
         dish_category = "Cake";
@@ -9306,7 +9307,7 @@ public partial class datum_crafting_recipe_food_pineapple_foster : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:826
     public datum_crafting_recipe_food_pineapple_foster()
     {
-        name = "Pineapple foster";
+        name = Tt.datum_crafting_recipe_food_pineapple_foster.Text;
         result = typeof(obj_item_food_salad_pineapple_foster);
         cuisine_category = "Martian";
         dish_category = "Frozen";
@@ -9328,7 +9329,7 @@ public partial class datum_crafting_recipe_food_pastel_de_nata : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:840
     public datum_crafting_recipe_food_pastel_de_nata()
     {
-        name = "Pastel de nata";
+        name = Tt.datum_crafting_recipe_food_pastel_de_nata.Text;
         result = typeof(obj_item_food_pastel_de_nata);
         removed_foodtypes = 5;
         cuisine_category = "Martian";
@@ -9351,7 +9352,7 @@ public partial class datum_crafting_recipe_food_boh_loh_yah : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:854
     public datum_crafting_recipe_food_boh_loh_yah()
     {
-        name = "Boh loh yah";
+        name = Tt.datum_crafting_recipe_food_boh_loh_yah.Text;
         result = typeof(obj_item_food_boh_loh_yah);
         added_foodtypes = 4096;
         cuisine_category = "Martian";
@@ -9374,7 +9375,7 @@ public partial class datum_crafting_recipe_food_banana_fritter : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:867
     public datum_crafting_recipe_food_banana_fritter()
     {
-        name = "Banana fritter";
+        name = Tt.datum_crafting_recipe_food_banana_fritter.Text;
         result = typeof(obj_item_food_banana_fritter);
         added_foodtypes = 65680;
         cuisine_category = "Martian";
@@ -9397,7 +9398,7 @@ public partial class datum_crafting_recipe_food_pineapple_fritter : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:879
     public datum_crafting_recipe_food_pineapple_fritter()
     {
-        name = "Pineapple fritter";
+        name = Tt.datum_crafting_recipe_food_pineapple_fritter.Text;
         result = typeof(obj_item_food_pineapple_fritter);
         added_foodtypes = 65680;
         cuisine_category = "Martian";
@@ -9420,7 +9421,7 @@ public partial class datum_crafting_recipe_food_kasei_dango : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:891
     public datum_crafting_recipe_food_kasei_dango()
     {
-        name = "Kasei dango";
+        name = Tt.datum_crafting_recipe_food_kasei_dango.Text;
         result = typeof(obj_item_food_kebab_kasei_dango);
         added_foodtypes = 16;
         cuisine_category = "Martian";
@@ -9443,7 +9444,7 @@ public partial class datum_crafting_recipe_food_pb_ice_cream_mochi : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:906
     public datum_crafting_recipe_food_pb_ice_cream_mochi()
     {
-        name = "Peanut-butter ice cream mochi";
+        name = Tt.datum_crafting_recipe_food_pb_ice_cream_mochi.Text;
         result = typeof(obj_item_food_pb_ice_cream_mochi);
         added_foodtypes = 32768;
         cuisine_category = "Martian";
@@ -9466,7 +9467,7 @@ public partial class datum_crafting_recipe_food_frozen_pineapple_pop : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:920
     public datum_crafting_recipe_food_frozen_pineapple_pop()
     {
-        name = "Frozen pineapple pop";
+        name = Tt.datum_crafting_recipe_food_frozen_pineapple_pop.Text;
         result = typeof(obj_item_food_popsicle_pineapple_pop);
         removed_foodtypes = 8;
         cuisine_category = "Martian";
@@ -9489,7 +9490,7 @@ public partial class datum_crafting_recipe_food_sea_salt_pop : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:933
     public datum_crafting_recipe_food_sea_salt_pop()
     {
-        name = "Sea-salt ice cream bar";
+        name = Tt.datum_crafting_recipe_food_sea_salt_pop.Text;
         result = typeof(obj_item_food_popsicle_sea_salt);
         cuisine_category = "Martian";
         dish_category = "Frozen";
@@ -9511,7 +9512,7 @@ public partial class datum_crafting_recipe_food_berry_topsicle : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:946
     public datum_crafting_recipe_food_berry_topsicle()
     {
-        name = "Berry topsicle";
+        name = Tt.datum_crafting_recipe_food_berry_topsicle.Text;
         result = typeof(obj_item_food_popsicle_topsicle);
         added_foodtypes = 544;
         cuisine_category = "Martian";
@@ -9534,7 +9535,7 @@ public partial class datum_crafting_recipe_food_banana_topsicle : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:960
     public datum_crafting_recipe_food_banana_topsicle()
     {
-        name = "Banana topsicle";
+        name = Tt.datum_crafting_recipe_food_banana_topsicle.Text;
         result = typeof(obj_item_food_popsicle_topsicle_banana);
         added_foodtypes = 544;
         cuisine_category = "Martian";
@@ -9557,7 +9558,7 @@ public partial class datum_crafting_recipe_food_pineapple_topsicle : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:974
     public datum_crafting_recipe_food_pineapple_topsicle()
     {
-        name = "Pineapple topsicle";
+        name = Tt.datum_crafting_recipe_food_pineapple_topsicle.Text;
         result = typeof(obj_item_food_popsicle_topsicle_pineapple);
         added_foodtypes = 4640;
         cuisine_category = "Martian";
@@ -9580,7 +9581,7 @@ public partial class datum_crafting_recipe_food_plasma_dog_supreme : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:988
     public datum_crafting_recipe_food_plasma_dog_supreme()
     {
-        name = "Plasma Dog Supreme";
+        name = Tt.datum_crafting_recipe_food_plasma_dog_supreme.Text;
         result = typeof(obj_item_food_plasma_dog_supreme);
         cuisine_category = "Martian";
         dish_category = "Sandwich";
@@ -9601,7 +9602,7 @@ public partial class datum_crafting_recipe_food_frickles : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:1000
     public datum_crafting_recipe_food_frickles()
     {
-        name = "Frickles";
+        name = Tt.datum_crafting_recipe_food_frickles.Text;
         result = typeof(obj_item_food_frickles);
         added_foodtypes = 65680;
         cuisine_category = "Martian";
@@ -9623,7 +9624,7 @@ public partial class datum_crafting_recipe_food_raw_ballpark_pretzel : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:1012
     public datum_crafting_recipe_food_raw_ballpark_pretzel()
     {
-        name = "Raw ballpark pretzel";
+        name = Tt.datum_crafting_recipe_food_raw_ballpark_pretzel.Text;
         result = typeof(obj_item_food_raw_ballpark_pretzel);
         added_foodtypes = 4;
         cuisine_category = "Martian";
@@ -9646,7 +9647,7 @@ public partial class datum_crafting_recipe_food_raw_ballpark_tsukune : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:1024
     public datum_crafting_recipe_food_raw_ballpark_tsukune()
     {
-        name = "Raw ballpark tsukune";
+        name = Tt.datum_crafting_recipe_food_raw_ballpark_tsukune.Text;
         result = typeof(obj_item_food_kebab_raw_ballpark_tsukune);
         cuisine_category = "Martian";
         dish_category = "Meat";
@@ -9667,7 +9668,7 @@ public partial class datum_crafting_recipe_food_sprout_bowl : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_martian.dm:1035
     public datum_crafting_recipe_food_sprout_bowl()
     {
-        name = "Sprout bowl";
+        name = Tt.datum_crafting_recipe_food_sprout_bowl.Text;
         result = typeof(obj_item_food_salad_sprout_bowl);
         removed_foodtypes = 8192;
         cuisine_category = "Martian";
@@ -9689,7 +9690,7 @@ public partial class datum_crafting_recipe_food_humankebab : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:6
     public datum_crafting_recipe_food_humankebab()
     {
-        name = "Human kebab";
+        name = Tt.datum_crafting_recipe_food_humankebab.Text;
         result = typeof(obj_item_food_kebab_human);
         dish_category = "Meat";
     }
@@ -9709,7 +9710,7 @@ public partial class datum_crafting_recipe_food_kebab : datum_crafting_recipe_fo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:15
     public datum_crafting_recipe_food_kebab()
     {
-        name = "Kebab";
+        name = Tt.datum_crafting_recipe_food_kebab.Text;
         result = typeof(obj_item_food_kebab_monkey);
         dish_category = "Meat";
     }
@@ -9729,7 +9730,7 @@ public partial class datum_crafting_recipe_food_tofukebab : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:24
     public datum_crafting_recipe_food_tofukebab()
     {
-        name = "Tofu kebab";
+        name = Tt.datum_crafting_recipe_food_tofukebab.Text;
         result = typeof(obj_item_food_kebab_tofu);
         dish_category = "Meat";
     }
@@ -9749,7 +9750,7 @@ public partial class datum_crafting_recipe_food_tailkebab : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:33
     public datum_crafting_recipe_food_tailkebab()
     {
-        name = "Lizard tail kebab";
+        name = Tt.datum_crafting_recipe_food_tailkebab.Text;
         result = typeof(obj_item_food_kebab_tail);
         dish_category = "Meat";
     }
@@ -9769,7 +9770,7 @@ public partial class datum_crafting_recipe_food_fiestaskewer : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:42
     public datum_crafting_recipe_food_fiestaskewer()
     {
-        name = "Fiesta Skewer";
+        name = Tt.datum_crafting_recipe_food_fiestaskewer.Text;
         result = typeof(obj_item_food_kebab_fiesta);
         dish_category = "Meat";
     }
@@ -9789,7 +9790,7 @@ public partial class datum_crafting_recipe_food_spidereggsham : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:56
     public datum_crafting_recipe_food_spidereggsham()
     {
-        name = "Spider eggs ham";
+        name = Tt.datum_crafting_recipe_food_spidereggsham.Text;
         result = typeof(obj_item_food_spidereggsham);
         removed_foodtypes = 2048;
         dish_category = "Meat";
@@ -9810,7 +9811,7 @@ public partial class datum_crafting_recipe_food_tempehstarter : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:69
     public datum_crafting_recipe_food_tempehstarter()
     {
-        name = "Tempeh starter";
+        name = Tt.datum_crafting_recipe_food_tempehstarter.Text;
         result = typeof(obj_item_food_tempehstarter);
         added_foodtypes = 1024;
         dish_category = "Meat";
@@ -9831,7 +9832,7 @@ public partial class datum_crafting_recipe_food_cornedbeef : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:79
     public datum_crafting_recipe_food_cornedbeef()
     {
-        name = "Corned beef";
+        name = Tt.datum_crafting_recipe_food_cornedbeef.Text;
         result = typeof(obj_item_food_cornedbeef);
         dish_category = "Meat";
     }
@@ -9851,7 +9852,7 @@ public partial class datum_crafting_recipe_food_bearsteak : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:89
     public datum_crafting_recipe_food_bearsteak()
     {
-        name = "Filet migrawr";
+        name = Tt.datum_crafting_recipe_food_bearsteak.Text;
         result = typeof(obj_item_food_bearsteak);
         added_foodtypes = 256;
         dish_category = "Meat";
@@ -9873,7 +9874,7 @@ public partial class datum_crafting_recipe_food_polar_bear_steak : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:100
     public datum_crafting_recipe_food_polar_bear_steak()
     {
-        name = "Filet polar migrawr";
+        name = Tt.datum_crafting_recipe_food_polar_bear_steak.Text;
         result = typeof(obj_item_food_polar_bear_steak);
         added_foodtypes = 256;
         dish_category = "Meat";
@@ -9894,7 +9895,7 @@ public partial class datum_crafting_recipe_food_stewedsoymeat : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:111
     public datum_crafting_recipe_food_stewedsoymeat()
     {
-        name = "Stewed soymeat";
+        name = Tt.datum_crafting_recipe_food_stewedsoymeat.Text;
         result = typeof(obj_item_food_stewedsoymeat);
         dish_category = "Meat";
     }
@@ -9914,7 +9915,7 @@ public partial class datum_crafting_recipe_food_sausage : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:121
     public datum_crafting_recipe_food_sausage()
     {
-        name = "Raw sausage";
+        name = Tt.datum_crafting_recipe_food_sausage.Text;
         result = typeof(obj_item_food_raw_sausage);
         dish_category = "Meat";
     }
@@ -9934,7 +9935,7 @@ public partial class datum_crafting_recipe_food_nugget : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:130
     public datum_crafting_recipe_food_nugget()
     {
-        name = "Chicken nugget";
+        name = Tt.datum_crafting_recipe_food_nugget.Text;
         result = typeof(obj_item_food_nugget);
         dish_category = "Meat";
     }
@@ -9954,7 +9955,7 @@ public partial class datum_crafting_recipe_food_rawkhinkali : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:138
     public datum_crafting_recipe_food_rawkhinkali()
     {
-        name = "Raw Khinkali";
+        name = Tt.datum_crafting_recipe_food_rawkhinkali.Text;
         result = typeof(obj_item_food_rawkhinkali);
         dish_category = "Meat";
     }
@@ -9974,7 +9975,7 @@ public partial class datum_crafting_recipe_food_meatbun : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:148
     public datum_crafting_recipe_food_meatbun()
     {
-        name = "Meat bun";
+        name = Tt.datum_crafting_recipe_food_meatbun.Text;
         result = typeof(obj_item_food_meatbun);
         dish_category = "Meat";
     }
@@ -9994,7 +9995,7 @@ public partial class datum_crafting_recipe_food_pigblanket : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:159
     public datum_crafting_recipe_food_pigblanket()
     {
-        name = "Pig in a Blanket";
+        name = Tt.datum_crafting_recipe_food_pigblanket.Text;
         result = typeof(obj_item_food_pigblanket);
         dish_category = "Meat";
     }
@@ -10014,7 +10015,7 @@ public partial class datum_crafting_recipe_food_ratkebab : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:169
     public datum_crafting_recipe_food_ratkebab()
     {
-        name = "Rat Kebab";
+        name = Tt.datum_crafting_recipe_food_ratkebab.Text;
         result = typeof(obj_item_food_kebab_rat);
         dish_category = "Meat";
     }
@@ -10034,7 +10035,7 @@ public partial class datum_crafting_recipe_food_doubleratkebab : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:178
     public datum_crafting_recipe_food_doubleratkebab()
     {
-        name = "Double Rat Kebab";
+        name = Tt.datum_crafting_recipe_food_doubleratkebab.Text;
         result = typeof(obj_item_food_kebab_rat_double);
         dish_category = "Meat";
     }
@@ -10054,7 +10055,7 @@ public partial class datum_crafting_recipe_food_ricepork : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:187
     public datum_crafting_recipe_food_ricepork()
     {
-        name = "Rice and Pork";
+        name = Tt.datum_crafting_recipe_food_ricepork.Text;
         result = typeof(obj_item_food_salad_ricepork);
         removed_foodtypes = 8192;
         dish_category = "Meat";
@@ -10075,7 +10076,7 @@ public partial class datum_crafting_recipe_food_ribs : datum_crafting_recipe_foo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:198
     public datum_crafting_recipe_food_ribs()
     {
-        name = "BBQ Ribs";
+        name = Tt.datum_crafting_recipe_food_ribs.Text;
         result = typeof(obj_item_food_bbqribs);
         added_foodtypes = 512;
         dish_category = "Meat";
@@ -10096,7 +10097,7 @@ public partial class datum_crafting_recipe_food_drake_ribs : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:209
     public datum_crafting_recipe_food_drake_ribs()
     {
-        name = "Drake Ribs";
+        name = Tt.datum_crafting_recipe_food_drake_ribs.Text;
         result = typeof(obj_item_food_drake_ribs);
         added_foodtypes = 512;
         dish_category = "Meat";
@@ -10117,7 +10118,7 @@ public partial class datum_crafting_recipe_food_meatclown : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:223
     public datum_crafting_recipe_food_meatclown()
     {
-        name = "Meat Clown";
+        name = Tt.datum_crafting_recipe_food_meatclown.Text;
         result = typeof(obj_item_food_meatclown);
         dish_category = "Meat";
     }
@@ -10137,7 +10138,7 @@ public partial class datum_crafting_recipe_food_lasagna : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:232
     public datum_crafting_recipe_food_lasagna()
     {
-        name = "Lasagna";
+        name = Tt.datum_crafting_recipe_food_lasagna.Text;
         result = typeof(obj_item_food_lasagna);
         dish_category = "Meat";
     }
@@ -10157,7 +10158,7 @@ public partial class datum_crafting_recipe_food_gumbo : datum_crafting_recipe_fo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:243
     public datum_crafting_recipe_food_gumbo()
     {
-        name = "Black eyed gumbo";
+        name = Tt.datum_crafting_recipe_food_gumbo.Text;
         result = typeof(obj_item_food_salad_gumbo);
         removed_foodtypes = 8192;
         dish_category = "Meat";
@@ -10178,7 +10179,7 @@ public partial class datum_crafting_recipe_food_fried_chicken : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:257
     public datum_crafting_recipe_food_fried_chicken()
     {
-        name = "Fried Chicken";
+        name = Tt.datum_crafting_recipe_food_fried_chicken.Text;
         result = typeof(obj_item_food_fried_chicken);
         removed_foodtypes = 4;
         added_foodtypes = 128;
@@ -10200,7 +10201,7 @@ public partial class datum_crafting_recipe_food_beef_stroganoff : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:269
     public datum_crafting_recipe_food_beef_stroganoff()
     {
-        name = "Beef Stroganoff";
+        name = Tt.datum_crafting_recipe_food_beef_stroganoff.Text;
         result = typeof(obj_item_food_beef_stroganoff);
         added_foodtypes = 64;
         dish_category = "Meat";
@@ -10222,7 +10223,7 @@ public partial class datum_crafting_recipe_food_beef_wellington : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:287
     public datum_crafting_recipe_food_beef_wellington()
     {
-        name = "Beef Wellington";
+        name = Tt.datum_crafting_recipe_food_beef_wellington.Text;
         result = typeof(obj_item_food_beef_wellington);
         removed_foodtypes = 8192;
         dish_category = "Meat";
@@ -10244,7 +10245,7 @@ public partial class datum_crafting_recipe_food_korta_wellington : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:304
     public datum_crafting_recipe_food_korta_wellington()
     {
-        name = "Korta Wellington";
+        name = Tt.datum_crafting_recipe_food_korta_wellington.Text;
         result = typeof(obj_item_food_korta_wellington);
         removed_foodtypes = 8192;
         dish_category = "Meat";
@@ -10266,7 +10267,7 @@ public partial class datum_crafting_recipe_food_full_roast : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:321
     public datum_crafting_recipe_food_full_roast()
     {
-        name = "Roast Chicken Dinner";
+        name = Tt.datum_crafting_recipe_food_full_roast.Text;
         result = typeof(obj_item_food_roast_dinner);
         added_foodtypes = 16;
         dish_category = "Meat";
@@ -10287,7 +10288,7 @@ public partial class datum_crafting_recipe_food_full_roast_lizzy : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:340
     public datum_crafting_recipe_food_full_roast_lizzy()
     {
-        name = "Grain-Free Roast Chicken Dinner";
+        name = Tt.datum_crafting_recipe_food_full_roast_lizzy.Text;
         result = typeof(obj_item_food_roast_dinner_lizzy);
         added_foodtypes = 32768;
         dish_category = "Meat";
@@ -10308,7 +10309,7 @@ public partial class datum_crafting_recipe_food_full_roast_tofu : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:360
     public datum_crafting_recipe_food_full_roast_tofu()
     {
-        name = "Meat-Free Roast Dinner";
+        name = Tt.datum_crafting_recipe_food_full_roast_tofu.Text;
         result = typeof(obj_item_food_roast_dinner_tofu);
         added_foodtypes = 16;
         dish_category = "Meat";
@@ -10329,7 +10330,7 @@ public partial class datum_crafting_recipe_food_full_english : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:379
     public datum_crafting_recipe_food_full_english()
     {
-        name = "Full English Breakfast";
+        name = Tt.datum_crafting_recipe_food_full_english.Text;
         result = typeof(obj_item_food_full_english);
         dish_category = "Meat";
     }
@@ -10350,7 +10351,7 @@ public partial class datum_crafting_recipe_food_envirochow : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:394
     public datum_crafting_recipe_food_envirochow()
     {
-        name = "Envirochow";
+        name = Tt.datum_crafting_recipe_food_envirochow.Text;
         result = typeof(obj_item_food_canned_envirochow);
         removed_foodtypes = 524292;
         added_foodtypes = 1024;
@@ -10372,7 +10373,7 @@ public partial class datum_crafting_recipe_food_meatloaf : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:405
     public datum_crafting_recipe_food_meatloaf()
     {
-        name = "Meatloaf";
+        name = Tt.datum_crafting_recipe_food_meatloaf.Text;
         result = typeof(obj_item_food_raw_meatloaf);
         dish_category = "Meat";
     }
@@ -10392,7 +10393,7 @@ public partial class datum_crafting_recipe_food_sweet_and_sour_meatballs : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:416
     public datum_crafting_recipe_food_sweet_and_sour_meatballs()
     {
-        name = "Sweet and sour meatballs";
+        name = Tt.datum_crafting_recipe_food_sweet_and_sour_meatballs.Text;
         result = typeof(obj_item_food_sweet_and_sour_meatballs);
         dish_category = "Meat";
     }
@@ -10412,7 +10413,7 @@ public partial class datum_crafting_recipe_food_pineapple_skewer : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:427
     public datum_crafting_recipe_food_pineapple_skewer()
     {
-        name = "Pineapple skewer";
+        name = Tt.datum_crafting_recipe_food_pineapple_skewer.Text;
         result = typeof(obj_item_food_kebab_pineapple_skewer);
         dish_category = "Meat";
         meal_category = "Appetizer";
@@ -10433,7 +10434,7 @@ public partial class datum_crafting_recipe_food_wendigo_feast : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_meat.dm:438
     public datum_crafting_recipe_food_wendigo_feast()
     {
-        name = "Wendigo feast";
+        name = Tt.datum_crafting_recipe_food_wendigo_feast.Text;
         result = typeof(obj_item_food_wendigo_feast);
         removed_foodtypes = 256;
         dish_category = "Meat";
@@ -10454,7 +10455,7 @@ public partial class datum_crafting_recipe_food_burrito : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:7
     public datum_crafting_recipe_food_burrito()
     {
-        name = "Burrito";
+        name = Tt.datum_crafting_recipe_food_burrito.Text;
         result = typeof(obj_item_food_burrito);
         cuisine_category = "Mexican";
         dish_category = "Burrito";
@@ -10475,7 +10476,7 @@ public partial class datum_crafting_recipe_food_cheesyburrito : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:17
     public datum_crafting_recipe_food_cheesyburrito()
     {
-        name = "Cheesy burrito";
+        name = Tt.datum_crafting_recipe_food_cheesyburrito.Text;
         result = typeof(obj_item_food_cheesyburrito);
         cuisine_category = "Mexican";
         dish_category = "Burrito";
@@ -10496,7 +10497,7 @@ public partial class datum_crafting_recipe_food_carneburrito : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:28
     public datum_crafting_recipe_food_carneburrito()
     {
-        name = "Carne de asada burrito";
+        name = Tt.datum_crafting_recipe_food_carneburrito.Text;
         result = typeof(obj_item_food_carneburrito);
         cuisine_category = "Mexican";
         dish_category = "Burrito";
@@ -10517,7 +10518,7 @@ public partial class datum_crafting_recipe_food_fuegoburrito : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:39
     public datum_crafting_recipe_food_fuegoburrito()
     {
-        name = "Fuego plasma burrito";
+        name = Tt.datum_crafting_recipe_food_fuegoburrito.Text;
         result = typeof(obj_item_food_fuegoburrito);
         cuisine_category = "Mexican";
         dish_category = "Burrito";
@@ -10538,7 +10539,7 @@ public partial class datum_crafting_recipe_food_nachos : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:50
     public datum_crafting_recipe_food_nachos()
     {
-        name = "Nachos";
+        name = Tt.datum_crafting_recipe_food_nachos.Text;
         result = typeof(obj_item_food_nachos);
         added_foodtypes = 128;
         cuisine_category = "Mexican";
@@ -10560,7 +10561,7 @@ public partial class datum_crafting_recipe_food_cheesynachos : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:61
     public datum_crafting_recipe_food_cheesynachos()
     {
-        name = "Cheesy nachos";
+        name = Tt.datum_crafting_recipe_food_cheesynachos.Text;
         result = typeof(obj_item_food_cheesynachos);
         added_foodtypes = 128;
         cuisine_category = "Mexican";
@@ -10582,7 +10583,7 @@ public partial class datum_crafting_recipe_food_cubannachos : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:73
     public datum_crafting_recipe_food_cubannachos()
     {
-        name = "Cuban nachos";
+        name = Tt.datum_crafting_recipe_food_cubannachos.Text;
         result = typeof(obj_item_food_cubannachos);
         added_foodtypes = 128;
         cuisine_category = "Mexican";
@@ -10604,7 +10605,7 @@ public partial class datum_crafting_recipe_food_taco : datum_crafting_recipe_foo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:85
     public datum_crafting_recipe_food_taco()
     {
-        name = "Classic Taco";
+        name = Tt.datum_crafting_recipe_food_taco.Text;
         result = typeof(obj_item_food_taco);
         cuisine_category = "Mexican";
         dish_category = "Taco";
@@ -10625,7 +10626,7 @@ public partial class datum_crafting_recipe_food_tacoplain : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:97
     public datum_crafting_recipe_food_tacoplain()
     {
-        name = "Plain Taco";
+        name = Tt.datum_crafting_recipe_food_tacoplain.Text;
         result = typeof(obj_item_food_taco_plain);
         cuisine_category = "Mexican";
         dish_category = "Taco";
@@ -10646,7 +10647,7 @@ public partial class datum_crafting_recipe_food_enchiladas : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:108
     public datum_crafting_recipe_food_enchiladas()
     {
-        name = "Enchiladas";
+        name = Tt.datum_crafting_recipe_food_enchiladas.Text;
         result = typeof(obj_item_food_enchiladas);
         cuisine_category = "Mexican";
         dish_category = "Burrito";
@@ -10667,7 +10668,7 @@ public partial class datum_crafting_recipe_food_stuffedlegion : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:119
     public datum_crafting_recipe_food_stuffedlegion()
     {
-        name = "Stuffed legion";
+        name = Tt.datum_crafting_recipe_food_stuffedlegion.Text;
         time = 40;
         result = typeof(obj_item_food_stuffedlegion);
         cuisine_category = "Mexican";
@@ -10688,7 +10689,7 @@ public partial class datum_crafting_recipe_food_chipsandsalsa : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:131
     public datum_crafting_recipe_food_chipsandsalsa()
     {
-        name = "Chips and salsa";
+        name = Tt.datum_crafting_recipe_food_chipsandsalsa.Text;
         result = typeof(obj_item_food_chipsandsalsa);
         removed_foodtypes = 8;
         cuisine_category = "Mexican";
@@ -10711,7 +10712,7 @@ public partial class datum_crafting_recipe_food_classic_chimichanga : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:146
     public datum_crafting_recipe_food_classic_chimichanga()
     {
-        name = "Classic Chimichanga";
+        name = Tt.datum_crafting_recipe_food_classic_chimichanga.Text;
         result = typeof(obj_item_food_classic_chimichanga);
         added_foodtypes = 128;
         cuisine_category = "Mexican";
@@ -10733,7 +10734,7 @@ public partial class datum_crafting_recipe_food_vegetarian_chimichanga : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:159
     public datum_crafting_recipe_food_vegetarian_chimichanga()
     {
-        name = "Vegetarian Chimichanga";
+        name = Tt.datum_crafting_recipe_food_vegetarian_chimichanga.Text;
         result = typeof(obj_item_food_vegetarian_chimichanga);
         added_foodtypes = 128;
         cuisine_category = "Mexican";
@@ -10755,7 +10756,7 @@ public partial class datum_crafting_recipe_food_classic_hard_shell_taco : datum_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:172
     public datum_crafting_recipe_food_classic_hard_shell_taco()
     {
-        name = "Classic Hard-Shell Taco";
+        name = Tt.datum_crafting_recipe_food_classic_hard_shell_taco.Text;
         result = typeof(obj_item_food_classic_hard_shell_taco);
         cuisine_category = "Mexican";
         dish_category = "Taco";
@@ -10776,7 +10777,7 @@ public partial class datum_crafting_recipe_food_plain_hard_shell_taco : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:185
     public datum_crafting_recipe_food_plain_hard_shell_taco()
     {
-        name = "Plain Hard-Shell Taco";
+        name = Tt.datum_crafting_recipe_food_plain_hard_shell_taco.Text;
         result = typeof(obj_item_food_plain_hard_shell_taco);
         cuisine_category = "Mexican";
         dish_category = "Taco";
@@ -10797,7 +10798,7 @@ public partial class datum_crafting_recipe_food_refried_beans : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:195
     public datum_crafting_recipe_food_refried_beans()
     {
-        name = "Refried Beans";
+        name = Tt.datum_crafting_recipe_food_refried_beans.Text;
         result = typeof(obj_item_food_refried_beans);
         added_foodtypes = 128;
         cuisine_category = "Mexican";
@@ -10818,7 +10819,7 @@ public partial class datum_crafting_recipe_food_spanish_rice : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:207
     public datum_crafting_recipe_food_spanish_rice()
     {
-        name = "Spanish Rice";
+        name = Tt.datum_crafting_recipe_food_spanish_rice.Text;
         result = typeof(obj_item_food_spanish_rice);
         removed_foodtypes = 8192;
         cuisine_category = "Mexican";
@@ -10840,7 +10841,7 @@ public partial class datum_crafting_recipe_food_pineapple_salsa : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_mexican.dm:221
     public datum_crafting_recipe_food_pineapple_salsa()
     {
-        name = "Pineapple salsa";
+        name = Tt.datum_crafting_recipe_food_pineapple_salsa.Text;
         result = typeof(obj_item_food_pineapple_salsa);
         cuisine_category = "Mexican";
         meal_category = "Appetizer";
@@ -10862,7 +10863,7 @@ public partial class datum_crafting_recipe_food_candiedapple : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:7
     public datum_crafting_recipe_food_candiedapple()
     {
-        name = "Candied apple";
+        name = Tt.datum_crafting_recipe_food_candiedapple.Text;
         result = typeof(obj_item_food_candiedapple);
         added_foodtypes = 520;
         dish_category = "Candy";
@@ -10884,7 +10885,7 @@ public partial class datum_crafting_recipe_food_spiderlollipop : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:18
     public datum_crafting_recipe_food_spiderlollipop()
     {
-        name = "Spider Lollipop";
+        name = Tt.datum_crafting_recipe_food_spiderlollipop.Text;
         result = typeof(obj_item_food_spiderlollipop);
         added_foodtypes = 520;
         removed_foodtypes = 2048;
@@ -10907,7 +10908,7 @@ public partial class datum_crafting_recipe_food_chococoin : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:31
     public datum_crafting_recipe_food_chococoin()
     {
-        name = "Choco coin";
+        name = Tt.datum_crafting_recipe_food_chococoin.Text;
         result = typeof(obj_item_food_chococoin);
         dish_category = "Candy";
         meal_category = "Dessert";
@@ -10929,7 +10930,7 @@ public partial class datum_crafting_recipe_food_fudgedice : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:39
     public datum_crafting_recipe_food_fudgedice()
     {
-        name = "Fudge dice";
+        name = Tt.datum_crafting_recipe_food_fudgedice.Text;
         result = typeof(obj_item_food_fudgedice);
         dish_category = "Candy";
         meal_category = "Dessert";
@@ -10950,7 +10951,7 @@ public partial class datum_crafting_recipe_food_chocoorange : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:49
     public datum_crafting_recipe_food_chocoorange()
     {
-        name = "Choco orange";
+        name = Tt.datum_crafting_recipe_food_chocoorange.Text;
         result = typeof(obj_item_food_chocoorange);
         dish_category = "Candy";
         meal_category = "Dessert";
@@ -10971,7 +10972,7 @@ public partial class datum_crafting_recipe_food_cheesyfries : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:59
     public datum_crafting_recipe_food_cheesyfries()
     {
-        name = "Cheesy fries";
+        name = Tt.datum_crafting_recipe_food_cheesyfries.Text;
         result = typeof(obj_item_food_cheesyfries);
         meal_category = "Appetizer";
     }
@@ -10991,7 +10992,7 @@ public partial class datum_crafting_recipe_food_poutine : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:68
     public datum_crafting_recipe_food_poutine()
     {
-        name = "Poutine";
+        name = Tt.datum_crafting_recipe_food_poutine.Text;
         result = typeof(obj_item_food_poutine);
         added_foodtypes = 1;
         meal_category = "Appetizer";
@@ -11012,7 +11013,7 @@ public partial class datum_crafting_recipe_food_beans : datum_crafting_recipe_fo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:79
     public datum_crafting_recipe_food_beans()
     {
-        name = "Beans";
+        name = Tt.datum_crafting_recipe_food_beans.Text;
         time = 40;
         result = typeof(obj_item_food_canned_beans);
         dish_category = "Uncategorized";
@@ -11033,7 +11034,7 @@ public partial class datum_crafting_recipe_food_eggplantparm : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:88
     public datum_crafting_recipe_food_eggplantparm()
     {
-        name = "Eggplant parmigiana";
+        name = Tt.datum_crafting_recipe_food_eggplantparm.Text;
         result = typeof(obj_item_food_eggplantparm);
         dish_category = "Salad";
         cuisine_category = "Italian";
@@ -11054,7 +11055,7 @@ public partial class datum_crafting_recipe_food_melonkeg : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:98
     public datum_crafting_recipe_food_melonkeg()
     {
-        name = "Melon keg";
+        name = Tt.datum_crafting_recipe_food_melonkeg.Text;
         result = typeof(obj_item_food_melonkeg);
         added_foodtypes = 256;
         dish_category = "Uncategorized";
@@ -11075,7 +11076,7 @@ public partial class datum_crafting_recipe_food_honeybar : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:109
     public datum_crafting_recipe_food_honeybar()
     {
-        name = "Honey nut bar";
+        name = Tt.datum_crafting_recipe_food_honeybar.Text;
         result = typeof(obj_item_food_honeybar);
         added_foodtypes = 512;
         dish_category = "Uncategorized";
@@ -11096,7 +11097,7 @@ public partial class datum_crafting_recipe_food_powercrepe : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:119
     public datum_crafting_recipe_food_powercrepe()
     {
-        name = "Powercrepe";
+        name = Tt.datum_crafting_recipe_food_powercrepe.Text;
         time = 40;
         result = typeof(obj_item_food_powercrepe);
         added_foodtypes = 544;
@@ -11118,7 +11119,7 @@ public partial class datum_crafting_recipe_food_branrequests : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:133
     public datum_crafting_recipe_food_branrequests()
     {
-        name = "Bran Requests Cereal";
+        name = Tt.datum_crafting_recipe_food_branrequests.Text;
         result = typeof(obj_item_food_branrequests);
         removed_foodtypes = 8;
         added_foodtypes = 8192;
@@ -11139,7 +11140,7 @@ public partial class datum_crafting_recipe_food_ricepudding : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:143
     public datum_crafting_recipe_food_ricepudding()
     {
-        name = "Rice pudding";
+        name = Tt.datum_crafting_recipe_food_ricepudding.Text;
         result = typeof(obj_item_food_salad_ricepudding);
         added_foodtypes = 576;
         removed_foodtypes = 8192;
@@ -11161,7 +11162,7 @@ public partial class datum_crafting_recipe_food_risotto : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:156
     public datum_crafting_recipe_food_risotto()
     {
-        name = "Risotto";
+        name = Tt.datum_crafting_recipe_food_risotto.Text;
         result = typeof(obj_item_food_salad_risotto);
         removed_foodtypes = 8192;
         dish_category = "Salad";
@@ -11182,7 +11183,7 @@ public partial class datum_crafting_recipe_food_butterbear : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:169
     public datum_crafting_recipe_food_butterbear()
     {
-        name = "Living bear/butter hybrid";
+        name = Tt.datum_crafting_recipe_food_butterbear.Text;
         result = typeof(mob_living_basic_bear_butter);
         dish_category = "Uncategorized";
         meal_category = "Uncategorized";
@@ -11204,7 +11205,7 @@ public partial class datum_crafting_recipe_food_crab_rangoon : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:187
     public datum_crafting_recipe_food_crab_rangoon()
     {
-        name = "Crab Rangoon";
+        name = Tt.datum_crafting_recipe_food_crab_rangoon.Text;
         result = typeof(obj_item_food_crab_rangoon);
         removed_foodtypes = 4;
         meal_category = "Appetizer";
@@ -11225,7 +11226,7 @@ public partial class datum_crafting_recipe_food_royalcheese : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:199
     public datum_crafting_recipe_food_royalcheese()
     {
-        name = "Royal Cheese";
+        name = Tt.datum_crafting_recipe_food_royalcheese.Text;
         result = typeof(obj_item_food_cheese_royal);
         dish_category = "Uncategorized";
     }
@@ -11245,7 +11246,7 @@ public partial class datum_crafting_recipe_food_ant_candy : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:210
     public datum_crafting_recipe_food_ant_candy()
     {
-        name = "Ant Candy";
+        name = Tt.datum_crafting_recipe_food_ant_candy.Text;
         result = typeof(obj_item_food_ant_candy);
         dish_category = "Candy";
         meal_category = "Dessert";
@@ -11266,7 +11267,7 @@ public partial class datum_crafting_recipe_food_pesto : datum_crafting_recipe_fo
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:221
     public datum_crafting_recipe_food_pesto()
     {
-        name = "Pesto";
+        name = Tt.datum_crafting_recipe_food_pesto.Text;
         result = typeof(obj_item_food_pesto);
         dish_category = "Condiment";
         meal_category = "Component";
@@ -11287,7 +11288,7 @@ public partial class datum_crafting_recipe_food_tomato_sauce : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:235
     public datum_crafting_recipe_food_tomato_sauce()
     {
-        name = "Tomato sauce";
+        name = Tt.datum_crafting_recipe_food_tomato_sauce.Text;
         result = typeof(obj_item_food_tomato_sauce);
         dish_category = "Condiment";
         meal_category = "Component";
@@ -11308,7 +11309,7 @@ public partial class datum_crafting_recipe_food_bechamel_sauce : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:247
     public datum_crafting_recipe_food_bechamel_sauce()
     {
-        name = "Bechamel sauce";
+        name = Tt.datum_crafting_recipe_food_bechamel_sauce.Text;
         result = typeof(obj_item_food_bechamel_sauce);
         added_foodtypes = 16;
         dish_category = "Condiment";
@@ -11330,7 +11331,7 @@ public partial class datum_crafting_recipe_food_pierogi : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:259
     public datum_crafting_recipe_food_pierogi()
     {
-        name = "Pierogi";
+        name = Tt.datum_crafting_recipe_food_pierogi.Text;
         result = typeof(obj_item_food_pierogi);
         meal_category = "Appetizer";
     }
@@ -11350,7 +11351,7 @@ public partial class datum_crafting_recipe_food_stuffed_cabbage : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:269
     public datum_crafting_recipe_food_stuffed_cabbage()
     {
-        name = "Stuffed cabbage";
+        name = Tt.datum_crafting_recipe_food_stuffed_cabbage.Text;
         result = typeof(obj_item_food_stuffed_cabbage);
         removed_foodtypes = 8192;
         dish_category = "Salad";
@@ -11371,7 +11372,7 @@ public partial class datum_crafting_recipe_food_granola_bar : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:281
     public datum_crafting_recipe_food_granola_bar()
     {
-        name = "Granola bar";
+        name = Tt.datum_crafting_recipe_food_granola_bar.Text;
         result = typeof(obj_item_food_granola_bar);
         removed_foodtypes = 8;
         dish_category = "Uncategorized";
@@ -11392,7 +11393,7 @@ public partial class datum_crafting_recipe_food_onigiri : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:293
     public datum_crafting_recipe_food_onigiri()
     {
-        name = "Onigiri";
+        name = Tt.datum_crafting_recipe_food_onigiri.Text;
         result = typeof(obj_item_food_onigiri);
         removed_foodtypes = 8192;
         meal_category = "Appetizer";
@@ -11413,7 +11414,7 @@ public partial class datum_crafting_recipe_food_mashed_potatoes : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:303
     public datum_crafting_recipe_food_mashed_potatoes()
     {
-        name = "Mashed potatoes";
+        name = Tt.datum_crafting_recipe_food_mashed_potatoes.Text;
         result = typeof(obj_item_food_mashed_potatoes);
         dish_category = "Uncategorized";
     }
@@ -11433,7 +11434,7 @@ public partial class datum_crafting_recipe_food_pacoca : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:313
     public datum_crafting_recipe_food_pacoca()
     {
-        name = "Paçoca";
+        name = Tt.datum_crafting_recipe_food_pacoca.Text;
         result = typeof(obj_item_food_pacoca);
         added_foodtypes = 512;
         dish_category = "Candy";
@@ -11454,7 +11455,7 @@ public partial class datum_crafting_recipe_food_springroll : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:324
     public datum_crafting_recipe_food_springroll()
     {
-        name = "Spring roll";
+        name = Tt.datum_crafting_recipe_food_springroll.Text;
         result = typeof(obj_item_food_springroll);
         added_foodtypes = 16;
         meal_category = "Appetizer";
@@ -11475,7 +11476,7 @@ public partial class datum_crafting_recipe_food_caramel_popcorn : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:338
     public datum_crafting_recipe_food_caramel_popcorn()
     {
-        name = "Caramel popcorn";
+        name = Tt.datum_crafting_recipe_food_caramel_popcorn.Text;
         result = typeof(obj_item_food_popcorn_caramel);
         added_foodtypes = 512;
         dish_category = "Candy";
@@ -11497,7 +11498,7 @@ public partial class datum_crafting_recipe_food_salty_popcorn : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:349
     public datum_crafting_recipe_food_salty_popcorn()
     {
-        name = "Salty popcorn";
+        name = Tt.datum_crafting_recipe_food_salty_popcorn.Text;
         result = typeof(obj_item_food_popcorn_salty);
         meal_category = "Snack";
     }
@@ -11517,7 +11518,7 @@ public partial class datum_crafting_recipe_food_spacylibertyduff : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:358
     public datum_crafting_recipe_food_spacylibertyduff()
     {
-        name = "Spacy liberty duff";
+        name = Tt.datum_crafting_recipe_food_spacylibertyduff.Text;
         result = typeof(obj_item_food_bowled_spacylibertyduff);
         meal_category = "Dessert";
     }
@@ -11537,7 +11538,7 @@ public partial class datum_crafting_recipe_food_amanitajelly : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:368
     public datum_crafting_recipe_food_amanitajelly()
     {
-        name = "Amanita jelly";
+        name = Tt.datum_crafting_recipe_food_amanitajelly.Text;
         result = typeof(obj_item_food_bowled_amanitajelly);
         added_foodtypes = 2048;
         meal_category = "Dessert";
@@ -11558,7 +11559,7 @@ public partial class datum_crafting_recipe_food_buttered_baked_potato : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:379
     public datum_crafting_recipe_food_buttered_baked_potato()
     {
-        name = "Buttered baked potato";
+        name = Tt.datum_crafting_recipe_food_buttered_baked_potato.Text;
         result = typeof(obj_item_food_buttered_baked_potato);
         dish_category = "Uncategorized";
     }
@@ -11578,7 +11579,7 @@ public partial class datum_crafting_recipe_food_loaded_baked_potato : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:388
     public datum_crafting_recipe_food_loaded_baked_potato()
     {
-        name = "Loaded baked potato";
+        name = Tt.datum_crafting_recipe_food_loaded_baked_potato.Text;
         result = typeof(obj_item_food_loaded_baked_potato);
         removed_foodtypes = 8192;
         dish_category = "Uncategorized";
@@ -11599,7 +11600,7 @@ public partial class datum_crafting_recipe_food_cheese_pierogi : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:400
     public datum_crafting_recipe_food_cheese_pierogi()
     {
-        name = "Cheese pierogi";
+        name = Tt.datum_crafting_recipe_food_cheese_pierogi.Text;
         result = typeof(obj_item_food_cheese_pierogi);
         meal_category = "Appetizer";
     }
@@ -11619,7 +11620,7 @@ public partial class datum_crafting_recipe_food_meat_pierogi : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:410
     public datum_crafting_recipe_food_meat_pierogi()
     {
-        name = "Meat pierogi";
+        name = Tt.datum_crafting_recipe_food_meat_pierogi.Text;
         result = typeof(obj_item_food_meat_pierogi);
         meal_category = "Appetizer";
     }
@@ -11643,7 +11644,7 @@ public partial class datum_crafting_recipe_food_bonbon_caramel_truffle : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:420
     public datum_crafting_recipe_food_bonbon_caramel_truffle()
     {
-        name = "Caramel truffle";
+        name = Tt.datum_crafting_recipe_food_bonbon_caramel_truffle.Text;
         result = typeof(obj_item_food_bonbon_caramel_truffle);
         meal_category = "Dessert";
     }
@@ -11663,7 +11664,7 @@ public partial class datum_crafting_recipe_food_bonbon_chocolate_truffle : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:429
     public datum_crafting_recipe_food_bonbon_chocolate_truffle()
     {
-        name = "Chocolate truffle";
+        name = Tt.datum_crafting_recipe_food_bonbon_chocolate_truffle.Text;
         result = typeof(obj_item_food_bonbon_chocolate_truffle);
         meal_category = "Dessert";
     }
@@ -11683,7 +11684,7 @@ public partial class datum_crafting_recipe_food_bonbon_peanut_truffle : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:438
     public datum_crafting_recipe_food_bonbon_peanut_truffle()
     {
-        name = "Peanut truffle";
+        name = Tt.datum_crafting_recipe_food_bonbon_peanut_truffle.Text;
         result = typeof(obj_item_food_bonbon_peanut_truffle);
         meal_category = "Dessert";
     }
@@ -11703,7 +11704,7 @@ public partial class datum_crafting_recipe_food_bonbon_peanut_butter_cup : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:447
     public datum_crafting_recipe_food_bonbon_peanut_butter_cup()
     {
-        name = "Peanut butter cup";
+        name = Tt.datum_crafting_recipe_food_bonbon_peanut_butter_cup.Text;
         result = typeof(obj_item_food_bonbon_peanut_butter_cup);
         added_foodtypes = 32768;
         dish_category = "Candy";
@@ -11724,7 +11725,7 @@ public partial class datum_crafting_recipe_food_sauteed_eggplant : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:468
     public datum_crafting_recipe_food_sauteed_eggplant()
     {
-        name = "Sauteed eggplant";
+        name = Tt.datum_crafting_recipe_food_sauteed_eggplant.Text;
         result = typeof(obj_item_food_sauteed_eggplant);
         meal_category = "Appetizer";
     }
@@ -11744,7 +11745,7 @@ public partial class datum_crafting_recipe_food_stuffed_eggplant : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:478
     public datum_crafting_recipe_food_stuffed_eggplant()
     {
-        name = "Stuffed eggplant";
+        name = Tt.datum_crafting_recipe_food_stuffed_eggplant.Text;
         result = typeof(obj_item_food_stuffed_eggplant);
         dish_category = "Salad";
     }
@@ -11764,7 +11765,7 @@ public partial class datum_crafting_recipe_food_baba_ghanoush : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:490
     public datum_crafting_recipe_food_baba_ghanoush()
     {
-        name = "Baba ghanoush";
+        name = Tt.datum_crafting_recipe_food_baba_ghanoush.Text;
         result = typeof(obj_item_food_baba_ghanoush);
         dish_category = "Condiment";
     }
@@ -11784,7 +11785,7 @@ public partial class datum_crafting_recipe_food_moussaka : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:503
     public datum_crafting_recipe_food_moussaka()
     {
-        name = "Moussaka";
+        name = Tt.datum_crafting_recipe_food_moussaka.Text;
         result = typeof(obj_item_food_moussaka);
         dish_category = "Uncategorized";
     }
@@ -11804,7 +11805,7 @@ public partial class datum_crafting_recipe_food_falafel : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:515
     public datum_crafting_recipe_food_falafel()
     {
-        name = "Falafel";
+        name = Tt.datum_crafting_recipe_food_falafel.Text;
         result = typeof(obj_item_food_falafel);
         dish_category = "Uncategorized";
     }
@@ -11824,7 +11825,7 @@ public partial class datum_crafting_recipe_food_candied_pineapple : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:526
     public datum_crafting_recipe_food_candied_pineapple()
     {
-        name = "Candied pineapple";
+        name = Tt.datum_crafting_recipe_food_candied_pineapple.Text;
         result = typeof(obj_item_food_candied_pineapple);
         added_foodtypes = 512;
         meal_category = "Dessert";
@@ -11845,7 +11846,7 @@ public partial class datum_crafting_recipe_food_tzatziki_sauce : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:537
     public datum_crafting_recipe_food_tzatziki_sauce()
     {
-        name = "Tzatziki sauce";
+        name = Tt.datum_crafting_recipe_food_tzatziki_sauce.Text;
         result = typeof(obj_item_food_tzatziki_sauce);
         meal_category = "Component";
     }
@@ -11865,7 +11866,7 @@ public partial class datum_crafting_recipe_food_tzatziki_and_pita_bread : datum_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:548
     public datum_crafting_recipe_food_tzatziki_and_pita_bread()
     {
-        name = "Tzatziki and pita bread";
+        name = Tt.datum_crafting_recipe_food_tzatziki_and_pita_bread.Text;
         result = typeof(obj_item_food_tzatziki_and_pita_bread);
         dish_category = "Bread";
     }
@@ -11885,7 +11886,7 @@ public partial class datum_crafting_recipe_food_grilled_beef_gyro : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:557
     public datum_crafting_recipe_food_grilled_beef_gyro()
     {
-        name = "Grilled beef gyro";
+        name = Tt.datum_crafting_recipe_food_grilled_beef_gyro.Text;
         result = typeof(obj_item_food_grilled_beef_gyro);
         dish_category = "Burrito";
     }
@@ -11905,7 +11906,7 @@ public partial class datum_crafting_recipe_food_vegetarian_gyro : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:570
     public datum_crafting_recipe_food_vegetarian_gyro()
     {
-        name = "Vegetarian gyro";
+        name = Tt.datum_crafting_recipe_food_vegetarian_gyro.Text;
         result = typeof(obj_item_food_vegetarian_gyro);
         dish_category = "Burrito";
     }
@@ -11925,7 +11926,7 @@ public partial class datum_crafting_recipe_food_raw_pita_bread : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:583
     public datum_crafting_recipe_food_raw_pita_bread()
     {
-        name = "Raw pita bread";
+        name = Tt.datum_crafting_recipe_food_raw_pita_bread.Text;
         result = typeof(obj_item_food_raw_pita_bread);
         dish_category = "Bread";
     }
@@ -11945,7 +11946,7 @@ public partial class datum_crafting_recipe_food_nutrient_bar : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:594
     public datum_crafting_recipe_food_nutrient_bar()
     {
-        name = "Nutrient Bar";
+        name = Tt.datum_crafting_recipe_food_nutrient_bar.Text;
         result = typeof(obj_item_food_nutrient_bar);
         removed_foodtypes = 1024;
         dish_category = "Uncategorized";
@@ -11966,7 +11967,7 @@ public partial class datum_crafting_recipe_food_herby_cheese : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:2
     public datum_crafting_recipe_food_herby_cheese()
     {
-        name = "Herby cheese";
+        name = Tt.datum_crafting_recipe_food_herby_cheese.Text;
         result = typeof(obj_item_food_herby_cheese);
         cuisine_category = "Mothic";
         meal_category = "Component";
@@ -11987,7 +11988,7 @@ public partial class datum_crafting_recipe_food_mothic_salad : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:13
     public datum_crafting_recipe_food_mothic_salad()
     {
-        name = "Mothic salad";
+        name = Tt.datum_crafting_recipe_food_mothic_salad.Text;
         result = typeof(obj_item_food_mothic_salad);
         cuisine_category = "Mothic";
         dish_category = "Salad";
@@ -12008,7 +12009,7 @@ public partial class datum_crafting_recipe_food_toasted_seeds : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:24
     public datum_crafting_recipe_food_toasted_seeds()
     {
-        name = "Toasted seeds";
+        name = Tt.datum_crafting_recipe_food_toasted_seeds.Text;
         result = typeof(obj_item_food_toasted_seeds);
         cuisine_category = "Mothic";
         meal_category = "Snack";
@@ -12030,7 +12031,7 @@ public partial class datum_crafting_recipe_food_engine_fodder : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:37
     public datum_crafting_recipe_food_engine_fodder()
     {
-        name = "Engine fodder";
+        name = Tt.datum_crafting_recipe_food_engine_fodder.Text;
         result = typeof(obj_item_food_engine_fodder);
         cuisine_category = "Mothic";
         meal_category = "Snack";
@@ -12051,7 +12052,7 @@ public partial class datum_crafting_recipe_food_squeaking_stir_fry : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:50
     public datum_crafting_recipe_food_squeaking_stir_fry()
     {
-        name = "Skeklitmischtpoppl (Squeaking stir fry)";
+        name = Tt.datum_crafting_recipe_food_squeaking_stir_fry.Text;
         result = typeof(obj_item_food_squeaking_stir_fry);
         removed_foodtypes = 8192;
         cuisine_category = "Mothic";
@@ -12073,7 +12074,7 @@ public partial class datum_crafting_recipe_food_sweet_chili_cabbage_wrap : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:66
     public datum_crafting_recipe_food_sweet_chili_cabbage_wrap()
     {
-        name = "Sweet chili cabbage wrap";
+        name = Tt.datum_crafting_recipe_food_sweet_chili_cabbage_wrap.Text;
         result = typeof(obj_item_food_sweet_chili_cabbage_wrap);
         cuisine_category = "Mothic";
         dish_category = "Burrito";
@@ -12094,7 +12095,7 @@ public partial class datum_crafting_recipe_food_loaded_curds : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:79
     public datum_crafting_recipe_food_loaded_curds()
     {
-        name = "Ozlsettitæloskekllön ede pommes (Loaded curds and fries)";
+        name = Tt.datum_crafting_recipe_food_loaded_curds.Text;
         result = typeof(obj_item_food_loaded_curds);
         cuisine_category = "Mothic";
         meal_category = "Appetizer";
@@ -12115,7 +12116,7 @@ public partial class datum_crafting_recipe_food_baked_cheese_platter : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:92
     public datum_crafting_recipe_food_baked_cheese_platter()
     {
-        name = "Stanntkraktælo (Baked cheese platter)";
+        name = Tt.datum_crafting_recipe_food_baked_cheese_platter.Text;
         result = typeof(obj_item_food_baked_cheese_platter);
         cuisine_category = "Mothic";
     }
@@ -12178,7 +12179,7 @@ public partial class datum_crafting_recipe_food_buttered_baked_corn : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:127
     public datum_crafting_recipe_food_buttered_baked_corn()
     {
-        name = "Buttered baked corn";
+        name = Tt.datum_crafting_recipe_food_buttered_baked_corn.Text;
         result = typeof(obj_item_food_buttered_baked_corn);
         cuisine_category = "Mothic";
     }
@@ -12198,7 +12199,7 @@ public partial class datum_crafting_recipe_food_fiesta_corn_skillet : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:136
     public datum_crafting_recipe_food_fiesta_corn_skillet()
     {
-        name = "Fiesta corn skillet";
+        name = Tt.datum_crafting_recipe_food_fiesta_corn_skillet.Text;
         result = typeof(obj_item_food_fiesta_corn_skillet);
         cuisine_category = "Mothic";
         dish_category = "Salad";
@@ -12239,7 +12240,7 @@ public partial class datum_crafting_recipe_food_mozzarella_sticks : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:161
     public datum_crafting_recipe_food_mozzarella_sticks()
     {
-        name = "Mozzarella sticks";
+        name = Tt.datum_crafting_recipe_food_mozzarella_sticks.Text;
         result = typeof(obj_item_food_mozzarella_sticks);
         added_foodtypes = 128;
         meal_category = "Appetizer";
@@ -12260,7 +12261,7 @@ public partial class datum_crafting_recipe_food_raw_stuffed_peppers : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:171
     public datum_crafting_recipe_food_raw_stuffed_peppers()
     {
-        name = "Raw Voltölpapriken (Stuffed peppers)";
+        name = Tt.datum_crafting_recipe_food_raw_stuffed_peppers.Text;
         result = typeof(obj_item_food_raw_stuffed_peppers);
         cuisine_category = "Mothic";
         meal_category = "Component";
@@ -12281,7 +12282,7 @@ public partial class datum_crafting_recipe_food_fueljacks_lunch : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:182
     public datum_crafting_recipe_food_fueljacks_lunch()
     {
-        name = "Fueljack's lunch";
+        name = Tt.datum_crafting_recipe_food_fueljacks_lunch.Text;
         result = typeof(obj_item_food_fueljacks_lunch);
         cuisine_category = "Mothic";
     }
@@ -12301,7 +12302,7 @@ public partial class datum_crafting_recipe_food_mac_balls : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:194
     public datum_crafting_recipe_food_mac_balls()
     {
-        name = "Macheronirölen (Mac balls)";
+        name = Tt.datum_crafting_recipe_food_mac_balls.Text;
         result = typeof(obj_item_food_mac_balls);
         removed_foodtypes = 8;
         added_foodtypes = 128;
@@ -12324,7 +12325,7 @@ public partial class datum_crafting_recipe_food_fried_eggplant_polenta : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:207
     public datum_crafting_recipe_food_fried_eggplant_polenta()
     {
-        name = "Fried eggplant and polenta";
+        name = Tt.datum_crafting_recipe_food_fried_eggplant_polenta.Text;
         result = typeof(obj_item_food_bowled_fried_eggplant_polenta);
         cuisine_category = "Mothic";
         dish_category = "Salad";
@@ -12345,7 +12346,7 @@ public partial class datum_crafting_recipe_food_caprese_salad : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:221
     public datum_crafting_recipe_food_caprese_salad()
     {
-        name = "Caprese salad";
+        name = Tt.datum_crafting_recipe_food_caprese_salad.Text;
         result = typeof(obj_item_food_caprese_salad);
         cuisine_category = "Mothic";
         dish_category = "Salad";
@@ -12366,7 +12367,7 @@ public partial class datum_crafting_recipe_food_fleet_salad : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:234
     public datum_crafting_recipe_food_fleet_salad()
     {
-        name = "Lörtonknusksolt (Fleet salad)";
+        name = Tt.datum_crafting_recipe_food_fleet_salad.Text;
         result = typeof(obj_item_food_salad_fleet_salad);
         cuisine_category = "Mothic";
         dish_category = "Salad";
@@ -12387,7 +12388,7 @@ public partial class datum_crafting_recipe_food_cotton_salad : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:249
     public datum_crafting_recipe_food_cotton_salad()
     {
-        name = "Flöfrölenknusksolt (Cotton salad)";
+        name = Tt.datum_crafting_recipe_food_cotton_salad.Text;
         result = typeof(obj_item_food_salad_cotton_salad);
         added_foodtypes = 16384;
         cuisine_category = "Mothic";
@@ -12409,7 +12410,7 @@ public partial class datum_crafting_recipe_food_moth_kachumbari : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:264
     public datum_crafting_recipe_food_moth_kachumbari()
     {
-        name = "Kæniatknusksolt (Kenyan salad)";
+        name = Tt.datum_crafting_recipe_food_moth_kachumbari.Text;
         result = typeof(obj_item_food_salad_moth_kachumbari);
         cuisine_category = "Mothic";
         dish_category = "Salad";
@@ -12556,7 +12557,7 @@ public partial class datum_crafting_recipe_food_moth_cheese_cakes : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:358
     public datum_crafting_recipe_food_moth_cheese_cakes()
     {
-        name = "Ælorölen (Cheesecake balls)";
+        name = Tt.datum_crafting_recipe_food_moth_cheese_cakes.Text;
         result = typeof(obj_item_food_moth_cheese_cakes);
         added_foodtypes = 144;
         removed_foodtypes = 8;
@@ -12579,7 +12580,7 @@ public partial class datum_crafting_recipe_food_mothmallow : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:373
     public datum_crafting_recipe_food_mothmallow()
     {
-        name = "Mothmallows";
+        name = Tt.datum_crafting_recipe_food_mothmallow.Text;
         result = typeof(obj_item_food_cake_mothmallow);
         added_foodtypes = 512;
         cuisine_category = "Mothic";
@@ -12601,7 +12602,7 @@ public partial class datum_crafting_recipe_food_moffin : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:386
     public datum_crafting_recipe_food_moffin()
     {
-        name = "Moffin";
+        name = Tt.datum_crafting_recipe_food_moffin.Text;
         result = typeof(obj_item_food_muffin_moffin);
         added_foodtypes = 25088;
         cuisine_category = "Mothic";
@@ -12624,7 +12625,7 @@ public partial class datum_crafting_recipe_food_donut : datum_crafting_recipe_fo
     public datum_crafting_recipe_food_donut()
     {
         time = 15;
-        name = "Donut";
+        name = Tt.datum_crafting_recipe_food_donut.Text;
         result = typeof(obj_item_food_donut_plain);
         added_foodtypes = 8840;
         removed_foodtypes = 4;
@@ -12646,7 +12647,7 @@ public partial class datum_crafting_recipe_food_donut_chaos : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:19
     public datum_crafting_recipe_food_donut_chaos()
     {
-        name = "Chaos donut";
+        name = Tt.datum_crafting_recipe_food_donut_chaos.Text;
         added_foodtypes = 8328;
         result = typeof(obj_item_food_donut_chaos);
     }
@@ -12667,7 +12668,7 @@ public partial class datum_crafting_recipe_food_donut_meat : datum_crafting_reci
     public datum_crafting_recipe_food_donut_meat()
     {
         time = 15;
-        name = "Meat donut";
+        name = Tt.datum_crafting_recipe_food_donut_meat.Text;
         added_foodtypes = 532616;
         result = typeof(obj_item_food_donut_meat);
     }
@@ -12687,7 +12688,7 @@ public partial class datum_crafting_recipe_food_donut_jelly : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:39
     public datum_crafting_recipe_food_donut_jelly()
     {
-        name = "Jelly donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly.Text;
         added_foodtypes = 8872;
         result = typeof(obj_item_food_donut_jelly_plain);
     }
@@ -12707,7 +12708,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_berry : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:136
     public datum_crafting_recipe_food_donut_jelly_berry()
     {
-        name = "Berry Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_berry.Text;
         result = typeof(obj_item_food_donut_jelly_berry);
     }
 
@@ -12726,7 +12727,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_trumpet : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:144
     public datum_crafting_recipe_food_donut_jelly_trumpet()
     {
-        name = "Spaceman's Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_trumpet.Text;
         result = typeof(obj_item_food_donut_jelly_trumpet);
     }
 
@@ -12745,7 +12746,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_apple : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:153
     public datum_crafting_recipe_food_donut_jelly_apple()
     {
-        name = "Apple Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_apple.Text;
         result = typeof(obj_item_food_donut_jelly_apple);
     }
 
@@ -12764,7 +12765,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_caramel : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:161
     public datum_crafting_recipe_food_donut_jelly_caramel()
     {
-        name = "Caramel Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_caramel.Text;
         result = typeof(obj_item_food_donut_jelly_caramel);
     }
 
@@ -12783,7 +12784,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_choco : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:169
     public datum_crafting_recipe_food_donut_jelly_choco()
     {
-        name = "Chocolate Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_choco.Text;
         result = typeof(obj_item_food_donut_jelly_choco);
     }
 
@@ -12802,7 +12803,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_blumpkin : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:177
     public datum_crafting_recipe_food_donut_jelly_blumpkin()
     {
-        name = "Blumpkin Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_blumpkin.Text;
         added_foodtypes = 8874;
         result = typeof(obj_item_food_donut_jelly_blumpkin);
     }
@@ -12822,7 +12823,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_bungo : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:186
     public datum_crafting_recipe_food_donut_jelly_bungo()
     {
-        name = "Bungo Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_bungo.Text;
         result = typeof(obj_item_food_donut_jelly_bungo);
     }
 
@@ -12841,7 +12842,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_matcha : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:194
     public datum_crafting_recipe_food_donut_jelly_matcha()
     {
-        name = "Matcha Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_matcha.Text;
         result = typeof(obj_item_food_donut_jelly_matcha);
     }
 
@@ -12860,7 +12861,7 @@ public partial class datum_crafting_recipe_food_donut_jelly_laugh : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:202
     public datum_crafting_recipe_food_donut_jelly_laugh()
     {
-        name = "Sweet Pea Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_jelly_laugh.Text;
         result = typeof(obj_item_food_donut_jelly_laugh);
     }
 
@@ -12879,7 +12880,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly : datum_craftin
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:48
     public datum_crafting_recipe_food_donut_slimejelly()
     {
-        name = "Slime jelly donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly.Text;
         added_foodtypes = 10888;
         result = typeof(obj_item_food_donut_jelly_slimejelly_plain);
     }
@@ -12899,7 +12900,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_berry : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:212
     public datum_crafting_recipe_food_donut_slimejelly_berry()
     {
-        name = "Berry Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_berry.Text;
         added_foodtypes = 10920;
         result = typeof(obj_item_food_donut_jelly_slimejelly_berry);
     }
@@ -12919,7 +12920,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_trumpet : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:221
     public datum_crafting_recipe_food_donut_slimejelly_trumpet()
     {
-        name = "Spaceman's Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_trumpet.Text;
         result = typeof(obj_item_food_donut_jelly_slimejelly_trumpet);
     }
 
@@ -12938,7 +12939,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_apple : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:230
     public datum_crafting_recipe_food_donut_slimejelly_apple()
     {
-        name = "Apple Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_apple.Text;
         added_foodtypes = 10920;
         result = typeof(obj_item_food_donut_jelly_slimejelly_apple);
     }
@@ -12958,7 +12959,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_caramel : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:239
     public datum_crafting_recipe_food_donut_slimejelly_caramel()
     {
-        name = "Caramel Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_caramel.Text;
         result = typeof(obj_item_food_donut_jelly_slimejelly_caramel);
     }
 
@@ -12977,7 +12978,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_choco : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:247
     public datum_crafting_recipe_food_donut_slimejelly_choco()
     {
-        name = "Chocolate Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_choco.Text;
         result = typeof(obj_item_food_donut_jelly_slimejelly_choco);
     }
 
@@ -12996,7 +12997,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_blumpkin : datu
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:255
     public datum_crafting_recipe_food_donut_slimejelly_blumpkin()
     {
-        name = "Blumpkin Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_blumpkin.Text;
         added_foodtypes = 10890;
         result = typeof(obj_item_food_donut_jelly_slimejelly_blumpkin);
     }
@@ -13016,7 +13017,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_bungo : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:264
     public datum_crafting_recipe_food_donut_slimejelly_bungo()
     {
-        name = "Bungo Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_bungo.Text;
         result = typeof(obj_item_food_donut_jelly_slimejelly_bungo);
     }
 
@@ -13035,7 +13036,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_matcha : datum_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:272
     public datum_crafting_recipe_food_donut_slimejelly_matcha()
     {
-        name = "Matcha Slime Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_matcha.Text;
         result = typeof(obj_item_food_donut_jelly_slimejelly_matcha);
     }
 
@@ -13054,7 +13055,7 @@ public partial class datum_crafting_recipe_food_donut_slimejelly_laugh : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:280
     public datum_crafting_recipe_food_donut_slimejelly_laugh()
     {
-        name = "Sweet Pea Jelly Donut";
+        name = Tt.datum_crafting_recipe_food_donut_slimejelly_laugh.Text;
         result = typeof(obj_item_food_donut_jelly_slimejelly_laugh);
     }
 
@@ -13073,7 +13074,7 @@ public partial class datum_crafting_recipe_food_donut_berry : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:58
     public datum_crafting_recipe_food_donut_berry()
     {
-        name = "Berry Donut";
+        name = Tt.datum_crafting_recipe_food_donut_berry.Text;
         added_foodtypes = 8872;
         result = typeof(obj_item_food_donut_berry);
     }
@@ -13093,7 +13094,7 @@ public partial class datum_crafting_recipe_food_donut_trumpet : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:67
     public datum_crafting_recipe_food_donut_trumpet()
     {
-        name = "Spaceman's Donut";
+        name = Tt.datum_crafting_recipe_food_donut_trumpet.Text;
         result = typeof(obj_item_food_donut_trumpet);
     }
 
@@ -13112,7 +13113,7 @@ public partial class datum_crafting_recipe_food_donut_apple : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:76
     public datum_crafting_recipe_food_donut_apple()
     {
-        name = "Apple Donut";
+        name = Tt.datum_crafting_recipe_food_donut_apple.Text;
         added_foodtypes = 8872;
         result = typeof(obj_item_food_donut_apple);
     }
@@ -13132,7 +13133,7 @@ public partial class datum_crafting_recipe_food_donut_caramel : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:85
     public datum_crafting_recipe_food_donut_caramel()
     {
-        name = "Caramel Donut";
+        name = Tt.datum_crafting_recipe_food_donut_caramel.Text;
         result = typeof(obj_item_food_donut_caramel);
     }
 
@@ -13151,7 +13152,7 @@ public partial class datum_crafting_recipe_food_donut_choco : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:93
     public datum_crafting_recipe_food_donut_choco()
     {
-        name = "Chocolate Donut";
+        name = Tt.datum_crafting_recipe_food_donut_choco.Text;
         result = typeof(obj_item_food_donut_choco);
     }
 
@@ -13170,7 +13171,7 @@ public partial class datum_crafting_recipe_food_donut_blumpkin : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:101
     public datum_crafting_recipe_food_donut_blumpkin()
     {
-        name = "Blumpkin Donut";
+        name = Tt.datum_crafting_recipe_food_donut_blumpkin.Text;
         added_foodtypes = 2;
         result = typeof(obj_item_food_donut_blumpkin);
     }
@@ -13190,7 +13191,7 @@ public partial class datum_crafting_recipe_food_donut_bungo : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:110
     public datum_crafting_recipe_food_donut_bungo()
     {
-        name = "Bungo Donut";
+        name = Tt.datum_crafting_recipe_food_donut_bungo.Text;
         result = typeof(obj_item_food_donut_bungo);
     }
 
@@ -13209,7 +13210,7 @@ public partial class datum_crafting_recipe_food_donut_matcha : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:118
     public datum_crafting_recipe_food_donut_matcha()
     {
-        name = "Matcha Donut";
+        name = Tt.datum_crafting_recipe_food_donut_matcha.Text;
         result = typeof(obj_item_food_donut_matcha);
     }
 
@@ -13228,7 +13229,7 @@ public partial class datum_crafting_recipe_food_donut_laugh : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:126
     public datum_crafting_recipe_food_donut_laugh()
     {
-        name = "Sweet Pea Donut";
+        name = Tt.datum_crafting_recipe_food_donut_laugh.Text;
         result = typeof(obj_item_food_donut_laugh);
     }
 
@@ -13248,7 +13249,7 @@ public partial class datum_crafting_recipe_food_waffles : datum_crafting_recipe_
     public datum_crafting_recipe_food_waffles()
     {
         time = 15;
-        name = "Waffles";
+        name = Tt.datum_crafting_recipe_food_waffles.Text;
         result = typeof(obj_item_food_waffles);
         added_foodtypes = 8192;
         dish_category = "Bread";
@@ -13269,7 +13270,7 @@ public partial class datum_crafting_recipe_food_soylenviridians : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:301
     public datum_crafting_recipe_food_soylenviridians()
     {
-        name = "Soylent viridians";
+        name = Tt.datum_crafting_recipe_food_soylenviridians.Text;
         result = typeof(obj_item_food_soylenviridians);
         dish_category = "Pastry";
     }
@@ -13289,7 +13290,7 @@ public partial class datum_crafting_recipe_food_soylentgreen : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:310
     public datum_crafting_recipe_food_soylentgreen()
     {
-        name = "Soylent green";
+        name = Tt.datum_crafting_recipe_food_soylentgreen.Text;
         result = typeof(obj_item_food_soylentgreen);
         removed_foodtypes = 524292;
         dish_category = "Pastry";
@@ -13310,7 +13311,7 @@ public partial class datum_crafting_recipe_food_rofflewaffles : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:321
     public datum_crafting_recipe_food_rofflewaffles()
     {
-        name = "Roffle waffles";
+        name = Tt.datum_crafting_recipe_food_rofflewaffles.Text;
         result = typeof(obj_item_food_rofflewaffles);
         added_foodtypes = 8194;
         dish_category = "Bread";
@@ -13332,7 +13333,7 @@ public partial class datum_crafting_recipe_food_donkpocket : datum_crafting_reci
     public datum_crafting_recipe_food_donkpocket()
     {
         time = 15;
-        name = "Donk-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket.Text;
         result = typeof(obj_item_food_donkpocket_homemade);
         dish_category = "Pastry";
     }
@@ -13353,7 +13354,7 @@ public partial class datum_crafting_recipe_food_donkpocket_spicy : datum_craftin
     public datum_crafting_recipe_food_donkpocket_spicy()
     {
         time = 15;
-        name = "Spicy-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_spicy.Text;
         result = typeof(obj_item_food_donkpocket_spicy_homemade);
         dish_category = "Pastry";
     }
@@ -13374,7 +13375,7 @@ public partial class datum_crafting_recipe_food_donkpocket_teriyaki : datum_craf
     public datum_crafting_recipe_food_donkpocket_teriyaki()
     {
         time = 15;
-        name = "Teriyaki-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_teriyaki.Text;
         result = typeof(obj_item_food_donkpocket_teriyaki_homemade);
         dish_category = "Pastry";
     }
@@ -13395,7 +13396,7 @@ public partial class datum_crafting_recipe_food_donkpocket_pizza : datum_craftin
     public datum_crafting_recipe_food_donkpocket_pizza()
     {
         time = 15;
-        name = "Pizza-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_pizza.Text;
         result = typeof(obj_item_food_donkpocket_pizza);
         dish_category = "Pastry";
     }
@@ -13416,7 +13417,7 @@ public partial class datum_crafting_recipe_food_donkpocket_honk : datum_crafting
     public datum_crafting_recipe_food_donkpocket_honk()
     {
         time = 15;
-        name = "Honk-Pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_honk.Text;
         result = typeof(obj_item_food_donkpocket_honk);
         added_foodtypes = 544;
         dish_category = "Pastry";
@@ -13438,7 +13439,7 @@ public partial class datum_crafting_recipe_food_donkpocket_berry : datum_craftin
     public datum_crafting_recipe_food_donkpocket_berry()
     {
         time = 15;
-        name = "Berry-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_berry.Text;
         result = typeof(obj_item_food_donkpocket_berry);
         added_foodtypes = 544;
         dish_category = "Pastry";
@@ -13460,7 +13461,7 @@ public partial class datum_crafting_recipe_food_donkpocket_gondola : datum_craft
     public datum_crafting_recipe_food_donkpocket_gondola()
     {
         time = 15;
-        name = "Gondola-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_gondola.Text;
         result = typeof(obj_item_food_donkpocket_gondola);
         dish_category = "Pastry";
     }
@@ -13481,7 +13482,7 @@ public partial class datum_crafting_recipe_food_donkpocket_deluxe : datum_crafti
     public datum_crafting_recipe_food_donkpocket_deluxe()
     {
         time = 15;
-        name = "Deluxe Donk-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_deluxe.Text;
         result = typeof(obj_item_food_donkpocket_deluxe);
         dish_category = "Pastry";
         removed_foodtypes = 8192;
@@ -13504,7 +13505,7 @@ public partial class datum_crafting_recipe_food_donkpocket_deluxe_nocarb : datum
     public datum_crafting_recipe_food_donkpocket_deluxe_nocarb()
     {
         time = 15;
-        name = "Deluxe Meat-pocket";
+        name = Tt.datum_crafting_recipe_food_donkpocket_deluxe_nocarb.Text;
         result = typeof(obj_item_food_donkpocket_deluxe_nocarb);
         removed_foodtypes = 2;
         dish_category = "Pastry";
@@ -13526,7 +13527,7 @@ public partial class datum_crafting_recipe_food_donkpocket_deluxe_vegan : datum_
     public datum_crafting_recipe_food_donkpocket_deluxe_vegan()
     {
         time = 15;
-        name = "Deluxe Donk-roll";
+        name = Tt.datum_crafting_recipe_food_donkpocket_deluxe_vegan.Text;
         result = typeof(obj_item_food_donkpocket_deluxe_vegan);
         removed_foodtypes = 8192;
         dish_category = "Pastry";
@@ -13548,7 +13549,7 @@ public partial class datum_crafting_recipe_food_dankpocket : datum_crafting_reci
     public datum_crafting_recipe_food_dankpocket()
     {
         time = 15;
-        name = "Dank-pocket";
+        name = Tt.datum_crafting_recipe_food_dankpocket.Text;
         result = typeof(obj_item_food_donkpocket_dank);
         dish_category = "Pastry";
     }
@@ -13569,7 +13570,7 @@ public partial class datum_crafting_recipe_food_muffin : datum_crafting_recipe_f
     public datum_crafting_recipe_food_muffin()
     {
         time = 15;
-        name = "Muffin";
+        name = Tt.datum_crafting_recipe_food_muffin.Text;
         added_foodtypes = 8768;
         result = typeof(obj_item_food_muffin);
         dish_category = "Pastry";
@@ -13590,7 +13591,7 @@ public partial class datum_crafting_recipe_food_berrymuffin : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:473
     public datum_crafting_recipe_food_berrymuffin()
     {
-        name = "Berry muffin";
+        name = Tt.datum_crafting_recipe_food_berrymuffin.Text;
         result = typeof(obj_item_food_muffin_berry);
         added_foodtypes = 8800;
         dish_category = "Pastry";
@@ -13611,7 +13612,7 @@ public partial class datum_crafting_recipe_food_booberrymuffin : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:484
     public datum_crafting_recipe_food_booberrymuffin()
     {
-        name = "Booberry muffin";
+        name = Tt.datum_crafting_recipe_food_booberrymuffin.Text;
         result = typeof(obj_item_food_muffin_booberry);
         added_foodtypes = 8768;
         dish_category = "Pastry";
@@ -13632,7 +13633,7 @@ public partial class datum_crafting_recipe_food_khachapuri : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:499
     public datum_crafting_recipe_food_khachapuri()
     {
-        name = "Khachapuri";
+        name = Tt.datum_crafting_recipe_food_khachapuri.Text;
         result = typeof(obj_item_food_khachapuri);
         added_foodtypes = 1;
         dish_category = "Bread";
@@ -13654,7 +13655,7 @@ public partial class datum_crafting_recipe_food_sugarcookie : datum_crafting_rec
     public datum_crafting_recipe_food_sugarcookie()
     {
         time = 15;
-        name = "Sugar cookie";
+        name = Tt.datum_crafting_recipe_food_sugarcookie.Text;
         result = typeof(obj_item_food_cookie_sugar);
         added_foodtypes = 520;
         dish_category = "Cookie";
@@ -13676,7 +13677,7 @@ public partial class datum_crafting_recipe_food_spookyskull : datum_crafting_rec
     public datum_crafting_recipe_food_spookyskull()
     {
         time = 15;
-        name = "Skull cookie";
+        name = Tt.datum_crafting_recipe_food_spookyskull.Text;
         result = typeof(obj_item_food_cookie_sugar_spookyskull);
         added_foodtypes = 520;
         dish_category = "Cookie";
@@ -13698,7 +13699,7 @@ public partial class datum_crafting_recipe_food_spookycoffin : datum_crafting_re
     public datum_crafting_recipe_food_spookycoffin()
     {
         time = 15;
-        name = "Coffin cookie";
+        name = Tt.datum_crafting_recipe_food_spookycoffin.Text;
         result = typeof(obj_item_food_cookie_sugar_spookycoffin);
         added_foodtypes = 520;
         dish_category = "Cookie";
@@ -13720,7 +13721,7 @@ public partial class datum_crafting_recipe_food_fortunecookie : datum_crafting_r
     public datum_crafting_recipe_food_fortunecookie()
     {
         time = 15;
-        name = "Fortune cookie";
+        name = Tt.datum_crafting_recipe_food_fortunecookie.Text;
         result = typeof(obj_item_food_fortunecookie);
         added_foodtypes = 512;
         dish_category = "Cookie";
@@ -13744,7 +13745,7 @@ public partial class datum_crafting_recipe_food_poppypretzel : datum_crafting_re
     public datum_crafting_recipe_food_poppypretzel()
     {
         time = 15;
-        name = "Poppy pretzel";
+        name = Tt.datum_crafting_recipe_food_poppypretzel.Text;
         result = typeof(obj_item_food_poppypretzel);
         added_foodtypes = 512;
         dish_category = "Pastry";
@@ -13766,7 +13767,7 @@ public partial class datum_crafting_recipe_food_plumphelmetbiscuit : datum_craft
     public datum_crafting_recipe_food_plumphelmetbiscuit()
     {
         time = 15;
-        name = "Plumphelmet biscuit";
+        name = Tt.datum_crafting_recipe_food_plumphelmetbiscuit.Text;
         result = typeof(obj_item_food_plumphelmetbiscuit);
         dish_category = "Pastry";
     }
@@ -13787,7 +13788,7 @@ public partial class datum_crafting_recipe_food_cracker : datum_crafting_recipe_
     public datum_crafting_recipe_food_cracker()
     {
         time = 15;
-        name = "Cracker";
+        name = Tt.datum_crafting_recipe_food_cracker.Text;
         result = typeof(obj_item_food_cracker);
         dish_category = "Pastry";
     }
@@ -13807,7 +13808,7 @@ public partial class datum_crafting_recipe_food_chococornet : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:592
     public datum_crafting_recipe_food_chococornet()
     {
-        name = "Choco cornet";
+        name = Tt.datum_crafting_recipe_food_chococornet.Text;
         result = typeof(obj_item_food_chococornet);
         dish_category = "Pastry";
     }
@@ -13827,7 +13828,7 @@ public partial class datum_crafting_recipe_food_oatmealcookie : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:602
     public datum_crafting_recipe_food_oatmealcookie()
     {
-        name = "Oatmeal cookie";
+        name = Tt.datum_crafting_recipe_food_oatmealcookie.Text;
         result = typeof(obj_item_food_cookie_oatmeal);
         dish_category = "Cookie";
     }
@@ -13847,7 +13848,7 @@ public partial class datum_crafting_recipe_food_raisincookie : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:611
     public datum_crafting_recipe_food_raisincookie()
     {
-        name = "Raisin cookie";
+        name = Tt.datum_crafting_recipe_food_raisincookie.Text;
         result = typeof(obj_item_food_cookie_raisin);
         removed_foodtypes = 8;
         dish_category = "Cookie";
@@ -13868,7 +13869,7 @@ public partial class datum_crafting_recipe_food_cherrycupcake : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:622
     public datum_crafting_recipe_food_cherrycupcake()
     {
-        name = "Cherry cupcake";
+        name = Tt.datum_crafting_recipe_food_cherrycupcake.Text;
         result = typeof(obj_item_food_cherrycupcake);
         added_foodtypes = 512;
         dish_category = "Pastry";
@@ -13889,7 +13890,7 @@ public partial class datum_crafting_recipe_food_bluecherrycupcake : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:632
     public datum_crafting_recipe_food_bluecherrycupcake()
     {
-        name = "Blue cherry cupcake";
+        name = Tt.datum_crafting_recipe_food_bluecherrycupcake.Text;
         result = typeof(obj_item_food_cherrycupcake_blue);
         added_foodtypes = 512;
         dish_category = "Pastry";
@@ -13910,7 +13911,7 @@ public partial class datum_crafting_recipe_food_jupitercupcake : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:642
     public datum_crafting_recipe_food_jupitercupcake()
     {
-        name = "Jupiter-cup-cake";
+        name = Tt.datum_crafting_recipe_food_jupitercupcake.Text;
         result = typeof(obj_item_food_jupitercupcake);
         added_foodtypes = 512;
         dish_category = "Pastry";
@@ -13931,7 +13932,7 @@ public partial class datum_crafting_recipe_food_honeybun : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:653
     public datum_crafting_recipe_food_honeybun()
     {
-        name = "Honey bun";
+        name = Tt.datum_crafting_recipe_food_honeybun.Text;
         result = typeof(obj_item_food_honeybun);
         added_foodtypes = 512;
         dish_category = "Pastry";
@@ -13952,7 +13953,7 @@ public partial class datum_crafting_recipe_food_cannoli : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:663
     public datum_crafting_recipe_food_cannoli()
     {
-        name = "Cannoli";
+        name = Tt.datum_crafting_recipe_food_cannoli.Text;
         result = typeof(obj_item_food_cannoli);
         added_foodtypes = 512;
         dish_category = "Pastry";
@@ -13973,7 +13974,7 @@ public partial class datum_crafting_recipe_food_peanut_butter_cookie : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:674
     public datum_crafting_recipe_food_peanut_butter_cookie()
     {
-        name = "Peanut butter cookie";
+        name = Tt.datum_crafting_recipe_food_peanut_butter_cookie.Text;
         result = typeof(obj_item_food_cookie_peanut_butter);
         added_foodtypes = 32776;
         dish_category = "Cookie";
@@ -13994,7 +13995,7 @@ public partial class datum_crafting_recipe_food_raw_brownie_batter : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:684
     public datum_crafting_recipe_food_raw_brownie_batter()
     {
-        name = "Raw brownie batter";
+        name = Tt.datum_crafting_recipe_food_raw_brownie_batter.Text;
         result = typeof(obj_item_food_raw_brownie_batter);
         added_foodtypes = 536;
         removed_foodtypes = 2097157;
@@ -14016,7 +14017,7 @@ public partial class datum_crafting_recipe_food_peanut_butter_brownie_batter : d
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:698
     public datum_crafting_recipe_food_peanut_butter_brownie_batter()
     {
-        name = "Raw peanut butter brownie batter";
+        name = Tt.datum_crafting_recipe_food_peanut_butter_brownie_batter.Text;
         result = typeof(obj_item_food_peanut_butter_brownie_batter);
         added_foodtypes = 33304;
         removed_foodtypes = 2097157;
@@ -14038,7 +14039,7 @@ public partial class datum_crafting_recipe_food_crunchy_peanut_butter_tart : dat
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:713
     public datum_crafting_recipe_food_crunchy_peanut_butter_tart()
     {
-        name = "Crunchy peanut butter tart";
+        name = Tt.datum_crafting_recipe_food_crunchy_peanut_butter_tart.Text;
         result = typeof(obj_item_food_crunchy_peanut_butter_tart);
         added_foodtypes = 520;
         dish_category = "Pastry";
@@ -14059,7 +14060,7 @@ public partial class datum_crafting_recipe_food_chocolate_chip_cookie : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:725
     public datum_crafting_recipe_food_chocolate_chip_cookie()
     {
-        name = "Chocolate chip cookie";
+        name = Tt.datum_crafting_recipe_food_chocolate_chip_cookie.Text;
         result = typeof(obj_item_food_cookie_chocolate_chip_cookie);
         removed_foodtypes = 8;
         dish_category = "Cookie";
@@ -14080,7 +14081,7 @@ public partial class datum_crafting_recipe_food_snickerdoodle : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:735
     public datum_crafting_recipe_food_snickerdoodle()
     {
-        name = "Snickerdoodle";
+        name = Tt.datum_crafting_recipe_food_snickerdoodle.Text;
         result = typeof(obj_item_food_cookie_snickerdoodle);
         added_foodtypes = 512;
         dish_category = "Cookie";
@@ -14101,7 +14102,7 @@ public partial class datum_crafting_recipe_food_thumbprint_cookie : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:745
     public datum_crafting_recipe_food_thumbprint_cookie()
     {
-        name = "Thumbprint cookie";
+        name = Tt.datum_crafting_recipe_food_thumbprint_cookie.Text;
         result = typeof(obj_item_food_cookie_thumbprint_cookie);
         added_foodtypes = 544;
         dish_category = "Cookie";
@@ -14122,7 +14123,7 @@ public partial class datum_crafting_recipe_food_macaron : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:755
     public datum_crafting_recipe_food_macaron()
     {
-        name = "Macaron";
+        name = Tt.datum_crafting_recipe_food_macaron.Text;
         result = typeof(obj_item_food_cookie_macaron);
         dish_category = "Cookie";
     }
@@ -14142,7 +14143,7 @@ public partial class datum_crafting_recipe_food_apple_fritter : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pastry.dm:765
     public datum_crafting_recipe_food_apple_fritter()
     {
-        name = "Apple fritter";
+        name = Tt.datum_crafting_recipe_food_apple_fritter.Text;
         result = typeof(obj_item_food_apple_fritter);
         added_foodtypes = 8368;
         dish_category = "Pastry";
@@ -14164,7 +14165,7 @@ public partial class datum_crafting_recipe_food_bananacreampie : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:7
     public datum_crafting_recipe_food_bananacreampie()
     {
-        name = "Banana cream pie";
+        name = Tt.datum_crafting_recipe_food_bananacreampie.Text;
         result = typeof(obj_item_food_pie_cream);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14186,7 +14187,7 @@ public partial class datum_crafting_recipe_food_meatpie : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:19
     public datum_crafting_recipe_food_meatpie()
     {
-        name = "Meat pie";
+        name = Tt.datum_crafting_recipe_food_meatpie.Text;
         result = typeof(obj_item_food_pie_meatpie);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14207,7 +14208,7 @@ public partial class datum_crafting_recipe_food_tofupie : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:31
     public datum_crafting_recipe_food_tofupie()
     {
-        name = "Tofu pie";
+        name = Tt.datum_crafting_recipe_food_tofupie.Text;
         result = typeof(obj_item_food_pie_tofupie);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14228,7 +14229,7 @@ public partial class datum_crafting_recipe_food_xenopie : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:41
     public datum_crafting_recipe_food_xenopie()
     {
-        name = "Xeno pie";
+        name = Tt.datum_crafting_recipe_food_xenopie.Text;
         result = typeof(obj_item_food_pie_xemeatpie);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14249,7 +14250,7 @@ public partial class datum_crafting_recipe_food_cherrypie : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:51
     public datum_crafting_recipe_food_cherrypie()
     {
-        name = "Cherry pie";
+        name = Tt.datum_crafting_recipe_food_cherrypie.Text;
         result = typeof(obj_item_food_pie_cherrypie);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14271,7 +14272,7 @@ public partial class datum_crafting_recipe_food_berryclafoutis : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:62
     public datum_crafting_recipe_food_berryclafoutis()
     {
-        name = "Berry clafoutis";
+        name = Tt.datum_crafting_recipe_food_berryclafoutis.Text;
         result = typeof(obj_item_food_pie_berryclafoutis);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14293,7 +14294,7 @@ public partial class datum_crafting_recipe_food_bearypie : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:73
     public datum_crafting_recipe_food_bearypie()
     {
-        name = "Beary Pie";
+        name = Tt.datum_crafting_recipe_food_bearypie.Text;
         result = typeof(obj_item_food_pie_bearypie);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14315,7 +14316,7 @@ public partial class datum_crafting_recipe_food_amanitapie : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:85
     public datum_crafting_recipe_food_amanitapie()
     {
-        name = "Amanita pie";
+        name = Tt.datum_crafting_recipe_food_amanitapie.Text;
         result = typeof(obj_item_food_pie_amanita_pie);
         added_foodtypes = 3072;
         dish_category = "Pie";
@@ -14337,7 +14338,7 @@ public partial class datum_crafting_recipe_food_plumppie : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:96
     public datum_crafting_recipe_food_plumppie()
     {
-        name = "Plump pie";
+        name = Tt.datum_crafting_recipe_food_plumppie.Text;
         result = typeof(obj_item_food_pie_plump_pie);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14358,7 +14359,7 @@ public partial class datum_crafting_recipe_food_applepie : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:106
     public datum_crafting_recipe_food_applepie()
     {
-        name = "Apple pie";
+        name = Tt.datum_crafting_recipe_food_applepie.Text;
         result = typeof(obj_item_food_pie_applepie);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14380,7 +14381,7 @@ public partial class datum_crafting_recipe_food_pumpkinpie : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:117
     public datum_crafting_recipe_food_pumpkinpie()
     {
-        name = "Pumpkin pie";
+        name = Tt.datum_crafting_recipe_food_pumpkinpie.Text;
         result = typeof(obj_item_food_pie_pumpkinpie);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14402,7 +14403,7 @@ public partial class datum_crafting_recipe_food_goldenappletart : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:130
     public datum_crafting_recipe_food_goldenappletart()
     {
-        name = "Golden apple tart";
+        name = Tt.datum_crafting_recipe_food_goldenappletart.Text;
         result = typeof(obj_item_food_pie_appletart);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14424,7 +14425,7 @@ public partial class datum_crafting_recipe_food_grapetart : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:143
     public datum_crafting_recipe_food_grapetart()
     {
-        name = "Grape tart";
+        name = Tt.datum_crafting_recipe_food_grapetart.Text;
         result = typeof(obj_item_food_pie_grapetart);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14446,7 +14447,7 @@ public partial class datum_crafting_recipe_food_mimetart : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:156
     public datum_crafting_recipe_food_mimetart()
     {
-        name = "Mime tart";
+        name = Tt.datum_crafting_recipe_food_mimetart.Text;
         result = typeof(obj_item_food_pie_mimetart);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14469,7 +14470,7 @@ public partial class datum_crafting_recipe_food_berrytart : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:170
     public datum_crafting_recipe_food_berrytart()
     {
-        name = "Berry tart";
+        name = Tt.datum_crafting_recipe_food_berrytart.Text;
         result = typeof(obj_item_food_pie_berrytart);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14492,7 +14493,7 @@ public partial class datum_crafting_recipe_food_cocolavatart : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:184
     public datum_crafting_recipe_food_cocolavatart()
     {
-        name = "Chocolate Lava tart";
+        name = Tt.datum_crafting_recipe_food_cocolavatart.Text;
         result = typeof(obj_item_food_pie_cocolavatart);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14516,7 +14517,7 @@ public partial class datum_crafting_recipe_food_blumpkinpie : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:200
     public datum_crafting_recipe_food_blumpkinpie()
     {
-        name = "Blumpkin pie";
+        name = Tt.datum_crafting_recipe_food_blumpkinpie.Text;
         result = typeof(obj_item_food_pie_blumpkinpie);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14538,7 +14539,7 @@ public partial class datum_crafting_recipe_food_dulcedebatata : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:213
     public datum_crafting_recipe_food_dulcedebatata()
     {
-        name = "Dulce de batata";
+        name = Tt.datum_crafting_recipe_food_dulcedebatata.Text;
         result = typeof(obj_item_food_pie_dulcedebatata);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14560,7 +14561,7 @@ public partial class datum_crafting_recipe_food_frostypie : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:225
     public datum_crafting_recipe_food_frostypie()
     {
-        name = "Frosty pie";
+        name = Tt.datum_crafting_recipe_food_frostypie.Text;
         result = typeof(obj_item_food_pie_frostypie);
         added_foodtypes = 544;
         dish_category = "Pie";
@@ -14582,7 +14583,7 @@ public partial class datum_crafting_recipe_food_baklava : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:236
     public datum_crafting_recipe_food_baklava()
     {
-        name = "Baklava pie";
+        name = Tt.datum_crafting_recipe_food_baklava.Text;
         result = typeof(obj_item_food_pie_baklava);
         added_foodtypes = 512;
         dish_category = "Pie";
@@ -14604,7 +14605,7 @@ public partial class datum_crafting_recipe_food_frenchsilkpie : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:248
     public datum_crafting_recipe_food_frenchsilkpie()
     {
-        name = "French silk pie";
+        name = Tt.datum_crafting_recipe_food_frenchsilkpie.Text;
         result = typeof(obj_item_food_pie_frenchsilkpie);
         removed_foodtypes = 8;
         added_foodtypes = 512;
@@ -14627,7 +14628,7 @@ public partial class datum_crafting_recipe_food_shepherds_pie : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:261
     public datum_crafting_recipe_food_shepherds_pie()
     {
-        name = "Shepherds pie";
+        name = Tt.datum_crafting_recipe_food_shepherds_pie.Text;
         result = typeof(obj_item_food_pie_shepherds_pie);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14648,7 +14649,7 @@ public partial class datum_crafting_recipe_food_asdfpie : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pie.dm:275
     public datum_crafting_recipe_food_asdfpie()
     {
-        name = "Pie-flavored pie";
+        name = Tt.datum_crafting_recipe_food_asdfpie.Text;
         result = typeof(obj_item_food_pie_asdfpie);
         dish_category = "Pie";
         meal_category = "Dessert";
@@ -14906,7 +14907,7 @@ public partial class datum_crafting_recipe_food_pizza_raw_meat_calzone : datum_c
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pizza.dm:113
     public datum_crafting_recipe_food_pizza_raw_meat_calzone()
     {
-        name = "Meat calzone";
+        name = Tt.datum_crafting_recipe_food_pizza_raw_meat_calzone.Text;
         result = typeof(obj_item_food_raw_meat_calzone);
     }
 
@@ -14925,7 +14926,7 @@ public partial class datum_crafting_recipe_food_pizza_raw_vegetarian_calzone : d
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_pizza.dm:123
     public datum_crafting_recipe_food_pizza_raw_vegetarian_calzone()
     {
-        name = "Vegetarian calzone";
+        name = Tt.datum_crafting_recipe_food_pizza_raw_vegetarian_calzone.Text;
         result = typeof(obj_item_food_raw_vegetarian_calzone);
     }
 
@@ -14944,7 +14945,7 @@ public partial class datum_crafting_recipe_food_herbsalad : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:7
     public datum_crafting_recipe_food_herbsalad()
     {
-        name = "Herb salad";
+        name = Tt.datum_crafting_recipe_food_herbsalad.Text;
         result = typeof(obj_item_food_salad_herbsalad);
         dish_category = "Salad";
     }
@@ -14964,7 +14965,7 @@ public partial class datum_crafting_recipe_food_aesirsalad : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:17
     public datum_crafting_recipe_food_aesirsalad()
     {
-        name = "Aesir salad";
+        name = Tt.datum_crafting_recipe_food_aesirsalad.Text;
         result = typeof(obj_item_food_salad_aesirsalad);
         dish_category = "Salad";
     }
@@ -14984,7 +14985,7 @@ public partial class datum_crafting_recipe_food_validsalad : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:27
     public datum_crafting_recipe_food_validsalad()
     {
-        name = "Valid salad";
+        name = Tt.datum_crafting_recipe_food_validsalad.Text;
         result = typeof(obj_item_food_salad_validsalad);
         added_foodtypes = 128;
         dish_category = "Salad";
@@ -15005,7 +15006,7 @@ public partial class datum_crafting_recipe_food_melonfruitbowl : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:39
     public datum_crafting_recipe_food_melonfruitbowl()
     {
-        name = "Melon fruit bowl";
+        name = Tt.datum_crafting_recipe_food_melonfruitbowl.Text;
         result = typeof(obj_item_food_melonfruitbowl);
         dish_category = "Salad";
     }
@@ -15025,7 +15026,7 @@ public partial class datum_crafting_recipe_food_fruitsalad : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:52
     public datum_crafting_recipe_food_fruitsalad()
     {
-        name = "Fruit salad";
+        name = Tt.datum_crafting_recipe_food_fruitsalad.Text;
         result = typeof(obj_item_food_salad_fruit);
         dish_category = "Salad";
     }
@@ -15045,7 +15046,7 @@ public partial class datum_crafting_recipe_food_junglesalad : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:65
     public datum_crafting_recipe_food_junglesalad()
     {
-        name = "Jungle salad";
+        name = Tt.datum_crafting_recipe_food_junglesalad.Text;
         result = typeof(obj_item_food_salad_jungle);
         dish_category = "Salad";
     }
@@ -15065,7 +15066,7 @@ public partial class datum_crafting_recipe_food_citrusdelight : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:77
     public datum_crafting_recipe_food_citrusdelight()
     {
-        name = "Citrus delight";
+        name = Tt.datum_crafting_recipe_food_citrusdelight.Text;
         result = typeof(obj_item_food_salad_citrusdelight);
         dish_category = "Salad";
     }
@@ -15085,7 +15086,7 @@ public partial class datum_crafting_recipe_food_edensalad : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:89
     public datum_crafting_recipe_food_edensalad()
     {
-        name = "Salad of Eden";
+        name = Tt.datum_crafting_recipe_food_edensalad.Text;
         result = typeof(obj_item_food_salad_edensalad);
         dish_category = "Salad";
     }
@@ -15105,7 +15106,7 @@ public partial class datum_crafting_recipe_food_kale_salad : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:101
     public datum_crafting_recipe_food_kale_salad()
     {
-        name = "Kale salad";
+        name = Tt.datum_crafting_recipe_food_kale_salad.Text;
         result = typeof(obj_item_food_salad_kale_salad);
         dish_category = "Salad";
     }
@@ -15125,7 +15126,7 @@ public partial class datum_crafting_recipe_food_greek_salad : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:113
     public datum_crafting_recipe_food_greek_salad()
     {
-        name = "Greek salad";
+        name = Tt.datum_crafting_recipe_food_greek_salad.Text;
         result = typeof(obj_item_food_salad_greek_salad);
         dish_category = "Salad";
     }
@@ -15145,7 +15146,7 @@ public partial class datum_crafting_recipe_food_caesar_salad : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:127
     public datum_crafting_recipe_food_caesar_salad()
     {
-        name = "Caesar salad";
+        name = Tt.datum_crafting_recipe_food_caesar_salad.Text;
         result = typeof(obj_item_food_salad_caesar_salad);
         dish_category = "Salad";
     }
@@ -15165,7 +15166,7 @@ public partial class datum_crafting_recipe_food_spring_salad : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:140
     public datum_crafting_recipe_food_spring_salad()
     {
-        name = "Spring salad";
+        name = Tt.datum_crafting_recipe_food_spring_salad.Text;
         result = typeof(obj_item_food_salad_spring_salad);
         dish_category = "Salad";
     }
@@ -15185,7 +15186,7 @@ public partial class datum_crafting_recipe_food_potato_salad : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:152
     public datum_crafting_recipe_food_potato_salad()
     {
-        name = "Potato salad";
+        name = Tt.datum_crafting_recipe_food_potato_salad.Text;
         result = typeof(obj_item_food_salad_potato_salad);
         dish_category = "Salad";
         removed_foodtypes = 8192;
@@ -15206,7 +15207,7 @@ public partial class datum_crafting_recipe_food_spinach_fruit_salad : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:165
     public datum_crafting_recipe_food_spinach_fruit_salad()
     {
-        name = "Spinach fruit salad";
+        name = Tt.datum_crafting_recipe_food_spinach_fruit_salad.Text;
         result = typeof(obj_item_food_salad_spinach_fruit_salad);
         dish_category = "Salad";
     }
@@ -15226,7 +15227,7 @@ public partial class datum_crafting_recipe_food_antipasto_salad : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_salad.dm:177
     public datum_crafting_recipe_food_antipasto_salad()
     {
-        name = "Antipasto salad";
+        name = Tt.datum_crafting_recipe_food_antipasto_salad.Text;
         result = typeof(obj_item_food_salad_antipasto_salad);
         dish_category = "Salad";
         cuisine_category = "Italian";
@@ -15247,7 +15248,7 @@ public partial class datum_crafting_recipe_food_sandwich : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:10
     public datum_crafting_recipe_food_sandwich()
     {
-        name = "Sandwich";
+        name = Tt.datum_crafting_recipe_food_sandwich.Text;
         result = typeof(obj_item_food_sandwich);
         dish_category = "Sandwich";
     }
@@ -15267,7 +15268,7 @@ public partial class datum_crafting_recipe_food_cheese_sandwich : datum_crafting
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:21
     public datum_crafting_recipe_food_cheese_sandwich()
     {
-        name = "Cheese sandwich";
+        name = Tt.datum_crafting_recipe_food_cheese_sandwich.Text;
         result = typeof(obj_item_food_sandwich_cheese);
         dish_category = "Sandwich";
     }
@@ -15287,7 +15288,7 @@ public partial class datum_crafting_recipe_food_slimesandwich : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:30
     public datum_crafting_recipe_food_slimesandwich()
     {
-        name = "Jelly sandwich";
+        name = Tt.datum_crafting_recipe_food_slimesandwich.Text;
         added_foodtypes = 2048;
         result = typeof(obj_item_food_sandwich_jelly_slime);
         dish_category = "Sandwich";
@@ -15308,7 +15309,7 @@ public partial class datum_crafting_recipe_food_cherrysandwich : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:40
     public datum_crafting_recipe_food_cherrysandwich()
     {
-        name = "Jelly sandwich";
+        name = Tt.datum_crafting_recipe_food_cherrysandwich.Text;
         added_foodtypes = 544;
         result = typeof(obj_item_food_sandwich_jelly_cherry);
         dish_category = "Sandwich";
@@ -15329,7 +15330,7 @@ public partial class datum_crafting_recipe_food_notasandwich : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:50
     public datum_crafting_recipe_food_notasandwich()
     {
-        name = "Not a sandwich";
+        name = Tt.datum_crafting_recipe_food_notasandwich.Text;
         added_foodtypes = 1024;
         result = typeof(obj_item_food_sandwich_notasandwich);
         dish_category = "Sandwich";
@@ -15350,7 +15351,7 @@ public partial class datum_crafting_recipe_food_hotdog : datum_crafting_recipe_f
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:60
     public datum_crafting_recipe_food_hotdog()
     {
-        name = "Hot dog";
+        name = Tt.datum_crafting_recipe_food_hotdog.Text;
         result = typeof(obj_item_food_hotdog);
         removed_foodtypes = 8192;
         dish_category = "Sandwich";
@@ -15371,7 +15372,7 @@ public partial class datum_crafting_recipe_food_danish_hotdog : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:71
     public datum_crafting_recipe_food_danish_hotdog()
     {
-        name = "Danish hot dog";
+        name = Tt.datum_crafting_recipe_food_danish_hotdog.Text;
         result = typeof(obj_item_food_danish_hotdog);
         removed_foodtypes = 8192;
         dish_category = "Sandwich";
@@ -15392,7 +15393,7 @@ public partial class datum_crafting_recipe_food_blt : datum_crafting_recipe_food
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:84
     public datum_crafting_recipe_food_blt()
     {
-        name = "BLT";
+        name = Tt.datum_crafting_recipe_food_blt.Text;
         result = typeof(obj_item_food_sandwich_blt);
         dish_category = "Sandwich";
     }
@@ -15412,7 +15413,7 @@ public partial class datum_crafting_recipe_food_peanut_butter_jelly_sandwich : d
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:95
     public datum_crafting_recipe_food_peanut_butter_jelly_sandwich()
     {
-        name = "Peanut butter and jelly sandwich";
+        name = Tt.datum_crafting_recipe_food_peanut_butter_jelly_sandwich.Text;
         result = typeof(obj_item_food_sandwich_peanut_butter_jelly);
         added_foodtypes = 32800;
         dish_category = "Sandwich";
@@ -15433,7 +15434,7 @@ public partial class datum_crafting_recipe_food_peanut_butter_banana_sandwich : 
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:106
     public datum_crafting_recipe_food_peanut_butter_banana_sandwich()
     {
-        name = "Peanut butter and banana sandwich";
+        name = Tt.datum_crafting_recipe_food_peanut_butter_banana_sandwich.Text;
         result = typeof(obj_item_food_sandwich_peanut_butter_banana);
         added_foodtypes = 32768;
         dish_category = "Sandwich";
@@ -15454,7 +15455,7 @@ public partial class datum_crafting_recipe_food_philly_cheesesteak : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:117
     public datum_crafting_recipe_food_philly_cheesesteak()
     {
-        name = "Philly Cheesesteak";
+        name = Tt.datum_crafting_recipe_food_philly_cheesesteak.Text;
         result = typeof(obj_item_food_sandwich_philly_cheesesteak);
         dish_category = "Sandwich";
     }
@@ -15474,7 +15475,7 @@ public partial class datum_crafting_recipe_food_death_sandwich : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:128
     public datum_crafting_recipe_food_death_sandwich()
     {
-        name = "Death Sandwich";
+        name = Tt.datum_crafting_recipe_food_death_sandwich.Text;
         result = typeof(obj_item_food_sandwich_death);
         dish_category = "Sandwich";
         crafting_flags = 33;
@@ -15495,7 +15496,7 @@ public partial class datum_crafting_recipe_food_toast_sandwich : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_sandwich.dm:140
     public datum_crafting_recipe_food_toast_sandwich()
     {
-        name = "Toast Sandwich";
+        name = Tt.datum_crafting_recipe_food_toast_sandwich.Text;
         result = typeof(obj_item_food_sandwich_toast_sandwich);
         removed_foodtypes = 8192;
         dish_category = "Sandwich";
@@ -15516,7 +15517,7 @@ public partial class datum_crafting_recipe_food_cubancarp : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:2
     public datum_crafting_recipe_food_cubancarp()
     {
-        name = "Cuban carp";
+        name = Tt.datum_crafting_recipe_food_cubancarp.Text;
         result = typeof(obj_item_food_cubancarp);
         added_foodtypes = 144;
         dish_category = "Sandwich";
@@ -15537,7 +15538,7 @@ public partial class datum_crafting_recipe_food_fishandchips : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:13
     public datum_crafting_recipe_food_fishandchips()
     {
-        name = "Fish and chips";
+        name = Tt.datum_crafting_recipe_food_fishandchips.Text;
         result = typeof(obj_item_food_fishandchips);
         meal_category = "Appetizer";
     }
@@ -15557,7 +15558,7 @@ public partial class datum_crafting_recipe_food_fishfingers : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:22
     public datum_crafting_recipe_food_fishfingers()
     {
-        name = "Fish fingers";
+        name = Tt.datum_crafting_recipe_food_fishfingers.Text;
         result = typeof(obj_item_food_fishfingers);
         added_foodtypes = 128;
         meal_category = "Appetizer";
@@ -15578,7 +15579,7 @@ public partial class datum_crafting_recipe_food_fishfry : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:33
     public datum_crafting_recipe_food_fishfry()
     {
-        name = "Fish fry";
+        name = Tt.datum_crafting_recipe_food_fishfry.Text;
         result = typeof(obj_item_food_fishfry);
         added_foodtypes = 128;
     }
@@ -15598,7 +15599,7 @@ public partial class datum_crafting_recipe_food_sashimi : datum_crafting_recipe_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:43
     public datum_crafting_recipe_food_sashimi()
     {
-        name = "Spider Sashimi";
+        name = Tt.datum_crafting_recipe_food_sashimi.Text;
         result = typeof(obj_item_food_sashimi);
         removed_foodtypes = 2048;
         cuisine_category = "Japanese";
@@ -15619,7 +15620,7 @@ public partial class datum_crafting_recipe_food_fishtaco : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:54
     public datum_crafting_recipe_food_fishtaco()
     {
-        name = "Fish taco";
+        name = Tt.datum_crafting_recipe_food_fishtaco.Text;
         result = typeof(obj_item_food_taco_fish);
         cuisine_category = "Mexican";
         dish_category = "Taco";
@@ -15640,7 +15641,7 @@ public partial class datum_crafting_recipe_food_vegetariansushiroll : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:66
     public datum_crafting_recipe_food_vegetariansushiroll()
     {
-        name = "Vegetarian sushi roll";
+        name = Tt.datum_crafting_recipe_food_vegetariansushiroll.Text;
         result = typeof(obj_item_food_vegetariansushiroll);
         removed_foodtypes = 8192;
         dish_category = "Sushi";
@@ -15662,7 +15663,7 @@ public partial class datum_crafting_recipe_food_spicyfiletroll : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:79
     public datum_crafting_recipe_food_spicyfiletroll()
     {
-        name = "Spicy filet sushi roll";
+        name = Tt.datum_crafting_recipe_food_spicyfiletroll.Text;
         result = typeof(obj_item_food_spicyfiletsushiroll);
         removed_foodtypes = 8192;
         dish_category = "Sushi";
@@ -15684,7 +15685,7 @@ public partial class datum_crafting_recipe_food_nigiri_sushi : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:93
     public datum_crafting_recipe_food_nigiri_sushi()
     {
-        name = "Nigiri sushi";
+        name = Tt.datum_crafting_recipe_food_nigiri_sushi.Text;
         result = typeof(obj_item_food_nigiri_sushi);
         removed_foodtypes = 8192;
         dish_category = "Sushi";
@@ -15706,7 +15707,7 @@ public partial class datum_crafting_recipe_food_meat_poke : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:106
     public datum_crafting_recipe_food_meat_poke()
     {
-        name = "Meat poke";
+        name = Tt.datum_crafting_recipe_food_meat_poke.Text;
         result = typeof(obj_item_food_meat_poke);
         removed_foodtypes = 8192;
         dish_category = "Salad";
@@ -15727,7 +15728,7 @@ public partial class datum_crafting_recipe_food_fish_poke : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:122
     public datum_crafting_recipe_food_fish_poke()
     {
-        name = "Fish poke";
+        name = Tt.datum_crafting_recipe_food_fish_poke.Text;
         result = typeof(obj_item_food_fish_poke);
         removed_foodtypes = 8192;
         dish_category = "Salad";
@@ -15748,7 +15749,7 @@ public partial class datum_crafting_recipe_food_futomaki_sushi_roll : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:138
     public datum_crafting_recipe_food_futomaki_sushi_roll()
     {
-        name = "Futomaki sushi roll";
+        name = Tt.datum_crafting_recipe_food_futomaki_sushi_roll.Text;
         result = typeof(obj_item_food_futomaki_sushi_roll);
         removed_foodtypes = 8192;
         dish_category = "Sushi";
@@ -15770,7 +15771,7 @@ public partial class datum_crafting_recipe_food_philadelphia_sushi_roll : datum_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_seafood.dm:152
     public datum_crafting_recipe_food_philadelphia_sushi_roll()
     {
-        name = "Philadelphia sushi roll";
+        name = Tt.datum_crafting_recipe_food_philadelphia_sushi_roll.Text;
         result = typeof(obj_item_food_philadelphia_sushi_roll);
         removed_foodtypes = 8192;
         dish_category = "Sushi";
@@ -15792,7 +15793,7 @@ public partial class datum_crafting_recipe_food_tomatopasta : datum_crafting_rec
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:7
     public datum_crafting_recipe_food_tomatopasta()
     {
-        name = "Tomato pasta";
+        name = Tt.datum_crafting_recipe_food_tomatopasta.Text;
         result = typeof(obj_item_food_spaghetti_pastatomato);
         dish_category = "Noodles";
         cuisine_category = "Italian";
@@ -15813,7 +15814,7 @@ public partial class datum_crafting_recipe_food_copypasta : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:17
     public datum_crafting_recipe_food_copypasta()
     {
-        name = "Copypasta";
+        name = Tt.datum_crafting_recipe_food_copypasta.Text;
         result = typeof(obj_item_food_spaghetti_copypasta);
         dish_category = "Noodles";
         cuisine_category = "Italian";
@@ -15834,7 +15835,7 @@ public partial class datum_crafting_recipe_food_spaghettimeatball : datum_crafti
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:26
     public datum_crafting_recipe_food_spaghettimeatball()
     {
-        name = "Spaghetti meatball";
+        name = Tt.datum_crafting_recipe_food_spaghettimeatball.Text;
         result = typeof(obj_item_food_spaghetti_meatballspaghetti);
         dish_category = "Noodles";
         cuisine_category = "Italian";
@@ -15855,7 +15856,7 @@ public partial class datum_crafting_recipe_food_spesslaw : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:36
     public datum_crafting_recipe_food_spesslaw()
     {
-        name = "Spesslaw";
+        name = Tt.datum_crafting_recipe_food_spesslaw.Text;
         result = typeof(obj_item_food_spaghetti_spesslaw);
         dish_category = "Noodles";
         cuisine_category = "Italian";
@@ -15876,7 +15877,7 @@ public partial class datum_crafting_recipe_food_beefnoodle : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:46
     public datum_crafting_recipe_food_beefnoodle()
     {
-        name = "Beef noodle";
+        name = Tt.datum_crafting_recipe_food_beefnoodle.Text;
         result = typeof(obj_item_food_spaghetti_beefnoodle);
         dish_category = "Noodles";
         cuisine_category = "Italian";
@@ -15897,7 +15898,7 @@ public partial class datum_crafting_recipe_food_chowmein : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:58
     public datum_crafting_recipe_food_chowmein()
     {
-        name = "Chowmein";
+        name = Tt.datum_crafting_recipe_food_chowmein.Text;
         result = typeof(obj_item_food_spaghetti_chowmein);
         dish_category = "Noodles";
     }
@@ -15917,7 +15918,7 @@ public partial class datum_crafting_recipe_food_butternoodles : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:70
     public datum_crafting_recipe_food_butternoodles()
     {
-        name = "Butter Noodles";
+        name = Tt.datum_crafting_recipe_food_butternoodles.Text;
         result = typeof(obj_item_food_spaghetti_butternoodles);
         dish_category = "Noodles";
         cuisine_category = "Italian";
@@ -15938,7 +15939,7 @@ public partial class datum_crafting_recipe_food_mac_n_cheese : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:80
     public datum_crafting_recipe_food_mac_n_cheese()
     {
-        name = "Mac n' cheese";
+        name = Tt.datum_crafting_recipe_food_mac_n_cheese.Text;
         result = typeof(obj_item_food_spaghetti_mac_n_cheese);
         dish_category = "Noodles";
     }
@@ -15958,7 +15959,7 @@ public partial class datum_crafting_recipe_food_shoyu_tonkotsu_ramen : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:92
     public datum_crafting_recipe_food_shoyu_tonkotsu_ramen()
     {
-        name = "Shoyu Tonkotsu ramen";
+        name = Tt.datum_crafting_recipe_food_shoyu_tonkotsu_ramen.Text;
         result = typeof(obj_item_food_spaghetti_shoyu_tonkotsu_ramen);
         removed_foodtypes = 8192;
         dish_category = "Noodles";
@@ -15980,7 +15981,7 @@ public partial class datum_crafting_recipe_food_kitakata_ramen : datum_crafting_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:107
     public datum_crafting_recipe_food_kitakata_ramen()
     {
-        name = "Kitakata ramen";
+        name = Tt.datum_crafting_recipe_food_kitakata_ramen.Text;
         result = typeof(obj_item_food_spaghetti_kitakata_ramen);
         dish_category = "Noodles";
         cuisine_category = "Japanese";
@@ -16001,7 +16002,7 @@ public partial class datum_crafting_recipe_food_kitsune_udon : datum_crafting_re
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:121
     public datum_crafting_recipe_food_kitsune_udon()
     {
-        name = "Kitsune udon";
+        name = Tt.datum_crafting_recipe_food_kitsune_udon.Text;
         result = typeof(obj_item_food_spaghetti_kitsune_udon);
         dish_category = "Noodles";
         cuisine_category = "Japanese";
@@ -16022,7 +16023,7 @@ public partial class datum_crafting_recipe_food_nikujaga : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:135
     public datum_crafting_recipe_food_nikujaga()
     {
-        name = "Nikujaga";
+        name = Tt.datum_crafting_recipe_food_nikujaga.Text;
         result = typeof(obj_item_food_spaghetti_nikujaga);
         dish_category = "Noodles";
         cuisine_category = "Japanese";
@@ -16043,7 +16044,7 @@ public partial class datum_crafting_recipe_food_pho : datum_crafting_recipe_food
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:149
     public datum_crafting_recipe_food_pho()
     {
-        name = "Pho";
+        name = Tt.datum_crafting_recipe_food_pho.Text;
         result = typeof(obj_item_food_spaghetti_pho);
         dish_category = "Noodles";
     }
@@ -16063,7 +16064,7 @@ public partial class datum_crafting_recipe_food_pad_thai : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:162
     public datum_crafting_recipe_food_pad_thai()
     {
-        name = "Pad thai";
+        name = Tt.datum_crafting_recipe_food_pad_thai.Text;
         result = typeof(obj_item_food_spaghetti_pad_thai);
         dish_category = "Noodles";
     }
@@ -16083,7 +16084,7 @@ public partial class datum_crafting_recipe_food_carbonara : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_spaghetti.dm:176
     public datum_crafting_recipe_food_carbonara()
     {
-        name = "Spaghetti Carbonara";
+        name = Tt.datum_crafting_recipe_food_carbonara.Text;
         result = typeof(obj_item_food_spaghetti_carbonara);
         removed_foodtypes = 8196;
         dish_category = "Noodles";

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_area_station;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class area_station : area
     // tg: code/game/area/areas/station/misc.dm:12
     public area_station()
     {
-        name = "Station Areas";
+        name = Tt.area_station.Text;
         icon = Dm.resource("icons/area/areas_station.dmi");
         icon_state = "station";
     }
@@ -29,7 +30,7 @@ public partial class area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:2
     public area_station_maintenance()
     {
-        name = "Generic Maintenance";
+        name = Tt.area_station_maintenance.Text;
         ambience_index = "maint";
         area_flags = 162;
         airlock_wires = typeof(datum_wires_airlock_maint);
@@ -52,7 +53,7 @@ public partial class area_station_maintenance_department_chapel : area_station_m
     // tg: code/game/area/areas/station/maintenance.dm:17
     public area_station_maintenance_department_chapel()
     {
-        name = "Chapel Maintenance";
+        name = Tt.area_station_maintenance_department_chapel.Text;
         icon_state = "maint_chapel";
     }
 }
@@ -64,7 +65,7 @@ public partial class area_station_maintenance_department_chapel_monastery : area
     // tg: code/game/area/areas/station/maintenance.dm:21
     public area_station_maintenance_department_chapel_monastery()
     {
-        name = "Monastery Maintenance";
+        name = Tt.area_station_maintenance_department_chapel_monastery.Text;
         icon_state = "maint_monastery";
     }
 }
@@ -80,7 +81,7 @@ public partial class area_station_maintenance_department_crew_quarters_bar : are
     // tg: code/game/area/areas/station/maintenance.dm:25
     public area_station_maintenance_department_crew_quarters_bar()
     {
-        name = "Bar Maintenance";
+        name = Tt.area_station_maintenance_department_crew_quarters_bar.Text;
         icon_state = "maint_bar";
         sound_environment = 16;
     }
@@ -93,7 +94,7 @@ public partial class area_station_maintenance_department_crew_quarters_dorms : a
     // tg: code/game/area/areas/station/maintenance.dm:30
     public area_station_maintenance_department_crew_quarters_dorms()
     {
-        name = "Dormitory Maintenance";
+        name = Tt.area_station_maintenance_department_crew_quarters_dorms.Text;
         icon_state = "maint_dorms";
     }
 }
@@ -105,7 +106,7 @@ public partial class area_station_maintenance_department_eva : area_station_main
     // tg: code/game/area/areas/station/maintenance.dm:34
     public area_station_maintenance_department_eva()
     {
-        name = "EVA Maintenance";
+        name = Tt.area_station_maintenance_department_eva.Text;
         icon_state = "maint_eva";
     }
 }
@@ -117,7 +118,7 @@ public partial class area_station_maintenance_department_eva_abandoned : area_st
     // tg: code/game/area/areas/station/maintenance.dm:38
     public area_station_maintenance_department_eva_abandoned()
     {
-        name = "Abandoned EVA Storage";
+        name = Tt.area_station_maintenance_department_eva_abandoned.Text;
     }
 }
 
@@ -128,7 +129,7 @@ public partial class area_station_maintenance_department_electrical : area_stati
     // tg: code/game/area/areas/station/maintenance.dm:41
     public area_station_maintenance_department_electrical()
     {
-        name = "Electrical Maintenance";
+        name = Tt.area_station_maintenance_department_electrical.Text;
         icon_state = "maint_electrical";
     }
 }
@@ -140,7 +141,7 @@ public partial class area_station_maintenance_department_engine : area_station_m
     // tg: code/game/area/areas/station/maintenance.dm:88
     public area_station_maintenance_department_engine()
     {
-        name = "Engineering Maintenance";
+        name = Tt.area_station_maintenance_department_engine.Text;
         icon_state = "maint_engi";
     }
 }
@@ -152,7 +153,7 @@ public partial class area_station_maintenance_department_engine_atmos : area_sta
     // tg: code/game/area/areas/station/maintenance.dm:45
     public area_station_maintenance_department_engine_atmos()
     {
-        name = "Atmospherics Maintenance";
+        name = Tt.area_station_maintenance_department_engine_atmos.Text;
         icon_state = "maint_atmos";
     }
 }
@@ -164,7 +165,7 @@ public partial class area_station_maintenance_department_security : area_station
     // tg: code/game/area/areas/station/maintenance.dm:49
     public area_station_maintenance_department_security()
     {
-        name = "Security Maintenance";
+        name = Tt.area_station_maintenance_department_security.Text;
         icon_state = "maint_sec";
     }
 }
@@ -176,7 +177,7 @@ public partial class area_station_maintenance_department_security_upper : area_s
     // tg: code/game/area/areas/station/maintenance.dm:53
     public area_station_maintenance_department_security_upper()
     {
-        name = "Upper Security Maintenance";
+        name = Tt.area_station_maintenance_department_security_upper.Text;
     }
 }
 
@@ -187,7 +188,7 @@ public partial class area_station_maintenance_department_security_brig : area_st
     // tg: code/game/area/areas/station/maintenance.dm:56
     public area_station_maintenance_department_security_brig()
     {
-        name = "Brig Maintenance";
+        name = Tt.area_station_maintenance_department_security_brig.Text;
         icon_state = "maint_brig";
     }
 }
@@ -199,7 +200,7 @@ public partial class area_station_maintenance_department_medical : area_station_
     // tg: code/game/area/areas/station/maintenance.dm:60
     public area_station_maintenance_department_medical()
     {
-        name = "Medbay Maintenance";
+        name = Tt.area_station_maintenance_department_medical.Text;
         icon_state = "medbay_maint";
     }
 }
@@ -211,7 +212,7 @@ public partial class area_station_maintenance_department_medical_central : area_
     // tg: code/game/area/areas/station/maintenance.dm:64
     public area_station_maintenance_department_medical_central()
     {
-        name = "Central Medbay Maintenance";
+        name = Tt.area_station_maintenance_department_medical_central.Text;
         icon_state = "medbay_maint_central";
     }
 }
@@ -223,7 +224,7 @@ public partial class area_station_maintenance_department_medical_morgue : area_s
     // tg: code/game/area/areas/station/maintenance.dm:68
     public area_station_maintenance_department_medical_morgue()
     {
-        name = "Morgue Maintenance";
+        name = Tt.area_station_maintenance_department_medical_morgue.Text;
         icon_state = "morgue_maint";
     }
 }
@@ -235,7 +236,7 @@ public partial class area_station_maintenance_department_science : area_station_
     // tg: code/game/area/areas/station/maintenance.dm:72
     public area_station_maintenance_department_science()
     {
-        name = "Science Maintenance";
+        name = Tt.area_station_maintenance_department_science.Text;
         icon_state = "maint_sci";
     }
 }
@@ -247,7 +248,7 @@ public partial class area_station_maintenance_department_science_central : area_
     // tg: code/game/area/areas/station/maintenance.dm:76
     public area_station_maintenance_department_science_central()
     {
-        name = "Central Science Maintenance";
+        name = Tt.area_station_maintenance_department_science_central.Text;
         icon_state = "maint_sci_central";
     }
 }
@@ -259,7 +260,7 @@ public partial class area_station_maintenance_department_science_xenobiology : a
     // tg: code/game/area/areas/station/maintenance.dm:96
     public area_station_maintenance_department_science_xenobiology()
     {
-        name = "Xenobiology Maintenance";
+        name = Tt.area_station_maintenance_department_science_xenobiology.Text;
         icon_state = "xenomaint";
         area_flags = 195;
     }
@@ -272,7 +273,7 @@ public partial class area_station_maintenance_department_cargo : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:80
     public area_station_maintenance_department_cargo()
     {
-        name = "Cargo Maintenance";
+        name = Tt.area_station_maintenance_department_cargo.Text;
         icon_state = "maint_cargo";
     }
 }
@@ -284,7 +285,7 @@ public partial class area_station_maintenance_department_bridge : area_station_m
     // tg: code/game/area/areas/station/maintenance.dm:84
     public area_station_maintenance_department_bridge()
     {
-        name = "Bridge Maintenance";
+        name = Tt.area_station_maintenance_department_bridge.Text;
         icon_state = "maint_bridge";
     }
 }
@@ -296,7 +297,7 @@ public partial class area_station_maintenance_department_prison : area_station_m
     // tg: code/game/area/areas/station/maintenance.dm:92
     public area_station_maintenance_department_prison()
     {
-        name = "Prison Maintenance";
+        name = Tt.area_station_maintenance_department_prison.Text;
         icon_state = "sec_prison";
     }
 }
@@ -308,7 +309,7 @@ public partial class area_station_maintenance_aft : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:105
     public area_station_maintenance_aft()
     {
-        name = "Aft Maintenance";
+        name = Tt.area_station_maintenance_aft.Text;
         icon_state = "aftmaint";
     }
 }
@@ -320,7 +321,7 @@ public partial class area_station_maintenance_aft_upper : area_station_maintenan
     // tg: code/game/area/areas/station/maintenance.dm:109
     public area_station_maintenance_aft_upper()
     {
-        name = "Upper Aft Maintenance";
+        name = Tt.area_station_maintenance_aft_upper.Text;
         icon_state = "upperaftmaint";
     }
 }
@@ -332,7 +333,7 @@ public partial class area_station_maintenance_aft_greater : area_station_mainten
     // tg: code/game/area/areas/station/maintenance.dm:117
     public area_station_maintenance_aft_greater()
     {
-        name = "Greater Aft Maintenance";
+        name = Tt.area_station_maintenance_aft_greater.Text;
         icon_state = "greateraftmaint";
     }
 }
@@ -344,7 +345,7 @@ public partial class area_station_maintenance_aft_lesser : area_station_maintena
     // tg: code/game/area/areas/station/maintenance.dm:126
     public area_station_maintenance_aft_lesser()
     {
-        name = "Lesser Aft Maintenance";
+        name = Tt.area_station_maintenance_aft_lesser.Text;
         icon_state = "lesseraftmaint";
     }
 }
@@ -356,7 +357,7 @@ public partial class area_station_maintenance_central : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:130
     public area_station_maintenance_central()
     {
-        name = "Central Maintenance";
+        name = Tt.area_station_maintenance_central.Text;
         icon_state = "centralmaint";
     }
 }
@@ -368,7 +369,7 @@ public partial class area_station_maintenance_central_greater : area_station_mai
     // tg: code/game/area/areas/station/maintenance.dm:134
     public area_station_maintenance_central_greater()
     {
-        name = "Greater Central Maintenance";
+        name = Tt.area_station_maintenance_central_greater.Text;
         icon_state = "greatercentralmaint";
     }
 }
@@ -380,7 +381,7 @@ public partial class area_station_maintenance_central_lesser : area_station_main
     // tg: code/game/area/areas/station/maintenance.dm:138
     public area_station_maintenance_central_lesser()
     {
-        name = "Lesser Central Maintenance";
+        name = Tt.area_station_maintenance_central_lesser.Text;
         icon_state = "lessercentralmaint";
     }
 }
@@ -392,7 +393,7 @@ public partial class area_station_maintenance_fore : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:142
     public area_station_maintenance_fore()
     {
-        name = "Fore Maintenance";
+        name = Tt.area_station_maintenance_fore.Text;
         icon_state = "foremaint";
     }
 }
@@ -404,7 +405,7 @@ public partial class area_station_maintenance_fore_upper : area_station_maintena
     // tg: code/game/area/areas/station/maintenance.dm:146
     public area_station_maintenance_fore_upper()
     {
-        name = "Upper Fore Maintenance";
+        name = Tt.area_station_maintenance_fore_upper.Text;
         icon_state = "upperforemaint";
     }
 }
@@ -416,7 +417,7 @@ public partial class area_station_maintenance_fore_greater : area_station_mainte
     // tg: code/game/area/areas/station/maintenance.dm:150
     public area_station_maintenance_fore_greater()
     {
-        name = "Greater Fore Maintenance";
+        name = Tt.area_station_maintenance_fore_greater.Text;
         icon_state = "greaterforemaint";
     }
 }
@@ -428,7 +429,7 @@ public partial class area_station_maintenance_fore_lesser : area_station_mainten
     // tg: code/game/area/areas/station/maintenance.dm:154
     public area_station_maintenance_fore_lesser()
     {
-        name = "Lesser Fore Maintenance";
+        name = Tt.area_station_maintenance_fore_lesser.Text;
         icon_state = "lesserforemaint";
     }
 }
@@ -440,7 +441,7 @@ public partial class area_station_maintenance_starboard : area_station_maintenan
     // tg: code/game/area/areas/station/maintenance.dm:158
     public area_station_maintenance_starboard()
     {
-        name = "Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard.Text;
         icon_state = "starboardmaint";
     }
 }
@@ -452,7 +453,7 @@ public partial class area_station_maintenance_starboard_upper : area_station_mai
     // tg: code/game/area/areas/station/maintenance.dm:162
     public area_station_maintenance_starboard_upper()
     {
-        name = "Upper Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_upper.Text;
         icon_state = "upperstarboardmaint";
     }
 }
@@ -464,7 +465,7 @@ public partial class area_station_maintenance_starboard_central : area_station_m
     // tg: code/game/area/areas/station/maintenance.dm:166
     public area_station_maintenance_starboard_central()
     {
-        name = "Central Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_central.Text;
         icon_state = "centralstarboardmaint";
     }
 }
@@ -476,7 +477,7 @@ public partial class area_station_maintenance_starboard_central_upper : area_sta
     // tg: code/game/area/areas/station/maintenance.dm:170
     public area_station_maintenance_starboard_central_upper()
     {
-        name = "Upper Central Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_central_upper.Text;
     }
 }
 
@@ -487,7 +488,7 @@ public partial class area_station_maintenance_starboard_greater : area_station_m
     // tg: code/game/area/areas/station/maintenance.dm:173
     public area_station_maintenance_starboard_greater()
     {
-        name = "Greater Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_greater.Text;
         icon_state = "greaterstarboardmaint";
     }
 }
@@ -499,7 +500,7 @@ public partial class area_station_maintenance_starboard_lesser : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:177
     public area_station_maintenance_starboard_lesser()
     {
-        name = "Lesser Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_lesser.Text;
         icon_state = "lesserstarboardmaint";
     }
 }
@@ -511,7 +512,7 @@ public partial class area_station_maintenance_starboard_aft : area_station_maint
     // tg: code/game/area/areas/station/maintenance.dm:181
     public area_station_maintenance_starboard_aft()
     {
-        name = "Aft Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_aft.Text;
         icon_state = "asmaint";
     }
 }
@@ -523,7 +524,7 @@ public partial class area_station_maintenance_starboard_aft_upper : area_station
     // tg: code/game/area/areas/station/maintenance.dm:185
     public area_station_maintenance_starboard_aft_upper()
     {
-        name = "Upper Aft Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_aft_upper.Text;
     }
 }
 
@@ -534,7 +535,7 @@ public partial class area_station_maintenance_starboard_fore : area_station_main
     // tg: code/game/area/areas/station/maintenance.dm:188
     public area_station_maintenance_starboard_fore()
     {
-        name = "Fore Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_fore.Text;
         icon_state = "fsmaint";
     }
 }
@@ -546,7 +547,7 @@ public partial class area_station_maintenance_starboard_fore_upper : area_statio
     // tg: code/game/area/areas/station/maintenance.dm:192
     public area_station_maintenance_starboard_fore_upper()
     {
-        name = "Upper Fore Starboard Maintenance";
+        name = Tt.area_station_maintenance_starboard_fore_upper.Text;
     }
 }
 
@@ -557,7 +558,7 @@ public partial class area_station_maintenance_port : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:195
     public area_station_maintenance_port()
     {
-        name = "Port Maintenance";
+        name = Tt.area_station_maintenance_port.Text;
         icon_state = "portmaint";
     }
 }
@@ -569,7 +570,7 @@ public partial class area_station_maintenance_port_central : area_station_mainte
     // tg: code/game/area/areas/station/maintenance.dm:199
     public area_station_maintenance_port_central()
     {
-        name = "Central Port Maintenance";
+        name = Tt.area_station_maintenance_port_central.Text;
         icon_state = "centralportmaint";
     }
 }
@@ -581,7 +582,7 @@ public partial class area_station_maintenance_port_greater : area_station_mainte
     // tg: code/game/area/areas/station/maintenance.dm:203
     public area_station_maintenance_port_greater()
     {
-        name = "Greater Port Maintenance";
+        name = Tt.area_station_maintenance_port_greater.Text;
         icon_state = "greaterportmaint";
     }
 }
@@ -593,7 +594,7 @@ public partial class area_station_maintenance_port_lesser : area_station_mainten
     // tg: code/game/area/areas/station/maintenance.dm:207
     public area_station_maintenance_port_lesser()
     {
-        name = "Lesser Port Maintenance";
+        name = Tt.area_station_maintenance_port_lesser.Text;
         icon_state = "lesserportmaint";
     }
 }
@@ -605,7 +606,7 @@ public partial class area_station_maintenance_port_aft : area_station_maintenanc
     // tg: code/game/area/areas/station/maintenance.dm:211
     public area_station_maintenance_port_aft()
     {
-        name = "Aft Port Maintenance";
+        name = Tt.area_station_maintenance_port_aft.Text;
         icon_state = "apmaint";
     }
 }
@@ -617,7 +618,7 @@ public partial class area_station_maintenance_port_fore : area_station_maintenan
     // tg: code/game/area/areas/station/maintenance.dm:215
     public area_station_maintenance_port_fore()
     {
-        name = "Fore Port Maintenance";
+        name = Tt.area_station_maintenance_port_fore.Text;
         icon_state = "fpmaint";
     }
 }
@@ -629,7 +630,7 @@ public partial class area_station_maintenance_tram : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:219
     public area_station_maintenance_tram()
     {
-        name = "Primary Tram Maintenance";
+        name = Tt.area_station_maintenance_tram.Text;
     }
 }
 
@@ -640,7 +641,7 @@ public partial class area_station_maintenance_tram_left : area_station_maintenan
     // tg: code/game/area/areas/station/maintenance.dm:222
     public area_station_maintenance_tram_left()
     {
-        name = Dm.text("\\improper Port Tram Underpass");
+        name = Tt.area_station_maintenance_tram_left.Text;
         icon_state = "mainttramL";
     }
 }
@@ -652,7 +653,7 @@ public partial class area_station_maintenance_tram_mid : area_station_maintenanc
     // tg: code/game/area/areas/station/maintenance.dm:226
     public area_station_maintenance_tram_mid()
     {
-        name = Dm.text("\\improper Central Tram Underpass");
+        name = Tt.area_station_maintenance_tram_mid.Text;
         icon_state = "mainttramM";
     }
 }
@@ -664,7 +665,7 @@ public partial class area_station_maintenance_tram_right : area_station_maintena
     // tg: code/game/area/areas/station/maintenance.dm:230
     public area_station_maintenance_tram_right()
     {
-        name = Dm.text("\\improper Starboard Tram Underpass");
+        name = Tt.area_station_maintenance_tram_right.Text;
         icon_state = "mainttramR";
     }
 }
@@ -676,7 +677,7 @@ public partial class area_station_maintenance_disposal : area_station_maintenanc
     // tg: code/game/area/areas/station/maintenance.dm:238
     public area_station_maintenance_disposal()
     {
-        name = "Waste Disposal";
+        name = Tt.area_station_maintenance_disposal.Text;
         icon_state = "disposal";
     }
 }
@@ -688,7 +689,7 @@ public partial class area_station_maintenance_disposal_incinerator : area_statio
     // tg: code/game/area/areas/station/maintenance.dm:250
     public area_station_maintenance_disposal_incinerator()
     {
-        name = Dm.text("\\improper Incinerator");
+        name = Tt.area_station_maintenance_disposal_incinerator.Text;
         icon_state = "incinerator";
         tacmap_color = "#FFA62B";
     }
@@ -705,7 +706,7 @@ public partial class area_station_maintenance_hallway_abandoned_command : area_s
     // tg: code/game/area/areas/station/maintenance.dm:242
     public area_station_maintenance_hallway_abandoned_command()
     {
-        name = Dm.text("\\improper Abandoned Command Hallway");
+        name = Tt.area_station_maintenance_hallway_abandoned_command.Text;
         icon_state = "maint_bridge";
     }
 }
@@ -717,7 +718,7 @@ public partial class area_station_maintenance_hallway_abandoned_recreation : are
     // tg: code/game/area/areas/station/maintenance.dm:246
     public area_station_maintenance_hallway_abandoned_recreation()
     {
-        name = Dm.text("\\improper Abandoned Recreation Hallway");
+        name = Tt.area_station_maintenance_hallway_abandoned_recreation.Text;
         icon_state = "maint_dorms";
     }
 }
@@ -729,7 +730,7 @@ public partial class area_station_maintenance_space_hut : area_station_maintenan
     // tg: code/game/area/areas/station/maintenance.dm:255
     public area_station_maintenance_space_hut()
     {
-        name = Dm.text("\\improper Space Hut");
+        name = Tt.area_station_maintenance_space_hut.Text;
         icon_state = "spacehut";
     }
 }
@@ -741,7 +742,7 @@ public partial class area_station_maintenance_space_hut_cabin : area_station_mai
     // tg: code/game/area/areas/station/maintenance.dm:259
     public area_station_maintenance_space_hut_cabin()
     {
-        name = "Abandoned Cabin";
+        name = Tt.area_station_maintenance_space_hut_cabin.Text;
     }
 }
 
@@ -752,7 +753,7 @@ public partial class area_station_maintenance_space_hut_plasmaman : area_station
     // tg: code/game/area/areas/station/maintenance.dm:262
     public area_station_maintenance_space_hut_plasmaman()
     {
-        name = Dm.text("\\improper Abandoned Plasmaman Friendly Startup");
+        name = Tt.area_station_maintenance_space_hut_plasmaman.Text;
     }
 }
 
@@ -763,7 +764,7 @@ public partial class area_station_maintenance_space_hut_observatory : area_stati
     // tg: code/game/area/areas/station/maintenance.dm:265
     public area_station_maintenance_space_hut_observatory()
     {
-        name = Dm.text("\\improper Space Observatory");
+        name = Tt.area_station_maintenance_space_hut_observatory.Text;
     }
 }
 
@@ -774,7 +775,7 @@ public partial class area_station_maintenance_radshelter : area_station_maintena
     // tg: code/game/area/areas/station/maintenance.dm:272
     public area_station_maintenance_radshelter()
     {
-        name = Dm.text("\\improper Radstorm Shelter");
+        name = Tt.area_station_maintenance_radshelter.Text;
         icon_state = "radstorm_shelter";
     }
 }
@@ -786,7 +787,7 @@ public partial class area_station_maintenance_radshelter_medical : area_station_
     // tg: code/game/area/areas/station/maintenance.dm:276
     public area_station_maintenance_radshelter_medical()
     {
-        name = Dm.text("\\improper Medical Radstorm Shelter");
+        name = Tt.area_station_maintenance_radshelter_medical.Text;
     }
 }
 
@@ -797,7 +798,7 @@ public partial class area_station_maintenance_radshelter_sec : area_station_main
     // tg: code/game/area/areas/station/maintenance.dm:279
     public area_station_maintenance_radshelter_sec()
     {
-        name = Dm.text("\\improper Security Radstorm Shelter");
+        name = Tt.area_station_maintenance_radshelter_sec.Text;
     }
 }
 
@@ -808,7 +809,7 @@ public partial class area_station_maintenance_radshelter_service : area_station_
     // tg: code/game/area/areas/station/maintenance.dm:282
     public area_station_maintenance_radshelter_service()
     {
-        name = Dm.text("\\improper Service Radstorm Shelter");
+        name = Tt.area_station_maintenance_radshelter_service.Text;
     }
 }
 
@@ -819,7 +820,7 @@ public partial class area_station_maintenance_radshelter_civil : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:285
     public area_station_maintenance_radshelter_civil()
     {
-        name = Dm.text("\\improper Civilian Radstorm Shelter");
+        name = Tt.area_station_maintenance_radshelter_civil.Text;
     }
 }
 
@@ -830,7 +831,7 @@ public partial class area_station_maintenance_radshelter_sci : area_station_main
     // tg: code/game/area/areas/station/maintenance.dm:288
     public area_station_maintenance_radshelter_sci()
     {
-        name = Dm.text("\\improper Science Radstorm Shelter");
+        name = Tt.area_station_maintenance_radshelter_sci.Text;
     }
 }
 
@@ -841,7 +842,7 @@ public partial class area_station_maintenance_radshelter_cargo : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:291
     public area_station_maintenance_radshelter_cargo()
     {
-        name = Dm.text("\\improper Cargo Radstorm Shelter");
+        name = Tt.area_station_maintenance_radshelter_cargo.Text;
     }
 }
 
@@ -852,7 +853,7 @@ public partial class area_station_maintenance_external : area_station_maintenanc
     // tg: code/game/area/areas/station/maintenance.dm:298
     public area_station_maintenance_external()
     {
-        name = Dm.text("\\improper External Hull Access");
+        name = Tt.area_station_maintenance_external.Text;
         icon_state = "amaint";
     }
 }
@@ -864,7 +865,7 @@ public partial class area_station_maintenance_external_aft : area_station_mainte
     // tg: code/game/area/areas/station/maintenance.dm:302
     public area_station_maintenance_external_aft()
     {
-        name = Dm.text("\\improper Aft External Hull Access");
+        name = Tt.area_station_maintenance_external_aft.Text;
     }
 }
 
@@ -875,7 +876,7 @@ public partial class area_station_maintenance_external_port : area_station_maint
     // tg: code/game/area/areas/station/maintenance.dm:305
     public area_station_maintenance_external_port()
     {
-        name = Dm.text("\\improper Port External Hull Access");
+        name = Tt.area_station_maintenance_external_port.Text;
     }
 }
 
@@ -886,7 +887,7 @@ public partial class area_station_maintenance_external_port_bow : area_station_m
     // tg: code/game/area/areas/station/maintenance.dm:308
     public area_station_maintenance_external_port_bow()
     {
-        name = Dm.text("\\improper Port Bow External Hull Access");
+        name = Tt.area_station_maintenance_external_port_bow.Text;
     }
 }
 
@@ -897,7 +898,7 @@ public partial class area_station_maintenance_floor1 : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:319
     public area_station_maintenance_floor1()
     {
-        name = Dm.text("\\improper 1st Floor Maint");
+        name = Tt.area_station_maintenance_floor1.Text;
     }
 }
 
@@ -908,7 +909,7 @@ public partial class area_station_maintenance_floor1_port : area_station_mainten
     // tg: code/game/area/areas/station/maintenance.dm:322
     public area_station_maintenance_floor1_port()
     {
-        name = Dm.text("\\improper 1st Floor Central Port Maint");
+        name = Tt.area_station_maintenance_floor1_port.Text;
         icon_state = "maintcentral";
     }
 }
@@ -920,7 +921,7 @@ public partial class area_station_maintenance_floor1_port_fore : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:326
     public area_station_maintenance_floor1_port_fore()
     {
-        name = Dm.text("\\improper 1st Floor Fore Port Maint");
+        name = Tt.area_station_maintenance_floor1_port_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -932,7 +933,7 @@ public partial class area_station_maintenance_floor1_port_aft : area_station_mai
     // tg: code/game/area/areas/station/maintenance.dm:329
     public area_station_maintenance_floor1_port_aft()
     {
-        name = Dm.text("\\improper 1st Floor Aft Port Maint");
+        name = Tt.area_station_maintenance_floor1_port_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -944,7 +945,7 @@ public partial class area_station_maintenance_floor1_starboard : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:333
     public area_station_maintenance_floor1_starboard()
     {
-        name = Dm.text("\\improper 1st Floor Central Starboard Maint");
+        name = Tt.area_station_maintenance_floor1_starboard.Text;
         icon_state = "maintcentral";
     }
 }
@@ -956,7 +957,7 @@ public partial class area_station_maintenance_floor1_starboard_fore : area_stati
     // tg: code/game/area/areas/station/maintenance.dm:337
     public area_station_maintenance_floor1_starboard_fore()
     {
-        name = Dm.text("\\improper 1st Floor Fore Starboard Maint");
+        name = Tt.area_station_maintenance_floor1_starboard_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -968,7 +969,7 @@ public partial class area_station_maintenance_floor1_starboard_aft : area_statio
     // tg: code/game/area/areas/station/maintenance.dm:341
     public area_station_maintenance_floor1_starboard_aft()
     {
-        name = Dm.text("\\improper 1st Floor Aft Starboard Maint");
+        name = Tt.area_station_maintenance_floor1_starboard_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -980,7 +981,7 @@ public partial class area_station_maintenance_floor2 : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:345
     public area_station_maintenance_floor2()
     {
-        name = Dm.text("\\improper 2nd Floor Maint");
+        name = Tt.area_station_maintenance_floor2.Text;
     }
 }
 
@@ -991,7 +992,7 @@ public partial class area_station_maintenance_floor2_port : area_station_mainten
     // tg: code/game/area/areas/station/maintenance.dm:347
     public area_station_maintenance_floor2_port()
     {
-        name = Dm.text("\\improper 2nd Floor Central Port Maint");
+        name = Tt.area_station_maintenance_floor2_port.Text;
         icon_state = "maintcentral";
     }
 }
@@ -1003,7 +1004,7 @@ public partial class area_station_maintenance_floor2_port_fore : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:351
     public area_station_maintenance_floor2_port_fore()
     {
-        name = Dm.text("\\improper 2nd Floor Fore Port Maint");
+        name = Tt.area_station_maintenance_floor2_port_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -1015,7 +1016,7 @@ public partial class area_station_maintenance_floor2_port_aft : area_station_mai
     // tg: code/game/area/areas/station/maintenance.dm:355
     public area_station_maintenance_floor2_port_aft()
     {
-        name = Dm.text("\\improper 2nd Floor Aft Port Maint");
+        name = Tt.area_station_maintenance_floor2_port_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -1027,7 +1028,7 @@ public partial class area_station_maintenance_floor2_starboard : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:359
     public area_station_maintenance_floor2_starboard()
     {
-        name = Dm.text("\\improper 2nd Floor Central Starboard Maint");
+        name = Tt.area_station_maintenance_floor2_starboard.Text;
         icon_state = "maintcentral";
     }
 }
@@ -1039,7 +1040,7 @@ public partial class area_station_maintenance_floor2_starboard_fore : area_stati
     // tg: code/game/area/areas/station/maintenance.dm:363
     public area_station_maintenance_floor2_starboard_fore()
     {
-        name = Dm.text("\\improper 2nd Floor Fore Starboard Maint");
+        name = Tt.area_station_maintenance_floor2_starboard_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -1051,7 +1052,7 @@ public partial class area_station_maintenance_floor2_starboard_aft : area_statio
     // tg: code/game/area/areas/station/maintenance.dm:367
     public area_station_maintenance_floor2_starboard_aft()
     {
-        name = Dm.text("\\improper 2nd Floor Aft Starboard Maint");
+        name = Tt.area_station_maintenance_floor2_starboard_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -1063,7 +1064,7 @@ public partial class area_station_maintenance_floor3 : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:371
     public area_station_maintenance_floor3()
     {
-        name = Dm.text("\\improper 3rd Floor Maint");
+        name = Tt.area_station_maintenance_floor3.Text;
     }
 }
 
@@ -1074,7 +1075,7 @@ public partial class area_station_maintenance_floor3_port : area_station_mainten
     // tg: code/game/area/areas/station/maintenance.dm:374
     public area_station_maintenance_floor3_port()
     {
-        name = Dm.text("\\improper 3rd Floor Central Port Maint");
+        name = Tt.area_station_maintenance_floor3_port.Text;
         icon_state = "maintcentral";
     }
 }
@@ -1086,7 +1087,7 @@ public partial class area_station_maintenance_floor3_port_fore : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:378
     public area_station_maintenance_floor3_port_fore()
     {
-        name = Dm.text("\\improper 3rd Floor Fore Port Maint");
+        name = Tt.area_station_maintenance_floor3_port_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -1098,7 +1099,7 @@ public partial class area_station_maintenance_floor3_port_aft : area_station_mai
     // tg: code/game/area/areas/station/maintenance.dm:382
     public area_station_maintenance_floor3_port_aft()
     {
-        name = Dm.text("\\improper 3rd Floor Aft Port Maint");
+        name = Tt.area_station_maintenance_floor3_port_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -1110,7 +1111,7 @@ public partial class area_station_maintenance_floor3_starboard : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:386
     public area_station_maintenance_floor3_starboard()
     {
-        name = Dm.text("\\improper 3rd Floor Central Starboard Maint");
+        name = Tt.area_station_maintenance_floor3_starboard.Text;
         icon_state = "maintcentral";
     }
 }
@@ -1122,7 +1123,7 @@ public partial class area_station_maintenance_floor3_starboard_fore : area_stati
     // tg: code/game/area/areas/station/maintenance.dm:390
     public area_station_maintenance_floor3_starboard_fore()
     {
-        name = Dm.text("\\improper 3rd Floor Fore Starboard Maint");
+        name = Tt.area_station_maintenance_floor3_starboard_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -1134,7 +1135,7 @@ public partial class area_station_maintenance_floor3_starboard_aft : area_statio
     // tg: code/game/area/areas/station/maintenance.dm:394
     public area_station_maintenance_floor3_starboard_aft()
     {
-        name = Dm.text("\\improper 3rd Floor Aft Starboard Maint");
+        name = Tt.area_station_maintenance_floor3_starboard_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -1146,7 +1147,7 @@ public partial class area_station_maintenance_floor4 : area_station_maintenance
     // tg: code/game/area/areas/station/maintenance.dm:398
     public area_station_maintenance_floor4()
     {
-        name = Dm.text("\\improper 4th Floor Maint");
+        name = Tt.area_station_maintenance_floor4.Text;
     }
 }
 
@@ -1157,7 +1158,7 @@ public partial class area_station_maintenance_floor4_port : area_station_mainten
     // tg: code/game/area/areas/station/maintenance.dm:401
     public area_station_maintenance_floor4_port()
     {
-        name = Dm.text("\\improper 4th Floor Central Port Maint");
+        name = Tt.area_station_maintenance_floor4_port.Text;
         icon_state = "maintcentral";
     }
 }
@@ -1169,7 +1170,7 @@ public partial class area_station_maintenance_floor4_port_fore : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:405
     public area_station_maintenance_floor4_port_fore()
     {
-        name = Dm.text("\\improper 4th Floor Fore Port Maint");
+        name = Tt.area_station_maintenance_floor4_port_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -1181,7 +1182,7 @@ public partial class area_station_maintenance_floor4_port_aft : area_station_mai
     // tg: code/game/area/areas/station/maintenance.dm:409
     public area_station_maintenance_floor4_port_aft()
     {
-        name = Dm.text("\\improper 4th Floor Aft Port Maint");
+        name = Tt.area_station_maintenance_floor4_port_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -1193,7 +1194,7 @@ public partial class area_station_maintenance_floor4_starboard : area_station_ma
     // tg: code/game/area/areas/station/maintenance.dm:413
     public area_station_maintenance_floor4_starboard()
     {
-        name = Dm.text("\\improper 4th Floor Central Starboard Maint");
+        name = Tt.area_station_maintenance_floor4_starboard.Text;
         icon_state = "maintcentral";
     }
 }
@@ -1205,7 +1206,7 @@ public partial class area_station_maintenance_floor4_starboard_fore : area_stati
     // tg: code/game/area/areas/station/maintenance.dm:417
     public area_station_maintenance_floor4_starboard_fore()
     {
-        name = Dm.text("\\improper 4th Floor Fore Starboard Maint");
+        name = Tt.area_station_maintenance_floor4_starboard_fore.Text;
         icon_state = "maintfore";
     }
 }
@@ -1217,7 +1218,7 @@ public partial class area_station_maintenance_floor4_starboard_aft : area_statio
     // tg: code/game/area/areas/station/maintenance.dm:421
     public area_station_maintenance_floor4_starboard_aft()
     {
-        name = Dm.text("\\improper 4th Floor Aft Starboard Maint");
+        name = Tt.area_station_maintenance_floor4_starboard_aft.Text;
         icon_state = "maintaft";
     }
 }
@@ -1229,7 +1230,7 @@ public partial class area_station_maintenance_solars : area_station_maintenance
     // tg: code/game/area/areas/station/solars.dm:78
     public area_station_maintenance_solars()
     {
-        name = "Solar Maintenance";
+        name = Tt.area_station_maintenance_solars.Text;
         icon_state = "yellow";
         tacmap_color = "#FFA62B";
     }
@@ -1242,7 +1243,7 @@ public partial class area_station_maintenance_solars_port : area_station_mainten
     // tg: code/game/area/areas/station/solars.dm:83
     public area_station_maintenance_solars_port()
     {
-        name = "Port Solar Maintenance";
+        name = Tt.area_station_maintenance_solars_port.Text;
         icon_state = "SolarcontrolP";
     }
 }
@@ -1254,7 +1255,7 @@ public partial class area_station_maintenance_solars_port_aft : area_station_mai
     // tg: code/game/area/areas/station/solars.dm:87
     public area_station_maintenance_solars_port_aft()
     {
-        name = "Port Quarter Solar Maintenance";
+        name = Tt.area_station_maintenance_solars_port_aft.Text;
         icon_state = "SolarcontrolAP";
     }
 }
@@ -1266,7 +1267,7 @@ public partial class area_station_maintenance_solars_port_fore : area_station_ma
     // tg: code/game/area/areas/station/solars.dm:91
     public area_station_maintenance_solars_port_fore()
     {
-        name = "Port Bow Solar Maintenance";
+        name = Tt.area_station_maintenance_solars_port_fore.Text;
         icon_state = "SolarcontrolFP";
     }
 }
@@ -1278,7 +1279,7 @@ public partial class area_station_maintenance_solars_starboard : area_station_ma
     // tg: code/game/area/areas/station/solars.dm:95
     public area_station_maintenance_solars_starboard()
     {
-        name = "Starboard Solar Maintenance";
+        name = Tt.area_station_maintenance_solars_starboard.Text;
         icon_state = "SolarcontrolS";
     }
 }
@@ -1290,7 +1291,7 @@ public partial class area_station_maintenance_solars_starboard_aft : area_statio
     // tg: code/game/area/areas/station/solars.dm:99
     public area_station_maintenance_solars_starboard_aft()
     {
-        name = "Starboard Quarter Solar Maintenance";
+        name = Tt.area_station_maintenance_solars_starboard_aft.Text;
         icon_state = "SolarcontrolAS";
     }
 }
@@ -1302,7 +1303,7 @@ public partial class area_station_maintenance_solars_starboard_fore : area_stati
     // tg: code/game/area/areas/station/solars.dm:103
     public area_station_maintenance_solars_starboard_fore()
     {
-        name = "Starboard Bow Solar Maintenance";
+        name = Tt.area_station_maintenance_solars_starboard_fore.Text;
         icon_state = "SolarcontrolFS";
     }
 }
@@ -1317,7 +1318,7 @@ public partial class area_station_holodeck
     // tg: code/game/area/areas/holodeck.dm:2
     public area_station_holodeck()
     {
-        name = "Holodeck";
+        name = Tt.area_station_holodeck.Text;
         icon = Dm.resource("icons/area/areas_station.dmi");
         icon_state = "Holodeck";
         static_lighting = 0;
@@ -1334,7 +1335,7 @@ public partial class area_station_holodeck_rec_center : area_station_holodeck
     // tg: code/game/area/areas/holodeck.dm:50
     public area_station_holodeck_rec_center()
     {
-        name = Dm.text("\\improper Recreational Holodeck");
+        name = Tt.area_station_holodeck_rec_center.Text;
     }
 }
 
@@ -1345,7 +1346,7 @@ public partial class area_station_holodeck_rec_center_offstation_one : area_stat
     // tg: code/game/area/areas/holodeck.dm:54
     public area_station_holodeck_rec_center_offstation_one()
     {
-        name = Dm.text("\\improper Recreational Holodeck");
+        name = Tt.area_station_holodeck_rec_center_offstation_one.Text;
     }
 }
 
@@ -1381,7 +1382,7 @@ public partial class area_station_ai_upload : area_station_ai
     // tg: code/game/area/areas/station/ai.dm:25
     public area_station_ai_upload()
     {
-        name = Dm.text("\\improper AI Upload Area");
+        name = Tt.area_station_ai_upload.Text;
         icon_state = "unknown";
         sound_environment = 3;
     }
@@ -1394,7 +1395,7 @@ public partial class area_station_ai_upload_chamber : area_station_ai_upload
     // tg: code/game/area/areas/station/ai.dm:30
     public area_station_ai_upload_chamber()
     {
-        name = Dm.text("\\improper AI Upload Chamber");
+        name = Tt.area_station_ai_upload_chamber.Text;
         icon_state = "ai_upload";
     }
 }
@@ -1406,7 +1407,7 @@ public partial class area_station_ai_upload_foyer : area_station_ai_upload
     // tg: code/game/area/areas/station/ai.dm:34
     public area_station_ai_upload_foyer()
     {
-        name = Dm.text("\\improper AI Upload Access");
+        name = Tt.area_station_ai_upload_foyer.Text;
         icon_state = "ai_upload_foyer";
     }
 }
@@ -1418,7 +1419,7 @@ public partial class area_station_ai_satellite : area_station_ai
     // tg: code/game/area/areas/station/ai.dm:40
     public area_station_ai_satellite()
     {
-        name = Dm.text("\\improper AI Satellite");
+        name = Tt.area_station_ai_satellite.Text;
         sound_environment = 2;
     }
 }
@@ -1430,7 +1431,7 @@ public partial class area_station_ai_satellite_chamber
     // tg: code/game/area/areas/station/ai.dm:44
     public area_station_ai_satellite_chamber()
     {
-        name = Dm.text("\\improper AI Chamber");
+        name = Tt.area_station_ai_satellite_chamber.Text;
         icon_state = "ai_chamber";
     }
 
@@ -1449,7 +1450,7 @@ public partial class area_station_ai_satellite_exterior : area_station_ai_satell
     // tg: code/game/area/areas/station/ai.dm:53
     public area_station_ai_satellite_exterior()
     {
-        name = Dm.text("\\improper AI Satellite Exterior");
+        name = Tt.area_station_ai_satellite_exterior.Text;
         secure = 0;
     }
 }
@@ -1461,7 +1462,7 @@ public partial class area_station_ai_satellite_maintenance : area_station_ai_sat
     // tg: code/game/area/areas/station/ai.dm:57
     public area_station_ai_satellite_maintenance()
     {
-        name = Dm.text("\\improper AI Satellite Maintenance");
+        name = Tt.area_station_ai_satellite_maintenance.Text;
         icon_state = "ai_maint";
     }
 }
@@ -1473,7 +1474,7 @@ public partial class area_station_ai_satellite_maintenance_storage : area_statio
     // tg: code/game/area/areas/station/ai.dm:61
     public area_station_ai_satellite_maintenance_storage()
     {
-        name = Dm.text("\\improper AI Satellite Storage");
+        name = Tt.area_station_ai_satellite_maintenance_storage.Text;
         icon_state = "ai_storage";
         ambience_index = "danger";
     }
@@ -1486,7 +1487,7 @@ public partial class area_station_ai_satellite_interior : area_station_ai_satell
     // tg: code/game/area/areas/station/ai.dm:68
     public area_station_ai_satellite_interior()
     {
-        name = Dm.text("\\improper AI Satellite Antechamber");
+        name = Tt.area_station_ai_satellite_interior.Text;
         icon_state = "ai_interior";
         sound_environment = 18;
     }
@@ -1499,7 +1500,7 @@ public partial class area_station_ai_satellite_foyer : area_station_ai_satellite
     // tg: code/game/area/areas/station/ai.dm:73
     public area_station_ai_satellite_foyer()
     {
-        name = Dm.text("\\improper AI Satellite Foyer");
+        name = Tt.area_station_ai_satellite_foyer.Text;
         icon_state = "ai_foyer";
     }
 }
@@ -1511,7 +1512,7 @@ public partial class area_station_ai_satellite_hallway : area_station_ai_satelli
     // tg: code/game/area/areas/station/ai.dm:77
     public area_station_ai_satellite_hallway()
     {
-        name = Dm.text("\\improper AI Satellite Hallway");
+        name = Tt.area_station_ai_satellite_hallway.Text;
     }
 }
 
@@ -1522,7 +1523,7 @@ public partial class area_station_ai_satellite_uppernorth : area_station_ai_sate
     // tg: code/game/area/areas/station/ai.dm:80
     public area_station_ai_satellite_uppernorth()
     {
-        name = Dm.text("\\improper AI Satellite Upper Fore");
+        name = Tt.area_station_ai_satellite_uppernorth.Text;
     }
 }
 
@@ -1533,7 +1534,7 @@ public partial class area_station_ai_satellite_uppersouth : area_station_ai_sate
     // tg: code/game/area/areas/station/ai.dm:83
     public area_station_ai_satellite_uppersouth()
     {
-        name = Dm.text("\\improper AI Satellite Upper Aft");
+        name = Tt.area_station_ai_satellite_uppersouth.Text;
     }
 }
 
@@ -1544,7 +1545,7 @@ public partial class area_station_ai_satellite_atmos : area_station_ai_satellite
     // tg: code/game/area/areas/station/ai.dm:88
     public area_station_ai_satellite_atmos()
     {
-        name = Dm.text("\\improper AI Satellite Atmospherics");
+        name = Tt.area_station_ai_satellite_atmos.Text;
     }
 }
 
@@ -1555,7 +1556,7 @@ public partial class area_station_ai_satellite_service : area_station_ai_satelli
     // tg: code/game/area/areas/station/ai.dm:91
     public area_station_ai_satellite_service()
     {
-        name = Dm.text("\\improper AI Satellite Service");
+        name = Tt.area_station_ai_satellite_service.Text;
     }
 }
 
@@ -1566,7 +1567,7 @@ public partial class area_station_ai_satellite_teleporter : area_station_ai_sate
     // tg: code/game/area/areas/station/ai.dm:94
     public area_station_ai_satellite_teleporter()
     {
-        name = Dm.text("\\improper AI Satellite Teleporter");
+        name = Tt.area_station_ai_satellite_teleporter.Text;
     }
 }
 
@@ -1577,7 +1578,7 @@ public partial class area_station_ai_satellite_equipment : area_station_ai_satel
     // tg: code/game/area/areas/station/ai.dm:97
     public area_station_ai_satellite_equipment()
     {
-        name = Dm.text("\\improper AI Satellite Equipment");
+        name = Tt.area_station_ai_satellite_equipment.Text;
     }
 }
 
@@ -1588,7 +1589,7 @@ public partial class area_station_cargo : area_station
     // tg: code/game/area/areas/station/cargo.dm:2
     public area_station_cargo()
     {
-        name = "Quartermasters";
+        name = Tt.area_station_cargo.Text;
         icon_state = "quart";
         airlock_wires = typeof(datum_wires_airlock_cargo);
         sound_environment = 20;
@@ -1603,7 +1604,7 @@ public partial class area_station_cargo_sorting : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:9
     public area_station_cargo_sorting()
     {
-        name = Dm.text("\\improper Delivery Office");
+        name = Tt.area_station_cargo_sorting.Text;
         icon_state = "cargo_delivery";
     }
 }
@@ -1615,7 +1616,7 @@ public partial class area_station_cargo_warehouse : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:13
     public area_station_cargo_warehouse()
     {
-        name = Dm.text("\\improper Warehouse");
+        name = Tt.area_station_cargo_warehouse.Text;
         icon_state = "cargo_warehouse";
         sound_environment = 18;
     }
@@ -1628,7 +1629,7 @@ public partial class area_station_cargo_warehouse_upper : area_station_cargo_war
     // tg: code/game/area/areas/station/cargo.dm:27
     public area_station_cargo_warehouse_upper()
     {
-        name = Dm.text("\\improper Upper Warehouse");
+        name = Tt.area_station_cargo_warehouse_upper.Text;
     }
 }
 
@@ -1639,7 +1640,7 @@ public partial class area_station_cargo_drone_bay : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:18
     public area_station_cargo_drone_bay()
     {
-        name = Dm.text("\\improper Drone Bay");
+        name = Tt.area_station_cargo_drone_bay.Text;
         icon_state = "cargo_drone";
     }
 }
@@ -1651,7 +1652,7 @@ public partial class area_station_cargo_boutique : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:22
     public area_station_cargo_boutique()
     {
-        name = Dm.text("\\improper Boutique");
+        name = Tt.area_station_cargo_boutique.Text;
         icon_state = "cargo_delivery";
         sound_environment = 16;
     }
@@ -1664,7 +1665,7 @@ public partial class area_station_cargo_office : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:30
     public area_station_cargo_office()
     {
-        name = Dm.text("\\improper Cargo Office");
+        name = Tt.area_station_cargo_office.Text;
         icon_state = "cargo_office";
     }
 }
@@ -1676,7 +1677,7 @@ public partial class area_station_cargo_lower : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:34
     public area_station_cargo_lower()
     {
-        name = Dm.text("\\improper Lower Cargo Bay");
+        name = Tt.area_station_cargo_lower.Text;
         icon_state = "lower_cargo";
     }
 }
@@ -1688,7 +1689,7 @@ public partial class area_station_cargo_breakroom : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:38
     public area_station_cargo_breakroom()
     {
-        name = Dm.text("\\improper Cargo Break Room");
+        name = Tt.area_station_cargo_breakroom.Text;
         icon_state = "cargo_breakroom";
     }
 }
@@ -1700,7 +1701,7 @@ public partial class area_station_cargo_storage : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:42
     public area_station_cargo_storage()
     {
-        name = Dm.text("\\improper Cargo Bay");
+        name = Tt.area_station_cargo_storage.Text;
         icon_state = "cargo_bay";
         sound_environment = 18;
     }
@@ -1713,7 +1714,7 @@ public partial class area_station_cargo_lobby : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:47
     public area_station_cargo_lobby()
     {
-        name = Dm.text("\\improper Cargo Lobby");
+        name = Tt.area_station_cargo_lobby.Text;
         icon_state = "cargo_lobby";
     }
 }
@@ -1725,7 +1726,7 @@ public partial class area_station_cargo_miningdock : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:51
     public area_station_cargo_miningdock()
     {
-        name = Dm.text("\\improper Mining Dock");
+        name = Tt.area_station_cargo_miningdock.Text;
         icon_state = "mining_dock";
     }
 }
@@ -1737,7 +1738,7 @@ public partial class area_station_cargo_miningdock_cafeteria : area_station_carg
     // tg: code/game/area/areas/station/cargo.dm:55
     public area_station_cargo_miningdock_cafeteria()
     {
-        name = Dm.text("\\improper Mining Cafeteria");
+        name = Tt.area_station_cargo_miningdock_cafeteria.Text;
         icon_state = "mining_cafe";
     }
 }
@@ -1749,7 +1750,7 @@ public partial class area_station_cargo_miningdock_oresilo : area_station_cargo_
     // tg: code/game/area/areas/station/cargo.dm:59
     public area_station_cargo_miningdock_oresilo()
     {
-        name = Dm.text("\\improper Mining Ore Silo Storage");
+        name = Tt.area_station_cargo_miningdock_oresilo.Text;
         icon_state = "mining_silo";
     }
 }
@@ -1761,7 +1762,7 @@ public partial class area_station_cargo_miningoffice : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:63
     public area_station_cargo_miningoffice()
     {
-        name = Dm.text("\\improper Mining Office");
+        name = Tt.area_station_cargo_miningoffice.Text;
         icon_state = "mining";
     }
 }
@@ -1773,7 +1774,7 @@ public partial class area_station_cargo_mining_breakroom : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:67
     public area_station_cargo_mining_breakroom()
     {
-        name = Dm.text("\\improper Mining Break Room");
+        name = Tt.area_station_cargo_mining_breakroom.Text;
         icon_state = "mining_breakroom";
     }
 }
@@ -1785,7 +1786,7 @@ public partial class area_station_cargo_miningfoundry : area_station_cargo
     // tg: code/game/area/areas/station/cargo.dm:71
     public area_station_cargo_miningfoundry()
     {
-        name = Dm.text("\\improper Mining Foundry");
+        name = Tt.area_station_cargo_miningfoundry.Text;
         icon_state = "mining_foundry";
     }
 }
@@ -1797,7 +1798,7 @@ public partial class area_station_cargo_bitrunning : area_station_cargo
     // tg: code/modules/bitrunning/areas.dm:4
     public area_station_cargo_bitrunning()
     {
-        name = "Bitrunning";
+        name = Tt.area_station_cargo_bitrunning.Text;
     }
 }
 
@@ -1808,8 +1809,8 @@ public partial class area_station_cargo_bitrunning_den : area_station_cargo_bitr
     // tg: code/modules/bitrunning/areas.dm:7
     public area_station_cargo_bitrunning_den()
     {
-        name = "Bitrunning Den";
-        desc = "Office of bitrunners, houses their equipment.";
+        name = Tt.area_station_cargo_bitrunning_den.Text;
+        desc = Tt.area_station_cargo_bitrunning_den__desc.Text;
         icon_state = "bit_den";
     }
 }
@@ -1821,7 +1822,7 @@ public partial class area_station_command : area_station
     // tg: code/game/area/areas/station/command.dm:2
     public area_station_command()
     {
-        name = "Command";
+        name = Tt.area_station_command.Text;
         icon_state = "command";
         airlock_wires = typeof(datum_wires_airlock_command);
         sound_environment = 20;
@@ -1843,7 +1844,7 @@ public partial class area_station_command_bridge : area_station_command
     // tg: code/game/area/areas/station/command.dm:12
     public area_station_command_bridge()
     {
-        name = Dm.text("\\improper Bridge");
+        name = Tt.area_station_command_bridge.Text;
         icon_state = "bridge";
     }
 }
@@ -1855,7 +1856,7 @@ public partial class area_station_command_meeting_room : area_station_command
     // tg: code/game/area/areas/station/command.dm:16
     public area_station_command_meeting_room()
     {
-        name = Dm.text("\\improper Heads of Staff Meeting Room");
+        name = Tt.area_station_command_meeting_room.Text;
         icon_state = "meeting";
         sound_environment = 4;
     }
@@ -1868,7 +1869,7 @@ public partial class area_station_command_meeting_room_council : area_station_co
     // tg: code/game/area/areas/station/command.dm:21
     public area_station_command_meeting_room_council()
     {
-        name = Dm.text("\\improper Council Chamber");
+        name = Tt.area_station_command_meeting_room_council.Text;
         icon_state = "meeting";
         sound_environment = 4;
     }
@@ -1881,7 +1882,7 @@ public partial class area_station_command_corporate_showroom : area_station_comm
     // tg: code/game/area/areas/station/command.dm:26
     public area_station_command_corporate_showroom()
     {
-        name = Dm.text("\\improper Corporate Showroom");
+        name = Tt.area_station_command_corporate_showroom.Text;
         icon_state = "showroom";
         sound_environment = 4;
     }
@@ -1894,7 +1895,7 @@ public partial class area_station_command_corporate_suite : area_station_command
     // tg: code/game/area/areas/station/command.dm:31
     public area_station_command_corporate_suite()
     {
-        name = Dm.text("\\improper Corporate Guest Suite");
+        name = Tt.area_station_command_corporate_suite.Text;
         icon_state = "command";
         sound_environment = 16;
     }
@@ -1907,7 +1908,7 @@ public partial class area_station_command_emergency_closet : area_station_comman
     // tg: code/game/area/areas/station/command.dm:36
     public area_station_command_emergency_closet()
     {
-        name = Dm.text("\\improper Corporate Emergency Closet");
+        name = Tt.area_station_command_emergency_closet.Text;
         icon_state = "command";
         sound_environment = 3;
     }
@@ -1920,7 +1921,7 @@ public partial class area_station_command_eva : area_station_command
     // tg: code/game/area/areas/station/command.dm:43
     public area_station_command_eva()
     {
-        name = "EVA Storage";
+        name = Tt.area_station_command_eva.Text;
         icon_state = "eva";
         ambience_index = "danger";
         motion_monitored = 1;
@@ -1934,7 +1935,7 @@ public partial class area_station_command_eva_upper : area_station_command_eva
     // tg: code/game/area/areas/station/command.dm:49
     public area_station_command_eva_upper()
     {
-        name = "Upper EVA Storage";
+        name = Tt.area_station_command_eva_upper.Text;
     }
 }
 
@@ -1945,7 +1946,7 @@ public partial class area_station_command_vault : area_station_command
     // tg: code/game/area/areas/station/command.dm:52
     public area_station_command_vault()
     {
-        name = Dm.text("\\improper Vault");
+        name = Tt.area_station_command_vault.Text;
         icon_state = "nuke_storage";
         motion_monitored = 1;
     }
@@ -1969,7 +1970,7 @@ public partial class area_station_command_heads_quarters_captain : area_station_
     // tg: code/game/area/areas/station/command.dm:64
     public area_station_command_heads_quarters_captain()
     {
-        name = Dm.text("\\improper Captain's Office");
+        name = Tt.area_station_command_heads_quarters_captain.Text;
         icon_state = "captain";
         sound_environment = 16;
     }
@@ -1982,7 +1983,7 @@ public partial class area_station_command_heads_quarters_captain_private : area_
     // tg: code/game/area/areas/station/command.dm:69
     public area_station_command_heads_quarters_captain_private()
     {
-        name = Dm.text("\\improper Captain's Quarters");
+        name = Tt.area_station_command_heads_quarters_captain_private.Text;
         icon_state = "captain_private";
         sound_environment = 16;
     }
@@ -1995,7 +1996,7 @@ public partial class area_station_command_heads_quarters_ce : area_station_comma
     // tg: code/game/area/areas/station/command.dm:74
     public area_station_command_heads_quarters_ce()
     {
-        name = Dm.text("\\improper Chief Engineer's Office");
+        name = Tt.area_station_command_heads_quarters_ce.Text;
         icon_state = "ce_office";
     }
 }
@@ -2007,7 +2008,7 @@ public partial class area_station_command_heads_quarters_cmo : area_station_comm
     // tg: code/game/area/areas/station/command.dm:78
     public area_station_command_heads_quarters_cmo()
     {
-        name = Dm.text("\\improper Chief Medical Officer's Office");
+        name = Tt.area_station_command_heads_quarters_cmo.Text;
         icon_state = "cmo_office";
     }
 }
@@ -2019,7 +2020,7 @@ public partial class area_station_command_heads_quarters_hop : area_station_comm
     // tg: code/game/area/areas/station/command.dm:82
     public area_station_command_heads_quarters_hop()
     {
-        name = Dm.text("\\improper Head of Personnel's Office");
+        name = Tt.area_station_command_heads_quarters_hop.Text;
         icon_state = "hop_office";
     }
 }
@@ -2031,7 +2032,7 @@ public partial class area_station_command_heads_quarters_hos : area_station_comm
     // tg: code/game/area/areas/station/command.dm:86
     public area_station_command_heads_quarters_hos()
     {
-        name = Dm.text("\\improper Head of Security's Office");
+        name = Tt.area_station_command_heads_quarters_hos.Text;
         icon_state = "hos_office";
     }
 }
@@ -2043,7 +2044,7 @@ public partial class area_station_command_heads_quarters_rd : area_station_comma
     // tg: code/game/area/areas/station/command.dm:90
     public area_station_command_heads_quarters_rd()
     {
-        name = Dm.text("\\improper Research Director's Office");
+        name = Tt.area_station_command_heads_quarters_rd.Text;
         icon_state = "rd_office";
     }
 }
@@ -2055,7 +2056,7 @@ public partial class area_station_command_heads_quarters_qm : area_station_comma
     // tg: code/game/area/areas/station/command.dm:94
     public area_station_command_heads_quarters_qm()
     {
-        name = Dm.text("\\improper Quartermaster's Office");
+        name = Tt.area_station_command_heads_quarters_qm.Text;
         icon_state = "qm_office";
     }
 }
@@ -2067,7 +2068,7 @@ public partial class area_station_command_teleporter : area_station_command
     // tg: code/game/area/areas/station/command.dm:102
     public area_station_command_teleporter()
     {
-        name = Dm.text("\\improper Teleporter Room");
+        name = Tt.area_station_command_teleporter.Text;
         icon_state = "teleporter";
         ambience_index = "engi";
     }
@@ -2080,7 +2081,7 @@ public partial class area_station_command_gateway : area_station_command
     // tg: code/game/area/areas/station/command.dm:107
     public area_station_command_gateway()
     {
-        name = Dm.text("\\improper Gateway");
+        name = Tt.area_station_command_gateway.Text;
         icon_state = "gateway";
         ambience_index = "engi";
     }
@@ -2093,7 +2094,7 @@ public partial class area_station_command_corporate_dock : area_station_command
     // tg: code/game/area/areas/station/command.dm:116
     public area_station_command_corporate_dock()
     {
-        name = Dm.text("\\improper Corporate Private Dock");
+        name = Tt.area_station_command_corporate_dock.Text;
         icon_state = "command";
         sound_environment = 2;
     }
@@ -2106,7 +2107,7 @@ public partial class area_station_commons : area_station
     // tg: code/game/area/areas/station/common.dm:2
     public area_station_commons()
     {
-        name = Dm.text("\\improper Crew Facilities");
+        name = Tt.area_station_commons.Text;
         icon_state = "commons";
         sound_environment = 20;
         area_flags = 130;
@@ -2120,7 +2121,7 @@ public partial class area_station_commons_dorms : area_station_commons
     // tg: code/game/area/areas/station/common.dm:12
     public area_station_commons_dorms()
     {
-        name = Dm.text("\\improper Dormitories");
+        name = Tt.area_station_commons_dorms.Text;
         icon_state = "dorms";
     }
 }
@@ -2132,7 +2133,7 @@ public partial class area_station_commons_dorms_room1 : area_station_commons_dor
     // tg: code/game/area/areas/station/common.dm:16
     public area_station_commons_dorms_room1()
     {
-        name = Dm.text("\\improper Dorms Room 1");
+        name = Tt.area_station_commons_dorms_room1.Text;
         icon_state = "room1";
     }
 }
@@ -2144,7 +2145,7 @@ public partial class area_station_commons_dorms_room2 : area_station_commons_dor
     // tg: code/game/area/areas/station/common.dm:20
     public area_station_commons_dorms_room2()
     {
-        name = Dm.text("\\improper Dorms Room 2");
+        name = Tt.area_station_commons_dorms_room2.Text;
         icon_state = "room2";
     }
 }
@@ -2156,7 +2157,7 @@ public partial class area_station_commons_dorms_room3 : area_station_commons_dor
     // tg: code/game/area/areas/station/common.dm:24
     public area_station_commons_dorms_room3()
     {
-        name = Dm.text("\\improper Dorms Room 3");
+        name = Tt.area_station_commons_dorms_room3.Text;
         icon_state = "room3";
     }
 }
@@ -2168,7 +2169,7 @@ public partial class area_station_commons_dorms_room4 : area_station_commons_dor
     // tg: code/game/area/areas/station/common.dm:28
     public area_station_commons_dorms_room4()
     {
-        name = Dm.text("\\improper Dorms Room 4");
+        name = Tt.area_station_commons_dorms_room4.Text;
         icon_state = "room4";
     }
 }
@@ -2180,7 +2181,7 @@ public partial class area_station_commons_dorms_apartment1 : area_station_common
     // tg: code/game/area/areas/station/common.dm:32
     public area_station_commons_dorms_apartment1()
     {
-        name = Dm.text("\\improper Dorms Apartment 1");
+        name = Tt.area_station_commons_dorms_apartment1.Text;
         icon_state = "apartment1";
     }
 }
@@ -2192,7 +2193,7 @@ public partial class area_station_commons_dorms_apartment2 : area_station_common
     // tg: code/game/area/areas/station/common.dm:36
     public area_station_commons_dorms_apartment2()
     {
-        name = Dm.text("\\improper Dorms Apartment 2");
+        name = Tt.area_station_commons_dorms_apartment2.Text;
         icon_state = "apartment2";
     }
 }
@@ -2204,7 +2205,7 @@ public partial class area_station_commons_dorms_barracks : area_station_commons_
     // tg: code/game/area/areas/station/common.dm:40
     public area_station_commons_dorms_barracks()
     {
-        name = Dm.text("\\improper Sleep Barracks");
+        name = Tt.area_station_commons_dorms_barracks.Text;
     }
 }
 
@@ -2215,7 +2216,7 @@ public partial class area_station_commons_dorms_barracks_male : area_station_com
     // tg: code/game/area/areas/station/common.dm:43
     public area_station_commons_dorms_barracks_male()
     {
-        name = Dm.text("\\improper Male Sleep Barracks");
+        name = Tt.area_station_commons_dorms_barracks_male.Text;
         icon_state = "dorms_male";
     }
 }
@@ -2227,7 +2228,7 @@ public partial class area_station_commons_dorms_barracks_female : area_station_c
     // tg: code/game/area/areas/station/common.dm:47
     public area_station_commons_dorms_barracks_female()
     {
-        name = Dm.text("\\improper Female Sleep Barracks");
+        name = Tt.area_station_commons_dorms_barracks_female.Text;
         icon_state = "dorms_female";
     }
 }
@@ -2239,7 +2240,7 @@ public partial class area_station_commons_dorms_laundry : area_station_commons_d
     // tg: code/game/area/areas/station/common.dm:51
     public area_station_commons_dorms_laundry()
     {
-        name = Dm.text("\\improper Laundry Room");
+        name = Tt.area_station_commons_dorms_laundry.Text;
         icon_state = "laundry_room";
     }
 }
@@ -2251,7 +2252,7 @@ public partial class area_station_commons_toilet : area_station_commons
     // tg: code/game/area/areas/station/common.dm:55
     public area_station_commons_toilet()
     {
-        name = Dm.text("\\improper Dormitory Toilets");
+        name = Tt.area_station_commons_toilet.Text;
         icon_state = "toilet";
         sound_environment = 3;
     }
@@ -2264,7 +2265,7 @@ public partial class area_station_commons_toilet_auxiliary : area_station_common
     // tg: code/game/area/areas/station/common.dm:60
     public area_station_commons_toilet_auxiliary()
     {
-        name = Dm.text("\\improper Auxiliary Restrooms");
+        name = Tt.area_station_commons_toilet_auxiliary.Text;
         icon_state = "toilet";
     }
 }
@@ -2276,7 +2277,7 @@ public partial class area_station_commons_toilet_locker : area_station_commons_t
     // tg: code/game/area/areas/station/common.dm:64
     public area_station_commons_toilet_locker()
     {
-        name = Dm.text("\\improper Locker Toilets");
+        name = Tt.area_station_commons_toilet_locker.Text;
         icon_state = "toilet";
     }
 }
@@ -2288,7 +2289,7 @@ public partial class area_station_commons_toilet_restrooms : area_station_common
     // tg: code/game/area/areas/station/common.dm:68
     public area_station_commons_toilet_restrooms()
     {
-        name = Dm.text("\\improper Restrooms");
+        name = Tt.area_station_commons_toilet_restrooms.Text;
         icon_state = "toilet";
     }
 }
@@ -2300,7 +2301,7 @@ public partial class area_station_commons_toilet_shower : area_station_commons_t
     // tg: code/game/area/areas/station/common.dm:72
     public area_station_commons_toilet_shower()
     {
-        name = Dm.text("\\improper Shower Room");
+        name = Tt.area_station_commons_toilet_shower.Text;
         icon_state = "shower";
     }
 }
@@ -2312,7 +2313,7 @@ public partial class area_station_commons_locker : area_station_commons
     // tg: code/game/area/areas/station/common.dm:80
     public area_station_commons_locker()
     {
-        name = Dm.text("\\improper Locker Room");
+        name = Tt.area_station_commons_locker.Text;
         icon_state = "locker";
     }
 }
@@ -2324,7 +2325,7 @@ public partial class area_station_commons_lounge : area_station_commons
     // tg: code/game/area/areas/station/common.dm:84
     public area_station_commons_lounge()
     {
-        name = Dm.text("\\improper Bar Lounge");
+        name = Tt.area_station_commons_lounge.Text;
         icon_state = "lounge";
         mood_bonus = 5;
         mood_message = "I love being in the bar!";
@@ -2341,7 +2342,7 @@ public partial class area_station_commons_fitness : area_station_commons
     // tg: code/game/area/areas/station/common.dm:93
     public area_station_commons_fitness()
     {
-        name = Dm.text("\\improper Fitness Room");
+        name = Tt.area_station_commons_fitness.Text;
         icon_state = "fitness";
     }
 }
@@ -2353,7 +2354,7 @@ public partial class area_station_commons_fitness_locker_room : area_station_com
     // tg: code/game/area/areas/station/common.dm:97
     public area_station_commons_fitness_locker_room()
     {
-        name = Dm.text("\\improper Unisex Locker Room");
+        name = Tt.area_station_commons_fitness_locker_room.Text;
         icon_state = "locker";
     }
 }
@@ -2365,7 +2366,7 @@ public partial class area_station_commons_fitness_locker_room_male : area_statio
     // tg: code/game/area/areas/station/common.dm:101
     public area_station_commons_fitness_locker_room_male()
     {
-        name = Dm.text("\\improper Male Locker Room");
+        name = Tt.area_station_commons_fitness_locker_room_male.Text;
         icon_state = "locker_male";
     }
 }
@@ -2377,7 +2378,7 @@ public partial class area_station_commons_fitness_locker_room_female : area_stat
     // tg: code/game/area/areas/station/common.dm:105
     public area_station_commons_fitness_locker_room_female()
     {
-        name = Dm.text("\\improper Female Locker Room");
+        name = Tt.area_station_commons_fitness_locker_room_female.Text;
         icon_state = "locker_female";
     }
 }
@@ -2389,7 +2390,7 @@ public partial class area_station_commons_fitness_recreation : area_station_comm
     // tg: code/game/area/areas/station/common.dm:109
     public area_station_commons_fitness_recreation()
     {
-        name = Dm.text("\\improper Recreation Area");
+        name = Tt.area_station_commons_fitness_recreation.Text;
         icon_state = "rec";
     }
 }
@@ -2401,7 +2402,7 @@ public partial class area_station_commons_fitness_recreation_entertainment : are
     // tg: code/game/area/areas/station/common.dm:113
     public area_station_commons_fitness_recreation_entertainment()
     {
-        name = Dm.text("\\improper Entertainment Center");
+        name = Tt.area_station_commons_fitness_recreation_entertainment.Text;
         icon_state = "entertainment";
     }
 }
@@ -2413,7 +2414,7 @@ public partial class area_station_commons_fitness_recreation_pool : area_station
     // tg: code/game/area/areas/station/common.dm:117
     public area_station_commons_fitness_recreation_pool()
     {
-        name = Dm.text("\\improper Swimming Pool");
+        name = Tt.area_station_commons_fitness_recreation_pool.Text;
         icon_state = "pool";
     }
 }
@@ -2425,7 +2426,7 @@ public partial class area_station_commons_fitness_recreation_lasertag : area_sta
     // tg: code/game/area/areas/station/common.dm:121
     public area_station_commons_fitness_recreation_lasertag()
     {
-        name = Dm.text("\\improper Laser Tag Arena");
+        name = Tt.area_station_commons_fitness_recreation_lasertag.Text;
         icon_state = "lasertag";
     }
 }
@@ -2437,7 +2438,7 @@ public partial class area_station_commons_fitness_recreation_sauna : area_statio
     // tg: code/game/area/areas/station/common.dm:125
     public area_station_commons_fitness_recreation_sauna()
     {
-        name = Dm.text("\\improper Sauna");
+        name = Tt.area_station_commons_fitness_recreation_sauna.Text;
         icon_state = "sauna";
     }
 }
@@ -2449,7 +2450,7 @@ public partial class area_station_commons_vacant_room : area_station_commons
     // tg: code/game/area/areas/station/common.dm:133
     public area_station_commons_vacant_room()
     {
-        name = Dm.text("\\improper Vacant Room");
+        name = Tt.area_station_commons_vacant_room.Text;
         icon_state = "vacant_room";
         ambience_index = "maint";
     }
@@ -2462,7 +2463,7 @@ public partial class area_station_commons_vacant_room_office : area_station_comm
     // tg: code/game/area/areas/station/common.dm:138
     public area_station_commons_vacant_room_office()
     {
-        name = Dm.text("\\improper Vacant Office");
+        name = Tt.area_station_commons_vacant_room_office.Text;
         icon_state = "vacant_office";
     }
 }
@@ -2474,7 +2475,7 @@ public partial class area_station_commons_vacant_room_commissary : area_station_
     // tg: code/game/area/areas/station/common.dm:142
     public area_station_commons_vacant_room_commissary()
     {
-        name = Dm.text("\\improper Vacant Commissary");
+        name = Tt.area_station_commons_vacant_room_commissary.Text;
         icon_state = "vacant_commissary";
     }
 }
@@ -2486,7 +2487,7 @@ public partial class area_station_commons_storage : area_station_commons
     // tg: code/game/area/areas/station/common.dm:150
     public area_station_commons_storage()
     {
-        name = Dm.text("\\improper Commons Storage");
+        name = Tt.area_station_commons_storage.Text;
     }
 }
 
@@ -2497,7 +2498,7 @@ public partial class area_station_commons_storage_tools : area_station_commons_s
     // tg: code/game/area/areas/station/common.dm:153
     public area_station_commons_storage_tools()
     {
-        name = Dm.text("\\improper Auxiliary Tool Storage");
+        name = Tt.area_station_commons_storage_tools.Text;
         icon_state = "tool_storage";
     }
 }
@@ -2509,7 +2510,7 @@ public partial class area_station_commons_storage_primary : area_station_commons
     // tg: code/game/area/areas/station/common.dm:157
     public area_station_commons_storage_primary()
     {
-        name = Dm.text("\\improper Primary Tool Storage");
+        name = Tt.area_station_commons_storage_primary.Text;
         icon_state = "primary_storage";
     }
 }
@@ -2521,7 +2522,7 @@ public partial class area_station_commons_storage_art : area_station_commons_sto
     // tg: code/game/area/areas/station/common.dm:161
     public area_station_commons_storage_art()
     {
-        name = Dm.text("\\improper Art Supply Storage");
+        name = Tt.area_station_commons_storage_art.Text;
         icon_state = "art_storage";
     }
 }
@@ -2537,7 +2538,7 @@ public partial class area_station_commons_storage_emergency_starboard : area_sta
     // tg: code/game/area/areas/station/common.dm:165
     public area_station_commons_storage_emergency_starboard()
     {
-        name = Dm.text("\\improper Starboard Emergency Storage");
+        name = Tt.area_station_commons_storage_emergency_starboard.Text;
         icon_state = "emergency_storage";
     }
 }
@@ -2549,7 +2550,7 @@ public partial class area_station_commons_storage_emergency_port : area_station_
     // tg: code/game/area/areas/station/common.dm:169
     public area_station_commons_storage_emergency_port()
     {
-        name = Dm.text("\\improper Port Emergency Storage");
+        name = Tt.area_station_commons_storage_emergency_port.Text;
         icon_state = "emergency_storage";
     }
 }
@@ -2561,7 +2562,7 @@ public partial class area_station_commons_storage_mining : area_station_commons_
     // tg: code/game/area/areas/station/common.dm:173
     public area_station_commons_storage_mining()
     {
-        name = Dm.text("\\improper Public Mining Storage");
+        name = Tt.area_station_commons_storage_mining.Text;
         icon_state = "mining_storage";
     }
 }
@@ -2588,7 +2589,7 @@ public partial class area_station_engineering_circuit_workshop : area_station_en
     // tg: code/game/area/areas/station/engineering.dm:9
     public area_station_engineering_circuit_workshop()
     {
-        name = Dm.text("\\improper Circuit Workshop");
+        name = Tt.area_station_engineering_circuit_workshop.Text;
         icon_state = "cir_wor";
     }
 }
@@ -2600,7 +2601,7 @@ public partial class area_station_engineering_engine_smes : area_station_enginee
     // tg: code/game/area/areas/station/engineering.dm:13
     public area_station_engineering_engine_smes()
     {
-        name = Dm.text("\\improper Engineering SMES");
+        name = Tt.area_station_engineering_engine_smes.Text;
         icon_state = "engine_smes";
     }
 }
@@ -2612,7 +2613,7 @@ public partial class area_station_engineering_main
     // tg: code/game/area/areas/station/engineering.dm:17
     public area_station_engineering_main()
     {
-        name = "Engineering";
+        name = Tt.area_station_engineering_main.Text;
         icon_state = "engine";
     }
 }
@@ -2624,7 +2625,7 @@ public partial class area_station_engineering_hallway : area_station_engineering
     // tg: code/game/area/areas/station/engineering.dm:25
     public area_station_engineering_hallway()
     {
-        name = "Engineering Hallway";
+        name = Tt.area_station_engineering_hallway.Text;
         icon_state = "engine_hallway";
     }
 }
@@ -2636,7 +2637,7 @@ public partial class area_station_engineering_atmos : area_station_engineering
     // tg: code/game/area/areas/station/engineering.dm:29
     public area_station_engineering_atmos()
     {
-        name = "Atmospherics";
+        name = Tt.area_station_engineering_atmos.Text;
         icon_state = "atmos";
     }
 }
@@ -2648,7 +2649,7 @@ public partial class area_station_engineering_atmos_upper : area_station_enginee
     // tg: code/game/area/areas/station/engineering.dm:33
     public area_station_engineering_atmos_upper()
     {
-        name = "Upper Atmospherics";
+        name = Tt.area_station_engineering_atmos_upper.Text;
     }
 }
 
@@ -2659,7 +2660,7 @@ public partial class area_station_engineering_atmos_space_catwalk : area_station
     // tg: code/game/area/areas/station/engineering.dm:37
     public area_station_engineering_atmos_space_catwalk()
     {
-        name = Dm.text("\\improper Atmospherics Space Catwalk");
+        name = Tt.area_station_engineering_atmos_space_catwalk.Text;
         area_flags = 130;
         sound_environment = 22;
         ambience_index = "space";
@@ -2674,7 +2675,7 @@ public partial class area_station_engineering_atmos_project : area_station_engin
     // tg: code/game/area/areas/station/engineering.dm:45
     public area_station_engineering_atmos_project()
     {
-        name = Dm.text("\\improper Atmospherics Project Room");
+        name = Tt.area_station_engineering_atmos_project.Text;
         icon_state = "atmos_projectroom";
     }
 }
@@ -2686,7 +2687,7 @@ public partial class area_station_engineering_atmos_pumproom : area_station_engi
     // tg: code/game/area/areas/station/engineering.dm:49
     public area_station_engineering_atmos_pumproom()
     {
-        name = Dm.text("\\improper Atmospherics Pumping Room");
+        name = Tt.area_station_engineering_atmos_pumproom.Text;
         icon_state = "atmos_pump_room";
     }
 }
@@ -2698,7 +2699,7 @@ public partial class area_station_engineering_atmos_mix : area_station_engineeri
     // tg: code/game/area/areas/station/engineering.dm:53
     public area_station_engineering_atmos_mix()
     {
-        name = Dm.text("\\improper Atmospherics Mixing Room");
+        name = Tt.area_station_engineering_atmos_mix.Text;
         icon_state = "atmos_mix";
     }
 }
@@ -2710,7 +2711,7 @@ public partial class area_station_engineering_atmos_storage : area_station_engin
     // tg: code/game/area/areas/station/engineering.dm:57
     public area_station_engineering_atmos_storage()
     {
-        name = Dm.text("\\improper Atmospherics Storage Room");
+        name = Tt.area_station_engineering_atmos_storage.Text;
         icon_state = "atmos_storage";
     }
 }
@@ -2722,7 +2723,7 @@ public partial class area_station_engineering_atmos_storage_gas : area_station_e
     // tg: code/game/area/areas/station/engineering.dm:61
     public area_station_engineering_atmos_storage_gas()
     {
-        name = Dm.text("\\improper Atmospherics Gas Storage");
+        name = Tt.area_station_engineering_atmos_storage_gas.Text;
         icon_state = "atmos_storage_gas";
     }
 }
@@ -2734,7 +2735,7 @@ public partial class area_station_engineering_atmos_office : area_station_engine
     // tg: code/game/area/areas/station/engineering.dm:65
     public area_station_engineering_atmos_office()
     {
-        name = Dm.text("\\improper Atmospherics Office");
+        name = Tt.area_station_engineering_atmos_office.Text;
         icon_state = "atmos_office";
     }
 }
@@ -2746,7 +2747,7 @@ public partial class area_station_engineering_atmos_hfr_room : area_station_engi
     // tg: code/game/area/areas/station/engineering.dm:69
     public area_station_engineering_atmos_hfr_room()
     {
-        name = Dm.text("\\improper Atmospherics HFR Room");
+        name = Tt.area_station_engineering_atmos_hfr_room.Text;
         icon_state = "atmos_HFR";
     }
 }
@@ -2758,7 +2759,7 @@ public partial class area_station_engineering_atmospherics_engine
     // tg: code/game/area/areas/station/engineering.dm:73
     public area_station_engineering_atmospherics_engine()
     {
-        name = Dm.text("\\improper Atmospherics Engine");
+        name = Tt.area_station_engineering_atmospherics_engine.Text;
         icon_state = "atmos_engine";
         area_flags = 130;
     }
@@ -2771,7 +2772,7 @@ public partial class area_station_engineering_lobby : area_station_engineering
     // tg: code/game/area/areas/station/engineering.dm:82
     public area_station_engineering_lobby()
     {
-        name = Dm.text("\\improper Engineering Lobby");
+        name = Tt.area_station_engineering_lobby.Text;
         icon_state = "engi_lobby";
     }
 }
@@ -2783,7 +2784,7 @@ public partial class area_station_engineering_supermatter
     // tg: code/game/area/areas/station/engineering.dm:86
     public area_station_engineering_supermatter()
     {
-        name = Dm.text("\\improper Place Somewhere Around the Supermatter");
+        name = Tt.area_station_engineering_supermatter.Text;
         icon_state = "engine_sm";
         area_flags = 130;
     }
@@ -2796,7 +2797,7 @@ public partial class area_station_engineering_supermatter_engine : area_station_
     // tg: code/game/area/areas/station/engineering.dm:91
     public area_station_engineering_supermatter_engine()
     {
-        name = Dm.text("\\improper Supermatter Engine");
+        name = Tt.area_station_engineering_supermatter_engine.Text;
         icon_state = "engine_sm";
         sound_environment = 3;
     }
@@ -2809,7 +2810,7 @@ public partial class area_station_engineering_supermatter_waste : area_station_e
     // tg: code/game/area/areas/station/engineering.dm:100
     public area_station_engineering_supermatter_waste()
     {
-        name = Dm.text("\\improper Supermatter Waste Chamber");
+        name = Tt.area_station_engineering_supermatter_waste.Text;
         icon_state = "engine_sm_waste";
     }
 }
@@ -2821,7 +2822,7 @@ public partial class area_station_engineering_supermatter_room : area_station_en
     // tg: code/game/area/areas/station/engineering.dm:104
     public area_station_engineering_supermatter_room()
     {
-        name = Dm.text("\\improper Supermatter Engine Room");
+        name = Tt.area_station_engineering_supermatter_room.Text;
         icon_state = "engine_sm_room";
         sound_environment = 18;
     }
@@ -2834,7 +2835,7 @@ public partial class area_station_engineering_supermatter_room_upper : area_stat
     // tg: code/game/area/areas/station/engineering.dm:109
     public area_station_engineering_supermatter_room_upper()
     {
-        name = Dm.text("\\improper Upper Supermatter Engine Room");
+        name = Tt.area_station_engineering_supermatter_room_upper.Text;
         icon_state = "engine_sm_room_upper";
         sound_environment = 18;
     }
@@ -2847,7 +2848,7 @@ public partial class area_station_engineering_break_room : area_station_engineer
     // tg: code/game/area/areas/station/engineering.dm:114
     public area_station_engineering_break_room()
     {
-        name = Dm.text("\\improper Engineering Foyer");
+        name = Tt.area_station_engineering_break_room.Text;
         icon_state = "engine_break";
         sound_environment = 3;
     }
@@ -2860,7 +2861,7 @@ public partial class area_station_engineering_gravity_generator : area_station_e
     // tg: code/game/area/areas/station/engineering.dm:119
     public area_station_engineering_gravity_generator()
     {
-        name = Dm.text("\\improper Gravity Generator Room");
+        name = Tt.area_station_engineering_gravity_generator.Text;
         icon_state = "grav_gen";
         sound_environment = 3;
     }
@@ -2873,7 +2874,7 @@ public partial class area_station_engineering_storage : area_station_engineering
     // tg: code/game/area/areas/station/engineering.dm:124
     public area_station_engineering_storage()
     {
-        name = "Engineering Storage";
+        name = Tt.area_station_engineering_storage.Text;
         icon_state = "engine_storage";
         sound_environment = 3;
     }
@@ -2886,7 +2887,7 @@ public partial class area_station_engineering_storage_tech : area_station_engine
     // tg: code/game/area/areas/station/engineering.dm:137
     public area_station_engineering_storage_tech()
     {
-        name = "Technical Storage";
+        name = Tt.area_station_engineering_storage_tech.Text;
         icon_state = "tech_storage";
     }
 }
@@ -2898,7 +2899,7 @@ public partial class area_station_engineering_storage_tcomms : area_station_engi
     // tg: code/game/area/areas/station/engineering.dm:141
     public area_station_engineering_storage_tcomms()
     {
-        name = "Telecomms Storage";
+        name = Tt.area_station_engineering_storage_tcomms.Text;
         icon_state = "tcom_storage";
         area_flags = 130;
     }
@@ -2911,7 +2912,7 @@ public partial class area_station_engineering_storage_shared : area_station_engi
     // tg: code/game/area/areas/station/engineering.dm:129
     public area_station_engineering_storage_shared()
     {
-        name = "Shared Engineering Storage";
+        name = Tt.area_station_engineering_storage_shared.Text;
         icon_state = "engine_storage_shared";
     }
 }
@@ -2923,7 +2924,7 @@ public partial class area_station_engineering_transit_tube : area_station_engine
     // tg: code/game/area/areas/station/engineering.dm:133
     public area_station_engineering_transit_tube()
     {
-        name = Dm.text("\\improper Transit Tube");
+        name = Tt.area_station_engineering_transit_tube.Text;
         icon_state = "transit_tube";
     }
 }
@@ -2935,7 +2936,7 @@ public partial class area_station_construction : area_station
     // tg: code/game/area/areas/station/engineering.dm:150
     public area_station_construction()
     {
-        name = Dm.text("\\improper Construction Area");
+        name = Tt.area_station_construction.Text;
         icon_state = "construction";
         ambience_index = "engi";
         sound_environment = 20;
@@ -2954,7 +2955,7 @@ public partial class area_station_construction_mining_aux_base : area_station_co
     // tg: code/game/area/areas/station/engineering.dm:157
     public area_station_construction_mining_aux_base()
     {
-        name = "Auxiliary Base Construction";
+        name = Tt.area_station_construction_mining_aux_base.Text;
         icon_state = "aux_base_construction";
         sound_environment = 4;
     }
@@ -2967,7 +2968,7 @@ public partial class area_station_construction_storage_wing : area_station_const
     // tg: code/game/area/areas/station/engineering.dm:162
     public area_station_construction_storage_wing()
     {
-        name = Dm.text("\\improper Storage Wing");
+        name = Tt.area_station_construction_storage_wing.Text;
         icon_state = "storage_wing";
     }
 }
@@ -2991,7 +2992,7 @@ public partial class area_station_hallway_primary : area_station_hallway
     // tg: code/game/area/areas/station/hallway.dm:6
     public area_station_hallway_primary()
     {
-        name = Dm.text("\\improper Primary Hallway");
+        name = Tt.area_station_hallway_primary.Text;
         icon_state = "primaryhall";
     }
 }
@@ -3003,7 +3004,7 @@ public partial class area_station_hallway_primary_aft : area_station_hallway_pri
     // tg: code/game/area/areas/station/hallway.dm:10
     public area_station_hallway_primary_aft()
     {
-        name = Dm.text("\\improper Aft Primary Hallway");
+        name = Tt.area_station_hallway_primary_aft.Text;
         icon_state = "afthall";
     }
 }
@@ -3015,7 +3016,7 @@ public partial class area_station_hallway_primary_fore : area_station_hallway_pr
     // tg: code/game/area/areas/station/hallway.dm:14
     public area_station_hallway_primary_fore()
     {
-        name = Dm.text("\\improper Fore Primary Hallway");
+        name = Tt.area_station_hallway_primary_fore.Text;
         icon_state = "forehall";
     }
 }
@@ -3027,7 +3028,7 @@ public partial class area_station_hallway_primary_starboard : area_station_hallw
     // tg: code/game/area/areas/station/hallway.dm:18
     public area_station_hallway_primary_starboard()
     {
-        name = Dm.text("\\improper Starboard Primary Hallway");
+        name = Tt.area_station_hallway_primary_starboard.Text;
         icon_state = "starboardhall";
     }
 }
@@ -3039,7 +3040,7 @@ public partial class area_station_hallway_primary_port : area_station_hallway_pr
     // tg: code/game/area/areas/station/hallway.dm:22
     public area_station_hallway_primary_port()
     {
-        name = Dm.text("\\improper Port Primary Hallway");
+        name = Tt.area_station_hallway_primary_port.Text;
         icon_state = "porthall";
     }
 }
@@ -3051,7 +3052,7 @@ public partial class area_station_hallway_primary_central : area_station_hallway
     // tg: code/game/area/areas/station/hallway.dm:26
     public area_station_hallway_primary_central()
     {
-        name = Dm.text("\\improper Central Primary Hallway");
+        name = Tt.area_station_hallway_primary_central.Text;
         icon_state = "centralhall";
     }
 }
@@ -3063,7 +3064,7 @@ public partial class area_station_hallway_primary_central_fore : area_station_ha
     // tg: code/game/area/areas/station/hallway.dm:30
     public area_station_hallway_primary_central_fore()
     {
-        name = Dm.text("\\improper Fore Central Primary Hallway");
+        name = Tt.area_station_hallway_primary_central_fore.Text;
         icon_state = "hallCF";
     }
 }
@@ -3075,7 +3076,7 @@ public partial class area_station_hallway_primary_central_aft : area_station_hal
     // tg: code/game/area/areas/station/hallway.dm:34
     public area_station_hallway_primary_central_aft()
     {
-        name = Dm.text("\\improper Aft Central Primary Hallway");
+        name = Tt.area_station_hallway_primary_central_aft.Text;
         icon_state = "hallCA";
     }
 }
@@ -3087,7 +3088,7 @@ public partial class area_station_hallway_primary_upper : area_station_hallway_p
     // tg: code/game/area/areas/station/hallway.dm:38
     public area_station_hallway_primary_upper()
     {
-        name = Dm.text("\\improper Upper Central Primary Hallway");
+        name = Tt.area_station_hallway_primary_upper.Text;
         icon_state = "centralhall";
     }
 }
@@ -3099,7 +3100,7 @@ public partial class area_station_hallway_primary_tram : area_station_hallway_pr
     // tg: code/game/area/areas/station/hallway.dm:42
     public area_station_hallway_primary_tram()
     {
-        name = Dm.text("\\improper Primary Tram");
+        name = Tt.area_station_hallway_primary_tram.Text;
     }
 }
 
@@ -3110,7 +3111,7 @@ public partial class area_station_hallway_primary_tram_left : area_station_hallw
     // tg: code/game/area/areas/station/hallway.dm:45
     public area_station_hallway_primary_tram_left()
     {
-        name = Dm.text("\\improper Port Tram Dock");
+        name = Tt.area_station_hallway_primary_tram_left.Text;
         icon_state = "halltramL";
     }
 }
@@ -3122,7 +3123,7 @@ public partial class area_station_hallway_primary_tram_center : area_station_hal
     // tg: code/game/area/areas/station/hallway.dm:49
     public area_station_hallway_primary_tram_center()
     {
-        name = Dm.text("\\improper Central Tram Dock");
+        name = Tt.area_station_hallway_primary_tram_center.Text;
         icon_state = "halltramM";
     }
 }
@@ -3134,7 +3135,7 @@ public partial class area_station_hallway_primary_tram_right : area_station_hall
     // tg: code/game/area/areas/station/hallway.dm:53
     public area_station_hallway_primary_tram_right()
     {
-        name = Dm.text("\\improper Starboard Tram Dock");
+        name = Tt.area_station_hallway_primary_tram_right.Text;
         icon_state = "halltramR";
     }
 }
@@ -3157,7 +3158,7 @@ public partial class area_station_hallway_secondary_command : area_station_hallw
     // tg: code/game/area/areas/station/hallway.dm:61
     public area_station_hallway_secondary_command()
     {
-        name = Dm.text("\\improper Command Hallway");
+        name = Tt.area_station_hallway_secondary_command.Text;
         icon_state = "bridge_hallway";
     }
 }
@@ -3169,7 +3170,7 @@ public partial class area_station_hallway_secondary_construction : area_station_
     // tg: code/game/area/areas/station/hallway.dm:65
     public area_station_hallway_secondary_construction()
     {
-        name = Dm.text("\\improper Construction Area");
+        name = Tt.area_station_hallway_secondary_construction.Text;
         icon_state = "construction";
     }
 }
@@ -3181,7 +3182,7 @@ public partial class area_station_hallway_secondary_construction_engineering : a
     // tg: code/game/area/areas/station/hallway.dm:69
     public area_station_hallway_secondary_construction_engineering()
     {
-        name = Dm.text("\\improper Engineering Hallway");
+        name = Tt.area_station_hallway_secondary_construction_engineering.Text;
     }
 }
 
@@ -3192,7 +3193,7 @@ public partial class area_station_hallway_secondary_exit : area_station_hallway_
     // tg: code/game/area/areas/station/hallway.dm:72
     public area_station_hallway_secondary_exit()
     {
-        name = Dm.text("\\improper Escape Shuttle Hallway");
+        name = Tt.area_station_hallway_secondary_exit.Text;
         icon_state = "escape";
     }
 }
@@ -3204,7 +3205,7 @@ public partial class area_station_hallway_secondary_exit_escape_pod : area_stati
     // tg: code/game/area/areas/station/hallway.dm:76
     public area_station_hallway_secondary_exit_escape_pod()
     {
-        name = Dm.text("\\improper Escape Pod Bay");
+        name = Tt.area_station_hallway_secondary_exit_escape_pod.Text;
         icon_state = "escape_pods";
     }
 }
@@ -3216,7 +3217,7 @@ public partial class area_station_hallway_secondary_exit_departure_lounge : area
     // tg: code/game/area/areas/station/hallway.dm:80
     public area_station_hallway_secondary_exit_departure_lounge()
     {
-        name = Dm.text("\\improper Departure Lounge");
+        name = Tt.area_station_hallway_secondary_exit_departure_lounge.Text;
         icon_state = "escape_lounge";
     }
 }
@@ -3228,7 +3229,7 @@ public partial class area_station_hallway_secondary_entry : area_station_hallway
     // tg: code/game/area/areas/station/hallway.dm:84
     public area_station_hallway_secondary_entry()
     {
-        name = Dm.text("\\improper Arrival Shuttle Hallway");
+        name = Tt.area_station_hallway_secondary_entry.Text;
         icon_state = "entry";
         area_flags = 512;
     }
@@ -3241,7 +3242,7 @@ public partial class area_station_hallway_secondary_dock : area_station_hallway_
     // tg: code/game/area/areas/station/hallway.dm:89
     public area_station_hallway_secondary_dock()
     {
-        name = Dm.text("\\improper Secondary Station Dock Hallway");
+        name = Tt.area_station_hallway_secondary_dock.Text;
         icon_state = "hall";
     }
 }
@@ -3253,7 +3254,7 @@ public partial class area_station_hallway_secondary_service : area_station_hallw
     // tg: code/game/area/areas/station/hallway.dm:93
     public area_station_hallway_secondary_service()
     {
-        name = Dm.text("\\improper Service Hallway");
+        name = Tt.area_station_hallway_secondary_service.Text;
         icon_state = "hall_service";
         tacmap_color = "#58C800";
     }
@@ -3266,7 +3267,7 @@ public partial class area_station_hallway_secondary_spacebridge : area_station_h
     // tg: code/game/area/areas/station/hallway.dm:98
     public area_station_hallway_secondary_spacebridge()
     {
-        name = Dm.text("\\improper Space Bridge");
+        name = Tt.area_station_hallway_secondary_spacebridge.Text;
         icon_state = "hall";
     }
 }
@@ -3278,7 +3279,7 @@ public partial class area_station_hallway_secondary_recreation : area_station_ha
     // tg: code/game/area/areas/station/hallway.dm:102
     public area_station_hallway_secondary_recreation()
     {
-        name = Dm.text("\\improper Recreation Hallway");
+        name = Tt.area_station_hallway_secondary_recreation.Text;
         icon_state = "hall";
     }
 }
@@ -3290,7 +3291,7 @@ public partial class area_station_hallway_floor1 : area_station_hallway
     // tg: code/game/area/areas/station/hallway.dm:114
     public area_station_hallway_floor1()
     {
-        name = Dm.text("\\improper First Floor Hallway");
+        name = Tt.area_station_hallway_floor1.Text;
     }
 }
 
@@ -3301,7 +3302,7 @@ public partial class area_station_hallway_floor1_aft : area_station_hallway_floo
     // tg: code/game/area/areas/station/hallway.dm:117
     public area_station_hallway_floor1_aft()
     {
-        name = Dm.text("\\improper First Floor Aft Hallway");
+        name = Tt.area_station_hallway_floor1_aft.Text;
         icon_state = "1_aft";
     }
 }
@@ -3313,7 +3314,7 @@ public partial class area_station_hallway_floor1_fore : area_station_hallway_flo
     // tg: code/game/area/areas/station/hallway.dm:121
     public area_station_hallway_floor1_fore()
     {
-        name = Dm.text("\\improper First Floor Fore Hallway");
+        name = Tt.area_station_hallway_floor1_fore.Text;
         icon_state = "1_fore";
     }
 }
@@ -3325,7 +3326,7 @@ public partial class area_station_hallway_floor2 : area_station_hallway
     // tg: code/game/area/areas/station/hallway.dm:125
     public area_station_hallway_floor2()
     {
-        name = Dm.text("\\improper Second Floor Hallway");
+        name = Tt.area_station_hallway_floor2.Text;
     }
 }
 
@@ -3336,7 +3337,7 @@ public partial class area_station_hallway_floor2_aft : area_station_hallway_floo
     // tg: code/game/area/areas/station/hallway.dm:128
     public area_station_hallway_floor2_aft()
     {
-        name = Dm.text("\\improper Second Floor Aft Hallway");
+        name = Tt.area_station_hallway_floor2_aft.Text;
         icon_state = "2_aft";
     }
 }
@@ -3348,7 +3349,7 @@ public partial class area_station_hallway_floor2_fore : area_station_hallway_flo
     // tg: code/game/area/areas/station/hallway.dm:132
     public area_station_hallway_floor2_fore()
     {
-        name = Dm.text("\\improper Second Floor Fore Hallway");
+        name = Tt.area_station_hallway_floor2_fore.Text;
         icon_state = "2_fore";
     }
 }
@@ -3360,7 +3361,7 @@ public partial class area_station_hallway_floor3 : area_station_hallway
     // tg: code/game/area/areas/station/hallway.dm:136
     public area_station_hallway_floor3()
     {
-        name = Dm.text("\\improper Third Floor Hallway");
+        name = Tt.area_station_hallway_floor3.Text;
     }
 }
 
@@ -3371,7 +3372,7 @@ public partial class area_station_hallway_floor3_aft : area_station_hallway_floo
     // tg: code/game/area/areas/station/hallway.dm:139
     public area_station_hallway_floor3_aft()
     {
-        name = Dm.text("\\improper Third Floor Aft Hallway");
+        name = Tt.area_station_hallway_floor3_aft.Text;
         icon_state = "3_aft";
     }
 }
@@ -3383,7 +3384,7 @@ public partial class area_station_hallway_floor3_fore : area_station_hallway_flo
     // tg: code/game/area/areas/station/hallway.dm:143
     public area_station_hallway_floor3_fore()
     {
-        name = Dm.text("\\improper Third Floor Fore Hallway");
+        name = Tt.area_station_hallway_floor3_fore.Text;
         icon_state = "3_fore";
     }
 }
@@ -3395,7 +3396,7 @@ public partial class area_station_hallway_floor4 : area_station_hallway
     // tg: code/game/area/areas/station/hallway.dm:147
     public area_station_hallway_floor4()
     {
-        name = Dm.text("\\improper Fourth Floor Hallway");
+        name = Tt.area_station_hallway_floor4.Text;
     }
 }
 
@@ -3406,7 +3407,7 @@ public partial class area_station_hallway_floor4_aft : area_station_hallway_floo
     // tg: code/game/area/areas/station/hallway.dm:150
     public area_station_hallway_floor4_aft()
     {
-        name = Dm.text("\\improper Fourth Floor Aft Hallway");
+        name = Tt.area_station_hallway_floor4_aft.Text;
         icon_state = "4_aft";
     }
 }
@@ -3418,7 +3419,7 @@ public partial class area_station_hallway_floor4_fore : area_station_hallway_flo
     // tg: code/game/area/areas/station/hallway.dm:154
     public area_station_hallway_floor4_fore()
     {
-        name = Dm.text("\\improper Fourth Floor Fore Hallway");
+        name = Tt.area_station_hallway_floor4_fore.Text;
         icon_state = "4_fore";
     }
 }
@@ -3430,7 +3431,7 @@ public partial class area_station_medical : area_station
     // tg: code/game/area/areas/station/medical.dm:2
     public area_station_medical()
     {
-        name = "Medical";
+        name = Tt.area_station_medical.Text;
         icon_state = "medbay";
         ambience_index = "med";
         airlock_wires = typeof(datum_wires_airlock_medbay);
@@ -3446,7 +3447,7 @@ public partial class area_station_medical_abandoned : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:10
     public area_station_medical_abandoned()
     {
-        name = Dm.text("\\improper Abandoned Medbay");
+        name = Tt.area_station_medical_abandoned.Text;
         icon_state = "abandoned_medbay";
         sound_environment = 3;
         tacmap_color = "#484848";
@@ -3471,7 +3472,7 @@ public partial class area_station_medical_medbay_central : area_station_medical_
     // tg: code/game/area/areas/station/medical.dm:19
     public area_station_medical_medbay_central()
     {
-        name = "Medbay Central";
+        name = Tt.area_station_medical_medbay_central.Text;
         icon_state = "med_central";
     }
 }
@@ -3483,7 +3484,7 @@ public partial class area_station_medical_medbay_lobby : area_station_medical_me
     // tg: code/game/area/areas/station/medical.dm:27
     public area_station_medical_medbay_lobby()
     {
-        name = Dm.text("\\improper Medbay Lobby");
+        name = Tt.area_station_medical_medbay_lobby.Text;
         icon_state = "med_lobby";
     }
 }
@@ -3495,7 +3496,7 @@ public partial class area_station_medical_medbay_aft : area_station_medical_medb
     // tg: code/game/area/areas/station/medical.dm:31
     public area_station_medical_medbay_aft()
     {
-        name = "Medbay Aft";
+        name = Tt.area_station_medical_medbay_aft.Text;
         icon_state = "med_aft";
     }
 }
@@ -3507,7 +3508,7 @@ public partial class area_station_medical_lower : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:23
     public area_station_medical_lower()
     {
-        name = Dm.text("\\improper Lower Medbay");
+        name = Tt.area_station_medical_lower.Text;
         icon_state = "lower_med";
     }
 }
@@ -3519,7 +3520,7 @@ public partial class area_station_medical_storage : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:35
     public area_station_medical_storage()
     {
-        name = "Medbay Storage";
+        name = Tt.area_station_medical_storage.Text;
         icon_state = "med_storage";
     }
 }
@@ -3531,7 +3532,7 @@ public partial class area_station_medical_paramedic : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:39
     public area_station_medical_paramedic()
     {
-        name = "Paramedic Dispatch";
+        name = Tt.area_station_medical_paramedic.Text;
         icon_state = "paramedic";
     }
 }
@@ -3543,7 +3544,7 @@ public partial class area_station_medical_office : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:43
     public area_station_medical_office()
     {
-        name = Dm.text("\\improper Medical Office");
+        name = Tt.area_station_medical_office.Text;
         icon_state = "med_office";
     }
 }
@@ -3555,7 +3556,7 @@ public partial class area_station_medical_break_room : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:47
     public area_station_medical_break_room()
     {
-        name = Dm.text("\\improper Medical Break Room");
+        name = Tt.area_station_medical_break_room.Text;
         icon_state = "med_break";
     }
 }
@@ -3567,7 +3568,7 @@ public partial class area_station_medical_coldroom : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:51
     public area_station_medical_coldroom()
     {
-        name = Dm.text("\\improper Medical Cold Room");
+        name = Tt.area_station_medical_coldroom.Text;
         icon_state = "kitchen_cold";
     }
 }
@@ -3579,7 +3580,7 @@ public partial class area_station_medical_patients_rooms : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:55
     public area_station_medical_patients_rooms()
     {
-        name = Dm.text("\\improper Patients' Rooms");
+        name = Tt.area_station_medical_patients_rooms.Text;
         icon_state = "patients";
         sound_environment = 2;
     }
@@ -3592,7 +3593,7 @@ public partial class area_station_medical_patients_rooms_room_a : area_station_m
     // tg: code/game/area/areas/station/medical.dm:60
     public area_station_medical_patients_rooms_room_a()
     {
-        name = "Patient Room A";
+        name = Tt.area_station_medical_patients_rooms_room_a.Text;
         icon_state = "patients";
     }
 }
@@ -3604,7 +3605,7 @@ public partial class area_station_medical_patients_rooms_room_b : area_station_m
     // tg: code/game/area/areas/station/medical.dm:64
     public area_station_medical_patients_rooms_room_b()
     {
-        name = "Patient Room B";
+        name = Tt.area_station_medical_patients_rooms_room_b.Text;
         icon_state = "patients";
     }
 }
@@ -3616,7 +3617,7 @@ public partial class area_station_medical_virology : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:68
     public area_station_medical_virology()
     {
-        name = "Virology";
+        name = Tt.area_station_medical_virology.Text;
         icon_state = "virology";
         ambience_index = "viro";
     }
@@ -3629,7 +3630,7 @@ public partial class area_station_medical_virology_isolation : area_station_medi
     // tg: code/game/area/areas/station/medical.dm:73
     public area_station_medical_virology_isolation()
     {
-        name = "Virology Isolation";
+        name = Tt.area_station_medical_virology_isolation.Text;
         icon_state = "virology_isolation";
     }
 }
@@ -3641,7 +3642,7 @@ public partial class area_station_medical_morgue : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:77
     public area_station_medical_morgue()
     {
-        name = Dm.text("\\improper Morgue");
+        name = Tt.area_station_medical_morgue.Text;
         icon_state = "morgue";
         ambience_index = "spooky";
         sound_environment = 3;
@@ -3655,7 +3656,7 @@ public partial class area_station_medical_chemistry : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:83
     public area_station_medical_chemistry()
     {
-        name = "Chemistry";
+        name = Tt.area_station_medical_chemistry.Text;
         icon_state = "chem";
     }
 }
@@ -3667,7 +3668,7 @@ public partial class area_station_medical_chemistry_minisat : area_station_medic
     // tg: code/game/area/areas/station/medical.dm:87
     public area_station_medical_chemistry_minisat()
     {
-        name = "Chemistry Mini-Satellite";
+        name = Tt.area_station_medical_chemistry_minisat.Text;
     }
 }
 
@@ -3678,7 +3679,7 @@ public partial class area_station_medical_pharmacy : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:90
     public area_station_medical_pharmacy()
     {
-        name = Dm.text("\\improper Pharmacy");
+        name = Tt.area_station_medical_pharmacy.Text;
         icon_state = "pharmacy";
     }
 }
@@ -3690,7 +3691,7 @@ public partial class area_station_medical_chem_storage : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:94
     public area_station_medical_chem_storage()
     {
-        name = Dm.text("\\improper Chemical Storage");
+        name = Tt.area_station_medical_chem_storage.Text;
         icon_state = "chem_storage";
     }
 }
@@ -3702,7 +3703,7 @@ public partial class area_station_medical_surgery : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:98
     public area_station_medical_surgery()
     {
-        name = Dm.text("\\improper Operating Room");
+        name = Tt.area_station_medical_surgery.Text;
         icon_state = "surgery";
     }
 }
@@ -3714,7 +3715,7 @@ public partial class area_station_medical_surgery_fore : area_station_medical_su
     // tg: code/game/area/areas/station/medical.dm:102
     public area_station_medical_surgery_fore()
     {
-        name = Dm.text("\\improper Fore Operating Room");
+        name = Tt.area_station_medical_surgery_fore.Text;
         icon_state = "foresurgery";
     }
 }
@@ -3726,7 +3727,7 @@ public partial class area_station_medical_surgery_aft : area_station_medical_sur
     // tg: code/game/area/areas/station/medical.dm:106
     public area_station_medical_surgery_aft()
     {
-        name = Dm.text("\\improper Aft Operating Room");
+        name = Tt.area_station_medical_surgery_aft.Text;
         icon_state = "aftsurgery";
     }
 }
@@ -3738,7 +3739,7 @@ public partial class area_station_medical_surgery_theatre : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:110
     public area_station_medical_surgery_theatre()
     {
-        name = Dm.text("\\improper Grand Surgery Theatre");
+        name = Tt.area_station_medical_surgery_theatre.Text;
         icon_state = "surgerytheatre";
     }
 }
@@ -3750,7 +3751,7 @@ public partial class area_station_medical_cryo : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:114
     public area_station_medical_cryo()
     {
-        name = "Cryogenics";
+        name = Tt.area_station_medical_cryo.Text;
         icon_state = "cryo";
     }
 }
@@ -3762,7 +3763,7 @@ public partial class area_station_medical_exam_room : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:118
     public area_station_medical_exam_room()
     {
-        name = Dm.text("\\improper Exam Room");
+        name = Tt.area_station_medical_exam_room.Text;
         icon_state = "exam_room";
     }
 }
@@ -3774,7 +3775,7 @@ public partial class area_station_medical_treatment_center : area_station_medica
     // tg: code/game/area/areas/station/medical.dm:122
     public area_station_medical_treatment_center()
     {
-        name = Dm.text("\\improper Medbay Treatment Center");
+        name = Tt.area_station_medical_treatment_center.Text;
         icon_state = "exam_room";
     }
 }
@@ -3786,7 +3787,7 @@ public partial class area_station_medical_psychology : area_station_medical
     // tg: code/game/area/areas/station/medical.dm:126
     public area_station_medical_psychology()
     {
-        name = Dm.text("\\improper Psychology Office");
+        name = Tt.area_station_medical_psychology.Text;
         icon_state = "psychology";
         mood_bonus = 3;
         mood_message = "I feel at ease here.";
@@ -3807,7 +3808,7 @@ public partial class area_station_escapepodbay : area_station
     // tg: code/game/area/areas/station/misc.dm:21
     public area_station_escapepodbay()
     {
-        name = Dm.text("\\improper Pod Bay");
+        name = Tt.area_station_escapepodbay.Text;
         icon_state = "podbay";
     }
 }
@@ -3819,7 +3820,7 @@ public partial class area_station_asteroid : area_station
     // tg: code/game/area/areas/station/misc.dm:25
     public area_station_asteroid()
     {
-        name = Dm.text("\\improper Station Asteroid");
+        name = Tt.area_station_asteroid.Text;
         icon_state = "station_asteroid";
         always_unpowered = 1;
         power_environ = 0;
@@ -3840,7 +3841,7 @@ public partial class area_station_science : area_station
     // tg: code/game/area/areas/station/science.dm:2
     public area_station_science()
     {
-        name = Dm.text("\\improper Science Division");
+        name = Tt.area_station_science.Text;
         icon_state = "science";
         airlock_wires = typeof(datum_wires_airlock_science);
         sound_environment = 20;
@@ -3855,7 +3856,7 @@ public partial class area_station_science_lobby : area_station_science
     // tg: code/game/area/areas/station/science.dm:9
     public area_station_science_lobby()
     {
-        name = Dm.text("\\improper Science Lobby");
+        name = Tt.area_station_science_lobby.Text;
         icon_state = "science_lobby";
     }
 }
@@ -3867,7 +3868,7 @@ public partial class area_station_science_lower : area_station_science
     // tg: code/game/area/areas/station/science.dm:13
     public area_station_science_lower()
     {
-        name = Dm.text("\\improper Lower Science Division");
+        name = Tt.area_station_science_lower.Text;
         icon_state = "lower_science";
     }
 }
@@ -3879,7 +3880,7 @@ public partial class area_station_science_breakroom : area_station_science
     // tg: code/game/area/areas/station/science.dm:17
     public area_station_science_breakroom()
     {
-        name = Dm.text("\\improper Science Break Room");
+        name = Tt.area_station_science_breakroom.Text;
         icon_state = "science_breakroom";
     }
 }
@@ -3891,7 +3892,7 @@ public partial class area_station_science_lab : area_station_science
     // tg: code/game/area/areas/station/science.dm:21
     public area_station_science_lab()
     {
-        name = "Research and Development";
+        name = Tt.area_station_science_lab.Text;
         icon_state = "research";
     }
 }
@@ -3903,7 +3904,7 @@ public partial class area_station_science_xenobiology : area_station_science
     // tg: code/game/area/areas/station/science.dm:25
     public area_station_science_xenobiology()
     {
-        name = Dm.text("\\improper Xenobiology Lab");
+        name = Tt.area_station_science_xenobiology.Text;
         icon_state = "xenobio";
     }
 }
@@ -3915,7 +3916,7 @@ public partial class area_station_science_xenobiology_hallway : area_station_sci
     // tg: code/game/area/areas/station/science.dm:29
     public area_station_science_xenobiology_hallway()
     {
-        name = Dm.text("\\improper Xenobiology Hallway");
+        name = Tt.area_station_science_xenobiology_hallway.Text;
         icon_state = "xenobio_hall";
     }
 }
@@ -3927,7 +3928,7 @@ public partial class area_station_science_cytology : area_station_science
     // tg: code/game/area/areas/station/science.dm:33
     public area_station_science_cytology()
     {
-        name = Dm.text("\\improper Cytology Lab");
+        name = Tt.area_station_science_cytology.Text;
         icon_state = "cytology";
     }
 }
@@ -3939,7 +3940,7 @@ public partial class area_station_science_cubicle : area_station_science
     // tg: code/game/area/areas/station/science.dm:37
     public area_station_science_cubicle()
     {
-        name = Dm.text("\\improper Science Cubicles");
+        name = Tt.area_station_science_cubicle.Text;
         icon_state = "science";
         sound_environment = 4;
     }
@@ -3952,7 +3953,7 @@ public partial class area_station_science_genetics : area_station_science
     // tg: code/game/area/areas/station/science.dm:42
     public area_station_science_genetics()
     {
-        name = Dm.text("\\improper Genetics Lab");
+        name = Tt.area_station_science_genetics.Text;
         icon_state = "geneticssci";
     }
 }
@@ -3964,7 +3965,7 @@ public partial class area_station_science_server : area_station_science
     // tg: code/game/area/areas/station/science.dm:46
     public area_station_science_server()
     {
-        name = Dm.text("\\improper Research Division Server Room");
+        name = Tt.area_station_science_server.Text;
         icon_state = "server";
     }
 }
@@ -3976,7 +3977,7 @@ public partial class area_station_science_circuits : area_station_science
     // tg: code/game/area/areas/station/science.dm:50
     public area_station_science_circuits()
     {
-        name = Dm.text("\\improper Circuit Lab");
+        name = Tt.area_station_science_circuits.Text;
         icon_state = "cir_lab";
     }
 }
@@ -3988,7 +3989,7 @@ public partial class area_station_science_explab : area_station_science
     // tg: code/game/area/areas/station/science.dm:54
     public area_station_science_explab()
     {
-        name = Dm.text("\\improper Experimentation Lab");
+        name = Tt.area_station_science_explab.Text;
         icon_state = "exp_lab";
     }
 }
@@ -4000,7 +4001,7 @@ public partial class area_station_science_auxlab : area_station_science
     // tg: code/game/area/areas/station/science.dm:58
     public area_station_science_auxlab()
     {
-        name = Dm.text("\\improper Auxiliary Lab");
+        name = Tt.area_station_science_auxlab.Text;
         icon_state = "aux_lab";
     }
 }
@@ -4012,7 +4013,7 @@ public partial class area_station_science_auxlab_firing_range : area_station_sci
     // tg: code/game/area/areas/station/science.dm:62
     public area_station_science_auxlab_firing_range()
     {
-        name = Dm.text("\\improper Research Firing Range");
+        name = Tt.area_station_science_auxlab_firing_range.Text;
     }
 }
 
@@ -4023,7 +4024,7 @@ public partial class area_station_science_robotics : area_station_science
     // tg: code/game/area/areas/station/science.dm:65
     public area_station_science_robotics()
     {
-        name = "Robotics";
+        name = Tt.area_station_science_robotics.Text;
         icon_state = "robotics";
     }
 }
@@ -4035,7 +4036,7 @@ public partial class area_station_science_robotics_mechbay : area_station_scienc
     // tg: code/game/area/areas/station/science.dm:69
     public area_station_science_robotics_mechbay()
     {
-        name = Dm.text("\\improper Mech Bay");
+        name = Tt.area_station_science_robotics_mechbay.Text;
         icon_state = "mechbay";
     }
 }
@@ -4047,7 +4048,7 @@ public partial class area_station_science_robotics_lab : area_station_science_ro
     // tg: code/game/area/areas/station/science.dm:73
     public area_station_science_robotics_lab()
     {
-        name = Dm.text("\\improper Robotics Lab");
+        name = Tt.area_station_science_robotics_lab.Text;
         icon_state = "ass_line";
     }
 }
@@ -4059,7 +4060,7 @@ public partial class area_station_science_robotics_storage : area_station_scienc
     // tg: code/game/area/areas/station/science.dm:77
     public area_station_science_robotics_storage()
     {
-        name = Dm.text("\\improper Robotics Storage");
+        name = Tt.area_station_science_robotics_storage.Text;
         icon_state = "ass_line";
     }
 }
@@ -4071,7 +4072,7 @@ public partial class area_station_science_robotics_augments : area_station_scien
     // tg: code/game/area/areas/station/science.dm:81
     public area_station_science_robotics_augments()
     {
-        name = Dm.text("\\improper Augmentation Theater");
+        name = Tt.area_station_science_robotics_augments.Text;
         icon_state = "robotics";
         sound_environment = 5;
     }
@@ -4084,7 +4085,7 @@ public partial class area_station_science_research : area_station_science
     // tg: code/game/area/areas/station/science.dm:86
     public area_station_science_research()
     {
-        name = Dm.text("\\improper Research Division");
+        name = Tt.area_station_science_research.Text;
         icon_state = "science";
     }
 }
@@ -4096,7 +4097,7 @@ public partial class area_station_science_research_abandoned : area_station_scie
     // tg: code/game/area/areas/station/science.dm:90
     public area_station_science_research_abandoned()
     {
-        name = Dm.text("\\improper Abandoned Research Lab");
+        name = Tt.area_station_science_research_abandoned.Text;
         icon_state = "abandoned_sci";
         sound_environment = 3;
     }
@@ -4109,7 +4110,7 @@ public partial class area_station_science_zoo : area_station_science
     // tg: code/game/area/areas/station/science.dm:95
     public area_station_science_zoo()
     {
-        name = Dm.text("\\improper Science Public Zoo");
+        name = Tt.area_station_science_zoo.Text;
         icon_state = "cytology";
     }
 }
@@ -4121,7 +4122,7 @@ public partial class area_station_science_ordnance : area_station_science
     // tg: code/game/area/areas/station/science.dm:104
     public area_station_science_ordnance()
     {
-        name = Dm.text("\\improper Ordnance Lab");
+        name = Tt.area_station_science_ordnance.Text;
         icon_state = "ord_main";
     }
 }
@@ -4133,7 +4134,7 @@ public partial class area_station_science_ordnance_office : area_station_science
     // tg: code/game/area/areas/station/science.dm:108
     public area_station_science_ordnance_office()
     {
-        name = Dm.text("\\improper Ordnance Office");
+        name = Tt.area_station_science_ordnance_office.Text;
         icon_state = "ord_office";
     }
 }
@@ -4145,7 +4146,7 @@ public partial class area_station_science_ordnance_storage : area_station_scienc
     // tg: code/game/area/areas/station/science.dm:112
     public area_station_science_ordnance_storage()
     {
-        name = Dm.text("\\improper Ordnance Storage");
+        name = Tt.area_station_science_ordnance_storage.Text;
         icon_state = "ord_storage";
     }
 }
@@ -4157,7 +4158,7 @@ public partial class area_station_science_ordnance_burnchamber : area_station_sc
     // tg: code/game/area/areas/station/science.dm:116
     public area_station_science_ordnance_burnchamber()
     {
-        name = Dm.text("\\improper Ordnance Burn Chamber");
+        name = Tt.area_station_science_ordnance_burnchamber.Text;
         icon_state = "ord_burn";
         area_flags = 130;
     }
@@ -4170,7 +4171,7 @@ public partial class area_station_science_ordnance_freezerchamber : area_station
     // tg: code/game/area/areas/station/science.dm:121
     public area_station_science_ordnance_freezerchamber()
     {
-        name = Dm.text("\\improper Ordnance Freezer Chamber");
+        name = Tt.area_station_science_ordnance_freezerchamber.Text;
         icon_state = "ord_freeze";
         area_flags = 130;
     }
@@ -4183,7 +4184,7 @@ public partial class area_station_science_ordnance_testlab : area_station_scienc
     // tg: code/game/area/areas/station/science.dm:127
     public area_station_science_ordnance_testlab()
     {
-        name = Dm.text("\\improper Ordnance Testing Lab");
+        name = Tt.area_station_science_ordnance_testlab.Text;
         icon_state = "ord_test";
         area_flags = 130;
     }
@@ -4196,7 +4197,7 @@ public partial class area_station_science_ordnance_bomb : area_station_science_o
     // tg: code/game/area/areas/station/science.dm:132
     public area_station_science_ordnance_bomb()
     {
-        name = Dm.text("\\improper Ordnance Bomb Site");
+        name = Tt.area_station_science_ordnance_bomb.Text;
         icon_state = "ord_boom";
         area_flags = 16514;
         skip_minimap_rendering = 1;
@@ -4221,7 +4222,7 @@ public partial class area_station_security : area_station
     // tg: code/game/area/areas/station/security.dm:4
     public area_station_security()
     {
-        name = "Security";
+        name = Tt.area_station_security.Text;
         icon_state = "security";
         ambience_index = "danger";
         airlock_wires = typeof(datum_wires_airlock_security);
@@ -4237,7 +4238,7 @@ public partial class area_station_security_office : area_station_security
     // tg: code/game/area/areas/station/security.dm:12
     public area_station_security_office()
     {
-        name = Dm.text("\\improper Security Office");
+        name = Tt.area_station_security_office.Text;
         icon_state = "security";
     }
 }
@@ -4249,7 +4250,7 @@ public partial class area_station_security_breakroom : area_station_security
     // tg: code/game/area/areas/station/security.dm:16
     public area_station_security_breakroom()
     {
-        name = Dm.text("\\improper Security Break Room");
+        name = Tt.area_station_security_breakroom.Text;
         icon_state = "brig";
     }
 }
@@ -4261,7 +4262,7 @@ public partial class area_station_security_tram : area_station_security
     // tg: code/game/area/areas/station/security.dm:20
     public area_station_security_tram()
     {
-        name = Dm.text("\\improper Security Transfer Tram");
+        name = Tt.area_station_security_tram.Text;
         icon_state = "security";
     }
 }
@@ -4273,7 +4274,7 @@ public partial class area_station_security_lockers : area_station_security
     // tg: code/game/area/areas/station/security.dm:24
     public area_station_security_lockers()
     {
-        name = Dm.text("\\improper Security Locker Room");
+        name = Tt.area_station_security_lockers.Text;
         icon_state = "securitylockerroom";
     }
 }
@@ -4285,7 +4286,7 @@ public partial class area_station_security_brig : area_station_security
     // tg: code/game/area/areas/station/security.dm:28
     public area_station_security_brig()
     {
-        name = Dm.text("\\improper Brig");
+        name = Tt.area_station_security_brig.Text;
         icon_state = "brig";
     }
 }
@@ -4297,7 +4298,7 @@ public partial class area_station_security_brig_upper : area_station_security_br
     // tg: code/game/area/areas/station/security.dm:40
     public area_station_security_brig_upper()
     {
-        name = Dm.text("\\improper Brig Overlook");
+        name = Tt.area_station_security_brig_upper.Text;
         icon_state = "upperbrig";
     }
 }
@@ -4309,7 +4310,7 @@ public partial class area_station_security_brig_lower : area_station_security_br
     // tg: code/game/area/areas/station/security.dm:44
     public area_station_security_brig_lower()
     {
-        name = Dm.text("\\improper Lower Brig");
+        name = Tt.area_station_security_brig_lower.Text;
         icon_state = "lower_brig";
     }
 }
@@ -4321,7 +4322,7 @@ public partial class area_station_security_brig_entrance : area_station_security
     // tg: code/game/area/areas/station/security.dm:48
     public area_station_security_brig_entrance()
     {
-        name = Dm.text("\\improper Brig Entrance");
+        name = Tt.area_station_security_brig_entrance.Text;
         icon_state = "brigentry";
     }
 }
@@ -4333,7 +4334,7 @@ public partial class area_station_security_holding_cell : area_station_security
     // tg: code/game/area/areas/station/security.dm:32
     public area_station_security_holding_cell()
     {
-        name = Dm.text("\\improper Holding Cell");
+        name = Tt.area_station_security_holding_cell.Text;
         icon_state = "holding_cell";
     }
 }
@@ -4345,7 +4346,7 @@ public partial class area_station_security_medical : area_station_security
     // tg: code/game/area/areas/station/security.dm:36
     public area_station_security_medical()
     {
-        name = Dm.text("\\improper Security Medical");
+        name = Tt.area_station_security_medical.Text;
         icon_state = "security_medical";
     }
 }
@@ -4357,7 +4358,7 @@ public partial class area_station_security_courtroom : area_station_security
     // tg: code/game/area/areas/station/security.dm:52
     public area_station_security_courtroom()
     {
-        name = Dm.text("\\improper Courtroom");
+        name = Tt.area_station_security_courtroom.Text;
         icon_state = "courtroom";
         sound_environment = 18;
     }
@@ -4370,7 +4371,7 @@ public partial class area_station_security_courtroom_holding : area_station_secu
     // tg: code/game/area/areas/station/security.dm:57
     public area_station_security_courtroom_holding()
     {
-        name = Dm.text("\\improper Courtroom Prisoner Holding Room");
+        name = Tt.area_station_security_courtroom_holding.Text;
     }
 }
 
@@ -4381,7 +4382,7 @@ public partial class area_station_security_processing : area_station_security
     // tg: code/game/area/areas/station/security.dm:60
     public area_station_security_processing()
     {
-        name = Dm.text("\\improper Labor Shuttle Dock");
+        name = Tt.area_station_security_processing.Text;
         icon_state = "sec_labor_processing";
     }
 }
@@ -4393,7 +4394,7 @@ public partial class area_station_security_processing_cremation : area_station_s
     // tg: code/game/area/areas/station/security.dm:64
     public area_station_security_processing_cremation()
     {
-        name = Dm.text("\\improper Security Crematorium");
+        name = Tt.area_station_security_processing_cremation.Text;
         icon_state = "sec_cremation";
         sound_environment = 3;
     }
@@ -4406,7 +4407,7 @@ public partial class area_station_security_interrogation : area_station_security
     // tg: code/game/area/areas/station/security.dm:69
     public area_station_security_interrogation()
     {
-        name = Dm.text("\\improper Interrogation Room");
+        name = Tt.area_station_security_interrogation.Text;
         icon_state = "interrogation";
         sound_environment = 3;
     }
@@ -4419,7 +4420,7 @@ public partial class area_station_security_warden : area_station_security
     // tg: code/game/area/areas/station/security.dm:74
     public area_station_security_warden()
     {
-        name = "Brig Control";
+        name = Tt.area_station_security_warden.Text;
         icon_state = "warden";
         sound_environment = 2;
     }
@@ -4432,7 +4433,7 @@ public partial class area_station_security_evidence : area_station_security
     // tg: code/game/area/areas/station/security.dm:79
     public area_station_security_evidence()
     {
-        name = "Evidence Storage";
+        name = Tt.area_station_security_evidence.Text;
         icon_state = "evidence";
         sound_environment = 3;
     }
@@ -4445,7 +4446,7 @@ public partial class area_station_security_armory : area_station_security
     // tg: code/game/area/areas/station/security.dm:84
     public area_station_security_armory()
     {
-        name = Dm.text("\\improper Armory");
+        name = Tt.area_station_security_armory.Text;
         icon_state = "armory";
         ambience_index = "danger";
         motion_monitored = 1;
@@ -4459,7 +4460,7 @@ public partial class area_station_security_armory_upper : area_station_security_
     // tg: code/game/area/areas/station/security.dm:90
     public area_station_security_armory_upper()
     {
-        name = "Upper Armory";
+        name = Tt.area_station_security_armory_upper.Text;
     }
 }
 
@@ -4470,7 +4471,7 @@ public partial class area_station_security_detectives_office : area_station_secu
     // tg: code/game/area/areas/station/security.dm:93
     public area_station_security_detectives_office()
     {
-        name = Dm.text("\\improper Detective's Office");
+        name = Tt.area_station_security_detectives_office.Text;
         icon_state = "detective";
     }
 
@@ -4489,7 +4490,7 @@ public partial class area_station_security_detectives_office_private_investigato
     // tg: code/game/area/areas/station/security.dm:101
     public area_station_security_detectives_office_private_investigators_office()
     {
-        name = Dm.text("\\improper Private Investigator's Office");
+        name = Tt.area_station_security_detectives_office_private_investigators_office.Text;
         icon_state = "investigate_office";
         sound_environment = 2;
     }
@@ -4502,7 +4503,7 @@ public partial class area_station_security_range : area_station_security
     // tg: code/game/area/areas/station/security.dm:106
     public area_station_security_range()
     {
-        name = Dm.text("\\improper Firing Range");
+        name = Tt.area_station_security_range.Text;
         icon_state = "firingrange";
     }
 }
@@ -4514,7 +4515,7 @@ public partial class area_station_security_eva : area_station_security
     // tg: code/game/area/areas/station/security.dm:110
     public area_station_security_eva()
     {
-        name = Dm.text("\\improper Security EVA");
+        name = Tt.area_station_security_eva.Text;
         icon_state = "sec_eva";
     }
 }
@@ -4537,7 +4538,7 @@ public partial class area_station_security_execution_transfer : area_station_sec
     // tg: code/game/area/areas/station/security.dm:117
     public area_station_security_execution_transfer()
     {
-        name = Dm.text("\\improper Transfer Centre");
+        name = Tt.area_station_security_execution_transfer.Text;
         icon_state = "sec_processing";
     }
 }
@@ -4549,7 +4550,7 @@ public partial class area_station_security_execution_education : area_station_se
     // tg: code/game/area/areas/station/security.dm:121
     public area_station_security_execution_education()
     {
-        name = Dm.text("\\improper Prisoner Education Chamber");
+        name = Tt.area_station_security_execution_education.Text;
     }
 }
 
@@ -4560,7 +4561,7 @@ public partial class area_station_security_mechbay : area_station_security
     // tg: code/game/area/areas/station/security.dm:124
     public area_station_security_mechbay()
     {
-        name = "Security Mechbay";
+        name = Tt.area_station_security_mechbay.Text;
         icon_state = "sec_mechbay";
     }
 }
@@ -4572,7 +4573,7 @@ public partial class area_station_security_checkpoint : area_station_security
     // tg: code/game/area/areas/station/security.dm:132
     public area_station_security_checkpoint()
     {
-        name = Dm.text("\\improper Security Checkpoint");
+        name = Tt.area_station_security_checkpoint.Text;
         icon_state = "checkpoint";
     }
 }
@@ -4584,7 +4585,7 @@ public partial class area_station_security_checkpoint_escape : area_station_secu
     // tg: code/game/area/areas/station/security.dm:136
     public area_station_security_checkpoint_escape()
     {
-        name = Dm.text("\\improper Departures Security Checkpoint");
+        name = Tt.area_station_security_checkpoint_escape.Text;
         icon_state = "checkpoint_esc";
     }
 }
@@ -4596,7 +4597,7 @@ public partial class area_station_security_checkpoint_arrivals : area_station_se
     // tg: code/game/area/areas/station/security.dm:140
     public area_station_security_checkpoint_arrivals()
     {
-        name = Dm.text("\\improper Arrivals Security Checkpoint");
+        name = Tt.area_station_security_checkpoint_arrivals.Text;
         icon_state = "checkpoint_arr";
     }
 }
@@ -4608,7 +4609,7 @@ public partial class area_station_security_checkpoint_supply : area_station_secu
     // tg: code/game/area/areas/station/security.dm:144
     public area_station_security_checkpoint_supply()
     {
-        name = "Security Post - Cargo Bay";
+        name = Tt.area_station_security_checkpoint_supply.Text;
         icon_state = "checkpoint_supp";
     }
 }
@@ -4620,7 +4621,7 @@ public partial class area_station_security_checkpoint_engineering : area_station
     // tg: code/game/area/areas/station/security.dm:148
     public area_station_security_checkpoint_engineering()
     {
-        name = "Security Post - Engineering";
+        name = Tt.area_station_security_checkpoint_engineering.Text;
         icon_state = "checkpoint_engi";
     }
 }
@@ -4632,7 +4633,7 @@ public partial class area_station_security_checkpoint_medical : area_station_sec
     // tg: code/game/area/areas/station/security.dm:152
     public area_station_security_checkpoint_medical()
     {
-        name = "Security Post - Medbay";
+        name = Tt.area_station_security_checkpoint_medical.Text;
         icon_state = "checkpoint_med";
     }
 }
@@ -4644,7 +4645,7 @@ public partial class area_station_security_checkpoint_medical_medsci : area_stat
     // tg: code/game/area/areas/station/security.dm:156
     public area_station_security_checkpoint_medical_medsci()
     {
-        name = "Security Post - Medsci";
+        name = Tt.area_station_security_checkpoint_medical_medsci.Text;
     }
 }
 
@@ -4655,7 +4656,7 @@ public partial class area_station_security_checkpoint_science : area_station_sec
     // tg: code/game/area/areas/station/security.dm:159
     public area_station_security_checkpoint_science()
     {
-        name = "Security Post - Science";
+        name = Tt.area_station_security_checkpoint_science.Text;
         icon_state = "checkpoint_sci";
     }
 }
@@ -4667,7 +4668,7 @@ public partial class area_station_security_checkpoint_science_research : area_st
     // tg: code/game/area/areas/station/security.dm:163
     public area_station_security_checkpoint_science_research()
     {
-        name = "Security Post - Research Division";
+        name = Tt.area_station_security_checkpoint_science_research.Text;
         icon_state = "checkpoint_res";
     }
 }
@@ -4679,7 +4680,7 @@ public partial class area_station_security_checkpoint_customs : area_station_sec
     // tg: code/game/area/areas/station/security.dm:167
     public area_station_security_checkpoint_customs()
     {
-        name = "Customs";
+        name = Tt.area_station_security_checkpoint_customs.Text;
         icon_state = "customs_point";
     }
 }
@@ -4691,7 +4692,7 @@ public partial class area_station_security_checkpoint_customs_auxiliary : area_s
     // tg: code/game/area/areas/station/security.dm:171
     public area_station_security_checkpoint_customs_auxiliary()
     {
-        name = "Auxiliary Customs";
+        name = Tt.area_station_security_checkpoint_customs_auxiliary.Text;
         icon_state = "customs_point_aux";
     }
 }
@@ -4703,7 +4704,7 @@ public partial class area_station_security_checkpoint_customs_fore : area_statio
     // tg: code/game/area/areas/station/security.dm:175
     public area_station_security_checkpoint_customs_fore()
     {
-        name = "Fore Customs";
+        name = Tt.area_station_security_checkpoint_customs_fore.Text;
         icon_state = "customs_point_fore";
     }
 }
@@ -4715,7 +4716,7 @@ public partial class area_station_security_checkpoint_customs_aft : area_station
     // tg: code/game/area/areas/station/security.dm:179
     public area_station_security_checkpoint_customs_aft()
     {
-        name = "Aft Customs";
+        name = Tt.area_station_security_checkpoint_customs_aft.Text;
         icon_state = "customs_point_aft";
     }
 }
@@ -4727,7 +4728,7 @@ public partial class area_station_security_checkpoint_first : area_station_secur
     // tg: code/game/area/areas/station/security.dm:183
     public area_station_security_checkpoint_first()
     {
-        name = "Security Post - First Floor";
+        name = Tt.area_station_security_checkpoint_first.Text;
         icon_state = "checkpoint_1";
     }
 }
@@ -4739,7 +4740,7 @@ public partial class area_station_security_checkpoint_second : area_station_secu
     // tg: code/game/area/areas/station/security.dm:187
     public area_station_security_checkpoint_second()
     {
-        name = "Security Post - Second Floor";
+        name = Tt.area_station_security_checkpoint_second.Text;
         icon_state = "checkpoint_2";
     }
 }
@@ -4751,7 +4752,7 @@ public partial class area_station_security_checkpoint_third : area_station_secur
     // tg: code/game/area/areas/station/security.dm:191
     public area_station_security_checkpoint_third()
     {
-        name = "Security Post - Third Floor";
+        name = Tt.area_station_security_checkpoint_third.Text;
         icon_state = "checkpoint_3";
     }
 }
@@ -4763,7 +4764,7 @@ public partial class area_station_security_prison : area_station_security
     // tg: code/game/area/areas/station/security.dm:196
     public area_station_security_prison()
     {
-        name = Dm.text("\\improper Prison Wing");
+        name = Tt.area_station_security_prison.Text;
         icon_state = "sec_prison";
         area_flags = 163;
     }
@@ -4776,7 +4777,7 @@ public partial class area_station_security_prison_toilet : area_station_security
     // tg: code/game/area/areas/station/security.dm:202
     public area_station_security_prison_toilet()
     {
-        name = Dm.text("\\improper Prison Toilet");
+        name = Tt.area_station_security_prison_toilet.Text;
         icon_state = "sec_prison_safe";
     }
 }
@@ -4788,7 +4789,7 @@ public partial class area_station_security_prison_safe : area_station_security_p
     // tg: code/game/area/areas/station/security.dm:207
     public area_station_security_prison_safe()
     {
-        name = Dm.text("\\improper Prison Wing Cells");
+        name = Tt.area_station_security_prison_safe.Text;
         icon_state = "sec_prison_safe";
     }
 }
@@ -4800,7 +4801,7 @@ public partial class area_station_security_prison_upper : area_station_security_
     // tg: code/game/area/areas/station/security.dm:211
     public area_station_security_prison_upper()
     {
-        name = Dm.text("\\improper Upper Prison Wing");
+        name = Tt.area_station_security_prison_upper.Text;
         icon_state = "prison_upper";
     }
 }
@@ -4812,7 +4813,7 @@ public partial class area_station_security_prison_visit : area_station_security_
     // tg: code/game/area/areas/station/security.dm:215
     public area_station_security_prison_visit()
     {
-        name = Dm.text("\\improper Prison Visitation Area");
+        name = Tt.area_station_security_prison_visit.Text;
         icon_state = "prison_visit";
     }
 }
@@ -4824,7 +4825,7 @@ public partial class area_station_security_prison_rec : area_station_security_pr
     // tg: code/game/area/areas/station/security.dm:219
     public area_station_security_prison_rec()
     {
-        name = Dm.text("\\improper Prison Rec Room");
+        name = Tt.area_station_security_prison_rec.Text;
         icon_state = "prison_rec";
     }
 }
@@ -4836,7 +4837,7 @@ public partial class area_station_security_prison_mess : area_station_security_p
     // tg: code/game/area/areas/station/security.dm:223
     public area_station_security_prison_mess()
     {
-        name = Dm.text("\\improper Prison Mess Hall");
+        name = Tt.area_station_security_prison_mess.Text;
         icon_state = "prison_mess";
     }
 }
@@ -4848,7 +4849,7 @@ public partial class area_station_security_prison_work : area_station_security_p
     // tg: code/game/area/areas/station/security.dm:227
     public area_station_security_prison_work()
     {
-        name = Dm.text("\\improper Prison Work Room");
+        name = Tt.area_station_security_prison_work.Text;
         icon_state = "prison_work";
     }
 }
@@ -4860,7 +4861,7 @@ public partial class area_station_security_prison_shower : area_station_security
     // tg: code/game/area/areas/station/security.dm:231
     public area_station_security_prison_shower()
     {
-        name = Dm.text("\\improper Prison Shower");
+        name = Tt.area_station_security_prison_shower.Text;
         icon_state = "prison_shower";
     }
 }
@@ -4872,7 +4873,7 @@ public partial class area_station_security_prison_workout : area_station_securit
     // tg: code/game/area/areas/station/security.dm:235
     public area_station_security_prison_workout()
     {
-        name = Dm.text("\\improper Prison Gym");
+        name = Tt.area_station_security_prison_workout.Text;
         icon_state = "prison_workout";
     }
 }
@@ -4884,7 +4885,7 @@ public partial class area_station_security_prison_garden : area_station_security
     // tg: code/game/area/areas/station/security.dm:239
     public area_station_security_prison_garden()
     {
-        name = Dm.text("\\improper Prison Garden");
+        name = Tt.area_station_security_prison_garden.Text;
         icon_state = "prison_garden";
     }
 }
@@ -4908,7 +4909,7 @@ public partial class area_station_service_cafeteria : area_station_service
     // tg: code/game/area/areas/station/service.dm:10
     public area_station_service_cafeteria()
     {
-        name = Dm.text("\\improper Cafeteria");
+        name = Tt.area_station_service_cafeteria.Text;
         icon_state = "cafeteria";
     }
 }
@@ -4920,7 +4921,7 @@ public partial class area_station_service_minibar : area_station_service
     // tg: code/game/area/areas/station/service.dm:14
     public area_station_service_minibar()
     {
-        name = Dm.text("\\improper Mini Bar");
+        name = Tt.area_station_service_minibar.Text;
         icon_state = "minibar";
     }
 }
@@ -4932,7 +4933,7 @@ public partial class area_station_service_kitchen : area_station_service
     // tg: code/game/area/areas/station/service.dm:18
     public area_station_service_kitchen()
     {
-        name = Dm.text("\\improper Kitchen");
+        name = Tt.area_station_service_kitchen.Text;
         icon_state = "kitchen";
     }
 }
@@ -4944,7 +4945,7 @@ public partial class area_station_service_kitchen_coldroom : area_station_servic
     // tg: code/game/area/areas/station/service.dm:22
     public area_station_service_kitchen_coldroom()
     {
-        name = Dm.text("\\improper Kitchen Cold Room");
+        name = Tt.area_station_service_kitchen_coldroom.Text;
         icon_state = "kitchen_cold";
         sound_environment = 3;
     }
@@ -4957,7 +4958,7 @@ public partial class area_station_service_kitchen_diner : area_station_service_k
     // tg: code/game/area/areas/station/service.dm:27
     public area_station_service_kitchen_diner()
     {
-        name = Dm.text("\\improper Diner");
+        name = Tt.area_station_service_kitchen_diner.Text;
         icon_state = "diner";
     }
 }
@@ -4969,7 +4970,7 @@ public partial class area_station_service_kitchen_kitchen_backroom : area_statio
     // tg: code/game/area/areas/station/service.dm:31
     public area_station_service_kitchen_kitchen_backroom()
     {
-        name = Dm.text("\\improper Kitchen Backroom");
+        name = Tt.area_station_service_kitchen_kitchen_backroom.Text;
         icon_state = "kitchen_backroom";
     }
 }
@@ -4981,7 +4982,7 @@ public partial class area_station_service_kitchen_abandoned : area_station_servi
     // tg: code/game/area/areas/station/service.dm:206
     public area_station_service_kitchen_abandoned()
     {
-        name = Dm.text("\\improper Abandoned Kitchen");
+        name = Tt.area_station_service_kitchen_abandoned.Text;
         icon_state = "abandoned_kitchen";
         tacmap_color = "#484848";
     }
@@ -4994,7 +4995,7 @@ public partial class area_station_service_bar
     // tg: code/game/area/areas/station/service.dm:35
     public area_station_service_bar()
     {
-        name = Dm.text("\\improper Bar");
+        name = Tt.area_station_service_bar.Text;
         icon_state = "bar";
         mood_bonus = 5;
         mood_message = "I love being in the bar!";
@@ -5011,7 +5012,7 @@ public partial class area_station_service_bar_atrium : area_station_service_bar
     // tg: code/game/area/areas/station/service.dm:48
     public area_station_service_bar_atrium()
     {
-        name = Dm.text("\\improper Atrium");
+        name = Tt.area_station_service_bar_atrium.Text;
         icon_state = "bar";
         sound_environment = 16;
     }
@@ -5024,7 +5025,7 @@ public partial class area_station_service_bar_backroom : area_station_service_ba
     // tg: code/game/area/areas/station/service.dm:53
     public area_station_service_bar_backroom()
     {
-        name = Dm.text("\\improper Bar Backroom");
+        name = Tt.area_station_service_bar_backroom.Text;
         icon_state = "bar_backroom";
     }
 }
@@ -5036,7 +5037,7 @@ public partial class area_station_service_theater : area_station_service
     // tg: code/game/area/areas/station/service.dm:61
     public area_station_service_theater()
     {
-        name = Dm.text("\\improper Theater");
+        name = Tt.area_station_service_theater.Text;
         icon_state = "theatre";
         sound_environment = 16;
     }
@@ -5049,7 +5050,7 @@ public partial class area_station_service_theater_abandoned : area_station_servi
     // tg: code/game/area/areas/station/service.dm:226
     public area_station_service_theater_abandoned()
     {
-        name = Dm.text("\\improper Abandoned Theater");
+        name = Tt.area_station_service_theater_abandoned.Text;
         icon_state = "abandoned_theatre";
         tacmap_color = "#484848";
     }
@@ -5062,7 +5063,7 @@ public partial class area_station_service_theater_dressing : area_station_servic
     // tg: code/game/area/areas/station/service.dm:66
     public area_station_service_theater_dressing()
     {
-        name = Dm.text("\\improper Theater Dressing Room");
+        name = Tt.area_station_service_theater_dressing.Text;
         icon_state = "theatre_dressing";
         sound_environment = 2;
     }
@@ -5075,7 +5076,7 @@ public partial class area_station_service_greenroom : area_station_service
     // tg: code/game/area/areas/station/service.dm:71
     public area_station_service_greenroom()
     {
-        name = Dm.text("\\improper Greenroom");
+        name = Tt.area_station_service_greenroom.Text;
         icon_state = "theatre_green";
         sound_environment = 2;
     }
@@ -5088,7 +5089,7 @@ public partial class area_station_service_library : area_station_service
     // tg: code/game/area/areas/station/service.dm:76
     public area_station_service_library()
     {
-        name = Dm.text("\\improper Library");
+        name = Tt.area_station_service_library.Text;
         icon_state = "library";
         mood_bonus = 5;
         mood_message = "I love being in the library!";
@@ -5105,7 +5106,7 @@ public partial class area_station_service_library_garden : area_station_service_
     // tg: code/game/area/areas/station/service.dm:85
     public area_station_service_library_garden()
     {
-        name = Dm.text("\\improper Library Garden");
+        name = Tt.area_station_service_library_garden.Text;
         icon_state = "library_garden";
     }
 }
@@ -5117,7 +5118,7 @@ public partial class area_station_service_library_lounge : area_station_service_
     // tg: code/game/area/areas/station/service.dm:89
     public area_station_service_library_lounge()
     {
-        name = Dm.text("\\improper Library Lounge");
+        name = Tt.area_station_service_library_lounge.Text;
         icon_state = "library_lounge";
         sound_environment = 2;
     }
@@ -5130,7 +5131,7 @@ public partial class area_station_service_library_artgallery : area_station_serv
     // tg: code/game/area/areas/station/service.dm:94
     public area_station_service_library_artgallery()
     {
-        name = Dm.text("\\improper Art Gallery");
+        name = Tt.area_station_service_library_artgallery.Text;
         icon_state = "library_gallery";
     }
 }
@@ -5142,7 +5143,7 @@ public partial class area_station_service_library_private : area_station_service
     // tg: code/game/area/areas/station/service.dm:98
     public area_station_service_library_private()
     {
-        name = Dm.text("\\improper Library Private Study");
+        name = Tt.area_station_service_library_private.Text;
         icon_state = "library_gallery_private";
     }
 }
@@ -5154,7 +5155,7 @@ public partial class area_station_service_library_upper : area_station_service_l
     // tg: code/game/area/areas/station/service.dm:102
     public area_station_service_library_upper()
     {
-        name = Dm.text("\\improper Library Upper Floor");
+        name = Tt.area_station_service_library_upper.Text;
         icon_state = "library";
     }
 }
@@ -5166,7 +5167,7 @@ public partial class area_station_service_library_printer : area_station_service
     // tg: code/game/area/areas/station/service.dm:106
     public area_station_service_library_printer()
     {
-        name = Dm.text("\\improper Library Printer Room");
+        name = Tt.area_station_service_library_printer.Text;
         icon_state = "library";
     }
 }
@@ -5178,7 +5179,7 @@ public partial class area_station_service_library_abandoned : area_station_servi
     // tg: code/game/area/areas/station/service.dm:231
     public area_station_service_library_abandoned()
     {
-        name = Dm.text("\\improper Abandoned Library");
+        name = Tt.area_station_service_library_abandoned.Text;
         icon_state = "abandoned_library";
         tacmap_color = "#484848";
     }
@@ -5191,7 +5192,7 @@ public partial class area_station_service_chapel : area_station_service
     // tg: code/game/area/areas/station/service.dm:114
     public area_station_service_chapel()
     {
-        name = Dm.text("\\improper Chapel");
+        name = Tt.area_station_service_chapel.Text;
         icon_state = "chapel";
         mood_bonus = 4;
         mood_message = "Being in the chapel brings me peace.";
@@ -5209,7 +5210,7 @@ public partial class area_station_service_chapel_monastery : area_station_servic
     // tg: code/game/area/areas/station/service.dm:124
     public area_station_service_chapel_monastery()
     {
-        name = Dm.text("\\improper Monastery");
+        name = Tt.area_station_service_chapel_monastery.Text;
     }
 }
 
@@ -5220,7 +5221,7 @@ public partial class area_station_service_chapel_office : area_station_service_c
     // tg: code/game/area/areas/station/service.dm:127
     public area_station_service_chapel_office()
     {
-        name = Dm.text("\\improper Chapel Office");
+        name = Tt.area_station_service_chapel_office.Text;
         icon_state = "chapeloffice";
     }
 }
@@ -5232,7 +5233,7 @@ public partial class area_station_service_chapel_asteroid : area_station_service
     // tg: code/game/area/areas/station/service.dm:131
     public area_station_service_chapel_asteroid()
     {
-        name = Dm.text("\\improper Chapel Asteroid");
+        name = Tt.area_station_service_chapel_asteroid.Text;
         icon_state = "explored";
         sound_environment = 8;
     }
@@ -5245,7 +5246,7 @@ public partial class area_station_service_chapel_asteroid_monastery : area_stati
     // tg: code/game/area/areas/station/service.dm:136
     public area_station_service_chapel_asteroid_monastery()
     {
-        name = Dm.text("\\improper Monastery Asteroid");
+        name = Tt.area_station_service_chapel_asteroid_monastery.Text;
     }
 }
 
@@ -5256,7 +5257,7 @@ public partial class area_station_service_chapel_dock : area_station_service_cha
     // tg: code/game/area/areas/station/service.dm:139
     public area_station_service_chapel_dock()
     {
-        name = Dm.text("\\improper Chapel Dock");
+        name = Tt.area_station_service_chapel_dock.Text;
         icon_state = "construction";
     }
 }
@@ -5268,7 +5269,7 @@ public partial class area_station_service_chapel_storage : area_station_service_
     // tg: code/game/area/areas/station/service.dm:143
     public area_station_service_chapel_storage()
     {
-        name = Dm.text("\\improper Chapel Storage");
+        name = Tt.area_station_service_chapel_storage.Text;
         icon_state = "chapelstorage";
     }
 }
@@ -5280,7 +5281,7 @@ public partial class area_station_service_chapel_funeral : area_station_service_
     // tg: code/game/area/areas/station/service.dm:147
     public area_station_service_chapel_funeral()
     {
-        name = Dm.text("\\improper Chapel Funeral Room");
+        name = Tt.area_station_service_chapel_funeral.Text;
         icon_state = "chapelfuneral";
     }
 }
@@ -5292,7 +5293,7 @@ public partial class area_station_service_hydroponics : area_station_service
     // tg: code/game/area/areas/station/service.dm:159
     public area_station_service_hydroponics()
     {
-        name = "Hydroponics";
+        name = Tt.area_station_service_hydroponics.Text;
         icon_state = "hydro";
         airlock_wires = typeof(datum_wires_airlock_service);
         sound_environment = 20;
@@ -5306,7 +5307,7 @@ public partial class area_station_service_hydroponics_garden : area_station_serv
     // tg: code/game/area/areas/station/service.dm:169
     public area_station_service_hydroponics_garden()
     {
-        name = "Garden";
+        name = Tt.area_station_service_hydroponics_garden.Text;
         icon_state = "garden";
     }
 }
@@ -5318,7 +5319,7 @@ public partial class area_station_service_hydroponics_garden_monastery : area_st
     // tg: code/game/area/areas/station/service.dm:151
     public area_station_service_hydroponics_garden_monastery()
     {
-        name = Dm.text("\\improper Monastery Garden");
+        name = Tt.area_station_service_hydroponics_garden_monastery.Text;
         icon_state = "hydro";
     }
 }
@@ -5330,7 +5331,7 @@ public partial class area_station_service_hydroponics_garden_abandoned : area_st
     // tg: code/game/area/areas/station/service.dm:200
     public area_station_service_hydroponics_garden_abandoned()
     {
-        name = Dm.text("\\improper Abandoned Garden");
+        name = Tt.area_station_service_hydroponics_garden_abandoned.Text;
         icon_state = "abandoned_garden";
         sound_environment = 3;
         tacmap_color = "#484848";
@@ -5344,7 +5345,7 @@ public partial class area_station_service_hydroponics_upper : area_station_servi
     // tg: code/game/area/areas/station/service.dm:165
     public area_station_service_hydroponics_upper()
     {
-        name = "Upper Hydroponics";
+        name = Tt.area_station_service_hydroponics_upper.Text;
         icon_state = "hydro";
     }
 }
@@ -5356,7 +5357,7 @@ public partial class area_station_service_lawoffice : area_station_service
     // tg: code/game/area/areas/station/service.dm:177
     public area_station_service_lawoffice()
     {
-        name = Dm.text("\\improper Law Office");
+        name = Tt.area_station_service_lawoffice.Text;
         icon_state = "law";
         sound_environment = 2;
     }
@@ -5369,7 +5370,7 @@ public partial class area_station_service_janitor : area_station_service
     // tg: code/game/area/areas/station/service.dm:182
     public area_station_service_janitor()
     {
-        name = Dm.text("\\improper Custodial Closet");
+        name = Tt.area_station_service_janitor.Text;
         icon_state = "janitor";
         area_flags = 130;
         sound_environment = 3;
@@ -5383,7 +5384,7 @@ public partial class area_station_service_barber : area_station_service
     // tg: code/game/area/areas/station/service.dm:188
     public area_station_service_barber()
     {
-        name = Dm.text("\\improper Barber");
+        name = Tt.area_station_service_barber.Text;
         icon_state = "barber";
     }
 }
@@ -5395,7 +5396,7 @@ public partial class area_station_service_boutique : area_station_service
     // tg: code/game/area/areas/station/service.dm:192
     public area_station_service_boutique()
     {
-        name = Dm.text("\\improper Boutique");
+        name = Tt.area_station_service_boutique.Text;
         icon_state = "boutique";
     }
 }
@@ -5407,7 +5408,7 @@ public partial class area_station_service_electronic_marketing_den : area_statio
     // tg: code/game/area/areas/station/service.dm:211
     public area_station_service_electronic_marketing_den()
     {
-        name = Dm.text("\\improper Electronic Marketing Den");
+        name = Tt.area_station_service_electronic_marketing_den.Text;
         icon_state = "abandoned_marketing_den";
         tacmap_color = "#484848";
     }
@@ -5420,7 +5421,7 @@ public partial class area_station_service_abandoned_gambling_den : area_station_
     // tg: code/game/area/areas/station/service.dm:216
     public area_station_service_abandoned_gambling_den()
     {
-        name = Dm.text("\\improper Abandoned Gambling Den");
+        name = Tt.area_station_service_abandoned_gambling_den.Text;
         icon_state = "abandoned_gambling_den";
         tacmap_color = "#484848";
     }
@@ -5433,7 +5434,7 @@ public partial class area_station_service_abandoned_gambling_den_gaming : area_s
     // tg: code/game/area/areas/station/service.dm:221
     public area_station_service_abandoned_gambling_den_gaming()
     {
-        name = Dm.text("\\improper Abandoned Gaming Den");
+        name = Tt.area_station_service_abandoned_gambling_den_gaming.Text;
         icon_state = "abandoned_gaming_den";
         tacmap_color = "#484848";
     }
@@ -5464,7 +5465,7 @@ public partial class area_station_solars_fore : area_station_solars
     // tg: code/game/area/areas/station/solars.dm:16
     public area_station_solars_fore()
     {
-        name = Dm.text("\\improper Fore Solar Array");
+        name = Tt.area_station_solars_fore.Text;
         icon_state = "panelsF";
         sound_environment = 20;
     }
@@ -5477,7 +5478,7 @@ public partial class area_station_solars_aft : area_station_solars
     // tg: code/game/area/areas/station/solars.dm:21
     public area_station_solars_aft()
     {
-        name = Dm.text("\\improper Aft Solar Array");
+        name = Tt.area_station_solars_aft.Text;
         icon_state = "panelsAF";
     }
 }
@@ -5493,7 +5494,7 @@ public partial class area_station_solars_aux_port : area_station_solars_aux
     // tg: code/game/area/areas/station/solars.dm:25
     public area_station_solars_aux_port()
     {
-        name = Dm.text("\\improper Port Bow Auxiliary Solar Array");
+        name = Tt.area_station_solars_aux_port.Text;
         icon_state = "panelsA";
     }
 }
@@ -5505,7 +5506,7 @@ public partial class area_station_solars_aux_starboard : area_station_solars_aux
     // tg: code/game/area/areas/station/solars.dm:29
     public area_station_solars_aux_starboard()
     {
-        name = Dm.text("\\improper Starboard Bow Auxiliary Solar Array");
+        name = Tt.area_station_solars_aux_starboard.Text;
         icon_state = "panelsA";
     }
 }
@@ -5517,7 +5518,7 @@ public partial class area_station_solars_starboard : area_station_solars
     // tg: code/game/area/areas/station/solars.dm:33
     public area_station_solars_starboard()
     {
-        name = Dm.text("\\improper Starboard Solar Array");
+        name = Tt.area_station_solars_starboard.Text;
         icon_state = "panelsS";
     }
 }
@@ -5529,7 +5530,7 @@ public partial class area_station_solars_starboard_aft : area_station_solars_sta
     // tg: code/game/area/areas/station/solars.dm:37
     public area_station_solars_starboard_aft()
     {
-        name = Dm.text("\\improper Starboard Quarter Solar Array");
+        name = Tt.area_station_solars_starboard_aft.Text;
         icon_state = "panelsAS";
     }
 }
@@ -5541,7 +5542,7 @@ public partial class area_station_solars_starboard_fore : area_station_solars_st
     // tg: code/game/area/areas/station/solars.dm:41
     public area_station_solars_starboard_fore()
     {
-        name = Dm.text("\\improper Starboard Bow Solar Array");
+        name = Tt.area_station_solars_starboard_fore.Text;
         icon_state = "panelsFS";
     }
 }
@@ -5553,7 +5554,7 @@ public partial class area_station_solars_starboard_fore_asteriod : area_station_
     // tg: code/game/area/areas/station/solars.dm:45
     public area_station_solars_starboard_fore_asteriod()
     {
-        name = Dm.text("\\improper Starboard Bow Asteriod Solar Array");
+        name = Tt.area_station_solars_starboard_fore_asteriod.Text;
         icon_state = "panelsFS";
         area_flags = 0;
     }
@@ -5566,7 +5567,7 @@ public partial class area_station_solars_port : area_station_solars
     // tg: code/game/area/areas/station/solars.dm:50
     public area_station_solars_port()
     {
-        name = Dm.text("\\improper Port Solar Array");
+        name = Tt.area_station_solars_port.Text;
         icon_state = "panelsP";
     }
 }
@@ -5578,7 +5579,7 @@ public partial class area_station_solars_port_asteriod : area_station_solars_por
     // tg: code/game/area/areas/station/solars.dm:54
     public area_station_solars_port_asteriod()
     {
-        name = Dm.text("\\improper Port Asteriod Solar Array");
+        name = Tt.area_station_solars_port_asteriod.Text;
         icon_state = "panelsP";
         area_flags = 0;
     }
@@ -5591,7 +5592,7 @@ public partial class area_station_solars_port_aft : area_station_solars_port
     // tg: code/game/area/areas/station/solars.dm:59
     public area_station_solars_port_aft()
     {
-        name = Dm.text("\\improper Port Quarter Solar Array");
+        name = Tt.area_station_solars_port_aft.Text;
         icon_state = "panelsAP";
     }
 }
@@ -5603,7 +5604,7 @@ public partial class area_station_solars_port_fore : area_station_solars_port
     // tg: code/game/area/areas/station/solars.dm:63
     public area_station_solars_port_fore()
     {
-        name = Dm.text("\\improper Port Bow Solar Array");
+        name = Tt.area_station_solars_port_fore.Text;
         icon_state = "panelsFP";
     }
 }
@@ -5615,7 +5616,7 @@ public partial class area_station_solars_aisat : area_station_solars
     // tg: code/game/area/areas/station/solars.dm:67
     public area_station_solars_aisat()
     {
-        name = Dm.text("\\improper AI Satellite Solars");
+        name = Tt.area_station_solars_aisat.Text;
         icon_state = "panelsAI";
     }
 }
@@ -5647,7 +5648,7 @@ public partial class area_station_tcommsat_maints : area_station_tcommsat
     // tg: code/game/area/areas/station/telecomm.dm:21
     public area_station_tcommsat_maints()
     {
-        name = Dm.text("\\improper Telecomms Maintenance Room");
+        name = Tt.area_station_tcommsat_maints.Text;
     }
 }
 
@@ -5658,7 +5659,7 @@ public partial class area_station_tcommsat_computer : area_station_tcommsat
     // tg: code/game/area/areas/station/telecomm.dm:24
     public area_station_tcommsat_computer()
     {
-        name = Dm.text("\\improper Telecomms Control Room");
+        name = Tt.area_station_tcommsat_computer.Text;
         icon_state = "tcomsatcomp";
         sound_environment = 4;
     }
@@ -5671,7 +5672,7 @@ public partial class area_station_tcommsat_server : area_station_tcommsat
     // tg: code/game/area/areas/station/telecomm.dm:29
     public area_station_tcommsat_server()
     {
-        name = Dm.text("\\improper Telecomms Server Room");
+        name = Tt.area_station_tcommsat_server.Text;
         icon_state = "tcomsatcham";
     }
 }
@@ -5683,7 +5684,7 @@ public partial class area_station_tcommsat_server_upper : area_station_tcommsat_
     // tg: code/game/area/areas/station/telecomm.dm:33
     public area_station_tcommsat_server_upper()
     {
-        name = Dm.text("\\improper Upper Telecomms Server Room");
+        name = Tt.area_station_tcommsat_server_upper.Text;
     }
 }
 
@@ -5694,7 +5695,7 @@ public partial class area_station_comms : area_station
     // tg: code/game/area/areas/station/telecomm.dm:40
     public area_station_comms()
     {
-        name = Dm.text("\\improper Communications Relay");
+        name = Tt.area_station_comms.Text;
         icon_state = "tcomsatcham";
         sound_environment = 20;
     }
@@ -5707,7 +5708,7 @@ public partial class area_station_server : area_station
     // tg: code/game/area/areas/station/telecomm.dm:45
     public area_station_server()
     {
-        name = Dm.text("\\improper Messaging Server Room");
+        name = Tt.area_station_server.Text;
         icon_state = "server";
         sound_environment = 20;
     }

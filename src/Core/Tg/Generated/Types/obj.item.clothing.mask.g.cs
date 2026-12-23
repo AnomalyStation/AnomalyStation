@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing_mask;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_clothing_mask
     // tg: code/modules/clothing/masks/_masks.dm:2
     public obj_item_clothing_mask()
     {
-        name = "mask";
+        name = Tt.obj_item_clothing_mask.Text;
         icon = Dm.resource("icons/obj/clothing/masks.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/masks_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/clothing/masks_righthand.dmi");
@@ -50,8 +51,8 @@ public partial class obj_item_clothing_mask_gas
     // tg: code/modules/clothing/masks/gasmask.dm:11
     public obj_item_clothing_mask_gas()
     {
-        name = "gas mask";
-        desc = "A face-covering mask that can be connected to an air supply. Good for concealing your identity and with a filter slot to help remove those toxins.";
+        name = Tt.obj_item_clothing_mask_gas.Text;
+        desc = Tt.obj_item_clothing_mask_gas__desc.Text;
         icon_state = "gas_alt";
         clothing_flags = 12;
         flags_inv = 4832;
@@ -77,8 +78,8 @@ public partial class obj_item_clothing_mask_gas_mime
     // tg: code/modules/clothing/masks/gasmask.dm:381
     public obj_item_clothing_mask_gas_mime()
     {
-        name = "mime mask";
-        desc = "The traditional mime's mask. It has an eerie facial posture.";
+        name = Tt.obj_item_clothing_mask_gas_mime.Text;
+        desc = Tt.obj_item_clothing_mask_gas_mime__desc.Text;
         clothing_flags = 8;
         icon_state = "mime";
         inhand_icon_state = null;
@@ -116,8 +117,8 @@ public partial class obj_item_clothing_mask_gas_ninja : obj_item_clothing_mask_g
     // tg: code/modules/antagonists/space_ninja/equipment/ninja_clothing.dm:10
     public obj_item_clothing_mask_gas_ninja()
     {
-        name = "ninja mask";
-        desc = "A close-fitting nano-enhanced mask that acts both as an air filter and a post-modern fashion statement.";
+        name = Tt.obj_item_clothing_mask_gas_ninja.Text;
+        desc = Tt.obj_item_clothing_mask_gas_ninja__desc.Text;
         icon_state = "ninja";
         inhand_icon_state = "sechailer";
         strip_delay = 120;
@@ -146,8 +147,8 @@ public partial class obj_item_clothing_mask_gas_atmos : obj_item_clothing_mask_g
     // tg: code/modules/clothing/masks/gasmask.dm:183
     public obj_item_clothing_mask_gas_atmos()
     {
-        name = "atmospheric gas mask";
-        desc = "Improved gas mask utilized by atmospheric technicians. It's flameproof!";
+        name = Tt.obj_item_clothing_mask_gas_atmos.Text;
+        desc = Tt.obj_item_clothing_mask_gas_atmos__desc.Text;
         icon_state = "gas_atmos";
         inhand_icon_state = "gas_atmos";
         armor_type = typeof(datum_armor_gas_atmos);
@@ -174,8 +175,8 @@ public partial class obj_item_clothing_mask_gas_atmos_captain : obj_item_clothin
     // tg: code/modules/clothing/masks/gasmask.dm:200
     public obj_item_clothing_mask_gas_atmos_captain()
     {
-        name = "captain's gas mask";
-        desc = "Nanotrasen cut corners and repainted a spare atmospheric gas mask, but don't tell anyone.";
+        name = Tt.obj_item_clothing_mask_gas_atmos_captain.Text;
+        desc = Tt.obj_item_clothing_mask_gas_atmos_captain__desc.Text;
         icon_state = "gas_cap";
         inhand_icon_state = "gasmask_captain";
         resistance_flags = 34;
@@ -189,8 +190,8 @@ public partial class obj_item_clothing_mask_gas_atmos_centcom : obj_item_clothin
     // tg: code/modules/clothing/masks/gasmask.dm:207
     public obj_item_clothing_mask_gas_atmos_centcom()
     {
-        name = Dm.text("\\improper CentCom gas mask");
-        desc = "Oooh, gold and green. Fancy! This should help as you sit in your office.";
+        name = Tt.obj_item_clothing_mask_gas_atmos_centcom.Text;
+        desc = Tt.obj_item_clothing_mask_gas_atmos_centcom__desc.Text;
         icon = Dm.resource("icons/obj/clothing/masks.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/mask.dmi");
         worn_icon_state = "gas_centcom";
@@ -207,8 +208,8 @@ public partial class obj_item_clothing_mask_gas_welding
     // tg: code/modules/clothing/masks/gasmask.dm:219
     public obj_item_clothing_mask_gas_welding()
     {
-        name = "welding mask";
-        desc = "A gas mask with built-in welding goggles and a face shield. Looks like a skull - clearly designed by a nerd.";
+        name = Tt.obj_item_clothing_mask_gas_welding.Text;
+        desc = Tt.obj_item_clothing_mask_gas_welding__desc.Text;
         icon_state = "weldingmask";
         flash_protect = 2;
         tint = 2;
@@ -246,8 +247,8 @@ public partial class obj_item_clothing_mask_gas_plaguedoctor : obj_item_clothing
     // tg: code/modules/clothing/masks/gasmask.dm:271
     public obj_item_clothing_mask_gas_plaguedoctor()
     {
-        name = "plague doctor mask";
-        desc = "A modernised version of the classic design, this mask will not only protect you from exposure to the Pestilence but it can also be connected to an air supply.";
+        name = Tt.obj_item_clothing_mask_gas_plaguedoctor.Text;
+        desc = Tt.obj_item_clothing_mask_gas_plaguedoctor__desc.Text;
         icon_state = "plaguedoctor";
         flags_inv = 4800;
         inhand_icon_state = "gas_mask";
@@ -263,8 +264,8 @@ public partial class obj_item_clothing_mask_gas_syndicate : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/gasmask.dm:280
     public obj_item_clothing_mask_gas_syndicate()
     {
-        name = "syndicate mask";
-        desc = "A close-fitting tactical mask that can be connected to an air supply.";
+        name = Tt.obj_item_clothing_mask_gas_syndicate.Text;
+        desc = Tt.obj_item_clothing_mask_gas_syndicate__desc.Text;
         icon_state = "syndicate";
         inhand_icon_state = "syndicate_gasmask";
         resistance_flags = 34;
@@ -293,8 +294,8 @@ public partial class obj_item_clothing_mask_gas_syndicate_cybersun : obj_item_cl
     // tg: code/modules/clothing/masks/gasmask.dm:294
     public obj_item_clothing_mask_gas_syndicate_cybersun()
     {
-        name = Dm.text("\\improper Cybersun mask");
-        desc = "It's really more about making a statement than protecting you from environmental hazards.";
+        name = Tt.obj_item_clothing_mask_gas_syndicate_cybersun.Text;
+        desc = Tt.obj_item_clothing_mask_gas_syndicate_cybersun__desc.Text;
         icon_state = "cybersun";
         flags_cover = 8;
         flags_inv = 4736;
@@ -313,8 +314,8 @@ public partial class obj_item_clothing_mask_gas_clown_hat
     // tg: code/modules/clothing/masks/gasmask.dm:304
     public obj_item_clothing_mask_gas_clown_hat()
     {
-        name = "clown wig and mask";
-        desc = "A true prankster's facial attire. A clown is incomplete without his wig and mask.";
+        name = Tt.obj_item_clothing_mask_gas_clown_hat.Text;
+        desc = Tt.obj_item_clothing_mask_gas_clown_hat__desc.Text;
         clothing_flags = 8;
         icon_state = "clown";
         inhand_icon_state = "clown_hat";
@@ -357,8 +358,8 @@ public partial class obj_item_clothing_mask_gas_clown_hat_clownops : obj_item_cl
     // tg: code/modules/clothing/masks/gasmask.dm:353
     public obj_item_clothing_mask_gas_clown_hat_clownops()
     {
-        name = "tactical clown wig and mask";
-        desc = "A tactical twist on a troubadour's tradition.";
+        name = Tt.obj_item_clothing_mask_gas_clown_hat_clownops.Text;
+        desc = Tt.obj_item_clothing_mask_gas_clown_hat_clownops__desc.Text;
         flash_protect = 1;
         resistance_flags = 2;
         flags_cover = 34;
@@ -372,8 +373,8 @@ public partial class obj_item_clothing_mask_gas_sexyclown : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/gasmask.dm:360
     public obj_item_clothing_mask_gas_sexyclown()
     {
-        name = "sexy-clown wig and mask";
-        desc = "A feminine clown mask for the dabbling crossdressers or female entertainers.";
+        name = Tt.obj_item_clothing_mask_gas_sexyclown.Text;
+        desc = Tt.obj_item_clothing_mask_gas_sexyclown__desc.Text;
         clothing_flags = 8;
         icon_state = "sexyclown";
         inhand_icon_state = "sexyclown_hat";
@@ -392,8 +393,8 @@ public partial class obj_item_clothing_mask_gas_jonkler : obj_item_clothing_mask
     // tg: code/modules/clothing/masks/gasmask.dm:372
     public obj_item_clothing_mask_gas_jonkler()
     {
-        name = "gamer's wig and mask";
-        desc = "But I am a gamer, and no man; A reproach of men, and despised by the people.";
+        name = Tt.obj_item_clothing_mask_gas_jonkler.Text;
+        desc = Tt.obj_item_clothing_mask_gas_jonkler__desc.Text;
         clothing_flags = 8;
         icon_state = "jonkler";
         inhand_icon_state = null;
@@ -409,8 +410,8 @@ public partial class obj_item_clothing_mask_gas_monkeymask : obj_item_clothing_m
     // tg: code/modules/clothing/masks/gasmask.dm:428
     public obj_item_clothing_mask_gas_monkeymask()
     {
-        name = "monkey mask";
-        desc = "A mask used when acting as a monkey.";
+        name = Tt.obj_item_clothing_mask_gas_monkeymask.Text;
+        desc = Tt.obj_item_clothing_mask_gas_monkeymask__desc.Text;
         clothing_flags = 8;
         icon_state = "monkeymask";
         inhand_icon_state = "owl_mask";
@@ -434,8 +435,8 @@ public partial class obj_item_clothing_mask_gas_sexymime : obj_item_clothing_mas
     // tg: code/modules/clothing/masks/gasmask.dm:441
     public obj_item_clothing_mask_gas_sexymime()
     {
-        name = "sexy mime mask";
-        desc = "A traditional female mime's mask.";
+        name = Tt.obj_item_clothing_mask_gas_sexymime.Text;
+        desc = Tt.obj_item_clothing_mask_gas_sexymime__desc.Text;
         clothing_flags = 8;
         icon_state = "sexymime";
         inhand_icon_state = null;
@@ -459,8 +460,8 @@ public partial class obj_item_clothing_mask_gas_cyborg : obj_item_clothing_mask_
     // tg: code/modules/clothing/masks/gasmask.dm:452
     public obj_item_clothing_mask_gas_cyborg()
     {
-        name = "cyborg visor";
-        desc = "Beep boop.";
+        name = Tt.obj_item_clothing_mask_gas_cyborg.Text;
+        desc = Tt.obj_item_clothing_mask_gas_cyborg__desc.Text;
         icon_state = "death";
         resistance_flags = 4;
         flags_cover = 2;
@@ -475,8 +476,8 @@ public partial class obj_item_clothing_mask_gas_owl_mask : obj_item_clothing_mas
     // tg: code/modules/clothing/masks/gasmask.dm:460
     public obj_item_clothing_mask_gas_owl_mask()
     {
-        name = "owl mask";
-        desc = "Twoooo!";
+        name = Tt.obj_item_clothing_mask_gas_owl_mask.Text;
+        desc = Tt.obj_item_clothing_mask_gas_owl_mask__desc.Text;
         icon_state = "owl";
         inhand_icon_state = "owl_mask";
         clothing_flags = 8;
@@ -493,8 +494,8 @@ public partial class obj_item_clothing_mask_gas_carp : obj_item_clothing_mask_ga
     // tg: code/modules/clothing/masks/gasmask.dm:470
     public obj_item_clothing_mask_gas_carp()
     {
-        name = "carp mask";
-        desc = "Gnash gnash.";
+        name = Tt.obj_item_clothing_mask_gas_carp.Text;
+        desc = Tt.obj_item_clothing_mask_gas_carp__desc.Text;
         icon_state = "carp_mask";
         inhand_icon_state = null;
         flags_cover = 2;
@@ -512,8 +513,8 @@ public partial class obj_item_clothing_mask_gas_tiki_mask
     // tg: code/modules/clothing/masks/gasmask.dm:479
     public obj_item_clothing_mask_gas_tiki_mask()
     {
-        name = "tiki mask";
-        desc = "A creepy wooden mask. Surprisingly expressive for a poorly carved bit of wood.";
+        name = Tt.obj_item_clothing_mask_gas_tiki_mask.Text;
+        desc = Tt.obj_item_clothing_mask_gas_tiki_mask__desc.Text;
         icon_state = "tiki_eyebrow";
         inhand_icon_state = null;
         resistance_flags = 4;
@@ -558,8 +559,8 @@ public partial class obj_item_clothing_mask_gas_hunter : obj_item_clothing_mask_
     // tg: code/modules/clothing/masks/gasmask.dm:525
     public obj_item_clothing_mask_gas_hunter()
     {
-        name = "bounty hunting mask";
-        desc = "A custom tactical mask with decals added.";
+        name = Tt.obj_item_clothing_mask_gas_hunter.Text;
+        desc = Tt.obj_item_clothing_mask_gas_hunter__desc.Text;
         icon_state = "hunter";
         inhand_icon_state = "gas_atmos";
         resistance_flags = 34;
@@ -576,8 +577,8 @@ public partial class obj_item_clothing_mask_gas_prop : obj_item_clothing_mask_ga
     // tg: code/modules/clothing/masks/gasmask.dm:535
     public obj_item_clothing_mask_gas_prop()
     {
-        name = "prop gas mask";
-        desc = "A prop gas mask designed for appearance. Unlike a normal gas mask this does not filter gasses or protect against pepper spray.";
+        name = Tt.obj_item_clothing_mask_gas_prop.Text;
+        desc = Tt.obj_item_clothing_mask_gas_prop__desc.Text;
         icon_state = "gas_prop";
         inhand_icon_state = "gas_prop";
         clothing_flags = 0;
@@ -594,8 +595,8 @@ public partial class obj_item_clothing_mask_gas_atmosprop : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/gasmask.dm:545
     public obj_item_clothing_mask_gas_atmosprop()
     {
-        name = "prop atmospheric gas mask";
-        desc = "A prop atmospheric gas mask designed for appearance. Unlike a normal atmospheric gas mask this does not filter gasses or protect against pepper spray.";
+        name = Tt.obj_item_clothing_mask_gas_atmosprop.Text;
+        desc = Tt.obj_item_clothing_mask_gas_atmosprop__desc.Text;
         worn_icon_state = "gas_prop_atmos";
         icon_state = "gas_atmos";
         inhand_icon_state = "gas_atmos";
@@ -613,8 +614,8 @@ public partial class obj_item_clothing_mask_gas_driscoll : obj_item_clothing_mas
     // tg: code/modules/clothing/masks/gasmask.dm:556
     public obj_item_clothing_mask_gas_driscoll()
     {
-        name = "driscoll mask";
-        desc = "Great for train hijackings. Works like a normal full face gas mask, but won't conceal your identity.";
+        name = Tt.obj_item_clothing_mask_gas_driscoll.Text;
+        desc = Tt.obj_item_clothing_mask_gas_driscoll__desc.Text;
         icon_state = "driscoll_mask";
         flags_inv = 512;
         flags_cover = 8;
@@ -638,8 +639,8 @@ public partial class obj_item_clothing_mask_gas_sechailer
     // tg: code/modules/clothing/masks/hailer.dm:46
     public obj_item_clothing_mask_gas_sechailer()
     {
-        name = "security gas mask";
-        desc = "A standard issue Security gas mask with integrated 'Compli-o-nator 3000' device. Plays over a dozen pre-recorded compliance phrases designed to get scumbags to stand still whilst you tase them. Do not tamper with the device.";
+        name = Tt.obj_item_clothing_mask_gas_sechailer.Text;
+        desc = Tt.obj_item_clothing_mask_gas_sechailer__desc.Text;
         icon_state = "sechailer";
         inhand_icon_state = "sechailer";
         clothing_flags = 12;
@@ -683,8 +684,8 @@ public partial class obj_item_clothing_mask_gas_sechailer_swat : obj_item_clothi
     // tg: code/modules/clothing/masks/hailer.dm:82
     public obj_item_clothing_mask_gas_sechailer_swat()
     {
-        name = Dm.text("\\improper SWAT mask");
-        desc = "A close-fitting tactical mask with an especially aggressive Compli-o-nator 3000.";
+        name = Tt.obj_item_clothing_mask_gas_sechailer_swat.Text;
+        desc = Tt.obj_item_clothing_mask_gas_sechailer_swat__desc.Text;
         icon_state = "swat";
         inhand_icon_state = "swat";
         aggressiveness = 3;
@@ -711,8 +712,8 @@ public partial class obj_item_clothing_mask_gas_sechailer_swat_spacepol : obj_it
     // tg: code/modules/clothing/masks/hailer.dm:96
     public obj_item_clothing_mask_gas_sechailer_swat_spacepol()
     {
-        name = "spacepol mask";
-        desc = "A close-fitting tactical mask created in cooperation with a certain megacorporation, comes with an especially aggressive Compli-o-nator 3000.";
+        name = Tt.obj_item_clothing_mask_gas_sechailer_swat_spacepol.Text;
+        desc = Tt.obj_item_clothing_mask_gas_sechailer_swat_spacepol__desc.Text;
         icon_state = "spacepol";
         inhand_icon_state = "spacepol_mask";
         flags_cover = 42;
@@ -727,8 +728,8 @@ public partial class obj_item_clothing_mask_gas_sechailer_cyborg : obj_item_clot
     // tg: code/modules/clothing/masks/hailer.dm:104
     public obj_item_clothing_mask_gas_sechailer_cyborg()
     {
-        name = "security hailer";
-        desc = "A set of recognizable pre-recorded messages for cyborgs to use when apprehending criminals.";
+        name = Tt.obj_item_clothing_mask_gas_sechailer_cyborg.Text;
+        desc = Tt.obj_item_clothing_mask_gas_sechailer_cyborg__desc.Text;
         icon = Dm.resource("icons/obj/devices/voice.dmi");
         icon_state = "taperecorder_idle";
         slot_flags = null;
@@ -751,8 +752,8 @@ public partial class obj_item_clothing_mask_gas_explorer
     // tg: code/modules/mining/equipment/explorer_gear.dm:59
     public obj_item_clothing_mask_gas_explorer()
     {
-        name = "explorer gas mask";
-        desc = "A military-grade gas mask that can be connected to an air supply.";
+        name = Tt.obj_item_clothing_mask_gas_explorer.Text;
+        desc = Tt.obj_item_clothing_mask_gas_explorer__desc.Text;
         icon_state = "gas_mining";
         inhand_icon_state = "explorer_gasmask";
         flags_cover = 10;
@@ -800,8 +801,8 @@ public partial class obj_item_clothing_mask_fakemoustache : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/moustache.dm:2
     public obj_item_clothing_mask_fakemoustache()
     {
-        name = "fake moustache";
-        desc = "Warning: moustache is fake.";
+        name = Tt.obj_item_clothing_mask_fakemoustache.Text;
+        desc = Tt.obj_item_clothing_mask_fakemoustache__desc.Text;
         icon_state = "fake-moustache";
         alternate_worn_layer = 2.3f;
         w_class = 1;
@@ -823,8 +824,8 @@ public partial class obj_item_clothing_mask_fakemoustache_italian
     // tg: code/modules/clothing/masks/moustache.dm:11
     public obj_item_clothing_mask_fakemoustache_italian()
     {
-        name = "italian moustache";
-        desc = "Made from authentic Italian moustache hairs. Gives the wearer an irresistible urge to gesticulate wildly.";
+        name = Tt.obj_item_clothing_mask_fakemoustache_italian.Text;
+        desc = Tt.obj_item_clothing_mask_fakemoustache_italian__desc.Text;
     }
 }
 
@@ -848,8 +849,8 @@ public partial class obj_item_clothing_mask_facehugger
     // tg: code/modules/mob/living/carbon/alien/special/facehugger.dm:16
     public obj_item_clothing_mask_facehugger()
     {
-        name = "alien";
-        desc = "It has some sort of a tube at the end of its tail.";
+        name = Tt.obj_item_clothing_mask_facehugger.Text;
+        desc = Tt.obj_item_clothing_mask_facehugger__desc.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/alien.dmi");
         icon_state = "facehugger";
         base_icon_state = "facehugger";
@@ -880,8 +881,8 @@ public partial class obj_item_clothing_mask_facehugger_lamarr
     // tg: code/modules/mob/living/carbon/alien/special/facehugger.dm:303
     public obj_item_clothing_mask_facehugger_lamarr()
     {
-        name = "Lamarr";
-        desc = "The Research Director's pet, a domesticated and debeaked alien. Friendly, but may still try to couple with your head.";
+        name = Tt.obj_item_clothing_mask_facehugger_lamarr.Text;
+        desc = Tt.obj_item_clothing_mask_facehugger_lamarr__desc.Text;
         sterile = 1;
         slowdown = 1.5f;
     }
@@ -923,7 +924,7 @@ public partial class obj_item_clothing_mask_facehugger_toy
     public obj_item_clothing_mask_facehugger_toy()
     {
         inhand_icon_state = "facehugger_inactive";
-        desc = "A toy often used to play pranks on other miners by putting it in their beds. It takes a bit to recharge after latching onto something.";
+        desc = Tt.obj_item_clothing_mask_facehugger_toy__desc.Text;
         real = 0;
         sterile = 1;
         tint = 3;
@@ -939,7 +940,7 @@ public partial class obj_item_clothing_mask_changeling
     // tg: code/modules/antagonists/changeling/powers/transform.dm:109
     public obj_item_clothing_mask_changeling()
     {
-        name = "flesh";
+        name = Tt.obj_item_clothing_mask_changeling.Text;
         spawn_blacklisted = 1;
         item_flags = 32;
     }
@@ -954,8 +955,8 @@ public partial class obj_item_clothing_mask_madness_mask
     // tg: code/modules/antagonists/heretic/items/madness_mask.dm:3
     public obj_item_clothing_mask_madness_mask()
     {
-        name = "abyssal mask";
-        desc = "A mask created from suffering. When you look into its eyes, it looks back.";
+        name = Tt.obj_item_clothing_mask_madness_mask.Text;
+        desc = Tt.obj_item_clothing_mask_madness_mask__desc.Text;
         icon_state = "mad_mask";
         inhand_icon_state = null;
         clothing_flags = 12;
@@ -975,8 +976,8 @@ public partial class obj_item_clothing_mask_whistle
     // tg: code/modules/clothing/masks/hailer.dm:193
     public obj_item_clothing_mask_whistle()
     {
-        name = "police whistle";
-        desc = "A police whistle for when you need to make sure the criminals hear you.";
+        name = Tt.obj_item_clothing_mask_whistle.Text;
+        desc = Tt.obj_item_clothing_mask_whistle__desc.Text;
         icon_state = "whistle";
         inhand_icon_state = null;
         slot_flags = 4128;
@@ -1000,8 +1001,8 @@ public partial class obj_item_clothing_mask_whistle_minigame : obj_item_clothing
     // tg: code/modules/basketball/referee.dm:2
     public obj_item_clothing_mask_whistle_minigame()
     {
-        name = "referee whistle";
-        desc = "A referee whistle used to call fouls against players.";
+        name = Tt.obj_item_clothing_mask_whistle_minigame.Text;
+        desc = Tt.obj_item_clothing_mask_whistle_minigame__desc.Text;
         action_slots = 16777215;
     }
 
@@ -1020,8 +1021,8 @@ public partial class obj_item_clothing_mask_facescarf
     // tg: code/modules/clothing/masks/bandana.dm:230
     public obj_item_clothing_mask_facescarf()
     {
-        name = "facescarf";
-        desc = "Cover your face like in the cowboy movies. It also has breathtube so you can wear it everywhere!";
+        name = Tt.obj_item_clothing_mask_facescarf.Text;
+        desc = Tt.obj_item_clothing_mask_facescarf__desc.Text;
         inhand_icon_state = "greyscale_facescarf";
         alternate_worn_layer = 9;
         clothing_flags = 12;
@@ -1059,7 +1060,7 @@ public partial class obj_item_clothing_mask_facescarf_rogue : obj_item_clothing_
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:124
     public obj_item_clothing_mask_facescarf_rogue()
     {
-        name = "cloth of DOOM";
+        name = Tt.obj_item_clothing_mask_facescarf_rogue.Text;
         icon_state = "/obj/item/clothing/mask/facescarf/rogue";
         greyscale_colors = "#292929";
     }
@@ -1072,8 +1073,8 @@ public partial class obj_item_clothing_mask_chameleon
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:182
     public obj_item_clothing_mask_chameleon()
     {
-        name = "gas mask";
-        desc = "A face-covering mask that can be connected to an air supply. While good for concealing your identity, it isn't good for blocking gas flow.";
+        name = Tt.obj_item_clothing_mask_chameleon.Text;
+        desc = Tt.obj_item_clothing_mask_chameleon__desc.Text;
         icon_state = "gas_alt";
         inhand_icon_state = "gas_alt";
         resistance_flags = 0;
@@ -1151,8 +1152,8 @@ public partial class obj_item_clothing_mask_animal_pig : obj_item_clothing_mask_
     // tg: code/modules/clothing/masks/animal_masks.dm:132
     public obj_item_clothing_mask_animal_pig()
     {
-        name = "pig mask";
-        desc = "A rubber pig mask with a built-in voice modulator.";
+        name = Tt.obj_item_clothing_mask_animal_pig.Text;
+        desc = Tt.obj_item_clothing_mask_animal_pig__desc.Text;
         animal_type = "pig";
         icon_state = "pig";
         inhand_icon_state = null;
@@ -1186,8 +1187,8 @@ public partial class obj_item_clothing_mask_animal_frog
     // tg: code/modules/clothing/masks/animal_masks.dm:146
     public obj_item_clothing_mask_animal_frog()
     {
-        name = "frog mask";
-        desc = "An ancient mask carved in the shape of a frog.<br> Sanity is like gravity, all it needs is a push.";
+        name = Tt.obj_item_clothing_mask_animal_frog.Text;
+        desc = Tt.obj_item_clothing_mask_animal_frog__desc.Text;
         icon_state = "frog";
         inhand_icon_state = null;
         animal_sounds_alt_probability = 5;
@@ -1221,7 +1222,7 @@ public partial class obj_item_clothing_mask_animal_cowmask : obj_item_clothing_m
     // tg: code/modules/clothing/masks/animal_masks.dm:173
     public obj_item_clothing_mask_animal_cowmask()
     {
-        name = "cow mask";
+        name = Tt.obj_item_clothing_mask_animal_cowmask.Text;
         icon_state = "cowmask";
         inhand_icon_state = null;
         flags_inv = 4992;
@@ -1254,8 +1255,8 @@ public partial class obj_item_clothing_mask_animal_horsehead : obj_item_clothing
     // tg: code/modules/clothing/masks/animal_masks.dm:184
     public obj_item_clothing_mask_animal_horsehead()
     {
-        name = "horse mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a horse.";
+        name = Tt.obj_item_clothing_mask_animal_horsehead.Text;
+        desc = Tt.obj_item_clothing_mask_animal_horsehead__desc.Text;
         animal_type = "horse";
         icon_state = "horsehead";
         inhand_icon_state = null;
@@ -1289,8 +1290,8 @@ public partial class obj_item_clothing_mask_animal_small
     // tg: code/modules/clothing/masks/animal_masks.dm:197
     public obj_item_clothing_mask_animal_small()
     {
-        name = "A small animal mask";
-        desc = "If you're seeing this, yell at a coder.";
+        name = Tt.obj_item_clothing_mask_animal_small.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small__desc.Text;
         abstract_type = typeof(obj_item_clothing_mask_animal_small);
         flags_inv = 4224;
     }
@@ -1303,8 +1304,8 @@ public partial class obj_item_clothing_mask_animal_small_rat : obj_item_clothing
     // tg: code/modules/clothing/masks/animal_masks.dm:207
     public obj_item_clothing_mask_animal_small_rat()
     {
-        name = "rat mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a rat.";
+        name = Tt.obj_item_clothing_mask_animal_small_rat.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_rat__desc.Text;
         animal_type = "rat";
         icon_state = "rat";
         inhand_icon_state = null;
@@ -1336,8 +1337,8 @@ public partial class obj_item_clothing_mask_animal_small_fox : obj_item_clothing
     // tg: code/modules/clothing/masks/animal_masks.dm:218
     public obj_item_clothing_mask_animal_small_fox()
     {
-        name = "fox mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a fox.";
+        name = Tt.obj_item_clothing_mask_animal_small_fox.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_fox__desc.Text;
         animal_type = "fox";
         icon_state = "fox";
         inhand_icon_state = null;
@@ -1369,8 +1370,8 @@ public partial class obj_item_clothing_mask_animal_small_bee : obj_item_clothing
     // tg: code/modules/clothing/masks/animal_masks.dm:229
     public obj_item_clothing_mask_animal_small_bee()
     {
-        name = "bee mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a bee.";
+        name = Tt.obj_item_clothing_mask_animal_small_bee.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_bee__desc.Text;
         animal_type = "bee";
         icon_state = "bee";
         inhand_icon_state = null;
@@ -1402,8 +1403,8 @@ public partial class obj_item_clothing_mask_animal_small_bear
     // tg: code/modules/clothing/masks/animal_masks.dm:240
     public obj_item_clothing_mask_animal_small_bear()
     {
-        name = "bear mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a bear.";
+        name = Tt.obj_item_clothing_mask_animal_small_bear.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_bear__desc.Text;
         animal_type = "bear";
         icon_state = "bear";
         inhand_icon_state = null;
@@ -1435,8 +1436,8 @@ public partial class obj_item_clothing_mask_animal_small_bat : obj_item_clothing
     // tg: code/modules/clothing/masks/animal_masks.dm:265
     public obj_item_clothing_mask_animal_small_bat()
     {
-        name = "bat mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a bat.";
+        name = Tt.obj_item_clothing_mask_animal_small_bat.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_bat__desc.Text;
         animal_type = "bat";
         icon_state = "bat";
         inhand_icon_state = null;
@@ -1461,8 +1462,8 @@ public partial class obj_item_clothing_mask_animal_small_raven : obj_item_clothi
     // tg: code/modules/clothing/masks/animal_masks.dm:276
     public obj_item_clothing_mask_animal_small_raven()
     {
-        name = "raven mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a raven.";
+        name = Tt.obj_item_clothing_mask_animal_small_raven.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_raven__desc.Text;
         icon_state = "raven";
         inhand_icon_state = null;
         animal_type = "raven";
@@ -1496,8 +1497,8 @@ public partial class obj_item_clothing_mask_animal_small_jackal : obj_item_cloth
     // tg: code/modules/clothing/masks/animal_masks.dm:289
     public obj_item_clothing_mask_animal_small_jackal()
     {
-        name = "jackal mask";
-        desc = "A mask made of soft vinyl and latex, representing the head of a jackal.";
+        name = Tt.obj_item_clothing_mask_animal_small_jackal.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_jackal__desc.Text;
         animal_type = "jackal";
         icon_state = "jackal";
         inhand_icon_state = null;
@@ -1529,8 +1530,8 @@ public partial class obj_item_clothing_mask_animal_small_tribal
     // tg: code/modules/clothing/masks/animal_masks.dm:300
     public obj_item_clothing_mask_animal_small_tribal()
     {
-        name = "tribal mask";
-        desc = "A mask carved out of wood, detailed carefully by hand.";
+        name = Tt.obj_item_clothing_mask_animal_small_tribal.Text;
+        desc = Tt.obj_item_clothing_mask_animal_small_tribal__desc.Text;
         animal_type = "tribal";
         icon_state = "bumba";
         inhand_icon_state = null;
@@ -1564,8 +1565,8 @@ public partial class obj_item_clothing_mask_bandana
     // tg: code/modules/clothing/masks/bandana.dm:2
     public obj_item_clothing_mask_bandana()
     {
-        name = "bandana";
-        desc = "A fine bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana.Text;
+        desc = Tt.obj_item_clothing_mask_bandana__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/mask.dmi");
         icon_state = "/obj/item/clothing/mask/bandana";
         post_init_icon_state = "bandana";
@@ -1602,8 +1603,8 @@ public partial class obj_item_clothing_mask_bandana_red : obj_item_clothing_mask
     // tg: code/modules/clothing/masks/bandana.dm:90
     public obj_item_clothing_mask_bandana_red()
     {
-        name = "red bandana";
-        desc = "A fine red bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_red.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_red__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/red";
         greyscale_colors = "#A02525";
         flags_1 = 0;
@@ -1617,8 +1618,8 @@ public partial class obj_item_clothing_mask_bandana_blue : obj_item_clothing_mas
     // tg: code/modules/clothing/masks/bandana.dm:97
     public obj_item_clothing_mask_bandana_blue()
     {
-        name = "blue bandana";
-        desc = "A fine blue bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_blue.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_blue__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/blue";
         greyscale_colors = "#294A98";
         flags_1 = 0;
@@ -1632,8 +1633,8 @@ public partial class obj_item_clothing_mask_bandana_purple : obj_item_clothing_m
     // tg: code/modules/clothing/masks/bandana.dm:104
     public obj_item_clothing_mask_bandana_purple()
     {
-        name = "purple bandana";
-        desc = "A fine purple bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_purple.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_purple__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/purple";
         greyscale_colors = "#9900CC";
         flags_1 = 0;
@@ -1647,8 +1648,8 @@ public partial class obj_item_clothing_mask_bandana_green : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/bandana.dm:111
     public obj_item_clothing_mask_bandana_green()
     {
-        name = "green bandana";
-        desc = "A fine green bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_green.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_green__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/green";
         greyscale_colors = "#3D9829";
         flags_1 = 0;
@@ -1662,8 +1663,8 @@ public partial class obj_item_clothing_mask_bandana_gold : obj_item_clothing_mas
     // tg: code/modules/clothing/masks/bandana.dm:118
     public obj_item_clothing_mask_bandana_gold()
     {
-        name = "gold bandana";
-        desc = "A fine gold bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_gold.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_gold__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/gold";
         greyscale_colors = "#DAC20E";
         flags_1 = 0;
@@ -1677,8 +1678,8 @@ public partial class obj_item_clothing_mask_bandana_orange : obj_item_clothing_m
     // tg: code/modules/clothing/masks/bandana.dm:125
     public obj_item_clothing_mask_bandana_orange()
     {
-        name = "orange bandana";
-        desc = "A fine orange bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_orange.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_orange__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/orange";
         greyscale_colors = "#da930e";
         flags_1 = 0;
@@ -1692,8 +1693,8 @@ public partial class obj_item_clothing_mask_bandana_black : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/bandana.dm:132
     public obj_item_clothing_mask_bandana_black()
     {
-        name = "black bandana";
-        desc = "A fine black bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_black.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_black__desc.Text;
         greyscale_colors = "#2e2e2e";
         flags_1 = 262144;
     }
@@ -1706,8 +1707,8 @@ public partial class obj_item_clothing_mask_bandana_white : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/bandana.dm:138
     public obj_item_clothing_mask_bandana_white()
     {
-        name = "white bandana";
-        desc = "A fine white bandana with nanotech lining.";
+        name = Tt.obj_item_clothing_mask_bandana_white.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_white__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/white";
         greyscale_colors = "#DCDCDC";
         flags_1 = 0;
@@ -1721,8 +1722,8 @@ public partial class obj_item_clothing_mask_bandana_durathread : obj_item_clothi
     // tg: code/modules/clothing/masks/bandana.dm:145
     public obj_item_clothing_mask_bandana_durathread()
     {
-        name = "durathread bandana";
-        desc = "A bandana made from durathread, you wish it would provide some protection to its wearer, but it's far too thin...";
+        name = Tt.obj_item_clothing_mask_bandana_durathread.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_durathread__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/durathread";
         greyscale_colors = "#5c6d80";
         flags_1 = 0;
@@ -1736,8 +1737,8 @@ public partial class obj_item_clothing_mask_bandana_striped : obj_item_clothing_
     // tg: code/modules/clothing/masks/bandana.dm:152
     public obj_item_clothing_mask_bandana_striped()
     {
-        name = "striped bandana";
-        desc = "A fine bandana with nanotech lining and a stripe across.";
+        name = Tt.obj_item_clothing_mask_bandana_striped.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/mask.dmi");
         icon_state = "/obj/item/clothing/mask/bandana/striped";
         post_init_icon_state = "bandstriped";
@@ -1757,8 +1758,8 @@ public partial class obj_item_clothing_mask_bandana_striped_black : obj_item_clo
     // tg: code/modules/clothing/masks/bandana.dm:165
     public obj_item_clothing_mask_bandana_striped_black()
     {
-        name = "striped bandana";
-        desc = "A fine black and white bandana with nanotech lining and a stripe across.";
+        name = Tt.obj_item_clothing_mask_bandana_striped_black.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped_black__desc.Text;
         flags_1 = 262144;
     }
 }
@@ -1770,8 +1771,8 @@ public partial class obj_item_clothing_mask_bandana_striped_security : obj_item_
     // tg: code/modules/clothing/masks/bandana.dm:170
     public obj_item_clothing_mask_bandana_striped_security()
     {
-        name = "striped security bandana";
-        desc = "A fine bandana with nanotech lining, a stripe across and security colors.";
+        name = Tt.obj_item_clothing_mask_bandana_striped_security.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped_security__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/striped/security";
         greyscale_colors = "#A02525#2e2e2e";
         flags_1 = 0;
@@ -1785,8 +1786,8 @@ public partial class obj_item_clothing_mask_bandana_striped_science : obj_item_c
     // tg: code/modules/clothing/masks/bandana.dm:177
     public obj_item_clothing_mask_bandana_striped_science()
     {
-        name = "striped science bandana";
-        desc = "A fine bandana with nanotech lining, a stripe across and science colors.";
+        name = Tt.obj_item_clothing_mask_bandana_striped_science.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped_science__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/striped/science";
         greyscale_colors = "#DCDCDC#8019a0";
         flags_1 = 0;
@@ -1800,8 +1801,8 @@ public partial class obj_item_clothing_mask_bandana_striped_engineering : obj_it
     // tg: code/modules/clothing/masks/bandana.dm:184
     public obj_item_clothing_mask_bandana_striped_engineering()
     {
-        name = "striped engineering bandana";
-        desc = "A fine bandana with nanotech lining, a stripe across and engineering colors.";
+        name = Tt.obj_item_clothing_mask_bandana_striped_engineering.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped_engineering__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/striped/engineering";
         greyscale_colors = "#dab50e#ec7404";
         flags_1 = 0;
@@ -1815,8 +1816,8 @@ public partial class obj_item_clothing_mask_bandana_striped_medical : obj_item_c
     // tg: code/modules/clothing/masks/bandana.dm:191
     public obj_item_clothing_mask_bandana_striped_medical()
     {
-        name = "striped medical bandana";
-        desc = "A fine bandana with nanotech lining, a stripe across and medical colors.";
+        name = Tt.obj_item_clothing_mask_bandana_striped_medical.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped_medical__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/striped/medical";
         greyscale_colors = "#DCDCDC#5995BA";
         flags_1 = 0;
@@ -1830,8 +1831,8 @@ public partial class obj_item_clothing_mask_bandana_striped_cargo : obj_item_clo
     // tg: code/modules/clothing/masks/bandana.dm:198
     public obj_item_clothing_mask_bandana_striped_cargo()
     {
-        name = "striped cargo bandana";
-        desc = "A fine bandana with nanotech lining, a stripe across and cargo colors.";
+        name = Tt.obj_item_clothing_mask_bandana_striped_cargo.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped_cargo__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/striped/cargo";
         greyscale_colors = "#967032#5F350B";
         flags_1 = 0;
@@ -1845,8 +1846,8 @@ public partial class obj_item_clothing_mask_bandana_striped_botany : obj_item_cl
     // tg: code/modules/clothing/masks/bandana.dm:205
     public obj_item_clothing_mask_bandana_striped_botany()
     {
-        name = "striped botany bandana";
-        desc = "A fine bandana with nanotech lining, a stripe across and botany colors.";
+        name = Tt.obj_item_clothing_mask_bandana_striped_botany.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_striped_botany__desc.Text;
         icon_state = "/obj/item/clothing/mask/bandana/striped/botany";
         greyscale_colors = "#3D9829#294A98";
         flags_1 = 0;
@@ -1860,8 +1861,8 @@ public partial class obj_item_clothing_mask_bandana_skull : obj_item_clothing_ma
     // tg: code/modules/clothing/masks/bandana.dm:212
     public obj_item_clothing_mask_bandana_skull()
     {
-        name = "skull bandana";
-        desc = "A fine bandana with nanotech lining and a skull emblem.";
+        name = Tt.obj_item_clothing_mask_bandana_skull.Text;
+        desc = Tt.obj_item_clothing_mask_bandana_skull__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/mask.dmi");
         icon_state = "/obj/item/clothing/mask/bandana/skull";
         post_init_icon_state = "bandskull";
@@ -1881,7 +1882,7 @@ public partial class obj_item_clothing_mask_bandana_skull_black : obj_item_cloth
     // tg: code/modules/clothing/masks/bandana.dm:225
     public obj_item_clothing_mask_bandana_skull_black()
     {
-        desc = "A fine black bandana with nanotech lining and a skull emblem.";
+        desc = Tt.obj_item_clothing_mask_bandana_skull_black__desc.Text;
         greyscale_colors = "#2e2e2e#C6C6C6";
         flags_1 = 262144;
     }
@@ -1894,8 +1895,8 @@ public partial class obj_item_clothing_mask_balaclava
     // tg: code/modules/clothing/masks/boxing.dm:2
     public obj_item_clothing_mask_balaclava()
     {
-        name = "balaclava";
-        desc = "LOADSAMONEY";
+        name = Tt.obj_item_clothing_mask_balaclava.Text;
+        desc = Tt.obj_item_clothing_mask_balaclava__desc.Text;
         icon_state = "balaclava";
         inhand_icon_state = "balaclava";
         flags_inv = 4992;
@@ -1919,8 +1920,8 @@ public partial class obj_item_clothing_mask_floortilebalaclava
     // tg: code/modules/clothing/masks/boxing.dm:16
     public obj_item_clothing_mask_floortilebalaclava()
     {
-        name = "floortile balaclava";
-        desc = "The newest floortile camouflage balaclava used for hallway warfare. The best breathability, flexibility and comfort. Designed by Camo-J's.";
+        name = Tt.obj_item_clothing_mask_floortilebalaclava.Text;
+        desc = Tt.obj_item_clothing_mask_floortilebalaclava__desc.Text;
         icon_state = "floortile_balaclava";
         inhand_icon_state = "balaclava";
         flags_inv = 4992;
@@ -1944,8 +1945,8 @@ public partial class obj_item_clothing_mask_luchador
     // tg: code/modules/clothing/masks/boxing.dm:35
     public obj_item_clothing_mask_luchador()
     {
-        name = "Luchador Mask";
-        desc = "Worn by robust fighters, flying high to defeat their foes!";
+        name = Tt.obj_item_clothing_mask_luchador.Text;
+        desc = Tt.obj_item_clothing_mask_luchador__desc.Text;
         icon_state = "luchag";
         inhand_icon_state = null;
         flags_inv = 4992;
@@ -1960,8 +1961,8 @@ public partial class obj_item_clothing_mask_luchador_tecnicos : obj_item_clothin
     // tg: code/modules/clothing/masks/boxing.dm:47
     public obj_item_clothing_mask_luchador_tecnicos()
     {
-        name = "Tecnicos Mask";
-        desc = "Worn by robust fighters who uphold justice and fight honorably.";
+        name = Tt.obj_item_clothing_mask_luchador_tecnicos.Text;
+        desc = Tt.obj_item_clothing_mask_luchador_tecnicos__desc.Text;
         icon_state = "luchador";
     }
 }
@@ -1973,8 +1974,8 @@ public partial class obj_item_clothing_mask_luchador_rudos : obj_item_clothing_m
     // tg: code/modules/clothing/masks/boxing.dm:52
     public obj_item_clothing_mask_luchador_rudos()
     {
-        name = "Rudos Mask";
-        desc = "Worn by robust fighters who are willing to do anything to win.";
+        name = Tt.obj_item_clothing_mask_luchador_rudos.Text;
+        desc = Tt.obj_item_clothing_mask_luchador_rudos__desc.Text;
         icon_state = "luchar";
     }
 }
@@ -1986,8 +1987,8 @@ public partial class obj_item_clothing_mask_russian_balaclava : obj_item_clothin
     // tg: code/modules/clothing/masks/boxing.dm:57
     public obj_item_clothing_mask_russian_balaclava()
     {
-        name = "russian balaclava";
-        desc = "Protects your face from snow.";
+        name = Tt.obj_item_clothing_mask_russian_balaclava.Text;
+        desc = Tt.obj_item_clothing_mask_russian_balaclava__desc.Text;
         icon_state = "rus_balaclava";
         inhand_icon_state = "balaclava";
         flags_inv = 4992;
@@ -2006,8 +2007,8 @@ public partial class obj_item_clothing_mask_breath
     // tg: code/modules/clothing/masks/breath.dm:2
     public obj_item_clothing_mask_breath()
     {
-        desc = "A close-fitting mask that can be connected to an air supply.";
-        name = "breath mask";
+        desc = Tt.obj_item_clothing_mask_breath__desc.Text;
+        name = Tt.obj_item_clothing_mask_breath.Text;
         icon_state = "breath";
         inhand_icon_state = "m_mask";
         body_parts_covered = 0;
@@ -2036,8 +2037,8 @@ public partial class obj_item_clothing_mask_breath_medical : obj_item_clothing_m
     // tg: code/modules/clothing/masks/breath.dm:42
     public obj_item_clothing_mask_breath_medical()
     {
-        desc = "A close-fitting sterile mask that can be connected to an air supply.";
-        name = "medical mask";
+        desc = Tt.obj_item_clothing_mask_breath_medical__desc.Text;
+        name = Tt.obj_item_clothing_mask_breath_medical.Text;
         icon_state = "medical";
         inhand_icon_state = "m_mask";
         armor_type = typeof(datum_armor_breath_medical);
@@ -2052,8 +2053,8 @@ public partial class obj_item_clothing_mask_breath_muzzle
     // tg: code/modules/clothing/masks/breath.dm:53
     public obj_item_clothing_mask_breath_muzzle()
     {
-        name = "surgery mask";
-        desc = "To silence those pesky patients before putting them under.";
+        name = Tt.obj_item_clothing_mask_breath_muzzle.Text;
+        desc = Tt.obj_item_clothing_mask_breath_muzzle__desc.Text;
         icon_state = "breathmuzzle";
         inhand_icon_state = "breathmuzzle";
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/masks_lefthand.dmi");
@@ -2080,8 +2081,8 @@ public partial class obj_item_clothing_mask_joy
     // tg: code/modules/clothing/masks/costume.dm:27
     public obj_item_clothing_mask_joy()
     {
-        name = "emotion mask";
-        desc = "Express your happiness or hide your sorrows with this cultured cutout.";
+        name = Tt.obj_item_clothing_mask_joy.Text;
+        desc = Tt.obj_item_clothing_mask_joy__desc.Text;
         icon_state = "joy";
         base_icon_state = "joy";
         clothing_flags = 8;
@@ -2096,8 +2097,8 @@ public partial class obj_item_clothing_mask_mummy : obj_item_clothing_mask
     // tg: code/modules/clothing/masks/costume.dm:38
     public obj_item_clothing_mask_mummy()
     {
-        name = "mummy mask";
-        desc = "Ancient bandages.";
+        name = Tt.obj_item_clothing_mask_mummy.Text;
+        desc = Tt.obj_item_clothing_mask_mummy__desc.Text;
         icon_state = "mummy_mask";
         inhand_icon_state = null;
         flags_inv = 4992;
@@ -2111,8 +2112,8 @@ public partial class obj_item_clothing_mask_scarecrow : obj_item_clothing_mask
     // tg: code/modules/clothing/masks/costume.dm:45
     public obj_item_clothing_mask_scarecrow()
     {
-        name = "sack mask";
-        desc = "A burlap sack with eyeholes.";
+        name = Tt.obj_item_clothing_mask_scarecrow.Text;
+        desc = Tt.obj_item_clothing_mask_scarecrow__desc.Text;
         icon_state = "scarecrow_sack";
         inhand_icon_state = null;
         flags_inv = 4992;
@@ -2126,8 +2127,8 @@ public partial class obj_item_clothing_mask_kitsune
     // tg: code/modules/clothing/masks/costume.dm:52
     public obj_item_clothing_mask_kitsune()
     {
-        name = "kitsune mask";
-        desc = "Porcelain mask made in the style of the Sol-3 region. It is painted to look like a kitsune.";
+        name = Tt.obj_item_clothing_mask_kitsune.Text;
+        desc = Tt.obj_item_clothing_mask_kitsune__desc.Text;
         inhand_icon_state = null;
         w_class = 2;
         adjusted_flags = 64;
@@ -2150,8 +2151,8 @@ public partial class obj_item_clothing_mask_rebellion : obj_item_clothing_mask
     // tg: code/modules/clothing/masks/costume.dm:81
     public obj_item_clothing_mask_rebellion()
     {
-        name = "rebellion mask";
-        desc = "Mask that is usually used during rebellions by insurgents. It covers the entire face and makes you unrecognizable.";
+        name = Tt.obj_item_clothing_mask_rebellion.Text;
+        desc = Tt.obj_item_clothing_mask_rebellion__desc.Text;
         inhand_icon_state = null;
         w_class = 2;
         flags_inv = 4736;
@@ -2182,8 +2183,8 @@ public partial class obj_item_clothing_mask_gondola
     // tg: code/modules/clothing/masks/gondola.dm:2
     public obj_item_clothing_mask_gondola()
     {
-        name = "gondola mask";
-        desc = "Genuine gondola fur.";
+        name = Tt.obj_item_clothing_mask_gondola.Text;
+        desc = Tt.obj_item_clothing_mask_gondola__desc.Text;
         icon_state = "gondola";
         inhand_icon_state = null;
         flags_inv = 4992;
@@ -2200,8 +2201,8 @@ public partial class obj_item_clothing_mask_party_horn
     // tg: code/modules/clothing/masks/hailer.dm:215
     public obj_item_clothing_mask_party_horn()
     {
-        name = "party horn";
-        desc = "A paper tube used at parties that makes a noise when blown into.";
+        name = Tt.obj_item_clothing_mask_party_horn.Text;
+        desc = Tt.obj_item_clothing_mask_party_horn__desc.Text;
         icon_state = "party_horn";
         inhand_icon_state = null;
         w_class = 2;
@@ -2222,8 +2223,8 @@ public partial class obj_item_clothing_mask_muzzle
     // tg: code/modules/clothing/masks/muzzle.dm:2
     public obj_item_clothing_mask_muzzle()
     {
-        name = "muzzle";
-        desc = "To stop that awful noise.";
+        name = Tt.obj_item_clothing_mask_muzzle.Text;
+        desc = Tt.obj_item_clothing_mask_muzzle__desc.Text;
         icon_state = "muzzle";
         inhand_icon_state = "blindfold";
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/glasses_lefthand.dmi");
@@ -2244,8 +2245,8 @@ public partial class obj_item_clothing_mask_muzzle_tape
     // tg: code/modules/clothing/masks/muzzle.dm:23
     public obj_item_clothing_mask_muzzle_tape()
     {
-        name = "tape piece";
-        desc = "A piece of tape that can be put over someone's mouth.";
+        name = Tt.obj_item_clothing_mask_muzzle_tape.Text;
+        desc = Tt.obj_item_clothing_mask_muzzle_tape__desc.Text;
         worn_icon_state = "tape_piece_worn";
         inhand_icon_state = null;
         w_class = 1;
@@ -2267,8 +2268,8 @@ public partial class obj_item_clothing_mask_muzzle_tape_super : obj_item_clothin
     // tg: code/modules/clothing/masks/muzzle.dm:75
     public obj_item_clothing_mask_muzzle_tape_super()
     {
-        name = "super tape piece";
-        desc = "A piece of tape that can be put over someone's mouth. This one has extra strength.";
+        name = Tt.obj_item_clothing_mask_muzzle_tape_super.Text;
+        desc = Tt.obj_item_clothing_mask_muzzle_tape_super__desc.Text;
         icon_state = "/obj/item/clothing/mask/muzzle/tape/super";
         greyscale_colors = "#4D4D4D";
         strip_delay = 80;
@@ -2282,8 +2283,8 @@ public partial class obj_item_clothing_mask_muzzle_tape_surgical : obj_item_clot
     // tg: code/modules/clothing/masks/muzzle.dm:82
     public obj_item_clothing_mask_muzzle_tape_surgical()
     {
-        name = "surgical tape piece";
-        desc = "A piece of tape that can be put over someone's mouth. As long as you apply this to your patient, you won't hear their screams of pain!";
+        name = Tt.obj_item_clothing_mask_muzzle_tape_surgical.Text;
+        desc = Tt.obj_item_clothing_mask_muzzle_tape_surgical__desc.Text;
         icon_state = "/obj/item/clothing/mask/muzzle/tape/surgical";
         greyscale_colors = "#70BAE7";
         equip_delay_other = 30;
@@ -2298,8 +2299,8 @@ public partial class obj_item_clothing_mask_muzzle_tape_pointy : obj_item_clothi
     // tg: code/modules/clothing/masks/muzzle.dm:90
     public obj_item_clothing_mask_muzzle_tape_pointy()
     {
-        name = "pointy tape piece";
-        desc = "A piece of tape that can be put over someone's mouth. Looks like it will hurt if this is ripped off.";
+        name = Tt.obj_item_clothing_mask_muzzle_tape_pointy.Text;
+        desc = Tt.obj_item_clothing_mask_muzzle_tape_pointy__desc.Text;
         worn_icon_state = "tape_piece_spikes_worn";
         icon = Dm.resource("icons/map_icons/clothing/mask.dmi");
         icon_state = "/obj/item/clothing/mask/muzzle/tape/pointy";
@@ -2319,8 +2320,8 @@ public partial class obj_item_clothing_mask_muzzle_tape_pointy_super : obj_item_
     // tg: code/modules/clothing/masks/muzzle.dm:103
     public obj_item_clothing_mask_muzzle_tape_pointy_super()
     {
-        name = "super pointy tape piece";
-        desc = "A piece of tape that can be put over someone's mouth. This thing could rip your face into a thousand pieces if ripped off.";
+        name = Tt.obj_item_clothing_mask_muzzle_tape_pointy_super.Text;
+        desc = Tt.obj_item_clothing_mask_muzzle_tape_pointy_super__desc.Text;
         icon_state = "/obj/item/clothing/mask/muzzle/tape/pointy/super";
         greyscale_colors = "#8C0A00#300008";
         strip_delay = 60;
@@ -2335,8 +2336,8 @@ public partial class obj_item_clothing_mask_surgical
     // tg: code/modules/clothing/masks/surgical.dm:2
     public obj_item_clothing_mask_surgical()
     {
-        name = "sterile mask";
-        desc = "A sterile mask designed to help prevent the spread of diseases.";
+        name = Tt.obj_item_clothing_mask_surgical.Text;
+        desc = Tt.obj_item_clothing_mask_surgical__desc.Text;
         icon_state = "sterile";
         inhand_icon_state = "s_mask";
         w_class = 1;
@@ -2362,8 +2363,8 @@ public partial class obj_item_clothing_mask_nobreath
     // tg: code/modules/research/xenobiology/crossbreeding/_clothing.dm:9
     public obj_item_clothing_mask_nobreath()
     {
-        name = "rebreather mask";
-        desc = "A transparent mask, resembling a conventional breath mask, but made of bluish slime. Seems to lack any air supply tube, though.";
+        name = Tt.obj_item_clothing_mask_nobreath.Text;
+        desc = Tt.obj_item_clothing_mask_nobreath__desc.Text;
         icon_state = "slime";
         inhand_icon_state = "b_mask";
         body_parts_covered = 0;

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_surgery_operation;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,9 +62,9 @@ public partial class datum_surgery_operation_basic_core_removal
     // tg: code/modules/surgery/operations/operation_core.dm:2
     public datum_surgery_operation_basic_core_removal()
     {
-        name = "extract core";
+        name = Tt.datum_surgery_operation_basic_core_removal.Text;
         rnd_name = "Corectomy (Extract Core)";
-        desc = "Remove the core from a slime.";
+        desc = Tt.datum_surgery_operation_basic_core_removal__desc.Text;
         time = 16;
         operation_flags = 320;
         any_surgery_states_required = 3;
@@ -85,9 +86,9 @@ public partial class datum_surgery_operation_basic_dissection
     // tg: code/modules/surgery/operations/operation_dissection.dm:2
     public datum_surgery_operation_basic_dissection()
     {
-        name = "experimental dissection";
+        name = Tt.datum_surgery_operation_basic_dissection.Text;
         rnd_name = "Experimental Androtomy (Experimental Dissection and Autopsy)";
-        desc = "Perform an experimental dissection on a patient to obtain research points.";
+        desc = Tt.datum_surgery_operation_basic_dissection__desc.Text;
         rnd_desc = "An experimental surgical procedure that dissects bodies in exchange for research points at ancient R&D consoles.";
         time = 120;
         operation_flags = 408;
@@ -110,8 +111,8 @@ public partial class datum_surgery_operation_basic_incise_skin
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:4
     public datum_surgery_operation_basic_incise_skin()
     {
-        name = "make incision";
-        desc = "Make an incision in the patient's skin to access internals. Causes \"cut skin\" surgical state.";
+        name = Tt.datum_surgery_operation_basic_incise_skin.Text;
+        desc = Tt.datum_surgery_operation_basic_incise_skin__desc.Text;
         time = 16;
         preop_sound = Dm.resource("sound/items/handling/surgery/scalpel1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/scalpel2.ogg");
@@ -135,8 +136,8 @@ public partial class datum_surgery_operation_basic_saw_bone
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:60
     public datum_surgery_operation_basic_saw_bone()
     {
-        name = "saw bone";
-        desc = "Saw through the patient's bones to access their internal organs. Causes \"bone sawed\" surgical state.";
+        name = Tt.datum_surgery_operation_basic_saw_bone.Text;
+        desc = Tt.datum_surgery_operation_basic_saw_bone__desc.Text;
         time = 54;
         success_sound = Dm.resource("sound/items/handling/surgery/organ2.ogg");
         operation_flags = 1;
@@ -161,8 +162,8 @@ public partial class datum_surgery_operation_basic_close_skin
     // tg: code/modules/surgery/operations/operation_generic_basic.dm:128
     public datum_surgery_operation_basic_close_skin()
     {
-        name = "mend incision";
-        desc = "Mend the incision in the patient's skin, closing it up. Clears most surgical states.";
+        name = Tt.datum_surgery_operation_basic_close_skin.Text;
+        desc = Tt.datum_surgery_operation_basic_close_skin__desc.Text;
         time = 24;
         any_surgery_states_required = 639;
         target_zone = null;
@@ -190,9 +191,9 @@ public partial class datum_surgery_operation_basic_tend_wounds
     // tg: code/modules/surgery/operations/operation_healing.dm:9
     public datum_surgery_operation_basic_tend_wounds()
     {
-        name = "tend wounds";
+        name = Tt.datum_surgery_operation_basic_tend_wounds.Text;
         rnd_name = "Tend Wounds";
-        desc = "Perform superficial wound care on a patient's bruises and burns.";
+        desc = Tt.datum_surgery_operation_basic_tend_wounds__desc.Text;
         time = 25;
         operation_flags = 260;
         success_sound = Dm.resource("sound/items/handling/surgery/retractor2.ogg");
@@ -288,8 +289,8 @@ public partial class datum_surgery_operation_basic_implant_removal
     // tg: code/modules/surgery/operations/operation_implant_removal.dm:2
     public datum_surgery_operation_basic_implant_removal()
     {
-        name = "implant removal";
-        desc = "Attempt to find and remove an implant from a patient. Any implant found will be destroyed unless an implant case is held or nearby.";
+        name = Tt.datum_surgery_operation_basic_implant_removal.Text;
+        desc = Tt.datum_surgery_operation_basic_implant_removal__desc.Text;
         operation_flags = 2;
         time = 64;
         success_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
@@ -312,9 +313,9 @@ public partial class datum_surgery_operation_basic_revival
     // tg: code/modules/surgery/operations/operation_revival.dm:2
     public datum_surgery_operation_basic_revival()
     {
-        name = "shock brain";
+        name = Tt.datum_surgery_operation_basic_revival.Text;
         rnd_name = "Brain Defibrillation (Revival)";
-        desc = "Use a defibrillator to shock a patient's brain back to life.";
+        desc = Tt.datum_surgery_operation_basic_revival__desc.Text;
         operation_flags = 10;
         time = 50;
         success_sound = Dm.resource("sound/machines/defib/defib_zap.ogg");
@@ -339,7 +340,7 @@ public partial class datum_surgery_operation_basic_revival_mechanic
     // tg: code/modules/surgery/operations/operation_revival.dm:112
     public datum_surgery_operation_basic_revival_mechanic()
     {
-        name = "full system reboot";
+        name = Tt.datum_surgery_operation_basic_revival_mechanic.Text;
         required_biotype = 4;
     }
 }
@@ -353,9 +354,9 @@ public partial class datum_surgery_operation_basic_viral_bonding
     // tg: code/modules/surgery/operations/operation_virus.dm:2
     public datum_surgery_operation_basic_viral_bonding()
     {
-        name = "viral bonding";
+        name = Tt.datum_surgery_operation_basic_viral_bonding.Text;
         rnd_name = "Viroplasty (Viral Bonding)";
-        desc = "Force a symbiotic relationship between a patient and a virus it is infected with.";
+        desc = Tt.datum_surgery_operation_basic_viral_bonding__desc.Text;
         rnd_desc = "A surgical procedure that forces a symbiotic relationship between a virus and its host. The patient will be completely immune to the effects of the virus, but will carry and spread it to others.";
         time = 100;
         preop_sound = Dm.resource("sound/items/handling/surgery/cautery1.ogg");
@@ -397,8 +398,8 @@ public partial class datum_surgery_operation_limb_prosthetic_replacement
     // tg: code/modules/surgery/operations/operation_add_limb.dm:5
     public datum_surgery_operation_limb_prosthetic_replacement()
     {
-        name = "prosthetic replacement";
-        desc = "Replace a missing limb with a prosthetic (or arbitrary) item.";
+        name = Tt.datum_surgery_operation_limb_prosthetic_replacement.Text;
+        desc = Tt.datum_surgery_operation_limb_prosthetic_replacement__desc.Text;
         time = 32;
         operation_flags = 834;
         all_surgery_states_required = 2;
@@ -422,8 +423,8 @@ public partial class datum_surgery_operation_limb_secure_arbitrary_prosthetic
     // tg: code/modules/surgery/operations/operation_add_limb.dm:142
     public datum_surgery_operation_limb_secure_arbitrary_prosthetic()
     {
-        name = "secure prosthetic";
-        desc = "Ensure that an arbitrary prosthetic is properly attached to a patient's body.";
+        name = Tt.datum_surgery_operation_limb_secure_arbitrary_prosthetic.Text;
+        desc = Tt.datum_surgery_operation_limb_secure_arbitrary_prosthetic__desc.Text;
         time = 48;
         operation_flags = 352;
         all_surgery_states_required = 256;
@@ -444,9 +445,9 @@ public partial class datum_surgery_operation_limb_amputate
     // tg: code/modules/surgery/operations/operation_amputation.dm:2
     public datum_surgery_operation_limb_amputate()
     {
-        name = "amputate limb";
+        name = Tt.datum_surgery_operation_limb_amputate.Text;
         rnd_name = "Disarticulation (Amputation)";
-        desc = "Sever a limb from a patient's body.";
+        desc = Tt.datum_surgery_operation_limb_amputate__desc.Text;
         operation_flags = 11;
         required_bodytype = 16777181;
         time = 64;
@@ -471,7 +472,7 @@ public partial class datum_surgery_operation_limb_amputate_mechanic
     // tg: code/modules/surgery/operations/operation_amputation.dm:65
     public datum_surgery_operation_limb_amputate_mechanic()
     {
-        name = "disassemble limb";
+        name = Tt.datum_surgery_operation_limb_amputate_mechanic.Text;
         rnd_name = "Dissassembly (Amputation)";
         required_bodytype = 2;
         operation_flags = 1035;
@@ -495,7 +496,7 @@ public partial class datum_surgery_operation_limb_amputate_pegleg
     // tg: code/modules/surgery/operations/operation_amputation.dm:95
     public datum_surgery_operation_limb_amputate_pegleg()
     {
-        name = "detach wooden limb";
+        name = Tt.datum_surgery_operation_limb_amputate_pegleg.Text;
         rnd_name = "Detach Wooden Limb (Amputation)";
         required_bodytype = 32;
         operation_flags = 1035;
@@ -520,9 +521,9 @@ public partial class datum_surgery_operation_limb_autopsy
     // tg: code/modules/surgery/operations/operation_autopsy.dm:2
     public datum_surgery_operation_limb_autopsy()
     {
-        name = "autopsy";
+        name = Tt.datum_surgery_operation_limb_autopsy.Text;
         rnd_name = "Androtomy (Dissection and Autopsy)";
-        desc = "Perform a detailed analysis of a deceased patient's body.";
+        desc = Tt.datum_surgery_operation_limb_autopsy__desc.Text;
         time = 100;
         success_sound = Dm.resource("sound/machines/printer.ogg");
         required_bodytype = 16777213;
@@ -545,9 +546,9 @@ public partial class datum_surgery_operation_limb_autopsy_mechanic : datum_surge
     // tg: code/modules/surgery/operations/operation_autopsy.dm:52
     public datum_surgery_operation_limb_autopsy_mechanic()
     {
-        name = "system failure analysis";
+        name = Tt.datum_surgery_operation_limb_autopsy_mechanic.Text;
         rnd_name = "System Failure Analysis (Dissection and Autopsy)";
-        desc = "Perform a detailed analysis of a robotic patient's deactivated systems.";
+        desc = Tt.datum_surgery_operation_limb_autopsy_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1288;
     }
@@ -585,9 +586,9 @@ public partial class datum_surgery_operation_limb_bioware_vein_threading
     // tg: code/modules/surgery/operations/operation_bioware.dm:46
     public datum_surgery_operation_limb_bioware_vein_threading()
     {
-        name = "thread veins";
+        name = Tt.datum_surgery_operation_limb_bioware_vein_threading.Text;
         rnd_name = "Symvasculodesis (Vein Threading)";
-        desc = "Weave a patient's veins into a reinforced mesh, reducing blood loss from injuries.";
+        desc = Tt.datum_surgery_operation_limb_bioware_vein_threading__desc.Text;
         status_effect_gained = typeof(datum_status_effect_bioware_heart_threaded_veins);
     }
 }
@@ -600,7 +601,7 @@ public partial class datum_surgery_operation_limb_bioware_vein_threading_mechani
     public datum_surgery_operation_limb_bioware_vein_threading_mechanic()
     {
         rnd_name = "Hydraulics Routing Optimization (Threaded Veins)";
-        desc = "Optimize the routing of a robotic patient's hydraulic system, reducing fluid loss from leaks.";
+        desc = Tt.datum_surgery_operation_limb_bioware_vein_threading_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1051;
     }
@@ -613,9 +614,9 @@ public partial class datum_surgery_operation_limb_bioware_muscled_veins
     // tg: code/modules/surgery/operations/operation_bioware.dm:79
     public datum_surgery_operation_limb_bioware_muscled_veins()
     {
-        name = "muscled veins";
+        name = Tt.datum_surgery_operation_limb_bioware_muscled_veins.Text;
         rnd_name = "Myovasculoplasty (Muscled Veins)";
-        desc = "Add a muscled membrane to a patient's veins, allowing them to pump blood without a heart.";
+        desc = Tt.datum_surgery_operation_limb_bioware_muscled_veins__desc.Text;
         status_effect_gained = typeof(datum_status_effect_bioware_heart_muscled_veins);
     }
 }
@@ -628,7 +629,7 @@ public partial class datum_surgery_operation_limb_bioware_muscled_veins_mechanic
     public datum_surgery_operation_limb_bioware_muscled_veins_mechanic()
     {
         rnd_name = "Hydraulics Redundancy Subroutine (Muscled Veins)";
-        desc = "Add redundancies to a robotic patient's hydraulic system, allowing it to pump fluids without an engine or pump.";
+        desc = Tt.datum_surgery_operation_limb_bioware_muscled_veins_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1051;
     }
@@ -641,9 +642,9 @@ public partial class datum_surgery_operation_limb_bioware_nerve_splicing
     // tg: code/modules/surgery/operations/operation_bioware.dm:112
     public datum_surgery_operation_limb_bioware_nerve_splicing()
     {
-        name = "splice nerves";
+        name = Tt.datum_surgery_operation_limb_bioware_nerve_splicing.Text;
         rnd_name = "Symneurodesis (Spliced Nerves)";
-        desc = "Splice a patient's nerves together to make them more resistant to stuns.";
+        desc = Tt.datum_surgery_operation_limb_bioware_nerve_splicing__desc.Text;
         time = 155;
         status_effect_gained = typeof(datum_status_effect_bioware_nerves_spliced);
     }
@@ -657,7 +658,7 @@ public partial class datum_surgery_operation_limb_bioware_nerve_splicing_mechani
     public datum_surgery_operation_limb_bioware_nerve_splicing_mechanic()
     {
         rnd_name = "System Automatic Reset Subroutine (Spliced Nerves)";
-        desc = "Upgrade a robotic patient's automatic systems, allowing it to better resist stuns.";
+        desc = Tt.datum_surgery_operation_limb_bioware_nerve_splicing_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1051;
     }
@@ -670,9 +671,9 @@ public partial class datum_surgery_operation_limb_bioware_nerve_grounding
     // tg: code/modules/surgery/operations/operation_bioware.dm:146
     public datum_surgery_operation_limb_bioware_nerve_grounding()
     {
-        name = "ground nerves";
+        name = Tt.datum_surgery_operation_limb_bioware_nerve_grounding.Text;
         rnd_name = "Xanthoneuroplasty (Grounded Nerves)";
-        desc = "Reroute a patient's nerves to act as grounding rods, protecting them from electrical shocks.";
+        desc = Tt.datum_surgery_operation_limb_bioware_nerve_grounding__desc.Text;
         time = 155;
         status_effect_gained = typeof(datum_status_effect_bioware_nerves_grounded);
     }
@@ -686,7 +687,7 @@ public partial class datum_surgery_operation_limb_bioware_nerve_grounding_mechan
     public datum_surgery_operation_limb_bioware_nerve_grounding_mechanic()
     {
         rnd_name = "System Shock Dampening (Grounded Nerves)";
-        desc = "Install grounding rods into a robotic patient's nervous system, protecting it from electrical shocks.";
+        desc = Tt.datum_surgery_operation_limb_bioware_nerve_grounding_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1051;
     }
@@ -699,9 +700,9 @@ public partial class datum_surgery_operation_limb_bioware_ligament_hook
     // tg: code/modules/surgery/operations/operation_bioware.dm:180
     public datum_surgery_operation_limb_bioware_ligament_hook()
     {
-        name = "reshape ligaments";
+        name = Tt.datum_surgery_operation_limb_bioware_ligament_hook.Text;
         rnd_name = "Arthroplasty (Ligament Hooks)";
-        desc = "Reshape a patient's ligaments to allow limbs to be manually reattached if severed - at the cost of making them easier to detach.";
+        desc = Tt.datum_surgery_operation_limb_bioware_ligament_hook__desc.Text;
         status_effect_gained = typeof(datum_status_effect_bioware_ligaments_hooked);
     }
 }
@@ -714,7 +715,7 @@ public partial class datum_surgery_operation_limb_bioware_ligament_hook_mechanic
     public datum_surgery_operation_limb_bioware_ligament_hook_mechanic()
     {
         rnd_name = "Anchor Point Snaplocks (Ligament Hooks)";
-        desc = "Refactor a robotic patient's limb joints to allow for rapid deatchment, allowing limbs to be manually reattached if severed - at the cost of making them easier to detach as well.";
+        desc = Tt.datum_surgery_operation_limb_bioware_ligament_hook_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1051;
     }
@@ -727,9 +728,9 @@ public partial class datum_surgery_operation_limb_bioware_ligament_reinforcement
     // tg: code/modules/surgery/operations/operation_bioware.dm:214
     public datum_surgery_operation_limb_bioware_ligament_reinforcement()
     {
-        name = "strengthen ligaments";
+        name = Tt.datum_surgery_operation_limb_bioware_ligament_reinforcement.Text;
         rnd_name = "Arthrorrhaphy (Ligament Reinforcement)";
-        desc = "Strengthen a patient's ligaments to make dismemberment more difficult, at the cost of making nerve connections easier to interrupt.";
+        desc = Tt.datum_surgery_operation_limb_bioware_ligament_reinforcement__desc.Text;
         status_effect_gained = typeof(datum_status_effect_bioware_ligaments_reinforced);
     }
 }
@@ -742,7 +743,7 @@ public partial class datum_surgery_operation_limb_bioware_ligament_reinforcement
     public datum_surgery_operation_limb_bioware_ligament_reinforcement_mechanic()
     {
         rnd_name = "Anchor Point Reinforcement (Ligament Reinforcement)";
-        desc = "Reinforce a robotic patient's limb joints to prevent dismemberment, at the cost of making nerve connections easier to interrupt.";
+        desc = Tt.datum_surgery_operation_limb_bioware_ligament_reinforcement_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1051;
     }
@@ -755,9 +756,9 @@ public partial class datum_surgery_operation_limb_bioware_cortex_folding
     // tg: code/modules/surgery/operations/operation_bioware.dm:247
     public datum_surgery_operation_limb_bioware_cortex_folding()
     {
-        name = "cortex folding";
+        name = Tt.datum_surgery_operation_limb_bioware_cortex_folding.Text;
         rnd_name = "Encephalofractoplasty (Cortex Folding)";
-        desc = "A biological upgrade which folds a patient's cerebral cortex into a fractal pattern, increasing neural density and flexibility.";
+        desc = Tt.datum_surgery_operation_limb_bioware_cortex_folding__desc.Text;
         operation_flags = 4123;
         status_effect_gained = typeof(datum_status_effect_bioware_cortex);
         required_zone = "head";
@@ -772,7 +773,7 @@ public partial class datum_surgery_operation_limb_bioware_cortex_folding_mechani
     public datum_surgery_operation_limb_bioware_cortex_folding_mechanic()
     {
         rnd_name = "Wetware OS Labyrinthian Programming (Cortex Folding)";
-        desc = "Reprogram a robotic patient's neural network in a downright eldritch programming language, giving space to non-standard neural patterns.";
+        desc = Tt.datum_surgery_operation_limb_bioware_cortex_folding_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 5147;
     }
@@ -785,9 +786,9 @@ public partial class datum_surgery_operation_limb_bioware_cortex_imprint
     // tg: code/modules/surgery/operations/operation_bioware.dm:312
     public datum_surgery_operation_limb_bioware_cortex_imprint()
     {
-        name = "cortex imprinting";
+        name = Tt.datum_surgery_operation_limb_bioware_cortex_imprint.Text;
         rnd_name = "Encephalopremoplasty (Cortex Imprinting)";
-        desc = "A biological upgrade which carves a patient's cerebral cortex into a self-imprinting pattern, increasing neural density and resilience.";
+        desc = Tt.datum_surgery_operation_limb_bioware_cortex_imprint__desc.Text;
         status_effect_gained = typeof(datum_status_effect_bioware_cortex_imprinted);
         required_zone = "head";
     }
@@ -801,7 +802,7 @@ public partial class datum_surgery_operation_limb_bioware_cortex_imprint_mechani
     public datum_surgery_operation_limb_bioware_cortex_imprint_mechanic()
     {
         rnd_name = "Wetware OS Ver 2.0 (Cortex Imprinting)";
-        desc = "Update a robotic patient's operating system to a \"newer version\", improving overall performance and resilience. Shame about all the adware.";
+        desc = Tt.datum_surgery_operation_limb_bioware_cortex_imprint_mechanic__desc.Text;
         required_bodytype = 2;
         operation_flags = 1051;
     }
@@ -814,8 +815,8 @@ public partial class datum_surgery_operation_limb_repair_dislocation
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:3
     public datum_surgery_operation_limb_repair_dislocation()
     {
-        name = "reset dislocation";
-        desc = "Reset a dislocated bone in a patient's limb. Similar to the field procedure, but quicker and safer due to being performed in a controlled environment.";
+        name = Tt.datum_surgery_operation_limb_repair_dislocation.Text;
+        desc = Tt.datum_surgery_operation_limb_repair_dislocation__desc.Text;
         operation_flags = 4929;
         time = 24;
     }
@@ -835,8 +836,8 @@ public partial class datum_surgery_operation_limb_repair_hairline
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:69
     public datum_surgery_operation_limb_repair_hairline()
     {
-        name = "repair hairline fracture";
-        desc = "Mend a hairline fracture in a patient's bone.";
+        name = Tt.datum_surgery_operation_limb_repair_hairline.Text;
+        desc = Tt.datum_surgery_operation_limb_repair_hairline__desc.Text;
         operation_flags = 4608;
         time = 40;
         any_surgery_states_required = 3;
@@ -857,8 +858,8 @@ public partial class datum_surgery_operation_limb_reset_compound
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:122
     public datum_surgery_operation_limb_reset_compound()
     {
-        name = "reset compound fracture";
-        desc = "Reset a compound fracture in a patient's bone, preparing it for proper healing.";
+        name = Tt.datum_surgery_operation_limb_reset_compound.Text;
+        desc = Tt.datum_surgery_operation_limb_reset_compound__desc.Text;
         operation_flags = 4608;
         time = 60;
         all_surgery_states_required = 2;
@@ -880,8 +881,8 @@ public partial class datum_surgery_operation_limb_repair_compound
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:176
     public datum_surgery_operation_limb_repair_compound()
     {
-        name = "repair compound fracture";
-        desc = "Mend a compound fracture in a patient's bone.";
+        name = Tt.datum_surgery_operation_limb_repair_compound.Text;
+        desc = Tt.datum_surgery_operation_limb_repair_compound__desc.Text;
         operation_flags = 4608;
         time = 40;
         any_surgery_states_required = 3;
@@ -902,8 +903,8 @@ public partial class datum_surgery_operation_limb_prepare_cranium_repair
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:228
     public datum_surgery_operation_limb_prepare_cranium_repair()
     {
-        name = "discard skull debris";
-        desc = "Clear away bone fragments and debris from a patient's cranial fissure in preparation for repair.";
+        name = Tt.datum_surgery_operation_limb_prepare_cranium_repair.Text;
+        desc = Tt.datum_surgery_operation_limb_prepare_cranium_repair__desc.Text;
         operation_flags = 4608;
         time = 24;
         preop_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
@@ -924,8 +925,8 @@ public partial class datum_surgery_operation_limb_repair_cranium
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:273
     public datum_surgery_operation_limb_repair_cranium()
     {
-        name = "repair cranium";
-        desc = "Mend a cranial fissure in a patient's skull.";
+        name = Tt.datum_surgery_operation_limb_repair_cranium.Text;
+        desc = Tt.datum_surgery_operation_limb_repair_cranium__desc.Text;
         operation_flags = 4608;
         time = 40;
     }
@@ -945,8 +946,8 @@ public partial class datum_surgery_operation_limb_prepare_cavity
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:2
     public datum_surgery_operation_limb_prepare_cavity()
     {
-        name = "widen chest cavity";
-        desc = "Widen a patient's chest cavity to allow for implanting of larger items.";
+        name = Tt.datum_surgery_operation_limb_prepare_cavity.Text;
+        desc = Tt.datum_surgery_operation_limb_prepare_cavity__desc.Text;
         time = 48;
         preop_sound = Dm.resource("sound/items/handling/surgery/retractor1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/retractor2.ogg");
@@ -969,8 +970,8 @@ public partial class datum_surgery_operation_limb_undo_prepare_cavity
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:38
     public datum_surgery_operation_limb_undo_prepare_cavity()
     {
-        name = "close chest cavity";
-        desc = "Reset a patient's chest cavity.";
+        name = Tt.datum_surgery_operation_limb_undo_prepare_cavity.Text;
+        desc = Tt.datum_surgery_operation_limb_undo_prepare_cavity__desc.Text;
         time = 48;
         preop_sound = Dm.resource("sound/items/handling/surgery/retractor1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/retractor2.ogg");
@@ -994,8 +995,8 @@ public partial class datum_surgery_operation_limb_cavity_implant
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:73
     public datum_surgery_operation_limb_cavity_implant()
     {
-        name = "cavity implant";
-        desc = "Implant an item into a patient's body cavity.";
+        name = Tt.datum_surgery_operation_limb_cavity_implant.Text;
+        desc = Tt.datum_surgery_operation_limb_cavity_implant__desc.Text;
         operation_flags = 2;
         time = 32;
         preop_sound = Dm.resource("sound/items/handling/surgery/organ1.ogg");
@@ -1018,8 +1019,8 @@ public partial class datum_surgery_operation_limb_undo_cavity_implant
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:158
     public datum_surgery_operation_limb_undo_cavity_implant()
     {
-        name = "remove cavity implant";
-        desc = "Remove an item from a body cavity.";
+        name = Tt.datum_surgery_operation_limb_undo_cavity_implant.Text;
+        desc = Tt.datum_surgery_operation_limb_undo_cavity_implant__desc.Text;
         time = 32;
         preop_sound = Dm.resource("sound/items/handling/surgery/organ1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/organ2.ogg");
@@ -1044,9 +1045,9 @@ public partial class datum_surgery_operation_limb_debride
     // tg: code/modules/surgery/operations/operation_debride.dm:2
     public datum_surgery_operation_limb_debride()
     {
-        name = "debride infected flesh";
+        name = Tt.datum_surgery_operation_limb_debride.Text;
         rnd_name = "Debridement";
-        desc = "Remove infected or necrotic flesh from a patient's wound to promote healing.";
+        desc = Tt.datum_surgery_operation_limb_debride__desc.Text;
         time = 30;
         operation_flags = 4613;
         success_sound = Dm.resource("sound/items/handling/surgery/retractor2.ogg");
@@ -1069,8 +1070,8 @@ public partial class datum_surgery_operation_limb_add_dental_implant
     // tg: code/modules/surgery/operations/operation_dental.dm:2
     public datum_surgery_operation_limb_add_dental_implant()
     {
-        name = "add dental implant";
-        desc = "Implant a pill into a patient's teeth.";
+        name = Tt.datum_surgery_operation_limb_add_dental_implant.Text;
+        desc = Tt.datum_surgery_operation_limb_add_dental_implant__desc.Text;
         operation_flags = 4096;
         time = 16;
         all_surgery_states_required = 34;
@@ -1092,8 +1093,8 @@ public partial class datum_surgery_operation_limb_remove_dental_implant
     // tg: code/modules/surgery/operations/operation_dental.dm:65
     public datum_surgery_operation_limb_remove_dental_implant()
     {
-        name = "remove dental implant";
-        desc = "Remove a dental implant from a patient's teeth.";
+        name = Tt.datum_surgery_operation_limb_remove_dental_implant.Text;
+        desc = Tt.datum_surgery_operation_limb_remove_dental_implant__desc.Text;
         operation_flags = 4096;
         time = 32;
         all_surgery_states_required = 34;
@@ -1115,9 +1116,9 @@ public partial class datum_surgery_operation_limb_filter_blood
     // tg: code/modules/surgery/operations/operation_filter.dm:2
     public datum_surgery_operation_limb_filter_blood()
     {
-        name = "blood filtration";
+        name = Tt.datum_surgery_operation_limb_filter_blood.Text;
         rnd_name = "Hemodialysis (Blood Filtration)";
-        desc = "Remove unwanted chemicals from a patient's bloodstream.";
+        desc = Tt.datum_surgery_operation_limb_filter_blood__desc.Text;
         time = 25;
         operation_flags = 4;
         required_bodytype = 16777213;
@@ -1141,7 +1142,7 @@ public partial class datum_surgery_operation_limb_filter_blood_mechanic : datum_
     // tg: code/modules/surgery/operations/operation_filter.dm:76
     public datum_surgery_operation_limb_filter_blood_mechanic()
     {
-        name = "purge hydraulics";
+        name = Tt.datum_surgery_operation_limb_filter_blood_mechanic.Text;
         rnd_name = "Hydraulics Purge (Blood Filtration)";
         required_bodytype = 2;
         operation_flags = 1028;
@@ -1157,8 +1158,8 @@ public partial class datum_surgery_operation_limb_incise_skin
     // tg: code/modules/surgery/operations/operation_generic.dm:4
     public datum_surgery_operation_limb_incise_skin()
     {
-        name = "make skin incision";
-        desc = "Make an incision in the patient's skin to access internal organs. Causes \"cut skin\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_incise_skin.Text;
+        desc = Tt.datum_surgery_operation_limb_incise_skin__desc.Text;
         required_bodytype = 16777213;
         replaced_by = typeof(datum_surgery_operation_limb_incise_skin_abductor);
         time = 16;
@@ -1184,7 +1185,7 @@ public partial class datum_surgery_operation_limb_incise_skin_thick
     // tg: code/modules/surgery/operations/operation_generic.dm:79
     public datum_surgery_operation_limb_incise_skin_thick()
     {
-        name = "make thick skin incision";
+        name = Tt.datum_surgery_operation_limb_incise_skin_thick.Text;
         biostate_blacklist = 6;
     }
 
@@ -1216,8 +1217,8 @@ public partial class datum_surgery_operation_limb_retract_skin
     // tg: code/modules/surgery/operations/operation_generic.dm:102
     public datum_surgery_operation_limb_retract_skin()
     {
-        name = "retract skin";
-        desc = "Retract the patient's skin to access their internal organs. Causes \"skin open\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_retract_skin.Text;
+        desc = Tt.datum_surgery_operation_limb_retract_skin__desc.Text;
         operation_flags = 4096;
         required_bodytype = 16777213;
         replaced_by = typeof(datum_surgery_operation_limb_retract_skin_abductor);
@@ -1255,8 +1256,8 @@ public partial class datum_surgery_operation_limb_close_skin
     // tg: code/modules/surgery/operations/operation_generic.dm:147
     public datum_surgery_operation_limb_close_skin()
     {
-        name = "mend skin incision";
-        desc = "Mend the incision in the patient's skin, closing it up. Clears most surgical states.";
+        name = Tt.datum_surgery_operation_limb_close_skin.Text;
+        desc = Tt.datum_surgery_operation_limb_close_skin__desc.Text;
         required_bodytype = 16777213;
         operation_flags = 4608;
         replaced_by = typeof(datum_surgery_operation_limb_close_skin_abductor);
@@ -1294,8 +1295,8 @@ public partial class datum_surgery_operation_limb_clamp_bleeders
     // tg: code/modules/surgery/operations/operation_generic.dm:216
     public datum_surgery_operation_limb_clamp_bleeders()
     {
-        name = "clamp bleeders";
-        desc = "Clamp bleeding blood vessels in the patient's body to prevent blood loss. Causes \"vessels clamped\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_clamp_bleeders.Text;
+        desc = Tt.datum_surgery_operation_limb_clamp_bleeders__desc.Text;
         required_bodytype = 16777213;
         operation_flags = 4608;
         replaced_by = typeof(datum_surgery_operation_limb_clamp_bleeders_abductor);
@@ -1332,8 +1333,8 @@ public partial class datum_surgery_operation_limb_unclamp_bleeders
     // tg: code/modules/surgery/operations/operation_generic.dm:260
     public datum_surgery_operation_limb_unclamp_bleeders()
     {
-        name = "unclamp bleeders";
-        desc = "Unclamp blood vessels in the patient's body to allow blood flow again. Clears \"vessels clamped\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_unclamp_bleeders.Text;
+        desc = Tt.datum_surgery_operation_limb_unclamp_bleeders__desc.Text;
         required_bodytype = 16777213;
         operation_flags = 4096;
         replaced_by = typeof(datum_surgery_operation_limb_unclamp_bleeders_abductor);
@@ -1370,8 +1371,8 @@ public partial class datum_surgery_operation_limb_saw_bones
     // tg: code/modules/surgery/operations/operation_generic.dm:307
     public datum_surgery_operation_limb_saw_bones()
     {
-        name = "saw limb bone";
-        desc = "Saw through the patient's bones to access their internal organs. Causes \"bone sawed\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_saw_bones.Text;
+        desc = Tt.datum_surgery_operation_limb_saw_bones__desc.Text;
         required_bodytype = 16777213;
         time = 54;
         success_sound = Dm.resource("sound/items/handling/surgery/organ2.ogg");
@@ -1397,8 +1398,8 @@ public partial class datum_surgery_operation_limb_fix_bones
     // tg: code/modules/surgery/operations/operation_generic.dm:370
     public datum_surgery_operation_limb_fix_bones()
     {
-        name = "fix limb bone";
-        desc = "Repair a patient's cut or broken bones. Clears \"bone sawed\" and \"bone drilled\" surgical states.";
+        name = Tt.datum_surgery_operation_limb_fix_bones.Text;
+        desc = Tt.datum_surgery_operation_limb_fix_bones__desc.Text;
         required_bodytype = 16777213;
         operation_flags = 4096;
         time = 40;
@@ -1423,8 +1424,8 @@ public partial class datum_surgery_operation_limb_drill_bones
     // tg: code/modules/surgery/operations/operation_generic.dm:428
     public datum_surgery_operation_limb_drill_bones()
     {
-        name = "drill limb bone";
-        desc = "Drill through a patient's bones. Causes \"bone drilled\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_drill_bones.Text;
+        desc = Tt.datum_surgery_operation_limb_drill_bones__desc.Text;
         required_bodytype = 16777213;
         operation_flags = 4096;
         time = 30;
@@ -1450,8 +1451,8 @@ public partial class datum_surgery_operation_limb_incise_organs
     // tg: code/modules/surgery/operations/operation_generic.dm:480
     public datum_surgery_operation_limb_incise_organs()
     {
-        name = "incise organs";
-        desc = "Make an incision in the patient's internal organ tissue to allow for manipulation or repair. Causes \"organs cut\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_incise_organs.Text;
+        desc = Tt.datum_surgery_operation_limb_incise_organs__desc.Text;
         required_bodytype = 16777213;
         operation_flags = 4096;
         replaced_by = typeof(datum_surgery_operation_limb_incise_organs_abductor);
@@ -1490,8 +1491,8 @@ public partial class datum_surgery_operation_limb_mechanical_incision
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:4
     public datum_surgery_operation_limb_mechanical_incision()
     {
-        name = "unscrew shell";
-        desc = "Unscrew the shell of a mechanical patient to access its internals. Causes \"cut skin\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_mechanical_incision.Text;
+        desc = Tt.datum_surgery_operation_limb_mechanical_incision__desc.Text;
         operation_flags = 5152;
         required_bodytype = 2;
         time = 24;
@@ -1516,8 +1517,8 @@ public partial class datum_surgery_operation_limb_mechanical_open
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:47
     public datum_surgery_operation_limb_mechanical_open()
     {
-        name = "open hatch";
-        desc = "Open the hatch of a mechanical patient to access its internals. Causes \"skin open\" and \"vessels clamped\" surgical states.";
+        name = Tt.datum_surgery_operation_limb_mechanical_open.Text;
+        desc = Tt.datum_surgery_operation_limb_mechanical_open__desc.Text;
         required_bodytype = 2;
         operation_flags = 5152;
         time = 10;
@@ -1542,8 +1543,8 @@ public partial class datum_surgery_operation_limb_mechanical_close
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:83
     public datum_surgery_operation_limb_mechanical_close()
     {
-        name = "screw shell";
-        desc = "Screw the shell of a mechanical patient back into place. Clears most surgical states.";
+        name = Tt.datum_surgery_operation_limb_mechanical_close.Text;
+        desc = Tt.datum_surgery_operation_limb_mechanical_close__desc.Text;
         required_bodytype = 2;
         operation_flags = 5152;
         time = 24;
@@ -1568,8 +1569,8 @@ public partial class datum_surgery_operation_limb_prepare_electronics
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:129
     public datum_surgery_operation_limb_prepare_electronics()
     {
-        name = "prepare electronics";
-        desc = "Prepare the internal electronics of a mechanical patient for surgery. Causes \"organs cut\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_prepare_electronics.Text;
+        desc = Tt.datum_surgery_operation_limb_prepare_electronics__desc.Text;
         required_bodytype = 2;
         operation_flags = 5152;
         time = 24;
@@ -1595,8 +1596,8 @@ public partial class datum_surgery_operation_limb_mechanic_unwrench
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:164
     public datum_surgery_operation_limb_mechanic_unwrench()
     {
-        name = "unwrench endoskeleton";
-        desc = "Unwrench a mechanical patient's endoskeleton to access its internals. Clears \"bone sawed\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_mechanic_unwrench.Text;
+        desc = Tt.datum_surgery_operation_limb_mechanic_unwrench__desc.Text;
         required_bodytype = 2;
         operation_flags = 5152;
         time = 24;
@@ -1621,8 +1622,8 @@ public partial class datum_surgery_operation_limb_mechanic_wrench
     // tg: code/modules/surgery/operations/operation_generic_mechanic.dm:198
     public datum_surgery_operation_limb_mechanic_wrench()
     {
-        name = "wrench endoskeleton";
-        desc = "Wrench a mechanical patient's endoskeleton back into place. Clears \"bone sawed\" surgical state.";
+        name = Tt.datum_surgery_operation_limb_mechanic_wrench.Text;
+        desc = Tt.datum_surgery_operation_limb_mechanic_wrench__desc.Text;
         required_bodytype = 2;
         operation_flags = 5152;
         time = 24;
@@ -1646,9 +1647,9 @@ public partial class datum_surgery_operation_limb_lipoplasty
     // tg: code/modules/surgery/operations/operation_lipo.dm:2
     public datum_surgery_operation_limb_lipoplasty()
     {
-        name = "excise excess fat";
+        name = Tt.datum_surgery_operation_limb_lipoplasty.Text;
         rnd_name = "Lipoplasty (Excise Fat)";
-        desc = "Remove excess fat from a patient's body.";
+        desc = Tt.datum_surgery_operation_limb_lipoplasty__desc.Text;
         operation_flags = 3;
         time = 64;
         required_bodytype = 16777213;
@@ -1673,7 +1674,7 @@ public partial class datum_surgery_operation_limb_lipoplasty_mechanic : datum_su
     // tg: code/modules/surgery/operations/operation_lipo.dm:93
     public datum_surgery_operation_limb_lipoplasty_mechanic()
     {
-        name = "engage expulsion valve";
+        name = Tt.datum_surgery_operation_limb_lipoplasty_mechanic.Text;
         rnd_name = "Nutrient Reserve Expulsion (Excise Fat)";
         success_sound = Dm.resource("sound/items/handling/surgery/organ2.ogg");
         required_bodytype = 2;
@@ -1705,7 +1706,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:5
     public datum_surgery_operation_limb_organ_manipulation()
     {
-        name = "organ manipulation";
+        name = Tt.datum_surgery_operation_limb_organ_manipulation.Text;
         abstract_type = typeof(datum_surgery_operation_limb_organ_manipulation);
         operation_flags = 4106;
         required_bodytype = 16777213;
@@ -1730,8 +1731,8 @@ public partial class datum_surgery_operation_limb_organ_manipulation_internal
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:272
     public datum_surgery_operation_limb_organ_manipulation_internal()
     {
-        name = "internal organ manipulation";
-        desc = "Manipulate a patient's internal organs.";
+        name = Tt.datum_surgery_operation_limb_organ_manipulation_internal.Text;
+        desc = Tt.datum_surgery_operation_limb_organ_manipulation_internal__desc.Text;
         replaced_by = typeof(datum_surgery_operation_limb_organ_manipulation_internal_abductor);
         all_surgery_states_required = 18;
     }
@@ -1744,7 +1745,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation_internal_me
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:294
     public datum_surgery_operation_limb_organ_manipulation_internal_mechanic()
     {
-        name = "prosthetic organ manipulation";
+        name = Tt.datum_surgery_operation_limb_organ_manipulation_internal_mechanic.Text;
         required_bodytype = 2;
         operation_flags = 5162;
     }
@@ -1764,7 +1765,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation_internal_ab
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:305
     public datum_surgery_operation_limb_organ_manipulation_internal_abductor()
     {
-        name = "experimental organ manipulation";
+        name = Tt.datum_surgery_operation_limb_organ_manipulation_internal_abductor.Text;
         operation_flags = 6426;
         all_surgery_states_required = 2;
         any_surgery_states_blocked = 4;
@@ -1779,8 +1780,8 @@ public partial class datum_surgery_operation_limb_organ_manipulation_external
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:316
     public datum_surgery_operation_limb_organ_manipulation_external()
     {
-        name = "feature manipulation";
-        desc = "Manipulate features of the patient, such as a moth's wings or a lizard's tail.";
+        name = Tt.datum_surgery_operation_limb_organ_manipulation_external.Text;
+        desc = Tt.datum_surgery_operation_limb_organ_manipulation_external__desc.Text;
         replaced_by = typeof(datum_surgery_operation_limb_organ_manipulation_external_abductor);
         all_surgery_states_required = 66;
         any_surgery_states_blocked = 4;
@@ -1801,7 +1802,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation_external_me
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:327
     public datum_surgery_operation_limb_organ_manipulation_external_mechanic()
     {
-        name = "prosthetic feature manipulation";
+        name = Tt.datum_surgery_operation_limb_organ_manipulation_external_mechanic.Text;
         required_bodytype = 2;
         operation_flags = 4138;
         replaced_by = null;
@@ -1822,7 +1823,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation_external_ab
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:339
     public datum_surgery_operation_limb_organ_manipulation_external_abductor()
     {
-        name = "experimental feature manipulation";
+        name = Tt.datum_surgery_operation_limb_organ_manipulation_external_abductor.Text;
         operation_flags = 6426;
         all_surgery_states_required = 2;
         any_surgery_states_blocked = 4;
@@ -1836,8 +1837,8 @@ public partial class datum_surgery_operation_limb_plastic_surgery
     // tg: code/modules/surgery/operations/operation_plastic_surgery.dm:4
     public datum_surgery_operation_limb_plastic_surgery()
     {
-        name = "plastic surgery";
-        desc = "Reshape or reconstruct a patient's face for cosmetic or functional purposes.";
+        name = Tt.datum_surgery_operation_limb_plastic_surgery.Text;
+        desc = Tt.datum_surgery_operation_limb_plastic_surgery__desc.Text;
         time = 64;
         operation_flags = 4107;
         preop_sound = Dm.resource("sound/items/handling/surgery/scalpel1.ogg");
@@ -1860,8 +1861,8 @@ public partial class datum_surgery_operation_limb_add_plastic
     // tg: code/modules/surgery/operations/operation_plastic_surgery.dm:121
     public datum_surgery_operation_limb_add_plastic()
     {
-        name = "apply plastic";
-        desc = "Apply plastic to a patient's face to to allow for greater customization in following plastic surgery.";
+        name = Tt.datum_surgery_operation_limb_add_plastic.Text;
+        desc = Tt.datum_surgery_operation_limb_add_plastic__desc.Text;
         time = 48;
         operation_flags = 4120;
         preop_sound = Dm.resource("sound/effects/blob/blobattack.ogg");
@@ -1886,8 +1887,8 @@ public partial class datum_surgery_operation_limb_repair_puncture
     // tg: code/modules/surgery/operations/operation_puncture.dm:2
     public datum_surgery_operation_limb_repair_puncture()
     {
-        name = "realign blood vessels";
-        desc = "Realign a patient's torn blood vessels to prepare for sealing.";
+        name = Tt.datum_surgery_operation_limb_repair_puncture.Text;
+        desc = Tt.datum_surgery_operation_limb_repair_puncture__desc.Text;
         time = 30;
         preop_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
         operation_flags = 4609;
@@ -1909,8 +1910,8 @@ public partial class datum_surgery_operation_limb_seal_veins
     // tg: code/modules/surgery/operations/operation_puncture.dm:77
     public datum_surgery_operation_limb_seal_veins()
     {
-        name = "seal blood vessels";
-        desc = "Seal a patient's now-realigned blood vessels.";
+        name = Tt.datum_surgery_operation_limb_seal_veins.Text;
+        desc = Tt.datum_surgery_operation_limb_seal_veins__desc.Text;
         time = 32;
         preop_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
         operation_flags = 4609;
@@ -1934,9 +1935,9 @@ public partial class datum_surgery_operation_limb_replace_limb
     // tg: code/modules/surgery/operations/operation_replace_limb.dm:2
     public datum_surgery_operation_limb_replace_limb()
     {
-        name = "augment limb";
+        name = Tt.datum_surgery_operation_limb_replace_limb.Text;
         rnd_name = "Augmentation";
-        desc = "Replace a patient's limb with a robotic or prosthetic one.";
+        desc = Tt.datum_surgery_operation_limb_replace_limb__desc.Text;
         operation_flags = 2;
         time = 32;
         all_surgery_states_required = 2;
@@ -1959,9 +1960,9 @@ public partial class datum_surgery_operation_limb_bionecrosis
     // tg: code/modules/surgery/operations/operation_zombie.dm:2
     public datum_surgery_operation_limb_bionecrosis()
     {
-        name = "induce bionecrosis";
+        name = Tt.datum_surgery_operation_limb_bionecrosis.Text;
         rnd_name = "Bionecroplasty (Necrotic Revival)";
-        desc = "Inject reagents that stimulate the growth of a Romerol tumor inside the patient's brain.";
+        desc = Tt.datum_surgery_operation_limb_bionecrosis__desc.Text;
         rnd_desc = "An experimental procedure which induces the growth of a Romerol tumor inside the patient's brain.";
         time = 50;
         operation_flags = 26;
@@ -2001,9 +2002,9 @@ public partial class datum_surgery_operation_organ_asthmatic_bypass
     // tg: code/modules/surgery/operations/operation_asthma.dm:2
     public datum_surgery_operation_organ_asthmatic_bypass()
     {
-        name = "force open windpipe";
+        name = Tt.datum_surgery_operation_organ_asthmatic_bypass.Text;
         rnd_name = "Bronchial Dilatation (Asthmatic Bypass)";
-        desc = "Forcibly expand a patient's windpipe, relieving asthma symptoms.";
+        desc = Tt.datum_surgery_operation_organ_asthmatic_bypass__desc.Text;
         operation_flags = 512;
         time = 80;
         preop_sound = Dm.resource("sound/items/handling/surgery/retractor1.ogg");
@@ -2027,8 +2028,8 @@ public partial class datum_surgery_operation_organ_brainwash
     // tg: code/modules/surgery/operations/operation_brainwash.dm:4
     public datum_surgery_operation_organ_brainwash()
     {
-        name = "brainwash";
-        desc = "Implant a directive into the patient's brain, making it their absolute priority.";
+        name = Tt.datum_surgery_operation_organ_brainwash.Text;
+        desc = Tt.datum_surgery_operation_organ_brainwash__desc.Text;
         rnd_name = "Neural Brainwashing (Brainwash)";
         rnd_desc = "A surgical procedure which directly implants a directive into the patient's brain, making it their absolute priority. It can be cleared using a mindshield implant.";
         time = 200;
@@ -2056,7 +2057,7 @@ public partial class datum_surgery_operation_organ_brainwash_mechanic : datum_su
     // tg: code/modules/surgery/operations/operation_brainwash.dm:79
     public datum_surgery_operation_organ_brainwash_mechanic()
     {
-        name = "reprogram";
+        name = Tt.datum_surgery_operation_organ_brainwash_mechanic.Text;
         rnd_name = "Neural Reprogramming (Brainwash)";
         rnd_desc = "Install malware which directly implants a directive into the robotic patient's operating system, making it their absolute priority. It can be cleared using a mindshield implant.";
         preop_sound = Dm.resource("sound/items/taperecorder/tape_flip.ogg");
@@ -2082,7 +2083,7 @@ public partial class datum_surgery_operation_organ_brainwash_sleeper
     // tg: code/modules/surgery/operations/operation_brainwash.dm:96
     public datum_surgery_operation_organ_brainwash_sleeper()
     {
-        name = "install sleeper agent directive";
+        name = Tt.datum_surgery_operation_organ_brainwash_sleeper.Text;
         rnd_name = "Sleeper Agent Implantation (Brainwash)";
         preop_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
@@ -2104,7 +2105,7 @@ public partial class datum_surgery_operation_organ_brainwash_sleeper_mechanic : 
     // tg: code/modules/surgery/operations/operation_brainwash.dm:136
     public datum_surgery_operation_organ_brainwash_sleeper_mechanic()
     {
-        name = "install sleeper agent programming";
+        name = Tt.datum_surgery_operation_organ_brainwash_sleeper_mechanic.Text;
         rnd_name = "Sleeper Agent Programming (Brainwash)";
         preop_sound = Dm.resource("sound/items/taperecorder/tape_flip.ogg");
         success_sound = Dm.resource("sound/items/taperecorder/taperecorder_close.ogg");
@@ -2127,9 +2128,9 @@ public partial class datum_surgery_operation_organ_lobotomy
     // tg: code/modules/surgery/operations/operation_lobotomy.dm:2
     public datum_surgery_operation_organ_lobotomy()
     {
-        name = "lobotomize";
+        name = Tt.datum_surgery_operation_organ_lobotomy.Text;
         rnd_name = "Lobotomy (Lobotomy)";
-        desc = "Repair most of a patient's brain traumas, with the risk of causing new permanent traumas.";
+        desc = Tt.datum_surgery_operation_organ_lobotomy__desc.Text;
         rnd_desc = "An invasive surgical procedure which guarantees removal of almost all brain traumas, but might cause another permanent trauma in return.";
         operation_flags = 4123;
         target_type = typeof(obj_item_organ_brain);
@@ -2156,7 +2157,7 @@ public partial class datum_surgery_operation_organ_lobotomy_mechanic : datum_sur
     // tg: code/modules/surgery/operations/operation_lobotomy.dm:91
     public datum_surgery_operation_organ_lobotomy_mechanic()
     {
-        name = "execute neural defragging";
+        name = Tt.datum_surgery_operation_organ_lobotomy_mechanic.Text;
         rnd_name = "Wetware OS Destructive Defragmentation (Lobotomy)";
         preop_sound = Dm.resource("sound/items/taperecorder/tape_flip.ogg");
         success_sound = Dm.resource("sound/items/taperecorder/taperecorder_close.ogg");
@@ -2184,8 +2185,8 @@ public partial class datum_surgery_operation_organ_repair
     public datum_surgery_operation_organ_repair()
     {
         abstract_type = typeof(datum_surgery_operation_organ_repair);
-        name = "repair organ";
-        desc = "Repair a patient's damaged organ.";
+        name = Tt.datum_surgery_operation_organ_repair.Text;
+        desc = Tt.datum_surgery_operation_organ_repair__desc.Text;
         required_organ_flag = 16389;
         operation_flags = 4099;
         all_surgery_states_required = 82;
@@ -2199,9 +2200,9 @@ public partial class datum_surgery_operation_organ_repair_lobectomy
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:48
     public datum_surgery_operation_organ_repair_lobectomy()
     {
-        name = "excise damaged lung lobe";
+        name = Tt.datum_surgery_operation_organ_repair_lobectomy.Text;
         rnd_name = "Lobectomy (Lung Surgery)";
-        desc = "Perform repairs to a patient's damaged lung by excising the most damaged lobe.";
+        desc = Tt.datum_surgery_operation_organ_repair_lobectomy__desc.Text;
         time = 42;
         preop_sound = Dm.resource("sound/items/handling/surgery/scalpel1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/organ1.ogg");
@@ -2225,7 +2226,7 @@ public partial class datum_surgery_operation_organ_repair_lobectomy_mechanic : d
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:97
     public datum_surgery_operation_organ_repair_lobectomy_mechanic()
     {
-        name = "perform maintenance";
+        name = Tt.datum_surgery_operation_organ_repair_lobectomy_mechanic.Text;
         rnd_name = "Air Filtration Diagnostic (Lung Surgery)";
         preop_sound = Dm.resource("sound/items/tools/ratchet.ogg");
         success_sound = Dm.resource("sound/machines/airlock/doorclick.ogg");
@@ -2248,9 +2249,9 @@ public partial class datum_surgery_operation_organ_repair_hepatectomy
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:112
     public datum_surgery_operation_organ_repair_hepatectomy()
     {
-        name = "remove damaged liver section";
+        name = Tt.datum_surgery_operation_organ_repair_hepatectomy.Text;
         rnd_name = "Hepatectomy (Liver Surgery)";
-        desc = "Perform repairs to a patient's damaged liver by removing the most damaged section.";
+        desc = Tt.datum_surgery_operation_organ_repair_hepatectomy__desc.Text;
         time = 52;
         preop_sound = Dm.resource("sound/items/handling/surgery/scalpel1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/organ1.ogg");
@@ -2275,7 +2276,7 @@ public partial class datum_surgery_operation_organ_repair_hepatectomy_mechanic :
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:162
     public datum_surgery_operation_organ_repair_hepatectomy_mechanic()
     {
-        name = "perform maintenance";
+        name = Tt.datum_surgery_operation_organ_repair_hepatectomy_mechanic.Text;
         rnd_name = "Impurity Management System Diagnostic (Liver Surgery)";
         preop_sound = Dm.resource("sound/items/tools/ratchet.ogg");
         success_sound = Dm.resource("sound/machines/airlock/doorclick.ogg");
@@ -2298,9 +2299,9 @@ public partial class datum_surgery_operation_organ_repair_coronary_bypass
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:177
     public datum_surgery_operation_organ_repair_coronary_bypass()
     {
-        name = "graft coronary bypass";
+        name = Tt.datum_surgery_operation_organ_repair_coronary_bypass.Text;
         rnd_name = "Coronary Artery Bypass Graft (Heart Surgery)";
-        desc = "Graft a bypass onto a patient's damaged heart to restore proper blood flow.";
+        desc = Tt.datum_surgery_operation_organ_repair_coronary_bypass__desc.Text;
         time = 90;
         preop_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
@@ -2323,7 +2324,7 @@ public partial class datum_surgery_operation_organ_repair_coronary_bypass_mechan
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:227
     public datum_surgery_operation_organ_repair_coronary_bypass_mechanic()
     {
-        name = "access engine internals";
+        name = Tt.datum_surgery_operation_organ_repair_coronary_bypass_mechanic.Text;
         rnd_name = "Engine Diagnostic (Heart Surgery)";
         preop_sound = Dm.resource("sound/items/tools/ratchet.ogg");
         success_sound = Dm.resource("sound/machines/airlock/doorclick.ogg");
@@ -2346,9 +2347,9 @@ public partial class datum_surgery_operation_organ_repair_gastrectomy
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:242
     public datum_surgery_operation_organ_repair_gastrectomy()
     {
-        name = "remove damaged stomach section";
+        name = Tt.datum_surgery_operation_organ_repair_gastrectomy.Text;
         rnd_name = "Gastrectomy (Stomach Surgery)";
-        desc = "Perform repairs to a patient's stomach by removing a damaged section.";
+        desc = Tt.datum_surgery_operation_organ_repair_gastrectomy__desc.Text;
         time = 52;
         preop_sound = Dm.resource("sound/items/handling/surgery/scalpel1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/organ1.ogg");
@@ -2373,7 +2374,7 @@ public partial class datum_surgery_operation_organ_repair_gastrectomy_mechanic :
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:300
     public datum_surgery_operation_organ_repair_gastrectomy_mechanic()
     {
-        name = "perform maintenance";
+        name = Tt.datum_surgery_operation_organ_repair_gastrectomy_mechanic.Text;
         rnd_name = "Nutrient Processing System Diagnostic (Stomach Surgery)";
         preop_sound = Dm.resource("sound/items/tools/ratchet.ogg");
         success_sound = Dm.resource("sound/machines/airlock/doorclick.ogg");
@@ -2396,9 +2397,9 @@ public partial class datum_surgery_operation_organ_repair_ears
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:316
     public datum_surgery_operation_organ_repair_ears()
     {
-        name = "ear surgery";
+        name = Tt.datum_surgery_operation_organ_repair_ears.Text;
         rnd_name = "Ototomy (Ear surgery)";
-        desc = "Repair a patient's damaged ears to restore hearing.";
+        desc = Tt.datum_surgery_operation_organ_repair_ears__desc.Text;
         operation_flags = 4098;
         target_type = typeof(obj_item_organ_ears);
         time = 64;
@@ -2423,9 +2424,9 @@ public partial class datum_surgery_operation_organ_repair_eyes
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:387
     public datum_surgery_operation_organ_repair_eyes()
     {
-        name = "eye surgery";
+        name = Tt.datum_surgery_operation_organ_repair_eyes.Text;
         rnd_name = "Vitrectomy (Eye Surgery)";
-        desc = "Repair a patient's damaged eyes to restore vision.";
+        desc = Tt.datum_surgery_operation_organ_repair_eyes__desc.Text;
         operation_flags = 4098;
         time = 64;
         target_type = typeof(obj_item_organ_eyes);
@@ -2450,9 +2451,9 @@ public partial class datum_surgery_operation_organ_repair_brain
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:461
     public datum_surgery_operation_organ_repair_brain()
     {
-        name = "brain surgery";
+        name = Tt.datum_surgery_operation_organ_repair_brain.Text;
         rnd_name = "Neurosurgery (Brain Surgery)";
-        desc = "Repair a patient's damaged brain tissue to restore cognitive function.";
+        desc = Tt.datum_surgery_operation_organ_repair_brain__desc.Text;
         time = 100;
         preop_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
         success_sound = Dm.resource("sound/items/handling/surgery/hemostat1.ogg");
@@ -2481,7 +2482,7 @@ public partial class datum_surgery_operation_organ_repair_brain_mechanic : datum
     // tg: code/modules/surgery/operations/operation_organ_repair.dm:525
     public datum_surgery_operation_organ_repair_brain_mechanic()
     {
-        name = "perform neural debugging";
+        name = Tt.datum_surgery_operation_organ_repair_brain_mechanic.Text;
         rnd_name = "Wetware OS Diagnostics (Brain Surgery)";
         preop_sound = Dm.resource("sound/items/taperecorder/tape_flip.ogg");
         success_sound = Dm.resource("sound/items/taperecorder/taperecorder_close.ogg");
@@ -2504,9 +2505,9 @@ public partial class datum_surgery_operation_organ_pacify
     // tg: code/modules/surgery/operations/operation_pacify.dm:2
     public datum_surgery_operation_organ_pacify()
     {
-        name = "pacification";
+        name = Tt.datum_surgery_operation_organ_pacify.Text;
         rnd_name = "Paxopsy (Pacification)";
-        desc = "Remove aggressive tendencies from a patient's brain.";
+        desc = Tt.datum_surgery_operation_organ_pacify__desc.Text;
         rnd_desc = "A surgical procedure which permanently inhibits the aggression center of the brain, making the patient unwilling to cause direct harm.";
         operation_flags = 4122;
         time = 40;
@@ -2534,7 +2535,7 @@ public partial class datum_surgery_operation_organ_pacify_mechanic : datum_surge
     // tg: code/modules/surgery/operations/operation_pacify.dm:57
     public datum_surgery_operation_organ_pacify_mechanic()
     {
-        name = "delete aggression programming";
+        name = Tt.datum_surgery_operation_organ_pacify_mechanic.Text;
         rnd_name = "Aggression Suppression Programming (Pacification)";
         rnd_desc = "Install malware which permanently inhibits the aggression programming of the patient's neural network, making the patient unwilling to cause direct harm.";
         preop_sound = Dm.resource("sound/items/taperecorder/tape_flip.ogg");
@@ -2559,9 +2560,9 @@ public partial class datum_surgery_operation_organ_stomach_pump
     // tg: code/modules/surgery/operations/operation_pump.dm:2
     public datum_surgery_operation_organ_stomach_pump()
     {
-        name = "pump stomach";
+        name = Tt.datum_surgery_operation_organ_stomach_pump.Text;
         rnd_name = "Gastric Lavage (Stomach Pump)";
-        desc = "Manually pump a patient's stomach to induce vomiting and expel harmful chemicals.";
+        desc = Tt.datum_surgery_operation_organ_stomach_pump__desc.Text;
         operation_flags = 2;
         time = 20;
         required_organ_flag = 16389;
@@ -2584,7 +2585,7 @@ public partial class datum_surgery_operation_organ_stomach_pump_mechanic : datum
     // tg: code/modules/surgery/operations/operation_pump.dm:55
     public datum_surgery_operation_organ_stomach_pump_mechanic()
     {
-        name = "purge nutrient processor";
+        name = Tt.datum_surgery_operation_organ_stomach_pump_mechanic.Text;
         rnd_name = "Nutrient Processor Purge (Stomach Pump)";
         required_organ_flag = 2;
         operation_flags = 1026;
@@ -2598,9 +2599,9 @@ public partial class datum_surgery_operation_organ_fix_wings
     // tg: code/modules/surgery/operations/operation_wing_repair.dm:2
     public datum_surgery_operation_organ_fix_wings()
     {
-        name = "repair wings";
+        name = Tt.datum_surgery_operation_organ_fix_wings.Text;
         rnd_name = "Pteroplasty (Wing Repair)";
-        desc = "Repair a patient's damaged wings to restore flight capability.";
+        desc = Tt.datum_surgery_operation_organ_fix_wings__desc.Text;
         rnd_desc = "A surgical procedure that repairs damaged wings using Synthflesh.";
         operation_flags = 18;
         time = 200;

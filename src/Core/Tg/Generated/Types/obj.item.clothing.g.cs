@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,8 +22,8 @@ public partial class obj_item_clothing_accessory
     // tg: code/modules/clothing/under/accessories/_accessories.dm:12
     public obj_item_clothing_accessory()
     {
-        name = "Accessory";
-        desc = "Something has gone wrong!";
+        name = Tt.obj_item_clothing_accessory.Text;
+        desc = Tt.obj_item_clothing_accessory__desc.Text;
         icon = Dm.resource("icons/obj/clothing/accessories.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/accessories.dmi");
         icon_state = "plasma";
@@ -41,8 +42,8 @@ public partial class obj_item_clothing_accessory_lawyers_badge
     // tg: code/modules/clothing/under/accessories/badges.dm:3
     public obj_item_clothing_accessory_lawyers_badge()
     {
-        name = "attorney's badge";
-        desc = "Fills you with the conviction of JUSTICE. Lawyers tend to want to show it to everyone they meet.";
+        name = Tt.obj_item_clothing_accessory_lawyers_badge.Text;
+        desc = Tt.obj_item_clothing_accessory_lawyers_badge__desc.Text;
         icon_state = "lawyerbadge";
     }
 }
@@ -59,8 +60,8 @@ public partial class obj_item_clothing_accessory_medal
     // tg: code/modules/clothing/under/accessories/medals.dm:2
     public obj_item_clothing_accessory_medal()
     {
-        name = "bronze medal";
-        desc = "A bronze medal.";
+        name = Tt.obj_item_clothing_accessory_medal.Text;
+        desc = Tt.obj_item_clothing_accessory_medal__desc.Text;
         icon_state = "bronze";
         resistance_flags = 2;
     }
@@ -80,8 +81,8 @@ public partial class obj_item_clothing_accessory_medal_gold : obj_item_clothing_
     // tg: code/modules/clothing/under/accessories/medals.dm:90
     public obj_item_clothing_accessory_medal_gold()
     {
-        name = "gold medal";
-        desc = "A prestigious golden medal.";
+        name = Tt.obj_item_clothing_accessory_medal_gold.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_gold__desc.Text;
         icon_state = "gold";
         medaltype = "medal-gold";
     }
@@ -101,8 +102,8 @@ public partial class obj_item_clothing_accessory_medal_gold_captain
     // tg: code/modules/clothing/under/accessories/medals.dm:107
     public obj_item_clothing_accessory_medal_gold_captain()
     {
-        name = "medal of captaincy";
-        desc = "A golden medal awarded exclusively to those promoted to the rank of captain. It signifies the codified responsibilities of a captain to Nanotrasen, and their undisputable authority over their crew.";
+        name = Tt.obj_item_clothing_accessory_medal_gold_captain.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_gold_captain__desc.Text;
         resistance_flags = 99;
     }
 }
@@ -114,8 +115,8 @@ public partial class obj_item_clothing_accessory_medal_gold_ordom : obj_item_clo
     // tg: code/game/objects/structures/memorial.dm:41
     public obj_item_clothing_accessory_medal_gold_ordom()
     {
-        name = Dm.text("\\proper The OrdoM Memorial Medal For Excellence in Paperwork");
-        desc = "Awarded for outstanding excellence in paperwork, administration, and bureaucracy.";
+        name = Tt.obj_item_clothing_accessory_medal_gold_ordom.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_gold_ordom__desc.Text;
         icon_state = "medal_paperwork";
         medaltype = "medal-gold";
     }
@@ -135,8 +136,8 @@ public partial class obj_item_clothing_accessory_medal_gold_heroism : obj_item_c
     // tg: code/modules/clothing/under/accessories/medals.dm:112
     public obj_item_clothing_accessory_medal_gold_heroism()
     {
-        name = "medal of exceptional heroism";
-        desc = "An extremely rare golden medal awarded only by CentCom. To receive such a medal is the highest honor and as such, very few exist. This medal is almost never awarded to anybody but commanders.";
+        name = Tt.obj_item_clothing_accessory_medal_gold_heroism.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_gold_heroism__desc.Text;
     }
 }
 
@@ -147,8 +148,8 @@ public partial class obj_item_clothing_accessory_medal_conduct : obj_item_clothi
     // tg: code/modules/clothing/under/accessories/medals.dm:49
     public obj_item_clothing_accessory_medal_conduct()
     {
-        name = "distinguished conduct medal";
-        desc = "A bronze medal awarded for distinguished conduct. Whilst a great honor, this is the most basic award given by Nanotrasen. It is often awarded by a captain to a member of his crew.";
+        name = Tt.obj_item_clothing_accessory_medal_conduct.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_conduct__desc.Text;
     }
 }
 
@@ -159,8 +160,8 @@ public partial class obj_item_clothing_accessory_medal_bronze_heart : obj_item_c
     // tg: code/modules/clothing/under/accessories/medals.dm:53
     public obj_item_clothing_accessory_medal_bronze_heart()
     {
-        name = "bronze heart medal";
-        desc = "A bronze heart-shaped medal awarded for sacrifice. It is often awarded posthumously or for severe injury in the line of duty.";
+        name = Tt.obj_item_clothing_accessory_medal_bronze_heart.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_bronze_heart__desc.Text;
         icon_state = "bronze_heart";
     }
 }
@@ -172,8 +173,8 @@ public partial class obj_item_clothing_accessory_medal_ribbon : obj_item_clothin
     // tg: code/modules/clothing/under/accessories/medals.dm:58
     public obj_item_clothing_accessory_medal_ribbon()
     {
-        name = "ribbon";
-        desc = "A ribbon";
+        name = Tt.obj_item_clothing_accessory_medal_ribbon.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_ribbon__desc.Text;
         icon_state = "cargo";
     }
 }
@@ -185,8 +186,8 @@ public partial class obj_item_clothing_accessory_medal_ribbon_cargo : obj_item_c
     // tg: code/modules/clothing/under/accessories/medals.dm:63
     public obj_item_clothing_accessory_medal_ribbon_cargo()
     {
-        name = "\"cargo tech of the shift\" award";
-        desc = "An award bestowed only upon those cargotechs who have exhibited devotion to their duty in keeping with the highest traditions of Cargonia.";
+        name = Tt.obj_item_clothing_accessory_medal_ribbon_cargo.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_ribbon_cargo__desc.Text;
     }
 }
 
@@ -197,8 +198,8 @@ public partial class obj_item_clothing_accessory_medal_silver : obj_item_clothin
     // tg: code/modules/clothing/under/accessories/medals.dm:67
     public obj_item_clothing_accessory_medal_silver()
     {
-        name = "silver medal";
-        desc = "A silver medal.";
+        name = Tt.obj_item_clothing_accessory_medal_silver.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_silver__desc.Text;
         icon_state = "silver";
         medaltype = "medal-silver";
     }
@@ -218,8 +219,8 @@ public partial class obj_item_clothing_accessory_medal_silver_valor : obj_item_c
     // tg: code/modules/clothing/under/accessories/medals.dm:74
     public obj_item_clothing_accessory_medal_silver_valor()
     {
-        name = "medal of valor";
-        desc = "A silver medal awarded for acts of exceptional valor.";
+        name = Tt.obj_item_clothing_accessory_medal_silver_valor.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_silver_valor__desc.Text;
     }
 }
 
@@ -230,8 +231,8 @@ public partial class obj_item_clothing_accessory_medal_silver_security : obj_ite
     // tg: code/modules/clothing/under/accessories/medals.dm:78
     public obj_item_clothing_accessory_medal_silver_security()
     {
-        name = "robust security award";
-        desc = "An award for distinguished combat and sacrifice in defence of Nanotrasen's commercial interests. Often awarded to security staff.";
+        name = Tt.obj_item_clothing_accessory_medal_silver_security.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_silver_security__desc.Text;
     }
 }
 
@@ -242,8 +243,8 @@ public partial class obj_item_clothing_accessory_medal_silver_excellence : obj_i
     // tg: code/modules/clothing/under/accessories/medals.dm:82
     public obj_item_clothing_accessory_medal_silver_excellence()
     {
-        name = Dm.text("\\proper the head of personnel award for outstanding achievement in the field of excellence");
-        desc = "Nanotrasen's dictionary defines excellence as \"the quality or condition of being excellent\". This is awarded to those rare crewmembers who fit that definition.";
+        name = Tt.obj_item_clothing_accessory_medal_silver_excellence.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_silver_excellence__desc.Text;
     }
 }
 
@@ -254,8 +255,8 @@ public partial class obj_item_clothing_accessory_medal_silver_bureaucracy : obj_
     // tg: code/modules/clothing/under/accessories/medals.dm:86
     public obj_item_clothing_accessory_medal_silver_bureaucracy()
     {
-        name = Dm.text("\\improper Excellence in Bureaucracy Medal");
-        desc = "Awarded for exemplary managerial services rendered while under contract with Nanotrasen.";
+        name = Tt.obj_item_clothing_accessory_medal_silver_bureaucracy.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_silver_bureaucracy__desc.Text;
     }
 }
 
@@ -268,8 +269,8 @@ public partial class obj_item_clothing_accessory_medal_silver_emergency_services
     // tg: code/modules/clothing/under/accessories/medals.dm:139
     public obj_item_clothing_accessory_medal_silver_emergency_services()
     {
-        name = "emergency services award";
-        desc = "A silver medal awarded to the outstanding emergency service workers of Nanotrasen, those who work tirelessly together through adversity to keep their crew safe and breathing in the harsh environments of outer space.";
+        name = Tt.obj_item_clothing_accessory_medal_silver_emergency_services.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_silver_emergency_services__desc.Text;
         icon_state = "emergencyservices";
     }
 }
@@ -305,8 +306,8 @@ public partial class obj_item_clothing_accessory_medal_silver_elder_atmosian : o
     // tg: code/modules/clothing/under/accessories/medals.dm:160
     public obj_item_clothing_accessory_medal_silver_elder_atmosian()
     {
-        name = "atmospheric mastery award";
-        desc = "Often referred to as the \"elder atmosian\" award, this medal is awarded to the exemplary scientists and technicians who push the boundaries and demonstrate mastery of atmospherics.";
+        name = Tt.obj_item_clothing_accessory_medal_silver_elder_atmosian.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_silver_elder_atmosian__desc.Text;
         icon_state = "elderatmosian";
     }
 }
@@ -318,8 +319,8 @@ public partial class obj_item_clothing_accessory_medal_med_medal : obj_item_clot
     // tg: code/modules/clothing/under/accessories/medals.dm:97
     public obj_item_clothing_accessory_medal_med_medal()
     {
-        name = "exemplary performance medal";
-        desc = "A medal awarded to those who have shown distinguished conduct, performance, and initiative within the medical department.";
+        name = Tt.obj_item_clothing_accessory_medal_med_medal.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_med_medal__desc.Text;
         icon_state = "med_medal";
     }
 }
@@ -331,8 +332,8 @@ public partial class obj_item_clothing_accessory_medal_med_medal2 : obj_item_clo
     // tg: code/modules/clothing/under/accessories/medals.dm:102
     public obj_item_clothing_accessory_medal_med_medal2()
     {
-        name = "excellence in medicine medal";
-        desc = "A medal awarded to those who have shown legendary performance, competence, and initiative beyond all expectations within the medical department.";
+        name = Tt.obj_item_clothing_accessory_medal_med_medal2.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_med_medal2__desc.Text;
         icon_state = "med_medal2";
     }
 }
@@ -344,8 +345,8 @@ public partial class obj_item_clothing_accessory_medal_plasma
     // tg: code/modules/clothing/under/accessories/medals.dm:116
     public obj_item_clothing_accessory_medal_plasma()
     {
-        name = "plasma medal";
-        desc = "An eccentric medal made of plasma.";
+        name = Tt.obj_item_clothing_accessory_medal_plasma.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_plasma__desc.Text;
         icon_state = "plasma";
         medaltype = "medal-plasma";
     }
@@ -365,8 +366,8 @@ public partial class obj_item_clothing_accessory_medal_plasma_nobel_science : ob
     // tg: code/modules/clothing/under/accessories/medals.dm:135
     public obj_item_clothing_accessory_medal_plasma_nobel_science()
     {
-        name = "nobel sciences award";
-        desc = "A plasma medal which represents significant contributions to the field of science or engineering.";
+        name = Tt.obj_item_clothing_accessory_medal_plasma_nobel_science.Text;
+        desc = Tt.obj_item_clothing_accessory_medal_plasma_nobel_science__desc.Text;
     }
 }
 
@@ -382,10 +383,10 @@ public partial class obj_item_clothing_accessory_spy_bug
     // tg: code/game/objects/items/devices/spyglasses.dm:49
     public obj_item_clothing_accessory_spy_bug()
     {
-        name = "pocket protector";
+        name = Tt.obj_item_clothing_accessory_spy_bug.Text;
         icon = Dm.resource("icons/obj/clothing/accessories.dmi");
         icon_state = "pocketprotector";
-        desc = "An advanced piece of espionage equipment in the shape of a pocket protector. It has a built in 360 degree camera for all your \"admirable\" needs. Microphone not included.";
+        desc = Tt.obj_item_clothing_accessory_spy_bug__desc.Text;
     }
 }
 
@@ -396,8 +397,8 @@ public partial class obj_item_clothing_accessory_armband : obj_item_clothing_acc
     // tg: code/modules/clothing/under/accessories/armbands.dm:3
     public obj_item_clothing_accessory_armband()
     {
-        name = "red armband";
-        desc = "A fancy red armband!";
+        name = Tt.obj_item_clothing_accessory_armband.Text;
+        desc = Tt.obj_item_clothing_accessory_armband__desc.Text;
         icon_state = "redband";
         attachment_slot = 0;
     }
@@ -410,8 +411,8 @@ public partial class obj_item_clothing_accessory_armband_deputy : obj_item_cloth
     // tg: code/modules/clothing/under/accessories/armbands.dm:9
     public obj_item_clothing_accessory_armband_deputy()
     {
-        name = "security deputy armband";
-        desc = "An armband, worn by personnel authorized to act as a deputy of station security.";
+        name = Tt.obj_item_clothing_accessory_armband_deputy.Text;
+        desc = Tt.obj_item_clothing_accessory_armband_deputy__desc.Text;
     }
 }
 
@@ -422,8 +423,8 @@ public partial class obj_item_clothing_accessory_armband_cargo : obj_item_clothi
     // tg: code/modules/clothing/under/accessories/armbands.dm:13
     public obj_item_clothing_accessory_armband_cargo()
     {
-        name = "cargo bay guard armband";
-        desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is brown.";
+        name = Tt.obj_item_clothing_accessory_armband_cargo.Text;
+        desc = Tt.obj_item_clothing_accessory_armband_cargo__desc.Text;
         icon_state = "cargoband";
     }
 }
@@ -435,8 +436,8 @@ public partial class obj_item_clothing_accessory_armband_engine : obj_item_cloth
     // tg: code/modules/clothing/under/accessories/armbands.dm:18
     public obj_item_clothing_accessory_armband_engine()
     {
-        name = "engineering guard armband";
-        desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is orange with a reflective strip!";
+        name = Tt.obj_item_clothing_accessory_armband_engine.Text;
+        desc = Tt.obj_item_clothing_accessory_armband_engine__desc.Text;
         icon_state = "engieband";
     }
 }
@@ -448,8 +449,8 @@ public partial class obj_item_clothing_accessory_armband_science : obj_item_clot
     // tg: code/modules/clothing/under/accessories/armbands.dm:23
     public obj_item_clothing_accessory_armband_science()
     {
-        name = "science guard armband";
-        desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is purple.";
+        name = Tt.obj_item_clothing_accessory_armband_science.Text;
+        desc = Tt.obj_item_clothing_accessory_armband_science__desc.Text;
         icon_state = "rndband";
     }
 }
@@ -461,8 +462,8 @@ public partial class obj_item_clothing_accessory_armband_hydro : obj_item_clothi
     // tg: code/modules/clothing/under/accessories/armbands.dm:28
     public obj_item_clothing_accessory_armband_hydro()
     {
-        name = "hydroponics guard armband";
-        desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is green and blue.";
+        name = Tt.obj_item_clothing_accessory_armband_hydro.Text;
+        desc = Tt.obj_item_clothing_accessory_armband_hydro__desc.Text;
         icon_state = "hydroband";
     }
 }
@@ -474,8 +475,8 @@ public partial class obj_item_clothing_accessory_armband_med : obj_item_clothing
     // tg: code/modules/clothing/under/accessories/armbands.dm:33
     public obj_item_clothing_accessory_armband_med()
     {
-        name = "medical guard armband";
-        desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is white.";
+        name = Tt.obj_item_clothing_accessory_armband_med.Text;
+        desc = Tt.obj_item_clothing_accessory_armband_med__desc.Text;
         icon_state = "medband";
     }
 }
@@ -487,8 +488,8 @@ public partial class obj_item_clothing_accessory_armband_medblue : obj_item_clot
     // tg: code/modules/clothing/under/accessories/armbands.dm:38
     public obj_item_clothing_accessory_armband_medblue()
     {
-        name = "medical guard armband";
-        desc = "An armband, worn by the station's security forces to display which department they're assigned to. This one is white and blue.";
+        name = Tt.obj_item_clothing_accessory_armband_medblue.Text;
+        desc = Tt.obj_item_clothing_accessory_armband_medblue__desc.Text;
         icon_state = "medblueband";
     }
 }
@@ -500,8 +501,8 @@ public partial class obj_item_clothing_accessory_clown_enjoyer_pin
     // tg: code/modules/clothing/under/accessories/badges.dm:30
     public obj_item_clothing_accessory_clown_enjoyer_pin()
     {
-        name = Dm.text("\\improper Clown Pin");
-        desc = "A pin to show off your appreciation for clowns and clowning!";
+        name = Tt.obj_item_clothing_accessory_clown_enjoyer_pin.Text;
+        desc = Tt.obj_item_clothing_accessory_clown_enjoyer_pin__desc.Text;
         icon_state = "clown_enjoyer_pin";
     }
 }
@@ -513,8 +514,8 @@ public partial class obj_item_clothing_accessory_mime_fan_pin
     // tg: code/modules/clothing/under/accessories/badges.dm:58
     public obj_item_clothing_accessory_mime_fan_pin()
     {
-        name = Dm.text("\\improper Mime Pin");
-        desc = "A pin to show off your appreciation for mimes and miming!";
+        name = Tt.obj_item_clothing_accessory_mime_fan_pin.Text;
+        desc = Tt.obj_item_clothing_accessory_mime_fan_pin__desc.Text;
         icon_state = "mime_fan_pin";
     }
 }
@@ -526,8 +527,8 @@ public partial class obj_item_clothing_accessory_pocketprotector
     // tg: code/modules/clothing/under/accessories/badges.dm:86
     public obj_item_clothing_accessory_pocketprotector()
     {
-        name = "pocket protector";
-        desc = "Can protect your clothing from ink stains, but you'll look like a nerd if you're using one.";
+        name = Tt.obj_item_clothing_accessory_pocketprotector.Text;
+        desc = Tt.obj_item_clothing_accessory_pocketprotector__desc.Text;
         icon_state = "pocketprotector";
     }
 }
@@ -549,8 +550,8 @@ public partial class obj_item_clothing_accessory_dogtag
     // tg: code/modules/clothing/under/accessories/badges.dm:121
     public obj_item_clothing_accessory_dogtag()
     {
-        name = "Dogtag";
-        desc = "Can't wear a collar, but this is fine?";
+        name = Tt.obj_item_clothing_accessory_dogtag.Text;
+        desc = Tt.obj_item_clothing_accessory_dogtag__desc.Text;
         icon_state = "allergy";
         w_class = 1;
         attachment_slot = 0;
@@ -564,8 +565,8 @@ public partial class obj_item_clothing_accessory_dogtag_allergy
     // tg: code/modules/clothing/under/accessories/badges.dm:164
     public obj_item_clothing_accessory_dogtag_allergy()
     {
-        name = "Allergy dogtag";
-        desc = "A dogtag with a listing of allergies.";
+        name = Tt.obj_item_clothing_accessory_dogtag_allergy.Text;
+        desc = Tt.obj_item_clothing_accessory_dogtag_allergy__desc.Text;
     }
 }
 
@@ -576,7 +577,7 @@ public partial class obj_item_clothing_accessory_dogtag_borg_ready : obj_item_cl
     // tg: code/modules/clothing/under/accessories/badges.dm:175
     public obj_item_clothing_accessory_dogtag_borg_ready()
     {
-        name = "Pre-Approved Cyborg Candidate dogtag";
+        name = Tt.obj_item_clothing_accessory_dogtag_borg_ready.Text;
         display = "This employee has been screened for negative mental traits to an acceptable level of accuracy, and is approved for the NT Cyborg program as an alternative to medical resuscitation.";
     }
 }
@@ -588,8 +589,8 @@ public partial class obj_item_clothing_accessory_pride
     // tg: code/modules/clothing/under/accessories/badges.dm:219
     public obj_item_clothing_accessory_pride()
     {
-        name = "pride pin";
-        desc = "A Nanotrasen Diversity & Inclusion Center-sponsored holographic pin to show off your pride, reminding the crew of their unwavering commitment to equity, diversity, and inclusion!";
+        name = Tt.obj_item_clothing_accessory_pride.Text;
+        desc = Tt.obj_item_clothing_accessory_pride__desc.Text;
         icon_state = "pride";
         obj_flags = 8;
     }
@@ -602,8 +603,8 @@ public partial class obj_item_clothing_accessory_deaf_pin : obj_item_clothing_ac
     // tg: code/modules/clothing/under/accessories/badges.dm:228
     public obj_item_clothing_accessory_deaf_pin()
     {
-        name = "deaf personnel pin";
-        desc = "Indicates that the wearer is deaf.";
+        name = Tt.obj_item_clothing_accessory_deaf_pin.Text;
+        desc = Tt.obj_item_clothing_accessory_deaf_pin__desc.Text;
         icon_state = "deaf_pin";
     }
 }
@@ -615,8 +616,8 @@ public partial class obj_item_clothing_accessory_debt_payer_pin : obj_item_cloth
     // tg: code/modules/clothing/under/accessories/badges.dm:234
     public obj_item_clothing_accessory_debt_payer_pin()
     {
-        name = "debt payer pin";
-        desc = "I've paid my debt and all I've got was this pin.";
+        name = Tt.obj_item_clothing_accessory_debt_payer_pin.Text;
+        desc = Tt.obj_item_clothing_accessory_debt_payer_pin__desc.Text;
         icon_state = "debt_payer_pin";
     }
 }
@@ -628,8 +629,8 @@ public partial class obj_item_clothing_accessory_anti_sec_pin
     // tg: code/modules/clothing/under/accessories/badges.dm:240
     public obj_item_clothing_accessory_anti_sec_pin()
     {
-        name = "subversive pin";
-        desc = "A badge which loudly and proudly proclaims your hostility to the Nanotrasen Security Team, and authority in general.";
+        name = Tt.obj_item_clothing_accessory_anti_sec_pin.Text;
+        desc = Tt.obj_item_clothing_accessory_anti_sec_pin__desc.Text;
         icon_state = "anti_sec";
     }
 
@@ -651,8 +652,8 @@ public partial class obj_item_clothing_accessory_press_badge
     // tg: code/modules/clothing/under/accessories/badges.dm:271
     public obj_item_clothing_accessory_press_badge()
     {
-        name = "press badge";
-        desc = "A blue press badge that clearly identifies the wearer as a member of the media. While it signifies press affiliation, it does not grant any special privileges or rights no matter how much the wearer yells about it.";
+        name = Tt.obj_item_clothing_accessory_press_badge.Text;
+        desc = Tt.obj_item_clothing_accessory_press_badge__desc.Text;
         desc_controls = "Click person with it to show them it";
         icon_state = "press_badge";
         attachment_slot = 0;
@@ -666,8 +667,8 @@ public partial class obj_item_clothing_accessory_talisman : obj_item_clothing_ac
     // tg: code/modules/clothing/under/accessories/tribal.dm:3
     public obj_item_clothing_accessory_talisman()
     {
-        name = "bone talisman";
-        desc = "A hunter's talisman, some say the old gods smile on those who wear it.";
+        name = Tt.obj_item_clothing_accessory_talisman.Text;
+        desc = Tt.obj_item_clothing_accessory_talisman__desc.Text;
         icon_state = "talisman";
         attachment_slot = 0;
         resistance_flags = 3;
@@ -688,8 +689,8 @@ public partial class obj_item_clothing_accessory_skullcodpiece : obj_item_clothi
     // tg: code/modules/clothing/under/accessories/tribal.dm:11
     public obj_item_clothing_accessory_skullcodpiece()
     {
-        name = "skull codpiece";
-        desc = "A skull shaped ornament, intended to protect the important things in life.";
+        name = Tt.obj_item_clothing_accessory_skullcodpiece.Text;
+        desc = Tt.obj_item_clothing_accessory_skullcodpiece__desc.Text;
         icon_state = "skull";
         attachment_slot = 2;
         resistance_flags = 3;
@@ -710,8 +711,8 @@ public partial class obj_item_clothing_accessory_skilt : obj_item_clothing_acces
     // tg: code/modules/clothing/under/accessories/tribal.dm:19
     public obj_item_clothing_accessory_skilt()
     {
-        name = "sinew skirt";
-        desc = "For the last time. IT'S A KILT not a skirt.";
+        name = Tt.obj_item_clothing_accessory_skilt.Text;
+        desc = Tt.obj_item_clothing_accessory_skilt__desc.Text;
         icon_state = "skilt";
         minimize_when_attached = 0;
         attachment_slot = 2;
@@ -733,8 +734,8 @@ public partial class obj_item_clothing_accessory_waistcoat : obj_item_clothing_a
     // tg: code/modules/clothing/under/accessories/vests.dm:3
     public obj_item_clothing_accessory_waistcoat()
     {
-        name = "waistcoat";
-        desc = "For some classy, murderous fun.";
+        name = Tt.obj_item_clothing_accessory_waistcoat.Text;
+        desc = Tt.obj_item_clothing_accessory_waistcoat__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/accessory.dmi");
         icon_state = "/obj/item/clothing/accessory/waistcoat";
         post_init_icon_state = "waistcoat";
@@ -757,8 +758,8 @@ public partial class obj_item_clothing_accessory_sweatervest : obj_item_clothing
     // tg: code/modules/clothing/under/accessories/vests.dm:19
     public obj_item_clothing_accessory_sweatervest()
     {
-        name = "sweater vest";
-        desc = "When you're exceptionally you.";
+        name = Tt.obj_item_clothing_accessory_sweatervest.Text;
+        desc = Tt.obj_item_clothing_accessory_sweatervest__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/accessory.dmi");
         icon_state = "/obj/item/clothing/accessory/sweatervest";
         post_init_icon_state = "sweatervest";
@@ -781,8 +782,8 @@ public partial class obj_item_clothing_accessory_vest_sheriff : obj_item_clothin
     // tg: code/modules/clothing/under/accessories/vests.dm:35
     public obj_item_clothing_accessory_vest_sheriff()
     {
-        name = "sheriff vest";
-        desc = "Now you just have to pick your favourite deputy.";
+        name = Tt.obj_item_clothing_accessory_vest_sheriff.Text;
+        desc = Tt.obj_item_clothing_accessory_vest_sheriff__desc.Text;
         icon_state = "vest_sheriff";
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/suits_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/clothing/suits_righthand.dmi");
@@ -799,8 +800,8 @@ public partial class obj_item_clothing_accessory_maidapron : obj_item_clothing_a
     // tg: code/modules/clothing/under/accessories/vests.dm:45
     public obj_item_clothing_accessory_maidapron()
     {
-        name = "maid apron";
-        desc = "The best part of a maid costume.";
+        name = Tt.obj_item_clothing_accessory_maidapron.Text;
+        desc = Tt.obj_item_clothing_accessory_maidapron__desc.Text;
         icon_state = "maidapron";
         inhand_icon_state = "maidapron";
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/suits_lefthand.dmi");
@@ -821,8 +822,8 @@ public partial class obj_item_clothing_accessory_kheiral_cuffs
     // tg: code/modules/mining/equipment/kheiral_cuffs.dm:4
     public obj_item_clothing_accessory_kheiral_cuffs()
     {
-        name = Dm.text("\\improper Kheiral cuffs");
-        desc = "A prototype wrist communicator powered by Kheiral Matter. When both ends are clamped to one wrist, acts as a signal range booster for your suit sensors.\nA small engraving on the inside reads, \"NOT HANDCUFFS\".";
+        name = Tt.obj_item_clothing_accessory_kheiral_cuffs.Text;
+        desc = Tt.obj_item_clothing_accessory_kheiral_cuffs__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "strand";
         worn_icon = Dm.resource("icons/mob/clothing/hands.dmi");
@@ -854,8 +855,8 @@ public partial class obj_item_clothing_accessory_pandora_hope
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm:182
     public obj_item_clothing_accessory_pandora_hope()
     {
-        name = "Hope";
-        desc = "Found at the bottom of Pandora. After all the evil was released, this was the only thing left inside.";
+        name = Tt.obj_item_clothing_accessory_pandora_hope.Text;
+        desc = Tt.obj_item_clothing_accessory_pandora_hope__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/elite_trophies.dmi");
         icon_state = "hope";
         resistance_flags = 2;
@@ -869,7 +870,7 @@ public partial class obj_item_clothing_ears : obj_item_clothing
     // tg: code/modules/clothing/ears/_ears.dm:4
     public obj_item_clothing_ears()
     {
-        name = "ears";
+        name = Tt.obj_item_clothing_ears.Text;
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/ears_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/clothing/ears_righthand.dmi");
         abstract_type = typeof(obj_item_clothing_ears);
@@ -887,8 +888,8 @@ public partial class obj_item_clothing_ears_earmuffs
     // tg: code/modules/clothing/ears/_ears.dm:14
     public obj_item_clothing_ears_earmuffs()
     {
-        name = "earmuffs";
-        desc = "Protects your hearing from loud noises, and quiet ones as well.";
+        name = Tt.obj_item_clothing_ears_earmuffs.Text;
+        desc = Tt.obj_item_clothing_ears_earmuffs__desc.Text;
         icon = Dm.resource("icons/obj/clothing/ears.dmi");
         icon_state = "earmuffs";
         inhand_icon_state = "earmuffs";
@@ -915,8 +916,8 @@ public partial class obj_item_clothing_ears_earmuffs_debug : obj_item_clothing_e
     // tg: code/modules/clothing/ears/_ears.dm:34
     public obj_item_clothing_ears_earmuffs_debug()
     {
-        name = "debug earmuffs";
-        desc = "Wearing these sends a chat message for every sound played. Walking to ignore footsteps is highly recommended.";
+        name = Tt.obj_item_clothing_ears_earmuffs_debug.Text;
+        desc = Tt.obj_item_clothing_ears_earmuffs_debug__desc.Text;
     }
 
     // tg: code/modules/clothing/ears/_ears.dm:36

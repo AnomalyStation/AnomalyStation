@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_turf_decal;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_effect_turf_decal_sand : obj_effect_turf_decal
     // tg: code/game/objects/effects/decals/turfdecal/dirt.dm:2
     public obj_effect_turf_decal_sand()
     {
-        name = "sandy floor";
+        name = Tt.obj_effect_turf_decal_sand.Text;
         icon_state = "sandyfloor";
     }
 }
@@ -46,7 +47,7 @@ public partial class obj_effect_turf_decal_sand_volcanic : obj_effect_turf_decal
     // tg: code/game/objects/effects/decals/turfdecal/dirt.dm:6
     public obj_effect_turf_decal_sand_volcanic()
     {
-        name = "ashy floor";
+        name = Tt.obj_effect_turf_decal_sand_volcanic.Text;
         icon_state = "ashyfloor";
     }
 }
@@ -58,7 +59,7 @@ public partial class obj_effect_turf_decal_sand_plating : obj_effect_turf_decal_
     // tg: code/game/objects/effects/decals/turfdecal/dirt.dm:10
     public obj_effect_turf_decal_sand_plating()
     {
-        name = "sandy plating";
+        name = Tt.obj_effect_turf_decal_sand_plating.Text;
         icon_state = "sandyplating";
     }
 }
@@ -70,7 +71,7 @@ public partial class obj_effect_turf_decal_sand_plating_volcanic : obj_effect_tu
     // tg: code/game/objects/effects/decals/turfdecal/dirt.dm:22
     public obj_effect_turf_decal_sand_plating_volcanic()
     {
-        name = "ashy plating";
+        name = Tt.obj_effect_turf_decal_sand_plating_volcanic.Text;
         icon_state = "ashyplating";
     }
 }
@@ -82,7 +83,7 @@ public partial class obj_effect_turf_decal_lunar_sand : obj_effect_turf_decal
     // tg: code/game/objects/effects/decals/turfdecal/dirt.dm:14
     public obj_effect_turf_decal_lunar_sand()
     {
-        name = "dusty floor";
+        name = Tt.obj_effect_turf_decal_lunar_sand.Text;
         icon_state = "moonsandfloor";
     }
 }
@@ -94,7 +95,7 @@ public partial class obj_effect_turf_decal_lunar_sand_plating : obj_effect_turf_
     // tg: code/game/objects/effects/decals/turfdecal/dirt.dm:18
     public obj_effect_turf_decal_lunar_sand_plating()
     {
-        name = "dusty plating";
+        name = Tt.obj_effect_turf_decal_lunar_sand_plating.Text;
         icon_state = "moonsandplating";
     }
 }
@@ -1140,7 +1141,7 @@ public partial class obj_effect_turf_decal_weather : obj_effect_turf_decal
     // tg: code/game/objects/effects/decals/turfdecal/weather.dm:2
     public obj_effect_turf_decal_weather()
     {
-        name = "sandy floor";
+        name = Tt.obj_effect_turf_decal_weather.Text;
         icon_state = "sandyfloor";
     }
 }
@@ -1153,7 +1154,7 @@ public partial class obj_effect_turf_decal_weather_snow : obj_effect_turf_decal_
     public obj_effect_turf_decal_weather_snow()
     {
         icon = Dm.resource("icons/turf/overlays.dmi");
-        name = "snowy floor";
+        name = Tt.obj_effect_turf_decal_weather_snow.Text;
         icon_state = "snowfloor";
     }
 }
@@ -1166,7 +1167,7 @@ public partial class obj_effect_turf_decal_weather_snow_corner : obj_effect_turf
     public obj_effect_turf_decal_weather_snow_corner()
     {
         icon = Dm.resource("icons/turf/snow.dmi");
-        name = "snow corner piece";
+        name = Tt.obj_effect_turf_decal_weather_snow_corner.Text;
         icon_state = "snow_corner";
     }
 }
@@ -1178,7 +1179,7 @@ public partial class obj_effect_turf_decal_weather_dirt : obj_effect_turf_decal_
     // tg: code/game/objects/effects/decals/turfdecal/weather.dm:16
     public obj_effect_turf_decal_weather_dirt()
     {
-        name = "dirt siding";
+        name = Tt.obj_effect_turf_decal_weather_dirt.Text;
         icon = Dm.resource("icons/turf/decals.dmi");
         icon_state = "dirt_side";
     }
@@ -1191,7 +1192,7 @@ public partial class obj_effect_turf_decal_weather_sand : obj_effect_turf_decal_
     // tg: code/game/objects/effects/decals/turfdecal/weather.dm:21
     public obj_effect_turf_decal_weather_sand()
     {
-        name = "sand siding";
+        name = Tt.obj_effect_turf_decal_weather_sand.Text;
         icon = Dm.resource("icons/obj/fluff/beach.dmi");
         icon_state = "sand_side";
     }

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_sign_departments;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,9 +28,9 @@ public partial class obj_structure_sign_departments_med : obj_structure_sign_dep
     // tg: code/game/objects/structures/signs/signs_departments.dm:9
     public obj_structure_sign_departments_med()
     {
-        name = Dm.text("\\improper Medbay sign");
+        name = Tt.obj_structure_sign_departments_med.Text;
         sign_change_name = "Department - Medbay";
-        desc = "A sign labelling an area of the medical department.";
+        desc = Tt.obj_structure_sign_departments_med__desc.Text;
         icon_state = "med";
     }
 }
@@ -100,7 +101,7 @@ public partial class obj_structure_sign_departments_med_alt : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_departments.dm:17
     public obj_structure_sign_departments_med_alt()
     {
-        name = Dm.text("\\improper Medbay sign");
+        name = Tt.obj_structure_sign_departments_med_alt.Text;
         sign_change_name = "Department - Medbay Alt";
         icon_state = "medbay";
     }
@@ -172,9 +173,9 @@ public partial class obj_structure_sign_departments_medbay : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_departments.dm:24
     public obj_structure_sign_departments_medbay()
     {
-        name = Dm.text("\\improper Medbay sign");
+        name = Tt.obj_structure_sign_departments_medbay.Text;
         sign_change_name = "Generic Medical";
-        desc = "The intergalactic symbol of medical institutions. You'll probably get help here.";
+        desc = Tt.obj_structure_sign_departments_medbay__desc.Text;
         icon_state = "bluecross";
     }
 }
@@ -245,7 +246,7 @@ public partial class obj_structure_sign_departments_medbay_alt : obj_structure_s
     // tg: code/game/objects/structures/signs/signs_departments.dm:32
     public obj_structure_sign_departments_medbay_alt()
     {
-        name = Dm.text("\\improper Medbay sign");
+        name = Tt.obj_structure_sign_departments_medbay_alt.Text;
         sign_change_name = "Generic Medical Alt";
         icon_state = "bluecross2";
     }
@@ -317,9 +318,9 @@ public partial class obj_structure_sign_departments_exam_room : obj_structure_si
     // tg: code/game/objects/structures/signs/signs_departments.dm:39
     public obj_structure_sign_departments_exam_room()
     {
-        name = Dm.text("\\improper Exam Room sign");
+        name = Tt.obj_structure_sign_departments_exam_room.Text;
         sign_change_name = "Department - Medbay: Exam Room";
-        desc = "A guidance sign which reads 'Exam Room'.";
+        desc = Tt.obj_structure_sign_departments_exam_room__desc.Text;
         icon_state = "examroom";
     }
 }
@@ -390,9 +391,9 @@ public partial class obj_structure_sign_departments_chemistry : obj_structure_si
     // tg: code/game/objects/structures/signs/signs_departments.dm:47
     public obj_structure_sign_departments_chemistry()
     {
-        name = Dm.text("\\improper Chemistry sign");
+        name = Tt.obj_structure_sign_departments_chemistry.Text;
         sign_change_name = "Department - Medbay: Chemistry";
-        desc = "A sign labelling an area containing chemical equipment.";
+        desc = Tt.obj_structure_sign_departments_chemistry__desc.Text;
         icon_state = "chemistry1";
     }
 }
@@ -534,9 +535,9 @@ public partial class obj_structure_sign_departments_chemistry_pharmacy : obj_str
     // tg: code/game/objects/structures/signs/signs_departments.dm:61
     public obj_structure_sign_departments_chemistry_pharmacy()
     {
-        name = Dm.text("\\improper Pharmacy sign");
+        name = Tt.obj_structure_sign_departments_chemistry_pharmacy.Text;
         sign_change_name = "Department - Medbay: Pharmacy";
-        desc = "A sign labelling an area containing pharmacy equipment.";
+        desc = Tt.obj_structure_sign_departments_chemistry_pharmacy__desc.Text;
         icon_state = "pharmacy";
     }
 }
@@ -607,9 +608,9 @@ public partial class obj_structure_sign_departments_psychology : obj_structure_s
     // tg: code/game/objects/structures/signs/signs_departments.dm:69
     public obj_structure_sign_departments_psychology()
     {
-        name = Dm.text("\\improper Psychology sign");
+        name = Tt.obj_structure_sign_departments_psychology.Text;
         sign_change_name = "Department - Medbay: Psychology";
-        desc = "A sign labelling an area where the Psychologist works, they can probably help you get your head straight.";
+        desc = Tt.obj_structure_sign_departments_psychology__desc.Text;
         icon_state = "psychology";
     }
 }
@@ -680,9 +681,9 @@ public partial class obj_structure_sign_departments_virology : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_departments.dm:77
     public obj_structure_sign_departments_virology()
     {
-        name = Dm.text("\\improper Virology sign");
+        name = Tt.obj_structure_sign_departments_virology.Text;
         sign_change_name = "Department - Medbay: Virology";
-        desc = "A sign labelling an area where the virologist's laboratory is located.";
+        desc = Tt.obj_structure_sign_departments_virology__desc.Text;
         icon_state = "pharmacy";
     }
 }
@@ -753,9 +754,9 @@ public partial class obj_structure_sign_departments_morgue : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_departments.dm:85
     public obj_structure_sign_departments_morgue()
     {
-        name = Dm.text("\\improper Morgue sign");
+        name = Tt.obj_structure_sign_departments_morgue.Text;
         sign_change_name = "Department - Medbay: Morgue";
-        desc = "A sign labelling an area where the station stores its ever-piling bodies.";
+        desc = Tt.obj_structure_sign_departments_morgue__desc.Text;
         icon_state = "morgue";
     }
 }
@@ -826,9 +827,9 @@ public partial class obj_structure_sign_departments_engineering : obj_structure_
     // tg: code/game/objects/structures/signs/signs_departments.dm:95
     public obj_structure_sign_departments_engineering()
     {
-        name = Dm.text("\\improper Engineering sign");
+        name = Tt.obj_structure_sign_departments_engineering.Text;
         sign_change_name = "Department - Engineering";
-        desc = "A sign labelling an area where engineers work.";
+        desc = Tt.obj_structure_sign_departments_engineering__desc.Text;
         icon_state = "engine";
     }
 }
@@ -899,9 +900,9 @@ public partial class obj_structure_sign_departments_atmospherics : obj_structure
     // tg: code/game/objects/structures/signs/signs_departments.dm:103
     public obj_structure_sign_departments_atmospherics()
     {
-        name = Dm.text("\\improper Atmospherics sign");
+        name = Tt.obj_structure_sign_departments_atmospherics.Text;
         sign_change_name = "Department - Engineering: Atmospherics";
-        desc = "A sign labelling an area where your life-giving air comes from.";
+        desc = Tt.obj_structure_sign_departments_atmospherics__desc.Text;
         icon_state = "atmos";
     }
 }
@@ -972,9 +973,9 @@ public partial class obj_structure_sign_departments_science : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_departments.dm:113
     public obj_structure_sign_departments_science()
     {
-        name = Dm.text("\\improper Science sign");
+        name = Tt.obj_structure_sign_departments_science.Text;
         sign_change_name = "Department - Science";
-        desc = "A sign labelling an area where research and science is performed.";
+        desc = Tt.obj_structure_sign_departments_science__desc.Text;
         icon_state = "science1";
     }
 }
@@ -1116,9 +1117,9 @@ public partial class obj_structure_sign_departments_xenobio : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_departments.dm:127
     public obj_structure_sign_departments_xenobio()
     {
-        name = Dm.text("\\improper Xenobiology sign");
+        name = Tt.obj_structure_sign_departments_xenobio.Text;
         sign_change_name = "Department - Science: Xenobiology";
-        desc = "A sign labelling an area where xenobiological entities are researched.";
+        desc = Tt.obj_structure_sign_departments_xenobio__desc.Text;
         icon_state = "xenobio1";
     }
 }
@@ -1260,9 +1261,9 @@ public partial class obj_structure_sign_departments_genetics : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_departments.dm:141
     public obj_structure_sign_departments_genetics()
     {
-        name = Dm.text("\\improper Genetics sign");
+        name = Tt.obj_structure_sign_departments_genetics.Text;
         sign_change_name = "Department - Science: Genetics";
-        desc = "A sign labelling an area where the field of genetics is researched.";
+        desc = Tt.obj_structure_sign_departments_genetics__desc.Text;
         icon_state = "gene";
     }
 }
@@ -1333,9 +1334,9 @@ public partial class obj_structure_sign_departments_rndserver : obj_structure_si
     // tg: code/game/objects/structures/signs/signs_departments.dm:149
     public obj_structure_sign_departments_rndserver()
     {
-        name = Dm.text("\\improper R&D Server sign");
+        name = Tt.obj_structure_sign_departments_rndserver.Text;
         sign_change_name = "Department - Science: R&D Server";
-        desc = "A sign labelling an area where scientific data is stored.";
+        desc = Tt.obj_structure_sign_departments_rndserver__desc.Text;
         icon_state = "rndserver";
     }
 }
@@ -1406,9 +1407,9 @@ public partial class obj_structure_sign_departments_botany : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_departments.dm:159
     public obj_structure_sign_departments_botany()
     {
-        name = Dm.text("\\improper Botany sign");
+        name = Tt.obj_structure_sign_departments_botany.Text;
         sign_change_name = "Department - Botany (Flower)";
-        desc = "A sign labelling an area as a place where plants are grown.";
+        desc = Tt.obj_structure_sign_departments_botany__desc.Text;
         icon_state = "hydro1";
     }
 }
@@ -1700,9 +1701,9 @@ public partial class obj_structure_sign_departments_custodian : obj_structure_si
     // tg: code/game/objects/structures/signs/signs_departments.dm:185
     public obj_structure_sign_departments_custodian()
     {
-        name = Dm.text("\\improper Janitor sign");
+        name = Tt.obj_structure_sign_departments_custodian.Text;
         sign_change_name = "Department - Janitor";
-        desc = "A sign labelling an area where the janitor works.";
+        desc = Tt.obj_structure_sign_departments_custodian__desc.Text;
         icon_state = "custodian1";
     }
 }
@@ -1773,9 +1774,9 @@ public partial class obj_structure_sign_departments_custodian_alt : obj_structur
     // tg: code/game/objects/structures/signs/signs_departments.dm:193
     public obj_structure_sign_departments_custodian_alt()
     {
-        name = Dm.text("\\improper Janitor sign");
+        name = Tt.obj_structure_sign_departments_custodian_alt.Text;
         sign_change_name = "Department - Janitor Alt";
-        desc = "A sign labelling an area where the janitor works.";
+        desc = Tt.obj_structure_sign_departments_custodian_alt__desc.Text;
         icon_state = "custodian2";
     }
 }
@@ -1846,9 +1847,9 @@ public partial class obj_structure_sign_departments_holy : obj_structure_sign_de
     // tg: code/game/objects/structures/signs/signs_departments.dm:201
     public obj_structure_sign_departments_holy()
     {
-        name = Dm.text("\\improper Chapel sign");
+        name = Tt.obj_structure_sign_departments_holy.Text;
         sign_change_name = "Department - Chapel";
-        desc = "A sign labelling a religious area.";
+        desc = Tt.obj_structure_sign_departments_holy__desc.Text;
         icon_state = "holy";
     }
 }
@@ -1919,9 +1920,9 @@ public partial class obj_structure_sign_departments_holy_alt : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_departments.dm:209
     public obj_structure_sign_departments_holy_alt()
     {
-        name = Dm.text("\\improper Chapel sign");
+        name = Tt.obj_structure_sign_departments_holy_alt.Text;
         sign_change_name = "Department - Chapel Alt";
-        desc = "A sign labelling a religious area.";
+        desc = Tt.obj_structure_sign_departments_holy_alt__desc.Text;
         icon_state = "chapel";
     }
 }
@@ -1933,9 +1934,9 @@ public partial class obj_structure_sign_departments_lawyer : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_departments.dm:217
     public obj_structure_sign_departments_lawyer()
     {
-        name = Dm.text("\\improper Legal Department sign");
+        name = Tt.obj_structure_sign_departments_lawyer.Text;
         sign_change_name = "Department - Legal";
-        desc = "A sign labelling an area where the Lawyers work, apply here for arrivals shuttle whiplash settlement.";
+        desc = Tt.obj_structure_sign_departments_lawyer__desc.Text;
         icon_state = "lawyer";
     }
 }
@@ -2006,9 +2007,9 @@ public partial class obj_structure_sign_departments_restaurant : obj_structure_s
     // tg: code/game/objects/structures/signs/signs_departments.dm:225
     public obj_structure_sign_departments_restaurant()
     {
-        name = Dm.text("\\improper Restaurant sign");
+        name = Tt.obj_structure_sign_departments_restaurant.Text;
         sign_change_name = "Department - Restaurant";
-        desc = "A sign labelling an area where the food is served.";
+        desc = Tt.obj_structure_sign_departments_restaurant__desc.Text;
         icon_state = "restaurant";
     }
 }
@@ -2079,9 +2080,9 @@ public partial class obj_structure_sign_departments_bar : obj_structure_sign_dep
     // tg: code/game/objects/structures/signs/signs_departments.dm:233
     public obj_structure_sign_departments_bar()
     {
-        name = Dm.text("\\improper Bar sign");
+        name = Tt.obj_structure_sign_departments_bar.Text;
         sign_change_name = "Department - Bar";
-        desc = "A sign labelling an area where drinks are mixed.";
+        desc = Tt.obj_structure_sign_departments_bar__desc.Text;
         icon_state = "bar";
     }
 }
@@ -2152,9 +2153,9 @@ public partial class obj_structure_sign_departments_cargo : obj_structure_sign_d
     // tg: code/game/objects/structures/signs/signs_departments.dm:243
     public obj_structure_sign_departments_cargo()
     {
-        name = Dm.text("\\improper Cargo sign");
+        name = Tt.obj_structure_sign_departments_cargo.Text;
         sign_change_name = "Department - Cargo";
-        desc = "A sign labelling an area where cargo ships dock.";
+        desc = Tt.obj_structure_sign_departments_cargo__desc.Text;
         icon_state = "cargo";
     }
 }
@@ -2225,9 +2226,9 @@ public partial class obj_structure_sign_departments_exodrone : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_departments.dm:251
     public obj_structure_sign_departments_exodrone()
     {
-        name = Dm.text("\\improper Exodrone sign");
+        name = Tt.obj_structure_sign_departments_exodrone.Text;
         sign_change_name = "Department - Cargo: exodrone";
-        desc = "A sign labelling an area where exodrones are used.";
+        desc = Tt.obj_structure_sign_departments_exodrone__desc.Text;
         icon_state = "exodrone";
     }
 }
@@ -2298,9 +2299,9 @@ public partial class obj_structure_sign_departments_security : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_departments.dm:261
     public obj_structure_sign_departments_security()
     {
-        name = Dm.text("\\improper Security sign");
+        name = Tt.obj_structure_sign_departments_security.Text;
         sign_change_name = "Department - Security";
-        desc = "A sign labelling an area where the law is law.";
+        desc = Tt.obj_structure_sign_departments_security__desc.Text;
         icon_state = "security";
     }
 }
@@ -2371,9 +2372,9 @@ public partial class obj_structure_sign_departments_restroom : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_departments.dm:271
     public obj_structure_sign_departments_restroom()
     {
-        name = Dm.text("\\improper Restroom sign");
+        name = Tt.obj_structure_sign_departments_restroom.Text;
         sign_change_name = "Location - Restroom";
-        desc = "A sign labelling a restroom.";
+        desc = Tt.obj_structure_sign_departments_restroom__desc.Text;
         icon_state = "restroom";
     }
 }
@@ -2444,9 +2445,9 @@ public partial class obj_structure_sign_departments_maint : obj_structure_sign_d
     // tg: code/game/objects/structures/signs/signs_departments.dm:279
     public obj_structure_sign_departments_maint()
     {
-        name = Dm.text("\\improper Maintenance Tunnel sign");
+        name = Tt.obj_structure_sign_departments_maint.Text;
         sign_change_name = "Location - Maintenance";
-        desc = "A sign labelling an area where the departments of the station are linked together.";
+        desc = Tt.obj_structure_sign_departments_maint__desc.Text;
         icon_state = "mait1";
     }
 }
@@ -2517,9 +2518,9 @@ public partial class obj_structure_sign_departments_maint_alt : obj_structure_si
     // tg: code/game/objects/structures/signs/signs_departments.dm:287
     public obj_structure_sign_departments_maint_alt()
     {
-        name = Dm.text("\\improper Maintenance Tunnel sign");
+        name = Tt.obj_structure_sign_departments_maint_alt.Text;
         sign_change_name = "Location - Maintenance Alt";
-        desc = "A sign labelling an area where the departments of the station are linked together.";
+        desc = Tt.obj_structure_sign_departments_maint_alt__desc.Text;
         icon_state = "mait2";
     }
 }
@@ -2590,9 +2591,9 @@ public partial class obj_structure_sign_departments_evac : obj_structure_sign_de
     // tg: code/game/objects/structures/signs/signs_departments.dm:295
     public obj_structure_sign_departments_evac()
     {
-        name = Dm.text("\\improper Evacuation sign");
+        name = Tt.obj_structure_sign_departments_evac.Text;
         sign_change_name = "Location - Evacuation";
-        desc = "A sign labelling an area where evacuation procedures take place.";
+        desc = Tt.obj_structure_sign_departments_evac__desc.Text;
         icon_state = "evac";
     }
 }
@@ -2663,9 +2664,9 @@ public partial class obj_structure_sign_departments_drop : obj_structure_sign_de
     // tg: code/game/objects/structures/signs/signs_departments.dm:303
     public obj_structure_sign_departments_drop()
     {
-        name = Dm.text("\\improper Drop Pods sign");
+        name = Tt.obj_structure_sign_departments_drop.Text;
         sign_change_name = "Location - Drop Pods";
-        desc = "A sign labelling an area where drop pod loading procedures take place.";
+        desc = Tt.obj_structure_sign_departments_drop__desc.Text;
         icon_state = "drop";
     }
 }
@@ -2736,9 +2737,9 @@ public partial class obj_structure_sign_departments_court : obj_structure_sign_d
     // tg: code/game/objects/structures/signs/signs_departments.dm:311
     public obj_structure_sign_departments_court()
     {
-        name = Dm.text("\\improper Courtroom sign");
+        name = Tt.obj_structure_sign_departments_court.Text;
         sign_change_name = "Location - Courtroom";
-        desc = "A sign labelling the courtroom, where the ever sacred Space Law is upheld.";
+        desc = Tt.obj_structure_sign_departments_court__desc.Text;
         icon_state = "court";
     }
 }
@@ -2809,9 +2810,9 @@ public partial class obj_structure_sign_departments_telecomms : obj_structure_si
     // tg: code/game/objects/structures/signs/signs_departments.dm:319
     public obj_structure_sign_departments_telecomms()
     {
-        name = Dm.text("\\improper Telecommunications sign");
+        name = Tt.obj_structure_sign_departments_telecomms.Text;
         sign_change_name = "Location - Telecommunications";
-        desc = "A sign labelling an area where the station's radio and NTnet servers are stored.";
+        desc = Tt.obj_structure_sign_departments_telecomms__desc.Text;
         icon_state = "telecomms";
     }
 }
@@ -2953,9 +2954,9 @@ public partial class obj_structure_sign_departments_aiupload : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_departments.dm:333
     public obj_structure_sign_departments_aiupload()
     {
-        name = Dm.text("\\improper AI Upload sign");
+        name = Tt.obj_structure_sign_departments_aiupload.Text;
         sign_change_name = "Location - AI Upload";
-        desc = "A sign labelling an area where laws are uploaded to the station's AI and cyborgs.";
+        desc = Tt.obj_structure_sign_departments_aiupload__desc.Text;
         icon_state = "aiupload";
     }
 }
@@ -3026,9 +3027,9 @@ public partial class obj_structure_sign_departments_aisat : obj_structure_sign_d
     // tg: code/game/objects/structures/signs/signs_departments.dm:341
     public obj_structure_sign_departments_aisat()
     {
-        name = Dm.text("\\improper AI Satellite sign");
+        name = Tt.obj_structure_sign_departments_aisat.Text;
         sign_change_name = "Location - AI Satellite";
-        desc = "A sign labelling the AI's heavily-fortified satellite.";
+        desc = Tt.obj_structure_sign_departments_aisat__desc.Text;
         icon_state = "aisat";
     }
 }
@@ -3099,9 +3100,9 @@ public partial class obj_structure_sign_departments_vault : obj_structure_sign_d
     // tg: code/game/objects/structures/signs/signs_departments.dm:349
     public obj_structure_sign_departments_vault()
     {
-        name = Dm.text("\\improper Vault sign");
+        name = Tt.obj_structure_sign_departments_vault.Text;
         sign_change_name = "Location - Vault";
-        desc = "A sign labelling a saferoom where the station's resources and self-destruct are secured.";
+        desc = Tt.obj_structure_sign_departments_vault__desc.Text;
         icon_state = "vault";
     }
 }

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing_under;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,8 +42,8 @@ public partial class obj_item_clothing_under_pants_slacks : obj_item_clothing_un
     // tg: code/modules/clothing/under/pants.dm:13
     public obj_item_clothing_under_pants_slacks()
     {
-        name = "slacks";
-        desc = "A pair of comfy slacks.";
+        name = Tt.obj_item_clothing_under_pants_slacks.Text;
+        desc = Tt.obj_item_clothing_under_pants_slacks__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/pants/slacks";
         post_init_icon_state = "slacks";
@@ -61,8 +62,8 @@ public partial class obj_item_clothing_under_pants_slacks_altar : obj_item_cloth
     // tg: code/game/objects/structures/maintenance.dm:245
     public obj_item_clothing_under_pants_slacks_altar()
     {
-        name = "strange pants";
-        desc = "A pair of pants. They do not look or feel natural, and smell like fresh blood.";
+        name = Tt.obj_item_clothing_under_pants_slacks_altar.Text;
+        desc = Tt.obj_item_clothing_under_pants_slacks_altar__desc.Text;
         icon_state = "/obj/item/clothing/under/pants/slacks/altar";
         greyscale_colors = "#ffffff#ffffff#ffffff";
         flags_1 = 0;
@@ -76,8 +77,8 @@ public partial class obj_item_clothing_under_pants_jeans : obj_item_clothing_und
     // tg: code/modules/clothing/under/pants.dm:25
     public obj_item_clothing_under_pants_jeans()
     {
-        name = "jeans";
-        desc = "A nondescript pair of tough jeans.";
+        name = Tt.obj_item_clothing_under_pants_jeans.Text;
+        desc = Tt.obj_item_clothing_under_pants_jeans__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/pants/jeans";
         post_init_icon_state = "jeans";
@@ -95,8 +96,8 @@ public partial class obj_item_clothing_under_pants_track : obj_item_clothing_und
     // tg: code/modules/clothing/under/pants.dm:36
     public obj_item_clothing_under_pants_track()
     {
-        name = "track pants";
-        desc = "A pair of track pants, for the athletic.";
+        name = Tt.obj_item_clothing_under_pants_track.Text;
+        desc = Tt.obj_item_clothing_under_pants_track__desc.Text;
         icon_state = "trackpants";
     }
 }
@@ -108,8 +109,8 @@ public partial class obj_item_clothing_under_pants_camo : obj_item_clothing_unde
     // tg: code/modules/clothing/under/pants.dm:41
     public obj_item_clothing_under_pants_camo()
     {
-        name = "camo pants";
-        desc = "A pair of woodland camouflage pants. Probably not the best choice for a space station.";
+        name = Tt.obj_item_clothing_under_pants_camo.Text;
+        desc = Tt.obj_item_clothing_under_pants_camo__desc.Text;
         icon_state = "camopants";
     }
 }
@@ -121,8 +122,8 @@ public partial class obj_item_clothing_under_abductor : obj_item_clothing_under
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:2
     public obj_item_clothing_under_abductor()
     {
-        desc = "The most advanced form of jumpsuit known to reality, looks uncomfortable.";
-        name = "alien jumpsuit";
+        desc = Tt.obj_item_clothing_under_abductor__desc.Text;
+        name = Tt.obj_item_clothing_under_abductor.Text;
         icon = Dm.resource("icons/obj/clothing/under/syndicate.dmi");
         icon_state = "abductor";
         inhand_icon_state = "bl_suit";
@@ -139,7 +140,7 @@ public partial class obj_item_clothing_under_changeling
     // tg: code/modules/antagonists/changeling/powers/transform.dm:27
     public obj_item_clothing_under_changeling()
     {
-        name = "flesh";
+        name = Tt.obj_item_clothing_under_changeling.Text;
         spawn_blacklisted = 1;
         item_flags = 32;
     }
@@ -152,8 +153,8 @@ public partial class obj_item_clothing_under_syndicate : obj_item_clothing_under
     // tg: code/modules/clothing/under/syndicate.dm:2
     public obj_item_clothing_under_syndicate()
     {
-        name = "tactical turtleneck";
-        desc = "A nondescript and slightly suspicious looking turtleneck with digital camouflage cargo pants.";
+        name = Tt.obj_item_clothing_under_syndicate.Text;
+        desc = Tt.obj_item_clothing_under_syndicate__desc.Text;
         icon_state = "syndicate";
         inhand_icon_state = "bl_suit";
         has_sensor = 0;
@@ -172,8 +173,8 @@ public partial class obj_item_clothing_under_syndicate_ninja : obj_item_clothing
     // tg: code/modules/antagonists/space_ninja/equipment/ninja_clothing.dm:24
     public obj_item_clothing_under_syndicate_ninja()
     {
-        name = "ninja suit";
-        desc = "A nano-enhanced jumpsuit designed for maximum comfort and tacticality.";
+        name = Tt.obj_item_clothing_under_syndicate_ninja.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_ninja__desc.Text;
         icon_state = "ninja_suit";
         strip_delay = 120;
         resistance_flags = 35;
@@ -188,8 +189,8 @@ public partial class obj_item_clothing_under_syndicate_coldres : obj_item_clothi
     // tg: code/modules/awaymissions/cold_stuff.dm:9
     public obj_item_clothing_under_syndicate_coldres()
     {
-        name = "insulated tactical turtleneck";
-        desc = "A nondescript and slightly suspicious-looking turtleneck with digital camouflage cargo pants. The interior has been padded with special insulation for both warmth and protection.";
+        name = Tt.obj_item_clothing_under_syndicate_coldres.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_coldres__desc.Text;
         armor_type = typeof(datum_armor_clothing_under_syndicate_coldres);
         cold_protection = 411;
         min_cold_protection_temperature = 60;
@@ -203,8 +204,8 @@ public partial class obj_item_clothing_under_syndicate_skirt : obj_item_clothing
     // tg: code/modules/clothing/under/syndicate.dm:20
     public obj_item_clothing_under_syndicate_skirt()
     {
-        name = "tactical skirtleneck";
-        desc = "A nondescript and slightly suspicious looking skirtleneck.";
+        name = Tt.obj_item_clothing_under_syndicate_skirt.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_skirt__desc.Text;
         icon_state = "syndicate_skirt";
         inhand_icon_state = "bl_suit";
         female_sprite_flags = 2;
@@ -221,8 +222,8 @@ public partial class obj_item_clothing_under_syndicate_bloodred
     // tg: code/modules/clothing/under/syndicate.dm:30
     public obj_item_clothing_under_syndicate_bloodred()
     {
-        name = "blood-red sneaksuit";
-        desc = "It still counts as stealth if there are no witnesses.";
+        name = Tt.obj_item_clothing_under_syndicate_bloodred.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_bloodred__desc.Text;
         icon_state = "bloodred_pajamas";
         inhand_icon_state = "bl_suit";
         armor_type = typeof(datum_armor_clothing_under_syndicate_bloodred);
@@ -239,8 +240,8 @@ public partial class obj_item_clothing_under_syndicate_bloodred_sleepytime : obj
     // tg: code/modules/clothing/under/syndicate.dm:53
     public obj_item_clothing_under_syndicate_bloodred_sleepytime()
     {
-        name = "blood-red pajamas";
-        desc = "Do operatives dream of nuclear sheep?";
+        name = Tt.obj_item_clothing_under_syndicate_bloodred_sleepytime.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_bloodred_sleepytime__desc.Text;
         icon_state = "bloodred_pajamas";
         inhand_icon_state = "bl_suit";
         armor_type = typeof(datum_armor_clothing_under_bloodred_sleepytime);
@@ -254,8 +255,8 @@ public partial class obj_item_clothing_under_syndicate_tacticool
     // tg: code/modules/clothing/under/syndicate.dm:64
     public obj_item_clothing_under_syndicate_tacticool()
     {
-        name = "tacticool turtleneck";
-        desc = "Just looking at it makes you want to buy an SKS, go into the woods, and -operate-.";
+        name = Tt.obj_item_clothing_under_syndicate_tacticool.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_tacticool__desc.Text;
         icon_state = "tactifool";
         inhand_icon_state = "bl_suit";
         has_sensor = 1;
@@ -272,8 +273,8 @@ public partial class obj_item_clothing_under_syndicate_tacticool_skirt : obj_ite
     // tg: code/modules/clothing/under/syndicate.dm:96
     public obj_item_clothing_under_syndicate_tacticool_skirt()
     {
-        name = "tacticool skirtleneck";
-        desc = "Just looking at it makes you want to buy an SKS, go into the woods, and -operate-.";
+        name = Tt.obj_item_clothing_under_syndicate_tacticool_skirt.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_tacticool_skirt__desc.Text;
         icon_state = "tactifool_skirt";
         inhand_icon_state = "bl_suit";
         female_sprite_flags = 2;
@@ -290,8 +291,8 @@ public partial class obj_item_clothing_under_syndicate_sniper : obj_item_clothin
     // tg: code/modules/clothing/under/syndicate.dm:106
     public obj_item_clothing_under_syndicate_sniper()
     {
-        name = "tactical turtleneck suit";
-        desc = "A double seamed tactical turtleneck disguised as a civilian-grade silk suit. Intended for the most formal operator. The collar is really sharp.";
+        name = Tt.obj_item_clothing_under_syndicate_sniper.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_sniper__desc.Text;
         icon_state = "tactical_suit";
         inhand_icon_state = "bl_suit";
         can_adjust = 0;
@@ -306,8 +307,8 @@ public partial class obj_item_clothing_under_syndicate_camo : obj_item_clothing_
     // tg: code/modules/clothing/under/syndicate.dm:114
     public obj_item_clothing_under_syndicate_camo()
     {
-        name = "camouflage fatigues";
-        desc = "A green military camouflage uniform.";
+        name = Tt.obj_item_clothing_under_syndicate_camo.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_camo__desc.Text;
         icon_state = "camogreen";
         inhand_icon_state = "g_suit";
         can_adjust = 0;
@@ -322,8 +323,8 @@ public partial class obj_item_clothing_under_syndicate_cybersun : obj_item_cloth
     // tg: code/modules/clothing/under/syndicate.dm:122
     public obj_item_clothing_under_syndicate_cybersun()
     {
-        name = Dm.text("\\improper Cybersun businesswear");
-        desc = "This black and orange businesswear appears to be made of some kind of protective lightweight material. Perfect for hostile takeovers and budget meetings.";
+        name = Tt.obj_item_clothing_under_syndicate_cybersun.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_cybersun__desc.Text;
         icon_state = "cybersun_suit";
         inhand_icon_state = "bl_suit";
         can_adjust = 0;
@@ -338,8 +339,8 @@ public partial class obj_item_clothing_under_syndicate_floortilecamo
     // tg: code/modules/clothing/under/syndicate.dm:131
     public obj_item_clothing_under_syndicate_floortilecamo()
     {
-        name = "floortile camouflage fatigues";
-        desc = "The newest floortile camouflage fatigues used for hallway warfare. The best breathability, flexibility and comfort. Designed by Camo-J's.";
+        name = Tt.obj_item_clothing_under_syndicate_floortilecamo.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_floortilecamo__desc.Text;
         icon_state = "camofloortile";
         inhand_icon_state = "gy_suit";
         can_adjust = 0;
@@ -354,8 +355,8 @@ public partial class obj_item_clothing_under_syndicate_soviet : obj_item_clothin
     // tg: code/modules/clothing/under/syndicate.dm:144
     public obj_item_clothing_under_syndicate_soviet()
     {
-        name = "Ratnik 5 tracksuit";
-        desc = "Badly translated labels tell you to clean this in Vodka. Great for squatting in.";
+        name = Tt.obj_item_clothing_under_syndicate_soviet.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_soviet__desc.Text;
         icon_state = "trackpants";
         can_adjust = 0;
         supports_variations_flags = 8;
@@ -371,8 +372,8 @@ public partial class obj_item_clothing_under_syndicate_combat : obj_item_clothin
     // tg: code/modules/clothing/under/syndicate.dm:156
     public obj_item_clothing_under_syndicate_combat()
     {
-        name = "combat uniform";
-        desc = "With a suit lined with this many pockets, you are ready to operate.";
+        name = Tt.obj_item_clothing_under_syndicate_combat.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_combat__desc.Text;
         icon_state = "syndicate_combat";
         can_adjust = 0;
         supports_variations_flags = 8;
@@ -386,8 +387,8 @@ public partial class obj_item_clothing_under_syndicate_rus_army : obj_item_cloth
     // tg: code/modules/clothing/under/syndicate.dm:163
     public obj_item_clothing_under_syndicate_rus_army()
     {
-        name = "advanced military tracksuit";
-        desc = "Military grade tracksuits for frontline squatting.";
+        name = Tt.obj_item_clothing_under_syndicate_rus_army.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_rus_army__desc.Text;
         icon_state = "rus_under";
         can_adjust = 0;
         supports_variations_flags = 8;
@@ -403,8 +404,8 @@ public partial class obj_item_clothing_under_syndicate_scrubs
     // tg: code/modules/clothing/under/syndicate.dm:175
     public obj_item_clothing_under_syndicate_scrubs()
     {
-        name = "tactical scrubs";
-        desc = "A deep burgundy set of scrubs, made tactically for tactical reasons.";
+        name = Tt.obj_item_clothing_under_syndicate_scrubs.Text;
+        desc = Tt.obj_item_clothing_under_syndicate_scrubs__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/medical.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/medical.dmi");
         icon_state = "scrubswine";
@@ -434,8 +435,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:29
     public obj_item_clothing_under_rank_civilian_clown()
     {
-        name = "clown suit";
-        desc = "<i>'HONK!'</i>";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown__desc.Text;
         icon_state = "clown";
         inhand_icon_state = "clown";
         female_sprite_flags = 2;
@@ -452,7 +453,7 @@ public partial class obj_item_clothing_under_rank_civilian_clown_magic
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:93
     public obj_item_clothing_under_rank_civilian_clown_magic()
     {
-        name = "enchanted clown suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_magic.Text;
     }
 }
 
@@ -463,8 +464,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_blue : obj_item
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:44
     public obj_item_clothing_under_rank_civilian_clown_blue()
     {
-        name = "blue clown suit";
-        desc = "<i>'BLUE HONK!'</i>";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_blue.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_blue__desc.Text;
         icon_state = "blueclown";
         inhand_icon_state = "blueclown";
     }
@@ -477,8 +478,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_green : obj_ite
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:50
     public obj_item_clothing_under_rank_civilian_clown_green()
     {
-        name = "green clown suit";
-        desc = "<i>'GREEN HONK!'</i>";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_green.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_green__desc.Text;
         icon_state = "greenclown";
         inhand_icon_state = "greenclown";
     }
@@ -491,8 +492,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_yellow : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:56
     public obj_item_clothing_under_rank_civilian_clown_yellow()
     {
-        name = "yellow clown suit";
-        desc = "<i>'YELLOW HONK!'</i>";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_yellow.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_yellow__desc.Text;
         icon_state = "yellowclown";
         inhand_icon_state = "yellowclown";
     }
@@ -505,8 +506,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_purple : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:62
     public obj_item_clothing_under_rank_civilian_clown_purple()
     {
-        name = "purple clown suit";
-        desc = "<i>'PURPLE HONK!'</i>";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_purple.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_purple__desc.Text;
         icon_state = "purpleclown";
         inhand_icon_state = "purpleclown";
     }
@@ -519,8 +520,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_orange : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:68
     public obj_item_clothing_under_rank_civilian_clown_orange()
     {
-        name = "orange clown suit";
-        desc = "<i>'ORANGE HONK!'</i>";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_orange.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_orange__desc.Text;
         icon_state = "orangeclown";
         inhand_icon_state = "orangeclown";
     }
@@ -533,8 +534,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_rainbow : obj_i
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:74
     public obj_item_clothing_under_rank_civilian_clown_rainbow()
     {
-        name = "rainbow clown suit";
-        desc = "<i>'R A I N B O W HONK!'</i>";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_rainbow.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_rainbow__desc.Text;
         icon_state = "rainbowclown";
         inhand_icon_state = "rainbowclown";
     }
@@ -547,8 +548,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_jester : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:80
     public obj_item_clothing_under_rank_civilian_clown_jester()
     {
-        name = "jester suit";
-        desc = "A jolly dress, well suited to entertain your master, nuncle.";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_jester.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_jester__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/rank/civilian/clown/jester";
         post_init_icon_state = "jester_map";
@@ -566,8 +567,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_jesteralt : obj
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:91
     public obj_item_clothing_under_rank_civilian_clown_jesteralt()
     {
-        name = "jester suit";
-        desc = "A jolly dress, well suited to entertain your master, nuncle.";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_jesteralt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_jesteralt__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/rank/civilian/clown/jesteralt";
         post_init_icon_state = "jester_alt";
@@ -585,8 +586,8 @@ public partial class obj_item_clothing_under_rank_civilian_clown_sexy : obj_item
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:102
     public obj_item_clothing_under_rank_civilian_clown_sexy()
     {
-        name = "sexy-clown suit";
-        desc = "It makes you look HONKable!";
+        name = Tt.obj_item_clothing_under_rank_civilian_clown_sexy.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_clown_sexy__desc.Text;
         icon_state = "sexyclown";
         inhand_icon_state = null;
     }
@@ -599,8 +600,8 @@ public partial class obj_item_clothing_under_rank_civilian_purple_bartender : ob
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:9
     public obj_item_clothing_under_rank_civilian_purple_bartender()
     {
-        desc = "It looks like it has lots of flair!";
-        name = "purple bartender's uniform";
+        desc = Tt.obj_item_clothing_under_rank_civilian_purple_bartender__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_civilian_purple_bartender.Text;
         icon_state = "purplebartender";
         can_adjust = 0;
     }
@@ -613,8 +614,8 @@ public partial class obj_item_clothing_under_rank_civilian_chaplain : obj_item_c
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:15
     public obj_item_clothing_under_rank_civilian_chaplain()
     {
-        desc = "It's a black jumpsuit, often worn by religious folk.";
-        name = "chaplain's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_civilian_chaplain__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_civilian_chaplain.Text;
         icon_state = "chaplain";
         inhand_icon_state = "bl_suit";
         can_adjust = 0;
@@ -628,8 +629,8 @@ public partial class obj_item_clothing_under_rank_civilian_chaplain_skirt : obj_
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:22
     public obj_item_clothing_under_rank_civilian_chaplain_skirt()
     {
-        name = "chaplain's jumpskirt";
-        desc = "It's a black jumpskirt. If you wear this, you probably need religious help more than you will be providing it.";
+        name = Tt.obj_item_clothing_under_rank_civilian_chaplain_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_chaplain_skirt__desc.Text;
         icon_state = "chapblack_skirt";
         inhand_icon_state = "bl_suit";
         body_parts_covered = 387;
@@ -647,8 +648,8 @@ public partial class obj_item_clothing_under_rank_civilian_chaplain_divine_arche
     // tg: code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:7
     public obj_item_clothing_under_rank_civilian_chaplain_divine_archer()
     {
-        name = "divine archer's garb";
-        desc = "Inner garb for divine archers.";
+        name = Tt.obj_item_clothing_under_rank_civilian_chaplain_divine_archer.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_chaplain_divine_archer__desc.Text;
         icon_state = "archergarb";
         inhand_icon_state = "archergarb";
         can_adjust = 1;
@@ -662,8 +663,8 @@ public partial class obj_item_clothing_under_rank_civilian_head_of_personnel : o
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:33
     public obj_item_clothing_under_rank_civilian_head_of_personnel()
     {
-        desc = "A slick uniform worn by those to earn the position of \"Head of Personnel\".";
-        name = "head of personnel's uniform";
+        desc = Tt.obj_item_clothing_under_rank_civilian_head_of_personnel__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_civilian_head_of_personnel.Text;
         icon_state = "hop";
         inhand_icon_state = "b_suit";
     }
@@ -676,8 +677,8 @@ public partial class obj_item_clothing_under_rank_civilian_head_of_personnel_ski
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:39
     public obj_item_clothing_under_rank_civilian_head_of_personnel_skirt()
     {
-        name = "head of personnel's skirt";
-        desc = "A slick uniform and skirt combo worn by those to earn the position of \"Head of Personnel\".";
+        name = Tt.obj_item_clothing_under_rank_civilian_head_of_personnel_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_head_of_personnel_skirt__desc.Text;
         icon_state = "hop_skirt";
         inhand_icon_state = "b_suit";
         body_parts_covered = 387;
@@ -695,8 +696,8 @@ public partial class obj_item_clothing_under_rank_civilian_hydroponics : obj_ite
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:50
     public obj_item_clothing_under_rank_civilian_hydroponics()
     {
-        desc = "It's a jumpsuit designed to protect against minor plant-related hazards.";
-        name = "botanist's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_civilian_hydroponics__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_civilian_hydroponics.Text;
         icon_state = "hydroponics";
         inhand_icon_state = "g_suit";
         armor_type = typeof(datum_armor_clothing_under_civilian_hydroponics);
@@ -710,8 +711,8 @@ public partial class obj_item_clothing_under_rank_civilian_hydroponics_skirt : o
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:60
     public obj_item_clothing_under_rank_civilian_hydroponics_skirt()
     {
-        name = "botanist's jumpskirt";
-        desc = "It's a jumpskirt designed to protect against minor plant-related hazards.";
+        name = Tt.obj_item_clothing_under_rank_civilian_hydroponics_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_hydroponics_skirt__desc.Text;
         icon_state = "hydroponics_skirt";
         inhand_icon_state = "g_suit";
         body_parts_covered = 387;
@@ -729,8 +730,8 @@ public partial class obj_item_clothing_under_rank_civilian_janitor : obj_item_cl
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:71
     public obj_item_clothing_under_rank_civilian_janitor()
     {
-        desc = "It's the official uniform of the station's janitor. It has minor protection from biohazards.";
-        name = "janitor's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_civilian_janitor__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_civilian_janitor.Text;
         icon_state = "janitor";
         inhand_icon_state = "janitor";
         armor_type = typeof(datum_armor_clothing_under_civilian_janitor);
@@ -744,8 +745,8 @@ public partial class obj_item_clothing_under_rank_civilian_janitor_skirt : obj_i
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:81
     public obj_item_clothing_under_rank_civilian_janitor_skirt()
     {
-        name = "janitor's jumpskirt";
-        desc = "It's the official skirt of the station's janitor. It has minor protection from biohazards.";
+        name = Tt.obj_item_clothing_under_rank_civilian_janitor_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_janitor_skirt__desc.Text;
         icon_state = "janitor_skirt";
         body_parts_covered = 387;
         dying_key = "jumpskirt";
@@ -762,8 +763,8 @@ public partial class obj_item_clothing_under_rank_civilian_janitor_maid : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:91
     public obj_item_clothing_under_rank_civilian_janitor_maid()
     {
-        name = "maid uniform";
-        desc = "A simple maid uniform for housekeeping.";
+        name = Tt.obj_item_clothing_under_rank_civilian_janitor_maid.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_janitor_maid__desc.Text;
         icon_state = "janimaid";
         inhand_icon_state = "janimaid";
         body_parts_covered = 3;
@@ -780,8 +781,8 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:101
     public obj_item_clothing_under_rank_civilian_lawyer()
     {
-        name = "Lawyer suit";
-        desc = "Slick threads.";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_lawyer__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/suits.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/suits.dmi");
         abstract_type = typeof(obj_item_clothing_under_rank_civilian_lawyer);
@@ -796,7 +797,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_black : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:118
     public obj_item_clothing_under_rank_civilian_lawyer_black()
     {
-        name = "lawyer black suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_black.Text;
         icon_state = "lawyer_black";
         inhand_icon_state = "lawyer_black";
     }
@@ -809,7 +810,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_black_skirt : 
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:123
     public obj_item_clothing_under_rank_civilian_lawyer_black_skirt()
     {
-        name = "lawyer black suitskirt";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_black_skirt.Text;
         icon_state = "lawyer_black_skirt";
         inhand_icon_state = "lawyer_black";
         dying_key = "jumpskirt";
@@ -826,8 +827,8 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_beige : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:132
     public obj_item_clothing_under_rank_civilian_lawyer_beige()
     {
-        name = "good lawyer's suit";
-        desc = "A tacky suit perfect for a CRIMINAL lawyer!";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_beige.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_lawyer_beige__desc.Text;
         icon_state = "good_suit";
         inhand_icon_state = "good_suit";
     }
@@ -840,8 +841,8 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_beige_skirt : 
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:138
     public obj_item_clothing_under_rank_civilian_lawyer_beige_skirt()
     {
-        name = "good lawyer's suitskirt";
-        desc = "A tacky suitskirt perfect for a CRIMINAL lawyer!";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_beige_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_lawyer_beige_skirt__desc.Text;
         icon_state = "good_suit_skirt";
         inhand_icon_state = "good_suit";
         dying_key = "jumpskirt";
@@ -858,7 +859,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_red : obj_item
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:148
     public obj_item_clothing_under_rank_civilian_lawyer_red()
     {
-        name = "lawyer red suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_red.Text;
         icon_state = "lawyer_red";
         inhand_icon_state = "lawyer_red";
     }
@@ -871,7 +872,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_red_skirt : ob
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:153
     public obj_item_clothing_under_rank_civilian_lawyer_red_skirt()
     {
-        name = "lawyer red suitskirt";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_red_skirt.Text;
         icon_state = "lawyer_red_skirt";
         inhand_icon_state = "lawyer_red";
         dying_key = "jumpskirt";
@@ -888,7 +889,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_blue : obj_ite
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:162
     public obj_item_clothing_under_rank_civilian_lawyer_blue()
     {
-        name = "lawyer blue suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_blue.Text;
         icon_state = "lawyer_blue";
         inhand_icon_state = "lawyer_blue";
     }
@@ -901,7 +902,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_blue_skirt : o
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:167
     public obj_item_clothing_under_rank_civilian_lawyer_blue_skirt()
     {
-        name = "lawyer blue suitskirt";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_blue_skirt.Text;
         icon_state = "lawyer_blue_skirt";
         inhand_icon_state = "lawyer_blue";
         dying_key = "jumpskirt";
@@ -918,7 +919,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_bluesuit : obj
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:176
     public obj_item_clothing_under_rank_civilian_lawyer_bluesuit()
     {
-        name = "blue buttondown suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_bluesuit.Text;
         worn_icon = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/rank/civilian/lawyer/bluesuit";
@@ -938,7 +939,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_bluesuit_skirt
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:188
     public obj_item_clothing_under_rank_civilian_lawyer_bluesuit_skirt()
     {
-        name = "blue buttondown suitskirt";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_bluesuit_skirt.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/rank/civilian/lawyer/bluesuit/skirt";
         post_init_icon_state = "buttondown_skirt";
@@ -959,7 +960,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_purpsuit : obj
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:201
     public obj_item_clothing_under_rank_civilian_lawyer_purpsuit()
     {
-        name = "purple suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_purpsuit.Text;
         icon_state = "lawyer_purp";
         inhand_icon_state = "p_suit";
         female_sprite_flags = 0;
@@ -975,7 +976,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_purpsuit_skirt
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:209
     public obj_item_clothing_under_rank_civilian_lawyer_purpsuit_skirt()
     {
-        name = "purple suitskirt";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_purpsuit_skirt.Text;
         icon_state = "lawyer_purp_skirt";
         inhand_icon_state = "p_suit";
         body_parts_covered = 387;
@@ -996,7 +997,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_galaxy : obj_i
         icon = Dm.resource("icons/obj/clothing/under/lawyer_galaxy.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/lawyer_galaxy.dmi");
         can_adjust = 0;
-        name = "blue galaxy suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_galaxy.Text;
         icon_state = "lawyer_galaxy_blue";
         inhand_icon_state = "b_suit";
     }
@@ -1009,7 +1010,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_galaxy_skirt :
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:227
     public obj_item_clothing_under_rank_civilian_lawyer_galaxy_skirt()
     {
-        name = "blue galaxy suitskirt";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_galaxy_skirt.Text;
         icon_state = "lawyer_galaxy_blue_skirt";
         dying_key = "jumpskirt";
         female_sprite_flags = 2;
@@ -1025,7 +1026,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_galaxy_red : o
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:235
     public obj_item_clothing_under_rank_civilian_lawyer_galaxy_red()
     {
-        name = "red galaxy suit";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_galaxy_red.Text;
         icon_state = "lawyer_galaxy_red";
         inhand_icon_state = "r_suit";
     }
@@ -1038,7 +1039,7 @@ public partial class obj_item_clothing_under_rank_civilian_lawyer_galaxy_red_ski
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:240
     public obj_item_clothing_under_rank_civilian_lawyer_galaxy_red_skirt()
     {
-        name = "red galaxy suitskirt";
+        name = Tt.obj_item_clothing_under_rank_civilian_lawyer_galaxy_red_skirt.Text;
         icon_state = "lawyer_galaxy_red_skirt";
         dying_key = "jumpskirt";
         female_sprite_flags = 2;
@@ -1054,8 +1055,8 @@ public partial class obj_item_clothing_under_rank_civilian_cookjorts : obj_item_
     // tg: code/modules/clothing/under/jobs/civilian/civilian.dm:248
     public obj_item_clothing_under_rank_civilian_cookjorts()
     {
-        name = "grilling shorts";
-        desc = "For when all you want in life is to grill for god's sake!";
+        name = Tt.obj_item_clothing_under_rank_civilian_cookjorts.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_cookjorts__desc.Text;
         icon_state = "cookjorts";
         inhand_icon_state = "cookjorts";
         can_adjust = 0;
@@ -1070,8 +1071,8 @@ public partial class obj_item_clothing_under_rank_civilian_mime : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:3
     public obj_item_clothing_under_rank_civilian_mime()
     {
-        name = "mime's outfit";
-        desc = "It's not very colourful.";
+        name = Tt.obj_item_clothing_under_rank_civilian_mime.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_mime__desc.Text;
         icon_state = "mime";
         inhand_icon_state = null;
     }
@@ -1084,8 +1085,8 @@ public partial class obj_item_clothing_under_rank_civilian_mime_skirt : obj_item
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:9
     public obj_item_clothing_under_rank_civilian_mime_skirt()
     {
-        name = "mime's skirt";
-        desc = "It's not very colourful.";
+        name = Tt.obj_item_clothing_under_rank_civilian_mime_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_mime_skirt__desc.Text;
         icon_state = "mime_skirt";
         inhand_icon_state = null;
         body_parts_covered = 387;
@@ -1103,8 +1104,8 @@ public partial class obj_item_clothing_under_rank_civilian_mime_sexy : obj_item_
     // tg: code/modules/clothing/under/jobs/civilian/clown_mime.dm:20
     public obj_item_clothing_under_rank_civilian_mime_sexy()
     {
-        name = "sexy mime outfit";
-        desc = "Pretty inappropriate for a circus.";
+        name = Tt.obj_item_clothing_under_rank_civilian_mime_sexy.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_mime_sexy__desc.Text;
         icon_state = "sexymime";
         inhand_icon_state = null;
         body_parts_covered = 27;
@@ -1120,8 +1121,8 @@ public partial class obj_item_clothing_under_rank_civilian_curator : obj_item_cl
     // tg: code/modules/clothing/under/jobs/civilian/curator.dm:2
     public obj_item_clothing_under_rank_civilian_curator()
     {
-        name = "sensible suit";
-        desc = "It's very... sensible.";
+        name = Tt.obj_item_clothing_under_rank_civilian_curator.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_curator__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/suits.dmi");
         icon_state = "red_suit";
         inhand_icon_state = null;
@@ -1137,8 +1138,8 @@ public partial class obj_item_clothing_under_rank_civilian_curator_skirt : obj_i
     // tg: code/modules/clothing/under/jobs/civilian/curator.dm:11
     public obj_item_clothing_under_rank_civilian_curator_skirt()
     {
-        name = "sensible suitskirt";
-        desc = "It's very... sensible.";
+        name = Tt.obj_item_clothing_under_rank_civilian_curator_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_curator_skirt__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/suits.dmi");
         icon_state = "red_suit_skirt";
         inhand_icon_state = null;
@@ -1159,8 +1160,8 @@ public partial class obj_item_clothing_under_rank_civilian_curator_treasure_hunt
     // tg: code/modules/clothing/under/jobs/civilian/curator.dm:25
     public obj_item_clothing_under_rank_civilian_curator_treasure_hunter()
     {
-        name = "treasure hunter uniform";
-        desc = "A rugged uniform suitable for treasure hunting.";
+        name = Tt.obj_item_clothing_under_rank_civilian_curator_treasure_hunter.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_curator_treasure_hunter__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/civilian.dmi");
         icon_state = "curator";
         inhand_icon_state = null;
@@ -1175,8 +1176,8 @@ public partial class obj_item_clothing_under_rank_civilian_curator_nasa : obj_it
     // tg: code/modules/clothing/under/jobs/civilian/curator.dm:37
     public obj_item_clothing_under_rank_civilian_curator_nasa()
     {
-        name = Dm.text("\\improper NASA jumpsuit");
-        desc = "It has a NASA logo on it and is made of space-proofed materials.";
+        name = Tt.obj_item_clothing_under_rank_civilian_curator_nasa.Text;
+        desc = Tt.obj_item_clothing_under_rank_civilian_curator_nasa__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/color.dmi");
         icon_state = "/obj/item/clothing/under/color";
         post_init_icon_state = "jumpsuit";
@@ -1219,8 +1220,8 @@ public partial class obj_item_clothing_under_rank_cargo_qm : obj_item_clothing_u
     // tg: code/modules/clothing/under/jobs/cargo.dm:7
     public obj_item_clothing_under_rank_cargo_qm()
     {
-        name = "quartermaster's uniform";
-        desc = "A brown dress shirt, coupled with a pair of black slacks. It's specially designed to prevent back injuries caused by pushing paper.";
+        name = Tt.obj_item_clothing_under_rank_cargo_qm.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_qm__desc.Text;
         icon_state = "qm";
         inhand_icon_state = "lb_suit";
     }
@@ -1233,8 +1234,8 @@ public partial class obj_item_clothing_under_rank_cargo_qm_skirt : obj_item_clot
     // tg: code/modules/clothing/under/jobs/cargo.dm:13
     public obj_item_clothing_under_rank_cargo_qm_skirt()
     {
-        name = "quartermaster's skirt";
-        desc = "A brown dress shirt, coupled with a long pleated black skirt. It's specially designed to prevent back injuries caused by pushing paper.";
+        name = Tt.obj_item_clothing_under_rank_cargo_qm_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_qm_skirt__desc.Text;
         icon_state = "qm_skirt";
         inhand_icon_state = "lb_suit";
         body_parts_covered = 387;
@@ -1252,8 +1253,8 @@ public partial class obj_item_clothing_under_rank_cargo_tech : obj_item_clothing
     // tg: code/modules/clothing/under/jobs/cargo.dm:24
     public obj_item_clothing_under_rank_cargo_tech()
     {
-        name = "cargo technician's uniform";
-        desc = "A brown sweater and black jeans, because, honestly, who likes shorts?";
+        name = Tt.obj_item_clothing_under_rank_cargo_tech.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_tech__desc.Text;
         icon_state = "cargotech";
         inhand_icon_state = "lb_suit";
     }
@@ -1266,8 +1267,8 @@ public partial class obj_item_clothing_under_rank_cargo_tech_alt : obj_item_clot
     // tg: code/modules/clothing/under/jobs/cargo.dm:30
     public obj_item_clothing_under_rank_cargo_tech_alt()
     {
-        name = "cargo technician's shorts";
-        desc = "I like shooooorts! They're comfy and easy to wear!";
+        name = Tt.obj_item_clothing_under_rank_cargo_tech_alt.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_tech_alt__desc.Text;
         icon_state = "cargotech_alt";
         inhand_icon_state = "lb_suit";
         body_parts_covered = 387;
@@ -1283,8 +1284,8 @@ public partial class obj_item_clothing_under_rank_cargo_tech_skirt : obj_item_cl
     // tg: code/modules/clothing/under/jobs/cargo.dm:39
     public obj_item_clothing_under_rank_cargo_tech_skirt()
     {
-        name = "cargo technician's skirt";
-        desc = "A brown sweater and a black skirt to match.";
+        name = Tt.obj_item_clothing_under_rank_cargo_tech_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_tech_skirt__desc.Text;
         icon_state = "cargo_skirt";
         inhand_icon_state = "lb_suit";
         body_parts_covered = 387;
@@ -1302,8 +1303,8 @@ public partial class obj_item_clothing_under_rank_cargo_tech_skirt_alt : obj_ite
     // tg: code/modules/clothing/under/jobs/cargo.dm:50
     public obj_item_clothing_under_rank_cargo_tech_skirt_alt()
     {
-        name = "cargo technician's shortskirt";
-        desc = "I like skiiiiirts! They're comfy and easy to wear!";
+        name = Tt.obj_item_clothing_under_rank_cargo_tech_skirt_alt.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_tech_skirt_alt__desc.Text;
         icon_state = "cargo_skirt_alt";
     }
 }
@@ -1315,8 +1316,8 @@ public partial class obj_item_clothing_under_rank_cargo_miner : obj_item_clothin
     // tg: code/modules/clothing/under/jobs/cargo.dm:55
     public obj_item_clothing_under_rank_cargo_miner()
     {
-        name = "shaft miner's jumpsuit";
-        desc = "It's a snappy jumpsuit with a sturdy set of overalls. It is very dirty.";
+        name = Tt.obj_item_clothing_under_rank_cargo_miner.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_miner__desc.Text;
         icon_state = "miner";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_clothing_under_cargo_miner);
@@ -1331,8 +1332,8 @@ public partial class obj_item_clothing_under_rank_cargo_miner_lavaland : obj_ite
     // tg: code/modules/clothing/under/jobs/cargo.dm:67
     public obj_item_clothing_under_rank_cargo_miner_lavaland()
     {
-        name = "shaft miner's jumpsuit";
-        desc = "A grey uniform for operating in hazardous environments.";
+        name = Tt.obj_item_clothing_under_rank_cargo_miner_lavaland.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_miner_lavaland__desc.Text;
         icon_state = "explorer";
         inhand_icon_state = null;
     }
@@ -1345,8 +1346,8 @@ public partial class obj_item_clothing_under_rank_cargo_bitrunner : obj_item_clo
     // tg: code/modules/clothing/under/jobs/cargo.dm:73
     public obj_item_clothing_under_rank_cargo_bitrunner()
     {
-        name = "bitrunner's jumpsuit";
-        desc = "It's a leathery jumpsuit worn by a bitrunner. Tacky, but comfortable to wear if sitting for prolonged periods of time.";
+        name = Tt.obj_item_clothing_under_rank_cargo_bitrunner.Text;
+        desc = Tt.obj_item_clothing_under_rank_cargo_bitrunner__desc.Text;
         icon_state = "bitrunner";
         inhand_icon_state = "w_suit";
     }
@@ -1372,8 +1373,8 @@ public partial class obj_item_clothing_under_rank_centcom_commander : obj_item_c
     // tg: code/modules/clothing/under/jobs/centcom.dm:7
     public obj_item_clothing_under_rank_centcom_commander()
     {
-        name = Dm.text("\\improper CentCom commander's suit");
-        desc = "It's a suit worn by CentCom's highest-tier Commanders.";
+        name = Tt.obj_item_clothing_under_rank_centcom_commander.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_commander__desc.Text;
         icon_state = "centcom";
         inhand_icon_state = "dg_suit";
     }
@@ -1386,8 +1387,8 @@ public partial class obj_item_clothing_under_rank_centcom_official : obj_item_cl
     // tg: code/modules/clothing/under/jobs/centcom.dm:13
     public obj_item_clothing_under_rank_centcom_official()
     {
-        name = Dm.text("\\improper CentCom official's suit");
-        desc = "A suit worn by CentCom Officials, with a silver belt buckle to indicate their rank from a glance.";
+        name = Tt.obj_item_clothing_under_rank_centcom_official.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_official__desc.Text;
         icon_state = "official";
         inhand_icon_state = "dg_suit";
     }
@@ -1400,8 +1401,8 @@ public partial class obj_item_clothing_under_rank_centcom_intern : obj_item_clot
     // tg: code/modules/clothing/under/jobs/centcom.dm:19
     public obj_item_clothing_under_rank_centcom_intern()
     {
-        name = Dm.text("\\improper CentCom intern's jumpsuit");
-        desc = "It's a jumpsuit worn by those interning for CentCom. The top is styled after a polo shirt for easy identification.";
+        name = Tt.obj_item_clothing_under_rank_centcom_intern.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_intern__desc.Text;
         icon_state = "intern";
         inhand_icon_state = "dg_suit";
         can_adjust = 0;
@@ -1415,8 +1416,8 @@ public partial class obj_item_clothing_under_rank_centcom_officer : obj_item_clo
     // tg: code/modules/clothing/under/jobs/centcom.dm:26
     public obj_item_clothing_under_rank_centcom_officer()
     {
-        name = Dm.text("\\improper CentCom turtleneck suit");
-        desc = "A casual, yet refined green turtleneck, used by CentCom Officers. It has a fragrance of aloe.";
+        name = Tt.obj_item_clothing_under_rank_centcom_officer.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_officer__desc.Text;
         icon_state = "officer";
         inhand_icon_state = "dg_suit";
         alt_covers_chest = 1;
@@ -1430,8 +1431,8 @@ public partial class obj_item_clothing_under_rank_centcom_officer_replica : obj_
     // tg: code/modules/clothing/under/jobs/centcom.dm:33
     public obj_item_clothing_under_rank_centcom_officer_replica()
     {
-        name = Dm.text("\\improper CentCom turtleneck replica");
-        desc = "A cheap copy of the CentCom turtleneck! A Donk Co. logo can be seen on the collar.";
+        name = Tt.obj_item_clothing_under_rank_centcom_officer_replica.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_officer_replica__desc.Text;
     }
 }
 
@@ -1442,8 +1443,8 @@ public partial class obj_item_clothing_under_rank_centcom_officer_skirt : obj_it
     // tg: code/modules/clothing/under/jobs/centcom.dm:37
     public obj_item_clothing_under_rank_centcom_officer_skirt()
     {
-        name = Dm.text("\\improper CentCom turtleneck skirt");
-        desc = "A skirt version of the CentCom turtleneck, rarer and more sought after than the original.";
+        name = Tt.obj_item_clothing_under_rank_centcom_officer_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_officer_skirt__desc.Text;
         icon_state = "officer_skirt";
         inhand_icon_state = "dg_suit";
         alt_covers_chest = 1;
@@ -1461,8 +1462,8 @@ public partial class obj_item_clothing_under_rank_centcom_officer_skirt_replica 
     // tg: code/modules/clothing/under/jobs/centcom.dm:48
     public obj_item_clothing_under_rank_centcom_officer_skirt_replica()
     {
-        name = Dm.text("\\improper CentCom turtleneck skirt replica");
-        desc = "A cheap copy of the CentCom turtleneck skirt! A Donk Co. logo can be seen on the collar.";
+        name = Tt.obj_item_clothing_under_rank_centcom_officer_skirt_replica.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_officer_skirt_replica__desc.Text;
     }
 }
 
@@ -1473,8 +1474,8 @@ public partial class obj_item_clothing_under_rank_centcom_centcom_skirt : obj_it
     // tg: code/modules/clothing/under/jobs/centcom.dm:52
     public obj_item_clothing_under_rank_centcom_centcom_skirt()
     {
-        name = Dm.text("\\improper CentCom commander's suitskirt");
-        desc = "It's a suitskirt worn by CentCom's highest-tier Commanders.";
+        name = Tt.obj_item_clothing_under_rank_centcom_centcom_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_centcom_skirt__desc.Text;
         icon_state = "centcom_skirt";
         inhand_icon_state = "dg_suit";
         female_sprite_flags = 2;
@@ -1491,8 +1492,8 @@ public partial class obj_item_clothing_under_rank_centcom_military : obj_item_cl
     // tg: code/modules/clothing/under/jobs/centcom.dm:62
     public obj_item_clothing_under_rank_centcom_military()
     {
-        name = "tactical combat uniform";
-        desc = "A dark colored uniform worn by CentCom's conscripted military forces.";
+        name = Tt.obj_item_clothing_under_rank_centcom_military.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_military__desc.Text;
         icon_state = "military";
         inhand_icon_state = "bl_suit";
         can_adjust = 0;
@@ -1507,8 +1508,8 @@ public partial class obj_item_clothing_under_rank_centcom_military_eng : obj_ite
     // tg: code/modules/clothing/under/jobs/centcom.dm:76
     public obj_item_clothing_under_rank_centcom_military_eng()
     {
-        name = "tactical engineering uniform";
-        desc = "A dark colored uniform worn by CentCom's regular military engineers.";
+        name = Tt.obj_item_clothing_under_rank_centcom_military_eng.Text;
+        desc = Tt.obj_item_clothing_under_rank_centcom_military_eng__desc.Text;
         icon_state = "military_eng";
     }
 }
@@ -1520,8 +1521,8 @@ public partial class obj_item_clothing_under_rank_captain : obj_item_clothing_un
     // tg: code/modules/clothing/under/jobs/command.dm:2
     public obj_item_clothing_under_rank_captain()
     {
-        desc = "It's a blue jumpsuit with some gold markings denoting the rank of \"Captain\".";
-        name = "captain's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_captain__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_captain.Text;
         icon_state = "captain";
         inhand_icon_state = "b_suit";
         sensor_mode = 3;
@@ -1539,8 +1540,8 @@ public partial class obj_item_clothing_under_rank_captain_skirt : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/command.dm:16
     public obj_item_clothing_under_rank_captain_skirt()
     {
-        name = "captain's jumpskirt";
-        desc = "It's a blue jumpskirt with some gold markings denoting the rank of \"Captain\".";
+        name = Tt.obj_item_clothing_under_rank_captain_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_captain_skirt__desc.Text;
         icon_state = "captain_skirt";
         inhand_icon_state = "b_suit";
         body_parts_covered = 387;
@@ -1558,8 +1559,8 @@ public partial class obj_item_clothing_under_rank_captain_parade : obj_item_clot
     // tg: code/modules/clothing/under/jobs/command.dm:27
     public obj_item_clothing_under_rank_captain_parade()
     {
-        name = "captain's parade uniform";
-        desc = "A captain's luxury-wear, for special occasions.";
+        name = Tt.obj_item_clothing_under_rank_captain_parade.Text;
+        desc = Tt.obj_item_clothing_under_rank_captain_parade__desc.Text;
         icon_state = "captain_parade";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -1573,8 +1574,8 @@ public partial class obj_item_clothing_under_rank_captain_royal : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/command.dm:34
     public obj_item_clothing_under_rank_captain_royal()
     {
-        name = "captain's royal uniform";
-        desc = "A captain's royal uniform. Fit for commanding your Officers in the midst of a nuclear incursion.";
+        name = Tt.obj_item_clothing_under_rank_captain_royal.Text;
+        desc = Tt.obj_item_clothing_under_rank_captain_royal__desc.Text;
         icon_state = "caproyal";
     }
 }
@@ -1601,8 +1602,8 @@ public partial class obj_item_clothing_under_rank_engineering_chief_engineer : o
     // tg: code/modules/clothing/under/jobs/engineering.dm:15
     public obj_item_clothing_under_rank_engineering_chief_engineer()
     {
-        desc = "It's a high visibility jumpsuit given to those engineers insane enough to achieve the rank of \"Chief Engineer\". Made from fire resistant materials.";
-        name = "chief engineer's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_engineering_chief_engineer__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_engineering_chief_engineer.Text;
         icon_state = "chiefengineer";
         inhand_icon_state = "gy_suit";
         armor_type = typeof(datum_armor_clothing_under_engineering_chief_engineer);
@@ -1616,8 +1617,8 @@ public partial class obj_item_clothing_under_rank_engineering_chief_engineer_ski
     // tg: code/modules/clothing/under/jobs/engineering.dm:26
     public obj_item_clothing_under_rank_engineering_chief_engineer_skirt()
     {
-        name = "chief engineer's jumpskirt";
-        desc = "It's a high visibility jumpskirt given to those engineers insane enough to achieve the rank of \"Chief Engineer\". Made from fire resistant materials.";
+        name = Tt.obj_item_clothing_under_rank_engineering_chief_engineer_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_engineering_chief_engineer_skirt__desc.Text;
         icon_state = "chief_skirt";
         inhand_icon_state = "gy_suit";
         body_parts_covered = 387;
@@ -1635,8 +1636,8 @@ public partial class obj_item_clothing_under_rank_engineering_chief_engineer_tur
     // tg: code/modules/clothing/under/jobs/engineering.dm:37
     public obj_item_clothing_under_rank_engineering_chief_engineer_turtleneck()
     {
-        name = "chief engineer's turtleneck";
-        desc = "A yellow turtleneck and white khakis, for a chief engineer with a superior sense of style.";
+        name = Tt.obj_item_clothing_under_rank_engineering_chief_engineer_turtleneck.Text;
+        desc = Tt.obj_item_clothing_under_rank_engineering_chief_engineer_turtleneck__desc.Text;
         icon_state = "ceturtle";
         inhand_icon_state = "y_suit";
         can_adjust = 1;
@@ -1652,8 +1653,8 @@ public partial class obj_item_clothing_under_rank_engineering_chief_engineer_tur
     // tg: code/modules/clothing/under/jobs/engineering.dm:46
     public obj_item_clothing_under_rank_engineering_chief_engineer_turtleneck_skirt()
     {
-        name = "chief engineer's turtleneck skirt";
-        desc = "A yellow turtleneck and white khaki skirt, for a chief engineer with a superior sense of style.";
+        name = Tt.obj_item_clothing_under_rank_engineering_chief_engineer_turtleneck_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_engineering_chief_engineer_turtleneck_skirt__desc.Text;
         icon_state = "ceturtle_skirt";
         inhand_icon_state = "y_suit";
         body_parts_covered = 387;
@@ -1671,8 +1672,8 @@ public partial class obj_item_clothing_under_rank_engineering_atmospheric_techni
     // tg: code/modules/clothing/under/jobs/engineering.dm:57
     public obj_item_clothing_under_rank_engineering_atmospheric_technician()
     {
-        desc = "It's a jumpsuit worn by atmospheric technicians. Made from fire resistant materials.";
-        name = "atmospheric technician's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_engineering_atmospheric_technician__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_engineering_atmospheric_technician.Text;
         icon_state = "atmos";
         inhand_icon_state = "atmos_suit";
     }
@@ -1685,8 +1686,8 @@ public partial class obj_item_clothing_under_rank_engineering_atmospheric_techni
     // tg: code/modules/clothing/under/jobs/engineering.dm:63
     public obj_item_clothing_under_rank_engineering_atmospheric_technician_skirt()
     {
-        name = "atmospheric technician's jumpskirt";
-        desc = "It's a jumpskirt worn by atmospheric technicians. Made from fire resistant materials.";
+        name = Tt.obj_item_clothing_under_rank_engineering_atmospheric_technician_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_engineering_atmospheric_technician_skirt__desc.Text;
         icon_state = "atmos_skirt";
         inhand_icon_state = "atmos_suit";
         body_parts_covered = 387;
@@ -1704,8 +1705,8 @@ public partial class obj_item_clothing_under_rank_engineering_engineer : obj_ite
     // tg: code/modules/clothing/under/jobs/engineering.dm:74
     public obj_item_clothing_under_rank_engineering_engineer()
     {
-        desc = "It's an orange high visibility jumpsuit worn by engineers. Made from fire resistant materials.";
-        name = "engineer's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_engineering_engineer__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_engineering_engineer.Text;
         icon_state = "engine";
         inhand_icon_state = "engi_suit";
     }
@@ -1718,8 +1719,8 @@ public partial class obj_item_clothing_under_rank_engineering_engineer_hazard : 
     // tg: code/modules/clothing/under/jobs/engineering.dm:80
     public obj_item_clothing_under_rank_engineering_engineer_hazard()
     {
-        name = "engineer's hazard jumpsuit";
-        desc = "A high visibility jumpsuit. Made from fire resistant materials.";
+        name = Tt.obj_item_clothing_under_rank_engineering_engineer_hazard.Text;
+        desc = Tt.obj_item_clothing_under_rank_engineering_engineer_hazard__desc.Text;
         icon_state = "hazard";
         inhand_icon_state = "syndicate-orange";
         alt_covers_chest = 1;
@@ -1733,8 +1734,8 @@ public partial class obj_item_clothing_under_rank_engineering_engineer_skirt : o
     // tg: code/modules/clothing/under/jobs/engineering.dm:87
     public obj_item_clothing_under_rank_engineering_engineer_skirt()
     {
-        name = "engineer's jumpskirt";
-        desc = "It's an orange high visibility jumpskirt worn by engineers. Made from fire resistant materials.";
+        name = Tt.obj_item_clothing_under_rank_engineering_engineer_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_engineering_engineer_skirt__desc.Text;
         icon_state = "engine_skirt";
         inhand_icon_state = "engi_suit";
         body_parts_covered = 387;
@@ -1766,8 +1767,8 @@ public partial class obj_item_clothing_under_rank_medical_doctor : obj_item_clot
     // tg: code/modules/clothing/under/jobs/medical.dm:11
     public obj_item_clothing_under_rank_medical_doctor()
     {
-        desc = "It's made of a special fiber that provides minor protection against biohazards. It has a cross on the chest denoting that the wearer is trained medical personnel.";
-        name = "medical doctor's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_medical_doctor__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_medical_doctor.Text;
         icon_state = "medical";
         inhand_icon_state = "w_suit";
     }
@@ -1780,8 +1781,8 @@ public partial class obj_item_clothing_under_rank_medical_doctor_skirt : obj_ite
     // tg: code/modules/clothing/under/jobs/medical.dm:17
     public obj_item_clothing_under_rank_medical_doctor_skirt()
     {
-        name = "medical doctor's jumpskirt";
-        desc = "It's made of a special fiber that provides minor protection against biohazards. It has a cross on the chest denoting that the wearer is trained medical personnel.";
+        name = Tt.obj_item_clothing_under_rank_medical_doctor_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_doctor_skirt__desc.Text;
         icon_state = "medical_skirt";
         inhand_icon_state = "w_suit";
         body_parts_covered = 387;
@@ -1799,8 +1800,8 @@ public partial class obj_item_clothing_under_rank_medical_doctor_nurse : obj_ite
     // tg: code/modules/clothing/under/jobs/medical.dm:172
     public obj_item_clothing_under_rank_medical_doctor_nurse()
     {
-        desc = "It's a jumpsuit commonly worn by nursing staff in the medical department.";
-        name = "nurse's suit";
+        desc = Tt.obj_item_clothing_under_rank_medical_doctor_nurse__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_medical_doctor_nurse.Text;
         icon_state = "nursesuit";
         inhand_icon_state = "w_suit";
         body_parts_covered = 387;
@@ -1816,8 +1817,8 @@ public partial class obj_item_clothing_under_rank_medical_chief_medical_officer 
     // tg: code/modules/clothing/under/jobs/medical.dm:28
     public obj_item_clothing_under_rank_medical_chief_medical_officer()
     {
-        desc = "It's a jumpsuit worn by those with the experience to be \"Chief Medical Officer\". It provides minor biological protection.";
-        name = "chief medical officer's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer.Text;
         icon_state = "cmo";
         inhand_icon_state = "w_suit";
     }
@@ -1830,8 +1831,8 @@ public partial class obj_item_clothing_under_rank_medical_chief_medical_officer_
     // tg: code/modules/clothing/under/jobs/medical.dm:34
     public obj_item_clothing_under_rank_medical_chief_medical_officer_skirt()
     {
-        name = "chief medical officer's jumpskirt";
-        desc = "It's a jumpskirt worn by those with the experience to be \"Chief Medical Officer\". It provides minor biological protection.";
+        name = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_skirt__desc.Text;
         icon_state = "cmo_skirt";
         inhand_icon_state = "w_suit";
         body_parts_covered = 387;
@@ -1849,8 +1850,8 @@ public partial class obj_item_clothing_under_rank_medical_chief_medical_officer_
     // tg: code/modules/clothing/under/jobs/medical.dm:45
     public obj_item_clothing_under_rank_medical_chief_medical_officer_scrubs()
     {
-        name = "chief medical officer's scrubs";
-        desc = "A distinctive set of white and turquoise scrubs given to chief medical officers who desire a clinical look.";
+        name = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_scrubs.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_scrubs__desc.Text;
         icon_state = "scrubscmo";
         inhand_icon_state = "w_suit";
     }
@@ -1863,8 +1864,8 @@ public partial class obj_item_clothing_under_rank_medical_chief_medical_officer_
     // tg: code/modules/clothing/under/jobs/medical.dm:55
     public obj_item_clothing_under_rank_medical_chief_medical_officer_turtleneck()
     {
-        name = "chief medical officer's turtleneck";
-        desc = "A light blue turtleneck and tan khakis, for a chief medical officer with a superior sense of style.";
+        name = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_turtleneck.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_turtleneck__desc.Text;
         icon_state = "cmoturtle";
         inhand_icon_state = "b_suit";
         can_adjust = 1;
@@ -1880,8 +1881,8 @@ public partial class obj_item_clothing_under_rank_medical_chief_medical_officer_
     // tg: code/modules/clothing/under/jobs/medical.dm:64
     public obj_item_clothing_under_rank_medical_chief_medical_officer_turtleneck_skirt()
     {
-        name = "chief medical officer's turtleneck skirt";
-        desc = "A light blue turtleneck and tan khaki skirt, for a chief medical officer with a superior sense of style.";
+        name = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_turtleneck_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_chief_medical_officer_turtleneck_skirt__desc.Text;
         icon_state = "cmoturtle_skirt";
         inhand_icon_state = "b_suit";
         body_parts_covered = 387;
@@ -1899,8 +1900,8 @@ public partial class obj_item_clothing_under_rank_medical_virologist : obj_item_
     // tg: code/modules/clothing/under/jobs/medical.dm:75
     public obj_item_clothing_under_rank_medical_virologist()
     {
-        desc = "It's made of a special fiber that gives special protection against biohazards. It has a virologist rank stripe on it.";
-        name = "virologist's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_medical_virologist__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_medical_virologist.Text;
         icon_state = "virology";
         inhand_icon_state = "w_suit";
     }
@@ -1913,8 +1914,8 @@ public partial class obj_item_clothing_under_rank_medical_virologist_skirt : obj
     // tg: code/modules/clothing/under/jobs/medical.dm:81
     public obj_item_clothing_under_rank_medical_virologist_skirt()
     {
-        name = "virologist's jumpskirt";
-        desc = "It's made of a special fiber that gives special protection against biohazards. It has a virologist rank stripe on it.";
+        name = Tt.obj_item_clothing_under_rank_medical_virologist_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_virologist_skirt__desc.Text;
         icon_state = "virologywhite_skirt";
         inhand_icon_state = "w_suit";
         body_parts_covered = 387;
@@ -1932,7 +1933,7 @@ public partial class obj_item_clothing_under_rank_medical_scrubs
     // tg: code/modules/clothing/under/jobs/medical.dm:92
     public obj_item_clothing_under_rank_medical_scrubs()
     {
-        name = "medical scrubs";
+        name = Tt.obj_item_clothing_under_rank_medical_scrubs.Text;
     }
 }
 
@@ -1943,7 +1944,7 @@ public partial class obj_item_clothing_under_rank_medical_scrubs_blue : obj_item
     // tg: code/modules/clothing/under/jobs/medical.dm:99
     public obj_item_clothing_under_rank_medical_scrubs_blue()
     {
-        desc = "It's made of a special fiber that provides minor protection against biohazards. This one is in baby blue.";
+        desc = Tt.obj_item_clothing_under_rank_medical_scrubs_blue__desc.Text;
         icon_state = "scrubsblue";
     }
 }
@@ -1955,7 +1956,7 @@ public partial class obj_item_clothing_under_rank_medical_scrubs_green : obj_ite
     // tg: code/modules/clothing/under/jobs/medical.dm:103
     public obj_item_clothing_under_rank_medical_scrubs_green()
     {
-        desc = "It's made of a special fiber that provides minor protection against biohazards. This one is in dark green.";
+        desc = Tt.obj_item_clothing_under_rank_medical_scrubs_green__desc.Text;
         icon_state = "scrubsgreen";
     }
 }
@@ -1967,7 +1968,7 @@ public partial class obj_item_clothing_under_rank_medical_scrubs_purple : obj_it
     // tg: code/modules/clothing/under/jobs/medical.dm:107
     public obj_item_clothing_under_rank_medical_scrubs_purple()
     {
-        desc = "It's made of a special fiber that provides minor protection against biohazards. This one is in deep purple.";
+        desc = Tt.obj_item_clothing_under_rank_medical_scrubs_purple__desc.Text;
         icon_state = "scrubswine";
     }
 }
@@ -1979,8 +1980,8 @@ public partial class obj_item_clothing_under_rank_medical_scrubs_coroner : obj_i
     // tg: code/modules/clothing/under/jobs/medical.dm:128
     public obj_item_clothing_under_rank_medical_scrubs_coroner()
     {
-        name = "coroner scrubs";
-        desc = "It's made of a special fiber that provides minor protection against biohazards. This one is as dark as an emo's poetry.";
+        name = Tt.obj_item_clothing_under_rank_medical_scrubs_coroner.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_scrubs_coroner__desc.Text;
         icon_state = "scrubsblack";
     }
 }
@@ -1992,8 +1993,8 @@ public partial class obj_item_clothing_under_rank_medical_coroner : obj_item_clo
     // tg: code/modules/clothing/under/jobs/medical.dm:111
     public obj_item_clothing_under_rank_medical_coroner()
     {
-        desc = "It's made of a special fiber that provides minor protection against biohazards. It has a white cross turned sideways on the chest, denoting that the wearer is a trained coroner.";
-        name = "coroner jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_medical_coroner__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_medical_coroner.Text;
         icon_state = "coroner";
         inhand_icon_state = "w_suit";
     }
@@ -2006,8 +2007,8 @@ public partial class obj_item_clothing_under_rank_medical_coroner_skirt : obj_it
     // tg: code/modules/clothing/under/jobs/medical.dm:117
     public obj_item_clothing_under_rank_medical_coroner_skirt()
     {
-        name = "coroner jumpskirt";
-        desc = "It's made of a special fiber that provides minor protection against biohazards. It has a white cross turned sideways on the chest, denoting that the wearer is a trained coroner.";
+        name = Tt.obj_item_clothing_under_rank_medical_coroner_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_coroner_skirt__desc.Text;
         icon_state = "coroner_skirt";
         inhand_icon_state = "w_suit";
         body_parts_covered = 387;
@@ -2025,8 +2026,8 @@ public partial class obj_item_clothing_under_rank_medical_chemist : obj_item_clo
     // tg: code/modules/clothing/under/jobs/medical.dm:133
     public obj_item_clothing_under_rank_medical_chemist()
     {
-        desc = "It's made of a special fiber that gives special protection against biohazards. It has a chemist rank stripe on it.";
-        name = "chemist's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_medical_chemist__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_medical_chemist.Text;
         icon_state = "chemistry";
         inhand_icon_state = "w_suit";
         armor_type = typeof(datum_armor_clothing_under_medical_chemist);
@@ -2040,8 +2041,8 @@ public partial class obj_item_clothing_under_rank_medical_chemist_skirt : obj_it
     // tg: code/modules/clothing/under/jobs/medical.dm:144
     public obj_item_clothing_under_rank_medical_chemist_skirt()
     {
-        name = "chemist's jumpskirt";
-        desc = "It's made of a special fiber that gives special protection against biohazards. It has a chemist rank stripe on it.";
+        name = Tt.obj_item_clothing_under_rank_medical_chemist_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_chemist_skirt__desc.Text;
         icon_state = "chemistrywhite_skirt";
         inhand_icon_state = "w_suit";
         body_parts_covered = 387;
@@ -2059,8 +2060,8 @@ public partial class obj_item_clothing_under_rank_medical_paramedic : obj_item_c
     // tg: code/modules/clothing/under/jobs/medical.dm:155
     public obj_item_clothing_under_rank_medical_paramedic()
     {
-        desc = "It's made of a special fiber that provides minor protection against biohazards. It has a dark blue cross on the chest denoting that the wearer is a trained paramedic.";
-        name = "paramedic jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_medical_paramedic__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_medical_paramedic.Text;
         icon_state = "paramedic";
         inhand_icon_state = "w_suit";
     }
@@ -2073,8 +2074,8 @@ public partial class obj_item_clothing_under_rank_medical_paramedic_skirt : obj_
     // tg: code/modules/clothing/under/jobs/medical.dm:161
     public obj_item_clothing_under_rank_medical_paramedic_skirt()
     {
-        name = "paramedic jumpskirt";
-        desc = "It's made of a special fiber that provides minor protection against biohazards. It has a dark blue cross on the chest denoting that the wearer is a trained paramedic.";
+        name = Tt.obj_item_clothing_under_rank_medical_paramedic_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_medical_paramedic_skirt__desc.Text;
         icon_state = "paramedic_skirt";
         inhand_icon_state = "w_suit";
         body_parts_covered = 387;
@@ -2105,8 +2106,8 @@ public partial class obj_item_clothing_under_rank_rnd_research_director : obj_it
     // tg: code/modules/clothing/under/jobs/rnd.dm:11
     public obj_item_clothing_under_rank_rnd_research_director()
     {
-        desc = "It's a suit worn by those with the know-how to achieve the position of \"Research Director\". Its fabric provides minor protection from biological contaminants.";
-        name = "research director's vest suit";
+        desc = Tt.obj_item_clothing_under_rank_rnd_research_director__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_rnd_research_director.Text;
         icon_state = "director";
         inhand_icon_state = "lb_suit";
         armor_type = typeof(datum_armor_clothing_under_rnd_research_director);
@@ -2121,7 +2122,7 @@ public partial class obj_item_clothing_under_rank_rnd_research_director_doctor_h
     // tg: code/modules/clothing/under/jobs/rnd.dm:24
     public obj_item_clothing_under_rank_rnd_research_director_doctor_hilbert()
     {
-        desc = "A Research Director jumpsuit belonging to the late and great Doctor Hilbert. The suit sensors have long since fizzled out from the stress of the Hilbert's Hotel.";
+        desc = Tt.obj_item_clothing_under_rank_rnd_research_director_doctor_hilbert__desc.Text;
         has_sensor = 0;
         random_sensor = 0;
     }
@@ -2134,8 +2135,8 @@ public partial class obj_item_clothing_under_rank_rnd_research_director_skirt : 
     // tg: code/modules/clothing/under/jobs/rnd.dm:29
     public obj_item_clothing_under_rank_rnd_research_director_skirt()
     {
-        name = "research director's vest suitskirt";
-        desc = "It's a suitskirt worn by those with the know-how to achieve the position of \"Research Director\". Its fabric provides minor protection from biological contaminants.";
+        name = Tt.obj_item_clothing_under_rank_rnd_research_director_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_rnd_research_director_skirt__desc.Text;
         icon_state = "director_skirt";
         body_parts_covered = 387;
         dying_key = "jumpskirt";
@@ -2152,8 +2153,8 @@ public partial class obj_item_clothing_under_rank_rnd_research_director_alt : ob
     // tg: code/modules/clothing/under/jobs/rnd.dm:39
     public obj_item_clothing_under_rank_rnd_research_director_alt()
     {
-        name = "research director's tan suit";
-        desc = "Maybe you'll engineer your own half-man, half-pig creature some day. Its fabric provides minor protection from biological contaminants.";
+        name = Tt.obj_item_clothing_under_rank_rnd_research_director_alt.Text;
+        desc = Tt.obj_item_clothing_under_rank_rnd_research_director_alt__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
         icon_state = "/obj/item/clothing/under/rank/rnd/research_director/alt";
@@ -2173,7 +2174,7 @@ public partial class obj_item_clothing_under_rank_rnd_research_director_alt_skir
     // tg: code/modules/clothing/under/jobs/rnd.dm:52
     public obj_item_clothing_under_rank_rnd_research_director_alt_skirt()
     {
-        name = "research director's tan suitskirt";
+        name = Tt.obj_item_clothing_under_rank_rnd_research_director_alt_skirt.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/rank/rnd/research_director/alt/skirt";
         post_init_icon_state = "buttondown_skirt";
@@ -2193,8 +2194,8 @@ public partial class obj_item_clothing_under_rank_rnd_research_director_turtlene
     // tg: code/modules/clothing/under/jobs/rnd.dm:64
     public obj_item_clothing_under_rank_rnd_research_director_turtleneck()
     {
-        desc = "A Nanotrasen-purple turtleneck and black jeans, for a director with a superior sense of style.";
-        name = "research director's turtleneck";
+        desc = Tt.obj_item_clothing_under_rank_rnd_research_director_turtleneck__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_rnd_research_director_turtleneck.Text;
         icon_state = "rdturtle";
         inhand_icon_state = "p_suit";
         can_adjust = 1;
@@ -2209,8 +2210,8 @@ public partial class obj_item_clothing_under_rank_rnd_research_director_turtlene
     // tg: code/modules/clothing/under/jobs/rnd.dm:72
     public obj_item_clothing_under_rank_rnd_research_director_turtleneck_skirt()
     {
-        name = "research director's turtleneck skirt";
-        desc = "A Nanotrasen-purple turtleneck and a black skirt, for a director with a superior sense of style.";
+        name = Tt.obj_item_clothing_under_rank_rnd_research_director_turtleneck_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_rnd_research_director_turtleneck_skirt__desc.Text;
         icon_state = "rdturtle_skirt";
         body_parts_covered = 387;
         dying_key = "jumpskirt";
@@ -2227,8 +2228,8 @@ public partial class obj_item_clothing_under_rank_rnd_scientist : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/rnd.dm:82
     public obj_item_clothing_under_rank_rnd_scientist()
     {
-        name = "scientist's jumpsuit";
-        desc = "It's made of a special fiber that provides minor protection against explosives. It has markings that denote the wearer as a scientist.";
+        name = Tt.obj_item_clothing_under_rank_rnd_scientist.Text;
+        desc = Tt.obj_item_clothing_under_rank_rnd_scientist__desc.Text;
         icon_state = "science";
         inhand_icon_state = "w_suit";
         armor_type = typeof(datum_armor_clothing_under_science);
@@ -2242,7 +2243,7 @@ public partial class obj_item_clothing_under_rank_rnd_scientist_skirt : obj_item
     // tg: code/modules/clothing/under/jobs/rnd.dm:89
     public obj_item_clothing_under_rank_rnd_scientist_skirt()
     {
-        name = "scientist's jumpskirt";
+        name = Tt.obj_item_clothing_under_rank_rnd_scientist_skirt.Text;
         icon_state = "science_skirt";
         body_parts_covered = 387;
         dying_key = "jumpskirt";
@@ -2259,8 +2260,8 @@ public partial class obj_item_clothing_under_rank_rnd_roboticist : obj_item_clot
     // tg: code/modules/clothing/under/jobs/rnd.dm:98
     public obj_item_clothing_under_rank_rnd_roboticist()
     {
-        desc = "It's a slimming black with reinforced seams; great for industrial work.";
-        name = "roboticist's jumpsuit";
+        desc = Tt.obj_item_clothing_under_rank_rnd_roboticist__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_rnd_roboticist.Text;
         icon_state = "robotics";
         inhand_icon_state = null;
         resistance_flags = 0;
@@ -2274,8 +2275,8 @@ public partial class obj_item_clothing_under_rank_rnd_roboticist_skirt : obj_ite
     // tg: code/modules/clothing/under/jobs/rnd.dm:105
     public obj_item_clothing_under_rank_rnd_roboticist_skirt()
     {
-        name = "roboticist's jumpskirt";
-        desc = "It's a slimming black with reinforced seams; great for industrial work.";
+        name = Tt.obj_item_clothing_under_rank_rnd_roboticist_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_rnd_roboticist_skirt__desc.Text;
         icon_state = "robotics_skirt";
         inhand_icon_state = null;
         body_parts_covered = 387;
@@ -2293,8 +2294,8 @@ public partial class obj_item_clothing_under_rank_rnd_geneticist : obj_item_clot
     // tg: code/modules/clothing/under/jobs/rnd.dm:116
     public obj_item_clothing_under_rank_rnd_geneticist()
     {
-        name = "geneticist's jumpsuit";
-        desc = "It's made of a special fiber that gives special protection against biohazards. It has a genetics rank stripe on it.";
+        name = Tt.obj_item_clothing_under_rank_rnd_geneticist.Text;
+        desc = Tt.obj_item_clothing_under_rank_rnd_geneticist__desc.Text;
         icon_state = "genetics";
         inhand_icon_state = "w_suit";
     }
@@ -2307,7 +2308,7 @@ public partial class obj_item_clothing_under_rank_rnd_geneticist_skirt : obj_ite
     // tg: code/modules/clothing/under/jobs/rnd.dm:122
     public obj_item_clothing_under_rank_rnd_geneticist_skirt()
     {
-        name = "geneticist's jumpskirt";
+        name = Tt.obj_item_clothing_under_rank_rnd_geneticist_skirt.Text;
         icon_state = "genetics_skirt";
         body_parts_covered = 387;
         dying_key = "jumpskirt";
@@ -2341,8 +2342,8 @@ public partial class obj_item_clothing_under_rank_security_officer : obj_item_cl
     // tg: code/modules/clothing/under/jobs/security.dm:28
     public obj_item_clothing_under_rank_security_officer()
     {
-        name = "security uniform";
-        desc = "A tactical security jumpsuit for officers complete with Nanotrasen belt buckle.";
+        name = Tt.obj_item_clothing_under_rank_security_officer.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_officer__desc.Text;
         icon_state = "rsecurity";
         inhand_icon_state = "r_suit";
     }
@@ -2355,8 +2356,8 @@ public partial class obj_item_clothing_under_rank_security_officer_grey : obj_it
     // tg: code/modules/clothing/under/jobs/security.dm:34
     public obj_item_clothing_under_rank_security_officer_grey()
     {
-        name = "grey security jumpsuit";
-        desc = "A tactical relic of years past before Nanotrasen decided it was cheaper to dye the suits red instead of washing out the blood.";
+        name = Tt.obj_item_clothing_under_rank_security_officer_grey.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_officer_grey__desc.Text;
         icon_state = "security";
         inhand_icon_state = "gy_suit";
     }
@@ -2369,8 +2370,8 @@ public partial class obj_item_clothing_under_rank_security_officer_skirt : obj_i
     // tg: code/modules/clothing/under/jobs/security.dm:40
     public obj_item_clothing_under_rank_security_officer_skirt()
     {
-        name = "security skirt";
-        desc = "A \"tactical\" security uniform with the legs replaced by a skirt.";
+        name = Tt.obj_item_clothing_under_rank_security_officer_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_officer_skirt__desc.Text;
         icon_state = "secskirt";
         inhand_icon_state = "r_suit";
         body_parts_covered = 387;
@@ -2388,8 +2389,8 @@ public partial class obj_item_clothing_under_rank_security_officer_blueshirt : o
     // tg: code/modules/clothing/under/jobs/security.dm:51
     public obj_item_clothing_under_rank_security_officer_blueshirt()
     {
-        name = "blue shirt and tie";
-        desc = "I'm a little busy right now, Calhoun.";
+        name = Tt.obj_item_clothing_under_rank_security_officer_blueshirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_officer_blueshirt__desc.Text;
         icon_state = "blueshift";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -2403,8 +2404,8 @@ public partial class obj_item_clothing_under_rank_security_officer_formal : obj_
     // tg: code/modules/clothing/under/jobs/security.dm:58
     public obj_item_clothing_under_rank_security_officer_formal()
     {
-        name = "security officer's formal uniform";
-        desc = "The latest in fashionable security outfits.";
+        name = Tt.obj_item_clothing_under_rank_security_officer_formal.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_officer_formal__desc.Text;
         icon_state = "officerblueclothes";
         inhand_icon_state = null;
         alt_covers_chest = 1;
@@ -2418,8 +2419,8 @@ public partial class obj_item_clothing_under_rank_security_officer_spacepol : ob
     // tg: code/modules/clothing/under/jobs/security.dm:224
     public obj_item_clothing_under_rank_security_officer_spacepol()
     {
-        name = "police uniform";
-        desc = "Space not controlled by megacorporations, planets, or pirates is under the jurisdiction of Spacepol.";
+        name = Tt.obj_item_clothing_under_rank_security_officer_spacepol.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_officer_spacepol__desc.Text;
         icon_state = "spacepol";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -2434,8 +2435,8 @@ public partial class obj_item_clothing_under_rank_security_officer_beatcop : obj
     // tg: code/modules/clothing/under/jobs/security.dm:277
     public obj_item_clothing_under_rank_security_officer_beatcop()
     {
-        name = "space police uniform";
-        desc = "A police uniform often found in the lines at donut shops.";
+        name = Tt.obj_item_clothing_under_rank_security_officer_beatcop.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_officer_beatcop__desc.Text;
         icon_state = "spacepolice_families";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -2449,8 +2450,8 @@ public partial class obj_item_clothing_under_rank_security_constable : obj_item_
     // tg: code/modules/clothing/under/jobs/security.dm:65
     public obj_item_clothing_under_rank_security_constable()
     {
-        name = "constable outfit";
-        desc = "A British-looking outfit.";
+        name = Tt.obj_item_clothing_under_rank_security_constable.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_constable__desc.Text;
         icon_state = "constable";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -2465,8 +2466,8 @@ public partial class obj_item_clothing_under_rank_security_warden : obj_item_clo
     // tg: code/modules/clothing/under/jobs/security.dm:74
     public obj_item_clothing_under_rank_security_warden()
     {
-        name = "security suit";
-        desc = "A formal security suit for officers complete with Nanotrasen belt buckle.";
+        name = Tt.obj_item_clothing_under_rank_security_warden.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_warden__desc.Text;
         icon_state = "rwarden";
         inhand_icon_state = "r_suit";
     }
@@ -2479,8 +2480,8 @@ public partial class obj_item_clothing_under_rank_security_warden_grey : obj_ite
     // tg: code/modules/clothing/under/jobs/security.dm:80
     public obj_item_clothing_under_rank_security_warden_grey()
     {
-        name = "grey security suit";
-        desc = "A formal relic of years past before Nanotrasen decided it was cheaper to dye the suits red instead of washing out the blood.";
+        name = Tt.obj_item_clothing_under_rank_security_warden_grey.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_warden_grey__desc.Text;
         icon_state = "warden";
         inhand_icon_state = "gy_suit";
     }
@@ -2493,8 +2494,8 @@ public partial class obj_item_clothing_under_rank_security_warden_skirt : obj_it
     // tg: code/modules/clothing/under/jobs/security.dm:86
     public obj_item_clothing_under_rank_security_warden_skirt()
     {
-        name = "warden's suitskirt";
-        desc = "A formal security suitskirt for officers complete with Nanotrasen belt buckle.";
+        name = Tt.obj_item_clothing_under_rank_security_warden_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_warden_skirt__desc.Text;
         icon_state = "rwarden_skirt";
         inhand_icon_state = "r_suit";
         body_parts_covered = 387;
@@ -2512,8 +2513,8 @@ public partial class obj_item_clothing_under_rank_security_warden_formal : obj_i
     // tg: code/modules/clothing/under/jobs/security.dm:97
     public obj_item_clothing_under_rank_security_warden_formal()
     {
-        desc = "The insignia on this uniform tells you that this uniform belongs to the Warden.";
-        name = "warden's formal uniform";
+        desc = Tt.obj_item_clothing_under_rank_security_warden_formal__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_security_warden_formal.Text;
         icon_state = "wardenblueclothes";
         inhand_icon_state = null;
         alt_covers_chest = 1;
@@ -2527,8 +2528,8 @@ public partial class obj_item_clothing_under_rank_security_detective : obj_item_
     // tg: code/modules/clothing/under/jobs/security.dm:107
     public obj_item_clothing_under_rank_security_detective()
     {
-        name = "hard-worn suit";
-        desc = "Someone who wears this means business.";
+        name = Tt.obj_item_clothing_under_rank_security_detective.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_detective__desc.Text;
         icon_state = "detective";
         inhand_icon_state = "det";
         alt_covers_chest = 1;
@@ -2542,8 +2543,8 @@ public partial class obj_item_clothing_under_rank_security_detective_skirt : obj
     // tg: code/modules/clothing/under/jobs/security.dm:114
     public obj_item_clothing_under_rank_security_detective_skirt()
     {
-        name = "detective's suitskirt";
-        desc = "Someone who wears this means business.";
+        name = Tt.obj_item_clothing_under_rank_security_detective_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_detective_skirt__desc.Text;
         icon_state = "detective_skirt";
         inhand_icon_state = "det";
         body_parts_covered = 387;
@@ -2562,8 +2563,8 @@ public partial class obj_item_clothing_under_rank_security_detective_noir : obj_
     // tg: code/modules/clothing/under/jobs/security.dm:126
     public obj_item_clothing_under_rank_security_detective_noir()
     {
-        name = "noir suit";
-        desc = "A hard-boiled private investigator's dark suit, complete with tie clip.";
+        name = Tt.obj_item_clothing_under_rank_security_detective_noir.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_detective_noir__desc.Text;
         icon_state = "noirdet";
         inhand_icon_state = null;
         alt_covers_chest = 1;
@@ -2577,8 +2578,8 @@ public partial class obj_item_clothing_under_rank_security_detective_noir_skirt 
     // tg: code/modules/clothing/under/jobs/security.dm:133
     public obj_item_clothing_under_rank_security_detective_noir_skirt()
     {
-        name = "noir suitskirt";
-        desc = "A hard-boiled private investigator's grey suitskirt, complete with tie clip.";
+        name = Tt.obj_item_clothing_under_rank_security_detective_noir_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_detective_noir_skirt__desc.Text;
         icon_state = "noirdet_skirt";
         inhand_icon_state = null;
         body_parts_covered = 387;
@@ -2597,8 +2598,8 @@ public partial class obj_item_clothing_under_rank_security_detective_disco : obj
     // tg: code/modules/clothing/under/jobs/security.dm:284
     public obj_item_clothing_under_rank_security_detective_disco()
     {
-        name = "superstar cop uniform";
-        desc = "Flare cut trousers and a dirty shirt that might have been classy before someone took a piss in the armpits. It's the dress of a superstar.";
+        name = Tt.obj_item_clothing_under_rank_security_detective_disco.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_detective_disco__desc.Text;
         icon_state = "jamrock_suit";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -2612,8 +2613,8 @@ public partial class obj_item_clothing_under_rank_security_detective_kim : obj_i
     // tg: code/modules/clothing/under/jobs/security.dm:291
     public obj_item_clothing_under_rank_security_detective_kim()
     {
-        name = "aerostatic suit";
-        desc = "A crisp and well-pressed suit; professional, comfortable and curiously authoritative.";
+        name = Tt.obj_item_clothing_under_rank_security_detective_kim.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_detective_kim__desc.Text;
         icon_state = "aerostatic_suit";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -2627,8 +2628,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security : ob
     // tg: code/modules/clothing/under/jobs/security.dm:148
     public obj_item_clothing_under_rank_security_head_of_security()
     {
-        name = "head of security's uniform";
-        desc = "A security jumpsuit decorated for those few with the dedication to achieve the position of Head of Security.";
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security__desc.Text;
         icon_state = "rhos";
         inhand_icon_state = "r_suit";
         armor_type = typeof(datum_armor_clothing_under_security_head_of_security);
@@ -2643,8 +2644,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security_skir
     // tg: code/modules/clothing/under/jobs/security.dm:162
     public obj_item_clothing_under_rank_security_head_of_security_skirt()
     {
-        name = "head of security's skirt";
-        desc = "A security jumpskirt decorated for those few with the dedication to achieve the position of Head of Security.";
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security_skirt__desc.Text;
         icon_state = "rhos_skirt";
         inhand_icon_state = "r_suit";
         body_parts_covered = 387;
@@ -2662,8 +2663,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security_grey
     // tg: code/modules/clothing/under/jobs/security.dm:173
     public obj_item_clothing_under_rank_security_head_of_security_grey()
     {
-        name = "head of security's grey jumpsuit";
-        desc = "There are old men, and there are bold men, but there are very few old, bold men.";
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security_grey.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security_grey__desc.Text;
         icon_state = "hos";
         inhand_icon_state = "gy_suit";
     }
@@ -2676,8 +2677,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security_alt 
     // tg: code/modules/clothing/under/jobs/security.dm:179
     public obj_item_clothing_under_rank_security_head_of_security_alt()
     {
-        name = "head of security's turtleneck";
-        desc = "A stylish alternative to the normal head of security jumpsuit, complete with tactical pants.";
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security_alt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security_alt__desc.Text;
         icon_state = "hosalt";
         inhand_icon_state = "bl_suit";
         alt_covers_chest = 1;
@@ -2691,8 +2692,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security_alt_
     // tg: code/modules/clothing/under/jobs/security.dm:186
     public obj_item_clothing_under_rank_security_head_of_security_alt_skirt()
     {
-        name = "head of security's turtleneck skirt";
-        desc = "A stylish alternative to the normal head of security jumpsuit, complete with a tactical skirt.";
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security_alt_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security_alt_skirt__desc.Text;
         icon_state = "hosalt_skirt";
         inhand_icon_state = "bl_suit";
         body_parts_covered = 387;
@@ -2711,8 +2712,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security_para
     // tg: code/modules/clothing/under/jobs/security.dm:198
     public obj_item_clothing_under_rank_security_head_of_security_parade()
     {
-        name = "head of security's parade uniform";
-        desc = "A male head of security's luxury-wear, for special occasions.";
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security_parade.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security_parade__desc.Text;
         icon_state = "hos_parade_male";
         inhand_icon_state = "r_suit";
         can_adjust = 0;
@@ -2726,8 +2727,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security_para
     // tg: code/modules/clothing/under/jobs/security.dm:205
     public obj_item_clothing_under_rank_security_head_of_security_parade_female()
     {
-        name = "head of security's parade uniform";
-        desc = "A female head of security's luxury-wear, for special occasions.";
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security_parade_female.Text;
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security_parade_female__desc.Text;
         icon_state = "hos_parade_fem";
         inhand_icon_state = "r_suit";
         female_sprite_flags = 2;
@@ -2742,8 +2743,8 @@ public partial class obj_item_clothing_under_rank_security_head_of_security_form
     // tg: code/modules/clothing/under/jobs/security.dm:213
     public obj_item_clothing_under_rank_security_head_of_security_formal()
     {
-        desc = "The insignia on this uniform tells you that this uniform belongs to the Head of Security.";
-        name = "head of security's formal uniform";
+        desc = Tt.obj_item_clothing_under_rank_security_head_of_security_formal__desc.Text;
+        name = Tt.obj_item_clothing_under_rank_security_head_of_security_formal.Text;
         icon_state = "hosblueclothes";
         inhand_icon_state = null;
         alt_covers_chest = 1;
@@ -2756,8 +2757,8 @@ public partial class obj_item_clothing_under_rank_prisoner
     // tg: code/modules/clothing/under/jobs/security.dm:238
     public obj_item_clothing_under_rank_prisoner()
     {
-        name = "prison jumpsuit";
-        desc = "Standardised Nanotrasen prisoner-wear. Its suit sensors are stuck in the \"Fully On\" position.";
+        name = Tt.obj_item_clothing_under_rank_prisoner.Text;
+        desc = Tt.obj_item_clothing_under_rank_prisoner__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/rank/prisoner";
         post_init_icon_state = "jumpsuit";
@@ -2780,7 +2781,7 @@ public partial class obj_item_clothing_under_rank_prisoner_nosensor : obj_item_c
     // tg: code/modules/clothing/under/jobs/security.dm:254
     public obj_item_clothing_under_rank_prisoner_nosensor()
     {
-        desc = "Standardised Nanotrasen prisoner-wear. Its suit sensors are stuck in the \"OFF\" position.";
+        desc = Tt.obj_item_clothing_under_rank_prisoner_nosensor__desc.Text;
         has_sensor = 0;
         sensor_mode = 0;
         flags_1 = 262144;
@@ -2793,8 +2794,8 @@ public partial class obj_item_clothing_under_rank_prisoner_skirt
     // tg: code/modules/clothing/under/jobs/security.dm:260
     public obj_item_clothing_under_rank_prisoner_skirt()
     {
-        name = "prison jumpskirt";
-        desc = "Standardised Nanotrasen prisoner-wear. Its suit sensors are stuck in the \"Fully On\" position.";
+        name = Tt.obj_item_clothing_under_rank_prisoner_skirt.Text;
+        desc = Tt.obj_item_clothing_under_rank_prisoner_skirt__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/rank/prisoner/skirt";
         post_init_icon_state = "jumpskirt";
@@ -2831,8 +2832,8 @@ public partial class obj_item_clothing_under_rank_station_trait_human_ai : obj_i
     // tg: code/modules/clothing/under/jobs/station_trait.dm:10
     public obj_item_clothing_under_rank_station_trait_human_ai()
     {
-        name = "ai's uniform";
-        desc = "A outfit made of the cleanest of bluespace and, just kidding it's all fake.";
+        name = Tt.obj_item_clothing_under_rank_station_trait_human_ai.Text;
+        desc = Tt.obj_item_clothing_under_rank_station_trait_human_ai__desc.Text;
         icon_state = "human_ai";
         inhand_icon_state = "armor_reflec";
     }
@@ -2849,8 +2850,8 @@ public partial class obj_item_clothing_under_plasmaman
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:3
     public obj_item_clothing_under_plasmaman()
     {
-        name = "plasma envirosuit";
-        desc = "A special containment suit that allows plasma-based lifeforms to exist safely in an oxygenated environment, and automatically extinguishes them in a crisis. Despite being airtight, it's not spaceworthy.";
+        name = Tt.obj_item_clothing_under_plasmaman.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman__desc.Text;
         icon_state = "plasmaman";
         inhand_icon_state = "plasmaman";
         icon = Dm.resource("icons/obj/clothing/under/plasmaman.dmi");
@@ -2871,8 +2872,8 @@ public partial class obj_item_clothing_under_plasmaman_clown
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:141
     public obj_item_clothing_under_plasmaman_clown()
     {
-        name = "clown envirosuit";
-        desc = "<i>'HONK!'</i>";
+        name = Tt.obj_item_clothing_under_plasmaman_clown.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_clown__desc.Text;
         icon_state = "clown_envirosuit";
         inhand_icon_state = null;
     }
@@ -2885,7 +2886,7 @@ public partial class obj_item_clothing_under_plasmaman_clown_magic
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:102
     public obj_item_clothing_under_plasmaman_clown_magic()
     {
-        name = "enchanted clown envirosuit";
+        name = Tt.obj_item_clothing_under_plasmaman_clown_magic.Text;
     }
 }
 
@@ -2896,8 +2897,8 @@ public partial class obj_item_clothing_under_plasmaman_syndicate : obj_item_clot
     // tg: code/modules/clothing/under/syndicate.dm:195
     public obj_item_clothing_under_plasmaman_syndicate()
     {
-        name = "tacticool envirosuit";
-        desc = "A sinister looking envirosuit, for the boniest of operatives.";
+        name = Tt.obj_item_clothing_under_plasmaman_syndicate.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_syndicate__desc.Text;
         icon_state = "syndie_envirosuit";
         has_sensor = 0;
         resistance_flags = 2;
@@ -2912,8 +2913,8 @@ public partial class obj_item_clothing_under_plasmaman_centcom_commander : obj_i
     // tg: code/modules/clothing/under/jobs/Plasmaman/centcom.dm:2
     public obj_item_clothing_under_plasmaman_centcom_commander()
     {
-        name = "CentCom commander plasma envirosuit";
-        desc = "It's an envirosuit worn by CentCom's highest-tier Commanders.";
+        name = Tt.obj_item_clothing_under_plasmaman_centcom_commander.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_centcom_commander__desc.Text;
         icon_state = "commander_envirosuit";
         inhand_icon_state = null;
     }
@@ -2926,8 +2927,8 @@ public partial class obj_item_clothing_under_plasmaman_centcom_official : obj_it
     // tg: code/modules/clothing/under/jobs/Plasmaman/centcom.dm:8
     public obj_item_clothing_under_plasmaman_centcom_official()
     {
-        name = "CentCom official plasma envirosuit";
-        desc = "It's an envirosuit worn by CentCom Officers.";
+        name = Tt.obj_item_clothing_under_plasmaman_centcom_official.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_centcom_official__desc.Text;
         icon_state = "official_envirosuit";
         inhand_icon_state = null;
     }
@@ -2940,8 +2941,8 @@ public partial class obj_item_clothing_under_plasmaman_centcom_intern : obj_item
     // tg: code/modules/clothing/under/jobs/Plasmaman/centcom.dm:14
     public obj_item_clothing_under_plasmaman_centcom_intern()
     {
-        name = "CentCom intern plasma envirosuit";
-        desc = "It's an envirosuit worn by those interning for CentCom. The top is styled after a polo shirt for easy identification.";
+        name = Tt.obj_item_clothing_under_plasmaman_centcom_intern.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_centcom_intern__desc.Text;
         icon_state = "intern_envirosuit";
         inhand_icon_state = null;
     }
@@ -2954,8 +2955,8 @@ public partial class obj_item_clothing_under_plasmaman_cargo : obj_item_clothing
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:87
     public obj_item_clothing_under_plasmaman_cargo()
     {
-        name = "cargo plasma envirosuit";
-        desc = "A joint envirosuit used by plasmamen quartermasters and cargo techs alike, due to the logistical problems of differentiating the two with the length of their pant legs.";
+        name = Tt.obj_item_clothing_under_plasmaman_cargo.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_cargo__desc.Text;
         icon_state = "cargo_envirosuit";
         inhand_icon_state = null;
     }
@@ -2968,8 +2969,8 @@ public partial class obj_item_clothing_under_plasmaman_mining : obj_item_clothin
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:93
     public obj_item_clothing_under_plasmaman_mining()
     {
-        name = "mining plasma envirosuit";
-        desc = "An airtight khaki suit designed for operations on lavaland by plasmamen.";
+        name = Tt.obj_item_clothing_under_plasmaman_mining.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_mining__desc.Text;
         icon_state = "explorer_envirosuit";
         inhand_icon_state = null;
     }
@@ -2982,8 +2983,8 @@ public partial class obj_item_clothing_under_plasmaman_chef : obj_item_clothing_
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:99
     public obj_item_clothing_under_plasmaman_chef()
     {
-        name = "chef's plasma envirosuit";
-        desc = "A white plasmaman envirosuit designed for culinary practices. One might question why a member of a species that doesn't need to eat would become a chef.";
+        name = Tt.obj_item_clothing_under_plasmaman_chef.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_chef__desc.Text;
         icon_state = "chef_envirosuit";
         inhand_icon_state = null;
     }
@@ -2996,8 +2997,8 @@ public partial class obj_item_clothing_under_plasmaman_enviroslacks : obj_item_c
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:105
     public obj_item_clothing_under_plasmaman_enviroslacks()
     {
-        name = "enviroslacks";
-        desc = "The pet project of a particularly posh plasmaman, this custom suit was quickly appropriated by Nanotrasen for its lawyers, and bartenders alike.";
+        name = Tt.obj_item_clothing_under_plasmaman_enviroslacks.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_enviroslacks__desc.Text;
         icon_state = "enviroslacks";
         inhand_icon_state = null;
     }
@@ -3010,8 +3011,8 @@ public partial class obj_item_clothing_under_plasmaman_chaplain : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:111
     public obj_item_clothing_under_plasmaman_chaplain()
     {
-        name = "chaplain's plasma envirosuit";
-        desc = "An envirosuit specially designed for only the most pious of plasmamen.";
+        name = Tt.obj_item_clothing_under_plasmaman_chaplain.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_chaplain__desc.Text;
         icon_state = "chap_envirosuit";
         inhand_icon_state = null;
     }
@@ -3024,8 +3025,8 @@ public partial class obj_item_clothing_under_plasmaman_curator : obj_item_clothi
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:117
     public obj_item_clothing_under_plasmaman_curator()
     {
-        name = "curator's plasma envirosuit";
-        desc = "Made out of a modified voidsuit, this suit was Nanotrasen's first solution to the *logistical problems* that come with employing plasmamen. Due to the modifications, the suit is no longer space-worthy. Despite their limitations, these suits are still in used by historian and old-styled plasmamen alike.";
+        name = Tt.obj_item_clothing_under_plasmaman_curator.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_curator__desc.Text;
         icon_state = "prototype_envirosuit";
         inhand_icon_state = null;
     }
@@ -3038,8 +3039,8 @@ public partial class obj_item_clothing_under_plasmaman_janitor : obj_item_clothi
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:123
     public obj_item_clothing_under_plasmaman_janitor()
     {
-        name = "janitor's plasma envirosuit";
-        desc = "A grey and purple envirosuit designated for plasmamen janitors.";
+        name = Tt.obj_item_clothing_under_plasmaman_janitor.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_janitor__desc.Text;
         icon_state = "janitor_envirosuit";
         inhand_icon_state = null;
     }
@@ -3052,8 +3053,8 @@ public partial class obj_item_clothing_under_plasmaman_botany : obj_item_clothin
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:129
     public obj_item_clothing_under_plasmaman_botany()
     {
-        name = "botany envirosuit";
-        desc = "A green and blue envirosuit designed to protect plasmamen from minor plant-related injuries.";
+        name = Tt.obj_item_clothing_under_plasmaman_botany.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_botany__desc.Text;
         icon_state = "botany_envirosuit";
         inhand_icon_state = null;
     }
@@ -3066,8 +3067,8 @@ public partial class obj_item_clothing_under_plasmaman_mime : obj_item_clothing_
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:135
     public obj_item_clothing_under_plasmaman_mime()
     {
-        name = "mime envirosuit";
-        desc = "It's not very colourful.";
+        name = Tt.obj_item_clothing_under_plasmaman_mime.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_mime__desc.Text;
         icon_state = "mime_envirosuit";
         inhand_icon_state = null;
     }
@@ -3080,8 +3081,8 @@ public partial class obj_item_clothing_under_plasmaman_bitrunner : obj_item_clot
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:147
     public obj_item_clothing_under_plasmaman_bitrunner()
     {
-        name = "bitrunner envirosuit";
-        desc = "An envirosuit specially designed for plasmamen with bad posture.";
+        name = Tt.obj_item_clothing_under_plasmaman_bitrunner.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_bitrunner__desc.Text;
         icon_state = "bitrunner_envirosuit";
         inhand_icon_state = null;
     }
@@ -3094,8 +3095,8 @@ public partial class obj_item_clothing_under_plasmaman_prisoner : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:157
     public obj_item_clothing_under_plasmaman_prisoner()
     {
-        name = "prisoner envirosuit";
-        desc = "An orange envirosuit identifying and protecting a criminal plasmaman. Its suit sensors are stuck in the \"Fully On\" position.";
+        name = Tt.obj_item_clothing_under_plasmaman_prisoner.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_prisoner__desc.Text;
         icon_state = "prisoner_envirosuit";
         inhand_icon_state = null;
         has_sensor = 2;
@@ -3111,8 +3112,8 @@ public partial class obj_item_clothing_under_plasmaman_captain : obj_item_clothi
     // tg: code/modules/clothing/under/jobs/Plasmaman/command.dm:2
     public obj_item_clothing_under_plasmaman_captain()
     {
-        name = "captain's plasma envirosuit";
-        desc = "It's a blue envirosuit with some gold markings denoting the rank of \"Captain\".";
+        name = Tt.obj_item_clothing_under_plasmaman_captain.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_captain__desc.Text;
         icon_state = "captain_envirosuit";
         inhand_icon_state = null;
         sensor_mode = 3;
@@ -3128,8 +3129,8 @@ public partial class obj_item_clothing_under_plasmaman_head_of_personnel : obj_i
     // tg: code/modules/clothing/under/jobs/Plasmaman/command.dm:16
     public obj_item_clothing_under_plasmaman_head_of_personnel()
     {
-        name = "head of personnel's plasma envirosuit";
-        desc = "It's an envirosuit worn by someone who works in the position of \"Head of Personnel\".";
+        name = Tt.obj_item_clothing_under_plasmaman_head_of_personnel.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_head_of_personnel__desc.Text;
         icon_state = "hop_envirosuit";
         inhand_icon_state = null;
     }
@@ -3142,8 +3143,8 @@ public partial class obj_item_clothing_under_plasmaman_security : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/Plasmaman/security.dm:2
     public obj_item_clothing_under_plasmaman_security()
     {
-        name = "security plasma envirosuit";
-        desc = "A plasmaman containment suit designed for security officers, offering a limited amount of extra protection.";
+        name = Tt.obj_item_clothing_under_plasmaman_security.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_security__desc.Text;
         icon_state = "security_envirosuit";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_clothing_under_rank_security_plasmaman);
@@ -3159,8 +3160,8 @@ public partial class obj_item_clothing_under_plasmaman_security_head_of_security
     // tg: code/modules/clothing/under/jobs/Plasmaman/command.dm:22
     public obj_item_clothing_under_plasmaman_security_head_of_security()
     {
-        name = "head of security's envirosuit";
-        desc = "A plasmaman containment suit decorated for those few with the dedication to achieve the position of Head of Security.";
+        name = Tt.obj_item_clothing_under_plasmaman_security_head_of_security.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_security_head_of_security__desc.Text;
         icon_state = "hos_envirosuit";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_clothing_under_security_head_of_security_plasmaman);
@@ -3176,8 +3177,8 @@ public partial class obj_item_clothing_under_plasmaman_security_detective : obj_
     // tg: code/modules/clothing/under/jobs/Plasmaman/security.dm:16
     public obj_item_clothing_under_plasmaman_security_detective()
     {
-        name = "detective plasma envirosuit";
-        desc = "The pet project of a particularly posh plasmaman, this custom suit was modified by Nanotrasen for its detectives.";
+        name = Tt.obj_item_clothing_under_plasmaman_security_detective.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_security_detective__desc.Text;
         icon_state = "enviroslacks";
         inhand_icon_state = null;
     }
@@ -3190,8 +3191,8 @@ public partial class obj_item_clothing_under_plasmaman_security_warden : obj_ite
     // tg: code/modules/clothing/under/jobs/Plasmaman/security.dm:22
     public obj_item_clothing_under_plasmaman_security_warden()
     {
-        name = "warden plasma envirosuit";
-        desc = "A plasmaman containment suit designed for the warden, white stripes being added to differentiate them from other members of security.";
+        name = Tt.obj_item_clothing_under_plasmaman_security_warden.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_security_warden__desc.Text;
         icon_state = "warden_envirosuit";
         inhand_icon_state = null;
     }
@@ -3204,8 +3205,8 @@ public partial class obj_item_clothing_under_plasmaman_chief_engineer : obj_item
     // tg: code/modules/clothing/under/jobs/Plasmaman/command.dm:36
     public obj_item_clothing_under_plasmaman_chief_engineer()
     {
-        name = "chief engineer's plasma envirosuit";
-        desc = "An airtight suit designed to be used by plasmamen insane enough to achieve the rank of \"Chief Engineer\".";
+        name = Tt.obj_item_clothing_under_plasmaman_chief_engineer.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_chief_engineer__desc.Text;
         icon_state = "ce_envirosuit";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_clothing_under_engineering_chief_engineer_plasmaman);
@@ -3219,8 +3220,8 @@ public partial class obj_item_clothing_under_plasmaman_chief_medical_officer : o
     // tg: code/modules/clothing/under/jobs/Plasmaman/command.dm:48
     public obj_item_clothing_under_plasmaman_chief_medical_officer()
     {
-        name = "chief medical officer's plasma envirosuit";
-        desc = "It's an envirosuit worn by those with the experience to be \"Chief Medical Officer\".";
+        name = Tt.obj_item_clothing_under_plasmaman_chief_medical_officer.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_chief_medical_officer__desc.Text;
         icon_state = "cmo_envirosuit";
         inhand_icon_state = null;
     }
@@ -3233,8 +3234,8 @@ public partial class obj_item_clothing_under_plasmaman_research_director : obj_i
     // tg: code/modules/clothing/under/jobs/Plasmaman/command.dm:54
     public obj_item_clothing_under_plasmaman_research_director()
     {
-        name = "research director's plasma envirosuit";
-        desc = "It's an envirosuit worn by those with the know-how to achieve the position of \"Research Director\".";
+        name = Tt.obj_item_clothing_under_plasmaman_research_director.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_research_director__desc.Text;
         icon_state = "rd_envirosuit";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_clothing_under_rnd_research_director_plasmaman);
@@ -3248,8 +3249,8 @@ public partial class obj_item_clothing_under_plasmaman_engineering : obj_item_cl
     // tg: code/modules/clothing/under/jobs/Plasmaman/engineering.dm:2
     public obj_item_clothing_under_plasmaman_engineering()
     {
-        name = "engineering plasma envirosuit";
-        desc = "An airtight suit designed to be used by plasmamen employed as engineers, the usual purple stripes being replaced by engineering's orange. It protects the user from fire and acid damage.";
+        name = Tt.obj_item_clothing_under_plasmaman_engineering.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_engineering__desc.Text;
         icon_state = "engineer_envirosuit";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_clothing_under_plasmaman_engineering);
@@ -3263,8 +3264,8 @@ public partial class obj_item_clothing_under_plasmaman_atmospherics : obj_item_c
     // tg: code/modules/clothing/under/jobs/Plasmaman/engineering.dm:14
     public obj_item_clothing_under_plasmaman_atmospherics()
     {
-        name = "atmospherics plasma envirosuit";
-        desc = "An airtight suit designed to be used by plasmamen employed as atmos technicians, the usual purple stripes being replaced by atmos' blue.";
+        name = Tt.obj_item_clothing_under_plasmaman_atmospherics.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_atmospherics__desc.Text;
         icon_state = "atmos_envirosuit";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_clothing_under_plasmaman_atmospherics);
@@ -3278,8 +3279,8 @@ public partial class obj_item_clothing_under_plasmaman_medical : obj_item_clothi
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:2
     public obj_item_clothing_under_plasmaman_medical()
     {
-        name = "medical plasma envirosuit";
-        desc = "A suit designed for the station's more plasma-based doctors.";
+        name = Tt.obj_item_clothing_under_plasmaman_medical.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_medical__desc.Text;
         icon_state = "doctor_envirosuit";
         inhand_icon_state = null;
     }
@@ -3292,8 +3293,8 @@ public partial class obj_item_clothing_under_plasmaman_coroner : obj_item_clothi
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:8
     public obj_item_clothing_under_plasmaman_coroner()
     {
-        name = "coroner plasma envirosuit";
-        desc = "A plasmaman envirosuit made for morticians.";
+        name = Tt.obj_item_clothing_under_plasmaman_coroner.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_coroner__desc.Text;
         icon_state = "coroner_envirosuit";
         inhand_icon_state = null;
     }
@@ -3306,8 +3307,8 @@ public partial class obj_item_clothing_under_plasmaman_paramedic : obj_item_clot
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:14
     public obj_item_clothing_under_plasmaman_paramedic()
     {
-        name = "paramedic envirosuit";
-        desc = "A suit designed for the station's plasmaman paramedics.";
+        name = Tt.obj_item_clothing_under_plasmaman_paramedic.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_paramedic__desc.Text;
         icon_state = "paramedic_envirosuit";
         inhand_icon_state = null;
     }
@@ -3320,8 +3321,8 @@ public partial class obj_item_clothing_under_plasmaman_science : obj_item_clothi
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:20
     public obj_item_clothing_under_plasmaman_science()
     {
-        name = "science plasma envirosuit";
-        desc = "A plasmaman envirosuit designed for scientists.";
+        name = Tt.obj_item_clothing_under_plasmaman_science.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_science__desc.Text;
         icon_state = "scientist_envirosuit";
         inhand_icon_state = null;
     }
@@ -3334,8 +3335,8 @@ public partial class obj_item_clothing_under_plasmaman_robotics : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:26
     public obj_item_clothing_under_plasmaman_robotics()
     {
-        name = "robotics plasma envirosuit";
-        desc = "A plasmaman envirosuit designed for roboticists.";
+        name = Tt.obj_item_clothing_under_plasmaman_robotics.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_robotics__desc.Text;
         icon_state = "roboticist_envirosuit";
         inhand_icon_state = null;
     }
@@ -3348,8 +3349,8 @@ public partial class obj_item_clothing_under_plasmaman_viro : obj_item_clothing_
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:32
     public obj_item_clothing_under_plasmaman_viro()
     {
-        name = "virology plasma envirosuit";
-        desc = "The suit worn by the safest people on the station, those who are completely immune to the monstrosities they create.";
+        name = Tt.obj_item_clothing_under_plasmaman_viro.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_viro__desc.Text;
         icon_state = "virologist_envirosuit";
         inhand_icon_state = null;
     }
@@ -3362,8 +3363,8 @@ public partial class obj_item_clothing_under_plasmaman_genetics : obj_item_cloth
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:38
     public obj_item_clothing_under_plasmaman_genetics()
     {
-        name = "genetics plasma envirosuit";
-        desc = "A plasmaman envirosuit designed for geneticists.";
+        name = Tt.obj_item_clothing_under_plasmaman_genetics.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_genetics__desc.Text;
         icon_state = "geneticist_envirosuit";
         inhand_icon_state = null;
     }
@@ -3376,8 +3377,8 @@ public partial class obj_item_clothing_under_plasmaman_chemist : obj_item_clothi
     // tg: code/modules/clothing/under/jobs/Plasmaman/medsci.dm:44
     public obj_item_clothing_under_plasmaman_chemist()
     {
-        name = "chemistry plasma envirosuit";
-        desc = "A plasmaman envirosuit designed for chemists.";
+        name = Tt.obj_item_clothing_under_plasmaman_chemist.Text;
+        desc = Tt.obj_item_clothing_under_plasmaman_chemist__desc.Text;
         icon_state = "chemist_envirosuit";
         inhand_icon_state = null;
     }
@@ -3390,8 +3391,8 @@ public partial class obj_item_clothing_under_chameleon : obj_item_clothing_under
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:19
     public obj_item_clothing_under_chameleon()
     {
-        name = "black jumpsuit";
-        desc = "It's a plain jumpsuit. It has a small dial on the wrist.";
+        name = Tt.obj_item_clothing_under_chameleon.Text;
+        desc = Tt.obj_item_clothing_under_chameleon__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/color.dmi");
         icon_state = "/obj/item/clothing/under/color";
         post_init_icon_state = "jumpsuit";
@@ -3441,8 +3442,8 @@ public partial class obj_item_clothing_under_costume_roman : obj_item_clothing_u
     // tg: code/modules/clothing/under/costume.dm:6
     public obj_item_clothing_under_costume_roman()
     {
-        name = Dm.text("\\improper Roman armor");
-        desc = "Ancient Roman armor. Made of metallic and leather straps.";
+        name = Tt.obj_item_clothing_under_costume_roman.Text;
+        desc = Tt.obj_item_clothing_under_costume_roman__desc.Text;
         icon_state = "roman";
         inhand_icon_state = "armor";
         can_adjust = 0;
@@ -3458,8 +3459,8 @@ public partial class obj_item_clothing_under_costume_jabroni : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:15
     public obj_item_clothing_under_costume_jabroni()
     {
-        name = "jabroni outfit";
-        desc = "The leather club is two sectors down.";
+        name = Tt.obj_item_clothing_under_costume_jabroni.Text;
+        desc = Tt.obj_item_clothing_under_costume_jabroni__desc.Text;
         icon_state = "darkholme";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -3473,8 +3474,8 @@ public partial class obj_item_clothing_under_costume_owl : obj_item_clothing_und
     // tg: code/modules/clothing/under/costume.dm:22
     public obj_item_clothing_under_costume_owl()
     {
-        name = "owl uniform";
-        desc = "A soft brown jumpsuit made of synthetic feathers and strong conviction.";
+        name = Tt.obj_item_clothing_under_costume_owl.Text;
+        desc = Tt.obj_item_clothing_under_costume_owl__desc.Text;
         icon_state = "owl";
         inhand_icon_state = "owl";
         can_adjust = 0;
@@ -3488,8 +3489,8 @@ public partial class obj_item_clothing_under_costume_griffin : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:29
     public obj_item_clothing_under_costume_griffin()
     {
-        name = "griffon uniform";
-        desc = "A soft brown jumpsuit with a white feather collar made of synthetic feathers and a lust for mayhem.";
+        name = Tt.obj_item_clothing_under_costume_griffin.Text;
+        desc = Tt.obj_item_clothing_under_costume_griffin__desc.Text;
         icon_state = "griffin";
         can_adjust = 0;
     }
@@ -3502,8 +3503,8 @@ public partial class obj_item_clothing_under_costume_seifuku : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:35
     public obj_item_clothing_under_costume_seifuku()
     {
-        name = "schoolgirl uniform";
-        desc = "It's just like one of my Japanese animes!";
+        name = Tt.obj_item_clothing_under_costume_seifuku.Text;
+        desc = Tt.obj_item_clothing_under_costume_seifuku__desc.Text;
         greyscale_colors = "#942737#4A518D#EBEBEB";
         icon = Dm.resource("icons/map_icons/clothing/under/costume.dmi");
         icon_state = "/obj/item/clothing/under/costume/seifuku";
@@ -3564,8 +3565,8 @@ public partial class obj_item_clothing_under_costume_pirate : obj_item_clothing_
     // tg: code/modules/clothing/under/costume.dm:65
     public obj_item_clothing_under_costume_pirate()
     {
-        name = "pirate outfit";
-        desc = "Yarr.";
+        name = Tt.obj_item_clothing_under_costume_pirate.Text;
+        desc = Tt.obj_item_clothing_under_costume_pirate__desc.Text;
         icon_state = "pirate";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -3579,8 +3580,8 @@ public partial class obj_item_clothing_under_costume_soviet : obj_item_clothing_
     // tg: code/modules/clothing/under/costume.dm:72
     public obj_item_clothing_under_costume_soviet()
     {
-        name = "soviet uniform";
-        desc = "For the Motherland!";
+        name = Tt.obj_item_clothing_under_costume_soviet.Text;
+        desc = Tt.obj_item_clothing_under_costume_soviet__desc.Text;
         icon_state = "soviet";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -3594,8 +3595,8 @@ public partial class obj_item_clothing_under_costume_redcoat : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:79
     public obj_item_clothing_under_costume_redcoat()
     {
-        name = "redcoat uniform";
-        desc = "Looks old.";
+        name = Tt.obj_item_clothing_under_costume_redcoat.Text;
+        desc = Tt.obj_item_clothing_under_costume_redcoat__desc.Text;
         icon_state = "redcoat";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -3609,8 +3610,8 @@ public partial class obj_item_clothing_under_costume_kilt : obj_item_clothing_un
     // tg: code/modules/clothing/under/costume.dm:86
     public obj_item_clothing_under_costume_kilt()
     {
-        name = "kilt";
-        desc = "Includes shoes and plaid.";
+        name = Tt.obj_item_clothing_under_costume_kilt.Text;
+        desc = Tt.obj_item_clothing_under_costume_kilt__desc.Text;
         icon_state = "kilt";
         inhand_icon_state = "kilt";
         body_parts_covered = 123;
@@ -3626,7 +3627,7 @@ public partial class obj_item_clothing_under_costume_kilt_highlander
     // tg: code/modules/clothing/under/costume.dm:95
     public obj_item_clothing_under_costume_kilt_highlander()
     {
-        desc = "You're the only one worthy of this kilt.";
+        desc = Tt.obj_item_clothing_under_costume_kilt_highlander__desc.Text;
     }
 }
 
@@ -3637,8 +3638,8 @@ public partial class obj_item_clothing_under_costume_gladiator : obj_item_clothi
     // tg: code/modules/clothing/under/costume.dm:102
     public obj_item_clothing_under_costume_gladiator()
     {
-        name = "gladiator uniform";
-        desc = "Are you not entertained? Is that not why you are here?";
+        name = Tt.obj_item_clothing_under_costume_gladiator.Text;
+        desc = Tt.obj_item_clothing_under_costume_gladiator__desc.Text;
         icon_state = "gladiator";
         inhand_icon_state = null;
         body_parts_covered = 387;
@@ -3657,7 +3658,7 @@ public partial class obj_item_clothing_under_costume_gladiator_ash_walker : obj_
     // tg: code/modules/clothing/under/costume.dm:114
     public obj_item_clothing_under_costume_gladiator_ash_walker()
     {
-        desc = "This gladiator uniform appears to be covered in ash and fairly dated.";
+        desc = Tt.obj_item_clothing_under_costume_gladiator_ash_walker__desc.Text;
         has_sensor = 0;
     }
 }
@@ -3669,8 +3670,8 @@ public partial class obj_item_clothing_under_costume_maid : obj_item_clothing_un
     // tg: code/modules/clothing/under/costume.dm:118
     public obj_item_clothing_under_costume_maid()
     {
-        name = "maid costume";
-        desc = "Maid in China.";
+        name = Tt.obj_item_clothing_under_costume_maid.Text;
+        desc = Tt.obj_item_clothing_under_costume_maid__desc.Text;
         greyscale_colors = "#494955#EEEEEE";
         icon = Dm.resource("icons/map_icons/clothing/under/costume.dmi");
         icon_state = "/obj/item/clothing/under/costume/maid";
@@ -3698,8 +3699,8 @@ public partial class obj_item_clothing_under_costume_geisha : obj_item_clothing_
     // tg: code/modules/clothing/under/costume.dm:139
     public obj_item_clothing_under_costume_geisha()
     {
-        name = "geisha suit";
-        desc = "Cute space ninja senpai not included.";
+        name = Tt.obj_item_clothing_under_costume_geisha.Text;
+        desc = Tt.obj_item_clothing_under_costume_geisha__desc.Text;
         icon_state = "geisha";
         body_parts_covered = 387;
         can_adjust = 0;
@@ -3714,8 +3715,8 @@ public partial class obj_item_clothing_under_costume_yukata : obj_item_clothing_
     // tg: code/modules/clothing/under/costume.dm:147
     public obj_item_clothing_under_costume_yukata()
     {
-        name = "black yukata";
-        desc = "A comfortable black cotton yukata inspired by traditional designs, perfect for a non-formal setting.";
+        name = Tt.obj_item_clothing_under_costume_yukata.Text;
+        desc = Tt.obj_item_clothing_under_costume_yukata__desc.Text;
         icon_state = "yukata1";
         inhand_icon_state = "yukata1";
         body_parts_covered = 387;
@@ -3734,8 +3735,8 @@ public partial class obj_item_clothing_under_costume_yukata_green : obj_item_clo
     // tg: code/modules/clothing/under/costume.dm:159
     public obj_item_clothing_under_costume_yukata_green()
     {
-        name = "green yukata";
-        desc = "A comfortable green cotton yukata inspired by traditional designs, perfect for a non-formal setting.";
+        name = Tt.obj_item_clothing_under_costume_yukata_green.Text;
+        desc = Tt.obj_item_clothing_under_costume_yukata_green__desc.Text;
         icon_state = "yukata2";
         inhand_icon_state = "yukata2";
     }
@@ -3748,8 +3749,8 @@ public partial class obj_item_clothing_under_costume_yukata_white : obj_item_clo
     // tg: code/modules/clothing/under/costume.dm:165
     public obj_item_clothing_under_costume_yukata_white()
     {
-        name = "white yukata";
-        desc = "A comfortable white cotton yukata inspired by traditional designs, perfect for a non-formal setting.";
+        name = Tt.obj_item_clothing_under_costume_yukata_white.Text;
+        desc = Tt.obj_item_clothing_under_costume_yukata_white__desc.Text;
         icon_state = "yukata3";
         inhand_icon_state = "yukata3";
     }
@@ -3762,8 +3763,8 @@ public partial class obj_item_clothing_under_costume_kimono : obj_item_clothing_
     // tg: code/modules/clothing/under/costume.dm:171
     public obj_item_clothing_under_costume_kimono()
     {
-        name = "black kimono";
-        desc = "A luxurious black silk kimono with traditional flair, ideal for elegant festive occasions.";
+        name = Tt.obj_item_clothing_under_costume_kimono.Text;
+        desc = Tt.obj_item_clothing_under_costume_kimono__desc.Text;
         icon_state = "kimono1";
         inhand_icon_state = "yukata1";
         body_parts_covered = 387;
@@ -3782,8 +3783,8 @@ public partial class obj_item_clothing_under_costume_kimono_red : obj_item_cloth
     // tg: code/modules/clothing/under/costume.dm:183
     public obj_item_clothing_under_costume_kimono_red()
     {
-        name = "red kimono";
-        desc = "A luxurious red silk kimono with traditional flair, ideal for elegant festive occasions.";
+        name = Tt.obj_item_clothing_under_costume_kimono_red.Text;
+        desc = Tt.obj_item_clothing_under_costume_kimono_red__desc.Text;
         icon_state = "kimono2";
         inhand_icon_state = "kimono2";
     }
@@ -3796,8 +3797,8 @@ public partial class obj_item_clothing_under_costume_kimono_purple : obj_item_cl
     // tg: code/modules/clothing/under/costume.dm:189
     public obj_item_clothing_under_costume_kimono_purple()
     {
-        name = "purple kimono";
-        desc = "A luxurious purple silk kimono with traditional flair, ideal for elegant festive occasions.";
+        name = Tt.obj_item_clothing_under_costume_kimono_purple.Text;
+        desc = Tt.obj_item_clothing_under_costume_kimono_purple__desc.Text;
         icon_state = "kimono3";
         inhand_icon_state = "kimono3";
     }
@@ -3810,8 +3811,8 @@ public partial class obj_item_clothing_under_costume_villain : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:195
     public obj_item_clothing_under_costume_villain()
     {
-        name = "villain suit";
-        desc = "A change of wardrobe is necessary if you ever want to catch a real superhero.";
+        name = Tt.obj_item_clothing_under_costume_villain.Text;
+        desc = Tt.obj_item_clothing_under_costume_villain__desc.Text;
         icon_state = "villain";
         can_adjust = 0;
     }
@@ -3824,8 +3825,8 @@ public partial class obj_item_clothing_under_costume_sailor : obj_item_clothing_
     // tg: code/modules/clothing/under/costume.dm:201
     public obj_item_clothing_under_costume_sailor()
     {
-        name = "sailor suit";
-        desc = "Skipper's in the wardroom drinkin' gin.";
+        name = Tt.obj_item_clothing_under_costume_sailor.Text;
+        desc = Tt.obj_item_clothing_under_costume_sailor__desc.Text;
         icon_state = "sailor";
         inhand_icon_state = "b_suit";
         can_adjust = 0;
@@ -3840,7 +3841,7 @@ public partial class obj_item_clothing_under_costume_singer : obj_item_clothing_
     public obj_item_clothing_under_costume_singer()
     {
         abstract_type = typeof(obj_item_clothing_under_costume_singer);
-        desc = "Just looking at this makes you want to sing.";
+        desc = Tt.obj_item_clothing_under_costume_singer__desc.Text;
         body_parts_covered = 387;
         alternate_worn_layer = 15.9f;
         can_adjust = 0;
@@ -3854,7 +3855,7 @@ public partial class obj_item_clothing_under_costume_singer_yellow : obj_item_cl
     // tg: code/modules/clothing/under/costume.dm:215
     public obj_item_clothing_under_costume_singer_yellow()
     {
-        name = "yellow performer's outfit";
+        name = Tt.obj_item_clothing_under_costume_singer_yellow.Text;
         icon_state = "ysing";
         inhand_icon_state = null;
         female_sprite_flags = 0;
@@ -3868,7 +3869,7 @@ public partial class obj_item_clothing_under_costume_singer_blue : obj_item_clot
     // tg: code/modules/clothing/under/costume.dm:221
     public obj_item_clothing_under_costume_singer_blue()
     {
-        name = "blue performer's outfit";
+        name = Tt.obj_item_clothing_under_costume_singer_blue.Text;
         icon_state = "bsing";
         inhand_icon_state = null;
         female_sprite_flags = 2;
@@ -3882,7 +3883,7 @@ public partial class obj_item_clothing_under_costume_singer_red : obj_item_cloth
     // tg: code/modules/clothing/under/costume.dm:227
     public obj_item_clothing_under_costume_singer_red()
     {
-        name = "red performer's outfit";
+        name = Tt.obj_item_clothing_under_costume_singer_red.Text;
         icon_state = "rsing";
         inhand_icon_state = null;
         female_sprite_flags = 2;
@@ -3896,8 +3897,8 @@ public partial class obj_item_clothing_under_costume_mummy : obj_item_clothing_u
     // tg: code/modules/clothing/under/costume.dm:233
     public obj_item_clothing_under_costume_mummy()
     {
-        name = "mummy wrapping";
-        desc = "Return the slab or suffer my stale references.";
+        name = Tt.obj_item_clothing_under_costume_mummy.Text;
+        desc = Tt.obj_item_clothing_under_costume_mummy__desc.Text;
         icon_state = "mummy";
         inhand_icon_state = null;
         body_parts_covered = 411;
@@ -3914,8 +3915,8 @@ public partial class obj_item_clothing_under_costume_scarecrow : obj_item_clothi
     // tg: code/modules/clothing/under/costume.dm:243
     public obj_item_clothing_under_costume_scarecrow()
     {
-        name = "scarecrow clothes";
-        desc = "Perfect camouflage for hiding in botany.";
+        name = Tt.obj_item_clothing_under_costume_scarecrow.Text;
+        desc = Tt.obj_item_clothing_under_costume_scarecrow__desc.Text;
         icon_state = "scarecrow";
         inhand_icon_state = null;
         body_parts_covered = 411;
@@ -3932,8 +3933,8 @@ public partial class obj_item_clothing_under_costume_draculass : obj_item_clothi
     // tg: code/modules/clothing/under/costume.dm:253
     public obj_item_clothing_under_costume_draculass()
     {
-        name = "draculass coat";
-        desc = "A dress inspired by the ancient \"Victorian\" era.";
+        name = Tt.obj_item_clothing_under_costume_draculass.Text;
+        desc = Tt.obj_item_clothing_under_costume_draculass__desc.Text;
         icon_state = "draculass";
         inhand_icon_state = null;
         body_parts_covered = 387;
@@ -3949,8 +3950,8 @@ public partial class obj_item_clothing_under_costume_drfreeze : obj_item_clothin
     // tg: code/modules/clothing/under/costume.dm:262
     public obj_item_clothing_under_costume_drfreeze()
     {
-        name = "doctor freeze's jumpsuit";
-        desc = "A modified scientist jumpsuit to look extra cool.";
+        name = Tt.obj_item_clothing_under_costume_drfreeze.Text;
+        desc = Tt.obj_item_clothing_under_costume_drfreeze__desc.Text;
         icon_state = "drfreeze";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -3964,8 +3965,8 @@ public partial class obj_item_clothing_under_costume_lobster : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:269
     public obj_item_clothing_under_costume_lobster()
     {
-        name = "foam lobster suit";
-        desc = "Who beheaded the college mascot?";
+        name = Tt.obj_item_clothing_under_costume_lobster.Text;
+        desc = Tt.obj_item_clothing_under_costume_lobster__desc.Text;
         icon_state = "lobster";
         inhand_icon_state = null;
         female_sprite_flags = 0;
@@ -3980,8 +3981,8 @@ public partial class obj_item_clothing_under_costume_gondola : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:277
     public obj_item_clothing_under_costume_gondola()
     {
-        name = "gondola hide suit";
-        desc = "Now you're cooking.";
+        name = Tt.obj_item_clothing_under_costume_gondola.Text;
+        desc = Tt.obj_item_clothing_under_costume_gondola__desc.Text;
         icon_state = "gondola";
         inhand_icon_state = "lb_suit";
         can_adjust = 0;
@@ -3995,8 +3996,8 @@ public partial class obj_item_clothing_under_costume_skeleton : obj_item_clothin
     // tg: code/modules/clothing/under/costume.dm:284
     public obj_item_clothing_under_costume_skeleton()
     {
-        name = "skeleton jumpsuit";
-        desc = "A black jumpsuit with a white bone pattern printed on it. Spooky!";
+        name = Tt.obj_item_clothing_under_costume_skeleton.Text;
+        desc = Tt.obj_item_clothing_under_costume_skeleton__desc.Text;
         icon_state = "skeleton";
         inhand_icon_state = null;
         body_parts_covered = 411;
@@ -4013,8 +4014,8 @@ public partial class obj_item_clothing_under_costume_mech_suit
     // tg: code/modules/clothing/under/costume.dm:330
     public obj_item_clothing_under_costume_mech_suit()
     {
-        name = "mech pilot's suit";
-        desc = "A mech pilot's suit. Might make your butt look big. Alt-click to reskin.";
+        name = Tt.obj_item_clothing_under_costume_mech_suit.Text;
+        desc = Tt.obj_item_clothing_under_costume_mech_suit__desc.Text;
         icon_state = "explorer_mech_suit";
         inhand_icon_state = null;
         body_parts_covered = 2043;
@@ -4031,8 +4032,8 @@ public partial class obj_item_clothing_under_costume_russian_officer : obj_item_
     // tg: code/modules/clothing/under/costume.dm:343
     public obj_item_clothing_under_costume_russian_officer()
     {
-        name = Dm.text("\\improper Russian officer's uniform");
-        desc = "The latest in fashionable russian outfits.";
+        name = Tt.obj_item_clothing_under_costume_russian_officer.Text;
+        desc = Tt.obj_item_clothing_under_costume_russian_officer__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/security.dmi");
         icon_state = "hostanclothes";
         inhand_icon_state = null;
@@ -4078,8 +4079,8 @@ public partial class obj_item_clothing_under_costume_buttondown_slacks : obj_ite
     // tg: code/modules/clothing/under/costume.dm:373
     public obj_item_clothing_under_costume_buttondown_slacks()
     {
-        name = "button-down shirt with slacks";
-        desc = "A fancy button-down shirt with slacks.";
+        name = Tt.obj_item_clothing_under_costume_buttondown_slacks.Text;
+        desc = Tt.obj_item_clothing_under_costume_buttondown_slacks__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/costume.dmi");
         icon_state = "/obj/item/clothing/under/costume/buttondown/slacks";
         post_init_icon_state = "buttondown_slacks";
@@ -4121,8 +4122,8 @@ public partial class obj_item_clothing_under_costume_buttondown_shorts : obj_ite
     // tg: code/modules/clothing/under/costume.dm:388
     public obj_item_clothing_under_costume_buttondown_shorts()
     {
-        name = "button-down shirt with shorts";
-        desc = "A fancy button-down shirt with shorts.";
+        name = Tt.obj_item_clothing_under_costume_buttondown_shorts.Text;
+        desc = Tt.obj_item_clothing_under_costume_buttondown_shorts__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/costume.dmi");
         icon_state = "/obj/item/clothing/under/costume/buttondown/shorts";
         post_init_icon_state = "buttondown_shorts";
@@ -4140,8 +4141,8 @@ public partial class obj_item_clothing_under_costume_buttondown_skirt : obj_item
     // tg: code/modules/clothing/under/costume.dm:399
     public obj_item_clothing_under_costume_buttondown_skirt()
     {
-        name = "button-down shirt with skirt";
-        desc = "A fancy button-down shirt with skirt.";
+        name = Tt.obj_item_clothing_under_costume_buttondown_skirt.Text;
+        desc = Tt.obj_item_clothing_under_costume_buttondown_skirt__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/costume.dmi");
         icon_state = "/obj/item/clothing/under/costume/buttondown/skirt";
         post_init_icon_state = "buttondown_skirt";
@@ -4175,8 +4176,8 @@ public partial class obj_item_clothing_under_costume_jackbros : obj_item_clothin
     // tg: code/modules/clothing/under/costume.dm:418
     public obj_item_clothing_under_costume_jackbros()
     {
-        name = "jack bros outfit";
-        desc = "For when it's time to hee some hos.";
+        name = Tt.obj_item_clothing_under_costume_jackbros.Text;
+        desc = Tt.obj_item_clothing_under_costume_jackbros__desc.Text;
         icon_state = "JackFrostUniform";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4190,7 +4191,7 @@ public partial class obj_item_clothing_under_costume_deckers : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:425
     public obj_item_clothing_under_costume_deckers()
     {
-        name = "deckers outfit";
+        name = Tt.obj_item_clothing_under_costume_deckers.Text;
         icon_state = "decker_jumpsuit";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4204,7 +4205,7 @@ public partial class obj_item_clothing_under_costume_football_suit : obj_item_cl
     // tg: code/modules/clothing/under/costume.dm:431
     public obj_item_clothing_under_costume_football_suit()
     {
-        name = "football uniform";
+        name = Tt.obj_item_clothing_under_costume_football_suit.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/costume.dmi");
         icon_state = "/obj/item/clothing/under/costume/football_suit";
         post_init_icon_state = "football_suit";
@@ -4223,8 +4224,8 @@ public partial class obj_item_clothing_under_costume_swagoutfit : obj_item_cloth
     // tg: code/modules/clothing/under/costume.dm:442
     public obj_item_clothing_under_costume_swagoutfit()
     {
-        name = "Swag outfit";
-        desc = "Why don't you go secure some bitches?";
+        name = Tt.obj_item_clothing_under_costume_swagoutfit.Text;
+        desc = Tt.obj_item_clothing_under_costume_swagoutfit__desc.Text;
         icon_state = "SwagOutfit";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4239,8 +4240,8 @@ public partial class obj_item_clothing_under_costume_referee : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:450
     public obj_item_clothing_under_costume_referee()
     {
-        name = "referee uniform";
-        desc = "A standard black and white striped uniform to signal authority.";
+        name = Tt.obj_item_clothing_under_costume_referee.Text;
+        desc = Tt.obj_item_clothing_under_costume_referee__desc.Text;
         icon_state = "referee";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4254,8 +4255,8 @@ public partial class obj_item_clothing_under_costume_joker : obj_item_clothing_u
     // tg: code/modules/clothing/under/costume.dm:457
     public obj_item_clothing_under_costume_joker()
     {
-        name = "comedian suit";
-        desc = "The worst part of having a mental illness is people expect you to behave as if you don't.";
+        name = Tt.obj_item_clothing_under_costume_joker.Text;
+        desc = Tt.obj_item_clothing_under_costume_joker__desc.Text;
         icon_state = "joker";
         can_adjust = 0;
     }
@@ -4268,7 +4269,7 @@ public partial class obj_item_clothing_under_costume_yuri : obj_item_clothing_un
     // tg: code/modules/clothing/under/costume.dm:463
     public obj_item_clothing_under_costume_yuri()
     {
-        name = "yuri initiate jumpsuit";
+        name = Tt.obj_item_clothing_under_costume_yuri.Text;
         icon_state = "yuri_uniform";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4282,8 +4283,8 @@ public partial class obj_item_clothing_under_costume_dutch : obj_item_clothing_u
     // tg: code/modules/clothing/under/costume.dm:469
     public obj_item_clothing_under_costume_dutch()
     {
-        name = "dutch's suit";
-        desc = "You can feel a <b>god damn plan</b> coming on.";
+        name = Tt.obj_item_clothing_under_costume_dutch.Text;
+        desc = Tt.obj_item_clothing_under_costume_dutch__desc.Text;
         icon_state = "DutchUniform";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4297,7 +4298,7 @@ public partial class obj_item_clothing_under_costume_dutch_syndicate : obj_item_
     // tg: code/modules/clothing/under/costume.dm:477
     public obj_item_clothing_under_costume_dutch_syndicate()
     {
-        desc = "You can feel a <b>god damn plan</b> coming on, and the armor lining in this suit'll do wonders in makin' it work.";
+        desc = Tt.obj_item_clothing_under_costume_dutch_syndicate__desc.Text;
         armor_type = typeof(datum_armor_clothing_under_syndicate);
     }
 }
@@ -4309,7 +4310,7 @@ public partial class obj_item_clothing_under_costume_osi : obj_item_clothing_und
     // tg: code/modules/clothing/under/costume.dm:481
     public obj_item_clothing_under_costume_osi()
     {
-        name = "O.S.I. jumpsuit";
+        name = Tt.obj_item_clothing_under_costume_osi.Text;
         icon_state = "osi_jumpsuit";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4323,7 +4324,7 @@ public partial class obj_item_clothing_under_costume_tmc : obj_item_clothing_und
     // tg: code/modules/clothing/under/costume.dm:487
     public obj_item_clothing_under_costume_tmc()
     {
-        name = "Lost MC clothing";
+        name = Tt.obj_item_clothing_under_costume_tmc.Text;
         icon_state = "tmc_jumpsuit";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4337,8 +4338,8 @@ public partial class obj_item_clothing_under_costume_gi
     // tg: code/modules/clothing/under/costume.dm:493
     public obj_item_clothing_under_costume_gi()
     {
-        name = "martial gi";
-        desc = "Assistant, nukie, whatever. You can beat anyone; it's called hard work!";
+        name = Tt.obj_item_clothing_under_costume_gi.Text;
+        desc = Tt.obj_item_clothing_under_costume_gi__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/costume.dmi");
         icon_state = "/obj/item/clothing/under/costume/gi";
         post_init_icon_state = "martial_arts_gi";
@@ -4360,8 +4361,8 @@ public partial class obj_item_clothing_under_costume_gi_goku : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:513
     public obj_item_clothing_under_costume_gi_goku()
     {
-        name = "sacred gi";
-        desc = "Created by a man who touched the hearts and lives of many.";
+        name = Tt.obj_item_clothing_under_costume_gi_goku.Text;
+        desc = Tt.obj_item_clothing_under_costume_gi_goku__desc.Text;
         icon_state = "/obj/item/clothing/under/costume/gi/goku";
         post_init_icon_state = "martial_arts_gi_goku";
         greyscale_colors = "#f89925#3e6dd7";
@@ -4375,8 +4376,8 @@ public partial class obj_item_clothing_under_costume_traditional : obj_item_clot
     // tg: code/modules/clothing/under/costume.dm:520
     public obj_item_clothing_under_costume_traditional()
     {
-        name = "traditional suit";
-        desc = "A full, vibrantly coloured suit. Likely with traditional purposes. Maybe the colours represent a family, clan, or rank, who knows.";
+        name = Tt.obj_item_clothing_under_costume_traditional.Text;
+        desc = Tt.obj_item_clothing_under_costume_traditional__desc.Text;
         icon_state = "tradition";
         inhand_icon_state = null;
         female_sprite_flags = 0;
@@ -4391,8 +4392,8 @@ public partial class obj_item_clothing_under_costume_loincloth : obj_item_clothi
     // tg: code/modules/clothing/under/costume.dm:528
     public obj_item_clothing_under_costume_loincloth()
     {
-        name = "leather loincloth";
-        desc = "Just a piece of leather to cover private areas. Itchy to the touch. Whoever made this must have been desperate, or savage.";
+        name = Tt.obj_item_clothing_under_costume_loincloth.Text;
+        desc = Tt.obj_item_clothing_under_costume_loincloth__desc.Text;
         icon_state = "loincloth";
         inhand_icon_state = null;
         body_parts_covered = 2;
@@ -4409,8 +4410,8 @@ public partial class obj_item_clothing_under_costume_henchmen : obj_item_clothin
     // tg: code/modules/clothing/under/costume.dm:538
     public obj_item_clothing_under_costume_henchmen()
     {
-        name = "henchmen jumpsuit";
-        desc = "A very gaudy jumpsuit for a proper Henchman. Guild regulations, you understand.";
+        name = Tt.obj_item_clothing_under_costume_henchmen.Text;
+        desc = Tt.obj_item_clothing_under_costume_henchmen__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/syndicate.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/syndicate.dmi");
         icon_state = "henchmen";
@@ -4428,8 +4429,8 @@ public partial class obj_item_clothing_under_costume_gamberson : obj_item_clothi
     // tg: code/modules/clothing/under/costume.dm:549
     public obj_item_clothing_under_costume_gamberson()
     {
-        name = "re-enactor's gambeson";
-        desc = "A colorful set of clothes made to look like a medieval gambeson.";
+        name = Tt.obj_item_clothing_under_costume_gamberson.Text;
+        desc = Tt.obj_item_clothing_under_costume_gamberson__desc.Text;
         icon_state = "gamberson";
         inhand_icon_state = null;
         female_sprite_flags = 0;
@@ -4444,8 +4445,8 @@ public partial class obj_item_clothing_under_costume_gamberson_military : obj_it
     // tg: code/modules/clothing/under/costume.dm:557
     public obj_item_clothing_under_costume_gamberson_military()
     {
-        name = "swordsman's gambeson";
-        desc = "A padded medieval gambeson. Has enough woolen layers to dull a strike from any small weapon.";
+        name = Tt.obj_item_clothing_under_costume_gamberson_military.Text;
+        desc = Tt.obj_item_clothing_under_costume_gamberson_military__desc.Text;
         armor_type = typeof(datum_armor_clothing_under_rank_security);
         has_sensor = 0;
     }
@@ -4458,8 +4459,8 @@ public partial class obj_item_clothing_under_costume_captain : obj_item_clothing
     // tg: code/modules/clothing/under/costume.dm:563
     public obj_item_clothing_under_costume_captain()
     {
-        name = "captain's suit";
-        desc = "A green suit and yellow necktie. Exemplifies authority.";
+        name = Tt.obj_item_clothing_under_costume_captain.Text;
+        desc = Tt.obj_item_clothing_under_costume_captain__desc.Text;
         icon_state = "green_suit";
         inhand_icon_state = "dg_suit";
         can_adjust = 0;
@@ -4473,8 +4474,8 @@ public partial class obj_item_clothing_under_costume_captain_skirt : obj_item_cl
     // tg: code/modules/clothing/under/costume.dm:570
     public obj_item_clothing_under_costume_captain_skirt()
     {
-        name = "green suitskirt";
-        desc = "A green suitskirt and yellow necktie. Exemplifies authority.";
+        name = Tt.obj_item_clothing_under_costume_captain_skirt.Text;
+        desc = Tt.obj_item_clothing_under_costume_captain_skirt__desc.Text;
         icon_state = "green_suit_skirt";
         inhand_icon_state = "dg_suit";
         body_parts_covered = 387;
@@ -4492,8 +4493,8 @@ public partial class obj_item_clothing_under_costume_head_of_personnel : obj_ite
     // tg: code/modules/clothing/under/costume.dm:581
     public obj_item_clothing_under_costume_head_of_personnel()
     {
-        name = "head of personnel's suit";
-        desc = "A teal suit and yellow necktie. An authoritative yet tacky ensemble.";
+        name = Tt.obj_item_clothing_under_costume_head_of_personnel.Text;
+        desc = Tt.obj_item_clothing_under_costume_head_of_personnel__desc.Text;
         icon_state = "teal_suit";
         inhand_icon_state = "g_suit";
         can_adjust = 0;
@@ -4507,8 +4508,8 @@ public partial class obj_item_clothing_under_costume_head_of_personnel_skirt : o
     // tg: code/modules/clothing/under/costume.dm:588
     public obj_item_clothing_under_costume_head_of_personnel_skirt()
     {
-        name = "teal suitskirt";
-        desc = "A teal suitskirt and yellow necktie. An authoritative yet tacky ensemble.";
+        name = Tt.obj_item_clothing_under_costume_head_of_personnel_skirt.Text;
+        desc = Tt.obj_item_clothing_under_costume_head_of_personnel_skirt__desc.Text;
         icon_state = "teal_suit_skirt";
         inhand_icon_state = "g_suit";
         body_parts_covered = 387;
@@ -4526,8 +4527,8 @@ public partial class obj_item_clothing_under_ethereal_tunic
     // tg: code/modules/clothing/under/ethereal.dm:2
     public obj_item_clothing_under_ethereal_tunic()
     {
-        name = "ethereal tunic";
-        desc = "A simple sleeveless tunic worn over an undersuit, it glows in the dark!";
+        name = Tt.obj_item_clothing_under_ethereal_tunic.Text;
+        desc = Tt.obj_item_clothing_under_ethereal_tunic__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/ethereal.dmi");
         icon_state = "/obj/item/clothing/under/ethereal_tunic";
@@ -4547,8 +4548,8 @@ public partial class obj_item_clothing_under_ethereal_tunic_trailwarden
     // tg: code/modules/clothing/under/ethereal.dm:28
     public obj_item_clothing_under_ethereal_tunic_trailwarden()
     {
-        name = "trailwarden tunic";
-        desc = "Farmers and pilgrims would commonly find their clothes permanently stained from years of wading through the mud and bioluminescent flora of Sprout, eventually it became customary to dye clothes to replicate this effect purposefully.";
+        name = Tt.obj_item_clothing_under_ethereal_tunic_trailwarden.Text;
+        desc = Tt.obj_item_clothing_under_ethereal_tunic_trailwarden__desc.Text;
         icon_state = "/obj/item/clothing/under/ethereal_tunic/trailwarden";
         greyscale_colors = "#32a87d";
     }
@@ -4574,8 +4575,8 @@ public partial class obj_item_clothing_under_misc_pj : obj_item_clothing_under_m
     // tg: code/modules/clothing/under/miscellaneous.dm:7
     public obj_item_clothing_under_misc_pj()
     {
-        name = Dm.text("\\improper PJs");
-        desc = "A comfy set of sleepwear, for taking naps or being lazy instead of working.";
+        name = Tt.obj_item_clothing_under_misc_pj.Text;
+        desc = Tt.obj_item_clothing_under_misc_pj__desc.Text;
         can_adjust = 0;
         inhand_icon_state = "w_suit";
     }
@@ -4610,8 +4611,8 @@ public partial class obj_item_clothing_under_misc_patriotsuit : obj_item_clothin
     // tg: code/modules/clothing/under/miscellaneous.dm:19
     public obj_item_clothing_under_misc_patriotsuit()
     {
-        name = "patriotic suit";
-        desc = "Motorcycle not included.";
+        name = Tt.obj_item_clothing_under_misc_patriotsuit.Text;
+        desc = Tt.obj_item_clothing_under_misc_patriotsuit__desc.Text;
         icon_state = "ek";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4625,8 +4626,8 @@ public partial class obj_item_clothing_under_misc_mailman : obj_item_clothing_un
     // tg: code/modules/clothing/under/miscellaneous.dm:26
     public obj_item_clothing_under_misc_mailman()
     {
-        name = "mailman's jumpsuit";
-        desc = "<i>'Special delivery!'</i>";
+        name = Tt.obj_item_clothing_under_misc_mailman.Text;
+        desc = Tt.obj_item_clothing_under_misc_mailman__desc.Text;
         icon_state = "mailman";
         inhand_icon_state = "b_suit";
         custom_premium_price = 50;
@@ -4647,8 +4648,8 @@ public partial class obj_item_clothing_under_misc_psyche
     // tg: code/modules/clothing/under/miscellaneous.dm:34
     public obj_item_clothing_under_misc_psyche()
     {
-        name = "psychedelic jumpsuit";
-        desc = "Groovy!";
+        name = Tt.obj_item_clothing_under_misc_psyche.Text;
+        desc = Tt.obj_item_clothing_under_misc_psyche__desc.Text;
         icon_state = "psyche";
         inhand_icon_state = "p_suit";
     }
@@ -4661,8 +4662,8 @@ public partial class obj_item_clothing_under_misc_vice_officer : obj_item_clothi
     // tg: code/modules/clothing/under/miscellaneous.dm:43
     public obj_item_clothing_under_misc_vice_officer()
     {
-        name = "vice officer's jumpsuit";
-        desc = "It's the standard issue pretty-boy outfit, as seen on Holo-Vision.";
+        name = Tt.obj_item_clothing_under_misc_vice_officer.Text;
+        desc = Tt.obj_item_clothing_under_misc_vice_officer__desc.Text;
         icon_state = "vice";
         inhand_icon_state = "gy_suit";
         can_adjust = 0;
@@ -4676,12 +4677,12 @@ public partial class obj_item_clothing_under_misc_adminsuit
     // tg: code/modules/clothing/under/miscellaneous.dm:50
     public obj_item_clothing_under_misc_adminsuit()
     {
-        name = "administrative cybernetic jumpsuit";
+        name = Tt.obj_item_clothing_under_misc_adminsuit.Text;
         icon = Dm.resource("icons/obj/clothing/under/syndicate.dmi");
         icon_state = "syndicate";
         inhand_icon_state = "bl_suit";
         worn_icon = Dm.resource("icons/mob/clothing/under/syndicate.dmi");
-        desc = "A cybernetically enhanced jumpsuit used for administrative duties.";
+        desc = Tt.obj_item_clothing_under_misc_adminsuit__desc.Text;
         body_parts_covered = 2043;
         armor_type = typeof(datum_armor_clothing_under_adminsuit);
         cold_protection = 2043;
@@ -4700,8 +4701,8 @@ public partial class obj_item_clothing_under_misc_burial : obj_item_clothing_und
     // tg: code/modules/clothing/under/miscellaneous.dm:81
     public obj_item_clothing_under_misc_burial()
     {
-        name = "burial garments";
-        desc = "Traditional burial garments from the early 22nd century.";
+        name = Tt.obj_item_clothing_under_misc_burial.Text;
+        desc = Tt.obj_item_clothing_under_misc_burial__desc.Text;
         icon_state = "burial";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4716,8 +4717,8 @@ public partial class obj_item_clothing_under_misc_overalls : obj_item_clothing_u
     // tg: code/modules/clothing/under/miscellaneous.dm:89
     public obj_item_clothing_under_misc_overalls()
     {
-        name = "laborer's overalls";
-        desc = "A set of durable overalls for getting the job done.";
+        name = Tt.obj_item_clothing_under_misc_overalls.Text;
+        desc = Tt.obj_item_clothing_under_misc_overalls__desc.Text;
         icon_state = "overalls";
         inhand_icon_state = "lb_suit";
         can_adjust = 0;
@@ -4732,8 +4733,8 @@ public partial class obj_item_clothing_under_misc_assistantformal : obj_item_clo
     // tg: code/modules/clothing/under/miscellaneous.dm:97
     public obj_item_clothing_under_misc_assistantformal()
     {
-        name = "assistant's formal uniform";
-        desc = "An assistant's formal-wear. Why an assistant needs formal-wear is still unknown.";
+        name = Tt.obj_item_clothing_under_misc_assistantformal.Text;
+        desc = Tt.obj_item_clothing_under_misc_assistantformal__desc.Text;
         icon_state = "assistant_formal";
         inhand_icon_state = "gy_suit";
         can_adjust = 0;
@@ -4747,8 +4748,8 @@ public partial class obj_item_clothing_under_misc_durathread : obj_item_clothing
     // tg: code/modules/clothing/under/miscellaneous.dm:104
     public obj_item_clothing_under_misc_durathread()
     {
-        name = "durathread jumpsuit";
-        desc = "A jumpsuit made from durathread, its resilient fibres provide some protection to the wearer.";
+        name = Tt.obj_item_clothing_under_misc_durathread.Text;
+        desc = Tt.obj_item_clothing_under_misc_durathread__desc.Text;
         icon_state = "durathread";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4763,8 +4764,8 @@ public partial class obj_item_clothing_under_misc_bouncer : obj_item_clothing_un
     // tg: code/modules/clothing/under/miscellaneous.dm:120
     public obj_item_clothing_under_misc_bouncer()
     {
-        name = "bouncer uniform";
-        desc = "A uniform made from a little bit more resistant fibers, makes you seem like a cool guy.";
+        name = Tt.obj_item_clothing_under_misc_bouncer.Text;
+        desc = Tt.obj_item_clothing_under_misc_bouncer__desc.Text;
         icon_state = "bouncer";
         inhand_icon_state = null;
         can_adjust = 0;
@@ -4779,8 +4780,8 @@ public partial class obj_item_clothing_under_misc_coordinator : obj_item_clothin
     // tg: code/modules/clothing/under/miscellaneous.dm:133
     public obj_item_clothing_under_misc_coordinator()
     {
-        name = "coordinator jumpsuit";
-        desc = "A jumpsuit made by party people, from party people, for party people.";
+        name = Tt.obj_item_clothing_under_misc_coordinator.Text;
+        desc = Tt.obj_item_clothing_under_misc_coordinator__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/captain.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/captain.dmi");
         icon_state = "captain_parade";
@@ -4796,8 +4797,8 @@ public partial class obj_item_clothing_under_misc_syndicate_souvenir : obj_item_
     // tg: code/modules/clothing/under/miscellaneous.dm:142
     public obj_item_clothing_under_misc_syndicate_souvenir()
     {
-        name = "syndicate souvenir tee";
-        desc = "I got kidnapped by a Syndicate operative and all I got was this lousy t-shirt!";
+        name = Tt.obj_item_clothing_under_misc_syndicate_souvenir.Text;
+        desc = Tt.obj_item_clothing_under_misc_syndicate_souvenir__desc.Text;
         icon = Dm.resource("icons/obj/clothing/under/syndicate_souvenir.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/syndicate_souvenir.dmi");
         icon_state = "syndicate_souvenir";
@@ -4816,8 +4817,8 @@ public partial class obj_item_clothing_under_shorts : obj_item_clothing_under
     // tg: code/modules/clothing/under/shorts.dm:2
     public obj_item_clothing_under_shorts()
     {
-        name = "shorts";
-        desc = "A pair of comfy shorts.";
+        name = Tt.obj_item_clothing_under_shorts.Text;
+        desc = Tt.obj_item_clothing_under_shorts__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/shorts";
         post_init_icon_state = "shorts";
@@ -4848,8 +4849,8 @@ public partial class obj_item_clothing_under_shorts_jeanshorts : obj_item_clothi
     // tg: code/modules/clothing/under/shorts.dm:20
     public obj_item_clothing_under_shorts_jeanshorts()
     {
-        name = "jean shorts";
-        desc = "A nondescript pair of tough jean shorts.";
+        name = Tt.obj_item_clothing_under_shorts_jeanshorts.Text;
+        desc = Tt.obj_item_clothing_under_shorts_jeanshorts__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/shorts/jeanshorts";
         post_init_icon_state = "jeanshorts";
@@ -4866,8 +4867,8 @@ public partial class obj_item_clothing_under_shorts_red : obj_item_clothing_unde
     // tg: code/modules/clothing/under/shorts.dm:30
     public obj_item_clothing_under_shorts_red()
     {
-        name = "athletic shorts";
-        desc = "95% Polyester, 5% Spandex!";
+        name = Tt.obj_item_clothing_under_shorts_red.Text;
+        desc = Tt.obj_item_clothing_under_shorts_red__desc.Text;
         icon_state = "/obj/item/clothing/under/shorts/red";
         greyscale_colors = "#E43F3F#A81818#A81818";
     }
@@ -4880,8 +4881,8 @@ public partial class obj_item_clothing_under_shorts_green : obj_item_clothing_un
     // tg: code/modules/clothing/under/shorts.dm:36
     public obj_item_clothing_under_shorts_green()
     {
-        name = "athletic shorts";
-        desc = "95% Polyester, 5% Spandex!";
+        name = Tt.obj_item_clothing_under_shorts_green.Text;
+        desc = Tt.obj_item_clothing_under_shorts_green__desc.Text;
         icon_state = "/obj/item/clothing/under/shorts/green";
         greyscale_colors = "#68E43F#3CA818#3CA818";
     }
@@ -4894,8 +4895,8 @@ public partial class obj_item_clothing_under_shorts_blue : obj_item_clothing_und
     // tg: code/modules/clothing/under/shorts.dm:42
     public obj_item_clothing_under_shorts_blue()
     {
-        name = "athletic shorts";
-        desc = "95% Polyester, 5% Spandex!";
+        name = Tt.obj_item_clothing_under_shorts_blue.Text;
+        desc = Tt.obj_item_clothing_under_shorts_blue__desc.Text;
         icon_state = "/obj/item/clothing/under/shorts/blue";
         greyscale_colors = "#3F68E4#183CA8#183CA8";
     }
@@ -4908,8 +4909,8 @@ public partial class obj_item_clothing_under_shorts_black : obj_item_clothing_un
     // tg: code/modules/clothing/under/shorts.dm:48
     public obj_item_clothing_under_shorts_black()
     {
-        name = "athletic shorts";
-        desc = "95% Polyester, 5% Spandex!";
+        name = Tt.obj_item_clothing_under_shorts_black.Text;
+        desc = Tt.obj_item_clothing_under_shorts_black__desc.Text;
         icon_state = "/obj/item/clothing/under/shorts/black";
         greyscale_colors = "#606060#353535#353535";
     }
@@ -4922,8 +4923,8 @@ public partial class obj_item_clothing_under_shorts_grey : obj_item_clothing_und
     // tg: code/modules/clothing/under/shorts.dm:54
     public obj_item_clothing_under_shorts_grey()
     {
-        name = "athletic shorts";
-        desc = "95% Polyester, 5% Spandex!";
+        name = Tt.obj_item_clothing_under_shorts_grey.Text;
+        desc = Tt.obj_item_clothing_under_shorts_grey__desc.Text;
         icon_state = "/obj/item/clothing/under/shorts/grey";
         greyscale_colors = "#EFEFEF#B2B2B2#B2B2B2";
     }
@@ -4936,8 +4937,8 @@ public partial class obj_item_clothing_under_shorts_purple : obj_item_clothing_u
     // tg: code/modules/clothing/under/shorts.dm:60
     public obj_item_clothing_under_shorts_purple()
     {
-        name = "athletic shorts";
-        desc = "95% Polyester, 5% Spandex!";
+        name = Tt.obj_item_clothing_under_shorts_purple.Text;
+        desc = Tt.obj_item_clothing_under_shorts_purple__desc.Text;
         icon_state = "/obj/item/clothing/under/shorts/purple";
         greyscale_colors = "#B847FF#8F36C6#8F36C6";
     }
@@ -4967,8 +4968,8 @@ public partial class obj_item_clothing_under_dress_striped
     // tg: code/modules/clothing/under/skirt_dress.dm:16
     public obj_item_clothing_under_dress_striped()
     {
-        name = "striped dress";
-        desc = "Fashion in space.";
+        name = Tt.obj_item_clothing_under_dress_striped.Text;
+        desc = Tt.obj_item_clothing_under_dress_striped__desc.Text;
         inhand_icon_state = null;
         female_sprite_flags = 1;
         icon = Dm.resource("icons/map_icons/clothing/under/dress.dmi");
@@ -4988,8 +4989,8 @@ public partial class obj_item_clothing_under_dress_sailor : obj_item_clothing_un
     // tg: code/modules/clothing/under/skirt_dress.dm:29
     public obj_item_clothing_under_dress_sailor()
     {
-        name = "sailor dress";
-        desc = "Formal wear for a leading lady.";
+        name = Tt.obj_item_clothing_under_dress_sailor.Text;
+        desc = Tt.obj_item_clothing_under_dress_sailor__desc.Text;
         alternate_worn_layer = 14.1f;
         icon = Dm.resource("icons/map_icons/clothing/under/dress.dmi");
         icon_state = "/obj/item/clothing/under/dress/sailor";
@@ -5009,8 +5010,8 @@ public partial class obj_item_clothing_under_dress_wedding_dress
     // tg: code/modules/clothing/under/skirt_dress.dm:42
     public obj_item_clothing_under_dress_wedding_dress()
     {
-        name = "wedding dress";
-        desc = "A luxurious gown for once-in-a-lifetime occasions.";
+        name = Tt.obj_item_clothing_under_dress_wedding_dress.Text;
+        desc = Tt.obj_item_clothing_under_dress_wedding_dress__desc.Text;
         icon_state = "wedding_dress";
         alternate_worn_layer = 14.1f;
         inhand_icon_state = null;
@@ -5026,8 +5027,8 @@ public partial class obj_item_clothing_under_dress_eveninggown
     // tg: code/modules/clothing/under/skirt_dress.dm:55
     public obj_item_clothing_under_dress_eveninggown()
     {
-        name = "evening gown";
-        desc = "Fancy dress for space bar singers.";
+        name = Tt.obj_item_clothing_under_dress_eveninggown.Text;
+        desc = Tt.obj_item_clothing_under_dress_eveninggown__desc.Text;
         alternate_worn_layer = 14.1f;
         inhand_icon_state = null;
         icon = Dm.resource("icons/map_icons/clothing/under/dress.dmi");
@@ -5047,8 +5048,8 @@ public partial class obj_item_clothing_under_dress_skirt : obj_item_clothing_und
     // tg: code/modules/clothing/under/skirt_dress.dm:72
     public obj_item_clothing_under_dress_skirt()
     {
-        name = "cardigan skirt";
-        desc = "A nice skirt with a cute cardigan, very fancy!";
+        name = Tt.obj_item_clothing_under_dress_skirt.Text;
+        desc = Tt.obj_item_clothing_under_dress_skirt__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/dress.dmi");
         icon_state = "/obj/item/clothing/under/dress/skirt";
         post_init_icon_state = "cardiganskirt";
@@ -5067,8 +5068,8 @@ public partial class obj_item_clothing_under_dress_skirt_plaid : obj_item_clothi
     // tg: code/modules/clothing/under/skirt_dress.dm:84
     public obj_item_clothing_under_dress_skirt_plaid()
     {
-        name = "plaid skirt";
-        desc = "A preppy plaid skirt with a white blouse.";
+        name = Tt.obj_item_clothing_under_dress_skirt_plaid.Text;
+        desc = Tt.obj_item_clothing_under_dress_skirt_plaid__desc.Text;
         icon_state = "/obj/item/clothing/under/dress/skirt/plaid";
         post_init_icon_state = "plaidskirt";
         can_adjust = 1;
@@ -5088,8 +5089,8 @@ public partial class obj_item_clothing_under_dress_skirt_turtleskirt : obj_item_
     // tg: code/modules/clothing/under/skirt_dress.dm:97
     public obj_item_clothing_under_dress_skirt_turtleskirt()
     {
-        name = "turtleneck skirt";
-        desc = "A casual turtleneck skirt.";
+        name = Tt.obj_item_clothing_under_dress_skirt_turtleskirt.Text;
+        desc = Tt.obj_item_clothing_under_dress_skirt_turtleskirt__desc.Text;
         custom_price = 50;
         greyscale_colors = "#cc0000#5f5f5f";
         icon = Dm.resource("icons/map_icons/clothing/under/dress.dmi");
@@ -5108,8 +5109,8 @@ public partial class obj_item_clothing_under_dress_tango : obj_item_clothing_und
     // tg: code/modules/clothing/under/skirt_dress.dm:109
     public obj_item_clothing_under_dress_tango()
     {
-        name = "tango dress";
-        desc = "Filled with Latin fire.";
+        name = Tt.obj_item_clothing_under_dress_tango.Text;
+        desc = Tt.obj_item_clothing_under_dress_tango__desc.Text;
         alternate_worn_layer = 14.1f;
         custom_price = 50;
         greyscale_colors = "#ff0000#1c1c1c";
@@ -5129,8 +5130,8 @@ public partial class obj_item_clothing_under_dress_sundress : obj_item_clothing_
     // tg: code/modules/clothing/under/skirt_dress.dm:122
     public obj_item_clothing_under_dress_sundress()
     {
-        name = "sundress";
-        desc = "Makes you want to frolic in a field of daisies.";
+        name = Tt.obj_item_clothing_under_dress_sundress.Text;
+        desc = Tt.obj_item_clothing_under_dress_sundress__desc.Text;
         custom_price = 50;
         greyscale_colors = "#FFE60F#9194A5#1F243C";
         icon = Dm.resource("icons/map_icons/clothing/under/dress.dmi");
@@ -5164,8 +5165,8 @@ public partial class obj_item_clothing_under_suit_red : obj_item_clothing_under_
     // tg: code/modules/clothing/under/suits.dm:9
     public obj_item_clothing_under_suit_red()
     {
-        name = "red suit";
-        desc = "A red suit and blue tie. Somewhat formal.";
+        name = Tt.obj_item_clothing_under_suit_red.Text;
+        desc = Tt.obj_item_clothing_under_suit_red__desc.Text;
         icon_state = "red_suit";
         inhand_icon_state = "r_suit";
     }
@@ -5178,8 +5179,8 @@ public partial class obj_item_clothing_under_suit_charcoal : obj_item_clothing_u
     // tg: code/modules/clothing/under/suits.dm:15
     public obj_item_clothing_under_suit_charcoal()
     {
-        name = "charcoal suit";
-        desc = "A charcoal suit and red tie. Very professional.";
+        name = Tt.obj_item_clothing_under_suit_charcoal.Text;
+        desc = Tt.obj_item_clothing_under_suit_charcoal__desc.Text;
         icon_state = "charcoal_suit";
     }
 }
@@ -5191,8 +5192,8 @@ public partial class obj_item_clothing_under_suit_navy : obj_item_clothing_under
     // tg: code/modules/clothing/under/suits.dm:20
     public obj_item_clothing_under_suit_navy()
     {
-        name = "navy suit";
-        desc = "A navy suit and red tie, intended for the station's finest.";
+        name = Tt.obj_item_clothing_under_suit_navy.Text;
+        desc = Tt.obj_item_clothing_under_suit_navy__desc.Text;
         icon_state = "navy_suit";
     }
 }
@@ -5204,8 +5205,8 @@ public partial class obj_item_clothing_under_suit_burgundy : obj_item_clothing_u
     // tg: code/modules/clothing/under/suits.dm:25
     public obj_item_clothing_under_suit_burgundy()
     {
-        name = "burgundy suit";
-        desc = "A burgundy suit and black tie. Somewhat formal.";
+        name = Tt.obj_item_clothing_under_suit_burgundy.Text;
+        desc = Tt.obj_item_clothing_under_suit_burgundy__desc.Text;
         icon_state = "burgundy_suit";
     }
 }
@@ -5217,8 +5218,8 @@ public partial class obj_item_clothing_under_suit_checkered : obj_item_clothing_
     // tg: code/modules/clothing/under/suits.dm:30
     public obj_item_clothing_under_suit_checkered()
     {
-        name = "checkered suit";
-        desc = "That's a very nice suit you have there. Shame if something were to happen to it, eh?";
+        name = Tt.obj_item_clothing_under_suit_checkered.Text;
+        desc = Tt.obj_item_clothing_under_suit_checkered__desc.Text;
         icon_state = "checkered_suit";
     }
 }
@@ -5230,8 +5231,8 @@ public partial class obj_item_clothing_under_suit_beige : obj_item_clothing_unde
     // tg: code/modules/clothing/under/suits.dm:35
     public obj_item_clothing_under_suit_beige()
     {
-        name = "beige suit";
-        desc = "An excellent light colored suit, experts in the field stress that it should not to be confused with the inferior tan suit.";
+        name = Tt.obj_item_clothing_under_suit_beige.Text;
+        desc = Tt.obj_item_clothing_under_suit_beige__desc.Text;
         icon_state = "beige_suit";
     }
 }
@@ -5243,8 +5244,8 @@ public partial class obj_item_clothing_under_suit_black : obj_item_clothing_unde
     // tg: code/modules/clothing/under/suits.dm:40
     public obj_item_clothing_under_suit_black()
     {
-        name = "black two piece suit";
-        desc = "A black suit with charcoal pants and a red tie. Very formal.";
+        name = Tt.obj_item_clothing_under_suit_black.Text;
+        desc = Tt.obj_item_clothing_under_suit_black__desc.Text;
         icon_state = "black_suit";
     }
 }
@@ -5256,8 +5257,8 @@ public partial class obj_item_clothing_under_suit_black_skirt : obj_item_clothin
     // tg: code/modules/clothing/under/suits.dm:45
     public obj_item_clothing_under_suit_black_skirt()
     {
-        name = "black two piece suit";
-        desc = "A black suit with a charcoal skirt and a red tie. Very formal.";
+        name = Tt.obj_item_clothing_under_suit_black_skirt.Text;
+        desc = Tt.obj_item_clothing_under_suit_black_skirt__desc.Text;
         icon_state = "black_suit_skirt";
         body_parts_covered = 387;
         dying_key = "jumpskirt";
@@ -5274,8 +5275,8 @@ public partial class obj_item_clothing_under_suit_white : obj_item_clothing_unde
     // tg: code/modules/clothing/under/suits.dm:55
     public obj_item_clothing_under_suit_white()
     {
-        name = "white suit";
-        desc = "A white suit and jacket with a blue shirt. You wanna play rough? OKAY!";
+        name = Tt.obj_item_clothing_under_suit_white.Text;
+        desc = Tt.obj_item_clothing_under_suit_white__desc.Text;
         icon_state = "white_suit";
         inhand_icon_state = "white_suit";
     }
@@ -5288,8 +5289,8 @@ public partial class obj_item_clothing_under_suit_white_skirt : obj_item_clothin
     // tg: code/modules/clothing/under/suits.dm:61
     public obj_item_clothing_under_suit_white_skirt()
     {
-        name = "white suitskirt";
-        desc = "A white suitskirt, suitable for an excellent host.";
+        name = Tt.obj_item_clothing_under_suit_white_skirt.Text;
+        desc = Tt.obj_item_clothing_under_suit_white_skirt__desc.Text;
         icon_state = "white_suit_skirt";
         body_parts_covered = 387;
         dying_key = "jumpskirt";
@@ -5306,8 +5307,8 @@ public partial class obj_item_clothing_under_suit_tan : obj_item_clothing_under_
     // tg: code/modules/clothing/under/suits.dm:71
     public obj_item_clothing_under_suit_tan()
     {
-        name = "tan suit";
-        desc = "A tan suit. Smart, but casual.";
+        name = Tt.obj_item_clothing_under_suit_tan.Text;
+        desc = Tt.obj_item_clothing_under_suit_tan__desc.Text;
         icon_state = "tan_suit";
         inhand_icon_state = "tan_suit";
     }
@@ -5320,8 +5321,8 @@ public partial class obj_item_clothing_under_suit_waiter : obj_item_clothing_und
     // tg: code/modules/clothing/under/suits.dm:77
     public obj_item_clothing_under_suit_waiter()
     {
-        name = "waiter's outfit";
-        desc = "It's a very smart uniform with a special pocket for tip.";
+        name = Tt.obj_item_clothing_under_suit_waiter.Text;
+        desc = Tt.obj_item_clothing_under_suit_waiter__desc.Text;
         icon_state = "waiter";
         inhand_icon_state = "waiter";
     }
@@ -5334,8 +5335,8 @@ public partial class obj_item_clothing_under_suit_black_really : obj_item_clothi
     // tg: code/modules/clothing/under/suits.dm:83
     public obj_item_clothing_under_suit_black_really()
     {
-        name = "executive suit";
-        desc = "A formal black suit, intended for the station's finest.";
+        name = Tt.obj_item_clothing_under_suit_black_really.Text;
+        desc = Tt.obj_item_clothing_under_suit_black_really__desc.Text;
         icon_state = "really_black_suit";
         inhand_icon_state = null;
     }
@@ -5348,8 +5349,8 @@ public partial class obj_item_clothing_under_suit_black_really_skirt : obj_item_
     // tg: code/modules/clothing/under/suits.dm:89
     public obj_item_clothing_under_suit_black_really_skirt()
     {
-        name = "executive suitskirt";
-        desc = "A formal black suitskirt, intended for the station's finest.";
+        name = Tt.obj_item_clothing_under_suit_black_really_skirt.Text;
+        desc = Tt.obj_item_clothing_under_suit_black_really_skirt__desc.Text;
         icon_state = "really_black_suit_skirt";
         inhand_icon_state = null;
         body_parts_covered = 387;
@@ -5367,8 +5368,8 @@ public partial class obj_item_clothing_under_suit_tuxedo
     // tg: code/modules/clothing/under/suits.dm:100
     public obj_item_clothing_under_suit_tuxedo()
     {
-        name = "tuxedo";
-        desc = "A formal black tuxedo. It exudes classiness.";
+        name = Tt.obj_item_clothing_under_suit_tuxedo.Text;
+        desc = Tt.obj_item_clothing_under_suit_tuxedo__desc.Text;
         icon_state = "tuxedo";
         inhand_icon_state = null;
     }
@@ -5381,8 +5382,8 @@ public partial class obj_item_clothing_under_suit_carpskin
     // tg: code/modules/clothing/under/suits.dm:110
     public obj_item_clothing_under_suit_carpskin()
     {
-        name = "carpskin suit";
-        desc = "A luxurious suit made with only the finest scales, perfect for conducting dodgy business deals.";
+        name = Tt.obj_item_clothing_under_suit_carpskin.Text;
+        desc = Tt.obj_item_clothing_under_suit_carpskin__desc.Text;
         icon_state = "carpskin_suit";
         inhand_icon_state = null;
         clothing_flags = 8192;
@@ -5409,8 +5410,8 @@ public partial class obj_item_clothing_under_trek_command : obj_item_clothing_un
     // tg: code/modules/clothing/under/trek.dm:12
     public obj_item_clothing_under_trek_command()
     {
-        name = "command uniform";
-        desc = "An outdated uniform worn by command officers.";
+        name = Tt.obj_item_clothing_under_trek_command.Text;
+        desc = Tt.obj_item_clothing_under_trek_command__desc.Text;
         inhand_icon_state = "y_suit";
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/trek/command";
@@ -5465,8 +5466,8 @@ public partial class obj_item_clothing_under_trek_engsec : obj_item_clothing_und
     // tg: code/modules/clothing/under/trek.dm:23
     public obj_item_clothing_under_trek_engsec()
     {
-        name = "engsec uniform";
-        desc = "An outdated uniform worn by engineering/security officers.";
+        name = Tt.obj_item_clothing_under_trek_engsec.Text;
+        desc = Tt.obj_item_clothing_under_trek_engsec__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/trek/engsec";
         post_init_icon_state = "trek_tos_sec";
@@ -5521,8 +5522,8 @@ public partial class obj_item_clothing_under_trek_medsci : obj_item_clothing_und
     // tg: code/modules/clothing/under/trek.dm:34
     public obj_item_clothing_under_trek_medsci()
     {
-        name = "medsci uniform";
-        desc = "An outdated worn by medical/science officers.";
+        name = Tt.obj_item_clothing_under_trek_medsci.Text;
+        desc = Tt.obj_item_clothing_under_trek_medsci__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/under/_under.dmi");
         icon_state = "/obj/item/clothing/under/trek/medsci";
         post_init_icon_state = "trek_tos";
@@ -5577,8 +5578,8 @@ public partial class obj_item_clothing_under_trek_q : obj_item_clothing_under_tr
     // tg: code/modules/clothing/under/trek.dm:95
     public obj_item_clothing_under_trek_q()
     {
-        name = "french marshall's uniform";
-        desc = "Something about this uniform feels off...";
+        name = Tt.obj_item_clothing_under_trek_q.Text;
+        desc = Tt.obj_item_clothing_under_trek_q__desc.Text;
         icon_state = "trek_Q";
         inhand_icon_state = "r_suit";
     }

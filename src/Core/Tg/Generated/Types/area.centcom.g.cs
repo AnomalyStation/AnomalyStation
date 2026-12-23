@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_area_centcom;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class area_centcom : area
     // tg: code/game/area/areas/centcom.dm:5
     public area_centcom()
     {
-        name = "CentCom";
+        name = Tt.area_centcom.Text;
         icon = Dm.resource("icons/area/areas_centcom.dmi");
         icon_state = "centcom";
         static_lighting = 1;
@@ -34,7 +35,7 @@ public partial class area_centcom_central_command_areas : area_centcom
     // tg: code/game/area/areas/centcom.dm:16
     public area_centcom_central_command_areas()
     {
-        name = "Central Command Areas";
+        name = Tt.area_centcom_central_command_areas.Text;
     }
 }
 
@@ -45,7 +46,7 @@ public partial class area_centcom_central_command_areas_control : area_centcom_c
     // tg: code/game/area/areas/centcom.dm:19
     public area_centcom_central_command_areas_control()
     {
-        name = "CentCom Central Control";
+        name = Tt.area_centcom_central_command_areas_control.Text;
         icon_state = "centcom_control";
     }
 }
@@ -57,7 +58,7 @@ public partial class area_centcom_central_command_areas_evacuation : area_centco
     // tg: code/game/area/areas/centcom.dm:23
     public area_centcom_central_command_areas_evacuation()
     {
-        name = "CentCom Recovery Wing";
+        name = Tt.area_centcom_central_command_areas_evacuation.Text;
         icon_state = "centcom_evacuation";
     }
 }
@@ -69,7 +70,7 @@ public partial class area_centcom_central_command_areas_evacuation_ship : area_c
     // tg: code/game/area/areas/centcom.dm:27
     public area_centcom_central_command_areas_evacuation_ship()
     {
-        name = "CentCom Recovery Ship";
+        name = Tt.area_centcom_central_command_areas_evacuation_ship.Text;
         icon_state = "centcom_evacuation_ship";
     }
 }
@@ -81,7 +82,7 @@ public partial class area_centcom_central_command_areas_fore : area_centcom_cent
     // tg: code/game/area/areas/centcom.dm:31
     public area_centcom_central_command_areas_fore()
     {
-        name = "Fore CentCom Dock";
+        name = Tt.area_centcom_central_command_areas_fore.Text;
         icon_state = "centcom_fore";
     }
 }
@@ -93,7 +94,7 @@ public partial class area_centcom_central_command_areas_supply : area_centcom_ce
     // tg: code/game/area/areas/centcom.dm:35
     public area_centcom_central_command_areas_supply()
     {
-        name = "CentCom Supply Wing";
+        name = Tt.area_centcom_central_command_areas_supply.Text;
         icon_state = "centcom_supply";
     }
 }
@@ -105,7 +106,7 @@ public partial class area_centcom_central_command_areas_ferry : area_centcom_cen
     // tg: code/game/area/areas/centcom.dm:39
     public area_centcom_central_command_areas_ferry()
     {
-        name = "CentCom Transport Shuttle Dock";
+        name = Tt.area_centcom_central_command_areas_ferry.Text;
         icon_state = "centcom_ferry";
     }
 }
@@ -117,7 +118,7 @@ public partial class area_centcom_central_command_areas_briefing : area_centcom_
     // tg: code/game/area/areas/centcom.dm:43
     public area_centcom_central_command_areas_briefing()
     {
-        name = "CentCom Briefing Room";
+        name = Tt.area_centcom_central_command_areas_briefing.Text;
         icon_state = "centcom_briefing";
     }
 }
@@ -129,7 +130,7 @@ public partial class area_centcom_central_command_areas_armory : area_centcom_ce
     // tg: code/game/area/areas/centcom.dm:47
     public area_centcom_central_command_areas_armory()
     {
-        name = "CentCom Armory";
+        name = Tt.area_centcom_central_command_areas_armory.Text;
         icon_state = "centcom_armory";
     }
 }
@@ -141,7 +142,7 @@ public partial class area_centcom_central_command_areas_admin : area_centcom_cen
     // tg: code/game/area/areas/centcom.dm:51
     public area_centcom_central_command_areas_admin()
     {
-        name = "CentCom Administrative Office";
+        name = Tt.area_centcom_central_command_areas_admin.Text;
         icon_state = "centcom_admin";
     }
 }
@@ -153,7 +154,7 @@ public partial class area_centcom_central_command_areas_admin_storage : area_cen
     // tg: code/game/area/areas/centcom.dm:55
     public area_centcom_central_command_areas_admin_storage()
     {
-        name = "CentCom Administrative Office Storage";
+        name = Tt.area_centcom_central_command_areas_admin_storage.Text;
         icon_state = "centcom_admin_storage";
     }
 }
@@ -165,7 +166,7 @@ public partial class area_centcom_central_command_areas_prison : area_centcom_ce
     // tg: code/game/area/areas/centcom.dm:59
     public area_centcom_central_command_areas_prison()
     {
-        name = "Admin Prison";
+        name = Tt.area_centcom_central_command_areas_prison.Text;
         icon_state = "centcom_prison";
     }
 }
@@ -177,7 +178,7 @@ public partial class area_centcom_central_command_areas_prison_cells : area_cent
     // tg: code/game/area/areas/centcom.dm:63
     public area_centcom_central_command_areas_prison_cells()
     {
-        name = "Admin Prison Cells";
+        name = Tt.area_centcom_central_command_areas_prison_cells.Text;
         icon_state = "centcom_cells";
     }
 }
@@ -189,7 +190,7 @@ public partial class area_centcom_central_command_areas_courtroom : area_centcom
     // tg: code/game/area/areas/centcom.dm:67
     public area_centcom_central_command_areas_courtroom()
     {
-        name = "Nanotrasen Grand Courtroom";
+        name = Tt.area_centcom_central_command_areas_courtroom.Text;
         icon_state = "centcom_court";
     }
 }
@@ -201,7 +202,7 @@ public partial class area_centcom_central_command_areas_holding : area_centcom_c
     // tg: code/game/area/areas/centcom.dm:71
     public area_centcom_central_command_areas_holding()
     {
-        name = "Holding Facility";
+        name = Tt.area_centcom_central_command_areas_holding.Text;
         icon_state = "centcom_holding";
     }
 }
@@ -213,7 +214,7 @@ public partial class area_centcom_central_command_areas_supplypod : area_centcom
     // tg: code/game/area/areas/centcom.dm:79
     public area_centcom_central_command_areas_supplypod()
     {
-        name = "Supplypod Facility";
+        name = Tt.area_centcom_central_command_areas_supplypod.Text;
         icon_state = "supplypod";
     }
 }
@@ -225,7 +226,7 @@ public partial class area_centcom_central_command_areas_supplypod_supplypod_temp
     // tg: code/game/area/areas/centcom.dm:75
     public area_centcom_central_command_areas_supplypod_supplypod_temp_holding()
     {
-        name = "Supplypod Shipping Lane";
+        name = Tt.area_centcom_central_command_areas_supplypod_supplypod_temp_holding.Text;
         icon_state = "supplypod_flight";
     }
 }
@@ -237,7 +238,7 @@ public partial class area_centcom_central_command_areas_supplypod_pod_storage : 
     // tg: code/game/area/areas/centcom.dm:83
     public area_centcom_central_command_areas_supplypod_pod_storage()
     {
-        name = "Supplypod Storage";
+        name = Tt.area_centcom_central_command_areas_supplypod_pod_storage.Text;
         icon_state = "supplypod_holding";
     }
 }
@@ -251,7 +252,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading
     // tg: code/game/area/areas/centcom.dm:87
     public area_centcom_central_command_areas_supplypod_loading()
     {
-        name = "Supplypod Loading Facility";
+        name = Tt.area_centcom_central_command_areas_supplypod_loading.Text;
         icon_state = "supplypod_loading";
     }
 }
@@ -263,7 +264,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_one : 
     // tg: code/game/area/areas/centcom.dm:100
     public area_centcom_central_command_areas_supplypod_loading_one()
     {
-        name = "Bay #1";
+        name = Tt.area_centcom_central_command_areas_supplypod_loading_one.Text;
         loading_id = "1";
     }
 }
@@ -275,7 +276,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_two : 
     // tg: code/game/area/areas/centcom.dm:104
     public area_centcom_central_command_areas_supplypod_loading_two()
     {
-        name = "Bay #2";
+        name = Tt.area_centcom_central_command_areas_supplypod_loading_two.Text;
         loading_id = "2";
     }
 }
@@ -287,7 +288,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_three 
     // tg: code/game/area/areas/centcom.dm:108
     public area_centcom_central_command_areas_supplypod_loading_three()
     {
-        name = "Bay #3";
+        name = Tt.area_centcom_central_command_areas_supplypod_loading_three.Text;
         loading_id = "3";
     }
 }
@@ -299,7 +300,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_four :
     // tg: code/game/area/areas/centcom.dm:112
     public area_centcom_central_command_areas_supplypod_loading_four()
     {
-        name = "Bay #4";
+        name = Tt.area_centcom_central_command_areas_supplypod_loading_four.Text;
         loading_id = "4";
     }
 }
@@ -311,7 +312,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_ert : 
     // tg: code/game/area/areas/centcom.dm:116
     public area_centcom_central_command_areas_supplypod_loading_ert()
     {
-        name = "ERT Bay";
+        name = Tt.area_centcom_central_command_areas_supplypod_loading_ert.Text;
         loading_id = "5";
     }
 }
@@ -323,7 +324,7 @@ public partial class area_centcom_tdome : area_centcom
     // tg: code/game/area/areas/centcom.dm:121
     public area_centcom_tdome()
     {
-        name = "Thunderdome";
+        name = Tt.area_centcom_tdome.Text;
         icon_state = "thunder";
     }
 }
@@ -335,7 +336,7 @@ public partial class area_centcom_tdome_arena : area_centcom_tdome
     // tg: code/game/area/areas/centcom.dm:125
     public area_centcom_tdome_arena()
     {
-        name = "Thunderdome Arena";
+        name = Tt.area_centcom_tdome_arena.Text;
         icon_state = "thunder";
         area_flags = 8196;
     }
@@ -348,7 +349,7 @@ public partial class area_centcom_tdome_tdome1 : area_centcom_tdome
     // tg: code/game/area/areas/centcom.dm:130
     public area_centcom_tdome_tdome1()
     {
-        name = "Thunderdome (Team 1)";
+        name = Tt.area_centcom_tdome_tdome1.Text;
         icon_state = "thunder_team_one";
     }
 }
@@ -360,7 +361,7 @@ public partial class area_centcom_tdome_tdome2 : area_centcom_tdome
     // tg: code/game/area/areas/centcom.dm:134
     public area_centcom_tdome_tdome2()
     {
-        name = "Thunderdome (Team 2)";
+        name = Tt.area_centcom_tdome_tdome2.Text;
         icon_state = "thunder_team_two";
     }
 }
@@ -372,7 +373,7 @@ public partial class area_centcom_tdome_administration : area_centcom_tdome
     // tg: code/game/area/areas/centcom.dm:138
     public area_centcom_tdome_administration()
     {
-        name = "Thunderdome Administration";
+        name = Tt.area_centcom_tdome_administration.Text;
         icon_state = "thunder_admin";
     }
 }
@@ -384,7 +385,7 @@ public partial class area_centcom_tdome_observation : area_centcom_tdome
     // tg: code/game/area/areas/centcom.dm:142
     public area_centcom_tdome_observation()
     {
-        name = "Thunderdome Observation";
+        name = Tt.area_centcom_tdome_observation.Text;
         icon_state = "thunder_observe";
     }
 }
@@ -396,7 +397,7 @@ public partial class area_centcom_wizard_station : area_centcom
     // tg: code/game/area/areas/centcom.dm:149
     public area_centcom_wizard_station()
     {
-        name = "Wizard's Den";
+        name = Tt.area_centcom_wizard_station.Text;
         icon_state = "wizards_den";
         static_lighting = 1;
         requires_power = 0;
@@ -413,7 +414,7 @@ public partial class area_centcom_abductor_ship : area_centcom
     // tg: code/game/area/areas/centcom.dm:159
     public area_centcom_abductor_ship()
     {
-        name = "Abductor Ship";
+        name = Tt.area_centcom_abductor_ship.Text;
         icon_state = "abductor_ship";
         requires_power = 0;
         area_flags = 4;
@@ -431,7 +432,7 @@ public partial class area_centcom_syndicate_mothership : area_centcom
     // tg: code/game/area/areas/centcom.dm:170
     public area_centcom_syndicate_mothership()
     {
-        name = "Syndicate Mothership";
+        name = Tt.area_centcom_syndicate_mothership.Text;
         icon_state = "syndie-ship";
         requires_power = 0;
         default_gravity = 1;
@@ -448,7 +449,7 @@ public partial class area_centcom_syndicate_mothership_control : area_centcom_sy
     // tg: code/game/area/areas/centcom.dm:179
     public area_centcom_syndicate_mothership_control()
     {
-        name = "Syndicate Control Room";
+        name = Tt.area_centcom_syndicate_mothership_control.Text;
         icon_state = "syndie-control";
         static_lighting = 1;
     }
@@ -461,7 +462,7 @@ public partial class area_centcom_syndicate_mothership_expansion_bombthreat : ar
     // tg: code/game/area/areas/centcom.dm:184
     public area_centcom_syndicate_mothership_expansion_bombthreat()
     {
-        name = "Syndicate Ordnance Laboratory";
+        name = Tt.area_centcom_syndicate_mothership_expansion_bombthreat.Text;
         icon_state = "syndie-elite";
         static_lighting = 1;
         ambience_index = "engi";
@@ -475,7 +476,7 @@ public partial class area_centcom_syndicate_mothership_expansion_bioterrorism : 
     // tg: code/game/area/areas/centcom.dm:190
     public area_centcom_syndicate_mothership_expansion_bioterrorism()
     {
-        name = "Syndicate Bio-Weapon Laboratory";
+        name = Tt.area_centcom_syndicate_mothership_expansion_bioterrorism.Text;
         icon_state = "syndie-elite";
         static_lighting = 1;
         ambience_index = "med";
@@ -489,7 +490,7 @@ public partial class area_centcom_syndicate_mothership_expansion_chemicalwarfare
     // tg: code/game/area/areas/centcom.dm:196
     public area_centcom_syndicate_mothership_expansion_chemicalwarfare()
     {
-        name = "Syndicate Chemical Weapon Manufacturing Plant";
+        name = Tt.area_centcom_syndicate_mothership_expansion_chemicalwarfare.Text;
         icon_state = "syndie-elite";
         static_lighting = 1;
         ambience_index = "reebe";
@@ -503,7 +504,7 @@ public partial class area_centcom_syndicate_mothership_expansion_fridgerummage :
     // tg: code/game/area/areas/centcom.dm:202
     public area_centcom_syndicate_mothership_expansion_fridgerummage()
     {
-        name = "Syndicate Perishables and Foodstuffs Storage";
+        name = Tt.area_centcom_syndicate_mothership_expansion_fridgerummage.Text;
         icon_state = "syndie-elite";
         static_lighting = 1;
     }
@@ -516,7 +517,7 @@ public partial class area_centcom_syndicate_mothership_elite_squad : area_centco
     // tg: code/game/area/areas/centcom.dm:207
     public area_centcom_syndicate_mothership_elite_squad()
     {
-        name = "Syndicate Elite Squad";
+        name = Tt.area_centcom_syndicate_mothership_elite_squad.Text;
         icon_state = "syndie-elite";
     }
 }
@@ -528,7 +529,7 @@ public partial class area_centcom_syndicate_mothership_expansion_custodialcloset
     // tg: code/game/area/areas/centcom.dm:211
     public area_centcom_syndicate_mothership_expansion_custodialcloset()
     {
-        name = "Syndicate Custodial Closet";
+        name = Tt.area_centcom_syndicate_mothership_expansion_custodialcloset.Text;
         icon_state = "syndie-elite";
     }
 }
@@ -540,7 +541,7 @@ public partial class area_centcom_mafia : area_centcom
     // tg: code/game/area/areas/centcom.dm:216
     public area_centcom_mafia()
     {
-        name = "Mafia Minigame";
+        name = Tt.area_centcom_mafia.Text;
         icon_state = "mafia";
         static_lighting = 0;
         base_lighting_alpha = 255;
@@ -558,7 +559,7 @@ public partial class area_centcom_ctf : area_centcom
     // tg: code/game/area/areas/centcom.dm:227
     public area_centcom_ctf()
     {
-        name = "Capture the Flag";
+        name = Tt.area_centcom_ctf.Text;
         icon_state = "ctf";
         requires_power = 0;
         static_lighting = 0;
@@ -576,7 +577,7 @@ public partial class area_centcom_ctf_control_room : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:237
     public area_centcom_ctf_control_room()
     {
-        name = "Control Room A";
+        name = Tt.area_centcom_ctf_control_room.Text;
         icon_state = "ctf_room_a";
     }
 }
@@ -588,7 +589,7 @@ public partial class area_centcom_ctf_control_room2 : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:241
     public area_centcom_ctf_control_room2()
     {
-        name = "Control Room B";
+        name = Tt.area_centcom_ctf_control_room2.Text;
         icon_state = "ctf_room_b";
     }
 }
@@ -600,7 +601,7 @@ public partial class area_centcom_ctf_central : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:245
     public area_centcom_ctf_central()
     {
-        name = "Central";
+        name = Tt.area_centcom_ctf_central.Text;
         icon_state = "ctf_central";
     }
 }
@@ -612,7 +613,7 @@ public partial class area_centcom_ctf_main_hall : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:249
     public area_centcom_ctf_main_hall()
     {
-        name = "Main Hall A";
+        name = Tt.area_centcom_ctf_main_hall.Text;
         icon_state = "ctf_hall_a";
     }
 }
@@ -624,7 +625,7 @@ public partial class area_centcom_ctf_main_hall2 : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:253
     public area_centcom_ctf_main_hall2()
     {
-        name = "Main Hall B";
+        name = Tt.area_centcom_ctf_main_hall2.Text;
         icon_state = "ctf_hall_b";
     }
 }
@@ -636,7 +637,7 @@ public partial class area_centcom_ctf_corridor : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:257
     public area_centcom_ctf_corridor()
     {
-        name = "Corridor A";
+        name = Tt.area_centcom_ctf_corridor.Text;
         icon_state = "ctf_corr_a";
     }
 }
@@ -648,7 +649,7 @@ public partial class area_centcom_ctf_corridor2 : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:261
     public area_centcom_ctf_corridor2()
     {
-        name = "Corridor B";
+        name = Tt.area_centcom_ctf_corridor2.Text;
         icon_state = "ctf_corr_b";
     }
 }
@@ -660,7 +661,7 @@ public partial class area_centcom_ctf_flag_room : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:265
     public area_centcom_ctf_flag_room()
     {
-        name = "Flag Room A";
+        name = Tt.area_centcom_ctf_flag_room.Text;
         icon_state = "ctf_flag_a";
     }
 }
@@ -672,7 +673,7 @@ public partial class area_centcom_ctf_flag_room2 : area_centcom_ctf
     // tg: code/game/area/areas/centcom.dm:269
     public area_centcom_ctf_flag_room2()
     {
-        name = "Flag Room B";
+        name = Tt.area_centcom_ctf_flag_room2.Text;
         icon_state = "ctf_flag_b";
     }
 }
@@ -684,7 +685,7 @@ public partial class area_centcom_asteroid : area_centcom
     // tg: code/game/area/areas/centcom.dm:274
     public area_centcom_asteroid()
     {
-        name = Dm.text("\\improper Asteroid");
+        name = Tt.area_centcom_asteroid.Text;
         icon_state = "asteroid";
         requires_power = 0;
         default_gravity = 1;
@@ -716,7 +717,7 @@ public partial class area_centcom_asteroid_nearstation_bomb_site : area_centcom_
     // tg: code/game/area/areas/centcom.dm:290
     public area_centcom_asteroid_nearstation_bomb_site()
     {
-        name = Dm.text("\\improper Bomb Testing Asteroid");
+        name = Tt.area_centcom_asteroid_nearstation_bomb_site.Text;
     }
 }
 
@@ -727,7 +728,7 @@ public partial class area_centcom_heretic_sacrifice
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:63
     public area_centcom_heretic_sacrifice()
     {
-        name = "Mansus Gate";
+        name = Tt.area_centcom_heretic_sacrifice.Text;
         icon_state = "heretic";
         default_gravity = 1;
         ambience_index = "spooky";
@@ -743,7 +744,7 @@ public partial class area_centcom_heretic_sacrifice_ash : area_centcom_heretic_s
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:76
     public area_centcom_heretic_sacrifice_ash()
     {
-        name = "Mansus Ash Gate";
+        name = Tt.area_centcom_heretic_sacrifice_ash.Text;
     }
 }
 
@@ -754,7 +755,7 @@ public partial class area_centcom_heretic_sacrifice_void : area_centcom_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:79
     public area_centcom_heretic_sacrifice_void()
     {
-        name = "Mansus Void Gate";
+        name = Tt.area_centcom_heretic_sacrifice_void.Text;
         sound_environment = 22;
     }
 }
@@ -766,7 +767,7 @@ public partial class area_centcom_heretic_sacrifice_flesh : area_centcom_heretic
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:83
     public area_centcom_heretic_sacrifice_flesh()
     {
-        name = "Mansus Flesh Gate";
+        name = Tt.area_centcom_heretic_sacrifice_flesh.Text;
         sound_environment = 5;
     }
 }
@@ -778,7 +779,7 @@ public partial class area_centcom_heretic_sacrifice_rust : area_centcom_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:87
     public area_centcom_heretic_sacrifice_rust()
     {
-        name = "Mansus Rust Gate";
+        name = Tt.area_centcom_heretic_sacrifice_rust.Text;
         ambience_index = "reebe";
         sound_environment = 21;
     }
@@ -791,7 +792,7 @@ public partial class area_centcom_heretic_sacrifice_lock : area_centcom_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:92
     public area_centcom_heretic_sacrifice_lock()
     {
-        name = "Mansus Lock Gate";
+        name = Tt.area_centcom_heretic_sacrifice_lock.Text;
         ambience_index = "danger";
         sound_environment = 25;
     }
@@ -804,7 +805,7 @@ public partial class area_centcom_heretic_backdoor
     // tg: code/modules/antagonists/heretic/knowledge/side_knowledge/tier_three.dm:311
     public area_centcom_heretic_backdoor()
     {
-        name = "Mansus";
+        name = Tt.area_centcom_heretic_backdoor.Text;
         icon_state = "heretic";
         requires_power = 1;
         always_unpowered = 1;
@@ -824,7 +825,7 @@ public partial class area_centcom_voidwalker_void : area_centcom
     // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:19
     public area_centcom_voidwalker_void()
     {
-        name = "Voidwalker void";
+        name = Tt.area_centcom_voidwalker_void.Text;
         icon_state = "voidwalker";
         default_gravity = 1;
         ambience_index = "spooky";
@@ -840,7 +841,7 @@ public partial class area_centcom_basketball : area_centcom
     // tg: code/modules/basketball/basketball_map_loading.dm:26
     public area_centcom_basketball()
     {
-        name = "Basketball Minigame";
+        name = Tt.area_centcom_basketball.Text;
         icon_state = "b_ball";
         requires_power = 0;
         static_lighting = 0;
@@ -858,7 +859,7 @@ public partial class area_centcom_ai_multicam_room : area_centcom
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:103
     public area_centcom_ai_multicam_room()
     {
-        name = "ai_multicam_room";
+        name = Tt.area_centcom_ai_multicam_room.Text;
         icon_state = "ai_camera_room";
         static_lighting = 0;
         base_lighting_alpha = 255;

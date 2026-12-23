@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_objective_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -13,7 +14,7 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/objective_item")]
 public partial class datum_objective_item
 {
-    public string name = "a silly bike horn! Honk!"; // tg: code/game/gamemodes/objective_items.dm:56
+    public string name = Tt.datum_objective_item.Text; // tg: code/game/gamemodes/objective_items.dm:56
     public Type targetitem = typeof(obj_item_bikehorn); // tg: code/game/gamemodes/objective_items.dm:58
     public DmList valid_containers; // tg: code/game/gamemodes/objective_items.dm:60
     public DmList item_owner; // tg: code/game/gamemodes/objective_items.dm:62
@@ -60,7 +61,7 @@ public partial class datum_objective_item_steal_traitor_bartender_shotgun : datu
     // tg: code/game/gamemodes/objective_items.dm:135
     public datum_objective_item_steal_traitor_bartender_shotgun()
     {
-        name = "the bartender's shotgun";
+        name = Tt.datum_objective_item_steal_traitor_bartender_shotgun.Text;
         targetitem = typeof(obj_item_gun_ballistic_shotgun_doublebarrel);
         exists_on_map = 1;
         difficulty = 2;
@@ -83,7 +84,7 @@ public partial class datum_objective_item_steal_traitor_fireaxe : datum_objectiv
     // tg: code/game/gamemodes/objective_items.dm:147
     public datum_objective_item_steal_traitor_fireaxe()
     {
-        name = "a fire axe";
+        name = Tt.datum_objective_item_steal_traitor_fireaxe.Text;
         targetitem = typeof(obj_item_fireaxe);
         exists_on_map = 1;
         difficulty = 3;
@@ -105,7 +106,7 @@ public partial class datum_objective_item_steal_traitor_big_crowbar : datum_obje
     // tg: code/game/gamemodes/objective_items.dm:169
     public datum_objective_item_steal_traitor_big_crowbar()
     {
-        name = "a mech removal tool";
+        name = Tt.datum_objective_item_steal_traitor_big_crowbar.Text;
         targetitem = typeof(obj_item_crowbar_mechremoval);
         exists_on_map = 1;
         difficulty = 2;
@@ -128,7 +129,7 @@ public partial class datum_objective_item_steal_traitor_nullrod : datum_objectiv
     // tg: code/game/gamemodes/objective_items.dm:185
     public datum_objective_item_steal_traitor_nullrod()
     {
-        name = "the chaplain's null rod";
+        name = Tt.datum_objective_item_steal_traitor_nullrod.Text;
         targetitem = typeof(obj_item_nullrod);
         exists_on_map = 1;
         difficulty = 2;
@@ -151,7 +152,7 @@ public partial class datum_objective_item_steal_traitor_clown_shoes : datum_obje
     // tg: code/game/gamemodes/objective_items.dm:198
     public datum_objective_item_steal_traitor_clown_shoes()
     {
-        name = "the clown's shoes";
+        name = Tt.datum_objective_item_steal_traitor_clown_shoes.Text;
         targetitem = typeof(obj_item_clothing_shoes_clown_shoes);
         exists_on_map = 1;
         difficulty = 1;
@@ -174,7 +175,7 @@ public partial class datum_objective_item_steal_traitor_mime_mask : datum_object
     // tg: code/game/gamemodes/objective_items.dm:210
     public datum_objective_item_steal_traitor_mime_mask()
     {
-        name = "the mime's mask";
+        name = Tt.datum_objective_item_steal_traitor_mime_mask.Text;
         targetitem = typeof(obj_item_clothing_mask_gas_mime);
         exists_on_map = 1;
         difficulty = 1;
@@ -197,7 +198,7 @@ public partial class datum_objective_item_steal_traitor_pka : datum_objective_it
     // tg: code/game/gamemodes/objective_items.dm:222
     public datum_objective_item_steal_traitor_pka()
     {
-        name = "a protokinetic accelerator";
+        name = Tt.datum_objective_item_steal_traitor_pka.Text;
         targetitem = typeof(obj_item_gun_energy_recharge_kinetic_accelerator);
         exists_on_map = 1;
         difficulty = 1;
@@ -220,7 +221,7 @@ public partial class datum_objective_item_steal_traitor_chef_moustache : datum_o
     // tg: code/game/gamemodes/objective_items.dm:235
     public datum_objective_item_steal_traitor_chef_moustache()
     {
-        name = "a fancy fake moustache";
+        name = Tt.datum_objective_item_steal_traitor_chef_moustache.Text;
         targetitem = typeof(obj_item_clothing_mask_fakemoustache_italian);
         exists_on_map = 1;
         difficulty = 1;
@@ -243,7 +244,7 @@ public partial class datum_objective_item_steal_traitor_det_revolver : datum_obj
     // tg: code/game/gamemodes/objective_items.dm:247
     public datum_objective_item_steal_traitor_det_revolver()
     {
-        name = "detective's revolver";
+        name = Tt.datum_objective_item_steal_traitor_det_revolver.Text;
         targetitem = typeof(obj_item_gun_ballistic_revolver_c38_detective);
         exists_on_map = 1;
         difficulty = 3;
@@ -265,7 +266,7 @@ public partial class datum_objective_item_steal_traitor_lawyers_badge : datum_ob
     // tg: code/game/gamemodes/objective_items.dm:259
     public datum_objective_item_steal_traitor_lawyers_badge()
     {
-        name = "the lawyer's badge";
+        name = Tt.datum_objective_item_steal_traitor_lawyers_badge.Text;
         targetitem = typeof(obj_item_clothing_accessory_lawyers_badge);
         exists_on_map = 1;
         difficulty = 1;
@@ -288,7 +289,7 @@ public partial class datum_objective_item_steal_traitor_chief_engineer_belt : da
     // tg: code/game/gamemodes/objective_items.dm:271
     public datum_objective_item_steal_traitor_chief_engineer_belt()
     {
-        name = "the chief engineer's belt";
+        name = Tt.datum_objective_item_steal_traitor_chief_engineer_belt.Text;
         targetitem = typeof(obj_item_storage_belt_utility_chief);
         exists_on_map = 1;
         difficulty = 2;
@@ -310,7 +311,7 @@ public partial class datum_objective_item_steal_traitor_telebaton
     // tg: code/game/gamemodes/objective_items.dm:282
     public datum_objective_item_steal_traitor_telebaton()
     {
-        name = "a head of staff's telescopic baton";
+        name = Tt.datum_objective_item_steal_traitor_telebaton.Text;
         targetitem = typeof(obj_item_melee_baton_telescopic);
         exists_on_map = 1;
         difficulty = 3;
@@ -332,7 +333,7 @@ public partial class datum_objective_item_steal_traitor_cargo_budget : datum_obj
     // tg: code/game/gamemodes/objective_items.dm:304
     public datum_objective_item_steal_traitor_cargo_budget()
     {
-        name = "cargo's departmental budget";
+        name = Tt.datum_objective_item_steal_traitor_cargo_budget.Text;
         targetitem = typeof(obj_item_card_id_departmental_budget_car);
         exists_on_map = 1;
         difficulty = 2;
@@ -355,7 +356,7 @@ public partial class datum_objective_item_steal_traitor_captain_modsuit : datum_
     // tg: code/game/gamemodes/objective_items.dm:317
     public datum_objective_item_steal_traitor_captain_modsuit()
     {
-        name = "the captain's magnate MOD control unit";
+        name = Tt.datum_objective_item_steal_traitor_captain_modsuit.Text;
         targetitem = typeof(obj_item_mod_control_pre_equipped_magnate);
         exists_on_map = 1;
         difficulty = 3;
@@ -377,7 +378,7 @@ public partial class datum_objective_item_steal_traitor_captain_spare : datum_ob
     // tg: code/game/gamemodes/objective_items.dm:329
     public datum_objective_item_steal_traitor_captain_spare()
     {
-        name = "the captain's spare ID";
+        name = Tt.datum_objective_item_steal_traitor_captain_spare.Text;
         targetitem = typeof(obj_item_card_id_advanced_gold_captains_spare);
         exists_on_map = 1;
         difficulty = 4;
@@ -399,7 +400,7 @@ public partial class datum_objective_item_steal_traitor_insuls : datum_objective
     // tg: code/game/gamemodes/objective_items.dm:620
     public datum_objective_item_steal_traitor_insuls()
     {
-        name = "some insulated gloves";
+        name = Tt.datum_objective_item_steal_traitor_insuls.Text;
         targetitem = typeof(obj_item_clothing_gloves_color_yellow);
         exists_on_map = 1;
         difficulty = 1;
@@ -422,7 +423,7 @@ public partial class datum_objective_item_steal_traitor_moth_plush : datum_objec
     // tg: code/game/gamemodes/objective_items.dm:632
     public datum_objective_item_steal_traitor_moth_plush()
     {
-        name = "a cute moth plush toy";
+        name = Tt.datum_objective_item_steal_traitor_moth_plush.Text;
         targetitem = typeof(obj_item_toy_plush_moth);
         exists_on_map = 1;
         difficulty = 1;
@@ -444,7 +445,7 @@ public partial class datum_objective_item_steal_traitor_lizard_plush : datum_obj
     // tg: code/game/gamemodes/objective_items.dm:643
     public datum_objective_item_steal_traitor_lizard_plush()
     {
-        name = "a cute lizard plush toy";
+        name = Tt.datum_objective_item_steal_traitor_lizard_plush.Text;
         targetitem = typeof(obj_item_toy_plush_lizard_plushie);
         exists_on_map = 1;
         difficulty = 1;
@@ -459,7 +460,7 @@ public partial class datum_objective_item_steal_traitor_denied_stamp : datum_obj
     // tg: code/game/gamemodes/objective_items.dm:653
     public datum_objective_item_steal_traitor_denied_stamp()
     {
-        name = "cargo's denied stamp";
+        name = Tt.datum_objective_item_steal_traitor_denied_stamp.Text;
         targetitem = typeof(obj_item_stamp_denied);
         exists_on_map = 1;
         difficulty = 1;
@@ -481,7 +482,7 @@ public partial class datum_objective_item_steal_traitor_granted_stamp : datum_ob
     // tg: code/game/gamemodes/objective_items.dm:664
     public datum_objective_item_steal_traitor_granted_stamp()
     {
-        name = "cargo's granted stamp";
+        name = Tt.datum_objective_item_steal_traitor_granted_stamp.Text;
         targetitem = typeof(obj_item_stamp_granted);
         exists_on_map = 1;
         difficulty = 1;
@@ -503,7 +504,7 @@ public partial class datum_objective_item_steal_traitor_space_law : datum_object
     // tg: code/game/gamemodes/objective_items.dm:675
     public datum_objective_item_steal_traitor_space_law()
     {
-        name = "a book on space law";
+        name = Tt.datum_objective_item_steal_traitor_space_law.Text;
         targetitem = typeof(obj_item_book_manual_wiki_security_space_law);
         exists_on_map = 1;
         difficulty = 1;
@@ -525,7 +526,7 @@ public partial class datum_objective_item_steal_traitor_rpd : datum_objective_it
     // tg: code/game/gamemodes/objective_items.dm:687
     public datum_objective_item_steal_traitor_rpd()
     {
-        name = "a rapid pipe dispenser";
+        name = Tt.datum_objective_item_steal_traitor_rpd.Text;
         targetitem = typeof(obj_item_pipe_dispenser);
         exists_on_map = 1;
         difficulty = 1;
@@ -548,7 +549,7 @@ public partial class datum_objective_item_steal_traitor_donut_box : datum_object
     // tg: code/game/gamemodes/objective_items.dm:707
     public datum_objective_item_steal_traitor_donut_box()
     {
-        name = "a box of prized donuts";
+        name = Tt.datum_objective_item_steal_traitor_donut_box.Text;
         targetitem = typeof(obj_item_storage_fancy_donut_box);
         exists_on_map = 1;
         difficulty = 1;
@@ -570,7 +571,7 @@ public partial class datum_objective_item_steal_caplaser : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:353
     public datum_objective_item_steal_caplaser()
     {
-        name = "the captain's antique laser gun";
+        name = Tt.datum_objective_item_steal_caplaser.Text;
         targetitem = typeof(obj_item_gun_energy_laser_captain);
         exists_on_map = 1;
         difficulty = 4;
@@ -592,7 +593,7 @@ public partial class datum_objective_item_steal_hoslaser : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:365
     public datum_objective_item_steal_hoslaser()
     {
-        name = "the head of security's personal laser gun";
+        name = Tt.datum_objective_item_steal_hoslaser.Text;
         targetitem = typeof(obj_item_gun_energy_e_gun_hos);
         exists_on_map = 1;
         difficulty = 4;
@@ -615,7 +616,7 @@ public partial class datum_objective_item_steal_compactshotty : datum_objective_
     // tg: code/game/gamemodes/objective_items.dm:378
     public datum_objective_item_steal_compactshotty()
     {
-        name = "the warden's personal compact shotgun";
+        name = Tt.datum_objective_item_steal_compactshotty.Text;
         targetitem = typeof(obj_item_gun_ballistic_shotgun_automatic_combat_compact);
         exists_on_map = 1;
         difficulty = 4;
@@ -638,7 +639,7 @@ public partial class datum_objective_item_steal_handtele : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:390
     public datum_objective_item_steal_handtele()
     {
-        name = "a hand teleporter";
+        name = Tt.datum_objective_item_steal_handtele.Text;
         targetitem = typeof(obj_item_hand_tele);
         exists_on_map = 1;
         difficulty = 3;
@@ -661,7 +662,7 @@ public partial class datum_objective_item_steal_jetpack : datum_objective_item_s
     // tg: code/game/gamemodes/objective_items.dm:403
     public datum_objective_item_steal_jetpack()
     {
-        name = "the Captain's jetpack";
+        name = Tt.datum_objective_item_steal_jetpack.Text;
         targetitem = typeof(obj_item_tank_jetpack_captain);
         exists_on_map = 1;
         difficulty = 3;
@@ -684,7 +685,7 @@ public partial class datum_objective_item_steal_magboots : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:415
     public datum_objective_item_steal_magboots()
     {
-        name = "the chief engineer's advanced magnetic boots";
+        name = Tt.datum_objective_item_steal_magboots.Text;
         targetitem = typeof(obj_item_clothing_shoes_magboots_advance);
         exists_on_map = 1;
         difficulty = 3;
@@ -707,7 +708,7 @@ public partial class datum_objective_item_steal_capmedal : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:428
     public datum_objective_item_steal_capmedal()
     {
-        name = "the medal of captaincy";
+        name = Tt.datum_objective_item_steal_capmedal.Text;
         targetitem = typeof(obj_item_clothing_accessory_medal_gold_captain);
         exists_on_map = 1;
         difficulty = 3;
@@ -730,7 +731,7 @@ public partial class datum_objective_item_steal_hypo : datum_objective_item_stea
     // tg: code/game/gamemodes/objective_items.dm:441
     public datum_objective_item_steal_hypo()
     {
-        name = "the hypospray";
+        name = Tt.datum_objective_item_steal_hypo.Text;
         targetitem = typeof(obj_item_reagent_containers_hypospray_cmo);
         exists_on_map = 1;
         difficulty = 3;
@@ -753,7 +754,7 @@ public partial class datum_objective_item_steal_nukedisc
     // tg: code/game/gamemodes/objective_items.dm:454
     public datum_objective_item_steal_nukedisc()
     {
-        name = "the nuclear authentication disk";
+        name = Tt.datum_objective_item_steal_nukedisc.Text;
         targetitem = typeof(obj_item_disk_nuclear);
         difficulty = 5;
         steal_hint = "THAT disk - you know the one. Carried by the Captain at all times (hopefully). Difficult to miss, but if you can't find it, the Head of Security and Captain both have devices to track its precise location.";
@@ -774,7 +775,7 @@ public partial class datum_objective_item_steal_ablative : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:468
     public datum_objective_item_steal_ablative()
     {
-        name = "an ablative trenchcoat";
+        name = Tt.datum_objective_item_steal_ablative.Text;
         targetitem = typeof(obj_item_clothing_suit_hooded_ablative);
         exists_on_map = 1;
         difficulty = 4;
@@ -797,7 +798,7 @@ public partial class datum_objective_item_steal_reactive : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:480
     public datum_objective_item_steal_reactive()
     {
-        name = "the reactive teleport armor";
+        name = Tt.datum_objective_item_steal_reactive.Text;
         targetitem = typeof(obj_item_clothing_suit_armor_reactive_teleport);
         exists_on_map = 1;
         difficulty = 3;
@@ -820,7 +821,7 @@ public partial class datum_objective_item_steal_documents : datum_objective_item
     // tg: code/game/gamemodes/objective_items.dm:493
     public datum_objective_item_steal_documents()
     {
-        name = "any set of secret documents of any organization";
+        name = Tt.datum_objective_item_steal_documents.Text;
         targetitem = typeof(obj_item_documents);
         exists_on_map = 1;
         difficulty = 3;
@@ -842,7 +843,7 @@ public partial class datum_objective_item_steal_nuke_core
     // tg: code/game/gamemodes/objective_items.dm:507
     public datum_objective_item_steal_nuke_core()
     {
-        name = "the heavily radioactive plutonium core from the onboard self-destruct";
+        name = Tt.datum_objective_item_steal_nuke_core.Text;
         targetitem = typeof(obj_item_nuke_core);
         exists_on_map = 1;
         difficulty = 4;
@@ -864,7 +865,7 @@ public partial class datum_objective_item_steal_hdd_extraction
     // tg: code/game/gamemodes/objective_items.dm:522
     public datum_objective_item_steal_hdd_extraction()
     {
-        name = "the source code for Project Goon from the master R&D server mainframe";
+        name = Tt.datum_objective_item_steal_hdd_extraction.Text;
         targetitem = typeof(obj_item_disk_computer_hdd_theft);
         exists_on_map = 1;
         difficulty = 4;
@@ -887,7 +888,7 @@ public partial class datum_objective_item_steal_supermatter
     // tg: code/game/gamemodes/objective_items.dm:539
     public datum_objective_item_steal_supermatter()
     {
-        name = "a sliver of a supermatter crystal";
+        name = Tt.datum_objective_item_steal_supermatter.Text;
         targetitem = typeof(obj_item_nuke_core_supermatter_sliver);
         difficulty = 5;
         steal_hint = "A small shard of the station's supermatter crystal engine.";
@@ -908,7 +909,7 @@ public partial class datum_objective_item_steal_functionalai
     // tg: code/game/gamemodes/objective_items.dm:554
     public datum_objective_item_steal_functionalai()
     {
-        name = "a functional AI";
+        name = Tt.datum_objective_item_steal_functionalai.Text;
         targetitem = typeof(obj_item_aicard);
         difficulty = 5;
         steal_hint = "An intellicard (or MODsuit) containing an active, functional AI.";
@@ -922,7 +923,7 @@ public partial class datum_objective_item_steal_blueprints
     // tg: code/game/gamemodes/objective_items.dm:583
     public datum_objective_item_steal_blueprints()
     {
-        name = "the station blueprints";
+        name = Tt.datum_objective_item_steal_blueprints.Text;
         targetitem = typeof(obj_item_blueprints);
         exists_on_map = 1;
         difficulty = 3;
@@ -946,7 +947,7 @@ public partial class datum_objective_item_steal_blackbox : datum_objective_item_
     // tg: code/game/gamemodes/objective_items.dm:605
     public datum_objective_item_steal_blackbox()
     {
-        name = "the Blackbox";
+        name = Tt.datum_objective_item_steal_blackbox.Text;
         targetitem = typeof(obj_item_blackbox);
         exists_on_map = 1;
         difficulty = 4;
@@ -980,7 +981,7 @@ public partial class datum_objective_item_steal_spy_lamarr : datum_objective_ite
     // tg: code/game/gamemodes/objective_items.dm:733
     public datum_objective_item_steal_spy_lamarr()
     {
-        name = "the Research Director's pet headcrab";
+        name = Tt.datum_objective_item_steal_spy_lamarr.Text;
         targetitem = typeof(obj_item_clothing_mask_facehugger_lamarr);
         exists_on_map = 1;
         difficulty = 3;
@@ -1002,7 +1003,7 @@ public partial class datum_objective_item_steal_spy_disabler : datum_objective_i
     // tg: code/game/gamemodes/objective_items.dm:744
     public datum_objective_item_steal_spy_disabler()
     {
-        name = "a disabler";
+        name = Tt.datum_objective_item_steal_spy_disabler.Text;
         targetitem = typeof(obj_item_gun_energy_disabler);
         difficulty = 2;
         steal_hint = "A hand-held disabler, often found in the possession of Security Officers.";
@@ -1023,7 +1024,7 @@ public partial class datum_objective_item_steal_spy_energy_gun
     // tg: code/game/gamemodes/objective_items.dm:758
     public datum_objective_item_steal_spy_energy_gun()
     {
-        name = "an energy gun";
+        name = Tt.datum_objective_item_steal_spy_energy_gun.Text;
         targetitem = typeof(obj_item_gun_energy_e_gun);
         exists_on_map = 1;
         difficulty = 2;
@@ -1045,7 +1046,7 @@ public partial class datum_objective_item_steal_spy_laser_gun
     // tg: code/game/gamemodes/objective_items.dm:784
     public datum_objective_item_steal_spy_laser_gun()
     {
-        name = "a laser gun";
+        name = Tt.datum_objective_item_steal_spy_laser_gun.Text;
         targetitem = typeof(obj_item_gun_energy_laser);
         exists_on_map = 1;
         difficulty = 3;
@@ -1067,7 +1068,7 @@ public partial class datum_objective_item_steal_spy_shotgun : datum_objective_it
     // tg: code/game/gamemodes/objective_items.dm:810
     public datum_objective_item_steal_spy_shotgun()
     {
-        name = "a riot shotgun";
+        name = Tt.datum_objective_item_steal_spy_shotgun.Text;
         targetitem = typeof(obj_item_gun_ballistic_shotgun_riot);
         exists_on_map = 1;
         difficulty = 3;
@@ -1089,7 +1090,7 @@ public partial class datum_objective_item_steal_spy_temp_gun : datum_objective_i
     // tg: code/game/gamemodes/objective_items.dm:827
     public datum_objective_item_steal_spy_temp_gun()
     {
-        name = "security's temperature gun";
+        name = Tt.datum_objective_item_steal_spy_temp_gun.Text;
         targetitem = typeof(obj_item_gun_energy_temperature_security);
         exists_on_map = 1;
         difficulty = 2;
@@ -1111,7 +1112,7 @@ public partial class datum_objective_item_steal_spy_stamp : datum_objective_item
     // tg: code/game/gamemodes/objective_items.dm:844
     public datum_objective_item_steal_spy_stamp()
     {
-        name = "a head of staff's stamp";
+        name = Tt.datum_objective_item_steal_spy_stamp.Text;
         targetitem = typeof(obj_item_stamp_head);
         exists_on_map = 1;
         difficulty = 1;
@@ -1133,7 +1134,7 @@ public partial class datum_objective_item_steal_spy_sunglasses : datum_objective
     // tg: code/game/gamemodes/objective_items.dm:863
     public datum_objective_item_steal_spy_sunglasses()
     {
-        name = "some sunglasses";
+        name = Tt.datum_objective_item_steal_spy_sunglasses.Text;
         targetitem = typeof(obj_item_clothing_glasses_sunglasses);
         difficulty = 1;
         steal_hint = "A pair of sunglasses. Lawyers often have a few pairs, as do some heads of staff. You can also obtain a pair from dissassembling hudglasses.";
@@ -1154,7 +1155,7 @@ public partial class datum_objective_item_steal_spy_ce_modsuit : datum_objective
     // tg: code/game/gamemodes/objective_items.dm:882
     public datum_objective_item_steal_spy_ce_modsuit()
     {
-        name = "the chief engineer's advanced MOD control unit";
+        name = Tt.datum_objective_item_steal_spy_ce_modsuit.Text;
         targetitem = typeof(obj_item_mod_control_pre_equipped_advanced);
         exists_on_map = 1;
         difficulty = 2;
@@ -1176,7 +1177,7 @@ public partial class datum_objective_item_steal_spy_rd_modsuit : datum_objective
     // tg: code/game/gamemodes/objective_items.dm:893
     public datum_objective_item_steal_spy_rd_modsuit()
     {
-        name = "the research director's research MOD control unit";
+        name = Tt.datum_objective_item_steal_spy_rd_modsuit.Text;
         targetitem = typeof(obj_item_mod_control_pre_equipped_research);
         exists_on_map = 1;
         difficulty = 2;
@@ -1198,7 +1199,7 @@ public partial class datum_objective_item_steal_spy_cmo_modsuit : datum_objectiv
     // tg: code/game/gamemodes/objective_items.dm:904
     public datum_objective_item_steal_spy_cmo_modsuit()
     {
-        name = "the chief medical officer's rescure MOD control unit";
+        name = Tt.datum_objective_item_steal_spy_cmo_modsuit.Text;
         targetitem = typeof(obj_item_mod_control_pre_equipped_rescue);
         exists_on_map = 1;
         difficulty = 2;
@@ -1220,7 +1221,7 @@ public partial class datum_objective_item_steal_spy_cmo_defib : datum_objective_
     // tg: code/game/gamemodes/objective_items.dm:915
     public datum_objective_item_steal_spy_cmo_defib()
     {
-        name = "the chief medical officer's experimental compact defibrillator";
+        name = Tt.datum_objective_item_steal_spy_cmo_defib.Text;
         targetitem = typeof(obj_item_defibrillator_compact_loaded_cmo);
         exists_on_map = 1;
         difficulty = 2;
@@ -1242,7 +1243,7 @@ public partial class datum_objective_item_steal_spy_hos_modsuit : datum_objectiv
     // tg: code/game/gamemodes/objective_items.dm:926
     public datum_objective_item_steal_spy_hos_modsuit()
     {
-        name = "the head of security's safeguard MOD control unit";
+        name = Tt.datum_objective_item_steal_spy_hos_modsuit.Text;
         targetitem = typeof(obj_item_mod_control_pre_equipped_safeguard);
         exists_on_map = 1;
         difficulty = 2;
@@ -1264,7 +1265,7 @@ public partial class datum_objective_item_steal_spy_stun_baton
     // tg: code/game/gamemodes/objective_items.dm:937
     public datum_objective_item_steal_spy_stun_baton()
     {
-        name = "a stun baton";
+        name = Tt.datum_objective_item_steal_spy_stun_baton.Text;
         targetitem = typeof(obj_item_melee_baton_security);
         difficulty = 2;
         steal_hint = "Steal any stun baton from Security.";
@@ -1285,7 +1286,7 @@ public partial class datum_objective_item_steal_spy_det_baton
     // tg: code/game/gamemodes/objective_items.dm:954
     public datum_objective_item_steal_spy_det_baton()
     {
-        name = "the detective's baton";
+        name = Tt.datum_objective_item_steal_spy_det_baton.Text;
         targetitem = typeof(obj_item_melee_baton);
         exists_on_map = 1;
         difficulty = 2;
@@ -1307,7 +1308,7 @@ public partial class datum_objective_item_steal_spy_captain_sabre_sheathe : datu
     // tg: code/game/gamemodes/objective_items.dm:976
     public datum_objective_item_steal_spy_captain_sabre_sheathe()
     {
-        name = "the captain's sabre sheathe";
+        name = Tt.datum_objective_item_steal_spy_captain_sabre_sheathe.Text;
         targetitem = typeof(obj_item_storage_belt_sheath_sabre);
         exists_on_map = 1;
         difficulty = 3;

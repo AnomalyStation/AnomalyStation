@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing_glasses;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_clothing_glasses
     // tg: code/modules/clothing/glasses/_glasses.dm:3
     public obj_item_clothing_glasses()
     {
-        name = "glasses";
+        name = Tt.obj_item_clothing_glasses.Text;
         icon = Dm.resource("icons/obj/clothing/glasses.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/glasses_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/clothing/glasses_righthand.dmi");
@@ -57,8 +58,8 @@ public partial class obj_item_clothing_glasses_sunglasses
     // tg: code/modules/clothing/glasses/_glasses.dm:398
     public obj_item_clothing_glasses_sunglasses()
     {
-        name = "sunglasses";
-        desc = "Strangely ancient technology used to help provide rudimentary eye cover. Enhanced shielding blocks flashes.";
+        name = Tt.obj_item_clothing_glasses_sunglasses.Text;
+        desc = Tt.obj_item_clothing_glasses_sunglasses__desc.Text;
         icon_state = "sun";
         inhand_icon_state = "sunglasses";
         flags_cover = 1;
@@ -78,7 +79,7 @@ public partial class obj_item_clothing_glasses_sunglasses_spy
     // tg: code/game/objects/items/devices/spyglasses.dm:3
     public obj_item_clothing_glasses_sunglasses_spy()
     {
-        desc = "Made by Nerd. Co's infiltration and surveillance department. Upon closer inspection, there's a small screen in each lens.";
+        desc = Tt.obj_item_clothing_glasses_sunglasses_spy__desc.Text;
     }
 
     // tg: code/game/objects/items/devices/spyglasses.dm:4
@@ -96,9 +97,9 @@ public partial class obj_item_clothing_glasses_sunglasses_oval : obj_item_clothi
     // tg: code/modules/bitrunning/objects/clothing.dm:2
     public obj_item_clothing_glasses_sunglasses_oval()
     {
-        name = "oval sunglasses";
+        name = Tt.obj_item_clothing_glasses_sunglasses_oval.Text;
         flags_cover = 1;
-        desc = "Vintage wrap around sunglasses. Provides a little protection.";
+        desc = Tt.obj_item_clothing_glasses_sunglasses_oval__desc.Text;
         icon_state = "jensenshades";
     }
 }
@@ -110,9 +111,9 @@ public partial class obj_item_clothing_glasses_sunglasses_reagent : obj_item_clo
     // tg: code/modules/clothing/glasses/_glasses.dm:421
     public obj_item_clothing_glasses_sunglasses_reagent()
     {
-        name = "beer goggles";
+        name = Tt.obj_item_clothing_glasses_sunglasses_reagent.Text;
         icon_state = "sunhudbeer";
-        desc = "A pair of sunglasses outfitted with apparatus to scan reagents, as well as providing an innate understanding of liquid viscosity while in motion.";
+        desc = Tt.obj_item_clothing_glasses_sunglasses_reagent__desc.Text;
     }
 
     // tg: code/modules/clothing/glasses/_glasses.dm:424
@@ -130,9 +131,9 @@ public partial class obj_item_clothing_glasses_sunglasses_chemical
     // tg: code/modules/clothing/glasses/_glasses.dm:427
     public obj_item_clothing_glasses_sunglasses_chemical()
     {
-        name = "science glasses";
+        name = Tt.obj_item_clothing_glasses_sunglasses_chemical.Text;
         icon_state = "sunhudsci";
-        desc = "A pair of tacky purple sunglasses that allow the wearer to recognize various chemical compounds with only a glance.";
+        desc = Tt.obj_item_clothing_glasses_sunglasses_chemical__desc.Text;
     }
 
     // tg: code/modules/clothing/glasses/_glasses.dm:430
@@ -151,8 +152,8 @@ public partial class obj_item_clothing_glasses_sunglasses_gar : obj_item_clothin
     // tg: code/modules/clothing/glasses/_glasses.dm:442
     public obj_item_clothing_glasses_sunglasses_gar()
     {
-        name = "black gar glasses";
-        desc = "Go beyond impossible and kick reason to the curb!";
+        name = Tt.obj_item_clothing_glasses_sunglasses_gar.Text;
+        desc = Tt.obj_item_clothing_glasses_sunglasses_gar__desc.Text;
         icon_state = "gar_black";
         inhand_icon_state = "gar_black";
         alternate_worn_layer = 2.3f;
@@ -179,8 +180,8 @@ public partial class obj_item_clothing_glasses_sunglasses_gar_orange : obj_item_
     // tg: code/modules/clothing/glasses/_glasses.dm:456
     public obj_item_clothing_glasses_sunglasses_gar_orange()
     {
-        name = "gar glasses";
-        desc = "Just who the hell do you think I am?!";
+        name = Tt.obj_item_clothing_glasses_sunglasses_gar_orange.Text;
+        desc = Tt.obj_item_clothing_glasses_sunglasses_gar_orange__desc.Text;
         icon_state = "gar";
         inhand_icon_state = "gar";
         glass_colour_type = typeof(datum_client_colour_glass_colour_orange);
@@ -194,8 +195,8 @@ public partial class obj_item_clothing_glasses_sunglasses_gar_giga : obj_item_cl
     // tg: code/modules/clothing/glasses/_glasses.dm:463
     public obj_item_clothing_glasses_sunglasses_gar_giga()
     {
-        name = "black giga gar glasses";
-        desc = "Believe in us humans.";
+        name = Tt.obj_item_clothing_glasses_sunglasses_gar_giga.Text;
+        desc = Tt.obj_item_clothing_glasses_sunglasses_gar_giga__desc.Text;
         icon_state = "gigagar_black";
         force = 12;
         throwforce = 12;
@@ -209,8 +210,8 @@ public partial class obj_item_clothing_glasses_sunglasses_gar_giga_red : obj_ite
     // tg: code/modules/clothing/glasses/_glasses.dm:470
     public obj_item_clothing_glasses_sunglasses_gar_giga_red()
     {
-        name = "giga gar glasses";
-        desc = "We evolve past the person we were a minute before. Little by little we advance with each turn. That's how a drill works!";
+        name = Tt.obj_item_clothing_glasses_sunglasses_gar_giga_red.Text;
+        desc = Tt.obj_item_clothing_glasses_sunglasses_gar_giga_red__desc.Text;
         icon_state = "gigagar_red";
         inhand_icon_state = "gar";
         glass_colour_type = typeof(datum_client_colour_glass_colour_red);
@@ -224,8 +225,8 @@ public partial class obj_item_clothing_glasses_sunglasses_noir : obj_item_clothi
     // tg: code/modules/clothing/glasses/_glasses.dm:477
     public obj_item_clothing_glasses_sunglasses_noir()
     {
-        name = "noir glasses";
-        desc = "A pair of sleek, futuristic glasses that allow the wearer to see the world in a different light.";
+        name = Tt.obj_item_clothing_glasses_sunglasses_noir.Text;
+        desc = Tt.obj_item_clothing_glasses_sunglasses_noir__desc.Text;
         glass_colour_type = typeof(datum_client_colour_monochrome_glasses);
         forced_glass_color = 1;
     }
@@ -238,7 +239,7 @@ public partial class obj_item_clothing_glasses_sunglasses_big : obj_item_clothin
     // tg: code/modules/clothing/glasses/_glasses.dm:581
     public obj_item_clothing_glasses_sunglasses_big()
     {
-        desc = "Strangely ancient technology used to help provide rudimentary eye cover. Larger than average enhanced shielding blocks flashes.";
+        desc = Tt.obj_item_clothing_glasses_sunglasses_big__desc.Text;
         icon_state = "bigsunglasses";
         inhand_icon_state = null;
     }
@@ -251,7 +252,7 @@ public partial class obj_item_clothing_glasses_changeling
     // tg: code/modules/antagonists/changeling/powers/transform.dm:11
     public obj_item_clothing_glasses_changeling()
     {
-        name = "flesh";
+        name = Tt.obj_item_clothing_glasses_changeling.Text;
         spawn_blacklisted = 1;
         item_flags = 32;
     }
@@ -267,8 +268,8 @@ public partial class obj_item_clothing_glasses_hud
     public obj_item_clothing_glasses_hud()
     {
         gender = "neuter";
-        name = "HUD";
-        desc = "A heads-up display that provides important info in (almost) real time.";
+        name = Tt.obj_item_clothing_glasses_hud.Text;
+        desc = Tt.obj_item_clothing_glasses_hud__desc.Text;
         flags_1 = null;
     }
 
@@ -288,8 +289,8 @@ public partial class obj_item_clothing_glasses_hud_health : obj_item_clothing_gl
     // tg: code/modules/clothing/glasses/hud.dm:58
     public obj_item_clothing_glasses_hud_health()
     {
-        name = "health scanner HUD";
-        desc = "A heads-up display that scans the humanoids in view and provides accurate data about their health status.";
+        name = Tt.obj_item_clothing_glasses_hud_health.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_health__desc.Text;
         icon_state = "healthhud";
         glass_colour_type = typeof(datum_client_colour_glass_colour_lightblue);
     }
@@ -309,8 +310,8 @@ public partial class obj_item_clothing_glasses_hud_health_night
     // tg: code/modules/clothing/glasses/hud.dm:71
     public obj_item_clothing_glasses_hud_health_night()
     {
-        name = "night vision health scanner HUD";
-        desc = "An advanced medical heads-up display that allows doctors to find patients in complete darkness.";
+        name = Tt.obj_item_clothing_glasses_hud_health_night.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_health_night__desc.Text;
         icon_state = "healthhudnight";
         inhand_icon_state = "glasses";
         flash_protect = -1;
@@ -335,8 +336,8 @@ public partial class obj_item_clothing_glasses_hud_health_night_cultblind
     // tg: code/modules/antagonists/cult/cult_armor.dm:253
     public obj_item_clothing_glasses_hud_health_night_cultblind()
     {
-        name = "zealot's blindfold";
-        desc = "May Nar'Sie guide you through the darkness and shield you from the light.";
+        name = Tt.obj_item_clothing_glasses_hud_health_night_cultblind.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_health_night_cultblind__desc.Text;
         icon_state = "blindfold";
         inhand_icon_state = "blindfold";
         flags_cover = 1;
@@ -361,8 +362,8 @@ public partial class obj_item_clothing_glasses_hud_health_night_meson : obj_item
     // tg: code/modules/clothing/glasses/hud.dm:88
     public obj_item_clothing_glasses_hud_health_night_meson()
     {
-        name = "night vision meson health scanner HUD";
-        desc = "Truly combat ready.";
+        name = Tt.obj_item_clothing_glasses_hud_health_night_meson.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_health_night_meson__desc.Text;
     }
 
     // tg: code/modules/clothing/glasses/hud.dm:90
@@ -380,8 +381,8 @@ public partial class obj_item_clothing_glasses_hud_health_night_science : obj_it
     // tg: code/modules/clothing/glasses/hud.dm:93
     public obj_item_clothing_glasses_hud_health_night_science()
     {
-        name = "night vision medical science scanner HUD";
-        desc = "A clandestine medical science heads-up display that allows operatives to find both dying captains and the perfect poison to finish them off, all in complete darkness.";
+        name = Tt.obj_item_clothing_glasses_hud_health_night_science.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_health_night_science__desc.Text;
     }
 
     // tg: code/modules/clothing/glasses/hud.dm:96
@@ -400,8 +401,8 @@ public partial class obj_item_clothing_glasses_hud_health_sunglasses
     public obj_item_clothing_glasses_hud_health_sunglasses()
     {
         gender = "plural";
-        name = "medical HUDSunglasses";
-        desc = "Sunglasses with a medical HUD.";
+        name = Tt.obj_item_clothing_glasses_hud_health_sunglasses.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_health_sunglasses__desc.Text;
         icon_state = "sunhudmed";
         inhand_icon_state = "sunhudmed";
         flash_protect = 1;
@@ -425,8 +426,8 @@ public partial class obj_item_clothing_glasses_hud_medsechud : obj_item_clothing
     // tg: code/modules/clothing/glasses/hud.dm:65
     public obj_item_clothing_glasses_hud_medsechud()
     {
-        name = "health scanner security HUD";
-        desc = "A heads-up display that scans the humanoids in view and provides accurate data about their health status, ID status and security records.";
+        name = Tt.obj_item_clothing_glasses_hud_medsechud.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_medsechud__desc.Text;
         icon_state = "medsechud";
     }
 
@@ -445,8 +446,8 @@ public partial class obj_item_clothing_glasses_hud_diagnostic : obj_item_clothin
     // tg: code/modules/clothing/glasses/hud.dm:120
     public obj_item_clothing_glasses_hud_diagnostic()
     {
-        name = "diagnostic HUD";
-        desc = "A heads-up display capable of analyzing the integrity and status of robotics and exosuits.";
+        name = Tt.obj_item_clothing_glasses_hud_diagnostic.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_diagnostic__desc.Text;
         icon_state = "diagnostichud";
         glass_colour_type = typeof(datum_client_colour_glass_colour_lightorange);
     }
@@ -466,8 +467,8 @@ public partial class obj_item_clothing_glasses_hud_diagnostic_night
     // tg: code/modules/clothing/glasses/hud.dm:127
     public obj_item_clothing_glasses_hud_diagnostic_night()
     {
-        name = "night vision diagnostic HUD";
-        desc = "A robotics diagnostic HUD fitted with a light amplifier.";
+        name = Tt.obj_item_clothing_glasses_hud_diagnostic_night.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_diagnostic_night__desc.Text;
         icon_state = "diagnostichudnight";
         inhand_icon_state = "glasses";
         flash_protect = -1;
@@ -493,8 +494,8 @@ public partial class obj_item_clothing_glasses_hud_diagnostic_sunglasses
     public obj_item_clothing_glasses_hud_diagnostic_sunglasses()
     {
         gender = "plural";
-        name = "diagnostic sunglasses";
-        desc = "Sunglasses with a diagnostic HUD.";
+        name = Tt.obj_item_clothing_glasses_hud_diagnostic_sunglasses.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_diagnostic_sunglasses__desc.Text;
         icon_state = "sunhuddiag";
         inhand_icon_state = "glasses";
         flash_protect = 1;
@@ -517,8 +518,8 @@ public partial class obj_item_clothing_glasses_hud_security : obj_item_clothing_
     // tg: code/modules/clothing/glasses/hud.dm:164
     public obj_item_clothing_glasses_hud_security()
     {
-        name = "security HUD";
-        desc = "A heads-up display that scans the humanoids in view and provides accurate data about their ID status and security records.";
+        name = Tt.obj_item_clothing_glasses_hud_security.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_security__desc.Text;
         icon_state = "securityhud";
         glass_colour_type = typeof(datum_client_colour_glass_colour_red);
     }
@@ -538,8 +539,8 @@ public partial class obj_item_clothing_glasses_hud_security_chameleon : obj_item
     // tg: code/modules/clothing/glasses/hud.dm:171
     public obj_item_clothing_glasses_hud_security_chameleon()
     {
-        name = "chameleon security HUD";
-        desc = "A stolen security HUD integrated with Syndicate chameleon technology. Provides flash protection.";
+        name = Tt.obj_item_clothing_glasses_hud_security_chameleon.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_security_chameleon__desc.Text;
         flash_protect = 1;
     }
 
@@ -559,8 +560,8 @@ public partial class obj_item_clothing_glasses_hud_security_sunglasses
     public obj_item_clothing_glasses_hud_security_sunglasses()
     {
         gender = "plural";
-        name = "security HUDSunglasses";
-        desc = "Sunglasses with a security HUD.";
+        name = Tt.obj_item_clothing_glasses_hud_security_sunglasses.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_security_sunglasses__desc.Text;
         icon_state = "sunhudsec";
         inhand_icon_state = "sunhudsec";
         flash_protect = 1;
@@ -584,8 +585,8 @@ public partial class obj_item_clothing_glasses_hud_security_sunglasses_eyepatch
     // tg: code/modules/clothing/glasses/hud.dm:177
     public obj_item_clothing_glasses_hud_security_sunglasses_eyepatch()
     {
-        name = "eyepatch HUD";
-        desc = "The cooler looking cousin of HUDSunglasses.";
+        name = Tt.obj_item_clothing_glasses_hud_security_sunglasses_eyepatch.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_security_sunglasses_eyepatch__desc.Text;
         icon_state = "hudpatch";
         base_icon_state = "hudpatch";
     }
@@ -606,8 +607,8 @@ public partial class obj_item_clothing_glasses_hud_security_sunglasses_gars : ob
     public obj_item_clothing_glasses_hud_security_sunglasses_gars()
     {
         gender = "plural";
-        name = Dm.text("\\improper HUD gar glasses");
-        desc = "GAR glasses with a HUD.";
+        name = Tt.obj_item_clothing_glasses_hud_security_sunglasses_gars.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_security_sunglasses_gars__desc.Text;
         icon_state = "gar_sec";
         inhand_icon_state = "gar_black";
         alternate_worn_layer = 2.3f;
@@ -634,8 +635,8 @@ public partial class obj_item_clothing_glasses_hud_security_sunglasses_gars_giga
     // tg: code/modules/clothing/glasses/hud.dm:241
     public obj_item_clothing_glasses_hud_security_sunglasses_gars_giga()
     {
-        name = "giga HUD gar glasses";
-        desc = "GIGA GAR glasses with a HUD.";
+        name = Tt.obj_item_clothing_glasses_hud_security_sunglasses_gars_giga.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_security_sunglasses_gars_giga__desc.Text;
         icon_state = "gigagar_sec";
         force = 12;
         throwforce = 12;
@@ -649,8 +650,8 @@ public partial class obj_item_clothing_glasses_hud_security_night
     // tg: code/modules/clothing/glasses/hud.dm:210
     public obj_item_clothing_glasses_hud_security_night()
     {
-        name = "night vision security HUD";
-        desc = "An advanced heads-up display that provides ID data and vision in complete darkness.";
+        name = Tt.obj_item_clothing_glasses_hud_security_night.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_security_night__desc.Text;
         icon_state = "securityhudnight";
         flash_protect = -1;
         flags_cover = 1;
@@ -674,8 +675,8 @@ public partial class obj_item_clothing_glasses_hud_toggle
     // tg: code/modules/clothing/glasses/hud.dm:248
     public obj_item_clothing_glasses_hud_toggle()
     {
-        name = "Toggle HUD";
-        desc = "A hud with multiple functions.";
+        name = Tt.obj_item_clothing_glasses_hud_toggle.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_toggle__desc.Text;
         flags_cover = 1;
     }
 
@@ -696,8 +697,8 @@ public partial class obj_item_clothing_glasses_hud_toggle_thermal
     // tg: code/modules/clothing/glasses/hud.dm:273
     public obj_item_clothing_glasses_hud_toggle_thermal()
     {
-        name = "thermal HUD scanner";
-        desc = "Thermal imaging HUD in the shape of glasses.";
+        name = Tt.obj_item_clothing_glasses_hud_toggle_thermal.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_toggle_thermal__desc.Text;
         icon_state = "thermal";
         glass_colour_type = typeof(datum_client_colour_glass_colour_red);
     }
@@ -719,8 +720,8 @@ public partial class obj_item_clothing_glasses_hud_spacecop : obj_item_clothing_
     public obj_item_clothing_glasses_hud_spacecop()
     {
         gender = "plural";
-        name = "police aviators";
-        desc = "For thinking you look cool while brutalizing protestors and minorities.";
+        name = Tt.obj_item_clothing_glasses_hud_spacecop.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_spacecop__desc.Text;
         icon_state = "bigsunglasses";
         flash_protect = 1;
         flags_cover = 1;
@@ -737,8 +738,8 @@ public partial class obj_item_clothing_glasses_hud_spacecop_hidden : obj_item_cl
     public obj_item_clothing_glasses_hud_spacecop_hidden()
     {
         gender = "plural";
-        name = "sunglasses";
-        desc = "These sunglasses are special, and let you view potential criminals.";
+        name = Tt.obj_item_clothing_glasses_hud_spacecop_hidden.Text;
+        desc = Tt.obj_item_clothing_glasses_hud_spacecop_hidden__desc.Text;
         icon_state = "sun";
         inhand_icon_state = "sunglasses";
     }
@@ -751,8 +752,8 @@ public partial class obj_item_clothing_glasses_overwatch : obj_item_clothing_gla
     // tg: code/modules/antagonists/nukeop/equipment/overwatch_tools.dm:40
     public obj_item_clothing_glasses_overwatch()
     {
-        name = "intelligence glasses";
-        desc = "A set of incredibly advanced sunglasses, providing you with an array of different sensor scans and visual readouts for pretty much anything you look at. It's kind of overwhelming, actually. Wearing this for a few hours will probably give you a migrane.";
+        name = Tt.obj_item_clothing_glasses_overwatch.Text;
+        desc = Tt.obj_item_clothing_glasses_overwatch__desc.Text;
         icon_state = "sunhudmed";
         inhand_icon_state = "sunhudmed";
         flags_cover = 1;
@@ -776,8 +777,8 @@ public partial class obj_item_clothing_glasses_eyepatch
     // tg: code/modules/clothing/glasses/_glasses.dm:196
     public obj_item_clothing_glasses_eyepatch()
     {
-        name = "eyepatch";
-        desc = "Yarr.";
+        name = Tt.obj_item_clothing_glasses_eyepatch.Text;
+        desc = Tt.obj_item_clothing_glasses_eyepatch__desc.Text;
         icon_state = "eyepatch";
         base_icon_state = "eyepatch";
         inhand_icon_state = null;
@@ -803,7 +804,7 @@ public partial class obj_item_clothing_glasses_eyepatch_rogue : obj_item_clothin
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:129
     public obj_item_clothing_glasses_eyepatch_rogue()
     {
-        name = "eyepatch of SEALING";
+        name = Tt.obj_item_clothing_glasses_eyepatch_rogue.Text;
     }
 }
 
@@ -814,8 +815,8 @@ public partial class obj_item_clothing_glasses_eyepatch_medical : obj_item_cloth
     // tg: code/modules/clothing/glasses/_glasses.dm:249
     public obj_item_clothing_glasses_eyepatch_medical()
     {
-        name = "medical eyepatch";
-        desc = "Used by space weeaboos to pretend their eye isn't there, and crewmembers who actually lost their eye to pretend their eye is there.";
+        name = Tt.obj_item_clothing_glasses_eyepatch_medical.Text;
+        desc = Tt.obj_item_clothing_glasses_eyepatch_medical__desc.Text;
         icon_state = "eyepatch_medical";
         base_icon_state = "eyepatch_medical";
         inhand_icon_state = null;
@@ -840,9 +841,9 @@ public partial class obj_item_clothing_glasses_chameleon : obj_item_clothing_gla
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:87
     public obj_item_clothing_glasses_chameleon()
     {
-        name = "Optical Meson Scanner";
+        name = Tt.obj_item_clothing_glasses_chameleon.Text;
         flags_cover = 1;
-        desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting condition.";
+        desc = Tt.obj_item_clothing_glasses_chameleon__desc.Text;
         icon_state = "meson";
         inhand_icon_state = "meson";
         resistance_flags = 0;
@@ -870,8 +871,8 @@ public partial class obj_item_clothing_glasses_meson
     // tg: code/modules/clothing/glasses/_glasses.dm:89
     public obj_item_clothing_glasses_meson()
     {
-        name = "optical meson scanner";
-        desc = "Used by engineering and mining staff to see basic structural and terrain layouts through walls, regardless of lighting conditions.";
+        name = Tt.obj_item_clothing_glasses_meson.Text;
+        desc = Tt.obj_item_clothing_glasses_meson__desc.Text;
         icon_state = "meson";
         inhand_icon_state = "meson";
         flags_cover = 1;
@@ -898,8 +899,8 @@ public partial class obj_item_clothing_glasses_meson_night
     // tg: code/modules/clothing/glasses/_glasses.dm:108
     public obj_item_clothing_glasses_meson_night()
     {
-        name = "night vision meson scanner";
-        desc = "An optical meson scanner fitted with an amplified visible light spectrum overlay, providing greater visual clarity in darkness.";
+        name = Tt.obj_item_clothing_glasses_meson_night.Text;
+        desc = Tt.obj_item_clothing_glasses_meson_night__desc.Text;
         icon_state = "nvgmeson";
         inhand_icon_state = "nvgmeson";
         flash_protect = -1;
@@ -923,8 +924,8 @@ public partial class obj_item_clothing_glasses_meson_gar : obj_item_clothing_gla
     // tg: code/modules/clothing/glasses/_glasses.dm:124
     public obj_item_clothing_glasses_meson_gar()
     {
-        name = "gar mesons";
-        desc = "Do the impossible, see the invisible!";
+        name = Tt.obj_item_clothing_glasses_meson_gar.Text;
+        desc = Tt.obj_item_clothing_glasses_meson_gar__desc.Text;
         icon_state = "gar_meson";
         inhand_icon_state = "gar_meson";
         alternate_worn_layer = 2.3f;
@@ -957,8 +958,8 @@ public partial class obj_item_clothing_glasses_meson_engine
     // tg: code/modules/clothing/glasses/engine_goggles.dm:16
     public obj_item_clothing_glasses_meson_engine()
     {
-        name = "engineering scanner goggles";
-        desc = "Goggles used by engineers. The Meson Scanner mode lets you see basic structural and terrain layouts through walls and the T-ray Scanner mode lets you see underfloor objects such as cables and pipes.";
+        name = Tt.obj_item_clothing_glasses_meson_engine.Text;
+        desc = Tt.obj_item_clothing_glasses_meson_engine__desc.Text;
         icon_state = "trayson-meson";
         inhand_icon_state = "trayson-meson";
         glass_colour_type = typeof(datum_client_colour_glass_colour_gray);
@@ -984,10 +985,10 @@ public partial class obj_item_clothing_glasses_meson_engine_tray
     // tg: code/modules/clothing/glasses/engine_goggles.dm:151
     public obj_item_clothing_glasses_meson_engine_tray()
     {
-        name = "optical t-ray scanner";
+        name = Tt.obj_item_clothing_glasses_meson_engine_tray.Text;
         icon_state = "trayson-t-ray";
         inhand_icon_state = "trayson-t-ray";
-        desc = "Used by engineering staff to see underfloor objects such as cables and pipes.";
+        desc = Tt.obj_item_clothing_glasses_meson_engine_tray__desc.Text;
         range = 2;
     }
 
@@ -1007,10 +1008,10 @@ public partial class obj_item_clothing_glasses_meson_engine_shuttle : obj_item_c
     // tg: code/modules/clothing/glasses/engine_goggles.dm:165
     public obj_item_clothing_glasses_meson_engine_shuttle()
     {
-        name = "shuttle region scanner";
+        name = Tt.obj_item_clothing_glasses_meson_engine_shuttle.Text;
         icon_state = "trayson-shuttle";
         inhand_icon_state = "trayson-shuttle";
-        desc = "Used to see the boundaries of shuttle regions.";
+        desc = Tt.obj_item_clothing_glasses_meson_engine_shuttle__desc.Text;
     }
 
     // tg: code/modules/clothing/glasses/engine_goggles.dm:169
@@ -1028,8 +1029,8 @@ public partial class obj_item_clothing_glasses_meson_engine_atmos_imaging
     // tg: code/modules/clothing/glasses/engine_goggles.dm:172
     public obj_item_clothing_glasses_meson_engine_atmos_imaging()
     {
-        name = "atmospheric thermal imaging goggles";
-        desc = "Goggles used by Atmospheric Technicians to see the thermal energy of gasses in open areas.";
+        name = Tt.obj_item_clothing_glasses_meson_engine_atmos_imaging.Text;
+        desc = Tt.obj_item_clothing_glasses_meson_engine_atmos_imaging__desc.Text;
         icon_state = "trayson-atmospheric-thermal";
         inhand_icon_state = "trayson-meson";
         glass_colour_type = typeof(datum_client_colour_glass_colour_gray);
@@ -1050,8 +1051,8 @@ public partial class obj_item_clothing_glasses_meson_engine_admin : obj_item_clo
     // tg: code/modules/clothing/glasses/engine_goggles.dm:184
     public obj_item_clothing_glasses_meson_engine_admin()
     {
-        name = "admin imaging goggles";
-        desc = "Used by Nanotrasen admins to detect blueprint areas, pipes, thermal, wiring, and pipes.";
+        name = Tt.obj_item_clothing_glasses_meson_engine_admin.Text;
+        desc = Tt.obj_item_clothing_glasses_meson_engine_admin__desc.Text;
         range = 7;
     }
 
@@ -1070,8 +1071,8 @@ public partial class obj_item_clothing_glasses_science
     // tg: code/modules/clothing/glasses/_glasses.dm:138
     public obj_item_clothing_glasses_science()
     {
-        name = "science goggles";
-        desc = "A pair of snazzy goggles used to protect against chemical spills. Fitted with an analyzer for scanning items and reagents.";
+        name = Tt.obj_item_clothing_glasses_science.Text;
+        desc = Tt.obj_item_clothing_glasses_science__desc.Text;
         icon_state = "purple";
         inhand_icon_state = "glasses";
         glass_colour_type = typeof(datum_client_colour_glass_colour_purple);
@@ -1099,8 +1100,8 @@ public partial class obj_item_clothing_glasses_science_night
     // tg: code/modules/clothing/glasses/_glasses.dm:161
     public obj_item_clothing_glasses_science_night()
     {
-        name = "night vision science goggles";
-        desc = "Lets the user see in the dark and recognize chemical compounds at a glance.";
+        name = Tt.obj_item_clothing_glasses_science_night.Text;
+        desc = Tt.obj_item_clothing_glasses_science_night__desc.Text;
         icon_state = "scihudnight";
         flash_protect = -1;
         glass_colour_type = typeof(datum_client_colour_glass_colour_lightpurple);
@@ -1123,8 +1124,8 @@ public partial class obj_item_clothing_glasses_night
     // tg: code/modules/clothing/glasses/_glasses.dm:176
     public obj_item_clothing_glasses_night()
     {
-        name = "night vision goggles";
-        desc = "You can totally see in the dark now!";
+        name = Tt.obj_item_clothing_glasses_night.Text;
+        desc = Tt.obj_item_clothing_glasses_night__desc.Text;
         icon_state = "night";
         inhand_icon_state = "glasses";
         flags_cover = 1;
@@ -1152,8 +1153,8 @@ public partial class obj_item_clothing_glasses_monocle : obj_item_clothing_glass
     // tg: code/modules/clothing/glasses/_glasses.dm:281
     public obj_item_clothing_glasses_monocle()
     {
-        name = "monocle";
-        desc = "Such a dapper eyepiece!";
+        name = Tt.obj_item_clothing_glasses_monocle.Text;
+        desc = Tt.obj_item_clothing_glasses_monocle__desc.Text;
         icon_state = "monocle";
         inhand_icon_state = "headset";
         lefthand_file = Dm.resource("icons/mob/inhands/items_lefthand.dmi");
@@ -1175,8 +1176,8 @@ public partial class obj_item_clothing_glasses_material : obj_item_clothing_glas
     // tg: code/modules/clothing/glasses/_glasses.dm:290
     public obj_item_clothing_glasses_material()
     {
-        name = "optical material scanner";
-        desc = "Very confusing glasses.";
+        name = Tt.obj_item_clothing_glasses_material.Text;
+        desc = Tt.obj_item_clothing_glasses_material__desc.Text;
         icon_state = "material";
         inhand_icon_state = "glasses";
         flags_cover = 1;
@@ -1201,8 +1202,8 @@ public partial class obj_item_clothing_glasses_material_mining : obj_item_clothi
     // tg: code/modules/clothing/glasses/_glasses.dm:302
     public obj_item_clothing_glasses_material_mining()
     {
-        name = "optical material scanner";
-        desc = "Used by miners to detect ores deep within the rock.";
+        name = Tt.obj_item_clothing_glasses_material_mining.Text;
+        desc = Tt.obj_item_clothing_glasses_material_mining__desc.Text;
         icon_state = "material";
         inhand_icon_state = "glasses";
     }
@@ -1215,8 +1216,8 @@ public partial class obj_item_clothing_glasses_material_mining_gar : obj_item_cl
     // tg: code/modules/clothing/glasses/_glasses.dm:308
     public obj_item_clothing_glasses_material_mining_gar()
     {
-        name = "gar material scanner";
-        desc = "Do the impossible, see the invisible!";
+        name = Tt.obj_item_clothing_glasses_material_mining_gar.Text;
+        desc = Tt.obj_item_clothing_glasses_material_mining_gar__desc.Text;
         icon_state = "gar_meson";
         inhand_icon_state = "gar_meson";
         alternate_worn_layer = 2.3f;
@@ -1244,8 +1245,8 @@ public partial class obj_item_clothing_glasses_regular
     // tg: code/modules/clothing/glasses/_glasses.dm:323
     public obj_item_clothing_glasses_regular()
     {
-        name = "prescription glasses";
-        desc = "Made by Nerd. Co.";
+        name = Tt.obj_item_clothing_glasses_regular.Text;
+        desc = Tt.obj_item_clothing_glasses_regular__desc.Text;
         icon_state = "glasses_regular";
         inhand_icon_state = "glasses";
         flags_cover = 1;
@@ -1266,8 +1267,8 @@ public partial class obj_item_clothing_glasses_regular_thin : obj_item_clothing_
     // tg: code/modules/clothing/glasses/_glasses.dm:373
     public obj_item_clothing_glasses_regular_thin()
     {
-        name = "thin prescription glasses";
-        desc = "More expensive, more fragile and much less practical, but oh so fashionable.";
+        name = Tt.obj_item_clothing_glasses_regular_thin.Text;
+        desc = Tt.obj_item_clothing_glasses_regular_thin__desc.Text;
         icon_state = "glasses_thin";
     }
 }
@@ -1279,8 +1280,8 @@ public partial class obj_item_clothing_glasses_regular_jamjar : obj_item_clothin
     // tg: code/modules/clothing/glasses/_glasses.dm:378
     public obj_item_clothing_glasses_regular_jamjar()
     {
-        name = "jamjar glasses";
-        desc = "Also known as Virginity Protectors.";
+        name = Tt.obj_item_clothing_glasses_regular_jamjar.Text;
+        desc = Tt.obj_item_clothing_glasses_regular_jamjar__desc.Text;
         icon_state = "glasses_jamjar";
         inhand_icon_state = "glasses_jamjar";
     }
@@ -1293,8 +1294,8 @@ public partial class obj_item_clothing_glasses_regular_hipster : obj_item_clothi
     // tg: code/modules/clothing/glasses/_glasses.dm:384
     public obj_item_clothing_glasses_regular_hipster()
     {
-        name = "prescription glasses";
-        desc = "Made by Uncool. Co.";
+        name = Tt.obj_item_clothing_glasses_regular_hipster.Text;
+        desc = Tt.obj_item_clothing_glasses_regular_hipster__desc.Text;
         icon_state = "glasses_hipster";
         inhand_icon_state = null;
     }
@@ -1307,8 +1308,8 @@ public partial class obj_item_clothing_glasses_regular_circle : obj_item_clothin
     // tg: code/modules/clothing/glasses/_glasses.dm:390
     public obj_item_clothing_glasses_regular_circle()
     {
-        name = "circle glasses";
-        desc = "Why would you wear something so controversial yet so brave?";
+        name = Tt.obj_item_clothing_glasses_regular_circle.Text;
+        desc = Tt.obj_item_clothing_glasses_regular_circle__desc.Text;
         icon_state = "glasses_circle";
         inhand_icon_state = null;
     }
@@ -1321,8 +1322,8 @@ public partial class obj_item_clothing_glasses_regular_kim : obj_item_clothing_g
     // tg: code/modules/clothing/glasses/_glasses.dm:737
     public obj_item_clothing_glasses_regular_kim()
     {
-        name = "binoclard lenses";
-        desc = "Shows you know how to sew a lapel and center a back vent.";
+        name = Tt.obj_item_clothing_glasses_regular_kim.Text;
+        desc = Tt.obj_item_clothing_glasses_regular_kim__desc.Text;
         icon_state = "glasses_binoclard";
         inhand_icon_state = null;
     }
@@ -1335,8 +1336,8 @@ public partial class obj_item_clothing_glasses_welding
     // tg: code/modules/clothing/glasses/_glasses.dm:506
     public obj_item_clothing_glasses_welding()
     {
-        name = "welding goggles";
-        desc = "Protects the eyes from bright flashes; approved by the mad scientist association.";
+        name = Tt.obj_item_clothing_glasses_welding.Text;
+        desc = Tt.obj_item_clothing_glasses_welding__desc.Text;
         icon_state = "welding-g";
         inhand_icon_state = "welding-g";
         flash_protect = 2;
@@ -1369,8 +1370,8 @@ public partial class obj_item_clothing_glasses_blindfold
     // tg: code/modules/clothing/glasses/_glasses.dm:545
     public obj_item_clothing_glasses_blindfold()
     {
-        name = "blindfold";
-        desc = "Covers the eyes, preventing sight.";
+        name = Tt.obj_item_clothing_glasses_blindfold.Text;
+        desc = Tt.obj_item_clothing_glasses_blindfold__desc.Text;
         icon_state = "blindfold";
         inhand_icon_state = "blindfold";
         flash_protect = 2;
@@ -1396,8 +1397,8 @@ public partial class obj_item_clothing_glasses_blindfold_white
     // tg: code/modules/clothing/glasses/_glasses.dm:568
     public obj_item_clothing_glasses_blindfold_white()
     {
-        name = "blind personnel blindfold";
-        desc = "Indicates that the wearer suffers from blindness.";
+        name = Tt.obj_item_clothing_glasses_blindfold_white.Text;
+        desc = Tt.obj_item_clothing_glasses_blindfold_white__desc.Text;
         icon_state = "blindfoldwhite";
         inhand_icon_state = null;
     }
@@ -1410,8 +1411,8 @@ public partial class obj_item_clothing_glasses_trickblindfold : obj_item_clothin
     // tg: code/modules/clothing/glasses/_glasses.dm:560
     public obj_item_clothing_glasses_trickblindfold()
     {
-        name = "blindfold";
-        desc = "A see-through blindfold perfect for cheating at games like pin the stun baton on the clown.";
+        name = Tt.obj_item_clothing_glasses_trickblindfold.Text;
+        desc = Tt.obj_item_clothing_glasses_trickblindfold__desc.Text;
         icon_state = "trickblindfold";
         inhand_icon_state = "blindfold";
         flags_cover = 1;
@@ -1432,8 +1433,8 @@ public partial class obj_item_clothing_glasses_thermal
     // tg: code/modules/clothing/glasses/_glasses.dm:586
     public obj_item_clothing_glasses_thermal()
     {
-        name = "optical thermal scanner";
-        desc = "Thermals in the shape of glasses.";
+        name = Tt.obj_item_clothing_glasses_thermal.Text;
+        desc = Tt.obj_item_clothing_glasses_thermal__desc.Text;
         icon_state = "thermal";
         inhand_icon_state = "glasses";
         flash_protect = -1;
@@ -1460,8 +1461,8 @@ public partial class obj_item_clothing_glasses_thermal_xray : obj_item_clothing_
     // tg: code/modules/clothing/glasses/_glasses.dm:607
     public obj_item_clothing_glasses_thermal_xray()
     {
-        name = "syndicate xray goggles";
-        desc = "A pair of xray goggles manufactured by the Syndicate.";
+        name = Tt.obj_item_clothing_glasses_thermal_xray.Text;
+        desc = Tt.obj_item_clothing_glasses_thermal_xray__desc.Text;
         icon_state = "material";
         glass_colour_type = typeof(datum_client_colour_glass_colour_lightblue);
     }
@@ -1482,8 +1483,8 @@ public partial class obj_item_clothing_glasses_thermal_syndi : obj_item_clothing
     // tg: code/modules/clothing/glasses/_glasses.dm:616
     public obj_item_clothing_glasses_thermal_syndi()
     {
-        name = "chameleon thermals";
-        desc = "A pair of thermal optic goggles with an onboard chameleon generator.";
+        name = Tt.obj_item_clothing_glasses_thermal_syndi.Text;
+        desc = Tt.obj_item_clothing_glasses_thermal_syndi__desc.Text;
     }
 
     // tg: code/modules/clothing/glasses/_glasses.dm:618
@@ -1501,8 +1502,8 @@ public partial class obj_item_clothing_glasses_thermal_monocle
     // tg: code/modules/clothing/glasses/_glasses.dm:621
     public obj_item_clothing_glasses_thermal_monocle()
     {
-        name = "thermoncle";
-        desc = "Never before has seeing through walls felt so gentlepersonly.";
+        name = Tt.obj_item_clothing_glasses_thermal_monocle.Text;
+        desc = Tt.obj_item_clothing_glasses_thermal_monocle__desc.Text;
         icon_state = "thermoncle";
         flags_1 = null;
     }
@@ -1515,8 +1516,8 @@ public partial class obj_item_clothing_glasses_thermal_eyepatch
     // tg: code/modules/clothing/glasses/_glasses.dm:635
     public obj_item_clothing_glasses_thermal_eyepatch()
     {
-        name = "optical thermal eyepatch";
-        desc = "An eyepatch with built-in thermal optics.";
+        name = Tt.obj_item_clothing_glasses_thermal_eyepatch.Text;
+        desc = Tt.obj_item_clothing_glasses_thermal_eyepatch__desc.Text;
         icon_state = "eyepatch";
         base_icon_state = "eyepatch";
         inhand_icon_state = null;
@@ -1537,8 +1538,8 @@ public partial class obj_item_clothing_glasses_cold : obj_item_clothing_glasses
     // tg: code/modules/clothing/glasses/_glasses.dm:648
     public obj_item_clothing_glasses_cold()
     {
-        name = "cold goggles";
-        desc = "A pair of goggles meant for low temperatures.";
+        name = Tt.obj_item_clothing_glasses_cold.Text;
+        desc = Tt.obj_item_clothing_glasses_cold__desc.Text;
         icon_state = "cold";
         inhand_icon_state = null;
         flags_cover = 1;
@@ -1555,8 +1556,8 @@ public partial class obj_item_clothing_glasses_heat : obj_item_clothing_glasses
     // tg: code/modules/clothing/glasses/_glasses.dm:658
     public obj_item_clothing_glasses_heat()
     {
-        name = "heat goggles";
-        desc = "A pair of goggles meant for high temperatures.";
+        name = Tt.obj_item_clothing_glasses_heat.Text;
+        desc = Tt.obj_item_clothing_glasses_heat__desc.Text;
         icon_state = "heat";
         inhand_icon_state = null;
         flags_cover = 1;
@@ -1573,8 +1574,8 @@ public partial class obj_item_clothing_glasses_orange : obj_item_clothing_glasse
     // tg: code/modules/clothing/glasses/_glasses.dm:668
     public obj_item_clothing_glasses_orange()
     {
-        name = "orange glasses";
-        desc = "A sweet pair of orange shades.";
+        name = Tt.obj_item_clothing_glasses_orange.Text;
+        desc = Tt.obj_item_clothing_glasses_orange__desc.Text;
         icon_state = "orangeglasses";
         inhand_icon_state = null;
         flags_cover = 1;
@@ -1589,8 +1590,8 @@ public partial class obj_item_clothing_glasses_red : obj_item_clothing_glasses
     // tg: code/modules/clothing/glasses/_glasses.dm:676
     public obj_item_clothing_glasses_red()
     {
-        name = "red glasses";
-        desc = "Hey, you're looking good, senpai!";
+        name = Tt.obj_item_clothing_glasses_red.Text;
+        desc = Tt.obj_item_clothing_glasses_red__desc.Text;
         icon_state = "redglasses";
         inhand_icon_state = null;
         flags_cover = 1;
@@ -1605,7 +1606,7 @@ public partial class obj_item_clothing_glasses_geist_gazers : obj_item_clothing_
     // tg: code/modules/clothing/glasses/_glasses.dm:684
     public obj_item_clothing_glasses_geist_gazers()
     {
-        name = "geist gazers";
+        name = Tt.obj_item_clothing_glasses_geist_gazers.Text;
         icon_state = "geist_gazers";
         worn_icon_state = "geist_gazers";
         glass_colour_type = typeof(datum_client_colour_glass_colour_green);
@@ -1623,7 +1624,7 @@ public partial class obj_item_clothing_glasses_psych : obj_item_clothing_glasses
     // tg: code/modules/clothing/glasses/_glasses.dm:694
     public obj_item_clothing_glasses_psych()
     {
-        name = "psych glasses";
+        name = Tt.obj_item_clothing_glasses_psych.Text;
         icon_state = "psych_glasses";
         worn_icon_state = "psych_glasses";
         glass_colour_type = typeof(datum_client_colour_glass_colour_red);
@@ -1640,8 +1641,8 @@ public partial class obj_item_clothing_glasses_debug
     // tg: code/modules/clothing/glasses/_glasses.dm:701
     public obj_item_clothing_glasses_debug()
     {
-        name = "debug glasses";
-        desc = "Medical, security and diagnostic hud.";
+        name = Tt.obj_item_clothing_glasses_debug.Text;
+        desc = Tt.obj_item_clothing_glasses_debug__desc.Text;
         desc_controls = "Alt click to toggle xray.";
         icon_state = "nvgmeson";
         inhand_icon_state = "nvgmeson";
@@ -1671,8 +1672,8 @@ public partial class obj_item_clothing_glasses_salesman
     // tg: code/modules/clothing/glasses/_glasses.dm:743
     public obj_item_clothing_glasses_salesman()
     {
-        name = "colored glasses";
-        desc = "A pair of glasses with uniquely colored lenses. The frame is inscribed with 'Best Salesman 1997'.";
+        name = Tt.obj_item_clothing_glasses_salesman.Text;
+        desc = Tt.obj_item_clothing_glasses_salesman__desc.Text;
         icon_state = "salesman";
         inhand_icon_state = "salesman";
         flags_cover = 1;
@@ -1688,8 +1689,8 @@ public partial class obj_item_clothing_glasses_nightmare_vision
     // tg: code/modules/clothing/glasses/_glasses.dm:778
     public obj_item_clothing_glasses_nightmare_vision()
     {
-        name = "nightmare vision goggles";
-        desc = "They give off a putrid stench. Seemingly no effect on anything.";
+        name = Tt.obj_item_clothing_glasses_nightmare_vision.Text;
+        desc = Tt.obj_item_clothing_glasses_nightmare_vision__desc.Text;
         icon_state = "nightmare";
         inhand_icon_state = "glasses";
         glass_colour_type = typeof(datum_client_colour_glass_colour_nightmare);
@@ -1709,8 +1710,8 @@ public partial class obj_item_clothing_glasses_osi : obj_item_clothing_glasses
     // tg: code/modules/clothing/glasses/_glasses.dm:821
     public obj_item_clothing_glasses_osi()
     {
-        name = "O.S.I. Sunglasses";
-        desc = "There's no such thing as good news! Just bad news and... weird news..";
+        name = Tt.obj_item_clothing_glasses_osi.Text;
+        desc = Tt.obj_item_clothing_glasses_osi__desc.Text;
         icon_state = "osi_glasses";
         inhand_icon_state = null;
         flags_cover = 1;
@@ -1724,8 +1725,8 @@ public partial class obj_item_clothing_glasses_phantom : obj_item_clothing_glass
     // tg: code/modules/clothing/glasses/_glasses.dm:828
     public obj_item_clothing_glasses_phantom()
     {
-        name = "Phantom Thief Mask";
-        desc = "Lookin' cool.";
+        name = Tt.obj_item_clothing_glasses_phantom.Text;
+        desc = Tt.obj_item_clothing_glasses_phantom__desc.Text;
         icon_state = "phantom_glasses";
         inhand_icon_state = null;
         flags_cover = 1;
@@ -1748,8 +1749,8 @@ public partial class obj_item_clothing_glasses_godeye
     // tg: code/modules/mining/lavaland/mining_loot/eye_of_god.dm:2
     public obj_item_clothing_glasses_godeye()
     {
-        name = "eye of god";
-        desc = "A strange eye, said to have been torn from an omniscient creature that used to roam the wastes.";
+        name = Tt.obj_item_clothing_glasses_godeye.Text;
+        desc = Tt.obj_item_clothing_glasses_godeye__desc.Text;
         icon_state = "godeye";
         inhand_icon_state = null;
         resistance_flags = 35;
@@ -1772,8 +1773,8 @@ public partial class obj_item_clothing_glasses_mod
     // tg: code/modules/mod/mod_clothes.dm:154
     public obj_item_clothing_glasses_mod()
     {
-        name = Dm.text("\\improper MOD glasses");
-        desc = "A pair of glasses for a MODsuit.";
+        name = Tt.obj_item_clothing_glasses_mod.Text;
+        desc = Tt.obj_item_clothing_glasses_mod__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_clothing.dmi");
         icon_state = "standard-glasses";
         base_icon_state = "glasses";
@@ -1794,8 +1795,8 @@ public partial class obj_item_clothing_glasses_prism_glasses
     // tg: code/modules/research/xenobiology/crossbreeding/_clothing.dm:36
     public obj_item_clothing_glasses_prism_glasses()
     {
-        name = "prism glasses";
-        desc = "The lenses seem to glow slightly, and reflect light into dazzling colors.";
+        name = Tt.obj_item_clothing_glasses_prism_glasses.Text;
+        desc = Tt.obj_item_clothing_glasses_prism_glasses__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "prismglasses";
         forced_glass_color = 1;

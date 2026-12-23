@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,8 +44,8 @@ public partial class obj_structure_legionturret
     // tg: code/datums/actions/mobs/create_legion_turrets.dm:33
     public obj_structure_legionturret()
     {
-        name = Dm.text("\\improper Legion sentinel");
-        desc = "The eye pierces your soul.";
+        name = Tt.obj_structure_legionturret.Text;
+        desc = Tt.obj_structure_legionturret__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "legion_turret";
         light_power = 0.5f;
@@ -76,8 +77,8 @@ public partial class obj_structure_frame
     // tg: code/game/machinery/constructable_frame.dm:2
     public obj_structure_frame()
     {
-        name = "frame";
-        desc = "A generic looking construction frame. One day this will be something greater.";
+        name = Tt.obj_structure_frame.Text;
+        desc = Tt.obj_structure_frame__desc.Text;
         icon = Dm.resource("icons/obj/devices/stock_parts.dmi");
         icon_state = "box_0";
         base_icon_state = "box_";
@@ -104,8 +105,8 @@ public partial class obj_structure_frame_machine
     // tg: code/game/machinery/machine_frame.dm:2
     public obj_structure_frame_machine()
     {
-        name = "machine frame";
-        desc = "The standard frame for most station appliances. Its appearance and function is controlled by the inserted board.";
+        name = Tt.obj_structure_frame_machine.Text;
+        desc = Tt.obj_structure_frame_machine__desc.Text;
         board_type = typeof(obj_item_circuitboard_machine);
     }
 }
@@ -130,8 +131,8 @@ public partial class obj_structure_frame_computer
     // tg: code/game/machinery/computer/buildandrepair.dm:2
     public obj_structure_frame_computer()
     {
-        name = "computer frame";
-        desc = "A frame for constructing your own computer. Or console. Whichever name you prefer.";
+        name = Tt.obj_structure_frame_computer.Text;
+        desc = Tt.obj_structure_frame_computer__desc.Text;
         icon_state = "0";
         base_icon_state = "";
         state = 0;
@@ -160,7 +161,7 @@ public partial class obj_structure_frame_computer_rcd_north : obj_structure_fram
     public obj_structure_frame_computer_rcd_north()
     {
         dir = 1;
-        name = "Computer North";
+        name = Tt.obj_structure_frame_computer_rcd_north.Text;
         icon_state = "cnorth";
     }
 }
@@ -173,7 +174,7 @@ public partial class obj_structure_frame_computer_rcd_south : obj_structure_fram
     public obj_structure_frame_computer_rcd_south()
     {
         dir = 2;
-        name = "Computer South";
+        name = Tt.obj_structure_frame_computer_rcd_south.Text;
         icon_state = "csouth";
     }
 }
@@ -186,7 +187,7 @@ public partial class obj_structure_frame_computer_rcd_east : obj_structure_frame
     public obj_structure_frame_computer_rcd_east()
     {
         dir = 4;
-        name = "Computer East";
+        name = Tt.obj_structure_frame_computer_rcd_east.Text;
         icon_state = "ceast";
     }
 }
@@ -199,7 +200,7 @@ public partial class obj_structure_frame_computer_rcd_west : obj_structure_frame
     public obj_structure_frame_computer_rcd_west()
     {
         dir = 8;
-        name = "Computer West";
+        name = Tt.obj_structure_frame_computer_rcd_west.Text;
         icon_state = "cwest";
     }
 }
@@ -214,8 +215,8 @@ public partial class obj_structure_barricade
     // tg: code/game/machinery/deployable.dm:12
     public obj_structure_barricade()
     {
-        name = "chest high wall";
-        desc = "Looks like this would make good cover.";
+        name = Tt.obj_structure_barricade.Text;
+        desc = Tt.obj_structure_barricade__desc.Text;
         anchored = 1;
         density = 1;
         max_integrity = 100;
@@ -231,8 +232,8 @@ public partial class obj_structure_barricade_wooden
     // tg: code/game/machinery/deployable.dm:67
     public obj_structure_barricade_wooden()
     {
-        name = "wooden barricade";
-        desc = "This space is blocked off by a wooden barricade.";
+        name = Tt.obj_structure_barricade_wooden.Text;
+        desc = Tt.obj_structure_barricade_wooden__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "woodenbarricade";
         resistance_flags = 4;
@@ -254,8 +255,8 @@ public partial class obj_structure_barricade_wooden_crude : obj_structure_barric
     // tg: code/game/machinery/deployable.dm:97
     public obj_structure_barricade_wooden_crude()
     {
-        name = "crude plank barricade";
-        desc = "This space is blocked off by a crude assortment of planks.";
+        name = Tt.obj_structure_barricade_wooden_crude.Text;
+        desc = Tt.obj_structure_barricade_wooden_crude__desc.Text;
         icon_state = "plankbarricade";
         drop_amount = 1;
         max_integrity = 50;
@@ -271,7 +272,7 @@ public partial class obj_structure_barricade_wooden_crude_snow : obj_structure_b
     // tg: code/game/machinery/deployable.dm:106
     public obj_structure_barricade_wooden_crude_snow()
     {
-        desc = "This space is blocked off by a crude assortment of planks. It seems to be covered in a layer of snow.";
+        desc = Tt.obj_structure_barricade_wooden_crude_snow__desc.Text;
         icon_state = "plankbarricade_snow";
         max_integrity = 75;
     }
@@ -284,8 +285,8 @@ public partial class obj_structure_barricade_wooden_snowed : obj_structure_barri
     // tg: code/modules/awaymissions/cold_stuff.dm:3
     public obj_structure_barricade_wooden_snowed()
     {
-        name = "crude plank barricade";
-        desc = "This space is blocked off by a wooden barricade. It seems to be covered in a layer of snow.";
+        name = Tt.obj_structure_barricade_wooden_snowed.Text;
+        desc = Tt.obj_structure_barricade_wooden_snowed__desc.Text;
         icon_state = "woodenbarricade_snow";
         max_integrity = 125;
     }
@@ -298,8 +299,8 @@ public partial class obj_structure_barricade_sandbags
     // tg: code/game/machinery/deployable.dm:114
     public obj_structure_barricade_sandbags()
     {
-        name = "sandbags";
-        desc = "Bags of sand. Self explanatory.";
+        name = Tt.obj_structure_barricade_sandbags.Text;
+        desc = Tt.obj_structure_barricade_sandbags__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/sandbags.dmi");
         icon_state = "sandbags-0";
         base_icon_state = "sandbags";
@@ -320,8 +321,8 @@ public partial class obj_structure_barricade_security : obj_structure_barricade
     // tg: code/game/machinery/deployable.dm:133
     public obj_structure_barricade_security()
     {
-        name = "security barrier";
-        desc = "A deployable barrier. Provides good cover in fire fights.";
+        name = Tt.obj_structure_barricade_security.Text;
+        desc = Tt.obj_structure_barricade_security__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "barrier1";
         max_integrity = 180;
@@ -337,8 +338,8 @@ public partial class obj_structure_barricade_security_murderdome
     // tg: code/modules/awaymissions/mission_code/murderdome.dm:24
     public obj_structure_barricade_security_murderdome()
     {
-        name = "respawnable barrier";
-        desc = "A barrier. Provides cover in firefights.";
+        name = Tt.obj_structure_barricade_security_murderdome.Text;
+        desc = Tt.obj_structure_barricade_security_murderdome__desc.Text;
     }
 }
 
@@ -349,8 +350,8 @@ public partial class obj_structure_barricade_security_ctf
     // tg: code/modules/capture_the_flag/ctf_game.dm:440
     public obj_structure_barricade_security_ctf()
     {
-        name = "barrier";
-        desc = "A barrier. Provides cover in fire fights.";
+        name = Tt.obj_structure_barricade_security_ctf.Text;
+        desc = Tt.obj_structure_barricade_security_ctf__desc.Text;
     }
 }
 
@@ -361,8 +362,8 @@ public partial class obj_structure_barricade_slime : obj_structure_barricade
     // tg: code/modules/research/xenobiology/crossbreeding/_misc.dm:102
     public obj_structure_barricade_slime()
     {
-        name = "gelatinous barrier";
-        desc = "A huge chunk of grey slime. Bullets might get stuck in it.";
+        name = Tt.obj_structure_barricade_slime.Text;
+        desc = Tt.obj_structure_barricade_slime__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "slimebarrier";
         proj_pass_rate = 40;
@@ -377,8 +378,8 @@ public partial class obj_structure_gulag_beacon : obj_structure
     // tg: code/game/machinery/gulag_teleporter.dm:181
     public obj_structure_gulag_beacon()
     {
-        name = "labor camp bluespace beacon";
-        desc = "A receiving beacon for bluespace teleportations.";
+        name = Tt.obj_structure_gulag_beacon.Text;
+        desc = Tt.obj_structure_gulag_beacon__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "light_on-8";
         resistance_flags = 64;
@@ -393,8 +394,8 @@ public partial class obj_structure_emergency_shield
     // tg: code/game/machinery/shieldgen.dm:2
     public obj_structure_emergency_shield()
     {
-        name = "emergency energy shield";
-        desc = "An energy shield used to contain hull breaches.";
+        name = Tt.obj_structure_emergency_shield.Text;
+        desc = Tt.obj_structure_emergency_shield__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shield-old";
         integrity_failure = 0.5f;
@@ -417,8 +418,8 @@ public partial class obj_structure_emergency_shield_modular
     // tg: code/game/machinery/modular_shield.dm:780
     public obj_structure_emergency_shield_modular()
     {
-        name = "modular energy shield";
-        desc = "An energy shield with varying configurations.";
+        name = Tt.obj_structure_emergency_shield_modular.Text;
+        desc = Tt.obj_structure_emergency_shield_modular__desc.Text;
         color = "#00ffff";
         density = 0;
         alpha = 100;
@@ -439,8 +440,8 @@ public partial class obj_structure_emergency_shield_regenerating
     // tg: code/game/machinery/shieldgen.dm:53
     public obj_structure_emergency_shield_regenerating()
     {
-        name = "energy shield";
-        desc = "An energy shield used to let ships through, but keep out the void of space.";
+        name = Tt.obj_structure_emergency_shield_regenerating.Text;
+        desc = Tt.obj_structure_emergency_shield_regenerating__desc.Text;
         max_integrity = 400;
     }
 }
@@ -452,8 +453,8 @@ public partial class obj_structure_emergency_shield_cult
     // tg: code/game/machinery/shieldgen.dm:80
     public obj_structure_emergency_shield_cult()
     {
-        name = "cult barrier";
-        desc = "A shield summoned by cultists to keep heretics away.";
+        name = Tt.obj_structure_emergency_shield_cult.Text;
+        desc = Tt.obj_structure_emergency_shield_cult__desc.Text;
         max_integrity = 100;
         icon_state = "shield-red";
     }
@@ -466,8 +467,8 @@ public partial class obj_structure_emergency_shield_cult_narsie : obj_structure_
     // tg: code/game/machinery/shieldgen.dm:90
     public obj_structure_emergency_shield_cult_narsie()
     {
-        name = "sanguine barrier";
-        desc = "A potent shield summoned by cultists to defend their rites.";
+        name = Tt.obj_structure_emergency_shield_cult_narsie.Text;
+        desc = Tt.obj_structure_emergency_shield_cult_narsie__desc.Text;
         max_integrity = 60;
     }
 }
@@ -479,8 +480,8 @@ public partial class obj_structure_emergency_shield_cult_weak : obj_structure_em
     // tg: code/game/machinery/shieldgen.dm:95
     public obj_structure_emergency_shield_cult_weak()
     {
-        name = "Invoker's Shield";
-        desc = "A weak shield summoned by cultists to protect them while they carry out delicate rituals.";
+        name = Tt.obj_structure_emergency_shield_cult_weak.Text;
+        desc = Tt.obj_structure_emergency_shield_cult_weak__desc.Text;
         color = "#FF0000";
         max_integrity = 20;
         mouse_opacity = 0;
@@ -514,8 +515,8 @@ public partial class obj_structure_ai_core
     // tg: code/game/machinery/ai_core/_core.dm:4
     public obj_structure_ai_core()
     {
-        name = Dm.text("\\improper AI core");
-        desc = "The framework for an artificial intelligence core.";
+        name = Tt.obj_structure_ai_core.Text;
+        desc = Tt.obj_structure_ai_core__desc.Text;
         icon = Dm.resource("icons/mob/silicon/ai.dmi");
         icon_state = "build_0";
         base_icon_state = "build_";
@@ -543,8 +544,8 @@ public partial class obj_structure_ai_core_latejoin_inactive
     // tg: code/game/machinery/ai_core/_core.dm:117
     public obj_structure_ai_core_latejoin_inactive()
     {
-        name = "networked AI core";
-        desc = "This AI core is connected by bluespace transmitters to NTNet, allowing for an AI personality to be downloaded to it on the fly mid-shift.";
+        name = Tt.obj_structure_ai_core_latejoin_inactive.Text;
+        desc = Tt.obj_structure_ai_core_latejoin_inactive__desc.Text;
         anchored = 1;
         state = 5;
     }
@@ -561,8 +562,8 @@ public partial class obj_structure_firelock_frame
     // tg: code/game/machinery/doors/firedoor.dm:808
     public obj_structure_firelock_frame()
     {
-        name = "firelock frame";
-        desc = "A partially completed firelock.";
+        name = Tt.obj_structure_firelock_frame.Text;
+        desc = Tt.obj_structure_firelock_frame__desc.Text;
         icon = Dm.resource("icons/obj/doors/doorfire.dmi");
         icon_state = "frame1";
         base_icon_state = "frame";
@@ -585,7 +586,7 @@ public partial class obj_structure_firelock_frame_heavy : obj_structure_firelock
     // tg: code/game/machinery/doors/firedoor.dm:978
     public obj_structure_firelock_frame_heavy()
     {
-        name = "heavy firelock frame";
+        name = Tt.obj_structure_firelock_frame_heavy.Text;
         reinforced = 1;
     }
 }
@@ -633,8 +634,8 @@ public partial class obj_structure_glowshroom_glowcap : obj_structure_glowshroom
     // tg: code/game/objects/effects/glowshroom.dm:42
     public obj_structure_glowshroom_glowcap()
     {
-        name = "glowcap";
-        desc = "Mycena Ruthenia, a species of mushroom that, while it does glow in the dark, is not actually bioluminescent.";
+        name = Tt.obj_structure_glowshroom_glowcap.Text;
+        desc = Tt.obj_structure_glowshroom_glowcap__desc.Text;
         icon_state = "glowcap";
         myseed = typeof(obj_item_seeds_glowshroom_glowcap);
     }
@@ -647,8 +648,8 @@ public partial class obj_structure_glowshroom_shadowshroom : obj_structure_glows
     // tg: code/game/objects/effects/glowshroom.dm:48
     public obj_structure_glowshroom_shadowshroom()
     {
-        name = "shadowshroom";
-        desc = "Mycena Umbra, a species of mushroom that emits shadow instead of light.";
+        name = Tt.obj_structure_glowshroom_shadowshroom.Text;
+        desc = Tt.obj_structure_glowshroom_shadowshroom__desc.Text;
         icon_state = "shadowshroom";
         myseed = typeof(obj_item_seeds_glowshroom_shadowshroom);
     }
@@ -665,8 +666,8 @@ public partial class obj_structure_glowshroom_brownshroom : obj_structure_glowsh
     // tg: code/game/objects/effects/glowshroom.dm:64
     public obj_structure_glowshroom_brownshroom()
     {
-        name = "brownshroom";
-        desc = "Not technically a single species, but a cluster of various mushroom flora amalgamated into a single mycological patch.";
+        name = Tt.obj_structure_glowshroom_brownshroom.Text;
+        desc = Tt.obj_structure_glowshroom_brownshroom__desc.Text;
         icon_state = "brownshroom";
         myseed = typeof(obj_item_seeds_reishi);
     }
@@ -687,9 +688,9 @@ public partial class obj_structure_spider
     // tg: code/game/objects/effects/spiderwebs.dm:4
     public obj_structure_spider()
     {
-        name = "web";
+        name = Tt.obj_structure_spider.Text;
         icon = Dm.resource("icons/effects/web.dmi");
-        desc = "It's stringy and sticky.";
+        desc = Tt.obj_structure_spider__desc.Text;
         anchored = 1;
         density = 0;
         max_integrity = 15;
@@ -728,7 +729,7 @@ public partial class obj_structure_spider_stickyweb_genetic
     // tg: code/game/objects/effects/spiderwebs.dm:119
     public obj_structure_spider_stickyweb_genetic()
     {
-        desc = "It's stringy, sticky, and came out of your coworker.";
+        desc = Tt.obj_structure_spider_stickyweb_genetic__desc.Text;
     }
 }
 
@@ -740,7 +741,7 @@ public partial class obj_structure_spider_stickyweb_very_sticky
     public obj_structure_spider_stickyweb_very_sticky()
     {
         max_integrity = 20;
-        desc = "Extremely sticky silk, you're not easily getting through there.";
+        desc = Tt.obj_structure_spider_stickyweb_very_sticky__desc.Text;
         stuck_chance = 100;
         projectile_stuck_chance = 100;
     }
@@ -753,8 +754,8 @@ public partial class obj_structure_spider_stickyweb_sealed
     // tg: code/game/objects/effects/spiderwebs.dm:156
     public obj_structure_spider_stickyweb_sealed()
     {
-        name = "sealed web";
-        desc = "A solid wall of web, dense enough to block air flow.";
+        name = Tt.obj_structure_spider_stickyweb_sealed.Text;
+        desc = Tt.obj_structure_spider_stickyweb_sealed__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/webwall.dmi");
         base_icon_state = "webwall";
         icon_state = "webwall-0";
@@ -775,8 +776,8 @@ public partial class obj_structure_spider_stickyweb_sealed_reflector : obj_struc
     // tg: code/game/objects/effects/spiderwebs.dm:175
     public obj_structure_spider_stickyweb_sealed_reflector()
     {
-        name = "reflective silk screen";
-        desc = "Hardened webbing treated with special chemicals which cause it to repel projectiles.";
+        name = Tt.obj_structure_spider_stickyweb_sealed_reflector.Text;
+        desc = Tt.obj_structure_spider_stickyweb_sealed_reflector__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/webwall_reflector.dmi");
         base_icon_state = "webwall_reflector";
         icon_state = "webwall_reflector-0";
@@ -796,8 +797,8 @@ public partial class obj_structure_spider_stickyweb_sealed_tough : obj_structure
     // tg: code/game/objects/effects/spiderwebs.dm:189
     public obj_structure_spider_stickyweb_sealed_tough()
     {
-        name = "hardened web";
-        desc = "Webbing hardened through a chemical process into a durable barrier.";
+        name = Tt.obj_structure_spider_stickyweb_sealed_tough.Text;
+        desc = Tt.obj_structure_spider_stickyweb_sealed_tough__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/webwall_dark.dmi");
         base_icon_state = "webwall_dark";
         icon_state = "webwall_dark-0";
@@ -817,8 +818,8 @@ public partial class obj_structure_spider_passage
     // tg: code/game/objects/effects/spiderwebs.dm:203
     public obj_structure_spider_passage()
     {
-        name = "web passage";
-        desc = "An opaque curtain of web which seals in air but doesn't impede passage.";
+        name = Tt.obj_structure_spider_passage.Text;
+        desc = Tt.obj_structure_spider_passage__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/stickyweb_rotated.dmi");
         base_icon_state = "stickyweb_rotated";
         icon_state = "stickyweb_rotated-0";
@@ -841,8 +842,8 @@ public partial class obj_structure_spider_cocoon
     // tg: code/game/objects/effects/spiderwebs.dm:226
     public obj_structure_spider_cocoon()
     {
-        name = "cocoon";
-        desc = "Something wrapped in silky spider web.";
+        name = Tt.obj_structure_spider_cocoon.Text;
+        desc = Tt.obj_structure_spider_cocoon__desc.Text;
         icon_state = "cocoon1";
         max_integrity = 60;
     }
@@ -855,8 +856,8 @@ public partial class obj_structure_spider_spikes
     // tg: code/game/objects/effects/spiderwebs.dm:254
     public obj_structure_spider_spikes()
     {
-        name = "web spikes";
-        desc = "Silk hardened into small yet deadly spikes.";
+        name = Tt.obj_structure_spider_spikes.Text;
+        desc = Tt.obj_structure_spider_spikes__desc.Text;
         layer = 10015;
         plane = -6;
         icon = Dm.resource("icons/obj/smooth_structures/stickyweb_spikes.dmi");
@@ -876,8 +877,8 @@ public partial class obj_structure_spider_effigy
     // tg: code/game/objects/effects/spiderwebs.dm:274
     public obj_structure_spider_effigy()
     {
-        name = "web effigy";
-        desc = "A giant spider! Fortunately, this one is just a statue of hardened webbing.";
+        name = Tt.obj_structure_spider_effigy.Text;
+        desc = Tt.obj_structure_spider_effigy__desc.Text;
         icon_state = "effigy";
         max_integrity = 125;
         density = 1;
@@ -894,9 +895,9 @@ public partial class obj_structure_spider_eggcluster
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:2
     public obj_structure_spider_eggcluster()
     {
-        name = "egg cluster";
+        name = Tt.obj_structure_spider_eggcluster.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
-        desc = "There's something alive in there, and sooner or later it's going to find its way out.";
+        desc = Tt.obj_structure_spider_eggcluster__desc.Text;
         icon_state = "eggs";
     }
 }
@@ -908,7 +909,7 @@ public partial class obj_structure_spider_eggcluster_abnormal : obj_structure_sp
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:41
     public obj_structure_spider_eggcluster_abnormal()
     {
-        name = "abnormal egg cluster";
+        name = Tt.obj_structure_spider_eggcluster_abnormal.Text;
         color = "#0094d3";
     }
 }
@@ -920,7 +921,7 @@ public partial class obj_structure_spider_eggcluster_enriched : obj_structure_sp
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:45
     public obj_structure_spider_eggcluster_enriched()
     {
-        name = "enriched egg cluster";
+        name = Tt.obj_structure_spider_eggcluster_enriched.Text;
         color = "#9400d3";
     }
 }
@@ -934,7 +935,7 @@ public partial class obj_structure_spider_eggcluster_bloody : obj_structure_spid
     {
         icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         icon_state = "eggs";
-        name = "bloody egg cluster";
+        name = Tt.obj_structure_spider_eggcluster_bloody.Text;
     }
 }
 
@@ -945,7 +946,7 @@ public partial class obj_structure_spider_eggcluster_midwife : obj_structure_spi
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:54
     public obj_structure_spider_eggcluster_midwife()
     {
-        name = "midwife egg cluster";
+        name = Tt.obj_structure_spider_eggcluster_midwife.Text;
     }
 }
 
@@ -958,8 +959,8 @@ public partial class obj_structure_ghost_portal
     // tg: code/game/objects/effects/anomalies/anomalies_ectoplasm.dm:129
     public obj_structure_ghost_portal()
     {
-        name = "Spooky Portal";
-        desc = "A portal between our dimension and who-knows-where? It's emitting an absolutely ungodly wailing sound.";
+        name = Tt.obj_structure_ghost_portal.Text;
+        desc = Tt.obj_structure_ghost_portal__desc.Text;
         icon = Dm.resource("icons/obj/anomaly.dmi");
         icon_state = "anom";
         anchored = 1;
@@ -989,8 +990,8 @@ public partial class obj_structure_foamedmetal
         anchored = 1;
         layer = 4.3f;
         resistance_flags = 34;
-        name = "foamed metal";
-        desc = "A lightweight foamed metal wall that can be used as base to construct a wall.";
+        name = Tt.obj_structure_foamedmetal.Text;
+        desc = Tt.obj_structure_foamedmetal__desc.Text;
         gender = "plural";
         max_integrity = 20;
         can_atmos_pass = -2;
@@ -1017,8 +1018,8 @@ public partial class obj_structure_foamedmetal_resin
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:427
     public obj_structure_foamedmetal_resin()
     {
-        name = Dm.text("\\improper ATMOS Resin");
-        desc = "A lightweight, transparent resin used to suffocate fires, scrub the air of toxins, and restore the air to a safe temperature. It can be used as base to construct a wall.";
+        name = Tt.obj_structure_foamedmetal_resin.Text;
+        desc = Tt.obj_structure_foamedmetal_resin__desc.Text;
         opacity = 0;
         icon_state = "atmos_resin";
         alpha = 120;
@@ -1050,8 +1051,8 @@ public partial class obj_structure_alien_egg
     // tg: code/game/objects/structures/aliens.dm:334
     public obj_structure_alien_egg()
     {
-        name = "egg";
-        desc = "A large mottled egg.";
+        name = Tt.obj_structure_alien_egg.Text;
+        desc = Tt.obj_structure_alien_egg__desc.Text;
         icon_state = "egg_growing";
         base_icon_state = "egg";
         density = 0;
@@ -1069,8 +1070,8 @@ public partial class obj_structure_alien_egg_delivery
     // tg: code/game/objects/effects/spawners/xeno_egg_delivery.dm:26
     public obj_structure_alien_egg_delivery()
     {
-        name = "xenobiological specimen egg";
-        desc = "A large mottled egg, sent as a part of a Xenobiological Research Initiative by the higher-ups. Handle with care!";
+        name = Tt.obj_structure_alien_egg_delivery.Text;
+        desc = Tt.obj_structure_alien_egg_delivery__desc.Text;
         max_integrity = 300;
     }
 }
@@ -1119,8 +1120,8 @@ public partial class obj_structure_alien_gelpod
     // tg: code/game/objects/structures/aliens.dm:39
     public obj_structure_alien_gelpod()
     {
-        name = "gelatinous mound";
-        desc = "A mound of jelly-like substance encasing something inside.";
+        name = Tt.obj_structure_alien_gelpod.Text;
+        desc = Tt.obj_structure_alien_gelpod__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "gelmound";
     }
@@ -1135,8 +1136,8 @@ public partial class obj_structure_alien_resin
     // tg: code/game/objects/structures/aliens.dm:51
     public obj_structure_alien_resin()
     {
-        name = "resin";
-        desc = "Looks like some kind of thick resin.";
+        name = Tt.obj_structure_alien_resin.Text;
+        desc = Tt.obj_structure_alien_resin__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien/resin_wall.dmi");
         icon_state = "resin_wall-0";
         base_icon_state = "resin_wall";
@@ -1158,8 +1159,8 @@ public partial class obj_structure_alien_resin_wall
     // tg: code/game/objects/structures/aliens.dm:82
     public obj_structure_alien_resin_wall()
     {
-        name = "resin wall";
-        desc = "Thick resin solidified into a wall.";
+        name = Tt.obj_structure_alien_resin_wall.Text;
+        desc = Tt.obj_structure_alien_resin_wall__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien/resin_wall.dmi");
         icon_state = "resin_wall-0";
         base_icon_state = "resin_wall";
@@ -1176,7 +1177,7 @@ public partial class obj_structure_alien_resin_wall_immovable : obj_structure_al
     // tg: code/game/objects/structures/aliens.dm:96
     public obj_structure_alien_resin_wall_immovable()
     {
-        desc = "Dense resin solidified into a wall.";
+        desc = Tt.obj_structure_alien_resin_wall_immovable__desc.Text;
         move_resist = 2999;
     }
 }
@@ -1188,8 +1189,8 @@ public partial class obj_structure_alien_resin_wall_creature : obj_structure_ali
     // tg: code/game/objects/structures/aliens.dm:100
     public obj_structure_alien_resin_wall_creature()
     {
-        name = "gelatinous wall";
-        desc = "Thick material shaped into a wall. Yuck.";
+        name = Tt.obj_structure_alien_resin_wall_creature.Text;
+        desc = Tt.obj_structure_alien_resin_wall_creature__desc.Text;
         color = "#8EC127";
     }
 }
@@ -1201,8 +1202,8 @@ public partial class obj_structure_alien_resin_membrane : obj_structure_alien_re
     // tg: code/game/objects/structures/aliens.dm:105
     public obj_structure_alien_resin_membrane()
     {
-        name = "resin membrane";
-        desc = "Resin just thin enough to let light pass through.";
+        name = Tt.obj_structure_alien_resin_membrane.Text;
+        desc = Tt.obj_structure_alien_resin_membrane__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien/resin_membrane.dmi");
         icon_state = "resin_membrane-0";
         base_icon_state = "resin_membrane";
@@ -1221,8 +1222,8 @@ public partial class obj_structure_alien_resin_membrane_creature : obj_structure
     // tg: code/game/objects/structures/aliens.dm:121
     public obj_structure_alien_resin_membrane_creature()
     {
-        name = "gelatinous membrane";
-        desc = "A strange combination of thin, gelatinous material.";
+        name = Tt.obj_structure_alien_resin_membrane_creature.Text;
+        desc = Tt.obj_structure_alien_resin_membrane_creature__desc.Text;
         color = "#4BAE56";
     }
 }
@@ -1242,8 +1243,8 @@ public partial class obj_structure_alien_resin_flower_bud
     // tg: code/modules/mob/living/basic/jungle/venus_human_trap.dm:14
     public obj_structure_alien_resin_flower_bud()
     {
-        name = "flower bud";
-        desc = "A large pulsating plant...";
+        name = Tt.obj_structure_alien_resin_flower_bud.Text;
+        desc = Tt.obj_structure_alien_resin_flower_bud__desc.Text;
         icon = Dm.resource("icons/mob/spacevines.dmi");
         icon_state = "bud0";
         layer = 4.6f;
@@ -1273,8 +1274,8 @@ public partial class obj_structure_alien_weeds
     public obj_structure_alien_weeds()
     {
         gender = "plural";
-        name = "resin floor";
-        desc = "A thick resin surface covers the floor.";
+        name = Tt.obj_structure_alien_weeds.Text;
+        desc = Tt.obj_structure_alien_weeds__desc.Text;
         anchored = 1;
         density = 0;
         layer = 10015;
@@ -1301,8 +1302,8 @@ public partial class obj_structure_alien_weeds_node
     // tg: code/game/objects/structures/aliens.dm:255
     public obj_structure_alien_weeds_node()
     {
-        name = "glowing resin";
-        desc = "Blue bioluminescence shines from beneath the surface.";
+        name = Tt.obj_structure_alien_weeds_node.Text;
+        desc = Tt.obj_structure_alien_weeds_node__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien/weednode.dmi");
         icon_state = "weednode-0";
         base_icon_state = "weednode";
@@ -1318,8 +1319,8 @@ public partial class obj_structure_alien_weeds_creature : obj_structure_alien_we
     // tg: code/game/objects/structures/aliens.dm:312
     public obj_structure_alien_weeds_creature()
     {
-        name = "gelatinous floor";
-        desc = "A thick gelatinous surface covers the floor.  Someone get the galoshes.";
+        name = Tt.obj_structure_alien_weeds_creature.Text;
+        desc = Tt.obj_structure_alien_weeds_creature__desc.Text;
         color = "#4BAE56";
     }
 }
@@ -1337,8 +1338,8 @@ public partial class obj_structure_checkoutmachine
     // tg: code/game/objects/items/crab17.dm:41
     public obj_structure_checkoutmachine()
     {
-        name = Dm.text("\\improper Nanotrasen Space-Coin Market");
-        desc = "This is good for spacecoin because";
+        name = Tt.obj_structure_checkoutmachine.Text;
+        desc = Tt.obj_structure_checkoutmachine__desc.Text;
         icon = Dm.resource("icons/obj/machines/money_machine.dmi");
         icon_state = "bogdanoff";
         layer = 4.7f;
@@ -1363,8 +1364,8 @@ public partial class obj_structure_etherealball
     // tg: code/game/objects/items/etherealdiscoball.dm:14
     public obj_structure_etherealball()
     {
-        name = "ethereal disco ball";
-        desc = "The ethics of this discoball are questionable.";
+        name = Tt.obj_structure_etherealball.Text;
+        desc = Tt.obj_structure_etherealball__desc.Text;
         icon = Dm.resource("icons/obj/machines/floor.dmi");
         icon_state = "ethdisco_head_0";
         anchored = 1;
@@ -1379,8 +1380,8 @@ public partial class obj_structure_flatpack_cart
     // tg: code/game/objects/items/flatpacks.dm:100
     public obj_structure_flatpack_cart()
     {
-        name = "flatpack cart";
-        desc = "A cart specifically made to hold flatpacks from a flatpacker, evenly distributing weight. Convenient!";
+        name = Tt.obj_structure_flatpack_cart.Text;
+        desc = Tt.obj_structure_flatpack_cart__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "flatcart";
         density = 1;
@@ -1402,8 +1403,8 @@ public partial class obj_structure_holobox : obj_structure
     // tg: code/game/objects/items/puzzle_pieces.dm:154
     public obj_structure_holobox()
     {
-        name = "holobox";
-        desc = "A hard-light box, containing a secure decryption key.";
+        name = Tt.obj_structure_holobox.Text;
+        desc = Tt.obj_structure_holobox__desc.Text;
         icon = Dm.resource("icons/obj/fluff/puzzle_small.dmi");
         icon_state = "laserbox";
         density = 1;
@@ -1423,8 +1424,8 @@ public partial class obj_structure_light_puzzle
     // tg: code/game/objects/items/puzzle_pieces.dm:211
     public obj_structure_light_puzzle()
     {
-        name = "light mechanism";
-        desc = "It's a mechanism that seems to power something when all the lights are lit up. It looks virtually indestructible.";
+        name = Tt.obj_structure_light_puzzle.Text;
+        desc = Tt.obj_structure_light_puzzle__desc.Text;
         icon = Dm.resource("icons/obj/fluff/puzzle_small.dmi");
         icon_state = "light_puzzle";
         anchored = 1;
@@ -1455,8 +1456,8 @@ public partial class obj_structure_puzzle_blockade_oneway
     // tg: code/game/objects/items/puzzle_pieces.dm:504
     public obj_structure_puzzle_blockade_oneway()
     {
-        name = "one-way gate";
-        desc = "A wall of solid light, likely defending something important. Virtually indestructible.";
+        name = Tt.obj_structure_puzzle_blockade_oneway.Text;
+        desc = Tt.obj_structure_puzzle_blockade_oneway__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "oneway";
         base_icon_state = "oneway";
@@ -1473,8 +1474,8 @@ public partial class obj_structure_puzzle_blockade_meat
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90
     public obj_structure_puzzle_blockade_meat()
     {
-        name = "mass of meat and teeth";
-        desc = "A horrible mass of meat and teeth. Can it see you? You hope not. Virtually indestructible, must be a way around.";
+        name = Tt.obj_structure_puzzle_blockade_meat.Text;
+        desc = Tt.obj_structure_puzzle_blockade_meat__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "meatblockade";
         opacity = 1;
@@ -1490,8 +1491,8 @@ public partial class obj_structure_projected_forcefield
     // tg: code/game/objects/items/devices/forcefieldprojector.dm:98
     public obj_structure_projected_forcefield()
     {
-        name = "forcefield";
-        desc = "A glowing barrier, generated by a projector nearby. It could be overloaded if hit enough times.";
+        name = Tt.obj_structure_projected_forcefield.Text;
+        desc = Tt.obj_structure_projected_forcefield__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "forcefield";
         layer = 4.7f;
@@ -1527,7 +1528,7 @@ public partial class obj_structure_trading_card_summon
     // tg: code/game/objects/items/tcg/tcg_machines.dm:133
     public obj_structure_trading_card_summon()
     {
-        name = "coder";
+        name = Tt.obj_structure_trading_card_summon.Text;
         icon = Dm.resource("icons/obj/toys/tcgsummons.dmi");
         icon_state = "hologram";
         anchored = 1;
@@ -1541,8 +1542,8 @@ public partial class obj_structure_trading_card_summon_blank
     // tg: code/game/objects/items/tcg/tcg_machines.dm:252
     public obj_structure_trading_card_summon_blank()
     {
-        name = "blank card";
-        desc = "A blank card used to represent cards summoned by other cards.";
+        name = Tt.obj_structure_trading_card_summon_blank.Text;
+        desc = Tt.obj_structure_trading_card_summon_blank__desc.Text;
         summon_power = 1;
         summon_resolve = 1;
         power_color = "#1db327";
@@ -1561,8 +1562,8 @@ public partial class obj_structure_bedsheetbin
     // tg: code/game/objects/structures/bedsheet_bin.dm:576
     public obj_structure_bedsheetbin()
     {
-        name = "linen bin";
-        desc = "It looks rather cosy.";
+        name = Tt.obj_structure_bedsheetbin.Text;
+        desc = Tt.obj_structure_bedsheetbin__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "linenbin-full";
         base_icon_state = "linenbin";
@@ -1602,7 +1603,7 @@ public partial class obj_structure_bedsheetbin_empty_basket : obj_structure_beds
     // tg: code/game/objects/structures/bedsheet_bin.dm:766
     public obj_structure_bedsheetbin_empty_basket()
     {
-        name = "linen basket";
+        name = Tt.obj_structure_bedsheetbin_empty_basket.Text;
         icon_state = "linenbasket-empty";
         base_icon_state = "linenbasket";
     }
@@ -1615,7 +1616,7 @@ public partial class obj_structure_bedsheetbin_basket : obj_structure_bedsheetbi
     // tg: code/game/objects/structures/bedsheet_bin.dm:761
     public obj_structure_bedsheetbin_basket()
     {
-        name = "linen basket";
+        name = Tt.obj_structure_bedsheetbin_basket.Text;
         icon_state = "linenbasket-full";
         base_icon_state = "linenbasket";
     }
@@ -1628,8 +1629,8 @@ public partial class obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:2
     public obj_structure_billboard()
     {
-        name = "blank billboard";
-        desc = "A blank billboard, with space for all kinds of advertising.";
+        name = Tt.obj_structure_billboard.Text;
+        desc = Tt.obj_structure_billboard__desc.Text;
         icon = Dm.resource("icons/obj/fluff/billboard.dmi");
         icon_state = "billboard_blank";
         plane = -3;
@@ -1648,8 +1649,8 @@ public partial class obj_structure_billboard_donk_n_go : obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:19
     public obj_structure_billboard_donk_n_go()
     {
-        name = Dm.text("\\improper Donk-n-Go billboard");
-        desc = "A billboard advertising Donk-n-Go, Donk Co's ever-present and ever-unhealthy fast-food venture: GET IN, GET FED, GET GONE!";
+        name = Tt.obj_structure_billboard_donk_n_go.Text;
+        desc = Tt.obj_structure_billboard_donk_n_go__desc.Text;
         icon_state = "billboard_donk_n_go";
     }
 }
@@ -1661,8 +1662,8 @@ public partial class obj_structure_billboard_space_cola : obj_structure_billboar
     // tg: code/game/objects/structures/billboard.dm:24
     public obj_structure_billboard_space_cola()
     {
-        name = Dm.text("\\improper Space Cola billboard");
-        desc = "A billboard advertising Space Cola: Relax, have a Spoke.";
+        name = Tt.obj_structure_billboard_space_cola.Text;
+        desc = Tt.obj_structure_billboard_space_cola__desc.Text;
         icon_state = "billboard_space_cola";
     }
 }
@@ -1674,8 +1675,8 @@ public partial class obj_structure_billboard_nanotrasen : obj_structure_billboar
     // tg: code/game/objects/structures/billboard.dm:29
     public obj_structure_billboard_nanotrasen()
     {
-        name = Dm.text("\\improper Nanotrasen billboard");
-        desc = "A billboard advertising Nanotrasen: A Better Tomorrow, Today.";
+        name = Tt.obj_structure_billboard_nanotrasen.Text;
+        desc = Tt.obj_structure_billboard_nanotrasen__desc.Text;
         icon_state = "billboard_nanotrasen";
     }
 }
@@ -1687,8 +1688,8 @@ public partial class obj_structure_billboard_nanotrasen_defaced : obj_structure_
     // tg: code/game/objects/structures/billboard.dm:34
     public obj_structure_billboard_nanotrasen_defaced()
     {
-        name = "defaced Nanotrasen billboard";
-        desc = "A billboard advertising Nanotrasen. Someone's sprayed a message onto it: Fuck Corpo Pigs.";
+        name = Tt.obj_structure_billboard_nanotrasen_defaced.Text;
+        desc = Tt.obj_structure_billboard_nanotrasen_defaced__desc.Text;
         icon_state = "billboard_fuck_corps";
     }
 }
@@ -1700,8 +1701,8 @@ public partial class obj_structure_billboard_azik : obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:39
     public obj_structure_billboard_azik()
     {
-        name = Dm.text("\\improper Azik Interstellar billboard");
-        desc = "A billboard advertising Azik Interstellar and their newest model: the Autocrat Solar Sailer. Azik Interstellar: Tiziran Refinement for Galactic Necessities.";
+        name = Tt.obj_structure_billboard_azik.Text;
+        desc = Tt.obj_structure_billboard_azik__desc.Text;
         icon_state = "billboard_azik";
     }
 }
@@ -1713,8 +1714,8 @@ public partial class obj_structure_billboard_cvr : obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:44
     public obj_structure_billboard_cvr()
     {
-        name = Dm.text("\\improper Charlemagne von Rheinland billboard");
-        desc = "A billboard advertising Charlemagne von Rheinland's Germania-class superyacht. Charlemagne von Rheinland: Die Werft der Könige.";
+        name = Tt.obj_structure_billboard_cvr.Text;
+        desc = Tt.obj_structure_billboard_cvr__desc.Text;
         icon_state = "billboard_cvr";
     }
 }
@@ -1726,8 +1727,8 @@ public partial class obj_structure_billboard_twenty_four_seven : obj_structure_b
     // tg: code/game/objects/structures/billboard.dm:49
     public obj_structure_billboard_twenty_four_seven()
     {
-        name = Dm.text("\\improper 24-Seven billboard");
-        desc = "A billboard advertising 24-Seven's new range of limited-edition Slushee flavours. 24-Seven: All Day, Every Day.";
+        name = Tt.obj_structure_billboard_twenty_four_seven.Text;
+        desc = Tt.obj_structure_billboard_twenty_four_seven__desc.Text;
         icon_state = "billboard_twenty_four_seven";
     }
 }
@@ -1739,8 +1740,8 @@ public partial class obj_structure_billboard_starway : obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:54
     public obj_structure_billboard_starway()
     {
-        name = Dm.text("\\improper Starway Transit billboard");
-        desc = "A billboard advertising Starway Transit's direct flight from New Moscow to New York: only 2000 credits for an economy class berth. Starway: Your Ticket to the Stars.";
+        name = Tt.obj_structure_billboard_starway.Text;
+        desc = Tt.obj_structure_billboard_starway__desc.Text;
         icon_state = "billboard_starway";
     }
 }
@@ -1752,8 +1753,8 @@ public partial class obj_structure_billboard_lizards_gas : obj_structure_billboa
     // tg: code/game/objects/structures/billboard.dm:59
     public obj_structure_billboard_lizards_gas()
     {
-        name = Dm.text("\\improper The Lizard's Gas billboard");
-        desc = "A billboard labelling the gas station known as 'The Lizard's Gas'. It's been lost to time, and this is the only known gas station of its type. It's hard to see why it flopped based on the quality of the billboard.";
+        name = Tt.obj_structure_billboard_lizards_gas.Text;
+        desc = Tt.obj_structure_billboard_lizards_gas__desc.Text;
         icon_state = "billboard_lizards_gas";
     }
 }
@@ -1765,7 +1766,7 @@ public partial class obj_structure_billboard_lizards_gas_defaced : obj_structure
     // tg: code/game/objects/structures/billboard.dm:64
     public obj_structure_billboard_lizards_gas_defaced()
     {
-        desc = "A billboard labelling the gas station known as 'The Lizard's Gas'. The soulfully drawn billboard has been graffitied, with a kind stranger painting over the vitriolic graffiti.";
+        desc = Tt.obj_structure_billboard_lizards_gas_defaced__desc.Text;
         icon_state = "billboard_lizards_gas_defaced";
     }
 }
@@ -1777,8 +1778,8 @@ public partial class obj_structure_billboard_roadsign : obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:68
     public obj_structure_billboard_roadsign()
     {
-        name = Dm.text("\\improper Roadsign billboard");
-        desc = "A billboard notifying the reader how many miles are left until the gas station. This one seems to be blank, however.";
+        name = Tt.obj_structure_billboard_roadsign.Text;
+        desc = Tt.obj_structure_billboard_roadsign__desc.Text;
         icon_state = "billboard_roadsign_blank";
     }
 }
@@ -1790,7 +1791,7 @@ public partial class obj_structure_billboard_roadsign_two : obj_structure_billbo
     // tg: code/game/objects/structures/billboard.dm:73
     public obj_structure_billboard_roadsign_two()
     {
-        desc = "A billboard notifying the reader how many miles are left until the next gas station. It's hard to see a purpose for this sign at all.";
+        desc = Tt.obj_structure_billboard_roadsign_two__desc.Text;
         icon_state = "billboard_roadsign_two";
     }
 }
@@ -1802,7 +1803,7 @@ public partial class obj_structure_billboard_roadsign_twothousand : obj_structur
     // tg: code/game/objects/structures/billboard.dm:77
     public obj_structure_billboard_roadsign_twothousand()
     {
-        desc = "A billboard notifying the reader how many miles are left until the next gas station. You'll probably want to stock up on food and gas if you see something like this.";
+        desc = Tt.obj_structure_billboard_roadsign_twothousand__desc.Text;
         icon_state = "billboard_roadsign_twothousand";
     }
 }
@@ -1814,7 +1815,7 @@ public partial class obj_structure_billboard_roadsign_twomillion : obj_structure
     // tg: code/game/objects/structures/billboard.dm:81
     public obj_structure_billboard_roadsign_twomillion()
     {
-        desc = "A billboard notifying the reader how many miles are left until the next gas station. If you're capable of multi-million-mile travel, this shouldn't be a sweat! If you aren't...";
+        desc = Tt.obj_structure_billboard_roadsign_twomillion__desc.Text;
         icon_state = "billboard_roadsign_twomillion";
     }
 }
@@ -1826,7 +1827,7 @@ public partial class obj_structure_billboard_roadsign_error : obj_structure_bill
     // tg: code/game/objects/structures/billboard.dm:85
     public obj_structure_billboard_roadsign_error()
     {
-        desc = "A billboard notifying the reader how many miles are left until the next gas station. This is a static sign, so you have to wonder what sort of person would both print this and then hang it up.";
+        desc = Tt.obj_structure_billboard_roadsign_error__desc.Text;
         icon_state = "billboard_roadsign_error";
     }
 }
@@ -1838,8 +1839,8 @@ public partial class obj_structure_billboard_smoothies : obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:89
     public obj_structure_billboard_smoothies()
     {
-        name = Dm.text("\\improper Spinward Smoothies billboard");
-        desc = "A billboard advertising Spinward Smoothies.";
+        name = Tt.obj_structure_billboard_smoothies.Text;
+        desc = Tt.obj_structure_billboard_smoothies__desc.Text;
         icon_state = "billboard_smoothies";
     }
 }
@@ -1851,8 +1852,8 @@ public partial class obj_structure_billboard_fortune_telling : obj_structure_bil
     // tg: code/game/objects/structures/billboard.dm:94
     public obj_structure_billboard_fortune_telling()
     {
-        name = Dm.text("\\improper Fortune Teller billboard");
-        desc = "A billboard advertising Fortune Telling. Apparently it's done by real psykers!";
+        name = Tt.obj_structure_billboard_fortune_telling.Text;
+        desc = Tt.obj_structure_billboard_fortune_telling__desc.Text;
         icon_state = "billboard_fortune_tell";
     }
 }
@@ -1864,8 +1865,8 @@ public partial class obj_structure_billboard_Phone_booth : obj_structure_billboa
     // tg: code/game/objects/structures/billboard.dm:99
     public obj_structure_billboard_Phone_booth()
     {
-        name = Dm.text("\\improper Holophone Billboard");
-        desc = "A billboard advertising Holophones. Interstellar calls for a affordable 49.99 credits with duty free snacks!";
+        name = Tt.obj_structure_billboard_Phone_booth.Text;
+        desc = Tt.obj_structure_billboard_Phone_booth__desc.Text;
         icon_state = "billboard_phone";
     }
 }
@@ -1877,8 +1878,8 @@ public partial class obj_structure_billboard_american_diner : obj_structure_bill
     // tg: code/game/objects/structures/billboard.dm:104
     public obj_structure_billboard_american_diner()
     {
-        name = Dm.text("\\improper All-American Diner billboard");
-        desc = "A billboard advertising an old-school 1950's themed restaurant franchise \"All-American Diner\"";
+        name = Tt.obj_structure_billboard_american_diner.Text;
+        desc = Tt.obj_structure_billboard_american_diner__desc.Text;
         icon_state = "billboard_american_diner";
     }
 }
@@ -1890,8 +1891,8 @@ public partial class obj_structure_billboard_gloves : obj_structure_billboard
     // tg: code/game/objects/structures/billboard.dm:109
     public obj_structure_billboard_gloves()
     {
-        name = Dm.text("\\improper RoroCo Gloves billboard");
-        desc = "A billboard advertising RoroCo, a manufacturer of insulated gloves and insulated glove accessories. Features the company's loveable mascot Roro.";
+        name = Tt.obj_structure_billboard_gloves.Text;
+        desc = Tt.obj_structure_billboard_gloves__desc.Text;
         icon_state = "billboard_gloves";
     }
 }
@@ -1908,8 +1909,8 @@ public partial class obj_structure_bonfire
     // tg: code/game/objects/structures/bonfire.dm:11
     public obj_structure_bonfire()
     {
-        name = "bonfire";
-        desc = "For grilling, broiling, charring, smoking, heating, roasting, toasting, simmering, searing, melting, and occasionally burning things.";
+        name = Tt.obj_structure_bonfire.Text;
+        desc = Tt.obj_structure_bonfire__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "bonfire";
         light_color = "#FAA019";
@@ -1955,8 +1956,8 @@ public partial class obj_structure_cat_house
     // tg: code/game/objects/structures/cat_house.dm:2
     public obj_structure_cat_house()
     {
-        name = "cat house";
-        desc = "Cozy home for cats.";
+        name = Tt.obj_structure_cat_house.Text;
+        desc = Tt.obj_structure_cat_house__desc.Text;
         icon = Dm.resource("icons/mob/simple/pets.dmi");
         icon_state = "cat_house";
         density = 1;
@@ -1982,8 +1983,8 @@ public partial class obj_structure_chess
         density = 0;
         icon = Dm.resource("icons/obj/toys/chess.dmi");
         icon_state = "white_pawn";
-        name = Dm.text("\\improper Probably a White Pawn");
-        desc = "This is weird. Please inform administration on how you managed to get the parent chess piece. Thanks!";
+        name = Tt.obj_structure_chess.Text;
+        desc = Tt.obj_structure_chess__desc.Text;
         max_integrity = 100;
     }
 
@@ -2002,8 +2003,8 @@ public partial class obj_structure_chess_whitepawn : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:26
     public obj_structure_chess_whitepawn()
     {
-        name = Dm.text("\\improper white pawn");
-        desc = "A white pawn chess piece. Get accused of cheating when executing a sick En Passant.";
+        name = Tt.obj_structure_chess_whitepawn.Text;
+        desc = Tt.obj_structure_chess_whitepawn__desc.Text;
         icon_state = "white_pawn";
     }
 }
@@ -2015,8 +2016,8 @@ public partial class obj_structure_chess_whiterook : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:31
     public obj_structure_chess_whiterook()
     {
-        name = Dm.text("\\improper white rook");
-        desc = "A white rook chess piece. Also known as a castle. Can move any number of tiles in a straight line. It has a special move called castling.";
+        name = Tt.obj_structure_chess_whiterook.Text;
+        desc = Tt.obj_structure_chess_whiterook__desc.Text;
         icon_state = "white_rook";
     }
 }
@@ -2028,8 +2029,8 @@ public partial class obj_structure_chess_whiteknight : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:36
     public obj_structure_chess_whiteknight()
     {
-        name = Dm.text("\\improper white knight");
-        desc = "A white knight chess piece. It can hop over other pieces, moving in L shapes. A white kni- oh. Hah!";
+        name = Tt.obj_structure_chess_whiteknight.Text;
+        desc = Tt.obj_structure_chess_whiteknight__desc.Text;
         icon_state = "white_knight";
     }
 }
@@ -2041,8 +2042,8 @@ public partial class obj_structure_chess_whitebishop : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:41
     public obj_structure_chess_whitebishop()
     {
-        name = Dm.text("\\improper white bishop");
-        desc = "A white bishop chess piece. It can move any number of tiles in a diagonal line.";
+        name = Tt.obj_structure_chess_whitebishop.Text;
+        desc = Tt.obj_structure_chess_whitebishop__desc.Text;
         icon_state = "white_bishop";
     }
 }
@@ -2054,8 +2055,8 @@ public partial class obj_structure_chess_whitequeen : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:46
     public obj_structure_chess_whitequeen()
     {
-        name = Dm.text("\\improper white queen");
-        desc = "A white queen chess piece. It can move any number of tiles in diagonal and straight lines.";
+        name = Tt.obj_structure_chess_whitequeen.Text;
+        desc = Tt.obj_structure_chess_whitequeen__desc.Text;
         icon_state = "white_queen";
     }
 }
@@ -2067,8 +2068,8 @@ public partial class obj_structure_chess_whiteking : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:51
     public obj_structure_chess_whiteking()
     {
-        name = Dm.text("\\improper white king");
-        desc = "A white king chess piece. It can move one tile in any direction.";
+        name = Tt.obj_structure_chess_whiteking.Text;
+        desc = Tt.obj_structure_chess_whiteking__desc.Text;
         icon_state = "white_king";
     }
 }
@@ -2080,8 +2081,8 @@ public partial class obj_structure_chess_blackpawn : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:56
     public obj_structure_chess_blackpawn()
     {
-        name = Dm.text("\\improper black pawn");
-        desc = "A black pawn chess piece. Get accused of cheating when executing a sick En Passant.";
+        name = Tt.obj_structure_chess_blackpawn.Text;
+        desc = Tt.obj_structure_chess_blackpawn__desc.Text;
         icon_state = "black_pawn";
     }
 }
@@ -2093,8 +2094,8 @@ public partial class obj_structure_chess_blackrook : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:61
     public obj_structure_chess_blackrook()
     {
-        name = Dm.text("\\improper black rook");
-        desc = "A black rook chess piece. Also known as a castle. Can move any number of tiles in a straight line. It has a special move called castling.";
+        name = Tt.obj_structure_chess_blackrook.Text;
+        desc = Tt.obj_structure_chess_blackrook__desc.Text;
         icon_state = "black_rook";
     }
 }
@@ -2106,8 +2107,8 @@ public partial class obj_structure_chess_blackknight : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:66
     public obj_structure_chess_blackknight()
     {
-        name = Dm.text("\\improper black knight");
-        desc = "A black knight chess piece. It can hop over other pieces, moving in L shapes.";
+        name = Tt.obj_structure_chess_blackknight.Text;
+        desc = Tt.obj_structure_chess_blackknight__desc.Text;
         icon_state = "black_knight";
     }
 }
@@ -2119,8 +2120,8 @@ public partial class obj_structure_chess_blackbishop : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:71
     public obj_structure_chess_blackbishop()
     {
-        name = Dm.text("\\improper black bishop");
-        desc = "A black bishop chess piece. It can move any number of tiles in a diagonal line.";
+        name = Tt.obj_structure_chess_blackbishop.Text;
+        desc = Tt.obj_structure_chess_blackbishop__desc.Text;
         icon_state = "black_bishop";
     }
 }
@@ -2132,8 +2133,8 @@ public partial class obj_structure_chess_blackqueen : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:76
     public obj_structure_chess_blackqueen()
     {
-        name = Dm.text("\\improper black queen");
-        desc = "A black queen chess piece. It can move any number of tiles in diagonal and straight lines.";
+        name = Tt.obj_structure_chess_blackqueen.Text;
+        desc = Tt.obj_structure_chess_blackqueen__desc.Text;
         icon_state = "black_queen";
     }
 }
@@ -2145,8 +2146,8 @@ public partial class obj_structure_chess_blackking : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:81
     public obj_structure_chess_blackking()
     {
-        name = Dm.text("\\improper black king");
-        desc = "A black king chess piece. It can move one tile in any direction.";
+        name = Tt.obj_structure_chess_blackking.Text;
+        desc = Tt.obj_structure_chess_blackking__desc.Text;
         icon_state = "black_king";
     }
 }
@@ -2159,8 +2160,8 @@ public partial class obj_structure_chess_checker : obj_structure_chess
     public obj_structure_chess_checker()
     {
         icon_state = "white_checker_man";
-        name = Dm.text("\\improper Probably a White Checker");
-        desc = "This is weird. Please inform administration on how you managed to get the parent checker piece. Thanks!";
+        name = Tt.obj_structure_chess_checker.Text;
+        desc = Tt.obj_structure_chess_checker__desc.Text;
     }
 }
 
@@ -2171,8 +2172,8 @@ public partial class obj_structure_chess_checker_whiteman : obj_structure_chess_
     // tg: code/game/objects/structures/chess.dm:91
     public obj_structure_chess_checker_whiteman()
     {
-        name = Dm.text("\\improper White Checker Man");
-        desc = "A white checker piece. Looks suspiciously like a flattened chess pawn.";
+        name = Tt.obj_structure_chess_checker_whiteman.Text;
+        desc = Tt.obj_structure_chess_checker_whiteman__desc.Text;
         icon_state = "white_checker_man";
     }
 }
@@ -2184,8 +2185,8 @@ public partial class obj_structure_chess_checker_whiteking : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:96
     public obj_structure_chess_checker_whiteking()
     {
-        name = Dm.text("\\improper White Checker Man");
-        desc = "A white checker piece. It's stacked!";
+        name = Tt.obj_structure_chess_checker_whiteking.Text;
+        desc = Tt.obj_structure_chess_checker_whiteking__desc.Text;
         icon_state = "white_checker_king";
     }
 }
@@ -2197,8 +2198,8 @@ public partial class obj_structure_chess_checker_blackman : obj_structure_chess_
     // tg: code/game/objects/structures/chess.dm:101
     public obj_structure_chess_checker_blackman()
     {
-        name = Dm.text("\\improper Black Checker Man");
-        desc = "A black checker piece. Looks suspiciously like a flattened chess pawn.";
+        name = Tt.obj_structure_chess_checker_blackman.Text;
+        desc = Tt.obj_structure_chess_checker_blackman__desc.Text;
         icon_state = "black_checker_man";
     }
 }
@@ -2210,8 +2211,8 @@ public partial class obj_structure_chess_checker_blackking : obj_structure_chess
     // tg: code/game/objects/structures/chess.dm:106
     public obj_structure_chess_checker_blackking()
     {
-        name = Dm.text("\\improper Black Checker King");
-        desc = "A black checker piece. It's stacked!";
+        name = Tt.obj_structure_chess_checker_blackking.Text;
+        desc = Tt.obj_structure_chess_checker_blackking__desc.Text;
         icon_state = "black_checker_king";
     }
 }
@@ -2223,8 +2224,8 @@ public partial class obj_structure_shipping_container
     // tg: code/game/objects/structures/containers.dm:2
     public obj_structure_shipping_container()
     {
-        name = "shipping container";
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is blank, offering no clue as to its contents.";
+        name = Tt.obj_structure_shipping_container.Text;
+        desc = Tt.obj_structure_shipping_container__desc.Text;
         icon = Dm.resource("icons/obj/fluff/containers.dmi");
         icon_state = "blank";
         max_integrity = 1000;
@@ -2244,8 +2245,8 @@ public partial class obj_structure_shipping_container_amsco : obj_structure_ship
     // tg: code/game/objects/structures/containers.dm:20
     public obj_structure_shipping_container_amsco()
     {
-        name = Dm.text("\\improper AMSCO shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Amundsen-Scott, and so is probably carrying prospecting gear.";
+        name = Tt.obj_structure_shipping_container_amsco.Text;
+        desc = Tt.obj_structure_shipping_container_amsco__desc.Text;
         icon_state = "amsco";
     }
 }
@@ -2268,8 +2269,8 @@ public partial class obj_structure_shipping_container_conarex : obj_structure_sh
     // tg: code/game/objects/structures/containers.dm:28
     public obj_structure_shipping_container_conarex()
     {
-        name = Dm.text("\\improper Conarex Aeronautics shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Conarex Aeronautics, and is probably carrying spacecraft parts (or a bribery scandal) as a result.";
+        name = Tt.obj_structure_shipping_container_conarex.Text;
+        desc = Tt.obj_structure_shipping_container_conarex__desc.Text;
         icon_state = "conarex";
     }
 }
@@ -2281,8 +2282,8 @@ public partial class obj_structure_shipping_container_defaced : obj_structure_sh
     // tg: code/game/objects/structures/containers.dm:33
     public obj_structure_shipping_container_defaced()
     {
-        name = "defaced shipping container";
-        desc = "A standard-measure shipping container for bulk transport of goods. This one's covered in tasteful graffiti.";
+        name = Tt.obj_structure_shipping_container_defaced.Text;
+        desc = Tt.obj_structure_shipping_container_defaced__desc.Text;
         icon_state = "defaced";
     }
 }
@@ -2294,8 +2295,8 @@ public partial class obj_structure_shipping_container_deforest : obj_structure_s
     // tg: code/game/objects/structures/containers.dm:38
     public obj_structure_shipping_container_deforest()
     {
-        name = Dm.text("\\improper Nanotrasen-DeForest shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Nanotrasen-DeForest, and so is probably carrying medical supplies.";
+        name = Tt.obj_structure_shipping_container_deforest.Text;
+        desc = Tt.obj_structure_shipping_container_deforest__desc.Text;
         icon_state = "deforest";
     }
 }
@@ -2307,8 +2308,8 @@ public partial class obj_structure_shipping_container_great_northern : obj_struc
     // tg: code/game/objects/structures/containers.dm:43
     public obj_structure_shipping_container_great_northern()
     {
-        name = Dm.text("\\improper Great Northern shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Great Northern, and is probably carrying farming equipment.";
+        name = Tt.obj_structure_shipping_container_great_northern.Text;
+        desc = Tt.obj_structure_shipping_container_great_northern__desc.Text;
         icon_state = "great_northern";
     }
 }
@@ -2331,8 +2332,8 @@ public partial class obj_structure_shipping_container_kahraman : obj_structure_s
     // tg: code/game/objects/structures/containers.dm:51
     public obj_structure_shipping_container_kahraman()
     {
-        name = Dm.text("\\improper Kahraman Heavy Industry shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Kahraman, and is reinforced for carrying mining equipment.";
+        name = Tt.obj_structure_shipping_container_kahraman.Text;
+        desc = Tt.obj_structure_shipping_container_kahraman__desc.Text;
         icon_state = "kahraman";
     }
 }
@@ -2355,8 +2356,8 @@ public partial class obj_structure_shipping_container_kosmologistika : obj_struc
     // tg: code/game/objects/structures/containers.dm:59
     public obj_structure_shipping_container_kosmologistika()
     {
-        name = Dm.text("\\improper Kosmologistika shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Kosmologistika, the state logistics company owned and operated by the SSC.";
+        name = Tt.obj_structure_shipping_container_kosmologistika.Text;
+        desc = Tt.obj_structure_shipping_container_kosmologistika__desc.Text;
         icon_state = "kosmologistika";
     }
 }
@@ -2379,8 +2380,8 @@ public partial class obj_structure_shipping_container_nakamura : obj_structure_s
     // tg: code/game/objects/structures/containers.dm:67
     public obj_structure_shipping_container_nakamura()
     {
-        name = Dm.text("\\improper Nakamura Engineering shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Nakamura, presumably for transporting tools or heavy industrial equipment.";
+        name = Tt.obj_structure_shipping_container_nakamura.Text;
+        desc = Tt.obj_structure_shipping_container_nakamura__desc.Text;
         icon_state = "nakamura";
     }
 }
@@ -2392,8 +2393,8 @@ public partial class obj_structure_shipping_container_nanotrasen : obj_structure
     // tg: code/game/objects/structures/containers.dm:72
     public obj_structure_shipping_container_nanotrasen()
     {
-        name = Dm.text("\\improper Nanotrasen shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one prominently features Nanotrasen's logo, and so presumably could be carrying anything.";
+        name = Tt.obj_structure_shipping_container_nanotrasen.Text;
+        desc = Tt.obj_structure_shipping_container_nanotrasen__desc.Text;
         icon_state = "nanotrasen";
     }
 }
@@ -2405,8 +2406,8 @@ public partial class obj_structure_shipping_container_ntfid : obj_structure_ship
     // tg: code/game/objects/structures/containers.dm:77
     public obj_structure_shipping_container_ntfid()
     {
-        name = Dm.text("\\improper Nanotrasen Futures and Innovation shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from NTFID: Nanotrasen's research and development subdivision.";
+        name = Tt.obj_structure_shipping_container_ntfid.Text;
+        desc = Tt.obj_structure_shipping_container_ntfid__desc.Text;
         icon_state = "ntfid";
     }
 }
@@ -2418,7 +2419,7 @@ public partial class obj_structure_shipping_container_ntfid_defaced : obj_struct
     // tg: code/game/objects/structures/containers.dm:82
     public obj_structure_shipping_container_ntfid_defaced()
     {
-        desc = "A standard-measure shipping container for bulk transport of goods. Someone clearly has a bone to pick with NTFID.";
+        desc = Tt.obj_structure_shipping_container_ntfid_defaced__desc.Text;
         icon_state = "ntfid_defaced";
     }
 }
@@ -2430,8 +2431,8 @@ public partial class obj_structure_shipping_container_nthi : obj_structure_shipp
     // tg: code/game/objects/structures/containers.dm:86
     public obj_structure_shipping_container_nthi()
     {
-        name = Dm.text("\\improper Nanotrasen Heavy Industries shipping container");
-        desc = "A standard-measure shipping container for bulk transport of common metals and minerals. This one is from NTHI: Nanotrasen's mining and refining subdivision.";
+        name = Tt.obj_structure_shipping_container_nthi.Text;
+        desc = Tt.obj_structure_shipping_container_nthi__desc.Text;
         icon_state = "nthi";
     }
 }
@@ -2443,7 +2444,7 @@ public partial class obj_structure_shipping_container_nthi_minor : obj_structure
     // tg: code/game/objects/structures/containers.dm:91
     public obj_structure_shipping_container_nthi_minor()
     {
-        desc = "A standard-measure shipping container for bulk transport of rare metals and minerals. This one is from NTHI: Nanotrasen's mining and refining subdivision.";
+        desc = Tt.obj_structure_shipping_container_nthi_minor__desc.Text;
         icon_state = "nthi_minor";
     }
 }
@@ -2455,7 +2456,7 @@ public partial class obj_structure_shipping_container_nthi_precious : obj_struct
     // tg: code/game/objects/structures/containers.dm:95
     public obj_structure_shipping_container_nthi_precious()
     {
-        desc = "A standard-measure shipping container for bulk transport of precious metals and minerals. This one is from NTHI: Nanotrasen's mining and refining subdivision.";
+        desc = Tt.obj_structure_shipping_container_nthi_precious__desc.Text;
         icon_state = "nthi_precious";
     }
 }
@@ -2500,8 +2501,8 @@ public partial class obj_structure_shipping_container_sunda : obj_structure_ship
     // tg: code/game/objects/structures/containers.dm:108
     public obj_structure_shipping_container_sunda()
     {
-        name = Dm.text("\\improper Sunda Galaksi shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Sunda Galaksi, and could be carrying just about anything.";
+        name = Tt.obj_structure_shipping_container_sunda.Text;
+        desc = Tt.obj_structure_shipping_container_sunda__desc.Text;
         icon_state = "sunda";
     }
 }
@@ -2513,8 +2514,8 @@ public partial class obj_structure_shipping_container_vitezstvi : obj_structure_
     // tg: code/game/objects/structures/containers.dm:113
     public obj_structure_shipping_container_vitezstvi()
     {
-        name = Dm.text("\\improper Vítězství Arms shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Vítězství Arms, proudly proclaiming that Vítězství weapons mean victory.";
+        name = Tt.obj_structure_shipping_container_vitezstvi.Text;
+        desc = Tt.obj_structure_shipping_container_vitezstvi__desc.Text;
         icon_state = "vitezstvi";
     }
 }
@@ -2548,8 +2549,8 @@ public partial class obj_structure_shipping_container_biosustain : obj_structure
     // tg: code/game/objects/structures/containers.dm:125
     public obj_structure_shipping_container_biosustain()
     {
-        name = Dm.text("\\improper Biosustain shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Biosustain, and so it's probably carrying seeds or farming equipment.";
+        name = Tt.obj_structure_shipping_container_biosustain.Text;
+        desc = Tt.obj_structure_shipping_container_biosustain__desc.Text;
         icon_state = "biosustain";
     }
 }
@@ -2561,8 +2562,8 @@ public partial class obj_structure_shipping_container_cybersun : obj_structure_s
     // tg: code/game/objects/structures/containers.dm:130
     public obj_structure_shipping_container_cybersun()
     {
-        name = Dm.text("\\improper Cybersun Industries shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one prominently features Cybersun's logo, and so presumably could be carrying almost anything.";
+        name = Tt.obj_structure_shipping_container_cybersun.Text;
+        desc = Tt.obj_structure_shipping_container_cybersun__desc.Text;
         icon_state = "cybersun";
     }
 }
@@ -2574,7 +2575,7 @@ public partial class obj_structure_shipping_container_cybersun_defaced : obj_str
     // tg: code/game/objects/structures/containers.dm:135
     public obj_structure_shipping_container_cybersun_defaced()
     {
-        desc = "A standard-measure shipping container for bulk transport of goods. This one originally featured Cybersun's logo, before it was painted over by an enterprising artist.";
+        desc = Tt.obj_structure_shipping_container_cybersun_defaced__desc.Text;
         icon_state = "cybersun_defaced";
     }
 }
@@ -2586,8 +2587,8 @@ public partial class obj_structure_shipping_container_donk_co : obj_structure_sh
     // tg: code/game/objects/structures/containers.dm:139
     public obj_structure_shipping_container_donk_co()
     {
-        name = Dm.text("\\improper Donk Co. shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Donk Co. and so could be carrying just about anything- although it's probably just Donk Pockets.";
+        name = Tt.obj_structure_shipping_container_donk_co.Text;
+        desc = Tt.obj_structure_shipping_container_donk_co__desc.Text;
         icon_state = "donk_co";
     }
 }
@@ -2599,8 +2600,8 @@ public partial class obj_structure_shipping_container_exagon : obj_structure_shi
     // tg: code/game/objects/structures/containers.dm:144
     public obj_structure_shipping_container_exagon()
     {
-        name = Dm.text("\\improper Exagon-Ichikawa shipping container");
-        desc = "A standard-measure shipping container for bulk transport of common metals and minerals. This one is from Exagon-Ichikawa, Cybersun Industries' mining and refining subdivision.";
+        name = Tt.obj_structure_shipping_container_exagon.Text;
+        desc = Tt.obj_structure_shipping_container_exagon__desc.Text;
         icon_state = "exagon";
     }
 }
@@ -2612,7 +2613,7 @@ public partial class obj_structure_shipping_container_exagon_minor : obj_structu
     // tg: code/game/objects/structures/containers.dm:149
     public obj_structure_shipping_container_exagon_minor()
     {
-        desc = "A standard-measure shipping container for bulk transport of rare metals and minerals. This one is from Exagon-Ichikawa, Cybersun Industries' mining and refining subdivision.";
+        desc = Tt.obj_structure_shipping_container_exagon_minor__desc.Text;
         icon_state = "exagon_minor";
     }
 }
@@ -2624,7 +2625,7 @@ public partial class obj_structure_shipping_container_exagon_precious : obj_stru
     // tg: code/game/objects/structures/containers.dm:153
     public obj_structure_shipping_container_exagon_precious()
     {
-        desc = "A standard-measure shipping container for bulk transport of precious metals and minerals. This one is from Exagon-Ichikawa, Cybersun Industries' mining and refining subdivision.";
+        desc = Tt.obj_structure_shipping_container_exagon_precious__desc.Text;
         icon_state = "exagon_precious";
     }
 }
@@ -2636,8 +2637,8 @@ public partial class obj_structure_shipping_container_gorlex : obj_structure_shi
     // tg: code/game/objects/structures/containers.dm:157
     public obj_structure_shipping_container_gorlex()
     {
-        name = Dm.text("\\improper Gorlex Securities shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Gorlex Securities, and is probably carrying their primary export: war crimes.";
+        name = Tt.obj_structure_shipping_container_gorlex.Text;
+        desc = Tt.obj_structure_shipping_container_gorlex__desc.Text;
         icon_state = "gorlex";
     }
 }
@@ -2660,8 +2661,8 @@ public partial class obj_structure_shipping_container_interdyne : obj_structure_
     // tg: code/game/objects/structures/containers.dm:165
     public obj_structure_shipping_container_interdyne()
     {
-        name = Dm.text("\\improper Interdyne shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Interdyne, a private pharmaceutical company. Probably carrying medical or research supplies, probably.";
+        name = Tt.obj_structure_shipping_container_interdyne.Text;
+        desc = Tt.obj_structure_shipping_container_interdyne__desc.Text;
         icon_state = "interdyne";
     }
 }
@@ -2673,8 +2674,8 @@ public partial class obj_structure_shipping_container_oms : obj_structure_shippi
     // tg: code/game/objects/structures/containers.dm:170
     public obj_structure_shipping_container_oms()
     {
-        name = Dm.text("\\improper OMS shipping container");
-        desc = "A standard-measure shipping container for bulk transport of goods. This one is from Cybersun's medical subdivision OMS (Osaka Medical Systems), and is probably carrying medical cybernetics or somesuch.";
+        name = Tt.obj_structure_shipping_container_oms.Text;
+        desc = Tt.obj_structure_shipping_container_oms__desc.Text;
         icon_state = "oms";
     }
 }
@@ -2686,8 +2687,8 @@ public partial class obj_structure_shipping_container_tiger_coop : obj_structure
     // tg: code/game/objects/structures/containers.dm:175
     public obj_structure_shipping_container_tiger_coop()
     {
-        name = "suspicious shipping container";
-        desc = "A standard-measure shipping container for bulk transport of goods. This previously blank container has been spray-painted with the insignia of the Tiger Cooperative, meaning whatever's inside is probably dangerous.";
+        name = Tt.obj_structure_shipping_container_tiger_coop.Text;
+        desc = Tt.obj_structure_shipping_container_tiger_coop__desc.Text;
         icon_state = "tiger_coop";
     }
 }
@@ -2710,8 +2711,8 @@ public partial class obj_structure_shipping_container_reefer : obj_structure_shi
     // tg: code/game/objects/structures/containers.dm:184
     public obj_structure_shipping_container_reefer()
     {
-        name = "reefer shipping container";
-        desc = "A standard-measure reefer shipping container for bulk transport of refrigerated goods. This one is blank, offering no clue as to its contents.";
+        name = Tt.obj_structure_shipping_container_reefer.Text;
+        desc = Tt.obj_structure_shipping_container_reefer__desc.Text;
         icon_state = "blank_reefer";
     }
 }
@@ -2723,8 +2724,8 @@ public partial class obj_structure_shipping_container_reefer_deforest : obj_stru
     // tg: code/game/objects/structures/containers.dm:189
     public obj_structure_shipping_container_reefer_deforest()
     {
-        name = Dm.text("\\improper Nanotrasen-DeForest reefer shipping container");
-        desc = "A standard-measure reefer shipping container for bulk transport of refrigerated goods. This one is from Nanotrasen-DeForest, and is probably carrying temperature sensitive biological material.";
+        name = Tt.obj_structure_shipping_container_reefer_deforest.Text;
+        desc = Tt.obj_structure_shipping_container_reefer_deforest__desc.Text;
         icon_state = "deforest_reefer";
     }
 }
@@ -2736,8 +2737,8 @@ public partial class obj_structure_shipping_container_reefer_biosustain : obj_st
     // tg: code/game/objects/structures/containers.dm:194
     public obj_structure_shipping_container_reefer_biosustain()
     {
-        name = Dm.text("\\improper Biosustain reefer shipping container");
-        desc = "A standard-measure reefer shipping container for bulk transport of refrigerated goods. This one is from Biosustain, and so it's probably carrying GMOs or agrichemicals.";
+        name = Tt.obj_structure_shipping_container_reefer_biosustain.Text;
+        desc = Tt.obj_structure_shipping_container_reefer_biosustain__desc.Text;
         icon_state = "biosustain_reefer";
     }
 }
@@ -2749,8 +2750,8 @@ public partial class obj_structure_shipping_container_reefer_interdyne : obj_str
     // tg: code/game/objects/structures/containers.dm:199
     public obj_structure_shipping_container_reefer_interdyne()
     {
-        name = Dm.text("\\improper Interdyne reefer shipping container");
-        desc = "A standard-measure reefer shipping container for bulk transport of refrigerated goods. This one is from Interdyne, a private pharmaceutical company, and is probably carrying organs or blood, maybe both.";
+        name = Tt.obj_structure_shipping_container_reefer_interdyne.Text;
+        desc = Tt.obj_structure_shipping_container_reefer_interdyne__desc.Text;
         icon_state = "interdyne_reefer";
     }
 }
@@ -2762,8 +2763,8 @@ public partial class obj_structure_shipping_container_gas : obj_structure_shippi
     // tg: code/game/objects/structures/containers.dm:205
     public obj_structure_shipping_container_gas()
     {
-        name = "bulk gas tank";
-        desc = "A standard-measure gas tank for bulk transport of gases. This one is rather irresponsibly blank, offering no clue as to its contents.";
+        name = Tt.obj_structure_shipping_container_gas.Text;
+        desc = Tt.obj_structure_shipping_container_gas__desc.Text;
         icon_state = "blank_gas";
     }
 }
@@ -2775,8 +2776,8 @@ public partial class obj_structure_shipping_container_gas_apda : obj_structure_s
     // tg: code/game/objects/structures/containers.dm:210
     public obj_structure_shipping_container_gas_apda()
     {
-        name = Dm.text("\\improper APdA S.p.A. bulk helium tank");
-        desc = "A standard-measure gas tank for bulk transport of gases. This one is from Associato Petrochimico dell'Adriatico, containing their second most important export: helium-3 for fuel use.";
+        name = Tt.obj_structure_shipping_container_gas_apda.Text;
+        desc = Tt.obj_structure_shipping_container_gas_apda__desc.Text;
         icon_state = "apda_gas_helium";
     }
 }
@@ -2788,8 +2789,8 @@ public partial class obj_structure_shipping_container_gas_apda_hydrogen : obj_st
     // tg: code/game/objects/structures/containers.dm:215
     public obj_structure_shipping_container_gas_apda_hydrogen()
     {
-        name = Dm.text("\\improper APdA S.p.A. bulk hydrogen tank");
-        desc = "A standard-measure gas tank for bulk transport of gases. This one is from Associato Petrochimico dell'Adriatico, containing their most important export: hydrogen for fuel use.";
+        name = Tt.obj_structure_shipping_container_gas_apda_hydrogen.Text;
+        desc = Tt.obj_structure_shipping_container_gas_apda_hydrogen__desc.Text;
         icon_state = "apda_gas_hydrogen";
     }
 }
@@ -2801,8 +2802,8 @@ public partial class obj_structure_shipping_container_gas_nthi : obj_structure_s
     // tg: code/game/objects/structures/containers.dm:220
     public obj_structure_shipping_container_gas_nthi()
     {
-        name = Dm.text("\\improper NTHI bulk plasma tank");
-        desc = "A standard-measure gas tank for bulk transport of gases. This one is from NTHI, Nanotrasen's mining and refining subdivision, and contains high-grade gaseous plasma from the Spinward Sector.";
+        name = Tt.obj_structure_shipping_container_gas_nthi.Text;
+        desc = Tt.obj_structure_shipping_container_gas_nthi__desc.Text;
         icon_state = "nthi_gas_plasma";
     }
 }
@@ -2814,8 +2815,8 @@ public partial class obj_structure_shipping_container_gas_exagon : obj_structure
     // tg: code/game/objects/structures/containers.dm:225
     public obj_structure_shipping_container_gas_exagon()
     {
-        name = Dm.text("\\improper Exagon-Ichikawa bulk plasma tank");
-        desc = "A standard-measure gas tank for bulk transport of gases. This one is from Exagon-Ichikawa, Cybersun Industries' mining and refining subdivision, and contains gaseous plasma most likely sourced from Mars.";
+        name = Tt.obj_structure_shipping_container_gas_exagon.Text;
+        desc = Tt.obj_structure_shipping_container_gas_exagon__desc.Text;
         icon_state = "exagon_gas_plasma";
     }
 }
@@ -2831,8 +2832,8 @@ public partial class obj_structure_curtain
     // tg: code/game/objects/structures/curtains.dm:5
     public obj_structure_curtain()
     {
-        name = "curtain";
-        desc = "Contains less than 1% mercury.";
+        name = Tt.obj_structure_curtain.Text;
+        desc = Tt.obj_structure_curtain__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "bathroom-open";
         color = "#ACD1E9";
@@ -2979,8 +2980,8 @@ public partial class obj_structure_destructible_cult_pants_altar
     // tg: code/game/objects/structures/maintenance.dm:133
     public obj_structure_destructible_cult_pants_altar()
     {
-        name = "strange structure";
-        desc = "What is this? Who put it on this station? And why does it emanate <span class='hypnophrase'>strange energy?</span>";
+        name = Tt.obj_structure_destructible_cult_pants_altar.Text;
+        desc = Tt.obj_structure_destructible_cult_pants_altar__desc.Text;
         icon_state = "altar";
         cult_examine_tip = "Even you don't understand the eldritch magic behind this.";
         break_message = "<span class='warning'>The structure shatters, leaving only a demonic screech!</span>";
@@ -3006,8 +3007,8 @@ public partial class obj_structure_destructible_cult_item_dispenser_altar
     // tg: code/modules/antagonists/cult/cult_structure_altar.dm:9
     public obj_structure_destructible_cult_item_dispenser_altar()
     {
-        name = "altar";
-        desc = "A bloodstained altar dedicated to Nar'Sie.";
+        name = Tt.obj_structure_destructible_cult_item_dispenser_altar.Text;
+        desc = Tt.obj_structure_destructible_cult_item_dispenser_altar__desc.Text;
         cult_examine_tip = "Can be used to create eldritch whetstones, construct shells, and flasks of unholy water.";
         icon_state = "talismanaltar";
         break_message = "<span class='warning'>The altar shatters, leaving only the wailing of the damned!</span>";
@@ -3029,8 +3030,8 @@ public partial class obj_structure_destructible_cult_item_dispenser_archives
     // tg: code/modules/antagonists/cult/cult_structure_archives.dm:9
     public obj_structure_destructible_cult_item_dispenser_archives()
     {
-        name = "archives";
-        desc = "A desk covered in arcane manuscripts and tomes in unknown languages. Looking at the text makes your skin crawl.";
+        name = Tt.obj_structure_destructible_cult_item_dispenser_archives.Text;
+        desc = Tt.obj_structure_destructible_cult_item_dispenser_archives__desc.Text;
         cult_examine_tip = "Can be used to create zealot's blindfolds, shuttle curse orbs, and veil walker equipment.";
         icon_state = "tomealtar";
         light_range = 1.5f;
@@ -3072,8 +3073,8 @@ public partial class obj_structure_destructible_cult_item_dispenser_forge
     // tg: code/modules/antagonists/cult/cult_structure_forge.dm:8
     public obj_structure_destructible_cult_item_dispenser_forge()
     {
-        name = "daemon forge";
-        desc = "A forge used in crafting the unholy weapons used by the armies of Nar'Sie.";
+        name = Tt.obj_structure_destructible_cult_item_dispenser_forge.Text;
+        desc = Tt.obj_structure_destructible_cult_item_dispenser_forge__desc.Text;
         cult_examine_tip = "Can be used to create Nar'Sien hardened armor and eldritch longswords.";
         icon_state = "forge";
         light_range = 2;
@@ -3097,8 +3098,8 @@ public partial class obj_structure_destructible_cult_item_dispenser_forge_engine
     // tg: code/modules/antagonists/cult/cult_structure_forge.dm:53
     public obj_structure_destructible_cult_item_dispenser_forge_engine()
     {
-        name = "magma engine";
-        desc = "An arcane engine used for powering a shuttle.";
+        name = Tt.obj_structure_destructible_cult_item_dispenser_forge_engine.Text;
+        desc = Tt.obj_structure_destructible_cult_item_dispenser_forge_engine__desc.Text;
     }
 
     // tg: code/modules/antagonists/cult/cult_structure_forge.dm:55
@@ -3119,8 +3120,8 @@ public partial class obj_structure_destructible_cult_pylon
     // tg: code/modules/antagonists/cult/cult_structure_pylon.dm:3
     public obj_structure_destructible_cult_pylon()
     {
-        name = "pylon";
-        desc = "A floating crystal that slowly heals those faithful to Nar'Sie.";
+        name = Tt.obj_structure_destructible_cult_pylon.Text;
+        desc = Tt.obj_structure_destructible_cult_pylon__desc.Text;
         icon_state = "pylon";
         light_range = 1.5f;
         light_color = "#FA8282";
@@ -3148,8 +3149,8 @@ public partial class obj_structure_destructible_eldritch_crucible
     // tg: code/modules/antagonists/heretic/structures/mawed_crucible.dm:3
     public obj_structure_destructible_eldritch_crucible()
     {
-        name = "mawed crucible";
-        desc = "A deep basin made of cast iron, immortalized by steel-like teeth holding it in place. Staring at the vile extract within fills your mind with terrible ideas.";
+        name = Tt.obj_structure_destructible_eldritch_crucible.Text;
+        desc = Tt.obj_structure_destructible_eldritch_crucible__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         icon_state = "crucible";
         base_icon_state = "crucible";
@@ -3172,8 +3173,8 @@ public partial class obj_structure_detectiveboard
     // tg: code/game/objects/structures/detectiveboard.dm:10
     public obj_structure_detectiveboard()
     {
-        name = "detective notice board";
-        desc = "A board for linking evidence to crimes.";
+        name = Tt.obj_structure_detectiveboard.Text;
+        desc = Tt.obj_structure_detectiveboard__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "noticeboard";
         density = 0;
@@ -3267,10 +3268,10 @@ public partial class obj_structure_displaycase
     // tg: code/game/objects/structures/displaycase.dm:2
     public obj_structure_displaycase()
     {
-        name = "display case";
+        name = Tt.obj_structure_displaycase.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "glassbox";
-        desc = "A display case for prized possessions.";
+        desc = Tt.obj_structure_displaycase__desc.Text;
         density = 1;
         anchored = 1;
         resistance_flags = 32;
@@ -3305,8 +3306,8 @@ public partial class obj_structure_displaycase_labcage : obj_structure_displayca
     // tg: code/game/objects/structures/displaycase.dm:355
     public obj_structure_displaycase_labcage()
     {
-        name = "lab cage";
-        desc = "A glass lab container for storing interesting creatures.";
+        name = Tt.obj_structure_displaycase_labcage.Text;
+        desc = Tt.obj_structure_displaycase_labcage__desc.Text;
         start_showpiece_type = typeof(obj_item_clothing_mask_facehugger_lamarr);
     }
 
@@ -3341,8 +3342,8 @@ public partial class obj_structure_displaycase_trophy
     // tg: code/game/objects/structures/displaycase.dm:364
     public obj_structure_displaycase_trophy()
     {
-        name = "trophy display case";
-        desc = "Store your trophies of accomplishment in here, and they will stay forever.";
+        name = Tt.obj_structure_displaycase_trophy.Text;
+        desc = Tt.obj_structure_displaycase_trophy__desc.Text;
         integrity_failure = 0;
         autoexamine_while_closed = 0;
     }
@@ -3365,11 +3366,11 @@ public partial class obj_structure_displaycase_forsale
     // tg: code/game/objects/structures/displaycase.dm:503
     public obj_structure_displaycase_forsale()
     {
-        name = "vend-a-tray";
+        name = Tt.obj_structure_displaycase_forsale.Text;
         icon = Dm.resource("icons/obj/machines/display.dmi");
         icon_state = "laserbox";
         custom_glass_overlay = 1;
-        desc = "A display case with an ID-card swiper. Use your ID to purchase the contents.";
+        desc = Tt.obj_structure_displaycase_forsale__desc.Text;
         density = 0;
         max_integrity = 100;
         req_access = null;
@@ -3387,7 +3388,7 @@ public partial class obj_structure_displaycase_forsale_kitchen : obj_structure_d
     // tg: code/game/objects/structures/displaycase.dm:720
     public obj_structure_displaycase_forsale_kitchen()
     {
-        desc = "A display case with an ID-card swiper. Use your ID to purchase the contents. Meant for the bartender and chef.";
+        desc = Tt.obj_structure_displaycase_forsale_kitchen__desc.Text;
     }
 
     // tg: code/game/objects/structures/displaycase.dm:721
@@ -3419,8 +3420,8 @@ public partial class obj_structure_displaycase_chassis
     // tg: code/game/objects/structures/displaycase.dm:249
     public obj_structure_displaycase_chassis()
     {
-        name = "display case chassis";
-        desc = "The wooden base of a display case.";
+        name = Tt.obj_structure_displaycase_chassis.Text;
+        desc = Tt.obj_structure_displaycase_chassis__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "glassbox_chassis";
         resistance_flags = 4;
@@ -3443,8 +3444,8 @@ public partial class obj_structure_sacrificealtar
     // tg: code/game/objects/structures/divine.dm:2
     public obj_structure_sacrificealtar()
     {
-        name = "sacrificial altar";
-        desc = "An altar designed to perform blood sacrifice for a deity. Alt-click it to sacrifice a buckled creature.";
+        name = Tt.obj_structure_sacrificealtar.Text;
+        desc = Tt.obj_structure_sacrificealtar__desc.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "sacrificealtar";
         anchored = 1;
@@ -3463,8 +3464,8 @@ public partial class obj_structure_healingfountain
     // tg: code/game/objects/structures/divine.dm:23
     public obj_structure_healingfountain()
     {
-        name = "healing fountain";
-        desc = "A fountain containing the waters of life.";
+        name = Tt.obj_structure_healingfountain.Text;
+        desc = Tt.obj_structure_healingfountain__desc.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "fountain";
         anchored = 1;
@@ -3496,7 +3497,7 @@ public partial class obj_structure_door_assembly
     // tg: code/game/objects/structures/door_assembly.dm:2
     public obj_structure_door_assembly()
     {
-        name = "airlock assembly";
+        name = Tt.obj_structure_door_assembly.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/public.dmi");
         icon_state = "construction";
         anchored = 0;
@@ -3519,7 +3520,7 @@ public partial class obj_structure_door_assembly_multi_tile
     // tg: code/game/objects/structures/door_assembly.dm:38
     public obj_structure_door_assembly_multi_tile()
     {
-        name = "large airlock assembly";
+        name = Tt.obj_structure_door_assembly_multi_tile.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/multi_tile/public/glass.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/multi_tile/public/overlays.dmi");
         base_name = "large airlock";
@@ -3540,7 +3541,7 @@ public partial class obj_structure_door_assembly_multi_tile_door_assembly_public
     // tg: code/game/objects/structures/door_assembly_types.dm:274
     public obj_structure_door_assembly_multi_tile_door_assembly_public()
     {
-        name = "large public airlock assembly";
+        name = Tt.obj_structure_door_assembly_multi_tile_door_assembly_public.Text;
         base_name = "large public airlock";
     }
 }
@@ -3552,7 +3553,7 @@ public partial class obj_structure_door_assembly_multi_tile_door_assembly_tram :
     // tg: code/game/objects/structures/door_assembly_types.dm:278
     public obj_structure_door_assembly_multi_tile_door_assembly_tram()
     {
-        name = "tram door assembly";
+        name = Tt.obj_structure_door_assembly_multi_tile_door_assembly_tram.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/tram/tram.dmi");
         base_name = "tram door";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/tram/tram-overlays.dmi");
@@ -3579,7 +3580,7 @@ public partial class obj_structure_door_assembly_door_assembly_public : obj_stru
     // tg: code/game/objects/structures/door_assembly_types.dm:2
     public obj_structure_door_assembly_door_assembly_public()
     {
-        name = "public airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_public.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/public/glass.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/public/overlays.dmi");
         glass_type = typeof(obj_machinery_door_airlock_public_glass);
@@ -3594,7 +3595,7 @@ public partial class obj_structure_door_assembly_door_assembly_com : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:9
     public obj_structure_door_assembly_door_assembly_com()
     {
-        name = "command airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_com.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/command.dmi");
         base_name = "command airlock";
         glass_type = typeof(obj_machinery_door_airlock_command_glass);
@@ -3609,7 +3610,7 @@ public partial class obj_structure_door_assembly_door_assembly_sec : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:16
     public obj_structure_door_assembly_door_assembly_sec()
     {
-        name = "security airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_sec.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/security.dmi");
         base_name = "security airlock";
         glass_type = typeof(obj_machinery_door_airlock_security_glass);
@@ -3624,7 +3625,7 @@ public partial class obj_structure_door_assembly_door_assembly_eng : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:23
     public obj_structure_door_assembly_door_assembly_eng()
     {
-        name = "engineering airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_eng.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/engineering.dmi");
         base_name = "engineering airlock";
         glass_type = typeof(obj_machinery_door_airlock_engineering_glass);
@@ -3639,7 +3640,7 @@ public partial class obj_structure_door_assembly_door_assembly_min : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:30
     public obj_structure_door_assembly_door_assembly_min()
     {
-        name = "mining airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_min.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/mining.dmi");
         base_name = "mining airlock";
         glass_type = typeof(obj_machinery_door_airlock_mining_glass);
@@ -3654,7 +3655,7 @@ public partial class obj_structure_door_assembly_door_assembly_atmo : obj_struct
     // tg: code/game/objects/structures/door_assembly_types.dm:37
     public obj_structure_door_assembly_door_assembly_atmo()
     {
-        name = "atmospherics airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_atmo.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/atmos.dmi");
         base_name = "atmospherics airlock";
         glass_type = typeof(obj_machinery_door_airlock_atmos_glass);
@@ -3669,7 +3670,7 @@ public partial class obj_structure_door_assembly_door_assembly_research : obj_st
     // tg: code/game/objects/structures/door_assembly_types.dm:44
     public obj_structure_door_assembly_door_assembly_research()
     {
-        name = "research airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_research.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/research.dmi");
         base_name = "research airlock";
         glass_type = typeof(obj_machinery_door_airlock_research_glass);
@@ -3684,7 +3685,7 @@ public partial class obj_structure_door_assembly_door_assembly_science : obj_str
     // tg: code/game/objects/structures/door_assembly_types.dm:51
     public obj_structure_door_assembly_door_assembly_science()
     {
-        name = "science airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_science.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/science.dmi");
         base_name = "science airlock";
         glass_type = typeof(obj_machinery_door_airlock_science_glass);
@@ -3699,7 +3700,7 @@ public partial class obj_structure_door_assembly_door_assembly_med : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:58
     public obj_structure_door_assembly_door_assembly_med()
     {
-        name = "medical airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_med.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/medical.dmi");
         base_name = "medical airlock";
         glass_type = typeof(obj_machinery_door_airlock_medical_glass);
@@ -3714,7 +3715,7 @@ public partial class obj_structure_door_assembly_door_assembly_hydro : obj_struc
     // tg: code/game/objects/structures/door_assembly_types.dm:65
     public obj_structure_door_assembly_door_assembly_hydro()
     {
-        name = "hydroponics airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_hydro.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/hydroponics.dmi");
         base_name = "hydroponics airlock";
         glass_type = typeof(obj_machinery_door_airlock_hydroponics_glass);
@@ -3729,7 +3730,7 @@ public partial class obj_structure_door_assembly_door_assembly_mai : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:72
     public obj_structure_door_assembly_door_assembly_mai()
     {
-        name = "maintenance airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_mai.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/maintenance.dmi");
         base_name = "maintenance airlock";
         glass_type = typeof(obj_machinery_door_airlock_maintenance_glass);
@@ -3744,7 +3745,7 @@ public partial class obj_structure_door_assembly_door_assembly_extmai : obj_stru
     // tg: code/game/objects/structures/door_assembly_types.dm:79
     public obj_structure_door_assembly_door_assembly_extmai()
     {
-        name = "external maintenance airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_extmai.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/maintenanceexternal.dmi");
         base_name = "external maintenance airlock";
         glass_type = typeof(obj_machinery_door_airlock_maintenance_external_glass);
@@ -3759,7 +3760,7 @@ public partial class obj_structure_door_assembly_door_assembly_ext : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:86
     public obj_structure_door_assembly_door_assembly_ext()
     {
-        name = "external airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_ext.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/external/external.dmi");
         base_name = "external airlock";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/external/overlays.dmi");
@@ -3775,7 +3776,7 @@ public partial class obj_structure_door_assembly_door_assembly_fre : obj_structu
     // tg: code/game/objects/structures/door_assembly_types.dm:94
     public obj_structure_door_assembly_door_assembly_fre()
     {
-        name = "freezer airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_fre.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/freezer.dmi");
         base_name = "freezer airlock";
         airlock_type = typeof(obj_machinery_door_airlock_freezer);
@@ -3790,7 +3791,7 @@ public partial class obj_structure_door_assembly_door_assembly_hatch : obj_struc
     // tg: code/game/objects/structures/door_assembly_types.dm:101
     public obj_structure_door_assembly_door_assembly_hatch()
     {
-        name = "airtight hatch assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_hatch.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/hatch/centcom.dmi");
         base_name = "airtight hatch";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/hatch/overlays.dmi");
@@ -3806,7 +3807,7 @@ public partial class obj_structure_door_assembly_door_assembly_mhatch : obj_stru
     // tg: code/game/objects/structures/door_assembly_types.dm:109
     public obj_structure_door_assembly_door_assembly_mhatch()
     {
-        name = "maintenance hatch assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_mhatch.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/hatch/maintenance.dmi");
         base_name = "maintenance hatch";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/hatch/overlays.dmi");
@@ -3822,7 +3823,7 @@ public partial class obj_structure_door_assembly_door_assembly_highsecurity : ob
     // tg: code/game/objects/structures/door_assembly_types.dm:117
     public obj_structure_door_assembly_door_assembly_highsecurity()
     {
-        name = "high security airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_highsecurity.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/highsec/highsec.dmi");
         base_name = "high security airlock";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/highsec/overlays.dmi");
@@ -3847,7 +3848,7 @@ public partial class obj_structure_door_assembly_door_assembly_vault : obj_struc
     // tg: code/game/objects/structures/door_assembly_types.dm:128
     public obj_structure_door_assembly_door_assembly_vault()
     {
-        name = "vault door assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_vault.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/vault/vault.dmi");
         base_name = "vault door";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/vault/overlays.dmi");
@@ -3872,7 +3873,7 @@ public partial class obj_structure_door_assembly_door_assembly_shuttle : obj_str
     // tg: code/game/objects/structures/door_assembly_types.dm:139
     public obj_structure_door_assembly_door_assembly_shuttle()
     {
-        name = "shuttle airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_shuttle.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/shuttle/shuttle.dmi");
         base_name = "shuttle airlock";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/shuttle/overlays.dmi");
@@ -3888,7 +3889,7 @@ public partial class obj_structure_door_assembly_door_assembly_cult : obj_struct
     // tg: code/game/objects/structures/door_assembly_types.dm:147
     public obj_structure_door_assembly_door_assembly_cult()
     {
-        name = "cult airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_cult.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/cult/runed/cult.dmi");
         base_name = "cult airlock";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/cult/runed/overlays.dmi");
@@ -3918,7 +3919,7 @@ public partial class obj_structure_door_assembly_door_assembly_viro : obj_struct
     // tg: code/game/objects/structures/door_assembly_types.dm:161
     public obj_structure_door_assembly_door_assembly_viro()
     {
-        name = "virology airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_viro.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/virology.dmi");
         base_name = "virology airlock";
         glass_type = typeof(obj_machinery_door_airlock_virology_glass);
@@ -3961,7 +3962,7 @@ public partial class obj_structure_door_assembly_door_assembly_gold : obj_struct
     // tg: code/game/objects/structures/door_assembly_types.dm:180
     public obj_structure_door_assembly_door_assembly_gold()
     {
-        name = "gold airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_gold.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/gold.dmi");
         base_name = "gold airlock";
         airlock_type = typeof(obj_machinery_door_airlock_gold);
@@ -3977,7 +3978,7 @@ public partial class obj_structure_door_assembly_door_assembly_silver : obj_stru
     // tg: code/game/objects/structures/door_assembly_types.dm:188
     public obj_structure_door_assembly_door_assembly_silver()
     {
-        name = "silver airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_silver.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/silver.dmi");
         base_name = "silver airlock";
         airlock_type = typeof(obj_machinery_door_airlock_silver);
@@ -3993,7 +3994,7 @@ public partial class obj_structure_door_assembly_door_assembly_diamond : obj_str
     // tg: code/game/objects/structures/door_assembly_types.dm:196
     public obj_structure_door_assembly_door_assembly_diamond()
     {
-        name = "diamond airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_diamond.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/diamond.dmi");
         base_name = "diamond airlock";
         airlock_type = typeof(obj_machinery_door_airlock_diamond);
@@ -4009,7 +4010,7 @@ public partial class obj_structure_door_assembly_door_assembly_uranium : obj_str
     // tg: code/game/objects/structures/door_assembly_types.dm:204
     public obj_structure_door_assembly_door_assembly_uranium()
     {
-        name = "uranium airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_uranium.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/uranium.dmi");
         base_name = "uranium airlock";
         airlock_type = typeof(obj_machinery_door_airlock_uranium);
@@ -4025,7 +4026,7 @@ public partial class obj_structure_door_assembly_door_assembly_plasma : obj_stru
     // tg: code/game/objects/structures/door_assembly_types.dm:212
     public obj_structure_door_assembly_door_assembly_plasma()
     {
-        name = "plasma airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_plasma.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/plasma.dmi");
         base_name = "plasma airlock";
         airlock_type = typeof(obj_machinery_door_airlock_plasma);
@@ -4041,8 +4042,8 @@ public partial class obj_structure_door_assembly_door_assembly_bananium : obj_st
     // tg: code/game/objects/structures/door_assembly_types.dm:220
     public obj_structure_door_assembly_door_assembly_bananium()
     {
-        name = "bananium airlock assembly";
-        desc = "Honk.";
+        name = Tt.obj_structure_door_assembly_door_assembly_bananium.Text;
+        desc = Tt.obj_structure_door_assembly_door_assembly_bananium__desc.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/bananium.dmi");
         base_name = "bananium airlock";
         airlock_type = typeof(obj_machinery_door_airlock_bananium);
@@ -4058,7 +4059,7 @@ public partial class obj_structure_door_assembly_door_assembly_sandstone : obj_s
     // tg: code/game/objects/structures/door_assembly_types.dm:229
     public obj_structure_door_assembly_door_assembly_sandstone()
     {
-        name = "sandstone airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_sandstone.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/sandstone.dmi");
         base_name = "sandstone airlock";
         airlock_type = typeof(obj_machinery_door_airlock_sandstone);
@@ -4074,7 +4075,7 @@ public partial class obj_structure_door_assembly_door_assembly_titanium : obj_st
     // tg: code/game/objects/structures/door_assembly_types.dm:237
     public obj_structure_door_assembly_door_assembly_titanium()
     {
-        name = "titanium airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_titanium.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/shuttle/shuttle.dmi");
         base_name = "shuttle airlock";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/shuttle/overlays.dmi");
@@ -4091,7 +4092,7 @@ public partial class obj_structure_door_assembly_door_assembly_wood : obj_struct
     // tg: code/game/objects/structures/door_assembly_types.dm:246
     public obj_structure_door_assembly_door_assembly_wood()
     {
-        name = "wooden airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_wood.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/wood.dmi");
         base_name = "wooden airlock";
         airlock_type = typeof(obj_machinery_door_airlock_wood);
@@ -4107,7 +4108,7 @@ public partial class obj_structure_door_assembly_door_assembly_bronze : obj_stru
     // tg: code/game/objects/structures/door_assembly_types.dm:254
     public obj_structure_door_assembly_door_assembly_bronze()
     {
-        name = "bronze airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_bronze.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/clockwork/pinion_airlock.dmi");
         base_name = "bronze airlock";
         airlock_type = typeof(obj_machinery_door_airlock_bronze);
@@ -4141,7 +4142,7 @@ public partial class obj_structure_door_assembly_door_assembly_material
     // tg: code/game/objects/structures/door_assembly_types.dm:266
     public obj_structure_door_assembly_door_assembly_material()
     {
-        name = "airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_material.Text;
         airlock_type = typeof(obj_machinery_door_airlock_material);
         glass_type = typeof(obj_machinery_door_airlock_material_glass);
         greyscale_config = typeof(datum_greyscale_config_material_airlock);
@@ -4157,7 +4158,7 @@ public partial class obj_structure_door_assembly_door_assembly_abductor : obj_st
     // tg: code/modules/antagonists/abductor/abductor_structures.dm:98
     public obj_structure_door_assembly_door_assembly_abductor()
     {
-        name = "alien airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_abductor.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/abductor/abductor_airlock.dmi");
         base_name = "alien airlock";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/abductor/overlays.dmi");
@@ -4181,7 +4182,7 @@ public partial class obj_structure_door_assembly_door_assembly_pod : obj_structu
     // tg: code/modules/mining/equipment/survival_pod.dm:166
     public obj_structure_door_assembly_door_assembly_pod()
     {
-        name = "pod airlock assembly";
+        name = Tt.obj_structure_door_assembly_door_assembly_pod.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/survival/survival.dmi");
         base_name = "pod airlock";
         overlays_file = Dm.resource("icons/obj/doors/airlocks/survival/survival_overlays.dmi");
@@ -4197,8 +4198,8 @@ public partial class obj_structure_dresser
     // tg: code/game/objects/structures/dresser.dm:2
     public obj_structure_dresser()
     {
-        name = "dresser";
-        desc = "A nicely-crafted wooden dresser. It's filled with lots of undies.";
+        name = Tt.obj_structure_dresser.Text;
+        desc = Tt.obj_structure_dresser__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "dresser";
         resistance_flags = 4;
@@ -4223,8 +4224,8 @@ public partial class obj_structure_extinguisher_cabinet
     // tg: code/game/objects/structures/extinguisher.dm:2
     public obj_structure_extinguisher_cabinet()
     {
-        name = "extinguisher cabinet";
-        desc = "A small wall mounted cabinet designed to hold a fire extinguisher.";
+        name = Tt.obj_structure_extinguisher_cabinet.Text;
+        desc = Tt.obj_structure_extinguisher_cabinet__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "extinguisher";
         anchored = 1;
@@ -4301,7 +4302,7 @@ public partial class obj_structure_fake_stairs : obj_structure
     public obj_structure_fake_stairs()
     {
         gender = "plural";
-        name = "stairs";
+        name = Tt.obj_structure_fake_stairs.Text;
         icon = Dm.resource("icons/obj/stairs.dmi");
         icon_state = "stairs";
         anchored = 1;
@@ -4465,8 +4466,8 @@ public partial class obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:5
     public obj_structure_falsewall()
     {
-        name = "wall";
-        desc = "A huge chunk of metal used to separate rooms.";
+        name = Tt.obj_structure_falsewall.Text;
+        desc = Tt.obj_structure_falsewall__desc.Text;
         anchored = 1;
         icon = Dm.resource("icons/turf/walls/false_walls.dmi");
         icon_state = "wall-open";
@@ -4491,8 +4492,8 @@ public partial class obj_structure_falsewall_reinforced
     // tg: code/game/objects/structures/false_walls.dm:167
     public obj_structure_falsewall_reinforced()
     {
-        name = "reinforced wall";
-        desc = "A huge chunk of reinforced metal used to separate rooms.";
+        name = Tt.obj_structure_falsewall_reinforced.Text;
+        desc = Tt.obj_structure_falsewall_reinforced__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/reinforced_wall.dmi");
         icon_state = "reinforced_wall-open";
         base_icon_state = "reinforced_wall";
@@ -4512,8 +4513,8 @@ public partial class obj_structure_falsewall_uranium
     // tg: code/game/objects/structures/false_walls.dm:191
     public obj_structure_falsewall_uranium()
     {
-        name = "uranium wall";
-        desc = "A wall with uranium plating. This is probably a bad idea.";
+        name = Tt.obj_structure_falsewall_uranium.Text;
+        desc = Tt.obj_structure_falsewall_uranium__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/uranium_wall.dmi");
         icon_state = "uranium_wall-open";
         base_icon_state = "uranium_wall";
@@ -4532,8 +4533,8 @@ public partial class obj_structure_falsewall_gold : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:242
     public obj_structure_falsewall_gold()
     {
-        name = "gold wall";
-        desc = "A wall with gold plating. Swag!";
+        name = Tt.obj_structure_falsewall_gold.Text;
+        desc = Tt.obj_structure_falsewall_gold__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/gold_wall.dmi");
         icon_state = "gold_wall-open";
         base_icon_state = "gold_wall";
@@ -4552,8 +4553,8 @@ public partial class obj_structure_falsewall_silver : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:254
     public obj_structure_falsewall_silver()
     {
-        name = "silver wall";
-        desc = "A wall with silver plating. Shiny.";
+        name = Tt.obj_structure_falsewall_silver.Text;
+        desc = Tt.obj_structure_falsewall_silver__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/silver_wall.dmi");
         icon_state = "silver_wall-open";
         base_icon_state = "silver_wall";
@@ -4572,8 +4573,8 @@ public partial class obj_structure_falsewall_diamond : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:266
     public obj_structure_falsewall_diamond()
     {
-        name = "diamond wall";
-        desc = "A wall with diamond plating. You monster.";
+        name = Tt.obj_structure_falsewall_diamond.Text;
+        desc = Tt.obj_structure_falsewall_diamond__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/diamond_wall.dmi");
         icon_state = "diamond_wall-open";
         base_icon_state = "diamond_wall";
@@ -4593,8 +4594,8 @@ public partial class obj_structure_falsewall_plasma : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:279
     public obj_structure_falsewall_plasma()
     {
-        name = "plasma wall";
-        desc = "A wall with plasma plating. This is definitely a bad idea.";
+        name = Tt.obj_structure_falsewall_plasma.Text;
+        desc = Tt.obj_structure_falsewall_plasma__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/plasma_wall.dmi");
         icon_state = "plasma_wall-open";
         base_icon_state = "plasma_wall";
@@ -4613,8 +4614,8 @@ public partial class obj_structure_falsewall_bananium : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:291
     public obj_structure_falsewall_bananium()
     {
-        name = "bananium wall";
-        desc = "A wall with bananium plating. Honk!";
+        name = Tt.obj_structure_falsewall_bananium.Text;
+        desc = Tt.obj_structure_falsewall_bananium__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/bananium_wall.dmi");
         icon_state = "bananium_wall-open";
         base_icon_state = "bananium_wall";
@@ -4633,8 +4634,8 @@ public partial class obj_structure_falsewall_sandstone : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:304
     public obj_structure_falsewall_sandstone()
     {
-        name = "sandstone wall";
-        desc = "A wall with sandstone plating. Rough.";
+        name = Tt.obj_structure_falsewall_sandstone.Text;
+        desc = Tt.obj_structure_falsewall_sandstone__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/sandstone_wall.dmi");
         icon_state = "sandstone_wall-open";
         base_icon_state = "sandstone_wall";
@@ -4653,8 +4654,8 @@ public partial class obj_structure_falsewall_wood : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:316
     public obj_structure_falsewall_wood()
     {
-        name = "wooden wall";
-        desc = "A wall with wooden plating. Stiff.";
+        name = Tt.obj_structure_falsewall_wood.Text;
+        desc = Tt.obj_structure_falsewall_wood__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/wood_wall.dmi");
         icon_state = "wood_wall-open";
         base_icon_state = "wood_wall";
@@ -4673,8 +4674,8 @@ public partial class obj_structure_falsewall_bamboo : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:328
     public obj_structure_falsewall_bamboo()
     {
-        name = "bamboo wall";
-        desc = "A wall with bamboo finish. Zen.";
+        name = Tt.obj_structure_falsewall_bamboo.Text;
+        desc = Tt.obj_structure_falsewall_bamboo__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/bamboo_wall.dmi");
         icon_state = "bamboo_wall-open";
         base_icon_state = "bamboo_wall";
@@ -4693,8 +4694,8 @@ public partial class obj_structure_falsewall_iron : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:340
     public obj_structure_falsewall_iron()
     {
-        name = "rough iron wall";
-        desc = "A wall with rough metal plating.";
+        name = Tt.obj_structure_falsewall_iron.Text;
+        desc = Tt.obj_structure_falsewall_iron__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/iron_wall.dmi");
         icon_state = "iron_wall-open";
         base_icon_state = "iron_wall";
@@ -4714,8 +4715,8 @@ public partial class obj_structure_falsewall_abductor : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:353
     public obj_structure_falsewall_abductor()
     {
-        name = "alien wall";
-        desc = "A wall with alien alloy plating.";
+        name = Tt.obj_structure_falsewall_abductor.Text;
+        desc = Tt.obj_structure_falsewall_abductor__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/abductor_wall.dmi");
         icon_state = "abductor_wall-open";
         base_icon_state = "abductor_wall";
@@ -4734,8 +4735,8 @@ public partial class obj_structure_falsewall_titanium : obj_structure_falsewall
     // tg: code/game/objects/structures/false_walls.dm:365
     public obj_structure_falsewall_titanium()
     {
-        name = "wall";
-        desc = "A light-weight titanium wall used in shuttles.";
+        name = Tt.obj_structure_falsewall_titanium.Text;
+        desc = Tt.obj_structure_falsewall_titanium__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/shuttle_wall.dmi");
         icon_state = "shuttle_wall-open";
         base_icon_state = "shuttle_wall";
@@ -4754,8 +4755,8 @@ public partial class obj_structure_falsewall_plastitanium : obj_structure_falsew
     // tg: code/game/objects/structures/false_walls.dm:377
     public obj_structure_falsewall_plastitanium()
     {
-        name = "wall";
-        desc = "An evil wall of plasma and titanium.";
+        name = Tt.obj_structure_falsewall_plastitanium.Text;
+        desc = Tt.obj_structure_falsewall_plastitanium__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/plastitanium_wall.dmi");
         icon_state = "plastitanium_wall-open";
         base_icon_state = "plastitanium_wall";
@@ -4787,8 +4788,8 @@ public partial class obj_structure_falsewall_plastitanium_darkpod : obj_structur
     // tg: code/game/objects/structures/false_walls.dm:394
     public obj_structure_falsewall_plastitanium_darkpod()
     {
-        name = "dark pod wall";
-        desc = "An easily-compressible wall used for temporary shelter.";
+        name = Tt.obj_structure_falsewall_plastitanium_darkpod.Text;
+        desc = Tt.obj_structure_falsewall_plastitanium_darkpod__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/dark_pod.dmi");
         icon_state = "dark_pod_walls-open";
         base_icon_state = "dark_pod_walls";
@@ -4807,8 +4808,8 @@ public partial class obj_structure_falsewall_plastitanium_redpod : obj_structure
     // tg: code/game/objects/structures/false_walls.dm:406
     public obj_structure_falsewall_plastitanium_redpod()
     {
-        name = "red pod wall";
-        desc = "An easily-compressible wall used for temporary shelter.";
+        name = Tt.obj_structure_falsewall_plastitanium_redpod.Text;
+        desc = Tt.obj_structure_falsewall_plastitanium_redpod__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/red_pod.dmi");
         icon_state = "red_pod_walls-open";
         base_icon_state = "red_pod_walls";
@@ -4827,8 +4828,8 @@ public partial class obj_structure_falsewall_plastitanium_survival : obj_structu
     // tg: code/game/objects/structures/false_walls.dm:418
     public obj_structure_falsewall_plastitanium_survival()
     {
-        name = "pod wall";
-        desc = "An easily-compressible wall used for temporary shelter.";
+        name = Tt.obj_structure_falsewall_plastitanium_survival.Text;
+        desc = Tt.obj_structure_falsewall_plastitanium_survival__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/survival_pod_walls.dmi");
         icon_state = "survival_pod_walls-open";
         base_icon_state = "survival_pod_walls";
@@ -4847,8 +4848,8 @@ public partial class obj_structure_falsewall_material
     // tg: code/game/objects/structures/false_walls.dm:430
     public obj_structure_falsewall_material()
     {
-        name = "wall";
-        desc = "A huge chunk of material used to separate rooms.";
+        name = Tt.obj_structure_falsewall_material.Text;
+        desc = Tt.obj_structure_falsewall_material__desc.Text;
         fake_icon = Dm.resource("icons/turf/walls/material_wall.dmi");
         icon_state = "material_wall-open";
         base_icon_state = "material_wall";
@@ -4872,8 +4873,8 @@ public partial class obj_structure_fans
     {
         icon = Dm.resource("icons/obj/mining_zones/survival_pod.dmi");
         icon_state = "fans";
-        name = "environmental regulation system";
-        desc = "A large machine releasing a constant gust of air.";
+        name = Tt.obj_structure_fans.Text;
+        desc = Tt.obj_structure_fans__desc.Text;
         anchored = 1;
         density = 1;
         can_atmos_pass = 0;
@@ -4887,8 +4888,8 @@ public partial class obj_structure_fans_tiny : obj_structure_fans
     // tg: code/game/objects/structures/fans.dm:25
     public obj_structure_fans_tiny()
     {
-        name = "tiny fan";
-        desc = "A tiny fan, releasing a thin gust of air.";
+        name = Tt.obj_structure_fans_tiny.Text;
+        desc = Tt.obj_structure_fans_tiny__desc.Text;
         layer = 2.08f;
         density = 0;
         icon_state = "fan_tiny";
@@ -4903,7 +4904,7 @@ public partial class obj_structure_fans_tiny_invisible : obj_structure_fans_tiny
     // tg: code/game/objects/structures/fans.dm:42
     public obj_structure_fans_tiny_invisible()
     {
-        name = "air flow blocker";
+        name = Tt.obj_structure_fans_tiny_invisible.Text;
         resistance_flags = 115;
         invisibility = 101;
     }
@@ -4916,8 +4917,8 @@ public partial class obj_structure_fans_tiny_shield
     // tg: code/game/objects/structures/fans.dm:47
     public obj_structure_fans_tiny_shield()
     {
-        name = "shuttle bay shield";
-        desc = "A tenuously thin energy shield only capable of holding in air, but not solid objects or people.";
+        name = Tt.obj_structure_fans_tiny_shield.Text;
+        desc = Tt.obj_structure_fans_tiny_shield__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shield-old";
         light_color = "#6496FA";
@@ -4936,8 +4937,8 @@ public partial class obj_structure_fence
     // tg: code/game/objects/structures/fence.dm:14
     public obj_structure_fence()
     {
-        name = "fence";
-        desc = "A chain link fence. Not as effective as a wall, but generally it keeps people out.";
+        name = Tt.obj_structure_fence.Text;
+        desc = Tt.obj_structure_fence__desc.Text;
         density = 1;
         anchored = 1;
         icon = Dm.resource("icons/obj/fence.dmi");
@@ -5017,8 +5018,8 @@ public partial class obj_structure_fence_door
     // tg: code/game/objects/structures/fence.dm:111
     public obj_structure_fence_door()
     {
-        name = "fence door";
-        desc = "Not very useful without a real lock.";
+        name = Tt.obj_structure_fence_door.Text;
+        desc = Tt.obj_structure_fence_door__desc.Text;
         icon_state = "door_closed";
         cuttable = 0;
     }
@@ -5051,8 +5052,8 @@ public partial class obj_structure_fireaxecabinet
     // tg: code/game/objects/structures/fireaxe.dm:2
     public obj_structure_fireaxecabinet()
     {
-        name = "fire axe cabinet";
-        desc = "There is a small label that reads \"For Emergency use only\" along with details for safe use of the axe. As if.";
+        name = Tt.obj_structure_fireaxecabinet.Text;
+        desc = Tt.obj_structure_fireaxecabinet__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "fireaxe";
         anchored = 1;
@@ -5200,8 +5201,8 @@ public partial class obj_structure_fireaxecabinet_mechremoval
     // tg: code/game/objects/structures/fireaxe.dm:249
     public obj_structure_fireaxecabinet_mechremoval()
     {
-        name = "mech removal tool cabinet";
-        desc = "There is a small label that reads \"For Emergency use only\" along with details for safe use of the tool. As if.";
+        name = Tt.obj_structure_fireaxecabinet_mechremoval.Text;
+        desc = Tt.obj_structure_fireaxecabinet_mechremoval__desc.Text;
         icon_state = "mechremoval";
         item_path = typeof(obj_item_crowbar_mechremoval);
         item_overlay = "crowbar";
@@ -5344,8 +5345,8 @@ public partial class obj_structure_fireaxecabinet_jawsofrecovery
     // tg: code/game/objects/structures/fireaxe.dm:274
     public obj_structure_fireaxecabinet_jawsofrecovery()
     {
-        name = "jaws of recovery tool cabinet";
-        desc = "There is a small label that reads \"For Emergency use only\" along with details for safe use of the jaws of recovery. The lock seems to require...a surgical drill bit to unlock? You have no idea who thought this was a good idea.";
+        name = Tt.obj_structure_fireaxecabinet_jawsofrecovery.Text;
+        desc = Tt.obj_structure_fireaxecabinet_jawsofrecovery__desc.Text;
         icon_state = "jaws_of_recovery";
         item_path = typeof(obj_item_crowbar_power_paramedic);
         item_overlay = "jaws";
@@ -5494,8 +5495,8 @@ public partial class obj_structure_fireplace
     // tg: code/game/objects/structures/fireplace.dm:6
     public obj_structure_fireplace()
     {
-        name = "fireplace";
-        desc = "A large stone brick fireplace.";
+        name = Tt.obj_structure_fireplace.Text;
+        desc = Tt.obj_structure_fireplace__desc.Text;
         icon = Dm.resource("icons/obj/fluff/fireplace.dmi");
         icon_state = "fireplace";
         density = 0;
@@ -5515,8 +5516,8 @@ public partial class obj_structure_festivus : obj_structure
     // tg: code/game/objects/structures/flora.dm:516
     public obj_structure_festivus()
     {
-        name = "festivus pole";
-        desc = "During last year's Feats of Strength the Research Director was able to suplex this passing immobile rod into a planter.";
+        name = Tt.obj_structure_festivus.Text;
+        desc = Tt.obj_structure_festivus__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/pinetrees.dmi");
         icon_state = "festivus_pole";
     }
@@ -5529,8 +5530,8 @@ public partial class obj_structure_festivus_anchored : obj_structure_festivus
     // tg: code/game/objects/structures/flora.dm:522
     public obj_structure_festivus_anchored()
     {
-        name = "suplexed rod";
-        desc = "A true feat of strength, almost as good as last year.";
+        name = Tt.obj_structure_festivus_anchored.Text;
+        desc = Tt.obj_structure_festivus_anchored__desc.Text;
         icon_state = "anchored_rod";
         anchored = 1;
     }
@@ -5552,10 +5553,10 @@ public partial class obj_structure_girder
     public obj_structure_girder()
     {
         icon = Dm.resource("icons/obj/smooth_structures/girder.dmi");
-        name = "girder";
+        name = Tt.obj_structure_girder.Text;
         base_icon_state = "girder";
         icon_state = "girder-0";
-        desc = "A large structural assembly made out of metal; It requires a layer of iron before it can be considered a wall.";
+        desc = Tt.obj_structure_girder__desc.Text;
         anchored = 1;
         density = 1;
         max_integrity = 200;
@@ -5580,7 +5581,7 @@ public partial class obj_structure_girder_displaced : obj_structure_girder
     // tg: code/game/objects/structures/girders.dm:168
     public obj_structure_girder_displaced()
     {
-        name = "displaced girder";
+        name = Tt.obj_structure_girder_displaced.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "displaced";
         anchored = 0;
@@ -5600,7 +5601,7 @@ public partial class obj_structure_girder_reinforced : obj_structure_girder
     // tg: code/game/objects/structures/girders.dm:180
     public obj_structure_girder_reinforced()
     {
-        name = "reinforced girder";
+        name = Tt.obj_structure_girder_reinforced.Text;
         icon = Dm.resource("icons/obj/smooth_structures/reinforced_girder.dmi");
         icon_state = "reinforced-0";
         base_icon_state = "reinforced";
@@ -5617,8 +5618,8 @@ public partial class obj_structure_girder_tram : obj_structure_girder
     // tg: code/game/objects/structures/girders.dm:189
     public obj_structure_girder_tram()
     {
-        name = "tram girder";
-        desc = "Titanium framework to construct tram walls. Can be plated with <b>titanium glass</b> or other wall materials.";
+        name = Tt.obj_structure_girder_tram.Text;
+        desc = Tt.obj_structure_girder_tram__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "tram";
         state = 5;
@@ -5637,7 +5638,7 @@ public partial class obj_structure_girder_tram_corner : obj_structure_girder_tra
     // tg: code/game/objects/structures/girders.dm:201
     public obj_structure_girder_tram_corner()
     {
-        name = "tram frame corner";
+        name = Tt.obj_structure_girder_tram_corner.Text;
     }
 }
 
@@ -5648,8 +5649,8 @@ public partial class obj_structure_girder_cult
     // tg: code/game/objects/structures/girders.dm:206
     public obj_structure_girder_cult()
     {
-        name = "runed girder";
-        desc = "Framework made of a strange and shockingly cold metal. It doesn't seem to have any bolts.";
+        name = Tt.obj_structure_girder_cult.Text;
+        desc = Tt.obj_structure_girder_cult__desc.Text;
         icon = Dm.resource("icons/obj/antags/cult/structures.dmi");
         icon_state = "cultgirder";
         can_displace = 0;
@@ -5677,8 +5678,8 @@ public partial class obj_structure_girder_bronze : obj_structure_girder
     // tg: code/game/objects/structures/girders.dm:253
     public obj_structure_girder_bronze()
     {
-        name = "wall gear";
-        desc = "A girder made out of sturdy bronze, made to resemble a gear.";
+        name = Tt.obj_structure_girder_bronze.Text;
+        desc = Tt.obj_structure_girder_bronze__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "wall_gear";
         can_displace = 0;
@@ -5710,8 +5711,8 @@ public partial class obj_structure_grille
     // tg: code/game/objects/structures/grille.dm:5
     public obj_structure_grille()
     {
-        desc = "A flimsy framework of iron rods.";
-        name = "grille";
+        desc = Tt.obj_structure_grille__desc.Text;
+        name = Tt.obj_structure_grille.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "grille";
         base_icon_state = "grille";
@@ -5754,7 +5755,7 @@ public partial class obj_structure_grille_indestructible
     // tg: code/modules/awaymissions/mission_code/murderdome.dm:10
     public obj_structure_grille_indestructible()
     {
-        desc = "A STRONG framework of hardened plasteel rods, that you cannot possibly get through. If you were an engineer you would be drooling over its construction right now.";
+        desc = Tt.obj_structure_grille_indestructible__desc.Text;
         move_resist = 30000;
         obj_flags = 4096;
         resistance_flags = 115;
@@ -5778,8 +5779,8 @@ public partial class obj_structure_guillotine
     // tg: code/game/objects/structures/guillotine.dm:32
     public obj_structure_guillotine()
     {
-        name = "guillotine";
-        desc = "A large structure used to remove the heads of traitors and treasonists.";
+        name = Tt.obj_structure_guillotine.Text;
+        desc = Tt.obj_structure_guillotine__desc.Text;
         icon = Dm.resource("icons/obj/guillotine.dmi");
         icon_state = "guillotine_raised";
         icon_preview = Dm.resource("icons/obj/fluff/previews.dmi");
@@ -5813,8 +5814,8 @@ public partial class obj_structure_guncase
     // tg: code/game/objects/structures/guncase.dm:3
     public obj_structure_guncase()
     {
-        name = "gun locker";
-        desc = "A locker that holds guns.";
+        name = Tt.obj_structure_guncase.Text;
+        desc = Tt.obj_structure_guncase__desc.Text;
         icon = Dm.resource("icons/obj/storage/closet.dmi");
         icon_state = "shotguncase";
         anchored = 0;
@@ -5830,8 +5831,8 @@ public partial class obj_structure_guncase_shotgun : obj_structure_guncase
     // tg: code/game/objects/structures/guncase.dm:135
     public obj_structure_guncase_shotgun()
     {
-        name = "shotgun locker";
-        desc = "A locker that holds shotguns.";
+        name = Tt.obj_structure_guncase_shotgun.Text;
+        desc = Tt.obj_structure_guncase_shotgun__desc.Text;
         case_type = "shotgun";
         gun_category = typeof(obj_item_gun_ballistic_shotgun);
     }
@@ -5844,8 +5845,8 @@ public partial class obj_structure_guncase_ecase : obj_structure_guncase
     // tg: code/game/objects/structures/guncase.dm:141
     public obj_structure_guncase_ecase()
     {
-        name = "energy gun locker";
-        desc = "A locker that holds energy guns.";
+        name = Tt.obj_structure_guncase_ecase.Text;
+        desc = Tt.obj_structure_guncase_ecase__desc.Text;
         case_type = "egun";
         gun_category = typeof(obj_item_gun_energy_e_gun);
     }
@@ -5858,8 +5859,8 @@ public partial class obj_structure_guncase_wt550 : obj_structure_guncase
     // tg: code/game/objects/structures/guncase.dm:147
     public obj_structure_guncase_wt550()
     {
-        name = "WT-550 gun locker";
-        desc = "A locker that holds WT-550 rifles.";
+        name = Tt.obj_structure_guncase_wt550.Text;
+        desc = Tt.obj_structure_guncase_wt550__desc.Text;
         case_type = "wt550";
     }
 }
@@ -5932,8 +5933,8 @@ public partial class obj_structure_hivebot_beacon
     // tg: code/game/objects/structures/hivebot.dm:2
     public obj_structure_hivebot_beacon()
     {
-        name = "beacon";
-        desc = "Some odd beacon thing.";
+        name = Tt.obj_structure_hivebot_beacon.Text;
+        desc = Tt.obj_structure_hivebot_beacon__desc.Text;
         icon = Dm.resource("icons/mob/simple/hivebot.dmi");
         icon_state = "def_radar-off";
         anchored = 1;
@@ -5951,7 +5952,7 @@ public partial class obj_structure_holosign
     // tg: code/game/objects/structures/holosign.dm:5
     public obj_structure_holosign()
     {
-        name = "holo sign";
+        name = Tt.obj_structure_holosign.Text;
         icon = Dm.resource("icons/effects/holosigns.dmi");
         anchored = 1;
         max_integrity = 1;
@@ -5967,8 +5968,8 @@ public partial class obj_structure_holosign_wetsign : obj_structure_holosign
     // tg: code/game/objects/structures/holosign.dm:83
     public obj_structure_holosign_wetsign()
     {
-        name = "wet floor sign";
-        desc = "The words flicker as if they mean nothing.";
+        name = Tt.obj_structure_holosign_wetsign.Text;
+        desc = Tt.obj_structure_holosign_wetsign__desc.Text;
         icon_state = "holosign";
         base_icon_state = "holosign";
     }
@@ -5987,8 +5988,8 @@ public partial class obj_structure_holosign_barrier
     // tg: code/game/objects/structures/holosign.dm:89
     public obj_structure_holosign_barrier()
     {
-        name = "security holobarrier";
-        desc = "A strong short security holographic barrier used for crowd control and blocking crime scenes. Can only be passed by walking.";
+        name = Tt.obj_structure_holosign_barrier.Text;
+        desc = Tt.obj_structure_holosign_barrier__desc.Text;
         icon_state = "holosign_sec";
         base_icon_state = "holosign_sec";
         pass_flags_self = 71;
@@ -6004,8 +6005,8 @@ public partial class obj_structure_holosign_barrier_wetsign
     // tg: code/game/objects/structures/holosign.dm:165
     public obj_structure_holosign_barrier_wetsign()
     {
-        name = "wet floor holobarrier";
-        desc = "When it says walk it means <b>WALK!</b>";
+        name = Tt.obj_structure_holosign_barrier_wetsign.Text;
+        desc = Tt.obj_structure_holosign_barrier_wetsign__desc.Text;
         icon_state = "holosign_dense";
         base_icon_state = "holosign_dense";
         max_integrity = 1;
@@ -6020,8 +6021,8 @@ public partial class obj_structure_holosign_barrier_engineering : obj_structure_
     // tg: code/game/objects/structures/holosign.dm:182
     public obj_structure_holosign_barrier_engineering()
     {
-        name = "engineering holobarrier";
-        desc = "A short engineering holographic barrier used for designating hazardous zones, slightly blocks radiation. Can only be passed by walking.";
+        name = Tt.obj_structure_holosign_barrier_engineering.Text;
+        desc = Tt.obj_structure_holosign_barrier_engineering__desc.Text;
         icon_state = "holosign_engi";
         base_icon_state = "holosign_engi";
         rad_insulation = 0.8f;
@@ -6036,8 +6037,8 @@ public partial class obj_structure_holosign_barrier_atmos
     // tg: code/game/objects/structures/holosign.dm:190
     public obj_structure_holosign_barrier_atmos()
     {
-        name = "holofirelock";
-        desc = "A holographic barrier resembling a firelock. Though it does not prevent solid objects from passing through, gas is kept out.";
+        name = Tt.obj_structure_holosign_barrier_atmos.Text;
+        desc = Tt.obj_structure_holosign_barrier_atmos__desc.Text;
         icon_state = "holo_firelock";
         base_icon_state = "holo_firelock";
         openable = 0;
@@ -6057,7 +6058,7 @@ public partial class obj_structure_holosign_barrier_atmos_sturdy : obj_structure
     // tg: code/game/objects/structures/holosign.dm:217
     public obj_structure_holosign_barrier_atmos_sturdy()
     {
-        name = "sturdy holofirelock";
+        name = Tt.obj_structure_holosign_barrier_atmos_sturdy.Text;
         max_integrity = 150;
         openable = 0;
     }
@@ -6070,7 +6071,7 @@ public partial class obj_structure_holosign_barrier_atmos_tram : obj_structure_h
     // tg: code/game/objects/structures/holosign.dm:222
     public obj_structure_holosign_barrier_atmos_tram()
     {
-        name = "tram atmos barrier";
+        name = Tt.obj_structure_holosign_barrier_atmos_tram.Text;
         max_integrity = 150;
         icon_state = "holo_tram";
         base_icon_state = "holo_tram";
@@ -6085,8 +6086,8 @@ public partial class obj_structure_holosign_barrier_cyborg : obj_structure_holos
     // tg: code/game/objects/structures/holosign.dm:241
     public obj_structure_holosign_barrier_cyborg()
     {
-        name = "Energy Field";
-        desc = "A fragile energy field that blocks movement. Excels at blocking lethal projectiles.";
+        name = Tt.obj_structure_holosign_barrier_cyborg.Text;
+        desc = Tt.obj_structure_holosign_barrier_cyborg__desc.Text;
         density = 1;
         max_integrity = 10;
         allow_walk = 0;
@@ -6103,8 +6104,8 @@ public partial class obj_structure_holosign_barrier_cyborg_hacked
     // tg: code/game/objects/structures/holosign.dm:296
     public obj_structure_holosign_barrier_cyborg_hacked()
     {
-        name = "Charged Energy Field";
-        desc = "A powerful energy field that blocks movement. Energy arcs off it.";
+        name = Tt.obj_structure_holosign_barrier_cyborg_hacked.Text;
+        desc = Tt.obj_structure_holosign_barrier_cyborg_hacked__desc.Text;
         max_integrity = 20;
         armor_type = typeof(datum_armor_structure_holosign);
     }
@@ -6117,7 +6118,7 @@ public partial class obj_structure_holosign_barrier_cyborg_cybersun_ai_shield
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:119
     public obj_structure_holosign_barrier_cyborg_cybersun_ai_shield()
     {
-        desc = "A fragile holographic energy field projected by an AI core. It keeps unwanted humanoids at safe distance.";
+        desc = Tt.obj_structure_holosign_barrier_cyborg_cybersun_ai_shield__desc.Text;
     }
 }
 
@@ -6130,8 +6131,8 @@ public partial class obj_structure_holosign_barrier_medical
     // tg: code/game/objects/structures/holosign.dm:255
     public obj_structure_holosign_barrier_medical()
     {
-        name = Dm.text("\\improper PENLITE holobarrier");
-        desc = "A holobarrier that uses biometrics to detect human viruses. Denies passing to personnel with easily-detected, malicious viruses. Good for quarantines.";
+        name = Tt.obj_structure_holosign_barrier_medical.Text;
+        desc = Tt.obj_structure_holosign_barrier_medical__desc.Text;
         icon_state = "holo_medical";
         base_icon_state = "holo_medical";
         max_integrity = 1;
@@ -6151,7 +6152,7 @@ public partial class obj_structure_holosign_robot_seat_restaurant : obj_structur
     public obj_structure_holosign_robot_seat_restaurant()
     {
         gender = "plural";
-        name = "restaurant seating";
+        name = Tt.obj_structure_holosign_robot_seat_restaurant.Text;
         linked_venue = typeof(datum_venue_restaurant);
     }
 }
@@ -6164,7 +6165,7 @@ public partial class obj_structure_holosign_robot_seat_bar : obj_structure_holos
     public obj_structure_holosign_robot_seat_bar()
     {
         gender = "plural";
-        name = "bar seating";
+        name = Tt.obj_structure_holosign_robot_seat_bar.Text;
         linked_venue = typeof(datum_venue_bar);
     }
 }
@@ -6179,8 +6180,8 @@ public partial class obj_structure_mop_bucket
     // tg: code/game/objects/structures/janitor.dm:4
     public obj_structure_mop_bucket()
     {
-        name = "mop bucket";
-        desc = "Fill it with water, but don't forget a mop!";
+        name = Tt.obj_structure_mop_bucket.Text;
+        desc = Tt.obj_structure_mop_bucket__desc.Text;
         icon = Dm.resource("icons/obj/service/janitor.dmi");
         icon_state = "mopbucket";
         density = 1;
@@ -6202,8 +6203,8 @@ public partial class obj_structure_mop_bucket_janitorialcart
     // tg: code/game/objects/structures/janitor.dm:54
     public obj_structure_mop_bucket_janitorialcart()
     {
-        name = "janitorial cart";
-        desc = "This is the alpha and omega of sanitation.";
+        name = Tt.obj_structure_mop_bucket_janitorialcart.Text;
+        desc = Tt.obj_structure_mop_bucket_janitorialcart__desc.Text;
         icon_state = "cart";
         water_icon = "cart_water";
     }
@@ -6223,10 +6224,10 @@ public partial class obj_structure_kitchenspike_frame
     // tg: code/game/objects/structures/kitchen_spike.dm:4
     public obj_structure_kitchenspike_frame()
     {
-        name = "meatspike frame";
+        name = Tt.obj_structure_kitchenspike_frame.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "spikeframe";
-        desc = "The frame of a meat spike.";
+        desc = Tt.obj_structure_kitchenspike_frame__desc.Text;
         density = 1;
         anchored = 0;
         max_integrity = 200;
@@ -6247,10 +6248,10 @@ public partial class obj_structure_kitchenspike
     // tg: code/game/objects/structures/kitchen_spike.dm:72
     public obj_structure_kitchenspike()
     {
-        name = "meat spike";
+        name = Tt.obj_structure_kitchenspike.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "spike";
-        desc = "A spike for collecting meat from animals.";
+        desc = Tt.obj_structure_kitchenspike__desc.Text;
         density = 1;
         anchored = 1;
         buckle_lying = 180;
@@ -6280,8 +6281,8 @@ public partial class obj_structure_ladder
     // tg: code/game/objects/structures/ladders.dm:3
     public obj_structure_ladder()
     {
-        name = "ladder";
-        desc = "A sturdy metal ladder.";
+        name = Tt.obj_structure_ladder.Text;
+        desc = Tt.obj_structure_ladder__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "ladder11";
         base_icon_state = "ladder";
@@ -6307,8 +6308,8 @@ public partial class obj_structure_ladder_unbreakable
     // tg: code/game/objects/structures/ladders.dm:445
     public obj_structure_ladder_unbreakable()
     {
-        name = "sturdy ladder";
-        desc = "An extremely sturdy metal ladder.";
+        name = Tt.obj_structure_ladder_unbreakable.Text;
+        desc = Tt.obj_structure_ladder_unbreakable__desc.Text;
         resistance_flags = 64;
     }
 }
@@ -6320,8 +6321,8 @@ public partial class obj_structure_ladder_unbreakable_rune
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:106
     public obj_structure_ladder_unbreakable_rune()
     {
-        name = Dm.text("\\improper Teleportation Rune");
-        desc = "Could lead anywhere.";
+        name = Tt.obj_structure_ladder_unbreakable_rune.Text;
+        desc = Tt.obj_structure_ladder_unbreakable_rune__desc.Text;
         icon = Dm.resource("icons/obj/antags/cult/rune.dmi");
         icon_state = "1";
         color = "#0000ff";
@@ -6335,8 +6336,8 @@ public partial class obj_structure_ladder_unbreakable_jacob : obj_structure_ladd
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:130
     public obj_structure_ladder_unbreakable_jacob()
     {
-        name = "jacob's ladder";
-        desc = "An indestructible celestial ladder that violates the laws of physics.";
+        name = Tt.obj_structure_ladder_unbreakable_jacob.Text;
+        desc = Tt.obj_structure_ladder_unbreakable_jacob__desc.Text;
     }
 }
 
@@ -6361,8 +6362,8 @@ public partial class obj_structure_lattice
     // tg: code/game/objects/structures/lattice.dm:2
     public obj_structure_lattice()
     {
-        name = "lattice";
-        desc = "A lightweight support lattice. These hold our station together.";
+        name = Tt.obj_structure_lattice.Text;
+        desc = Tt.obj_structure_lattice__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/lattice.dmi");
         icon_state = "lattice-255";
         base_icon_state = "lattice";
@@ -6393,8 +6394,8 @@ public partial class obj_structure_lattice_catwalk
     // tg: code/game/objects/structures/lattice.dm:117
     public obj_structure_lattice_catwalk()
     {
-        name = "catwalk";
-        desc = "A catwalk for easier EVA maneuvering and cable placement.";
+        name = Tt.obj_structure_lattice_catwalk.Text;
+        desc = Tt.obj_structure_lattice_catwalk__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/catwalk.dmi");
         icon_state = "catwalk-0";
         base_icon_state = "catwalk";
@@ -6420,8 +6421,8 @@ public partial class obj_structure_lattice_catwalk_mining
     // tg: code/game/objects/structures/lattice.dm:158
     public obj_structure_lattice_catwalk_mining()
     {
-        name = "reinforced catwalk";
-        desc = "A heavily reinforced catwalk used to build bridges in hostile environments. It doesn't look like anything could make this budge.";
+        name = Tt.obj_structure_lattice_catwalk_mining.Text;
+        desc = Tt.obj_structure_lattice_catwalk_mining__desc.Text;
         resistance_flags = 64;
     }
 }
@@ -6433,8 +6434,8 @@ public partial class obj_structure_lattice_catwalk_lava
     // tg: code/game/objects/structures/lattice.dm:166
     public obj_structure_lattice_catwalk_lava()
     {
-        name = "heatproof catwalk";
-        desc = "A specialized catwalk for building across lava. Watch your step.";
+        name = Tt.obj_structure_lattice_catwalk_lava.Text;
+        desc = Tt.obj_structure_lattice_catwalk_lava__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/catwalk.dmi");
         icon_state = "catwalk-0";
         base_icon_state = "catwalk";
@@ -6453,8 +6454,8 @@ public partial class obj_structure_lattice_catwalk_boulder
     // tg: code/game/objects/structures/lattice.dm:196
     public obj_structure_lattice_catwalk_boulder()
     {
-        name = "boulder platform";
-        desc = "A boulder, floating on the molten hot deadly lava. More like a BOATlder.";
+        name = Tt.obj_structure_lattice_catwalk_boulder.Text;
+        desc = Tt.obj_structure_lattice_catwalk_boulder__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/boulder_platform.dmi");
         icon_state = "boulder_platform-0";
         base_icon_state = "boulder_platform";
@@ -6481,8 +6482,8 @@ public partial class obj_structure_life_candle
     // tg: code/game/objects/structures/life_candle.dm:2
     public obj_structure_life_candle()
     {
-        name = "life candle";
-        desc = "You are dead. Insert quarter to continue.";
+        name = Tt.obj_structure_life_candle.Text;
+        desc = Tt.obj_structure_life_candle__desc.Text;
         icon = Dm.resource("icons/obj/candle.dmi");
         icon_state = "candle1";
         light_system = 2;
@@ -6509,8 +6510,8 @@ public partial class obj_structure_loom
     // tg: code/game/objects/structures/loom.dm:3
     public obj_structure_loom()
     {
-        name = "loom";
-        desc = "A simple device used to weave cloth and other thread-based fabrics together into usable material.";
+        name = Tt.obj_structure_loom.Text;
+        desc = Tt.obj_structure_loom__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "loom";
         density = 1;
@@ -6536,8 +6537,8 @@ public partial class obj_structure_moisture_trap
     // tg: code/game/objects/structures/maintenance.dm:5
     public obj_structure_moisture_trap()
     {
-        name = "moisture trap";
-        desc = "A device installed in order to control moisture in poorly ventilated areas.\nThe stagnant water inside basin seems to produce serious biofouling issues when improperly maintained.\nThis unit in particular seems to be teeming with life!\nWho thought mother Gaia could assert herself so vigorously in this sterile and desolate place?";
+        name = Tt.obj_structure_moisture_trap.Text;
+        desc = Tt.obj_structure_moisture_trap__desc.Text;
         icon_state = "moisture_trap";
         anchored = 1;
         density = 0;
@@ -6555,8 +6556,8 @@ public partial class obj_structure_steam_vent
     // tg: code/game/objects/structures/maintenance.dm:261
     public obj_structure_steam_vent()
     {
-        name = "steam vent";
-        desc = "A device periodically filtering out moisture particles from the nearby walls and windows. It's only possible due to the moisture traps nearby.";
+        name = Tt.obj_structure_steam_vent.Text;
+        desc = Tt.obj_structure_steam_vent__desc.Text;
         icon_state = "steam_vent";
         anchored = 1;
         density = 0;
@@ -6577,7 +6578,7 @@ public partial class obj_structure_steam_vent_fast : obj_structure_steam_vent
     // tg: code/game/objects/structures/maintenance.dm:343
     public obj_structure_steam_vent_fast()
     {
-        desc = "A device periodically filtering out moisture particles from the nearby walls and windows. It's only possible due to the moisture traps nearby. It's faster than most.";
+        desc = Tt.obj_structure_steam_vent_fast__desc.Text;
         steam_speed = 100;
     }
 }
@@ -6597,8 +6598,8 @@ public partial class obj_structure_mannequin
     // tg: code/game/objects/structures/mannequin.dm:7
     public obj_structure_mannequin()
     {
-        name = "mannequin";
-        desc = "Oh, so this is a dress-up game now.";
+        name = Tt.obj_structure_mannequin.Text;
+        desc = Tt.obj_structure_mannequin__desc.Text;
         icon = Dm.resource("icons/mob/human/mannequin.dmi");
         icon_state = "mannequin_wood_male";
         density = 1;
@@ -6663,8 +6664,8 @@ public partial class obj_structure_mannequin_skeleton : obj_structure_mannequin
     // tg: code/game/objects/structures/mannequin.dm:153
     public obj_structure_mannequin_skeleton()
     {
-        name = "skeleton model";
-        desc = "Not to knock over.";
+        name = Tt.obj_structure_mannequin_skeleton.Text;
+        desc = Tt.obj_structure_mannequin_skeleton__desc.Text;
         material = "skeleton";
         obj_flags = 8;
     }
@@ -6692,7 +6693,7 @@ public partial class obj_structure_mineral_door
     // tg: code/game/objects/structures/mineral_doors.dm:5
     public obj_structure_mineral_door()
     {
-        name = "iron door";
+        name = Tt.obj_structure_mineral_door.Text;
         density = 1;
         anchored = 1;
         opacity = 1;
@@ -6715,7 +6716,7 @@ public partial class obj_structure_mineral_door_iron : obj_structure_mineral_doo
     // tg: code/game/objects/structures/mineral_doors.dm:216
     public obj_structure_mineral_door_iron()
     {
-        name = "iron door";
+        name = Tt.obj_structure_mineral_door_iron.Text;
         max_integrity = 300;
         sheetAmount = 20;
     }
@@ -6728,7 +6729,7 @@ public partial class obj_structure_mineral_door_silver : obj_structure_mineral_d
     // tg: code/game/objects/structures/mineral_doors.dm:221
     public obj_structure_mineral_door_silver()
     {
-        name = "silver door";
+        name = Tt.obj_structure_mineral_door_silver.Text;
         icon_state = "silver";
         sheetType = typeof(obj_item_stack_sheet_mineral_silver);
         max_integrity = 300;
@@ -6743,7 +6744,7 @@ public partial class obj_structure_mineral_door_gold : obj_structure_mineral_doo
     // tg: code/game/objects/structures/mineral_doors.dm:228
     public obj_structure_mineral_door_gold()
     {
-        name = "gold door";
+        name = Tt.obj_structure_mineral_door_gold.Text;
         icon_state = "gold";
         sheetType = typeof(obj_item_stack_sheet_mineral_gold);
         rad_insulation = 0.6f;
@@ -6757,7 +6758,7 @@ public partial class obj_structure_mineral_door_uranium : obj_structure_mineral_
     // tg: code/game/objects/structures/mineral_doors.dm:234
     public obj_structure_mineral_door_uranium()
     {
-        name = "uranium door";
+        name = Tt.obj_structure_mineral_door_uranium.Text;
         icon_state = "uranium";
         sheetType = typeof(obj_item_stack_sheet_mineral_uranium);
         max_integrity = 300;
@@ -6772,7 +6773,7 @@ public partial class obj_structure_mineral_door_sandstone : obj_structure_minera
     // tg: code/game/objects/structures/mineral_doors.dm:241
     public obj_structure_mineral_door_sandstone()
     {
-        name = "sandstone door";
+        name = Tt.obj_structure_mineral_door_sandstone.Text;
         icon_state = "sandstone";
         sheetType = typeof(obj_item_stack_sheet_mineral_sandstone);
         max_integrity = 100;
@@ -6798,7 +6799,7 @@ public partial class obj_structure_mineral_door_transparent_plasma : obj_structu
     // tg: code/game/objects/structures/mineral_doors.dm:255
     public obj_structure_mineral_door_transparent_plasma()
     {
-        name = "plasma door";
+        name = Tt.obj_structure_mineral_door_transparent_plasma.Text;
         icon_state = "plasma";
         sheetType = typeof(obj_item_stack_sheet_mineral_plasma);
     }
@@ -6811,7 +6812,7 @@ public partial class obj_structure_mineral_door_transparent_diamond : obj_struct
     // tg: code/game/objects/structures/mineral_doors.dm:260
     public obj_structure_mineral_door_transparent_diamond()
     {
-        name = "diamond door";
+        name = Tt.obj_structure_mineral_door_transparent_diamond.Text;
         icon_state = "diamond";
         sheetType = typeof(obj_item_stack_sheet_mineral_diamond);
         max_integrity = 1000;
@@ -6826,7 +6827,7 @@ public partial class obj_structure_mineral_door_wood
     // tg: code/game/objects/structures/mineral_doors.dm:267
     public obj_structure_mineral_door_wood()
     {
-        name = "wood door";
+        name = Tt.obj_structure_mineral_door_wood.Text;
         icon_state = "wood";
         openSound = Dm.resource("sound/effects/doorcreaky.ogg");
         closeSound = Dm.resource("sound/effects/doorcreaky.ogg");
@@ -6844,7 +6845,7 @@ public partial class obj_structure_mineral_door_paperframe
     // tg: code/game/objects/structures/mineral_doors.dm:293
     public obj_structure_mineral_door_paperframe()
     {
-        name = "paper frame door";
+        name = Tt.obj_structure_mineral_door_paperframe.Text;
         icon_state = "paperframe";
         openSound = Dm.resource("sound/effects/doorcreaky.ogg");
         closeSound = Dm.resource("sound/effects/doorcreaky.ogg");
@@ -6868,8 +6869,8 @@ public partial class obj_structure_mirror
     // tg: code/game/objects/structures/mirror.dm:22
     public obj_structure_mirror()
     {
-        name = "mirror";
-        desc = "Mirror mirror on the wall, who's the most robust of them all?";
+        name = Tt.obj_structure_mirror.Text;
+        desc = Tt.obj_structure_mirror__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "mirror";
         movement_type = 8;
@@ -6957,7 +6958,7 @@ public partial class obj_structure_mirror_broken
         icon_state = "mirror_broke";
         cursable = 0;
         broken = 1;
-        desc = "Oh no, seven years of bad luck!";
+        desc = Tt.obj_structure_mirror_broken__desc.Text;
     }
 }
 
@@ -7027,8 +7028,8 @@ public partial class obj_structure_mirror_magic
     // tg: code/game/objects/structures/mirror.dm:390
     public obj_structure_mirror_magic()
     {
-        name = "magic mirror";
-        desc = "Turn and face the strange... face.";
+        name = Tt.obj_structure_mirror_magic.Text;
+        desc = Tt.obj_structure_mirror_magic__desc.Text;
         icon_state = "magic_mirror";
         deconstructable = 0;
         cursable = 0;
@@ -7060,8 +7061,8 @@ public partial class obj_structure_mirror_magic_lesser_heretic
     // tg: code/game/objects/structures/mirror.dm:444
     public obj_structure_mirror_magic_lesser_heretic()
     {
-        name = "miraculous mirror";
-        desc = "Gazing at your reflection, you feel like you could be better.";
+        name = Tt.obj_structure_mirror_magic_lesser_heretic.Text;
+        desc = Tt.obj_structure_mirror_magic_lesser_heretic__desc.Text;
     }
 
     // tg: code/game/objects/structures/mirror.dm:446
@@ -7092,8 +7093,8 @@ public partial class obj_structure_mirror_magic_pride
     // tg: code/game/objects/structures/mirror.dm:510
     public obj_structure_mirror_magic_pride()
     {
-        name = "pride's mirror";
-        desc = "Pride cometh before the...";
+        name = Tt.obj_structure_mirror_magic_pride.Text;
+        desc = Tt.obj_structure_mirror_magic_pride__desc.Text;
         race_flags = 4;
     }
 
@@ -7142,8 +7143,8 @@ public partial class obj_structure_bodycontainer_morgue
     // tg: code/game/objects/structures/morgue.dm:229
     public obj_structure_bodycontainer_morgue()
     {
-        name = "morgue";
-        desc = "Used to keep bodies in until someone fetches them. Includes a high-tech alert system.";
+        name = Tt.obj_structure_bodycontainer_morgue.Text;
+        desc = Tt.obj_structure_bodycontainer_morgue__desc.Text;
         icon_state = "morgue1";
         base_icon_state = "morgue";
         dir = 4;
@@ -7159,8 +7160,8 @@ public partial class obj_structure_bodycontainer_morgue_beeper_off : obj_structu
     // tg: code/game/objects/structures/morgue.dm:293
     public obj_structure_bodycontainer_morgue_beeper_off()
     {
-        name = "secure morgue";
-        desc = "Used to keep bodies in until someone fetches them. Starts with their beeper off.";
+        name = Tt.obj_structure_bodycontainer_morgue_beeper_off.Text;
+        desc = Tt.obj_structure_bodycontainer_morgue_beeper_off__desc.Text;
         beeper = 0;
     }
 }
@@ -7174,8 +7175,8 @@ public partial class obj_structure_bodycontainer_crematorium
     // tg: code/game/objects/structures/morgue.dm:421
     public obj_structure_bodycontainer_crematorium()
     {
-        name = "crematorium";
-        desc = "A human incinerator. Works well on barbecue nights.";
+        name = Tt.obj_structure_bodycontainer_crematorium.Text;
+        desc = Tt.obj_structure_bodycontainer_crematorium__desc.Text;
         icon = Dm.resource("icons/obj/machines/crematorium.dmi");
         icon_state = "crema1";
         base_icon_state = "crema";
@@ -7191,8 +7192,8 @@ public partial class obj_structure_bodycontainer_crematorium_creamatorium
     // tg: code/game/objects/structures/morgue.dm:515
     public obj_structure_bodycontainer_crematorium_creamatorium()
     {
-        name = "creamatorium";
-        desc = "A human incinerator. Works well during ice cream socials.";
+        name = Tt.obj_structure_bodycontainer_crematorium_creamatorium.Text;
+        desc = Tt.obj_structure_bodycontainer_crematorium_creamatorium__desc.Text;
     }
 }
 
@@ -7207,8 +7208,8 @@ public partial class obj_structure_tray_c_tray : obj_structure_tray
     // tg: code/game/objects/structures/morgue.dm:599
     public obj_structure_tray_c_tray()
     {
-        name = "crematorium tray";
-        desc = "Apply body before burning.";
+        name = Tt.obj_structure_tray_c_tray.Text;
+        desc = Tt.obj_structure_tray_c_tray__desc.Text;
         icon_state = "cremat";
         layer = 2.8700001f;
     }
@@ -7221,8 +7222,8 @@ public partial class obj_structure_tray_m_tray
     // tg: code/game/objects/structures/morgue.dm:608
     public obj_structure_tray_m_tray()
     {
-        name = "morgue tray";
-        desc = "Apply corpse before closing.";
+        name = Tt.obj_structure_tray_m_tray.Text;
+        desc = Tt.obj_structure_tray_m_tray__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "morguet";
         pass_flags_self = 65;
@@ -7252,8 +7253,8 @@ public partial class obj_structure_mystery_box
     // tg: code/game/objects/structures/mystery_box.dm:117
     public obj_structure_mystery_box()
     {
-        name = "mystery box";
-        desc = "A wooden crate that seems equally magical and mysterious, capable of granting the user all kinds of different pieces of gear.";
+        name = Tt.obj_structure_mystery_box.Text;
+        desc = Tt.obj_structure_mystery_box__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "wooden";
         pixel_y = -4;
@@ -7271,7 +7272,7 @@ public partial class obj_structure_mystery_box_guns
     // tg: code/game/objects/structures/mystery_box.dm:258
     public obj_structure_mystery_box_guns()
     {
-        desc = "A wooden crate that seems equally magical and mysterious, capable of granting the user all kinds of different pieces of gear. This one seems focused on firearms.";
+        desc = Tt.obj_structure_mystery_box_guns__desc.Text;
     }
 }
 
@@ -7282,7 +7283,7 @@ public partial class obj_structure_mystery_box_tdome
     // tg: code/game/objects/structures/mystery_box.dm:264
     public obj_structure_mystery_box_tdome()
     {
-        desc = "A wooden crate that seems equally magical and mysterious, capable of granting the user all kinds of different pieces of gear. This one has an extended array of weaponry.";
+        desc = Tt.obj_structure_mystery_box_tdome__desc.Text;
     }
 }
 
@@ -7293,7 +7294,7 @@ public partial class obj_structure_mystery_box_wands
     // tg: code/game/objects/structures/mystery_box.dm:270
     public obj_structure_mystery_box_wands()
     {
-        desc = "A wooden crate that seems equally magical and mysterious, capable of granting the user all kinds of different magical items.";
+        desc = Tt.obj_structure_mystery_box_wands__desc.Text;
     }
 }
 
@@ -7304,7 +7305,7 @@ public partial class obj_structure_mystery_box_wildcard
     // tg: code/game/objects/structures/mystery_box.dm:276
     public obj_structure_mystery_box_wildcard()
     {
-        desc = "A wooden crate that seems equally magical and mysterious, capable of granting the user all kinds of different pieces of gear. This one has an EXTREAMLY extended array of weaponry.";
+        desc = Tt.obj_structure_mystery_box_wildcard__desc.Text;
     }
 }
 
@@ -7315,8 +7316,8 @@ public partial class obj_structure_mystery_box_fishing
     // tg: code/game/objects/structures/mystery_box.dm:283
     public obj_structure_mystery_box_fishing()
     {
-        name = "treasure chest";
-        desc = "A piratey coffer equally magical and mysterious, capable of granting different pieces of gear to whoever opens it.";
+        name = Tt.obj_structure_mystery_box_fishing.Text;
+        desc = Tt.obj_structure_mystery_box_fishing__desc.Text;
         icon_state = "treasure";
         uses_left = 18;
         max_integrity = 100;
@@ -7335,8 +7336,8 @@ public partial class obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:4
     public obj_structure_noticeboard()
     {
-        name = "notice board";
-        desc = "A board for pinning important notices upon. It is made of the finest Spanish cork.";
+        name = Tt.obj_structure_noticeboard.Text;
+        desc = Tt.obj_structure_noticeboard__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "noticeboard";
         density = 0;
@@ -7411,8 +7412,8 @@ public partial class obj_structure_noticeboard_captain : obj_structure_noticeboa
     // tg: code/game/objects/structures/noticeboard.dm:151
     public obj_structure_noticeboard_captain()
     {
-        name = "Captain's Notice Board";
-        desc = "Important notices from the Captain.";
+        name = Tt.obj_structure_noticeboard_captain.Text;
+        desc = Tt.obj_structure_noticeboard_captain__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:153
@@ -7430,8 +7431,8 @@ public partial class obj_structure_noticeboard_hop : obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:156
     public obj_structure_noticeboard_hop()
     {
-        name = "Head of Personnel's Notice Board";
-        desc = "Important notices from the Head of Personnel.";
+        name = Tt.obj_structure_noticeboard_hop.Text;
+        desc = Tt.obj_structure_noticeboard_hop__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:158
@@ -7449,8 +7450,8 @@ public partial class obj_structure_noticeboard_ce : obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:161
     public obj_structure_noticeboard_ce()
     {
-        name = "Chief Engineer's Notice Board";
-        desc = "Important notices from the Chief Engineer.";
+        name = Tt.obj_structure_noticeboard_ce.Text;
+        desc = Tt.obj_structure_noticeboard_ce__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:163
@@ -7468,8 +7469,8 @@ public partial class obj_structure_noticeboard_hos : obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:166
     public obj_structure_noticeboard_hos()
     {
-        name = "Head of Security's Notice Board";
-        desc = "Important notices from the Head of Security.";
+        name = Tt.obj_structure_noticeboard_hos.Text;
+        desc = Tt.obj_structure_noticeboard_hos__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:168
@@ -7487,8 +7488,8 @@ public partial class obj_structure_noticeboard_cmo : obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:171
     public obj_structure_noticeboard_cmo()
     {
-        name = "Chief Medical Officer's Notice Board";
-        desc = "Important notices from the Chief Medical Officer.";
+        name = Tt.obj_structure_noticeboard_cmo.Text;
+        desc = Tt.obj_structure_noticeboard_cmo__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:173
@@ -7506,8 +7507,8 @@ public partial class obj_structure_noticeboard_rd : obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:176
     public obj_structure_noticeboard_rd()
     {
-        name = "Research Director's Notice Board";
-        desc = "Important notices from the Research Director.";
+        name = Tt.obj_structure_noticeboard_rd.Text;
+        desc = Tt.obj_structure_noticeboard_rd__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:178
@@ -7525,8 +7526,8 @@ public partial class obj_structure_noticeboard_qm : obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:181
     public obj_structure_noticeboard_qm()
     {
-        name = "Quartermaster's Notice Board";
-        desc = "Important notices from the Quartermaster.";
+        name = Tt.obj_structure_noticeboard_qm.Text;
+        desc = Tt.obj_structure_noticeboard_qm__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:183
@@ -7544,8 +7545,8 @@ public partial class obj_structure_noticeboard_staff : obj_structure_noticeboard
     // tg: code/game/objects/structures/noticeboard.dm:186
     public obj_structure_noticeboard_staff()
     {
-        name = "Staff Notice Board";
-        desc = "Important notices from the heads of staff.";
+        name = Tt.obj_structure_noticeboard_staff.Text;
+        desc = Tt.obj_structure_noticeboard_staff__desc.Text;
     }
 
     // tg: code/game/objects/structures/noticeboard.dm:188
@@ -7592,8 +7593,8 @@ public partial class obj_structure_ore_container_food_trough_gutlunch_trough : o
     // tg: code/modules/mob/living/basic/lavaland/gutlunchers/gutluncher_foodtrough.dm:40
     public obj_structure_ore_container_food_trough_gutlunch_trough()
     {
-        name = "gutlunch trough";
-        desc = "The gutlunches will eat out of it!";
+        name = Tt.obj_structure_ore_container_food_trough_gutlunch_trough.Text;
+        desc = Tt.obj_structure_ore_container_food_trough_gutlunch_trough__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "gutlunch_trough";
     }
@@ -7614,8 +7615,8 @@ public partial class obj_structure_ore_container_food_trough_raptor_trough : obj
     // tg: code/modules/mob/living/basic/lavaland/raptor/raptor_food_trough.dm:2
     public obj_structure_ore_container_food_trough_raptor_trough()
     {
-        name = "raptor trough";
-        desc = "The raptors will eat out of it!";
+        name = Tt.obj_structure_ore_container_food_trough_raptor_trough.Text;
+        desc = Tt.obj_structure_ore_container_food_trough_raptor_trough__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "raptor_trough";
     }
@@ -7637,8 +7638,8 @@ public partial class obj_structure_ore_container_material_stand
     // tg: code/modules/mob/living/basic/lavaland/mook/mook_village.dm:3
     public obj_structure_ore_container_material_stand()
     {
-        name = "material stand";
-        desc = "Is everyone free to use this thing?";
+        name = Tt.obj_structure_ore_container_material_stand.Text;
+        desc = Tt.obj_structure_ore_container_material_stand__desc.Text;
         icon = Dm.resource("icons/mob/simple/jungle/mook.dmi");
         icon_state = "material_stand";
         density = 1;
@@ -7661,8 +7662,8 @@ public partial class obj_structure_outfit_wardrobe
     // tg: code/game/objects/structures/outfit_wardrobe.dm:5
     public obj_structure_outfit_wardrobe()
     {
-        name = "outfit wardrobe";
-        desc = "Peek in and select one of several snazzy outfits. Narnia not included.";
+        name = Tt.obj_structure_outfit_wardrobe.Text;
+        desc = Tt.obj_structure_outfit_wardrobe__desc.Text;
         icon = Dm.resource("icons/obj/storage/closet.dmi");
         icon_state = "fullcabinet";
         base_icon_state = "fullcabinet";
@@ -7690,8 +7691,8 @@ public partial class obj_structure_statue
     // tg: code/modules/art/statues.dm:6
     public obj_structure_statue()
     {
-        name = "statue";
-        desc = "Placeholder. Yell at Firecage if you SOMEHOW see this.";
+        name = Tt.obj_structure_statue.Text;
+        desc = Tt.obj_structure_statue__desc.Text;
         icon = Dm.resource("icons/obj/art/statue.dmi");
         icon_state = "";
         abstract_type = typeof(obj_structure_statue);
@@ -7716,8 +7717,8 @@ public partial class obj_structure_statue_petrified
     // tg: code/game/objects/structures/petrified_statue.dm:2
     public obj_structure_statue_petrified()
     {
-        name = "statue";
-        desc = "An incredibly lifelike marble carving.";
+        name = Tt.obj_structure_statue_petrified.Text;
+        desc = Tt.obj_structure_statue_petrified__desc.Text;
         icon_state = "human_male";
         density = 1;
         anchored = 1;
@@ -7732,8 +7733,8 @@ public partial class obj_structure_statue_drake
     // tg: code/modules/art/statues.dm:65
     public obj_structure_statue_drake()
     {
-        name = "drake statue";
-        desc = "Statue of a lesser drake. Its carved eye sockets glow slightly.";
+        name = Tt.obj_structure_statue_drake.Text;
+        desc = Tt.obj_structure_statue_drake__desc.Text;
         icon_state = "drake";
         anchored = 1;
     }
@@ -7746,8 +7747,8 @@ public partial class obj_structure_statue_dragonman
     // tg: code/modules/art/statues.dm:83
     public obj_structure_statue_dragonman()
     {
-        name = "dragonman statue";
-        desc = "Statue of a draconic humanoid warrior. Its glittering eyes seem to follow you around the room.";
+        name = Tt.obj_structure_statue_dragonman.Text;
+        desc = Tt.obj_structure_statue_dragonman__desc.Text;
         icon_state = "dragonman";
         anchored = 1;
     }
@@ -7783,8 +7784,8 @@ public partial class obj_structure_statue_uranium_nuke : obj_structure_statue_ur
     // tg: code/modules/art/statues.dm:109
     public obj_structure_statue_uranium_nuke()
     {
-        name = "statue of a nuclear fission explosive";
-        desc = "This is a grand statue of a Nuclear Explosive. It has a sickening green colour.";
+        name = Tt.obj_structure_statue_uranium_nuke.Text;
+        desc = Tt.obj_structure_statue_uranium_nuke__desc.Text;
         icon_state = "nuke";
     }
 }
@@ -7796,8 +7797,8 @@ public partial class obj_structure_statue_uranium_eng : obj_structure_statue_ura
     // tg: code/modules/art/statues.dm:114
     public obj_structure_statue_uranium_eng()
     {
-        name = "Statue of an engineer";
-        desc = "This statue has a sickening green colour.";
+        name = Tt.obj_structure_statue_uranium_eng.Text;
+        desc = Tt.obj_structure_statue_uranium_eng__desc.Text;
         icon_state = "eng";
     }
 }
@@ -7811,7 +7812,7 @@ public partial class obj_structure_statue_plasma : obj_structure_statue
     {
         max_integrity = 200;
         impressiveness = 20;
-        desc = "This statue is suitably made from plasma.";
+        desc = Tt.obj_structure_statue_plasma__desc.Text;
         abstract_type = typeof(obj_structure_statue_plasma);
     }
 
@@ -7830,7 +7831,7 @@ public partial class obj_structure_statue_plasma_scientist : obj_structure_statu
     // tg: code/modules/art/statues.dm:128
     public obj_structure_statue_plasma_scientist()
     {
-        name = "statue of a scientist";
+        name = Tt.obj_structure_statue_plasma_scientist.Text;
         icon_state = "sci";
     }
 }
@@ -7842,7 +7843,7 @@ public partial class obj_structure_statue_plasma_xeno : obj_structure_statue_pla
     // tg: code/modules/art/statues.dm:132
     public obj_structure_statue_plasma_xeno()
     {
-        name = "statue of a xenomorph";
+        name = Tt.obj_structure_statue_plasma_xeno.Text;
         icon_state = "xeno";
     }
 }
@@ -7856,7 +7857,7 @@ public partial class obj_structure_statue_gold : obj_structure_statue
     {
         max_integrity = 300;
         impressiveness = 25;
-        desc = "This is a highly valuable statue made from gold.";
+        desc = Tt.obj_structure_statue_gold__desc.Text;
         abstract_type = typeof(obj_structure_statue_gold);
     }
 
@@ -7875,7 +7876,7 @@ public partial class obj_structure_statue_gold_hos : obj_structure_statue_gold
     // tg: code/modules/art/statues.dm:145
     public obj_structure_statue_gold_hos()
     {
-        name = "statue of the head of security";
+        name = Tt.obj_structure_statue_gold_hos.Text;
         icon_state = "hos";
     }
 }
@@ -7887,7 +7888,7 @@ public partial class obj_structure_statue_gold_hop : obj_structure_statue_gold
     // tg: code/modules/art/statues.dm:149
     public obj_structure_statue_gold_hop()
     {
-        name = "statue of the head of personnel";
+        name = Tt.obj_structure_statue_gold_hop.Text;
         icon_state = "hop";
     }
 }
@@ -7899,7 +7900,7 @@ public partial class obj_structure_statue_gold_cmo : obj_structure_statue_gold
     // tg: code/modules/art/statues.dm:153
     public obj_structure_statue_gold_cmo()
     {
-        name = "statue of the chief medical officer";
+        name = Tt.obj_structure_statue_gold_cmo.Text;
         icon_state = "cmo";
     }
 }
@@ -7911,7 +7912,7 @@ public partial class obj_structure_statue_gold_ce : obj_structure_statue_gold
     // tg: code/modules/art/statues.dm:157
     public obj_structure_statue_gold_ce()
     {
-        name = "statue of the chief engineer";
+        name = Tt.obj_structure_statue_gold_ce.Text;
         icon_state = "ce";
     }
 }
@@ -7923,7 +7924,7 @@ public partial class obj_structure_statue_gold_rd : obj_structure_statue_gold
     // tg: code/modules/art/statues.dm:161
     public obj_structure_statue_gold_rd()
     {
-        name = "statue of the research director";
+        name = Tt.obj_structure_statue_gold_rd.Text;
         icon_state = "rd";
     }
 }
@@ -7935,7 +7936,7 @@ public partial class obj_structure_statue_gold_qm : obj_structure_statue_gold
     // tg: code/modules/art/statues.dm:165
     public obj_structure_statue_gold_qm()
     {
-        name = "statue of the quartermaster";
+        name = Tt.obj_structure_statue_gold_qm.Text;
         icon_state = "qm";
     }
 }
@@ -7949,7 +7950,7 @@ public partial class obj_structure_statue_silver : obj_structure_statue
     {
         max_integrity = 300;
         impressiveness = 25;
-        desc = "This is a valuable statue made from silver.";
+        desc = Tt.obj_structure_statue_silver__desc.Text;
         abstract_type = typeof(obj_structure_statue_silver);
     }
 
@@ -7968,7 +7969,7 @@ public partial class obj_structure_statue_silver_md : obj_structure_statue_silve
     // tg: code/modules/art/statues.dm:178
     public obj_structure_statue_silver_md()
     {
-        name = "statue of a medical officer";
+        name = Tt.obj_structure_statue_silver_md.Text;
         icon_state = "md";
     }
 }
@@ -7980,7 +7981,7 @@ public partial class obj_structure_statue_silver_janitor : obj_structure_statue_
     // tg: code/modules/art/statues.dm:182
     public obj_structure_statue_silver_janitor()
     {
-        name = "statue of a janitor";
+        name = Tt.obj_structure_statue_silver_janitor.Text;
         icon_state = "jani";
     }
 }
@@ -7992,7 +7993,7 @@ public partial class obj_structure_statue_silver_sec : obj_structure_statue_silv
     // tg: code/modules/art/statues.dm:186
     public obj_structure_statue_silver_sec()
     {
-        name = "statue of a security officer";
+        name = Tt.obj_structure_statue_silver_sec.Text;
         icon_state = "sec";
     }
 }
@@ -8004,7 +8005,7 @@ public partial class obj_structure_statue_silver_secborg : obj_structure_statue_
     // tg: code/modules/art/statues.dm:190
     public obj_structure_statue_silver_secborg()
     {
-        name = "statue of a security cyborg";
+        name = Tt.obj_structure_statue_silver_secborg.Text;
         icon_state = "secborg";
     }
 }
@@ -8016,7 +8017,7 @@ public partial class obj_structure_statue_silver_medborg : obj_structure_statue_
     // tg: code/modules/art/statues.dm:194
     public obj_structure_statue_silver_medborg()
     {
-        name = "statue of a medical cyborg";
+        name = Tt.obj_structure_statue_silver_medborg.Text;
         icon_state = "medborg";
     }
 }
@@ -8030,7 +8031,7 @@ public partial class obj_structure_statue_diamond : obj_structure_statue
     {
         max_integrity = 1000;
         impressiveness = 50;
-        desc = "This is a very expensive diamond statue.";
+        desc = Tt.obj_structure_statue_diamond__desc.Text;
         abstract_type = typeof(obj_structure_statue_diamond);
     }
 
@@ -8049,7 +8050,7 @@ public partial class obj_structure_statue_diamond_captain : obj_structure_statue
     // tg: code/modules/art/statues.dm:207
     public obj_structure_statue_diamond_captain()
     {
-        name = "statue of THE captain";
+        name = Tt.obj_structure_statue_diamond_captain.Text;
         icon_state = "cap";
     }
 }
@@ -8061,7 +8062,7 @@ public partial class obj_structure_statue_diamond_ai1 : obj_structure_statue_dia
     // tg: code/modules/art/statues.dm:211
     public obj_structure_statue_diamond_ai1()
     {
-        name = "statue of the AI hologram";
+        name = Tt.obj_structure_statue_diamond_ai1.Text;
         icon_state = "ai1";
     }
 }
@@ -8073,7 +8074,7 @@ public partial class obj_structure_statue_diamond_ai2 : obj_structure_statue_dia
     // tg: code/modules/art/statues.dm:215
     public obj_structure_statue_diamond_ai2()
     {
-        name = "statue of the AI core";
+        name = Tt.obj_structure_statue_diamond_ai2.Text;
         icon_state = "ai2";
     }
 }
@@ -8087,7 +8088,7 @@ public partial class obj_structure_statue_bananium : obj_structure_statue
     {
         max_integrity = 300;
         impressiveness = 50;
-        desc = "A bananium statue with a small engraving:'HOOOOOOONK'.";
+        desc = Tt.obj_structure_statue_bananium__desc.Text;
         abstract_type = typeof(obj_structure_statue_bananium);
     }
 
@@ -8106,7 +8107,7 @@ public partial class obj_structure_statue_bananium_clown : obj_structure_statue_
     // tg: code/modules/art/statues.dm:228
     public obj_structure_statue_bananium_clown()
     {
-        name = "statue of a clown";
+        name = Tt.obj_structure_statue_bananium_clown.Text;
         icon_state = "clown";
     }
 }
@@ -8138,8 +8139,8 @@ public partial class obj_structure_statue_sandstone_assistant : obj_structure_st
     // tg: code/modules/art/statues.dm:240
     public obj_structure_statue_sandstone_assistant()
     {
-        name = "statue of an assistant";
-        desc = "A cheap statue of sandstone for a greyshirt.";
+        name = Tt.obj_structure_statue_sandstone_assistant.Text;
+        desc = Tt.obj_structure_statue_sandstone_assistant__desc.Text;
         icon_state = "assist";
     }
 }
@@ -8151,8 +8152,8 @@ public partial class obj_structure_statue_sandstone_venus : obj_structure_statue
     // tg: code/modules/art/statues.dm:246
     public obj_structure_statue_sandstone_venus()
     {
-        name = "statue of a pure maiden";
-        desc = "An ancient marble statue. The subject is depicted with a floor-length braid and is wielding a toolbox. By Jove, it's easily the most gorgeous depiction of a woman you've ever seen. The artist must truly be a master of his craft. Shame about the broken arm, though.";
+        name = Tt.obj_structure_statue_sandstone_venus.Text;
+        desc = Tt.obj_structure_statue_sandstone_venus__desc.Text;
         icon = Dm.resource("icons/obj/art/statuelarge.dmi");
         icon_state = "venus";
     }
@@ -8184,8 +8185,8 @@ public partial class obj_structure_statue_snow_snowman : obj_structure_statue_sn
     // tg: code/modules/art/statues.dm:259
     public obj_structure_statue_snow_snowman()
     {
-        name = "snowman";
-        desc = "Several lumps of snow put together to form a snowman.";
+        name = Tt.obj_structure_statue_snow_snowman.Text;
+        desc = Tt.obj_structure_statue_snow_snowman__desc.Text;
         icon_state = "snowman";
     }
 }
@@ -8197,8 +8198,8 @@ public partial class obj_structure_statue_snow_snowlegion : obj_structure_statue
     // tg: code/modules/art/statues.dm:264
     public obj_structure_statue_snow_snowlegion()
     {
-        name = "snowlegion";
-        desc = "Looks like that weird kid with the tiger plushie has been round here again.";
+        name = Tt.obj_structure_statue_snow_snowlegion.Text;
+        desc = Tt.obj_structure_statue_snow_snowlegion__desc.Text;
         icon_state = "snowlegion";
     }
 }
@@ -8228,8 +8229,8 @@ public partial class obj_structure_statue_bronze_marx : obj_structure_statue_bro
     // tg: code/modules/art/statues.dm:275
     public obj_structure_statue_bronze_marx()
     {
-        name = Dm.text("\\improper Karl Marx bust");
-        desc = "A bust depicting a certain 19th century economist. You get the feeling a specter is haunting the station.";
+        name = Tt.obj_structure_statue_bronze_marx.Text;
+        desc = Tt.obj_structure_statue_bronze_marx__desc.Text;
         icon_state = "marx";
         art_type = typeof(datum_element_art_rev);
     }
@@ -8242,8 +8243,8 @@ public partial class obj_structure_statue_elder_atmosian : obj_structure_statue
     // tg: code/modules/art/statues.dm:283
     public obj_structure_statue_elder_atmosian()
     {
-        name = "Elder Atmosian";
-        desc = "A statue of an Elder Atmosian, capable of bending the laws of thermodynamics to their will.";
+        name = Tt.obj_structure_statue_elder_atmosian.Text;
+        desc = Tt.obj_structure_statue_elder_atmosian__desc.Text;
         icon_state = "eng";
         max_integrity = 1000;
         impressiveness = 100;
@@ -8265,12 +8266,12 @@ public partial class obj_structure_statue_goliath : obj_structure_statue
     // tg: code/modules/art/statues.dm:293
     public obj_structure_statue_goliath()
     {
-        desc = "A lifelike statue of a horrifying monster.";
+        desc = Tt.obj_structure_statue_goliath__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters_wide.dmi");
         icon_state = "goliath";
         pixel_x = -12;
         base_pixel_x = -12;
-        name = "goliath";
+        name = Tt.obj_structure_statue_goliath.Text;
     }
 }
 
@@ -8283,7 +8284,7 @@ public partial class obj_structure_statue_custom
     // tg: code/modules/art/statues.dm:597
     public obj_structure_statue_custom()
     {
-        name = "custom statue";
+        name = Tt.obj_structure_statue_custom.Text;
         icon_state = "base";
         obj_flags = 10;
         appearance_flags = 801;
@@ -8321,8 +8322,8 @@ public partial class obj_structure_statue_bone_rib : obj_structure_statue_bone
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:18
     public obj_structure_statue_bone_rib()
     {
-        name = "colossal rib";
-        desc = "It's staggering to think that something this big could have lived, let alone died.";
+        name = Tt.obj_structure_statue_bone_rib.Text;
+        desc = Tt.obj_structure_statue_bone_rib__desc.Text;
         icon = Dm.resource("icons/obj/art/statuelarge.dmi");
         icon_state = "rib";
         icon_preview = Dm.resource("icons/obj/fluff/previews.dmi");
@@ -8344,8 +8345,8 @@ public partial class obj_structure_statue_bone_skull : obj_structure_statue_bone
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:27
     public obj_structure_statue_bone_skull()
     {
-        name = "colossal skull";
-        desc = "The gaping maw of a dead, titanic monster.";
+        name = Tt.obj_structure_statue_bone_skull.Text;
+        desc = Tt.obj_structure_statue_bone_skull__desc.Text;
         icon = Dm.resource("icons/obj/art/statuelarge.dmi");
         icon_state = "skull";
         icon_preview = Dm.resource("icons/obj/fluff/previews.dmi");
@@ -8367,7 +8368,7 @@ public partial class obj_structure_statue_bone_skull_half : obj_structure_statue
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:36
     public obj_structure_statue_bone_skull_half()
     {
-        desc = "The gaping maw of a dead, titanic monster. This one is cracked in half.";
+        desc = Tt.obj_structure_statue_bone_skull_half__desc.Text;
         icon = Dm.resource("icons/obj/art/statuelarge.dmi");
         icon_state = "skull-half";
         icon_preview = Dm.resource("icons/obj/fluff/previews.dmi");
@@ -8393,8 +8394,8 @@ public partial class obj_structure_pinata
     // tg: code/game/objects/structures/pinatas.dm:3
     public obj_structure_pinata()
     {
-        name = "corgi pinata";
-        desc = "A papier-mâché representation of a corgi that contains all sorts of sugary treats.";
+        name = Tt.obj_structure_pinata.Text;
+        desc = Tt.obj_structure_pinata__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "pinata_placed";
         base_icon_state = "pinata_placed";
@@ -8417,8 +8418,8 @@ public partial class obj_structure_pinata_syndie : obj_structure_pinata
     // tg: code/game/objects/structures/pinatas.dm:68
     public obj_structure_pinata_syndie()
     {
-        name = "syndicate corgi pinata";
-        desc = "A papier-mâché representation of a corgi that contains all sorts of bombastic treats.";
+        name = Tt.obj_structure_pinata_syndie.Text;
+        desc = Tt.obj_structure_pinata_syndie__desc.Text;
         icon_state = "pinata_syndie_placed";
         base_icon_state = "pinata_syndie_placed";
         destruction_loot = 2;
@@ -8440,8 +8441,8 @@ public partial class obj_structure_pinata_donk : obj_structure_pinata
     // tg: code/game/objects/structures/pinatas.dm:94
     public obj_structure_pinata_donk()
     {
-        name = "donk corgi pinata";
-        desc = "A papier-mâché representation of a corgi that contains all sorts of savory treats.";
+        name = Tt.obj_structure_pinata_donk.Text;
+        desc = Tt.obj_structure_pinata_donk__desc.Text;
         icon_state = "pinata_donk_placed";
         base_icon_state = "pinata_donk_placed";
         debris = typeof(obj_effect_decal_cleanable_wrapping_pinata_donk);
@@ -8467,8 +8468,8 @@ public partial class obj_structure_plasticflaps
     // tg: code/game/objects/structures/plasticflaps.dm:2
     public obj_structure_plasticflaps()
     {
-        name = "airtight plastic flaps";
-        desc = "Heavy duty, airtight, plastic flaps. Definitely can't get past those. No way.";
+        name = Tt.obj_structure_plasticflaps.Text;
+        desc = Tt.obj_structure_plasticflaps__desc.Text;
         gender = "plural";
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "plasticflaps";
@@ -8507,8 +8508,8 @@ public partial class obj_structure_plasticflaps_kitchen : obj_structure_plasticf
     // tg: code/game/objects/structures/plasticflaps.dm:38
     public obj_structure_plasticflaps_kitchen()
     {
-        name = "cold room plastic flaps";
-        desc = "Light and airtight plastic flaps made to keep the cold room cold and the warm room warm.";
+        name = Tt.obj_structure_plasticflaps_kitchen.Text;
+        desc = Tt.obj_structure_plasticflaps_kitchen__desc.Text;
         armor_type = typeof(datum_armor_structure_plasticflaps_kitchen);
         require_resting = 0;
         flaps_alpha = 150;
@@ -8527,8 +8528,8 @@ public partial class obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:5
     public obj_structure_platform()
     {
-        name = "platform";
-        desc = "A raised platform which can make you slightly taller.";
+        name = Tt.obj_structure_platform.Text;
+        desc = Tt.obj_structure_platform__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_normal.dmi");
         icon_state = "window_frame_normal-0";
         base_icon_state = "window_frame_normal";
@@ -8639,7 +8640,7 @@ public partial class obj_structure_platform_iron : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:140
     public obj_structure_platform_iron()
     {
-        name = "rough iron platform";
+        name = Tt.obj_structure_platform_iron.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_iron.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_iron.dmi");
         icon_state = "window_frame_iron-0";
@@ -8664,7 +8665,7 @@ public partial class obj_structure_platform_silver : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:151
     public obj_structure_platform_silver()
     {
-        name = "silver platform";
+        name = Tt.obj_structure_platform_silver.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_silver.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_silver.dmi");
         icon_state = "window_frame_silver-0";
@@ -8689,7 +8690,7 @@ public partial class obj_structure_platform_gold : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:162
     public obj_structure_platform_gold()
     {
-        name = "golden platform";
+        name = Tt.obj_structure_platform_gold.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_gold.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_gold.dmi");
         icon_state = "window_frame_gold-0";
@@ -8714,7 +8715,7 @@ public partial class obj_structure_platform_bronze : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:173
     public obj_structure_platform_bronze()
     {
-        name = "clockwork platform";
+        name = Tt.obj_structure_platform_bronze.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_bronze.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_bronze.dmi");
         icon_state = "window_frame_bronze-0";
@@ -8739,8 +8740,8 @@ public partial class obj_structure_platform_uranium : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:184
     public obj_structure_platform_uranium()
     {
-        name = "depleted uranium platform";
-        desc = "A heavy duty platform, thankfully not radioactive.";
+        name = Tt.obj_structure_platform_uranium.Text;
+        desc = Tt.obj_structure_platform_uranium__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_uranium.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_uranium.dmi");
         icon_state = "window_frame_uranium-0";
@@ -8766,7 +8767,7 @@ public partial class obj_structure_platform_wood : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:199
     public obj_structure_platform_wood()
     {
-        name = "wooden platform";
+        name = Tt.obj_structure_platform_wood.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_wood.dmi");
         frame_icon = null;
         icon_state = "window_frame_wood-0";
@@ -8792,8 +8793,8 @@ public partial class obj_structure_platform_wood_stage : obj_structure_platform_
     // tg: code/game/objects/structures/platform.dm:211
     public obj_structure_platform_wood_stage()
     {
-        name = "wooden stage";
-        desc = "A raised platform you can perform upon.";
+        name = Tt.obj_structure_platform_wood_stage.Text;
+        desc = Tt.obj_structure_platform_wood_stage__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_hotel.dmi");
         icon_state = "window_frame_hotel-0";
         base_icon_state = "window_frame_hotel";
@@ -8807,7 +8808,7 @@ public partial class obj_structure_platform_bamboo : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:218
     public obj_structure_platform_bamboo()
     {
-        name = "bamboo platform";
+        name = Tt.obj_structure_platform_bamboo.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_bamboo.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_bamboo.dmi");
         icon_state = "window_frame_bamboo-0";
@@ -8833,7 +8834,7 @@ public partial class obj_structure_platform_sandstone : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:232
     public obj_structure_platform_sandstone()
     {
-        name = "stone platform";
+        name = Tt.obj_structure_platform_sandstone.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_sandstone.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_sandstone.dmi");
         icon_state = "window_frame_sandstone-0";
@@ -8858,7 +8859,7 @@ public partial class obj_structure_platform_cult : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:243
     public obj_structure_platform_cult()
     {
-        name = "runed stone platform";
+        name = Tt.obj_structure_platform_cult.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_cult.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_cult.dmi");
         icon_state = "window_frame_cult-0";
@@ -8883,8 +8884,8 @@ public partial class obj_structure_platform_pizza : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:254
     public obj_structure_platform_pizza()
     {
-        name = "huge pizza";
-        desc = "Big enough to stand on, although possibly you shouldn't eat it after that.";
+        name = Tt.obj_structure_platform_pizza.Text;
+        desc = Tt.obj_structure_platform_pizza__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_pizza.dmi");
         frame_icon = null;
         icon_state = "window_frame_pizza-0";
@@ -8909,7 +8910,7 @@ public partial class obj_structure_platform_paper : obj_structure_platform
     // tg: code/game/objects/structures/platform.dm:266
     public obj_structure_platform_paper()
     {
-        name = "japanese platform";
+        name = Tt.obj_structure_platform_paper.Text;
         icon = Dm.resource("icons/obj/smooth_structures/platform/window_frame_paperframe.dmi");
         frame_icon = Dm.resource("icons/obj/smooth_structures/platform/frame_faces/window_frame_paperframe.dmi");
         icon_state = "window_frame_paperframe-0";
@@ -8938,8 +8939,8 @@ public partial class obj_structure_railing
     // tg: code/game/objects/structures/railings.dm:2
     public obj_structure_railing()
     {
-        name = "railing";
-        desc = "Basic railing meant to protect idiots like you from falling.";
+        name = Tt.obj_structure_railing.Text;
+        desc = Tt.obj_structure_railing__desc.Text;
         icon = Dm.resource("icons/obj/railings.dmi");
         icon_state = "railing";
         flags_1 = 2;
@@ -9078,8 +9079,8 @@ public partial class obj_structure_railing_wooden_fence
     // tg: code/game/objects/structures/railings.dm:175
     public obj_structure_railing_wooden_fence()
     {
-        name = "wooden fence";
-        desc = "wooden fence meant to keep animals in.";
+        name = Tt.obj_structure_railing_wooden_fence.Text;
+        desc = Tt.obj_structure_railing_wooden_fence__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "wooden_railing";
         item_deconstruct = typeof(obj_item_stack_sheet_mineral_wood);
@@ -9114,10 +9115,10 @@ public partial class obj_structure_reflector
     // tg: code/game/objects/structures/reflector.dm:2
     public obj_structure_reflector()
     {
-        name = "reflector base";
+        name = Tt.obj_structure_reflector.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "reflector_map";
-        desc = "A base for reflector assemblies.";
+        desc = Tt.obj_structure_reflector__desc.Text;
         anchored = 0;
         density = 0;
     }
@@ -9138,9 +9139,9 @@ public partial class obj_structure_reflector_single
     // tg: code/game/objects/structures/reflector.dm:186
     public obj_structure_reflector_single()
     {
-        name = "reflector";
+        name = Tt.obj_structure_reflector_single.Text;
         deflector_icon_state = "reflector";
-        desc = "An angled mirror for reflecting laser beams.";
+        desc = Tt.obj_structure_reflector_single__desc.Text;
         density = 1;
         finished = 1;
         buildstacktype = typeof(obj_item_stack_sheet_glass);
@@ -9178,9 +9179,9 @@ public partial class obj_structure_reflector_double
     // tg: code/game/objects/structures/reflector.dm:212
     public obj_structure_reflector_double()
     {
-        name = "double sided reflector";
+        name = Tt.obj_structure_reflector_double.Text;
         deflector_icon_state = "reflector_double";
-        desc = "A double sided angled mirror for reflecting laser beams.";
+        desc = Tt.obj_structure_reflector_double__desc.Text;
         density = 1;
         finished = 1;
         buildstacktype = typeof(obj_item_stack_sheet_rglass);
@@ -9225,9 +9226,9 @@ public partial class obj_structure_reflector_box
     // tg: code/game/objects/structures/reflector.dm:238
     public obj_structure_reflector_box()
     {
-        name = "reflector box";
+        name = Tt.obj_structure_reflector_box.Text;
         deflector_icon_state = "reflector_box";
-        desc = "A box with an internal set of mirrors that reflects all laser beams in a single direction.";
+        desc = Tt.obj_structure_reflector_box__desc.Text;
         density = 1;
         finished = 1;
         buildstacktype = typeof(obj_item_stack_sheet_mineral_diamond);
@@ -9286,8 +9287,8 @@ public partial class obj_structure_safe
     // tg: code/game/objects/structures/safe.dm:14
     public obj_structure_safe()
     {
-        name = "safe";
-        desc = "A huge chunk of metal with a dial embedded in it. Fine print on the dial reads \"Scarborough Arms - 2 tumbler safe, guaranteed thermite resistant, explosion resistant, and assistant resistant.\"";
+        name = Tt.obj_structure_safe.Text;
+        desc = Tt.obj_structure_safe__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "safe";
         anchored = 1;
@@ -9326,7 +9327,7 @@ public partial class obj_structure_safe_floor
     // tg: code/game/objects/structures/safe.dm:309
     public obj_structure_safe_floor()
     {
-        name = "floor safe";
+        name = Tt.obj_structure_safe_floor.Text;
         icon_state = "floorsafe";
         density = 0;
         layer = 2.5f;
@@ -9365,8 +9366,8 @@ public partial class obj_structure_secure_safe
     // tg: code/game/objects/structures/secure_safe.dm:83
     public obj_structure_secure_safe()
     {
-        name = "secure safe";
-        desc = "Excellent for securing things away from grubby hands.";
+        name = Tt.obj_structure_secure_safe.Text;
+        desc = Tt.obj_structure_secure_safe__desc.Text;
         icon = Dm.resource("icons/obj/storage/storage.dmi");
         icon_state = "wall_safe";
         base_icon_state = "wall_safe";
@@ -9454,7 +9455,7 @@ public partial class obj_structure_secure_safe_hos : obj_structure_secure_safe
     // tg: code/game/objects/structures/secure_safe.dm:150
     public obj_structure_secure_safe_hos()
     {
-        name = "head of security's safe";
+        name = Tt.obj_structure_secure_safe_hos.Text;
     }
 }
 
@@ -9465,8 +9466,8 @@ public partial class obj_structure_secure_safe_caps_spare
     // tg: code/game/objects/structures/secure_safe.dm:162
     public obj_structure_secure_safe_caps_spare()
     {
-        name = "captain's spare ID safe";
-        desc = "In case of emergency, do not break glass. All Captains and Acting Captains are provided with codes to access this safe. It is made out of the same material as the station's Black Box and is designed to resist all conventional weaponry. There appears to be a small amount of surface corrosion. It doesn't look like it could withstand much of an explosion.Due to the expensive material, it was made incredibly small to cut corners, leaving only enough room to fit something as slim as an ID card.";
+        name = Tt.obj_structure_secure_safe_caps_spare.Text;
+        desc = Tt.obj_structure_secure_safe_caps_spare__desc.Text;
         icon_state = "spare_safe";
         base_icon_state = "spare_safe";
         armor_type = typeof(datum_armor_safe_caps_spare);
@@ -9491,7 +9492,7 @@ public partial class obj_structure_secure_safe_sc_ssafe
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:130
     public obj_structure_secure_safe_sc_ssafe()
     {
-        name = "Captain's secure safe";
+        name = Tt.obj_structure_secure_safe_sc_ssafe.Text;
     }
 }
 
@@ -9504,10 +9505,10 @@ public partial class obj_structure_showcase
     // tg: code/game/objects/structures/showcase.dm:6
     public obj_structure_showcase()
     {
-        name = "showcase";
+        name = Tt.obj_structure_showcase.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "showcase_1";
-        desc = "A stand with the empty body of a cyborg bolted to it.";
+        desc = Tt.obj_structure_showcase__desc.Text;
         density = 1;
         anchored = 1;
     }
@@ -9520,8 +9521,8 @@ public partial class obj_structure_showcase_fakeid
     // tg: code/game/objects/structures/showcase.dm:15
     public obj_structure_showcase_fakeid()
     {
-        name = Dm.text("\\improper CentCom identification console");
-        desc = "You can use this to change ID's.";
+        name = Tt.obj_structure_showcase_fakeid.Text;
+        desc = Tt.obj_structure_showcase_fakeid__desc.Text;
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "computer";
     }
@@ -9534,8 +9535,8 @@ public partial class obj_structure_showcase_fakesec
     // tg: code/game/objects/structures/showcase.dm:26
     public obj_structure_showcase_fakesec()
     {
-        name = Dm.text("\\improper CentCom security records");
-        desc = "Used to view and edit personnel's security records.";
+        name = Tt.obj_structure_showcase_fakesec.Text;
+        desc = Tt.obj_structure_showcase_fakesec__desc.Text;
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "computer";
     }
@@ -9548,8 +9549,8 @@ public partial class obj_structure_showcase_horrific_experiment : obj_structure_
     // tg: code/game/objects/structures/showcase.dm:37
     public obj_structure_showcase_horrific_experiment()
     {
-        name = "horrific experiment";
-        desc = "Some sort of pod filled with blood and viscera. You swear you can see it moving...";
+        name = Tt.obj_structure_showcase_horrific_experiment.Text;
+        desc = Tt.obj_structure_showcase_horrific_experiment__desc.Text;
         icon = Dm.resource("icons/obj/machines/cloning.dmi");
         icon_state = "pod_g";
     }
@@ -9566,8 +9567,8 @@ public partial class obj_structure_showcase_machinery_oldpod : obj_structure_sho
     // tg: code/game/objects/structures/showcase.dm:43
     public obj_structure_showcase_machinery_oldpod()
     {
-        name = "damaged cryogenic pod";
-        desc = "A damaged cryogenic pod long since lost to time, including its former occupant...";
+        name = Tt.obj_structure_showcase_machinery_oldpod.Text;
+        desc = Tt.obj_structure_showcase_machinery_oldpod__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper-open";
     }
@@ -9580,8 +9581,8 @@ public partial class obj_structure_showcase_machinery_oldpod_used : obj_structur
     // tg: code/game/objects/structures/showcase.dm:49
     public obj_structure_showcase_machinery_oldpod_used()
     {
-        name = "opened cryogenic pod";
-        desc = "A cryogenic pod that has recently discharged its occupant. The pod appears non-functional.";
+        name = Tt.obj_structure_showcase_machinery_oldpod_used.Text;
+        desc = Tt.obj_structure_showcase_machinery_oldpod_used__desc.Text;
     }
 }
 
@@ -9592,8 +9593,8 @@ public partial class obj_structure_showcase_machinery_oldpod_used_psyker : obj_s
     // tg: code/game/objects/structures/showcase.dm:53
     public obj_structure_showcase_machinery_oldpod_used_psyker()
     {
-        name = "opened mental energizer";
-        desc = "A mental energizer that has recently discharged its occupant. The pod appears non-functional.";
+        name = Tt.obj_structure_showcase_machinery_oldpod_used_psyker.Text;
+        desc = Tt.obj_structure_showcase_machinery_oldpod_used_psyker__desc.Text;
         icon_state = "psykerpod-open";
     }
 }
@@ -9605,8 +9606,8 @@ public partial class obj_structure_showcase_machinery_implanter : obj_structure_
     // tg: code/game/objects/structures/showcase.dm:77
     public obj_structure_showcase_machinery_implanter()
     {
-        name = Dm.text("\\improper Nanotrasen automated mindshield implanter exhibit");
-        desc = "A flimsy model of a standard Nanotrasen automated mindshield implant machine. With secure positioning harnesses and a robotic surgical injector, brain damage and other serious medical anomalies are now up to 60% less likely!";
+        name = Tt.obj_structure_showcase_machinery_implanter.Text;
+        desc = Tt.obj_structure_showcase_machinery_implanter__desc.Text;
         icon = Dm.resource("icons/obj/machines/implant_chair.dmi");
         icon_state = "implantchair";
     }
@@ -9619,8 +9620,8 @@ public partial class obj_structure_showcase_machinery_microwave : obj_structure_
     // tg: code/game/objects/structures/showcase.dm:83
     public obj_structure_showcase_machinery_microwave()
     {
-        name = Dm.text("\\improper Nanotrasen-brand microwave");
-        desc = "The famous Nanotrasen-brand microwave, the multi-purpose cooking appliance every station needs! This one appears to be drawn onto a cardboard box.";
+        name = Tt.obj_structure_showcase_machinery_microwave.Text;
+        desc = Tt.obj_structure_showcase_machinery_microwave__desc.Text;
         icon = Dm.resource("icons/obj/machines/microwave.dmi");
         icon_state = "mw_complete";
     }
@@ -9633,8 +9634,8 @@ public partial class obj_structure_showcase_machinery_microwave_engineering : ob
     // tg: code/game/objects/structures/showcase.dm:89
     public obj_structure_showcase_machinery_microwave_engineering()
     {
-        name = Dm.text("\\improper Nanotrasen Wave(tm) microwave");
-        desc = "Just when everyone thought Nanotrasen couldn't improve on their famous microwave, this 2563 model features Wave™! A Nanotrasen exclusive, Wave™ allows your PDA to be charged wirelessly through microwave frequencies. Because nothing says 'future' like charging your PDA while overcooking your leftovers. Nanotrasen Wave™ - Multitasking, redefined.";
+        name = Tt.obj_structure_showcase_machinery_microwave_engineering.Text;
+        desc = Tt.obj_structure_showcase_machinery_microwave_engineering__desc.Text;
         icon = Dm.resource("icons/obj/machines/microwave.dmi");
         icon_state = "engi_mw_complete";
     }
@@ -9647,8 +9648,8 @@ public partial class obj_structure_showcase_machinery_cloning_pod : obj_structur
     // tg: code/game/objects/structures/showcase.dm:95
     public obj_structure_showcase_machinery_cloning_pod()
     {
-        name = "cloning pod exhibit";
-        desc = "Depicts a prototype from a failed attempt at reliable cloning technology. The technology was scrapped after reports of severe mutations, wiggly ear syndrome and spontaneous tail growth. The date 11.11.2558 is engraved on the base.";
+        name = Tt.obj_structure_showcase_machinery_cloning_pod.Text;
+        desc = Tt.obj_structure_showcase_machinery_cloning_pod__desc.Text;
         icon = Dm.resource("icons/obj/machines/cloning.dmi");
         icon_state = "pod_0";
     }
@@ -9661,8 +9662,8 @@ public partial class obj_structure_showcase_machinery_tv : obj_structure_showcas
     // tg: code/game/objects/structures/showcase.dm:105
     public obj_structure_showcase_machinery_tv()
     {
-        name = Dm.text("\\improper Nanotrasen corporate newsfeed");
-        desc = "A slightly battered looking TV. Various Nanotrasen infomercials play on a loop, accompanied by a jaunty tune.";
+        name = Tt.obj_structure_showcase_machinery_tv.Text;
+        desc = Tt.obj_structure_showcase_machinery_tv__desc.Text;
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "television";
     }
@@ -9675,8 +9676,8 @@ public partial class obj_structure_showcase_machinery_tv_broken
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:753
     public obj_structure_showcase_machinery_tv_broken()
     {
-        name = "broken tv";
-        desc = "Nothing plays.";
+        name = Tt.obj_structure_showcase_machinery_tv_broken.Text;
+        desc = Tt.obj_structure_showcase_machinery_tv_broken__desc.Text;
     }
 }
 
@@ -9687,8 +9688,8 @@ public partial class obj_structure_showcase_machinery_signal_decrypter : obj_str
     // tg: code/game/objects/structures/showcase.dm:111
     public obj_structure_showcase_machinery_signal_decrypter()
     {
-        name = "subsystem signal decrypter";
-        desc = "A strange machine that's supposedly used to help pick up and decrypt wave signals.";
+        name = Tt.obj_structure_showcase_machinery_signal_decrypter.Text;
+        desc = Tt.obj_structure_showcase_machinery_signal_decrypter__desc.Text;
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
         icon_state = "processor";
     }
@@ -9701,8 +9702,8 @@ public partial class obj_structure_showcase_machinery_rng : obj_structure_showca
     // tg: code/game/objects/structures/showcase.dm:123
     public obj_structure_showcase_machinery_rng()
     {
-        name = "byond random number generator";
-        desc = "A strange machine supposedly from another world. The Wizard Federation has been meddling with it for years.";
+        name = Tt.obj_structure_showcase_machinery_rng.Text;
+        desc = Tt.obj_structure_showcase_machinery_rng__desc.Text;
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
         icon_state = "processor";
     }
@@ -9719,8 +9720,8 @@ public partial class obj_structure_showcase_cyborg_old : obj_structure_showcase_
     // tg: code/game/objects/structures/showcase.dm:58
     public obj_structure_showcase_cyborg_old()
     {
-        name = "Cyborg Statue";
-        desc = "An old, deactivated cyborg. Whilst once actively used to guard against intruders, it now simply intimidates them with its cold, steely gaze.";
+        name = Tt.obj_structure_showcase_cyborg_old.Text;
+        desc = Tt.obj_structure_showcase_cyborg_old__desc.Text;
         icon = Dm.resource("icons/mob/silicon/robots.dmi");
         icon_state = "robot_old";
         density = 0;
@@ -9738,8 +9739,8 @@ public partial class obj_structure_showcase_mecha_marauder : obj_structure_showc
     // tg: code/game/objects/structures/showcase.dm:65
     public obj_structure_showcase_mecha_marauder()
     {
-        name = "combat mech exhibit";
-        desc = "A stand with an empty old Nanotrasen Corporation combat mech bolted to it. It is described as the premier unit used to defend corporate interests and employees.";
+        name = Tt.obj_structure_showcase_mecha_marauder.Text;
+        desc = Tt.obj_structure_showcase_mecha_marauder__desc.Text;
         icon = Dm.resource("icons/mob/rideables/mecha.dmi");
         icon_state = "marauder";
     }
@@ -9752,8 +9753,8 @@ public partial class obj_structure_showcase_mecha_ripley : obj_structure_showcas
     // tg: code/game/objects/structures/showcase.dm:71
     public obj_structure_showcase_mecha_ripley()
     {
-        name = "construction mech exhibit";
-        desc = "A stand with a retired construction mech bolted to it. The clamps are rated at 9300PSI. It seems to be falling apart.";
+        name = Tt.obj_structure_showcase_mecha_ripley.Text;
+        desc = Tt.obj_structure_showcase_mecha_ripley__desc.Text;
         icon = Dm.resource("icons/mob/rideables/mecha.dmi");
         icon_state = "firefighter";
     }
@@ -9766,8 +9767,8 @@ public partial class obj_structure_showcase_perfect_employee : obj_structure_sho
     // tg: code/game/objects/structures/showcase.dm:101
     public obj_structure_showcase_perfect_employee()
     {
-        name = "'Perfect Man' employee exhibit";
-        desc = "A stand with a model of the perfect Nanotrasen Employee bolted to it. Signs indicate it is robustly genetically engineered, as well as being ruthlessly loyal.";
+        name = Tt.obj_structure_showcase_perfect_employee.Text;
+        desc = Tt.obj_structure_showcase_perfect_employee__desc.Text;
     }
 }
 
@@ -9778,8 +9779,8 @@ public partial class obj_structure_showcase_wizard : obj_structure_showcase
     // tg: code/game/objects/structures/showcase.dm:117
     public obj_structure_showcase_wizard()
     {
-        name = "wizard of yendor showcase";
-        desc = "A historical figure of great importance to the wizard federation. He spent his long life learning magic, stealing artifacts, and harassing idiots with swords. May he rest forever, Rodney.";
+        name = Tt.obj_structure_showcase_wizard.Text;
+        desc = Tt.obj_structure_showcase_wizard__desc.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "nim";
     }
@@ -9792,8 +9793,8 @@ public partial class obj_structure_showcase_katana : obj_structure_showcase
     // tg: code/game/objects/structures/showcase.dm:129
     public obj_structure_showcase_katana()
     {
-        name = "seppuku katana";
-        desc = "Welp, only one way to recover your honour.";
+        name = Tt.obj_structure_showcase_katana.Text;
+        desc = Tt.obj_structure_showcase_katana__desc.Text;
         density = 0;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "katana";
@@ -9807,10 +9808,10 @@ public partial class obj_structure_showerframe
     // tg: code/game/objects/structures/shower.dm:383
     public obj_structure_showerframe()
     {
-        name = "shower frame";
+        name = Tt.obj_structure_showerframe.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "shower_frame";
-        desc = "A shower frame, that needs a water recycler to finish construction.";
+        desc = Tt.obj_structure_showerframe__desc.Text;
         anchored = 0;
     }
 
@@ -9841,7 +9842,7 @@ public partial class obj_structure_spawner
     // tg: code/game/objects/structures/spawner.dm:2
     public obj_structure_spawner()
     {
-        name = "monster nest";
+        name = Tt.obj_structure_spawner.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "hole";
         max_integrity = 100;
@@ -9866,7 +9867,7 @@ public partial class obj_structure_spawner_syndicate : obj_structure_spawner
     // tg: code/game/objects/structures/spawner.dm:86
     public obj_structure_spawner_syndicate()
     {
-        name = "warp beacon";
+        name = Tt.obj_structure_spawner_syndicate.Text;
         icon = Dm.resource("icons/obj/machines/beacon.dmi");
         icon_state = "syndbeacon";
         spawn_text = "warps in from";
@@ -9890,8 +9891,8 @@ public partial class obj_structure_spawner_skeleton : obj_structure_spawner
     // tg: code/game/objects/structures/spawner.dm:96
     public obj_structure_spawner_skeleton()
     {
-        name = "bone pit";
-        desc = "A pit full of bones, and some still seem to be moving...";
+        name = Tt.obj_structure_spawner_skeleton.Text;
+        desc = Tt.obj_structure_spawner_skeleton__desc.Text;
         icon_state = "hole";
         icon = Dm.resource("icons/mob/simple/lavaland/nest.dmi");
         max_integrity = 150;
@@ -9918,8 +9919,8 @@ public partial class obj_structure_spawner_clown : obj_structure_spawner
     // tg: code/game/objects/structures/spawner.dm:110
     public obj_structure_spawner_clown()
     {
-        name = "Laughing Larry";
-        desc = "A laughing, jovial figure. Something seems stuck in his throat.";
+        name = Tt.obj_structure_spawner_clown.Text;
+        desc = Tt.obj_structure_spawner_clown__desc.Text;
         icon_state = "clownbeacon";
         icon = Dm.resource("icons/obj/machines/beacon.dmi");
         max_integrity = 200;
@@ -9946,8 +9947,8 @@ public partial class obj_structure_spawner_mining : obj_structure_spawner
     // tg: code/game/objects/structures/spawner.dm:135
     public obj_structure_spawner_mining()
     {
-        name = "monster den";
-        desc = "A hole dug into the ground, harboring all kinds of monsters found within most caves or mining asteroids.";
+        name = Tt.obj_structure_spawner_mining.Text;
+        desc = Tt.obj_structure_spawner_mining__desc.Text;
         icon_state = "hole";
         max_integrity = 200;
         max_mobs = 3;
@@ -9971,8 +9972,8 @@ public partial class obj_structure_spawner_mining_goldgrub : obj_structure_spawn
     // tg: code/game/objects/structures/spawner.dm:152
     public obj_structure_spawner_mining_goldgrub()
     {
-        name = "goldgrub den";
-        desc = "A den housing a nest of goldgrubs, annoying but arguably much better than anything else you'll find in a nest.";
+        name = Tt.obj_structure_spawner_mining_goldgrub.Text;
+        desc = Tt.obj_structure_spawner_mining_goldgrub__desc.Text;
         mob_gps_id = "GG";
     }
 
@@ -9991,8 +9992,8 @@ public partial class obj_structure_spawner_mining_goliath : obj_structure_spawne
     // tg: code/game/objects/structures/spawner.dm:158
     public obj_structure_spawner_mining_goliath()
     {
-        name = "goliath den";
-        desc = "A den housing a nest of goliaths, oh god why?";
+        name = Tt.obj_structure_spawner_mining_goliath.Text;
+        desc = Tt.obj_structure_spawner_mining_goliath__desc.Text;
         mob_gps_id = "GL|A";
     }
 
@@ -10011,8 +10012,8 @@ public partial class obj_structure_spawner_mining_hivelord : obj_structure_spawn
     // tg: code/game/objects/structures/spawner.dm:164
     public obj_structure_spawner_mining_hivelord()
     {
-        name = "hivelord den";
-        desc = "A den housing a nest of hivelords.";
+        name = Tt.obj_structure_spawner_mining_hivelord.Text;
+        desc = Tt.obj_structure_spawner_mining_hivelord__desc.Text;
         mob_gps_id = "HL";
     }
 
@@ -10031,8 +10032,8 @@ public partial class obj_structure_spawner_mining_basilisk : obj_structure_spawn
     // tg: code/game/objects/structures/spawner.dm:170
     public obj_structure_spawner_mining_basilisk()
     {
-        name = "basilisk den";
-        desc = "A den housing a nest of basilisks, bring a coat.";
+        name = Tt.obj_structure_spawner_mining_basilisk.Text;
+        desc = Tt.obj_structure_spawner_mining_basilisk__desc.Text;
         mob_gps_id = "BK";
     }
 
@@ -10051,8 +10052,8 @@ public partial class obj_structure_spawner_mining_wumborian : obj_structure_spaw
     // tg: code/game/objects/structures/spawner.dm:176
     public obj_structure_spawner_mining_wumborian()
     {
-        name = "wumborian fugu den";
-        desc = "A den housing a nest of wumborian fugus, how do they all even fit in there?";
+        name = Tt.obj_structure_spawner_mining_wumborian.Text;
+        desc = Tt.obj_structure_spawner_mining_wumborian__desc.Text;
         mob_gps_id = "WF";
     }
 
@@ -10071,7 +10072,7 @@ public partial class obj_structure_spawner_nether
     // tg: code/game/objects/structures/spawner.dm:182
     public obj_structure_spawner_nether()
     {
-        name = "netherworld link";
+        name = Tt.obj_structure_spawner_nether.Text;
         desc = null;
         icon_state = "nether";
         max_integrity = 50;
@@ -10108,8 +10109,8 @@ public partial class obj_structure_spawner_sentient_proteon_spawner
     // tg: code/game/objects/structures/spawner.dm:253
     public obj_structure_spawner_sentient_proteon_spawner()
     {
-        name = "eldritch gateway";
-        desc = "A dizzying structure that somehow links into Nar'Sie's own domain. The screams of the damned echo continously.";
+        name = Tt.obj_structure_spawner_sentient_proteon_spawner.Text;
+        desc = Tt.obj_structure_spawner_sentient_proteon_spawner__desc.Text;
         icon = Dm.resource("icons/obj/antags/cult/structures.dmi");
         icon_state = "hole";
         light_power = 2;
@@ -10139,8 +10140,8 @@ public partial class obj_structure_spawner_ice_moon
     // tg: code/game/objects/structures/icemoon/cave_entrance.dm:13
     public obj_structure_spawner_ice_moon()
     {
-        name = "cave entrance";
-        desc = "A hole in the ground, filled with monsters ready to defend it.";
+        name = Tt.obj_structure_spawner_ice_moon.Text;
+        desc = Tt.obj_structure_spawner_ice_moon__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/nest.dmi");
         icon_state = "hole";
         max_mobs = 3;
@@ -10188,8 +10189,8 @@ public partial class obj_structure_spawner_ice_moon_demonic_portal
     // tg: code/game/objects/structures/icemoon/cave_entrance.dm:79
     public obj_structure_spawner_ice_moon_demonic_portal()
     {
-        name = "demonic portal";
-        desc = "A portal that goes to another world, normal creatures couldn't survive there.";
+        name = Tt.obj_structure_spawner_ice_moon_demonic_portal.Text;
+        desc = Tt.obj_structure_spawner_ice_moon_demonic_portal__desc.Text;
         icon_state = "nether";
         light_range = 1;
         light_color = "#FA8282";
@@ -10255,8 +10256,8 @@ public partial class obj_structure_spirit_board
     // tg: code/game/objects/structures/spirit_board.dm:2
     public obj_structure_spirit_board()
     {
-        name = "spirit board";
-        desc = "A wooden board with letters etched into it, used in seances.";
+        name = Tt.obj_structure_spirit_board.Text;
+        desc = Tt.obj_structure_spirit_board__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "spirit_board";
         resistance_flags = 4;
@@ -10286,7 +10287,7 @@ public partial class obj_structure_stairs
     // tg: code/game/objects/structures/stairs.dm:15
     public obj_structure_stairs()
     {
-        name = "stairs";
+        name = Tt.obj_structure_stairs.Text;
         icon = Dm.resource("icons/obj/stairs.dmi");
         icon_state = "stairs";
         base_icon_state = "stairs";
@@ -10388,8 +10389,8 @@ public partial class obj_structure_stairs_frame
     // tg: code/game/objects/structures/stairs.dm:370
     public obj_structure_stairs_frame()
     {
-        name = "stairs frame";
-        desc = "Everything you need to call something a staircase, aside from the stuff you actually step on.";
+        name = Tt.obj_structure_stairs_frame.Text;
+        desc = Tt.obj_structure_stairs_frame__desc.Text;
         icon = Dm.resource("icons/obj/stairs.dmi");
         icon_state = "stairs_frame";
         density = 0;
@@ -10411,8 +10412,8 @@ public partial class obj_structure_stairs_frame_wood : obj_structure_stairs_fram
     // tg: code/game/objects/structures/stairs.dm:383
     public obj_structure_stairs_frame_wood()
     {
-        name = "wooden stairs frame";
-        desc = "Everything you need to build a staircase, minus the actual stairs. This one is made of wood.";
+        name = Tt.obj_structure_stairs_frame_wood.Text;
+        desc = Tt.obj_structure_stairs_frame_wood__desc.Text;
         frame_stack = typeof(obj_item_stack_sheet_mineral_wood);
     }
 
@@ -10431,8 +10432,8 @@ public partial class obj_structure_steps
     // tg: code/game/objects/structures/steps.dm:3
     public obj_structure_steps()
     {
-        name = "steps";
-        desc = "A small set of steps you can use to reach high shelves or climb onto platforms, just watch your ankles.";
+        name = Tt.obj_structure_steps.Text;
+        desc = Tt.obj_structure_steps__desc.Text;
         icon = Dm.resource("icons/obj/small_stairs.dmi");
         icon_state = "iron";
         anchored = 1;
@@ -10516,8 +10517,8 @@ public partial class obj_structure_table_frame
     // tg: code/game/objects/structures/table_frames.dm:13
     public obj_structure_table_frame()
     {
-        name = "table frame";
-        desc = "Four metal legs with four framing rods for a table. You could easily pass through this.";
+        name = Tt.obj_structure_table_frame.Text;
+        desc = Tt.obj_structure_table_frame__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "table_frame";
         density = 0;
@@ -10541,8 +10542,8 @@ public partial class obj_structure_table_frame_wood
     // tg: code/game/objects/structures/table_frames.dm:109
     public obj_structure_table_frame_wood()
     {
-        name = "wooden table frame";
-        desc = "Four wooden legs with four framing wooden rods for a wooden table. You could easily pass through this.";
+        name = Tt.obj_structure_table_frame_wood.Text;
+        desc = Tt.obj_structure_table_frame_wood__desc.Text;
         icon_state = "wood_frame";
         framestack = typeof(obj_item_stack_sheet_mineral_wood);
         framestackamount = 2;
@@ -10564,8 +10565,8 @@ public partial class obj_structure_table_frame_abductor
     // tg: code/modules/antagonists/abductor/abductor_structures.dm:13
     public obj_structure_table_frame_abductor()
     {
-        name = "alien table frame";
-        desc = "A sturdy table frame made from alien alloy.";
+        name = Tt.obj_structure_table_frame_abductor.Text;
+        desc = Tt.obj_structure_table_frame_abductor__desc.Text;
         icon_state = "alien_frame";
         framestack = typeof(obj_item_stack_sheet_mineral_abductor);
         framestackamount = 1;
@@ -10604,8 +10605,8 @@ public partial class obj_structure_table
     // tg: code/game/objects/structures/tables_racks.dm:16
     public obj_structure_table()
     {
-        name = "table";
-        desc = "A square piece of iron standing on four metal legs. It can not move.";
+        name = Tt.obj_structure_table.Text;
+        desc = Tt.obj_structure_table__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/table.dmi");
         icon_state = "table-0";
         base_icon_state = "table";
@@ -10653,8 +10654,8 @@ public partial class obj_structure_table_rolling
     // tg: code/game/objects/structures/tables_racks.dm:450
     public obj_structure_table_rolling()
     {
-        name = "Rolling table";
-        desc = "An NT brand \"Rolly poly\" rolling table. It can and will move.";
+        name = Tt.obj_structure_table_rolling.Text;
+        desc = Tt.obj_structure_table_rolling__desc.Text;
         anchored = 0;
         smoothing_flags = 0;
         smoothing_groups = null;
@@ -10679,8 +10680,8 @@ public partial class obj_structure_table_glass
     // tg: code/game/objects/structures/tables_racks.dm:529
     public obj_structure_table_glass()
     {
-        name = "glass table";
-        desc = "What did I say about leaning on the glass tables? Now you need surgery.";
+        name = Tt.obj_structure_table_glass.Text;
+        desc = Tt.obj_structure_table_glass__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/glass_table.dmi");
         icon_state = "glass_table-0";
         base_icon_state = "glass_table";
@@ -10707,8 +10708,8 @@ public partial class obj_structure_table_glass_plasmaglass : obj_structure_table
     // tg: code/game/objects/structures/tables_racks.dm:604
     public obj_structure_table_glass_plasmaglass()
     {
-        name = "plasma glass table";
-        desc = "Someone thought this was a good idea.";
+        name = Tt.obj_structure_table_glass_plasmaglass.Text;
+        desc = Tt.obj_structure_table_glass_plasmaglass__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/plasmaglass_table.dmi");
         icon_state = "plasmaglass_table-0";
         base_icon_state = "plasmaglass_table";
@@ -10732,8 +10733,8 @@ public partial class obj_structure_table_wood
     // tg: code/game/objects/structures/tables_racks.dm:619
     public obj_structure_table_wood()
     {
-        name = "wooden table";
-        desc = "Do not apply fire to this. Rumour says it burns easily.";
+        name = Tt.obj_structure_table_wood.Text;
+        desc = Tt.obj_structure_table_wood__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/wood_table.dmi");
         icon_state = "wood_table-0";
         base_icon_state = "wood_table";
@@ -10761,8 +10762,8 @@ public partial class obj_structure_table_wood_poker
     // tg: code/game/objects/structures/tables_racks.dm:652
     public obj_structure_table_wood_poker()
     {
-        name = "gambling table";
-        desc = "A seedy table for seedy dealings in seedy places.";
+        name = Tt.obj_structure_table_wood_poker.Text;
+        desc = Tt.obj_structure_table_wood_poker__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/poker_table.dmi");
         icon_state = "poker_table-0";
         base_icon_state = "poker_table";
@@ -10777,8 +10778,8 @@ public partial class obj_structure_table_wood_fancy
     // tg: code/game/objects/structures/tables_racks.dm:666
     public obj_structure_table_wood_fancy()
     {
-        name = "fancy table";
-        desc = "A standard metal table frame covered with an amazingly fancy, patterned cloth.";
+        name = Tt.obj_structure_table_wood_fancy.Text;
+        desc = Tt.obj_structure_table_wood_fancy__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/fancy_table.dmi");
         icon_state = "fancy_table-0";
         base_icon_state = "fancy_table";
@@ -10937,8 +10938,8 @@ public partial class obj_structure_table_reinforced
     // tg: code/game/objects/structures/tables_racks.dm:745
     public obj_structure_table_reinforced()
     {
-        name = "reinforced table";
-        desc = "A reinforced version of the four legged table.";
+        name = Tt.obj_structure_table_reinforced.Text;
+        desc = Tt.obj_structure_table_reinforced__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/reinforced_table.dmi");
         icon_state = "reinforced_table-0";
         base_icon_state = "reinforced_table";
@@ -10958,8 +10959,8 @@ public partial class obj_structure_table_reinforced_rglass : obj_structure_table
     // tg: code/game/objects/structures/tables_racks.dm:856
     public obj_structure_table_reinforced_rglass()
     {
-        name = "reinforced glass table";
-        desc = "A reinforced version of the glass table.";
+        name = Tt.obj_structure_table_reinforced_rglass.Text;
+        desc = Tt.obj_structure_table_reinforced_rglass__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/rglass_table.dmi");
         icon_state = "rglass_table-0";
         base_icon_state = "rglass_table";
@@ -10982,8 +10983,8 @@ public partial class obj_structure_table_reinforced_plasmarglass : obj_structure
     // tg: code/game/objects/structures/tables_racks.dm:866
     public obj_structure_table_reinforced_plasmarglass()
     {
-        name = "reinforced plasma glass table";
-        desc = "A reinforced version of the plasma glass table.";
+        name = Tt.obj_structure_table_reinforced_plasmarglass.Text;
+        desc = Tt.obj_structure_table_reinforced_plasmarglass__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/rplasmaglass_table.dmi");
         icon_state = "rplasmaglass_table-0";
         base_icon_state = "rplasmaglass_table";
@@ -11005,8 +11006,8 @@ public partial class obj_structure_table_reinforced_titaniumglass : obj_structur
     // tg: code/game/objects/structures/tables_racks.dm:875
     public obj_structure_table_reinforced_titaniumglass()
     {
-        name = "titanium glass table";
-        desc = "A titanium reinforced glass table, with a fresh coat of NT white paint.";
+        name = Tt.obj_structure_table_reinforced_titaniumglass.Text;
+        desc = Tt.obj_structure_table_reinforced_titaniumglass__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/titaniumglass_table.dmi");
         icon_state = "titaniumglass_table-0";
         base_icon_state = "titaniumglass_table";
@@ -11029,8 +11030,8 @@ public partial class obj_structure_table_reinforced_plastitaniumglass : obj_stru
     // tg: code/game/objects/structures/tables_racks.dm:885
     public obj_structure_table_reinforced_plastitaniumglass()
     {
-        name = "plastitanium glass table";
-        desc = "A table made of titanium reinforced silica-plasma composite. About as durable as it sounds.";
+        name = Tt.obj_structure_table_reinforced_plastitaniumglass.Text;
+        desc = Tt.obj_structure_table_reinforced_plastitaniumglass__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/plastitaniumglass_table.dmi");
         icon_state = "plastitaniumglass_table-0";
         base_icon_state = "plastitaniumglass_table";
@@ -11064,8 +11065,8 @@ public partial class obj_structure_table_bronze
     // tg: code/game/objects/structures/tables_racks.dm:841
     public obj_structure_table_bronze()
     {
-        name = "bronze table";
-        desc = "A solid table made out of bronze.";
+        name = Tt.obj_structure_table_bronze.Text;
+        desc = Tt.obj_structure_table_bronze__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/brass_table.dmi");
         icon_state = "brass_table-0";
         base_icon_state = "brass_table";
@@ -11089,8 +11090,8 @@ public partial class obj_structure_table_optable
     // tg: code/game/objects/structures/tables_racks.dm:899
     public obj_structure_table_optable()
     {
-        name = "operating table";
-        desc = "Used for advanced medical procedures.";
+        name = Tt.obj_structure_table_optable.Text;
+        desc = Tt.obj_structure_table_optable__desc.Text;
         icon = Dm.resource("icons/obj/medical/surgery_table.dmi");
         icon_state = "surgery_table";
         buildstack = typeof(obj_item_stack_sheet_mineral_silver);
@@ -11120,8 +11121,8 @@ public partial class obj_structure_table_optable_abductor
     // tg: code/modules/antagonists/abductor/abductor_structures.dm:44
     public obj_structure_table_optable_abductor()
     {
-        name = "alien operating table";
-        desc = "Used for alien medical procedures. The surface is covered in tiny spines.";
+        name = Tt.obj_structure_table_optable_abductor.Text;
+        desc = Tt.obj_structure_table_optable_abductor__desc.Text;
         frame = typeof(obj_structure_table_frame_abductor);
         buildstack = typeof(obj_item_stack_sheet_mineral_silver);
         framestack = typeof(obj_item_stack_sheet_mineral_abductor);
@@ -11148,8 +11149,8 @@ public partial class obj_structure_table_abductor : obj_structure_table
     // tg: code/modules/antagonists/abductor/abductor_structures.dm:27
     public obj_structure_table_abductor()
     {
-        name = "alien table";
-        desc = "Advanced flat surface technology at work!";
+        name = Tt.obj_structure_table_abductor.Text;
+        desc = Tt.obj_structure_table_abductor__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien_table.dmi");
         icon_state = "alien_table-0";
         base_icon_state = "alien_table";
@@ -11182,8 +11183,8 @@ public partial class obj_structure_table_abductor_wabbajack
     // tg: code/modules/shuttle/misc/special.dm:73
     public obj_structure_table_abductor_wabbajack()
     {
-        name = "wabbajack altar";
-        desc = "Whether you're sleeping or waking, it's going to be quite chaotic.";
+        name = Tt.obj_structure_table_abductor_wabbajack.Text;
+        desc = Tt.obj_structure_table_abductor_wabbajack__desc.Text;
         max_integrity = 1000;
         verb_say = "chants";
     }
@@ -11203,7 +11204,7 @@ public partial class obj_structure_table_abductor_wabbajack_left : obj_structure
     // tg: code/modules/shuttle/misc/special.dm:145
     public obj_structure_table_abductor_wabbajack_left()
     {
-        desc = "You sleep so it may wake.";
+        desc = Tt.obj_structure_table_abductor_wabbajack_left__desc.Text;
     }
 }
 
@@ -11214,7 +11215,7 @@ public partial class obj_structure_table_abductor_wabbajack_right : obj_structur
     // tg: code/modules/shuttle/misc/special.dm:148
     public obj_structure_table_abductor_wabbajack_right()
     {
-        desc = "It wakes so you may sleep.";
+        desc = Tt.obj_structure_table_abductor_wabbajack_right__desc.Text;
     }
 }
 
@@ -11241,8 +11242,8 @@ public partial class obj_structure_rack
     // tg: code/game/objects/structures/tables_racks.dm:1331
     public obj_structure_rack()
     {
-        name = "rack";
-        desc = "Different from the Middle Ages version.";
+        name = Tt.obj_structure_rack.Text;
+        desc = Tt.obj_structure_rack__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "rack";
         layer = 2.8f;
@@ -11267,8 +11268,8 @@ public partial class obj_structure_rack_skeletal : obj_structure_rack
     // tg: code/game/objects/structures/tables_racks.dm:1343
     public obj_structure_rack_skeletal()
     {
-        name = "skeletal minibar";
-        desc = "Rattle me boozes!";
+        name = Tt.obj_structure_rack_skeletal.Text;
+        desc = Tt.obj_structure_rack_skeletal__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "minibar";
     }
@@ -11291,8 +11292,8 @@ public partial class obj_structure_tank_dispenser
     // tg: code/game/objects/structures/tank_dispenser.dm:4
     public obj_structure_tank_dispenser()
     {
-        name = "tank dispenser";
-        desc = "A simple yet bulky storage device for gas tanks.";
+        name = Tt.obj_structure_tank_dispenser.Text;
+        desc = Tt.obj_structure_tank_dispenser__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "dispenser";
         density = 1;
@@ -11332,8 +11333,8 @@ public partial class obj_structure_tank_holder
     // tg: code/game/objects/structures/tank_holder.dm:3
     public obj_structure_tank_holder()
     {
-        name = "tank holder";
-        desc = "A metallic frame that can hold tanks and extinguishers.";
+        name = Tt.obj_structure_tank_holder.Text;
+        desc = Tt.obj_structure_tank_holder__desc.Text;
         icon = Dm.resource("icons/obj/canisters.dmi");
         icon_state = "holder";
         density = 0;
@@ -11481,8 +11482,8 @@ public partial class obj_structure_toiletbong
     // tg: code/game/objects/structures/toiletbong.dm:2
     public obj_structure_toiletbong()
     {
-        name = "toilet bong";
-        desc = "A repurposed toilet with re-arranged piping and an attached flamethrower. Why would anyone build this?";
+        name = Tt.obj_structure_toiletbong.Text;
+        desc = Tt.obj_structure_toiletbong__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "toiletbong";
         base_icon_state = "toiletbong";
@@ -11514,8 +11515,8 @@ public partial class obj_structure_training_machine
     // tg: code/game/objects/structures/training_machine.dm:16
     public obj_structure_training_machine()
     {
-        name = "AURUMILL-Brand MkII. Personnel Training Machine";
-        desc = "Used for combat training simulations. Accepts standard training targets. A pair of buckling straps are attached.";
+        name = Tt.obj_structure_training_machine.Text;
+        desc = Tt.obj_structure_training_machine__desc.Text;
         icon = Dm.resource("icons/obj/machines/sec.dmi");
         icon_state = "training_machine";
         can_buckle = 1;
@@ -11541,8 +11542,8 @@ public partial class obj_structure_trap
     // tg: code/game/objects/structures/traps.dm:2
     public obj_structure_trap()
     {
-        name = "IT'S A TRAP";
-        desc = "Stepping on me is a guaranteed bad day.";
+        name = Tt.obj_structure_trap.Text;
+        desc = Tt.obj_structure_trap__desc.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "trap";
         density = 0;
@@ -11567,8 +11568,8 @@ public partial class obj_structure_trap_stun
     // tg: code/game/objects/structures/traps.dm:90
     public obj_structure_trap_stun()
     {
-        name = "shock trap";
-        desc = "A trap that will shock and render you immobile. You'd better avoid it.";
+        name = Tt.obj_structure_trap_stun.Text;
+        desc = Tt.obj_structure_trap_stun__desc.Text;
         icon_state = "trap-shock";
     }
 }
@@ -11583,8 +11584,8 @@ public partial class obj_structure_trap_stun_hunter
     // tg: code/game/objects/structures/traps.dm:100
     public obj_structure_trap_stun_hunter()
     {
-        name = "bounty trap";
-        desc = "A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. You'd better avoid it.";
+        name = Tt.obj_structure_trap_stun_hunter.Text;
+        desc = Tt.obj_structure_trap_stun_hunter__desc.Text;
         icon = Dm.resource("icons/obj/weapons/restraints.dmi");
         icon_state = "bounty_trap_on";
         stun_time = 200;
@@ -11600,8 +11601,8 @@ public partial class obj_structure_trap_fire
     // tg: code/game/objects/structures/traps.dm:184
     public obj_structure_trap_fire()
     {
-        name = "flame trap";
-        desc = "A trap that will set you ablaze. You'd better avoid it.";
+        name = Tt.obj_structure_trap_fire.Text;
+        desc = Tt.obj_structure_trap_fire__desc.Text;
         icon_state = "trap-fire";
     }
 }
@@ -11613,8 +11614,8 @@ public partial class obj_structure_trap_chill
     // tg: code/game/objects/structures/traps.dm:194
     public obj_structure_trap_chill()
     {
-        name = "frost trap";
-        desc = "A trap that will chill you to the bone. You'd better avoid it.";
+        name = Tt.obj_structure_trap_chill.Text;
+        desc = Tt.obj_structure_trap_chill__desc.Text;
         icon_state = "trap-frost";
     }
 }
@@ -11626,8 +11627,8 @@ public partial class obj_structure_trap_damage
     // tg: code/game/objects/structures/traps.dm:208
     public obj_structure_trap_damage()
     {
-        name = "earth trap";
-        desc = "A trap that will summon a small earthquake, just for you. You'd better avoid it.";
+        name = Tt.obj_structure_trap_damage.Text;
+        desc = Tt.obj_structure_trap_damage__desc.Text;
         icon_state = "trap-earth";
     }
 }
@@ -11639,8 +11640,8 @@ public partial class obj_structure_trap_ward
     // tg: code/game/objects/structures/traps.dm:222
     public obj_structure_trap_ward()
     {
-        name = "divine ward";
-        desc = "A divine barrier, It looks like you could destroy it with enough effort, or wait for it to dissipate...";
+        name = Tt.obj_structure_trap_ward.Text;
+        desc = Tt.obj_structure_trap_ward__desc.Text;
         icon_state = "ward";
         density = 1;
         time_between_triggers = 1200;
@@ -11654,8 +11655,8 @@ public partial class obj_structure_trap_cult
     // tg: code/game/objects/structures/traps.dm:233
     public obj_structure_trap_cult()
     {
-        name = "unholy trap";
-        desc = "A trap that rings with unholy energy. You think you hear... chittering?";
+        name = Tt.obj_structure_trap_cult.Text;
+        desc = Tt.obj_structure_trap_cult__desc.Text;
         icon_state = "trap-cult";
     }
 }
@@ -11670,8 +11671,8 @@ public partial class obj_structure_trap_eldritch
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:168
     public obj_structure_trap_eldritch()
     {
-        name = "elder carving";
-        desc = "Collection of unknown symbols, they remind you of days long gone...";
+        name = Tt.obj_structure_trap_eldritch.Text;
+        desc = Tt.obj_structure_trap_eldritch__desc.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         max_integrity = 60;
     }
@@ -11684,7 +11685,7 @@ public partial class obj_structure_trap_eldritch_alert
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:202
     public obj_structure_trap_eldritch_alert()
     {
-        name = "alert carving";
+        name = Tt.obj_structure_trap_eldritch_alert.Text;
         icon_state = "alert_rune";
         alpha = 10;
         time_between_triggers = 50;
@@ -11700,7 +11701,7 @@ public partial class obj_structure_trap_eldritch_tentacle
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:216
     public obj_structure_trap_eldritch_tentacle()
     {
-        name = "grasping carving";
+        name = Tt.obj_structure_trap_eldritch_tentacle.Text;
         icon_state = "tentacle_rune";
         time_between_triggers = 450;
         charges = 1;
@@ -11715,7 +11716,7 @@ public partial class obj_structure_trap_eldritch_mad
     // tg: code/modules/antagonists/heretic/structures/carving_knife.dm:232
     public obj_structure_trap_eldritch_mad()
     {
-        name = "mad carving";
+        name = Tt.obj_structure_trap_eldritch_mad.Text;
         icon_state = "madness_rune";
         time_between_triggers = 200;
         charges = 2;
@@ -11732,8 +11733,8 @@ public partial class obj_structure_trap_ctf
     // tg: code/modules/capture_the_flag/ctf_game.dm:402
     public obj_structure_trap_ctf()
     {
-        name = "Spawn protection";
-        desc = "Stay outta the enemy spawn!";
+        name = Tt.obj_structure_trap_ctf.Text;
+        desc = Tt.obj_structure_trap_ctf__desc.Text;
         icon_state = "trap";
         resistance_flags = 115;
         time_between_triggers = 1;
@@ -11797,8 +11798,8 @@ public partial class obj_structure_tripwire
     // tg: code/game/objects/structures/tripwire.dm:2
     public obj_structure_tripwire()
     {
-        name = "tripwire post?";
-        desc = "This should not be here. Somebody should be told about this.";
+        name = Tt.obj_structure_tripwire.Text;
+        desc = Tt.obj_structure_tripwire__desc.Text;
         icon = Dm.resource("icons/obj/tripwire.dmi");
         icon_state = "tripwire_post";
         anchored = 1;
@@ -11817,8 +11818,8 @@ public partial class obj_structure_tripwire_post
     // tg: code/game/objects/structures/tripwire.dm:11
     public obj_structure_tripwire_post()
     {
-        name = "stanchion";
-        desc = "A sturdy post made to support one end of a large cable.";
+        name = Tt.obj_structure_tripwire_post.Text;
+        desc = Tt.obj_structure_tripwire_post__desc.Text;
     }
 
     // tg: code/game/objects/structures/tripwire.dm:13
@@ -11837,8 +11838,8 @@ public partial class obj_structure_tripwire_cable
     // tg: code/game/objects/structures/tripwire.dm:190
     public obj_structure_tripwire_cable()
     {
-        name = "heavy cable";
-        desc = "A very thick cable made to withstand great force.";
+        name = Tt.obj_structure_tripwire_cable.Text;
+        desc = Tt.obj_structure_tripwire_cable__desc.Text;
         icon_state = "tripwire_1";
     }
 }
@@ -11857,8 +11858,8 @@ public partial class obj_structure_votebox
     // tg: code/game/objects/structures/votingbox.dm:5
     public obj_structure_votebox()
     {
-        name = "voting box";
-        desc = "An automatic voting box.";
+        name = Tt.obj_structure_votebox.Text;
+        desc = Tt.obj_structure_votebox__desc.Text;
         icon = Dm.resource("icons/obj/storage/box.dmi");
         icon_state = "votebox_maint";
         anchored = 1;
@@ -11882,8 +11883,8 @@ public partial class obj_structure_wall_support
     // tg: code/game/objects/structures/wall_support.dm:8
     public obj_structure_wall_support()
     {
-        desc = "A temporary support structure for wall-mounted equipment. Allows you to safely deconstruct walls.";
-        name = "Wall Support";
+        desc = Tt.obj_structure_wall_support__desc.Text;
+        name = Tt.obj_structure_wall_support.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "wall_support";
         base_icon_state = "wall_support";
@@ -11920,9 +11921,9 @@ public partial class obj_structure_windoor_assembly
     public obj_structure_windoor_assembly()
     {
         icon = Dm.resource("icons/obj/doors/windoor.dmi");
-        name = "windoor Assembly";
+        name = Tt.obj_structure_windoor_assembly.Text;
         icon_state = "l_windoor_assembly01";
-        desc = "A small glass and wire assembly for windoors.";
+        desc = Tt.obj_structure_windoor_assembly__desc.Text;
         anchored = 0;
         density = 0;
         dir = 1;
@@ -11952,8 +11953,8 @@ public partial class obj_structure_bed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:11
     public obj_structure_bed()
     {
-        name = "bed";
-        desc = "This is used to lie in, sleep in or strap on.";
+        name = Tt.obj_structure_bed.Text;
+        desc = Tt.obj_structure_bed__desc.Text;
         icon_state = "bed";
         icon = Dm.resource("icons/obj/bed.dmi");
         anchored = 1;
@@ -11980,8 +11981,8 @@ public partial class obj_structure_bed_nest
     // tg: code/game/objects/structures/beds_chairs/alien_nest.dm:4
     public obj_structure_bed_nest()
     {
-        name = "alien nest";
-        desc = "It's a gruesome pile of thick, sticky resin shaped like a nest.";
+        name = Tt.obj_structure_bed_nest.Text;
+        desc = Tt.obj_structure_bed_nest__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien/nest.dmi");
         icon_state = "nest-0";
         base_icon_state = "nest";
@@ -12004,9 +12005,9 @@ public partial class obj_structure_bed_medical
     // tg: code/game/objects/structures/beds_chairs/bed.dm:117
     public obj_structure_bed_medical()
     {
-        name = "medical bed";
+        name = Tt.obj_structure_bed_medical.Text;
         icon = Dm.resource("icons/obj/medical/medical_bed.dmi");
-        desc = "A medical bed with wheels for assisted patient movement or medbay racing tournaments.";
+        desc = Tt.obj_structure_bed_medical__desc.Text;
         icon_state = "med_down";
         base_icon_state = "med";
         anchored = 0;
@@ -12046,8 +12047,8 @@ public partial class obj_structure_bed_medical_emergency
     // tg: code/game/objects/structures/beds_chairs/bed.dm:139
     public obj_structure_bed_medical_emergency()
     {
-        name = "emergency medical bed";
-        desc = "A compact medical bed. This emergency version can be folded and carried for quick transport.";
+        name = Tt.obj_structure_bed_medical_emergency.Text;
+        desc = Tt.obj_structure_bed_medical_emergency__desc.Text;
         icon_state = "emerg_down";
         base_icon_state = "emerg";
         foldable_type = typeof(obj_item_emergency_bed);
@@ -12063,9 +12064,9 @@ public partial class obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:315
     public obj_structure_bed_dogbed()
     {
-        name = "dog bed";
+        name = Tt.obj_structure_bed_dogbed.Text;
         icon_state = "dogbed";
-        desc = "A comfy-looking dog bed. You can even strap your pet in, in case the gravity turns off.";
+        desc = Tt.obj_structure_bed_dogbed__desc.Text;
         anchored = 0;
         build_stack_type = typeof(obj_item_stack_sheet_mineral_wood);
         build_stack_amount = 10;
@@ -12087,8 +12088,8 @@ public partial class obj_structure_bed_dogbed_ian : obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:326
     public obj_structure_bed_dogbed_ian()
     {
-        desc = "Ian's bed! Looks comfy.";
-        name = "Ian's bed";
+        desc = Tt.obj_structure_bed_dogbed_ian__desc.Text;
+        name = Tt.obj_structure_bed_dogbed_ian.Text;
         anchored = 1;
     }
 }
@@ -12100,8 +12101,8 @@ public partial class obj_structure_bed_dogbed_cayenne : obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:331
     public obj_structure_bed_dogbed_cayenne()
     {
-        desc = "Seems kind of... fishy.";
-        name = "Cayenne's bed";
+        desc = Tt.obj_structure_bed_dogbed_cayenne__desc.Text;
+        name = Tt.obj_structure_bed_dogbed_cayenne.Text;
         anchored = 1;
     }
 }
@@ -12113,8 +12114,8 @@ public partial class obj_structure_bed_dogbed_misha : obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:336
     public obj_structure_bed_dogbed_misha()
     {
-        desc = "There is fur all over it, and some blood...";
-        name = "Misha's bed";
+        desc = Tt.obj_structure_bed_dogbed_misha__desc.Text;
+        name = Tt.obj_structure_bed_dogbed_misha.Text;
         anchored = 1;
     }
 }
@@ -12126,8 +12127,8 @@ public partial class obj_structure_bed_dogbed_lia : obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:341
     public obj_structure_bed_dogbed_lia()
     {
-        desc = "Seems kind of... fishy.";
-        name = "Lia's bed";
+        desc = Tt.obj_structure_bed_dogbed_lia__desc.Text;
+        name = Tt.obj_structure_bed_dogbed_lia.Text;
         anchored = 1;
     }
 }
@@ -12139,8 +12140,8 @@ public partial class obj_structure_bed_dogbed_renault : obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:346
     public obj_structure_bed_dogbed_renault()
     {
-        desc = "Renault's bed! Looks comfy. A foxy person needs a foxy pet.";
-        name = "Renault's bed";
+        desc = Tt.obj_structure_bed_dogbed_renault__desc.Text;
+        name = Tt.obj_structure_bed_dogbed_renault.Text;
         anchored = 1;
     }
 }
@@ -12152,8 +12153,8 @@ public partial class obj_structure_bed_dogbed_mcgriff : obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:351
     public obj_structure_bed_dogbed_mcgriff()
     {
-        desc = "McGriff's bed, because even crimefighters sometimes need a nap.";
-        name = "McGriff's bed";
+        desc = Tt.obj_structure_bed_dogbed_mcgriff__desc.Text;
+        name = Tt.obj_structure_bed_dogbed_mcgriff.Text;
     }
 }
 
@@ -12164,8 +12165,8 @@ public partial class obj_structure_bed_dogbed_runtime : obj_structure_bed_dogbed
     // tg: code/game/objects/structures/beds_chairs/bed.dm:355
     public obj_structure_bed_dogbed_runtime()
     {
-        desc = "A comfy-looking cat bed. You can even strap your pet in, in case the gravity turns off.";
-        name = "Runtime's bed";
+        desc = Tt.obj_structure_bed_dogbed_runtime__desc.Text;
+        name = Tt.obj_structure_bed_dogbed_runtime.Text;
         anchored = 1;
     }
 }
@@ -12177,8 +12178,8 @@ public partial class obj_structure_bed_maint
     // tg: code/game/objects/structures/beds_chairs/bed.dm:374
     public obj_structure_bed_maint()
     {
-        name = "dirty mattress";
-        desc = "An old grubby mattress. You try to not think about what could be the cause of those stains.";
+        name = Tt.obj_structure_bed_maint.Text;
+        desc = Tt.obj_structure_bed_maint__desc.Text;
         icon_state = "dirty_mattress";
         elevation = 7;
     }
@@ -12193,8 +12194,8 @@ public partial class obj_structure_bed_double
     // tg: code/game/objects/structures/beds_chairs/bed.dm:385
     public obj_structure_bed_double()
     {
-        name = "double bed";
-        desc = "A luxurious double bed, for those too important for small dreams.";
+        name = Tt.obj_structure_bed_double.Text;
+        desc = Tt.obj_structure_bed_double__desc.Text;
         icon_state = "bed_double";
         build_stack_amount = 4;
         max_buckled_mobs = 2;
@@ -12227,8 +12228,8 @@ public partial class obj_structure_bed_abductor : obj_structure_bed
     // tg: code/modules/antagonists/abductor/abductor_structures.dm:5
     public obj_structure_bed_abductor()
     {
-        name = "resting contraption";
-        desc = "This looks similar to contraptions from Earth. Could aliens be stealing our technology?";
+        name = Tt.obj_structure_bed_abductor.Text;
+        desc = Tt.obj_structure_bed_abductor__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         build_stack_type = typeof(obj_item_stack_sheet_mineral_abductor);
         icon_state = "bed";
@@ -12261,8 +12262,8 @@ public partial class obj_structure_handrail
     // tg: code/game/objects/structures/beds_chairs/chair.dm:694
     public obj_structure_handrail()
     {
-        name = "handrail";
-        desc = "Hold on tight!";
+        name = Tt.obj_structure_handrail.Text;
+        desc = Tt.obj_structure_handrail__desc.Text;
         icon = Dm.resource("icons/obj/handrail.dmi");
         icon_state = "handrail";
         anchored = 1;
@@ -12295,8 +12296,8 @@ public partial class obj_structure_cannon
     // tg: code/game/objects/structures/cannons/cannon.dm:7
     public obj_structure_cannon()
     {
-        name = "cannon";
-        desc = "Holemaker Deluxe: A sporty model with a good stop power. Any cannon enthusiast should be expected to start here.";
+        name = Tt.obj_structure_cannon.Text;
+        desc = Tt.obj_structure_cannon__desc.Text;
         density = 1;
         anchored = 1;
         icon = Dm.resource("icons/obj/weapons/cannons.dmi");
@@ -12314,8 +12315,8 @@ public partial class obj_structure_cannon_trash
     // tg: code/game/objects/structures/cannons/cannon.dm:123
     public obj_structure_cannon_trash()
     {
-        name = "trash cannon";
-        desc = "Okay, sure, you could call it a toolbox welded to an opened oxygen tank cabled to a skateboard, but it's a TRASH CANNON to us.";
+        name = Tt.obj_structure_cannon_trash.Text;
+        desc = Tt.obj_structure_cannon_trash__desc.Text;
         icon_state = "garbagegun";
         anchored = 0;
         anchorable_cannon = 0;
@@ -12367,8 +12368,8 @@ public partial class obj_structure_mounted_gun
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:5
     public obj_structure_mounted_gun()
     {
-        name = "Mounted Gun";
-        desc = "Default mounted gun for inheritance purposes.";
+        name = Tt.obj_structure_mounted_gun.Text;
+        desc = Tt.obj_structure_mounted_gun__desc.Text;
         density = 1;
         anchored = 0;
         icon = Dm.resource("icons/obj/weapons/cannons.dmi");
@@ -12393,8 +12394,8 @@ public partial class obj_structure_mounted_gun_organ_gun
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:185
     public obj_structure_mounted_gun_organ_gun()
     {
-        name = "Pipe Organ Gun";
-        desc = "To become master over one who has killed, one must become a better killer. This engine of destruction is one of many things made to that end.";
+        name = Tt.obj_structure_mounted_gun_organ_gun.Text;
+        desc = Tt.obj_structure_mounted_gun_organ_gun__desc.Text;
         icon_state = "pipeorgangun";
         base_icon_state = "pipeorgangun";
         anchored = 0;
@@ -12424,8 +12425,8 @@ public partial class obj_structure_mounted_gun_canister_gatling : obj_structure_
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:237
     public obj_structure_mounted_gun_canister_gatling()
     {
-        name = "Canister Gatling Gun";
-        desc = "''Quantity has a quality of its own.''";
+        name = Tt.obj_structure_mounted_gun_canister_gatling.Text;
+        desc = Tt.obj_structure_mounted_gun_canister_gatling__desc.Text;
         icon_state = "canister_gatling";
         base_icon_state = "canister_gatling";
         anchored = 0;
@@ -12454,8 +12455,8 @@ public partial class obj_structure_mounted_gun_ratvarian_repeater
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:268
     public obj_structure_mounted_gun_ratvarian_repeater()
     {
-        name = "Ratvarian Repeater";
-        desc = "''Brains? Bronze? Why not both?''";
+        name = Tt.obj_structure_mounted_gun_ratvarian_repeater.Text;
+        desc = Tt.obj_structure_mounted_gun_ratvarian_repeater__desc.Text;
         icon_state = "ratvarian_repeater";
         base_icon_state = "ratvarian_repeater";
         loading_message = "gun charged";
@@ -12491,8 +12492,8 @@ public partial class obj_structure_mounted_gun_ballista
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:326
     public obj_structure_mounted_gun_ballista()
     {
-        name = "Improvised Ballista";
-        desc = "''Engineers like to solve problems. If there are no problems handily available, they will create their own problems.''";
+        name = Tt.obj_structure_mounted_gun_ballista.Text;
+        desc = Tt.obj_structure_mounted_gun_ballista__desc.Text;
         icon_state = "improvised_ballista";
         base_icon_state = "improvised_ballista";
         throwforce = 30;
@@ -12526,8 +12527,8 @@ public partial class obj_structure_punching_bag
     // tg: code/game/objects/structures/gym/punching_bag.dm:2
     public obj_structure_punching_bag()
     {
-        name = "punching bag";
-        desc = "A punching bag. Can you get to speed level 4???";
+        name = Tt.obj_structure_punching_bag.Text;
+        desc = Tt.obj_structure_punching_bag__desc.Text;
         icon = Dm.resource("icons/obj/fluff/gym_equipment.dmi");
         icon_state = "punchingbag";
         anchored = 1;
@@ -12553,8 +12554,8 @@ public partial class obj_structure_weightmachine
     // tg: code/game/objects/structures/gym/weight_machine.dm:6
     public obj_structure_weightmachine()
     {
-        name = "chest press machine";
-        desc = "Just looking at this thing makes you feel tired.";
+        name = Tt.obj_structure_weightmachine.Text;
+        desc = Tt.obj_structure_weightmachine__desc.Text;
         icon = Dm.resource("icons/obj/fluff/gym_equipment.dmi");
         icon_state = "stacklifter";
         base_icon_state = "stacklifter";
@@ -12579,7 +12580,7 @@ public partial class obj_structure_weightmachine_weightlifter : obj_structure_we
     // tg: code/game/objects/structures/gym/weight_machine.dm:228
     public obj_structure_weightmachine_weightlifter()
     {
-        name = "incline bench press";
+        name = Tt.obj_structure_weightmachine_weightlifter.Text;
         icon_state = "benchpress";
         base_icon_state = "benchpress";
         pixel_shift_z = 5;
@@ -12603,7 +12604,7 @@ public partial class obj_structure_geyser
     // tg: code/game/objects/structures/lavaland/geyser.dm:6
     public obj_structure_geyser()
     {
-        name = "geyser";
+        name = Tt.obj_structure_geyser.Text;
         icon = Dm.resource("icons/obj/mining_zones/terrain.dmi");
         icon_state = "geyser";
         anchored = 1;
@@ -12716,8 +12717,8 @@ public partial class obj_structure_ore_vent
     // tg: code/game/objects/structures/lavaland/vent_mining/ore_vent.dm:9
     public obj_structure_ore_vent()
     {
-        name = "ore vent";
-        desc = "An ore vent, brimming with underground ore. Scan with an advanced mining scanner to start extracting ore from it.";
+        name = Tt.obj_structure_ore_vent.Text;
+        desc = Tt.obj_structure_ore_vent__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/terrain.dmi");
         icon_state = "ore_vent";
         base_icon_state = "ore_vent";
@@ -12747,8 +12748,8 @@ public partial class obj_structure_ore_vent_boss
     // tg: code/game/objects/structures/lavaland/vent_mining/boss_vent.dm:3
     public obj_structure_ore_vent_boss()
     {
-        name = "menacing ore vent";
-        desc = "An ore vent, brimming with underground ore. This one has an evil aura about it. Better be careful.";
+        name = Tt.obj_structure_ore_vent_boss.Text;
+        desc = Tt.obj_structure_ore_vent_boss__desc.Text;
         unique_vent = 1;
         spawn_drone_on_tap = 0;
         boulder_size = 15;
@@ -12790,8 +12791,8 @@ public partial class obj_structure_ore_vent_debug
     // tg: code/game/objects/structures/lavaland/vent_mining/boss_vent.dm:80
     public obj_structure_ore_vent_debug()
     {
-        name = "debug ore vent";
-        desc = "How the hell did you get this?";
+        name = Tt.obj_structure_ore_vent_debug.Text;
+        desc = Tt.obj_structure_ore_vent_debug__desc.Text;
         tapped = 1;
         discovered = 1;
         unique_vent = 1;
@@ -12814,8 +12815,8 @@ public partial class obj_structure_ore_vent_starter_resources
     // tg: code/game/objects/structures/lavaland/vent_mining/ore_vent.dm:675
     public obj_structure_ore_vent_starter_resources()
     {
-        name = "active ore vent";
-        desc = "An ore vent, brimming with underground ore. It's already supplying the station with iron and glass.";
+        name = Tt.obj_structure_ore_vent_starter_resources.Text;
+        desc = Tt.obj_structure_ore_vent_starter_resources__desc.Text;
         tapped = 1;
         discovered = 1;
         unique_vent = 1;
@@ -12878,8 +12879,8 @@ public partial class obj_structure_gulag_vent
     // tg: code/game/objects/structures/lavaland/vent_mining/gulag_vent.dm:6
     public obj_structure_gulag_vent()
     {
-        name = "work pit";
-        desc = "A timeworn shaft, almost totally mined out. With a bit of effort you might be able to haul something up.";
+        name = Tt.obj_structure_gulag_vent.Text;
+        desc = Tt.obj_structure_gulag_vent__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/terrain.dmi");
         icon_state = "ore_vent_active";
         move_resist = 9000;
@@ -12912,8 +12913,8 @@ public partial class obj_structure_plaque
     {
         icon = Dm.resource("icons/obj/signs.dmi");
         icon_state = "blankplaque";
-        name = "blank plaque";
-        desc = "A blank plaque, use a fancy pen to engrave it. It can be detached from the wall with a wrench.";
+        name = Tt.obj_structure_plaque.Text;
+        desc = Tt.obj_structure_plaque__desc.Text;
         anchored = 1;
         opacity = 0;
         density = 0;
@@ -12948,8 +12949,8 @@ public partial class obj_structure_plaque_static_plaque_atmos : obj_structure_pl
     // tg: code/game/objects/structures/plaques/static_plaques.dm:20
     public obj_structure_plaque_static_plaque_atmos()
     {
-        name = Dm.text("\\improper FEA Atmospherics Division plaque");
-        desc = "This plaque commemorates the fall of the Atmos FEA division. For all the charred, dizzy, and brittle men who have died in its hands.";
+        name = Tt.obj_structure_plaque_static_plaque_atmos.Text;
+        desc = Tt.obj_structure_plaque_static_plaque_atmos__desc.Text;
     }
 }
 
@@ -12960,8 +12961,8 @@ public partial class obj_structure_plaque_static_plaque_thunderdome : obj_struct
     // tg: code/game/objects/structures/plaques/static_plaques.dm:24
     public obj_structure_plaque_static_plaque_thunderdome()
     {
-        name = Dm.text("\\improper Thunderdome plaque");
-        desc = "This plaque commemorates those who have fallen in glorious combat.  For all the charred, dizzy, and beaten men who have died in its hands.";
+        name = Tt.obj_structure_plaque_static_plaque_thunderdome.Text;
+        desc = Tt.obj_structure_plaque_static_plaque_thunderdome__desc.Text;
     }
 }
 
@@ -12972,8 +12973,8 @@ public partial class obj_structure_plaque_static_plaque_golden : obj_structure_p
     // tg: code/game/objects/structures/plaques/static_plaques.dm:28
     public obj_structure_plaque_static_plaque_golden()
     {
-        name = "The Most Robust Men Award for Robustness";
-        desc = "To be Robust is not an action or a way of life, but a mental state. Only those with the force of Will strong enough to act during a crisis, saving friend from foe, are truly Robust. Stay Robust my friends.";
+        name = Tt.obj_structure_plaque_static_plaque_golden.Text;
+        desc = Tt.obj_structure_plaque_static_plaque_golden__desc.Text;
         icon_state = "goldenplaque";
     }
 }
@@ -12985,7 +12986,7 @@ public partial class obj_structure_plaque_static_plaque_golden_captain : obj_str
     // tg: code/game/objects/structures/plaques/static_plaques.dm:33
     public obj_structure_plaque_static_plaque_golden_captain()
     {
-        name = "The Most Robust Captain Award for Robustness";
+        name = Tt.obj_structure_plaque_static_plaque_golden_captain.Text;
     }
 }
 
@@ -12996,8 +12997,8 @@ public partial class obj_structure_plaque_static_plaque_golden_commission : obj_
     // tg: code/game/objects/structures/plaques/static_plaques.dm:41
     public obj_structure_plaque_static_plaque_golden_commission()
     {
-        name = "commission plaque";
-        desc = "Spinward Sector Station SS-13\n'Runtime' Class Outpost\nCommissioned 03/11/2556\n'Dedicated to the Pioneers'";
+        name = Tt.obj_structure_plaque_static_plaque_golden_commission.Text;
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission__desc.Text;
         icon_state = "commission_nt";
         layer = 2.6f;
     }
@@ -13010,7 +13011,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_catwal
     // tg: code/game/objects/structures/plaques/static_plaques.dm:50
     public obj_structure_plaque_static_plaque_golden_commission_catwalk()
     {
-        desc = "Spinward Sector Station SS-13\n'Catwalk' Class Outpost\nCommissioned 10/04/2565\n'The New Level'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_catwalk__desc.Text;
     }
 }
 
@@ -13021,7 +13022,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_delta 
     // tg: code/game/objects/structures/plaques/static_plaques.dm:54
     public obj_structure_plaque_static_plaque_golden_commission_delta()
     {
-        desc = "Spinward Sector Station SS-13\n'Delta' Class Outpost\nCommissioned 17/12/2556\n'Efficiency Through Redundancy'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_delta__desc.Text;
     }
 }
 
@@ -13032,7 +13033,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_icebox
     // tg: code/game/objects/structures/plaques/static_plaques.dm:58
     public obj_structure_plaque_static_plaque_golden_commission_icebox()
     {
-        desc = "Spinward Sector Station SS-13\n'Box' Class Outpost (Revision 2.2: 'Icebox')\nCommissioned 13/05/2560\n'Cold Reliable'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_icebox__desc.Text;
     }
 }
 
@@ -13043,7 +13044,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_meta :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:62
     public obj_structure_plaque_static_plaque_golden_commission_meta()
     {
-        desc = "Spinward Sector Station SS-13\n'Meta' Class Outpost\nCommissioned 11/03/2553\n'Theseus' Station'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_meta__desc.Text;
     }
 }
 
@@ -13054,7 +13055,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_nebula
     // tg: code/game/objects/structures/plaques/static_plaques.dm:66
     public obj_structure_plaque_static_plaque_golden_commission_nebula()
     {
-        desc = "Spinward Sector Station SS-13\n'Nebula' Class Outpost\nCommissioned 06/11/2564\n'The New Future'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_nebula__desc.Text;
     }
 }
 
@@ -13065,7 +13066,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_tram :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:70
     public obj_structure_plaque_static_plaque_golden_commission_tram()
     {
-        desc = "Spinward Sector Station SS-13\n'Tram' Class Outpost\nCommissioned 11/03/2561\n'Making Moves'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_tram__desc.Text;
     }
 }
 
@@ -13076,7 +13077,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_kilo :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:74
     public obj_structure_plaque_static_plaque_golden_commission_kilo()
     {
-        desc = "Spinward Sector Station SS-13\n'Kilo' Class Outpost\nCommissioned 13/11/2559\nDecommissioned\nRecommissioned 7/7/2566'Forever Different'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_kilo__desc.Text;
     }
 }
 
@@ -13087,7 +13088,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_astero
     // tg: code/game/objects/structures/plaques/static_plaques.dm:80
     public obj_structure_plaque_static_plaque_golden_commission_asteroid()
     {
-        desc = "Spinward Sector Station SS-12\n'Asteroid' Class Outpost\nCommissioned 13/10/2555\nDecommissioned 19/06/2556\n'A Meteoric Success'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_asteroid__desc.Text;
     }
 }
 
@@ -13098,7 +13099,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_birdbo
     // tg: code/game/objects/structures/plaques/static_plaques.dm:84
     public obj_structure_plaque_static_plaque_golden_commission_birdboat()
     {
-        desc = "Spinward Sector Station SS-03\n'Birdboat' Class Outpost\nCommissioned 17/09/2555\nDecommissioned 09/02/2557\n'Rocking the Boat'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_birdboat__desc.Text;
     }
 }
 
@@ -13109,7 +13110,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_box : 
     // tg: code/game/objects/structures/plaques/static_plaques.dm:88
     public obj_structure_plaque_static_plaque_golden_commission_box()
     {
-        desc = "Spinward Sector Station SS-02\n'Box' Class Outpost\nCommissioned 15/11/2550\nDecommissioned 06/07/2560\n'Old Faithful'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_box__desc.Text;
     }
 }
 
@@ -13120,7 +13121,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_pubby 
     // tg: code/game/objects/structures/plaques/static_plaques.dm:92
     public obj_structure_plaque_static_plaque_golden_commission_pubby()
     {
-        desc = "Spinward Sector Station SS-06\n'Pubby' Class Outpost\nCommissioned 19/10/2556\nDecommissioned 10/12/2560\n'No Law But Ours'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_pubby__desc.Text;
     }
 }
 
@@ -13131,7 +13132,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_cere :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:96
     public obj_structure_plaque_static_plaque_golden_commission_cere()
     {
-        desc = "Spinward Sector Station SS-10\n'Cere' Class Outpost\nCommissioned 29/03/2557\nDecommissioned 26/08/2557\n'Take a Hike'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_cere__desc.Text;
     }
 }
 
@@ -13142,7 +13143,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_disc :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:100
     public obj_structure_plaque_static_plaque_golden_commission_disc()
     {
-        desc = "Spinward Sector Station SS-05\n'Disc' Class Outpost\nCommissioned 21/09/2555\nDecommissioned 31/01/2556\n'Sleep Tight'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_disc__desc.Text;
     }
 }
 
@@ -13153,7 +13154,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_donut 
     // tg: code/game/objects/structures/plaques/static_plaques.dm:104
     public obj_structure_plaque_static_plaque_golden_commission_donut()
     {
-        desc = "Spinward Sector Station SS-11\n'Donut' Class Outpost\nCommissioned 16/12/2558\nDecommissioned 28/04/2560\n'Hail the Lord'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_donut__desc.Text;
     }
 }
 
@@ -13164,7 +13165,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_dream 
     // tg: code/game/objects/structures/plaques/static_plaques.dm:108
     public obj_structure_plaque_static_plaque_golden_commission_dream()
     {
-        desc = "Spinward Sector Station SS-04\n'Dream' Class Outpost\nCommissioned 06/10/2555\nDecommissioned 22/12/2556\n'Aiming High'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_dream__desc.Text;
     }
 }
 
@@ -13175,7 +13176,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_effici
     // tg: code/game/objects/structures/plaques/static_plaques.dm:112
     public obj_structure_plaque_static_plaque_golden_commission_efficiency()
     {
-        desc = "Spinward Sector Station SS-07\n'Efficiency' Class Outpost\nCommissioned 28/01/2556\nDecommissioned 20/12/2556\n'Work Smarter, Not Harder'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_efficiency__desc.Text;
     }
 }
 
@@ -13186,7 +13187,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_mini :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:116
     public obj_structure_plaque_static_plaque_golden_commission_mini()
     {
-        desc = "Spinward Sector Station SS-08\n'Mini' Class Outpost\nCommissioned 29/01/2554\nDecommissioned 27/12/2556\n'The Littlest Station'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_mini__desc.Text;
     }
 }
 
@@ -13197,7 +13198,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_norths
     // tg: code/game/objects/structures/plaques/static_plaques.dm:120
     public obj_structure_plaque_static_plaque_golden_commission_northstar()
     {
-        desc = "Spinward Sector Ship SS-13\n'North Star' Class Vessel\nCommissioned 13/04/2563\nDecommissioned 25/11/2564\n'New Opportunities'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_northstar__desc.Text;
     }
 }
 
@@ -13208,7 +13209,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_omega 
     // tg: code/game/objects/structures/plaques/static_plaques.dm:124
     public obj_structure_plaque_static_plaque_golden_commission_omega()
     {
-        desc = "Spinward Sector Station SS-09\n'Omega' Class Outpost\nCommissioned 27/12/2556\nDecommissioned 20/09/2558\n'Tiny Take Two'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_omega__desc.Text;
     }
 }
 
@@ -13219,7 +13220,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_uterus
     // tg: code/game/objects/structures/plaques/static_plaques.dm:128
     public obj_structure_plaque_static_plaque_golden_commission_uterus()
     {
-        desc = "Spinward Sector Station SS-01\n'Uterus' Class Outpost\nCommissioned 03/09/2551\nDecommissioned 21/06/2552\n'Humanity's Vanguard'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_uterus__desc.Text;
     }
 }
 
@@ -13230,7 +13231,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_birdsh
     // tg: code/game/objects/structures/plaques/static_plaques.dm:132
     public obj_structure_plaque_static_plaque_golden_commission_birdshot()
     {
-        desc = "Spinward Sector Station SS-13\n'Birdshot' Class Outpost\nCommissioned 29/04/2563\nDecommissioned 09/07/2565\n'Shooting for the Stars'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_birdshot__desc.Text;
     }
 }
 
@@ -13241,7 +13242,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_wawa :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:136
     public obj_structure_plaque_static_plaque_golden_commission_wawa()
     {
-        desc = "Spinward Sector Station SS-13\n'Wawa' Class Outpost\nCommissioned 04/06/2564\nDecomissioned 9/07/2565\n'Forever Vertical'";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_wawa__desc.Text;
     }
 }
 
@@ -13252,7 +13253,7 @@ public partial class obj_structure_plaque_static_plaque_golden_commission_ks13 :
     // tg: code/game/objects/structures/plaques/static_plaques.dm:143
     public obj_structure_plaque_static_plaque_golden_commission_ks13()
     {
-        desc = "космическая-станция-13\nфорпост класса разработчика\nстанция сдана 30.12.2322\nво славу тружеников третьего советского союза";
+        desc = Tt.obj_structure_plaque_static_plaque_golden_commission_ks13__desc.Text;
         icon_state = "commission_commie";
     }
 }
@@ -13271,8 +13272,8 @@ public partial class obj_structure_signboard
     // tg: code/game/objects/structures/signboards/_signboard.dm:7
     public obj_structure_signboard()
     {
-        name = "sign";
-        desc = "A foldable sign.";
+        name = Tt.obj_structure_signboard.Text;
+        desc = Tt.obj_structure_signboard__desc.Text;
         icon = Dm.resource("icons/obj/signboards.dmi");
         icon_state = "sign";
         base_icon_state = "sign";
@@ -13299,8 +13300,8 @@ public partial class obj_structure_signboard_holosign
     // tg: code/game/objects/structures/signboards/holosign.dm:2
     public obj_structure_signboard_holosign()
     {
-        name = "holographic sign";
-        desc = "A holographic signboard, projecting text above it.";
+        name = Tt.obj_structure_signboard_holosign.Text;
+        desc = Tt.obj_structure_signboard_holosign__desc.Text;
         icon_state = "holographic_sign";
         base_icon_state = "holographic_sign";
         layer = 4.1f;
@@ -13333,10 +13334,10 @@ public partial class obj_structure_transit_tube
     // tg: code/game/objects/structures/transit_tubes/transit_tube.dm:3
     public obj_structure_transit_tube()
     {
-        name = "transit tube";
+        name = Tt.obj_structure_transit_tube.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/transit_tube.dmi");
         icon_state = "straight";
-        desc = "A transit tube for moving things around.";
+        desc = Tt.obj_structure_transit_tube__desc.Text;
         density = 1;
         layer = 2.95f;
         anchored = 1;
@@ -13358,10 +13359,10 @@ public partial class obj_structure_transit_tube_station
     // tg: code/game/objects/structures/transit_tubes/station.dm:10
     public obj_structure_transit_tube_station()
     {
-        name = "station tube station";
+        name = Tt.obj_structure_transit_tube_station.Text;
         icon_state = "closed_station0";
         base_icon_state = "station0";
-        desc = "The lynchpin of the transit system.";
+        desc = Tt.obj_structure_transit_tube_station__desc.Text;
         exit_delay = 1;
         enter_delay = 2;
         tube_construction = typeof(obj_structure_c_transit_tube_station);
@@ -13418,9 +13419,9 @@ public partial class obj_structure_transit_tube_station_dispenser
     // tg: code/game/objects/structures/transit_tubes/station.dm:226
     public obj_structure_transit_tube_station_dispenser()
     {
-        name = "station tube pod dispenser";
+        name = Tt.obj_structure_transit_tube_station_dispenser.Text;
         icon_state = "open_dispenser0";
-        desc = "The lynchpin of a GOOD transit system.";
+        desc = Tt.obj_structure_transit_tube_station_dispenser__desc.Text;
         enter_delay = 1;
         tube_construction = typeof(obj_structure_c_transit_tube_station_dispenser);
         base_icon_state = "dispenser0";
@@ -13609,10 +13610,10 @@ public partial class obj_structure_c_transit_tube
     // tg: code/game/objects/structures/transit_tubes/transit_tube_construction.dm:5
     public obj_structure_c_transit_tube()
     {
-        name = "unattached transit tube";
+        name = Tt.obj_structure_c_transit_tube.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/transit_tube.dmi");
         icon_state = "straight";
-        desc = "An unattached segment of transit tube.";
+        desc = Tt.obj_structure_c_transit_tube__desc.Text;
         density = 0;
         layer = 2.95f;
         anchored = 0;
@@ -13626,7 +13627,7 @@ public partial class obj_structure_c_transit_tube_station : obj_structure_c_tran
     // tg: code/game/objects/structures/transit_tubes/transit_tube_construction.dm:57
     public obj_structure_c_transit_tube_station()
     {
-        name = "unattached through station";
+        name = Tt.obj_structure_c_transit_tube_station.Text;
         icon_state = "closed_station0";
         build_type = typeof(obj_structure_transit_tube_station);
         flipped_build_type = typeof(obj_structure_transit_tube_station_flipped);
@@ -13655,7 +13656,7 @@ public partial class obj_structure_c_transit_tube_station_reverse : obj_structur
     // tg: code/game/objects/structures/transit_tubes/transit_tube_construction.dm:72
     public obj_structure_c_transit_tube_station_reverse()
     {
-        name = "unattached terminus station";
+        name = Tt.obj_structure_c_transit_tube_station_reverse.Text;
         icon_state = "closed_terminus0";
         build_type = typeof(obj_structure_transit_tube_station_reverse);
         flipped_build_type = typeof(obj_structure_transit_tube_station_reverse_flipped);
@@ -13685,7 +13686,7 @@ public partial class obj_structure_c_transit_tube_station_dispenser : obj_struct
     public obj_structure_c_transit_tube_station_dispenser()
     {
         icon_state = "open_dispenser0";
-        name = "unattached dispenser station";
+        name = Tt.obj_structure_c_transit_tube_station_dispenser.Text;
         build_type = typeof(obj_structure_transit_tube_station_dispenser);
         flipped_build_type = typeof(obj_structure_transit_tube_station_dispenser_flipped);
         base_icon_state = "open_dispenser";
@@ -13713,7 +13714,7 @@ public partial class obj_structure_c_transit_tube_station_dispenser_reverse : ob
     // tg: code/game/objects/structures/transit_tubes/transit_tube_construction.dm:102
     public obj_structure_c_transit_tube_station_dispenser_reverse()
     {
-        name = "unattached terminus dispenser station";
+        name = Tt.obj_structure_c_transit_tube_station_dispenser_reverse.Text;
         icon_state = "open_terminusdispenser0";
         build_type = typeof(obj_structure_transit_tube_station_dispenser_reverse);
         flipped_build_type = typeof(obj_structure_transit_tube_station_dispenser_reverse_flipped);
@@ -13834,10 +13835,10 @@ public partial class obj_structure_c_transit_tube_pod : obj_structure
     // tg: code/game/objects/structures/transit_tubes/transit_tube_construction.dm:160
     public obj_structure_c_transit_tube_pod()
     {
-        name = "unattached transit tube pod";
+        name = Tt.obj_structure_c_transit_tube_pod.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/transit_tube.dmi");
         icon_state = "pod";
-        desc = "Could probably be <b>dragged</b> into an open Transit Tube.";
+        desc = Tt.obj_structure_c_transit_tube_pod__desc.Text;
         anchored = 0;
         density = 0;
     }
@@ -13877,8 +13878,8 @@ public partial class obj_structure_transit_tube_pod_dispensed
     // tg: code/game/objects/structures/transit_tubes/transit_tube_pod.dm:209
     public obj_structure_transit_tube_pod_dispensed()
     {
-        name = "temporary transit tube pod";
-        desc = "Hits the skrrrt (tube station), then hits the dirt (nonexistence). You know how it is.";
+        name = Tt.obj_structure_transit_tube_pod_dispensed.Text;
+        desc = Tt.obj_structure_transit_tube_pod_dispensed__desc.Text;
         icon_state = "temppod";
         occupied_icon_state = "temppod_occupied";
     }
@@ -13899,10 +13900,10 @@ public partial class obj_structure_sink
     // tg: code/game/objects/structures/water_structures/sink.dm:2
     public obj_structure_sink()
     {
-        name = "sink";
+        name = Tt.obj_structure_sink.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "sink";
-        desc = "A sink used for washing one's hands and face. Passively reclaims water over time.";
+        desc = Tt.obj_structure_sink__desc.Text;
         anchored = 1;
         layer = 3.2f;
         pixel_z = 1;
@@ -13975,7 +13976,7 @@ public partial class obj_structure_sink_kitchen : obj_structure_sink
     // tg: code/game/objects/structures/water_structures/sink.dm:274
     public obj_structure_sink_kitchen()
     {
-        name = "kitchen sink";
+        name = Tt.obj_structure_sink_kitchen.Text;
         icon_state = "sink_alt";
         pixel_z = 4;
     }
@@ -14047,8 +14048,8 @@ public partial class obj_structure_sink_gasstation : obj_structure_sink
     // tg: code/game/objects/structures/water_structures/sink.dm:281
     public obj_structure_sink_gasstation()
     {
-        name = "plasma fuel station";
-        desc = "A place to refuel vehicles with liquid plasma. It can also dispense into a container.";
+        name = Tt.obj_structure_sink_gasstation.Text;
+        desc = Tt.obj_structure_sink_gasstation__desc.Text;
         icon_state = "sink_gasstation";
         dispensedreagent = typeof(datum_reagent_toxin_plasma);
         has_water_reclaimer = 0;
@@ -14087,8 +14088,8 @@ public partial class obj_structure_sink_oil_well
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:91
     public obj_structure_sink_oil_well()
     {
-        name = "oil well";
-        desc = "A bubbling pool of oil. This would probably be valuable, had bluespace technology not destroyed the need for fossil fuels 200 years ago.";
+        name = Tt.obj_structure_sink_oil_well.Text;
+        desc = Tt.obj_structure_sink_oil_well__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "puddle-oil";
         capacity = 20;
@@ -14116,8 +14117,8 @@ public partial class obj_structure_toilet
     // tg: code/game/objects/structures/water_structures/toilet.dm:2
     public obj_structure_toilet()
     {
-        name = "toilet";
-        desc = "The HT-451, a torque rotation-based, waste disposal unit for small matter. This one seems remarkably clean.";
+        name = Tt.obj_structure_toilet.Text;
+        desc = Tt.obj_structure_toilet__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "toilet00";
         base_icon_state = "toilet";
@@ -14159,7 +14160,7 @@ public partial class obj_structure_toilet_greyscale_flesh
     // tg: code/game/objects/structures/water_structures/toilet.dm:417
     public obj_structure_toilet_greyscale_flesh()
     {
-        desc = "A horrendous mass of fused flesh resembling a standard-issue HT-451 model toilet. How it manages to function as one is beyond you. This one seems to be made out of the flesh of a devoted employee of the RnD department.";
+        desc = Tt.obj_structure_toilet_greyscale_flesh__desc.Text;
     }
 }
 
@@ -14184,8 +14185,8 @@ public partial class obj_structure_urinal
     // tg: code/game/objects/structures/water_structures/urinal.dm:2
     public obj_structure_urinal()
     {
-        name = "urinal";
-        desc = "The HU-452, an experimental urinal. Comes complete with experimental urinal cake.";
+        name = Tt.obj_structure_urinal.Text;
+        desc = Tt.obj_structure_urinal__desc.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "urinal";
         density = 0;
@@ -14262,10 +14263,10 @@ public partial class obj_structure_water_source
     // tg: code/game/objects/structures/water_structures/water_source.dm:3
     public obj_structure_water_source()
     {
-        name = "Water Source";
+        name = Tt.obj_structure_water_source.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "sink";
-        desc = "A sink used for washing one's hands and face. This one seems to be infinite!";
+        desc = Tt.obj_structure_water_source__desc.Text;
         anchored = 1;
     }
 }
@@ -14277,8 +14278,8 @@ public partial class obj_structure_water_source_puddle
     // tg: code/game/objects/structures/water_structures/water_source.dm:116
     public obj_structure_water_source_puddle()
     {
-        name = "puddle";
-        desc = "A puddle used for washing one's hands and face.";
+        name = Tt.obj_structure_water_source_puddle.Text;
+        desc = Tt.obj_structure_water_source_puddle__desc.Text;
         icon_state = "puddle";
         base_icon_state = "puddle";
         resistance_flags = 16;
@@ -14321,10 +14322,10 @@ public partial class obj_structure_blob
     // tg: code/modules/antagonists/blob/structures/_blob.dm:3
     public obj_structure_blob()
     {
-        name = "blob";
+        name = Tt.obj_structure_blob.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         light_range = 2;
-        desc = "A thick wall of writhing tendrils.";
+        desc = Tt.obj_structure_blob__desc.Text;
         density = 1;
         opacity = 0;
         anchored = 1;
@@ -14346,7 +14347,7 @@ public partial class obj_structure_blob_normal
     // tg: code/modules/antagonists/blob/structures/_blob.dm:365
     public obj_structure_blob_normal()
     {
-        name = "normal blob";
+        name = Tt.obj_structure_blob_normal.Text;
         icon_state = "blob";
         light_range = 0;
         max_integrity = 25;
@@ -14373,10 +14374,10 @@ public partial class obj_structure_blob_special_core
     // tg: code/modules/antagonists/blob/structures/core.dm:2
     public obj_structure_blob_special_core()
     {
-        name = "blob core";
+        name = Tt.obj_structure_blob_special_core.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         icon_state = "blank_blob";
-        desc = "A huge, pulsating yellow mass.";
+        desc = Tt.obj_structure_blob_special_core__desc.Text;
         max_integrity = 400;
         armor_type = typeof(datum_armor_special_core);
         explosion_block = 6;
@@ -14406,10 +14407,10 @@ public partial class obj_structure_blob_special_factory
     // tg: code/modules/antagonists/blob/structures/factory.dm:2
     public obj_structure_blob_special_factory()
     {
-        name = "factory blob";
+        name = Tt.obj_structure_blob_special_factory.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         icon_state = "blob_factory";
-        desc = "A thick spire of tendrils.";
+        desc = Tt.obj_structure_blob_special_factory__desc.Text;
         max_integrity = 200;
         health_regen = 1;
         point_return = 25;
@@ -14432,10 +14433,10 @@ public partial class obj_structure_blob_special_node
     // tg: code/modules/antagonists/blob/structures/node.dm:2
     public obj_structure_blob_special_node()
     {
-        name = "blob node";
+        name = Tt.obj_structure_blob_special_node.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         icon_state = "blank_blob";
-        desc = "A large, pulsating yellow mass.";
+        desc = Tt.obj_structure_blob_special_node__desc.Text;
         max_integrity = 200;
         health_regen = 3;
         armor_type = typeof(datum_armor_special_node);
@@ -14457,10 +14458,10 @@ public partial class obj_structure_blob_special_resource
     // tg: code/modules/antagonists/blob/structures/resource.dm:2
     public obj_structure_blob_special_resource()
     {
-        name = "resource blob";
+        name = Tt.obj_structure_blob_special_resource.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         icon_state = "blob_resource";
-        desc = "A thin spire of slightly swaying tendrils.";
+        desc = Tt.obj_structure_blob_special_resource__desc.Text;
         max_integrity = 60;
         point_return = 15;
         resistance_flags = 1;
@@ -14477,10 +14478,10 @@ public partial class obj_structure_blob_shield
     // tg: code/modules/antagonists/blob/structures/shield.dm:2
     public obj_structure_blob_shield()
     {
-        name = "strong blob";
+        name = Tt.obj_structure_blob_shield.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         icon_state = "blob_shield";
-        desc = "A solid wall of slightly twitching tendrils.";
+        desc = Tt.obj_structure_blob_shield__desc.Text;
         max_integrity = 150;
         health_regen = 2;
         brute_resist = 0.25f;
@@ -14509,8 +14510,8 @@ public partial class obj_structure_blob_shield_reflective : obj_structure_blob_s
     // tg: code/modules/antagonists/blob/structures/shield.dm:51
     public obj_structure_blob_shield_reflective()
     {
-        name = "reflective blob";
-        desc = "A solid wall of slightly twitching tendrils with a reflective glow.";
+        name = Tt.obj_structure_blob_shield_reflective.Text;
+        desc = Tt.obj_structure_blob_shield_reflective__desc.Text;
         damaged_desc = "A wall of twitching tendrils with a reflective glow.";
         icon_state = "blob_glow";
         flags_ricochet = 1;
@@ -14559,8 +14560,8 @@ public partial class obj_structure_blood_worm_cocoon_hatchling
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:255
     public obj_structure_blood_worm_cocoon_hatchling()
     {
-        name = "small blood cocoon";
-        desc = "The incubation cocoon of a hatchling blood worm. Its surface is slowly shifting.";
+        name = Tt.obj_structure_blood_worm_cocoon_hatchling.Text;
+        desc = Tt.obj_structure_blood_worm_cocoon_hatchling__desc.Text;
         icon_state = "cocoon-small";
         max_integrity = 100;
         damage_deflection = 10;
@@ -14574,8 +14575,8 @@ public partial class obj_structure_blood_worm_cocoon_juvenile
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:291
     public obj_structure_blood_worm_cocoon_juvenile()
     {
-        name = "medium blood cocoon";
-        desc = "The incubation cocoon of a juvenile blood worm. Its surface is slowly shifting.";
+        name = Tt.obj_structure_blood_worm_cocoon_juvenile.Text;
+        desc = Tt.obj_structure_blood_worm_cocoon_juvenile__desc.Text;
         icon_state = "cocoon-medium";
         max_integrity = 150;
         damage_deflection = 15;
@@ -14589,8 +14590,8 @@ public partial class obj_structure_blood_worm_cocoon_adult
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:413
     public obj_structure_blood_worm_cocoon_adult()
     {
-        name = "large blood cocoon";
-        desc = "The incubation cocoon of an adult blood worm. You can see many faint shadows within.";
+        name = Tt.obj_structure_blood_worm_cocoon_adult.Text;
+        desc = Tt.obj_structure_blood_worm_cocoon_adult__desc.Text;
         icon_state = "cocoon-large";
         max_integrity = 200;
         damage_deflection = 20;
@@ -14604,8 +14605,8 @@ public partial class obj_structure_bouncy_castle
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:130
     public obj_structure_bouncy_castle()
     {
-        name = "bouncy castle";
-        desc = "And if you do drugs, you go to hell before you die. Please.";
+        name = Tt.obj_structure_bouncy_castle.Text;
+        desc = Tt.obj_structure_bouncy_castle__desc.Text;
         icon = Dm.resource("icons/obj/toys/bouncy_castle.dmi");
         icon_state = "bouncy_castle";
         anchored = 1;
@@ -14624,8 +14625,8 @@ public partial class obj_structure_lock_tear
     // tg: code/modules/antagonists/heretic/structures/lock_final.dm:2
     public obj_structure_lock_tear()
     {
-        name = "???";
-        desc = "It stares back. There's no reason to remain. Run.";
+        name = Tt.obj_structure_lock_tear.Text;
+        desc = Tt.obj_structure_lock_tear__desc.Text;
         max_integrity = 1E+31f;
         resistance_flags = 115;
         icon = Dm.resource("icons/obj/anomaly.dmi");
@@ -14652,8 +14653,8 @@ public partial class obj_structure_void_conduit
     // tg: code/modules/antagonists/heretic/structures/void_conduit.dm:2
     public obj_structure_void_conduit()
     {
-        name = "void conduit";
-        desc = "An open gate which leads to nothingness. Releases pulses which you do not want to get hit by.";
+        name = Tt.obj_structure_void_conduit.Text;
+        desc = Tt.obj_structure_void_conduit__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "void_conduit";
         anchored = 1;
@@ -14686,8 +14687,8 @@ public partial class obj_structure_carp_rift
     // tg: code/modules/antagonists/space_dragon/carp_rift.dm:111
     public obj_structure_carp_rift()
     {
-        name = "carp rift";
-        desc = "A rift akin to the ones space carp use to travel long distances.";
+        name = Tt.obj_structure_carp_rift.Text;
+        desc = Tt.obj_structure_carp_rift__desc.Text;
         armor_type = typeof(datum_armor_structure_carp_rift);
         max_integrity = 300;
         icon = Dm.resource("icons/obj/anomaly.dmi");
@@ -14716,10 +14717,10 @@ public partial class obj_structure_constructshell
     // tg: code/modules/antagonists/wizard/equipment/soulstone.dm:277
     public obj_structure_constructshell()
     {
-        name = "empty shell";
+        name = Tt.obj_structure_constructshell.Text;
         icon = Dm.resource("icons/mob/shells.dmi");
         icon_state = "construct_cult";
-        desc = "A wicked machine used by those skilled in magical arts. It is inactive.";
+        desc = Tt.obj_structure_constructshell__desc.Text;
     }
 }
 
@@ -14732,8 +14733,8 @@ public partial class obj_structure_easel
     // tg: code/modules/art/paintings.dm:15
     public obj_structure_easel()
     {
-        name = "easel";
-        desc = "Only for the finest of art!";
+        name = Tt.obj_structure_easel.Text;
+        desc = Tt.obj_structure_easel__desc.Text;
         icon = Dm.resource("icons/obj/art/artstuff.dmi");
         icon_state = "easel";
         density = 1;
@@ -14761,8 +14762,8 @@ public partial class obj_structure_carving_block
     // tg: code/modules/art/statues.dm:472
     public obj_structure_carving_block()
     {
-        name = "block";
-        desc = "Ready for sculpting.";
+        name = Tt.obj_structure_carving_block.Text;
+        desc = Tt.obj_structure_carving_block__desc.Text;
         icon = Dm.resource("icons/obj/art/statue.dmi");
         icon_state = "block";
         material_flags = 15;
@@ -14806,7 +14807,7 @@ public partial class obj_structure_pitgrate
     // tg: code/modules/awaymissions/away_props.dm:56
     public obj_structure_pitgrate()
     {
-        name = "pit grate";
+        name = Tt.obj_structure_pitgrate.Text;
         icon = Dm.resource("icons/obj/smooth_structures/lattice.dmi");
         icon_state = "lattice-255";
         layer = 10011;
@@ -14823,7 +14824,7 @@ public partial class obj_structure_pitgrate_hidden : obj_structure_pitgrate
     // tg: code/modules/awaymissions/away_props.dm:120
     public obj_structure_pitgrate_hidden()
     {
-        name = "floor";
+        name = Tt.obj_structure_pitgrate_hidden.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "floor";
         hidden = 1;
@@ -14841,8 +14842,8 @@ public partial class obj_structure_signpost
     // tg: code/modules/awaymissions/signpost.dm:2
     public obj_structure_signpost()
     {
-        name = "signpost";
-        desc = "Won't somebody give me a sign?";
+        name = Tt.obj_structure_signpost.Text;
+        desc = Tt.obj_structure_signpost__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "signpost";
         anchored = 1;
@@ -14857,8 +14858,8 @@ public partial class obj_structure_signpost_salvation : obj_structure_signpost
     // tg: code/modules/awaymissions/signpost.dm:29
     public obj_structure_signpost_salvation()
     {
-        name = Dm.text("\\proper salvation");
-        desc = "In the darkest times, we will find our way home.";
+        name = Tt.obj_structure_signpost_salvation.Text;
+        desc = Tt.obj_structure_signpost_salvation__desc.Text;
         resistance_flags = 64;
         teleports = 1;
     }
@@ -14874,8 +14875,8 @@ public partial class obj_structure_signpost_void
     // tg: code/modules/awaymissions/signpost.dm:35
     public obj_structure_signpost_void()
     {
-        name = "signpost at the edge of the universe";
-        desc = "A direction in the directionless void.";
+        name = Tt.obj_structure_signpost_void.Text;
+        desc = Tt.obj_structure_signpost_void__desc.Text;
         density = 0;
     }
 }
@@ -14891,8 +14892,8 @@ public partial class obj_structure_speaking_tile
     // tg: code/modules/awaymissions/super_secret_room.dm:2
     public obj_structure_speaking_tile()
     {
-        name = "strange tile";
-        desc = "A weird tile that beckons you towards it. Maybe it can help you get out of this mess...";
+        name = Tt.obj_structure_speaking_tile.Text;
+        desc = Tt.obj_structure_speaking_tile__desc.Text;
         verb_say = "intones";
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "speaking_tile";
@@ -14918,8 +14919,8 @@ public partial class obj_structure_firepit
     // tg: code/modules/awaymissions/mission_code/Cabin.dm:37
     public obj_structure_firepit()
     {
-        name = "firepit";
-        desc = "Warm and toasty.";
+        name = Tt.obj_structure_firepit.Text;
+        desc = Tt.obj_structure_firepit__desc.Text;
         icon = Dm.resource("icons/obj/fluff/fireplace.dmi");
         icon_state = "firepit-active";
         density = 0;
@@ -14935,8 +14936,8 @@ public partial class obj_structure_hoop
     // tg: code/modules/basketball/hoop.dm:13
     public obj_structure_hoop()
     {
-        name = "basketball hoop";
-        desc = "Boom, shakalaka!";
+        name = Tt.obj_structure_hoop.Text;
+        desc = Tt.obj_structure_hoop__desc.Text;
         icon = Dm.resource("icons/obj/fluff/basketball_hoop.dmi");
         icon_state = "hoop";
         anchored = 1;
@@ -14977,9 +14978,9 @@ public partial class obj_structure_hololadder
     // tg: code/modules/bitrunning/objects/hololadder.dm:2
     public obj_structure_hololadder()
     {
-        name = "hololadder";
+        name = Tt.obj_structure_hololadder.Text;
         anchored = 1;
-        desc = "An abstract representation of the means to disconnect from the virtual domain.";
+        desc = Tt.obj_structure_hololadder__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "ladder11";
         obj_flags = 32;
@@ -14998,8 +14999,8 @@ public partial class obj_structure_holopay
     // tg: code/modules/economy/holopay.dm:2
     public obj_structure_holopay()
     {
-        name = "holographic pay stand";
-        desc = "an unregistered pay stand";
+        name = Tt.obj_structure_holopay.Text;
+        desc = Tt.obj_structure_holopay__desc.Text;
         icon = Dm.resource("icons/obj/economy.dmi");
         icon_state = "card_scanner";
         alpha = 150;
@@ -15026,8 +15027,8 @@ public partial class obj_structure_spacevine
     // tg: code/modules/events/space_vines/vine_structure.dm:3
     public obj_structure_spacevine()
     {
-        name = "space vine";
-        desc = "An extremely expansionistic species of vine.";
+        name = Tt.obj_structure_spacevine.Text;
+        desc = Tt.obj_structure_spacevine__desc.Text;
         icon = Dm.resource("icons/mob/spacevines.dmi");
         icon_state = "Light1";
         anchored = 1;
@@ -15057,8 +15058,8 @@ public partial class obj_structure_fish_mount
     // tg: code/modules/fishing/fish_mount.dm:18
     public obj_structure_fish_mount()
     {
-        name = "fish mount";
-        desc = "A mount for trophy fish, to show off your proudest catch.";
+        name = Tt.obj_structure_fish_mount.Text;
+        desc = Tt.obj_structure_fish_mount__desc.Text;
         icon = Dm.resource("icons/obj/wallmounts.dmi");
         icon_state = "fish_mount";
         anchored = 1;
@@ -15163,8 +15164,8 @@ public partial class obj_structure_aquarium
     // tg: code/modules/fishing/aquarium/aquarium.dm:2
     public obj_structure_aquarium()
     {
-        name = "aquarium";
-        desc = "A vivarium in which aquatic fauna and flora are usually kept and displayed.";
+        name = Tt.obj_structure_aquarium.Text;
+        desc = Tt.obj_structure_aquarium__desc.Text;
         density = 1;
         anchored = 0;
         icon = Dm.resource("icons/obj/aquarium/tanks.dmi");
@@ -15200,8 +15201,8 @@ public partial class obj_structure_aquarium_bioelec_gen
     // tg: code/modules/fishing/aquarium/aquarium_upgrades.dm:39
     public obj_structure_aquarium_bioelec_gen()
     {
-        name = "bioelectricity generator";
-        desc = "An unconventional type of generator that boosts and harvests the energy produced by bioelectric fish.";
+        name = Tt.obj_structure_aquarium_bioelec_gen.Text;
+        desc = Tt.obj_structure_aquarium_bioelec_gen__desc.Text;
         icon_state = "bioelec_map";
         base_icon_state = "bioelec";
         default_beauty = 0;
@@ -15215,8 +15216,8 @@ public partial class obj_structure_aquarium_donkfish
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:86
     public obj_structure_aquarium_donkfish()
     {
-        name = "office aquarium";
-        desc = "A home for captive fish. This one has 'DONK CO' engraved on the glass.";
+        name = Tt.obj_structure_aquarium_donkfish.Text;
+        desc = Tt.obj_structure_aquarium_donkfish__desc.Text;
         init_mode = "Stasis";
     }
 }
@@ -15237,8 +15238,8 @@ public partial class obj_structure_fermenting_barrel
     // tg: code/modules/hydroponics/fermenting_barrel.dm:2
     public obj_structure_fermenting_barrel()
     {
-        name = "wooden barrel";
-        desc = "A large wooden barrel. You can ferment fruits and such inside it, or just use it to hold reagents.";
+        name = Tt.obj_structure_fermenting_barrel.Text;
+        desc = Tt.obj_structure_fermenting_barrel__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "barrel";
         base_icon_state = "barrel";
@@ -15265,8 +15266,8 @@ public partial class obj_structure_fermenting_barrel_gunpowder
     // tg: code/modules/hydroponics/fermenting_barrel.dm:211
     public obj_structure_fermenting_barrel_gunpowder()
     {
-        name = "gunpowder barrel";
-        desc = "A large wooden barrel for holding gunpowder. You'll need to take from this to load the cannons.";
+        name = Tt.obj_structure_fermenting_barrel_gunpowder.Text;
+        desc = Tt.obj_structure_fermenting_barrel_gunpowder__desc.Text;
         can_open = 0;
     }
 }
@@ -15278,8 +15279,8 @@ public partial class obj_structure_fermenting_barrel_thermite
     // tg: code/modules/hydroponics/fermenting_barrel.dm:221
     public obj_structure_fermenting_barrel_thermite()
     {
-        name = "thermite barrel";
-        desc = "A large wooden barrel for holding thermite. Use this to make a big flipping hole on walls.";
+        name = Tt.obj_structure_fermenting_barrel_thermite.Text;
+        desc = Tt.obj_structure_fermenting_barrel_thermite__desc.Text;
         can_open = 0;
     }
 }
@@ -15297,8 +15298,8 @@ public partial class obj_structure_beebox
     // tg: code/modules/hydroponics/beekeeping/beebox.dm:9
     public obj_structure_beebox()
     {
-        name = "apiary";
-        desc = "Dr. Miles Manners is just your average wasp-themed super hero by day, but by night he becomes DR. BEES!";
+        name = Tt.obj_structure_beebox.Text;
+        desc = Tt.obj_structure_beebox__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "beebox";
         anchored = 1;
@@ -15353,8 +15354,8 @@ public partial class obj_structure_hedge
     // tg: code/modules/hydroponics/grown/hedges.dm:36
     public obj_structure_hedge()
     {
-        name = "hedge";
-        desc = "A large bushy hedge.";
+        name = Tt.obj_structure_hedge.Text;
+        desc = Tt.obj_structure_hedge__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/hedge.dmi");
         icon_state = "hedge-0";
         base_icon_state = "hedge";
@@ -15388,8 +15389,8 @@ public partial class obj_structure_punji_sticks
     // tg: code/modules/hydroponics/grown/towercap.dm:131
     public obj_structure_punji_sticks()
     {
-        name = "punji sticks";
-        desc = "Don't step on this.";
+        name = Tt.obj_structure_punji_sticks.Text;
+        desc = Tt.obj_structure_punji_sticks__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "punji";
         resistance_flags = 4;
@@ -15414,7 +15415,7 @@ public partial class obj_structure_punji_sticks_spikes : obj_structure_punji_sti
     // tg: code/modules/hydroponics/grown/towercap.dm:197
     public obj_structure_punji_sticks_spikes()
     {
-        name = "wooden spikes";
+        name = Tt.obj_structure_punji_sticks_spikes.Text;
         icon_state = "woodspike";
     }
 }
@@ -15430,8 +15431,8 @@ public partial class obj_structure_musician
     // tg: code/modules/instruments/stationary.dm:2
     public obj_structure_musician()
     {
-        name = "Not A Piano";
-        desc = "Something broke, contact coderbus.";
+        name = Tt.obj_structure_musician.Text;
+        desc = Tt.obj_structure_musician__desc.Text;
         interaction_flags_atom = 14;
         integrity_failure = 0.25f;
     }
@@ -15453,8 +15454,8 @@ public partial class obj_structure_musician_piano
     // tg: code/modules/instruments/stationary.dm:45
     public obj_structure_musician_piano()
     {
-        name = "space piano";
-        desc = "This is a space piano, like a regular piano, but always in tune! Even if the musician isn't.";
+        name = Tt.obj_structure_musician_piano.Text;
+        desc = Tt.obj_structure_musician_piano__desc.Text;
         icon = Dm.resource("icons/obj/art/musician.dmi");
         icon_state = "piano";
         anchored = 1;
@@ -15480,8 +15481,8 @@ public partial class obj_structure_musician_piano_minimoog : obj_structure_music
     // tg: code/modules/instruments/stationary.dm:76
     public obj_structure_musician_piano_minimoog()
     {
-        name = "space minimoog";
-        desc = "This is a minimoog, like a space piano, but more spacey!";
+        name = Tt.obj_structure_musician_piano_minimoog.Text;
+        desc = Tt.obj_structure_musician_piano_minimoog__desc.Text;
         icon_state = "minimoog";
         broken_icon_state = "minimoogbroken";
     }
@@ -15500,10 +15501,10 @@ public partial class obj_structure_bookcase
     // tg: code/modules/library/bookcase.dm:6
     public obj_structure_bookcase()
     {
-        name = "bookcase";
+        name = Tt.obj_structure_bookcase.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "bookempty";
-        desc = "A great place for storing knowledge.";
+        desc = Tt.obj_structure_bookcase__desc.Text;
         anchored = 0;
         density = 1;
         opacity = 0;
@@ -15531,7 +15532,7 @@ public partial class obj_structure_bookcase_manuals_engineering
     // tg: code/modules/library/bookcase.dm:246
     public obj_structure_bookcase_manuals_engineering()
     {
-        name = "engineering manuals bookcase";
+        name = Tt.obj_structure_bookcase_manuals_engineering.Text;
     }
 }
 
@@ -15542,7 +15543,7 @@ public partial class obj_structure_bookcase_manuals_research_and_development
     // tg: code/modules/library/bookcase.dm:257
     public obj_structure_bookcase_manuals_research_and_development()
     {
-        name = Dm.text("\\improper R&D manuals bookcase");
+        name = Tt.obj_structure_bookcase_manuals_research_and_development.Text;
     }
 }
 
@@ -15566,7 +15567,7 @@ public partial class obj_structure_bookcase_random_fiction
     // tg: code/modules/library/random_books.dm:93
     public obj_structure_bookcase_random_fiction()
     {
-        name = "bookcase (Fiction)";
+        name = Tt.obj_structure_bookcase_random_fiction.Text;
         random_category = "Fiction";
     }
 }
@@ -15578,7 +15579,7 @@ public partial class obj_structure_bookcase_random_nonfiction : obj_structure_bo
     // tg: code/modules/library/random_books.dm:104
     public obj_structure_bookcase_random_nonfiction()
     {
-        name = "bookcase (Non-Fiction)";
+        name = Tt.obj_structure_bookcase_random_nonfiction.Text;
         random_category = "Non-fiction";
     }
 }
@@ -15590,7 +15591,7 @@ public partial class obj_structure_bookcase_random_religion : obj_structure_book
     // tg: code/modules/library/random_books.dm:108
     public obj_structure_bookcase_random_religion()
     {
-        name = "bookcase (Religion)";
+        name = Tt.obj_structure_bookcase_random_religion.Text;
         random_category = "Religion";
     }
 }
@@ -15602,7 +15603,7 @@ public partial class obj_structure_bookcase_random_adult : obj_structure_bookcas
     // tg: code/modules/library/random_books.dm:112
     public obj_structure_bookcase_random_adult()
     {
-        name = "bookcase (Adult)";
+        name = Tt.obj_structure_bookcase_random_adult.Text;
         random_category = "Adult";
     }
 }
@@ -15616,7 +15617,7 @@ public partial class obj_structure_bookcase_random_reference
     // tg: code/modules/library/random_books.dm:116
     public obj_structure_bookcase_random_reference()
     {
-        name = "bookcase (Reference)";
+        name = Tt.obj_structure_bookcase_random_reference.Text;
         random_category = "Reference";
     }
 }
@@ -15628,7 +15629,7 @@ public partial class obj_structure_bookcase_random_reference_wizard
     // tg: code/modules/library/random_books.dm:128
     public obj_structure_bookcase_random_reference_wizard()
     {
-        desc = "It reeks of cheese...";
+        desc = Tt.obj_structure_bookcase_random_reference_wizard__desc.Text;
     }
 }
 
@@ -15658,8 +15659,8 @@ public partial class obj_structure_dead_ratvar
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/surface.dm:10
     public obj_structure_dead_ratvar()
     {
-        name = "hulking wreck";
-        desc = "The remains of a monstrous war machine.";
+        name = Tt.obj_structure_dead_ratvar.Text;
+        desc = Tt.obj_structure_dead_ratvar__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/dead_ratvar.dmi");
         icon_state = "dead_ratvar";
         flags_1 = 2;
@@ -15690,8 +15691,8 @@ public partial class obj_structure_lavaland_ash_walker
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/ash_walker_den.dm:4
     public obj_structure_lavaland_ash_walker()
     {
-        name = "necropolis tendril nest";
-        desc = "A vile tendril of corruption. It's surrounded by a nest of rapidly growing eggs...";
+        name = Tt.obj_structure_lavaland_ash_walker.Text;
+        desc = Tt.obj_structure_lavaland_ash_walker__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/nest.dmi");
         icon_state = "ash_walker_nest";
         move_resist = 1E+31f;
@@ -15716,8 +15717,8 @@ public partial class obj_structure_lavaland_ash_walker_fake : obj_structure_lava
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/ash_walker_den.dm:117
     public obj_structure_lavaland_ash_walker_fake()
     {
-        name = "necropolis tendril nest";
-        desc = "A vile tendril of corruption. It's surrounded by a nest of rapidly growing eggs...";
+        name = Tt.obj_structure_lavaland_ash_walker_fake.Text;
+        desc = Tt.obj_structure_lavaland_ash_walker_fake__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/nest.dmi");
         icon_state = "ash_walker_nest";
         move_resist = 1E+31f;
@@ -15744,8 +15745,8 @@ public partial class obj_structure_cursed_slot_machine
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/cursed_slot_machine.dm:3
     public obj_structure_cursed_slot_machine()
     {
-        name = "greed's slot machine";
-        desc = "High stakes, high rewards.";
+        name = Tt.obj_structure_cursed_slot_machine.Text;
+        desc = Tt.obj_structure_cursed_slot_machine__desc.Text;
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "slots";
         anchored = 1;
@@ -15760,8 +15761,8 @@ public partial class obj_structure_cursed_money
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/cursed_slot_machine.dm:101
     public obj_structure_cursed_money()
     {
-        name = "bag of money";
-        desc = "RICH! YES! YOU KNEW IT WAS WORTH IT! YOU'RE RICH! RICH! RICH!";
+        name = Tt.obj_structure_cursed_money.Text;
+        desc = Tt.obj_structure_cursed_money__desc.Text;
         icon = Dm.resource("icons/obj/storage/storage.dmi");
         icon_state = "moneybag";
         anchored = 0;
@@ -15782,8 +15783,8 @@ public partial class obj_structure_necropolis_gate
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:3
     public obj_structure_necropolis_gate()
     {
-        name = "necropolis gate";
-        desc = "A massive stone gateway.";
+        name = Tt.obj_structure_necropolis_gate.Text;
+        desc = Tt.obj_structure_necropolis_gate__desc.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "gate_full";
         flags_1 = 2;
@@ -15820,7 +15821,7 @@ public partial class obj_structure_necropolis_gate_legion_gate
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:149
     public obj_structure_necropolis_gate_legion_gate()
     {
-        desc = "A tremendous, impossibly large gateway, set into a massive tower of stone.";
+        desc = Tt.obj_structure_necropolis_gate_legion_gate__desc.Text;
         sight_blocker_distance = 2;
     }
 }
@@ -15852,8 +15853,8 @@ public partial class obj_structure_necropolis_arch
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:223
     public obj_structure_necropolis_arch()
     {
-        name = "necropolis arch";
-        desc = "A massive arch over the necropolis gate, set into a massive tower of stone.";
+        name = Tt.obj_structure_necropolis_arch.Text;
+        desc = Tt.obj_structure_necropolis_arch__desc.Text;
         icon = Dm.resource("icons/effects/160x160.dmi");
         icon_state = "arch_full";
         appearance_flags = 0;
@@ -15876,7 +15877,7 @@ public partial class obj_structure_stone_tile
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:251
     public obj_structure_stone_tile()
     {
-        name = "stone tile";
+        name = Tt.obj_structure_stone_tile.Text;
         icon = Dm.resource("icons/turf/boss_floors.dmi");
         icon_state = "pristine_tile1";
         plane = -6;
@@ -15894,7 +15895,7 @@ public partial class obj_structure_stone_tile_block : obj_structure_stone_tile
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:275
     public obj_structure_stone_tile_block()
     {
-        name = "stone block";
+        name = Tt.obj_structure_stone_tile_block.Text;
         icon_state = "pristine_block1";
         tile_key = "pristine_block";
         tile_random_sprite_max = 4;
@@ -15908,7 +15909,7 @@ public partial class obj_structure_stone_tile_block_cracked : obj_structure_ston
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:311
     public obj_structure_stone_tile_block_cracked()
     {
-        name = "cracked stone block";
+        name = Tt.obj_structure_stone_tile_block_cracked.Text;
         icon_state = "cracked_block1";
         tile_key = "cracked_block";
     }
@@ -15921,7 +15922,7 @@ public partial class obj_structure_stone_tile_block_burnt : obj_structure_stone_
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:344
     public obj_structure_stone_tile_block_burnt()
     {
-        name = "burnt stone block";
+        name = Tt.obj_structure_stone_tile_block_burnt.Text;
         icon_state = "burnt_block1";
         tile_key = "burnt_block";
     }
@@ -15934,7 +15935,7 @@ public partial class obj_structure_stone_tile_slab : obj_structure_stone_tile
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:281
     public obj_structure_stone_tile_slab()
     {
-        name = "stone slab";
+        name = Tt.obj_structure_stone_tile_slab.Text;
         icon_state = "pristine_slab1";
         tile_key = "pristine_slab";
         tile_random_sprite_max = 4;
@@ -15948,7 +15949,7 @@ public partial class obj_structure_stone_tile_slab_cracked : obj_structure_stone
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:316
     public obj_structure_stone_tile_slab_cracked()
     {
-        name = "cracked stone slab";
+        name = Tt.obj_structure_stone_tile_slab_cracked.Text;
         icon_state = "cracked_slab1";
         tile_key = "cracked_slab";
         tile_random_sprite_max = 1;
@@ -15962,7 +15963,7 @@ public partial class obj_structure_stone_tile_slab_burnt : obj_structure_stone_t
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:349
     public obj_structure_stone_tile_slab_burnt()
     {
-        name = "burnt stone slab";
+        name = Tt.obj_structure_stone_tile_slab_burnt.Text;
         icon_state = "burnt_slab1";
         tile_key = "burnt_slab";
     }
@@ -15975,7 +15976,7 @@ public partial class obj_structure_stone_tile_center : obj_structure_stone_tile
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:287
     public obj_structure_stone_tile_center()
     {
-        name = "stone center tile";
+        name = Tt.obj_structure_stone_tile_center.Text;
         icon_state = "pristine_center1";
         tile_key = "pristine_center";
         tile_random_sprite_max = 4;
@@ -15989,7 +15990,7 @@ public partial class obj_structure_stone_tile_center_cracked : obj_structure_sto
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:322
     public obj_structure_stone_tile_center_cracked()
     {
-        name = "cracked stone center tile";
+        name = Tt.obj_structure_stone_tile_center_cracked.Text;
         icon_state = "cracked_center1";
         tile_key = "cracked_center";
     }
@@ -16002,7 +16003,7 @@ public partial class obj_structure_stone_tile_center_burnt : obj_structure_stone
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:354
     public obj_structure_stone_tile_center_burnt()
     {
-        name = "burnt stone center tile";
+        name = Tt.obj_structure_stone_tile_center_burnt.Text;
         icon_state = "burnt_center1";
         tile_key = "burnt_center";
     }
@@ -16015,7 +16016,7 @@ public partial class obj_structure_stone_tile_surrounding : obj_structure_stone_
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:293
     public obj_structure_stone_tile_surrounding()
     {
-        name = "stone surrounding slab";
+        name = Tt.obj_structure_stone_tile_surrounding.Text;
         icon_state = "pristine_surrounding1";
         tile_key = "pristine_surrounding";
         tile_random_sprite_max = 2;
@@ -16029,7 +16030,7 @@ public partial class obj_structure_stone_tile_surrounding_cracked : obj_structur
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:327
     public obj_structure_stone_tile_surrounding_cracked()
     {
-        name = "cracked stone surrounding slab";
+        name = Tt.obj_structure_stone_tile_surrounding_cracked.Text;
         icon_state = "cracked_surrounding1";
         tile_key = "cracked_surrounding";
         tile_random_sprite_max = 1;
@@ -16043,7 +16044,7 @@ public partial class obj_structure_stone_tile_surrounding_burnt : obj_structure_
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:359
     public obj_structure_stone_tile_surrounding_burnt()
     {
-        name = "burnt stone surrounding slab";
+        name = Tt.obj_structure_stone_tile_surrounding_burnt.Text;
         icon_state = "burnt_surrounding1";
         tile_key = "burnt_surrounding";
     }
@@ -16056,7 +16057,7 @@ public partial class obj_structure_stone_tile_surrounding_tile : obj_structure_s
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:299
     public obj_structure_stone_tile_surrounding_tile()
     {
-        name = "stone surrounding tile";
+        name = Tt.obj_structure_stone_tile_surrounding_tile.Text;
         icon_state = "pristine_surrounding_tile1";
         tile_key = "pristine_surrounding_tile";
         tile_random_sprite_max = 2;
@@ -16070,7 +16071,7 @@ public partial class obj_structure_stone_tile_surrounding_tile_cracked : obj_str
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:333
     public obj_structure_stone_tile_surrounding_tile_cracked()
     {
-        name = "cracked stone surrounding tile";
+        name = Tt.obj_structure_stone_tile_surrounding_tile_cracked.Text;
         icon_state = "cracked_surrounding_tile1";
         tile_key = "cracked_surrounding_tile";
     }
@@ -16083,7 +16084,7 @@ public partial class obj_structure_stone_tile_surrounding_tile_burnt : obj_struc
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:364
     public obj_structure_stone_tile_surrounding_tile_burnt()
     {
-        name = "burnt stone surrounding tile";
+        name = Tt.obj_structure_stone_tile_surrounding_tile_burnt.Text;
         icon_state = "burnt_surrounding_tile1";
         tile_key = "burnt_surrounding_tile";
     }
@@ -16096,7 +16097,7 @@ public partial class obj_structure_stone_tile_cracked : obj_structure_stone_tile
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:306
     public obj_structure_stone_tile_cracked()
     {
-        name = "cracked stone tile";
+        name = Tt.obj_structure_stone_tile_cracked.Text;
         icon_state = "cracked_tile1";
         tile_key = "cracked_tile";
     }
@@ -16109,7 +16110,7 @@ public partial class obj_structure_stone_tile_burnt : obj_structure_stone_tile
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:339
     public obj_structure_stone_tile_burnt()
     {
-        name = "burnt stone tile";
+        name = Tt.obj_structure_stone_tile_burnt.Text;
         icon_state = "burnt_tile1";
         tile_key = "burnt_tile";
     }
@@ -16136,8 +16137,8 @@ public partial class obj_structure_meateor_fluff_flesh_pod
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:62
     public obj_structure_meateor_fluff_flesh_pod()
     {
-        name = "flesh pod";
-        desc = "A quivering pod of living meat. Something is pulsing inside.";
+        name = Tt.obj_structure_meateor_fluff_flesh_pod.Text;
+        desc = Tt.obj_structure_meateor_fluff_flesh_pod__desc.Text;
         icon_state = "flesh_pod";
         max_integrity = 120;
         density = 1;
@@ -16151,8 +16152,8 @@ public partial class obj_structure_meateor_fluff_flesh_pod_open
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:121
     public obj_structure_meateor_fluff_flesh_pod_open()
     {
-        name = "flesh pod";
-        desc = "A pod of living meat, this one has been hollowed out.";
+        name = Tt.obj_structure_meateor_fluff_flesh_pod_open.Text;
+        desc = Tt.obj_structure_meateor_fluff_flesh_pod_open__desc.Text;
         icon_state = "flesh_pod_open";
         max_integrity = 60;
     }
@@ -16165,8 +16166,8 @@ public partial class obj_structure_meateor_fluff_abandoned_headcrab_egg
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:132
     public obj_structure_meateor_fluff_abandoned_headcrab_egg()
     {
-        name = "meaty eggs";
-        desc = "A mass of fleshy, egg-shaped nodes.";
+        name = Tt.obj_structure_meateor_fluff_abandoned_headcrab_egg.Text;
+        desc = Tt.obj_structure_meateor_fluff_abandoned_headcrab_egg__desc.Text;
         icon_state = "eggs";
         max_integrity = 15;
     }
@@ -16179,8 +16180,8 @@ public partial class obj_structure_meateor_fluff_eyeball
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_eyeball.dm:9
     public obj_structure_meateor_fluff_eyeball()
     {
-        name = "beady eye";
-        desc = "An eyeball growing out of the ground, gross.";
+        name = Tt.obj_structure_meateor_fluff_eyeball.Text;
+        desc = Tt.obj_structure_meateor_fluff_eyeball__desc.Text;
         icon_state = "eyeball";
         max_integrity = 15;
         layer = 10015;
@@ -16200,8 +16201,8 @@ public partial class obj_structure_mining_shuttle_beacon
     // tg: code/modules/mining/aux_base.dm:333
     public obj_structure_mining_shuttle_beacon()
     {
-        name = "mining shuttle beacon";
-        desc = "A bluespace beacon calibrated to mark a landing spot for the mining shuttle when deployed near the auxiliary mining base.";
+        name = Tt.obj_structure_mining_shuttle_beacon.Text;
+        desc = Tt.obj_structure_mining_shuttle_beacon__desc.Text;
         anchored = 0;
         density = 0;
         icon = Dm.resource("icons/obj/mining.dmi");
@@ -16220,8 +16221,8 @@ public partial class obj_structure_extraction_point
     // tg: code/modules/mining/fulton.dm:302
     public obj_structure_extraction_point()
     {
-        name = "fulton recovery beacon";
-        desc = "A beacon for the fulton recovery system. Activate a pack in your hand to link it to a beacon.";
+        name = Tt.obj_structure_extraction_point.Text;
+        desc = Tt.obj_structure_extraction_point__desc.Text;
         icon = Dm.resource("icons/obj/fulton.dmi");
         icon_state = "extraction_point";
         anchored = 1;
@@ -16249,8 +16250,8 @@ public partial class obj_structure_extraction_point_networked
     // tg: code/modules/mining/fulton.dm:348
     public obj_structure_extraction_point_networked()
     {
-        name = "networked fulton recovery beacon";
-        desc = "A beacon for the fulton recovery system, capable of broadcasting its location through \"Candela\" navigation networks.";
+        name = Tt.obj_structure_extraction_point_networked.Text;
+        desc = Tt.obj_structure_extraction_point_networked__desc.Text;
         icon_state = "extraction_point_networked";
         core_type = typeof(obj_item_fulton_core_networked);
     }
@@ -16263,8 +16264,8 @@ public partial class obj_structure_minecart_rail
     // tg: code/modules/mining/mine_items.dm:531
     public obj_structure_minecart_rail()
     {
-        name = "cart rail";
-        desc = "Carries carts along the track.";
+        name = Tt.obj_structure_minecart_rail.Text;
+        desc = Tt.obj_structure_minecart_rail__desc.Text;
         icon = Dm.resource("icons/obj/track.dmi");
         icon_state = "track";
         layer = 10014;
@@ -16281,8 +16282,8 @@ public partial class obj_structure_minecart_rail_railbreak
     // tg: code/modules/mining/mine_items.dm:555
     public obj_structure_minecart_rail_railbreak()
     {
-        name = "cart rail brake";
-        desc = "Stops carts in their tracks. On the tracks. You get what I mean.";
+        name = Tt.obj_structure_minecart_rail_railbreak.Text;
+        desc = Tt.obj_structure_minecart_rail_railbreak__desc.Text;
         icon_state = "track_break";
         can_buckle = 1;
         buckle_requires_restraints = 1;
@@ -16299,8 +16300,8 @@ public partial class obj_structure_ore_box
     {
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "orebox";
-        name = "ore box";
-        desc = "A heavy wooden box, which can be filled with a lot of ores or boulders";
+        name = Tt.obj_structure_ore_box.Text;
+        desc = Tt.obj_structure_ore_box__desc.Text;
         density = 1;
         pressure_resistance = 506.625f;
     }
@@ -16324,8 +16325,8 @@ public partial class obj_structure_marker_beacon
     // tg: code/modules/mining/equipment/marker_beacons.dm:70
     public obj_structure_marker_beacon()
     {
-        name = "marker beacon";
-        desc = "A Prism-brand path illumination device. It is anchored in place and glowing steadily.";
+        name = Tt.obj_structure_marker_beacon.Text;
+        desc = Tt.obj_structure_marker_beacon__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "marker";
         layer = 2.6f;
@@ -16490,7 +16491,7 @@ public partial class obj_structure_tubes : obj_structure
     {
         icon_state = "tubes";
         icon = Dm.resource("icons/obj/mining_zones/survival_pod.dmi");
-        name = "tubes";
+        name = Tt.obj_structure_tubes.Text;
         anchored = 1;
         layer = 3.7f;
         density = 0;
@@ -16504,8 +16505,8 @@ public partial class obj_structure_candela_beacon
     // tg: code/modules/mining/equipment/candela_network/candela_beacons.dm:101
     public obj_structure_candela_beacon()
     {
-        name = "mining navigation beacon";
-        desc = "\"Candela\"-type extending mining beacon, capable of linking with nearby beacons and devices to form a satellite-free navigation network.";
+        name = Tt.obj_structure_candela_beacon.Text;
+        desc = Tt.obj_structure_candela_beacon__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "candela_deployed";
         layer = 3.2f;
@@ -16530,8 +16531,8 @@ public partial class obj_structure_thing_boss_phase_depleter
     // tg: code/modules/mob/living/basic/boss/thing/thing.dm:207
     public obj_structure_thing_boss_phase_depleter()
     {
-        name = "Molecular Accelerator";
-        desc = "Weird-ass lab equipment.";
+        name = Tt.obj_structure_thing_boss_phase_depleter.Text;
+        desc = Tt.obj_structure_thing_boss_phase_depleter__desc.Text;
         icon_state = "thingdepleter";
         anchored = 1;
         density = 1;
@@ -16550,8 +16551,8 @@ public partial class obj_structure_aggro_gate
     // tg: code/modules/mob/living/basic/boss/thing/thing.dm:297
     public obj_structure_aggro_gate()
     {
-        name = "biohazard gate";
-        desc = "A wall of solid light, only activating when a human is endangered by a biohazard, unfortunately that does little for safety as it locks you in with said biohazard. Virtually indestructible, you must evade (or kill) the threat.";
+        name = Tt.obj_structure_aggro_gate.Text;
+        desc = Tt.obj_structure_aggro_gate__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "wave2";
         resistance_flags = 99;
@@ -16572,8 +16573,8 @@ public partial class obj_structure_thing_boss_spike
     // tg: code/modules/mob/living/basic/boss/thing/thing_objects.dm:2
     public obj_structure_thing_boss_spike()
     {
-        name = "blades";
-        desc = "A sharp flurry of blades that have erupted from the ground.";
+        name = Tt.obj_structure_thing_boss_spike.Text;
+        desc = Tt.obj_structure_thing_boss_spike__desc.Text;
         icon_state = "thingspike";
         density = 0;
         anchored = 1;
@@ -16588,9 +16589,9 @@ public partial class obj_structure_guardian_beacon : obj_structure
     // tg: code/modules/mob/living/basic/guardian/guardian_types/support.dm:160
     public obj_structure_guardian_beacon()
     {
-        name = "guardian beacon";
+        name = Tt.obj_structure_guardian_beacon.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
-        desc = "A glowing zone which acts as a beacon for teleportation.";
+        desc = Tt.obj_structure_guardian_beacon__desc.Text;
         icon_state = "light_on-8";
         light_range = 1.4f;
         density = 0;
@@ -16607,8 +16608,8 @@ public partial class obj_structure_leaper_bubble
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:74
     public obj_structure_leaper_bubble()
     {
-        name = "leaper bubble";
-        desc = "A floating bubble containing leaper venom. The contents are under a surprising amount of pressure.";
+        name = Tt.obj_structure_leaper_bubble.Text;
+        desc = Tt.obj_structure_leaper_bubble__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "leaper";
         max_integrity = 10;
@@ -16623,8 +16624,8 @@ public partial class obj_structure_trader_sign
     // tg: code/modules/mob/living/basic/trader/trader_items.dm:3
     public obj_structure_trader_sign()
     {
-        name = "holographic store sign";
-        desc = "A holographic sign that promises great deals.";
+        name = Tt.obj_structure_trader_sign.Text;
+        desc = Tt.obj_structure_trader_sign__desc.Text;
         icon = Dm.resource("icons/obj/trader_signs.dmi");
         icon_state = "faceless";
         anchored = 1;
@@ -16654,8 +16655,8 @@ public partial class obj_structure_gel_cocoon
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:465
     public obj_structure_gel_cocoon()
     {
-        name = "gel cocoon";
-        desc = "It looks gross, but helpful.";
+        name = Tt.obj_structure_gel_cocoon.Text;
+        desc = Tt.obj_structure_gel_cocoon__desc.Text;
         icon = Dm.resource("icons/obj/science/vatgrowing.dmi");
         icon_state = "gel_cocoon";
         max_integrity = 50;
@@ -16669,8 +16670,8 @@ public partial class obj_structure_frost_miner_prism
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:280
     public obj_structure_frost_miner_prism()
     {
-        name = "frost miner light prism";
-        desc = "A magical crystal enhanced by a demonic presence.";
+        name = Tt.obj_structure_frost_miner_prism.Text;
+        desc = Tt.obj_structure_frost_miner_prism__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "lightprism";
         density = 0;
@@ -16693,8 +16694,8 @@ public partial class obj_structure_elite_tumor
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/elite.dm:124
     public obj_structure_elite_tumor()
     {
-        name = "pulsing tumor";
-        desc = "An odd, pulsing tumor sticking out of the ground.  You feel compelled to reach out and touch it...";
+        name = Tt.obj_structure_elite_tumor.Text;
+        desc = Tt.obj_structure_elite_tumor__desc.Text;
         armor_type = typeof(datum_armor_structure_elite_tumor);
         resistance_flags = 64;
         icon = Dm.resource("icons/obj/mining_zones/tumor.dmi");
@@ -16724,8 +16725,8 @@ public partial class obj_structure_legionnaire_bonfire
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:269
     public obj_structure_legionnaire_bonfire()
     {
-        name = "bone pile";
-        desc = "A pile of bones which seems to occasionally move a little.  It's probably a good idea to smash them.";
+        name = Tt.obj_structure_legionnaire_bonfire.Text;
+        desc = Tt.obj_structure_legionnaire_bonfire__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/legionnaire_bonfire.dmi");
         icon_state = "bonfire";
         max_integrity = 100;
@@ -16746,8 +16747,8 @@ public partial class obj_structure_ash_walker_eggshell
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:174
     public obj_structure_ash_walker_eggshell()
     {
-        name = "ash walker egg";
-        desc = "A man-sized yellow egg, spawned from some unfathomable creature. A humanoid silhouette lurks within. The egg shell looks resistant to temperature but otherwise rather brittle.";
+        name = Tt.obj_structure_ash_walker_eggshell.Text;
+        desc = Tt.obj_structure_ash_walker_eggshell__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "large_egg";
         resistance_flags = 131;
@@ -16769,8 +16770,8 @@ public partial class obj_structure_cable
     // tg: code/modules/power/cable.dm:18
     public obj_structure_cable()
     {
-        name = "power cable";
-        desc = "A flexible, superconducting insulated cable for heavy-duty power transfer.";
+        name = Tt.obj_structure_cable.Text;
+        desc = Tt.obj_structure_cable__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/layer_cable.dmi");
         icon_state = "l2-1-2-4-8-node";
         color = "#FFFF00";
@@ -16819,8 +16820,8 @@ public partial class obj_structure_cable_multilayer
     // tg: code/modules/power/cable.dm:752
     public obj_structure_cable_multilayer()
     {
-        name = "multilayer cable hub";
-        desc = "A flexible, superconducting insulated multilayer hub for heavy-duty multilayer power transfer.";
+        name = Tt.obj_structure_cable_multilayer.Text;
+        desc = Tt.obj_structure_cable_multilayer__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/structures.dmi");
         icon_state = "cable_bridge";
         cable_layer = 2;
@@ -16869,8 +16870,8 @@ public partial class obj_structure_cable_multilayer_multiz
     // tg: code/modules/power/multiz.dm:2
     public obj_structure_cable_multilayer_multiz()
     {
-        name = "multi z layer cable hub";
-        desc = "A flexible, superconducting insulated multi Z layer hub for heavy-duty multi Z power transfer.";
+        name = Tt.obj_structure_cable_multilayer_multiz.Text;
+        desc = Tt.obj_structure_cable_multilayer_multiz__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/structures.dmi");
         icon_state = "cablerelay-on";
         cable_layer = 7;
@@ -16884,8 +16885,8 @@ public partial class obj_structure_energy_net
     // tg: code/modules/mod/modules/modules_ninja.dm:909
     public obj_structure_energy_net()
     {
-        name = "energy net";
-        desc = "It's a net made of green energy.";
+        name = Tt.obj_structure_energy_net.Text;
+        desc = Tt.obj_structure_energy_net__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "energynet";
         density = 1;
@@ -16913,8 +16914,8 @@ public partial class obj_structure_chrono_field
     // tg: code/modules/mod/modules/modules_timeline.dm:313
     public obj_structure_chrono_field()
     {
-        name = "eradication field";
-        desc = "An aura of time-bluespace energy.";
+        name = Tt.obj_structure_chrono_field.Text;
+        desc = Tt.obj_structure_chrono_field__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "chronofield";
         density = 0;
@@ -16938,8 +16939,8 @@ public partial class obj_structure_desk_bell
     // tg: code/modules/paperwork/desk_bell.dm:4
     public obj_structure_desk_bell()
     {
-        name = "desk bell";
-        desc = "The cornerstone of any customer service job. You feel an unending urge to ring it.";
+        name = Tt.obj_structure_desk_bell.Text;
+        desc = Tt.obj_structure_desk_bell__desc.Text;
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "desk_bell";
         layer = 3;
@@ -16965,7 +16966,7 @@ public partial class obj_structure_desk_bell_speed_demon : obj_structure_desk_be
     // tg: code/modules/paperwork/desk_bell.dm:126
     public obj_structure_desk_bell_speed_demon()
     {
-        desc = "The cornerstone of any customer service job. This one's been modified for hyper-performance.";
+        desc = Tt.obj_structure_desk_bell_speed_demon__desc.Text;
         ring_cooldown_length = 0;
     }
 }
@@ -16977,8 +16978,8 @@ public partial class obj_structure_filingcabinet
     // tg: code/modules/paperwork/filingcabinet.dm:14
     public obj_structure_filingcabinet()
     {
-        name = "filing cabinet";
-        desc = "A large cabinet with drawers.";
+        name = Tt.obj_structure_filingcabinet.Text;
+        desc = Tt.obj_structure_filingcabinet__desc.Text;
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "filingcabinet";
         density = 1;
@@ -17000,7 +17001,7 @@ public partial class obj_structure_filingcabinet_chestdrawer : obj_structure_fil
     // tg: code/modules/paperwork/filingcabinet.dm:23
     public obj_structure_filingcabinet_chestdrawer()
     {
-        name = "chest drawer";
+        name = Tt.obj_structure_filingcabinet_chestdrawer.Text;
         icon_state = "chestdrawer";
     }
 }
@@ -17012,8 +17013,8 @@ public partial class obj_structure_filingcabinet_chestdrawer_wheeled : obj_struc
     // tg: code/modules/paperwork/filingcabinet.dm:27
     public obj_structure_filingcabinet_chestdrawer_wheeled()
     {
-        name = "rolling chest drawer";
-        desc = "A small cabinet with drawers. This one has wheels!";
+        name = Tt.obj_structure_filingcabinet_chestdrawer_wheeled.Text;
+        desc = Tt.obj_structure_filingcabinet_chestdrawer_wheeled__desc.Text;
         anchored = 0;
     }
 }
@@ -17065,8 +17066,8 @@ public partial class obj_structure_floodlight_frame
     // tg: code/modules/power/floodlight.dm:8
     public obj_structure_floodlight_frame()
     {
-        name = "floodlight frame";
-        desc = "A metal frame that requires wiring and a light tube to become a flood light.";
+        name = Tt.obj_structure_floodlight_frame.Text;
+        desc = Tt.obj_structure_floodlight_frame__desc.Text;
         max_integrity = 100;
         icon = Dm.resource("icons/obj/lighting.dmi");
         icon_state = "floodlight_c1";
@@ -17088,8 +17089,8 @@ public partial class obj_structure_floodlight_frame_completed : obj_structure_fl
     // tg: code/modules/power/floodlight.dm:130
     public obj_structure_floodlight_frame_completed()
     {
-        name = "floodlight frame";
-        desc = "A bare metal frame that looks like a floodlight. Requires a light tube to complete.";
+        name = Tt.obj_structure_floodlight_frame_completed.Text;
+        desc = Tt.obj_structure_floodlight_frame_completed__desc.Text;
         icon_state = "floodlight_c3";
         state = 1;
     }
@@ -17107,8 +17108,8 @@ public partial class obj_structure_pipe_cleaner
     // tg: code/modules/power/pipecleaners.dm:27
     public obj_structure_pipe_cleaner()
     {
-        name = "pipe cleaner";
-        desc = "A bendable piece of wire covered in fuzz. Fun for arts and crafts!";
+        name = Tt.obj_structure_pipe_cleaner.Text;
+        desc = Tt.obj_structure_pipe_cleaner__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/pipe_cleaner.dmi");
         icon_state = "0-1";
         layer = 10010;
@@ -17233,7 +17234,7 @@ public partial class obj_structure_light_construct_small : obj_structure_light_c
     // tg: code/modules/power/lighting/light_construct.dm:189
     public obj_structure_light_construct_small()
     {
-        name = "small light fixture frame";
+        name = Tt.obj_structure_light_construct_small.Text;
         icon_state = "bulb-construct-stage1";
         fixture_type = "bulb";
         sheets_refunded = 1;
@@ -17306,7 +17307,7 @@ public partial class obj_structure_light_construct_floor
     // tg: code/modules/power/lighting/light_construct.dm:195
     public obj_structure_light_construct_floor()
     {
-        name = "floor light fixture frame";
+        name = Tt.obj_structure_light_construct_floor.Text;
         icon_state = "floor-construct-stage1";
         fixture_type = "floor";
         sheets_refunded = 1;
@@ -17392,8 +17393,8 @@ public partial class obj_structure_reagent_dispensers
     // tg: code/modules/reagents/reagent_dispenser.dm:5
     public obj_structure_reagent_dispensers()
     {
-        name = "Dispenser";
-        desc = "...";
+        name = Tt.obj_structure_reagent_dispensers.Text;
+        desc = Tt.obj_structure_reagent_dispensers__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical_tanks.dmi");
         icon_state = "water";
         abstract_type = typeof(obj_structure_reagent_dispensers);
@@ -17411,8 +17412,8 @@ public partial class obj_structure_reagent_dispensers_watertank : obj_structure_
     // tg: code/modules/reagents/reagent_dispenser.dm:234
     public obj_structure_reagent_dispensers_watertank()
     {
-        name = "water tank";
-        desc = "A water tank.";
+        name = Tt.obj_structure_reagent_dispensers_watertank.Text;
+        desc = Tt.obj_structure_reagent_dispensers_watertank__desc.Text;
         icon_state = "water";
         openable = 1;
         climbable = 1;
@@ -17426,8 +17427,8 @@ public partial class obj_structure_reagent_dispensers_watertank_high : obj_struc
     // tg: code/modules/reagents/reagent_dispenser.dm:241
     public obj_structure_reagent_dispensers_watertank_high()
     {
-        name = "high-capacity water tank";
-        desc = "A highly pressurized water tank made to hold gargantuan amounts of water.";
+        name = Tt.obj_structure_reagent_dispensers_watertank_high.Text;
+        desc = Tt.obj_structure_reagent_dispensers_watertank_high__desc.Text;
         icon_state = "water_high";
         tank_volume = 100000;
     }
@@ -17440,8 +17441,8 @@ public partial class obj_structure_reagent_dispensers_foamtank : obj_structure_r
     // tg: code/modules/reagents/reagent_dispenser.dm:247
     public obj_structure_reagent_dispensers_foamtank()
     {
-        name = "firefighting foam tank";
-        desc = "A tank full of firefighting foam.";
+        name = Tt.obj_structure_reagent_dispensers_foamtank.Text;
+        desc = Tt.obj_structure_reagent_dispensers_foamtank__desc.Text;
         icon_state = "foam";
         reagent_id = typeof(datum_reagent_firefighting_foam);
         tank_volume = 500;
@@ -17456,8 +17457,8 @@ public partial class obj_structure_reagent_dispensers_fueltank
     // tg: code/modules/reagents/reagent_dispenser.dm:256
     public obj_structure_reagent_dispensers_fueltank()
     {
-        name = "fuel tank";
-        desc = "A tank full of industrial welding fuel. Do not consume.";
+        name = Tt.obj_structure_reagent_dispensers_fueltank.Text;
+        desc = Tt.obj_structure_reagent_dispensers_fueltank__desc.Text;
         icon_state = "fuel";
         reagent_id = typeof(datum_reagent_fuel);
         openable = 1;
@@ -17473,8 +17474,8 @@ public partial class obj_structure_reagent_dispensers_fueltank_large : obj_struc
     // tg: code/modules/reagents/reagent_dispenser.dm:328
     public obj_structure_reagent_dispensers_fueltank_large()
     {
-        name = "high capacity fuel tank";
-        desc = "A tank full of a high quantity of welding fuel. Keep away from open flames.";
+        name = Tt.obj_structure_reagent_dispensers_fueltank_large.Text;
+        desc = Tt.obj_structure_reagent_dispensers_fueltank_large__desc.Text;
         icon_state = "fuel_high";
         tank_volume = 5000;
     }
@@ -17500,8 +17501,8 @@ public partial class obj_structure_reagent_dispensers_wall_peppertank
     // tg: code/modules/reagents/reagent_dispenser.dm:340
     public obj_structure_reagent_dispensers_wall_peppertank()
     {
-        name = "pepper spray refiller";
-        desc = "Contains condensed capsaicin for use in law \"enforcement.\"";
+        name = Tt.obj_structure_reagent_dispensers_wall_peppertank.Text;
+        desc = Tt.obj_structure_reagent_dispensers_wall_peppertank__desc.Text;
         icon_state = "pepper";
         reagent_id = typeof(datum_reagent_consumable_condensedcapsaicin);
     }
@@ -17573,8 +17574,8 @@ public partial class obj_structure_reagent_dispensers_wall_virusfood
     // tg: code/modules/reagents/reagent_dispenser.dm:659
     public obj_structure_reagent_dispensers_wall_virusfood()
     {
-        name = "virus food dispenser";
-        desc = "A dispenser of low-potency virus mutagenic.";
+        name = Tt.obj_structure_reagent_dispensers_wall_virusfood.Text;
+        desc = Tt.obj_structure_reagent_dispensers_wall_virusfood__desc.Text;
         icon_state = "virus_food";
         reagent_id = typeof(datum_reagent_consumable_virus_food);
     }
@@ -17650,8 +17651,8 @@ public partial class obj_structure_reagent_dispensers_water_cooler
     // tg: code/modules/reagents/reagent_dispenser.dm:355
     public obj_structure_reagent_dispensers_water_cooler()
     {
-        name = "water cooler";
-        desc = "A machine that cools and dispenses liquids to drink. The 'hot' handle doesn't seem to do anything.";
+        name = Tt.obj_structure_reagent_dispensers_water_cooler.Text;
+        desc = Tt.obj_structure_reagent_dispensers_water_cooler__desc.Text;
         icon_state = "water_cooler";
         anchored = 1;
         reagent_flags = 40;
@@ -17700,8 +17701,8 @@ public partial class obj_structure_reagent_dispensers_water_cooler_punch_cooler 
     // tg: code/modules/reagents/reagent_dispenser.dm:584
     public obj_structure_reagent_dispensers_water_cooler_punch_cooler()
     {
-        name = "punch cooler";
-        desc = "A machine that dispenses fruit punch to drink. This juice is unbearably sweet, and can only be safely consumed in the presence of a liquid cooler. Engage with caution.";
+        name = Tt.obj_structure_reagent_dispensers_water_cooler_punch_cooler.Text;
+        desc = Tt.obj_structure_reagent_dispensers_water_cooler_punch_cooler__desc.Text;
         reagent_id = typeof(datum_reagent_consumable_fruit_punch);
     }
 }
@@ -17715,8 +17716,8 @@ public partial class obj_structure_reagent_dispensers_keg
     // tg: code/modules/reagents/reagent_dispenser.dm:589
     public obj_structure_reagent_dispensers_keg()
     {
-        name = "keg";
-        desc = "A keg, usually filled with some low-grade, Nanotrasen brewed alcoholic drink.";
+        name = Tt.obj_structure_reagent_dispensers_keg.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg__desc.Text;
         icon_state = "keg";
         openable = 1;
     }
@@ -17729,8 +17730,8 @@ public partial class obj_structure_reagent_dispensers_keg_beer : obj_structure_r
     // tg: code/modules/reagents/reagent_dispenser.dm:610
     public obj_structure_reagent_dispensers_keg_beer()
     {
-        name = "beer keg";
-        desc = "Beer is liquid bread, it's good for you...";
+        name = Tt.obj_structure_reagent_dispensers_keg_beer.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg_beer__desc.Text;
         keg_print = "keg_beer";
         reagent_id = typeof(datum_reagent_consumable_ethanol_beer);
     }
@@ -17743,8 +17744,8 @@ public partial class obj_structure_reagent_dispensers_keg_whiskey : obj_structur
     // tg: code/modules/reagents/reagent_dispenser.dm:616
     public obj_structure_reagent_dispensers_keg_whiskey()
     {
-        name = "irish whiskey keg";
-        desc = "<i>Too much of anything is bad, but too much good whiskey is barely enough.\"</i> - Mark Twain";
+        name = Tt.obj_structure_reagent_dispensers_keg_whiskey.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg_whiskey__desc.Text;
         keg_print = "keg_irish";
         reagent_id = typeof(datum_reagent_consumable_ethanol_whiskey);
     }
@@ -17757,8 +17758,8 @@ public partial class obj_structure_reagent_dispensers_keg_rum : obj_structure_re
     // tg: code/modules/reagents/reagent_dispenser.dm:622
     public obj_structure_reagent_dispensers_keg_rum()
     {
-        name = "rum keg";
-        desc = "A keg of not just any rum, oh no. It's the famous Captain Pete's Spiced Rum. It's GRIFF in a bottle... or keg, dare I say.";
+        name = Tt.obj_structure_reagent_dispensers_keg_rum.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg_rum__desc.Text;
         keg_print = "keg_pirate";
         reagent_id = typeof(datum_reagent_consumable_ethanol_rum_aged);
     }
@@ -17771,8 +17772,8 @@ public partial class obj_structure_reagent_dispensers_keg_gold : obj_structure_r
     // tg: code/modules/reagents/reagent_dispenser.dm:628
     public obj_structure_reagent_dispensers_keg_gold()
     {
-        name = "gold keg";
-        desc = "A gaudy, gold-coated keg. It's easy to assume that whatever is inside it must be quite valuable indeed.";
+        name = Tt.obj_structure_reagent_dispensers_keg_gold.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg_gold__desc.Text;
         icon_state = "keg_gold";
     }
 }
@@ -17784,8 +17785,8 @@ public partial class obj_structure_reagent_dispensers_keg_gold_rum : obj_structu
     // tg: code/modules/reagents/reagent_dispenser.dm:633
     public obj_structure_reagent_dispensers_keg_gold_rum()
     {
-        name = "vintage rum keg";
-        desc = "A keg of Captain Pete's Spiced Rum from over half a century ago. Old recipe, strong and authentic flavor, y'aaarrrr...";
+        name = Tt.obj_structure_reagent_dispensers_keg_gold_rum.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg_gold_rum__desc.Text;
         keg_print = "keg_pirate";
         reagent_id = typeof(datum_reagent_consumable_ethanol_rum_aged);
     }
@@ -17798,8 +17799,8 @@ public partial class obj_structure_reagent_dispensers_keg_gold_irish
     // tg: code/modules/reagents/reagent_dispenser.dm:639
     public obj_structure_reagent_dispensers_keg_gold_irish()
     {
-        name = "special irish drink keg";
-        desc = "A keg full of a cocktail drink made from imported irish whiskey.";
+        name = Tt.obj_structure_reagent_dispensers_keg_gold_irish.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg_gold_irish__desc.Text;
         keg_print = "keg_irish";
     }
 }
@@ -17811,8 +17812,8 @@ public partial class obj_structure_reagent_dispensers_keg_gold_trappist : obj_st
     // tg: code/modules/reagents/reagent_dispenser.dm:653
     public obj_structure_reagent_dispensers_keg_gold_trappist()
     {
-        name = "trappist beer keg";
-        desc = "A keg of <i>Mont de Requin Trappistes Bleu</i>. A beer normally brewed under guidelines so strict that there are only a handful of two of certified trappist beer breweries, none in the Spinward Sector.";
+        name = Tt.obj_structure_reagent_dispensers_keg_gold_trappist.Text;
+        desc = Tt.obj_structure_reagent_dispensers_keg_gold_trappist__desc.Text;
         keg_print = "keg_beer";
         reagent_id = typeof(datum_reagent_consumable_ethanol_trappist);
     }
@@ -17825,8 +17826,8 @@ public partial class obj_structure_reagent_dispensers_cooking_oil : obj_structur
     // tg: code/modules/reagents/reagent_dispenser.dm:672
     public obj_structure_reagent_dispensers_cooking_oil()
     {
-        name = "vat of cooking oil";
-        desc = "A huge metal vat with a tap on the front. Filled with cooking oil for use in frying food.";
+        name = Tt.obj_structure_reagent_dispensers_cooking_oil.Text;
+        desc = Tt.obj_structure_reagent_dispensers_cooking_oil__desc.Text;
         icon_state = "vat";
         reagent_id = typeof(datum_reagent_consumable_nutriment_fat_oil);
         openable = 1;
@@ -17840,8 +17841,8 @@ public partial class obj_structure_reagent_dispensers_servingdish
     // tg: code/modules/reagents/reagent_dispenser.dm:679
     public obj_structure_reagent_dispensers_servingdish()
     {
-        name = "serving dish";
-        desc = "A dish full of food slop for your bowl.";
+        name = Tt.obj_structure_reagent_dispensers_servingdish.Text;
+        desc = Tt.obj_structure_reagent_dispensers_servingdish__desc.Text;
         icon = Dm.resource("icons/obj/service/kitchen.dmi");
         icon_state = "serving";
         reagent_id = typeof(datum_reagent_consumable_nutraslop);
@@ -17867,10 +17868,10 @@ public partial class obj_structure_reagent_dispensers_plumbed
     // tg: code/modules/reagents/reagent_dispenser.dm:695
     public obj_structure_reagent_dispensers_plumbed()
     {
-        name = "stationary water tank";
+        name = Tt.obj_structure_reagent_dispensers_plumbed.Text;
         anchored = 1;
         icon_state = "water_stationary";
-        desc = "A stationary, plumbed, water tank.";
+        desc = Tt.obj_structure_reagent_dispensers_plumbed__desc.Text;
         can_be_tanked = 0;
     }
 }
@@ -17882,7 +17883,7 @@ public partial class obj_structure_reagent_dispensers_plumbed_storage
     // tg: code/modules/reagents/reagent_dispenser.dm:711
     public obj_structure_reagent_dispensers_plumbed_storage()
     {
-        name = "stationary storage tank";
+        name = Tt.obj_structure_reagent_dispensers_plumbed_storage.Text;
         icon_state = "tank_stationary";
         reagent_id = null;
     }
@@ -17895,9 +17896,9 @@ public partial class obj_structure_reagent_dispensers_plumbed_fuel : obj_structu
     // tg: code/modules/reagents/reagent_dispenser.dm:733
     public obj_structure_reagent_dispensers_plumbed_fuel()
     {
-        name = "stationary fuel tank";
+        name = Tt.obj_structure_reagent_dispensers_plumbed_fuel.Text;
         icon_state = "fuel_stationary";
-        desc = "A stationary, plumbed, fuel tank.";
+        desc = Tt.obj_structure_reagent_dispensers_plumbed_fuel__desc.Text;
         reagent_id = typeof(datum_reagent_fuel);
         accepts_rig = 1;
     }
@@ -17928,8 +17929,8 @@ public partial class obj_structure_chem_separator
     // tg: code/modules/reagents/chemistry/machinery/chem_separator.dm:5
     public obj_structure_chem_separator()
     {
-        name = "distillation apparatus";
-        desc = "A device that performs chemical separation by distillation.";
+        name = Tt.obj_structure_chem_separator.Text;
+        desc = Tt.obj_structure_chem_separator__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "separator";
         light_power = 1;
@@ -17953,8 +17954,8 @@ public partial class obj_structure_disposalconstruct
     // tg: code/modules/recycling/disposal/construction.dm:5
     public obj_structure_disposalconstruct()
     {
-        name = "disposal pipe segment";
-        desc = "A huge pipe segment used for constructing disposal systems.";
+        name = Tt.obj_structure_disposalconstruct.Text;
+        desc = Tt.obj_structure_disposalconstruct__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/disposal.dmi");
         icon_state = "conpipe";
         anchored = 0;
@@ -17999,8 +18000,8 @@ public partial class obj_structure_disposalpipe
     // tg: code/modules/recycling/disposal/pipe.dm:4
     public obj_structure_disposalpipe()
     {
-        name = "disposal pipe";
-        desc = "An underfloor disposal pipe.";
+        name = Tt.obj_structure_disposalpipe.Text;
+        desc = Tt.obj_structure_disposalpipe__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/disposal.dmi");
         anchored = 1;
         density = 0;
@@ -18036,7 +18037,7 @@ public partial class obj_structure_disposalpipe_trunk_multiz
     // tg: code/modules/recycling/disposal/multiz.dm:6
     public obj_structure_disposalpipe_trunk_multiz()
     {
-        name = "Disposal trunk that goes up";
+        name = Tt.obj_structure_disposalpipe_trunk_multiz.Text;
         icon_state = "pipe-up";
     }
 }
@@ -18048,7 +18049,7 @@ public partial class obj_structure_disposalpipe_trunk_multiz_down : obj_structur
     // tg: code/modules/recycling/disposal/multiz.dm:11
     public obj_structure_disposalpipe_trunk_multiz_down()
     {
-        name = "Disposal trunk that goes down";
+        name = Tt.obj_structure_disposalpipe_trunk_multiz_down.Text;
         icon_state = "pipe-down";
         multiz_dir = 2;
     }
@@ -18112,7 +18113,7 @@ public partial class obj_structure_disposalpipe_broken : obj_structure_disposalp
     // tg: code/modules/recycling/disposal/pipe.dm:314
     public obj_structure_disposalpipe_broken()
     {
-        desc = "A broken piece of disposal pipe.";
+        desc = Tt.obj_structure_disposalpipe_broken__desc.Text;
         icon_state = "pipe-b";
         initialize_dirs = 8;
         spawn_pipe = 0;
@@ -18155,8 +18156,8 @@ public partial class obj_structure_disposalpipe_sorting
     // tg: code/modules/recycling/disposal/pipe_sorting.dm:4
     public obj_structure_disposalpipe_sorting()
     {
-        name = "sorting disposal pipe";
-        desc = "An underfloor disposal pipe with a sorting mechanism.";
+        name = Tt.obj_structure_disposalpipe_sorting.Text;
+        desc = Tt.obj_structure_disposalpipe_sorting__desc.Text;
         icon_state = "pipe-j1s";
         initialize_dirs = 6;
     }
@@ -18203,7 +18204,7 @@ public partial class obj_structure_disposalpipe_sorting_wrap
     // tg: code/modules/recycling/disposal/pipe_sorting.dm:82
     public obj_structure_disposalpipe_sorting_wrap()
     {
-        desc = "An underfloor disposal pipe which sorts wrapped and unwrapped objects.";
+        desc = Tt.obj_structure_disposalpipe_sorting_wrap__desc.Text;
         flip_type = typeof(obj_structure_disposalpipe_sorting_wrap_flip);
         initialize_dirs = 6;
     }
@@ -18237,8 +18238,8 @@ public partial class obj_structure_disposaloutlet
     // tg: code/modules/recycling/disposal/outlet.dm:17
     public obj_structure_disposaloutlet()
     {
-        name = "disposal outlet";
-        desc = "An outlet for the pneumatic disposal system.";
+        name = Tt.obj_structure_disposaloutlet.Text;
+        desc = Tt.obj_structure_disposaloutlet__desc.Text;
         icon = Dm.resource("icons/obj/pipes_n_cables/disposal.dmi");
         icon_state = "outlet";
         density = 1;
@@ -18256,8 +18257,8 @@ public partial class obj_structure_altar
     // tg: code/modules/religion/religion_structures.dm:2
     public obj_structure_altar()
     {
-        name = Dm.text("\\improper Altar");
-        desc = "A religious structure. You could lie on it if you wanted to.";
+        name = Tt.obj_structure_altar.Text;
+        desc = Tt.obj_structure_altar__desc.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "convertaltar";
         density = 1;
@@ -18278,8 +18279,8 @@ public partial class obj_structure_altar_of_gods
     // tg: code/modules/religion/religion_structures.dm:48
     public obj_structure_altar_of_gods()
     {
-        name = Dm.text("\\improper Altar of the Gods");
-        desc = "An altar which allows the head of the church to choose a sect of religious teachings as well as provide sacrifices to earn favor.";
+        name = Tt.obj_structure_altar_of_gods.Text;
+        desc = Tt.obj_structure_altar_of_gods__desc.Text;
     }
 }
 
@@ -18290,8 +18291,8 @@ public partial class obj_structure_light_prism
     // tg: code/modules/research/xenobiology/crossbreeding/_clothing.dm:50
     public obj_structure_light_prism()
     {
-        name = "light prism";
-        desc = "A shining crystal of semi-solid light. Looks fragile.";
+        name = Tt.obj_structure_light_prism.Text;
+        desc = Tt.obj_structure_light_prism__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "lightprism";
         density = 0;
@@ -18307,8 +18308,8 @@ public partial class obj_structure_ice_stasis
     // tg: code/modules/research/xenobiology/crossbreeding/_misc.dm:127
     public obj_structure_ice_stasis()
     {
-        name = "ice block";
-        desc = "A massive block of ice. You can see something vaguely humanoid inside.";
+        name = Tt.obj_structure_ice_stasis.Text;
+        desc = Tt.obj_structure_ice_stasis__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "frozen";
         density = 1;
@@ -18326,8 +18327,8 @@ public partial class obj_structure_microscope
     // tg: code/modules/research/xenobiology/vatgrowing/microscope.dm:2
     public obj_structure_microscope()
     {
-        name = "Microscope";
-        desc = "A simple microscope, allowing you to examine micro-organisms.";
+        name = Tt.obj_structure_microscope.Text;
+        desc = Tt.obj_structure_microscope__desc.Text;
         icon = Dm.resource("icons/obj/science/vatgrowing.dmi");
         icon_state = "microscope";
     }
@@ -18360,7 +18361,7 @@ public partial class obj_structure_filler
     // tg: code/modules/station_goals/bsa.dm:265
     public obj_structure_filler()
     {
-        name = "big machinery part";
+        name = Tt.obj_structure_filler.Text;
         density = 1;
         anchored = 1;
         invisibility = 101;
@@ -18378,8 +18379,8 @@ public partial class obj_structure_ethereal_crystal
     // tg: code/modules/surgery/organs/internal/heart/heart_ethereal.dm:166
     public obj_structure_ethereal_crystal()
     {
-        name = "ethereal resurrection crystal";
-        desc = "It seems to contain the corpse of an ethereal mending its wounds.";
+        name = Tt.obj_structure_ethereal_crystal.Text;
+        desc = Tt.obj_structure_ethereal_crystal__desc.Text;
         icon = Dm.resource("icons/mob/effects/ethereal_crystal.dmi");
         icon_state = "ethereal_crystal";
         damage_deflection = 0;
@@ -18420,8 +18421,8 @@ public partial class obj_structure_transport_linear
     // tg: code/modules/transport/transport_module.dm:6
     public obj_structure_transport_linear()
     {
-        name = "linear transport module";
-        desc = "A lightweight lift platform. It moves.";
+        name = Tt.obj_structure_transport_linear.Text;
+        desc = Tt.obj_structure_transport_linear__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/catwalk.dmi");
         icon_state = "catwalk-0";
         base_icon_state = "catwalk";
@@ -18477,8 +18478,8 @@ public partial class obj_structure_transport_linear_debug
     // tg: code/modules/transport/transport_module.dm:805
     public obj_structure_transport_linear_debug()
     {
-        name = "transport platform";
-        desc = "A lightweight platform. It moves in any direction, except up and down.";
+        name = Tt.obj_structure_transport_linear_debug.Text;
+        desc = Tt.obj_structure_transport_linear_debug__desc.Text;
         color = "#5286b9ff";
         transport_id = "icts_debug";
         radial_travel = 1;
@@ -18494,8 +18495,8 @@ public partial class obj_structure_transport_linear_tram
     // tg: code/modules/transport/transport_module.dm:866
     public obj_structure_transport_linear_tram()
     {
-        name = "tram subfloor";
-        desc = "The subfloor lattice of the tram. You can build a tram wall frame by using <b>titanium sheets,</b> or place down <b>thermoplastic tram floor tiles.</b>";
+        name = Tt.obj_structure_transport_linear_tram.Text;
+        desc = Tt.obj_structure_transport_linear_tram__desc.Text;
         icon = Dm.resource("icons/obj/tram/tram_structure.dmi");
         icon_state = "subfloor";
         base_icon_state = null;
@@ -18581,8 +18582,8 @@ public partial class obj_structure_thermoplastic
     // tg: code/modules/transport/tram/tram_floors.dm:182
     public obj_structure_thermoplastic()
     {
-        name = "tram floor";
-        desc = "A lightweight thermoplastic flooring.";
+        name = Tt.obj_structure_thermoplastic.Text;
+        desc = Tt.obj_structure_thermoplastic__desc.Text;
         icon = Dm.resource("icons/turf/tram.dmi");
         icon_state = "tram_dark";
         base_icon_state = "tram_dark";
@@ -18635,8 +18636,8 @@ public partial class obj_structure_tram
     // tg: code/modules/transport/tram/tram_structures.dm:23
     public obj_structure_tram()
     {
-        name = "tram wall";
-        desc = "A lightweight titanium composite structure with titanium silicate panels.";
+        name = Tt.obj_structure_tram.Text;
+        desc = Tt.obj_structure_tram__desc.Text;
         icon = Dm.resource("icons/obj/tram/tram_structure.dmi");
         icon_state = "tram-part-0";
         base_icon_state = "tram-part";
@@ -18680,8 +18681,8 @@ public partial class obj_structure_tram_alt_titanium : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:240
     public obj_structure_tram_alt_titanium()
     {
-        name = "solid tram";
-        desc = "A lightweight titanium composite structure. There is further solid plating where the panels usually attach to the frame.";
+        name = Tt.obj_structure_tram_alt_titanium.Text;
+        desc = Tt.obj_structure_tram_alt_titanium__desc.Text;
         icon = Dm.resource("icons/turf/walls/shuttle_wall.dmi");
         icon_state = "shuttle_wall-0";
         base_icon_state = "shuttle_wall";
@@ -18700,8 +18701,8 @@ public partial class obj_structure_tram_alt_plastitanium : obj_structure_tram_al
     // tg: code/modules/transport/tram/tram_structures.dm:252
     public obj_structure_tram_alt_plastitanium()
     {
-        name = "reinforced tram";
-        desc = "An evil tram of plasma and titanium.";
+        name = Tt.obj_structure_tram_alt_plastitanium.Text;
+        desc = Tt.obj_structure_tram_alt_plastitanium__desc.Text;
         icon = Dm.resource("icons/turf/walls/plastitanium_wall.dmi");
         icon_state = "plastitanium_wall-0";
         base_icon_state = "plastitanium_wall";
@@ -18720,8 +18721,8 @@ public partial class obj_structure_tram_alt_gold : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:264
     public obj_structure_tram_alt_gold()
     {
-        name = "gold tram";
-        desc = "A solid gold tram. Swag!";
+        name = Tt.obj_structure_tram_alt_gold.Text;
+        desc = Tt.obj_structure_tram_alt_gold__desc.Text;
         icon = Dm.resource("icons/turf/walls/gold_wall.dmi");
         icon_state = "gold_wall-0";
         base_icon_state = "gold_wall";
@@ -18747,8 +18748,8 @@ public partial class obj_structure_tram_alt_silver : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:277
     public obj_structure_tram_alt_silver()
     {
-        name = "silver tram";
-        desc = "A solid silver tram. Shiny!";
+        name = Tt.obj_structure_tram_alt_silver.Text;
+        desc = Tt.obj_structure_tram_alt_silver__desc.Text;
         icon = Dm.resource("icons/turf/walls/silver_wall.dmi");
         icon_state = "silver_wall-0";
         base_icon_state = "silver_wall";
@@ -18774,8 +18775,8 @@ public partial class obj_structure_tram_alt_diamond : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:290
     public obj_structure_tram_alt_diamond()
     {
-        name = "diamond tram";
-        desc = "A composite structure with diamond-plated panels. Looks awfully sharp...";
+        name = Tt.obj_structure_tram_alt_diamond.Text;
+        desc = Tt.obj_structure_tram_alt_diamond__desc.Text;
         icon = Dm.resource("icons/turf/walls/diamond_wall.dmi");
         icon_state = "diamond_wall-0";
         base_icon_state = "diamond_wall";
@@ -18803,8 +18804,8 @@ public partial class obj_structure_tram_alt_bananium : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:305
     public obj_structure_tram_alt_bananium()
     {
-        name = "bananium tram";
-        desc = "A composite structure with bananium plating. Honk!";
+        name = Tt.obj_structure_tram_alt_bananium.Text;
+        desc = Tt.obj_structure_tram_alt_bananium__desc.Text;
         icon = Dm.resource("icons/turf/walls/bananium_wall.dmi");
         icon_state = "bananium_wall-0";
         base_icon_state = "bananium_wall";
@@ -18830,8 +18831,8 @@ public partial class obj_structure_tram_alt_sandstone : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:318
     public obj_structure_tram_alt_sandstone()
     {
-        name = "sandstone tram";
-        desc = "A composite structure with sandstone plating. Rough.";
+        name = Tt.obj_structure_tram_alt_sandstone.Text;
+        desc = Tt.obj_structure_tram_alt_sandstone__desc.Text;
         icon = Dm.resource("icons/turf/walls/sandstone_wall.dmi");
         icon_state = "sandstone_wall-0";
         base_icon_state = "sandstone_wall";
@@ -18862,8 +18863,8 @@ public partial class obj_structure_tram_alt_uranium
     public obj_structure_tram_alt_uranium()
     {
         article = "a";
-        name = "uranium tram";
-        desc = "A composite structure with uranium plating. This is probably a bad idea.";
+        name = Tt.obj_structure_tram_alt_uranium.Text;
+        desc = Tt.obj_structure_tram_alt_uranium__desc.Text;
         icon = Dm.resource("icons/turf/walls/uranium_wall.dmi");
         icon_state = "uranium_wall-0";
         base_icon_state = "uranium_wall";
@@ -18889,8 +18890,8 @@ public partial class obj_structure_tram_alt_plasma : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:378
     public obj_structure_tram_alt_plasma()
     {
-        name = "plasma tram";
-        desc = "A composite structure with plasma plating. This is definitely a bad idea.";
+        name = Tt.obj_structure_tram_alt_plasma.Text;
+        desc = Tt.obj_structure_tram_alt_plasma__desc.Text;
         icon = Dm.resource("icons/turf/walls/plasma_wall.dmi");
         icon_state = "plasma_wall-0";
         base_icon_state = "plasma_wall";
@@ -18916,8 +18917,8 @@ public partial class obj_structure_tram_alt_wood
     // tg: code/modules/transport/tram/tram_structures.dm:391
     public obj_structure_tram_alt_wood()
     {
-        name = "wooden tram";
-        desc = "A tram with wooden framing. Flammable. There's a reason we use metal now.";
+        name = Tt.obj_structure_tram_alt_wood.Text;
+        desc = Tt.obj_structure_tram_alt_wood__desc.Text;
         icon = Dm.resource("icons/turf/walls/wood_wall.dmi");
         icon_state = "wood_wall-0";
         base_icon_state = "wood_wall";
@@ -18944,8 +18945,8 @@ public partial class obj_structure_tram_alt_bamboo : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:417
     public obj_structure_tram_alt_bamboo()
     {
-        name = "bamboo tram";
-        desc = "A tram with a bamboo framing.";
+        name = Tt.obj_structure_tram_alt_bamboo.Text;
+        desc = Tt.obj_structure_tram_alt_bamboo__desc.Text;
         icon = Dm.resource("icons/turf/walls/bamboo_wall.dmi");
         icon_state = "bamboo_wall-0";
         base_icon_state = "wall";
@@ -18964,8 +18965,8 @@ public partial class obj_structure_tram_alt_iron : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:429
     public obj_structure_tram_alt_iron()
     {
-        name = "rough iron tram";
-        desc = "A composite structure with rough iron plating.";
+        name = Tt.obj_structure_tram_alt_iron.Text;
+        desc = Tt.obj_structure_tram_alt_iron__desc.Text;
         icon = Dm.resource("icons/turf/walls/iron_wall.dmi");
         icon_state = "iron_wall-0";
         base_icon_state = "iron_wall";
@@ -18992,8 +18993,8 @@ public partial class obj_structure_tram_alt_abductor : obj_structure_tram_alt
     // tg: code/modules/transport/tram/tram_structures.dm:443
     public obj_structure_tram_alt_abductor()
     {
-        name = "alien tram";
-        desc = "A composite structure made of some kind of alien alloy.";
+        name = Tt.obj_structure_tram_alt_abductor.Text;
+        desc = Tt.obj_structure_tram_alt_abductor__desc.Text;
         icon = Dm.resource("icons/turf/walls/abductor_wall.dmi");
         icon_state = "abductor_wall-0";
         base_icon_state = "abductor_wall";
@@ -19025,9 +19026,9 @@ public partial class obj_structure_tram_spoiler
     // tg: code/modules/transport/tram/tram_structures.dm:460
     public obj_structure_tram_spoiler()
     {
-        name = "tram spoiler";
+        name = Tt.obj_structure_tram_spoiler.Text;
         icon = Dm.resource("icons/obj/tram/tram_structure.dmi");
-        desc = "Nanotrasen bought the luxury package under the impression titanium spoilers make the tram go faster. They're just for looks, or potentially stabbing anybody who gets in the way.";
+        desc = Tt.obj_structure_tram_spoiler__desc.Text;
         icon_state = "tram-spoiler-retracted";
         max_integrity = 400;
         obj_flags = 2;
@@ -19053,8 +19054,8 @@ public partial class obj_structure_mecha_wreckage
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:7
     public obj_structure_mecha_wreckage()
     {
-        name = "exosuit wreckage";
-        desc = "Remains of some unfortunate mecha. Completely irreparable, but perhaps something can be salvaged.";
+        name = Tt.obj_structure_mecha_wreckage.Text;
+        desc = Tt.obj_structure_mecha_wreckage__desc.Text;
         icon = Dm.resource("icons/mob/rideables/mecha.dmi");
         density = 1;
         anchored = 0;
@@ -19077,7 +19078,7 @@ public partial class obj_structure_mecha_wreckage_gygax : obj_structure_mecha_wr
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:124
     public obj_structure_mecha_wreckage_gygax()
     {
-        name = Dm.text("\\improper Gygax wreckage");
+        name = Tt.obj_structure_mecha_wreckage_gygax.Text;
         icon_state = "gygax-broken";
     }
 
@@ -19097,7 +19098,7 @@ public partial class obj_structure_mecha_wreckage_gygax_dark : obj_structure_mec
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:137
     public obj_structure_mecha_wreckage_gygax_dark()
     {
-        name = Dm.text("\\improper Dark Gygax wreckage");
+        name = Tt.obj_structure_mecha_wreckage_gygax_dark.Text;
         icon_state = "darkgygax-broken";
     }
 
@@ -19116,7 +19117,7 @@ public partial class obj_structure_mecha_wreckage_marauder : obj_structure_mecha
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:142
     public obj_structure_mecha_wreckage_marauder()
     {
-        name = Dm.text("\\improper Marauder wreckage");
+        name = Tt.obj_structure_mecha_wreckage_marauder.Text;
         icon_state = "marauder-broken";
     }
 
@@ -19135,9 +19136,9 @@ public partial class obj_structure_mecha_wreckage_mauler : obj_structure_mecha_w
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:147
     public obj_structure_mecha_wreckage_mauler()
     {
-        name = Dm.text("\\improper Mauler wreckage");
+        name = Tt.obj_structure_mecha_wreckage_mauler.Text;
         icon_state = "mauler-broken";
-        desc = "The syndicate won't be very happy about this...";
+        desc = Tt.obj_structure_mecha_wreckage_mauler__desc.Text;
     }
 
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:150
@@ -19155,7 +19156,7 @@ public partial class obj_structure_mecha_wreckage_seraph : obj_structure_mecha_w
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:153
     public obj_structure_mecha_wreckage_seraph()
     {
-        name = Dm.text("\\improper Seraph wreckage");
+        name = Tt.obj_structure_mecha_wreckage_seraph.Text;
         icon_state = "seraph-broken";
     }
 
@@ -19174,10 +19175,10 @@ public partial class obj_structure_mecha_wreckage_reticence : obj_structure_mech
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:158
     public obj_structure_mecha_wreckage_reticence()
     {
-        name = Dm.text("\\improper Reticence wreckage");
+        name = Tt.obj_structure_mecha_wreckage_reticence.Text;
         icon_state = "reticence-broken";
         color = "#87878715";
-        desc = "...";
+        desc = Tt.obj_structure_mecha_wreckage_reticence__desc.Text;
     }
 
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:162
@@ -19195,7 +19196,7 @@ public partial class obj_structure_mecha_wreckage_ripley : obj_structure_mecha_w
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:165
     public obj_structure_mecha_wreckage_ripley()
     {
-        name = Dm.text("\\improper Ripley wreckage");
+        name = Tt.obj_structure_mecha_wreckage_ripley.Text;
         icon_state = "ripley-broken";
     }
 
@@ -19215,7 +19216,7 @@ public partial class obj_structure_mecha_wreckage_ripley_mk2 : obj_structure_mec
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:176
     public obj_structure_mecha_wreckage_ripley_mk2()
     {
-        name = Dm.text("\\improper Ripley MK-II wreckage");
+        name = Tt.obj_structure_mecha_wreckage_ripley_mk2.Text;
         icon_state = "ripleymkii-broken";
     }
 }
@@ -19227,7 +19228,7 @@ public partial class obj_structure_mecha_wreckage_ripley_paddy : obj_structure_m
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:180
     public obj_structure_mecha_wreckage_ripley_paddy()
     {
-        name = Dm.text("\\improper Paddy wreckage");
+        name = Tt.obj_structure_mecha_wreckage_ripley_paddy.Text;
         icon_state = "paddy-broken";
     }
 }
@@ -19239,7 +19240,7 @@ public partial class obj_structure_mecha_wreckage_ripley_deathripley : obj_struc
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:195
     public obj_structure_mecha_wreckage_ripley_deathripley()
     {
-        name = Dm.text("\\improper Death-Ripley wreckage");
+        name = Tt.obj_structure_mecha_wreckage_ripley_deathripley.Text;
         icon_state = "deathripley-broken";
     }
 
@@ -19259,7 +19260,7 @@ public partial class obj_structure_mecha_wreckage_clarke : obj_structure_mecha_w
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:184
     public obj_structure_mecha_wreckage_clarke()
     {
-        name = Dm.text("\\improper Clarke wreckage");
+        name = Tt.obj_structure_mecha_wreckage_clarke.Text;
         icon_state = "clarke-broken";
     }
 
@@ -19279,9 +19280,9 @@ public partial class obj_structure_mecha_wreckage_honker : obj_structure_mecha_w
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:201
     public obj_structure_mecha_wreckage_honker()
     {
-        name = Dm.text("\\improper H.O.N.K wreckage");
+        name = Tt.obj_structure_mecha_wreckage_honker.Text;
         icon_state = "honker-broken";
-        desc = "All is right in the universe.";
+        desc = Tt.obj_structure_mecha_wreckage_honker__desc.Text;
     }
 
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:204
@@ -19300,7 +19301,7 @@ public partial class obj_structure_mecha_wreckage_honker_dark : obj_structure_me
     // tg: code/modules/vehicles/mecha/combat/honker.dm:93
     public obj_structure_mecha_wreckage_honker_dark()
     {
-        name = Dm.text("\\improper Dark H.O.N.K wreckage");
+        name = Tt.obj_structure_mecha_wreckage_honker_dark.Text;
         icon_state = "darkhonker-broken";
     }
 }
@@ -19312,7 +19313,7 @@ public partial class obj_structure_mecha_wreckage_durand : obj_structure_mecha_w
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:214
     public obj_structure_mecha_wreckage_durand()
     {
-        name = Dm.text("\\improper Durand wreckage");
+        name = Tt.obj_structure_mecha_wreckage_durand.Text;
         icon_state = "durand-broken";
     }
 
@@ -19332,7 +19333,7 @@ public partial class obj_structure_mecha_wreckage_phazon : obj_structure_mecha_w
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:226
     public obj_structure_mecha_wreckage_phazon()
     {
-        name = Dm.text("\\improper Phazon wreckage");
+        name = Tt.obj_structure_mecha_wreckage_phazon.Text;
         icon_state = "phazon-broken";
     }
 
@@ -19351,7 +19352,7 @@ public partial class obj_structure_mecha_wreckage_savannah_ivanov : obj_structur
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:237
     public obj_structure_mecha_wreckage_savannah_ivanov()
     {
-        name = Dm.text("\\improper Savannah-Ivanov wreckage");
+        name = Tt.obj_structure_mecha_wreckage_savannah_ivanov.Text;
         icon = Dm.resource("icons/mob/rideables/coop_mech.dmi");
         icon_state = "savannah_ivanov-broken";
     }
@@ -19372,7 +19373,7 @@ public partial class obj_structure_mecha_wreckage_odysseus : obj_structure_mecha
     // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:250
     public obj_structure_mecha_wreckage_odysseus()
     {
-        name = Dm.text("\\improper Odysseus wreckage");
+        name = Tt.obj_structure_mecha_wreckage_odysseus.Text;
         icon_state = "odysseus-broken";
     }
 
@@ -19391,7 +19392,7 @@ public partial class obj_structure_bot
     // tg: code/modules/wiremod/shell/bot.dm:7
     public obj_structure_bot()
     {
-        name = "bot";
+        name = Tt.obj_structure_bot.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "setup_medium_box";
         density = 0;
@@ -19412,7 +19413,7 @@ public partial class obj_structure_dispenser_bot
     // tg: code/modules/wiremod/shell/dispenser.dm:7
     public obj_structure_dispenser_bot()
     {
-        name = "dispenser";
+        name = Tt.obj_structure_dispenser_bot.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "setup_drone_arms";
         density = 0;
@@ -19438,7 +19439,7 @@ public partial class obj_structure_money_bot
     // tg: code/modules/wiremod/shell/moneybot.dm:7
     public obj_structure_money_bot()
     {
-        name = "money bot";
+        name = Tt.obj_structure_money_bot.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "setup_large";
         density = 0;
@@ -19456,8 +19457,8 @@ public partial class obj_structure_scanner_gate_shell
     // tg: code/modules/wiremod/shell/scanner_gate.dm:2
     public obj_structure_scanner_gate_shell()
     {
-        name = "circuit scanner gate";
-        desc = "A gate able to perform mid-depth scans on any organisms who pass under it.";
+        name = Tt.obj_structure_scanner_gate_shell.Text;
+        desc = Tt.obj_structure_scanner_gate_shell__desc.Text;
         icon = Dm.resource("icons/obj/machines/scangate.dmi");
         icon_state = "scangate_black";
     }
@@ -19470,7 +19471,7 @@ public partial class obj_structure_server
     // tg: code/modules/wiremod/shell/server.dm:8
     public obj_structure_server()
     {
-        name = "server";
+        name = Tt.obj_structure_server.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "setup_stationary";
         density = 1;
@@ -19486,8 +19487,8 @@ public partial class obj_structure_wallmount_circuit
     // tg: code/modules/wiremod/shell/wallmount.dm:2
     public obj_structure_wallmount_circuit()
     {
-        name = "circuit box";
-        desc = "A wall-mounted box suitable for the installation of integrated circuits.";
+        name = Tt.obj_structure_wallmount_circuit.Text;
+        desc = Tt.obj_structure_wallmount_circuit__desc.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "wallmount";
         layer = 2.9f;

@@ -3,7 +3,7 @@ can-hold = { CAPITALIZE(CASE($a1, "nom")) } может вмещать: { $a2 }
 # BandaStation: code/datums/storage/storage.dm
 you-can-examine-this-further-to-check = Осмотрите подробнее, чтобы узнать, какие еще предметы могут поместиться.
 # machine draft
-text = \a { $a1 }
+text = { $a1 }
 # BandaStation: code/datums/storage/storage.dm
 closed = закрыто!
 # BandaStation: code/datums/storage/storage.dm

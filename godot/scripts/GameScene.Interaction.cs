@@ -824,7 +824,7 @@ public partial class GameScene
             if (targetName.Length > 0 || lines.Count > 0)
                 (name, prompts) = (targetName, lines);
         }
-        _chatLines.PromptName = name;
+        _chatLines.PromptName = name == null ? null : Loc.T(name);
         _chatLines.Prompts = prompts;
         (_chatLines.PromptAlpha, _chatLines.PromptTextOnly) = (_options.HintOpacity, _options.HintTextOnly); // DV760
         List<ProgressBarInfo> bars = _feed.Replica.Images.Count > 0 ? ProgressBars.Of(_feed.Replica) : NoBars;

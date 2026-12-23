@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_mob_living;
 
 namespace Anomaly.Core.Tg;
 
@@ -393,7 +394,7 @@ public partial class mob_living_carbon_human_species_monkey_punpun
     // tg: code/modules/mob/living/carbon/human/monkey.dm:34
     public mob_living_carbon_human_species_monkey_punpun()
     {
-        name = "Pun Pun";
+        name = Tt.mob_living_carbon_human_species_monkey_punpun.Text;
         unique_name = 0;
         use_random_name = 0;
         ai_controller = typeof(datum_ai_controller_monkey_pun_pun);
@@ -419,7 +420,7 @@ public partial class mob_living_carbon_alien_larva
     // tg: code/modules/mob/living/carbon/alien/larva/larva.dm:2
     public mob_living_carbon_alien_larva()
     {
-        name = "alien larva";
+        name = Tt.mob_living_carbon_alien_larva.Text;
         real_name = "alien larva";
         icon_state = "larva0";
         pass_flags = 17;
@@ -461,7 +462,7 @@ public partial class mob_living_carbon_alien_adult
     public mob_living_carbon_alien_adult()
     {
         abstract_type = typeof(mob_living_carbon_alien_adult);
-        name = "alien";
+        name = Tt.mob_living_carbon_alien_adult.Text;
         icon_state = "alien";
         pass_flags = 1;
         limb_destroyer = 1;
@@ -518,7 +519,7 @@ public partial class mob_living_carbon_alien_adult_royal_queen
     // tg: code/modules/mob/living/carbon/alien/adult/queen.dm:56
     public mob_living_carbon_alien_adult_royal_queen()
     {
-        name = "alien queen";
+        name = Tt.mob_living_carbon_alien_adult_royal_queen.Text;
         caste = "q";
         maxHealth = 500;
         health = 500;
@@ -543,7 +544,7 @@ public partial class mob_living_carbon_alien_adult_royal_praetorian
     // tg: code/modules/mob/living/carbon/alien/adult/caste/praetorian.dm:2
     public mob_living_carbon_alien_adult_royal_praetorian()
     {
-        name = "alien praetorian";
+        name = Tt.mob_living_carbon_alien_adult_royal_praetorian.Text;
         caste = "p";
         maxHealth = 250;
         health = 250;
@@ -566,7 +567,7 @@ public partial class mob_living_carbon_alien_adult_drone
     // tg: code/modules/mob/living/carbon/alien/adult/caste/drone.dm:2
     public mob_living_carbon_alien_adult_drone()
     {
-        name = "alien drone";
+        name = Tt.mob_living_carbon_alien_adult_drone.Text;
         caste = "d";
         maxHealth = 125;
         health = 125;
@@ -590,7 +591,7 @@ public partial class mob_living_carbon_alien_adult_hunter
     // tg: code/modules/mob/living/carbon/alien/adult/caste/hunter.dm:2
     public mob_living_carbon_alien_adult_hunter()
     {
-        name = "alien hunter";
+        name = Tt.mob_living_carbon_alien_adult_hunter.Text;
         caste = "h";
         maxHealth = 125;
         health = 125;
@@ -613,7 +614,7 @@ public partial class mob_living_carbon_alien_adult_sentinel
     // tg: code/modules/mob/living/carbon/alien/adult/caste/sentinel.dm:2
     public mob_living_carbon_alien_adult_sentinel()
     {
-        name = "alien sentinel";
+        name = Tt.mob_living_carbon_alien_adult_sentinel.Text;
         caste = "s";
         maxHealth = 150;
         health = 150;
@@ -757,7 +758,7 @@ public partial class mob_living_silicon_ai
     // tg: code/modules/mob/living/silicon/ai/ai_defines.dm:2
     public mob_living_silicon_ai()
     {
-        name = "AI";
+        name = Tt.mob_living_silicon_ai.Text;
         real_name = "AI";
         icon = Dm.resource("icons/mob/silicon/ai.dmi");
         icon_state = "ai-core";
@@ -861,7 +862,7 @@ public partial class mob_living_silicon_robot
     // tg: code/modules/mob/living/silicon/robot/robot_defines.dm:8
     public mob_living_silicon_robot()
     {
-        name = "Cyborg";
+        name = Tt.mob_living_silicon_robot.Text;
         real_name = "Cyborg";
         icon = Dm.resource("icons/mob/silicon/robots.dmi");
         icon_state = "robot";
@@ -1124,7 +1125,7 @@ public partial class mob_living_silicon_pai
     {
         can_buckle_to = 0;
         density = 0;
-        desc = "A generic pAI hard-light holographics emitter.";
+        desc = Tt.mob_living_silicon_pai__desc.Text;
         health = 500;
         held_lh = Dm.resource("icons/mob/inhands/pai_item_lh.dmi");
         held_rh = Dm.resource("icons/mob/inhands/pai_item_rh.dmi");
@@ -1145,7 +1146,7 @@ public partial class mob_living_silicon_pai
         mouse_opacity = 1;
         move_force = 0;
         move_resist = 0;
-        name = "pAI";
+        name = Tt.mob_living_silicon_pai.Text;
         pass_flags = 17;
         pull_force = 0;
         radio = typeof(obj_item_radio_headset_silicon_pai);
@@ -1247,7 +1248,7 @@ public partial class mob_living_simple_animal
     // tg: code/modules/mob/living/simple_animal/simple_animal.dm:3
     public mob_living_simple_animal()
     {
-        name = "animal";
+        name = Tt.mob_living_simple_animal.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         abstract_type = typeof(mob_living_simple_animal);
         health = 20;
@@ -1349,8 +1350,8 @@ public partial class mob_living_simple_animal_hostile_megafauna
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/_megafauna.dm:2
     public mob_living_simple_animal_hostile_megafauna()
     {
-        name = "boss of this gym";
-        desc = "Attack the weak point for massive damage.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna__desc.Text;
         abstract_type = typeof(mob_living_simple_animal_hostile_megafauna);
         health = 1000;
         maxHealth = 1000;
@@ -1406,8 +1407,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_bubblegum
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:31
     public mob_living_simple_animal_hostile_megafauna_bubblegum()
     {
-        name = "bubblegum";
-        desc = "In what passes for a hierarchy among slaughter demons, this one is king.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_bubblegum.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_bubblegum__desc.Text;
         health = 2500;
         maxHealth = 2500;
         attack_verb_continuous = "rends";
@@ -1466,8 +1467,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_bubblegum_halluc
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:320
     public mob_living_simple_animal_hostile_megafauna_bubblegum_hallucination()
     {
-        name = "bubblegum's hallucination";
-        desc = "Is that really just a hallucination?";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_bubblegum_hallucination.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_bubblegum_hallucination__desc.Text;
         health = 1;
         maxHealth = 1;
         alpha = 127.5f;
@@ -1495,8 +1496,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_clockwork_defend
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/clockwork_knight.dm:10
     public mob_living_simple_animal_hostile_megafauna_clockwork_defender()
     {
-        name = "clockwork defender";
-        desc = "A traitorous clockwork knight who lived on, despite its creators destruction.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_clockwork_defender.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_clockwork_defender__desc.Text;
         health = 300;
         maxHealth = 300;
         icon_state = "clockwork_defender";
@@ -1549,8 +1550,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_colossus
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/colossus.dm:24
     public mob_living_simple_animal_hostile_megafauna_colossus()
     {
-        name = "colossus";
-        desc = "A monstrous creature protected by heavy shielding.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_colossus.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_colossus__desc.Text;
         health = 2500;
         maxHealth = 2500;
         attack_verb_continuous = "judges";
@@ -1610,8 +1611,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_demonic_frost_mi
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:11
     public mob_living_simple_animal_hostile_megafauna_demonic_frost_miner()
     {
-        name = "demonic-frost miner";
-        desc = "An extremely well-geared miner, driven crazy or possessed by the demonic forces here, either way a terrifying enemy.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_demonic_frost_miner.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_demonic_frost_miner__desc.Text;
         health = 1500;
         maxHealth = 1500;
         icon_state = "demonic_miner";
@@ -1668,8 +1669,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_dragon
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/drake.dm:33
     public mob_living_simple_animal_hostile_megafauna_dragon()
     {
-        name = "ash drake";
-        desc = "Guardians of the necropolis.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_dragon.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_dragon__desc.Text;
         health = 2500;
         maxHealth = 2500;
         attack_verb_continuous = "chomps";
@@ -1724,7 +1725,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_dragon_lesser
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/drake.dm:336
     public mob_living_simple_animal_hostile_megafauna_dragon_lesser()
     {
-        name = "lesser ash drake";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_dragon_lesser.Text;
         maxHealth = 200;
         health = 200;
         obj_damage = 80;
@@ -1770,8 +1771,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:38
     public mob_living_simple_animal_hostile_megafauna_hierophant()
     {
-        name = "hierophant";
-        desc = "A massive metal club that hangs in the air as though waiting. It'll make you dance to its beat.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_hierophant.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_hierophant__desc.Text;
         health = 2500;
         maxHealth = 2500;
         attack_verb_continuous = "clubs";
@@ -1827,13 +1828,13 @@ public partial class mob_living_simple_animal_hostile_megafauna_legion
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:25
     public mob_living_simple_animal_hostile_megafauna_legion()
     {
-        name = "Legion";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_legion.Text;
         health = 700;
         maxHealth = 700;
         icon_state = "mega_legion";
         icon_living = "mega_legion";
         health_doll_icon = "mega_legion";
-        desc = "One of many.";
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_legion__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/96x96megafauna.dmi");
         attack_verb_continuous = "chomps";
         attack_verb_simple = "chomp";
@@ -1955,8 +1956,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_wendigo
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/wendigo.dm:10
     public mob_living_simple_animal_hostile_megafauna_wendigo()
     {
-        name = "wendigo";
-        desc = "A mythological man-eating legendary creature, the sockets of its eyes track you with an unsatiated hunger.";
+        name = Tt.mob_living_simple_animal_hostile_megafauna_wendigo.Text;
+        desc = Tt.mob_living_simple_animal_hostile_megafauna_wendigo__desc.Text;
         health = 2500;
         maxHealth = 2500;
         icon_state = "wendigo";
@@ -2019,7 +2020,7 @@ public partial class mob_living_simple_animal_hostile_ooze
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:3
     public mob_living_simple_animal_hostile_ooze()
     {
-        name = "Ooze";
+        name = Tt.mob_living_simple_animal_hostile_ooze.Text;
         icon = Dm.resource("icons/mob/vatgrowing.dmi");
         icon_state = "gelatinous";
         icon_living = "gelatinous";
@@ -2064,8 +2065,8 @@ public partial class mob_living_simple_animal_hostile_ooze_gelatinous
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:108
     public mob_living_simple_animal_hostile_ooze_gelatinous()
     {
-        name = "Gelatinous Cube";
-        desc = "A cubic ooze native to Sholus VII.\nSince the advent of space travel this species has established itself in the waste treatment facilities of several space colonies.\nIt is often considered to be the third most infamous invasive species due to its highly aggressive and predatory nature.";
+        name = Tt.mob_living_simple_animal_hostile_ooze_gelatinous.Text;
+        desc = Tt.mob_living_simple_animal_hostile_ooze_gelatinous__desc.Text;
         speed = 1;
         melee_damage_lower = 20;
         melee_damage_upper = 20;
@@ -2089,8 +2090,8 @@ public partial class mob_living_simple_animal_hostile_ooze_grapes
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:297
     public mob_living_simple_animal_hostile_ooze_grapes()
     {
-        name = "Sholean grapes";
-        desc = "A botryoidal ooze from Sholus VII.\nXenobiologists consider it to be one of the calmer and more agreeable species on the planet, but so far little is known about its behaviour in the wild.\nIt undulates in a comforting manner.";
+        name = Tt.mob_living_simple_animal_hostile_ooze_grapes.Text;
+        desc = Tt.mob_living_simple_animal_hostile_ooze_grapes__desc.Text;
         icon_state = "grapes";
         icon_living = "grapes";
         icon_dead = "grapes_dead";
@@ -2164,8 +2165,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/elite.dm:10
     public mob_living_simple_animal_hostile_asteroid_elite()
     {
-        name = "elite";
-        desc = "An elite monster, found in one of the strange tumors on lavaland.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_elites.dmi");
         abstract_type = typeof(mob_living_simple_animal_hostile_asteroid_elite);
         robust_searching = 1;
@@ -2200,8 +2201,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/goliath_broodmother.dm:20
     public mob_living_simple_animal_hostile_asteroid_elite_broodmother()
     {
-        name = "goliath broodmother";
-        desc = "An example of sexual dimorphism, this female goliath looks much different than the males of her species.  She is, however, just as dangerous, if not more.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite_broodmother.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite_broodmother__desc.Text;
         gender = "female";
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_elites_64.dmi");
         icon_state = "broodmother";
@@ -2245,8 +2246,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_broodmother
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/goliath_broodmother.dm:184
     public mob_living_simple_animal_hostile_asteroid_elite_broodmother_child()
     {
-        name = "baby goliath";
-        desc = "A young goliath recently born from its mother.  While they hatch from eggs, said eggs are incubated in the mother until they are ready to be born.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite_broodmother_child.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite_broodmother_child__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "goliath_baby";
         icon_living = "goliath_baby";
@@ -2288,8 +2289,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_herald
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:20
     public mob_living_simple_animal_hostile_asteroid_elite_herald()
     {
-        name = "herald";
-        desc = "A monstrous beast which fires deadly projectiles at threats and prey.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite_herald.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite_herald__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_elites_64.dmi");
         icon_state = "herald";
         icon_living = "herald";
@@ -2334,8 +2335,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_herald_mirr
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:202
     public mob_living_simple_animal_hostile_asteroid_elite_herald_mirror()
     {
-        name = "herald's mirror";
-        desc = "This fiendish work of magic copies the herald's attacks.  Seems logical to smash it.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite_herald_mirror.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite_herald_mirror__desc.Text;
         health = 60;
         maxHealth = 60;
         icon_state = "herald_mirror";
@@ -2362,8 +2363,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:20
     public mob_living_simple_animal_hostile_asteroid_elite_legionnaire()
     {
-        name = "legionnaire";
-        desc = "A towering skeleton, embodying the terrifying power of Legion.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite_legionnaire.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite_legionnaire__desc.Text;
         icon_state = "legionnaire";
         icon_living = "legionnaire";
         icon_aggro = "legionnaire";
@@ -2405,8 +2406,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:238
     public mob_living_simple_animal_hostile_asteroid_elite_legionnairehead()
     {
-        name = "legionnaire head";
-        desc = "The legionnaire's head floating by itself.  One shouldn't get too close, though once it sees you, you really don't have a choice.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite_legionnairehead.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite_legionnairehead__desc.Text;
         icon_state = "legionnaire_head";
         icon_living = "legionnaire_head";
         icon_aggro = "legionnaire_head";
@@ -2446,8 +2447,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_pandora
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm:20
     public mob_living_simple_animal_hostile_asteroid_elite_pandora()
     {
-        name = "pandora";
-        desc = "A large magic box with similar power and design to the Hierophant.  Once it opens, it's not easy to close it.";
+        name = Tt.mob_living_simple_animal_hostile_asteroid_elite_pandora.Text;
+        desc = Tt.mob_living_simple_animal_hostile_asteroid_elite_pandora__desc.Text;
         icon_state = "pandora";
         icon_living = "pandora";
         icon_aggro = "pandora";
@@ -2489,7 +2490,7 @@ public partial class mob_living_split_personality
     // tg: code/datums/brain_damage/split_personality.dm:148
     public mob_living_split_personality()
     {
-        name = "split personality";
+        name = Tt.mob_living_split_personality.Text;
         real_name = "unknown conscience";
     }
 }
@@ -2504,7 +2505,7 @@ public partial class mob_living_split_personality_traitor
     // tg: code/datums/brain_damage/split_personality.dm:251
     public mob_living_split_personality_traitor()
     {
-        name = "split personality";
+        name = Tt.mob_living_split_personality_traitor.Text;
         real_name = "unknown conscience";
     }
 }
@@ -2516,7 +2517,7 @@ public partial class mob_living_split_personality_blackout
     // tg: code/datums/brain_damage/split_personality.dm:339
     public mob_living_split_personality_blackout()
     {
-        name = "blacked-out drunkard";
+        name = Tt.mob_living_split_personality_blackout.Text;
         real_name = "drunken consciousness";
     }
 }
@@ -2530,8 +2531,8 @@ public partial class mob_living_blood_worm_host
     // tg: code/modules/antagonists/blood_worm/blood_worm_host_mob.dm:2
     public mob_living_blood_worm_host()
     {
-        name = "Host";
-        desc = "...how are you examining this? THIS THING ISN'T EVEN EMBODIED.";
+        name = Tt.mob_living_blood_worm_host.Text;
+        desc = Tt.mob_living_blood_worm_host__desc.Text;
     }
 }
 
@@ -2542,7 +2543,7 @@ public partial class mob_living_circuit_drone
     // tg: code/modules/wiremod/shell/drone.dm:7
     public mob_living_circuit_drone()
     {
-        name = "drone";
+        name = Tt.mob_living_circuit_drone.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "setup_medium_med";
         maxHealth = 300;

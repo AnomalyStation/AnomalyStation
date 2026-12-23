@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_holiday;
 
 namespace Anomaly.Core.Tg;
 
@@ -13,7 +14,7 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/holiday")]
 public partial class datum_holiday
 {
-    public string name = "If you see this the holiday calendar code is broken"; // tg: code/modules/holiday/holidays.dm:6
+    public string name = Tt.datum_holiday.Text; // tg: code/modules/holiday/holidays.dm:6
     public float begin_day = 1; // tg: code/modules/holiday/holidays.dm:9
     public float begin_month = 0; // tg: code/modules/holiday/holidays.dm:11
     public float end_day = 0; // tg: code/modules/holiday/holidays.dm:13
@@ -47,7 +48,7 @@ public partial class datum_holiday_fleet_day
     // tg: code/modules/holiday/holidays.dm:103
     public datum_holiday_fleet_day()
     {
-        name = "Fleet Day";
+        name = Tt.datum_holiday_fleet_day.Text;
         begin_month = 1;
         begin_day = 19;
         holiday_hat = typeof(obj_item_clothing_head_mothcap);
@@ -68,7 +69,7 @@ public partial class datum_holiday_groundhog
     // tg: code/modules/holiday/holidays.dm:122
     public datum_holiday_groundhog()
     {
-        name = "Groundhog Day";
+        name = Tt.datum_holiday_groundhog.Text;
         begin_day = 2;
         begin_month = 2;
     }
@@ -81,7 +82,7 @@ public partial class datum_holiday_nz
     // tg: code/modules/holiday/holidays.dm:130
     public datum_holiday_nz()
     {
-        name = "Waitangi Day";
+        name = Tt.datum_holiday_nz.Text;
         begin_day = 6;
         begin_month = 2;
     }
@@ -102,7 +103,7 @@ public partial class datum_holiday_valentines
     // tg: code/modules/holiday/holidays.dm:149
     public datum_holiday_valentines()
     {
-        name = "Valentine's Day";
+        name = Tt.datum_holiday_valentines.Text;
         begin_day = 13;
         end_day = 15;
         begin_month = 2;
@@ -126,7 +127,7 @@ public partial class datum_holiday_birthday
     // tg: code/modules/holiday/holidays.dm:166
     public datum_holiday_birthday()
     {
-        name = "Birthday of Space Station 13";
+        name = Tt.datum_holiday_birthday.Text;
         begin_day = 16;
         begin_month = 2;
         holiday_hat = typeof(obj_item_clothing_head_costume_festive);
@@ -150,7 +151,7 @@ public partial class datum_holiday_random_kindness
     // tg: code/modules/holiday/holidays.dm:208
     public datum_holiday_random_kindness()
     {
-        name = "Random Acts of Kindness Day";
+        name = Tt.datum_holiday_random_kindness.Text;
         begin_day = 17;
         begin_month = 2;
         poster_name = "act of kindness poster";
@@ -166,7 +167,7 @@ public partial class datum_holiday_leap : datum_holiday
     // tg: code/modules/holiday/holidays.dm:219
     public datum_holiday_leap()
     {
-        name = "Leap Day";
+        name = Tt.datum_holiday_leap.Text;
         begin_day = 29;
         begin_month = 2;
     }
@@ -179,7 +180,7 @@ public partial class datum_holiday_pi
     // tg: code/modules/holiday/holidays.dm:226
     public datum_holiday_pi()
     {
-        name = "Pi Day";
+        name = Tt.datum_holiday_pi.Text;
         begin_day = 14;
         begin_month = 3;
         poster_name = "pi day poster";
@@ -202,7 +203,7 @@ public partial class datum_holiday_no_this_is_patrick
     // tg: code/modules/holiday/holidays.dm:250
     public datum_holiday_no_this_is_patrick()
     {
-        name = "St. Patrick's Day";
+        name = Tt.datum_holiday_no_this_is_patrick.Text;
         begin_day = 17;
         begin_month = 3;
         holiday_hat = typeof(obj_item_clothing_head_soft_green);
@@ -225,7 +226,7 @@ public partial class datum_holiday_april_fools
     // tg: code/modules/holiday/holidays.dm:275
     public datum_holiday_april_fools()
     {
-        name = "April Fool's Day";
+        name = Tt.datum_holiday_april_fools.Text;
         begin_month = 4;
         begin_day = 1;
         end_day = 2;
@@ -247,7 +248,7 @@ public partial class datum_holiday_spess
     // tg: code/modules/holiday/holidays.dm:294
     public datum_holiday_spess()
     {
-        name = "Cosmonautics Day";
+        name = Tt.datum_holiday_spess.Text;
         begin_day = 12;
         begin_month = 4;
         holiday_hat = typeof(obj_item_clothing_head_syndicatefake);
@@ -261,7 +262,7 @@ public partial class datum_holiday_fourtwenty
     // tg: code/modules/holiday/holidays.dm:303
     public datum_holiday_fourtwenty()
     {
-        name = "Four-Twenty";
+        name = Tt.datum_holiday_fourtwenty.Text;
         begin_day = 20;
         begin_month = 4;
         holiday_hat = typeof(obj_item_clothing_head_rasta);
@@ -283,7 +284,7 @@ public partial class datum_holiday_tea
     // tg: code/modules/holiday/holidays.dm:318
     public datum_holiday_tea()
     {
-        name = "National Tea Day";
+        name = Tt.datum_holiday_tea.Text;
         begin_day = 21;
         begin_month = 4;
     }
@@ -303,7 +304,7 @@ public partial class datum_holiday_earth : datum_holiday
     // tg: code/modules/holiday/holidays.dm:327
     public datum_holiday_earth()
     {
-        name = "Earth Day";
+        name = Tt.datum_holiday_earth.Text;
         begin_day = 22;
         begin_month = 4;
     }
@@ -316,7 +317,7 @@ public partial class datum_holiday_anz
     // tg: code/modules/holiday/holidays.dm:332
     public datum_holiday_anz()
     {
-        name = "ANZAC Day";
+        name = Tt.datum_holiday_anz.Text;
         begin_day = 25;
         begin_month = 4;
         holiday_hat = typeof(obj_item_food_grown_flower_poppy);
@@ -337,7 +338,7 @@ public partial class datum_holiday_chernobyl
     // tg: code/modules/holiday/holidays.dm:342
     public datum_holiday_chernobyl()
     {
-        name = "Chernobyl Disaster Remembrance Day";
+        name = Tt.datum_holiday_chernobyl.Text;
         begin_day = 26;
         begin_month = 4;
     }
@@ -357,7 +358,7 @@ public partial class datum_holiday_labor : datum_holiday
     // tg: code/modules/holiday/holidays.dm:360
     public datum_holiday_labor()
     {
-        name = "Labor Day";
+        name = Tt.datum_holiday_labor.Text;
         begin_day = 1;
         begin_month = 5;
         holiday_hat = typeof(obj_item_clothing_head_utility_hardhat);
@@ -372,7 +373,7 @@ public partial class datum_holiday_draconic_day
     // tg: code/modules/holiday/holidays.dm:368
     public datum_holiday_draconic_day()
     {
-        name = "Draconic Language Day";
+        name = Tt.datum_holiday_draconic_day.Text;
         begin_month = 5;
         begin_day = 3;
     }
@@ -392,7 +393,7 @@ public partial class datum_holiday_firefighter
     // tg: code/modules/holiday/holidays.dm:383
     public datum_holiday_firefighter()
     {
-        name = "Firefighter's Day";
+        name = Tt.datum_holiday_firefighter.Text;
         begin_day = 4;
         begin_month = 5;
         holiday_hat = typeof(obj_item_clothing_head_utility_hardhat_red);
@@ -413,7 +414,7 @@ public partial class datum_holiday_bee
     // tg: code/modules/holiday/holidays.dm:393
     public datum_holiday_bee()
     {
-        name = "Bee Day";
+        name = Tt.datum_holiday_bee.Text;
         begin_day = 20;
         begin_month = 5;
     }
@@ -433,7 +434,7 @@ public partial class datum_holiday_goth
     // tg: code/modules/holiday/holidays.dm:407
     public datum_holiday_goth()
     {
-        name = "Goth Day";
+        name = Tt.datum_holiday_goth.Text;
         begin_day = 22;
         begin_month = 5;
     }
@@ -454,7 +455,7 @@ public partial class datum_holiday_atrakor_festival
     // tg: code/modules/holiday/holidays.dm:427
     public datum_holiday_atrakor_festival()
     {
-        name = "Festival of Atrakor's Might";
+        name = Tt.datum_holiday_atrakor_festival.Text;
         begin_month = 6;
         begin_day = 15;
     }
@@ -474,7 +475,7 @@ public partial class datum_holiday_garbageday : datum_holiday
     // tg: code/modules/holiday/holidays.dm:447
     public datum_holiday_garbageday()
     {
-        name = "Garbage Day";
+        name = Tt.datum_holiday_garbageday.Text;
         begin_day = 17;
         end_day = 17;
         begin_month = 6;
@@ -495,7 +496,7 @@ public partial class datum_holiday_summersolstice : datum_holiday
     // tg: code/modules/holiday/holidays.dm:457
     public datum_holiday_summersolstice()
     {
-        name = "Summer Solstice";
+        name = Tt.datum_holiday_summersolstice.Text;
         begin_day = 21;
         begin_month = 6;
         holiday_hat = typeof(obj_item_clothing_head_costume_garland);
@@ -509,7 +510,7 @@ public partial class datum_holiday_pride_week
     // tg: code/modules/holiday/holidays.dm:463
     public datum_holiday_pride_week()
     {
-        name = "Pride Week";
+        name = Tt.datum_holiday_pride_week.Text;
         begin_month = 6;
         begin_day = 23;
         end_day = 29;
@@ -531,7 +532,7 @@ public partial class datum_holiday_doctor : datum_holiday
     // tg: code/modules/holiday/holidays.dm:501
     public datum_holiday_doctor()
     {
-        name = "Doctor's Day";
+        name = Tt.datum_holiday_doctor.Text;
         begin_day = 1;
         begin_month = 7;
         holiday_hat = typeof(obj_item_clothing_head_costume_nursehat);
@@ -552,7 +553,7 @@ public partial class datum_holiday_ufo
     // tg: code/modules/holiday/holidays.dm:512
     public datum_holiday_ufo()
     {
-        name = "UFO Day";
+        name = Tt.datum_holiday_ufo.Text;
         begin_day = 2;
         begin_month = 7;
         holiday_hat = typeof(obj_item_clothing_head_collectable_xenom);
@@ -573,7 +574,7 @@ public partial class datum_holiday_usa
     // tg: code/modules/holiday/holidays.dm:527
     public datum_holiday_usa()
     {
-        name = "US Independence Day";
+        name = Tt.datum_holiday_usa.Text;
         begin_day = 4;
         begin_month = 7;
         no_mail_holiday = 1;
@@ -596,7 +597,7 @@ public partial class datum_holiday_writer : datum_holiday
     // tg: code/modules/holiday/holidays.dm:546
     public datum_holiday_writer()
     {
-        name = "Writer's Day";
+        name = Tt.datum_holiday_writer.Text;
         begin_day = 8;
         begin_month = 7;
     }
@@ -616,7 +617,7 @@ public partial class datum_holiday_france
     // tg: code/modules/holiday/holidays.dm:552
     public datum_holiday_france()
     {
-        name = "Bastille Day";
+        name = Tt.datum_holiday_france.Text;
         begin_day = 14;
         begin_month = 7;
         holiday_hat = typeof(obj_item_clothing_head_beret);
@@ -640,7 +641,7 @@ public partial class datum_holiday_hotdogday
     // tg: code/modules/holiday/holidays.dm:572
     public datum_holiday_hotdogday()
     {
-        name = "National Hot Dog Day";
+        name = Tt.datum_holiday_hotdogday.Text;
         begin_day = 17;
         begin_month = 7;
     }
@@ -660,7 +661,7 @@ public partial class datum_holiday_wizards_day
     // tg: code/modules/holiday/holidays.dm:582
     public datum_holiday_wizards_day()
     {
-        name = "Wizard's Day";
+        name = Tt.datum_holiday_wizards_day.Text;
         begin_month = 7;
         begin_day = 27;
         holiday_hat = typeof(obj_item_clothing_head_wizard);
@@ -674,7 +675,7 @@ public partial class datum_holiday_friendship
     // tg: code/modules/holiday/holidays.dm:591
     public datum_holiday_friendship()
     {
-        name = "Friendship Day";
+        name = Tt.datum_holiday_friendship.Text;
         begin_day = 30;
         begin_month = 7;
     }
@@ -694,7 +695,7 @@ public partial class datum_holiday_indigenous
     // tg: code/modules/holiday/holidays.dm:602
     public datum_holiday_indigenous()
     {
-        name = "International Day of the World's Indigenous Peoples";
+        name = Tt.datum_holiday_indigenous.Text;
         begin_month = 8;
         begin_day = 9;
     }
@@ -707,7 +708,7 @@ public partial class datum_holiday_ukraine
     // tg: code/modules/holiday/holidays.dm:612
     public datum_holiday_ukraine()
     {
-        name = "Independence Day of Ukraine";
+        name = Tt.datum_holiday_ukraine.Text;
         begin_month = 8;
         begin_day = 24;
     }
@@ -727,7 +728,7 @@ public partial class datum_holiday_tiziran_unification
     // tg: code/modules/holiday/holidays.dm:624
     public datum_holiday_tiziran_unification()
     {
-        name = "Tiziran Unification Day";
+        name = Tt.datum_holiday_tiziran_unification.Text;
         begin_month = 9;
         begin_day = 1;
         holiday_hat = typeof(obj_item_clothing_head_costume_lizard);
@@ -748,7 +749,7 @@ public partial class datum_holiday_ianbirthday
     // tg: code/modules/holiday/holidays.dm:637
     public datum_holiday_ianbirthday()
     {
-        name = "Ian's Birthday";
+        name = Tt.datum_holiday_ianbirthday.Text;
         begin_month = 9;
         begin_day = 9;
         end_day = 10;
@@ -769,7 +770,7 @@ public partial class datum_holiday_pirate
     // tg: code/modules/holiday/holidays.dm:659
     public datum_holiday_pirate()
     {
-        name = "Talk-Like-a-Pirate Day";
+        name = Tt.datum_holiday_pirate.Text;
         begin_day = 19;
         begin_month = 9;
         holiday_hat = typeof(obj_item_clothing_head_costume_pirate);
@@ -790,7 +791,7 @@ public partial class datum_holiday_questions
     // tg: code/modules/holiday/holidays.dm:675
     public datum_holiday_questions()
     {
-        name = "Stupid-Questions Day";
+        name = Tt.datum_holiday_questions.Text;
         begin_day = 28;
         begin_month = 9;
     }
@@ -803,7 +804,7 @@ public partial class datum_holiday_animal
     // tg: code/modules/holiday/holidays.dm:685
     public datum_holiday_animal()
     {
-        name = "Animal's Day";
+        name = Tt.datum_holiday_animal.Text;
         begin_day = 4;
         begin_month = 10;
     }
@@ -816,7 +817,7 @@ public partial class datum_holiday_smile : datum_holiday
     // tg: code/modules/holiday/holidays.dm:693
     public datum_holiday_smile()
     {
-        name = "Smiling Day";
+        name = Tt.datum_holiday_smile.Text;
         begin_day = 7;
         begin_month = 10;
         holiday_hat = typeof(obj_item_clothing_head_costume_papersack_smiley);
@@ -837,7 +838,7 @@ public partial class datum_holiday_boss : datum_holiday
     // tg: code/modules/holiday/holidays.dm:700
     public datum_holiday_boss()
     {
-        name = "Boss' Day";
+        name = Tt.datum_holiday_boss.Text;
         begin_day = 16;
         begin_month = 10;
         holiday_hat = typeof(obj_item_clothing_head_hats_tophat);
@@ -851,7 +852,7 @@ public partial class datum_holiday_un_day
     // tg: code/modules/holiday/holidays.dm:706
     public datum_holiday_un_day()
     {
-        name = "Anniversary of the Foundation of the United Nations";
+        name = Tt.datum_holiday_un_day.Text;
         begin_month = 10;
         begin_day = 24;
     }
@@ -864,7 +865,7 @@ public partial class datum_holiday_halloween
     // tg: code/modules/holiday/holidays.dm:717
     public datum_holiday_halloween()
     {
-        name = "Halloween";
+        name = Tt.datum_holiday_halloween.Text;
         begin_day = 29;
         begin_month = 10;
         end_day = 2;
@@ -887,7 +888,7 @@ public partial class datum_holiday_vegan
     // tg: code/modules/holiday/holidays.dm:737
     public datum_holiday_vegan()
     {
-        name = "Vegan Day";
+        name = Tt.datum_holiday_vegan.Text;
         begin_day = 1;
         begin_month = 11;
     }
@@ -907,7 +908,7 @@ public partial class datum_holiday_october_revolution
     // tg: code/modules/holiday/holidays.dm:746
     public datum_holiday_october_revolution()
     {
-        name = "October Revolution";
+        name = Tt.datum_holiday_october_revolution.Text;
         begin_day = 6;
         begin_month = 11;
         end_day = 7;
@@ -928,7 +929,7 @@ public partial class datum_holiday_remembrance_day
     // tg: code/modules/holiday/holidays.dm:760
     public datum_holiday_remembrance_day()
     {
-        name = "Remembrance Day";
+        name = Tt.datum_holiday_remembrance_day.Text;
         begin_month = 11;
         begin_day = 11;
         holiday_hat = typeof(obj_item_food_grown_flower_poppy);
@@ -949,7 +950,7 @@ public partial class datum_holiday_lifeday
     // tg: code/modules/holiday/holidays.dm:777
     public datum_holiday_lifeday()
     {
-        name = "Life Day";
+        name = Tt.datum_holiday_lifeday.Text;
         begin_day = 17;
         begin_month = 11;
     }
@@ -962,7 +963,7 @@ public partial class datum_holiday_kindness : datum_holiday
     // tg: code/modules/holiday/holidays.dm:785
     public datum_holiday_kindness()
     {
-        name = "Kindness Day";
+        name = Tt.datum_holiday_kindness.Text;
         begin_day = 13;
         begin_month = 11;
     }
@@ -975,7 +976,7 @@ public partial class datum_holiday_flowers : datum_holiday
     // tg: code/modules/holiday/holidays.dm:790
     public datum_holiday_flowers()
     {
-        name = "Flowers Day";
+        name = Tt.datum_holiday_flowers.Text;
         begin_day = 19;
         begin_month = 11;
         holiday_hat = typeof(obj_item_food_grown_flower_moonflower);
@@ -996,7 +997,7 @@ public partial class datum_holiday_hello
     // tg: code/modules/holiday/holidays.dm:808
     public datum_holiday_hello()
     {
-        name = "Saying-'Hello' Day";
+        name = Tt.datum_holiday_hello.Text;
         begin_day = 21;
         begin_month = 11;
     }
@@ -1009,7 +1010,7 @@ public partial class datum_holiday_holy_lights
     // tg: code/modules/holiday/holidays.dm:817
     public datum_holiday_holy_lights()
     {
-        name = "Festival of Holy Lights";
+        name = Tt.datum_holiday_holy_lights.Text;
         begin_month = 11;
         begin_day = 28;
     }
@@ -1029,7 +1030,7 @@ public partial class datum_holiday_festive_season
     // tg: code/modules/holiday/holidays.dm:835
     public datum_holiday_festive_season()
     {
-        name = "Festive Season";
+        name = Tt.datum_holiday_festive_season.Text;
         begin_day = 1;
         begin_month = 12;
         end_day = 31;
@@ -1044,7 +1045,7 @@ public partial class datum_holiday_human_rights : datum_holiday
     // tg: code/modules/holiday/holidays.dm:845
     public datum_holiday_human_rights()
     {
-        name = "Human-Rights Day";
+        name = Tt.datum_holiday_human_rights.Text;
         begin_day = 10;
         begin_month = 12;
     }
@@ -1057,7 +1058,7 @@ public partial class datum_holiday_monkey
     // tg: code/modules/holiday/holidays.dm:850
     public datum_holiday_monkey()
     {
-        name = "Monkey Day";
+        name = Tt.datum_holiday_monkey.Text;
         begin_day = 14;
         begin_month = 12;
     }
@@ -1077,7 +1078,7 @@ public partial class datum_holiday_doomsday : datum_holiday
     // tg: code/modules/holiday/holidays.dm:860
     public datum_holiday_doomsday()
     {
-        name = "Mayan Doomsday Anniversary";
+        name = Tt.datum_holiday_doomsday.Text;
         begin_day = 21;
         begin_month = 12;
     }
@@ -1090,7 +1091,7 @@ public partial class datum_holiday_xmas
     // tg: code/modules/holiday/holidays.dm:865
     public datum_holiday_xmas()
     {
-        name = "Christmas";
+        name = Tt.datum_holiday_xmas.Text;
         begin_day = 18;
         begin_month = 12;
         end_day = 27;
@@ -1113,7 +1114,7 @@ public partial class datum_holiday_boxing : datum_holiday
     // tg: code/modules/holiday/holidays.dm:927
     public datum_holiday_boxing()
     {
-        name = "Boxing Day";
+        name = Tt.datum_holiday_boxing.Text;
         begin_day = 26;
         begin_month = 12;
     }
@@ -1133,7 +1134,7 @@ public partial class datum_holiday_new_year
     // tg: code/modules/holiday/holidays.dm:938
     public datum_holiday_new_year()
     {
-        name = "New Year";
+        name = Tt.datum_holiday_new_year.Text;
         begin_day = 31;
         begin_month = 12;
         end_day = 2;
@@ -1150,7 +1151,7 @@ public partial class datum_holiday_friday_thirteenth
     // tg: code/modules/holiday/holidays.dm:952
     public datum_holiday_friday_thirteenth()
     {
-        name = "Friday the 13th";
+        name = Tt.datum_holiday_friday_thirteenth.Text;
     }
 }
 
@@ -1161,7 +1162,7 @@ public partial class datum_holiday_programmers
     // tg: code/modules/holiday/holidays.dm:963
     public datum_holiday_programmers()
     {
-        name = "Programmers' Day";
+        name = Tt.datum_holiday_programmers.Text;
     }
 
     // tg: code/modules/holiday/holidays.dm:964
@@ -1179,7 +1180,7 @@ public partial class datum_holiday_islamic
     // tg: code/modules/holiday/holidays.dm:982
     public datum_holiday_islamic()
     {
-        name = "Islamic calendar code broken";
+        name = Tt.datum_holiday_islamic.Text;
     }
 }
 
@@ -1190,7 +1191,7 @@ public partial class datum_holiday_islamic_ramadan
     // tg: code/modules/holiday/holidays.dm:989
     public datum_holiday_islamic_ramadan()
     {
-        name = "Start of Ramadan";
+        name = Tt.datum_holiday_islamic_ramadan.Text;
         begin_month = 9;
         begin_day = 1;
         end_day = 3;
@@ -1204,7 +1205,7 @@ public partial class datum_holiday_islamic_ramadan_end : datum_holiday_islamic_r
     // tg: code/modules/holiday/holidays.dm:998
     public datum_holiday_islamic_ramadan_end()
     {
-        name = "End of Ramadan";
+        name = Tt.datum_holiday_islamic_ramadan_end.Text;
         end_month = 10;
         begin_day = 28;
         end_day = 1;
@@ -1218,7 +1219,7 @@ public partial class datum_holiday_hebrew
     // tg: code/modules/holiday/holidays.dm:1006
     public datum_holiday_hebrew()
     {
-        name = "If you see this the Hebrew holiday calendar code is broken";
+        name = Tt.datum_holiday_hebrew.Text;
     }
 }
 
@@ -1229,7 +1230,7 @@ public partial class datum_holiday_hebrew_hanukkah
     // tg: code/modules/holiday/holidays.dm:1013
     public datum_holiday_hebrew_hanukkah()
     {
-        name = "Hanukkah";
+        name = Tt.datum_holiday_hebrew_hanukkah.Text;
         begin_day = 25;
         begin_month = 9;
         end_day = 2;
@@ -1244,7 +1245,7 @@ public partial class datum_holiday_hebrew_passover
     // tg: code/modules/holiday/holidays.dm:1026
     public datum_holiday_hebrew_passover()
     {
-        name = "Passover";
+        name = Tt.datum_holiday_hebrew_passover.Text;
         begin_day = 15;
         begin_month = 1;
         end_day = 22;
@@ -1261,7 +1262,7 @@ public partial class datum_holiday_easter
     // tg: code/modules/holiday/holidays.dm:1037
     public datum_holiday_easter()
     {
-        name = "Easter";
+        name = Tt.datum_holiday_easter.Text;
         holiday_hat = typeof(obj_item_clothing_head_costume_rabbitears);
     }
 
@@ -1290,7 +1291,7 @@ public partial class datum_holiday_nth_week_thanksgiving : datum_holiday_nth_wee
     // tg: code/modules/holiday/nth_week.dm:33
     public datum_holiday_nth_week_thanksgiving()
     {
-        name = "Thanksgiving in the United States";
+        name = Tt.datum_holiday_nth_week_thanksgiving.Text;
         begin_week = 4;
         begin_month = 11;
         begin_weekday = "Thu";
@@ -1312,7 +1313,7 @@ public partial class datum_holiday_nth_week_thanksgiving_canada : datum_holiday_
     // tg: code/modules/holiday/nth_week.dm:41
     public datum_holiday_nth_week_thanksgiving_canada()
     {
-        name = "Thanksgiving in Canada";
+        name = Tt.datum_holiday_nth_week_thanksgiving_canada.Text;
         begin_week = 2;
         begin_month = 10;
         begin_weekday = "Mon";
@@ -1326,7 +1327,7 @@ public partial class datum_holiday_nth_week_mother
     // tg: code/modules/holiday/nth_week.dm:47
     public datum_holiday_nth_week_mother()
     {
-        name = "Mother's Day";
+        name = Tt.datum_holiday_nth_week_mother.Text;
         begin_week = 2;
         begin_month = 5;
         begin_weekday = "Sun";
@@ -1340,7 +1341,7 @@ public partial class datum_holiday_nth_week_father : datum_holiday_nth_week
     // tg: code/modules/holiday/nth_week.dm:56
     public datum_holiday_nth_week_father()
     {
-        name = "Father's Day";
+        name = Tt.datum_holiday_nth_week_father.Text;
         begin_week = 3;
         begin_month = 6;
         begin_weekday = "Sun";
@@ -1354,7 +1355,7 @@ public partial class datum_holiday_nth_week_beer : datum_holiday_nth_week
     // tg: code/modules/holiday/nth_week.dm:62
     public datum_holiday_nth_week_beer()
     {
-        name = "Beer Day";
+        name = Tt.datum_holiday_nth_week_beer.Text;
         begin_week = 1;
         begin_month = 8;
         begin_weekday = "Fri";
@@ -1368,7 +1369,7 @@ public partial class datum_holiday_nth_week_moth
     // tg: code/modules/holiday/nth_week.dm:71
     public datum_holiday_nth_week_moth()
     {
-        name = "Moth Week";
+        name = Tt.datum_holiday_nth_week_moth.Text;
         begin_week = 3;
         end_week = 4;
         begin_month = 7;
@@ -1384,7 +1385,7 @@ public partial class datum_holiday_nth_week_ice_cream
     // tg: code/modules/holiday/nth_week.dm:89
     public datum_holiday_nth_week_ice_cream()
     {
-        name = "National Ice Cream Day";
+        name = Tt.datum_holiday_nth_week_ice_cream.Text;
         begin_week = 3;
         begin_month = 7;
         begin_weekday = "Sun";

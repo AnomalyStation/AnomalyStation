@@ -39,4 +39,4 @@ can = цань
 # machine draft
 its-strain-is = Его штамм — <font color="{ $a1 }">{ $a2 }</font>.
 # machine draft
-blob-telepathy = <b>[Телепатия блоба\] { $a1 }(<font color="{ $a2 }">{ $a3 }</font>)</b> { $a4 }
+blob-telepathy = <b>[Телепатия блоба] { $a1 }(<font color="{ $a2 }">{ $a3 }</font>)</b> { $a4 }

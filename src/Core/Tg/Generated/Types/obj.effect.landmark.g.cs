@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_landmark;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_effect_landmark
     // tg: code/game/objects/effects/landmarks.dm:2
     public obj_effect_landmark()
     {
-        name = "landmark";
+        name = Tt.obj_effect_landmark.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "x2";
         anchored = 1;
@@ -34,8 +35,8 @@ public partial class obj_effect_landmark_shuttle_arena_safe : obj_effect_landmar
     // tg: code/game/area/areas/shuttles.dm:301
     public obj_effect_landmark_shuttle_arena_safe()
     {
-        name = "hall of champions";
-        desc = "For the winners.";
+        name = Tt.obj_effect_landmark_shuttle_arena_safe.Text;
+        desc = Tt.obj_effect_landmark_shuttle_arena_safe__desc.Text;
     }
 }
 
@@ -46,8 +47,8 @@ public partial class obj_effect_landmark_shuttle_arena_entrance : obj_effect_lan
     // tg: code/game/area/areas/shuttles.dm:305
     public obj_effect_landmark_shuttle_arena_entrance()
     {
-        name = Dm.text("\\proper the arena");
-        desc = "A lava filled battlefield.";
+        name = Tt.obj_effect_landmark_shuttle_arena_entrance.Text;
+        desc = Tt.obj_effect_landmark_shuttle_arena_entrance__desc.Text;
     }
 }
 
@@ -62,7 +63,7 @@ public partial class obj_effect_landmark_start
     // tg: code/game/objects/effects/landmarks.dm:28
     public obj_effect_landmark_start()
     {
-        name = "start";
+        name = Tt.obj_effect_landmark_start.Text;
         icon = Dm.resource("icons/mob/landmarks.dmi");
         icon_state = "x";
         anchored = 1;
@@ -77,7 +78,7 @@ public partial class obj_effect_landmark_start_assistant : obj_effect_landmark_s
     // tg: code/game/objects/effects/landmarks.dm:61
     public obj_effect_landmark_start_assistant()
     {
-        name = "Assistant";
+        name = Tt.obj_effect_landmark_start_assistant.Text;
         icon_state = "Assistant";
     }
 }
@@ -101,7 +102,7 @@ public partial class obj_effect_landmark_start_prisoner : obj_effect_landmark_st
     // tg: code/game/objects/effects/landmarks.dm:69
     public obj_effect_landmark_start_prisoner()
     {
-        name = "Prisoner";
+        name = Tt.obj_effect_landmark_start_prisoner.Text;
         icon_state = "Prisoner";
     }
 }
@@ -113,7 +114,7 @@ public partial class obj_effect_landmark_start_janitor : obj_effect_landmark_sta
     // tg: code/game/objects/effects/landmarks.dm:73
     public obj_effect_landmark_start_janitor()
     {
-        name = "Janitor";
+        name = Tt.obj_effect_landmark_start_janitor.Text;
         icon_state = "Janitor";
     }
 }
@@ -125,7 +126,7 @@ public partial class obj_effect_landmark_start_cargo_technician : obj_effect_lan
     // tg: code/game/objects/effects/landmarks.dm:77
     public obj_effect_landmark_start_cargo_technician()
     {
-        name = "Cargo Technician";
+        name = Tt.obj_effect_landmark_start_cargo_technician.Text;
         icon_state = "Cargo Technician";
     }
 }
@@ -137,7 +138,7 @@ public partial class obj_effect_landmark_start_bitrunner : obj_effect_landmark_s
     // tg: code/game/objects/effects/landmarks.dm:81
     public obj_effect_landmark_start_bitrunner()
     {
-        name = "Bitrunner";
+        name = Tt.obj_effect_landmark_start_bitrunner.Text;
         icon_state = "Bitrunner";
     }
 }
@@ -149,7 +150,7 @@ public partial class obj_effect_landmark_start_bartender : obj_effect_landmark_s
     // tg: code/game/objects/effects/landmarks.dm:85
     public obj_effect_landmark_start_bartender()
     {
-        name = "Bartender";
+        name = Tt.obj_effect_landmark_start_bartender.Text;
         icon_state = "Bartender";
     }
 }
@@ -161,7 +162,7 @@ public partial class obj_effect_landmark_start_clown : obj_effect_landmark_start
     // tg: code/game/objects/effects/landmarks.dm:89
     public obj_effect_landmark_start_clown()
     {
-        name = "Clown";
+        name = Tt.obj_effect_landmark_start_clown.Text;
         icon_state = "Clown";
     }
 }
@@ -173,7 +174,7 @@ public partial class obj_effect_landmark_start_mime : obj_effect_landmark_start
     // tg: code/game/objects/effects/landmarks.dm:93
     public obj_effect_landmark_start_mime()
     {
-        name = "Mime";
+        name = Tt.obj_effect_landmark_start_mime.Text;
         icon_state = "Mime";
     }
 }
@@ -185,7 +186,7 @@ public partial class obj_effect_landmark_start_quartermaster : obj_effect_landma
     // tg: code/game/objects/effects/landmarks.dm:97
     public obj_effect_landmark_start_quartermaster()
     {
-        name = "Quartermaster";
+        name = Tt.obj_effect_landmark_start_quartermaster.Text;
         icon_state = "Quartermaster";
     }
 }
@@ -197,7 +198,7 @@ public partial class obj_effect_landmark_start_atmospheric_technician : obj_effe
     // tg: code/game/objects/effects/landmarks.dm:101
     public obj_effect_landmark_start_atmospheric_technician()
     {
-        name = "Atmospheric Technician";
+        name = Tt.obj_effect_landmark_start_atmospheric_technician.Text;
         icon_state = "Atmospheric Technician";
     }
 }
@@ -209,7 +210,7 @@ public partial class obj_effect_landmark_start_cook : obj_effect_landmark_start
     // tg: code/game/objects/effects/landmarks.dm:105
     public obj_effect_landmark_start_cook()
     {
-        name = "Cook";
+        name = Tt.obj_effect_landmark_start_cook.Text;
         icon_state = "Cook";
     }
 }
@@ -221,7 +222,7 @@ public partial class obj_effect_landmark_start_shaft_miner : obj_effect_landmark
     // tg: code/game/objects/effects/landmarks.dm:109
     public obj_effect_landmark_start_shaft_miner()
     {
-        name = "Shaft Miner";
+        name = Tt.obj_effect_landmark_start_shaft_miner.Text;
         icon_state = "Shaft Miner";
     }
 }
@@ -233,7 +234,7 @@ public partial class obj_effect_landmark_start_security_officer : obj_effect_lan
     // tg: code/game/objects/effects/landmarks.dm:113
     public obj_effect_landmark_start_security_officer()
     {
-        name = "Security Officer";
+        name = Tt.obj_effect_landmark_start_security_officer.Text;
         icon_state = "Security Officer";
     }
 }
@@ -245,7 +246,7 @@ public partial class obj_effect_landmark_start_botanist : obj_effect_landmark_st
     // tg: code/game/objects/effects/landmarks.dm:117
     public obj_effect_landmark_start_botanist()
     {
-        name = "Botanist";
+        name = Tt.obj_effect_landmark_start_botanist.Text;
         icon_state = "Botanist";
     }
 }
@@ -257,7 +258,7 @@ public partial class obj_effect_landmark_start_head_of_security : obj_effect_lan
     // tg: code/game/objects/effects/landmarks.dm:121
     public obj_effect_landmark_start_head_of_security()
     {
-        name = "Head of Security";
+        name = Tt.obj_effect_landmark_start_head_of_security.Text;
         icon_state = "Head of Security";
     }
 }
@@ -269,7 +270,7 @@ public partial class obj_effect_landmark_start_captain : obj_effect_landmark_sta
     // tg: code/game/objects/effects/landmarks.dm:125
     public obj_effect_landmark_start_captain()
     {
-        name = "Captain";
+        name = Tt.obj_effect_landmark_start_captain.Text;
         icon_state = "Captain";
     }
 }
@@ -281,7 +282,7 @@ public partial class obj_effect_landmark_start_detective : obj_effect_landmark_s
     // tg: code/game/objects/effects/landmarks.dm:129
     public obj_effect_landmark_start_detective()
     {
-        name = "Detective";
+        name = Tt.obj_effect_landmark_start_detective.Text;
         icon_state = "Detective";
     }
 }
@@ -293,7 +294,7 @@ public partial class obj_effect_landmark_start_warden : obj_effect_landmark_star
     // tg: code/game/objects/effects/landmarks.dm:133
     public obj_effect_landmark_start_warden()
     {
-        name = "Warden";
+        name = Tt.obj_effect_landmark_start_warden.Text;
         icon_state = "Warden";
     }
 }
@@ -305,7 +306,7 @@ public partial class obj_effect_landmark_start_chief_engineer : obj_effect_landm
     // tg: code/game/objects/effects/landmarks.dm:137
     public obj_effect_landmark_start_chief_engineer()
     {
-        name = "Chief Engineer";
+        name = Tt.obj_effect_landmark_start_chief_engineer.Text;
         icon_state = "Chief Engineer";
     }
 }
@@ -317,7 +318,7 @@ public partial class obj_effect_landmark_start_head_of_personnel : obj_effect_la
     // tg: code/game/objects/effects/landmarks.dm:141
     public obj_effect_landmark_start_head_of_personnel()
     {
-        name = "Head of Personnel";
+        name = Tt.obj_effect_landmark_start_head_of_personnel.Text;
         icon_state = "Head of Personnel";
     }
 }
@@ -329,7 +330,7 @@ public partial class obj_effect_landmark_start_librarian : obj_effect_landmark_s
     // tg: code/game/objects/effects/landmarks.dm:145
     public obj_effect_landmark_start_librarian()
     {
-        name = "Curator";
+        name = Tt.obj_effect_landmark_start_librarian.Text;
         icon_state = "Curator";
     }
 }
@@ -341,7 +342,7 @@ public partial class obj_effect_landmark_start_lawyer : obj_effect_landmark_star
     // tg: code/game/objects/effects/landmarks.dm:149
     public obj_effect_landmark_start_lawyer()
     {
-        name = "Lawyer";
+        name = Tt.obj_effect_landmark_start_lawyer.Text;
         icon_state = "Lawyer";
     }
 }
@@ -353,7 +354,7 @@ public partial class obj_effect_landmark_start_station_engineer : obj_effect_lan
     // tg: code/game/objects/effects/landmarks.dm:153
     public obj_effect_landmark_start_station_engineer()
     {
-        name = "Station Engineer";
+        name = Tt.obj_effect_landmark_start_station_engineer.Text;
         icon_state = "Station Engineer";
     }
 }
@@ -365,7 +366,7 @@ public partial class obj_effect_landmark_start_medical_doctor : obj_effect_landm
     // tg: code/game/objects/effects/landmarks.dm:157
     public obj_effect_landmark_start_medical_doctor()
     {
-        name = "Medical Doctor";
+        name = Tt.obj_effect_landmark_start_medical_doctor.Text;
         icon_state = "Medical Doctor";
     }
 }
@@ -377,7 +378,7 @@ public partial class obj_effect_landmark_start_coroner : obj_effect_landmark_sta
     // tg: code/game/objects/effects/landmarks.dm:161
     public obj_effect_landmark_start_coroner()
     {
-        name = "Coroner";
+        name = Tt.obj_effect_landmark_start_coroner.Text;
         icon_state = "Coroner";
     }
 }
@@ -389,7 +390,7 @@ public partial class obj_effect_landmark_start_paramedic : obj_effect_landmark_s
     // tg: code/game/objects/effects/landmarks.dm:165
     public obj_effect_landmark_start_paramedic()
     {
-        name = "Paramedic";
+        name = Tt.obj_effect_landmark_start_paramedic.Text;
         icon_state = "Paramedic";
     }
 }
@@ -401,7 +402,7 @@ public partial class obj_effect_landmark_start_scientist : obj_effect_landmark_s
     // tg: code/game/objects/effects/landmarks.dm:169
     public obj_effect_landmark_start_scientist()
     {
-        name = "Scientist";
+        name = Tt.obj_effect_landmark_start_scientist.Text;
         icon_state = "Scientist";
     }
 }
@@ -413,7 +414,7 @@ public partial class obj_effect_landmark_start_chemist : obj_effect_landmark_sta
     // tg: code/game/objects/effects/landmarks.dm:173
     public obj_effect_landmark_start_chemist()
     {
-        name = "Chemist";
+        name = Tt.obj_effect_landmark_start_chemist.Text;
         icon_state = "Chemist";
     }
 }
@@ -425,7 +426,7 @@ public partial class obj_effect_landmark_start_roboticist : obj_effect_landmark_
     // tg: code/game/objects/effects/landmarks.dm:177
     public obj_effect_landmark_start_roboticist()
     {
-        name = "Roboticist";
+        name = Tt.obj_effect_landmark_start_roboticist.Text;
         icon_state = "Roboticist";
     }
 }
@@ -437,7 +438,7 @@ public partial class obj_effect_landmark_start_research_director : obj_effect_la
     // tg: code/game/objects/effects/landmarks.dm:181
     public obj_effect_landmark_start_research_director()
     {
-        name = "Research Director";
+        name = Tt.obj_effect_landmark_start_research_director.Text;
         icon_state = "Research Director";
     }
 }
@@ -449,7 +450,7 @@ public partial class obj_effect_landmark_start_geneticist : obj_effect_landmark_
     // tg: code/game/objects/effects/landmarks.dm:185
     public obj_effect_landmark_start_geneticist()
     {
-        name = "Geneticist";
+        name = Tt.obj_effect_landmark_start_geneticist.Text;
         icon_state = "Geneticist";
     }
 }
@@ -461,7 +462,7 @@ public partial class obj_effect_landmark_start_chief_medical_officer : obj_effec
     // tg: code/game/objects/effects/landmarks.dm:189
     public obj_effect_landmark_start_chief_medical_officer()
     {
-        name = "Chief Medical Officer";
+        name = Tt.obj_effect_landmark_start_chief_medical_officer.Text;
         icon_state = "Chief Medical Officer";
     }
 }
@@ -473,7 +474,7 @@ public partial class obj_effect_landmark_start_psychologist : obj_effect_landmar
     // tg: code/game/objects/effects/landmarks.dm:194
     public obj_effect_landmark_start_psychologist()
     {
-        name = "Psychologist";
+        name = Tt.obj_effect_landmark_start_psychologist.Text;
         icon_state = "Psychologist";
     }
 }
@@ -485,7 +486,7 @@ public partial class obj_effect_landmark_start_chaplain : obj_effect_landmark_st
     // tg: code/game/objects/effects/landmarks.dm:198
     public obj_effect_landmark_start_chaplain()
     {
-        name = "Chaplain";
+        name = Tt.obj_effect_landmark_start_chaplain.Text;
         icon_state = "Chaplain";
     }
 }
@@ -497,7 +498,7 @@ public partial class obj_effect_landmark_start_cyborg : obj_effect_landmark_star
     // tg: code/game/objects/effects/landmarks.dm:202
     public obj_effect_landmark_start_cyborg()
     {
-        name = "Cyborg";
+        name = Tt.obj_effect_landmark_start_cyborg.Text;
         icon_state = "Cyborg";
     }
 }
@@ -512,7 +513,7 @@ public partial class obj_effect_landmark_start_ai
     // tg: code/game/objects/effects/landmarks.dm:206
     public obj_effect_landmark_start_ai()
     {
-        name = "AI";
+        name = Tt.obj_effect_landmark_start_ai.Text;
         icon_state = "AI";
         delete_after_roundstart = 0;
     }
@@ -541,7 +542,7 @@ public partial class obj_effect_landmark_start_depsec
     // tg: code/game/objects/effects/landmarks.dm:226
     public obj_effect_landmark_start_depsec()
     {
-        name = "department_sec";
+        name = Tt.obj_effect_landmark_start_depsec.Text;
         icon_state = "Security Officer";
     }
 }
@@ -553,7 +554,7 @@ public partial class obj_effect_landmark_start_depsec_supply : obj_effect_landma
     // tg: code/game/objects/effects/landmarks.dm:240
     public obj_effect_landmark_start_depsec_supply()
     {
-        name = "supply_sec";
+        name = Tt.obj_effect_landmark_start_depsec_supply.Text;
         department = "Supply";
     }
 }
@@ -565,7 +566,7 @@ public partial class obj_effect_landmark_start_depsec_medical : obj_effect_landm
     // tg: code/game/objects/effects/landmarks.dm:244
     public obj_effect_landmark_start_depsec_medical()
     {
-        name = "medical_sec";
+        name = Tt.obj_effect_landmark_start_depsec_medical.Text;
         department = "Medical";
     }
 }
@@ -577,7 +578,7 @@ public partial class obj_effect_landmark_start_depsec_engineering : obj_effect_l
     // tg: code/game/objects/effects/landmarks.dm:248
     public obj_effect_landmark_start_depsec_engineering()
     {
-        name = "engineering_sec";
+        name = Tt.obj_effect_landmark_start_depsec_engineering.Text;
         department = "Engineering";
     }
 }
@@ -589,7 +590,7 @@ public partial class obj_effect_landmark_start_depsec_science : obj_effect_landm
     // tg: code/game/objects/effects/landmarks.dm:252
     public obj_effect_landmark_start_depsec_science()
     {
-        name = "science_sec";
+        name = Tt.obj_effect_landmark_start_depsec_science.Text;
         department = "Science";
     }
 }
@@ -601,7 +602,7 @@ public partial class obj_effect_landmark_start_wizard
     // tg: code/game/objects/effects/landmarks.dm:258
     public obj_effect_landmark_start_wizard()
     {
-        name = "wizard";
+        name = Tt.obj_effect_landmark_start_wizard.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "wiznerd_spawn";
     }
@@ -614,7 +615,7 @@ public partial class obj_effect_landmark_start_nukeop_base
     // tg: code/game/objects/effects/landmarks.dm:277
     public obj_effect_landmark_start_nukeop_base()
     {
-        name = "nukeop";
+        name = Tt.obj_effect_landmark_start_nukeop_base.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "snukeop_spawn";
     }
@@ -627,7 +628,7 @@ public partial class obj_effect_landmark_start_nukeop_base_leader
     // tg: code/game/objects/effects/landmarks.dm:291
     public obj_effect_landmark_start_nukeop_base_leader()
     {
-        name = "nukeop leader";
+        name = Tt.obj_effect_landmark_start_nukeop_base_leader.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "snukeop_leader_spawn";
     }
@@ -640,7 +641,7 @@ public partial class obj_effect_landmark_start_nukeop_base_overwatch
     // tg: code/game/objects/effects/landmarks.dm:299
     public obj_effect_landmark_start_nukeop_base_overwatch()
     {
-        name = "nukeop overwatch";
+        name = Tt.obj_effect_landmark_start_nukeop_base_overwatch.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "snukeop_leader_spawn";
     }
@@ -653,7 +654,7 @@ public partial class obj_effect_landmark_start_nukeop_elevator
     // tg: code/game/objects/effects/landmarks.dm:307
     public obj_effect_landmark_start_nukeop_elevator()
     {
-        name = "nukeop (elevator)";
+        name = Tt.obj_effect_landmark_start_nukeop_elevator.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "snukeop_spawn";
     }
@@ -666,7 +667,7 @@ public partial class obj_effect_landmark_start_new_player
     // tg: code/game/objects/effects/landmarks.dm:330
     public obj_effect_landmark_start_new_player()
     {
-        name = "New Player";
+        name = Tt.obj_effect_landmark_start_new_player.Text;
     }
 }
 
@@ -677,7 +678,7 @@ public partial class obj_effect_landmark_start_pun_pun : obj_effect_landmark_sta
     // tg: code/game/objects/effects/landmarks.dm:338
     public obj_effect_landmark_start_pun_pun()
     {
-        name = "Pun Pun";
+        name = Tt.obj_effect_landmark_start_pun_pun.Text;
         icon = Dm.resource("icons/mob/human/human.dmi");
         icon_state = "monkey";
     }
@@ -693,7 +694,7 @@ public partial class obj_effect_landmark_start_hangover
     // tg: code/game/objects/effects/landmarks.dm:515
     public obj_effect_landmark_start_hangover()
     {
-        name = "hangover spawn";
+        name = Tt.obj_effect_landmark_start_hangover.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "hangover_spawn";
     }
@@ -725,7 +726,7 @@ public partial class obj_effect_landmark_nukeop_elevator_interior : obj_effect_l
     // tg: code/game/objects/effects/landmarks.dm:320
     public obj_effect_landmark_nukeop_elevator_interior()
     {
-        name = "nukeop elevator interior top right corner";
+        name = Tt.obj_effect_landmark_nukeop_elevator_interior.Text;
     }
 }
 
@@ -736,7 +737,7 @@ public partial class obj_effect_landmark_nukeop_elevator_exterior : obj_effect_l
     // tg: code/game/objects/effects/landmarks.dm:323
     public obj_effect_landmark_nukeop_elevator_exterior()
     {
-        name = "nukeop elevator exterior top right corner";
+        name = Tt.obj_effect_landmark_nukeop_elevator_exterior.Text;
     }
 }
 
@@ -747,7 +748,7 @@ public partial class obj_effect_landmark_latejoin
     // tg: code/game/objects/effects/landmarks.dm:343
     public obj_effect_landmark_latejoin()
     {
-        name = "JoinLate";
+        name = Tt.obj_effect_landmark_latejoin.Text;
     }
 }
 
@@ -758,7 +759,7 @@ public partial class obj_effect_landmark_carpspawn : obj_effect_landmark
     // tg: code/game/objects/effects/landmarks.dm:352
     public obj_effect_landmark_carpspawn()
     {
-        name = "carpspawn";
+        name = Tt.obj_effect_landmark_carpspawn.Text;
         icon_state = "carp_spawn";
     }
 }
@@ -770,7 +771,7 @@ public partial class obj_effect_landmark_observer_start : obj_effect_landmark
     // tg: code/game/objects/effects/landmarks.dm:357
     public obj_effect_landmark_observer_start()
     {
-        name = "Observer-Start";
+        name = Tt.obj_effect_landmark_observer_start.Text;
         icon_state = "observer_start";
     }
 }
@@ -782,7 +783,7 @@ public partial class obj_effect_landmark_generic_maintenance_landmark
     // tg: code/game/objects/effects/landmarks.dm:362
     public obj_effect_landmark_generic_maintenance_landmark()
     {
-        name = "generic_maintenance_spawn";
+        name = Tt.obj_effect_landmark_generic_maintenance_landmark.Text;
         icon_state = "xeno_spawn";
     }
 }
@@ -794,7 +795,7 @@ public partial class obj_effect_landmark_blobstart
     // tg: code/game/objects/effects/landmarks.dm:373
     public obj_effect_landmark_blobstart()
     {
-        name = "blobstart";
+        name = Tt.obj_effect_landmark_blobstart.Text;
         icon_state = "blob_start";
     }
 }
@@ -806,7 +807,7 @@ public partial class obj_effect_landmark_secequipment
     // tg: code/game/objects/effects/landmarks.dm:383
     public obj_effect_landmark_secequipment()
     {
-        name = "secequipment";
+        name = Tt.obj_effect_landmark_secequipment.Text;
         icon_state = "secequipment";
     }
 }
@@ -818,7 +819,7 @@ public partial class obj_effect_landmark_prisonwarp
     // tg: code/game/objects/effects/landmarks.dm:393
     public obj_effect_landmark_prisonwarp()
     {
-        name = "prisonwarp";
+        name = Tt.obj_effect_landmark_prisonwarp.Text;
         icon_state = "prisonwarp";
     }
 }
@@ -830,7 +831,7 @@ public partial class obj_effect_landmark_ert_spawn
     // tg: code/game/objects/effects/landmarks.dm:402
     public obj_effect_landmark_ert_spawn()
     {
-        name = "Emergencyresponseteam";
+        name = Tt.obj_effect_landmark_ert_spawn.Text;
         icon_state = "ert_spawn";
     }
 }
@@ -842,7 +843,7 @@ public partial class obj_effect_landmark_ert_shuttle_spawn : obj_effect_landmark
     // tg: code/game/objects/effects/landmarks.dm:411
     public obj_effect_landmark_ert_shuttle_spawn()
     {
-        name = "ertshuttlespawn";
+        name = Tt.obj_effect_landmark_ert_shuttle_spawn.Text;
         icon_state = "ert_spawn";
     }
 }
@@ -854,7 +855,7 @@ public partial class obj_effect_landmark_ert_shuttle_brief_spawn : obj_effect_la
     // tg: code/game/objects/effects/landmarks.dm:415
     public obj_effect_landmark_ert_shuttle_brief_spawn()
     {
-        name = "ertshuttlebriefspawn";
+        name = Tt.obj_effect_landmark_ert_shuttle_brief_spawn.Text;
         icon_state = "ert_brief_spawn";
     }
 }
@@ -866,7 +867,7 @@ public partial class obj_effect_landmark_holding_facility
     // tg: code/game/objects/effects/landmarks.dm:420
     public obj_effect_landmark_holding_facility()
     {
-        name = "Holding Facility";
+        name = Tt.obj_effect_landmark_holding_facility.Text;
         icon_state = "holding_facility";
     }
 }
@@ -882,7 +883,7 @@ public partial class obj_effect_landmark_thunderdome_observe
     // tg: code/game/objects/effects/landmarks.dm:429
     public obj_effect_landmark_thunderdome_observe()
     {
-        name = "tdomeobserve";
+        name = Tt.obj_effect_landmark_thunderdome_observe.Text;
         icon_state = "tdome_observer";
     }
 }
@@ -894,7 +895,7 @@ public partial class obj_effect_landmark_thunderdome_one
     // tg: code/game/objects/effects/landmarks.dm:438
     public obj_effect_landmark_thunderdome_one()
     {
-        name = "tdome1";
+        name = Tt.obj_effect_landmark_thunderdome_one.Text;
         icon_state = "tdome_t1";
     }
 }
@@ -906,7 +907,7 @@ public partial class obj_effect_landmark_thunderdome_two
     // tg: code/game/objects/effects/landmarks.dm:447
     public obj_effect_landmark_thunderdome_two()
     {
-        name = "tdome2";
+        name = Tt.obj_effect_landmark_thunderdome_two.Text;
         icon_state = "tdome_t2";
     }
 }
@@ -918,7 +919,7 @@ public partial class obj_effect_landmark_thunderdome_admin
     // tg: code/game/objects/effects/landmarks.dm:456
     public obj_effect_landmark_thunderdome_admin()
     {
-        name = "tdomeadmin";
+        name = Tt.obj_effect_landmark_thunderdome_admin.Text;
         icon_state = "tdome_admin";
     }
 }
@@ -930,7 +931,7 @@ public partial class obj_effect_landmark_event_spawn
     // tg: code/game/objects/effects/landmarks.dm:473
     public obj_effect_landmark_event_spawn()
     {
-        name = "generic event spawn";
+        name = Tt.obj_effect_landmark_event_spawn.Text;
         icon_state = "generic_event";
     }
 }
@@ -951,7 +952,7 @@ public partial class obj_effect_landmark_portal_exit : obj_effect_landmark
     // tg: code/game/objects/effects/landmarks.dm:500
     public obj_effect_landmark_portal_exit()
     {
-        name = "portal exit";
+        name = Tt.obj_effect_landmark_portal_exit.Text;
         icon_state = "portal_exit";
     }
 }
@@ -963,7 +964,7 @@ public partial class obj_effect_landmark_unit_test_bottom_left : obj_effect_land
     // tg: code/game/objects/effects/landmarks.dm:507
     public obj_effect_landmark_unit_test_bottom_left()
     {
-        name = "unit test zone bottom left";
+        name = Tt.obj_effect_landmark_unit_test_bottom_left.Text;
     }
 }
 
@@ -974,7 +975,7 @@ public partial class obj_effect_landmark_unit_test_top_right : obj_effect_landma
     // tg: code/game/objects/effects/landmarks.dm:512
     public obj_effect_landmark_unit_test_top_right()
     {
-        name = "unit test zone top right";
+        name = Tt.obj_effect_landmark_unit_test_top_right.Text;
     }
 }
 
@@ -985,7 +986,7 @@ public partial class obj_effect_landmark_flaps_install
     // tg: code/game/objects/effects/landmarks.dm:609
     public obj_effect_landmark_flaps_install()
     {
-        name = "plastic flaps install point";
+        name = Tt.obj_effect_landmark_flaps_install.Text;
         icon_state = "flap-install";
     }
 }
@@ -999,7 +1000,7 @@ public partial class obj_effect_landmark_navigate_destination
     // tg: code/game/objects/effects/landmarks.dm:622
     public obj_effect_landmark_navigate_destination()
     {
-        name = "navigate verb destination";
+        name = Tt.obj_effect_landmark_navigate_destination.Text;
         icon_state = "navigate";
     }
 }
@@ -1462,7 +1463,7 @@ public partial class obj_effect_landmark_atmospheric_sanity : obj_effect_landmar
     // tg: code/game/objects/effects/landmarks/atmospherics_sanity_landmarks.dm:7
     public obj_effect_landmark_atmospheric_sanity()
     {
-        name = "Atmospheric Sanity Landmark (broken?)";
+        name = Tt.obj_effect_landmark_atmospheric_sanity.Text;
     }
 }
 
@@ -1473,7 +1474,7 @@ public partial class obj_effect_landmark_atmospheric_sanity_mark_all_station_are
     // tg: code/game/objects/effects/landmarks/atmospherics_sanity_landmarks.dm:13
     public obj_effect_landmark_atmospheric_sanity_mark_all_station_areas_as_goal()
     {
-        name = "Atmospheric Sanity Mark All Station Areas as a Goal";
+        name = Tt.obj_effect_landmark_atmospheric_sanity_mark_all_station_areas_as_goal.Text;
         icon_state = "atmos_sanity_station_goal";
     }
 }
@@ -1485,7 +1486,7 @@ public partial class obj_effect_landmark_atmospheric_sanity_start_area : obj_eff
     // tg: code/game/objects/effects/landmarks/atmospherics_sanity_landmarks.dm:20
     public obj_effect_landmark_atmospheric_sanity_start_area()
     {
-        name = "Atmospheric Sanity Start";
+        name = Tt.obj_effect_landmark_atmospheric_sanity_start_area.Text;
         icon_state = "atmos_sanity_start";
     }
 }
@@ -1497,7 +1498,7 @@ public partial class obj_effect_landmark_atmospheric_sanity_goal_area : obj_effe
     // tg: code/game/objects/effects/landmarks/atmospherics_sanity_landmarks.dm:27
     public obj_effect_landmark_atmospheric_sanity_goal_area()
     {
-        name = "Atmospheric Sanity Goal";
+        name = Tt.obj_effect_landmark_atmospheric_sanity_goal_area.Text;
         icon_state = "atmos_sanity_goal";
     }
 }
@@ -1509,7 +1510,7 @@ public partial class obj_effect_landmark_atmospheric_sanity_forbidden_area : obj
     // tg: code/game/objects/effects/landmarks/atmospherics_sanity_landmarks.dm:34
     public obj_effect_landmark_atmospheric_sanity_forbidden_area()
     {
-        name = "Atmospheric Sanity Forbidden";
+        name = Tt.obj_effect_landmark_atmospheric_sanity_forbidden_area.Text;
         icon_state = "atmos_sanity_forbidden";
     }
 }
@@ -1521,7 +1522,7 @@ public partial class obj_effect_landmark_atmospheric_sanity_ignore_area : obj_ef
     // tg: code/game/objects/effects/landmarks/atmospherics_sanity_landmarks.dm:41
     public obj_effect_landmark_atmospheric_sanity_ignore_area()
     {
-        name = "Atmospheric Sanity Ignore";
+        name = Tt.obj_effect_landmark_atmospheric_sanity_ignore_area.Text;
         icon_state = "atmos_sanity_ignore";
     }
 }
@@ -1533,7 +1534,7 @@ public partial class obj_effect_landmark_firealarm_sanity : obj_effect_landmark
     // tg: code/game/objects/effects/landmarks/atmospherics_sanity_landmarks.dm:48
     public obj_effect_landmark_firealarm_sanity()
     {
-        name = "Fire Alarm Sanity Ignore";
+        name = Tt.obj_effect_landmark_firealarm_sanity.Text;
         icon_state = "firealarm_sanity";
     }
 }
@@ -1545,7 +1546,7 @@ public partial class obj_effect_landmark_mining_center
     // tg: code/game/objects/structures/lavaland/vent_mining/vent_misc.dm:3
     public obj_effect_landmark_mining_center()
     {
-        name = "Mining Epicenter";
+        name = Tt.obj_effect_landmark_mining_center.Text;
         icon_state = "mining_epicenter";
     }
 }
@@ -1559,7 +1560,7 @@ public partial class obj_effect_landmark_river_waypoint
     // tg: code/game/turfs/open/river.dm:68
     public obj_effect_landmark_river_waypoint()
     {
-        name = "river waypoint";
+        name = Tt.obj_effect_landmark_river_waypoint.Text;
         invisibility = 101;
     }
 }
@@ -1602,7 +1603,7 @@ public partial class obj_effect_landmark_heretic
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:8
     public obj_effect_landmark_heretic()
     {
-        name = "default heretic sacrifice landmark";
+        name = Tt.obj_effect_landmark_heretic.Text;
         icon_state = "x";
     }
 }
@@ -1614,7 +1615,7 @@ public partial class obj_effect_landmark_heretic_ash : obj_effect_landmark_heret
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:22
     public obj_effect_landmark_heretic_ash()
     {
-        name = "ash heretic sacrifice landmark";
+        name = Tt.obj_effect_landmark_heretic_ash.Text;
         for_heretic_path = "Ash Path";
     }
 }
@@ -1626,7 +1627,7 @@ public partial class obj_effect_landmark_heretic_flesh : obj_effect_landmark_her
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:26
     public obj_effect_landmark_heretic_flesh()
     {
-        name = "flesh heretic sacrifice landmark";
+        name = Tt.obj_effect_landmark_heretic_flesh.Text;
         for_heretic_path = "Flesh Path";
     }
 }
@@ -1638,7 +1639,7 @@ public partial class obj_effect_landmark_heretic_void : obj_effect_landmark_here
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:30
     public obj_effect_landmark_heretic_void()
     {
-        name = "void heretic sacrifice landmark";
+        name = Tt.obj_effect_landmark_heretic_void.Text;
         for_heretic_path = "Void Path";
     }
 }
@@ -1650,7 +1651,7 @@ public partial class obj_effect_landmark_heretic_rust : obj_effect_landmark_here
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:34
     public obj_effect_landmark_heretic_rust()
     {
-        name = "rust heretic sacrifice landmark";
+        name = Tt.obj_effect_landmark_heretic_rust.Text;
         for_heretic_path = "Rust Path";
     }
 }
@@ -1662,7 +1663,7 @@ public partial class obj_effect_landmark_heretic_lock : obj_effect_landmark_here
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_map.dm:38
     public obj_effect_landmark_heretic_lock()
     {
-        name = "lock heretic sacrifice landmark";
+        name = Tt.obj_effect_landmark_heretic_lock.Text;
         for_heretic_path = "Lock Path";
     }
 }
@@ -1674,7 +1675,7 @@ public partial class obj_effect_landmark_voidwalker_void
     // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:6
     public obj_effect_landmark_voidwalker_void()
     {
-        name = "default voidwalker void landmark";
+        name = Tt.obj_effect_landmark_voidwalker_void.Text;
         icon_state = "x";
     }
 }
@@ -1686,7 +1687,7 @@ public partial class obj_effect_landmark_error : obj_effect_landmark
     // tg: code/modules/awaymissions/super_secret_room.dm:151
     public obj_effect_landmark_error()
     {
-        name = "error";
+        name = Tt.obj_effect_landmark_error.Text;
         icon_state = "error_room";
     }
 }
@@ -1701,8 +1702,8 @@ public partial class obj_effect_landmark_awaystart
     // tg: code/modules/awaymissions/zlevel.dm:22
     public obj_effect_landmark_awaystart()
     {
-        name = "away mission spawn";
-        desc = "Randomly picked away mission spawn points.";
+        name = Tt.obj_effect_landmark_awaystart.Text;
+        desc = Tt.obj_effect_landmark_awaystart__desc.Text;
     }
 }
 
@@ -1724,7 +1725,7 @@ public partial class obj_effect_landmark_awaystart_beach : obj_effect_landmark_a
     // tg: code/modules/awaymissions/zlevel.dm:49
     public obj_effect_landmark_awaystart_beach()
     {
-        name = "beach away spawn";
+        name = Tt.obj_effect_landmark_awaystart_beach.Text;
         id = "AWAYSTART_BEACH";
     }
 }
@@ -1736,7 +1737,7 @@ public partial class obj_effect_landmark_awaystart_museum : obj_effect_landmark_
     // tg: code/modules/awaymissions/zlevel.dm:53
     public obj_effect_landmark_awaystart_museum()
     {
-        name = "buseum away spawn";
+        name = Tt.obj_effect_landmark_awaystart_museum.Text;
         id = "AWAYSTART_MUSEUM";
     }
 }
@@ -1748,7 +1749,7 @@ public partial class obj_effect_landmark_awaystart_research : obj_effect_landmar
     // tg: code/modules/awaymissions/zlevel.dm:57
     public obj_effect_landmark_awaystart_research()
     {
-        name = "research outpost away spawn";
+        name = Tt.obj_effect_landmark_awaystart_research.Text;
         id = "AWAYSTART_RESEARCH";
     }
 }
@@ -1760,7 +1761,7 @@ public partial class obj_effect_landmark_awaystart_moonoutpost : obj_effect_land
     // tg: code/modules/awaymissions/zlevel.dm:61
     public obj_effect_landmark_awaystart_moonoutpost()
     {
-        name = "Moon Outpost 19 away spawn";
+        name = Tt.obj_effect_landmark_awaystart_moonoutpost.Text;
         id = "AWAYSTART_MOONOUTPOST";
     }
 }
@@ -1772,7 +1773,7 @@ public partial class obj_effect_landmark_awaystart_snowcabin : obj_effect_landma
     // tg: code/modules/awaymissions/zlevel.dm:65
     public obj_effect_landmark_awaystart_snowcabin()
     {
-        name = "snow cabin away spawn";
+        name = Tt.obj_effect_landmark_awaystart_snowcabin.Text;
         id = "AWAYSTART_SNOWCABIN";
     }
 }
@@ -1784,7 +1785,7 @@ public partial class obj_effect_landmark_awaystart_underground : obj_effect_land
     // tg: code/modules/awaymissions/zlevel.dm:69
     public obj_effect_landmark_awaystart_underground()
     {
-        name = "Underground Outpost 45 away spawn";
+        name = Tt.obj_effect_landmark_awaystart_underground.Text;
         id = "AWAYSTART_UNDERGROUND";
     }
 }
@@ -1796,7 +1797,7 @@ public partial class obj_effect_landmark_awaystart_heretic : obj_effect_landmark
     // tg: code/modules/awaymissions/mission_code/heretic/zlevel.dm:2
     public obj_effect_landmark_awaystart_heretic()
     {
-        name = "Heretic";
+        name = Tt.obj_effect_landmark_awaystart_heretic.Text;
         id = "AWAYSTART_HERETIC";
     }
 }
@@ -1808,7 +1809,7 @@ public partial class obj_effect_landmark_sc_bible_spawner
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:23
     public obj_effect_landmark_sc_bible_spawner()
     {
-        name = "Safecode hint spawner";
+        name = Tt.obj_effect_landmark_sc_bible_spawner.Text;
     }
 }
 
@@ -1825,7 +1826,7 @@ public partial class obj_effect_landmark_transport_transport_id : obj_effect_lan
     // tg: code/modules/transport/transport_navigation.dm:38
     public obj_effect_landmark_transport_transport_id()
     {
-        name = "transport init landmark";
+        name = Tt.obj_effect_landmark_transport_transport_id.Text;
         icon_state = "lift_id";
     }
 }
@@ -1910,7 +1911,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram
     // tg: code/modules/transport/transport_navigation.dm:5
     public obj_effect_landmark_transport_nav_beacon_tram()
     {
-        name = "tram destination";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram.Text;
         icon_state = "tram";
         voice_filter = "alimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000";
     }
@@ -1930,7 +1931,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_nav : obj_eff
     // tg: code/modules/transport/transport_navigation.dm:30
     public obj_effect_landmark_transport_nav_beacon_tram_nav()
     {
-        name = "tram nav beacon";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_nav.Text;
         invisibility = 100;
     }
 }
@@ -1942,7 +1943,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_nav_heretic :
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_tram.dm:5
     public obj_effect_landmark_transport_nav_beacon_tram_nav_heretic()
     {
-        name = "heretic_1";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_nav_heretic.Text;
         specific_transport_id = "tram_nav";
     }
 }
@@ -1954,7 +1955,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_nav_hilbert :
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:604
     public obj_effect_landmark_transport_nav_beacon_tram_nav_hilbert()
     {
-        name = "hilb_1";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_nav_hilbert.Text;
         specific_transport_id = "tram_nav";
     }
 }
@@ -1970,7 +1971,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_nav_tramstati
     // tg: code/modules/transport/transport_navigation.dm:49
     public obj_effect_landmark_transport_nav_beacon_tram_nav_tramstation_main()
     {
-        name = "tram announcement system";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_nav_tramstation_main.Text;
         specific_transport_id = "tram_nav";
         dir = 8;
     }
@@ -1987,7 +1988,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_nav_birdshot_
     // tg: code/modules/transport/transport_navigation.dm:80
     public obj_effect_landmark_transport_nav_beacon_tram_nav_birdshot_prison()
     {
-        name = "bird_1";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_nav_birdshot_prison.Text;
         specific_transport_id = "tram_nav";
         dir = 1;
     }
@@ -2000,7 +2001,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_nav_birdshot_
     // tg: code/modules/transport/transport_navigation.dm:85
     public obj_effect_landmark_transport_nav_beacon_tram_nav_birdshot_maint()
     {
-        name = "bird_2";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_nav_birdshot_maint.Text;
         specific_transport_id = "tram_nav";
         dir = 8;
     }
@@ -2013,7 +2014,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_nav_immovable
     // tg: code/modules/transport/transport_navigation.dm:120
     public obj_effect_landmark_transport_nav_beacon_tram_nav_immovable_rod()
     {
-        name = "DESTINATION/NOT/FOUND";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_nav_immovable_rod.Text;
         specific_transport_id = "immovable_rod";
     }
 }
@@ -2033,7 +2034,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_here
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_tram.dm:9
     public obj_effect_landmark_transport_nav_beacon_tram_platform_heretic_left()
     {
-        name = "Port";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_heretic_left.Text;
         specific_transport_id = "heretic_1";
         platform_code = 1;
     }
@@ -2046,7 +2047,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_here
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_tram.dm:14
     public obj_effect_landmark_transport_nav_beacon_tram_platform_heretic_middle()
     {
-        name = "Central";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_heretic_middle.Text;
         specific_transport_id = "heretic_1";
         platform_code = 2;
     }
@@ -2059,7 +2060,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_here
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_tram.dm:19
     public obj_effect_landmark_transport_nav_beacon_tram_platform_heretic_right()
     {
-        name = "Starboard";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_heretic_right.Text;
         specific_transport_id = "heretic_1";
         platform_code = 3;
     }
@@ -2076,7 +2077,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_hilb
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:608
     public obj_effect_landmark_transport_nav_beacon_tram_platform_hilbert_left()
     {
-        name = "Port";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_hilbert_left.Text;
         specific_transport_id = "hilb_1";
         platform_code = 1;
     }
@@ -2096,7 +2097,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_hilb
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:614
     public obj_effect_landmark_transport_nav_beacon_tram_platform_hilbert_middle()
     {
-        name = "Central";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_hilbert_middle.Text;
         specific_transport_id = "hilb_1";
         platform_code = 2;
     }
@@ -2116,7 +2117,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_hilb
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:620
     public obj_effect_landmark_transport_nav_beacon_tram_platform_hilbert_right()
     {
-        name = "Starboard";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_hilbert_right.Text;
         specific_transport_id = "hilb_1";
         platform_code = 3;
     }
@@ -2140,7 +2141,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_tram
     // tg: code/modules/transport/transport_navigation.dm:54
     public obj_effect_landmark_transport_nav_beacon_tram_platform_tramstation_west()
     {
-        name = "Arrivals";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_tramstation_west.Text;
         platform_code = 1;
         arrival_sound = Dm.resource("sound/machines/tram/arrivals_line_processed.ogg");
     }
@@ -2160,7 +2161,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_tram
     // tg: code/modules/transport/transport_navigation.dm:60
     public obj_effect_landmark_transport_nav_beacon_tram_platform_tramstation_central()
     {
-        name = "Medical";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_tramstation_central.Text;
         platform_code = 2;
         arrival_sound = Dm.resource("sound/machines/tram/medical_line_processed.ogg");
     }
@@ -2180,7 +2181,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_tram
     // tg: code/modules/transport/transport_navigation.dm:66
     public obj_effect_landmark_transport_nav_beacon_tram_platform_tramstation_east()
     {
-        name = "Escape";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_tramstation_east.Text;
         platform_code = 3;
         arrival_sound = Dm.resource("sound/machines/tram/escape_line_processed.ogg");
     }
@@ -2204,7 +2205,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_bird
     // tg: code/modules/transport/transport_navigation.dm:90
     public obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_sec_wing()
     {
-        name = "Security";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_sec_wing.Text;
         specific_transport_id = "bird_1";
         platform_code = 2;
         arrival_sound = Dm.resource("sound/machines/tram/medical_line_processed.ogg");
@@ -2225,7 +2226,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_bird
     // tg: code/modules/transport/transport_navigation.dm:97
     public obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_prison_wing()
     {
-        name = "Prison";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_prison_wing.Text;
         specific_transport_id = "bird_1";
         platform_code = 1;
         arrival_sound = Dm.resource("sound/machines/tram/other_line_processed.ogg");
@@ -2246,7 +2247,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_bird
     // tg: code/modules/transport/transport_navigation.dm:104
     public obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_maint_left()
     {
-        name = "Escape";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_maint_left.Text;
         specific_transport_id = "bird_2";
         platform_code = 1;
         arrival_sound = Dm.resource("sound/machines/tram/escape_line_processed.ogg");
@@ -2267,7 +2268,7 @@ public partial class obj_effect_landmark_transport_nav_beacon_tram_platform_bird
     // tg: code/modules/transport/transport_navigation.dm:111
     public obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_maint_right()
     {
-        name = "Arrivals";
+        name = Tt.obj_effect_landmark_transport_nav_beacon_tram_platform_birdshot_maint_right.Text;
         specific_transport_id = "bird_2";
         platform_code = 2;
         arrival_sound = Dm.resource("sound/machines/tram/arrivals_line_processed.ogg");
@@ -2288,7 +2289,7 @@ public partial class obj_effect_landmark_basketball : obj_effect_landmark
     // tg: code/modules/basketball/basketball_map_loading.dm:2
     public obj_effect_landmark_basketball()
     {
-        name = "Basketball Map Spawner";
+        name = Tt.obj_effect_landmark_basketball.Text;
     }
 }
 
@@ -2301,7 +2302,7 @@ public partial class obj_effect_landmark_basketball_team_spawn : obj_effect_land
     // tg: code/modules/basketball/basketball_map_loading.dm:5
     public obj_effect_landmark_basketball_team_spawn()
     {
-        name = "Basketball Team Spawner";
+        name = Tt.obj_effect_landmark_basketball_team_spawn.Text;
     }
 }
 
@@ -2312,7 +2313,7 @@ public partial class obj_effect_landmark_basketball_team_spawn_home : obj_effect
     // tg: code/modules/basketball/basketball_map_loading.dm:10
     public obj_effect_landmark_basketball_team_spawn_home()
     {
-        name = "Home Team Spawn";
+        name = Tt.obj_effect_landmark_basketball_team_spawn_home.Text;
     }
 }
 
@@ -2323,7 +2324,7 @@ public partial class obj_effect_landmark_basketball_team_spawn_home_hoop : obj_e
     // tg: code/modules/basketball/basketball_map_loading.dm:13
     public obj_effect_landmark_basketball_team_spawn_home_hoop()
     {
-        name = "Basketball Home Hoop Spawner";
+        name = Tt.obj_effect_landmark_basketball_team_spawn_home_hoop.Text;
     }
 }
 
@@ -2334,7 +2335,7 @@ public partial class obj_effect_landmark_basketball_team_spawn_away : obj_effect
     // tg: code/modules/basketball/basketball_map_loading.dm:17
     public obj_effect_landmark_basketball_team_spawn_away()
     {
-        name = "Away Team Spawn";
+        name = Tt.obj_effect_landmark_basketball_team_spawn_away.Text;
     }
 }
 
@@ -2345,7 +2346,7 @@ public partial class obj_effect_landmark_basketball_team_spawn_away_hoop : obj_e
     // tg: code/modules/basketball/basketball_map_loading.dm:20
     public obj_effect_landmark_basketball_team_spawn_away_hoop()
     {
-        name = "Basketball Away Hoop Spawner";
+        name = Tt.obj_effect_landmark_basketball_team_spawn_away_hoop.Text;
     }
 }
 
@@ -2356,7 +2357,7 @@ public partial class obj_effect_landmark_basketball_team_spawn_referee : obj_eff
     // tg: code/modules/basketball/basketball_map_loading.dm:23
     public obj_effect_landmark_basketball_team_spawn_referee()
     {
-        name = "Referee Spawn";
+        name = Tt.obj_effect_landmark_basketball_team_spawn_referee.Text;
     }
 }
 
@@ -2367,7 +2368,7 @@ public partial class obj_effect_landmark_bitrunning : obj_effect_landmark
     // tg: code/modules/bitrunning/objects/landmarks.dm:2
     public obj_effect_landmark_bitrunning()
     {
-        name = "Generic bitrunning effect";
+        name = Tt.obj_effect_landmark_bitrunning.Text;
         icon = Dm.resource("icons/effects/bitrunning.dmi");
         icon_state = "crate";
     }
@@ -2380,7 +2381,7 @@ public partial class obj_effect_landmark_bitrunning_loot_signal : obj_effect_lan
     // tg: code/modules/bitrunning/objects/landmarks.dm:8
     public obj_effect_landmark_bitrunning_loot_signal()
     {
-        name = "Mysterious aura";
+        name = Tt.obj_effect_landmark_bitrunning_loot_signal.Text;
     }
 }
 
@@ -2391,7 +2392,7 @@ public partial class obj_effect_landmark_bitrunning_hololadder_spawn : obj_effec
     // tg: code/modules/bitrunning/objects/landmarks.dm:12
     public obj_effect_landmark_bitrunning_hololadder_spawn()
     {
-        name = "Bitrunning hololadder spawn";
+        name = Tt.obj_effect_landmark_bitrunning_hololadder_spawn.Text;
         icon_state = "hololadder";
     }
 }
@@ -2403,7 +2404,7 @@ public partial class obj_effect_landmark_bitrunning_permanent_exit : obj_effect_
     // tg: code/modules/bitrunning/objects/landmarks.dm:17
     public obj_effect_landmark_bitrunning_permanent_exit()
     {
-        name = "Bitrunning permanent exit";
+        name = Tt.obj_effect_landmark_bitrunning_permanent_exit.Text;
         icon_state = "perm_exit";
     }
 }
@@ -2415,7 +2416,7 @@ public partial class obj_effect_landmark_bitrunning_cache_goal_turf : obj_effect
     // tg: code/modules/bitrunning/objects/landmarks.dm:22
     public obj_effect_landmark_bitrunning_cache_goal_turf()
     {
-        name = "Bitrunning goal turf";
+        name = Tt.obj_effect_landmark_bitrunning_cache_goal_turf.Text;
         icon_state = "goal";
     }
 }
@@ -2427,7 +2428,7 @@ public partial class obj_effect_landmark_bitrunning_cache_spawn : obj_effect_lan
     // tg: code/modules/bitrunning/objects/landmarks.dm:27
     public obj_effect_landmark_bitrunning_cache_spawn()
     {
-        name = "Bitrunning crate spawn";
+        name = Tt.obj_effect_landmark_bitrunning_cache_spawn.Text;
         icon_state = "crate";
     }
 }
@@ -2439,7 +2440,7 @@ public partial class obj_effect_landmark_bitrunning_curiosity_spawn : obj_effect
     // tg: code/modules/bitrunning/objects/landmarks.dm:32
     public obj_effect_landmark_bitrunning_curiosity_spawn()
     {
-        name = "Bitrunning curiosity spawn";
+        name = Tt.obj_effect_landmark_bitrunning_curiosity_spawn.Text;
         icon_state = "crate";
     }
 }
@@ -2451,7 +2452,7 @@ public partial class obj_effect_landmark_bitrunning_crate_replacer
     // tg: code/modules/bitrunning/objects/landmarks.dm:38
     public obj_effect_landmark_bitrunning_crate_replacer()
     {
-        name = "Bitrunning Goal Crate Randomizer";
+        name = Tt.obj_effect_landmark_bitrunning_crate_replacer.Text;
         icon_state = "crate";
     }
 }
@@ -2463,7 +2464,7 @@ public partial class obj_effect_landmark_bitrunning_mob_segment
     // tg: code/modules/bitrunning/objects/landmarks.dm:78
     public obj_effect_landmark_bitrunning_mob_segment()
     {
-        name = "Bitrunning modular mob segment";
+        name = Tt.obj_effect_landmark_bitrunning_mob_segment.Text;
         icon_state = "mob_segment";
     }
 }
@@ -2478,7 +2479,7 @@ public partial class obj_effect_landmark_ctf
     // tg: code/modules/capture_the_flag/ctf_map_loading.dm:4
     public obj_effect_landmark_ctf()
     {
-        name = "CTF Map Spawner";
+        name = Tt.obj_effect_landmark_ctf.Text;
     }
 }
 
@@ -2489,7 +2490,7 @@ public partial class obj_effect_landmark_deathmatch_player_spawn : obj_effect_la
     // tg: code/modules/deathmatch/deathmatch_mapping.dm:12
     public obj_effect_landmark_deathmatch_player_spawn()
     {
-        name = "Deathmatch Player Spawner";
+        name = Tt.obj_effect_landmark_deathmatch_player_spawn.Text;
     }
 }
 
@@ -2500,7 +2501,7 @@ public partial class obj_effect_landmark_mafia_game_area : obj_effect_landmark
     // tg: code/modules/mafia/map_pieces.dm:2
     public obj_effect_landmark_mafia_game_area()
     {
-        name = "Mafia Area Spawn";
+        name = Tt.obj_effect_landmark_mafia_game_area.Text;
     }
 }
 
@@ -2511,7 +2512,7 @@ public partial class obj_effect_landmark_mafia : obj_effect_landmark
     // tg: code/modules/mafia/map_pieces.dm:5
     public obj_effect_landmark_mafia()
     {
-        name = "Mafia Player Spawn";
+        name = Tt.obj_effect_landmark_mafia.Text;
     }
 }
 
@@ -2522,7 +2523,7 @@ public partial class obj_effect_landmark_mafia_town_center : obj_effect_landmark
     // tg: code/modules/mafia/map_pieces.dm:8
     public obj_effect_landmark_mafia_town_center()
     {
-        name = "Mafia Town Center";
+        name = Tt.obj_effect_landmark_mafia_town_center.Text;
     }
 }
 
@@ -2533,7 +2534,7 @@ public partial class obj_effect_landmark_mook_village : obj_effect_landmark
     // tg: code/modules/mob/living/basic/lavaland/mook/mook_village.dm:24
     public obj_effect_landmark_mook_village()
     {
-        name = "mook village landmark";
+        name = Tt.obj_effect_landmark_mook_village.Text;
         icon_state = "x";
     }
 }
@@ -2545,7 +2546,7 @@ public partial class obj_effect_landmark_ai_multicam_room
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:115
     public obj_effect_landmark_ai_multicam_room()
     {
-        name = "ai camera room";
+        name = Tt.obj_effect_landmark_ai_multicam_room.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "x";
     }

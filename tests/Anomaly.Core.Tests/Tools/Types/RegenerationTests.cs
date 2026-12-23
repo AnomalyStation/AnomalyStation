@@ -5,7 +5,8 @@ using System.Threading.Tasks;
 namespace Anomaly.Core.Tests.Tools.Types;
 
 /// <summary>
-/// The checked-in outputs of the types converter equal a fresh run (docs/ai/specs/types-converter.md 2): runs the tool's
+/// The checked-in outputs of the types converter equal a fresh run (docs/ai/specs/types-converter.md 2; of the language
+/// files only which entries they hold, TypeTextsTests): runs the tool's
 /// <c>--check</c> when both clones exist (it compiles tg with OpenDream, about 50 s), skipped otherwise. Each run gets its
 /// own scratch folder (removed afterwards): two suites running in parallel on the tool's shared default scratch once hung
 /// (M3 R4), so a run never reuses another run's cached model.
@@ -13,7 +14,7 @@ namespace Anomaly.Core.Tests.Tools.Types;
 public class RegenerationTests
 {
     [TypesToolFact]
-    public void ARunOfTheToolIsByteEqualToTheCheckedInOutputs()
+    public void ARunOfTheToolEqualsTheCheckedInOutputs()
     {
         string repo = TgClone.RepositoryRoot;
         string scratch = Path.Combine(Path.GetTempPath(), "anomaly-types-check-" + Guid.NewGuid().ToString("N"));

@@ -29,6 +29,7 @@ public class ProtocolV125Tests
         {
             new TextArg(TextArgKind.Name, "Alice", Gender: "female"),
             new TextArg(TextArgKind.Nested, "broken airlock", Gender: "neuter", Nested: inner),
+            new TextArg(TextArgKind.Name, "screwdriver", Gender: "neuter", Key: 0xFEDCBA9876543210UL),
             new TextArg(TextArgKind.Number, "3", 3f),
             new TextArg(TextArgKind.Raw, "what a player wrote"),
         });
@@ -38,7 +39,7 @@ public class ProtocolV125Tests
         TextRun run = Assert.Single(back.Runs);
         Assert.Equal(2, run.Part);
         Assert.Equal(record.Key, run.Record.Key);
-        Assert.Equal(record.Args.Select(a => (a.Kind, a.Text, a.Number, a.Gender)), run.Record.Args.Select(a => (a.Kind, a.Text, a.Number, a.Gender)));
+        Assert.Equal(record.Args.Select(a => (a.Kind, a.Text, a.Number, a.Gender, a.Key)), run.Record.Args.Select(a => (a.Kind, a.Text, a.Number, a.Gender, a.Key)));
         Assert.Equal(inner.Key, run.Record.Args[1].Nested.Key);
         Assert.Equal("neuter", Assert.Single(run.Record.Args[1].Nested.Args).Gender);
     }

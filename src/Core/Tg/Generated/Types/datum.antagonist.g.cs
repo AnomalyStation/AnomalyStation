@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_antagonist;
 
 namespace Anomaly.Core.Tg;
 
@@ -13,7 +14,7 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/antagonist")]
 public partial class datum_antagonist
 {
-    public string name = Dm.text("\\improper Antagonist"); // tg: code/modules/antagonists/_common/antag_datum.dm:8
+    public string name = Tt.datum_antagonist.Text; // tg: code/modules/antagonists/_common/antag_datum.dm:8
     public string roundend_category = "other antagonists"; // tg: code/modules/antagonists/_common/antag_datum.dm:10
     public float show_in_roundend = 1; // tg: code/modules/antagonists/_common/antag_datum.dm:12
     public datum_mind owner; // tg: code/modules/antagonists/_common/antag_datum.dm:14
@@ -59,7 +60,7 @@ public partial class datum_antagonist_heretic_arena_participant
     // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:291
     public datum_antagonist_heretic_arena_participant()
     {
-        name = "Arena Participant";
+        name = Tt.datum_antagonist_heretic_arena_participant.Text;
         show_in_roundend = 0;
         replace_banned = 0;
         antag_hud_name = "brainwashed";
@@ -106,7 +107,7 @@ public partial class datum_antagonist_abductor_agent : datum_antagonist_abductor
     // tg: code/modules/antagonists/abductor/abductor.dm:41
     public datum_antagonist_abductor_agent()
     {
-        name = Dm.text("\\improper Abductor Agent");
+        name = Tt.datum_antagonist_abductor_agent.Text;
         sub_role = "Agent";
         outfit = typeof(datum_outfit_abductor_agent);
         landmark_type = typeof(obj_effect_landmark_abductor_agent);
@@ -122,7 +123,7 @@ public partial class datum_antagonist_abductor_scientist
     // tg: code/modules/antagonists/abductor/abductor.dm:49
     public datum_antagonist_abductor_scientist()
     {
-        name = Dm.text("\\improper Abductor Scientist");
+        name = Tt.datum_antagonist_abductor_scientist.Text;
         sub_role = "Scientist";
         outfit = typeof(datum_outfit_abductor_scientist);
         landmark_type = typeof(obj_effect_landmark_abductor_scientist);
@@ -139,7 +140,7 @@ public partial class datum_antagonist_abductor_scientist_onemanteam : datum_anta
     // tg: code/modules/antagonists/abductor/abductor.dm:58
     public datum_antagonist_abductor_scientist_onemanteam()
     {
-        name = Dm.text("\\improper Abductor Solo");
+        name = Tt.datum_antagonist_abductor_scientist_onemanteam.Text;
         outfit = typeof(datum_outfit_abductor_scientist_onemanteam);
         role_job = typeof(datum_job_abductor_solo);
     }
@@ -152,7 +153,7 @@ public partial class datum_antagonist_abductee
     // tg: code/modules/antagonists/abductor/abductee/abductee.dm:8
     public datum_antagonist_abductee()
     {
-        name = Dm.text("\\improper Abductee");
+        name = Tt.datum_antagonist_abductee.Text;
         stinger_sound = Dm.resource("sound/music/antag/abductee.ogg");
         roundend_category = "abductees";
         antagpanel_category = "Abductors";
@@ -169,7 +170,7 @@ public partial class datum_antagonist_ashwalker
     // tg: code/modules/antagonists/ashwalker/ashwalker.dm:2
     public datum_antagonist_ashwalker()
     {
-        name = Dm.text("\\improper Ash Walker");
+        name = Tt.datum_antagonist_ashwalker.Text;
         pref_flag = "Lavaland";
         show_in_antagpanel = 0;
         show_to_ghosts = 1;
@@ -188,7 +189,7 @@ public partial class datum_antagonist_battlecruiser
     // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:16
     public datum_antagonist_battlecruiser()
     {
-        name = "Battlecruiser Crewmember";
+        name = Tt.datum_antagonist_battlecruiser.Text;
         show_to_ghosts = 1;
         roundend_category = "battlecruiser syndicate operatives";
         suicide_cry = "FOR THE SYNDICATE!!!";
@@ -206,7 +207,7 @@ public partial class datum_antagonist_battlecruiser_ally : datum_antagonist_batt
     // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:36
     public datum_antagonist_battlecruiser_ally()
     {
-        name = "Battlecruiser Ally";
+        name = Tt.datum_antagonist_battlecruiser_ally.Text;
         show_to_ghosts = 0;
     }
 }
@@ -218,7 +219,7 @@ public partial class datum_antagonist_battlecruiser_captain : datum_antagonist_b
     // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:40
     public datum_antagonist_battlecruiser_captain()
     {
-        name = "Battlecruiser Captain";
+        name = Tt.datum_antagonist_battlecruiser_captain.Text;
         antag_hud_name = "battlecruiser_lead";
         pref_flag = "Battlecruiser Captain";
     }
@@ -235,7 +236,7 @@ public partial class datum_antagonist_blob
     // tg: code/modules/antagonists/blob/blob_antag.dm:2
     public datum_antagonist_blob()
     {
-        name = Dm.text("\\improper Blob");
+        name = Tt.datum_antagonist_blob.Text;
         roundend_category = "blobs";
         antagpanel_category = "Biohazards";
         show_to_ghosts = 1;
@@ -254,7 +255,7 @@ public partial class datum_antagonist_blob_infection
     // tg: code/modules/antagonists/blob/blob_antag.dm:157
     public datum_antagonist_blob_infection()
     {
-        name = Dm.text("\\improper Blob Infection");
+        name = Tt.datum_antagonist_blob_infection.Text;
         show_in_antagpanel = 1;
         pref_flag = "Blob Infection";
     }
@@ -269,7 +270,7 @@ public partial class datum_antagonist_blob_minion
     // tg: code/modules/antagonists/blob/blob_minion.dm:2
     public datum_antagonist_blob_minion()
     {
-        name = Dm.text("\\improper Blob Minion");
+        name = Tt.datum_antagonist_blob_minion.Text;
         antagpanel_category = "Biohazards";
         show_name_in_check_antagonists = 1;
         show_to_ghosts = 1;
@@ -301,7 +302,7 @@ public partial class datum_antagonist_brainwashed
     // tg: code/modules/antagonists/brainwashing/brainwashing.dm:31
     public datum_antagonist_brainwashed()
     {
-        name = Dm.text("\\improper Brainwashed Victim");
+        name = Tt.datum_antagonist_brainwashed.Text;
         pref_flag = "Brainwashed Victim";
         stinger_sound = Dm.resource("sound/music/antag/brainwashed.ogg");
         roundend_category = "brainwashed victims";
@@ -352,7 +353,7 @@ public partial class datum_antagonist_changeling
     // tg: code/modules/antagonists/changeling/changeling.dm:7
     public datum_antagonist_changeling()
     {
-        name = Dm.text("\\improper Changeling");
+        name = Tt.datum_antagonist_changeling.Text;
         roundend_category = "changelings";
         antagpanel_category = "Changeling";
         pref_flag = "Changeling";
@@ -385,7 +386,7 @@ public partial class datum_antagonist_changeling_headslug
     // tg: code/modules/antagonists/changeling/changeling.dm:1034
     public datum_antagonist_changeling_headslug()
     {
-        name = Dm.text("\\improper Headslug Changeling");
+        name = Tt.datum_antagonist_changeling_headslug.Text;
         show_in_antagpanel = 0;
         give_objectives = 0;
         antag_flags = 2;
@@ -403,7 +404,7 @@ public partial class datum_antagonist_changeling_space
     // tg: code/modules/antagonists/changeling/changeling.dm:1051
     public datum_antagonist_changeling_space()
     {
-        name = Dm.text("\\improper Space Changeling");
+        name = Tt.datum_antagonist_changeling_space.Text;
     }
 }
 
@@ -414,7 +415,7 @@ public partial class datum_antagonist_fallen_changeling : datum_antagonist
     // tg: code/modules/antagonists/changeling/fallen_changeling.dm:3
     public datum_antagonist_fallen_changeling()
     {
-        name = Dm.text("\\improper Fallen Changeling");
+        name = Tt.datum_antagonist_fallen_changeling.Text;
         roundend_category = "changelings";
         antagpanel_category = "Changeling";
         pref_flag = "Changeling";
@@ -441,7 +442,7 @@ public partial class datum_antagonist_nukeop
     // tg: code/modules/antagonists/nukeop/datums/operative.dm:2
     public datum_antagonist_nukeop()
     {
-        name = "Operative";
+        name = Tt.datum_antagonist_nukeop.Text;
         roundend_category = "syndicate operatives";
         antagpanel_category = "Syndicate";
         pref_flag = "Operative";
@@ -463,7 +464,7 @@ public partial class datum_antagonist_nukeop_clownop
     // tg: code/modules/antagonists/clown_ops/clownop.dm:3
     public datum_antagonist_nukeop_clownop()
     {
-        name = "Clown Operative";
+        name = Tt.datum_antagonist_nukeop_clownop.Text;
         roundend_category = "clown operatives";
         antagpanel_category = "Clown Operatives";
         nukeop_outfit = typeof(datum_outfit_syndicate_clownop);
@@ -487,7 +488,7 @@ public partial class datum_antagonist_nukeop_leader
     // tg: code/modules/antagonists/nukeop/datums/operative_leader.dm:2
     public datum_antagonist_nukeop_leader()
     {
-        name = "Nuclear Operative Leader";
+        name = Tt.datum_antagonist_nukeop_leader.Text;
         nukeop_outfit = typeof(datum_outfit_syndicate_leader);
     }
 }
@@ -499,7 +500,7 @@ public partial class datum_antagonist_nukeop_leader_clownop
     // tg: code/modules/antagonists/clown_ops/clownop.dm:45
     public datum_antagonist_nukeop_leader_clownop()
     {
-        name = "Clown Operative Leader";
+        name = Tt.datum_antagonist_nukeop_leader_clownop.Text;
         roundend_category = "clown operatives";
         antagpanel_category = "Clown Operatives";
         nukeop_outfit = typeof(datum_outfit_syndicate_clownop_leader);
@@ -516,7 +517,7 @@ public partial class datum_antagonist_nukeop_reinforcement
     // tg: code/modules/antagonists/nukeop/datums/operative_reinforcement.dm:2
     public datum_antagonist_nukeop_reinforcement()
     {
-        name = "Nuclear Operative Reinforcement";
+        name = Tt.datum_antagonist_nukeop_reinforcement.Text;
         show_in_antagpanel = 0;
         send_to_spawnpoint = 0;
         give_bonus_tc = 0;
@@ -531,7 +532,7 @@ public partial class datum_antagonist_nukeop_reinforcement_clownop : datum_antag
     // tg: code/modules/antagonists/clown_ops/clownop.dm:71
     public datum_antagonist_nukeop_reinforcement_clownop()
     {
-        name = "Clown Operative Reinforcement";
+        name = Tt.datum_antagonist_nukeop_reinforcement_clownop.Text;
         nukeop_outfit = typeof(datum_outfit_syndicate_clownop_no_crystals);
     }
 }
@@ -543,7 +544,7 @@ public partial class datum_antagonist_nukeop_reinforcement_cyborg : datum_antago
     // tg: code/modules/antagonists/nukeop/datums/operative_reinforcement.dm:9
     public datum_antagonist_nukeop_reinforcement_cyborg()
     {
-        name = "Nuclear Operative Support Cyborg";
+        name = Tt.datum_antagonist_nukeop_reinforcement_cyborg.Text;
     }
 }
 
@@ -554,7 +555,7 @@ public partial class datum_antagonist_nukeop_lone
     // tg: code/modules/antagonists/nukeop/datums/operative_lone.dm:2
     public datum_antagonist_nukeop_lone()
     {
-        name = "Lone Operative";
+        name = Tt.datum_antagonist_nukeop_lone.Text;
         send_to_spawnpoint = 0;
         give_bonus_tc = 0;
         nukeop_outfit = typeof(datum_outfit_syndicate_full_loneop);
@@ -571,7 +572,7 @@ public partial class datum_antagonist_nukeop_support
     // tg: code/modules/antagonists/nukeop/datums/operative_support.dm:2
     public datum_antagonist_nukeop_support()
     {
-        name = "Operative Overwatch Agent";
+        name = Tt.datum_antagonist_nukeop_support.Text;
         show_to_ghosts = 1;
         send_to_spawnpoint = 1;
         nukeop_outfit = typeof(datum_outfit_syndicate_support);
@@ -588,7 +589,7 @@ public partial class datum_antagonist_cult
     // tg: code/modules/antagonists/cult/datums/cultist.dm:2
     public datum_antagonist_cult()
     {
-        name = "Cultist";
+        name = Tt.datum_antagonist_cult.Text;
         roundend_category = "cultists";
         antagpanel_category = "Cult";
         antag_moodlet = typeof(datum_mood_event_cult);
@@ -608,7 +609,7 @@ public partial class datum_antagonist_cult_construct
     // tg: code/modules/antagonists/cult/datums/constructs.dm:2
     public datum_antagonist_cult_construct()
     {
-        name = Dm.text("\\improper Cult Construct");
+        name = Tt.datum_antagonist_cult_construct.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         show_to_ghosts = 1;
@@ -626,7 +627,7 @@ public partial class datum_antagonist_cult_shade
     // tg: code/modules/antagonists/cult/datums/shade.dm:2
     public datum_antagonist_cult_shade()
     {
-        name = Dm.text("\\improper Cult Shade");
+        name = Tt.datum_antagonist_cult_shade.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         show_to_ghosts = 1;
@@ -653,7 +654,7 @@ public partial class datum_antagonist_ert
     // tg: code/modules/antagonists/ert/ert.dm:7
     public datum_antagonist_ert()
     {
-        name = "Emergency Response Officer";
+        name = Tt.datum_antagonist_ert.Text;
         can_elimination_hijack = 2;
         show_in_antagpanel = 0;
         show_to_ghosts = 1;
@@ -674,7 +675,7 @@ public partial class datum_antagonist_ert_official
     // tg: code/modules/antagonists/ert/ert.dm:51
     public datum_antagonist_ert_official()
     {
-        name = "CentCom Official";
+        name = Tt.datum_antagonist_ert_official.Text;
         show_name_in_check_antagonists = 1;
         role = "Inspector";
         random_names = 0;
@@ -894,7 +895,7 @@ public partial class datum_antagonist_ert_deathsquad
     // tg: code/modules/antagonists/ert/ert.dm:119
     public datum_antagonist_ert_deathsquad()
     {
-        name = "Deathsquad Trooper";
+        name = Tt.datum_antagonist_ert_deathsquad.Text;
         outfit = typeof(datum_outfit_centcom_death_commando);
         plasmaman_outfit = typeof(datum_outfit_plasmaman_centcom_commander);
         role = "Trooper";
@@ -910,7 +911,7 @@ public partial class datum_antagonist_ert_deathsquad_leader : datum_antagonist_e
     // tg: code/modules/antagonists/ert/ert.dm:131
     public datum_antagonist_ert_deathsquad_leader()
     {
-        name = "Deathsquad Officer";
+        name = Tt.datum_antagonist_ert_deathsquad_leader.Text;
         outfit = typeof(datum_outfit_centcom_death_commando_officer);
         role = "Officer";
     }
@@ -947,7 +948,7 @@ public partial class datum_antagonist_ert_intern : datum_antagonist_ert
     // tg: code/modules/antagonists/ert/ert.dm:169
     public datum_antagonist_ert_intern()
     {
-        name = "CentCom Intern";
+        name = Tt.datum_antagonist_ert_intern.Text;
         outfit = typeof(datum_outfit_centcom_centcom_intern);
         plasmaman_outfit = typeof(datum_outfit_plasmaman_centcom_intern);
         random_names = 0;
@@ -964,7 +965,7 @@ public partial class datum_antagonist_ert_intern_leader : datum_antagonist_ert_i
     // tg: code/modules/antagonists/ert/ert.dm:178
     public datum_antagonist_ert_intern_leader()
     {
-        name = "CentCom Head Intern";
+        name = Tt.datum_antagonist_ert_intern_leader.Text;
         outfit = typeof(datum_outfit_centcom_centcom_intern_leader);
         random_names = 0;
         role = "Head Intern";
@@ -1064,7 +1065,7 @@ public partial class datum_antagonist_ert_marine : datum_antagonist_ert
     // tg: code/modules/antagonists/ert/ert.dm:278
     public datum_antagonist_ert_marine()
     {
-        name = "Marine Commander";
+        name = Tt.datum_antagonist_ert_marine.Text;
         outfit = typeof(datum_outfit_centcom_ert_marine);
         ert_job_path = typeof(datum_job_ert_commander);
         role = "Commander";
@@ -1078,7 +1079,7 @@ public partial class datum_antagonist_ert_marine_security : datum_antagonist_ert
     // tg: code/modules/antagonists/ert/ert.dm:284
     public datum_antagonist_ert_marine_security()
     {
-        name = "Marine Heavy";
+        name = Tt.datum_antagonist_ert_marine_security.Text;
         outfit = typeof(datum_outfit_centcom_ert_marine_security);
         ert_job_path = typeof(datum_job_ert_officer);
         role = "Trooper";
@@ -1092,7 +1093,7 @@ public partial class datum_antagonist_ert_marine_engineer : datum_antagonist_ert
     // tg: code/modules/antagonists/ert/ert.dm:290
     public datum_antagonist_ert_marine_engineer()
     {
-        name = "Marine Engineer";
+        name = Tt.datum_antagonist_ert_marine_engineer.Text;
         outfit = typeof(datum_outfit_centcom_ert_marine_engineer);
         role = "Engineer";
         ert_job_path = typeof(datum_job_ert_engineer);
@@ -1106,7 +1107,7 @@ public partial class datum_antagonist_ert_marine_medic : datum_antagonist_ert_ma
     // tg: code/modules/antagonists/ert/ert.dm:296
     public datum_antagonist_ert_marine_medic()
     {
-        name = "Marine Medic";
+        name = Tt.datum_antagonist_ert_marine_medic.Text;
         outfit = typeof(datum_outfit_centcom_ert_marine_medic);
         role = "Medical Officer";
         ert_job_path = typeof(datum_job_ert_medical_doctor);
@@ -1120,7 +1121,7 @@ public partial class datum_antagonist_ert_militia : datum_antagonist_ert
     // tg: code/modules/antagonists/ert/ert.dm:302
     public datum_antagonist_ert_militia()
     {
-        name = "Frontier Militia";
+        name = Tt.datum_antagonist_ert_militia.Text;
         outfit = typeof(datum_outfit_centcom_militia);
         role = "Volunteer";
     }
@@ -1133,7 +1134,7 @@ public partial class datum_antagonist_ert_militia_general : datum_antagonist_ert
     // tg: code/modules/antagonists/ert/ert.dm:307
     public datum_antagonist_ert_militia_general()
     {
-        name = "Frontier Militia General";
+        name = Tt.datum_antagonist_ert_militia_general.Text;
         outfit = typeof(datum_outfit_centcom_militia_general);
         role = "General";
     }
@@ -1174,7 +1175,7 @@ public partial class datum_antagonist_evil_clone
     // tg: code/modules/antagonists/evil_clone/evil_clone.dm:3
     public datum_antagonist_evil_clone()
     {
-        name = Dm.text("\\improper Evil Clone");
+        name = Tt.datum_antagonist_evil_clone.Text;
         stinger_sound = Dm.resource("sound/music/antag/hypnotized.ogg");
         pref_flag = "Evil Clone";
         roundend_category = "evil clones";
@@ -1196,7 +1197,7 @@ public partial class datum_antagonist_fugitive
     // tg: code/modules/antagonists/fugitive/fugitive.dm:3
     public datum_antagonist_fugitive()
     {
-        name = Dm.text("\\improper Fugitive");
+        name = Tt.datum_antagonist_fugitive.Text;
         roundend_category = "Fugitive";
         pref_flag = "Fugitive";
         show_in_antagpanel = 0;
@@ -1219,7 +1220,7 @@ public partial class datum_antagonist_fugitive_hunter
     // tg: code/modules/antagonists/fugitive/hunters/hunter.dm:3
     public datum_antagonist_fugitive_hunter()
     {
-        name = "Fugitive Hunter";
+        name = Tt.datum_antagonist_fugitive_hunter.Text;
         roundend_category = "Fugitive";
         silent = 1;
         show_in_antagpanel = 0;
@@ -1238,7 +1239,7 @@ public partial class datum_antagonist_greentext
     // tg: code/modules/antagonists/greentext/greentext.dm:2
     public datum_antagonist_greentext()
     {
-        name = Dm.text("\\improper winner");
+        name = Tt.datum_antagonist_greentext.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         suicide_cry = "FOR THE GREENTEXT!!";
@@ -1277,7 +1278,7 @@ public partial class datum_antagonist_heretic
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:18
     public datum_antagonist_heretic()
     {
-        name = Dm.text("\\improper Heretic");
+        name = Tt.datum_antagonist_heretic.Text;
         roundend_category = "Heretics";
         antagpanel_category = "Heretic";
         ui_name = "AntagInfoHeretic";
@@ -1314,7 +1315,7 @@ public partial class datum_antagonist_heretic_monster : datum_antagonist
     // tg: code/modules/antagonists/heretic/heretic_monsters.dm:3
     public datum_antagonist_heretic_monster()
     {
-        name = Dm.text("\\improper Eldritch Horror");
+        name = Tt.datum_antagonist_heretic_monster.Text;
         roundend_category = "Heretics";
         antagpanel_category = "Eldritch Horrors";
         antag_moodlet = typeof(datum_mood_event_heretics);
@@ -1339,7 +1340,7 @@ public partial class datum_antagonist_lunatic
     // tg: code/modules/antagonists/heretic/moon_lunatic.dm:3
     public datum_antagonist_lunatic()
     {
-        name = Dm.text("\\improper Lunatic");
+        name = Tt.datum_antagonist_lunatic.Text;
         hijack_speed = 0;
         antagpanel_category = "Eldritch Horrors";
         show_in_antagpanel = 0;
@@ -1358,7 +1359,7 @@ public partial class datum_antagonist_lunatic_master
     // tg: code/modules/antagonists/heretic/moon_lunatic.dm:90
     public datum_antagonist_lunatic_master()
     {
-        name = Dm.text("\\improper Ringleader");
+        name = Tt.datum_antagonist_lunatic_master.Text;
         antag_hud_name = "lunatic_master";
     }
 }
@@ -1370,7 +1371,7 @@ public partial class datum_antagonist_soultrapped_heretic
     // tg: code/modules/antagonists/heretic/soultrapped_heretic.dm:3
     public datum_antagonist_soultrapped_heretic()
     {
-        name = Dm.text("\\improper Soultrapped Heretic");
+        name = Tt.datum_antagonist_soultrapped_heretic.Text;
         roundend_category = "Heretics";
         antagpanel_category = "Heretic";
         pref_flag = "Heretic";
@@ -1388,7 +1389,7 @@ public partial class datum_antagonist_highlander : datum_antagonist
     // tg: code/modules/antagonists/highlander/highlander.dm:2
     public datum_antagonist_highlander()
     {
-        name = Dm.text("\\improper Highlander");
+        name = Tt.datum_antagonist_highlander.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         can_elimination_hijack = 1;
@@ -1405,7 +1406,7 @@ public partial class datum_antagonist_highlander_robot : datum_antagonist_highla
     // tg: code/modules/antagonists/highlander/highlander.dm:88
     public datum_antagonist_highlander_robot()
     {
-        name = Dm.text("\\improper highlander");
+        name = Tt.datum_antagonist_highlander_robot.Text;
     }
 }
 
@@ -1418,7 +1419,7 @@ public partial class datum_antagonist_hypnotized
     // tg: code/modules/antagonists/hypnotized/hypnotized.dm:3
     public datum_antagonist_hypnotized()
     {
-        name = Dm.text("\\improper Hypnotized Victim");
+        name = Tt.datum_antagonist_hypnotized.Text;
         stinger_sound = Dm.resource("sound/music/antag/hypnotized.ogg");
         pref_flag = "Hypnotized Victim";
         roundend_category = "hypnotized victims";
@@ -1438,7 +1439,7 @@ public partial class datum_antagonist_magic_servant
     // tg: code/modules/antagonists/magic_servant/servant.dm:2
     public datum_antagonist_magic_servant()
     {
-        name = Dm.text("\\improper Magic Servant");
+        name = Tt.datum_antagonist_magic_servant.Text;
         show_in_roundend = 0;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
@@ -1458,7 +1459,7 @@ public partial class datum_antagonist_malf_ai
     // tg: code/modules/antagonists/malf_ai/malf_ai.dm:5
     public datum_antagonist_malf_ai()
     {
-        name = Dm.text("\\improper Malfunctioning AI");
+        name = Tt.datum_antagonist_malf_ai.Text;
         roundend_category = "traitors";
         antagpanel_category = "Malf AI";
         pref_flag = "Malf AI";
@@ -1478,7 +1479,7 @@ public partial class datum_antagonist_malf_ai_infected
     // tg: code/modules/antagonists/malf_ai/malf_ai.dm:225
     public datum_antagonist_malf_ai_infected()
     {
-        name = "Infected AI";
+        name = Tt.datum_antagonist_malf_ai_infected.Text;
         employer = "Infected AI";
         can_assign_self_objectives = 0;
         malf_sound = null;
@@ -1492,7 +1493,7 @@ public partial class datum_antagonist_morph : datum_antagonist
     // tg: code/modules/antagonists/morph/morph_antag.dm:2
     public datum_antagonist_morph()
     {
-        name = Dm.text("\\improper Morph");
+        name = Tt.datum_antagonist_morph.Text;
         show_name_in_check_antagonists = 1;
         show_to_ghosts = 1;
         show_in_antagpanel = 0;
@@ -1508,7 +1509,7 @@ public partial class datum_antagonist_nightmare
     // tg: code/modules/antagonists/nightmare/nightmare.dm:2
     public datum_antagonist_nightmare()
     {
-        name = Dm.text("\\improper Nightmare");
+        name = Tt.datum_antagonist_nightmare.Text;
         antagpanel_category = "Extradimensional Abominations";
         pref_flag = "Nightmare";
         show_in_antagpanel = 0;
@@ -1530,7 +1531,7 @@ public partial class datum_antagonist_obsessed
     // tg: code/modules/antagonists/obsessed/obsessed.dm:8
     public datum_antagonist_obsessed()
     {
-        name = "Obsessed";
+        name = Tt.datum_antagonist_obsessed.Text;
         show_in_antagpanel = 1;
         antagpanel_category = "Deviant Crew";
         pref_flag = "Obsessed";
@@ -1554,7 +1555,7 @@ public partial class datum_antagonist_former_obsessed : datum_antagonist
     // tg: code/modules/antagonists/obsessed/obsessed.dm:32
     public datum_antagonist_former_obsessed()
     {
-        name = "Former Obsessed";
+        name = Tt.datum_antagonist_former_obsessed.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         antagpanel_category = "Deviant Crew";
@@ -1573,7 +1574,7 @@ public partial class datum_antagonist_paradox_clone
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:2
     public datum_antagonist_paradox_clone()
     {
-        name = Dm.text("\\improper Paradox Clone");
+        name = Tt.datum_antagonist_paradox_clone.Text;
         roundend_category = "Paradox Clone";
         pref_flag = "Paradox Clone";
         antagpanel_category = "Spacetime Aberrations";
@@ -1593,7 +1594,7 @@ public partial class datum_antagonist_pirate
     // tg: code/modules/antagonists/pirate/pirate.dm:2
     public datum_antagonist_pirate()
     {
-        name = Dm.text("\\improper Space Pirate");
+        name = Tt.datum_antagonist_pirate.Text;
         pref_flag = "Traitor";
         roundend_category = "space pirates";
         antagpanel_category = "Pirate Crew";
@@ -1613,7 +1614,7 @@ public partial class datum_antagonist_pyro_slime
     // tg: code/modules/antagonists/pyro_slime/pyro_slime.dm:2
     public datum_antagonist_pyro_slime()
     {
-        name = Dm.text("\\improper Pyroclastic Anomaly");
+        name = Tt.datum_antagonist_pyro_slime.Text;
         antagpanel_category = "Extradimensional Abominations";
         show_in_roundend = 0;
         show_in_antagpanel = 0;
@@ -1630,7 +1631,7 @@ public partial class datum_antagonist_revenant
     // tg: code/modules/antagonists/revenant/revenant_antag.dm:2
     public datum_antagonist_revenant()
     {
-        name = Dm.text("\\improper Revenant");
+        name = Tt.datum_antagonist_revenant.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         show_to_ghosts = 1;
@@ -1645,7 +1646,7 @@ public partial class datum_antagonist_enemy_of_the_state
     // tg: code/modules/antagonists/revolution/enemy_of_the_state.dm:7
     public datum_antagonist_enemy_of_the_state()
     {
-        name = Dm.text("\\improper Enemy of the State");
+        name = Tt.datum_antagonist_enemy_of_the_state.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         hijack_speed = 2;
@@ -1663,7 +1664,7 @@ public partial class datum_antagonist_rev
     // tg: code/modules/antagonists/revolution/revolution.dm:2
     public datum_antagonist_rev()
     {
-        name = Dm.text("\\improper Revolutionary");
+        name = Tt.datum_antagonist_rev.Text;
         roundend_category = "revolutionaries";
         antagpanel_category = "Revolution";
         pref_flag = "Revolutionary";
@@ -1688,7 +1689,7 @@ public partial class datum_antagonist_rev_head
     // tg: code/modules/antagonists/revolution/revolution.dm:172
     public datum_antagonist_rev_head()
     {
-        name = Dm.text("\\improper Head Revolutionary");
+        name = Tt.datum_antagonist_rev_head.Text;
         antag_hud_name = "rev_head";
         pref_flag = "Head Revolutionary";
         preview_outfit = typeof(datum_outfit_revolutionary);
@@ -1705,7 +1706,7 @@ public partial class datum_antagonist_santa
     // tg: code/modules/antagonists/santa/santa.dm:2
     public datum_antagonist_santa()
     {
-        name = Dm.text("\\improper Santa");
+        name = Tt.datum_antagonist_santa.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         show_to_ghosts = 1;
@@ -1720,7 +1721,7 @@ public partial class datum_antagonist_sentient_creature
     // tg: code/modules/antagonists/sentient_creature/sentient_creature.dm:2
     public datum_antagonist_sentient_creature()
     {
-        name = Dm.text("\\improper Sentient Creature");
+        name = Tt.datum_antagonist_sentient_creature.Text;
         show_in_antagpanel = 0;
         show_in_roundend = 0;
         antag_flags = 3;
@@ -1738,7 +1739,7 @@ public partial class datum_antagonist_separatist
     // tg: code/modules/antagonists/separatist/separatist.dm:82
     public datum_antagonist_separatist()
     {
-        name = Dm.text("\\improper Separatists");
+        name = Tt.datum_antagonist_separatist.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         suicide_cry = "FOR THE MOTHERLAND!!";
@@ -1755,7 +1756,7 @@ public partial class datum_antagonist_shade_minion
     // tg: code/modules/antagonists/shade/shade_minion.dm:8
     public datum_antagonist_shade_minion()
     {
-        name = Dm.text("\\improper Loyal Shade");
+        name = Tt.datum_antagonist_shade_minion.Text;
         show_in_antagpanel = 0;
         show_in_roundend = 0;
         silent = 1;
@@ -1773,7 +1774,7 @@ public partial class datum_antagonist_space_carp
     // tg: code/modules/antagonists/space_dragon/space_carp.dm:2
     public datum_antagonist_space_carp()
     {
-        name = Dm.text("\\improper Space Carp");
+        name = Tt.datum_antagonist_space_carp.Text;
         antagpanel_category = "Spaceborne Leviathans";
         show_in_roundend = 0;
         show_in_antagpanel = 0;
@@ -1802,7 +1803,7 @@ public partial class datum_antagonist_space_dragon
     // tg: code/modules/antagonists/space_dragon/space_dragon.dm:2
     public datum_antagonist_space_dragon()
     {
-        name = Dm.text("\\improper Space Dragon");
+        name = Tt.datum_antagonist_space_dragon.Text;
         roundend_category = "space dragons";
         antagpanel_category = "Spaceborne Leviathans";
         pref_flag = "Space Dragon";
@@ -1830,7 +1831,7 @@ public partial class datum_antagonist_ninja
     // tg: code/modules/antagonists/space_ninja/space_ninja.dm:2
     public datum_antagonist_ninja()
     {
-        name = Dm.text("\\improper Space Ninja");
+        name = Tt.datum_antagonist_ninja.Text;
         antagpanel_category = "Ninja Clan";
         pref_flag = "Space Ninja";
         antag_hud_name = "ninja";
@@ -1856,7 +1857,7 @@ public partial class datum_antagonist_spider
     // tg: code/modules/antagonists/spiders/spiders.dm:2
     public datum_antagonist_spider()
     {
-        name = Dm.text("\\improper Spider");
+        name = Tt.datum_antagonist_spider.Text;
         antagpanel_category = "Arachnid Infestation";
         show_in_roundend = 0;
         show_in_antagpanel = 0;
@@ -1872,7 +1873,7 @@ public partial class datum_antagonist_spider_flesh
     // tg: code/modules/antagonists/spiders/spiders.dm:41
     public datum_antagonist_spider_flesh()
     {
-        name = "Flesh Spider";
+        name = Tt.datum_antagonist_spider_flesh.Text;
     }
 }
 
@@ -1890,7 +1891,7 @@ public partial class datum_antagonist_spy
     // tg: code/modules/antagonists/spy/spy.dm:2
     public datum_antagonist_spy()
     {
-        name = Dm.text("\\improper Spy");
+        name = Tt.datum_antagonist_spy.Text;
         roundend_category = "spies";
         antagpanel_category = "Spy";
         antag_hud_name = "spy";
@@ -1921,7 +1922,7 @@ public partial class datum_antagonist_survivalist : datum_antagonist
     // tg: code/modules/antagonists/survivalist/survivalist.dm:2
     public datum_antagonist_survivalist()
     {
-        name = Dm.text("\\improper Survivalist");
+        name = Tt.datum_antagonist_survivalist.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         suicide_cry = "FOR MYSELF!!";
@@ -1947,7 +1948,7 @@ public partial class datum_antagonist_survivalist_magic : datum_antagonist_survi
     // tg: code/modules/antagonists/survivalist/survivalist.dm:37
     public datum_antagonist_survivalist_magic()
     {
-        name = "Amateur Magician";
+        name = Tt.datum_antagonist_survivalist_magic.Text;
         greet_message = "Grow your newfound talent! Grab as many magical artefacts as possible, by any means necessary. Kill anyone who gets in your way.";
         hardcore_random_bonus = 1;
     }
@@ -1960,7 +1961,7 @@ public partial class datum_antagonist_survivalist_battle_royale : datum_antagoni
     // tg: code/modules/antagonists/survivalist/survivalist.dm:63
     public datum_antagonist_survivalist_battle_royale()
     {
-        name = "Battle Royale Contestant";
+        name = Tt.datum_antagonist_survivalist_battle_royale.Text;
         greet_message = "There has to be some way you can make it out of this alive...";
         announce_objectives = 0;
     }
@@ -1975,7 +1976,7 @@ public partial class datum_antagonist_syndicate_monkey
     // tg: code/modules/antagonists/syndicate_monkey/syndicate_monkey.dm:2
     public datum_antagonist_syndicate_monkey()
     {
-        name = Dm.text("\\improper Syndicate Monkey");
+        name = Tt.datum_antagonist_syndicate_monkey.Text;
         antagpanel_category = "Syndicate";
         show_in_roundend = 1;
         show_in_antagpanel = 1;
@@ -2005,7 +2006,7 @@ public partial class datum_antagonist_traitor
     // tg: code/modules/antagonists/traitor/datum_traitor.dm:7
     public datum_antagonist_traitor()
     {
-        name = Dm.text("\\improper Traitor");
+        name = Tt.datum_antagonist_traitor.Text;
         roundend_category = "traitors";
         antagpanel_category = "Traitor";
         pref_flag = "Traitor";
@@ -2029,7 +2030,7 @@ public partial class datum_antagonist_traitor_contractor_support
     // tg: code/modules/antagonists/traitor/contractor/contract_teammate.dm:3
     public datum_antagonist_traitor_contractor_support()
     {
-        name = "Contractor Support Unit";
+        name = Tt.datum_antagonist_traitor_contractor_support.Text;
         pref_flag = "Contractor Support Unit";
         employer = "Contractor Support Unit";
         show_in_roundend = 0;
@@ -2045,7 +2046,7 @@ public partial class datum_antagonist_heartbreaker
     // tg: code/modules/antagonists/valentines/heartbreaker.dm:2
     public datum_antagonist_heartbreaker()
     {
-        name = Dm.text("\\improper Heartbreaker");
+        name = Tt.datum_antagonist_heartbreaker.Text;
         roundend_category = "valentines";
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
@@ -2062,7 +2063,7 @@ public partial class datum_antagonist_valentine
     // tg: code/modules/antagonists/valentines/valentine.dm:2
     public datum_antagonist_valentine()
     {
-        name = Dm.text("\\improper Valentine");
+        name = Tt.datum_antagonist_valentine.Text;
         roundend_category = "valentines";
         show_in_antagpanel = 0;
         suicide_cry = "FOR MY LOVE!!";
@@ -2078,7 +2079,7 @@ public partial class datum_antagonist_valentine_third_wheel
     // tg: code/modules/antagonists/valentines/valentine.dm:73
     public datum_antagonist_valentine_third_wheel()
     {
-        name = Dm.text("\\improper Third Wheel");
+        name = Tt.datum_antagonist_valentine_third_wheel.Text;
         roundend_category = "valentines";
         show_in_antagpanel = 0;
     }
@@ -2091,7 +2092,7 @@ public partial class datum_antagonist_venus_human_trap
     // tg: code/modules/antagonists/venus_human_trap/venus_human_trap.dm:2
     public datum_antagonist_venus_human_trap()
     {
-        name = Dm.text("\\improper Venus Human Trap");
+        name = Tt.datum_antagonist_venus_human_trap.Text;
         antagpanel_category = "Invasive Overgrowth";
         show_in_roundend = 0;
         show_in_antagpanel = 0;
@@ -2107,7 +2108,7 @@ public partial class datum_antagonist_sunwalker
     // tg: code/modules/antagonists/voidwalker/sunwalkers.dm:3
     public datum_antagonist_sunwalker()
     {
-        name = Dm.text("\\improper Sunwalker");
+        name = Tt.datum_antagonist_sunwalker.Text;
         pref_flag = "Sunwalker";
         show_in_antagpanel = 1;
         antagpanel_category = "Voidwalker";
@@ -2125,7 +2126,7 @@ public partial class datum_antagonist_voidwalker
     // tg: code/modules/antagonists/voidwalker/voidwalker.dm:3
     public datum_antagonist_voidwalker()
     {
-        name = Dm.text("\\improper Voidwalker");
+        name = Tt.datum_antagonist_voidwalker.Text;
         pref_flag = "Voidwalker";
         show_in_antagpanel = 1;
         antagpanel_category = "Voidwalker";
@@ -2143,7 +2144,7 @@ public partial class datum_antagonist_wishgranter
     // tg: code/modules/antagonists/wishgranter/wishgranter.dm:2
     public datum_antagonist_wishgranter()
     {
-        name = Dm.text("\\improper Wishgranter Avatar");
+        name = Tt.datum_antagonist_wishgranter.Text;
         show_in_antagpanel = 0;
         show_name_in_check_antagonists = 1;
         hijack_speed = 2;
@@ -2158,7 +2159,7 @@ public partial class datum_antagonist_imp
     // tg: code/modules/antagonists/wizard/imp_antag.dm:8
     public datum_antagonist_imp()
     {
-        name = Dm.text("\\improper Imp");
+        name = Tt.datum_antagonist_imp.Text;
         show_in_antagpanel = 0;
         show_in_roundend = 0;
         ui_name = "AntagInfoDemon";
@@ -2178,7 +2179,7 @@ public partial class datum_antagonist_slaughter
     // tg: code/modules/antagonists/wizard/slaughter_antag.dm:2
     public datum_antagonist_slaughter()
     {
-        name = Dm.text("\\improper Slaughter Demon");
+        name = Tt.datum_antagonist_slaughter.Text;
         roundend_category = "demons";
         show_name_in_check_antagonists = 1;
         ui_name = "AntagInfoDemon";
@@ -2196,7 +2197,7 @@ public partial class datum_antagonist_slaughter_laughter : datum_antagonist_slau
     // tg: code/modules/antagonists/wizard/slaughter_antag.dm:69
     public datum_antagonist_slaughter_laughter()
     {
-        name = "Laughter demon";
+        name = Tt.datum_antagonist_slaughter_laughter.Text;
         objective_verb = "Hug and tickle";
         fluff = "You're a Demon of Envy, sometimes dragged into reality by wizards as a way to cause wanton chaos.";
     }
@@ -2218,7 +2219,7 @@ public partial class datum_antagonist_wizard
     // tg: code/modules/antagonists/wizard/wizard.dm:5
     public datum_antagonist_wizard()
     {
-        name = Dm.text("\\improper Space Wizard");
+        name = Tt.datum_antagonist_wizard.Text;
         roundend_category = "wizards/witches";
         antagpanel_category = "Wizard Federation";
         pref_flag = "Wizard";
@@ -2252,7 +2253,7 @@ public partial class datum_antagonist_wizard_apprentice
     // tg: code/modules/antagonists/wizard/wizard.dm:266
     public datum_antagonist_wizard_apprentice()
     {
-        name = "Wizard Apprentice";
+        name = Tt.datum_antagonist_wizard_apprentice.Text;
         antag_hud_name = "apprentice";
         can_assign_self_objectives = 0;
         move_to_lair = 0;
@@ -2268,7 +2269,7 @@ public partial class datum_antagonist_wizard_apprentice_imposter
     // tg: code/modules/antagonists/wizard/wizard.dm:346
     public datum_antagonist_wizard_apprentice_imposter()
     {
-        name = "Wizard Imposter";
+        name = Tt.datum_antagonist_wizard_apprentice_imposter.Text;
         show_in_antagpanel = 0;
         allow_rename = 0;
         move_to_lair = 0;
@@ -2282,7 +2283,7 @@ public partial class datum_antagonist_wizard_academy
     // tg: code/modules/antagonists/wizard/wizard.dm:383
     public datum_antagonist_wizard_academy()
     {
-        name = "Academy Teacher";
+        name = Tt.datum_antagonist_wizard_academy.Text;
         show_in_antagpanel = 0;
         outfit_type = typeof(datum_outfit_wizard_academy);
         move_to_lair = 0;
@@ -2299,7 +2300,7 @@ public partial class datum_antagonist_wizard_minion
     // tg: code/modules/antagonists/wizard/wizard.dm:33
     public datum_antagonist_wizard_minion()
     {
-        name = "Wizard Minion";
+        name = Tt.datum_antagonist_wizard_minion.Text;
         antagpanel_category = "Wizard Federation";
         antag_hud_name = "apprentice";
         show_in_roundend = 0;
@@ -2314,7 +2315,7 @@ public partial class datum_antagonist_wizard_prank_vendetta : datum_antagonist
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:71
     public datum_antagonist_wizard_prank_vendetta()
     {
-        name = Dm.text("\\improper Wizard Prank Victim");
+        name = Tt.datum_antagonist_wizard_prank_vendetta.Text;
         roundend_category = "wizard prank victims";
         show_in_antagpanel = 0;
         antagpanel_category = "Deviant Crew";
@@ -2333,7 +2334,7 @@ public partial class datum_antagonist_xeno
     // tg: code/modules/antagonists/xeno/xeno.dm:19
     public datum_antagonist_xeno()
     {
-        name = Dm.text("\\improper Xenomorph");
+        name = Tt.datum_antagonist_xeno.Text;
         pref_flag = "Xenomorph";
         show_in_antagpanel = 0;
         antagpanel_category = "Xenomorph Infestation";
@@ -2350,7 +2351,7 @@ public partial class datum_antagonist_xeno_captive
     // tg: code/modules/antagonists/xeno/xeno.dm:55
     public datum_antagonist_xeno_captive()
     {
-        name = Dm.text("\\improper Captive Xenomorph");
+        name = Tt.datum_antagonist_xeno_captive.Text;
     }
 }
 
@@ -2363,7 +2364,7 @@ public partial class datum_antagonist_bitrunning_glitch
     // tg: code/modules/bitrunning/antagonists/_parent.dm:6
     public datum_antagonist_bitrunning_glitch()
     {
-        name = "Generic Bitrunning Glitch";
+        name = Tt.datum_antagonist_bitrunning_glitch.Text;
         antagpanel_category = "Digital Anomalies";
         pref_flag = "Glitch";
         preview_outfit = typeof(datum_outfit_cyber_police);
@@ -2383,7 +2384,7 @@ public partial class datum_antagonist_bitrunning_glitch_cyber_police
     // tg: code/modules/bitrunning/antagonists/cyber_police.dm:2
     public datum_antagonist_bitrunning_glitch_cyber_police()
     {
-        name = "Cyber Police";
+        name = Tt.datum_antagonist_bitrunning_glitch_cyber_police.Text;
         show_in_antagpanel = 1;
     }
 }
@@ -2395,7 +2396,7 @@ public partial class datum_antagonist_bitrunning_glitch_cyber_tac
     // tg: code/modules/bitrunning/antagonists/cyber_tac.dm:2
     public datum_antagonist_bitrunning_glitch_cyber_tac()
     {
-        name = "Cyber Tac";
+        name = Tt.datum_antagonist_bitrunning_glitch_cyber_tac.Text;
         preview_outfit = typeof(datum_outfit_cyber_police_tactical);
         threat = 50;
         show_in_antagpanel = 1;
@@ -2409,7 +2410,7 @@ public partial class datum_antagonist_bitrunning_glitch_netguardian : datum_anta
     // tg: code/modules/bitrunning/antagonists/netguardian.dm:2
     public datum_antagonist_bitrunning_glitch_netguardian()
     {
-        name = "NetGuardian Prime";
+        name = Tt.datum_antagonist_bitrunning_glitch_netguardian.Text;
         threat = 90;
         show_in_antagpanel = 1;
     }
@@ -2422,7 +2423,7 @@ public partial class datum_antagonist_domain_ghost_actor
     // tg: code/modules/bitrunning/antagonists/ghost_role.dm:2
     public datum_antagonist_domain_ghost_actor()
     {
-        name = "Virtual Domain Actor";
+        name = Tt.datum_antagonist_domain_ghost_actor.Text;
         antagpanel_category = "Digital Anomalies";
         pref_flag = "Glitch";
         show_to_ghosts = 1;
@@ -2438,7 +2439,7 @@ public partial class datum_antagonist_recovered_crew : datum_antagonist
     // tg: code/modules/lost_crew/recovered_crew.dm:3
     public datum_antagonist_recovered_crew()
     {
-        name = Dm.text("\\improper Recovered Crew");
+        name = Tt.datum_antagonist_recovered_crew.Text;
         antagpanel_category = "Recovered Crew";
         show_in_antagpanel = 1;
         pref_flag = "Recovered Crew";

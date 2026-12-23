@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_fish;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,8 +69,8 @@ public partial class obj_item_fish
     // tg: code/modules/fishing/fish/_fish.dm:20
     public obj_item_fish()
     {
-        name = "fish";
-        desc = "very bland";
+        name = Tt.obj_item_fish.Text;
+        desc = Tt.obj_item_fish__desc.Text;
         abstract_type = typeof(obj_item_fish);
         icon = Dm.resource("icons/obj/aquarium/fish.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/fish_lefthand.dmi");
@@ -109,9 +110,9 @@ public partial class obj_item_fish_sand_surfer : obj_item_fish
     // tg: code/modules/fishing/fish/types/air_space.dm:2
     public obj_item_fish_sand_surfer()
     {
-        name = "sand surfer";
+        name = Tt.obj_item_fish_sand_surfer.Text;
         fish_id = "sand_surfer";
-        desc = "A bronze alien \"fish\" living and swimming underneath faraway sandy places.";
+        desc = Tt.obj_item_fish_sand_surfer__desc.Text;
         icon_state = "sand_surfer";
         sprite_height = 6;
         sprite_width = 6;
@@ -143,9 +144,9 @@ public partial class obj_item_fish_sand_crab
     // tg: code/modules/fishing/fish/types/air_space.dm:22
     public obj_item_fish_sand_crab()
     {
-        name = "burrower crab";
+        name = Tt.obj_item_fish_sand_crab.Text;
         fish_id = "sand_crab";
-        desc = "A sand-dwelling crustacean. It looks like a crab and tastes like a crab, but waddles like a fish.";
+        desc = Tt.obj_item_fish_sand_crab__desc.Text;
         icon_state = "crab";
         dedicated_in_aquarium_icon_state = "crab_small";
         sprite_height = 6;
@@ -177,9 +178,9 @@ public partial class obj_item_fish_bumpy : obj_item_fish
     // tg: code/modules/fishing/fish/types/air_space.dm:53
     public obj_item_fish_bumpy()
     {
-        name = "bump-fish";
+        name = Tt.obj_item_fish_bumpy.Text;
         fish_id = "bumpy";
-        desc = "A misshapen fish-thing all covered in stubby little tendrils.";
+        desc = Tt.obj_item_fish_bumpy__desc.Text;
         icon_state = "bumpy";
         sprite_height = 4;
         sprite_width = 5;
@@ -206,9 +207,9 @@ public partial class obj_item_fish_starfish
     // tg: code/modules/fishing/fish/types/air_space.dm:73
     public obj_item_fish_starfish()
     {
-        name = "cosmostarfish";
+        name = Tt.obj_item_fish_starfish.Text;
         fish_id = "cosmostarfish";
-        desc = "A peculiar, gravity-defying, echinoderm-looking critter from hyperspace.";
+        desc = Tt.obj_item_fish_starfish__desc.Text;
         icon_state = "starfish";
         icon_state_dead = "starfish_dead";
         sprite_height = 3;
@@ -243,9 +244,9 @@ public partial class obj_item_fish_starfish_chrystarfish
     // tg: code/modules/fishing/fish/types/rift.dm:2
     public obj_item_fish_starfish_chrystarfish()
     {
-        name = "chrystarfish";
+        name = Tt.obj_item_fish_starfish_chrystarfish.Text;
         fish_id = "chrystarfish";
-        desc = "This is what happens when a cosmostarfish sneaks into the bluespace compartment of a hyperspace engine. Very pointy and damaging - leading cause of spaceship explosions in 2554.";
+        desc = Tt.obj_item_fish_starfish_chrystarfish__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         dedicated_in_aquarium_icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         icon_state = "chrystarfish";
@@ -299,9 +300,9 @@ public partial class obj_item_fish_baby_carp
     // tg: code/modules/fishing/fish/types/air_space.dm:129
     public obj_item_fish_baby_carp()
     {
-        name = "baby space carp";
+        name = Tt.obj_item_fish_baby_carp.Text;
         fish_id = "baby_carp";
-        desc = "A juvenile spawn of the dreaded space carp. Don't let the innocent looks fool you, they're aggressive little bastards.";
+        desc = Tt.obj_item_fish_baby_carp__desc.Text;
         icon_state = "baby_carp";
         sprite_height = 3;
         sprite_width = 5;
@@ -334,9 +335,9 @@ public partial class obj_item_fish_sockeye_salmon
     // tg: code/modules/fishing/fish/types/anadromous.dm:2
     public obj_item_fish_sockeye_salmon()
     {
-        name = "sockeye salmon";
+        name = Tt.obj_item_fish_sockeye_salmon.Text;
         fish_id = "sockeye_salmon";
-        desc = "A fairly common and iconic salmon endemic of the Pacific Ocean. At some point imported into outer space, where we're now.";
+        desc = Tt.obj_item_fish_sockeye_salmon__desc.Text;
         icon_state = "sockeye";
         sprite_width = 6;
         sprite_height = 4;
@@ -356,9 +357,9 @@ public partial class obj_item_fish_arctic_char : obj_item_fish
     // tg: code/modules/fishing/fish/types/anadromous.dm:21
     public obj_item_fish_arctic_char()
     {
-        name = "arctic char";
+        name = Tt.obj_item_fish_arctic_char.Text;
         fish_id = "arctic_char";
-        desc = "A cold-water anadromous fish widespread around the Northern Hemisphere of Earth, yet it has somehow found a way here.";
+        desc = Tt.obj_item_fish_arctic_char__desc.Text;
         icon_state = "arctic_char";
         sprite_width = 7;
         sprite_height = 4;
@@ -379,9 +380,9 @@ public partial class obj_item_fish_pike
     // tg: code/modules/fishing/fish/types/anadromous.dm:36
     public obj_item_fish_pike()
     {
-        name = "pike";
+        name = Tt.obj_item_fish_pike.Text;
         fish_id = "pike";
-        desc = "A long-bodied predator with a snout that almost looks like a beak. Definitely not a weapon to swing around.";
+        desc = Tt.obj_item_fish_pike__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/wide.dmi");
         icon_state = "pike";
         inhand_icon_state = "pike";
@@ -421,9 +422,9 @@ public partial class obj_item_fish_pike_armored
     // tg: code/modules/fishing/fish/types/syndicate.dm:218
     public obj_item_fish_pike_armored()
     {
-        name = "armored pike";
+        name = Tt.obj_item_fish_pike_armored.Text;
         fish_id = "armored_pike";
-        desc = "A long-bodied, metal-clad predator with a snout that almost looks like a halberd. Definitely a weapon to swing around.";
+        desc = Tt.obj_item_fish_pike_armored__desc.Text;
         icon_state = "armored_pike";
         inhand_icon_state = "armored_pike";
         hitsound = Dm.resource("sound/items/weapons/bladeslice.ogg");
@@ -466,9 +467,9 @@ public partial class obj_item_fish_goldfish
     // tg: code/modules/fishing/fish/types/freshwater.dm:2
     public obj_item_fish_goldfish()
     {
-        name = "goldfish";
+        name = Tt.obj_item_fish_goldfish.Text;
         fish_id = "goldfish";
-        desc = "Despite common belief, goldfish do not have three-second memories. They can actually remember things that happened up to three months ago.";
+        desc = Tt.obj_item_fish_goldfish__desc.Text;
         icon_state = "goldfish";
         dedicated_in_aquarium_icon_state = "fish_greyscale";
         aquarium_vc_color = "#D8540D";
@@ -499,8 +500,8 @@ public partial class obj_item_fish_goldfish_gill
     // tg: code/modules/fishing/fish/types/freshwater.dm:26
     public obj_item_fish_goldfish_gill()
     {
-        name = "McGill";
-        desc = "A great rubber duck tool for Lawyers who can't get a grasp over their case.";
+        name = Tt.obj_item_fish_goldfish_gill.Text;
+        desc = Tt.obj_item_fish_goldfish_gill__desc.Text;
         fish_id_redirect_path = typeof(obj_item_fish_goldfish);
         stable_population = 1;
         random_case_rarity = 0;
@@ -524,9 +525,9 @@ public partial class obj_item_fish_goldfish_three_eyes
     // tg: code/modules/fishing/fish/types/freshwater.dm:40
     public obj_item_fish_goldfish_three_eyes()
     {
-        name = "three-eyed goldfish";
+        name = Tt.obj_item_fish_goldfish_three_eyes.Text;
         fish_id = "three_eyes";
-        desc = "A goldfish with an extra half a pair of eyes. You wonder what it's been feeding on lately...";
+        desc = Tt.obj_item_fish_goldfish_three_eyes__desc.Text;
         icon_state = "three_eyes";
         stable_population = 4;
         beauty = 450;
@@ -552,8 +553,8 @@ public partial class obj_item_fish_goldfish_three_eyes_gill
     // tg: code/modules/fishing/fish/types/freshwater.dm:63
     public obj_item_fish_goldfish_three_eyes_gill()
     {
-        name = "McGill";
-        desc = "A great rubber duck tool for Lawyers who can't get a grasp over their case. It looks kinda different today...";
+        name = Tt.obj_item_fish_goldfish_three_eyes_gill.Text;
+        desc = Tt.obj_item_fish_goldfish_three_eyes_gill__desc.Text;
         fish_id_redirect_path = typeof(obj_item_fish_goldfish_three_eyes);
         beauty = 600;
         fish_flags = 10;
@@ -576,9 +577,9 @@ public partial class obj_item_fish_angelfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/freshwater.dm:76
     public obj_item_fish_angelfish()
     {
-        name = "angelfish";
+        name = Tt.obj_item_fish_angelfish.Text;
         fish_id = "angelfish";
-        desc = "Young Angelfish often live in groups, while adults prefer solitary life. They become territorial and aggressive toward other fish when they reach adulthood.";
+        desc = Tt.obj_item_fish_angelfish__desc.Text;
         icon_state = "angelfish";
         sprite_width = 4;
         sprite_height = 7;
@@ -604,9 +605,9 @@ public partial class obj_item_fish_guppy : obj_item_fish
     // tg: code/modules/fishing/fish/types/freshwater.dm:90
     public obj_item_fish_guppy()
     {
-        name = "guppy";
+        name = Tt.obj_item_fish_guppy.Text;
         fish_id = "guppy";
-        desc = "Guppy is also known as rainbow fish because of the brightly colored body and fins.";
+        desc = Tt.obj_item_fish_guppy__desc.Text;
         icon_state = "guppy";
         sprite_width = 8;
         sprite_height = 5;
@@ -625,9 +626,9 @@ public partial class obj_item_fish_plasmatetra
     // tg: code/modules/fishing/fish/types/freshwater.dm:105
     public obj_item_fish_plasmatetra()
     {
-        name = "plasma tetra";
+        name = Tt.obj_item_fish_plasmatetra.Text;
         fish_id = "plasmatetra";
-        desc = "Due to their small size, tetras are prey to many predators in their watery world, including eels, crustaceans, and invertebrates.";
+        desc = Tt.obj_item_fish_plasmatetra__desc.Text;
         icon_state = "plastetra";
         sprite_width = 4;
         sprite_height = 2;
@@ -646,9 +647,9 @@ public partial class obj_item_fish_catfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/freshwater.dm:122
     public obj_item_fish_catfish()
     {
-        name = "catfish";
+        name = Tt.obj_item_fish_catfish.Text;
         fish_id = "catfish";
-        desc = "A catfish has about 100,000 taste buds, and their bodies are covered with them to help detect chemicals present in the water and also to respond to touch.";
+        desc = Tt.obj_item_fish_catfish__desc.Text;
         icon_state = "catfish";
         sprite_width = 8;
         sprite_height = 4;
@@ -676,9 +677,9 @@ public partial class obj_item_fish_zipzap
     // tg: code/modules/fishing/fish/types/freshwater.dm:143
     public obj_item_fish_zipzap()
     {
-        name = "anxious zipzap";
+        name = Tt.obj_item_fish_zipzap.Text;
         fish_id = "zipzap";
-        desc = "A fish overflowing with crippling anxiety and electric potential. Worried about the walls of its tank closing in constantly. Both literally and as a general metaphorical unease about life's direction.";
+        desc = Tt.obj_item_fish_zipzap__desc.Text;
         icon_state = "zipzap";
         icon_state_dead = "zipzap_dead";
         sprite_width = 6;
@@ -712,9 +713,9 @@ public partial class obj_item_fish_tadpole
     // tg: code/modules/fishing/fish/types/freshwater.dm:183
     public obj_item_fish_tadpole()
     {
-        name = "tadpole";
+        name = Tt.obj_item_fish_tadpole.Text;
         fish_id = "tadpole";
-        desc = "The larval spawn of an amphibian. A very miniscule, round creature with a long tail it uses to swim around.";
+        desc = Tt.obj_item_fish_tadpole__desc.Text;
         icon_state = "tadpole";
         average_size = 3;
         average_weight = 10;
@@ -744,9 +745,9 @@ public partial class obj_item_fish_perch : obj_item_fish
     // tg: code/modules/fishing/fish/types/freshwater.dm:270
     public obj_item_fish_perch()
     {
-        name = "perch";
+        name = Tt.obj_item_fish_perch.Text;
         fish_id = "perch";
-        desc = "An all around popular panfish, game fish and unfortunate prey to other, bigger predators.";
+        desc = Tt.obj_item_fish_perch__desc.Text;
         icon_state = "perch";
         dedicated_in_aquarium_icon_state = "fish_greyscale";
         aquarium_vc_color = "#9D8C64";
@@ -774,9 +775,9 @@ public partial class obj_item_fish_sacabambaspis
     // tg: code/modules/fishing/fish/types/freshwater.dm:294
     public obj_item_fish_sacabambaspis()
     {
-        name = "sacabambaspis";
+        name = Tt.obj_item_fish_sacabambaspis.Text;
         fish_id = "sacabambaspis";
-        desc = "A jawless fish ought to be extinct by the end of the Ordovician period. Some speculate alien intervention may have been behind its survival and inevitable evolution as a dweller of hot springs.";
+        desc = Tt.obj_item_fish_sacabambaspis__desc.Text;
         icon_state = "sacabambaspis";
         sprite_width = 5;
         sprite_height = 3;
@@ -804,9 +805,9 @@ public partial class obj_item_fish_holo
     // tg: code/modules/fishing/fish/types/holographic.dm:3
     public obj_item_fish_holo()
     {
-        name = "holographic goldfish";
+        name = Tt.obj_item_fish_holo.Text;
         fish_id = "hologoldfish";
-        desc = "A holographic representation of a common goldfish, slowly flickering out, removed from its holo-habitat.";
+        desc = Tt.obj_item_fish_holo__desc.Text;
         icon_state = "goldfish";
         fish_flags = 2;
         random_case_rarity = 0;
@@ -838,9 +839,9 @@ public partial class obj_item_fish_holo_crab : obj_item_fish_holo
     // tg: code/modules/fishing/fish/types/holographic.dm:49
     public obj_item_fish_holo_crab()
     {
-        name = "holographic crab";
+        name = Tt.obj_item_fish_holo_crab.Text;
         fish_id = "holocrab";
-        desc = "A holographic represantion of a soul-crushingly soulless crab, unlike the cuter ones occasionally roaming around. It stares at you, with empty, beady eyes.";
+        desc = Tt.obj_item_fish_holo_crab__desc.Text;
         icon_state = "crab";
         dedicated_in_aquarium_icon_state = null;
         aquarium_vc_color = null;
@@ -859,9 +860,9 @@ public partial class obj_item_fish_holo_puffer : obj_item_fish_holo
     // tg: code/modules/fishing/fish/types/holographic.dm:62
     public obj_item_fish_holo_puffer()
     {
-        name = "holographic pufferfish";
+        name = Tt.obj_item_fish_holo_puffer.Text;
         fish_id = "holopufferfish";
-        desc = "A holographic representation of 100% safe-to-eat pufferfish... that is, if holographic fishes were even edible.";
+        desc = Tt.obj_item_fish_holo_puffer__desc.Text;
         icon_state = "pufferfish";
         dedicated_in_aquarium_icon_state = null;
         aquarium_vc_color = null;
@@ -880,9 +881,9 @@ public partial class obj_item_fish_holo_angel : obj_item_fish_holo
     // tg: code/modules/fishing/fish/types/holographic.dm:75
     public obj_item_fish_holo_angel()
     {
-        name = "holographic angelfish";
+        name = Tt.obj_item_fish_holo_angel.Text;
         fish_id = "holoangelfish";
-        desc = "A holographic representation of a angelfish. I got nothing snarky to say about this one.";
+        desc = Tt.obj_item_fish_holo_angel__desc.Text;
         icon_state = "angelfish";
         dedicated_in_aquarium_icon_state = null;
         aquarium_vc_color = null;
@@ -901,10 +902,10 @@ public partial class obj_item_fish_holo_clown : obj_item_fish_holo
     // tg: code/modules/fishing/fish/types/holographic.dm:88
     public obj_item_fish_holo_clown()
     {
-        name = "holographic clownfish";
+        name = Tt.obj_item_fish_holo_clown.Text;
         fish_id = "holoclownfish";
         icon_state = "holo_clownfish";
-        desc = "A holographic representation of a clownfish, or at least how they used to look like five centuries ago.";
+        desc = Tt.obj_item_fish_holo_clown__desc.Text;
         dedicated_in_aquarium_icon_state = null;
         aquarium_vc_color = null;
         average_size = 30;
@@ -923,9 +924,9 @@ public partial class obj_item_fish_holo_checkered
     // tg: code/modules/fishing/fish/types/holographic.dm:102
     public obj_item_fish_holo_checkered()
     {
-        name = "unrendered holographic fish";
+        name = Tt.obj_item_fish_holo_checkered.Text;
         fish_id = "checkered";
-        desc = "A checkered silhoutte of searing purple and pitch black presents itself before your eyes, like a tear in fabric of reality. It hurts to watch.";
+        desc = Tt.obj_item_fish_holo_checkered__desc.Text;
         icon_state = "checkered";
         dedicated_in_aquarium_icon_state = null;
         aquarium_vc_color = null;
@@ -944,9 +945,9 @@ public partial class obj_item_fish_holo_halffish : obj_item_fish_holo
     // tg: code/modules/fishing/fish/types/holographic.dm:130
     public obj_item_fish_holo_halffish()
     {
-        name = "holographic half-fish";
+        name = Tt.obj_item_fish_holo_halffish.Text;
         fish_id = "halffish";
-        desc = "A holographic representation of... a fish reduced to all bones, except for its head. Isn't it supposed to be dead? Ehr, holo-dead?";
+        desc = Tt.obj_item_fish_holo_halffish__desc.Text;
         icon_state = "half_fish";
         dedicated_in_aquarium_icon_state = null;
         aquarium_vc_color = null;
@@ -968,9 +969,9 @@ public partial class obj_item_fish_chasm_crab
     // tg: code/modules/fishing/fish/types/mining.dm:3
     public obj_item_fish_chasm_crab()
     {
-        name = "chasm chrab";
+        name = Tt.obj_item_fish_chasm_crab.Text;
         fish_id = "chasm_crab";
-        desc = "The young of the lobstrosity mature in pools below the earth, eating what falls in until large enough to clamber out. Those found near the station are well-fed.";
+        desc = Tt.obj_item_fish_chasm_crab__desc.Text;
         icon_state = "chrab";
         sprite_height = 9;
         sprite_width = 8;
@@ -1002,9 +1003,9 @@ public partial class obj_item_fish_chasm_crab_ice : obj_item_fish_chasm_crab
     // tg: code/modules/fishing/fish/types/mining.dm:106
     public obj_item_fish_chasm_crab_ice()
     {
-        name = "arctic chrab";
+        name = Tt.obj_item_fish_chasm_crab_ice.Text;
         fish_id = "arctic_crab";
-        desc = "A subspecies of chasm chrabs that has adapted to the cold climate and lack of abysmal holes of the icemoon.";
+        desc = Tt.obj_item_fish_chasm_crab_ice__desc.Text;
         icon_state = "arctic_chrab";
         required_temperature_min = 160;
         required_temperature_max = 288.15f;
@@ -1028,9 +1029,9 @@ public partial class obj_item_fish_boned
     // tg: code/modules/fishing/fish/types/mining.dm:118
     public obj_item_fish_boned()
     {
-        name = "unmarine bonemass";
+        name = Tt.obj_item_fish_boned.Text;
         fish_id = "bonemass";
-        desc = "What one could mistake for fish remains, is in reality a species that chose to discard its weak flesh a long time ago. A living fossil, in its most literal sense.";
+        desc = Tt.obj_item_fish_boned__desc.Text;
         icon_state = "bonemass";
         sprite_width = 10;
         sprite_height = 7;
@@ -1066,9 +1067,9 @@ public partial class obj_item_fish_lavaloop
     // tg: code/modules/fishing/fish/types/mining.dm:170
     public obj_item_fish_lavaloop()
     {
-        name = "lavaloop";
+        name = Tt.obj_item_fish_lavaloop.Text;
         fish_id = "lavaloop";
-        desc = "Due to its curvature, it can be used as make-shift boomerang.";
+        desc = Tt.obj_item_fish_lavaloop__desc.Text;
         icon_state = "lava_loop";
         sprite_width = 3;
         sprite_height = 5;
@@ -1103,8 +1104,8 @@ public partial class obj_item_fish_lavaloop_plasma_river
     // tg: code/modules/fishing/fish/types/mining.dm:233
     public obj_item_fish_lavaloop_plasma_river()
     {
-        name = "plasmaloop";
-        desc = "A lavaloop that has evolved to survive in cold liquid plasma. Can be used as make-shift boomerang.";
+        name = Tt.obj_item_fish_lavaloop_plasma_river.Text;
+        desc = Tt.obj_item_fish_lavaloop_plasma_river__desc.Text;
         fish_id = "plasma_lavaloop";
         icon_state = "plasma_loop";
         dedicated_in_aquarium_icon_state = "lava_loop_small";
@@ -1133,9 +1134,9 @@ public partial class obj_item_fish_dolphish
     // tg: code/modules/fishing/fish/types/rift.dm:106
     public obj_item_fish_dolphish()
     {
-        name = "walro-dolphish";
+        name = Tt.obj_item_fish_dolphish.Text;
         fish_id = "walro-dolphish";
-        desc = "Strange bloodthirsty apex predator from beyond. A powerful weapon, but it -hates- being held.";
+        desc = Tt.obj_item_fish_dolphish__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/wide.dmi");
         dedicated_in_aquarium_icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         icon_state = "dolphish";
@@ -1198,9 +1199,9 @@ public partial class obj_item_fish_flumpulus
     // tg: code/modules/fishing/fish/types/rift.dm:268
     public obj_item_fish_flumpulus()
     {
-        name = "flumpulus";
+        name = Tt.obj_item_fish_flumpulus.Text;
         fish_id = "flumpulus";
-        desc = "You can hardly even guess as to how this possibly counts as a fish. Inexplicably, you get the feeling that it could serve as a fantastic way to cushion a fall.";
+        desc = Tt.obj_item_fish_flumpulus__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         dedicated_in_aquarium_icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         icon_state = "flumpulus";
@@ -1247,9 +1248,9 @@ public partial class obj_item_fish_gullion
     // tg: code/modules/fishing/fish/types/rift.dm:351
     public obj_item_fish_gullion()
     {
-        name = "gullion";
+        name = Tt.obj_item_fish_gullion.Text;
         fish_id = "gullion";
-        desc = "This crystalline fish is actually one of only two known silicon-based lifeforms. It avoids death via oxygen-silicate reactions by organically shielding its exterior, allowing the thick scales to calcify into quartz and diamond, at the cost of rendering the fish functionally blind. How xenomorphs manage is a complete mystery bordering on bullshit.";
+        desc = Tt.obj_item_fish_gullion__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         dedicated_in_aquarium_icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         icon_state = "gullion";
@@ -1300,9 +1301,9 @@ public partial class obj_item_fish_mossglob
     // tg: code/modules/fishing/fish/types/rift.dm:414
     public obj_item_fish_mossglob()
     {
-        name = "mossglob";
+        name = Tt.obj_item_fish_mossglob.Text;
         fish_id = "mossglob";
-        desc = "This dreaded, malicious, and nearly unkillable glob of moss is rumoured to be nature's revenge against fishermen.";
+        desc = Tt.obj_item_fish_mossglob__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         dedicated_in_aquarium_icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         icon_state = "mossglob";
@@ -1355,9 +1356,9 @@ public partial class obj_item_fish_babbelfish
     // tg: code/modules/fishing/fish/types/rift.dm:508
     public obj_item_fish_babbelfish()
     {
-        name = "babbelfish";
+        name = Tt.obj_item_fish_babbelfish.Text;
         fish_id = "babbelfish";
-        desc = "Babbelfish are both visually -and- psychically unsettling - their psychic wails damage the minds of those nearby. The effect is negligible on humans, but deadly for fish. It is said that splitting one in two and inserting the pieces into each ear unlocks your psychic potential.";
+        desc = Tt.obj_item_fish_babbelfish__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         dedicated_in_aquarium_icon = Dm.resource("icons/obj/aquarium/rift.dmi");
         icon_state = "babbelfish";
@@ -1398,9 +1399,9 @@ public partial class obj_item_fish_mastodon
     // tg: code/modules/fishing/fish/types/ruins.dm:3
     public obj_item_fish_mastodon()
     {
-        name = "unmarine mastodon";
+        name = Tt.obj_item_fish_mastodon.Text;
         fish_id = "mastodon";
-        desc = "A monster of exposed muscles and innards, wrapped in a fish-like skeleton. You don't remember ever seeing it on the catalog.";
+        desc = Tt.obj_item_fish_mastodon__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/wide.dmi");
         icon_state = "mastodon";
         base_pixel_w = -16;
@@ -1439,9 +1440,9 @@ public partial class obj_item_fish_soul
     // tg: code/modules/fishing/fish/types/ruins.dm:66
     public obj_item_fish_soul()
     {
-        name = "soulfish";
+        name = Tt.obj_item_fish_soul.Text;
         fish_id = "soulfish";
-        desc = "A distant yet vaguely close critter, like a long lost relative. You feel your soul rejuvenated just from looking at it... Also, what the fuck is this shit?!";
+        desc = Tt.obj_item_fish_soul__desc.Text;
         icon_state = "soulfish";
         sprite_width = 7;
         sprite_height = 6;
@@ -1472,9 +1473,9 @@ public partial class obj_item_fish_skin_crab
     // tg: code/modules/fishing/fish/types/ruins.dm:133
     public obj_item_fish_skin_crab()
     {
-        name = "skin crab";
+        name = Tt.obj_item_fish_skin_crab.Text;
         fish_id = "skin_crab";
-        desc = "<i>\"And on the eighth day, a demential mockery of both humanity and crabity was made.\"<i> Fascinating.";
+        desc = Tt.obj_item_fish_skin_crab__desc.Text;
         icon_state = "skin_crab";
         sprite_width = 7;
         sprite_height = 6;
@@ -1502,9 +1503,9 @@ public partial class obj_item_fish_clownfish
     // tg: code/modules/fishing/fish/types/saltwater.dm:2
     public obj_item_fish_clownfish()
     {
-        name = "clownfish";
+        name = Tt.obj_item_fish_clownfish.Text;
         fish_id = "clownfish";
-        desc = "Clownfish catch prey by swimming onto the reef, attracting larger fish, and luring them back to the anemone. The anemone will sting and eat the larger fish, leaving the remains for the clownfish.";
+        desc = Tt.obj_item_fish_clownfish__desc.Text;
         icon_state = "clownfish";
         required_fluid_type = "Saltwater";
         sprite_width = 7;
@@ -1533,9 +1534,9 @@ public partial class obj_item_fish_clownfish_lube
     // tg: code/modules/fishing/fish/types/saltwater.dm:22
     public obj_item_fish_clownfish_lube()
     {
-        name = "lubefish";
+        name = Tt.obj_item_fish_clownfish_lube.Text;
         fish_id = "lube";
-        desc = "A clownfish exposed to cherry-flavored lube for far too long. First discovered the days following a cargo incident around the seas of Europa, when thousands of thousands of thousands...";
+        desc = Tt.obj_item_fish_clownfish_lube__desc.Text;
         icon_state = "lubefish";
         random_case_rarity = 200;
         food = typeof(datum_reagent_lube);
@@ -1560,9 +1561,9 @@ public partial class obj_item_fish_cardinal : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:43
     public obj_item_fish_cardinal()
     {
-        name = "cardinalfish";
+        name = Tt.obj_item_fish_cardinal.Text;
         fish_id = "cardinal";
-        desc = "Cardinalfish are often found near sea urchins, where the fish hide when threatened.";
+        desc = Tt.obj_item_fish_cardinal__desc.Text;
         icon_state = "cardinalfish";
         sprite_width = 6;
         sprite_height = 3;
@@ -1589,9 +1590,9 @@ public partial class obj_item_fish_greenchromis : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:58
     public obj_item_fish_greenchromis()
     {
-        name = "green chromis";
+        name = Tt.obj_item_fish_greenchromis.Text;
         fish_id = "greenchromis";
-        desc = "The Chromis can vary in color from blue to green depending on the lighting and distance from the lights.";
+        desc = Tt.obj_item_fish_greenchromis__desc.Text;
         icon_state = "greenchromis";
         sprite_width = 5;
         sprite_height = 3;
@@ -1612,9 +1613,9 @@ public partial class obj_item_fish_firefish : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:74
     public obj_item_fish_firefish()
     {
-        name = "firefish goby";
+        name = Tt.obj_item_fish_firefish.Text;
         fish_id = "firefish";
-        desc = "To communicate in the wild, the firefish uses its dorsal fin to alert others of potential danger.";
+        desc = Tt.obj_item_fish_firefish__desc.Text;
         icon_state = "firefish";
         sprite_width = 5;
         sprite_height = 3;
@@ -1642,9 +1643,9 @@ public partial class obj_item_fish_pufferfish
     // tg: code/modules/fishing/fish/types/saltwater.dm:90
     public obj_item_fish_pufferfish()
     {
-        name = "pufferfish";
+        name = Tt.obj_item_fish_pufferfish.Text;
         fish_id = "pufferfish";
-        desc = "They say that one pufferfish contains enough toxins to kill 30 people, although in the last few decades they've been genetically engineered en masse to be less poisonous.";
+        desc = Tt.obj_item_fish_pufferfish__desc.Text;
         icon_state = "pufferfish";
         required_fluid_type = "Saltwater";
         sprite_width = 8;
@@ -1673,9 +1674,9 @@ public partial class obj_item_fish_lanternfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:111
     public obj_item_fish_lanternfish()
     {
-        name = "lanternfish";
+        name = Tt.obj_item_fish_lanternfish.Text;
         fish_id = "lanternfish";
-        desc = "Typically found in areas below 6600 feet below the surface of the ocean, they live in complete darkness.";
+        desc = Tt.obj_item_fish_lanternfish__desc.Text;
         icon_state = "lanternfish";
         required_fluid_type = "Saltwater";
         random_case_rarity = 200;
@@ -1704,9 +1705,9 @@ public partial class obj_item_fish_stingray : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:128
     public obj_item_fish_stingray()
     {
-        name = "stingray";
+        name = Tt.obj_item_fish_stingray.Text;
         fish_id = "stingray";
-        desc = "A type of ray, most known for its venomous stinger. Despite that, They're normally docile, if not a bit easily frightened.";
+        desc = Tt.obj_item_fish_stingray__desc.Text;
         icon_state = "stingray";
         stable_population = 4;
         sprite_height = 7;
@@ -1733,9 +1734,9 @@ public partial class obj_item_fish_swordfish
     // tg: code/modules/fishing/fish/types/saltwater.dm:143
     public obj_item_fish_swordfish()
     {
-        name = "swordfish";
+        name = Tt.obj_item_fish_swordfish.Text;
         fish_id = "swordfish";
-        desc = "A large billfish, most famous for its elongated bill, while also fairly popular for cooking, and as a fearsome weapon in the hands of a veteran spess-fisherman.";
+        desc = Tt.obj_item_fish_swordfish__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/wide.dmi");
         icon_state = "swordfish";
         inhand_icon_state = "swordfish";
@@ -1785,9 +1786,9 @@ public partial class obj_item_fish_squid
     // tg: code/modules/fishing/fish/types/saltwater.dm:240
     public obj_item_fish_squid()
     {
-        name = "squid";
+        name = Tt.obj_item_fish_squid.Text;
         fish_id = "squid";
-        desc = "An elongated mollusk with eight tentacles, natural camouflage and ink clouds to spray at predators. One of the most intelligent, well-equipped invertebrates out there.";
+        desc = Tt.obj_item_fish_squid__desc.Text;
         icon_state = "squid";
         sprite_width = 4;
         sprite_height = 5;
@@ -1815,9 +1816,9 @@ public partial class obj_item_fish_monkfish
     // tg: code/modules/fishing/fish/types/saltwater.dm:287
     public obj_item_fish_monkfish()
     {
-        name = "monkfish";
+        name = Tt.obj_item_fish_monkfish.Text;
         fish_id = "monkfish";
-        desc = "A member of the Lophiid family of anglerfish. It goes by several different names, however none of them will make it look any prettier, nor be any less delicious.";
+        desc = Tt.obj_item_fish_monkfish__desc.Text;
         icon_state = "monkfish";
         required_fluid_type = "Saltwater";
         sprite_height = 7;
@@ -1847,9 +1848,9 @@ public partial class obj_item_fish_plaice : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:314
     public obj_item_fish_plaice()
     {
-        name = "plaice";
+        name = Tt.obj_item_fish_plaice.Text;
         fish_id = "plaice";
-        desc = "Perhaps the most prominent flatfish in the space-market. Nature really pulled out the rolling pin on this one.";
+        desc = Tt.obj_item_fish_plaice__desc.Text;
         icon_state = "plaice";
         sprite_height = 7;
         sprite_width = 6;
@@ -1877,9 +1878,9 @@ public partial class obj_item_fish_ratfish
     // tg: code/modules/fishing/fish/types/station.dm:2
     public obj_item_fish_ratfish()
     {
-        name = "ratfish";
+        name = Tt.obj_item_fish_ratfish.Text;
         fish_id = "ratfish";
-        desc = "A rat exposed to the murky waters of maintenance too long. Any higher power, if it revealed itself, would state that the ratfish's continued existence is extremely unwelcome.";
+        desc = Tt.obj_item_fish_ratfish__desc.Text;
         icon_state = "ratfish";
         sprite_width = 7;
         sprite_height = 5;
@@ -1909,9 +1910,9 @@ public partial class obj_item_fish_sludgefish
     // tg: code/modules/fishing/fish/types/station.dm:44
     public obj_item_fish_sludgefish()
     {
-        name = "sludgefish";
+        name = Tt.obj_item_fish_sludgefish.Text;
         fish_id = "sludgefish";
-        desc = "A misshapen, fragile, loosely fish-like living goop, the only thing that'd ever thrive in the acidic and claustrophobic cavities of the station's organic waste disposal system.";
+        desc = Tt.obj_item_fish_sludgefish__desc.Text;
         icon_state = "sludgefish";
         sprite_width = 7;
         sprite_height = 6;
@@ -1942,9 +1943,9 @@ public partial class obj_item_fish_sludgefish_purple : obj_item_fish_sludgefish
     // tg: code/modules/fishing/fish/types/station.dm:66
     public obj_item_fish_sludgefish_purple()
     {
-        name = "purple sludgefish";
+        name = Tt.obj_item_fish_sludgefish_purple.Text;
         fish_id = "purple_sludgefish";
-        desc = "A misshapen, fragile, loosely fish-like living goop. This one has developed sexual reproduction mechanisms, and a purple tint to boot.";
+        desc = Tt.obj_item_fish_sludgefish_purple__desc.Text;
         icon_state = "sludgefish_purple";
         random_case_rarity = 0;
     }
@@ -1964,9 +1965,9 @@ public partial class obj_item_fish_slimefish
     // tg: code/modules/fishing/fish/types/station.dm:74
     public obj_item_fish_slimefish()
     {
-        name = "aquatic slime";
+        name = Tt.obj_item_fish_slimefish.Text;
         fish_id = "slimefish";
-        desc = "Kids, this is what happens when a slime overcomes its hydrophobic nature. It goes glug glug.";
+        desc = Tt.obj_item_fish_slimefish__desc.Text;
         icon_state = "slimefish";
         icon_state_dead = "slimefish_dead";
         sprite_width = 7;
@@ -2001,9 +2002,9 @@ public partial class obj_item_fish_fryish
     // tg: code/modules/fishing/fish/types/station.dm:109
     public obj_item_fish_fryish()
     {
-        name = "fryish";
+        name = Tt.obj_item_fish_fryish.Text;
         fish_id = "fryish";
-        desc = "A youngling of the Fritterish family of <u>delicious</u> extremophile, piscine lifeforms. Just don't tell 'Mankind for Ethical Animal Treatment' you ate it.";
+        desc = Tt.obj_item_fish_fryish__desc.Text;
         icon_state = "fryish";
         sprite_width = 3;
         sprite_height = 3;
@@ -2041,9 +2042,9 @@ public partial class obj_item_fish_fryish_fritterish
     // tg: code/modules/fishing/fish/types/station.dm:189
     public obj_item_fish_fryish_fritterish()
     {
-        name = "fritterish";
+        name = Tt.obj_item_fish_fryish_fritterish.Text;
         fish_id = "fritterish";
-        desc = "A <u>deliciously</u> extremophile alien fish. This one looks like a taiyaki.";
+        desc = Tt.obj_item_fish_fryish_fritterish__desc.Text;
         icon_state = "fritterish";
         average_size = 50;
         average_weight = 1000;
@@ -2072,9 +2073,9 @@ public partial class obj_item_fish_fryish_nessie : obj_item_fish_fryish
     // tg: code/modules/fishing/fish/types/station.dm:255
     public obj_item_fish_fryish_nessie()
     {
-        name = "nessie-fish";
+        name = Tt.obj_item_fish_fryish_nessie.Text;
         fish_id = "nessie";
-        desc = "A <u>deliciously</u> extremophile alien fish. This one is so big, you could write legends about it.";
+        desc = Tt.obj_item_fish_fryish_nessie__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/wide.dmi");
         icon_state = "nessiefish";
         base_pixel_w = -16;
@@ -2114,9 +2115,9 @@ public partial class obj_item_fish_emulsijack
     // tg: code/modules/fishing/fish/types/syndicate.dm:3
     public obj_item_fish_emulsijack()
     {
-        name = "toxic emulsijack";
+        name = Tt.obj_item_fish_emulsijack.Text;
         fish_id = "emulsijack";
-        desc = "Ah, the terrifying emulsijack. Created in a laboratory, the only real use of this slimey, scaleless fish is for completely ruining a tank.";
+        desc = Tt.obj_item_fish_emulsijack__desc.Text;
         icon_state = "emulsijack";
         random_case_rarity = 50;
         required_fluid_type = "Anadromous";
@@ -2143,9 +2144,9 @@ public partial class obj_item_fish_donkfish
     // tg: code/modules/fishing/fish/types/syndicate.dm:21
     public obj_item_fish_donkfish()
     {
-        name = "donk co. company patent donkfish";
+        name = Tt.obj_item_fish_donkfish.Text;
         fish_id = "donkfish";
-        desc = "A lab-grown donkfish. Its invention was an accident for the most part, as it was intended to be consumed in donk pockets. Unfortunately, it tastes horrible, so it has now become a pseudo-mascot.";
+        desc = Tt.obj_item_fish_donkfish__desc.Text;
         icon_state = "donkfish";
         random_case_rarity = 200;
         stable_population = 4;
@@ -2172,9 +2173,9 @@ public partial class obj_item_fish_jumpercable
     // tg: code/modules/fishing/fish/types/syndicate.dm:48
     public obj_item_fish_jumpercable()
     {
-        name = "monocloning jumpercable";
+        name = Tt.obj_item_fish_jumpercable.Text;
         fish_id = "jumpercable";
-        desc = "A surprisingly useful if nasty looking creation from the syndicate fish labs. Drop one in a tank, and watch it self-feed and multiply. Generates more and more power as a growing swarm!";
+        desc = Tt.obj_item_fish_jumpercable__desc.Text;
         icon_state = "jumpercable";
         sprite_width = 16;
         sprite_height = 5;
@@ -2204,9 +2205,9 @@ public partial class obj_item_fish_chainsawfish
     // tg: code/modules/fishing/fish/types/syndicate.dm:82
     public obj_item_fish_chainsawfish()
     {
-        name = "chainsawfish";
+        name = Tt.obj_item_fish_chainsawfish.Text;
         fish_id = "chainsawfish";
-        desc = "A very, very angry bioweapon, whose sole purpose is to rip and tear.";
+        desc = Tt.obj_item_fish_chainsawfish__desc.Text;
         icon = Dm.resource("icons/obj/aquarium/wide.dmi");
         icon_state = "chainsawfish";
         inhand_icon_state = "chainsawfish";
@@ -2257,9 +2258,9 @@ public partial class obj_item_fish_moonfish
     // tg: code/modules/fishing/fish/types/tiziran.dm:4
     public obj_item_fish_moonfish()
     {
-        name = "zagoskian moonfish";
+        name = Tt.obj_item_fish_moonfish.Text;
         fish_id = "moonfish";
-        desc = "A disc-shaped fish native of the less shallow areas of Tizira's oceans, roughly the size of a tuna. Highly prized in lizard cuisine for their large eggs.";
+        desc = Tt.obj_item_fish_moonfish__desc.Text;
         icon_state = "tizira_moonfish";
         sprite_height = 7;
         sprite_width = 7;
@@ -2294,9 +2295,9 @@ public partial class obj_item_fish_moonfish_dwarf
     // tg: code/modules/fishing/fish/types/tiziran.dm:49
     public obj_item_fish_moonfish_dwarf()
     {
-        name = "dwarf moonfish";
+        name = Tt.obj_item_fish_moonfish_dwarf.Text;
         fish_id = "dwarf_moonfish";
-        desc = "Ordinarily in the wild, the Zagoskian moonfish is around the size of a tuna, however through selective breeding a smaller breed suitable for being kept as an aquarium pet has been created.";
+        desc = Tt.obj_item_fish_moonfish_dwarf__desc.Text;
         icon_state = "dwarf_moonfish";
         sprite_height = 6;
         sprite_width = 6;
@@ -2324,9 +2325,9 @@ public partial class obj_item_fish_gunner_jellyfish
     // tg: code/modules/fishing/fish/types/tiziran.dm:71
     public obj_item_fish_gunner_jellyfish()
     {
-        name = "gunner jellyfish";
+        name = Tt.obj_item_fish_gunner_jellyfish.Text;
         fish_id = "gunner_jellyfish";
-        desc = "So called due to their resemblance to an artillery shell, the gunner jellyfish is native to Tizira, where it is enjoyed as a delicacy. Produces a mild hallucinogen that is destroyed by cooking.";
+        desc = Tt.obj_item_fish_gunner_jellyfish__desc.Text;
         icon_state = "gunner_jellyfish";
         sprite_height = 4;
         sprite_width = 5;
@@ -2354,9 +2355,9 @@ public partial class obj_item_fish_needlefish
     // tg: code/modules/fishing/fish/types/tiziran.dm:100
     public obj_item_fish_needlefish()
     {
-        name = "needlefish";
+        name = Tt.obj_item_fish_needlefish.Text;
         fish_id = "needlefish";
-        desc = "A tiny, transparent fish which resides in large schools in the oceans of Tizira. A common food for other, larger fish.";
+        desc = Tt.obj_item_fish_needlefish__desc.Text;
         icon_state = "needlefish";
         sprite_height = 3;
         sprite_width = 7;
@@ -2385,9 +2386,9 @@ public partial class obj_item_fish_armorfish
     // tg: code/modules/fishing/fish/types/tiziran.dm:121
     public obj_item_fish_armorfish()
     {
-        name = "armorfish";
+        name = Tt.obj_item_fish_armorfish.Text;
         fish_id = "armorfish";
-        desc = "A small shellfish native to Tizira's oceans, known for its exceptionally hard shell. Consumed similarly to prawns.";
+        desc = Tt.obj_item_fish_armorfish__desc.Text;
         icon_state = "armorfish";
         sprite_height = 5;
         sprite_width = 6;

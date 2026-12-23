@@ -11,7 +11,7 @@ the-machine-may-be-apart = Машину можно { $a1 } на части.
 # machine draft
 can-be-restocked-with-with-the-panel = { CAPITALIZE(CASE($a1, "nom")) } можно пополнить { CASE($a2, "ins") } при открытой панели.
 # machine draft
-text = \a { $a1 } { $a2 }
+text = { $a1 } { $a2 }
 # machine draft
 is-fully-stocked = { CAPITALIZE(CASE($a1, "nom")) } полностью заполнен{ GENDER($a1) ->
        *[male] {""}

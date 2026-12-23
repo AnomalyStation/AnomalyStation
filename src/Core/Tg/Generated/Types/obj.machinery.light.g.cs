@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_light;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,8 +120,8 @@ public partial class obj_machinery_light_floor
     // tg: code/modules/power/lighting/light.dm:760
     public obj_machinery_light_floor()
     {
-        name = "floor light";
-        desc = "A lightbulb you can walk on without breaking it, amazing.";
+        name = Tt.obj_machinery_light_floor.Text;
+        desc = Tt.obj_machinery_light_floor__desc.Text;
         icon = Dm.resource("icons/obj/lighting.dmi");
         base_state = "floor";
         icon_state = "floor";
@@ -179,7 +180,7 @@ public partial class obj_machinery_light_floor_transport : obj_machinery_light_f
     // tg: code/modules/power/lighting/light.dm:805
     public obj_machinery_light_floor_transport()
     {
-        name = "transport light";
+        name = Tt.obj_machinery_light_floor_transport.Text;
         break_if_moved = 0;
         layer = 2.6f;
         plane = -4;
@@ -1195,7 +1196,7 @@ public partial class obj_machinery_light_small : obj_machinery_light
         fire_brightness = 4.5f;
         bulb_colour = "#FFD6AA";
         fire_colour = "#bd3f46";
-        desc = "A small lighting fixture.";
+        desc = Tt.obj_machinery_light_small__desc.Text;
         light_type = typeof(obj_item_light_bulb);
     }
 }

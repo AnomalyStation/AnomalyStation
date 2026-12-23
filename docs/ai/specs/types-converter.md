@@ -15,6 +15,8 @@ clone next to the repository, which the main checkout and its worktrees share), 
 
 - `src/Core/Tg/Generated/Types/<path>.g.cs`: one partial C# class per DM type of tg (46,051 classes at the
   snapshot), holding the var block only (section 3);
+- `locale/en/types/<path>.ftl`: the English names and descriptions of the types of the generated file with the same name
+  (section 3.6). The tool owns which entries exist, not their text;
 - `src/Core/Tg/Generated/LivePartial/<top>.g.cs`: the generated stubs of `live-partial.txt` (section 5);
 - `docs/ai/specs/generated/types-index.tsv`: every type and proc of tg with its translation state, which is the tracker
   (section 3.9);
@@ -36,8 +38,10 @@ dotnet run -c Release --project tools/Anomaly.Tools.Types -- --tg <tg clone> --o
     [--check | --summary | --model-only] [--scratch <dir>] [--write-to <dir>] [--no-cache]
 ```
 
-- Without a flag it writes every output and deletes stale `.g.cs` files in its two folders. `--check` compares the outputs
-  instead of writing them and exits 1 on a difference. `--summary` prints the tracker's totals from the checked-in index
+- Without a flag it writes every output and deletes stale `.g.cs` files in its two folders and stale files of
+  `locale/en/types`. `--check` compares the outputs instead of writing them and exits 1 on a difference; of a language
+  file it compares which entries it holds, not their text, so an edited text needs no regeneration. An entry that does not
+  read as an English text fails either run. `--summary` prints the tracker's totals from the checked-in index
   and needs no clone. `--model-only` compiles tg and caches the model.
 - `--write-to <dir>` writes every generated output under a separate directory while reading handwritten code and metadata from `--out <repo>`. Use a fresh directory to inspect changes before applying them.
 - The spellings `generate`, `check`, `model` and `summary` as the first argument work too.
@@ -50,8 +54,9 @@ dotnet run -c Release --project tools/Anomaly.Tools.Types -- --tg <tg clone> --o
   10 s for the generation. A run from the cached model takes about 10 s. Building the tool takes a few seconds once Tg is
   built. Building RobustToolbox's `Robust.Shared.Maths` writes only into the clone's ignored `bin/` and `obj/` folders.
 - **When the generated code does not compile** (a hand-written change clashes with it), the tool cannot build either,
-  because it references Tg. Restore `src/Core/Tg/Generated/Types` from git (`git checkout -- src/Core/Tg/Generated`), fix
-  the hand-written side, and rerun.
+  because it references Tg. Restore the generated code from git together with the language files it names
+  (`git checkout -- src/Core/Tg/Generated locale/en/types`; edited texts not yet committed are lost), fix the hand-written
+  side, and rerun. An entry deleted by hand breaks the build the same way: put it back.
 
 ## 2. When it runs
 
@@ -134,7 +139,8 @@ parameterless constructor, a `dm_init_vars` override or a `dm_tg_vars` body. Eac
 - **Stability.** A new type changes only the file of its subtree: 189 files today, the biggest about 2 MB.
 - **Inside a file.** Classes follow DM object-tree order. A class with nothing to say is one line
   (`public partial class x : y { }`).
-- **Usings.** Each file imports `Anomaly.Core.DmShim` and `Anomaly.Core.Kernel`. Values are folded, so no `Defines` are needed.
+- **Usings.** Each file imports `Anomaly.Core.DmShim` and `Anomaly.Core.Kernel`, and names the key class of its language
+  file `Tt` when it has names or descriptions (3.6). Values are folded, so no `Defines` are needed.
 
 ### 3.4 Naming
 
@@ -219,6 +225,19 @@ Each declared var's C# type is fixed by the first matching rule:
 | `var/L[a][b]` | `Dm.@new<DmList>(a, b)` |
 | `matrix()`, `file(x)`, `generator(...)` | `Dm.matrix()`, `Dm.file(x)`, `Dm.generator(...)` |
 
+- **Names and descriptions.** Text given to a var named `name` or `desc`, by a declaration or an override, is not in the
+  code: the class reads it from the language files (`docs/ai/specs/localization.md` 3.1), `name = Tt.obj_item_crowbar.Text;`.
+  - The entry is the path with `-` for `/` (`obj-item-crowbar`, `obj-item-crowbar--desc`), in
+    `locale/en/types/<generated file>.ftl`, sorted by name. Its text is the value's `Dm.text` template, with macros in DM
+    spelling and `\` `[` `]` escaped, plain text included.
+  - The field is the entry's name with `_` for `-`. Two entries of a file that give one field
+    (`/obj/projectile/energy/tesla/cannon` and `.../tesla_cannon`) are told apart as class names are (3.4): the second in
+    ordinal order gets `__2` (`TextKeysGenerator.FieldNames`, which the tool compiles in).
+  - **An existing entry keeps its text** and the comment lines directly above it, also when its type moves to another file;
+    a new entry takes tg's text; an entry without a type is dropped, and so is any other text of the file.
+  - Every new entry is read back with the game's reader and `Dm.text` and compared with tg's value; a difference fails the
+    run and nothing is written.
+  - `null` stays `null`, and other text vars (`title`, `description`) stay literals.
 - **Define names are lost** in the folding (`layer = 2.9f` where tg writes `BELOW_OBJ_LAYER`). This is acceptable in data
   (rules 10.2); proc code keeps symbolic defines.
 - **The one exception (3.5).** tg's `NONE` or `FALSE` (0) into a hand-written reference-typed member that the generator
@@ -530,12 +549,13 @@ of all 46k types then take 0.4 s (about 178 MB, which is why 9.2 avoids building
 BYOND's `T::var` is a compile-time read, and the port answers it from a generated table where it can.
 - **What the table holds.**
   - The vars: every var that translated code reads with `Dm.initial(x, (C p) => p.var)`. The tool scans the
-    hand-written sources for these reads; 67 vars at the snapshot.
+    hand-written sources for these reads; 898 vars at the snapshot.
   - The values: what each generated part gives the var, which is a field's initializer (the C# default when it has none)
-    or a constructor assignment.
+    or a constructor assignment. A name's or a description's text is only a mark (tag `k`): the read takes the type's entry
+    from the key classes of `locale/en/types` (3.6), so it gives the edited text as the class does.
   - Which classes: those whose var block is all generated (Mode Generated and HandProcs, 3.2).
   - Stops: the classes with a hand-written var block, the builtin engine types and the shim's types.
-  - At the snapshot: 64,367 values, 2.4 MB of source. It is part of `TypeOrder`, decoded once on first use and immutable.
+  - At the snapshot: 128,078 values, 2.5 MB of source. It is part of `TypeOrder`, decoded once on first use and immutable.
 - **The read.** For a `Type` value, the shim's `Dm.initial(T, read)`:
   - finds the member the read lambda loads, from its IL (`ldarg; ldfld F` or `call get_P; ret`), once per lambda;
   - asks `TypeOrder.Constant(path, var)`, which walks the path up to the first type that sets the var (the table's value)
@@ -545,6 +565,9 @@ BYOND's `T::var` is a compile-time read, and the port answers it from a generate
   that is not a plain member read, and the untyped `Dm.initial(x, "var")`.
 - **Equivalence.** The table holds exactly what the generated C# assigns, so it equals the prototype.
   `TypeConstantsTests` checks this on a sample of types against freshly built objects.
+- **Cost of the first name.** The first read of a name or description makes the keys of all types: about 0.3-0.4 s and
+  24 MB. The key generator lists its classes (`TextKeyClasses.All`): finding them in the assembly would load every type
+  of it, which took 5.5 s.
 - **After adding a read of a new var**, the read takes the prototype path (correct, slower) until the tool is rerun.
 
 ### 9.3 `get_abstract_types`

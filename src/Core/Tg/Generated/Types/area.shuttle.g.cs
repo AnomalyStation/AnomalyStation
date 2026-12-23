@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_area_shuttle;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,7 +16,7 @@ public partial class area_shuttle
     // tg: code/game/area/areas/shuttles.dm:6
     public area_shuttle()
     {
-        name = "Shuttle";
+        name = Tt.area_shuttle.Text;
         requires_power = 0;
         static_lighting = 1;
         default_gravity = 1;
@@ -48,7 +49,7 @@ public partial class area_shuttle_syndicate : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:40
     public area_shuttle_syndicate()
     {
-        name = "Syndicate Infiltrator";
+        name = Tt.area_shuttle_syndicate.Text;
         ambience_index = "danger";
         area_limited_icon_smoothing = typeof(area_shuttle_syndicate);
     }
@@ -61,7 +62,7 @@ public partial class area_shuttle_syndicate_bridge : area_shuttle_syndicate
     // tg: code/game/area/areas/shuttles.dm:45
     public area_shuttle_syndicate_bridge()
     {
-        name = "Syndicate Infiltrator Control";
+        name = Tt.area_shuttle_syndicate_bridge.Text;
     }
 }
 
@@ -72,7 +73,7 @@ public partial class area_shuttle_syndicate_medical : area_shuttle_syndicate
     // tg: code/game/area/areas/shuttles.dm:48
     public area_shuttle_syndicate_medical()
     {
-        name = "Syndicate Infiltrator Medbay";
+        name = Tt.area_shuttle_syndicate_medical.Text;
     }
 }
 
@@ -83,7 +84,7 @@ public partial class area_shuttle_syndicate_armory : area_shuttle_syndicate
     // tg: code/game/area/areas/shuttles.dm:51
     public area_shuttle_syndicate_armory()
     {
-        name = "Syndicate Infiltrator Armory";
+        name = Tt.area_shuttle_syndicate_armory.Text;
     }
 }
 
@@ -94,7 +95,7 @@ public partial class area_shuttle_syndicate_eva : area_shuttle_syndicate
     // tg: code/game/area/areas/shuttles.dm:54
     public area_shuttle_syndicate_eva()
     {
-        name = "Syndicate Infiltrator EVA";
+        name = Tt.area_shuttle_syndicate_eva.Text;
     }
 }
 
@@ -105,7 +106,7 @@ public partial class area_shuttle_syndicate_hallway : area_shuttle_syndicate
     // tg: code/game/area/areas/shuttles.dm:57
     public area_shuttle_syndicate_hallway()
     {
-        name = "Syndicate Infiltrator Hall";
+        name = Tt.area_shuttle_syndicate_hallway.Text;
     }
 }
 
@@ -116,7 +117,7 @@ public partial class area_shuttle_syndicate_engineering : area_shuttle_syndicate
     // tg: code/game/area/areas/shuttles.dm:60
     public area_shuttle_syndicate_engineering()
     {
-        name = "Syndicate Infiltrator Engineering";
+        name = Tt.area_shuttle_syndicate_engineering.Text;
     }
 }
 
@@ -127,7 +128,7 @@ public partial class area_shuttle_syndicate_airlock : area_shuttle_syndicate
     // tg: code/game/area/areas/shuttles.dm:63
     public area_shuttle_syndicate_airlock()
     {
-        name = "Syndicate Infiltrator Airlock";
+        name = Tt.area_shuttle_syndicate_airlock.Text;
     }
 }
 
@@ -138,7 +139,7 @@ public partial class area_shuttle_pirate : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:68
     public area_shuttle_pirate()
     {
-        name = "Pirate Shuttle";
+        name = Tt.area_shuttle_pirate.Text;
         requires_power = 1;
     }
 }
@@ -150,7 +151,7 @@ public partial class area_shuttle_pirate_flying_dutchman : area_shuttle_pirate
     // tg: code/game/area/areas/shuttles.dm:72
     public area_shuttle_pirate_flying_dutchman()
     {
-        name = "Flying Dutchman";
+        name = Tt.area_shuttle_pirate_flying_dutchman.Text;
         requires_power = 0;
     }
 }
@@ -174,7 +175,7 @@ public partial class area_shuttle_hunter : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:82
     public area_shuttle_hunter()
     {
-        name = "Hunter Shuttle";
+        name = Tt.area_shuttle_hunter.Text;
     }
 }
 
@@ -185,7 +186,7 @@ public partial class area_shuttle_hunter_russian : area_shuttle_hunter
     // tg: code/game/area/areas/shuttles.dm:85
     public area_shuttle_hunter_russian()
     {
-        name = "Russian Cargo Hauler";
+        name = Tt.area_shuttle_hunter_russian.Text;
         requires_power = 1;
     }
 }
@@ -197,7 +198,7 @@ public partial class area_shuttle_hunter_mi13_foodtruck : area_shuttle_hunter
     // tg: code/game/area/areas/shuttles.dm:89
     public area_shuttle_hunter_mi13_foodtruck()
     {
-        name = "Perfectly Ordinary Food Truck";
+        name = Tt.area_shuttle_hunter_mi13_foodtruck.Text;
         requires_power = 1;
         ambience_index = "danger";
     }
@@ -210,7 +211,7 @@ public partial class area_shuttle_abandoned : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:96
     public area_shuttle_abandoned()
     {
-        name = "Abandoned Ship";
+        name = Tt.area_shuttle_abandoned.Text;
         requires_power = 1;
         area_limited_icon_smoothing = typeof(area_shuttle_abandoned);
     }
@@ -223,7 +224,7 @@ public partial class area_shuttle_abandoned_bridge : area_shuttle_abandoned
     // tg: code/game/area/areas/shuttles.dm:101
     public area_shuttle_abandoned_bridge()
     {
-        name = "Abandoned Ship Bridge";
+        name = Tt.area_shuttle_abandoned_bridge.Text;
     }
 }
 
@@ -234,7 +235,7 @@ public partial class area_shuttle_abandoned_engine : area_shuttle_abandoned
     // tg: code/game/area/areas/shuttles.dm:104
     public area_shuttle_abandoned_engine()
     {
-        name = "Abandoned Ship Engine";
+        name = Tt.area_shuttle_abandoned_engine.Text;
     }
 }
 
@@ -245,7 +246,7 @@ public partial class area_shuttle_abandoned_bar : area_shuttle_abandoned
     // tg: code/game/area/areas/shuttles.dm:107
     public area_shuttle_abandoned_bar()
     {
-        name = "Abandoned Ship Bar";
+        name = Tt.area_shuttle_abandoned_bar.Text;
     }
 }
 
@@ -256,7 +257,7 @@ public partial class area_shuttle_abandoned_crew : area_shuttle_abandoned
     // tg: code/game/area/areas/shuttles.dm:110
     public area_shuttle_abandoned_crew()
     {
-        name = "Abandoned Ship Crew Quarters";
+        name = Tt.area_shuttle_abandoned_crew.Text;
     }
 }
 
@@ -267,7 +268,7 @@ public partial class area_shuttle_abandoned_cargo : area_shuttle_abandoned
     // tg: code/game/area/areas/shuttles.dm:113
     public area_shuttle_abandoned_cargo()
     {
-        name = "Abandoned Ship Cargo Bay";
+        name = Tt.area_shuttle_abandoned_cargo.Text;
     }
 }
 
@@ -278,7 +279,7 @@ public partial class area_shuttle_abandoned_medbay : area_shuttle_abandoned
     // tg: code/game/area/areas/shuttles.dm:116
     public area_shuttle_abandoned_medbay()
     {
-        name = "Abandoned Ship Medbay";
+        name = Tt.area_shuttle_abandoned_medbay.Text;
     }
 }
 
@@ -289,7 +290,7 @@ public partial class area_shuttle_abandoned_pod : area_shuttle_abandoned
     // tg: code/game/area/areas/shuttles.dm:119
     public area_shuttle_abandoned_pod()
     {
-        name = "Abandoned Ship Pod";
+        name = Tt.area_shuttle_abandoned_pod.Text;
     }
 }
 
@@ -300,8 +301,8 @@ public partial class area_shuttle_transit : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:123
     public area_shuttle_transit()
     {
-        name = "Hyperspace";
-        desc = "Weeeeee";
+        name = Tt.area_shuttle_transit.Text;
+        desc = Tt.area_shuttle_transit__desc.Text;
         static_lighting = 0;
         base_lighting_alpha = 255;
     }
@@ -314,7 +315,7 @@ public partial class area_shuttle_arrival
     // tg: code/game/area/areas/shuttles.dm:129
     public area_shuttle_arrival()
     {
-        name = "Arrival Shuttle";
+        name = Tt.area_shuttle_arrival.Text;
         area_flags_mapping = 1;
     }
 }
@@ -326,7 +327,7 @@ public partial class area_shuttle_pod_1 : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:139
     public area_shuttle_pod_1()
     {
-        name = "Escape Pod One";
+        name = Tt.area_shuttle_pod_1.Text;
     }
 }
 
@@ -337,7 +338,7 @@ public partial class area_shuttle_pod_2 : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:142
     public area_shuttle_pod_2()
     {
-        name = "Escape Pod Two";
+        name = Tt.area_shuttle_pod_2.Text;
     }
 }
 
@@ -348,7 +349,7 @@ public partial class area_shuttle_pod_3 : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:145
     public area_shuttle_pod_3()
     {
-        name = "Escape Pod Three";
+        name = Tt.area_shuttle_pod_3.Text;
     }
 }
 
@@ -359,7 +360,7 @@ public partial class area_shuttle_pod_4 : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:148
     public area_shuttle_pod_4()
     {
-        name = "Escape Pod Four";
+        name = Tt.area_shuttle_pod_4.Text;
     }
 }
 
@@ -370,7 +371,7 @@ public partial class area_shuttle_mining : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:151
     public area_shuttle_mining()
     {
-        name = "Mining Shuttle";
+        name = Tt.area_shuttle_mining.Text;
     }
 }
 
@@ -381,7 +382,7 @@ public partial class area_shuttle_mining_large : area_shuttle_mining
     // tg: code/game/area/areas/shuttles.dm:154
     public area_shuttle_mining_large()
     {
-        name = "Mining Shuttle";
+        name = Tt.area_shuttle_mining_large.Text;
         requires_power = 1;
     }
 }
@@ -393,7 +394,7 @@ public partial class area_shuttle_labor : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:158
     public area_shuttle_labor()
     {
-        name = "Labor Camp Shuttle";
+        name = Tt.area_shuttle_labor.Text;
     }
 }
 
@@ -404,7 +405,7 @@ public partial class area_shuttle_supply : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:161
     public area_shuttle_supply()
     {
-        name = "Supply Shuttle";
+        name = Tt.area_shuttle_supply.Text;
         area_flags = 4;
     }
 }
@@ -416,7 +417,7 @@ public partial class area_shuttle_escape : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:165
     public area_shuttle_escape()
     {
-        name = "Emergency Shuttle";
+        name = Tt.area_shuttle_escape.Text;
         area_flags = 128;
         area_limited_icon_smoothing = typeof(area_shuttle_escape);
         flags_1 = 2048;
@@ -430,7 +431,7 @@ public partial class area_shuttle_escape_backup : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:171
     public area_shuttle_escape_backup()
     {
-        name = "Backup Emergency Shuttle";
+        name = Tt.area_shuttle_escape_backup.Text;
     }
 }
 
@@ -441,7 +442,7 @@ public partial class area_shuttle_escape_brig : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:174
     public area_shuttle_escape_brig()
     {
-        name = "Escape Shuttle Brig";
+        name = Tt.area_shuttle_escape_brig.Text;
         icon_state = "shuttlered";
     }
 }
@@ -453,7 +454,7 @@ public partial class area_shuttle_escape_luxury : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:178
     public area_shuttle_escape_luxury()
     {
-        name = "Luxurious Emergency Shuttle";
+        name = Tt.area_shuttle_escape_luxury.Text;
         area_flags = 4;
     }
 }
@@ -465,7 +466,7 @@ public partial class area_shuttle_escape_simulation : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:182
     public area_shuttle_escape_simulation()
     {
-        name = "Medieval Reality Simulation Dome";
+        name = Tt.area_shuttle_escape_simulation.Text;
         icon_state = "shuttlectf";
         area_flags = 4;
         static_lighting = 0;
@@ -480,7 +481,7 @@ public partial class area_shuttle_escape_arena : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:189
     public area_shuttle_escape_arena()
     {
-        name = "The Arena";
+        name = Tt.area_shuttle_escape_arena.Text;
         area_flags = 4;
     }
 }
@@ -492,7 +493,7 @@ public partial class area_shuttle_escape_meteor : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:193
     public area_shuttle_escape_meteor()
     {
-        name = Dm.text("\\proper a meteor with engines strapped to it");
+        name = Tt.area_shuttle_escape_meteor.Text;
         luminosity = 0;
     }
 }
@@ -504,7 +505,7 @@ public partial class area_shuttle_escape_engine : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:197
     public area_shuttle_escape_engine()
     {
-        name = "Escape Shuttle Engine";
+        name = Tt.area_shuttle_escape_engine.Text;
     }
 }
 
@@ -526,7 +527,7 @@ public partial class area_shuttle_escape_xenobio : area_shuttle_escape
     // tg: code/game/area/areas/shuttles.dm:203
     public area_shuttle_escape_xenobio()
     {
-        name = "Escape Shuttle Xenobiology";
+        name = Tt.area_shuttle_escape_xenobio.Text;
     }
 }
 
@@ -537,7 +538,7 @@ public partial class area_shuttle_transport : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:206
     public area_shuttle_transport()
     {
-        name = "Transport Shuttle";
+        name = Tt.area_shuttle_transport.Text;
     }
 }
 
@@ -548,7 +549,7 @@ public partial class area_shuttle_assault_pod : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:209
     public area_shuttle_assault_pod()
     {
-        name = "Steel Rain";
+        name = Tt.area_shuttle_assault_pod.Text;
     }
 }
 
@@ -559,7 +560,7 @@ public partial class area_shuttle_sbc_starfury : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:212
     public area_shuttle_sbc_starfury()
     {
-        name = "SBC Starfury";
+        name = Tt.area_shuttle_sbc_starfury.Text;
     }
 }
 
@@ -570,7 +571,7 @@ public partial class area_shuttle_sbc_fighter1 : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:215
     public area_shuttle_sbc_fighter1()
     {
-        name = "SBC Fighter 1";
+        name = Tt.area_shuttle_sbc_fighter1.Text;
     }
 }
 
@@ -581,7 +582,7 @@ public partial class area_shuttle_sbc_fighter2 : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:218
     public area_shuttle_sbc_fighter2()
     {
-        name = "SBC Fighter 2";
+        name = Tt.area_shuttle_sbc_fighter2.Text;
     }
 }
 
@@ -592,7 +593,7 @@ public partial class area_shuttle_sbc_fighter3 : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:221
     public area_shuttle_sbc_fighter3()
     {
-        name = "SBC Fighter 3";
+        name = Tt.area_shuttle_sbc_fighter3.Text;
     }
 }
 
@@ -603,7 +604,7 @@ public partial class area_shuttle_sbc_corvette : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:224
     public area_shuttle_sbc_corvette()
     {
-        name = "SBC corvette";
+        name = Tt.area_shuttle_sbc_corvette.Text;
     }
 }
 
@@ -614,7 +615,7 @@ public partial class area_shuttle_syndicate_scout : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:227
     public area_shuttle_syndicate_scout()
     {
-        name = "Syndicate Scout";
+        name = Tt.area_shuttle_syndicate_scout.Text;
     }
 }
 
@@ -625,7 +626,7 @@ public partial class area_shuttle_ruin : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:230
     public area_shuttle_ruin()
     {
-        name = "Ruined Shuttle";
+        name = Tt.area_shuttle_ruin.Text;
     }
 }
 
@@ -637,7 +638,7 @@ public partial class area_shuttle_ruin_caravan : area_shuttle_ruin
     public area_shuttle_ruin_caravan()
     {
         requires_power = 1;
-        name = "Ruined Caravan Shuttle";
+        name = Tt.area_shuttle_ruin_caravan.Text;
     }
 }
 
@@ -648,7 +649,7 @@ public partial class area_shuttle_ruin_caravan_syndicate1 : area_shuttle_ruin_ca
     // tg: code/game/area/areas/shuttles.dm:238
     public area_shuttle_ruin_caravan_syndicate1()
     {
-        name = "Syndicate Fighter";
+        name = Tt.area_shuttle_ruin_caravan_syndicate1.Text;
     }
 }
 
@@ -659,7 +660,7 @@ public partial class area_shuttle_ruin_caravan_syndicate2 : area_shuttle_ruin_ca
     // tg: code/game/area/areas/shuttles.dm:241
     public area_shuttle_ruin_caravan_syndicate2()
     {
-        name = "Syndicate Fighter";
+        name = Tt.area_shuttle_ruin_caravan_syndicate2.Text;
     }
 }
 
@@ -670,7 +671,7 @@ public partial class area_shuttle_ruin_caravan_syndicate3 : area_shuttle_ruin_ca
     // tg: code/game/area/areas/shuttles.dm:244
     public area_shuttle_ruin_caravan_syndicate3()
     {
-        name = "Syndicate Drop Ship";
+        name = Tt.area_shuttle_ruin_caravan_syndicate3.Text;
     }
 }
 
@@ -681,7 +682,7 @@ public partial class area_shuttle_ruin_caravan_pirate : area_shuttle_ruin_carava
     // tg: code/game/area/areas/shuttles.dm:247
     public area_shuttle_ruin_caravan_pirate()
     {
-        name = "Pirate Cutter";
+        name = Tt.area_shuttle_ruin_caravan_pirate.Text;
     }
 }
 
@@ -692,7 +693,7 @@ public partial class area_shuttle_ruin_caravan_freighter1 : area_shuttle_ruin_ca
     // tg: code/game/area/areas/shuttles.dm:250
     public area_shuttle_ruin_caravan_freighter1()
     {
-        name = "Small Freighter";
+        name = Tt.area_shuttle_ruin_caravan_freighter1.Text;
     }
 }
 
@@ -703,7 +704,7 @@ public partial class area_shuttle_ruin_caravan_freighter2 : area_shuttle_ruin_ca
     // tg: code/game/area/areas/shuttles.dm:253
     public area_shuttle_ruin_caravan_freighter2()
     {
-        name = "Tiny Freighter";
+        name = Tt.area_shuttle_ruin_caravan_freighter2.Text;
     }
 }
 
@@ -714,7 +715,7 @@ public partial class area_shuttle_ruin_caravan_freighter3 : area_shuttle_ruin_ca
     // tg: code/game/area/areas/shuttles.dm:256
     public area_shuttle_ruin_caravan_freighter3()
     {
-        name = "Tiny Freighter";
+        name = Tt.area_shuttle_ruin_caravan_freighter3.Text;
     }
 }
 
@@ -725,7 +726,7 @@ public partial class area_shuttle_ruin_cyborg_mothership : area_shuttle_ruin
     // tg: code/game/area/areas/shuttles.dm:261
     public area_shuttle_ruin_cyborg_mothership()
     {
-        name = "Cyborg Mothership";
+        name = Tt.area_shuttle_ruin_cyborg_mothership.Text;
         requires_power = 1;
         area_limited_icon_smoothing = typeof(area_shuttle_ruin_cyborg_mothership);
     }
@@ -738,7 +739,7 @@ public partial class area_shuttle_shuttle_arena : area_shuttle
     // tg: code/game/area/areas/shuttles.dm:267
     public area_shuttle_shuttle_arena()
     {
-        name = "arena";
+        name = Tt.area_shuttle_shuttle_arena.Text;
         default_gravity = 1;
         requires_power = 0;
     }
@@ -751,7 +752,7 @@ public partial class area_shuttle_auxiliary_base : area_shuttle
     // tg: code/modules/mining/aux_base.dm:11
     public area_shuttle_auxiliary_base()
     {
-        name = "Auxiliary Base";
+        name = Tt.area_shuttle_auxiliary_base.Text;
         luminosity = 0;
     }
 }

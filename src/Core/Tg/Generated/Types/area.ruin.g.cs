@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_area_ruin;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class area_ruin : area
     // tg: code/game/area/areas/ruins/_ruins.dm:4
     public area_ruin()
     {
-        name = Dm.text("\\improper Unexplored Location");
+        name = Tt.area_ruin.Text;
         icon = Dm.resource("icons/area/areas_ruins.dmi");
         icon_state = "ruins";
         default_gravity = 1;
@@ -57,7 +58,7 @@ public partial class area_ruin_unpowered_buried_library : area_ruin_unpowered
     // tg: code/game/area/areas/ruins/icemoon.dm:7
     public area_ruin_unpowered_buried_library()
     {
-        name = Dm.text("\\improper Buried Library");
+        name = Tt.area_ruin_unpowered_buried_library.Text;
     }
 }
 
@@ -68,7 +69,7 @@ public partial class area_ruin_unpowered_gaia : area_ruin_unpowered
     // tg: code/game/area/areas/ruins/lavaland.dm:14
     public area_ruin_unpowered_gaia()
     {
-        name = Dm.text("\\improper Patch of Eden");
+        name = Tt.area_ruin_unpowered_gaia.Text;
     }
 }
 
@@ -79,7 +80,7 @@ public partial class area_ruin_unpowered_hierophant : area_ruin_unpowered
     // tg: code/game/area/areas/ruins/lavaland.dm:26
     public area_ruin_unpowered_hierophant()
     {
-        name = Dm.text("\\improper Hierophant's Arena");
+        name = Tt.area_ruin_unpowered_hierophant.Text;
     }
 }
 
@@ -90,7 +91,7 @@ public partial class area_ruin_unpowered_elephant_graveyard : area_ruin_unpowere
     // tg: code/game/area/areas/ruins/lavaland.dm:33
     public area_ruin_unpowered_elephant_graveyard()
     {
-        name = Dm.text("\\improper Elephant Graveyard");
+        name = Tt.area_ruin_unpowered_elephant_graveyard.Text;
     }
 }
 
@@ -101,7 +102,7 @@ public partial class area_ruin_unpowered_cultaltar : area_ruin_unpowered
     // tg: code/game/area/areas/ruins/lavaland.dm:44
     public area_ruin_unpowered_cultaltar()
     {
-        name = Dm.text("\\improper Cult Altar");
+        name = Tt.area_ruin_unpowered_cultaltar.Text;
         area_flags = 128;
         area_flags_mapping = 0;
         ambience_index = "spooky";
@@ -115,7 +116,7 @@ public partial class area_ruin_unpowered_xenonest : area_ruin_unpowered
     // tg: code/game/area/areas/ruins/lavaland.dm:93
     public area_ruin_unpowered_xenonest()
     {
-        name = "The Hive";
+        name = Tt.area_ruin_unpowered_xenonest.Text;
         always_unpowered = 1;
         power_environ = 0;
         power_equip = 0;
@@ -165,7 +166,7 @@ public partial class area_ruin_powered_lizard_gas : area_ruin_powered
     // tg: code/game/area/areas/ruins/icemoon.dm:4
     public area_ruin_powered_lizard_gas()
     {
-        name = Dm.text("\\improper Lizard Gas Station");
+        name = Tt.area_ruin_powered_lizard_gas.Text;
     }
 }
 
@@ -176,7 +177,7 @@ public partial class area_ruin_powered_bathhouse : area_ruin_powered
     // tg: code/game/area/areas/ruins/icemoon.dm:10
     public area_ruin_powered_bathhouse()
     {
-        name = Dm.text("\\improper Bath House");
+        name = Tt.area_ruin_powered_bathhouse.Text;
         mood_bonus = 10;
         mood_message = "I wish I could stay here forever.";
     }
@@ -189,7 +190,7 @@ public partial class area_ruin_powered_mailroom : area_ruin_powered
     // tg: code/game/area/areas/ruins/icemoon.dm:24
     public area_ruin_powered_mailroom()
     {
-        name = Dm.text("\\improper Abandoned Post Office");
+        name = Tt.area_ruin_powered_mailroom.Text;
     }
 }
 
@@ -200,7 +201,7 @@ public partial class area_ruin_powered_icemoon_phone_booth : area_ruin_powered
     // tg: code/game/area/areas/ruins/icemoon.dm:91
     public area_ruin_powered_icemoon_phone_booth()
     {
-        name = Dm.text("\\improper Phonebooth");
+        name = Tt.area_ruin_powered_icemoon_phone_booth.Text;
     }
 }
 
@@ -211,7 +212,7 @@ public partial class area_ruin_powered_hermit : area_ruin_powered
     // tg: code/game/area/areas/ruins/icemoon.dm:94
     public area_ruin_powered_hermit()
     {
-        name = Dm.text("\\improper Hermit's Cabin");
+        name = Tt.area_ruin_powered_hermit.Text;
     }
 }
 
@@ -226,7 +227,7 @@ public partial class area_ruin_powered_lavaland_phone_booth : area_ruin_powered
     // tg: code/game/area/areas/ruins/lavaland.dm:7
     public area_ruin_powered_lavaland_phone_booth()
     {
-        name = Dm.text("\\improper Phone Booth");
+        name = Tt.area_ruin_powered_lavaland_phone_booth.Text;
     }
 }
 
@@ -237,7 +238,7 @@ public partial class area_ruin_powered_clownplanet : area_ruin_powered
     // tg: code/game/area/areas/ruins/lavaland.dm:10
     public area_ruin_powered_clownplanet()
     {
-        name = Dm.text("\\improper Clown Biodome");
+        name = Tt.area_ruin_powered_clownplanet.Text;
     }
 
     // tg: code/game/area/areas/ruins/lavaland.dm:11
@@ -263,7 +264,7 @@ public partial class area_ruin_powered_golem_ship : area_ruin_powered
     // tg: code/game/area/areas/ruins/lavaland.dm:21
     public area_ruin_powered_golem_ship()
     {
-        name = Dm.text("\\improper Free Golem Ship");
+        name = Tt.area_ruin_powered_golem_ship.Text;
     }
 }
 
@@ -286,7 +287,7 @@ public partial class area_ruin_powered_graveyard_shuttle : area_ruin_powered
     // tg: code/game/area/areas/ruins/lavaland.dm:36
     public area_ruin_powered_graveyard_shuttle()
     {
-        name = Dm.text("\\improper Elephant Graveyard");
+        name = Tt.area_ruin_powered_graveyard_shuttle.Text;
     }
 }
 
@@ -297,7 +298,7 @@ public partial class area_ruin_powered_shuttle : area_ruin_powered
     // tg: code/game/area/areas/ruins/templates.dm:4
     public area_ruin_powered_shuttle()
     {
-        name = Dm.text("\\improper Shuttle");
+        name = Tt.area_ruin_powered_shuttle.Text;
     }
 }
 
@@ -324,7 +325,7 @@ public partial class area_ruin_comms_agent
     // tg: code/game/area/areas/ruins/icemoon.dm:27
     public area_ruin_comms_agent()
     {
-        name = Dm.text("\\improper Listening Post");
+        name = Tt.area_ruin_comms_agent.Text;
         sound_environment = 16;
     }
 }
@@ -336,7 +337,7 @@ public partial class area_ruin_comms_agent_maint : area_ruin_comms_agent
     // tg: code/game/area/areas/ruins/icemoon.dm:35
     public area_ruin_comms_agent_maint()
     {
-        name = Dm.text("\\improper Listening Post Maintenance");
+        name = Tt.area_ruin_comms_agent_maint.Text;
         sound_environment = 5;
     }
 }
@@ -352,7 +353,7 @@ public partial class area_ruin_plasma_facility_commons : area_ruin_plasma_facili
     // tg: code/game/area/areas/ruins/icemoon.dm:39
     public area_ruin_plasma_facility_commons()
     {
-        name = Dm.text("\\improper Abandoned Plasma Facility Commons");
+        name = Tt.area_ruin_plasma_facility_commons.Text;
         sound_environment = 20;
         mood_bonus = -5;
         mood_message = "I feel like I am being watched...";
@@ -366,7 +367,7 @@ public partial class area_ruin_plasma_facility_operations : area_ruin_plasma_fac
     // tg: code/game/area/areas/ruins/icemoon.dm:45
     public area_ruin_plasma_facility_operations()
     {
-        name = Dm.text("\\improper Abandoned Plasma Facility Operations");
+        name = Tt.area_ruin_plasma_facility_operations.Text;
         sound_environment = 3;
         mood_bonus = -5;
         mood_message = "I feel like I am being watched...";
@@ -380,7 +381,7 @@ public partial class area_ruin_bughabitat : area_ruin
     // tg: code/game/area/areas/ruins/icemoon.dm:51
     public area_ruin_bughabitat()
     {
-        name = Dm.text("\\improper Entomology Outreach Center");
+        name = Tt.area_ruin_bughabitat.Text;
         mood_bonus = 1;
         mood_message = "This place seems strangely serene.";
     }
@@ -393,7 +394,7 @@ public partial class area_ruin_pizzeria : area_ruin
     // tg: code/game/area/areas/ruins/icemoon.dm:56
     public area_ruin_pizzeria()
     {
-        name = Dm.text("\\improper Moffuchi's Pizzeria");
+        name = Tt.area_ruin_pizzeria.Text;
     }
 }
 
@@ -404,7 +405,7 @@ public partial class area_ruin_pizzeria_kitchen : area_ruin_pizzeria
     // tg: code/game/area/areas/ruins/icemoon.dm:59
     public area_ruin_pizzeria_kitchen()
     {
-        name = Dm.text("\\improper Moffuchi's Kitchen");
+        name = Tt.area_ruin_pizzeria_kitchen.Text;
     }
 }
 
@@ -415,7 +416,7 @@ public partial class area_ruin_syndibiodome : area_ruin
     // tg: code/game/area/areas/ruins/icemoon.dm:62
     public area_ruin_syndibiodome()
     {
-        name = Dm.text("\\improper Syndicate Biodome");
+        name = Tt.area_ruin_syndibiodome.Text;
         sound_environment = 3;
         ambience_index = "danger";
         area_flags = 4;
@@ -432,7 +433,7 @@ public partial class area_ruin_planetengi : area_ruin
     // tg: code/game/area/areas/ruins/icemoon.dm:71
     public area_ruin_planetengi()
     {
-        name = Dm.text("\\improper Engineering Outpost");
+        name = Tt.area_ruin_planetengi.Text;
     }
 }
 
@@ -443,7 +444,7 @@ public partial class area_ruin_huntinglodge : area_ruin
     // tg: code/game/area/areas/ruins/icemoon.dm:74
     public area_ruin_huntinglodge()
     {
-        name = Dm.text("\\improper Hunting Lodge");
+        name = Tt.area_ruin_huntinglodge.Text;
         mood_bonus = -5;
         mood_message = "Something feels off...";
     }
@@ -460,7 +461,7 @@ public partial class area_ruin_smoking_room_house : area_ruin_smoking_room
     // tg: code/game/area/areas/ruins/icemoon.dm:79
     public area_ruin_smoking_room_house()
     {
-        name = Dm.text("\\improper Tobacco House");
+        name = Tt.area_ruin_smoking_room_house.Text;
         sound_environment = 16;
         mood_bonus = -1;
         mood_message = "Good lord, this place REEKS of cigarettes.";
@@ -474,7 +475,7 @@ public partial class area_ruin_smoking_room_room : area_ruin_smoking_room
     // tg: code/game/area/areas/ruins/icemoon.dm:85
     public area_ruin_smoking_room_room()
     {
-        name = Dm.text("\\improper Smoking Room");
+        name = Tt.area_ruin_smoking_room_room.Text;
         sound_environment = 24;
         mood_bonus = -8;
         mood_message = "I can feel my lifespan shortening with every breath.";
@@ -488,7 +489,7 @@ public partial class area_ruin_syndielab : area_ruin
     // tg: code/game/area/areas/ruins/icemoon.dm:97
     public area_ruin_syndielab()
     {
-        name = Dm.text("\\improper Syndicate Lab");
+        name = Tt.area_ruin_syndielab.Text;
         ambience_index = "danger";
         sound_environment = 8;
     }
@@ -501,7 +502,7 @@ public partial class area_ruin_outpost31 : area_ruin
     // tg: code/game/area/areas/ruins/icemoon.dm:102
     public area_ruin_outpost31()
     {
-        name = Dm.text("\\improper Outpost 31");
+        name = Tt.area_ruin_outpost31.Text;
         sound_environment = 3;
         mood_bonus = -10;
         mood_message = "Something very bad happened here...";
@@ -515,7 +516,7 @@ public partial class area_ruin_outpost31_medical : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:108
     public area_ruin_outpost31_medical()
     {
-        name = Dm.text("\\improper Outpost 31 Medical");
+        name = Tt.area_ruin_outpost31_medical.Text;
     }
 }
 
@@ -526,7 +527,7 @@ public partial class area_ruin_outpost31_kitchendiningroom : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:111
     public area_ruin_outpost31_kitchendiningroom()
     {
-        name = Dm.text("\\improper Outpost 31 Kitchen-Dining Room");
+        name = Tt.area_ruin_outpost31_kitchendiningroom.Text;
     }
 }
 
@@ -537,7 +538,7 @@ public partial class area_ruin_outpost31_kennel : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:114
     public area_ruin_outpost31_kennel()
     {
-        name = Dm.text("\\improper Outpost 31 Kennel");
+        name = Tt.area_ruin_outpost31_kennel.Text;
     }
 }
 
@@ -548,7 +549,7 @@ public partial class area_ruin_outpost31_radiomap : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:117
     public area_ruin_outpost31_radiomap()
     {
-        name = Dm.text("\\improper Outpost 31 Radio-Map Room");
+        name = Tt.area_ruin_outpost31_radiomap.Text;
     }
 }
 
@@ -559,7 +560,7 @@ public partial class area_ruin_outpost31_lab : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:120
     public area_ruin_outpost31_lab()
     {
-        name = Dm.text("\\improper Outpost 31 Lab");
+        name = Tt.area_ruin_outpost31_lab.Text;
         area_flags = 4;
         area_flags_mapping = 0;
         requires_power = 0;
@@ -573,7 +574,7 @@ public partial class area_ruin_outpost31_lootroom : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:126
     public area_ruin_outpost31_lootroom()
     {
-        name = Dm.text("\\improper Outpost 31 Secondary Storage");
+        name = Tt.area_ruin_outpost31_lootroom.Text;
         area_flags = 4;
         area_flags_mapping = 0;
         requires_power = 0;
@@ -587,7 +588,7 @@ public partial class area_ruin_outpost31_recroom : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:132
     public area_ruin_outpost31_recroom()
     {
-        name = Dm.text("\\improper Outpost 31 Rec Room");
+        name = Tt.area_ruin_outpost31_recroom.Text;
     }
 }
 
@@ -598,7 +599,7 @@ public partial class area_ruin_outpost31_crewquarters : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:135
     public area_ruin_outpost31_crewquarters()
     {
-        name = Dm.text("\\improper Outpost 31 Sleeping Quarters");
+        name = Tt.area_ruin_outpost31_crewquarters.Text;
     }
 }
 
@@ -609,7 +610,7 @@ public partial class area_ruin_outpost31_commander_room : area_ruin_outpost31
     // tg: code/game/area/areas/ruins/icemoon.dm:138
     public area_ruin_outpost31_commander_room()
     {
-        name = Dm.text("\\improper Outpost 31 Station Commander Office");
+        name = Tt.area_ruin_outpost31_commander_room.Text;
     }
 }
 
@@ -620,7 +621,7 @@ public partial class area_ruin_syndicate_lava_base : area_ruin
     // tg: code/game/area/areas/ruins/lavaland.dm:39
     public area_ruin_syndicate_lava_base()
     {
-        name = Dm.text("\\improper Secret Base");
+        name = Tt.area_ruin_syndicate_lava_base.Text;
         ambience_index = "danger";
         ambient_buzz = Dm.resource("sound/ambience/lavaland/magma.ogg");
     }
@@ -633,7 +634,7 @@ public partial class area_ruin_syndicate_lava_base_engineering : area_ruin_syndi
     // tg: code/game/area/areas/ruins/lavaland.dm:58
     public area_ruin_syndicate_lava_base_engineering()
     {
-        name = "Syndicate Lavaland Engineering";
+        name = Tt.area_ruin_syndicate_lava_base_engineering.Text;
     }
 }
 
@@ -644,7 +645,7 @@ public partial class area_ruin_syndicate_lava_base_medbay : area_ruin_syndicate_
     // tg: code/game/area/areas/ruins/lavaland.dm:61
     public area_ruin_syndicate_lava_base_medbay()
     {
-        name = "Syndicate Lavaland Medbay";
+        name = Tt.area_ruin_syndicate_lava_base_medbay.Text;
     }
 }
 
@@ -655,7 +656,7 @@ public partial class area_ruin_syndicate_lava_base_arrivals : area_ruin_syndicat
     // tg: code/game/area/areas/ruins/lavaland.dm:64
     public area_ruin_syndicate_lava_base_arrivals()
     {
-        name = "Syndicate Lavaland Arrivals";
+        name = Tt.area_ruin_syndicate_lava_base_arrivals.Text;
     }
 }
 
@@ -666,7 +667,7 @@ public partial class area_ruin_syndicate_lava_base_bar : area_ruin_syndicate_lav
     // tg: code/game/area/areas/ruins/lavaland.dm:67
     public area_ruin_syndicate_lava_base_bar()
     {
-        name = Dm.text("\\improper Syndicate Lavaland Bar");
+        name = Tt.area_ruin_syndicate_lava_base_bar.Text;
     }
 }
 
@@ -677,7 +678,7 @@ public partial class area_ruin_syndicate_lava_base_main : area_ruin_syndicate_la
     // tg: code/game/area/areas/ruins/lavaland.dm:70
     public area_ruin_syndicate_lava_base_main()
     {
-        name = Dm.text("\\improper Syndicate Lavaland Primary Hallway");
+        name = Tt.area_ruin_syndicate_lava_base_main.Text;
     }
 }
 
@@ -688,7 +689,7 @@ public partial class area_ruin_syndicate_lava_base_cargo : area_ruin_syndicate_l
     // tg: code/game/area/areas/ruins/lavaland.dm:73
     public area_ruin_syndicate_lava_base_cargo()
     {
-        name = Dm.text("\\improper Syndicate Lavaland Cargo Bay");
+        name = Tt.area_ruin_syndicate_lava_base_cargo.Text;
     }
 }
 
@@ -699,7 +700,7 @@ public partial class area_ruin_syndicate_lava_base_chemistry : area_ruin_syndica
     // tg: code/game/area/areas/ruins/lavaland.dm:76
     public area_ruin_syndicate_lava_base_chemistry()
     {
-        name = "Syndicate Lavaland Chemistry";
+        name = Tt.area_ruin_syndicate_lava_base_chemistry.Text;
     }
 }
 
@@ -710,7 +711,7 @@ public partial class area_ruin_syndicate_lava_base_virology : area_ruin_syndicat
     // tg: code/game/area/areas/ruins/lavaland.dm:79
     public area_ruin_syndicate_lava_base_virology()
     {
-        name = "Syndicate Lavaland Virology";
+        name = Tt.area_ruin_syndicate_lava_base_virology.Text;
     }
 }
 
@@ -721,7 +722,7 @@ public partial class area_ruin_syndicate_lava_base_testlab : area_ruin_syndicate
     // tg: code/game/area/areas/ruins/lavaland.dm:82
     public area_ruin_syndicate_lava_base_testlab()
     {
-        name = Dm.text("\\improper Syndicate Lavaland Experimentation Lab");
+        name = Tt.area_ruin_syndicate_lava_base_testlab.Text;
     }
 }
 
@@ -732,7 +733,7 @@ public partial class area_ruin_syndicate_lava_base_dormitories : area_ruin_syndi
     // tg: code/game/area/areas/ruins/lavaland.dm:85
     public area_ruin_syndicate_lava_base_dormitories()
     {
-        name = Dm.text("\\improper Syndicate Lavaland Dormitories");
+        name = Tt.area_ruin_syndicate_lava_base_dormitories.Text;
     }
 }
 
@@ -743,7 +744,7 @@ public partial class area_ruin_syndicate_lava_base_telecomms : area_ruin_syndica
     // tg: code/game/area/areas/ruins/lavaland.dm:88
     public area_ruin_syndicate_lava_base_telecomms()
     {
-        name = Dm.text("\\improper Syndicate Lavaland Telecommunications");
+        name = Tt.area_ruin_syndicate_lava_base_telecomms.Text;
     }
 }
 
@@ -754,7 +755,7 @@ public partial class area_ruin_thelizardsgas_lavaland : area_ruin
     // tg: code/game/area/areas/ruins/lavaland.dm:50
     public area_ruin_thelizardsgas_lavaland()
     {
-        name = Dm.text("\\improper The Lizard's Gas");
+        name = Tt.area_ruin_thelizardsgas_lavaland.Text;
         icon_state = "lizardgas";
         sound_environment = 2;
         ambient_buzz = Dm.resource("sound/ambience/lavaland/magma.ogg");
@@ -817,7 +818,7 @@ public partial class area_ruin_space_has_grav_powered_dinner_for_two : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:48
     public area_ruin_space_has_grav_powered_dinner_for_two()
     {
-        name = "Dinner for Two";
+        name = Tt.area_ruin_space_has_grav_powered_dinner_for_two.Text;
     }
 }
 
@@ -828,7 +829,7 @@ public partial class area_ruin_space_has_grav_powered_cat_man : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:51
     public area_ruin_space_has_grav_powered_cat_man()
     {
-        name = Dm.text("\\improper Kitty Den");
+        name = Tt.area_ruin_space_has_grav_powered_cat_man.Text;
     }
 }
 
@@ -839,7 +840,7 @@ public partial class area_ruin_space_has_grav_powered_authorship : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:54
     public area_ruin_space_has_grav_powered_authorship()
     {
-        name = Dm.text("\\improper Authorship");
+        name = Tt.area_ruin_space_has_grav_powered_authorship.Text;
     }
 }
 
@@ -850,7 +851,7 @@ public partial class area_ruin_space_has_grav_powered_aesthetic : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:57
     public area_ruin_space_has_grav_powered_aesthetic()
     {
-        name = "Aesthetic";
+        name = Tt.area_ruin_space_has_grav_powered_aesthetic.Text;
     }
 
     // tg: code/game/area/areas/ruins/space.dm:58
@@ -868,7 +869,7 @@ public partial class area_ruin_space_has_grav_powered_mechtransport : area_ruin_
     // tg: code/game/area/areas/ruins/space.dm:147
     public area_ruin_space_has_grav_powered_mechtransport()
     {
-        name = Dm.text("\\improper Mech Transport");
+        name = Tt.area_ruin_space_has_grav_powered_mechtransport.Text;
     }
 }
 
@@ -879,7 +880,7 @@ public partial class area_ruin_space_has_grav_powered_ancient_shuttle : area_rui
     // tg: code/game/area/areas/ruins/space.dm:577
     public area_ruin_space_has_grav_powered_ancient_shuttle()
     {
-        name = Dm.text("\\improper Ancient Shuttle");
+        name = Tt.area_ruin_space_has_grav_powered_ancient_shuttle.Text;
     }
 }
 
@@ -890,7 +891,7 @@ public partial class area_ruin_space_has_grav_powered_clownplanet : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:594
     public area_ruin_space_has_grav_powered_clownplanet()
     {
-        name = Dm.text("\\improper Clown Planet");
+        name = Tt.area_ruin_space_has_grav_powered_clownplanet.Text;
     }
 
     // tg: code/game/area/areas/ruins/space.dm:595
@@ -908,7 +909,7 @@ public partial class area_ruin_space_has_grav_powered_biooutpost : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:602
     public area_ruin_space_has_grav_powered_biooutpost()
     {
-        name = Dm.text("\\improper Bioresearch Outpost");
+        name = Tt.area_ruin_space_has_grav_powered_biooutpost.Text;
         area_flags = 4;
     }
 }
@@ -920,7 +921,7 @@ public partial class area_ruin_space_has_grav_powered_biooutpost_vault : area_ru
     // tg: code/game/area/areas/ruins/space.dm:606
     public area_ruin_space_has_grav_powered_biooutpost_vault()
     {
-        name = Dm.text("\\improper Bioresearch Outpost Secure Testing");
+        name = Tt.area_ruin_space_has_grav_powered_biooutpost_vault.Text;
     }
 }
 
@@ -931,7 +932,7 @@ public partial class area_ruin_space_has_grav_powered_space_phone_booth : area_r
     // tg: code/game/area/areas/ruins/space.dm:623
     public area_ruin_space_has_grav_powered_space_phone_booth()
     {
-        name = Dm.text("\\improper Phonebooth");
+        name = Tt.area_ruin_space_has_grav_powered_space_phone_booth.Text;
     }
 }
 
@@ -942,7 +943,7 @@ public partial class area_ruin_space_has_grav_powered_botanical_haven : area_rui
     // tg: code/game/area/areas/ruins/space.dm:627
     public area_ruin_space_has_grav_powered_botanical_haven()
     {
-        name = Dm.text("\\improper Botanical Haven");
+        name = Tt.area_ruin_space_has_grav_powered_botanical_haven.Text;
     }
 }
 
@@ -957,7 +958,7 @@ public partial class area_ruin_space_has_grav_powered_waystation_assaultpod : ar
     // tg: code/game/area/areas/ruins/space.dm:659
     public area_ruin_space_has_grav_powered_waystation_assaultpod()
     {
-        name = "Waystation Assault Pod";
+        name = Tt.area_ruin_space_has_grav_powered_waystation_assaultpod.Text;
     }
 }
 
@@ -968,7 +969,7 @@ public partial class area_ruin_space_has_grav_powered_syndicate_forgotten_vault 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:125
     public area_ruin_space_has_grav_powered_syndicate_forgotten_vault()
     {
-        name = "Syndicate Forgotten Vault";
+        name = Tt.area_ruin_space_has_grav_powered_syndicate_forgotten_vault.Text;
         icon_state = "syndie-ship";
         area_flags = 4;
     }
@@ -988,7 +989,7 @@ public partial class area_ruin_space_has_grav_powered_hilbertresearchfacility : 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:568
     public area_ruin_space_has_grav_powered_hilbertresearchfacility()
     {
-        name = "Hilbert Research Facility";
+        name = Tt.area_ruin_space_has_grav_powered_hilbertresearchfacility.Text;
     }
 }
 
@@ -1014,7 +1015,7 @@ public partial class area_ruin_space_has_grav_onehalf_hallway : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:36
     public area_ruin_space_has_grav_onehalf_hallway()
     {
-        name = Dm.text("\\improper Half-Station Hallway");
+        name = Tt.area_ruin_space_has_grav_onehalf_hallway.Text;
     }
 }
 
@@ -1025,7 +1026,7 @@ public partial class area_ruin_space_has_grav_onehalf_drone_bay : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:39
     public area_ruin_space_has_grav_onehalf_drone_bay()
     {
-        name = Dm.text("\\improper Mining Drone Bay");
+        name = Tt.area_ruin_space_has_grav_onehalf_drone_bay.Text;
     }
 }
 
@@ -1036,7 +1037,7 @@ public partial class area_ruin_space_has_grav_onehalf_dorms_med : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:42
     public area_ruin_space_has_grav_onehalf_dorms_med()
     {
-        name = Dm.text("\\improper Crew Quarters");
+        name = Tt.area_ruin_space_has_grav_onehalf_dorms_med.Text;
     }
 }
 
@@ -1047,7 +1048,7 @@ public partial class area_ruin_space_has_grav_onehalf_bridge : area_ruin_space_h
     // tg: code/game/area/areas/ruins/space.dm:45
     public area_ruin_space_has_grav_onehalf_bridge()
     {
-        name = Dm.text("\\improper Half-Station Bridge");
+        name = Tt.area_ruin_space_has_grav_onehalf_bridge.Text;
     }
 }
 
@@ -1058,7 +1059,7 @@ public partial class area_ruin_space_has_grav_hotel : area_ruin_space_has_grav
     // tg: code/game/area/areas/ruins/space.dm:64
     public area_ruin_space_has_grav_hotel()
     {
-        name = Dm.text("\\improper Hotel");
+        name = Tt.area_ruin_space_has_grav_hotel.Text;
     }
 }
 
@@ -1069,7 +1070,7 @@ public partial class area_ruin_space_has_grav_hotel_guestroom : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:67
     public area_ruin_space_has_grav_hotel_guestroom()
     {
-        name = Dm.text("\\improper Hotel Guest Room");
+        name = Tt.area_ruin_space_has_grav_hotel_guestroom.Text;
     }
 }
 
@@ -1080,7 +1081,7 @@ public partial class area_ruin_space_has_grav_hotel_guestroom_room_1 : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:70
     public area_ruin_space_has_grav_hotel_guestroom_room_1()
     {
-        name = Dm.text("\\improper Hotel Guest Room 1");
+        name = Tt.area_ruin_space_has_grav_hotel_guestroom_room_1.Text;
     }
 }
 
@@ -1091,7 +1092,7 @@ public partial class area_ruin_space_has_grav_hotel_guestroom_room_2 : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:73
     public area_ruin_space_has_grav_hotel_guestroom_room_2()
     {
-        name = Dm.text("\\improper Hotel Guest Room 2");
+        name = Tt.area_ruin_space_has_grav_hotel_guestroom_room_2.Text;
     }
 }
 
@@ -1102,7 +1103,7 @@ public partial class area_ruin_space_has_grav_hotel_guestroom_room_3 : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:76
     public area_ruin_space_has_grav_hotel_guestroom_room_3()
     {
-        name = Dm.text("\\improper Hotel Guest Room 3");
+        name = Tt.area_ruin_space_has_grav_hotel_guestroom_room_3.Text;
     }
 }
 
@@ -1113,7 +1114,7 @@ public partial class area_ruin_space_has_grav_hotel_guestroom_room_4 : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:79
     public area_ruin_space_has_grav_hotel_guestroom_room_4()
     {
-        name = Dm.text("\\improper Hotel Guest Room 4");
+        name = Tt.area_ruin_space_has_grav_hotel_guestroom_room_4.Text;
     }
 }
 
@@ -1124,7 +1125,7 @@ public partial class area_ruin_space_has_grav_hotel_guestroom_room_5 : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:82
     public area_ruin_space_has_grav_hotel_guestroom_room_5()
     {
-        name = Dm.text("\\improper Hotel Guest Room 5");
+        name = Tt.area_ruin_space_has_grav_hotel_guestroom_room_5.Text;
     }
 }
 
@@ -1135,7 +1136,7 @@ public partial class area_ruin_space_has_grav_hotel_guestroom_room_6 : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:85
     public area_ruin_space_has_grav_hotel_guestroom_room_6()
     {
-        name = Dm.text("\\improper Hotel Guest Room 6");
+        name = Tt.area_ruin_space_has_grav_hotel_guestroom_room_6.Text;
     }
 }
 
@@ -1146,7 +1147,7 @@ public partial class area_ruin_space_has_grav_hotel_security : area_ruin_space_h
     // tg: code/game/area/areas/ruins/space.dm:88
     public area_ruin_space_has_grav_hotel_security()
     {
-        name = Dm.text("\\improper Hotel Security Post");
+        name = Tt.area_ruin_space_has_grav_hotel_security.Text;
     }
 }
 
@@ -1157,7 +1158,7 @@ public partial class area_ruin_space_has_grav_hotel_pool : area_ruin_space_has_g
     // tg: code/game/area/areas/ruins/space.dm:91
     public area_ruin_space_has_grav_hotel_pool()
     {
-        name = Dm.text("\\improper Hotel Pool Room");
+        name = Tt.area_ruin_space_has_grav_hotel_pool.Text;
     }
 }
 
@@ -1168,7 +1169,7 @@ public partial class area_ruin_space_has_grav_hotel_bar : area_ruin_space_has_gr
     // tg: code/game/area/areas/ruins/space.dm:94
     public area_ruin_space_has_grav_hotel_bar()
     {
-        name = Dm.text("\\improper Hotel Bar");
+        name = Tt.area_ruin_space_has_grav_hotel_bar.Text;
     }
 }
 
@@ -1179,7 +1180,7 @@ public partial class area_ruin_space_has_grav_hotel_power : area_ruin_space_has_
     // tg: code/game/area/areas/ruins/space.dm:97
     public area_ruin_space_has_grav_hotel_power()
     {
-        name = Dm.text("\\improper Hotel Power Room");
+        name = Tt.area_ruin_space_has_grav_hotel_power.Text;
     }
 }
 
@@ -1190,7 +1191,7 @@ public partial class area_ruin_space_has_grav_hotel_custodial : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:100
     public area_ruin_space_has_grav_hotel_custodial()
     {
-        name = Dm.text("\\improper Hotel Custodial Closet");
+        name = Tt.area_ruin_space_has_grav_hotel_custodial.Text;
     }
 }
 
@@ -1201,7 +1202,7 @@ public partial class area_ruin_space_has_grav_hotel_shuttle : area_ruin_space_ha
     // tg: code/game/area/areas/ruins/space.dm:103
     public area_ruin_space_has_grav_hotel_shuttle()
     {
-        name = Dm.text("\\improper Hotel Shuttle");
+        name = Tt.area_ruin_space_has_grav_hotel_shuttle.Text;
         requires_power = 0;
     }
 }
@@ -1213,7 +1214,7 @@ public partial class area_ruin_space_has_grav_hotel_dock : area_ruin_space_has_g
     // tg: code/game/area/areas/ruins/space.dm:107
     public area_ruin_space_has_grav_hotel_dock()
     {
-        name = Dm.text("\\improper Hotel Shuttle Dock");
+        name = Tt.area_ruin_space_has_grav_hotel_dock.Text;
     }
 }
 
@@ -1224,7 +1225,7 @@ public partial class area_ruin_space_has_grav_hotel_workroom : area_ruin_space_h
     // tg: code/game/area/areas/ruins/space.dm:110
     public area_ruin_space_has_grav_hotel_workroom()
     {
-        name = Dm.text("\\improper Hotel Staff Room");
+        name = Tt.area_ruin_space_has_grav_hotel_workroom.Text;
     }
 }
 
@@ -1235,7 +1236,7 @@ public partial class area_ruin_space_has_grav_hotel_storeroom : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:113
     public area_ruin_space_has_grav_hotel_storeroom()
     {
-        name = Dm.text("\\improper Hotel Staff Storage");
+        name = Tt.area_ruin_space_has_grav_hotel_storeroom.Text;
     }
 }
 
@@ -1246,7 +1247,7 @@ public partial class area_ruin_space_has_grav_derelictoutpost : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:118
     public area_ruin_space_has_grav_derelictoutpost()
     {
-        name = Dm.text("\\improper Derelict Outpost");
+        name = Tt.area_ruin_space_has_grav_derelictoutpost.Text;
     }
 }
 
@@ -1257,7 +1258,7 @@ public partial class area_ruin_space_has_grav_derelictoutpost_cargostorage : are
     // tg: code/game/area/areas/ruins/space.dm:121
     public area_ruin_space_has_grav_derelictoutpost_cargostorage()
     {
-        name = Dm.text("\\improper Derelict Outpost Cargo Storage");
+        name = Tt.area_ruin_space_has_grav_derelictoutpost_cargostorage.Text;
     }
 }
 
@@ -1268,7 +1269,7 @@ public partial class area_ruin_space_has_grav_derelictoutpost_cargobay : area_ru
     // tg: code/game/area/areas/ruins/space.dm:124
     public area_ruin_space_has_grav_derelictoutpost_cargobay()
     {
-        name = Dm.text("\\improper Derelict Outpost Cargo Bay");
+        name = Tt.area_ruin_space_has_grav_derelictoutpost_cargobay.Text;
     }
 }
 
@@ -1279,7 +1280,7 @@ public partial class area_ruin_space_has_grav_derelictoutpost_powerstorage : are
     // tg: code/game/area/areas/ruins/space.dm:127
     public area_ruin_space_has_grav_derelictoutpost_powerstorage()
     {
-        name = Dm.text("\\improper Derelict Outpost Power Storage");
+        name = Tt.area_ruin_space_has_grav_derelictoutpost_powerstorage.Text;
     }
 }
 
@@ -1290,7 +1291,7 @@ public partial class area_ruin_space_has_grav_derelictoutpost_dockedship : area_
     // tg: code/game/area/areas/ruins/space.dm:130
     public area_ruin_space_has_grav_derelictoutpost_dockedship()
     {
-        name = Dm.text("\\improper Derelict Outpost Docked Ship");
+        name = Tt.area_ruin_space_has_grav_derelictoutpost_dockedship.Text;
     }
 }
 
@@ -1301,7 +1302,7 @@ public partial class area_ruin_space_has_grav_turretedoutpost : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:135
     public area_ruin_space_has_grav_turretedoutpost()
     {
-        name = Dm.text("\\improper Turreted Outpost");
+        name = Tt.area_ruin_space_has_grav_turretedoutpost.Text;
     }
 }
 
@@ -1312,7 +1313,7 @@ public partial class area_ruin_space_has_grav_thelizardsgas : area_ruin_space_ha
     // tg: code/game/area/areas/ruins/space.dm:153
     public area_ruin_space_has_grav_thelizardsgas()
     {
-        name = Dm.text("\\improper The Lizard's Gas");
+        name = Tt.area_ruin_space_has_grav_thelizardsgas.Text;
     }
 }
 
@@ -1323,7 +1324,7 @@ public partial class area_ruin_space_has_grav_deepstorage : area_ruin_space_has_
     // tg: code/game/area/areas/ruins/space.dm:159
     public area_ruin_space_has_grav_deepstorage()
     {
-        name = "Deep Storage";
+        name = Tt.area_ruin_space_has_grav_deepstorage.Text;
     }
 }
 
@@ -1334,7 +1335,7 @@ public partial class area_ruin_space_has_grav_deepstorage_airlock : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:162
     public area_ruin_space_has_grav_deepstorage_airlock()
     {
-        name = Dm.text("\\improper Deep Storage Airlock");
+        name = Tt.area_ruin_space_has_grav_deepstorage_airlock.Text;
     }
 }
 
@@ -1345,7 +1346,7 @@ public partial class area_ruin_space_has_grav_deepstorage_power : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:165
     public area_ruin_space_has_grav_deepstorage_power()
     {
-        name = Dm.text("\\improper Deep Storage Power and Atmospherics Room");
+        name = Tt.area_ruin_space_has_grav_deepstorage_power.Text;
     }
 }
 
@@ -1356,7 +1357,7 @@ public partial class area_ruin_space_has_grav_deepstorage_hydroponics : area_rui
     // tg: code/game/area/areas/ruins/space.dm:168
     public area_ruin_space_has_grav_deepstorage_hydroponics()
     {
-        name = "Deep Storage Hydroponics";
+        name = Tt.area_ruin_space_has_grav_deepstorage_hydroponics.Text;
     }
 }
 
@@ -1367,7 +1368,7 @@ public partial class area_ruin_space_has_grav_deepstorage_armory : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:171
     public area_ruin_space_has_grav_deepstorage_armory()
     {
-        name = Dm.text("\\improper Deep Storage Secure Storage");
+        name = Tt.area_ruin_space_has_grav_deepstorage_armory.Text;
     }
 }
 
@@ -1378,7 +1379,7 @@ public partial class area_ruin_space_has_grav_deepstorage_storage : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:174
     public area_ruin_space_has_grav_deepstorage_storage()
     {
-        name = Dm.text("\\improper Deep Storage Storage");
+        name = Tt.area_ruin_space_has_grav_deepstorage_storage.Text;
     }
 }
 
@@ -1389,7 +1390,7 @@ public partial class area_ruin_space_has_grav_deepstorage_dorm : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:177
     public area_ruin_space_has_grav_deepstorage_dorm()
     {
-        name = Dm.text("\\improper Deep Storage Dormitory");
+        name = Tt.area_ruin_space_has_grav_deepstorage_dorm.Text;
     }
 }
 
@@ -1400,7 +1401,7 @@ public partial class area_ruin_space_has_grav_deepstorage_kitchen : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:180
     public area_ruin_space_has_grav_deepstorage_kitchen()
     {
-        name = Dm.text("\\improper Deep Storage Kitchen");
+        name = Tt.area_ruin_space_has_grav_deepstorage_kitchen.Text;
     }
 }
 
@@ -1411,7 +1412,7 @@ public partial class area_ruin_space_has_grav_deepstorage_crusher : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:183
     public area_ruin_space_has_grav_deepstorage_crusher()
     {
-        name = Dm.text("\\improper Deep Storage Recycler");
+        name = Tt.area_ruin_space_has_grav_deepstorage_crusher.Text;
     }
 }
 
@@ -1422,7 +1423,7 @@ public partial class area_ruin_space_has_grav_deepstorage_pharmacy : area_ruin_s
     // tg: code/game/area/areas/ruins/space.dm:186
     public area_ruin_space_has_grav_deepstorage_pharmacy()
     {
-        name = Dm.text("\\improper Deep Storage Pharmacy");
+        name = Tt.area_ruin_space_has_grav_deepstorage_pharmacy.Text;
     }
 }
 
@@ -1433,7 +1434,7 @@ public partial class area_ruin_space_has_grav_abandonedzoo : area_ruin_space_has
     // tg: code/game/area/areas/ruins/space.dm:191
     public area_ruin_space_has_grav_abandonedzoo()
     {
-        name = Dm.text("\\improper Abandoned Zoo");
+        name = Tt.area_ruin_space_has_grav_abandonedzoo.Text;
     }
 }
 
@@ -1444,7 +1445,7 @@ public partial class area_ruin_space_has_grav_dangerous_research : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:196
     public area_ruin_space_has_grav_dangerous_research()
     {
-        name = Dm.text("\\improper ASRC Lobby");
+        name = Tt.area_ruin_space_has_grav_dangerous_research.Text;
     }
 }
 
@@ -1455,7 +1456,7 @@ public partial class area_ruin_space_has_grav_dangerous_research_medical : area_
     // tg: code/game/area/areas/ruins/space.dm:199
     public area_ruin_space_has_grav_dangerous_research_medical()
     {
-        name = Dm.text("\\improper ASRC Medical Facilities");
+        name = Tt.area_ruin_space_has_grav_dangerous_research_medical.Text;
     }
 }
 
@@ -1466,7 +1467,7 @@ public partial class area_ruin_space_has_grav_dangerous_research_dorms : area_ru
     // tg: code/game/area/areas/ruins/space.dm:202
     public area_ruin_space_has_grav_dangerous_research_dorms()
     {
-        name = Dm.text("\\improper ASRC Dorms");
+        name = Tt.area_ruin_space_has_grav_dangerous_research_dorms.Text;
     }
 }
 
@@ -1477,7 +1478,7 @@ public partial class area_ruin_space_has_grav_dangerous_research_lab : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:205
     public area_ruin_space_has_grav_dangerous_research_lab()
     {
-        name = Dm.text("\\improper ASRC Laboratory");
+        name = Tt.area_ruin_space_has_grav_dangerous_research_lab.Text;
     }
 }
 
@@ -1488,7 +1489,7 @@ public partial class area_ruin_space_has_grav_dangerous_research_maint : area_ru
     // tg: code/game/area/areas/ruins/space.dm:208
     public area_ruin_space_has_grav_dangerous_research_maint()
     {
-        name = Dm.text("\\improper ASRC Maintenance");
+        name = Tt.area_ruin_space_has_grav_dangerous_research_maint.Text;
     }
 }
 
@@ -1499,7 +1500,7 @@ public partial class area_ruin_space_has_grav_interdyne : area_ruin_space_has_gr
     // tg: code/game/area/areas/ruins/space.dm:213
     public area_ruin_space_has_grav_interdyne()
     {
-        name = Dm.text("\\improper Interdyne Research Base");
+        name = Tt.area_ruin_space_has_grav_interdyne.Text;
     }
 }
 
@@ -1514,7 +1515,7 @@ public partial class area_ruin_space_has_grav_crashedship_aft : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:218
     public area_ruin_space_has_grav_crashedship_aft()
     {
-        name = Dm.text("\\improper Crashed Ship's Aft");
+        name = Tt.area_ruin_space_has_grav_crashedship_aft.Text;
     }
 }
 
@@ -1525,7 +1526,7 @@ public partial class area_ruin_space_has_grav_crashedship_midship : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:221
     public area_ruin_space_has_grav_crashedship_midship()
     {
-        name = Dm.text("\\improper Crashed Ship's Midship");
+        name = Tt.area_ruin_space_has_grav_crashedship_midship.Text;
     }
 }
 
@@ -1536,7 +1537,7 @@ public partial class area_ruin_space_has_grav_crashedship_fore : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:224
     public area_ruin_space_has_grav_crashedship_fore()
     {
-        name = Dm.text("\\improper Crashed Ship's Fore");
+        name = Tt.area_ruin_space_has_grav_crashedship_fore.Text;
     }
 }
 
@@ -1547,7 +1548,7 @@ public partial class area_ruin_space_has_grav_crashedship_big_asteroid : area_ru
     // tg: code/game/area/areas/ruins/space.dm:227
     public area_ruin_space_has_grav_crashedship_big_asteroid()
     {
-        name = Dm.text("\\improper Asteroid");
+        name = Tt.area_ruin_space_has_grav_crashedship_big_asteroid.Text;
     }
 }
 
@@ -1558,7 +1559,7 @@ public partial class area_ruin_space_has_grav_crashedship_small_asteroid : area_
     // tg: code/game/area/areas/ruins/space.dm:230
     public area_ruin_space_has_grav_crashedship_small_asteroid()
     {
-        name = Dm.text("\\improper Asteroid");
+        name = Tt.area_ruin_space_has_grav_crashedship_small_asteroid.Text;
     }
 }
 
@@ -1573,7 +1574,7 @@ public partial class area_ruin_space_has_grav_whiteship_box : area_ruin_space_ha
     // tg: code/game/area/areas/ruins/space.dm:568
     public area_ruin_space_has_grav_whiteship_box()
     {
-        name = Dm.text("\\improper Abandoned Ship");
+        name = Tt.area_ruin_space_has_grav_whiteship_box.Text;
     }
 }
 
@@ -1584,7 +1585,7 @@ public partial class area_ruin_space_has_grav_listeningstation : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:574
     public area_ruin_space_has_grav_listeningstation()
     {
-        name = Dm.text("\\improper Listening Post");
+        name = Tt.area_ruin_space_has_grav_listeningstation.Text;
     }
 }
 
@@ -1595,7 +1596,7 @@ public partial class area_ruin_space_has_grav_hellfactory : area_ruin_space_has_
     // tg: code/game/area/areas/ruins/space.dm:581
     public area_ruin_space_has_grav_hellfactory()
     {
-        name = Dm.text("\\improper Hell Factory");
+        name = Tt.area_ruin_space_has_grav_hellfactory.Text;
     }
 }
 
@@ -1606,7 +1607,7 @@ public partial class area_ruin_space_has_grav_hellfactoryoffice : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:584
     public area_ruin_space_has_grav_hellfactoryoffice()
     {
-        name = Dm.text("\\improper Hell Factory Office");
+        name = Tt.area_ruin_space_has_grav_hellfactoryoffice.Text;
         area_flags = 7;
     }
 }
@@ -1618,7 +1619,7 @@ public partial class area_ruin_space_has_grav_spinwardsmoothies : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:590
     public area_ruin_space_has_grav_spinwardsmoothies()
     {
-        name = "Spinward Smoothies";
+        name = Tt.area_ruin_space_has_grav_spinwardsmoothies.Text;
     }
 }
 
@@ -1629,7 +1630,7 @@ public partial class area_ruin_space_has_grav_derelictsulaco : area_ruin_space_h
     // tg: code/game/area/areas/ruins/space.dm:599
     public area_ruin_space_has_grav_derelictsulaco()
     {
-        name = Dm.text("\\improper Derelict Sulaco");
+        name = Tt.area_ruin_space_has_grav_derelictsulaco.Text;
     }
 }
 
@@ -1640,7 +1641,7 @@ public partial class area_ruin_space_has_grav_travelers_rest : area_ruin_space_h
     // tg: code/game/area/areas/ruins/space.dm:619
     public area_ruin_space_has_grav_travelers_rest()
     {
-        name = Dm.text("\\improper Traveler's Rest");
+        name = Tt.area_ruin_space_has_grav_travelers_rest.Text;
     }
 }
 
@@ -1651,7 +1652,7 @@ public partial class area_ruin_space_has_grav_derelictconstruction : area_ruin_s
     // tg: code/game/area/areas/ruins/space.dm:631
     public area_ruin_space_has_grav_derelictconstruction()
     {
-        name = Dm.text("\\improper Derelict Construction Site");
+        name = Tt.area_ruin_space_has_grav_derelictconstruction.Text;
     }
 }
 
@@ -1666,7 +1667,7 @@ public partial class area_ruin_space_has_grav_waystation : area_ruin_space_has_g
     // tg: code/game/area/areas/ruins/space.dm:638
     public area_ruin_space_has_grav_waystation()
     {
-        name = "Waystation Maintenance";
+        name = Tt.area_ruin_space_has_grav_waystation.Text;
     }
 }
 
@@ -1677,7 +1678,7 @@ public partial class area_ruin_space_has_grav_waystation_qm : area_ruin_space_ha
     // tg: code/game/area/areas/ruins/space.dm:641
     public area_ruin_space_has_grav_waystation_qm()
     {
-        name = "Waystation Quartermaster Office";
+        name = Tt.area_ruin_space_has_grav_waystation_qm.Text;
     }
 }
 
@@ -1688,7 +1689,7 @@ public partial class area_ruin_space_has_grav_waystation_dorms : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:644
     public area_ruin_space_has_grav_waystation_dorms()
     {
-        name = "Waystation Living Space";
+        name = Tt.area_ruin_space_has_grav_waystation_dorms.Text;
     }
 }
 
@@ -1699,7 +1700,7 @@ public partial class area_ruin_space_has_grav_waystation_kitchen : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:647
     public area_ruin_space_has_grav_waystation_kitchen()
     {
-        name = "Waystation Kitchen";
+        name = Tt.area_ruin_space_has_grav_waystation_kitchen.Text;
     }
 }
 
@@ -1710,7 +1711,7 @@ public partial class area_ruin_space_has_grav_waystation_cargobay : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:650
     public area_ruin_space_has_grav_waystation_cargobay()
     {
-        name = "Waystation Cargo Bay";
+        name = Tt.area_ruin_space_has_grav_waystation_cargobay.Text;
     }
 }
 
@@ -1721,7 +1722,7 @@ public partial class area_ruin_space_has_grav_waystation_securestorage : area_ru
     // tg: code/game/area/areas/ruins/space.dm:653
     public area_ruin_space_has_grav_waystation_securestorage()
     {
-        name = "Waystation Secure Storage";
+        name = Tt.area_ruin_space_has_grav_waystation_securestorage.Text;
     }
 }
 
@@ -1732,7 +1733,7 @@ public partial class area_ruin_space_has_grav_waystation_cargooffice : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:656
     public area_ruin_space_has_grav_waystation_cargooffice()
     {
-        name = "Waystation Cargo Office";
+        name = Tt.area_ruin_space_has_grav_waystation_cargooffice.Text;
     }
 }
 
@@ -1743,7 +1744,7 @@ public partial class area_ruin_space_has_grav_waystation_power : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:662
     public area_ruin_space_has_grav_waystation_power()
     {
-        name = "Waystation Electrical";
+        name = Tt.area_ruin_space_has_grav_waystation_power.Text;
     }
 }
 
@@ -1754,7 +1755,7 @@ public partial class area_ruin_space_has_grav_allamericandiner : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:666
     public area_ruin_space_has_grav_allamericandiner()
     {
-        name = Dm.text("\\improper The All-American Diner");
+        name = Tt.area_ruin_space_has_grav_allamericandiner.Text;
     }
 }
 
@@ -1765,7 +1766,7 @@ public partial class area_ruin_space_has_grav_transit_booth : area_ruin_space_ha
     // tg: code/game/area/areas/ruins/space.dm:670
     public area_ruin_space_has_grav_transit_booth()
     {
-        name = "transit_booth";
+        name = Tt.area_ruin_space_has_grav_transit_booth.Text;
         icon = Dm.resource("icons/area/areas_ruins.dmi");
         icon_state = "ruins";
         requires_power = 0;
@@ -1790,7 +1791,7 @@ public partial class area_ruin_space_has_grav_the_outlet_storefront : area_ruin_
     // tg: code/game/area/areas/ruins/space.dm:678
     public area_ruin_space_has_grav_the_outlet_storefront()
     {
-        name = Dm.text("\\improper outlet storefront");
+        name = Tt.area_ruin_space_has_grav_the_outlet_storefront.Text;
     }
 }
 
@@ -1801,7 +1802,7 @@ public partial class area_ruin_space_has_grav_the_outlet_employeesection : area_
     // tg: code/game/area/areas/ruins/space.dm:681
     public area_ruin_space_has_grav_the_outlet_employeesection()
     {
-        name = Dm.text("\\improper outlet employees only");
+        name = Tt.area_ruin_space_has_grav_the_outlet_employeesection.Text;
     }
 }
 
@@ -1812,7 +1813,7 @@ public partial class area_ruin_space_has_grav_the_outlet_researchrooms : area_ru
     // tg: code/game/area/areas/ruins/space.dm:684
     public area_ruin_space_has_grav_the_outlet_researchrooms()
     {
-        name = Dm.text("\\improper outlet research rooms");
+        name = Tt.area_ruin_space_has_grav_the_outlet_researchrooms.Text;
     }
 }
 
@@ -1823,7 +1824,7 @@ public partial class area_ruin_space_has_grav_the_outlet_cultinfluence : area_ru
     // tg: code/game/area/areas/ruins/space.dm:687
     public area_ruin_space_has_grav_the_outlet_cultinfluence()
     {
-        name = Dm.text("\\improper outlet cult corruption");
+        name = Tt.area_ruin_space_has_grav_the_outlet_cultinfluence.Text;
     }
 }
 
@@ -1834,7 +1835,7 @@ public partial class area_ruin_space_has_grav_infested_frigate : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:691
     public area_ruin_space_has_grav_infested_frigate()
     {
-        name = "SYN-C Brutus";
+        name = Tt.area_ruin_space_has_grav_infested_frigate.Text;
     }
 }
 
@@ -1845,7 +1846,7 @@ public partial class area_ruin_space_has_grav_garbagetruck : area_ruin_space_has
     // tg: code/game/area/areas/ruins/space.dm:695
     public area_ruin_space_has_grav_garbagetruck()
     {
-        name = "Decommissioned Garbage Truck";
+        name = Tt.area_ruin_space_has_grav_garbagetruck.Text;
         sound_environment = 3;
         ambience_index = "maint";
     }
@@ -1874,7 +1875,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:709
     public area_ruin_space_has_grav_hauntedtradingpost()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost.Text;
         icon_state = "donk_public";
         sound_environment = 20;
     }
@@ -1887,7 +1888,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_public : area_r
     // tg: code/game/area/areas/ruins/space.dm:714
     public area_ruin_space_has_grav_hauntedtradingpost_public()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Public Meeting Area And Cafeteria");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_public.Text;
     }
 }
 
@@ -1898,7 +1899,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_public_corridor
     // tg: code/game/area/areas/ruins/space.dm:717
     public area_ruin_space_has_grav_hauntedtradingpost_public_corridor()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Public Docks And Corridors");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_public_corridor.Text;
         sound_environment = 18;
     }
 }
@@ -1910,7 +1911,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_employees : are
     // tg: code/game/area/areas/ruins/space.dm:721
     public area_ruin_space_has_grav_hauntedtradingpost_employees()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Employees Lounge");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_employees.Text;
         icon_state = "donk_employees";
         airlock_wires = typeof(datum_wires_airlock_engineering);
         sound_environment = 4;
@@ -1924,7 +1925,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_employees_works
     // tg: code/game/area/areas/ruins/space.dm:727
     public area_ruin_space_has_grav_hauntedtradingpost_employees_workstation()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Engineering Station");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_employees_workstation.Text;
     }
 }
 
@@ -1935,7 +1936,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_employees_corri
     // tg: code/game/area/areas/ruins/space.dm:730
     public area_ruin_space_has_grav_hauntedtradingpost_employees_corridor()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Secure Corridor");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_employees_corridor.Text;
         icon_state = "donk_command";
     }
 }
@@ -1947,7 +1948,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_employees_break
     // tg: code/game/area/areas/ruins/space.dm:734
     public area_ruin_space_has_grav_hauntedtradingpost_employees_breakroom()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Break Room");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_employees_breakroom.Text;
     }
 }
 
@@ -1958,7 +1959,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_maint : area_ru
     // tg: code/game/area/areas/ruins/space.dm:737
     public area_ruin_space_has_grav_hauntedtradingpost_maint()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Auxiliary Storage Room");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_maint.Text;
         icon_state = "donk_maints";
         airlock_wires = typeof(datum_wires_airlock_maint);
         sound_environment = 5;
@@ -1981,7 +1982,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_maint_disposals
     // tg: code/game/area/areas/ruins/space.dm:748
     public area_ruin_space_has_grav_hauntedtradingpost_maint_disposals()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Waste Management Station");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_maint_disposals.Text;
         sound_environment = 3;
     }
 }
@@ -1993,7 +1994,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_office : area_r
     // tg: code/game/area/areas/ruins/space.dm:752
     public area_ruin_space_has_grav_hauntedtradingpost_office()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Captains Office");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_office.Text;
         icon_state = "donk_command";
         airlock_wires = typeof(datum_wires_airlock_cargo);
         sound_environment = 2;
@@ -2007,7 +2008,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_office_meetingr
     // tg: code/game/area/areas/ruins/space.dm:758
     public area_ruin_space_has_grav_hauntedtradingpost_office_meetingroom()
     {
-        name = Dm.text("\\improper Donk Co. Trading Outpost Board Room");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_office_meetingroom.Text;
     }
 }
 
@@ -2018,7 +2019,7 @@ public partial class area_ruin_space_has_grav_hauntedtradingpost_aicore : area_r
     // tg: code/game/area/areas/ruins/space.dm:761
     public area_ruin_space_has_grav_hauntedtradingpost_aicore()
     {
-        name = Dm.text("\\improper Cybersun AI Core");
+        name = Tt.area_ruin_space_has_grav_hauntedtradingpost_aicore.Text;
         icon_state = "donk_command";
         airlock_wires = typeof(datum_wires_airlock_security);
         sound_environment = 3;
@@ -2033,7 +2034,7 @@ public partial class area_ruin_space_has_grav_film_studio : area_ruin_space_has_
     // tg: code/game/area/areas/ruins/space.dm:769
     public area_ruin_space_has_grav_film_studio()
     {
-        name = Dm.text("\\improper Film Studio Generator Room");
+        name = Tt.area_ruin_space_has_grav_film_studio.Text;
     }
 }
 
@@ -2044,7 +2045,7 @@ public partial class area_ruin_space_has_grav_film_studio_dorms : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:772
     public area_ruin_space_has_grav_film_studio_dorms()
     {
-        name = Dm.text("\\improper Film Studio Living Quarters");
+        name = Tt.area_ruin_space_has_grav_film_studio_dorms.Text;
     }
 }
 
@@ -2055,7 +2056,7 @@ public partial class area_ruin_space_has_grav_film_studio_stage : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:775
     public area_ruin_space_has_grav_film_studio_stage()
     {
-        name = Dm.text("\\improper Film Studio Main Set Area");
+        name = Tt.area_ruin_space_has_grav_film_studio_stage.Text;
     }
 }
 
@@ -2066,7 +2067,7 @@ public partial class area_ruin_space_has_grav_film_studio_backstage : area_ruin_
     // tg: code/game/area/areas/ruins/space.dm:778
     public area_ruin_space_has_grav_film_studio_backstage()
     {
-        name = Dm.text("\\improper Film Studio Backstage");
+        name = Tt.area_ruin_space_has_grav_film_studio_backstage.Text;
     }
 }
 
@@ -2077,7 +2078,7 @@ public partial class area_ruin_space_has_grav_film_studio_director : area_ruin_s
     // tg: code/game/area/areas/ruins/space.dm:781
     public area_ruin_space_has_grav_film_studio_director()
     {
-        name = Dm.text("\\improper Film Studio Director Room");
+        name = Tt.area_ruin_space_has_grav_film_studio_director.Text;
     }
 }
 
@@ -2088,7 +2089,7 @@ public partial class area_ruin_space_has_grav_film_studio_solars : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:784
     public area_ruin_space_has_grav_film_studio_solars()
     {
-        name = Dm.text("\\improper Film Studio Maintenance Solars");
+        name = Tt.area_ruin_space_has_grav_film_studio_solars.Text;
     }
 }
 
@@ -2099,7 +2100,7 @@ public partial class area_ruin_space_has_grav_film_studio_starboard : area_ruin_
     // tg: code/game/area/areas/ruins/space.dm:787
     public area_ruin_space_has_grav_film_studio_starboard()
     {
-        name = Dm.text("\\improper Film Studio Starboard Wing");
+        name = Tt.area_ruin_space_has_grav_film_studio_starboard.Text;
     }
 }
 
@@ -2110,7 +2111,7 @@ public partial class area_ruin_space_has_grav_abandoned_warehouse : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:791
     public area_ruin_space_has_grav_abandoned_warehouse()
     {
-        name = Dm.text("\\improper Abandoned Warehouse");
+        name = Tt.area_ruin_space_has_grav_abandoned_warehouse.Text;
     }
 }
 
@@ -2121,7 +2122,7 @@ public partial class area_ruin_space_has_grav_syndicate_outpost : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:795
     public area_ruin_space_has_grav_syndicate_outpost()
     {
-        name = Dm.text("\\improper Syndicate Outpost");
+        name = Tt.area_ruin_space_has_grav_syndicate_outpost.Text;
         icon_state = "syndicate_outpost";
         area_flags = 520;
         ambience_index = "generic";
@@ -2144,7 +2145,7 @@ public partial class area_ruin_space_has_grav_syndicate_forgotten_ship : area_ru
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:115
     public area_ruin_space_has_grav_syndicate_forgotten_ship()
     {
-        name = "Syndicate Forgotten Ship";
+        name = Tt.area_ruin_space_has_grav_syndicate_forgotten_ship.Text;
         icon_state = "syndie-ship";
     }
 
@@ -2163,7 +2164,7 @@ public partial class area_ruin_space_has_grav_syndicate_forgotten_cargopod : are
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:120
     public area_ruin_space_has_grav_syndicate_forgotten_cargopod()
     {
-        name = "Syndicate Forgotten Cargo pod";
+        name = Tt.area_ruin_space_has_grav_syndicate_forgotten_cargopod.Text;
         icon_state = "syndie-ship";
     }
 
@@ -2206,7 +2207,7 @@ public partial class area_ruin_space_solars_ancientstation_charlie_solars : area
     // tg: code/game/area/areas/ruins/space.dm:309
     public area_ruin_space_solars_ancientstation_charlie_solars()
     {
-        name = Dm.text("\\improper Charlie Station Solar Array");
+        name = Tt.area_ruin_space_solars_ancientstation_charlie_solars.Text;
         icon = Dm.resource("icons/area/areas_ruins.dmi");
         icon_state = "os_charlie_solars";
         requires_power = 0;
@@ -2226,7 +2227,7 @@ public partial class area_ruin_space_solars_ks13_sb_bow_solars : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:520
     public area_ruin_space_solars_ks13_sb_bow_solars()
     {
-        name = Dm.text("\\improper Derelict Starboard Bow Solars");
+        name = Tt.area_ruin_space_solars_ks13_sb_bow_solars.Text;
         icon_state = "ks13_sb_bow_solars";
     }
 }
@@ -2238,7 +2239,7 @@ public partial class area_ruin_space_solars_ks13_aft_solars : area_ruin_space_so
     // tg: code/game/area/areas/ruins/space.dm:524
     public area_ruin_space_solars_ks13_aft_solars()
     {
-        name = Dm.text("\\improper Derelict Aft Solars");
+        name = Tt.area_ruin_space_solars_ks13_aft_solars.Text;
         icon_state = "ks13_aft_solars";
     }
 }
@@ -2250,7 +2251,7 @@ public partial class area_ruin_space_way_home : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:30
     public area_ruin_space_way_home()
     {
-        name = Dm.text("\\improper Salvation");
+        name = Tt.area_ruin_space_way_home.Text;
         always_unpowered = 0;
     }
 }
@@ -2262,7 +2263,7 @@ public partial class area_ruin_space_oldteleporter : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:141
     public area_ruin_space_oldteleporter()
     {
-        name = Dm.text("\\improper Old Teleporter");
+        name = Tt.area_ruin_space_oldteleporter.Text;
     }
 }
 
@@ -2284,7 +2285,7 @@ public partial class area_ruin_space_ancientstation_powered : area_ruin_space_an
     // tg: code/game/area/areas/ruins/space.dm:238
     public area_ruin_space_ancientstation_powered()
     {
-        name = "Powered Tile";
+        name = Tt.area_ruin_space_ancientstation_powered.Text;
         icon_state = "teleporter";
         requires_power = 0;
     }
@@ -2308,7 +2309,7 @@ public partial class area_ruin_space_ancientstation_beta_atmos : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:246
     public area_ruin_space_ancientstation_beta_atmos()
     {
-        name = "Beta Station Atmospherics";
+        name = Tt.area_ruin_space_ancientstation_beta_atmos.Text;
         icon_state = "os_beta_atmos";
         ambience_index = "engi";
     }
@@ -2321,7 +2322,7 @@ public partial class area_ruin_space_ancientstation_beta_supermatter : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:251
     public area_ruin_space_ancientstation_beta_supermatter()
     {
-        name = "Beta Station Supermatter chamber";
+        name = Tt.area_ruin_space_ancientstation_beta_supermatter.Text;
         icon_state = "os_beta_engine";
     }
 }
@@ -2333,7 +2334,7 @@ public partial class area_ruin_space_ancientstation_beta_hall : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:255
     public area_ruin_space_ancientstation_beta_hall()
     {
-        name = "Beta Station Main Corridor";
+        name = Tt.area_ruin_space_ancientstation_beta_hall.Text;
         icon_state = "os_beta_hall";
     }
 }
@@ -2345,7 +2346,7 @@ public partial class area_ruin_space_ancientstation_beta_gravity : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:259
     public area_ruin_space_ancientstation_beta_gravity()
     {
-        name = "Beta Station Gravity Generator";
+        name = Tt.area_ruin_space_ancientstation_beta_gravity.Text;
         icon_state = "os_beta_gravity";
     }
 }
@@ -2357,7 +2358,7 @@ public partial class area_ruin_space_ancientstation_beta_mining : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:263
     public area_ruin_space_ancientstation_beta_mining()
     {
-        name = "Beta Station Mining Equipment";
+        name = Tt.area_ruin_space_ancientstation_beta_mining.Text;
         icon_state = "os_beta_mining";
         ambience_index = "mining";
     }
@@ -2370,7 +2371,7 @@ public partial class area_ruin_space_ancientstation_beta_medbay : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:268
     public area_ruin_space_ancientstation_beta_medbay()
     {
-        name = "Beta Station Medbay";
+        name = Tt.area_ruin_space_ancientstation_beta_medbay.Text;
         icon_state = "os_beta_medbay";
         ambience_index = "med";
     }
@@ -2383,7 +2384,7 @@ public partial class area_ruin_space_ancientstation_beta_storage : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:273
     public area_ruin_space_ancientstation_beta_storage()
     {
-        name = Dm.text("\\improper Beta Station Storage");
+        name = Tt.area_ruin_space_ancientstation_beta_storage.Text;
         icon_state = "os_beta_storage";
     }
 }
@@ -2406,7 +2407,7 @@ public partial class area_ruin_space_ancientstation_charlie_hall : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:280
     public area_ruin_space_ancientstation_charlie_hall()
     {
-        name = "Charlie Station Main Corridor";
+        name = Tt.area_ruin_space_ancientstation_charlie_hall.Text;
         icon_state = "os_charlie_hall";
     }
 }
@@ -2418,7 +2419,7 @@ public partial class area_ruin_space_ancientstation_charlie_engie : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:284
     public area_ruin_space_ancientstation_charlie_engie()
     {
-        name = "Charlie Station Engineering";
+        name = Tt.area_ruin_space_ancientstation_charlie_engie.Text;
         icon_state = "os_charlie_engine";
         ambience_index = "engi";
     }
@@ -2431,7 +2432,7 @@ public partial class area_ruin_space_ancientstation_charlie_bridge : area_ruin_s
     // tg: code/game/area/areas/ruins/space.dm:289
     public area_ruin_space_ancientstation_charlie_bridge()
     {
-        name = "Charlie Station Command";
+        name = Tt.area_ruin_space_ancientstation_charlie_bridge.Text;
         icon_state = "os_charlie_bridge";
     }
 }
@@ -2443,7 +2444,7 @@ public partial class area_ruin_space_ancientstation_charlie_hydro : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:293
     public area_ruin_space_ancientstation_charlie_hydro()
     {
-        name = "Charlie Station Hydroponics";
+        name = Tt.area_ruin_space_ancientstation_charlie_hydro.Text;
         icon_state = "os_charlie_hydro";
     }
 }
@@ -2455,7 +2456,7 @@ public partial class area_ruin_space_ancientstation_charlie_kitchen : area_ruin_
     // tg: code/game/area/areas/ruins/space.dm:297
     public area_ruin_space_ancientstation_charlie_kitchen()
     {
-        name = Dm.text("\\improper Charlie Station Kitchen");
+        name = Tt.area_ruin_space_ancientstation_charlie_kitchen.Text;
         icon_state = "os_charlie_kitchen";
     }
 }
@@ -2467,7 +2468,7 @@ public partial class area_ruin_space_ancientstation_charlie_sec : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:301
     public area_ruin_space_ancientstation_charlie_sec()
     {
-        name = "Charlie Station Security";
+        name = Tt.area_ruin_space_ancientstation_charlie_sec.Text;
         icon_state = "os_charlie_sec";
     }
 }
@@ -2479,7 +2480,7 @@ public partial class area_ruin_space_ancientstation_charlie_dorms : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:305
     public area_ruin_space_ancientstation_charlie_dorms()
     {
-        name = "Charlie Station Dorms";
+        name = Tt.area_ruin_space_ancientstation_charlie_dorms.Text;
         icon_state = "os_charlie_dorms";
     }
 }
@@ -2491,7 +2492,7 @@ public partial class area_ruin_space_ancientstation_charlie_storage : area_ruin_
     // tg: code/game/area/areas/ruins/space.dm:317
     public area_ruin_space_ancientstation_charlie_storage()
     {
-        name = "Charlie Station Storage";
+        name = Tt.area_ruin_space_ancientstation_charlie_storage.Text;
         icon_state = "os_charlie_storage";
     }
 }
@@ -2514,7 +2515,7 @@ public partial class area_ruin_space_ancientstation_delta_hall : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:324
     public area_ruin_space_ancientstation_delta_hall()
     {
-        name = "Delta Station Main Corridor";
+        name = Tt.area_ruin_space_ancientstation_delta_hall.Text;
         icon_state = "os_delta_hall";
     }
 }
@@ -2526,7 +2527,7 @@ public partial class area_ruin_space_ancientstation_delta_proto : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:328
     public area_ruin_space_ancientstation_delta_proto()
     {
-        name = Dm.text("\\improper Delta Station Prototype Lab");
+        name = Tt.area_ruin_space_ancientstation_delta_proto.Text;
         icon_state = "os_delta_protolab";
     }
 }
@@ -2538,7 +2539,7 @@ public partial class area_ruin_space_ancientstation_delta_rnd : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:332
     public area_ruin_space_ancientstation_delta_rnd()
     {
-        name = "Delta Station Research and Development";
+        name = Tt.area_ruin_space_ancientstation_delta_rnd.Text;
         icon_state = "os_delta_rnd";
     }
 }
@@ -2550,7 +2551,7 @@ public partial class area_ruin_space_ancientstation_delta_ai : area_ruin_space_a
     // tg: code/game/area/areas/ruins/space.dm:336
     public area_ruin_space_ancientstation_delta_ai()
     {
-        name = Dm.text("\\improper Delta Station AI Core");
+        name = Tt.area_ruin_space_ancientstation_delta_ai.Text;
         icon_state = "os_delta_ai";
     }
 
@@ -2569,7 +2570,7 @@ public partial class area_ruin_space_ancientstation_delta_storage : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:341
     public area_ruin_space_ancientstation_delta_storage()
     {
-        name = Dm.text("\\improper Delta Station Storage");
+        name = Tt.area_ruin_space_ancientstation_delta_storage.Text;
         icon_state = "os_delta_storage";
     }
 }
@@ -2581,7 +2582,7 @@ public partial class area_ruin_space_ancientstation_delta_biolab : area_ruin_spa
     // tg: code/game/area/areas/ruins/space.dm:345
     public area_ruin_space_ancientstation_delta_biolab()
     {
-        name = "Delta Station Biolab";
+        name = Tt.area_ruin_space_ancientstation_delta_biolab.Text;
         icon_state = "os_delta_biolab";
     }
 }
@@ -2593,7 +2594,7 @@ public partial class area_ruin_space_ks13 : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:351
     public area_ruin_space_ks13()
     {
-        name = Dm.text("\\improper Derelict Station 13");
+        name = Tt.area_ruin_space_ks13.Text;
         icon_state = "ks13";
     }
 }
@@ -2609,7 +2610,7 @@ public partial class area_ruin_space_ks13_hallway_central : area_ruin_space_ks13
     // tg: code/game/area/areas/ruins/space.dm:358
     public area_ruin_space_ks13_hallway_central()
     {
-        name = Dm.text("\\improper Derelict Central Hallway");
+        name = Tt.area_ruin_space_ks13_hallway_central.Text;
         icon_state = "ks13_cent_hall";
     }
 }
@@ -2621,7 +2622,7 @@ public partial class area_ruin_space_ks13_hallway_aft : area_ruin_space_ks13_hal
     // tg: code/game/area/areas/ruins/space.dm:362
     public area_ruin_space_ks13_hallway_aft()
     {
-        name = Dm.text("\\improper Derelict Aft Hallway");
+        name = Tt.area_ruin_space_ks13_hallway_aft.Text;
         icon_state = "ks13_aft_hall";
     }
 }
@@ -2633,7 +2634,7 @@ public partial class area_ruin_space_ks13_hallway_starboard_bow : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:366
     public area_ruin_space_ks13_hallway_starboard_bow()
     {
-        name = Dm.text("\\improper Derelict Starboard Bow Hallway");
+        name = Tt.area_ruin_space_ks13_hallway_starboard_bow.Text;
         icon_state = "ks13_sb_bow_hall";
     }
 }
@@ -2649,7 +2650,7 @@ public partial class area_ruin_space_ks13_engineering_supermatter : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:373
     public area_ruin_space_ks13_engineering_supermatter()
     {
-        name = Dm.text("\\improper Derelict Supermatter Engine");
+        name = Tt.area_ruin_space_ks13_engineering_supermatter.Text;
         icon_state = "ks13_supermatter";
     }
 }
@@ -2661,7 +2662,7 @@ public partial class area_ruin_space_ks13_engineering_atmos : area_ruin_space_ks
     // tg: code/game/area/areas/ruins/space.dm:377
     public area_ruin_space_ks13_engineering_atmos()
     {
-        name = Dm.text("\\improper Derelict Atmospherics");
+        name = Tt.area_ruin_space_ks13_engineering_atmos.Text;
         icon_state = "ks13_atmos";
     }
 }
@@ -2673,7 +2674,7 @@ public partial class area_ruin_space_ks13_engineering_secure_storage : area_ruin
     // tg: code/game/area/areas/ruins/space.dm:381
     public area_ruin_space_ks13_engineering_secure_storage()
     {
-        name = Dm.text("\\improper Derelict Secure Storage");
+        name = Tt.area_ruin_space_ks13_engineering_secure_storage.Text;
         icon_state = "ks13_secure_storage";
     }
 }
@@ -2685,7 +2686,7 @@ public partial class area_ruin_space_ks13_engineering_tech_storage : area_ruin_s
     // tg: code/game/area/areas/ruins/space.dm:385
     public area_ruin_space_ks13_engineering_tech_storage()
     {
-        name = Dm.text("\\improper Derelict Tech Storage");
+        name = Tt.area_ruin_space_ks13_engineering_tech_storage.Text;
         icon_state = "ks13_tech_storage";
     }
 }
@@ -2697,7 +2698,7 @@ public partial class area_ruin_space_ks13_engineering_aux_storage : area_ruin_sp
     // tg: code/game/area/areas/ruins/space.dm:389
     public area_ruin_space_ks13_engineering_aux_storage()
     {
-        name = Dm.text("\\improper Derelict Aux Storage");
+        name = Tt.area_ruin_space_ks13_engineering_aux_storage.Text;
         icon_state = "ks13_aux_storage";
     }
 }
@@ -2709,7 +2710,7 @@ public partial class area_ruin_space_ks13_engineering_grav_gen : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:393
     public area_ruin_space_ks13_engineering_grav_gen()
     {
-        name = Dm.text("\\improper Derelict Gravity Generator");
+        name = Tt.area_ruin_space_ks13_engineering_grav_gen.Text;
         icon_state = "ks13_grav_gen";
     }
 }
@@ -2721,7 +2722,7 @@ public partial class area_ruin_space_ks13_engineering_sb_bow_solars_control : ar
     // tg: code/game/area/areas/ruins/space.dm:397
     public area_ruin_space_ks13_engineering_sb_bow_solars_control()
     {
-        name = Dm.text("\\improper Derelict Starboard Bow Solars Control Room");
+        name = Tt.area_ruin_space_ks13_engineering_sb_bow_solars_control.Text;
         icon_state = "ks13_sb_bow_solars_control";
     }
 }
@@ -2733,7 +2734,7 @@ public partial class area_ruin_space_ks13_engineering_aft_solars_control : area_
     // tg: code/game/area/areas/ruins/space.dm:401
     public area_ruin_space_ks13_engineering_aft_solars_control()
     {
-        name = Dm.text("\\improper Derelict Aft Solars Control Room");
+        name = Tt.area_ruin_space_ks13_engineering_aft_solars_control.Text;
         icon_state = "ks13_aft_solars_control";
     }
 }
@@ -2749,7 +2750,7 @@ public partial class area_ruin_space_ks13_medical_morgue : area_ruin_space_ks13_
     // tg: code/game/area/areas/ruins/space.dm:408
     public area_ruin_space_ks13_medical_morgue()
     {
-        name = Dm.text("\\improper Derelict Morgue");
+        name = Tt.area_ruin_space_ks13_medical_morgue.Text;
         icon_state = "ks13_morgue";
     }
 }
@@ -2761,7 +2762,7 @@ public partial class area_ruin_space_ks13_medical_medbay : area_ruin_space_ks13_
     // tg: code/game/area/areas/ruins/space.dm:412
     public area_ruin_space_ks13_medical_medbay()
     {
-        name = Dm.text("\\improper Derelict Medbay");
+        name = Tt.area_ruin_space_ks13_medical_medbay.Text;
         icon_state = "ks13_med";
     }
 }
@@ -2777,7 +2778,7 @@ public partial class area_ruin_space_ks13_service_kitchen : area_ruin_space_ks13
     // tg: code/game/area/areas/ruins/space.dm:419
     public area_ruin_space_ks13_service_kitchen()
     {
-        name = Dm.text("\\improper Derelict Kitchen");
+        name = Tt.area_ruin_space_ks13_service_kitchen.Text;
         icon_state = "ks13_kitchen";
     }
 }
@@ -2789,7 +2790,7 @@ public partial class area_ruin_space_ks13_service_bar : area_ruin_space_ks13_ser
     // tg: code/game/area/areas/ruins/space.dm:423
     public area_ruin_space_ks13_service_bar()
     {
-        name = Dm.text("\\improper Derelict Bar");
+        name = Tt.area_ruin_space_ks13_service_bar.Text;
         icon_state = "ks13_bar";
     }
 }
@@ -2801,7 +2802,7 @@ public partial class area_ruin_space_ks13_service_chapel : area_ruin_space_ks13_
     // tg: code/game/area/areas/ruins/space.dm:427
     public area_ruin_space_ks13_service_chapel()
     {
-        name = Dm.text("\\improper Derelict Chapel");
+        name = Tt.area_ruin_space_ks13_service_chapel.Text;
         icon_state = "ks13_chapel";
     }
 }
@@ -2813,7 +2814,7 @@ public partial class area_ruin_space_ks13_service_chapel_office : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:431
     public area_ruin_space_ks13_service_chapel_office()
     {
-        name = Dm.text("\\improper Derelict Chapel Office");
+        name = Tt.area_ruin_space_ks13_service_chapel_office.Text;
         icon_state = "ks13_chapel_office";
     }
 }
@@ -2825,7 +2826,7 @@ public partial class area_ruin_space_ks13_service_cafe : area_ruin_space_ks13_se
     // tg: code/game/area/areas/ruins/space.dm:435
     public area_ruin_space_ks13_service_cafe()
     {
-        name = Dm.text("\\improper Derelict Cafe");
+        name = Tt.area_ruin_space_ks13_service_cafe.Text;
         icon_state = "ks13_cafe";
     }
 }
@@ -2837,7 +2838,7 @@ public partial class area_ruin_space_ks13_service_hydro : area_ruin_space_ks13_s
     // tg: code/game/area/areas/ruins/space.dm:439
     public area_ruin_space_ks13_service_hydro()
     {
-        name = Dm.text("\\improper Derelict Hydroponics");
+        name = Tt.area_ruin_space_ks13_service_hydro.Text;
         icon_state = "ks13_hydro";
     }
 }
@@ -2849,7 +2850,7 @@ public partial class area_ruin_space_ks13_service_jani : area_ruin_space_ks13_se
     // tg: code/game/area/areas/ruins/space.dm:443
     public area_ruin_space_ks13_service_jani()
     {
-        name = Dm.text("\\improper Derelict Janitor Closet");
+        name = Tt.area_ruin_space_ks13_service_jani.Text;
         icon_state = "ks13_jani";
     }
 }
@@ -2865,7 +2866,7 @@ public partial class area_ruin_space_ks13_science_rnd : area_ruin_space_ks13_sci
     // tg: code/game/area/areas/ruins/space.dm:450
     public area_ruin_space_ks13_science_rnd()
     {
-        name = Dm.text("\\improper Derelict Research and Development");
+        name = Tt.area_ruin_space_ks13_science_rnd.Text;
         icon_state = "ks13_sci";
     }
 }
@@ -2877,7 +2878,7 @@ public partial class area_ruin_space_ks13_science_genetics : area_ruin_space_ks1
     // tg: code/game/area/areas/ruins/space.dm:454
     public area_ruin_space_ks13_science_genetics()
     {
-        name = Dm.text("\\improper Derelict Genetics");
+        name = Tt.area_ruin_space_ks13_science_genetics.Text;
         icon_state = "ks13_gen";
     }
 }
@@ -2889,7 +2890,7 @@ public partial class area_ruin_space_ks13_science_ordnance : area_ruin_space_ks1
     // tg: code/game/area/areas/ruins/space.dm:458
     public area_ruin_space_ks13_science_ordnance()
     {
-        name = Dm.text("\\improper Derelict Ordnance Department");
+        name = Tt.area_ruin_space_ks13_science_ordnance.Text;
         icon_state = "ks13_ord";
     }
 }
@@ -2901,7 +2902,7 @@ public partial class area_ruin_space_ks13_science_ordnance_hall : area_ruin_spac
     // tg: code/game/area/areas/ruins/space.dm:462
     public area_ruin_space_ks13_science_ordnance_hall()
     {
-        name = Dm.text("\\improper Derelict Ordnance Hallway");
+        name = Tt.area_ruin_space_ks13_science_ordnance_hall.Text;
         icon_state = "ks13_ord_hall";
     }
 }
@@ -2917,7 +2918,7 @@ public partial class area_ruin_space_ks13_security_sec : area_ruin_space_ks13_se
     // tg: code/game/area/areas/ruins/space.dm:469
     public area_ruin_space_ks13_security_sec()
     {
-        name = Dm.text("\\improper Derelict Security");
+        name = Tt.area_ruin_space_ks13_security_sec.Text;
         icon_state = "ks13_sec";
     }
 }
@@ -2929,7 +2930,7 @@ public partial class area_ruin_space_ks13_security_cell : area_ruin_space_ks13_s
     // tg: code/game/area/areas/ruins/space.dm:473
     public area_ruin_space_ks13_security_cell()
     {
-        name = Dm.text("\\improper Derelict Security Cell");
+        name = Tt.area_ruin_space_ks13_security_cell.Text;
         icon_state = "ks13_sec_cell";
     }
 }
@@ -2941,7 +2942,7 @@ public partial class area_ruin_space_ks13_security_court : area_ruin_space_ks13_
     // tg: code/game/area/areas/ruins/space.dm:477
     public area_ruin_space_ks13_security_court()
     {
-        name = Dm.text("\\improper Derelict Courtroom");
+        name = Tt.area_ruin_space_ks13_security_court.Text;
         icon_state = "ks13_court";
     }
 }
@@ -2953,7 +2954,7 @@ public partial class area_ruin_space_ks13_security_court_hall : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:481
     public area_ruin_space_ks13_security_court_hall()
     {
-        name = Dm.text("\\improper Derelict Courtroom Hallway");
+        name = Tt.area_ruin_space_ks13_security_court_hall.Text;
         icon_state = "ks13_court_hall";
     }
 }
@@ -2969,7 +2970,7 @@ public partial class area_ruin_space_ks13_command_bridge : area_ruin_space_ks13_
     // tg: code/game/area/areas/ruins/space.dm:488
     public area_ruin_space_ks13_command_bridge()
     {
-        name = Dm.text("\\improper Derelict Bridge");
+        name = Tt.area_ruin_space_ks13_command_bridge.Text;
         icon_state = "ks13_bridge";
     }
 }
@@ -2981,7 +2982,7 @@ public partial class area_ruin_space_ks13_command_bridge_hall : area_ruin_space_
     // tg: code/game/area/areas/ruins/space.dm:492
     public area_ruin_space_ks13_command_bridge_hall()
     {
-        name = Dm.text("\\improper Derelict Bridge Hallway");
+        name = Tt.area_ruin_space_ks13_command_bridge_hall.Text;
         icon_state = "ks13_bridge_hall";
     }
 }
@@ -2993,7 +2994,7 @@ public partial class area_ruin_space_ks13_command_eva : area_ruin_space_ks13_com
     // tg: code/game/area/areas/ruins/space.dm:496
     public area_ruin_space_ks13_command_eva()
     {
-        name = Dm.text("\\improper Derelict E.V.A");
+        name = Tt.area_ruin_space_ks13_command_eva.Text;
         icon_state = "ks13_eva";
     }
 }
@@ -3009,7 +3010,7 @@ public partial class area_ruin_space_ks13_ai_vault : area_ruin_space_ks13_ai
     // tg: code/game/area/areas/ruins/space.dm:503
     public area_ruin_space_ks13_ai_vault()
     {
-        name = Dm.text("\\improper Derelict AI Vault");
+        name = Tt.area_ruin_space_ks13_ai_vault.Text;
         icon_state = "ks13_ai_vault";
     }
 }
@@ -3021,7 +3022,7 @@ public partial class area_ruin_space_ks13_ai_corridor : area_ruin_space_ks13_ai
     // tg: code/game/area/areas/ruins/space.dm:507
     public area_ruin_space_ks13_ai_corridor()
     {
-        name = Dm.text("\\improper Derelict AI Corridor");
+        name = Tt.area_ruin_space_ks13_ai_corridor.Text;
         icon_state = "ks13_ai_corridor";
     }
 }
@@ -3033,7 +3034,7 @@ public partial class area_ruin_space_ks13_tool_storage : area_ruin_space_ks13
     // tg: code/game/area/areas/ruins/space.dm:512
     public area_ruin_space_ks13_tool_storage()
     {
-        name = Dm.text("\\improper Derelict Tool Storage");
+        name = Tt.area_ruin_space_ks13_tool_storage.Text;
         icon_state = "ks13_tool_storage";
     }
 }
@@ -3045,7 +3046,7 @@ public partial class area_ruin_space_ks13_dorms : area_ruin_space_ks13
     // tg: code/game/area/areas/ruins/space.dm:516
     public area_ruin_space_ks13_dorms()
     {
-        name = Dm.text("\\improper Derelict Dorms");
+        name = Tt.area_ruin_space_ks13_dorms.Text;
         icon_state = "ks13_dorms";
     }
 }
@@ -3057,7 +3058,7 @@ public partial class area_ruin_space_djstation : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:530
     public area_ruin_space_djstation()
     {
-        name = Dm.text("\\improper Ruskie DJ Station");
+        name = Tt.area_ruin_space_djstation.Text;
         icon_state = "DJ";
         default_gravity = 1;
     }
@@ -3070,7 +3071,7 @@ public partial class area_ruin_space_djstation_solars : area_ruin_space_djstatio
     // tg: code/game/area/areas/ruins/space.dm:535
     public area_ruin_space_djstation_solars()
     {
-        name = Dm.text("\\improper DJ Station Solars");
+        name = Tt.area_ruin_space_djstation_solars.Text;
         icon_state = "DJ";
         area_flags = 0;
         default_gravity = 0;
@@ -3084,7 +3085,7 @@ public partial class area_ruin_space_djstation_service : area_ruin_space_djstati
     // tg: code/game/area/areas/ruins/space.dm:541
     public area_ruin_space_djstation_service()
     {
-        name = Dm.text("\\improper DJ Station Service");
+        name = Tt.area_ruin_space_djstation_service.Text;
         icon_state = "DJ";
         default_gravity = 1;
     }
@@ -3097,7 +3098,7 @@ public partial class area_ruin_space_abandoned_tele : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:548
     public area_ruin_space_abandoned_tele()
     {
-        name = Dm.text("\\improper Abandoned Teleporter");
+        name = Tt.area_ruin_space_abandoned_tele.Text;
     }
 
     // tg: code/game/area/areas/ruins/space.dm:549
@@ -3115,7 +3116,7 @@ public partial class area_ruin_space_tcommsat_oldaisat : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:554
     public area_ruin_space_tcommsat_oldaisat()
     {
-        name = Dm.text("\\improper Abandoned Satellite");
+        name = Tt.area_ruin_space_tcommsat_oldaisat.Text;
         airlock_wires = typeof(datum_wires_airlock_engineering);
     }
 
@@ -3134,7 +3135,7 @@ public partial class area_ruin_space_prison_shuttle : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:561
     public area_ruin_space_prison_shuttle()
     {
-        name = Dm.text("\\improper Crashed Prisoner Shuttle");
+        name = Tt.area_ruin_space_prison_shuttle.Text;
     }
 }
 
@@ -3145,7 +3146,7 @@ public partial class area_ruin_space_space_ghost_restaurant : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:610
     public area_ruin_space_space_ghost_restaurant()
     {
-        name = Dm.text("\\improper Space Ghost Restaurant");
+        name = Tt.area_ruin_space_space_ghost_restaurant.Text;
     }
 }
 
@@ -3156,7 +3157,7 @@ public partial class area_ruin_space_massdriverhub : area_ruin_space
     // tg: code/game/area/areas/ruins/space.dm:614
     public area_ruin_space_massdriverhub()
     {
-        name = Dm.text("\\improper Mass Driver Router");
+        name = Tt.area_ruin_space_massdriverhub.Text;
         always_unpowered = 0;
     }
 }
@@ -3168,7 +3169,7 @@ public partial class area_ruin_space_virtual_domain : area_ruin_space
     // tg: code/modules/bitrunning/areas.dm:51
     public area_ruin_space_virtual_domain()
     {
-        name = "Virtual Domain Unexplored Location";
+        name = Tt.area_ruin_space_virtual_domain.Text;
         icon = Dm.resource("icons/area/areas_station.dmi");
         icon_state = "bit_ruin";
         area_flags = 41480;
@@ -3183,7 +3184,7 @@ public partial class area_ruin_space_nt_commsbuoy : area_ruin_space
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:39
     public area_ruin_space_nt_commsbuoy()
     {
-        name = Dm.text("\\improper Nanotrasen Comms Buoy");
+        name = Tt.area_ruin_space_nt_commsbuoy.Text;
         sound_environment = 3;
         default_gravity = 0;
     }
@@ -3203,7 +3204,7 @@ public partial class area_ruin_space_meateor : area_ruin_space
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:2
     public area_ruin_space_meateor()
     {
-        name = Dm.text("\\improper Organic Asteroid");
+        name = Tt.area_ruin_space_meateor.Text;
         sound_environment = 3;
     }
 }
@@ -3215,7 +3216,7 @@ public partial class area_ruin_shoe_factory : area_ruin
     // tg: code/modules/mapfluff/ruins/shoe_factory.dm:2
     public area_ruin_shoe_factory()
     {
-        name = Dm.text("\\improper Shoe Factory");
+        name = Tt.area_ruin_shoe_factory.Text;
     }
 }
 
@@ -3226,7 +3227,7 @@ public partial class area_ruin_roroco : area_ruin
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:13
     public area_ruin_roroco()
     {
-        name = Dm.text("\\improper RoroCo Primary Hallway");
+        name = Tt.area_ruin_roroco.Text;
     }
 }
 
@@ -3237,7 +3238,7 @@ public partial class area_ruin_roroco_management : area_ruin_roroco
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:16
     public area_ruin_roroco_management()
     {
-        name = Dm.text("\\improper RoroCo Management Office");
+        name = Tt.area_ruin_roroco_management.Text;
     }
 }
 
@@ -3248,7 +3249,7 @@ public partial class area_ruin_roroco_packing : area_ruin_roroco
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:19
     public area_ruin_roroco_packing()
     {
-        name = Dm.text("\\improper RoroCo Packing Room");
+        name = Tt.area_ruin_roroco_packing.Text;
     }
 }
 
@@ -3259,7 +3260,7 @@ public partial class area_ruin_roroco_extraction : area_ruin_roroco
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:22
     public area_ruin_roroco_extraction()
     {
-        name = Dm.text("\\improper RoroCo Product Extraction");
+        name = Tt.area_ruin_roroco_extraction.Text;
     }
 }
 
@@ -3270,7 +3271,7 @@ public partial class area_ruin_roroco_harvesting : area_ruin_roroco
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:25
     public area_ruin_roroco_harvesting()
     {
-        name = Dm.text("\\improper RoroCo Harvesting Room");
+        name = Tt.area_ruin_roroco_harvesting.Text;
     }
 }
 
@@ -3281,7 +3282,7 @@ public partial class area_ruin_roroco_maintenance : area_ruin_roroco
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:28
     public area_ruin_roroco_maintenance()
     {
-        name = Dm.text("\\improper RoroCo Maintenance Hallway");
+        name = Tt.area_ruin_roroco_maintenance.Text;
     }
 }
 
@@ -3292,6 +3293,6 @@ public partial class area_ruin_roroco_janitor : area_ruin_roroco
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:31
     public area_ruin_roroco_janitor()
     {
-        name = Dm.text("\\improper RoroCo Janitor's Closet");
+        name = Tt.area_ruin_roroco_janitor.Text;
     }
 }

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_sign;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,8 +50,8 @@ public partial class obj_structure_sign_plaques_kiddie : obj_structure_sign_plaq
     // tg: code/game/objects/structures/plaques/static_plaques.dm:150
     public obj_structure_sign_plaques_kiddie()
     {
-        name = Dm.text("\\improper AI developers plaque");
-        desc = "Next to the extremely long list of names and job titles, there is a drawing of a little child. The child appears to be disabled. Beneath the image, someone has scratched the word \"PACKETS\".";
+        name = Tt.obj_structure_sign_plaques_kiddie.Text;
+        desc = Tt.obj_structure_sign_plaques_kiddie__desc.Text;
         icon_state = "kiddieplaque";
     }
 }
@@ -62,8 +63,8 @@ public partial class obj_structure_sign_plaques_kiddie_devils_tooth : obj_struct
     // tg: code/game/objects/structures/plaques/static_plaques.dm:155
     public obj_structure_sign_plaques_kiddie_devils_tooth()
     {
-        name = Dm.text("\\improper Devil's Tooth Plaque");
-        desc = "A plaque commemorating the fallen souls who had to die tunneling out this segment of the frozen ice planet that surrounds it. It's named \"Devil's Tooth\" because those who laid down their life here surely thought they were in hell.";
+        name = Tt.obj_structure_sign_plaques_kiddie_devils_tooth.Text;
+        desc = Tt.obj_structure_sign_plaques_kiddie_devils_tooth__desc.Text;
     }
 }
 
@@ -74,8 +75,8 @@ public partial class obj_structure_sign_plaques_kiddie_badger : obj_structure_si
     // tg: code/game/objects/structures/plaques/static_plaques.dm:159
     public obj_structure_sign_plaques_kiddie_badger()
     {
-        name = Dm.text("\\improper Remembrance Plaque");
-        desc = "A plaque commemorating the fallen, may they rest in peace, forever asleep amongst the stars. Someone has drawn a picture of a crying badger at the bottom.";
+        name = Tt.obj_structure_sign_plaques_kiddie_badger.Text;
+        desc = Tt.obj_structure_sign_plaques_kiddie_badger__desc.Text;
     }
 }
 
@@ -86,8 +87,8 @@ public partial class obj_structure_sign_plaques_kiddie_library : obj_structure_s
     // tg: code/game/objects/structures/plaques/static_plaques.dm:163
     public obj_structure_sign_plaques_kiddie_library()
     {
-        name = Dm.text("\\improper Library Rules Sign");
-        desc = "A long list of rules to be followed when in the library, extolling the virtues of being quiet at all times and threatening those who would dare eat hot food inside.";
+        name = Tt.obj_structure_sign_plaques_kiddie_library.Text;
+        desc = Tt.obj_structure_sign_plaques_kiddie_library__desc.Text;
     }
 }
 
@@ -98,8 +99,8 @@ public partial class obj_structure_sign_plaques_kiddie_perfect_man : obj_structu
     // tg: code/game/objects/structures/plaques/static_plaques.dm:167
     public obj_structure_sign_plaques_kiddie_perfect_man()
     {
-        name = Dm.text("\\improper 'Perfect Man' sign");
-        desc = "A guide to the exhibit, explaining how recent developments in mindshield implant and cloning technologies by Nanotrasen Corporation have led to the development and the effective immortality of the 'perfect man', the loyal Nanotrasen Employee.";
+        name = Tt.obj_structure_sign_plaques_kiddie_perfect_man.Text;
+        desc = Tt.obj_structure_sign_plaques_kiddie_perfect_man__desc.Text;
     }
 }
 
@@ -110,8 +111,8 @@ public partial class obj_structure_sign_plaques_kiddie_perfect_drone : obj_struc
     // tg: code/game/objects/structures/plaques/static_plaques.dm:171
     public obj_structure_sign_plaques_kiddie_perfect_drone()
     {
-        name = Dm.text("\\improper 'Perfect Drone' sign");
-        desc = "A guide to the drone shell dispenser, detailing the constructive and destructive applications of modern repair drones, as well as the development of the incorruptible cyborg servants of tomorrow, available today.";
+        name = Tt.obj_structure_sign_plaques_kiddie_perfect_drone.Text;
+        desc = Tt.obj_structure_sign_plaques_kiddie_perfect_drone__desc.Text;
     }
 }
 
@@ -122,8 +123,8 @@ public partial class obj_structure_sign_plaques_kiddie_gameoflife : obj_structur
     // tg: code/game/objects/structures/plaques/static_plaques.dm:175
     public obj_structure_sign_plaques_kiddie_gameoflife()
     {
-        name = Dm.text("\\improper Conway's The Game Of Life plaque");
-        desc = "A plaque detailing the historical significance of The Game Of Life in the field of computer science, and that the mural underfoot is a representation of the game in action.";
+        name = Tt.obj_structure_sign_plaques_kiddie_gameoflife.Text;
+        desc = Tt.obj_structure_sign_plaques_kiddie_gameoflife__desc.Text;
     }
 }
 
@@ -135,8 +136,8 @@ public partial class obj_structure_sign_blank : obj_structure_sign
     public obj_structure_sign_blank()
     {
         icon_state = "backing";
-        name = "sign backing";
-        desc = "A plastic sign backing, use a pen to change the decal. It can be detached from the wall with a wrench.";
+        name = Tt.obj_structure_sign_blank.Text;
+        desc = Tt.obj_structure_sign_blank__desc.Text;
         is_editable = 1;
         sign_change_name = "Blank Sign";
     }
@@ -150,8 +151,8 @@ public partial class obj_structure_sign_eyechart
     public obj_structure_sign_eyechart()
     {
         icon_state = "eyechart";
-        name = "eye chart";
-        desc = "A poster with a series of colored bars and letters of different sizes, used to test color vision and blindness - I mean, visual acuity.";
+        name = Tt.obj_structure_sign_eyechart.Text;
+        desc = Tt.obj_structure_sign_eyechart__desc.Text;
         is_editable = 1;
     }
 }
@@ -222,8 +223,8 @@ public partial class obj_structure_sign_flag : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_flags.dm:2
     public obj_structure_sign_flag()
     {
-        name = "flag of the IT Division";
-        desc = "The flag of the Nanotrasen IT Division. Bears a symbol that only makes sense to those that understand.";
+        name = Tt.obj_structure_sign_flag.Text;
+        desc = Tt.obj_structure_sign_flag__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flags.dmi");
         icon_state = "flag_coder";
     }
@@ -236,8 +237,8 @@ public partial class obj_structure_sign_flag_nanotrasen : obj_structure_sign_fla
     // tg: code/game/objects/structures/signs/signs_flags.dm:8
     public obj_structure_sign_flag_nanotrasen()
     {
-        name = "flag of Nanotrasen";
-        desc = "The official corporate flag of Nanotrasen. Mostly flown as a ceremonial piece, or to mark land on a new frontier.";
+        name = Tt.obj_structure_sign_flag_nanotrasen.Text;
+        desc = Tt.obj_structure_sign_flag_nanotrasen__desc.Text;
         icon_state = "flag_nt";
     }
 }
@@ -308,8 +309,8 @@ public partial class obj_structure_sign_flag_ssc : obj_structure_sign_flag
     // tg: code/game/objects/structures/signs/signs_flags.dm:15
     public obj_structure_sign_flag_ssc()
     {
-        name = "flag of the Spinward Stellar Coalition";
-        desc = "The flag of the Independent Coalition of the Spinward Sector. The colours represent panslavism, and the three stars represent the three central systems of the SSC.";
+        name = Tt.obj_structure_sign_flag_ssc.Text;
+        desc = Tt.obj_structure_sign_flag_ssc__desc.Text;
         icon_state = "flag_ssc";
     }
 }
@@ -380,8 +381,8 @@ public partial class obj_structure_sign_flag_terragov : obj_structure_sign_flag
     // tg: code/game/objects/structures/signs/signs_flags.dm:22
     public obj_structure_sign_flag_terragov()
     {
-        name = "flag of TerraGov";
-        desc = "The flag of TerraGov. It's a symbol of humanity no matter where they go, or how much they wish it wasn't.";
+        name = Tt.obj_structure_sign_flag_terragov.Text;
+        desc = Tt.obj_structure_sign_flag_terragov__desc.Text;
         icon_state = "flag_terragov";
     }
 }
@@ -452,8 +453,8 @@ public partial class obj_structure_sign_flag_tizira : obj_structure_sign_flag
     // tg: code/game/objects/structures/signs/signs_flags.dm:29
     public obj_structure_sign_flag_tizira()
     {
-        name = "flag of the Tiziran Empire";
-        desc = "The flag of the Great Empire of Tizira. Depending on who you ask, it represents strength or being stuck in the past.";
+        name = Tt.obj_structure_sign_flag_tizira.Text;
+        desc = Tt.obj_structure_sign_flag_tizira__desc.Text;
         icon_state = "flag_tizira";
     }
 }
@@ -524,8 +525,8 @@ public partial class obj_structure_sign_flag_mothic : obj_structure_sign_flag
     // tg: code/game/objects/structures/signs/signs_flags.dm:36
     public obj_structure_sign_flag_mothic()
     {
-        name = "flag of the Grand Nomad Fleet";
-        desc = "The flag of the Mothic Grand Nomad Fleet. A classic naval ensign, its use has superseded the old national flag which can be seen in its canton.";
+        name = Tt.obj_structure_sign_flag_mothic.Text;
+        desc = Tt.obj_structure_sign_flag_mothic__desc.Text;
         icon_state = "flag_mothic";
     }
 }
@@ -596,8 +597,8 @@ public partial class obj_structure_sign_flag_mars : obj_structure_sign_flag
     // tg: code/game/objects/structures/signs/signs_flags.dm:43
     public obj_structure_sign_flag_mars()
     {
-        name = "flag of the Martian Republic";
-        desc = "The flag of Mars. Originally a revolutionary flag during the Martian Rebellions, it has since been adopted as the official flag of the planet, as a reminder of how Mars fought for representation and democracy.";
+        name = Tt.obj_structure_sign_flag_mars.Text;
+        desc = Tt.obj_structure_sign_flag_mars__desc.Text;
         icon_state = "flag_mars";
     }
 }
@@ -668,8 +669,8 @@ public partial class obj_structure_sign_clock
     // tg: code/game/objects/structures/signs/signs_interactive.dm:2
     public obj_structure_sign_clock()
     {
-        name = "wall clock";
-        desc = "It's your run-of-the-mill wall clock showing both the local Nanotrasen Standard Time and the galactic Treaty Coordinated Time. Perfect for staring at instead of working.";
+        name = Tt.obj_structure_sign_clock.Text;
+        desc = Tt.obj_structure_sign_clock__desc.Text;
         icon_state = "clock";
     }
 }
@@ -740,8 +741,8 @@ public partial class obj_structure_sign_calendar
     // tg: code/game/objects/structures/signs/signs_interactive.dm:15
     public obj_structure_sign_calendar()
     {
-        name = "wall calendar";
-        desc = "It's an old-school wall calendar. Sure, it might be obsolete with modern technology, but it's still hard to imagine an office without one.";
+        name = Tt.obj_structure_sign_calendar.Text;
+        desc = Tt.obj_structure_sign_calendar__desc.Text;
         icon_state = "calendar";
     }
 }
@@ -812,8 +813,8 @@ public partial class obj_structure_sign_map : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_maps.dm:4
     public obj_structure_sign_map()
     {
-        name = "station map";
-        desc = "A navigational chart of the station.";
+        name = Tt.obj_structure_sign_map.Text;
+        desc = Tt.obj_structure_sign_map__desc.Text;
         max_integrity = 500;
     }
 }
@@ -826,7 +827,7 @@ public partial class obj_structure_sign_map_left : obj_structure_sign_map
     public obj_structure_sign_map_left()
     {
         icon_state = "map-left";
-        desc = "A navigational chart of the decommissioned Spinward Sector Station SS-02: 'Box' Class Outpost.";
+        desc = Tt.obj_structure_sign_map_left__desc.Text;
     }
 }
 
@@ -838,7 +839,7 @@ public partial class obj_structure_sign_map_right : obj_structure_sign_map
     public obj_structure_sign_map_right()
     {
         icon_state = "map-right";
-        desc = "A navigational chart of the decommissioned Spinward Sector Station SS-02: 'Box' Class Outpost.";
+        desc = Tt.obj_structure_sign_map_right__desc.Text;
     }
 }
 
@@ -849,7 +850,7 @@ public partial class obj_structure_sign_map_meta : obj_structure_sign_map
     // tg: code/game/objects/structures/signs/signs_maps.dm:17
     public obj_structure_sign_map_meta()
     {
-        desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
+        desc = Tt.obj_structure_sign_map_meta__desc.Text;
     }
 }
 
@@ -893,9 +894,9 @@ public partial class obj_structure_sign_gym : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_misc.dm:2
     public obj_structure_sign_gym()
     {
-        name = Dm.text("\\improper Gym Encouragement Sign");
+        name = Tt.obj_structure_sign_gym.Text;
         sign_change_name = "gym_left";
-        desc = "A sign of a hulking green man encouraging you to 'Unleash Your Inner Hulk'.";
+        desc = Tt.obj_structure_sign_gym__desc.Text;
         icon_state = "gym-left";
     }
 }
@@ -940,9 +941,9 @@ public partial class obj_structure_sign_xenobio_guide : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_misc.dm:17
     public obj_structure_sign_xenobio_guide()
     {
-        name = Dm.text("\\improper Slime genealogy sign");
+        name = Tt.obj_structure_sign_xenobio_guide.Text;
         sign_change_name = "Xenobiology guide";
-        desc = "A sign depicting how the slime colors change with mutations, and the grey slime in the root.";
+        desc = Tt.obj_structure_sign_xenobio_guide__desc.Text;
         icon_state = "xenobio-guide";
         is_editable = 1;
     }
@@ -1014,10 +1015,10 @@ public partial class obj_structure_sign_chalkboard_menu : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_misc.dm:24
     public obj_structure_sign_chalkboard_menu()
     {
-        name = "chalkboard coffee menu";
+        name = Tt.obj_structure_sign_chalkboard_menu.Text;
         icon_state = "chalkboard_menu";
         icon = Dm.resource("icons/obj/machines/barsigns.dmi");
-        desc = "85cr for a iced lactose-free caramel frappe?! Who buys that?!";
+        desc = Tt.obj_structure_sign_chalkboard_menu__desc.Text;
     }
 }
 
@@ -1032,7 +1033,7 @@ public partial class obj_structure_sign_tram_plate
     // tg: code/game/objects/structures/signs/signs_misc.dm:39
     public obj_structure_sign_tram_plate()
     {
-        name = "tram information plate";
+        name = Tt.obj_structure_sign_tram_plate.Text;
         sign_change_name = "Information - Tram Statistics";
         icon_state = "tram_plate";
         max_integrity = 150;
@@ -1107,9 +1108,9 @@ public partial class obj_structure_sign_nanotrasen : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_misc.dm:114
     public obj_structure_sign_nanotrasen()
     {
-        name = Dm.text("\\improper Nanotrasen logo sign");
+        name = Tt.obj_structure_sign_nanotrasen.Text;
         sign_change_name = "Corporate Logo - Nanotrasen";
-        desc = "A sign with the Nanotrasen logo on it. Glory to Nanotrasen!";
+        desc = Tt.obj_structure_sign_nanotrasen__desc.Text;
         icon_state = "nanotrasen";
         is_editable = 1;
     }
@@ -1181,8 +1182,8 @@ public partial class obj_structure_sign_logo : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_misc.dm:123
     public obj_structure_sign_logo()
     {
-        name = Dm.text("\\improper Nanotrasen logo sign");
-        desc = "The Nanotrasen corporate logo.";
+        name = Tt.obj_structure_sign_logo.Text;
+        desc = Tt.obj_structure_sign_logo__desc.Text;
         icon_state = "nanotrasen_sign1";
         buildable_sign = 0;
     }
@@ -1201,8 +1202,8 @@ public partial class obj_structure_sign_painting
     // tg: code/modules/art/paintings.dm:556
     public obj_structure_sign_painting()
     {
-        name = "Painting";
-        desc = "Art or \"Art\"? You decide.";
+        name = Tt.obj_structure_sign_painting.Text;
+        desc = Tt.obj_structure_sign_painting__desc.Text;
         icon = Dm.resource("icons/obj/signs.dmi");
         icon_state = "frame-empty";
         base_icon_state = "frame";
@@ -1230,8 +1231,8 @@ public partial class obj_structure_sign_painting_eldritch
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:13
     public obj_structure_sign_painting_eldritch()
     {
-        name = "The Blank Canvas: A Study in Default Subtypes";
-        desc = "An impossible painting made of impossible paint. It should not exist in this reality.";
+        name = Tt.obj_structure_sign_painting_eldritch.Text;
+        desc = Tt.obj_structure_sign_painting_eldritch__desc.Text;
         icon = Dm.resource("icons/obj/signs.dmi");
         icon_state = "eldritch_painting_debug";
         resistance_flags = 4;
@@ -1255,8 +1256,8 @@ public partial class obj_structure_sign_painting_eldritch_weeping
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:89
     public obj_structure_sign_painting_eldritch_weeping()
     {
-        name = Dm.text("\\improper The Sister and He Who Wept");
-        desc = "A beautiful painting depicting a fair lady sitting beside Him. He weeps. You will see him again. Removable with wirecutters.";
+        name = Tt.obj_structure_sign_painting_eldritch_weeping.Text;
+        desc = Tt.obj_structure_sign_painting_eldritch_weeping__desc.Text;
         icon_state = "eldritch_painting_weeping";
         applied_status_effect = typeof(datum_status_effect_eldritch_painting_weeping);
         text_to_display = "Such beauty! Such sorrow!";
@@ -1270,8 +1271,8 @@ public partial class obj_structure_sign_painting_eldritch_desire
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:114
     public obj_structure_sign_painting_eldritch_desire()
     {
-        name = Dm.text("\\improper The Feast of Desire");
-        desc = "A painting of an elaborate feast. Despite being made entirely of rotting meat and decaying organs, the food looks very appetising. Removable with wirecutters.";
+        name = Tt.obj_structure_sign_painting_eldritch_desire.Text;
+        desc = Tt.obj_structure_sign_painting_eldritch_desire__desc.Text;
         icon_state = "eldritch_painting_desire";
         applied_status_effect = typeof(datum_status_effect_eldritch_painting_desire);
         text_to_display = "Just looking at this painting makes me hungry...";
@@ -1288,8 +1289,8 @@ public partial class obj_structure_sign_painting_eldritch_vines
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:162
     public obj_structure_sign_painting_eldritch_vines()
     {
-        name = Dm.text("\\improper Great Chaparral Over Rolling Hills");
-        desc = "A painting depicting a massive thicket. This painting teems with life, and seems to strain against its frame. Removable with wirecutters.";
+        name = Tt.obj_structure_sign_painting_eldritch_vines.Text;
+        desc = Tt.obj_structure_sign_painting_eldritch_vines__desc.Text;
         icon_state = "eldritch_painting_vines";
         applied_status_effect = null;
     }
@@ -1312,8 +1313,8 @@ public partial class obj_structure_sign_painting_eldritch_beauty
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:207
     public obj_structure_sign_painting_eldritch_beauty()
     {
-        name = Dm.text("\\improper Lady of the Gate");
-        desc = "A painting of an otherworldly being. Its thin, porcelain-coloured skin is stretched tight over its strange bone structure. It has an odd beauty. Removable with wirecutters.";
+        name = Tt.obj_structure_sign_painting_eldritch_beauty.Text;
+        desc = Tt.obj_structure_sign_painting_eldritch_beauty__desc.Text;
         icon_state = "eldritch_painting_beauty";
         applied_status_effect = typeof(datum_status_effect_eldritch_painting_beauty);
         text_to_display = "A beacon of purity, the real world seems so mundane and imperfect in comparison...";
@@ -1334,8 +1335,8 @@ public partial class obj_structure_sign_painting_eldritch_rust
     // tg: code/modules/antagonists/heretic/items/eldritch_painting.dm:237
     public obj_structure_sign_painting_eldritch_rust()
     {
-        name = Dm.text("\\improper Master of the Rusted Mountain");
-        desc = "A painting of a strange being climbing a rust-coloured mountain. The brushwork is unnatural and unnerving. Removable with wirecutters.";
+        name = Tt.obj_structure_sign_painting_eldritch_rust.Text;
+        desc = Tt.obj_structure_sign_painting_eldritch_rust__desc.Text;
         icon_state = "eldritch_painting_rust";
         applied_status_effect = typeof(datum_status_effect_eldritch_painting_rusting);
         text_to_display = "The rust decays. The master climbs. It calls. You answer...";
@@ -1369,8 +1370,8 @@ public partial class obj_structure_sign_painting_large_library : obj_structure_s
     // tg: code/modules/art/paintings.dm:901
     public obj_structure_sign_painting_large_library()
     {
-        name = Dm.text("\\improper Large Painting Exhibit mounting");
-        desc = "For the bulkier art pieces, hand-picked by the curator.";
+        name = Tt.obj_structure_sign_painting_large_library.Text;
+        desc = Tt.obj_structure_sign_painting_large_library__desc.Text;
         desc_with_canvas = "A curated, large piece of art (or \"art\"). Hopefully the price of the canvas was worth it.";
         persistence_id = "library_large";
     }
@@ -1383,8 +1384,8 @@ public partial class obj_structure_sign_painting_large_library_private : obj_str
     // tg: code/modules/art/paintings.dm:907
     public obj_structure_sign_painting_large_library_private()
     {
-        name = Dm.text("\\improper Private Painting Exhibit mounting");
-        desc = "For the privier and less tasteful compositions that oughtn't to be shown in a parlor nor to the masses.";
+        name = Tt.obj_structure_sign_painting_large_library_private.Text;
+        desc = Tt.obj_structure_sign_painting_large_library_private__desc.Text;
         desc_with_canvas = "A painting that oughn't to be shown to the less open-minded commoners.";
         persistence_id = "library_large_private";
     }
@@ -1397,8 +1398,8 @@ public partial class obj_structure_sign_painting_library : obj_structure_sign_pa
     // tg: code/modules/art/paintings.dm:883
     public obj_structure_sign_painting_library()
     {
-        name = Dm.text("\\improper Public Painting Exhibit mounting");
-        desc = "For art pieces hung by the public.";
+        name = Tt.obj_structure_sign_painting_library.Text;
+        desc = Tt.obj_structure_sign_painting_library__desc.Text;
         desc_with_canvas = "A piece of art (or \"art\"). Anyone could've hung it.";
         persistence_id = "library";
     }
@@ -1411,8 +1412,8 @@ public partial class obj_structure_sign_painting_library_secure : obj_structure_
     // tg: code/modules/art/paintings.dm:889
     public obj_structure_sign_painting_library_secure()
     {
-        name = Dm.text("\\improper Curated Painting Exhibit mounting");
-        desc = "For masterpieces hand-picked by the curator.";
+        name = Tt.obj_structure_sign_painting_library_secure.Text;
+        desc = Tt.obj_structure_sign_painting_library_secure__desc.Text;
         desc_with_canvas = "A masterpiece hand-picked by the curator, supposedly.";
         persistence_id = "library_secure";
     }
@@ -1425,8 +1426,8 @@ public partial class obj_structure_sign_painting_library_private : obj_structure
     // tg: code/modules/art/paintings.dm:895
     public obj_structure_sign_painting_library_private()
     {
-        name = Dm.text("\\improper Private Painting Exhibit mounting");
-        desc = "For art pieces deemed too subversive or too illegal to be shared outside of curators.";
+        name = Tt.obj_structure_sign_painting_library_private.Text;
+        desc = Tt.obj_structure_sign_painting_library_private__desc.Text;
         desc_with_canvas = "A painting hung away from lesser minds.";
         persistence_id = "library_private";
     }
@@ -1444,8 +1445,8 @@ public partial class obj_structure_sign_picture_frame
     // tg: code/modules/photography/photos/frame.dm:66
     public obj_structure_sign_picture_frame()
     {
-        name = "picture frame";
-        desc = "Every time you look it makes you laugh.";
+        name = Tt.obj_structure_sign_picture_frame.Text;
+        desc = Tt.obj_structure_sign_picture_frame__desc.Text;
         icon = Dm.resource("icons/obj/signs.dmi");
         icon_state = "frame-overlay";
         resistance_flags = 4;
@@ -1466,8 +1467,8 @@ public partial class obj_structure_sign_picture_frame_showroom : obj_structure_s
     // tg: code/modules/photography/photos/frame.dm:184
     public obj_structure_sign_picture_frame_showroom()
     {
-        name = "distinguished crew display";
-        desc = "A photo frame to commemorate crewmembers that distinguished themselves in the line of duty. WARNING: unauthorized tampering will be severely punished.";
+        name = Tt.obj_structure_sign_picture_frame_showroom.Text;
+        desc = Tt.obj_structure_sign_picture_frame_showroom__desc.Text;
         can_decon = 0;
     }
 }

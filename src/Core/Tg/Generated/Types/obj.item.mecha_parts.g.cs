@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_mecha_parts;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_mecha_parts
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:6
     public obj_item_mecha_parts()
     {
-        name = "mecha part";
+        name = Tt.obj_item_mecha_parts.Text;
         icon = Dm.resource("icons/mob/rideables/mech_construct.dmi");
         icon_state = "blank";
         abstract_type = typeof(obj_item_mecha_parts);
@@ -51,7 +52,7 @@ public partial class obj_item_mecha_parts_mecha_equipment
     // tg: code/modules/vehicles/mecha/equipment/mecha_equipment.dm:6
     public obj_item_mecha_parts_mecha_equipment()
     {
-        name = "mecha equipment";
+        name = Tt.obj_item_mecha_parts_mecha_equipment.Text;
         icon = Dm.resource("icons/obj/devices/mecha_equipment.dmi");
         abstract_type = typeof(obj_item_mecha_parts_mecha_equipment);
         icon_state = "mecha_equip";
@@ -80,8 +81,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_armor_armor_plate : ob
     // tg: code/datums/components/armor_plate.dm:133
     public obj_item_mecha_parts_mecha_equipment_armor_armor_plate()
     {
-        name = "abstract armor";
-        desc = "Report this to a coder if you see this!";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_armor_armor_plate.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_armor_armor_plate__desc.Text;
         detachable = 0;
     }
 }
@@ -93,8 +94,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_armor_anticcw_armor_bo
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:169
     public obj_item_mecha_parts_mecha_equipment_armor_anticcw_armor_booster()
     {
-        name = "exosuit impact cushion plates";
-        desc = "Boosts exosuit armor against melee attacks";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_armor_anticcw_armor_booster.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_armor_anticcw_armor_booster__desc.Text;
         icon_state = "mecha_abooster_ccw";
         armor_mod = typeof(datum_armor_mecha_equipment_ccw_boost);
     }
@@ -114,8 +115,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_armor_antiproj_armor_b
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:179
     public obj_item_mecha_parts_mecha_equipment_armor_antiproj_armor_booster()
     {
-        name = "exosuit projectile shielding";
-        desc = "Boosts exosuit armor against ranged kinetic and energy projectiles. Completely blocks taser shots.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_armor_antiproj_armor_booster.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_armor_antiproj_armor_booster__desc.Text;
         icon_state = "mecha_abooster_proj";
         armor_mod = typeof(datum_armor_mecha_equipment_ranged_boost);
     }
@@ -135,8 +136,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_bo
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:190
     public obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_booster()
     {
-        name = "exosuit ablative insulation";
-        desc = "Boosts exosuit armor against energy-based attacks. Also shields the exosuit's internal wiring from hostile EMP attacks. However, this may leave the exosuit slightly more vulnerable to kinetic blows due to taking up valuable hull cushioning.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_booster.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_booster__desc.Text;
         icon_state = "mecha_abooster_emp";
         armor_mod = typeof(datum_armor_mecha_equipment_energy_boost);
     }
@@ -156,8 +157,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_bo
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:211
     public obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_booster_clandestine()
     {
-        name = "exosuit hardened ablative insulation";
-        desc = "Boosts exosuit armor against energy-based attacks. Also shields the exosuit's internal wiring from hostile EMP attacks.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_booster_clandestine.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_armor_antiemp_armor_booster_clandestine__desc.Text;
         armor_mod = typeof(datum_armor_mecha_equipment_improved_energy_boost);
     }
 }
@@ -179,8 +180,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_air_tank
     // tg: code/modules/vehicles/mecha/equipment/tools/air_tank.dm:3
     public obj_item_mecha_parts_mecha_equipment_air_tank()
     {
-        name = "mounted air tank";
-        desc = "An internal air tank used to pressurize mech cabin, scrub CO2 and power RCS thrusters. Comes with a pump and a set of sensors.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_air_tank.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_air_tank__desc.Text;
         icon_state = "mecha_air_tank";
         equipment_slot = "mecha_utility";
         can_be_toggled = 1;
@@ -225,8 +226,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_mechmedbeam
     // tg: code/modules/vehicles/mecha/equipment/tools/medical_tools.dm:372
     public obj_item_mecha_parts_mecha_equipment_medical_mechmedbeam()
     {
-        name = "exosuit medical beamgun";
-        desc = "Equipment for medical exosuits. Generates a focused beam of medical nanites.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_medical_mechmedbeam.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_medical_mechmedbeam__desc.Text;
         icon_state = "mecha_medigun";
         energy_drain = 10;
         range = 3;
@@ -256,8 +257,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_syringe_gun
     // tg: code/modules/vehicles/mecha/equipment/tools/medical_tools.dm:209
     public obj_item_mecha_parts_mecha_equipment_medical_syringe_gun()
     {
-        name = "exosuit syringe gun";
-        desc = "Equipment for medical exosuits. A chem synthesizer with syringe gun. Reagents inside are held in stasis, so no reactions will occur.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_medical_syringe_gun.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_medical_syringe_gun__desc.Text;
         icon_state = "mecha_syringegun";
         range = 3;
         equip_cooldown = 10;
@@ -281,8 +282,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper
     // tg: code/modules/vehicles/mecha/equipment/tools/medical_tools.dm:27
     public obj_item_mecha_parts_mecha_equipment_sleeper()
     {
-        name = "mounted sleeper";
-        desc = "A mounted sleeper that stabilizes patients.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_sleeper.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_sleeper__desc.Text;
         icon_state = "mecha_sleeper_miner";
         energy_drain = 20;
         range = 1;
@@ -306,8 +307,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper_medical
     // tg: code/modules/vehicles/mecha/equipment/tools/medical_tools.dm:165
     public obj_item_mecha_parts_mecha_equipment_sleeper_medical()
     {
-        name = "mounted sleeper";
-        desc = "Equipment for medical exosuits. A mounted sleeper that stabilizes patients and can inject reagents from a equipped exosuit syringe gun.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_sleeper_medical.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_sleeper_medical__desc.Text;
         icon_state = "mecha_sleeper";
         mech_flags = 2;
     }
@@ -335,8 +336,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_drill
     // tg: code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:9
     public obj_item_mecha_parts_mecha_equipment_drill()
     {
-        name = "exosuit drill";
-        desc = "Equipment for engineering and combat exosuits. This is the drill that'll pierce the heavens!";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_drill.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_drill__desc.Text;
         icon_state = "mecha_drill";
         equipment_slot = "mecha_utility";
         can_be_toggled = 1;
@@ -365,8 +366,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_drill_diamonddrill : o
     // tg: code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:224
     public obj_item_mecha_parts_mecha_equipment_drill_diamonddrill()
     {
-        name = "diamond-tipped exosuit drill";
-        desc = "Equipment for engineering and combat exosuits. This is an upgraded version of the drill that'll pierce the heavens!";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_drill_diamonddrill.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_drill_diamonddrill__desc.Text;
         icon_state = "mecha_diamond_drill";
         equip_cooldown = 10;
         drill_delay = 4;
@@ -393,8 +394,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_mining_scanner
     // tg: code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:235
     public obj_item_mecha_parts_mecha_equipment_mining_scanner()
     {
-        name = "exosuit mining scanner";
-        desc = "Equipment for working exosuits. It will automatically check surrounding rock for useful minerals.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_mining_scanner.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_mining_scanner__desc.Text;
         icon_state = "mecha_analyzer";
         equip_cooldown = 15;
         equipment_slot = "mecha_utility";
@@ -418,8 +419,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_teleporter
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:8
     public obj_item_mecha_parts_mecha_equipment_teleporter()
     {
-        name = "mounted teleporter";
-        desc = "An exosuit module that allows exosuits to teleport to any position in view.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_teleporter.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_teleporter__desc.Text;
         icon_state = "mecha_teleport";
         equip_cooldown = 150;
         energy_drain = 10000;
@@ -441,8 +442,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_wormhole_generator
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:30
     public obj_item_mecha_parts_mecha_equipment_wormhole_generator()
     {
-        name = "mounted wormhole generator";
-        desc = "An exosuit module that allows generating of small quasi-stable wormholes, allowing for long-range inaccurate teleportation.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_wormhole_generator.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_wormhole_generator__desc.Text;
         icon_state = "mecha_wholegen";
         equip_cooldown = 50;
         energy_drain = 300;
@@ -467,8 +468,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_gravcatapult
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:72
     public obj_item_mecha_parts_mecha_equipment_gravcatapult()
     {
-        name = "mounted gravitational catapult";
-        desc = "An exosuit mounted Gravitational Catapult.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_gravcatapult.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_gravcatapult__desc.Text;
         icon_state = "mecha_teleport";
         equip_cooldown = 10;
         energy_drain = 100;
@@ -494,8 +495,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_repair_droid
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:222
     public obj_item_mecha_parts_mecha_equipment_repair_droid()
     {
-        name = "exosuit repair droid";
-        desc = "An automated repair droid for exosuits. Scans for damage and repairs it. Can fix almost all types of external or internal damage.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_repair_droid.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_repair_droid__desc.Text;
         icon_state = "repair_droid";
         energy_drain = 50;
         range = 0;
@@ -528,8 +529,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_generator
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:300
     public obj_item_mecha_parts_mecha_equipment_generator()
     {
-        name = "plasma engine";
-        desc = "An exosuit module that generates power using solid plasma as fuel.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_generator.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_generator__desc.Text;
         icon_state = "tesla";
         range = 1;
         equipment_slot = "mecha_power";
@@ -558,8 +559,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:412
     public obj_item_mecha_parts_mecha_equipment_thrusters()
     {
-        name = "generic exosuit thrusters";
-        desc = "A generic set of thrusters, from an unknown source. Uses not-understood methods to propel exosuits seemingly for free.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_thrusters.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_thrusters__desc.Text;
         icon_state = "thrusters";
         equipment_slot = "mecha_utility";
         can_be_toggled = 1;
@@ -583,8 +584,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters_gas
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:473
     public obj_item_mecha_parts_mecha_equipment_thrusters_gas()
     {
-        name = "RCS thruster package";
-        desc = "A set of thrusters that allow for exosuit movement in zero-gravity environments, by expelling gas from the internal life support tank.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_thrusters_gas.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_thrusters_gas__desc.Text;
         effect_type = typeof(obj_effect_particle_effect_fluid_smoke);
     }
 }
@@ -596,8 +597,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_thrusters_ion
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:494
     public obj_item_mecha_parts_mecha_equipment_thrusters_ion()
     {
-        name = "Ion thruster package";
-        desc = "A set of thrusters that allow for exosuit movement in zero-gravity environments.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_thrusters_ion.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_thrusters_ion__desc.Text;
         detachable = 0;
         effect_type = typeof(obj_effect_particle_effect_ion_trails);
     }
@@ -610,8 +611,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:510
     public obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay()
     {
-        name = "concealed weapon bay";
-        desc = "A compartment that allows a non-combat mecha to equip one weapon while hiding the weapon from plain sight.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay__desc.Text;
         icon_state = "mecha_weapon_bay";
     }
 }
@@ -632,8 +633,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp
     // tg: code/modules/vehicles/mecha/equipment/tools/work_tools.dm:6
     public obj_item_mecha_parts_mecha_equipment_hydraulic_clamp()
     {
-        name = "hydraulic clamp";
-        desc = "Equipment for engineering exosuits. Lifts objects and loads them into cargo.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_hydraulic_clamp.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_hydraulic_clamp__desc.Text;
         icon_state = "mecha_clamp";
         equip_cooldown = 15;
         energy_drain = 100;
@@ -659,8 +660,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp_kill :
     // tg: code/modules/vehicles/mecha/equipment/tools/work_tools.dm:144
     public obj_item_mecha_parts_mecha_equipment_hydraulic_clamp_kill()
     {
-        name = Dm.text("\\improper KILL CLAMP");
-        desc = "They won't know what clamped them! This time for real!";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_hydraulic_clamp_kill.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_hydraulic_clamp_kill__desc.Text;
         killer_clamp = 1;
     }
 }
@@ -672,7 +673,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp_kill_f
     // tg: code/modules/vehicles/mecha/equipment/tools/work_tools.dm:149
     public obj_item_mecha_parts_mecha_equipment_hydraulic_clamp_kill_fake()
     {
-        desc = "They won't know what clamped them!";
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_hydraulic_clamp_kill_fake__desc.Text;
         energy_drain = 0;
         clamp_damage = 0;
         killer_clamp = 0;
@@ -688,8 +689,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_extinguisher
     // tg: code/modules/vehicles/mecha/equipment/tools/work_tools.dm:155
     public obj_item_mecha_parts_mecha_equipment_extinguisher()
     {
-        name = "exosuit extinguisher";
-        desc = "Equipment for engineering exosuits. A rapid-firing high capacity fire extinguisher.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_extinguisher.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_extinguisher__desc.Text;
         icon_state = "mecha_exting";
         equip_cooldown = 5;
         energy_drain = 0;
@@ -719,8 +720,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_rcd
     // tg: code/modules/vehicles/mecha/equipment/tools/work_tools.dm:231
     public obj_item_mecha_parts_mecha_equipment_rcd()
     {
-        name = "mounted RCD";
-        desc = "An exosuit-mounted Rapid Construction Device.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_rcd.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_rcd__desc.Text;
         icon_state = "mecha_rcd";
         equip_cooldown = 0;
         energy_drain = 0;
@@ -745,8 +746,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_ripleyupgrade
     // tg: code/modules/vehicles/mecha/equipment/tools/work_tools.dm:331
     public obj_item_mecha_parts_mecha_equipment_ripleyupgrade()
     {
-        name = "Ripley MK-II Conversion Kit";
-        desc = "A pressurized canopy attachment kit for an Autonomous Power Loader Unit \"Ripley\" MK-I exosuit, to convert it to the slower, but space-worthy MK-II design. This kit cannot be removed, once applied.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_ripleyupgrade.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_ripleyupgrade__desc.Text;
         icon_state = "ripleyupgrade";
         mech_flags = 1;
     }
@@ -766,8 +767,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_ripleyupgrade_paddy
     // tg: code/modules/vehicles/mecha/equipment/tools/work_tools.dm:403
     public obj_item_mecha_parts_mecha_equipment_ripleyupgrade_paddy()
     {
-        name = "Paddy Conversion Kit";
-        desc = "A hardpoint modification kit for an Autonomous Power Loader Unit \"Ripley\" MK-I exosuit, to convert it to the Paddy lightweight security design. This kit cannot be removed, once applied.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_ripleyupgrade_paddy.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_ripleyupgrade_paddy__desc.Text;
         icon_state = "paddyupgrade";
         mech_flags = 1;
         result = typeof(obj_vehicle_sealed_mecha_ripley_paddy);
@@ -797,7 +798,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:2
     public obj_item_mecha_parts_mecha_equipment_weapon()
     {
-        name = "mecha weapon";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon.Text;
         abstract_type = typeof(obj_item_mecha_parts_mecha_equipment_weapon);
         range = 2;
         equipment_slot = "mecha_weapon";
@@ -813,7 +814,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy : obj_it
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:92
     public obj_item_mecha_parts_mecha_equipment_weapon_energy()
     {
-        name = "general energy weapon";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy.Text;
         firing_effect_type = typeof(obj_effect_temp_visual_dir_setting_firing_effect_red);
     }
 }
@@ -826,8 +827,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_laser : 
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_laser()
     {
         equip_cooldown = 8;
-        name = Dm.text("\\improper CH-PS \"Immolator\" laser");
-        desc = "A weapon for combat exosuits. Shoots basic lasers.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_laser.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_laser__desc.Text;
         icon_state = "mecha_laser";
         energy_drain = 3000;
         projectile = typeof(obj_projectile_beam_laser);
@@ -851,8 +852,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_laser_he
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_laser_heavy()
     {
         equip_cooldown = 15;
-        name = Dm.text("\\improper CH-LC \"Solaris\" laser cannon");
-        desc = "A weapon for combat exosuits. Shoots heavy lasers.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_laser_heavy.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_laser_heavy__desc.Text;
         icon_state = "mecha_laser";
         energy_drain = 6000;
         projectile = typeof(obj_projectile_beam_laser_heavylaser);
@@ -875,8 +876,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_disabler
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_disabler()
     {
         equip_cooldown = 15;
-        name = Dm.text("\\improper CH-DS \"Peacemaker\" disabler");
-        desc = "A weapon for combat exosuits. Shoots a bunch of weak disabler beams.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_disabler.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_disabler__desc.Text;
         icon_state = "mecha_disabler";
         energy_drain = 10000;
         projectile = typeof(obj_projectile_beam_disabler_weak);
@@ -902,8 +903,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_ion : ob
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_ion()
     {
         equip_cooldown = 20;
-        name = Dm.text("\\improper MKIV ion heavy cannon");
-        desc = "A weapon for combat exosuits. Shoots technology-disabling ion beams. Don't catch yourself in the blast!";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_ion.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_ion__desc.Text;
         icon_state = "mecha_ion";
         energy_drain = 1200;
         projectile = typeof(obj_projectile_ion);
@@ -926,8 +927,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_tesla : 
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_tesla()
     {
         equip_cooldown = 35;
-        name = Dm.text("\\improper MKI Tesla Cannon");
-        desc = "A weapon for combat exosuits. Fires bolts of electricity similar to the experimental tesla engine.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_tesla.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_tesla__desc.Text;
         icon_state = "mecha_ion";
         energy_drain = 5000;
         projectile = typeof(obj_projectile_energy_tesla_cannon);
@@ -951,8 +952,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_pulse : 
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_pulse()
     {
         equip_cooldown = 30;
-        name = "eZ-13 MK2 heavy pulse rifle";
-        desc = "A weapon for combat exosuits. Shoots powerful destructive blasts capable of demolishing obstacles.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_pulse.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_pulse__desc.Text;
         icon_state = "mecha_pulse";
         energy_drain = 1200;
         projectile = typeof(obj_projectile_beam_pulse_heavy);
@@ -969,8 +970,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_plasma :
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_plasma()
     {
         equip_cooldown = 10;
-        name = "217-D Heavy Plasma Cutter";
-        desc = "A device that shoots resonant plasma bursts at extreme velocity. The blasts are capable of crushing rock and demolishing solid obstacles.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_plasma.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_plasma__desc.Text;
         icon_state = "mecha_plasmacutter";
         inhand_icon_state = "plasmacutter";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
@@ -998,8 +999,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal()
     {
         equip_cooldown = 20;
-        name = Dm.text("\\improper Prototype -I 'Thermal Cannon'");
-        desc = "A special prototype of a heavy thermal weapon designed for use on exosuits. This one is debug-chambered.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal__desc.Text;
         icon_state = "mecha_laser";
         energy_drain = 5000;
         projectile = typeof(obj_item_ammo_casing_energy_nanite);
@@ -1015,8 +1016,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:188
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_cryo()
     {
-        name = Dm.text("\\improper Prototype I 'Cryo Thermal Cannon'");
-        desc = "A special prototype of a heavy thermal weapon designed for use on exosuits. This one is cryo-chambered.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_cryo.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_cryo__desc.Text;
         icon_state = "mecha_cryogun";
         projectile = typeof(obj_projectile_energy_cryo);
     }
@@ -1029,8 +1030,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:194
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_inferno()
     {
-        name = Dm.text("\\improper Prototype II 'Pyro Thermal Cannon'");
-        desc = "A special prototype of a heavy thermal weapon designed for use on exosuits. This one is molten-chambered.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_inferno.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_thermal_inferno__desc.Text;
         icon_state = "mecha_pyrogun";
         projectile = typeof(obj_projectile_energy_inferno);
     }
@@ -1043,8 +1044,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_mecha_ki
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:236
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_mecha_kineticgun()
     {
-        name = "Exosuit Proto-kinetic Accelerator";
-        desc = "An exosuit-mounted mining tool that does increased damage in low pressure. Drawing from an onboard power source allows it to project further than the handheld version.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_mecha_kineticgun.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_mecha_kineticgun__desc.Text;
         icon_state = "mecha_kineticgun";
         energy_drain = 300;
         projectile = typeof(obj_projectile_kinetic_mech);
@@ -1069,8 +1070,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_energy_taser : 
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:248
     public obj_item_mecha_parts_mecha_equipment_weapon_energy_taser()
     {
-        name = Dm.text("\\improper PBT \"Pacifier\" mounted taser");
-        desc = "A weapon for combat exosuits. Shoots non-lethal stunning electrodes.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_taser.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_energy_taser__desc.Text;
         icon_state = "mecha_taser";
         energy_drain = 2000;
         equip_cooldown = 8;
@@ -1087,8 +1088,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_honker
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:259
     public obj_item_mecha_parts_mecha_equipment_weapon_honker()
     {
-        name = Dm.text("\\improper HoNkER BlAsT 5000");
-        desc = "Equipment for clown exosuits. Spreads fun and joy to everyone around. Honk!";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_honker.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_honker__desc.Text;
         icon_state = "mecha_honker";
         energy_drain = 2000;
         equip_cooldown = 150;
@@ -1119,7 +1120,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:302
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic()
     {
-        name = "general ballistic weapon";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic.Text;
         fire_sound = Dm.resource("sound/items/weapons/gun/smg/shot.ogg");
     }
 }
@@ -1131,8 +1132,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_carbi
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:358
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_carbine()
     {
-        name = Dm.text("\\improper FNX-99 \"Hades\" Carbine");
-        desc = "A weapon for combat exosuits. Shoots incendiary bullets.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_carbine.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_carbine__desc.Text;
         icon_state = "mecha_carbine";
         equip_cooldown = 10;
         projectile = typeof(obj_projectile_bullet_incendiary_fnx99);
@@ -1158,8 +1159,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_silen
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:371
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_silenced()
     {
-        name = Dm.text("\\improper S.H.H. \"Quietus\" Carbine");
-        desc = "A weapon for combat exosuits. A mime invention, field tests have shown that targets cannot even scream before going down.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_silenced.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_silenced__desc.Text;
         fire_sound = Dm.resource("sound/items/weapons/gun/general/heavy_shot_suppressed.ogg");
         icon_state = "mecha_mime";
         equip_cooldown = 30;
@@ -1178,8 +1179,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_scatt
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:383
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_scattershot()
     {
-        name = Dm.text("\\improper LBX AC 10 \"Scattershot\"");
-        desc = "A weapon for combat exosuits. Shoots a spread of pellets.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_scattershot.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_scattershot__desc.Text;
         icon_state = "mecha_scatter";
         equip_cooldown = 20;
         projectile = typeof(obj_projectile_bullet_scattershot);
@@ -1207,8 +1208,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_lmg :
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:398
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_lmg()
     {
-        name = Dm.text("\\improper Ultra AC 2");
-        desc = "A weapon for combat exosuits. Shoots a rapid, three shot burst.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_lmg.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_lmg__desc.Text;
         icon_state = "mecha_uac2";
         equip_cooldown = 10;
         projectile = typeof(obj_projectile_bullet_lmg);
@@ -1238,8 +1239,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missi
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:417
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack()
     {
-        name = Dm.text("\\improper SRM-8 missile rack");
-        desc = "A weapon for combat exosuits. Launches short range missiles.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack__desc.Text;
         icon_state = "mecha_missilerack";
         projectile = typeof(obj_projectile_bullet_rocket_srm);
         fire_sound = Dm.resource("sound/items/weapons/gun/general/rocket_launch.ogg");
@@ -1267,8 +1268,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missi
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:433
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack_breaching()
     {
-        name = Dm.text("\\improper PEP-6 missile rack");
-        desc = "A weapon for combat exosuits. Launches precision explosive projectiles designed to explode only when striking a structured target, including walls, exosuits and cyborgs.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack_breaching.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_missile_rack_breaching__desc.Text;
         icon_state = "mecha_missilerack_six";
         projectile = typeof(obj_projectile_bullet_rocket_pep);
         fire_sound = Dm.resource("sound/items/weapons/gun/general/rocket_launch.ogg");
@@ -1300,8 +1301,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:474
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang()
     {
-        name = Dm.text("\\improper SGL-6 grenade launcher");
-        desc = "A weapon for combat exosuits. Launches primed flashbangs.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang__desc.Text;
         icon_state = "mecha_grenadelnchr";
         projectile = typeof(obj_item_grenade_flashbang);
         fire_sound = Dm.resource("sound/items/weapons/gun/general/grenade_launch.ogg");
@@ -1328,8 +1329,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:496
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang_clusterbang()
     {
-        name = Dm.text("\\improper SOB-3 grenade launcher");
-        desc = "A weapon for combat exosuits. Launches primed clusterbangs. You monster.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang_clusterbang.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang_clusterbang__desc.Text;
         projectiles = 3;
         projectiles_cache = 0;
         projectiles_cache_max = 0;
@@ -1354,8 +1355,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:619
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang_tearstache()
     {
-        name = Dm.text("\\improper HONKeR-6 grenade launcher");
-        desc = "A weapon for combat exosuits. Launches primed tear-stache grenades.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang_tearstache.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_flashbang_tearstache__desc.Text;
         icon_state = "mecha_grenadelnchr";
         projectile = typeof(obj_item_grenade_chem_grenade_teargas_moustache);
         fire_sound = Dm.resource("sound/items/weapons/gun/general/grenade_launch.ogg");
@@ -1375,8 +1376,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:508
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_banana_mortar()
     {
-        name = "banana mortar";
-        desc = "Equipment for clown exosuits. Launches banana peels.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_banana_mortar.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_banana_mortar__desc.Text;
         icon_state = "mecha_bananamrtr";
         projectile = typeof(obj_item_grown_bananapeel);
         fire_sound = Dm.resource("sound/items/bikehorn.ogg");
@@ -1404,8 +1405,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:610
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_banana_mortar_bombanana()
     {
-        name = "bombanana mortar";
-        desc = "Equipment for clown exosuits. Launches exploding banana peels.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_banana_mortar_bombanana.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_banana_mortar_bombanana__desc.Text;
         icon_state = "mecha_bananamrtr";
         projectile = typeof(obj_item_grown_bananapeel_bombanana);
         projectiles = 8;
@@ -1421,8 +1422,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:523
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_mousetrap_mortar()
     {
-        name = "mousetrap mortar";
-        desc = "Equipment for clown exosuits. Launches armed mousetraps.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_mousetrap_mortar.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_mousetrap_mortar__desc.Text;
         icon_state = "mecha_mousetrapmrtr";
         projectile = typeof(obj_item_assembly_mousetrap_armed);
         fire_sound = Dm.resource("sound/items/bikehorn.ogg");
@@ -1452,8 +1453,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:542
     public obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_punching_glove()
     {
-        name = Dm.text("\\improper Oingo Boingo Punch-face");
-        desc = "Equipment for clown exosuits. Delivers fun right to your face!";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_punching_glove.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launcher_punching_glove__desc.Text;
         icon_state = "mecha_punching_glove";
         energy_drain = 250;
         equip_cooldown = 20;
@@ -1490,8 +1491,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_paddy_claw
     // tg: code/modules/vehicles/mecha/equipment/weapons/weapons.dm:633
     public obj_item_mecha_parts_mecha_equipment_weapon_paddy_claw()
     {
-        name = "hydraulic claw";
-        desc = "A modified hydraulic clamp, for use exclusively with the Paddy exosuit. Non-lethally apprehends suspects.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_weapon_paddy_claw.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_weapon_paddy_claw__desc.Text;
         icon_state = "paddy_claw";
         equip_cooldown = 15;
         energy_drain = 10;
@@ -1517,8 +1518,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_orebox_manager
     // tg: code/modules/vehicles/mecha/working/clarke.dm:58
     public obj_item_mecha_parts_mecha_equipment_orebox_manager()
     {
-        name = "ore storage module";
-        desc = "An automated ore box management device, complete with a built-in boulder processor.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_orebox_manager.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_orebox_manager__desc.Text;
         icon_state = "mecha_bin";
         equipment_slot = "mecha_utility";
         detachable = 0;
@@ -1534,8 +1535,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector
     // tg: code/modules/vehicles/mecha/working/ripley.dm:282
     public obj_item_mecha_parts_mecha_equipment_ejector()
     {
-        name = "cargo compartment";
-        desc = "Holds cargo loaded with a hydraulic clamp.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_ejector.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_ejector__desc.Text;
         icon_state = "mecha_bin";
         equipment_slot = "mecha_utility";
         detachable = 0;
@@ -1551,8 +1552,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector_seccage
     // tg: code/modules/vehicles/mecha/working/ripley.dm:368
     public obj_item_mecha_parts_mecha_equipment_ejector_seccage()
     {
-        name = "holding cell";
-        desc = "Holds suspects loaded with a hydraulic claw.";
+        name = Tt.obj_item_mecha_parts_mecha_equipment_ejector_seccage.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_equipment_ejector_seccage__desc.Text;
         cargo_capacity = 4;
     }
 }
@@ -1569,8 +1570,8 @@ public partial class obj_item_mecha_parts_mecha_tracking
     // tg: code/modules/vehicles/mecha/mecha_control_console.dm:78
     public obj_item_mecha_parts_mecha_tracking()
     {
-        name = "exosuit tracking beacon";
-        desc = "Device used to transmit exosuit data.";
+        name = Tt.obj_item_mecha_parts_mecha_tracking.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_tracking__desc.Text;
         icon = Dm.resource("icons/obj/devices/new_assemblies.dmi");
         icon_state = "motion2";
         w_class = 2;
@@ -1591,8 +1592,8 @@ public partial class obj_item_mecha_parts_mecha_tracking_ai_control : obj_item_m
     // tg: code/modules/vehicles/mecha/mecha_control_console.dm:158
     public obj_item_mecha_parts_mecha_tracking_ai_control()
     {
-        name = "exosuit AI control beacon";
-        desc = "A device used to transmit exosuit data. Also allows active AI units to take control of said exosuit.";
+        name = Tt.obj_item_mecha_parts_mecha_tracking_ai_control.Text;
+        desc = Tt.obj_item_mecha_parts_mecha_tracking_ai_control__desc.Text;
         ai_beacon = 1;
         flag_to_check = 32768;
     }
@@ -1616,8 +1617,8 @@ public partial class obj_item_mecha_parts_part_ripley_torso : obj_item_mecha_par
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:45
     public obj_item_mecha_parts_part_ripley_torso()
     {
-        name = Dm.text("\\improper Ripley torso");
-        desc = "A torso part of Ripley APLU. Contains power unit, processing core and life support systems.";
+        name = Tt.obj_item_mecha_parts_part_ripley_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_ripley_torso__desc.Text;
         icon_state = "ripley_harness";
     }
 
@@ -1636,8 +1637,8 @@ public partial class obj_item_mecha_parts_part_ripley_left_arm : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:51
     public obj_item_mecha_parts_part_ripley_left_arm()
     {
-        name = Dm.text("\\improper Ripley left arm");
-        desc = "A Ripley APLU left arm. Data and power sockets are compatible with most exosuit tools.";
+        name = Tt.obj_item_mecha_parts_part_ripley_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_ripley_left_arm__desc.Text;
         icon_state = "ripley_l_arm";
     }
 
@@ -1656,8 +1657,8 @@ public partial class obj_item_mecha_parts_part_ripley_right_arm : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:57
     public obj_item_mecha_parts_part_ripley_right_arm()
     {
-        name = Dm.text("\\improper Ripley right arm");
-        desc = "A Ripley APLU right arm. Data and power sockets are compatible with most exosuit tools.";
+        name = Tt.obj_item_mecha_parts_part_ripley_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_ripley_right_arm__desc.Text;
         icon_state = "ripley_r_arm";
     }
 
@@ -1676,8 +1677,8 @@ public partial class obj_item_mecha_parts_part_ripley_left_leg : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:63
     public obj_item_mecha_parts_part_ripley_left_leg()
     {
-        name = Dm.text("\\improper Ripley left leg");
-        desc = "A Ripley APLU left leg. Contains somewhat complex servodrives and balance maintaining systems.";
+        name = Tt.obj_item_mecha_parts_part_ripley_left_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_ripley_left_leg__desc.Text;
         icon_state = "ripley_l_leg";
     }
 
@@ -1696,8 +1697,8 @@ public partial class obj_item_mecha_parts_part_ripley_right_leg : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:69
     public obj_item_mecha_parts_part_ripley_right_leg()
     {
-        name = Dm.text("\\improper Ripley right leg");
-        desc = "A Ripley APLU right leg. Contains somewhat complex servodrives and balance maintaining systems.";
+        name = Tt.obj_item_mecha_parts_part_ripley_right_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_ripley_right_leg__desc.Text;
         icon_state = "ripley_r_leg";
     }
 
@@ -1716,8 +1717,8 @@ public partial class obj_item_mecha_parts_part_odysseus_head : obj_item_mecha_pa
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:82
     public obj_item_mecha_parts_part_odysseus_head()
     {
-        name = Dm.text("\\improper Odysseus head");
-        desc = "An Odysseus head. Contains an integrated medical HUD scanner.";
+        name = Tt.obj_item_mecha_parts_part_odysseus_head.Text;
+        desc = Tt.obj_item_mecha_parts_part_odysseus_head__desc.Text;
         icon_state = "odysseus_head";
     }
 
@@ -1736,8 +1737,8 @@ public partial class obj_item_mecha_parts_part_odysseus_torso : obj_item_mecha_p
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:88
     public obj_item_mecha_parts_part_odysseus_torso()
     {
-        name = Dm.text("\\improper Odysseus torso");
-        desc = "A torso part of Odysseus. Contains power unit, processing core and life support systems along with an attachment port for a mounted sleeper.";
+        name = Tt.obj_item_mecha_parts_part_odysseus_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_odysseus_torso__desc.Text;
         icon_state = "odysseus_torso";
     }
 
@@ -1756,8 +1757,8 @@ public partial class obj_item_mecha_parts_part_odysseus_left_arm : obj_item_mech
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:94
     public obj_item_mecha_parts_part_odysseus_left_arm()
     {
-        name = Dm.text("\\improper Odysseus left arm");
-        desc = "An Odysseus left arm. Data and power sockets are compatible with specialized medical equipment.";
+        name = Tt.obj_item_mecha_parts_part_odysseus_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_odysseus_left_arm__desc.Text;
         icon_state = "odysseus_l_arm";
     }
 
@@ -1776,8 +1777,8 @@ public partial class obj_item_mecha_parts_part_odysseus_right_arm : obj_item_mec
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:100
     public obj_item_mecha_parts_part_odysseus_right_arm()
     {
-        name = Dm.text("\\improper Odysseus right arm");
-        desc = "An Odysseus right arm. Data and power sockets are compatible with specialized medical equipment.";
+        name = Tt.obj_item_mecha_parts_part_odysseus_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_odysseus_right_arm__desc.Text;
         icon_state = "odysseus_r_arm";
     }
 
@@ -1796,8 +1797,8 @@ public partial class obj_item_mecha_parts_part_odysseus_left_leg : obj_item_mech
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:106
     public obj_item_mecha_parts_part_odysseus_left_leg()
     {
-        name = Dm.text("\\improper Odysseus left leg");
-        desc = "An Odysseus left leg. Contains complex servodrives and balance maintaining systems to maintain stability for critical patients.";
+        name = Tt.obj_item_mecha_parts_part_odysseus_left_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_odysseus_left_leg__desc.Text;
         icon_state = "odysseus_l_leg";
     }
 
@@ -1816,8 +1817,8 @@ public partial class obj_item_mecha_parts_part_odysseus_right_leg : obj_item_mec
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:112
     public obj_item_mecha_parts_part_odysseus_right_leg()
     {
-        name = Dm.text("\\improper Odysseus right leg");
-        desc = "An odysseus right leg. Contains complex servodrives and balance maintaining systems to maintain stability for critical patients.";
+        name = Tt.obj_item_mecha_parts_part_odysseus_right_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_odysseus_right_leg__desc.Text;
         icon_state = "odysseus_r_leg";
     }
 
@@ -1836,8 +1837,8 @@ public partial class obj_item_mecha_parts_part_gygax_torso : obj_item_mecha_part
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:125
     public obj_item_mecha_parts_part_gygax_torso()
     {
-        name = Dm.text("\\improper Gygax torso");
-        desc = "A torso part of Gygax. Contains power unit, processing core and life support systems.";
+        name = Tt.obj_item_mecha_parts_part_gygax_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_gygax_torso__desc.Text;
         icon_state = "gygax_harness";
     }
 
@@ -1856,8 +1857,8 @@ public partial class obj_item_mecha_parts_part_gygax_head : obj_item_mecha_parts
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:131
     public obj_item_mecha_parts_part_gygax_head()
     {
-        name = Dm.text("\\improper Gygax head");
-        desc = "A Gygax head. Houses advanced surveillance and targeting sensors.";
+        name = Tt.obj_item_mecha_parts_part_gygax_head.Text;
+        desc = Tt.obj_item_mecha_parts_part_gygax_head__desc.Text;
         icon_state = "gygax_head";
     }
 
@@ -1876,8 +1877,8 @@ public partial class obj_item_mecha_parts_part_gygax_left_arm : obj_item_mecha_p
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:137
     public obj_item_mecha_parts_part_gygax_left_arm()
     {
-        name = Dm.text("\\improper Gygax left arm");
-        desc = "A Gygax left arm. Data and power sockets are compatible with most exosuit tools and weapons.";
+        name = Tt.obj_item_mecha_parts_part_gygax_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_gygax_left_arm__desc.Text;
         icon_state = "gygax_l_arm";
     }
 
@@ -1896,8 +1897,8 @@ public partial class obj_item_mecha_parts_part_gygax_right_arm : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:143
     public obj_item_mecha_parts_part_gygax_right_arm()
     {
-        name = Dm.text("\\improper Gygax right arm");
-        desc = "A Gygax right arm. Data and power sockets are compatible with most exosuit tools and weapons.";
+        name = Tt.obj_item_mecha_parts_part_gygax_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_gygax_right_arm__desc.Text;
         icon_state = "gygax_r_arm";
     }
 
@@ -1916,8 +1917,8 @@ public partial class obj_item_mecha_parts_part_gygax_left_leg : obj_item_mecha_p
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:149
     public obj_item_mecha_parts_part_gygax_left_leg()
     {
-        name = Dm.text("\\improper Gygax left leg");
-        desc = "A Gygax left leg. Constructed with advanced servomechanisms and actuators to enable faster speed.";
+        name = Tt.obj_item_mecha_parts_part_gygax_left_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_gygax_left_leg__desc.Text;
         icon_state = "gygax_l_leg";
     }
 
@@ -1936,8 +1937,8 @@ public partial class obj_item_mecha_parts_part_gygax_right_leg : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:155
     public obj_item_mecha_parts_part_gygax_right_leg()
     {
-        name = Dm.text("\\improper Gygax right leg");
-        desc = "A Gygax right leg. Constructed with advanced servomechanisms and actuators to enable faster speed.";
+        name = Tt.obj_item_mecha_parts_part_gygax_right_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_gygax_right_leg__desc.Text;
         icon_state = "gygax_r_leg";
     }
 
@@ -1957,8 +1958,8 @@ public partial class obj_item_mecha_parts_part_gygax_armor : obj_item_mecha_part
     public obj_item_mecha_parts_part_gygax_armor()
     {
         gender = "plural";
-        name = Dm.text("\\improper Gygax armor plates");
-        desc = "A set of armor plates designed for the Gygax. Designed to effectively deflect damage with a lightweight construction.";
+        name = Tt.obj_item_mecha_parts_part_gygax_armor.Text;
+        desc = Tt.obj_item_mecha_parts_part_gygax_armor__desc.Text;
         icon_state = "gygax_armor";
     }
 
@@ -1977,8 +1978,8 @@ public partial class obj_item_mecha_parts_part_durand_torso : obj_item_mecha_par
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:176
     public obj_item_mecha_parts_part_durand_torso()
     {
-        name = Dm.text("\\improper Durand torso");
-        desc = "A torso part of Durand. Contains power unit, processing core and life support systems within a robust protective frame.";
+        name = Tt.obj_item_mecha_parts_part_durand_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_durand_torso__desc.Text;
         icon_state = "durand_harness";
     }
 
@@ -1997,8 +1998,8 @@ public partial class obj_item_mecha_parts_part_durand_head : obj_item_mecha_part
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:182
     public obj_item_mecha_parts_part_durand_head()
     {
-        name = Dm.text("\\improper Durand head");
-        desc = "A Durand head. Houses advanced surveillance and targeting sensors.";
+        name = Tt.obj_item_mecha_parts_part_durand_head.Text;
+        desc = Tt.obj_item_mecha_parts_part_durand_head__desc.Text;
         icon_state = "durand_head";
     }
 
@@ -2017,8 +2018,8 @@ public partial class obj_item_mecha_parts_part_durand_left_arm : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:188
     public obj_item_mecha_parts_part_durand_left_arm()
     {
-        name = Dm.text("\\improper Durand left arm");
-        desc = "A Durand left arm. Data and power sockets are compatible with most exosuit tools and weapons. Packs a really mean punch as well.";
+        name = Tt.obj_item_mecha_parts_part_durand_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_durand_left_arm__desc.Text;
         icon_state = "durand_l_arm";
     }
 
@@ -2037,8 +2038,8 @@ public partial class obj_item_mecha_parts_part_durand_right_arm : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:194
     public obj_item_mecha_parts_part_durand_right_arm()
     {
-        name = Dm.text("\\improper Durand right arm");
-        desc = "A Durand right arm. Data and power sockets are compatible with most exosuit tools and weapons. Packs a really mean punch as well.";
+        name = Tt.obj_item_mecha_parts_part_durand_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_durand_right_arm__desc.Text;
         icon_state = "durand_r_arm";
     }
 
@@ -2057,8 +2058,8 @@ public partial class obj_item_mecha_parts_part_durand_left_leg : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:200
     public obj_item_mecha_parts_part_durand_left_leg()
     {
-        name = Dm.text("\\improper Durand left leg");
-        desc = "A Durand left leg. Built particularly sturdy to support the Durand's heavy weight and defensive needs.";
+        name = Tt.obj_item_mecha_parts_part_durand_left_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_durand_left_leg__desc.Text;
         icon_state = "durand_l_leg";
     }
 
@@ -2077,8 +2078,8 @@ public partial class obj_item_mecha_parts_part_durand_right_leg : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:206
     public obj_item_mecha_parts_part_durand_right_leg()
     {
-        name = Dm.text("\\improper Durand right leg");
-        desc = "A Durand right leg. Built particularly sturdy to support the Durand's heavy weight and defensive needs.";
+        name = Tt.obj_item_mecha_parts_part_durand_right_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_durand_right_leg__desc.Text;
         icon_state = "durand_r_leg";
     }
 
@@ -2098,8 +2099,8 @@ public partial class obj_item_mecha_parts_part_durand_armor : obj_item_mecha_par
     public obj_item_mecha_parts_part_durand_armor()
     {
         gender = "plural";
-        name = Dm.text("\\improper Durand armor plates");
-        desc = "A set of armor plates for the Durand. Built heavy to resist an incredible amount of brute force.";
+        name = Tt.obj_item_mecha_parts_part_durand_armor.Text;
+        desc = Tt.obj_item_mecha_parts_part_durand_armor__desc.Text;
         icon_state = "durand_armor";
     }
 
@@ -2118,8 +2119,8 @@ public partial class obj_item_mecha_parts_part_clarke_torso : obj_item_mecha_par
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:226
     public obj_item_mecha_parts_part_clarke_torso()
     {
-        name = Dm.text("\\improper Clarke torso");
-        desc = "A torso part of Clarke. Contains power unit, processing core and life support systems.";
+        name = Tt.obj_item_mecha_parts_part_clarke_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_clarke_torso__desc.Text;
         icon_state = "clarke_harness";
     }
 
@@ -2138,8 +2139,8 @@ public partial class obj_item_mecha_parts_part_clarke_head : obj_item_mecha_part
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:232
     public obj_item_mecha_parts_part_clarke_head()
     {
-        name = Dm.text("\\improper Clarke head");
-        desc = "A Clarke head. Contains an integrated diagnostic HUD scanner.";
+        name = Tt.obj_item_mecha_parts_part_clarke_head.Text;
+        desc = Tt.obj_item_mecha_parts_part_clarke_head__desc.Text;
         icon_state = "clarke_head";
     }
 
@@ -2158,8 +2159,8 @@ public partial class obj_item_mecha_parts_part_clarke_left_arm : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:238
     public obj_item_mecha_parts_part_clarke_left_arm()
     {
-        name = Dm.text("\\improper Clarke left arm");
-        desc = "A Clarke left arm. Data and power sockets are compatible with most exosuit tools.";
+        name = Tt.obj_item_mecha_parts_part_clarke_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_clarke_left_arm__desc.Text;
         icon_state = "clarke_l_arm";
     }
 
@@ -2178,8 +2179,8 @@ public partial class obj_item_mecha_parts_part_clarke_right_arm : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:244
     public obj_item_mecha_parts_part_clarke_right_arm()
     {
-        name = Dm.text("\\improper Clarke right arm");
-        desc = "A Clarke right arm. Data and power sockets are compatible with most exosuit tools.";
+        name = Tt.obj_item_mecha_parts_part_clarke_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_clarke_right_arm__desc.Text;
         icon_state = "clarke_r_arm";
     }
 
@@ -2198,8 +2199,8 @@ public partial class obj_item_mecha_parts_part_honker_torso : obj_item_mecha_par
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:257
     public obj_item_mecha_parts_part_honker_torso()
     {
-        name = Dm.text("\\improper H.O.N.K torso");
-        desc = "A torso part of H.O.N.K. Contains chuckle unit, bananium core and honk support systems.";
+        name = Tt.obj_item_mecha_parts_part_honker_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_honker_torso__desc.Text;
         icon_state = "honker_harness";
     }
 
@@ -2218,8 +2219,8 @@ public partial class obj_item_mecha_parts_part_honker_head : obj_item_mecha_part
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:263
     public obj_item_mecha_parts_part_honker_head()
     {
-        name = Dm.text("\\improper H.O.N.K head");
-        desc = "A H.O.N.K head. Appears to lack a face plate.";
+        name = Tt.obj_item_mecha_parts_part_honker_head.Text;
+        desc = Tt.obj_item_mecha_parts_part_honker_head__desc.Text;
         icon_state = "honker_head";
     }
 
@@ -2238,8 +2239,8 @@ public partial class obj_item_mecha_parts_part_honker_left_arm : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:269
     public obj_item_mecha_parts_part_honker_left_arm()
     {
-        name = Dm.text("\\improper H.O.N.K left arm");
-        desc = "A H.O.N.K left arm. With unique sockets that accept odd weaponry designed by clown scientists.";
+        name = Tt.obj_item_mecha_parts_part_honker_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_honker_left_arm__desc.Text;
         icon_state = "honker_l_arm";
     }
 
@@ -2258,8 +2259,8 @@ public partial class obj_item_mecha_parts_part_honker_right_arm : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:275
     public obj_item_mecha_parts_part_honker_right_arm()
     {
-        name = Dm.text("\\improper H.O.N.K right arm");
-        desc = "A H.O.N.K right arm. With unique sockets that accept odd weaponry designed by clown scientists.";
+        name = Tt.obj_item_mecha_parts_part_honker_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_honker_right_arm__desc.Text;
         icon_state = "honker_r_arm";
     }
 
@@ -2278,8 +2279,8 @@ public partial class obj_item_mecha_parts_part_honker_left_leg : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:281
     public obj_item_mecha_parts_part_honker_left_leg()
     {
-        name = Dm.text("\\improper H.O.N.K left leg");
-        desc = "A H.O.N.K left leg. The foot appears just large enough to fully accommodate a clown shoe.";
+        name = Tt.obj_item_mecha_parts_part_honker_left_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_honker_left_leg__desc.Text;
         icon_state = "honker_l_leg";
     }
 
@@ -2298,8 +2299,8 @@ public partial class obj_item_mecha_parts_part_honker_right_leg : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:287
     public obj_item_mecha_parts_part_honker_right_leg()
     {
-        name = Dm.text("\\improper H.O.N.K right leg");
-        desc = "A H.O.N.K right leg. The foot appears just large enough to fully accommodate a clown shoe.";
+        name = Tt.obj_item_mecha_parts_part_honker_right_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_honker_right_leg__desc.Text;
         icon_state = "honker_r_leg";
     }
 
@@ -2318,8 +2319,8 @@ public partial class obj_item_mecha_parts_part_phazon_torso : obj_item_mecha_par
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:301
     public obj_item_mecha_parts_part_phazon_torso()
     {
-        name = Dm.text("\\improper Phazon torso");
-        desc = "A Phazon torso part. The socket for the ectoplasmic core that powers the exosuit's unique phase drives is located in the middle.";
+        name = Tt.obj_item_mecha_parts_part_phazon_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_phazon_torso__desc.Text;
         icon_state = "phazon_harness";
     }
 
@@ -2338,8 +2339,8 @@ public partial class obj_item_mecha_parts_part_phazon_head : obj_item_mecha_part
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:307
     public obj_item_mecha_parts_part_phazon_head()
     {
-        name = Dm.text("\\improper Phazon head");
-        desc = "A Phazon head. Its sensors are carefully calibrated to provide vision and data even when the exosuit is phasing.";
+        name = Tt.obj_item_mecha_parts_part_phazon_head.Text;
+        desc = Tt.obj_item_mecha_parts_part_phazon_head__desc.Text;
         icon_state = "phazon_head";
     }
 
@@ -2358,8 +2359,8 @@ public partial class obj_item_mecha_parts_part_phazon_left_arm : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:313
     public obj_item_mecha_parts_part_phazon_left_arm()
     {
-        name = Dm.text("\\improper Phazon left arm");
-        desc = "A Phazon left arm. Several microtool arrays are located under the armor plating, which can be adjusted to the situation at hand.";
+        name = Tt.obj_item_mecha_parts_part_phazon_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_phazon_left_arm__desc.Text;
         icon_state = "phazon_l_arm";
     }
 
@@ -2378,8 +2379,8 @@ public partial class obj_item_mecha_parts_part_phazon_right_arm : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:319
     public obj_item_mecha_parts_part_phazon_right_arm()
     {
-        name = Dm.text("\\improper Phazon right arm");
-        desc = "A Phazon right arm. Several microtool arrays are located under the armor plating, which can be adjusted to the situation at hand.";
+        name = Tt.obj_item_mecha_parts_part_phazon_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_phazon_right_arm__desc.Text;
         icon_state = "phazon_r_arm";
     }
 
@@ -2398,8 +2399,8 @@ public partial class obj_item_mecha_parts_part_phazon_left_leg : obj_item_mecha_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:325
     public obj_item_mecha_parts_part_phazon_left_leg()
     {
-        name = Dm.text("\\improper Phazon left leg");
-        desc = "A Phazon left leg. It contains the unique phase drives that allow the exosuit to phase through solid matter when engaged.";
+        name = Tt.obj_item_mecha_parts_part_phazon_left_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_phazon_left_leg__desc.Text;
         icon_state = "phazon_l_leg";
     }
 
@@ -2418,8 +2419,8 @@ public partial class obj_item_mecha_parts_part_phazon_right_leg : obj_item_mecha
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:331
     public obj_item_mecha_parts_part_phazon_right_leg()
     {
-        name = Dm.text("\\improper Phazon right leg");
-        desc = "A Phazon right leg. It contains the unique phase drives that allow the exosuit to phase through solid matter when engaged.";
+        name = Tt.obj_item_mecha_parts_part_phazon_right_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_phazon_right_leg__desc.Text;
         icon_state = "phazon_r_leg";
     }
 
@@ -2438,8 +2439,8 @@ public partial class obj_item_mecha_parts_part_phazon_armor : obj_item_mecha_par
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:337
     public obj_item_mecha_parts_part_phazon_armor()
     {
-        name = "Phazon armor";
-        desc = "Phazon armor plates. They are layered with plasma to protect the pilot from the stress of phasing and have unusual properties.";
+        name = Tt.obj_item_mecha_parts_part_phazon_armor.Text;
+        desc = Tt.obj_item_mecha_parts_part_phazon_armor__desc.Text;
         icon_state = "phazon_armor";
     }
 
@@ -2458,8 +2459,8 @@ public partial class obj_item_mecha_parts_part_savannah_ivanov_torso : obj_item_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:350
     public obj_item_mecha_parts_part_savannah_ivanov_torso()
     {
-        name = Dm.text("\\improper Savannah-Ivanov torso");
-        desc = "A Savannah-Ivanov torso part. It's missing a huge chunk of space...";
+        name = Tt.obj_item_mecha_parts_part_savannah_ivanov_torso.Text;
+        desc = Tt.obj_item_mecha_parts_part_savannah_ivanov_torso__desc.Text;
         icon_state = "savannah_ivanov_harness";
     }
 
@@ -2478,8 +2479,8 @@ public partial class obj_item_mecha_parts_part_savannah_ivanov_head : obj_item_m
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:356
     public obj_item_mecha_parts_part_savannah_ivanov_head()
     {
-        name = Dm.text("\\improper Savannah-Ivanov head");
-        desc = "A Savannah-Ivanov head. It's sensors have been adjusted to support graceful landings.";
+        name = Tt.obj_item_mecha_parts_part_savannah_ivanov_head.Text;
+        desc = Tt.obj_item_mecha_parts_part_savannah_ivanov_head__desc.Text;
         icon_state = "savannah_ivanov_head";
     }
 
@@ -2498,8 +2499,8 @@ public partial class obj_item_mecha_parts_part_savannah_ivanov_left_arm : obj_it
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:362
     public obj_item_mecha_parts_part_savannah_ivanov_left_arm()
     {
-        name = Dm.text("\\improper Savannah-Ivanov left arm");
-        desc = "A Savannah-Ivanov left arm. Hidden rocket fabrication included in the wrists.";
+        name = Tt.obj_item_mecha_parts_part_savannah_ivanov_left_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_savannah_ivanov_left_arm__desc.Text;
         icon_state = "savannah_ivanov_l_arm";
     }
 
@@ -2518,8 +2519,8 @@ public partial class obj_item_mecha_parts_part_savannah_ivanov_right_arm : obj_i
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:368
     public obj_item_mecha_parts_part_savannah_ivanov_right_arm()
     {
-        name = Dm.text("\\improper Savannah-Ivanov right arm");
-        desc = "A Savannah-Ivanov left arm. Hidden rocket fabrication included in the wrists.";
+        name = Tt.obj_item_mecha_parts_part_savannah_ivanov_right_arm.Text;
+        desc = Tt.obj_item_mecha_parts_part_savannah_ivanov_right_arm__desc.Text;
         icon_state = "savannah_ivanov_r_arm";
     }
 
@@ -2538,8 +2539,8 @@ public partial class obj_item_mecha_parts_part_savannah_ivanov_left_leg : obj_it
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:374
     public obj_item_mecha_parts_part_savannah_ivanov_left_leg()
     {
-        name = Dm.text("\\improper Savannah-Ivanov left leg");
-        desc = "A Savannah-Ivanov left leg. In production they were designed to carry more than two passengers, so the leaping functionality was added as to not waste potential.";
+        name = Tt.obj_item_mecha_parts_part_savannah_ivanov_left_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_savannah_ivanov_left_leg__desc.Text;
         icon_state = "savannah_ivanov_l_leg";
     }
 
@@ -2558,8 +2559,8 @@ public partial class obj_item_mecha_parts_part_savannah_ivanov_right_leg : obj_i
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:380
     public obj_item_mecha_parts_part_savannah_ivanov_right_leg()
     {
-        name = Dm.text("\\improper Savannah-Ivanov right leg");
-        desc = "A Savannah-Ivanov left leg. In production they were designed to carry more than two passengers, so the leaping functionality was added as to not waste potential.";
+        name = Tt.obj_item_mecha_parts_part_savannah_ivanov_right_leg.Text;
+        desc = Tt.obj_item_mecha_parts_part_savannah_ivanov_right_leg__desc.Text;
         icon_state = "savannah_ivanov_r_leg";
     }
 
@@ -2578,8 +2579,8 @@ public partial class obj_item_mecha_parts_part_savannah_ivanov_armor : obj_item_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:386
     public obj_item_mecha_parts_part_savannah_ivanov_armor()
     {
-        name = "Savannah-Ivanov armor";
-        desc = "Savannah-Ivanov armor plates. They are uniquely shaped and reinforced to deal with the stresses of two pilots, grandiose leaps, and missiles.";
+        name = Tt.obj_item_mecha_parts_part_savannah_ivanov_armor.Text;
+        desc = Tt.obj_item_mecha_parts_part_savannah_ivanov_armor__desc.Text;
         icon_state = "savannah_ivanov_armor";
     }
 
@@ -2600,7 +2601,7 @@ public partial class obj_item_mecha_parts_chassis
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:27
     public obj_item_mecha_parts_chassis()
     {
-        name = "Mecha Chassis";
+        name = Tt.obj_item_mecha_parts_chassis.Text;
         icon_state = "backbone";
         interaction_flags_item = 0;
     }
@@ -2613,7 +2614,7 @@ public partial class obj_item_mecha_parts_chassis_ripley : obj_item_mecha_parts_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:40
     public obj_item_mecha_parts_chassis_ripley()
     {
-        name = Dm.text("\\improper Ripley chassis");
+        name = Tt.obj_item_mecha_parts_chassis_ripley.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_ripley);
     }
 
@@ -2632,7 +2633,7 @@ public partial class obj_item_mecha_parts_chassis_odysseus : obj_item_mecha_part
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:77
     public obj_item_mecha_parts_chassis_odysseus()
     {
-        name = Dm.text("\\improper Odysseus chassis");
+        name = Tt.obj_item_mecha_parts_chassis_odysseus.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_odysseus);
     }
 
@@ -2651,7 +2652,7 @@ public partial class obj_item_mecha_parts_chassis_gygax : obj_item_mecha_parts_c
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:120
     public obj_item_mecha_parts_chassis_gygax()
     {
-        name = Dm.text("\\improper Gygax chassis");
+        name = Tt.obj_item_mecha_parts_chassis_gygax.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_gygax);
     }
 
@@ -2670,7 +2671,7 @@ public partial class obj_item_mecha_parts_chassis_durand : obj_item_mecha_parts_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:171
     public obj_item_mecha_parts_chassis_durand()
     {
-        name = Dm.text("\\improper Durand chassis");
+        name = Tt.obj_item_mecha_parts_chassis_durand.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_durand);
     }
 
@@ -2689,7 +2690,7 @@ public partial class obj_item_mecha_parts_chassis_clarke : obj_item_mecha_parts_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:221
     public obj_item_mecha_parts_chassis_clarke()
     {
-        name = Dm.text("\\improper Clarke chassis");
+        name = Tt.obj_item_mecha_parts_chassis_clarke.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_clarke);
     }
 
@@ -2708,7 +2709,7 @@ public partial class obj_item_mecha_parts_chassis_honker : obj_item_mecha_parts_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:252
     public obj_item_mecha_parts_chassis_honker()
     {
-        name = Dm.text("\\improper H.O.N.K chassis");
+        name = Tt.obj_item_mecha_parts_chassis_honker.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_honker);
     }
 
@@ -2727,7 +2728,7 @@ public partial class obj_item_mecha_parts_chassis_phazon : obj_item_mecha_parts_
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:296
     public obj_item_mecha_parts_chassis_phazon()
     {
-        name = Dm.text("\\improper Phazon chassis");
+        name = Tt.obj_item_mecha_parts_chassis_phazon.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_phazon);
     }
 
@@ -2746,7 +2747,7 @@ public partial class obj_item_mecha_parts_chassis_savannah_ivanov : obj_item_mec
     // tg: code/modules/vehicles/mecha/mecha_parts.dm:345
     public obj_item_mecha_parts_chassis_savannah_ivanov()
     {
-        name = Dm.text("\\improper Savannah-Ivanov chassis");
+        name = Tt.obj_item_mecha_parts_chassis_savannah_ivanov.Text;
         construct_type = typeof(datum_component_construction_unordered_mecha_chassis_savannah_ivanov);
     }
 
@@ -2765,8 +2766,8 @@ public partial class obj_item_mecha_parts_camera_kit
     // tg: code/modules/vehicles/mecha/equipment/tools/other_tools.dm:550
     public obj_item_mecha_parts_camera_kit()
     {
-        name = "exosuit-mounted camera";
-        desc = "A security camera meant for exosuit-mounted surveillance-on-the-go.";
+        name = Tt.obj_item_mecha_parts_camera_kit.Text;
+        desc = Tt.obj_item_mecha_parts_camera_kit__desc.Text;
         icon = Dm.resource("icons/obj/devices/mecha_equipment.dmi");
         icon_state = "mecha_camera";
         w_class = 2;

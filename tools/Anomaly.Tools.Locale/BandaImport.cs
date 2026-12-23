@@ -9,9 +9,10 @@ namespace Anomaly.Tools.Locale;
 
 /// <summary>
 /// Fills the Russian files from BandaStation, a Russian fork of tgstation that replaces the English literals in place.
-/// Its <c>ru_names</c> files become <c>names.toml</c>; every changed string literal of a <c>code/**/*.dm</c> file is
-/// paired with the tg literal it replaced, converted to a template (<see cref="DmLiterals.Convert"/>) and kept when
-/// the game has its English text as a key.
+/// Every changed string literal of a <c>code/**/*.dm</c> file is paired with the tg literal it replaced, converted to
+/// a template (<see cref="DmLiterals.Convert"/>) and kept when the game has its English text as a key.
+/// Not run now: it reads and fills files keyed by the English text, which the messages by key have replaced, and
+/// waits to be rewritten for them. The names of its <c>ru_names</c> files are already entries of <c>locale/ru</c>.
 /// </summary>
 public static class BandaImport
 {
@@ -45,14 +46,6 @@ public static class BandaImport
             ['n'] = new HashSet<string>(Keys(Path.Combine(templates, "names.pot")), StringComparer.OrdinalIgnoreCase),
         };
 
-        // names: every ru_names file in one
-        string namesPath = Path.Combine(ru, "names.toml");
-        var names = File.Exists(namesPath) ? NamesFile.Load(namesPath) : new Dictionary<string, NameForms>(StringComparer.Ordinal);
-        foreach (string file in Directory.GetFiles(Path.Combine(translations, "ru_names"), "*.toml").OrderBy(f => f, StringComparer.Ordinal))
-            foreach (var pair in NamesFile.Load(file)) names.TryAdd(pair.Key, pair.Value);
-        var lower = new HashSet<string>(names.Keys, StringComparer.OrdinalIgnoreCase);
-        Console.WriteLine($"names: {names.Count} entries, {pots['n'].Count(lower.Contains)} of the {pots['n'].Count} keys of names.pot");
-
         // pairs from the code
         var votes = new Dictionary<(char Target, string Key), List<(string Text, string Source)>>();
         var unmatched = new Dictionary<string, PoEntry>(StringComparer.Ordinal);
@@ -74,7 +67,7 @@ public static class BandaImport
                     catch (Reject r) { Reject(counts, r.Message, key + "  =>  " + translated.Raw); continue; }
                     text = FixLookalikes(text);
                     if (HalfTranslated(text)) { Reject(counts, "half translated", key + "  =>  " + translated.Raw); continue; }
-                    Offer(pots, lower, votes, unmatched, counts, en.Assign, key, text, rel);
+                    Offer(pots, votes, unmatched, counts, en.Assign, key, text, rel);
                 }
         }
 
@@ -84,7 +77,7 @@ public static class BandaImport
         // the action buttons and in the emote wheel: they go to a file of their own, which the game loads with the rest
         var extra = new PoFile { Header = "Content-Type: text/plain; charset=UTF-8\n" };
         foreach (string table in new[] { "ru_emotes.toml", "ru_verbs.toml", "ru_reagents.toml" })
-            foreach (var (section, key, value) in NamesFile.TomlLines(File.ReadAllText(Path.Combine(translations, table), Encoding.UTF8)))
+            foreach (var (section, key, value) in LocaleData.TomlLines(File.ReadAllText(Path.Combine(translations, table), Encoding.UTF8)))
             {
                 if (key == null || string.IsNullOrEmpty(value) || key.Length == 0) continue;
                 char target = pots['m'].Contains(key) ? 'm' : pots['d'].Contains(key) ? 'd' : pots['n'].Contains(key) ? 'n' : '\0';
@@ -92,16 +85,11 @@ public static class BandaImport
                     extra.Entries.Add(new PoEntry { Id = key, Str = value, Comments = { "# BandaStation: modular_bandastation/translations/public/" + table } });
                 if (target == '\0') continue;
                 fromTables++;
-                AddVote(votes, lower, target, key, value, "modular_bandastation/translations/public/" + table);
+                AddVote(votes, target, key, value, "modular_bandastation/translations/public/" + table);
             }
 
         extra.Save(Path.Combine(ru, "extra.po"));
 
-        // the names the code gave, then the .po files
-        int filledNames = 0;
-        foreach (var ((target, key), list) in votes.Where(v => v.Key.Target == 'n'))
-            if (!lower.Contains(key)) { names[key] = new NameForms { Forms = { new KeyValuePair<string, string>("nominative", Winner(list).Text) } }; lower.Add(key); filledNames++; }
-        File.WriteAllText(namesPath, NamesFile.Write(names), new UTF8Encoding(false));
         int filledMessages = Fill(Path.Combine(ru, "messages.po"), votes, 'm');
         int filledDescriptions = Fill(Path.Combine(ru, "descriptions.po"), votes, 'd');
 
@@ -118,7 +106,7 @@ public static class BandaImport
             Console.WriteLine($"  {reason.Value,6}  {reason.Key}");
             foreach (string example in counts.Examples[reason.Key]) Console.WriteLine("          " + example);
         }
-        Console.WriteLine($"tables: {fromTables} keys match; filled: messages.po {filledMessages}, descriptions.po {filledDescriptions}, names.toml +{filledNames} from names");
+        Console.WriteLine($"tables: {fromTables} keys match; filled: messages.po {filledMessages}, descriptions.po {filledDescriptions}");
         return 0;
     }
 
@@ -132,7 +120,7 @@ public static class BandaImport
     }
 
     /// <summary>Routes a converted pair to the file whose template has its key, or to the unmatched list.</summary>
-    static void Offer(Dictionary<char, HashSet<string>> pots, HashSet<string> lower, Dictionary<(char, string), List<(string, string)>> votes,
+    static void Offer(Dictionary<char, HashSet<string>> pots, Dictionary<(char, string), List<(string, string)>> votes,
         Dictionary<string, PoEntry> unmatched, Counts counts, string assign, string key, string text, string source)
     {
         string shown = Extract.Shown(key);
@@ -147,10 +135,10 @@ public static class BandaImport
             return;
         }
         counts.Matched++;
-        AddVote(votes, lower, target, key, text, source);
+        AddVote(votes, target, key, text, source);
     }
 
-    static void AddVote(Dictionary<(char, string), List<(string, string)>> votes, HashSet<string> lower, char target, string key, string text, string source)
+    static void AddVote(Dictionary<(char, string), List<(string, string)>> votes, char target, string key, string text, string source)
     {
         if (!votes.TryGetValue((target, key), out var list)) votes[(target, key)] = list = new List<(string, string)>();
         list.Add((text, source));

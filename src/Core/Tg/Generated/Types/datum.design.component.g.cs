@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_design_component;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class datum_design_component
     public datum_design_component()
     {
         abstract_type = typeof(datum_design_component);
-        desc = "A component that goes into an integrated circuit.";
+        desc = Tt.datum_design_component__desc.Text;
         build_type = 1024;
         departmental_flags = 32;
     }
@@ -38,7 +39,7 @@ public partial class datum_design_component_module : datum_design_component
     // tg: code/modules/research/designs/wiremod/_core_designs.dm:52
     public datum_design_component_module()
     {
-        name = "Module Component";
+        name = Tt.datum_design_component_module.Text;
         build_path = typeof(obj_item_circuit_component_module);
     }
 
@@ -75,7 +76,7 @@ public partial class datum_design_component_action_speech : datum_design_compone
     // tg: code/modules/research/designs/wiremod/action_designs.dm:8
     public datum_design_component_action_speech()
     {
-        name = "Speech Component";
+        name = Tt.datum_design_component_action_speech.Text;
         build_path = typeof(obj_item_circuit_component_speech);
     }
 }
@@ -87,7 +88,7 @@ public partial class datum_design_component_action_laserpointer : datum_design_c
     // tg: code/modules/research/designs/wiremod/action_designs.dm:12
     public datum_design_component_action_laserpointer()
     {
-        name = "Laser Pointer Component";
+        name = Tt.datum_design_component_action_laserpointer.Text;
         build_path = typeof(obj_item_circuit_component_laserpointer);
     }
 }
@@ -99,7 +100,7 @@ public partial class datum_design_component_action_pull : datum_design_component
     // tg: code/modules/research/designs/wiremod/action_designs.dm:16
     public datum_design_component_action_pull()
     {
-        name = "Pull Component";
+        name = Tt.datum_design_component_action_pull.Text;
         build_path = typeof(obj_item_circuit_component_pull);
     }
 }
@@ -111,7 +112,7 @@ public partial class datum_design_component_action_soundemitter : datum_design_c
     // tg: code/modules/research/designs/wiremod/action_designs.dm:20
     public datum_design_component_action_soundemitter()
     {
-        name = "Sound Emitter Component";
+        name = Tt.datum_design_component_action_soundemitter.Text;
         build_path = typeof(obj_item_circuit_component_soundemitter);
     }
 }
@@ -123,7 +124,7 @@ public partial class datum_design_component_action_equipment_action : datum_desi
     // tg: code/modules/research/designs/wiremod/action_designs.dm:24
     public datum_design_component_action_equipment_action()
     {
-        name = "Equipment Action Component";
+        name = Tt.datum_design_component_action_equipment_action.Text;
         build_path = typeof(obj_item_circuit_component_equipment_action);
     }
 }
@@ -135,7 +136,7 @@ public partial class datum_design_component_action_radio : datum_design_componen
     // tg: code/modules/research/designs/wiremod/action_designs.dm:28
     public datum_design_component_action_radio()
     {
-        name = "Radio Component";
+        name = Tt.datum_design_component_action_radio.Text;
         build_path = typeof(obj_item_circuit_component_radio);
     }
 }
@@ -147,7 +148,7 @@ public partial class datum_design_component_action_mmi : datum_design_component_
     // tg: code/modules/research/designs/wiremod/action_designs.dm:32
     public datum_design_component_action_mmi()
     {
-        name = "MMI Component";
+        name = Tt.datum_design_component_action_mmi.Text;
         build_path = typeof(obj_item_circuit_component_mmi);
     }
 }
@@ -159,7 +160,7 @@ public partial class datum_design_component_action_pathfind : datum_design_compo
     // tg: code/modules/research/designs/wiremod/action_designs.dm:36
     public datum_design_component_action_pathfind()
     {
-        name = "Pathfinder";
+        name = Tt.datum_design_component_action_pathfind.Text;
         build_path = typeof(obj_item_circuit_component_pathfind);
     }
 }
@@ -171,7 +172,7 @@ public partial class datum_design_component_action_light : datum_design_componen
     // tg: code/modules/research/designs/wiremod/action_designs.dm:40
     public datum_design_component_action_light()
     {
-        name = "Light Component";
+        name = Tt.datum_design_component_action_light.Text;
         build_path = typeof(obj_item_circuit_component_light);
     }
 }
@@ -201,7 +202,7 @@ public partial class datum_design_component_bci_bci_camera : datum_design_compon
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:8
     public datum_design_component_bci_bci_camera()
     {
-        name = "BCI Camera";
+        name = Tt.datum_design_component_bci_bci_camera.Text;
         build_path = typeof(obj_item_circuit_component_remotecam_bci);
     }
 }
@@ -213,7 +214,7 @@ public partial class datum_design_component_bci_object_overlay : datum_design_co
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:12
     public datum_design_component_bci_object_overlay()
     {
-        name = "Object Overlay Component";
+        name = Tt.datum_design_component_bci_object_overlay.Text;
         build_path = typeof(obj_item_circuit_component_object_overlay);
     }
 }
@@ -225,7 +226,7 @@ public partial class datum_design_component_bci_bar_overlay : datum_design_compo
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:16
     public datum_design_component_bci_bar_overlay()
     {
-        name = "Bar Overlay Component";
+        name = Tt.datum_design_component_bci_bar_overlay.Text;
         build_path = typeof(obj_item_circuit_component_object_overlay_bar);
     }
 }
@@ -237,7 +238,7 @@ public partial class datum_design_component_bci_vox : datum_design_component_bci
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:20
     public datum_design_component_bci_vox()
     {
-        name = "VOX Announcement Component";
+        name = Tt.datum_design_component_bci_vox.Text;
         build_path = typeof(obj_item_circuit_component_vox);
     }
 }
@@ -249,7 +250,7 @@ public partial class datum_design_component_bci_thought_listener : datum_design_
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:24
     public datum_design_component_bci_thought_listener()
     {
-        name = "Thought Listener Component";
+        name = Tt.datum_design_component_bci_thought_listener.Text;
         build_path = typeof(obj_item_circuit_component_thought_listener);
     }
 }
@@ -261,7 +262,7 @@ public partial class datum_design_component_bci_target_intercept : datum_design_
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:28
     public datum_design_component_bci_target_intercept()
     {
-        name = "BCI Target Interceptor";
+        name = Tt.datum_design_component_bci_target_intercept.Text;
         build_path = typeof(obj_item_circuit_component_target_intercept);
     }
 }
@@ -273,7 +274,7 @@ public partial class datum_design_component_bci_counter_overlay : datum_design_c
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:32
     public datum_design_component_bci_counter_overlay()
     {
-        name = "Counter Overlay Component";
+        name = Tt.datum_design_component_bci_counter_overlay.Text;
         build_path = typeof(obj_item_circuit_component_counter_overlay);
     }
 }
@@ -285,7 +286,7 @@ public partial class datum_design_component_bci_reagent_injector : datum_design_
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:36
     public datum_design_component_bci_reagent_injector()
     {
-        name = "Reagent Injector Component";
+        name = Tt.datum_design_component_bci_reagent_injector.Text;
         build_path = typeof(obj_item_circuit_component_reagent_injector);
     }
 }
@@ -297,7 +298,7 @@ public partial class datum_design_component_bci_install_detector : datum_design_
     // tg: code/modules/research/designs/wiremod/bci_designs.dm:40
     public datum_design_component_bci_install_detector()
     {
-        name = "Install Detector Component";
+        name = Tt.datum_design_component_bci_install_detector.Text;
         build_path = typeof(obj_item_circuit_component_install_detector);
     }
 }
@@ -309,7 +310,7 @@ public partial class datum_design_component_ntnet_receive : datum_design_compone
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:2
     public datum_design_component_ntnet_receive()
     {
-        name = "NTNet Receiver";
+        name = Tt.datum_design_component_ntnet_receive.Text;
         build_path = typeof(obj_item_circuit_component_ntnet_receive);
     }
 
@@ -328,7 +329,7 @@ public partial class datum_design_component_ntnet_send : datum_design_component
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:9
     public datum_design_component_ntnet_send()
     {
-        name = "NTNet Transmitter";
+        name = Tt.datum_design_component_ntnet_send.Text;
         build_path = typeof(obj_item_circuit_component_ntnet_send);
     }
 
@@ -365,7 +366,7 @@ public partial class datum_design_component_list_literal : datum_design_componen
     // tg: code/modules/research/designs/wiremod/list_designs.dm:64
     public datum_design_component_list_literal()
     {
-        name = "List Literal Component";
+        name = Tt.datum_design_component_list_literal.Text;
         build_path = typeof(obj_item_circuit_component_list_literal);
     }
 }
@@ -377,7 +378,7 @@ public partial class datum_design_component_list_literal_ntnet_send : datum_desi
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:16
     public datum_design_component_list_literal_ntnet_send()
     {
-        name = "NTNet Transmitter List Literal";
+        name = Tt.datum_design_component_list_literal_ntnet_send.Text;
         build_path = typeof(obj_item_circuit_component_list_literal_ntnet_send);
     }
 
@@ -396,7 +397,7 @@ public partial class datum_design_component_list_format : datum_design_component
     // tg: code/modules/research/designs/wiremod/list_designs.dm:8
     public datum_design_component_list_format()
     {
-        name = "Format List Component";
+        name = Tt.datum_design_component_list_format.Text;
         build_path = typeof(obj_item_circuit_component_format);
     }
 }
@@ -408,7 +409,7 @@ public partial class datum_design_component_list_format_assoc : datum_design_com
     // tg: code/modules/research/designs/wiremod/list_designs.dm:12
     public datum_design_component_list_format_assoc()
     {
-        name = "Format Associative List Component";
+        name = Tt.datum_design_component_list_format_assoc.Text;
         build_path = typeof(obj_item_circuit_component_format_assoc);
     }
 }
@@ -420,7 +421,7 @@ public partial class datum_design_component_list_index : datum_design_component_
     // tg: code/modules/research/designs/wiremod/list_designs.dm:16
     public datum_design_component_list_index()
     {
-        name = "Index Component";
+        name = Tt.datum_design_component_list_index.Text;
         build_path = typeof(obj_item_circuit_component_index);
     }
 }
@@ -432,7 +433,7 @@ public partial class datum_design_component_list_index_assoc : datum_design_comp
     // tg: code/modules/research/designs/wiremod/list_designs.dm:20
     public datum_design_component_list_index_assoc()
     {
-        name = "Index Associative List Component";
+        name = Tt.datum_design_component_list_index_assoc.Text;
         build_path = typeof(obj_item_circuit_component_index_assoc_string);
     }
 }
@@ -444,7 +445,7 @@ public partial class datum_design_component_list_index_table : datum_design_comp
     // tg: code/modules/research/designs/wiremod/list_designs.dm:24
     public datum_design_component_list_index_table()
     {
-        name = "Index Table Component";
+        name = Tt.datum_design_component_list_index_table.Text;
         build_path = typeof(obj_item_circuit_component_index_table);
     }
 }
@@ -456,7 +457,7 @@ public partial class datum_design_component_list_get_column : datum_design_compo
     // tg: code/modules/research/designs/wiremod/list_designs.dm:28
     public datum_design_component_list_get_column()
     {
-        name = "Get Column Component";
+        name = Tt.datum_design_component_list_get_column.Text;
         build_path = typeof(obj_item_circuit_component_get_column);
     }
 }
@@ -468,7 +469,7 @@ public partial class datum_design_component_list_select_query : datum_design_com
     // tg: code/modules/research/designs/wiremod/list_designs.dm:32
     public datum_design_component_list_select_query()
     {
-        name = "Select Query Component";
+        name = Tt.datum_design_component_list_select_query.Text;
         build_path = typeof(obj_item_circuit_component_select);
     }
 }
@@ -480,7 +481,7 @@ public partial class datum_design_component_list_concat : datum_design_component
     // tg: code/modules/research/designs/wiremod/list_designs.dm:36
     public datum_design_component_list_concat()
     {
-        name = "Concatenate List Component";
+        name = Tt.datum_design_component_list_concat.Text;
         build_path = typeof(obj_item_circuit_component_concat_list);
     }
 }
@@ -492,7 +493,7 @@ public partial class datum_design_component_list_add : datum_design_component_li
     // tg: code/modules/research/designs/wiremod/list_designs.dm:40
     public datum_design_component_list_add()
     {
-        name = "List Add";
+        name = Tt.datum_design_component_list_add.Text;
         build_path = typeof(obj_item_circuit_component_variable_list_listadd);
     }
 }
@@ -504,7 +505,7 @@ public partial class datum_design_component_list_remove : datum_design_component
     // tg: code/modules/research/designs/wiremod/list_designs.dm:44
     public datum_design_component_list_remove()
     {
-        name = "List Remove";
+        name = Tt.datum_design_component_list_remove.Text;
         build_path = typeof(obj_item_circuit_component_variable_list_listremove);
     }
 }
@@ -516,7 +517,7 @@ public partial class datum_design_component_list_assoc_list_set : datum_design_c
     // tg: code/modules/research/designs/wiremod/list_designs.dm:48
     public datum_design_component_list_assoc_list_set()
     {
-        name = "Associative List Set";
+        name = Tt.datum_design_component_list_assoc_list_set.Text;
         build_path = typeof(obj_item_circuit_component_variable_assoc_list_list_set);
     }
 }
@@ -528,7 +529,7 @@ public partial class datum_design_component_list_assoc_list_remove : datum_desig
     // tg: code/modules/research/designs/wiremod/list_designs.dm:52
     public datum_design_component_list_assoc_list_remove()
     {
-        name = "Associative List Remove";
+        name = Tt.datum_design_component_list_assoc_list_remove.Text;
         build_path = typeof(obj_item_circuit_component_variable_assoc_list_list_remove);
     }
 }
@@ -540,7 +541,7 @@ public partial class datum_design_component_list_clear : datum_design_component_
     // tg: code/modules/research/designs/wiremod/list_designs.dm:56
     public datum_design_component_list_clear()
     {
-        name = "List Clear";
+        name = Tt.datum_design_component_list_clear.Text;
         build_path = typeof(obj_item_circuit_component_variable_list_listclear);
     }
 }
@@ -552,7 +553,7 @@ public partial class datum_design_component_list_find : datum_design_component_l
     // tg: code/modules/research/designs/wiremod/list_designs.dm:60
     public datum_design_component_list_find()
     {
-        name = "Element Find";
+        name = Tt.datum_design_component_list_find.Text;
         build_path = typeof(obj_item_circuit_component_listin);
     }
 }
@@ -564,7 +565,7 @@ public partial class datum_design_component_list_assoc_literal : datum_design_co
     // tg: code/modules/research/designs/wiremod/list_designs.dm:68
     public datum_design_component_list_assoc_literal()
     {
-        name = "Associative List Literal";
+        name = Tt.datum_design_component_list_assoc_literal.Text;
         build_path = typeof(obj_item_circuit_component_assoc_literal);
     }
 }
@@ -576,7 +577,7 @@ public partial class datum_design_component_list_filter : datum_design_component
     // tg: code/modules/research/designs/wiremod/list_designs.dm:72
     public datum_design_component_list_filter()
     {
-        name = "Filter List Component";
+        name = Tt.datum_design_component_list_filter.Text;
         build_path = typeof(obj_item_circuit_component_filter_list);
     }
 }
@@ -588,7 +589,7 @@ public partial class datum_design_component_list_pick : datum_design_component_l
     // tg: code/modules/research/designs/wiremod/list_designs.dm:76
     public datum_design_component_list_pick()
     {
-        name = "List Pick Component";
+        name = Tt.datum_design_component_list_pick.Text;
         build_path = typeof(obj_item_circuit_component_list_pick);
     }
 }
@@ -600,7 +601,7 @@ public partial class datum_design_component_list_pick_assoc : datum_design_compo
     // tg: code/modules/research/designs/wiremod/list_designs.dm:80
     public datum_design_component_list_pick_assoc()
     {
-        name = "Associative List Pick Component";
+        name = Tt.datum_design_component_list_pick_assoc.Text;
         build_path = typeof(obj_item_circuit_component_list_pick_assoc);
     }
 }
@@ -612,7 +613,7 @@ public partial class datum_design_component_list_foreach : datum_design_componen
     // tg: code/modules/research/designs/wiremod/list_designs.dm:84
     public datum_design_component_list_foreach()
     {
-        name = "For Each Component";
+        name = Tt.datum_design_component_list_foreach.Text;
         build_path = typeof(obj_item_circuit_component_foreach);
     }
 }
@@ -624,7 +625,7 @@ public partial class datum_design_component_list_split : datum_design_component_
     // tg: code/modules/research/designs/wiremod/list_designs.dm:88
     public datum_design_component_list_split()
     {
-        name = "Split Component";
+        name = Tt.datum_design_component_list_split.Text;
         build_path = typeof(obj_item_circuit_component_split);
     }
 }
@@ -636,7 +637,7 @@ public partial class datum_design_component_nfc_send : datum_design_component
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:23
     public datum_design_component_nfc_send()
     {
-        name = "NFC Transmitter";
+        name = Tt.datum_design_component_nfc_send.Text;
         build_path = typeof(obj_item_circuit_component_nfc_send);
     }
 
@@ -655,7 +656,7 @@ public partial class datum_design_component_nfc_receive : datum_design_component
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:30
     public datum_design_component_nfc_receive()
     {
-        name = "NFC Receiver";
+        name = Tt.datum_design_component_nfc_receive.Text;
         build_path = typeof(obj_item_circuit_component_nfc_receive);
     }
 
@@ -674,7 +675,7 @@ public partial class datum_design_component_wirenet_receive : datum_design_compo
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:37
     public datum_design_component_wirenet_receive()
     {
-        name = "Wirenet Receiver Component";
+        name = Tt.datum_design_component_wirenet_receive.Text;
         build_path = typeof(obj_item_circuit_component_wirenet_receive);
     }
 
@@ -693,7 +694,7 @@ public partial class datum_design_component_wirenet_send : datum_design_componen
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:44
     public datum_design_component_wirenet_send()
     {
-        name = "Wirenet Transmitter Component";
+        name = Tt.datum_design_component_wirenet_send.Text;
         build_path = typeof(obj_item_circuit_component_wirenet_send);
     }
 
@@ -712,7 +713,7 @@ public partial class datum_design_component_wirenet_send_literal : datum_design_
     // tg: code/modules/research/designs/wiremod/comm_designs.dm:51
     public datum_design_component_wirenet_send_literal()
     {
-        name = "Wirenet List Literal Transmitter Component";
+        name = Tt.datum_design_component_wirenet_send_literal.Text;
         build_path = typeof(obj_item_circuit_component_list_literal_wirenet_send);
     }
 
@@ -749,7 +750,7 @@ public partial class datum_design_component_entity_species : datum_design_compon
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:8
     public datum_design_component_entity_species()
     {
-        name = "Get Species Component";
+        name = Tt.datum_design_component_entity_species.Text;
         build_path = typeof(obj_item_circuit_component_species);
     }
 }
@@ -761,7 +762,7 @@ public partial class datum_design_component_entity_hear : datum_design_component
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:12
     public datum_design_component_entity_hear()
     {
-        name = "Voice Activator Component";
+        name = Tt.datum_design_component_entity_hear.Text;
         build_path = typeof(obj_item_circuit_component_hear);
     }
 }
@@ -773,7 +774,7 @@ public partial class datum_design_component_entity_self : datum_design_component
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:16
     public datum_design_component_entity_self()
     {
-        name = "Self Component";
+        name = Tt.datum_design_component_entity_self.Text;
         build_path = typeof(obj_item_circuit_component_self);
     }
 }
@@ -785,7 +786,7 @@ public partial class datum_design_component_entity_gps : datum_design_component_
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:20
     public datum_design_component_entity_gps()
     {
-        name = "GPS Component";
+        name = Tt.datum_design_component_entity_gps.Text;
         build_path = typeof(obj_item_circuit_component_gps);
     }
 }
@@ -797,7 +798,7 @@ public partial class datum_design_component_entity_direction : datum_design_comp
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:24
     public datum_design_component_entity_direction()
     {
-        name = "Direction Component";
+        name = Tt.datum_design_component_entity_direction.Text;
         build_path = typeof(obj_item_circuit_component_direction);
     }
 }
@@ -809,7 +810,7 @@ public partial class datum_design_component_entity_reagentscanner : datum_design
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:28
     public datum_design_component_entity_reagentscanner()
     {
-        name = "Reagents Scanner";
+        name = Tt.datum_design_component_entity_reagentscanner.Text;
         build_path = typeof(obj_item_circuit_component_reagentscanner);
     }
 }
@@ -821,7 +822,7 @@ public partial class datum_design_component_entity_health : datum_design_compone
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:32
     public datum_design_component_entity_health()
     {
-        name = "Health Component";
+        name = Tt.datum_design_component_entity_health.Text;
         build_path = typeof(obj_item_circuit_component_health);
     }
 }
@@ -833,7 +834,7 @@ public partial class datum_design_component_entity_compare_health_state : datum_
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:36
     public datum_design_component_entity_compare_health_state()
     {
-        name = "Compare Health State Component";
+        name = Tt.datum_design_component_entity_compare_health_state.Text;
         build_path = typeof(obj_item_circuit_component_compare_health_state);
     }
 }
@@ -845,7 +846,7 @@ public partial class datum_design_component_entity_matscanner : datum_design_com
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:40
     public datum_design_component_entity_matscanner()
     {
-        name = "Material Scanner";
+        name = Tt.datum_design_component_entity_matscanner.Text;
         build_path = typeof(obj_item_circuit_component_matscanner);
     }
 }
@@ -857,7 +858,7 @@ public partial class datum_design_component_entity_pinpointer : datum_design_com
     // tg: code/modules/research/designs/wiremod/entity_designs.dm:44
     public datum_design_component_entity_pinpointer()
     {
-        name = "Proximity Pinpointer Component";
+        name = Tt.datum_design_component_entity_pinpointer.Text;
         build_path = typeof(obj_item_circuit_component_pinpointer);
     }
 }
@@ -869,7 +870,7 @@ public partial class datum_design_component_id_getter : datum_design_component
     // tg: code/modules/research/designs/wiremod/id_designs.dm:2
     public datum_design_component_id_getter()
     {
-        name = "ID Getter Component";
+        name = Tt.datum_design_component_id_getter.Text;
         build_path = typeof(obj_item_circuit_component_id_getter);
     }
 
@@ -888,7 +889,7 @@ public partial class datum_design_component_id_info_reader : datum_design_compon
     // tg: code/modules/research/designs/wiremod/id_designs.dm:9
     public datum_design_component_id_info_reader()
     {
-        name = "ID Info Reader Component";
+        name = Tt.datum_design_component_id_info_reader.Text;
         build_path = typeof(obj_item_circuit_component_id_info_reader);
     }
 
@@ -907,7 +908,7 @@ public partial class datum_design_component_id_access_reader : datum_design_comp
     // tg: code/modules/research/designs/wiremod/id_designs.dm:16
     public datum_design_component_id_access_reader()
     {
-        name = "ID Access Reader Component";
+        name = Tt.datum_design_component_id_access_reader.Text;
         build_path = typeof(obj_item_circuit_component_id_access_reader);
     }
 
@@ -926,7 +927,7 @@ public partial class datum_design_component_access_checker : datum_design_compon
     // tg: code/modules/research/designs/wiremod/id_designs.dm:23
     public datum_design_component_access_checker()
     {
-        name = "Access Checker Component";
+        name = Tt.datum_design_component_access_checker.Text;
         build_path = typeof(obj_item_circuit_component_compare_access);
     }
 
@@ -963,7 +964,7 @@ public partial class datum_design_component_math_arithmetic : datum_design_compo
     // tg: code/modules/research/designs/wiremod/math_designs.dm:8
     public datum_design_component_math_arithmetic()
     {
-        name = "Arithmetic Component";
+        name = Tt.datum_design_component_math_arithmetic.Text;
         build_path = typeof(obj_item_circuit_component_arithmetic);
     }
 }
@@ -975,7 +976,7 @@ public partial class datum_design_component_math_trigonometry : datum_design_com
     // tg: code/modules/research/designs/wiremod/math_designs.dm:12
     public datum_design_component_math_trigonometry()
     {
-        name = "Trigonometry Component";
+        name = Tt.datum_design_component_math_trigonometry.Text;
         build_path = typeof(obj_item_circuit_component_trigonometry);
     }
 }
@@ -987,7 +988,7 @@ public partial class datum_design_component_math_arctan2 : datum_design_componen
     // tg: code/modules/research/designs/wiremod/math_designs.dm:16
     public datum_design_component_math_arctan2()
     {
-        name = "Arctangent 2 Component";
+        name = Tt.datum_design_component_math_arctan2.Text;
         build_path = typeof(obj_item_circuit_component_arctan2);
     }
 }
@@ -999,7 +1000,7 @@ public partial class datum_design_component_math_comparison : datum_design_compo
     // tg: code/modules/research/designs/wiremod/math_designs.dm:20
     public datum_design_component_math_comparison()
     {
-        name = "Comparison Component";
+        name = Tt.datum_design_component_math_comparison.Text;
         build_path = typeof(obj_item_circuit_component_compare_comparison);
     }
 }
@@ -1011,7 +1012,7 @@ public partial class datum_design_component_math_logic : datum_design_component_
     // tg: code/modules/research/designs/wiremod/math_designs.dm:24
     public datum_design_component_math_logic()
     {
-        name = "Logic Component";
+        name = Tt.datum_design_component_math_logic.Text;
         build_path = typeof(obj_item_circuit_component_compare_logic);
     }
 }
@@ -1023,7 +1024,7 @@ public partial class datum_design_component_math_toggle : datum_design_component
     // tg: code/modules/research/designs/wiremod/math_designs.dm:28
     public datum_design_component_math_toggle()
     {
-        name = "Toggle Component";
+        name = Tt.datum_design_component_math_toggle.Text;
         build_path = typeof(obj_item_circuit_component_compare_toggle);
     }
 }
@@ -1035,7 +1036,7 @@ public partial class datum_design_component_math_binary_conversion : datum_desig
     // tg: code/modules/research/designs/wiremod/math_designs.dm:32
     public datum_design_component_math_binary_conversion()
     {
-        name = "Binary Conversion Component";
+        name = Tt.datum_design_component_math_binary_conversion.Text;
         build_path = typeof(obj_item_circuit_component_binary_conversion);
     }
 }
@@ -1047,7 +1048,7 @@ public partial class datum_design_component_math_decimal_conversion : datum_desi
     // tg: code/modules/research/designs/wiremod/math_designs.dm:36
     public datum_design_component_math_decimal_conversion()
     {
-        name = "Decimal Conversion Component";
+        name = Tt.datum_design_component_math_decimal_conversion.Text;
         build_path = typeof(obj_item_circuit_component_decimal_conversion);
     }
 }
@@ -1059,7 +1060,7 @@ public partial class datum_design_component_math_not : datum_design_component_ma
     // tg: code/modules/research/designs/wiremod/math_designs.dm:40
     public datum_design_component_math_not()
     {
-        name = "Not Component";
+        name = Tt.datum_design_component_math_not.Text;
         build_path = typeof(obj_item_circuit_component_not);
     }
 }
@@ -1071,7 +1072,7 @@ public partial class datum_design_component_math_random : datum_design_component
     // tg: code/modules/research/designs/wiremod/math_designs.dm:44
     public datum_design_component_math_random()
     {
-        name = "Random Component";
+        name = Tt.datum_design_component_math_random.Text;
         build_path = typeof(obj_item_circuit_component_random);
     }
 }
@@ -1083,7 +1084,7 @@ public partial class datum_design_component_math_length : datum_design_component
     // tg: code/modules/research/designs/wiremod/math_designs.dm:48
     public datum_design_component_math_length()
     {
-        name = "Length Component";
+        name = Tt.datum_design_component_math_length.Text;
         build_path = typeof(obj_item_circuit_component_length);
     }
 }
@@ -1095,7 +1096,7 @@ public partial class datum_design_component_tempsensor : datum_design_component
     // tg: code/modules/research/designs/wiremod/sensor_designs.dm:2
     public datum_design_component_tempsensor()
     {
-        name = "Temperature Sensor Component";
+        name = Tt.datum_design_component_tempsensor.Text;
         build_path = typeof(obj_item_circuit_component_tempsensor);
     }
 
@@ -1114,7 +1115,7 @@ public partial class datum_design_component_pressuresensor : datum_design_compon
     // tg: code/modules/research/designs/wiremod/sensor_designs.dm:9
     public datum_design_component_pressuresensor()
     {
-        name = "Pressure Sensor Component";
+        name = Tt.datum_design_component_pressuresensor.Text;
         build_path = typeof(obj_item_circuit_component_pressuresensor);
     }
 
@@ -1133,7 +1134,7 @@ public partial class datum_design_component_view_sensor : datum_design_component
     // tg: code/modules/research/designs/wiremod/sensor_designs.dm:16
     public datum_design_component_view_sensor()
     {
-        name = "View Sensor Component";
+        name = Tt.datum_design_component_view_sensor.Text;
         build_path = typeof(obj_item_circuit_component_view_sensor);
     }
 
@@ -1170,7 +1171,7 @@ public partial class datum_design_component_string_tostring : datum_design_compo
     // tg: code/modules/research/designs/wiremod/string_designs.dm:8
     public datum_design_component_string_tostring()
     {
-        name = "To String Component";
+        name = Tt.datum_design_component_string_tostring.Text;
         build_path = typeof(obj_item_circuit_component_tostring);
     }
 }
@@ -1182,7 +1183,7 @@ public partial class datum_design_component_string_tonumber : datum_design_compo
     // tg: code/modules/research/designs/wiremod/string_designs.dm:12
     public datum_design_component_string_tonumber()
     {
-        name = "To Number";
+        name = Tt.datum_design_component_string_tonumber.Text;
         build_path = typeof(obj_item_circuit_component_tonumber);
     }
 }
@@ -1194,7 +1195,7 @@ public partial class datum_design_component_string_concat : datum_design_compone
     // tg: code/modules/research/designs/wiremod/string_designs.dm:16
     public datum_design_component_string_concat()
     {
-        name = "Concatenation Component";
+        name = Tt.datum_design_component_string_concat.Text;
         build_path = typeof(obj_item_circuit_component_concat);
     }
 }
@@ -1206,7 +1207,7 @@ public partial class datum_design_component_string_textcase : datum_design_compo
     // tg: code/modules/research/designs/wiremod/string_designs.dm:20
     public datum_design_component_string_textcase()
     {
-        name = "Textcase Component";
+        name = Tt.datum_design_component_string_textcase.Text;
         build_path = typeof(obj_item_circuit_component_textcase);
     }
 }
@@ -1218,7 +1219,7 @@ public partial class datum_design_component_string_contains : datum_design_compo
     // tg: code/modules/research/designs/wiremod/string_designs.dm:24
     public datum_design_component_string_contains()
     {
-        name = "String Contains Component";
+        name = Tt.datum_design_component_string_contains.Text;
         build_path = typeof(obj_item_circuit_component_compare_contains);
     }
 }
@@ -1230,7 +1231,7 @@ public partial class datum_design_component_string_replace : datum_design_compon
     // tg: code/modules/research/designs/wiremod/string_designs.dm:28
     public datum_design_component_string_replace()
     {
-        name = "String Replace Component";
+        name = Tt.datum_design_component_string_replace.Text;
         build_path = typeof(obj_item_circuit_component_compare_contains_replace);
     }
 }
@@ -1260,7 +1261,7 @@ public partial class datum_design_component_utility_router : datum_design_compon
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:8
     public datum_design_component_utility_router()
     {
-        name = "Router Component";
+        name = Tt.datum_design_component_utility_router.Text;
         build_path = typeof(obj_item_circuit_component_router);
     }
 }
@@ -1272,7 +1273,7 @@ public partial class datum_design_component_utility_multiplexer : datum_design_c
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:12
     public datum_design_component_utility_multiplexer()
     {
-        name = "Multiplexer Component";
+        name = Tt.datum_design_component_utility_multiplexer.Text;
         build_path = typeof(obj_item_circuit_component_router_multiplexer);
     }
 }
@@ -1284,7 +1285,7 @@ public partial class datum_design_component_utility_typecast : datum_design_comp
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:16
     public datum_design_component_utility_typecast()
     {
-        name = "Typecast Component";
+        name = Tt.datum_design_component_utility_typecast.Text;
         build_path = typeof(obj_item_circuit_component_typecast);
     }
 }
@@ -1296,7 +1297,7 @@ public partial class datum_design_component_utility_clock : datum_design_compone
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:20
     public datum_design_component_utility_clock()
     {
-        name = "Clock Component";
+        name = Tt.datum_design_component_utility_clock.Text;
         build_path = typeof(obj_item_circuit_component_clock);
     }
 }
@@ -1308,7 +1309,7 @@ public partial class datum_design_component_utility_delay : datum_design_compone
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:24
     public datum_design_component_utility_delay()
     {
-        name = "Delay Component";
+        name = Tt.datum_design_component_utility_delay.Text;
         build_path = typeof(obj_item_circuit_component_delay);
     }
 }
@@ -1320,7 +1321,7 @@ public partial class datum_design_component_utility_timepiece : datum_design_com
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:28
     public datum_design_component_utility_timepiece()
     {
-        name = "Timepiece Component";
+        name = Tt.datum_design_component_utility_timepiece.Text;
         build_path = typeof(obj_item_circuit_component_timepiece);
     }
 }
@@ -1332,7 +1333,7 @@ public partial class datum_design_component_utility_typecheck : datum_design_com
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:32
     public datum_design_component_utility_typecheck()
     {
-        name = "Typecheck Component";
+        name = Tt.datum_design_component_utility_typecheck.Text;
         build_path = typeof(obj_item_circuit_component_compare_typecheck);
     }
 }
@@ -1344,7 +1345,7 @@ public partial class datum_design_component_utility_wire_bundle : datum_design_c
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:36
     public datum_design_component_utility_wire_bundle()
     {
-        name = "Wire Bundle";
+        name = Tt.datum_design_component_utility_wire_bundle.Text;
         build_path = typeof(obj_item_circuit_component_wire_bundle);
     }
 }
@@ -1356,7 +1357,7 @@ public partial class datum_design_component_utility_setter_trigger : datum_desig
     // tg: code/modules/research/designs/wiremod/utility_designs.dm:40
     public datum_design_component_utility_setter_trigger()
     {
-        name = "Set Variable Trigger";
+        name = Tt.datum_design_component_utility_setter_trigger.Text;
         build_path = typeof(obj_item_circuit_component_variable_setter_trigger);
     }
 }

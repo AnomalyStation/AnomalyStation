@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_plant_gene;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_plant_gene_reagent
     // tg: code/modules/hydroponics/plant_genes.dm:56
     public datum_plant_gene_reagent()
     {
-        name = "UNKNOWN";
+        name = Tt.datum_plant_gene_reagent.Text;
         mutability_flags = 1;
     }
 }
@@ -98,7 +99,7 @@ public partial class datum_plant_gene_trait_squash
     // tg: code/modules/hydroponics/plant_genes.dm:212
     public datum_plant_gene_trait_squash()
     {
-        name = "Liquid Contents";
+        name = Tt.datum_plant_gene_trait_squash.Text;
         icon = "fa-droplet";
         description = "It may burst open from the internal pressure on impact.";
         trait_ids = 112;
@@ -113,7 +114,7 @@ public partial class datum_plant_gene_trait_slip
     // tg: code/modules/hydroponics/plant_genes.dm:271
     public datum_plant_gene_trait_slip()
     {
-        name = "Slippery Skin";
+        name = Tt.datum_plant_gene_trait_slip.Text;
         description = "Watch your step around this.";
         icon = "fa-person-falling";
         rate = 1.6f;
@@ -128,7 +129,7 @@ public partial class datum_plant_gene_trait_safe_instability : datum_plant_gene_
     // tg: code/modules/hydroponics/plant_genes.dm:300
     public datum_plant_gene_trait_safe_instability()
     {
-        name = "Conserved Genetics";
+        name = Tt.datum_plant_gene_trait_safe_instability.Text;
         description = "With highly conserved genetics, this plant doesn't lose or gain instability in cross-pollination.";
         icon = "fa-seedling";
         rate = 1;
@@ -143,7 +144,7 @@ public partial class datum_plant_gene_trait_cell_charge
     // tg: code/modules/hydroponics/plant_genes.dm:313
     public datum_plant_gene_trait_cell_charge()
     {
-        name = "Electrical Activity";
+        name = Tt.datum_plant_gene_trait_cell_charge.Text;
         description = "It can electrocute on interaction or recharge batteries when eaten.";
         icon = "fa-bolt";
         rate = 0.2f;
@@ -160,7 +161,7 @@ public partial class datum_plant_gene_trait_glow
     // tg: code/modules/hydroponics/plant_genes.dm:382
     public datum_plant_gene_trait_glow()
     {
-        name = "Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow.Text;
         icon = "fa-lightbulb";
         rate = 0.03f;
         description = "It emits a soft glow.";
@@ -177,7 +178,7 @@ public partial class datum_plant_gene_trait_glow_shadow
     // tg: code/modules/hydroponics/plant_genes.dm:412
     public datum_plant_gene_trait_glow_shadow()
     {
-        name = "Shadow Emission";
+        name = Tt.datum_plant_gene_trait_glow_shadow.Text;
         rate = 0.04f;
         glow_color = "#AAD84B";
         description = "It absorbs light around it.";
@@ -191,7 +192,7 @@ public partial class datum_plant_gene_trait_glow_white : datum_plant_gene_trait_
     // tg: code/modules/hydroponics/plant_genes.dm:424
     public datum_plant_gene_trait_glow_white()
     {
-        name = "White Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow_white.Text;
         glow_color = "#FFFFFF";
     }
 }
@@ -203,7 +204,7 @@ public partial class datum_plant_gene_trait_glow_red : datum_plant_gene_trait_gl
     // tg: code/modules/hydroponics/plant_genes.dm:429
     public datum_plant_gene_trait_glow_red()
     {
-        name = "Red Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow_red.Text;
         glow_color = "#FF3333";
     }
 }
@@ -215,7 +216,7 @@ public partial class datum_plant_gene_trait_glow_yellow : datum_plant_gene_trait
     // tg: code/modules/hydroponics/plant_genes.dm:434
     public datum_plant_gene_trait_glow_yellow()
     {
-        name = "Yellow Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow_yellow.Text;
         glow_color = "#FFFF66";
     }
 }
@@ -227,7 +228,7 @@ public partial class datum_plant_gene_trait_glow_green : datum_plant_gene_trait_
     // tg: code/modules/hydroponics/plant_genes.dm:439
     public datum_plant_gene_trait_glow_green()
     {
-        name = "Green Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow_green.Text;
         glow_color = "#99FF99";
     }
 }
@@ -239,7 +240,7 @@ public partial class datum_plant_gene_trait_glow_blue : datum_plant_gene_trait_g
     // tg: code/modules/hydroponics/plant_genes.dm:444
     public datum_plant_gene_trait_glow_blue()
     {
-        name = "Blue Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow_blue.Text;
         glow_color = "#6699FF";
     }
 }
@@ -251,7 +252,7 @@ public partial class datum_plant_gene_trait_glow_purple : datum_plant_gene_trait
     // tg: code/modules/hydroponics/plant_genes.dm:449
     public datum_plant_gene_trait_glow_purple()
     {
-        name = "Purple Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow_purple.Text;
         glow_color = "#D966FF";
     }
 }
@@ -263,7 +264,7 @@ public partial class datum_plant_gene_trait_glow_pink : datum_plant_gene_trait_g
     // tg: code/modules/hydroponics/plant_genes.dm:454
     public datum_plant_gene_trait_glow_pink()
     {
-        name = "Pink Bioluminescence";
+        name = Tt.datum_plant_gene_trait_glow_pink.Text;
         glow_color = "#FFB3DA";
     }
 }
@@ -275,7 +276,7 @@ public partial class datum_plant_gene_trait_teleport
     // tg: code/modules/hydroponics/plant_genes.dm:462
     public datum_plant_gene_trait_teleport()
     {
-        name = "Bluespace Activity";
+        name = Tt.datum_plant_gene_trait_teleport.Text;
         description = "It causes people to teleport on interaction.";
         icon = "fa-right-left";
         rate = 0.1f;
@@ -290,7 +291,7 @@ public partial class datum_plant_gene_trait_maxchem
     // tg: code/modules/hydroponics/plant_genes.dm:527
     public datum_plant_gene_trait_maxchem()
     {
-        name = "Densified Chemicals";
+        name = Tt.datum_plant_gene_trait_maxchem.Text;
         description = "The reagent volume is doubled, halving the plant yield instead.";
         icon = "fa-flask-vial";
         rate = 2;
@@ -306,7 +307,7 @@ public partial class datum_plant_gene_trait_repeated_harvest : datum_plant_gene_
     // tg: code/modules/hydroponics/plant_genes.dm:549
     public datum_plant_gene_trait_repeated_harvest()
     {
-        name = "Perennial Growth";
+        name = Tt.datum_plant_gene_trait_repeated_harvest.Text;
         description = "It may be harvested multiple times from the same plant.";
         icon = "fa-cubes-stacked";
         mutability_flags = 7;
@@ -329,7 +330,7 @@ public partial class datum_plant_gene_trait_battery
     // tg: code/modules/hydroponics/plant_genes.dm:565
     public datum_plant_gene_trait_battery()
     {
-        name = "Capacitive Cell Production";
+        name = Tt.datum_plant_gene_trait_battery.Text;
         description = "It can work like a power cell when wired properly.";
         icon = "fa-car-battery";
         mutability_flags = 7;
@@ -343,7 +344,7 @@ public partial class datum_plant_gene_trait_stinging
     // tg: code/modules/hydroponics/plant_genes.dm:642
     public datum_plant_gene_trait_stinging()
     {
-        name = "Hypodermic Prickles";
+        name = Tt.datum_plant_gene_trait_stinging.Text;
         description = "It stings, passing some reagents in the process.";
         icon = "fa-syringe";
         trait_ids = 32;
@@ -359,7 +360,7 @@ public partial class datum_plant_gene_trait_smoke
     // tg: code/modules/hydroponics/plant_genes.dm:680
     public datum_plant_gene_trait_smoke()
     {
-        name = "Gaseous Decomposition";
+        name = Tt.datum_plant_gene_trait_smoke.Text;
         description = "It can be smashed to turn its Liquid Contents into smoke.";
         icon = "fa-cloud";
         mutability_flags = 7;
@@ -373,7 +374,7 @@ public partial class datum_plant_gene_trait_fire_resistance
     // tg: code/modules/hydroponics/plant_genes.dm:710
     public datum_plant_gene_trait_fire_resistance()
     {
-        name = "Fire Resistance";
+        name = Tt.datum_plant_gene_trait_fire_resistance.Text;
         description = "Makes the seeds, plant and produce fireproof.";
         icon = "fa-fire";
         mutability_flags = 7;
@@ -387,7 +388,7 @@ public partial class datum_plant_gene_trait_invasive
     // tg: code/modules/hydroponics/plant_genes.dm:733
     public datum_plant_gene_trait_invasive()
     {
-        name = "Invasive Spreading";
+        name = Tt.datum_plant_gene_trait_invasive.Text;
         description = "It attempts to spread around if not contained.";
         icon = "fa-virus";
         mutability_flags = 7;
@@ -412,7 +413,7 @@ public partial class datum_plant_gene_trait_brewing
     // tg: code/modules/hydroponics/plant_genes.dm:799
     public datum_plant_gene_trait_brewing()
     {
-        name = "Auto-Distilling Composition";
+        name = Tt.datum_plant_gene_trait_brewing.Text;
         description = "Its nutriments undergo fermentation.";
         icon = "fa-wine-glass";
         trait_ids = 8;
@@ -427,7 +428,7 @@ public partial class datum_plant_gene_trait_juicing
     // tg: code/modules/hydroponics/plant_genes.dm:827
     public datum_plant_gene_trait_juicing()
     {
-        name = "Auto-Juicing Composition";
+        name = Tt.datum_plant_gene_trait_juicing.Text;
         description = "Its nutriments turn into juice.";
         icon = "fa-glass-water";
         trait_ids = 8;
@@ -444,7 +445,7 @@ public partial class datum_plant_gene_trait_plant_laughter
     // tg: code/modules/hydroponics/plant_genes.dm:852
     public datum_plant_gene_trait_plant_laughter()
     {
-        name = "Hallucinatory Feedback";
+        name = Tt.datum_plant_gene_trait_plant_laughter.Text;
         description = "Makes sounds when people slip on it.";
         icon = "fa-face-laugh-squint";
         mutability_flags = 7;
@@ -467,7 +468,7 @@ public partial class datum_plant_gene_trait_eyes
     // tg: code/modules/hydroponics/plant_genes.dm:888
     public datum_plant_gene_trait_eyes()
     {
-        name = "Oculary Mimicry";
+        name = Tt.datum_plant_gene_trait_eyes.Text;
         description = "It watches after you.";
         icon = "fa-eye";
         mutability_flags = 7;
@@ -482,7 +483,7 @@ public partial class datum_plant_gene_trait_sticky
     // tg: code/modules/hydroponics/plant_genes.dm:906
     public datum_plant_gene_trait_sticky()
     {
-        name = "Prickly Adhesion";
+        name = Tt.datum_plant_gene_trait_sticky.Text;
         description = "It sticks to people when thrown, also passing reagents if stingy.";
         icon = "fa-bandage";
         trait_ids = 16;
@@ -498,7 +499,7 @@ public partial class datum_plant_gene_trait_chem_heating
     // tg: code/modules/hydroponics/plant_genes.dm:948
     public datum_plant_gene_trait_chem_heating()
     {
-        name = "Exothermic Activity";
+        name = Tt.datum_plant_gene_trait_chem_heating.Text;
         description = "It consumes nutriments to heat up other reagents, halving the yield.";
         icon = "fa-temperature-arrow-up";
         trait_ids = 4;
@@ -514,7 +515,7 @@ public partial class datum_plant_gene_trait_chem_cooling
     // tg: code/modules/hydroponics/plant_genes.dm:977
     public datum_plant_gene_trait_chem_cooling()
     {
-        name = "Endothermic Activity";
+        name = Tt.datum_plant_gene_trait_chem_cooling.Text;
         description = "It consumes nutriments to cool down other reagents, halving the yield.";
         icon = "fa-temperature-arrow-down";
         trait_ids = 4;
@@ -530,7 +531,7 @@ public partial class datum_plant_gene_trait_never_mutate : datum_plant_gene_trai
     // tg: code/modules/hydroponics/plant_genes.dm:1003
     public datum_plant_gene_trait_never_mutate()
     {
-        name = "Prosophobic Inclination";
+        name = Tt.datum_plant_gene_trait_never_mutate.Text;
         description = "The plant does not mutate normally, but may give a mutated produce.";
         mutability_flags = 7;
     }
@@ -543,7 +544,7 @@ public partial class datum_plant_gene_trait_stable_stats : datum_plant_gene_trai
     // tg: code/modules/hydroponics/plant_genes.dm:1009
     public datum_plant_gene_trait_stable_stats()
     {
-        name = "Symbiotic Resilience";
+        name = Tt.datum_plant_gene_trait_stable_stats.Text;
         description = "High instability does not affect the plant stats.";
         mutability_flags = 7;
     }
@@ -556,7 +557,7 @@ public partial class datum_plant_gene_trait_preserved
     // tg: code/modules/hydroponics/plant_genes.dm:1015
     public datum_plant_gene_trait_preserved()
     {
-        name = "Natural Insecticide";
+        name = Tt.datum_plant_gene_trait_preserved.Text;
         description = "It does not attract ants or decompose.";
         icon = "fa-bug-slash";
         mutability_flags = 7;
@@ -570,7 +571,7 @@ public partial class datum_plant_gene_trait_tox_resistance : datum_plant_gene_tr
     // tg: code/modules/hydroponics/plant_genes.dm:1031
     public datum_plant_gene_trait_tox_resistance()
     {
-        name = "Toxin Resistance";
+        name = Tt.datum_plant_gene_trait_tox_resistance.Text;
         description = "It is immune to the negative effects of a toxic environment.";
         icon = "fa-skull-crossbones";
         mutability_flags = 7;
@@ -584,7 +585,7 @@ public partial class datum_plant_gene_trait_carnivory : datum_plant_gene_trait
     // tg: code/modules/hydroponics/plant_genes.dm:1071
     public datum_plant_gene_trait_carnivory()
     {
-        name = "Obligate Carnivory";
+        name = Tt.datum_plant_gene_trait_carnivory.Text;
         description = "Pests have positive effect on the plant health.";
         icon = "fa-spider";
     }
@@ -608,7 +609,7 @@ public partial class datum_plant_gene_trait_plant_type : datum_plant_gene_trait
     // tg: code/modules/hydroponics/plant_genes.dm:1043
     public datum_plant_gene_trait_plant_type()
     {
-        name = "you shouldn't see this";
+        name = Tt.datum_plant_gene_trait_plant_type.Text;
         trait_ids = 2;
         mutability_flags = 4;
     }
@@ -621,7 +622,7 @@ public partial class datum_plant_gene_trait_plant_type_weed_hardy : datum_plant_
     // tg: code/modules/hydroponics/plant_genes.dm:1049
     public datum_plant_gene_trait_plant_type_weed_hardy()
     {
-        name = "Weed Adaptation";
+        name = Tt.datum_plant_gene_trait_plant_type_weed_hardy.Text;
         description = "It is a weed that needs no nutrients and doesn't suffer from other weeds.";
         icon = "fa-seedling";
     }
@@ -634,7 +635,7 @@ public partial class datum_plant_gene_trait_plant_type_fungal_metabolism : datum
     // tg: code/modules/hydroponics/plant_genes.dm:1055
     public datum_plant_gene_trait_plant_type_fungal_metabolism()
     {
-        name = "Fungal Vitality";
+        name = Tt.datum_plant_gene_trait_plant_type_fungal_metabolism.Text;
         description = "It is a mushroom that needs no water, less light and can't be overtaken by weeds.";
         icon = "fa-droplet-slash";
     }
@@ -647,7 +648,7 @@ public partial class datum_plant_gene_trait_plant_type_toxin_adaptation : datum_
     // tg: code/modules/hydroponics/plant_genes.dm:1061
     public datum_plant_gene_trait_plant_type_toxin_adaptation()
     {
-        name = "Toxin Adaptation";
+        name = Tt.datum_plant_gene_trait_plant_type_toxin_adaptation.Text;
         description = "It is a toxic plant that thrives in poisonous environments.";
         icon = "fa-skull-crossbones";
     }
@@ -660,7 +661,7 @@ public partial class datum_plant_gene_trait_plant_type_alien_properties : datum_
     // tg: code/modules/hydroponics/plant_genes.dm:1067
     public datum_plant_gene_trait_plant_type_alien_properties()
     {
-        name = "?????";
+        name = Tt.datum_plant_gene_trait_plant_type_alien_properties.Text;
         icon = "fa-disease";
     }
 }
@@ -672,7 +673,7 @@ public partial class datum_plant_gene_trait_semiaquatic : datum_plant_gene_trait
     // tg: code/modules/hydroponics/plant_genes.dm:1076
     public datum_plant_gene_trait_semiaquatic()
     {
-        name = "Semiaquatic";
+        name = Tt.datum_plant_gene_trait_semiaquatic.Text;
         description = "A type of plant that thrives in flooded conditions due to less competion from weeds, but can also grow on land.";
         icon = "fa-bowl-rice";
         mutability_flags = 7;
@@ -686,7 +687,7 @@ public partial class datum_plant_gene_trait_soil_lover : datum_plant_gene_trait
     // tg: code/modules/hydroponics/plant_genes.dm:1082
     public datum_plant_gene_trait_soil_lover()
     {
-        name = "Soil Lover";
+        name = Tt.datum_plant_gene_trait_soil_lover.Text;
         description = "A plant that needs the firm embrace of soil to develop properly, produces small irregular produce when grown hydroponically.";
         icon = "fa-mound";
         mutability_flags = 7;
@@ -702,7 +703,7 @@ public partial class datum_plant_gene_trait_anti_magic
     // tg: code/modules/hydroponics/unique_plant_genes.dm:7
     public datum_plant_gene_trait_anti_magic()
     {
-        name = "Anti-Magic Vacuoles";
+        name = Tt.datum_plant_gene_trait_anti_magic.Text;
         description = "You can hide behind it from a fireball!";
         icon = "fa-hand-sparkles";
     }
@@ -719,7 +720,7 @@ public partial class datum_plant_gene_trait_attack
     // tg: code/modules/hydroponics/unique_plant_genes.dm:40
     public datum_plant_gene_trait_attack()
     {
-        name = "On Attack Trait";
+        name = Tt.datum_plant_gene_trait_attack.Text;
         description = "It is a very dangerous weapon.";
         icon = "fa-hand-fist";
     }
@@ -732,7 +733,7 @@ public partial class datum_plant_gene_trait_attack_novaflower_attack
     // tg: code/modules/hydroponics/unique_plant_genes.dm:108
     public datum_plant_gene_trait_attack_novaflower_attack()
     {
-        name = "Heated Petals";
+        name = Tt.datum_plant_gene_trait_attack_novaflower_attack.Text;
         description = "Hitting with it may cause things to combust.";
         force_multiplier = 0.2f;
         degrades_after_hit = 1;
@@ -748,7 +749,7 @@ public partial class datum_plant_gene_trait_attack_sunflower_attack
     // tg: code/modules/hydroponics/unique_plant_genes.dm:130
     public datum_plant_gene_trait_attack_sunflower_attack()
     {
-        name = "Bright Petals";
+        name = Tt.datum_plant_gene_trait_attack_sunflower_attack.Text;
         description = "Makes others feel the power on hit.";
     }
 }
@@ -760,7 +761,7 @@ public partial class datum_plant_gene_trait_attack_nettle_attack : datum_plant_g
     // tg: code/modules/hydroponics/unique_plant_genes.dm:145
     public datum_plant_gene_trait_attack_nettle_attack()
     {
-        name = "Sharpened Leaves";
+        name = Tt.datum_plant_gene_trait_attack_nettle_attack.Text;
         force_multiplier = 0.2f;
         degrades_after_hit = 1;
     }
@@ -773,7 +774,7 @@ public partial class datum_plant_gene_trait_attack_nettle_attack_death : datum_p
     // tg: code/modules/hydroponics/unique_plant_genes.dm:151
     public datum_plant_gene_trait_attack_nettle_attack_death()
     {
-        name = "Aggressive Sharpened Leaves";
+        name = Tt.datum_plant_gene_trait_attack_nettle_attack_death.Text;
         force_multiplier = 0.4f;
     }
 }
@@ -789,7 +790,7 @@ public partial class datum_plant_gene_trait_backfire
     // tg: code/modules/hydroponics/unique_plant_genes.dm:156
     public datum_plant_gene_trait_backfire()
     {
-        name = "Backfire Trait";
+        name = Tt.datum_plant_gene_trait_backfire.Text;
         icon = "fa-mitten";
         description = "Be careful when holding it without protection.";
     }
@@ -802,7 +803,7 @@ public partial class datum_plant_gene_trait_backfire_rose_thorns
     // tg: code/modules/hydroponics/unique_plant_genes.dm:192
     public datum_plant_gene_trait_backfire_rose_thorns()
     {
-        name = "Rose Thorns";
+        name = Tt.datum_plant_gene_trait_backfire_rose_thorns.Text;
         description = "The stem has a lot of thorns.";
         trait_flags = 4;
     }
@@ -822,7 +823,7 @@ public partial class datum_plant_gene_trait_backfire_novaflower_heat
     // tg: code/modules/hydroponics/unique_plant_genes.dm:209
     public datum_plant_gene_trait_backfire_novaflower_heat()
     {
-        name = "Burning Stem";
+        name = Tt.datum_plant_gene_trait_backfire_novaflower_heat.Text;
         description = "The stem may burn your hand.";
         cancel_action_on_backfire = 1;
         trait_flags = 4;
@@ -836,7 +837,7 @@ public partial class datum_plant_gene_trait_backfire_nettle_burn
     // tg: code/modules/hydroponics/unique_plant_genes.dm:221
     public datum_plant_gene_trait_backfire_nettle_burn()
     {
-        name = "Stinging Stem";
+        name = Tt.datum_plant_gene_trait_backfire_nettle_burn.Text;
         description = "The stem may sting your hand.";
         trait_flags = 4;
     }
@@ -849,7 +850,7 @@ public partial class datum_plant_gene_trait_backfire_nettle_burn_death
     // tg: code/modules/hydroponics/unique_plant_genes.dm:232
     public datum_plant_gene_trait_backfire_nettle_burn_death()
     {
-        name = "Aggressive Stinging Stem";
+        name = Tt.datum_plant_gene_trait_backfire_nettle_burn_death.Text;
         cancel_action_on_backfire = 1;
     }
 }
@@ -864,7 +865,7 @@ public partial class datum_plant_gene_trait_backfire_chili_heat
     // tg: code/modules/hydroponics/unique_plant_genes.dm:245
     public datum_plant_gene_trait_backfire_chili_heat()
     {
-        name = "Active Capsicum Glands";
+        name = Tt.datum_plant_gene_trait_backfire_chili_heat.Text;
         description = "It emits a strong heat when handled.";
         trait_flags = 4;
     }
@@ -884,7 +885,7 @@ public partial class datum_plant_gene_trait_backfire_bluespace
     // tg: code/modules/hydroponics/unique_plant_genes.dm:302
     public datum_plant_gene_trait_backfire_bluespace()
     {
-        name = "Bluespace Volatility";
+        name = Tt.datum_plant_gene_trait_backfire_bluespace.Text;
         description = "You may be spaced out if you hold this unprotected.";
         cancel_action_on_backfire = 1;
     }
@@ -911,7 +912,7 @@ public partial class datum_plant_gene_trait_mob_transformation
     // tg: code/modules/hydroponics/unique_plant_genes.dm:319
     public datum_plant_gene_trait_mob_transformation()
     {
-        name = "Dormant Ferocity";
+        name = Tt.datum_plant_gene_trait_mob_transformation.Text;
         description = "It comes to life when shaken in hand.";
         icon = "fa-heart-pulse";
         trait_ids = 64;
@@ -954,7 +955,7 @@ public partial class datum_plant_gene_trait_one_bite
     // tg: code/modules/hydroponics/unique_plant_genes.dm:462
     public datum_plant_gene_trait_one_bite()
     {
-        name = "Large Bites";
+        name = Tt.datum_plant_gene_trait_one_bite.Text;
         description = "You can't hold off from eating this in one bite!";
         icon = "fa-drumstick-bite";
         trait_flags = 4;
@@ -970,7 +971,7 @@ public partial class datum_plant_gene_trait_modified_volume
     // tg: code/modules/hydroponics/unique_plant_genes.dm:478
     public datum_plant_gene_trait_modified_volume()
     {
-        name = "Deep Vesicles";
+        name = Tt.datum_plant_gene_trait_modified_volume.Text;
         description = "It has extra reagent volume.";
         icon = "fa-vials";
     }
@@ -983,7 +984,7 @@ public partial class datum_plant_gene_trait_modified_volume_omega_weed : datum_p
     // tg: code/modules/hydroponics/unique_plant_genes.dm:495
     public datum_plant_gene_trait_modified_volume_omega_weed()
     {
-        name = "Dank Vesicles";
+        name = Tt.datum_plant_gene_trait_modified_volume_omega_weed.Text;
         description = "It can hold up to 420 units of reagents.";
         icon = "fa-cannabis";
         new_capacity = 420;
@@ -997,7 +998,7 @@ public partial class datum_plant_gene_trait_modified_volume_cherry_bomb : datum_
     // tg: code/modules/hydroponics/unique_plant_genes.dm:502
     public datum_plant_gene_trait_modified_volume_cherry_bomb()
     {
-        name = "Powder-Filled Bulbs";
+        name = Tt.datum_plant_gene_trait_modified_volume_cherry_bomb.Text;
         description = "It can hold up to 125 units of reagents.";
         new_capacity = 125;
     }
@@ -1010,7 +1011,7 @@ public partial class datum_plant_gene_trait_bomb_plant
     // tg: code/modules/hydroponics/unique_plant_genes.dm:508
     public datum_plant_gene_trait_bomb_plant()
     {
-        name = "Explosive Contents";
+        name = Tt.datum_plant_gene_trait_bomb_plant.Text;
         description = "Don't shake it, the contents may explode.";
         icon = "fa-bomb";
         trait_ids = 64;
@@ -1024,7 +1025,7 @@ public partial class datum_plant_gene_trait_bomb_plant_potency_based
     // tg: code/modules/hydroponics/unique_plant_genes.dm:587
     public datum_plant_gene_trait_bomb_plant_potency_based()
     {
-        name = "Explosive Nature";
+        name = Tt.datum_plant_gene_trait_bomb_plant_potency_based.Text;
     }
 }
 
@@ -1038,7 +1039,7 @@ public partial class datum_plant_gene_trait_gas_production
     // tg: code/modules/hydroponics/unique_plant_genes.dm:616
     public datum_plant_gene_trait_gas_production()
     {
-        name = "Miasma Gas Production";
+        name = Tt.datum_plant_gene_trait_gas_production.Text;
         description = "This plant stinks when grown.";
         icon = "fa-wind";
     }
@@ -1051,7 +1052,7 @@ public partial class datum_plant_gene_trait_complex_harvest : datum_plant_gene_t
     // tg: code/modules/hydroponics/unique_plant_genes.dm:691
     public datum_plant_gene_trait_complex_harvest()
     {
-        name = "Complex Harvest";
+        name = Tt.datum_plant_gene_trait_complex_harvest.Text;
         description = "Halves the maximum yield of the plant, and prevents it from benefiting from pollination's yield bonus.";
         icon = "fa-slash";
         trait_flags = 3;
@@ -1068,7 +1069,7 @@ public partial class datum_plant_gene_trait_opium_production
     // tg: code/modules/hydroponics/unique_plant_genes.dm:699
     public datum_plant_gene_trait_opium_production()
     {
-        name = "Sap Buds";
+        name = Tt.datum_plant_gene_trait_opium_production.Text;
         description = "Using a knife or other sharp object on the plant between ages 200 seconds to 400 seconds will yield a sap.";
         icon = "fa-pills";
     }

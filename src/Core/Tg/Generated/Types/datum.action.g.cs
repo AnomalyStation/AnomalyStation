@@ -6,13 +6,14 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_action;
 
 namespace Anomaly.Core.Tg;
 
 // tg: code/datums/actions/action.dm:8 (the var block of a hand-written class)
 public partial class datum_action
 {
-    public string name = "Generic Action"; // tg: code/datums/actions/action.dm:8
+    public string name = Tt.datum_action.Text; // tg: code/datums/actions/action.dm:8
     public object desc; // tg: code/datums/actions/action.dm:10
     public datum target; // tg: code/datums/actions/action.dm:13
     public string default_button_position = "list"; // tg: code/datums/actions/action.dm:15
@@ -49,7 +50,7 @@ public partial class datum_action_report
     // tg: code/__HELPERS/roundend.dm:679
     public datum_action_report()
     {
-        name = "Show roundend report";
+        name = Tt.datum_action_report.Text;
         button_icon_state = "round_end";
         show_to_observers = 0;
     }
@@ -62,7 +63,7 @@ public partial class datum_action_vote
     // tg: code/controllers/subsystem/vote.dm:454
     public datum_action_vote()
     {
-        name = "Vote!";
+        name = Tt.datum_action_vote.Text;
         button_icon_state = "vote";
         show_to_observers = 0;
     }
@@ -80,8 +81,8 @@ public partial class datum_action_adjust_vision
     // tg: code/datums/actions/mobs/adjust_vision.dm:8
     public datum_action_adjust_vision()
     {
-        name = "Adjust Vision";
-        desc = "See better in the dark. Or don't. Your advanced vision allows either.";
+        name = Tt.datum_action_adjust_vision.Text;
+        desc = Tt.datum_action_adjust_vision__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "adjust_vision";
         background_icon_state = "bg_default";
@@ -112,8 +113,8 @@ public partial class datum_action_personality_commune
     // tg: code/datums/actions/mobs/personality_commune.dm:3
     public datum_action_personality_commune()
     {
-        name = "Personality Commune";
-        desc = "Sends thoughts to your alternate consciousness.";
+        name = Tt.datum_action_personality_commune.Text;
+        desc = Tt.datum_action_personality_commune__desc.Text;
         background_icon_state = "bg_spell";
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "telepathy";
@@ -130,8 +131,8 @@ public partial class datum_action_echolocation_focus
     // tg: code/datums/components/echolocation.dm:286
     public datum_action_echolocation_focus()
     {
-        name = "Echolocation Focus";
-        desc = "Focus your echolocation to reveal more details or ignore certain objects.";
+        name = Tt.datum_action_echolocation_focus.Text;
+        desc = Tt.datum_action_echolocation_focus__desc.Text;
     }
 }
 
@@ -144,8 +145,8 @@ public partial class datum_action_swap_arts
     // tg: code/datums/martial/_action.dm:2
     public datum_action_swap_arts()
     {
-        name = "Remember the Basics";
-        desc = "LMB: See your movelist. RMB: Swap artstyle, if you have more than one.";
+        name = Tt.datum_action_swap_arts.Text;
+        desc = Tt.datum_action_swap_arts__desc.Text;
         background_icon_state = "bg_martial_arts";
         button_icon_state = "martial";
     }
@@ -158,8 +159,8 @@ public partial class datum_action_neck_chop
     // tg: code/datums/martial/kaza_ruk.dm:31
     public datum_action_neck_chop()
     {
-        name = "Neck Chop";
-        desc = "Injures the neck, stopping the victim from speaking for a while.";
+        name = Tt.datum_action_neck_chop.Text;
+        desc = Tt.datum_action_neck_chop__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "neckchop";
         check_flags = 25;
@@ -173,8 +174,8 @@ public partial class datum_action_low_sweep
     // tg: code/datums/martial/kaza_ruk.dm:52
     public datum_action_low_sweep()
     {
-        name = "Low Sweep";
-        desc = "Trips the victim, knocking them down for a brief moment.";
+        name = Tt.datum_action_low_sweep.Text;
+        desc = Tt.datum_action_low_sweep__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "legsweep";
         check_flags = 25;
@@ -188,8 +189,8 @@ public partial class datum_action_lung_punch
     // tg: code/datums/martial/kaza_ruk.dm:73
     public datum_action_lung_punch()
     {
-        name = "Lung Punch";
-        desc = "Delivers a strong punch just above the victim's abdomen, constraining the lungs. The victim will be unable to breathe for a short time.";
+        name = Tt.datum_action_lung_punch.Text;
+        desc = Tt.datum_action_lung_punch__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "lungpunch";
         check_flags = 25;
@@ -203,7 +204,7 @@ public partial class datum_action_slam : datum_action
     // tg: code/datums/martial/wrestling.dm:61
     public datum_action_slam()
     {
-        name = "Slam (Cinch) - Slam a grappled opponent into the floor.";
+        name = Tt.datum_action_slam.Text;
         button_icon_state = "wrassle_slam";
         check_flags = 25;
     }
@@ -216,7 +217,7 @@ public partial class datum_action_throw_wrassle : datum_action
     // tg: code/datums/martial/wrestling.dm:74
     public datum_action_throw_wrassle()
     {
-        name = "Throw (Cinch) - Spin a cinched opponent around and throw them.";
+        name = Tt.datum_action_throw_wrassle.Text;
         button_icon_state = "wrassle_throw";
         check_flags = 25;
     }
@@ -229,7 +230,7 @@ public partial class datum_action_kick : datum_action
     // tg: code/datums/martial/wrestling.dm:87
     public datum_action_kick()
     {
-        name = "Kick - A powerful kick, sends people flying away from you. Also useful for escaping from bad situations.";
+        name = Tt.datum_action_kick.Text;
         button_icon_state = "wrassle_kick";
         check_flags = 24;
     }
@@ -242,7 +243,7 @@ public partial class datum_action_strike : datum_action
     // tg: code/datums/martial/wrestling.dm:100
     public datum_action_strike()
     {
-        name = "Strike - Hit a neaby opponent with a quick attack.";
+        name = Tt.datum_action_strike.Text;
         button_icon_state = "wrassle_strike";
         check_flags = 25;
     }
@@ -255,7 +256,7 @@ public partial class datum_action_drop : datum_action
     // tg: code/datums/martial/wrestling.dm:113
     public datum_action_drop()
     {
-        name = "Drop - Smash down onto an opponent.";
+        name = Tt.datum_action_drop.Text;
         button_icon_state = "wrassle_drop";
         check_flags = 17;
     }
@@ -270,8 +271,8 @@ public partial class datum_action_send_chems
     // tg: code/datums/mutations/tongue_spike.dm:147
     public datum_action_send_chems()
     {
-        name = "Transfer Chemicals";
-        desc = "Send all of your reagents into whomever the chem spike is embedded in. One use.";
+        name = Tt.datum_action_send_chems.Text;
+        desc = Tt.datum_action_send_chems__desc.Text;
         background_icon_state = "bg_spell";
         button_icon = Dm.resource("icons/mob/actions/actions_genetic.dmi");
         button_icon_state = "spikechemswap";
@@ -286,8 +287,8 @@ public partial class datum_action_special_equipment_fallback
     // tg: code/game/gamemodes/objective.dm:194
     public datum_action_special_equipment_fallback()
     {
-        name = "Request Objective-specific Equipment";
-        desc = "Call down a supply pod containing the equipment required for specific objectives.";
+        name = Tt.datum_action_special_equipment_fallback.Text;
+        desc = Tt.datum_action_special_equipment_fallback__desc.Text;
         button_icon = Dm.resource("icons/obj/devices/tracker.dmi");
         button_icon_state = "beacon";
     }
@@ -300,7 +301,7 @@ public partial class datum_action_turret_toggle
     // tg: code/game/machinery/porta_turret/portable_turret.dm:697
     public datum_action_turret_toggle()
     {
-        name = "Toggle Mode";
+        name = Tt.datum_action_turret_toggle.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_mecha.dmi");
         button_icon_state = "mech_cycle_equip_off";
     }
@@ -313,7 +314,7 @@ public partial class datum_action_turret_quit
     // tg: code/game/machinery/porta_turret/portable_turret.dm:711
     public datum_action_turret_quit()
     {
-        name = "Release Control";
+        name = Tt.datum_action_turret_quit.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_mecha.dmi");
         button_icon_state = "mech_eject";
     }
@@ -328,8 +329,8 @@ public partial class datum_action_push_weights
     // tg: code/game/objects/structures/gym/weight_machine_action.dm:6
     public datum_action_push_weights()
     {
-        name = "Work out";
-        desc = "Start working out";
+        name = Tt.datum_action_push_weights.Text;
+        desc = Tt.datum_action_push_weights__desc.Text;
         button_icon = Dm.resource("icons/obj/fluff/gym_equipment.dmi");
         button_icon_state = "stacklifter";
     }
@@ -342,8 +343,8 @@ public partial class datum_action_spawn_light
     // tg: code/modules/admin/verbs/light_debug.dm:339
     public datum_action_spawn_light()
     {
-        name = "Spawn Light";
-        desc = "Create a light from a template";
+        name = Tt.datum_action_spawn_light.Text;
+        desc = Tt.datum_action_spawn_light__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_construction.dmi");
         button_icon_state = "light_spawn";
     }
@@ -356,7 +357,7 @@ public partial class datum_action_antag_info
     // tg: code/modules/antagonists/_common/antag_datum.dm:152
     public datum_action_antag_info()
     {
-        name = "Open Special Role Information";
+        name = Tt.datum_action_antag_info.Text;
         button_icon_state = "round_end";
         show_to_observers = 0;
     }
@@ -369,7 +370,7 @@ public partial class datum_action_cellular_emporium
     // tg: code/modules/antagonists/changeling/cellular_emporium.dm:89
     public datum_action_cellular_emporium()
     {
-        name = "Cellular Emporium";
+        name = Tt.datum_action_cellular_emporium.Text;
         button_icon = Dm.resource("icons/obj/drinks/soda.dmi");
         button_icon_state = "changelingsting";
         background_icon_state = "bg_changeling";
@@ -398,7 +399,7 @@ public partial class datum_action_changeling
     public datum_action_changeling()
     {
         abstract_type = typeof(datum_action_changeling);
-        name = "Prototype Sting - Debug button, ahelp this";
+        name = Tt.datum_action_changeling.Text;
         background_icon_state = "bg_changeling";
         overlay_icon_state = "bg_changeling_border";
         button_icon = Dm.resource("icons/mob/actions/actions_changeling.dmi");
@@ -415,8 +416,8 @@ public partial class datum_action_changeling_absorb_dna
     // tg: code/modules/antagonists/changeling/powers/absorb.dm:2
     public datum_action_changeling_absorb_dna()
     {
-        name = "Absorb DNA";
-        desc = "Absorb the DNA of our victim. Requires us to strangle them.";
+        name = Tt.datum_action_changeling_absorb_dna.Text;
+        desc = Tt.datum_action_changeling_absorb_dna__desc.Text;
         button_icon_state = "absorb_dna";
         chemical_cost = 0;
         dna_cost = -1;
@@ -431,8 +432,8 @@ public partial class datum_action_changeling_eject_from_hivemind
     // tg: code/modules/antagonists/changeling/powers/absorb.dm:267
     public datum_action_changeling_eject_from_hivemind()
     {
-        name = "Eject from Hivemind";
-        desc = "Eject an unwanted member from the hivemind.";
+        name = Tt.datum_action_changeling_eject_from_hivemind.Text;
+        desc = Tt.datum_action_changeling_eject_from_hivemind__desc.Text;
         chemical_cost = 0;
         dna_cost = -2;
     }
@@ -445,8 +446,8 @@ public partial class datum_action_changeling_adrenaline
     // tg: code/modules/antagonists/changeling/powers/adrenaline.dm:2
     public datum_action_changeling_adrenaline()
     {
-        name = "Gene Stim";
-        desc = "We concentrate our chemicals into a potent stimulant, rendering our form stupendously robust against being incapacitated. Costs 25 chemicals.";
+        name = Tt.datum_action_changeling_adrenaline.Text;
+        desc = Tt.datum_action_changeling_adrenaline__desc.Text;
         helptext = "Disregard any condition that has stunned us and suffuse our form with FOUR units of Changeling Adrenaline; our form recovers massive stamina and simply disregards any pain or fatigue during its effects.";
         button_icon_state = "adrenaline";
         category = "combat";
@@ -465,8 +466,8 @@ public partial class datum_action_changeling_augmented_eyesight
     // tg: code/modules/antagonists/changeling/powers/augmented_eyesight.dm:5
     public datum_action_changeling_augmented_eyesight()
     {
-        name = "Augmented Eyesight";
-        desc = "Creates more light sensing rods in our eyes, allowing our vision to penetrate most blocking objects. Protects our vision from flashes while inactive.";
+        name = Tt.datum_action_changeling_augmented_eyesight.Text;
+        desc = Tt.datum_action_changeling_augmented_eyesight__desc.Text;
         helptext = "Grants us x-ray vision or flash protection. We will become a lot more vulnerable to flash-based devices while x-ray vision is active.";
         button_icon_state = "augmented_eyesight";
         category = "utility";
@@ -483,8 +484,8 @@ public partial class datum_action_changeling_biodegrade
     // tg: code/modules/antagonists/changeling/powers/biodegrade.dm:2
     public datum_action_changeling_biodegrade()
     {
-        name = "Biodegrade";
-        desc = "Dissolves restraints or other objects preventing free movement. Costs 30 chemicals.";
+        name = Tt.datum_action_changeling_biodegrade.Text;
+        desc = Tt.datum_action_changeling_biodegrade__desc.Text;
         helptext = "This is obvious to nearby people, and can destroy standard restraints and closets. Works against grabs.";
         button_icon_state = "biodegrade";
         category = "utility";
@@ -502,8 +503,8 @@ public partial class datum_action_changeling_chameleon_skin
     // tg: code/modules/antagonists/changeling/powers/chameleon_skin.dm:2
     public datum_action_changeling_chameleon_skin()
     {
-        name = "Chameleon Skin";
-        desc = "Our skin pigmentation rapidly changes to suit our current environment. Costs 10 chemicals.";
+        name = Tt.datum_action_changeling_chameleon_skin.Text;
+        desc = Tt.datum_action_changeling_chameleon_skin__desc.Text;
         helptext = "Allows us to become invisible after a few seconds of standing still. Can be toggled on and off.";
         button_icon_state = "chameleon_skin";
         category = "stealth";
@@ -522,8 +523,8 @@ public partial class datum_action_changeling_darkness_adaptation
     // tg: code/modules/antagonists/changeling/powers/darkness_adaptation.dm:2
     public datum_action_changeling_darkness_adaptation()
     {
-        name = "Darkness Adaptation";
-        desc = "Our skin pigmentation and eyes rapidly change to suit the darkness. Costs 15 chemicals to enable. Slows down chemical regeneration by 15% while active.";
+        name = Tt.datum_action_changeling_darkness_adaptation.Text;
+        desc = Tt.datum_action_changeling_darkness_adaptation__desc.Text;
         helptext = "Allows us to darken and change the translucency of our pigmentation, and adapt our eyes to see in dark conditions, The translucent effect works best in dark enviroments and garments. Can be toggled on and off.";
         button_icon_state = "darkness_adaptation";
         category = "stealth";
@@ -541,8 +542,8 @@ public partial class datum_action_changeling_defib_grasp
     // tg: code/modules/antagonists/changeling/powers/defib_grasp.dm:2
     public datum_action_changeling_defib_grasp()
     {
-        name = "Defibrillator Grasp";
-        desc = "We prepare ourselves while in stasis. If one of our enemies attempts to defibrillate us, we will snatch their arms off and instantly finalize our stasis.";
+        name = Tt.datum_action_changeling_defib_grasp.Text;
+        desc = Tt.datum_action_changeling_defib_grasp__desc.Text;
         helptext = "This ability is passive, and will trigger when a defibrillator paddle is applied to our chest while we are dead or in stasis. Will also stun cyborgs momentarily.";
         button_icon_state = "defibrillator_grasp";
         category = "utility";
@@ -559,8 +560,8 @@ public partial class datum_action_changeling_digitalcamo
     // tg: code/modules/antagonists/changeling/powers/digitalcamo.dm:2
     public datum_action_changeling_digitalcamo()
     {
-        name = "Digital Camouflage";
-        desc = "By evolving the ability to distort our form and proportions, we defeat common algorithms used to detect lifeforms on cameras.";
+        name = Tt.datum_action_changeling_digitalcamo.Text;
+        desc = Tt.datum_action_changeling_digitalcamo__desc.Text;
         helptext = "We cannot be tracked by camera or seen by AI units while using this skill. However, humans looking at us will find us... uncanny.";
         button_icon_state = "digital_camouflage";
         category = "stealth";
@@ -579,8 +580,8 @@ public partial class datum_action_changeling_fakedeath
     // tg: code/modules/antagonists/changeling/powers/fakedeath.dm:2
     public datum_action_changeling_fakedeath()
     {
-        name = "Reviving Stasis";
-        desc = "We fall into a stasis, allowing us to regenerate and trick our enemies. Costs 15 chemicals.";
+        name = Tt.datum_action_changeling_fakedeath.Text;
+        desc = Tt.datum_action_changeling_fakedeath__desc.Text;
         button_icon_state = "fake_death";
         chemical_cost = 15;
         dna_cost = -1;
@@ -598,8 +599,8 @@ public partial class datum_action_changeling_fleshmend
     // tg: code/modules/antagonists/changeling/powers/fleshmend.dm:2
     public datum_action_changeling_fleshmend()
     {
-        name = "Fleshmend";
-        desc = "Our flesh rapidly regenerates, healing our burns, bruises, and shortness of breath, as well as hiding all of our scars. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_fleshmend.Text;
+        desc = Tt.datum_action_changeling_fleshmend__desc.Text;
         helptext = "If we are on fire, the healing effect will not function. Does not regrow limbs or restore lost blood. Functions while unconscious.";
         button_icon_state = "fleshmend";
         category = "combat";
@@ -616,8 +617,8 @@ public partial class datum_action_changeling_headcrab
     // tg: code/modules/antagonists/changeling/powers/headcrab.dm:5
     public datum_action_changeling_headcrab()
     {
-        name = "Last Resort";
-        desc = "We sacrifice our current body in a moment of need, violently expanding to break through obstacles and reforming as a headslug. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_headcrab.Text;
+        desc = Tt.datum_action_changeling_headcrab__desc.Text;
         helptext = "We will violently expand, destroying obstacles around us, then be placed in control of a small, fragile creature. We may attack a corpse like this to plant an egg which will slowly mature into a new form for us.";
         button_icon_state = "last_resort";
         category = "utility";
@@ -638,8 +639,8 @@ public partial class datum_action_changeling_lesserform
     // tg: code/modules/antagonists/changeling/powers/lesserform.dm:2
     public datum_action_changeling_lesserform()
     {
-        name = "Lesser Form";
-        desc = "We debase ourselves and become lesser. We become a monkey. Costs 5 chemicals.";
+        name = Tt.datum_action_changeling_lesserform.Text;
+        desc = Tt.datum_action_changeling_lesserform__desc.Text;
         helptext = "The transformation greatly reduces our size, allowing us to slip out of cuffs and climb through vents.";
         button_icon_state = "lesser_form";
         category = "stealth";
@@ -655,8 +656,8 @@ public partial class datum_action_changeling_mimicvoice
     // tg: code/modules/antagonists/changeling/powers/mimic_voice.dm:2
     public datum_action_changeling_mimicvoice()
     {
-        name = "Mimic Voice";
-        desc = "We shape our vocal glands to sound like a desired voice. Maintaining this power slows chemical production.";
+        name = Tt.datum_action_changeling_mimicvoice.Text;
+        desc = Tt.datum_action_changeling_mimicvoice__desc.Text;
         button_icon_state = "mimic_voice";
         helptext = "Will turn our voice into the name that we enter. We must constantly expend chemicals to maintain our form like this.";
         category = "stealth";
@@ -679,8 +680,8 @@ public partial class datum_action_changeling_mmi_talk
     // tg: code/modules/antagonists/changeling/powers/mmi_talk.dm:2
     public datum_action_changeling_mmi_talk()
     {
-        name = "MMI Talk";
-        desc = "Our decoy brain has been implanted into a Man-Machine Interface. In order to maintain our secrecy, we can speak through the decoy as if a normal brain. The decoy brain will relay speech it hears to us in purple.";
+        name = Tt.datum_action_changeling_mmi_talk.Text;
+        desc = Tt.datum_action_changeling_mmi_talk__desc.Text;
         button_icon = Dm.resource("icons/obj/devices/assemblies.dmi");
         category = "stealth";
         button_icon_state = "mmi_off";
@@ -702,8 +703,8 @@ public partial class datum_action_changeling_weapon
     public datum_action_changeling_weapon()
     {
         abstract_type = typeof(datum_action_changeling_weapon);
-        name = "Organic Weapon";
-        desc = "Go tell a coder if you see this";
+        name = Tt.datum_action_changeling_weapon.Text;
+        desc = Tt.datum_action_changeling_weapon__desc.Text;
         helptext = "Yell at Miauw and/or Perakp";
         chemical_cost = 1000;
         dna_cost = -2;
@@ -717,8 +718,8 @@ public partial class datum_action_changeling_weapon_arm_blade : datum_action_cha
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:177
     public datum_action_changeling_weapon_arm_blade()
     {
-        name = "Arm Blade";
-        desc = "We reform one of our arms into a deadly blade. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_weapon_arm_blade.Text;
+        desc = Tt.datum_action_changeling_weapon_arm_blade__desc.Text;
         helptext = "We may retract our armblade in the same manner as we form it. Cannot be used while in lesser form.";
         button_icon_state = "arm_blade";
         category = "combat";
@@ -737,8 +738,8 @@ public partial class datum_action_changeling_weapon_tentacle : datum_action_chan
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:270
     public datum_action_changeling_weapon_tentacle()
     {
-        name = "Tentacle";
-        desc = "We ready a tentacle to grab items or victims with. Costs 10 chemicals.";
+        name = Tt.datum_action_changeling_weapon_tentacle.Text;
+        desc = Tt.datum_action_changeling_weapon_tentacle__desc.Text;
         helptext = "We can use it once to retrieve a distant item. If used on living creatures, the effect depends on our combat mode: In our neutral stance, we will simply drag them closer; if we try to shove, we will grab whatever they're holding in their active hand instead of them; In our combat stance, we will put the victim in our hold after catching them, and we will pull them in and impale them if we're also holding a sharp weapon, or have an armblade. This pierces armor. Cannot be used while in lesser form.";
         button_icon_state = "tentacle";
         category = "combat";
@@ -758,8 +759,8 @@ public partial class datum_action_changeling_weapon_shield
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:490
     public datum_action_changeling_weapon_shield()
     {
-        name = "Organic Shield";
-        desc = "We reform one of our arms into a hard shield. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_weapon_shield.Text;
+        desc = Tt.datum_action_changeling_weapon_shield__desc.Text;
         helptext = "Organic tissue cannot resist damage forever; the shield will break after it is hit too much. The more genomes we absorb, the stronger it is. Cannot be used while in lesser form.";
         button_icon_state = "organic_shield";
         category = "combat";
@@ -786,8 +787,8 @@ public partial class datum_action_changeling_suit
     public datum_action_changeling_suit()
     {
         abstract_type = typeof(datum_action_changeling_suit);
-        name = "Organic Suit";
-        desc = "Go tell a coder if you see this";
+        name = Tt.datum_action_changeling_suit.Text;
+        desc = Tt.datum_action_changeling_suit__desc.Text;
         helptext = "Yell at Miauw and/or Perakp";
         chemical_cost = 1000;
         dna_cost = -2;
@@ -801,8 +802,8 @@ public partial class datum_action_changeling_suit_armor : datum_action_changelin
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:548
     public datum_action_changeling_suit_armor()
     {
-        name = "Chitinous Armor";
-        desc = "We turn our skin into tough chitin to protect us from damage. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_suit_armor.Text;
+        desc = Tt.datum_action_changeling_suit_armor__desc.Text;
         helptext = "Upkeep of the armor requires a low expenditure of chemicals. The armor provides decent protection against brute force and energy weapons. Cannot be used in lesser form.";
         button_icon_state = "chitinous_armor";
         category = "combat";
@@ -824,8 +825,8 @@ public partial class datum_action_changeling_suit_hive_head : datum_action_chang
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:616
     public datum_action_changeling_suit_hive_head()
     {
-        name = "Hive Head";
-        desc = "We coat our head in a waxy outing coating similar to a bee hive which can be used to manufacture bees to attack our enemies. Costs 15 chemicals.";
+        name = Tt.datum_action_changeling_suit_hive_head.Text;
+        desc = Tt.datum_action_changeling_suit_hive_head__desc.Text;
         helptext = "While the hive head does not provide much in the ways of armor, it does allow the user to send bees out to attack targets. Reagents can poured inside the hive to cause all bees released to inject said reagents.";
         button_icon_state = "hive_head";
         category = "combat";
@@ -845,8 +846,8 @@ public partial class datum_action_changeling_panacea
     // tg: code/modules/antagonists/changeling/powers/panacea.dm:2
     public datum_action_changeling_panacea()
     {
-        name = "Anatomic Panacea";
-        desc = "Expels impurities from our form: curing diseases, removing parasites, sobering us, purging toxins and radiation, curing traumas and brain damage, and resetting our genetic code completely. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_panacea.Text;
+        desc = Tt.datum_action_changeling_panacea__desc.Text;
         helptext = "Can be used while unconscious.";
         button_icon_state = "anatomic_panacea";
         category = "utility";
@@ -865,8 +866,8 @@ public partial class datum_action_changeling_pheromone_receptors
     // tg: code/modules/antagonists/changeling/powers/pheromone_receptors.dm:7
     public datum_action_changeling_pheromone_receptors()
     {
-        name = "Pheromone Receptors";
-        desc = "We attune our senses to track other changelings by scent.  The closer they are, the easier we can find them.";
+        name = Tt.datum_action_changeling_pheromone_receptors.Text;
+        desc = Tt.datum_action_changeling_pheromone_receptors__desc.Text;
         helptext = "We will know the general direction of nearby changelings, with closer scents being stronger.  Our chemical generation is slowed while this is active.";
         button_icon_state = "pheromone_receptors";
         category = "utility";
@@ -882,8 +883,8 @@ public partial class datum_action_changeling_regenerate
     // tg: code/modules/antagonists/changeling/powers/regenerate.dm:2
     public datum_action_changeling_regenerate()
     {
-        name = "Regenerate";
-        desc = "Allows us to regrow and restore missing external limbs and vital internal organs, as well as removing shrapnel, healing major wounds, and restoring blood volume. Costs 10 chemicals.";
+        name = Tt.datum_action_changeling_regenerate.Text;
+        desc = Tt.datum_action_changeling_regenerate__desc.Text;
         helptext = "Will alert nearby crew if any external limbs are regenerated. Can be used while unconscious.";
         button_icon_state = "regenerate";
         chemical_cost = 10;
@@ -899,8 +900,8 @@ public partial class datum_action_changeling_resonant_shriek
     // tg: code/modules/antagonists/changeling/powers/shriek.dm:2
     public datum_action_changeling_resonant_shriek()
     {
-        name = "Resonant Shriek";
-        desc = "Our lungs and vocal cords shift, allowing us to emit a noise that deafens and confuses non-changelings, causing them to lose some control over their movements. Best used to stop prey from escaping. Doesn't work well in a vacuum. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_resonant_shriek.Text;
+        desc = Tt.datum_action_changeling_resonant_shriek__desc.Text;
         helptext = "Emits a high-frequency sound that confuses and deafens humans to hamper their movement, blows out nearby lights and overloads cyborg sensors.";
         button_icon_state = "resonant_shriek";
         category = "combat";
@@ -918,8 +919,8 @@ public partial class datum_action_changeling_dissonant_shriek
     // tg: code/modules/antagonists/changeling/powers/shriek.dm:36
     public datum_action_changeling_dissonant_shriek()
     {
-        name = "Technophagic Shriek";
-        desc = "We shift our vocal cords to release a high-frequency sound that overloads nearby electronics. Breaks headsets and cameras, and can sometimes break laser weaponry, doors, and modsuits. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_dissonant_shriek.Text;
+        desc = Tt.datum_action_changeling_dissonant_shriek__desc.Text;
         button_icon_state = "technophagic_shriek";
         category = "combat";
         chemical_cost = 20;
@@ -935,8 +936,8 @@ public partial class datum_action_changeling_spiders
     // tg: code/modules/antagonists/changeling/powers/spiders.dm:2
     public datum_action_changeling_spiders()
     {
-        name = "Spread Infestation";
-        desc = "Our form divides, creating a cluster of eggs which will grow into a deadly arachnid. Costs 45 chemicals.";
+        name = Tt.datum_action_changeling_spiders.Text;
+        desc = Tt.datum_action_changeling_spiders__desc.Text;
         helptext = "The spiders are ruthless creatures, and may attack their creators when fully grown. Requires at least 3 DNA absorptions.";
         button_icon_state = "spread_infestation";
         category = "utility";
@@ -955,8 +956,8 @@ public partial class datum_action_changeling_strained_muscles
     // tg: code/modules/antagonists/changeling/powers/strained_muscles.dm:5
     public datum_action_changeling_strained_muscles()
     {
-        name = "Strained Muscles";
-        desc = "We evolve the ability to reduce the acid buildup in our muscles, allowing us to move much faster.";
+        name = Tt.datum_action_changeling_strained_muscles.Text;
+        desc = Tt.datum_action_changeling_strained_muscles__desc.Text;
         helptext = "The strain will make us tired, and we will rapidly become fatigued. Standard weight restrictions, like space suits, still apply. Cannot be used in lesser form.";
         button_icon_state = "strained_muscles";
         category = "utility";
@@ -975,8 +976,8 @@ public partial class datum_action_changeling_sting
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:2
     public datum_action_changeling_sting()
     {
-        name = "Tiny Prick";
-        desc = "Stabby stabby";
+        name = Tt.datum_action_changeling_sting.Text;
+        desc = Tt.datum_action_changeling_sting__desc.Text;
         category = "stings";
         button_icon_state = "sting_null";
     }
@@ -993,8 +994,8 @@ public partial class datum_action_changeling_sting_transformation
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:74
     public datum_action_changeling_sting_transformation()
     {
-        name = "Transformation Sting";
-        desc = "We silently sting an organism, injecting a retrovirus that forces them to transform.";
+        name = Tt.datum_action_changeling_sting_transformation.Text;
+        desc = Tt.datum_action_changeling_sting_transformation__desc.Text;
         helptext = "The victim will transform much like a changeling would. For complex humanoids, the transformation is temporarily, but the duration is paused while the victim is dead or in stasis. For more simple humanoids, such as monkeys, the transformation is permanent. Does not provide a warning to others. Mutations will not be transferred.";
         button_icon_state = "transformation_sting";
         chemical_cost = 33;
@@ -1009,8 +1010,8 @@ public partial class datum_action_changeling_sting_false_armblade
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:150
     public datum_action_changeling_sting_false_armblade()
     {
-        name = "False Armblade Sting";
-        desc = "We silently sting a human, injecting a retrovirus that mutates their arm to temporarily appear as an armblade. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_sting_false_armblade.Text;
+        desc = Tt.datum_action_changeling_sting_false_armblade__desc.Text;
         helptext = "The victim will form an armblade much like a changeling would, except the armblade is dull and useless.";
         button_icon_state = "false_armblade_sting";
         chemical_cost = 20;
@@ -1025,8 +1026,8 @@ public partial class datum_action_changeling_sting_extract_dna
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:201
     public datum_action_changeling_sting_extract_dna()
     {
-        name = "Extract DNA Sting";
-        desc = "We stealthily sting a target and extract their DNA. Costs 25 chemicals.";
+        name = Tt.datum_action_changeling_sting_extract_dna.Text;
+        desc = Tt.datum_action_changeling_sting_extract_dna__desc.Text;
         helptext = "Will give us the DNA of our target, allowing us to transform into them. This will render us unable to absorb their body fully later.";
         button_icon_state = "extract_dna_sting";
         chemical_cost = 25;
@@ -1041,8 +1042,8 @@ public partial class datum_action_changeling_sting_mute
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:222
     public datum_action_changeling_sting_mute()
     {
-        name = "Mute Sting";
-        desc = "We silently sting a human, completely silencing them for a short time. Costs 20 chemicals.";
+        name = Tt.datum_action_changeling_sting_mute.Text;
+        desc = Tt.datum_action_changeling_sting_mute__desc.Text;
         helptext = "Does not provide a warning to the victim that they have been stung, until they try to speak and cannot.";
         button_icon_state = "mute_sting";
         chemical_cost = 20;
@@ -1057,8 +1058,8 @@ public partial class datum_action_changeling_sting_blind
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:236
     public datum_action_changeling_sting_blind()
     {
-        name = "Blind Sting";
-        desc = "We temporarily blind our victim. Costs 25 chemicals.";
+        name = Tt.datum_action_changeling_sting_blind.Text;
+        desc = Tt.datum_action_changeling_sting_blind__desc.Text;
         helptext = "This sting completely blinds a target for a short time, and leaves them with blurred vision for a long time. Does not work if target has robotic or missing eyes.";
         button_icon_state = "blind_sting";
         chemical_cost = 25;
@@ -1073,8 +1074,8 @@ public partial class datum_action_changeling_sting_lsd
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:262
     public datum_action_changeling_sting_lsd()
     {
-        name = "Hallucination Sting";
-        desc = "We cause mass terror to our victim. Costs 10 chemicals.";
+        name = Tt.datum_action_changeling_sting_lsd.Text;
+        desc = Tt.datum_action_changeling_sting_lsd__desc.Text;
         helptext = "We evolve the ability to sting a target with a powerful hallucinogenic chemical. The target does not notice they have been stung, and the effect occurs after 30 to 60 seconds.";
         button_icon_state = "hallucination_sting";
         chemical_cost = 10;
@@ -1089,8 +1090,8 @@ public partial class datum_action_changeling_sting_cryo
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:282
     public datum_action_changeling_sting_cryo()
     {
-        name = "Cryogenic Sting";
-        desc = "We silently sting our victim with a cocktail of chemicals that freezes them from the inside. Costs 15 chemicals.";
+        name = Tt.datum_action_changeling_sting_cryo.Text;
+        desc = Tt.datum_action_changeling_sting_cryo__desc.Text;
         helptext = "Does not provide a warning to the victim, though they will likely realize they are suddenly freezing.";
         button_icon_state = "cryogenic_sting";
         chemical_cost = 15;
@@ -1105,8 +1106,8 @@ public partial class datum_action_changeling_transform
     // tg: code/modules/antagonists/changeling/powers/transform.dm:2
     public datum_action_changeling_transform()
     {
-        name = "Transform";
-        desc = "We take on the appearance and voice of one we have absorbed. Costs 5 chemicals.";
+        name = Tt.datum_action_changeling_transform.Text;
+        desc = Tt.datum_action_changeling_transform__desc.Text;
         button_icon_state = "transform";
         chemical_cost = 5;
         dna_cost = -1;
@@ -1125,8 +1126,8 @@ public partial class datum_action_changeling_void_adaption
     // tg: code/modules/antagonists/changeling/powers/void_adaption.dm:2
     public datum_action_changeling_void_adaption()
     {
-        name = "Void Adaption";
-        desc = "We prepare our cells to resist the hostile environment outside of the station. We may freely travel wherever we wish.";
+        name = Tt.datum_action_changeling_void_adaption.Text;
+        desc = Tt.datum_action_changeling_void_adaption__desc.Text;
         helptext = "This ability is passive, and will automatically protect us in situations of extreme cold or vacuum, as well as removing our need to breathe oxygen, although we will still be affected by hazardous gases. While it is actively protecting us from temperature or pressure it reduces our chemical regeneration rate.";
         category = "utility";
         button_icon_state = "void_adaption";
@@ -1142,8 +1143,8 @@ public partial class datum_action_changeling_expel_worm
     // tg: code/modules/antagonists/changeling/powers/expel_worm.dm:2
     public datum_action_changeling_expel_worm()
     {
-        name = "Expel Worm";
-        desc = "Forcefully expel the blood worm in your body.";
+        name = Tt.datum_action_changeling_expel_worm.Text;
+        desc = Tt.datum_action_changeling_expel_worm__desc.Text;
         background_icon_state = "bg_changeling";
         overlay_icon_state = "bg_changeling_border";
         button_icon = Dm.resource("icons/mob/actions/actions_changeling.dmi");
@@ -1158,8 +1159,8 @@ public partial class datum_action_cancel_crucible_soul
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:34
     public datum_action_cancel_crucible_soul()
     {
-        name = "Recall";
-        desc = "Use to end the blessing early";
+        name = Tt.datum_action_cancel_crucible_soul.Text;
+        desc = Tt.datum_action_cancel_crucible_soul__desc.Text;
         button_icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         button_icon_state = "crucible_soul";
     }
@@ -1174,8 +1175,8 @@ public partial class datum_action_backup_uplink
     // tg: code/modules/antagonists/spy/spy.dm:216
     public datum_action_backup_uplink()
     {
-        name = "Create Uplink";
-        desc = "Fashion a PDA, Pen or Radio Headset into a swanky Spy Uplink.";
+        name = Tt.datum_action_backup_uplink.Text;
+        desc = Tt.datum_action_backup_uplink__desc.Text;
     }
 
     // tg: code/modules/antagonists/spy/spy.dm:218
@@ -1193,7 +1194,7 @@ public partial class datum_action_avatar_domain_info
     // tg: code/modules/bitrunning/abilities.dm:26
     public datum_action_avatar_domain_info()
     {
-        name = "Open Virtual Domain Information";
+        name = Tt.datum_action_avatar_domain_info.Text;
         button_icon_state = "round_end";
         show_to_observers = 0;
     }
@@ -1212,8 +1213,8 @@ public partial class datum_action_chameleon_outfit
     // tg: code/modules/clothing/chameleon/_chameleon_outfit.dm:2
     public datum_action_chameleon_outfit()
     {
-        name = "Select Chameleon Outfit";
-        desc = "LMB: Select a job to update all of your chameleon items to.<br>RMB: Save your current chameleon setup as a custom outfit.";
+        name = Tt.datum_action_chameleon_outfit.Text;
+        desc = Tt.datum_action_chameleon_outfit__desc.Text;
         button_icon_state = "chameleon_outfit";
         check_flags = 25;
     }
@@ -1229,8 +1230,8 @@ public partial class datum_action_change_pointer_color
     // tg: code/modules/library/skill_learning/generic_skillchips/point.dm:42
     public datum_action_change_pointer_color()
     {
-        name = "Change Pointer Color";
-        desc = "Set your custom pointer color, or reset it to the default.";
+        name = Tt.datum_action_change_pointer_color.Text;
+        desc = Tt.datum_action_change_pointer_color__desc.Text;
         button_icon = Dm.resource("icons/hud/screen_gen.dmi");
         button_icon_state = "arrow_large_still";
         check_flags = 8;
@@ -1246,8 +1247,8 @@ public partial class datum_action_peephole_cancel
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:409
     public datum_action_peephole_cancel()
     {
-        name = "Cancel View";
-        desc = "Stop looking through the bluespace peephole.";
+        name = Tt.datum_action_peephole_cancel.Text;
+        desc = Tt.datum_action_peephole_cancel__desc.Text;
         button_icon_state = "cancel_peephole";
     }
 }
@@ -1266,7 +1267,7 @@ public partial class datum_action_minimap
     // tg: code/modules/minimap/minimap_action.dm:3
     public datum_action_minimap()
     {
-        name = "Toggle Minimap";
+        name = Tt.datum_action_minimap.Text;
         button_icon = Dm.resource("icons/hud/implants.dmi");
         button_icon_state = "minimap";
     }
@@ -1305,8 +1306,8 @@ public partial class datum_action_exit_possession
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/colossus.dm:415
     public datum_action_exit_possession()
     {
-        name = "Exit Possession";
-        desc = "Exits the body you are possessing. They will explode violently when this occurs.";
+        name = Tt.datum_action_exit_possession.Text;
+        desc = Tt.datum_action_exit_possession__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "exit_possession";
     }
@@ -1319,8 +1320,8 @@ public partial class datum_action_repairbot_resources
     // tg: code/modules/mob/living/basic/bots/repairbot/repairbot_abilities.dm:45
     public datum_action_repairbot_resources()
     {
-        name = "Resources";
-        desc = "Manage your resources.";
+        name = Tt.datum_action_repairbot_resources.Text;
+        desc = Tt.datum_action_repairbot_resources__desc.Text;
         button_icon = Dm.resource("icons/obj/stack_objects.dmi");
         button_icon_state = "sheet-metal_3";
         background_icon_state = "bg_tech_blue";
@@ -1337,8 +1338,8 @@ public partial class datum_action_select_guardian_battlecry
     // tg: code/modules/mob/living/basic/guardian/guardian_types/standard.dm:43
     public datum_action_select_guardian_battlecry()
     {
-        name = "Select Battlecry";
-        desc = "Update the really cool thing you shout whenever you attack.";
+        name = Tt.datum_action_select_guardian_battlecry.Text;
+        desc = Tt.datum_action_select_guardian_battlecry__desc.Text;
         button_icon = Dm.resource("icons/obj/clothing/gloves.dmi");
         button_icon_state = "boxing";
         background_icon = Dm.resource("icons/hud/guardian.dmi");
@@ -1357,8 +1358,8 @@ public partial class datum_action_consume
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:200
     public datum_action_consume()
     {
-        name = "Consume";
-        desc = "Consume a mob that you are dragging to gain nutrition from them.";
+        name = Tt.datum_action_consume.Text;
+        desc = Tt.datum_action_consume__desc.Text;
         background_icon_state = "bg_hive";
         overlay_icon_state = "bg_hive_border";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -1386,8 +1387,8 @@ public partial class datum_action_mirror_talk
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24
     public datum_action_mirror_talk()
     {
-        name = "Mirror Talk";
-        desc = "Communicate with the living world through your prison.";
+        name = Tt.datum_action_mirror_talk.Text;
+        desc = Tt.datum_action_mirror_talk__desc.Text;
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
         button_icon = Dm.resource("icons/mob/actions/actions_revenant.dmi");
@@ -1409,8 +1410,8 @@ public partial class datum_action_setup_shop
     // tg: code/modules/mob/living/basic/trader/trader_actions.dm:2
     public datum_action_setup_shop()
     {
-        name = "Setup shop";
-        desc = "Summons a wacky sales sign, and a comfy sitting spot to conduct your business from.";
+        name = Tt.datum_action_setup_shop.Text;
+        desc = Tt.datum_action_setup_shop__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_trader.dmi");
         button_icon_state = "setup_shop";
     }
@@ -1429,8 +1430,8 @@ public partial class datum_action_toggle_buffer
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:500
     public datum_action_toggle_buffer()
     {
-        name = "Activate Auto-Wash";
-        desc = "Trade speed and water for a clean floor.";
+        name = Tt.datum_action_toggle_buffer.Text;
+        desc = Tt.datum_action_toggle_buffer__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "activate_wash";
     }
@@ -1471,8 +1472,8 @@ public partial class datum_action_vehicle_sealed_climb_out
     // tg: code/modules/vehicles/vehicle_actions.dm:208
     public datum_action_vehicle_sealed_climb_out()
     {
-        name = "Climb Out";
-        desc = "Climb out of your vehicle!";
+        name = Tt.datum_action_vehicle_sealed_climb_out.Text;
+        desc = Tt.datum_action_vehicle_sealed_climb_out__desc.Text;
         button_icon_state = "car_eject";
     }
 }
@@ -1484,7 +1485,7 @@ public partial class datum_action_vehicle_sealed_climb_out_vim : datum_action_ve
     // tg: code/modules/vehicles/vehicle_actions.dm:449
     public datum_action_vehicle_sealed_climb_out_vim()
     {
-        name = "Eject From Mech";
+        name = Tt.datum_action_vehicle_sealed_climb_out_vim.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_mecha.dmi");
         button_icon_state = "mech_eject";
     }
@@ -1497,8 +1498,8 @@ public partial class datum_action_vehicle_sealed_remove_key
     // tg: code/modules/vehicles/vehicle_actions.dm:220
     public datum_action_vehicle_sealed_remove_key()
     {
-        name = "Remove key";
-        desc = "Take your key out of the vehicle's ignition.";
+        name = Tt.datum_action_vehicle_sealed_remove_key.Text;
+        desc = Tt.datum_action_vehicle_sealed_remove_key__desc.Text;
         button_icon_state = "car_removekey";
     }
 }
@@ -1512,8 +1513,8 @@ public partial class datum_action_vehicle_sealed_horn
     // tg: code/modules/vehicles/vehicle_actions.dm:232
     public datum_action_vehicle_sealed_horn()
     {
-        name = "Honk Horn";
-        desc = "Honk your classy horn.";
+        name = Tt.datum_action_vehicle_sealed_horn.Text;
+        desc = Tt.datum_action_vehicle_sealed_horn__desc.Text;
         button_icon_state = "car_horn";
     }
 }
@@ -1525,8 +1526,8 @@ public partial class datum_action_vehicle_sealed_headlights
     // tg: code/modules/vehicles/vehicle_actions.dm:252
     public datum_action_vehicle_sealed_headlights()
     {
-        name = "Toggle Headlights";
-        desc = "Turn on your brights!";
+        name = Tt.datum_action_vehicle_sealed_headlights.Text;
+        desc = Tt.datum_action_vehicle_sealed_headlights__desc.Text;
         button_icon_state = "car_headlights";
     }
 }
@@ -1538,8 +1539,8 @@ public partial class datum_action_vehicle_sealed_dump_kidnapped_mobs
     // tg: code/modules/vehicles/vehicle_actions.dm:267
     public datum_action_vehicle_sealed_dump_kidnapped_mobs()
     {
-        name = "Dump Kidnapped Mobs";
-        desc = "Dump all objects and people in your car on the floor.";
+        name = Tt.datum_action_vehicle_sealed_dump_kidnapped_mobs.Text;
+        desc = Tt.datum_action_vehicle_sealed_dump_kidnapped_mobs__desc.Text;
         button_icon_state = "car_dump";
     }
 }
@@ -1551,8 +1552,8 @@ public partial class datum_action_vehicle_sealed_roll_the_dice
     // tg: code/modules/vehicles/vehicle_actions.dm:280
     public datum_action_vehicle_sealed_roll_the_dice()
     {
-        name = "Press Colorful Button";
-        desc = "Press one of those colorful buttons on your display panel!";
+        name = Tt.datum_action_vehicle_sealed_roll_the_dice.Text;
+        desc = Tt.datum_action_vehicle_sealed_roll_the_dice__desc.Text;
         button_icon_state = "car_rtd";
     }
 }
@@ -1564,8 +1565,8 @@ public partial class datum_action_vehicle_sealed_cannon
     // tg: code/modules/vehicles/vehicle_actions.dm:294
     public datum_action_vehicle_sealed_cannon()
     {
-        name = "Toggle Siege Mode";
-        desc = "Destroy them with their own fodder!";
+        name = Tt.datum_action_vehicle_sealed_cannon.Text;
+        desc = Tt.datum_action_vehicle_sealed_cannon__desc.Text;
         button_icon_state = "car_cannon";
     }
 }
@@ -1579,8 +1580,8 @@ public partial class datum_action_vehicle_sealed_thank
     // tg: code/modules/vehicles/vehicle_actions.dm:309
     public datum_action_vehicle_sealed_thank()
     {
-        name = "Thank the Clown Car Driver";
-        desc = "They're just doing their job.";
+        name = Tt.datum_action_vehicle_sealed_thank.Text;
+        desc = Tt.datum_action_vehicle_sealed_thank__desc.Text;
         button_icon_state = "car_thanktheclown";
     }
 }
@@ -1600,8 +1601,8 @@ public partial class datum_action_vehicle_sealed_noise_chime : datum_action_vehi
     // tg: code/modules/vehicles/vehicle_actions.dm:471
     public datum_action_vehicle_sealed_noise_chime()
     {
-        name = "Chime!";
-        desc = "Affirmative!";
+        name = Tt.datum_action_vehicle_sealed_noise_chime.Text;
+        desc = Tt.datum_action_vehicle_sealed_noise_chime__desc.Text;
         button_icon_state = "vim_chime";
         sound_path = Dm.resource("sound/machines/chime.ogg");
         sound_message = "chimes!";
@@ -1615,8 +1616,8 @@ public partial class datum_action_vehicle_sealed_noise_buzz : datum_action_vehic
     // tg: code/modules/vehicles/vehicle_actions.dm:478
     public datum_action_vehicle_sealed_noise_buzz()
     {
-        name = "Buzz.";
-        desc = "Negative!";
+        name = Tt.datum_action_vehicle_sealed_noise_buzz.Text;
+        desc = Tt.datum_action_vehicle_sealed_noise_buzz__desc.Text;
         button_icon_state = "vim_buzz";
         sound_path = Dm.resource("sound/machines/buzz/buzz-sigh.ogg");
         sound_message = "buzzes.";
@@ -1643,7 +1644,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_eject
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:23
     public datum_action_vehicle_sealed_mecha_mech_eject()
     {
-        name = "Eject From Mech";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_eject.Text;
         button_icon_state = "mech_eject";
     }
 }
@@ -1655,9 +1656,9 @@ public partial class datum_action_vehicle_sealed_mecha_mech_toggle_cabin_seal
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:35
     public datum_action_vehicle_sealed_mecha_mech_toggle_cabin_seal()
     {
-        name = "Toggle Cabin Airtight";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_toggle_cabin_seal.Text;
         button_icon_state = "mech_cabin_open";
-        desc = "Airtight cabin preserves internal air and can be pressurized with a mounted air tank.";
+        desc = Tt.datum_action_vehicle_sealed_mecha_mech_toggle_cabin_seal__desc.Text;
     }
 }
 
@@ -1668,7 +1669,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_toggle_lights
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:48
     public datum_action_vehicle_sealed_mecha_mech_toggle_lights()
     {
-        name = "Toggle Lights";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_toggle_lights.Text;
         button_icon_state = "mech_lights_off";
     }
 }
@@ -1680,7 +1681,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_view_stats
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:60
     public datum_action_vehicle_sealed_mecha_mech_view_stats()
     {
-        name = "View Stats";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_view_stats.Text;
         button_icon_state = "mech_view_stats";
     }
 }
@@ -1692,7 +1693,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_toggle_safeties
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:73
     public datum_action_vehicle_sealed_mecha_mech_toggle_safeties()
     {
-        name = "Toggle Equipment Safeties";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_toggle_safeties.Text;
         button_icon_state = "mech_safeties_off";
     }
 }
@@ -1704,7 +1705,7 @@ public partial class datum_action_vehicle_sealed_mecha_strafe
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:98
     public datum_action_vehicle_sealed_mecha_strafe()
     {
-        name = "Toggle Strafing. Disabled when Alt is held.";
+        name = Tt.datum_action_vehicle_sealed_mecha_strafe.Text;
         button_icon_state = "strafe";
     }
 }
@@ -1716,7 +1717,7 @@ public partial class datum_action_vehicle_sealed_mecha_swap_seat
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:128
     public datum_action_vehicle_sealed_mecha_swap_seat()
     {
-        name = "Switch Seats";
+        name = Tt.datum_action_vehicle_sealed_mecha_swap_seat.Text;
         button_icon_state = "mech_seat_swap";
     }
 }
@@ -1728,8 +1729,8 @@ public partial class datum_action_vehicle_sealed_mecha_mech_overclock
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:162
     public datum_action_vehicle_sealed_mecha_mech_overclock()
     {
-        name = "Toggle Overclocking";
-        desc = "Increases mech speed and power at the cost of heat generation.";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_overclock.Text;
+        desc = Tt.datum_action_vehicle_sealed_mecha_mech_overclock__desc.Text;
         button_icon_state = "mech_overload_off";
     }
 }
@@ -1741,7 +1742,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_overclock_siren
     // tg: code/modules/vehicles/mecha/working/ripley.dm:169
     public datum_action_vehicle_sealed_mecha_mech_overclock_siren()
     {
-        name = "Toggle Chase Siren";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_overclock_siren.Text;
         button_icon_state = "mech_siren_off";
     }
 }
@@ -1755,7 +1756,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:187
     public datum_action_vehicle_sealed_mecha_equipment()
     {
-        name = "Mech Equipment";
+        name = Tt.datum_action_vehicle_sealed_mecha_equipment.Text;
         button_icon_state = null;
         background_icon_state = "bg_tech";
     }
@@ -1768,7 +1769,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:218
     public datum_action_vehicle_sealed_mecha_equipment_cargo_module()
     {
-        name = "Cargo Module";
+        name = Tt.datum_action_vehicle_sealed_mecha_equipment_cargo_module.Text;
     }
 }
 
@@ -1779,7 +1780,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_extinguisher_ac
     // tg: code/modules/vehicles/mecha/mecha_actions.dm:268
     public datum_action_vehicle_sealed_mecha_equipment_extinguisher_action()
     {
-        name = "Extinguisher";
+        name = Tt.datum_action_vehicle_sealed_mecha_equipment_extinguisher_action.Text;
     }
 }
 
@@ -1790,8 +1791,8 @@ public partial class datum_action_vehicle_sealed_mecha_mech_defense_mode
     // tg: code/modules/vehicles/mecha/combat/durand.dm:154
     public datum_action_vehicle_sealed_mecha_mech_defense_mode()
     {
-        name = "Toggle Shield";
-        desc = "Toggle an energy shield that blocks all attacks from the faced direction at a heavy power cost.";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_defense_mode.Text;
+        desc = Tt.datum_action_vehicle_sealed_mecha_mech_defense_mode__desc.Text;
         button_icon_state = "mech_defense_mode_off";
     }
 }
@@ -1803,7 +1804,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_smoke
     // tg: code/modules/vehicles/mecha/combat/marauder.dm:89
     public datum_action_vehicle_sealed_mecha_mech_smoke()
     {
-        name = "Smoke";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_smoke.Text;
         button_icon_state = "mech_smoke";
     }
 }
@@ -1815,7 +1816,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_zoom
     // tg: code/modules/vehicles/mecha/combat/marauder.dm:121
     public datum_action_vehicle_sealed_mecha_mech_zoom()
     {
-        name = "Zoom";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_zoom.Text;
         button_icon_state = "mech_zoom_off";
     }
 }
@@ -1827,7 +1828,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_switch_damtype
     // tg: code/modules/vehicles/mecha/combat/phazon.dm:83
     public datum_action_vehicle_sealed_mecha_mech_switch_damtype()
     {
-        name = "Reconfigure arm microtool arrays";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_switch_damtype.Text;
         button_icon_state = "mech_damtype_brute";
     }
 }
@@ -1839,7 +1840,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_toggle_phasing
     // tg: code/modules/vehicles/mecha/combat/phazon.dm:109
     public datum_action_vehicle_sealed_mecha_mech_toggle_phasing()
     {
-        name = "Toggle Phasing";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_toggle_phasing.Text;
         button_icon_state = "mech_phasing_off";
     }
 }
@@ -1854,7 +1855,7 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall
     // tg: code/modules/vehicles/mecha/combat/savannah_ivanov.dm:92
     public datum_action_vehicle_sealed_mecha_skyfall()
     {
-        name = "Savannah Skyfall";
+        name = Tt.datum_action_vehicle_sealed_mecha_skyfall.Text;
         button_icon_state = "mech_savannah";
     }
 }
@@ -1870,7 +1871,7 @@ public partial class datum_action_vehicle_sealed_mecha_ivanov_strike
     // tg: code/modules/vehicles/mecha/combat/savannah_ivanov.dm:262
     public datum_action_vehicle_sealed_mecha_ivanov_strike()
     {
-        name = "Ivanov Strike";
+        name = Tt.datum_action_vehicle_sealed_mecha_ivanov_strike.Text;
         button_icon_state = "mech_ivanov";
     }
 }
@@ -1882,8 +1883,8 @@ public partial class datum_action_vehicle_sealed_mecha_clarke_scoop_body
     // tg: code/modules/vehicles/mecha/working/clarke.dm:112
     public datum_action_vehicle_sealed_mecha_clarke_scoop_body()
     {
-        name = "Pick up body";
-        desc = "Activate to pick up a nearby body";
+        name = Tt.datum_action_vehicle_sealed_mecha_clarke_scoop_body.Text;
+        desc = Tt.datum_action_vehicle_sealed_mecha_clarke_scoop_body__desc.Text;
         button_icon = Dm.resource("icons/obj/devices/mecha_equipment.dmi");
         button_icon_state = "mecha_sleeper_miner";
     }
@@ -1898,7 +1899,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_search_ruins
     // tg: code/modules/vehicles/mecha/working/clarke.dm:133
     public datum_action_vehicle_sealed_mecha_mech_search_ruins()
     {
-        name = "Search for Ruins";
+        name = Tt.datum_action_vehicle_sealed_mecha_mech_search_ruins.Text;
         button_icon_state = "mech_search_ruins";
     }
 }
@@ -1923,8 +1924,8 @@ public partial class datum_action_vehicle_ridden_wheelchair_bell
     // tg: code/modules/vehicles/vehicle_actions.dm:334
     public datum_action_vehicle_ridden_wheelchair_bell()
     {
-        name = "Bell Ring";
-        desc = "Ring the bell.";
+        name = Tt.datum_action_vehicle_ridden_wheelchair_bell.Text;
+        desc = Tt.datum_action_vehicle_ridden_wheelchair_bell__desc.Text;
         button_icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         button_icon_state = "desk_bell";
         check_flags = 24;
@@ -1946,8 +1947,8 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie
     // tg: code/modules/vehicles/vehicle_actions.dm:352
     public datum_action_vehicle_ridden_scooter_skateboard_ollie()
     {
-        name = "Ollie";
-        desc = "Get some air! Land on a table to do a gnarly grind.";
+        name = Tt.datum_action_vehicle_ridden_scooter_skateboard_ollie.Text;
+        desc = Tt.datum_action_vehicle_ridden_scooter_skateboard_ollie__desc.Text;
         button_icon_state = "skateboard_ollie";
         check_flags = 8;
     }
@@ -1960,8 +1961,8 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip
     // tg: code/modules/vehicles/vehicle_actions.dm:397
     public datum_action_vehicle_ridden_scooter_skateboard_kickflip()
     {
-        name = "Kickflip";
-        desc = "Kick your board up and catch it.";
+        name = Tt.datum_action_vehicle_ridden_scooter_skateboard_kickflip.Text;
+        desc = Tt.datum_action_vehicle_ridden_scooter_skateboard_kickflip__desc.Text;
         button_icon_state = "skateboard_ollie";
         check_flags = 8;
     }

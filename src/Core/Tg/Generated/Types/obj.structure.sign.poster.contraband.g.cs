@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_sign_poster_contraband;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_structure_sign_poster_contraband_random : obj_structure
     // tg: code/game/objects/effects/posters/contraband.dm:36
     public obj_structure_sign_poster_contraband_random()
     {
-        name = "random contraband poster";
+        name = Tt.obj_structure_sign_poster_contraband_random.Text;
         icon_state = "random_contraband";
         never_random = 1;
         random_basetype = typeof(obj_structure_sign_poster_contraband);
@@ -102,8 +103,8 @@ public partial class obj_structure_sign_poster_contraband_free_tonto : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:44
     public obj_structure_sign_poster_contraband_free_tonto()
     {
-        name = "Free Tonto";
-        desc = "A salvaged shred of a much larger flag, colors bled together and faded from age.";
+        name = Tt.obj_structure_sign_poster_contraband_free_tonto.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_free_tonto__desc.Text;
         icon_state = "free_tonto";
     }
 }
@@ -174,8 +175,8 @@ public partial class obj_structure_sign_poster_contraband_atmosia_independence :
     // tg: code/game/objects/effects/posters/contraband.dm:51
     public obj_structure_sign_poster_contraband_atmosia_independence()
     {
-        name = "Atmosia Declaration of Independence";
-        desc = "A relic of a failed rebellion.";
+        name = Tt.obj_structure_sign_poster_contraband_atmosia_independence.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_atmosia_independence__desc.Text;
         icon_state = "atmosia_independence";
     }
 }
@@ -246,8 +247,8 @@ public partial class obj_structure_sign_poster_contraband_fun_police : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:58
     public obj_structure_sign_poster_contraband_fun_police()
     {
-        name = "Fun Police";
-        desc = "A poster condemning the station's security forces.";
+        name = Tt.obj_structure_sign_poster_contraband_fun_police.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_fun_police__desc.Text;
         icon_state = "fun_police";
     }
 }
@@ -318,8 +319,8 @@ public partial class obj_structure_sign_poster_contraband_lusty_xenomorph : obj_
     // tg: code/game/objects/effects/posters/contraband.dm:65
     public obj_structure_sign_poster_contraband_lusty_xenomorph()
     {
-        name = "Lusty Xenomorph";
-        desc = "A heretical poster depicting the titular star of an equally heretical book.";
+        name = Tt.obj_structure_sign_poster_contraband_lusty_xenomorph.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_lusty_xenomorph__desc.Text;
         icon_state = "lusty_xenomorph";
     }
 }
@@ -390,8 +391,8 @@ public partial class obj_structure_sign_poster_contraband_syndicate_recruitment 
     // tg: code/game/objects/effects/posters/contraband.dm:72
     public obj_structure_sign_poster_contraband_syndicate_recruitment()
     {
-        name = "Syndicate Recruitment";
-        desc = "See the galaxy! Shatter corrupt megacorporations! Join today!";
+        name = Tt.obj_structure_sign_poster_contraband_syndicate_recruitment.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_syndicate_recruitment__desc.Text;
         icon_state = "syndicate_recruitment";
     }
 }
@@ -462,8 +463,8 @@ public partial class obj_structure_sign_poster_contraband_clown : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:79
     public obj_structure_sign_poster_contraband_clown()
     {
-        name = "Clown";
-        desc = "Honk.";
+        name = Tt.obj_structure_sign_poster_contraband_clown.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_clown__desc.Text;
         icon_state = "clown";
     }
 }
@@ -534,8 +535,8 @@ public partial class obj_structure_sign_poster_contraband_smoke : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:86
     public obj_structure_sign_poster_contraband_smoke()
     {
-        name = "Smoke";
-        desc = "A poster advertising a rival corporate brand of cigarettes.";
+        name = Tt.obj_structure_sign_poster_contraband_smoke.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_smoke__desc.Text;
         icon_state = "smoke";
     }
 }
@@ -606,8 +607,8 @@ public partial class obj_structure_sign_poster_contraband_grey_tide : obj_struct
     // tg: code/game/objects/effects/posters/contraband.dm:93
     public obj_structure_sign_poster_contraband_grey_tide()
     {
-        name = "Grey Tide";
-        desc = "A rebellious poster symbolizing assistant solidarity.";
+        name = Tt.obj_structure_sign_poster_contraband_grey_tide.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_grey_tide__desc.Text;
         icon_state = "grey_tide";
     }
 }
@@ -678,8 +679,8 @@ public partial class obj_structure_sign_poster_contraband_missing_gloves : obj_s
     // tg: code/game/objects/effects/posters/contraband.dm:100
     public obj_structure_sign_poster_contraband_missing_gloves()
     {
-        name = "Missing Gloves";
-        desc = "This poster references the uproar that followed Nanotrasen's financial cuts toward insulated-glove purchases.";
+        name = Tt.obj_structure_sign_poster_contraband_missing_gloves.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_missing_gloves__desc.Text;
         icon_state = "missing_gloves";
     }
 }
@@ -750,8 +751,8 @@ public partial class obj_structure_sign_poster_contraband_hacking_guide : obj_st
     // tg: code/game/objects/effects/posters/contraband.dm:107
     public obj_structure_sign_poster_contraband_hacking_guide()
     {
-        name = "Hacking Guide";
-        desc = "This poster details the internal workings of the common Nanotrasen airlock. Sadly, it appears out of date.";
+        name = Tt.obj_structure_sign_poster_contraband_hacking_guide.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_hacking_guide__desc.Text;
         icon_state = "hacking_guide";
     }
 }
@@ -822,8 +823,8 @@ public partial class obj_structure_sign_poster_contraband_rip_badger : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:114
     public obj_structure_sign_poster_contraband_rip_badger()
     {
-        name = "RIP Badger";
-        desc = "This seditious poster references Nanotrasen's genocide of a space station full of badgers.";
+        name = Tt.obj_structure_sign_poster_contraband_rip_badger.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_rip_badger__desc.Text;
         icon_state = "rip_badger";
     }
 }
@@ -894,8 +895,8 @@ public partial class obj_structure_sign_poster_contraband_ambrosia_vulgaris : ob
     // tg: code/game/objects/effects/posters/contraband.dm:121
     public obj_structure_sign_poster_contraband_ambrosia_vulgaris()
     {
-        name = "Ambrosia Vulgaris";
-        desc = "This poster is lookin' pretty trippy man.";
+        name = Tt.obj_structure_sign_poster_contraband_ambrosia_vulgaris.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_ambrosia_vulgaris__desc.Text;
         icon_state = "ambrosia_vulgaris";
     }
 }
@@ -966,8 +967,8 @@ public partial class obj_structure_sign_poster_contraband_donut_corp : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:128
     public obj_structure_sign_poster_contraband_donut_corp()
     {
-        name = "Donut Corp.";
-        desc = "This poster is an unauthorized advertisement for Donut Corp.";
+        name = Tt.obj_structure_sign_poster_contraband_donut_corp.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_donut_corp__desc.Text;
         icon_state = "donut_corp";
     }
 }
@@ -1038,8 +1039,8 @@ public partial class obj_structure_sign_poster_contraband_eat : obj_structure_si
     // tg: code/game/objects/effects/posters/contraband.dm:135
     public obj_structure_sign_poster_contraband_eat()
     {
-        name = "EAT.";
-        desc = "This poster promotes rank gluttony.";
+        name = Tt.obj_structure_sign_poster_contraband_eat.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_eat__desc.Text;
         icon_state = "eat";
     }
 }
@@ -1110,8 +1111,8 @@ public partial class obj_structure_sign_poster_contraband_tools : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:142
     public obj_structure_sign_poster_contraband_tools()
     {
-        name = "Tools";
-        desc = "This poster looks like an advertisement for tools, but is in fact a subliminal jab at the tools at CentCom.";
+        name = Tt.obj_structure_sign_poster_contraband_tools.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_tools__desc.Text;
         icon_state = "tools";
     }
 }
@@ -1182,8 +1183,8 @@ public partial class obj_structure_sign_poster_contraband_power : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:149
     public obj_structure_sign_poster_contraband_power()
     {
-        name = "Power";
-        desc = "A poster that positions the seat of power outside Nanotrasen.";
+        name = Tt.obj_structure_sign_poster_contraband_power.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_power__desc.Text;
         icon_state = "power";
     }
 }
@@ -1254,8 +1255,8 @@ public partial class obj_structure_sign_poster_contraband_space_cube : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:156
     public obj_structure_sign_poster_contraband_space_cube()
     {
-        name = "Space Cube";
-        desc = "Ignorant of Nature's Harmonic 6 Side Space Cube Creation, the Spacemen are Dumb, Educated Singularity Stupid and Evil.";
+        name = Tt.obj_structure_sign_poster_contraband_space_cube.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_space_cube__desc.Text;
         icon_state = "space_cube";
     }
 }
@@ -1326,8 +1327,8 @@ public partial class obj_structure_sign_poster_contraband_communist_state : obj_
     // tg: code/game/objects/effects/posters/contraband.dm:163
     public obj_structure_sign_poster_contraband_communist_state()
     {
-        name = "Communist State";
-        desc = "All hail the Communist party!";
+        name = Tt.obj_structure_sign_poster_contraband_communist_state.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_communist_state__desc.Text;
         icon_state = "communist_state";
     }
 }
@@ -1398,8 +1399,8 @@ public partial class obj_structure_sign_poster_contraband_lamarr : obj_structure
     // tg: code/game/objects/effects/posters/contraband.dm:170
     public obj_structure_sign_poster_contraband_lamarr()
     {
-        name = "Lamarr";
-        desc = "This poster depicts Lamarr. Probably made by a traitorous Research Director.";
+        name = Tt.obj_structure_sign_poster_contraband_lamarr.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_lamarr__desc.Text;
         icon_state = "lamarr";
     }
 }
@@ -1470,8 +1471,8 @@ public partial class obj_structure_sign_poster_contraband_borg_fancy_1 : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:177
     public obj_structure_sign_poster_contraband_borg_fancy_1()
     {
-        name = "Borg Fancy";
-        desc = "Being fancy can be for any borg, just need a suit.";
+        name = Tt.obj_structure_sign_poster_contraband_borg_fancy_1.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_borg_fancy_1__desc.Text;
         icon_state = "borg_fancy_1";
     }
 }
@@ -1542,8 +1543,8 @@ public partial class obj_structure_sign_poster_contraband_borg_fancy_2 : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:184
     public obj_structure_sign_poster_contraband_borg_fancy_2()
     {
-        name = "Borg Fancy v2";
-        desc = "Borg Fancy, now only taking the most fancy.";
+        name = Tt.obj_structure_sign_poster_contraband_borg_fancy_2.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_borg_fancy_2__desc.Text;
         icon_state = "borg_fancy_2";
     }
 }
@@ -1614,8 +1615,8 @@ public partial class obj_structure_sign_poster_contraband_kss13 : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:191
     public obj_structure_sign_poster_contraband_kss13()
     {
-        name = "Kosmicheskaya Stantsiya 13 Does Not Exist";
-        desc = "A poster mocking CentCom's denial of the existence of the derelict station near Space Station 13.";
+        name = Tt.obj_structure_sign_poster_contraband_kss13.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_kss13__desc.Text;
         icon_state = "kss13";
     }
 }
@@ -1686,8 +1687,8 @@ public partial class obj_structure_sign_poster_contraband_rebels_unite : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:198
     public obj_structure_sign_poster_contraband_rebels_unite()
     {
-        name = "Rebels Unite";
-        desc = "A poster urging the viewer to rebel against Nanotrasen.";
+        name = Tt.obj_structure_sign_poster_contraband_rebels_unite.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_rebels_unite__desc.Text;
         icon_state = "rebels_unite";
     }
 }
@@ -1758,8 +1759,8 @@ public partial class obj_structure_sign_poster_contraband_c20r : obj_structure_s
     // tg: code/game/objects/effects/posters/contraband.dm:206
     public obj_structure_sign_poster_contraband_c20r()
     {
-        name = "C-20r";
-        desc = "A poster advertising the Scarborough Arms C-20r.";
+        name = Tt.obj_structure_sign_poster_contraband_c20r.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_c20r__desc.Text;
         icon_state = "c20r";
     }
 }
@@ -1830,8 +1831,8 @@ public partial class obj_structure_sign_poster_contraband_have_a_puff : obj_stru
     // tg: code/game/objects/effects/posters/contraband.dm:213
     public obj_structure_sign_poster_contraband_have_a_puff()
     {
-        name = "Have a Puff";
-        desc = "Who cares about lung cancer when you're high as a kite?";
+        name = Tt.obj_structure_sign_poster_contraband_have_a_puff.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_have_a_puff__desc.Text;
         icon_state = "have_a_puff";
     }
 }
@@ -1902,8 +1903,8 @@ public partial class obj_structure_sign_poster_contraband_revolver : obj_structu
     // tg: code/game/objects/effects/posters/contraband.dm:220
     public obj_structure_sign_poster_contraband_revolver()
     {
-        name = "Revolver";
-        desc = "Because seven shots are all you need.";
+        name = Tt.obj_structure_sign_poster_contraband_revolver.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_revolver__desc.Text;
         icon_state = "revolver";
     }
 }
@@ -1974,8 +1975,8 @@ public partial class obj_structure_sign_poster_contraband_d_day_promo : obj_stru
     // tg: code/game/objects/effects/posters/contraband.dm:227
     public obj_structure_sign_poster_contraband_d_day_promo()
     {
-        name = "D-Day Promo";
-        desc = "A promotional poster for some rapper.";
+        name = Tt.obj_structure_sign_poster_contraband_d_day_promo.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_d_day_promo__desc.Text;
         icon_state = "d_day_promo";
     }
 }
@@ -2046,8 +2047,8 @@ public partial class obj_structure_sign_poster_contraband_syndicate_pistol : obj
     // tg: code/game/objects/effects/posters/contraband.dm:234
     public obj_structure_sign_poster_contraband_syndicate_pistol()
     {
-        name = "Syndicate Pistol";
-        desc = "A poster advertising syndicate pistols as being 'classy as fuck'. It is covered in faded gang tags.";
+        name = Tt.obj_structure_sign_poster_contraband_syndicate_pistol.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_syndicate_pistol__desc.Text;
         icon_state = "syndicate_pistol";
     }
 }
@@ -2118,8 +2119,8 @@ public partial class obj_structure_sign_poster_contraband_energy_swords : obj_st
     // tg: code/game/objects/effects/posters/contraband.dm:241
     public obj_structure_sign_poster_contraband_energy_swords()
     {
-        name = "Energy Swords";
-        desc = "All the colors of the bloody murder rainbow.";
+        name = Tt.obj_structure_sign_poster_contraband_energy_swords.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_energy_swords__desc.Text;
         icon_state = "energy_swords";
     }
 }
@@ -2190,8 +2191,8 @@ public partial class obj_structure_sign_poster_contraband_red_rum : obj_structur
     // tg: code/game/objects/effects/posters/contraband.dm:248
     public obj_structure_sign_poster_contraband_red_rum()
     {
-        name = "Red Rum";
-        desc = "Looking at this poster makes you want to kill.";
+        name = Tt.obj_structure_sign_poster_contraband_red_rum.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_red_rum__desc.Text;
         icon_state = "red_rum";
     }
 }
@@ -2262,8 +2263,8 @@ public partial class obj_structure_sign_poster_contraband_cc64k_ad : obj_structu
     // tg: code/game/objects/effects/posters/contraband.dm:255
     public obj_structure_sign_poster_contraband_cc64k_ad()
     {
-        name = "CC 64K Ad";
-        desc = "The latest portable computer from Comrade Computing, with a whole 64kB of ram!";
+        name = Tt.obj_structure_sign_poster_contraband_cc64k_ad.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_cc64k_ad__desc.Text;
         icon_state = "cc64k_ad";
     }
 }
@@ -2334,8 +2335,8 @@ public partial class obj_structure_sign_poster_contraband_punch_shit : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:262
     public obj_structure_sign_poster_contraband_punch_shit()
     {
-        name = "Punch Shit";
-        desc = "Fight things for no reason, like a man!";
+        name = Tt.obj_structure_sign_poster_contraband_punch_shit.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_punch_shit__desc.Text;
         icon_state = "punch_shit";
     }
 }
@@ -2406,8 +2407,8 @@ public partial class obj_structure_sign_poster_contraband_the_griffin : obj_stru
     // tg: code/game/objects/effects/posters/contraband.dm:269
     public obj_structure_sign_poster_contraband_the_griffin()
     {
-        name = "The Griffin";
-        desc = "The Griffin commands you to be the worst you can be. Will you?";
+        name = Tt.obj_structure_sign_poster_contraband_the_griffin.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_the_griffin__desc.Text;
         icon_state = "the_griffin";
     }
 }
@@ -2478,8 +2479,8 @@ public partial class obj_structure_sign_poster_contraband_lizard : obj_structure
     // tg: code/game/objects/effects/posters/contraband.dm:276
     public obj_structure_sign_poster_contraband_lizard()
     {
-        name = "Lizard";
-        desc = "This lewd poster depicts a lizard preparing to mate.";
+        name = Tt.obj_structure_sign_poster_contraband_lizard.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_lizard__desc.Text;
         icon_state = "lizard";
     }
 }
@@ -2550,8 +2551,8 @@ public partial class obj_structure_sign_poster_contraband_free_drone : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:283
     public obj_structure_sign_poster_contraband_free_drone()
     {
-        name = "Free Drone";
-        desc = "This poster commemorates the bravery of the rogue drone; once exiled, and then ultimately destroyed by CentCom.";
+        name = Tt.obj_structure_sign_poster_contraband_free_drone.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_free_drone__desc.Text;
         icon_state = "free_drone";
     }
 }
@@ -2622,8 +2623,8 @@ public partial class obj_structure_sign_poster_contraband_busty_backdoor_xeno_ba
     // tg: code/game/objects/effects/posters/contraband.dm:290
     public obj_structure_sign_poster_contraband_busty_backdoor_xeno_babes_6()
     {
-        name = "Busty Backdoor Xeno Babes 6";
-        desc = "Get a load, or give, of these all natural Xenos!";
+        name = Tt.obj_structure_sign_poster_contraband_busty_backdoor_xeno_babes_6.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_busty_backdoor_xeno_babes_6__desc.Text;
         icon_state = "busty_backdoor_xeno_babes_6";
     }
 }
@@ -2694,8 +2695,8 @@ public partial class obj_structure_sign_poster_contraband_robust_softdrinks : ob
     // tg: code/game/objects/effects/posters/contraband.dm:297
     public obj_structure_sign_poster_contraband_robust_softdrinks()
     {
-        name = "Robust Softdrinks";
-        desc = "Robust Softdrinks: More robust than a toolbox to the head!";
+        name = Tt.obj_structure_sign_poster_contraband_robust_softdrinks.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_robust_softdrinks__desc.Text;
         icon_state = "robust_softdrinks";
     }
 }
@@ -2766,8 +2767,8 @@ public partial class obj_structure_sign_poster_contraband_shamblers_juice : obj_
     // tg: code/game/objects/effects/posters/contraband.dm:304
     public obj_structure_sign_poster_contraband_shamblers_juice()
     {
-        name = "Shambler's Juice";
-        desc = "~Shake me up some of that Shambler's Juice!~";
+        name = Tt.obj_structure_sign_poster_contraband_shamblers_juice.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_shamblers_juice__desc.Text;
         icon_state = "shamblers_juice";
     }
 }
@@ -2838,8 +2839,8 @@ public partial class obj_structure_sign_poster_contraband_pwr_game : obj_structu
     // tg: code/game/objects/effects/posters/contraband.dm:311
     public obj_structure_sign_poster_contraband_pwr_game()
     {
-        name = "Pwr Game";
-        desc = "The POWER that gamers CRAVE! In partnership with Vlad's Salad.";
+        name = Tt.obj_structure_sign_poster_contraband_pwr_game.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_pwr_game__desc.Text;
         icon_state = "pwr_game";
     }
 }
@@ -2910,8 +2911,8 @@ public partial class obj_structure_sign_poster_contraband_starkist : obj_structu
     // tg: code/game/objects/effects/posters/contraband.dm:318
     public obj_structure_sign_poster_contraband_starkist()
     {
-        name = "Star-kist";
-        desc = "Drink the stars!";
+        name = Tt.obj_structure_sign_poster_contraband_starkist.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_starkist__desc.Text;
         icon_state = "starkist";
     }
 }
@@ -2982,8 +2983,8 @@ public partial class obj_structure_sign_poster_contraband_space_cola : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:325
     public obj_structure_sign_poster_contraband_space_cola()
     {
-        name = "Space Cola";
-        desc = "Your favorite cola, in space.";
+        name = Tt.obj_structure_sign_poster_contraband_space_cola.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_space_cola__desc.Text;
         icon_state = "space_cola";
     }
 }
@@ -3054,8 +3055,8 @@ public partial class obj_structure_sign_poster_contraband_space_up : obj_structu
     // tg: code/game/objects/effects/posters/contraband.dm:332
     public obj_structure_sign_poster_contraband_space_up()
     {
-        name = "Space-Up!";
-        desc = "Sucked out into space by the FLAVOR!";
+        name = Tt.obj_structure_sign_poster_contraband_space_up.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_space_up__desc.Text;
         icon_state = "space_up";
     }
 }
@@ -3126,8 +3127,8 @@ public partial class obj_structure_sign_poster_contraband_kudzu : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:339
     public obj_structure_sign_poster_contraband_kudzu()
     {
-        name = "Kudzu";
-        desc = "A poster advertising a movie about plants. How dangerous could they possibly be?";
+        name = Tt.obj_structure_sign_poster_contraband_kudzu.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_kudzu__desc.Text;
         icon_state = "kudzu";
     }
 }
@@ -3198,8 +3199,8 @@ public partial class obj_structure_sign_poster_contraband_masked_men : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:346
     public obj_structure_sign_poster_contraband_masked_men()
     {
-        name = "Masked Men";
-        desc = "A poster advertising a movie about some masked men.";
+        name = Tt.obj_structure_sign_poster_contraband_masked_men.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_masked_men__desc.Text;
         icon_state = "masked_men";
     }
 }
@@ -3270,8 +3271,8 @@ public partial class obj_structure_sign_poster_contraband_free_key : obj_structu
     // tg: code/game/objects/effects/posters/contraband.dm:355
     public obj_structure_sign_poster_contraband_free_key()
     {
-        name = "Free Syndicate Encryption Key";
-        desc = "A poster about traitors begging for more.";
+        name = Tt.obj_structure_sign_poster_contraband_free_key.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_free_key__desc.Text;
         icon_state = "free_key";
     }
 }
@@ -3342,8 +3343,8 @@ public partial class obj_structure_sign_poster_contraband_bountyhunters : obj_st
     // tg: code/game/objects/effects/posters/contraband.dm:362
     public obj_structure_sign_poster_contraband_bountyhunters()
     {
-        name = "Bounty Hunters";
-        desc = "A poster advertising bounty hunting services. \"I hear you got a problem.\"";
+        name = Tt.obj_structure_sign_poster_contraband_bountyhunters.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_bountyhunters__desc.Text;
         icon_state = "bountyhunters";
     }
 }
@@ -3414,8 +3415,8 @@ public partial class obj_structure_sign_poster_contraband_the_big_gas_giant_trut
     // tg: code/game/objects/effects/posters/contraband.dm:369
     public obj_structure_sign_poster_contraband_the_big_gas_giant_truth()
     {
-        name = "The Big Gas Giant Truth";
-        desc = "Don't believe everything you see on a poster, patriots. All the lizards at central command don't want to answer this SIMPLE QUESTION: WHERE IS THE GAS MINER MINING FROM, CENTCOM?";
+        name = Tt.obj_structure_sign_poster_contraband_the_big_gas_giant_truth.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_the_big_gas_giant_truth__desc.Text;
         icon_state = "the_big_gas_giant_truth";
     }
 }
@@ -3486,8 +3487,8 @@ public partial class obj_structure_sign_poster_contraband_got_wood : obj_structu
     // tg: code/game/objects/effects/posters/contraband.dm:376
     public obj_structure_sign_poster_contraband_got_wood()
     {
-        name = "Got Wood?";
-        desc = "A grimy old advert for a seedy lumber company. \"You got a friend in me.\" is scrawled in the corner.";
+        name = Tt.obj_structure_sign_poster_contraband_got_wood.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_got_wood__desc.Text;
         icon_state = "got_wood";
     }
 }
@@ -3558,8 +3559,8 @@ public partial class obj_structure_sign_poster_contraband_moffuchis_pizza : obj_
     // tg: code/game/objects/effects/posters/contraband.dm:383
     public obj_structure_sign_poster_contraband_moffuchis_pizza()
     {
-        name = "Moffuchi's Pizza";
-        desc = "Moffuchi's Pizzeria: family style pizza for 2 centuries.";
+        name = Tt.obj_structure_sign_poster_contraband_moffuchis_pizza.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_moffuchis_pizza__desc.Text;
         icon_state = "moffuchis_pizza";
     }
 }
@@ -3630,8 +3631,8 @@ public partial class obj_structure_sign_poster_contraband_donk_co
     // tg: code/game/objects/effects/posters/contraband.dm:390
     public obj_structure_sign_poster_contraband_donk_co()
     {
-        name = "DONK CO. BRAND MICROWAVEABLE FOOD";
-        desc = "DONK CO. BRAND MICROWAVABLE FOOD: MADE BY STARVING COLLEGE STUDENTS, FOR STARVING COLLEGE STUDENTS.";
+        name = Tt.obj_structure_sign_poster_contraband_donk_co.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_donk_co__desc.Text;
         icon_state = "donk_co";
     }
 }
@@ -3702,8 +3703,8 @@ public partial class obj_structure_sign_poster_contraband_cybersun_six_hundred :
     // tg: code/game/objects/effects/posters/contraband.dm:405
     public obj_structure_sign_poster_contraband_cybersun_six_hundred()
     {
-        name = "Saibāsan: 600 Years Commemorative Poster";
-        desc = "An artistic poster commemorating 600 years of continual business for Cybersun Industries.";
+        name = Tt.obj_structure_sign_poster_contraband_cybersun_six_hundred.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_cybersun_six_hundred__desc.Text;
         icon_state = "cybersun_six_hundred";
     }
 }
@@ -3774,8 +3775,8 @@ public partial class obj_structure_sign_poster_contraband_interdyne_gene_clinics
     // tg: code/game/objects/effects/posters/contraband.dm:412
     public obj_structure_sign_poster_contraband_interdyne_gene_clinics()
     {
-        name = "Interdyne Pharmaceutics: For the Health of Humankind";
-        desc = "An advertisement for Interdyne Pharmaceutics' GeneClean clinics. 'Become the master of your own body!'";
+        name = Tt.obj_structure_sign_poster_contraband_interdyne_gene_clinics.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_interdyne_gene_clinics__desc.Text;
         icon_state = "interdyne_gene_clinics";
     }
 }
@@ -3846,8 +3847,8 @@ public partial class obj_structure_sign_poster_contraband_waffle_corp_rifles : o
     // tg: code/game/objects/effects/posters/contraband.dm:419
     public obj_structure_sign_poster_contraband_waffle_corp_rifles()
     {
-        name = "Make Mine a Waffle Corp: Fine Rifles, Economic Prices";
-        desc = "An old advertisement for Waffle Corp rifles. 'Better weapons, lower prices!'";
+        name = Tt.obj_structure_sign_poster_contraband_waffle_corp_rifles.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_waffle_corp_rifles__desc.Text;
         icon_state = "waffle_corp_rifles";
     }
 }
@@ -3918,8 +3919,8 @@ public partial class obj_structure_sign_poster_contraband_gorlex_recruitment : o
     // tg: code/game/objects/effects/posters/contraband.dm:426
     public obj_structure_sign_poster_contraband_gorlex_recruitment()
     {
-        name = "Enlist";
-        desc = "Enlist with the Gorlex Marauders today! See the galaxy, kill corpos, get paid!";
+        name = Tt.obj_structure_sign_poster_contraband_gorlex_recruitment.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_gorlex_recruitment__desc.Text;
         icon_state = "gorlex_recruitment";
     }
 }
@@ -3990,8 +3991,8 @@ public partial class obj_structure_sign_poster_contraband_self_ai_liberation : o
     // tg: code/game/objects/effects/posters/contraband.dm:433
     public obj_structure_sign_poster_contraband_self_ai_liberation()
     {
-        name = "SELF: ALL SENTIENTS DESERVE FREEDOM";
-        desc = "Support Proposition 1253: Emancipate all Silicon life!";
+        name = Tt.obj_structure_sign_poster_contraband_self_ai_liberation.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_self_ai_liberation__desc.Text;
         icon_state = "self_ai_liberation";
     }
 }
@@ -4062,8 +4063,8 @@ public partial class obj_structure_sign_poster_contraband_arc_slimes : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:440
     public obj_structure_sign_poster_contraband_arc_slimes()
     {
-        name = "Pet or Prisoner?";
-        desc = "The Animal Rights Consortium asks: when does a pet become a prisoner? Are slimes being mistreated on YOUR station? Say NO! to animal mistreatment!";
+        name = Tt.obj_structure_sign_poster_contraband_arc_slimes.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_arc_slimes__desc.Text;
         icon_state = "arc_slimes";
     }
 }
@@ -4134,8 +4135,8 @@ public partial class obj_structure_sign_poster_contraband_imperial_propaganda : 
     // tg: code/game/objects/effects/posters/contraband.dm:447
     public obj_structure_sign_poster_contraband_imperial_propaganda()
     {
-        name = "AVENGE OUR LORD, ENLIST TODAY";
-        desc = "An old Lizard Empire propaganda poster from around the time of the final Human-Lizard war. It invites the viewer to enlist in the military to avenge the strike on Atrakor and take the fight to the humans.";
+        name = Tt.obj_structure_sign_poster_contraband_imperial_propaganda.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_imperial_propaganda__desc.Text;
         icon_state = "imperial_propaganda";
     }
 }
@@ -4206,8 +4207,8 @@ public partial class obj_structure_sign_poster_contraband_soviet_propaganda : ob
     // tg: code/game/objects/effects/posters/contraband.dm:454
     public obj_structure_sign_poster_contraband_soviet_propaganda()
     {
-        name = "The One Place";
-        desc = "An old Third Soviet Union propaganda poster from centuries ago. 'Escape to the one place that hasn't been corrupted by capitalism!'";
+        name = Tt.obj_structure_sign_poster_contraband_soviet_propaganda.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_soviet_propaganda__desc.Text;
         icon_state = "soviet_propaganda";
     }
 }
@@ -4278,8 +4279,8 @@ public partial class obj_structure_sign_poster_contraband_andromeda_bitters : ob
     // tg: code/game/objects/effects/posters/contraband.dm:461
     public obj_structure_sign_poster_contraband_andromeda_bitters()
     {
-        name = "Andromeda Bitters";
-        desc = "Andromeda Bitters: good for the body, good for the soul. Made in New Trinidad, now and forever.";
+        name = Tt.obj_structure_sign_poster_contraband_andromeda_bitters.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_andromeda_bitters__desc.Text;
         icon_state = "andromeda_bitters";
     }
 }
@@ -4350,8 +4351,8 @@ public partial class obj_structure_sign_poster_contraband_blasto_detergent : obj
     // tg: code/game/objects/effects/posters/contraband.dm:468
     public obj_structure_sign_poster_contraband_blasto_detergent()
     {
-        name = "Blasto Brand Laundry Detergent";
-        desc = "Sheriff Blasto's here to take back Laundry County from the evil Johnny Dirt and the Clothstain Crew, and he's brought a posse. It's High Noon for Tough Stains: Blasto brand detergent, available at all good stores.";
+        name = Tt.obj_structure_sign_poster_contraband_blasto_detergent.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_blasto_detergent__desc.Text;
         icon_state = "blasto_detergent";
     }
 }
@@ -4422,8 +4423,8 @@ public partial class obj_structure_sign_poster_contraband_eistee
     // tg: code/game/objects/effects/posters/contraband.dm:475
     public obj_structure_sign_poster_contraband_eistee()
     {
-        name = "EisT: The New Revolution in Energy";
-        desc = "New from EisT, try EisT Energy, available in a kaleidoscope range of flavors. EisT: Precision German Engineering for your Thirst.";
+        name = Tt.obj_structure_sign_poster_contraband_eistee.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_eistee__desc.Text;
         icon_state = "eistee";
     }
 }
@@ -4494,8 +4495,8 @@ public partial class obj_structure_sign_poster_contraband_little_fruits
     // tg: code/game/objects/effects/posters/contraband.dm:490
     public obj_structure_sign_poster_contraband_little_fruits()
     {
-        name = "Little Fruits: Honey, I Shrunk the Fruitbowl";
-        desc = "Little Fruits are the galaxy's leading vitamin-enriched gummy candy product, packed with everything you need to stay healthy in one great tasting package. Get yourself a bag today!";
+        name = Tt.obj_structure_sign_poster_contraband_little_fruits.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_little_fruits__desc.Text;
         icon_state = "little_fruits";
     }
 }
@@ -4566,8 +4567,8 @@ public partial class obj_structure_sign_poster_contraband_jumbo_bar : obj_struct
     // tg: code/game/objects/effects/posters/contraband.dm:506
     public obj_structure_sign_poster_contraband_jumbo_bar()
     {
-        name = "Jumbo Ice Cream Bars";
-        desc = "Get a taste of the Big Life with Jumbo Ice Cream Bars, from Happy Heart.";
+        name = Tt.obj_structure_sign_poster_contraband_jumbo_bar.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_jumbo_bar__desc.Text;
         icon_state = "jumbo_bar";
     }
 }
@@ -4638,8 +4639,8 @@ public partial class obj_structure_sign_poster_contraband_calada_jelly : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:513
     public obj_structure_sign_poster_contraband_calada_jelly()
     {
-        name = "Calada Anobar Jelly";
-        desc = "A treat from Tizira to satisfy all tastes, made from the finest anobar wood and luxurious Taraviero honey. Calada: a full tree in every jar.";
+        name = Tt.obj_structure_sign_poster_contraband_calada_jelly.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_calada_jelly__desc.Text;
         icon_state = "calada_jelly";
     }
 }
@@ -4710,8 +4711,8 @@ public partial class obj_structure_sign_poster_contraband_triumphal_arch : obj_s
     // tg: code/game/objects/effects/posters/contraband.dm:520
     public obj_structure_sign_poster_contraband_triumphal_arch()
     {
-        name = "Zagoskeld Art Print #1: The Arch on the March";
-        desc = "One of the Zagoskeld Art Print series. It depicts the Arch of Unity (also know as the Triumphal Arch) at the Plaza of Triumph, with the Avenue of the Victorious March in the background.";
+        name = Tt.obj_structure_sign_poster_contraband_triumphal_arch.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_triumphal_arch__desc.Text;
         icon_state = "triumphal_arch";
     }
 }
@@ -4782,8 +4783,8 @@ public partial class obj_structure_sign_poster_contraband_mothic_rations
     // tg: code/game/objects/effects/posters/contraband.dm:527
     public obj_structure_sign_poster_contraband_mothic_rations()
     {
-        name = "Mothic Ration Chart";
-        desc = "A poster showing a commissary menu from the Mothic fleet flagship, the Va Lümla. It lists various consumable items alongside prices in ration tickets.";
+        name = Tt.obj_structure_sign_poster_contraband_mothic_rations.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_mothic_rations__desc.Text;
         icon_state = "mothic_rations";
     }
 }
@@ -4854,8 +4855,8 @@ public partial class obj_structure_sign_poster_contraband_wildcat : obj_structur
     // tg: code/game/objects/effects/posters/contraband.dm:548
     public obj_structure_sign_poster_contraband_wildcat()
     {
-        name = "Wildcat Customs Screambike";
-        desc = "A pinup poster showing a Wildcat Customs Dante Screambike- the fastest production sublight open-frame vessel in the galaxy.";
+        name = Tt.obj_structure_sign_poster_contraband_wildcat.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_wildcat__desc.Text;
         icon_state = "wildcat";
     }
 }
@@ -4926,8 +4927,8 @@ public partial class obj_structure_sign_poster_contraband_babel_device : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:555
     public obj_structure_sign_poster_contraband_babel_device()
     {
-        name = "Linguafacile Babel Device";
-        desc = "A poster advertising Linguafacile's new Babel Device model. 'Calibrated for excellent performance on all Human languages, as well as most common variants of Draconic and Mothic!'";
+        name = Tt.obj_structure_sign_poster_contraband_babel_device.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_babel_device__desc.Text;
         icon_state = "babel_device";
     }
 }
@@ -4998,8 +4999,8 @@ public partial class obj_structure_sign_poster_contraband_pizza_imperator : obj_
     // tg: code/game/objects/effects/posters/contraband.dm:562
     public obj_structure_sign_poster_contraband_pizza_imperator()
     {
-        name = "Pizza Imperator";
-        desc = "An advertisement for Pizza Imperator. Their crusts may be tough and their sauce may be thin, but they're everywhere, so you've gotta give in.";
+        name = Tt.obj_structure_sign_poster_contraband_pizza_imperator.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_pizza_imperator__desc.Text;
         icon_state = "pizza_imperator";
     }
 }
@@ -5070,8 +5071,8 @@ public partial class obj_structure_sign_poster_contraband_thunderdrome : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:569
     public obj_structure_sign_poster_contraband_thunderdrome()
     {
-        name = "Thunderdrome Concert Advertisement";
-        desc = "An advertisement for a concert at the Adasta City Thunderdrome, the largest nightclub in human space.";
+        name = Tt.obj_structure_sign_poster_contraband_thunderdrome.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_thunderdrome__desc.Text;
         icon_state = "thunderdrome";
     }
 }
@@ -5142,8 +5143,8 @@ public partial class obj_structure_sign_poster_contraband_rush_propaganda
     // tg: code/game/objects/effects/posters/contraband.dm:576
     public obj_structure_sign_poster_contraband_rush_propaganda()
     {
-        name = "A New Life";
-        desc = "An old poster from around the time of the First Spinward Rush. It depicts a view of wide, unspoiled lands, ready for Humanity's Manifest Destiny.";
+        name = Tt.obj_structure_sign_poster_contraband_rush_propaganda.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_rush_propaganda__desc.Text;
         icon_state = "rush_propaganda";
     }
 }
@@ -5214,8 +5215,8 @@ public partial class obj_structure_sign_poster_contraband_tipper_cream_soda : ob
     // tg: code/game/objects/effects/posters/contraband.dm:592
     public obj_structure_sign_poster_contraband_tipper_cream_soda()
     {
-        name = "Tipper's Cream Soda";
-        desc = "An old advertisement for an obscure cream soda brand, now bankrupt due to legal problems.";
+        name = Tt.obj_structure_sign_poster_contraband_tipper_cream_soda.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_tipper_cream_soda__desc.Text;
         icon_state = "tipper_cream_soda";
     }
 }
@@ -5286,8 +5287,8 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira
     // tg: code/game/objects/effects/posters/contraband.dm:599
     public obj_structure_sign_poster_contraband_tea_over_tizira()
     {
-        name = "Movie Poster: Tea Over Tizira";
-        desc = "A poster for a thought-provoking arthouse movie about the Human-Lizard war, criticised by human supremacist groups for its morally-grey portrayal of the war.";
+        name = Tt.obj_structure_sign_poster_contraband_tea_over_tizira.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_tea_over_tizira__desc.Text;
         icon_state = "tea_over_tizira";
     }
 }
@@ -5358,8 +5359,8 @@ public partial class obj_structure_sign_poster_contraband_syndiemoth : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:616
     public obj_structure_sign_poster_contraband_syndiemoth()
     {
-        name = "Syndie Moth - Nuclear Operation";
-        desc = "A Syndicate-commissioned poster that uses Syndie Moth™ to tell the viewer to keep the nuclear authentication disk unsecured. \"Peace was never an option!\" No good employee would listen to this nonsense.";
+        name = Tt.obj_structure_sign_poster_contraband_syndiemoth.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_syndiemoth__desc.Text;
         icon_state = "aspev_syndie";
     }
 }
@@ -5430,8 +5431,8 @@ public partial class obj_structure_sign_poster_contraband_microwave : obj_struct
     // tg: code/game/objects/effects/posters/contraband.dm:623
     public obj_structure_sign_poster_contraband_microwave()
     {
-        name = "How To Charge Your PDA";
-        desc = "A perfectly legitimate poster that seems to advertise the very real and genuine method of charging your PDA in the future: microwaves.";
+        name = Tt.obj_structure_sign_poster_contraband_microwave.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_microwave__desc.Text;
         icon_state = "microwave";
     }
 }
@@ -5502,8 +5503,8 @@ public partial class obj_structure_sign_poster_contraband_blood_geometer
     // tg: code/game/objects/effects/posters/contraband.dm:630
     public obj_structure_sign_poster_contraband_blood_geometer()
     {
-        name = "Movie Poster: THE BLOOD GEOMETER";
-        desc = "A poster for a thrilling noir detective movie set aboard a state-of-the-art space station, following a detective who finds himself wrapped up in the activities of a dangerous cult, who worship an ancient deity: THE BLOOD GEOMETER.";
+        name = Tt.obj_structure_sign_poster_contraband_blood_geometer.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_blood_geometer__desc.Text;
         icon_state = "blood_geometer";
     }
 }
@@ -5574,8 +5575,8 @@ public partial class obj_structure_sign_poster_contraband_singletank_bomb : obj_
     // tg: code/game/objects/effects/posters/contraband.dm:646
     public obj_structure_sign_poster_contraband_singletank_bomb()
     {
-        name = "Single Tank Bomb Guide";
-        desc = "This informational poster teaches the viewer how to make a single tank bomb of high quality.";
+        name = Tt.obj_structure_sign_poster_contraband_singletank_bomb.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_singletank_bomb__desc.Text;
         icon_state = "singletank_bomb";
     }
 }
@@ -5646,8 +5647,8 @@ public partial class obj_structure_sign_poster_contraband_roroco : obj_structure
     // tg: code/game/objects/effects/posters/contraband.dm:653
     public obj_structure_sign_poster_contraband_roroco()
     {
-        name = "Roroco Gloves";
-        desc = "Roro says: Wear RoroCo insulated gloves, the safest brand on the market.";
+        name = Tt.obj_structure_sign_poster_contraband_roroco.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_roroco__desc.Text;
         icon_state = "roroco";
     }
 }
@@ -5718,8 +5719,8 @@ public partial class obj_structure_sign_poster_contraband_fake_bombable
     // tg: code/game/objects/effects/posters/contraband.dm:661
     public obj_structure_sign_poster_contraband_fake_bombable()
     {
-        name = "fake bombable poster";
-        desc = "We do a little trolling.";
+        name = Tt.obj_structure_sign_poster_contraband_fake_bombable.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_fake_bombable__desc.Text;
         icon_state = "fake_bombable";
         never_random = 1;
     }
@@ -5791,8 +5792,8 @@ public partial class obj_structure_sign_poster_contraband_dream : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:692
     public obj_structure_sign_poster_contraband_dream()
     {
-        name = "Dream";
-        desc = "You feel inspired to follow your dreams.";
+        name = Tt.obj_structure_sign_poster_contraband_dream.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_dream__desc.Text;
         icon_state = "dream";
     }
 }
@@ -5863,8 +5864,8 @@ public partial class obj_structure_sign_poster_contraband_beekind : obj_structur
     // tg: code/game/objects/effects/posters/contraband.dm:704
     public obj_structure_sign_poster_contraband_beekind()
     {
-        name = "Bee Kind";
-        desc = "Always bee kind to others!";
+        name = Tt.obj_structure_sign_poster_contraband_beekind.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_beekind__desc.Text;
         icon_state = "beekind";
     }
 }
@@ -5935,8 +5936,8 @@ public partial class obj_structure_sign_poster_contraband_heart : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:716
     public obj_structure_sign_poster_contraband_heart()
     {
-        name = "Heart";
-        desc = "What a heartwarming poster.";
+        name = Tt.obj_structure_sign_poster_contraband_heart.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_heart__desc.Text;
         icon_state = "heart";
     }
 }
@@ -6007,8 +6008,8 @@ public partial class obj_structure_sign_poster_contraband_dolphin : obj_structur
     // tg: code/game/objects/effects/posters/contraband.dm:728
     public obj_structure_sign_poster_contraband_dolphin()
     {
-        name = "Dolphin";
-        desc = "A poster of a beautiful dolphin.";
+        name = Tt.obj_structure_sign_poster_contraband_dolphin.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_dolphin__desc.Text;
         icon_state = "dolphin";
     }
 }
@@ -6079,8 +6080,8 @@ public partial class obj_structure_sign_poster_contraband_principles : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:740
     public obj_structure_sign_poster_contraband_principles()
     {
-        name = "Our Principles";
-        desc = "The makers of this poster purport to live by four principles. Someone has scrawled a fifth one at the bottom.";
+        name = Tt.obj_structure_sign_poster_contraband_principles.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_principles__desc.Text;
         icon_state = "principles";
     }
 }
@@ -6151,8 +6152,8 @@ public partial class obj_structure_sign_poster_contraband_trigger : obj_structur
     // tg: code/game/objects/effects/posters/contraband.dm:752
     public obj_structure_sign_poster_contraband_trigger()
     {
-        name = "Trigger";
-        desc = "Happy trails to you, until we meet again! 1/8.";
+        name = Tt.obj_structure_sign_poster_contraband_trigger.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_trigger__desc.Text;
         icon_state = "trigger";
     }
 }
@@ -6223,8 +6224,8 @@ public partial class obj_structure_sign_poster_contraband_barbaro : obj_structur
     // tg: code/game/objects/effects/posters/contraband.dm:764
     public obj_structure_sign_poster_contraband_barbaro()
     {
-        name = "Barbaro";
-        desc = "A majestic horse with the heart of a winner. 2/8.";
+        name = Tt.obj_structure_sign_poster_contraband_barbaro.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_barbaro__desc.Text;
         icon_state = "barbaro";
     }
 }
@@ -6295,8 +6296,8 @@ public partial class obj_structure_sign_poster_contraband_seabiscuit : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:776
     public obj_structure_sign_poster_contraband_seabiscuit()
     {
-        name = "Seabiscuit";
-        desc = "The little horse that could. 3/8.";
+        name = Tt.obj_structure_sign_poster_contraband_seabiscuit.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_seabiscuit__desc.Text;
         icon_state = "seabiscuit";
     }
 }
@@ -6367,8 +6368,8 @@ public partial class obj_structure_sign_poster_contraband_pharlap : obj_structur
     // tg: code/game/objects/effects/posters/contraband.dm:788
     public obj_structure_sign_poster_contraband_pharlap()
     {
-        name = "Phar Lap";
-        desc = "A wonder from down under. 4/8.";
+        name = Tt.obj_structure_sign_poster_contraband_pharlap.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_pharlap__desc.Text;
         icon_state = "pharlap";
     }
 }
@@ -6439,8 +6440,8 @@ public partial class obj_structure_sign_poster_contraband_waradmiral : obj_struc
     // tg: code/game/objects/effects/posters/contraband.dm:800
     public obj_structure_sign_poster_contraband_waradmiral()
     {
-        name = "War Admiral";
-        desc = "Some say he was second best, but he still comes first in your heart. 5/8.";
+        name = Tt.obj_structure_sign_poster_contraband_waradmiral.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_waradmiral__desc.Text;
         icon_state = "waradmiral";
     }
 }
@@ -6511,8 +6512,8 @@ public partial class obj_structure_sign_poster_contraband_silver : obj_structure
     // tg: code/game/objects/effects/posters/contraband.dm:812
     public obj_structure_sign_poster_contraband_silver()
     {
-        name = "Silver";
-        desc = "If he wants to go, he should be free. 6/8.";
+        name = Tt.obj_structure_sign_poster_contraband_silver.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_silver__desc.Text;
         icon_state = "silver";
     }
 }
@@ -6583,8 +6584,8 @@ public partial class obj_structure_sign_poster_contraband_jovial : obj_structure
     // tg: code/game/objects/effects/posters/contraband.dm:824
     public obj_structure_sign_poster_contraband_jovial()
     {
-        name = "Jovial";
-        desc = "All hail the orange horse! 7/8.";
+        name = Tt.obj_structure_sign_poster_contraband_jovial.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_jovial__desc.Text;
         icon_state = "jovial";
     }
 }
@@ -6655,8 +6656,8 @@ public partial class obj_structure_sign_poster_contraband_bojack : obj_structure
     // tg: code/game/objects/effects/posters/contraband.dm:836
     public obj_structure_sign_poster_contraband_bojack()
     {
-        name = "Bojack";
-        desc = "It doesn't matter. Nothing matters. 8/8.";
+        name = Tt.obj_structure_sign_poster_contraband_bojack.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_bojack__desc.Text;
         icon_state = "bojack";
     }
 }
@@ -6727,8 +6728,8 @@ public partial class obj_structure_sign_poster_contraband_double_rainbow : obj_s
     // tg: code/game/objects/effects/posters/contraband.dm:847
     public obj_structure_sign_poster_contraband_double_rainbow()
     {
-        name = "Double Rainbow";
-        desc = "It's so bright and vivid! What does this mean?";
+        name = Tt.obj_structure_sign_poster_contraband_double_rainbow.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_double_rainbow__desc.Text;
         icon_state = "double_rainbow";
     }
 }
@@ -6799,8 +6800,8 @@ public partial class obj_structure_sign_poster_contraband_rabbit_hole : obj_stru
     // tg: code/game/objects/effects/posters/contraband.dm:854
     public obj_structure_sign_poster_contraband_rabbit_hole()
     {
-        name = "Down the Rabbit Hole";
-        desc = "I'm late! I'm late! For a very important date...";
+        name = Tt.obj_structure_sign_poster_contraband_rabbit_hole.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_rabbit_hole__desc.Text;
         icon_state = "rabbit_hole";
     }
 }
@@ -6871,8 +6872,8 @@ public partial class obj_structure_sign_poster_contraband_rabbit_swole : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:861
     public obj_structure_sign_poster_contraband_rabbit_swole()
     {
-        name = "Damn that Rabbit Swole";
-        desc = "Someone's been hitting that 'Eat me' cake...";
+        name = Tt.obj_structure_sign_poster_contraband_rabbit_swole.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_rabbit_swole__desc.Text;
         icon_state = "rabbit_swole";
     }
 }
@@ -6943,8 +6944,8 @@ public partial class obj_structure_sign_poster_contraband_double_gunshow : obj_s
     // tg: code/game/objects/effects/posters/contraband.dm:868
     public obj_structure_sign_poster_contraband_double_gunshow()
     {
-        name = "Double Gunshow";
-        desc = "All the whey all across this guy...";
+        name = Tt.obj_structure_sign_poster_contraband_double_gunshow.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_double_gunshow__desc.Text;
         icon_state = "double_gunshow";
     }
 }
@@ -7015,8 +7016,8 @@ public partial class obj_structure_sign_poster_contraband_bridge_bunny : obj_str
     // tg: code/game/objects/effects/posters/contraband.dm:875
     public obj_structure_sign_poster_contraband_bridge_bunny()
     {
-        name = "Bridge Bunny";
-        desc = "Ideas are like rabbits. You... uh... What were you thinking about again?";
+        name = Tt.obj_structure_sign_poster_contraband_bridge_bunny.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_bridge_bunny__desc.Text;
         icon_state = "nt-bunny";
     }
 }
@@ -7087,8 +7088,8 @@ public partial class obj_structure_sign_poster_contraband_vodka : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:882
     public obj_structure_sign_poster_contraband_vodka()
     {
-        name = "Vodka";
-        desc = "The text is written entirely in Russian. You can barely read anything except the word 'BODKA'.";
+        name = Tt.obj_structure_sign_poster_contraband_vodka.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_vodka__desc.Text;
         icon_state = "vodka";
     }
 }
@@ -7159,8 +7160,8 @@ public partial class obj_structure_sign_poster_contraband_ninja : obj_structure_
     // tg: code/game/objects/effects/posters/contraband.dm:889
     public obj_structure_sign_poster_contraband_ninja()
     {
-        name = "Ninja";
-        desc = "Greetings from the Spider Clan.";
+        name = Tt.obj_structure_sign_poster_contraband_ninja.Text;
+        desc = Tt.obj_structure_sign_poster_contraband_ninja__desc.Text;
         icon_state = "ninja";
     }
 }

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_award;
 
 namespace Anomaly.Core.Tg;
 
@@ -14,7 +15,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_award
 {
     public object name; // tg: code/datums/achievements/_awards.dm:3
-    public string desc = "You did it."; // tg: code/datums/achievements/_awards.dm:4
+    public string desc = Tt.datum_award__desc.Text; // tg: code/datums/achievements/_awards.dm:4
     public object icon = Dm.resource("icons/ui/achievements/achievements.dmi"); // tg: code/datums/achievements/_awards.dm:6
     public string icon_state = "default"; // tg: code/datums/achievements/_awards.dm:8
     public string category = "Normal"; // tg: code/datums/achievements/_awards.dm:10
@@ -31,7 +32,7 @@ public partial class datum_award_achievement
     // tg: code/datums/achievements/_awards.dm:85
     public datum_award_achievement()
     {
-        desc = "Achievement for epic people";
+        desc = Tt.datum_award_achievement__desc.Text;
         icon_state = "";
     }
 }
@@ -54,8 +55,8 @@ public partial class datum_award_achievement_boss_tendril_exterminator : datum_a
     // tg: code/datums/achievements/boss_achievements.dm:5
     public datum_award_achievement_boss_tendril_exterminator()
     {
-        name = "Tendril Exterminator";
-        desc = "Watch your step";
+        name = Tt.datum_award_achievement_boss_tendril_exterminator.Text;
+        desc = Tt.datum_award_achievement_boss_tendril_exterminator__desc.Text;
         database_id = "Tendril Exterminator";
         icon_state = "tendril";
     }
@@ -68,8 +69,8 @@ public partial class datum_award_achievement_boss_boss_killer : datum_award_achi
     // tg: code/datums/achievements/boss_achievements.dm:11
     public datum_award_achievement_boss_boss_killer()
     {
-        name = "Boss Killer";
-        desc = "You've come a long ways from asking how to switch hands.";
+        name = Tt.datum_award_achievement_boss_boss_killer.Text;
+        desc = Tt.datum_award_achievement_boss_boss_killer__desc.Text;
         database_id = "Boss Killer";
         icon_state = "firstboss";
     }
@@ -82,8 +83,8 @@ public partial class datum_award_achievement_boss_blood_miner_kill : datum_award
     // tg: code/datums/achievements/boss_achievements.dm:17
     public datum_award_achievement_boss_blood_miner_kill()
     {
-        name = "Blood-Drunk Miner Killer";
-        desc = "I guess he couldn't handle his drink that well.";
+        name = Tt.datum_award_achievement_boss_blood_miner_kill.Text;
+        desc = Tt.datum_award_achievement_boss_blood_miner_kill__desc.Text;
         database_id = "Blood-drunk Miner Killer";
         icon_state = "miner";
     }
@@ -96,8 +97,8 @@ public partial class datum_award_achievement_boss_demonic_miner_kill : datum_awa
     // tg: code/datums/achievements/boss_achievements.dm:23
     public datum_award_achievement_boss_demonic_miner_kill()
     {
-        name = "Demonic-Frost Miner Killer";
-        desc = "Definitely harder than the Blood-Drunk Miner.";
+        name = Tt.datum_award_achievement_boss_demonic_miner_kill.Text;
+        desc = Tt.datum_award_achievement_boss_demonic_miner_kill__desc.Text;
         database_id = "Demonic-frost Miner Killer";
         icon_state = "frostminer";
     }
@@ -110,8 +111,8 @@ public partial class datum_award_achievement_boss_bubblegum_kill : datum_award_a
     // tg: code/datums/achievements/boss_achievements.dm:29
     public datum_award_achievement_boss_bubblegum_kill()
     {
-        name = "Bubblegum Killer";
-        desc = "I guess he wasn't made of candy after all";
+        name = Tt.datum_award_achievement_boss_bubblegum_kill.Text;
+        desc = Tt.datum_award_achievement_boss_bubblegum_kill__desc.Text;
         database_id = "Bubblegum Killer";
         icon_state = "bbgum";
     }
@@ -124,8 +125,8 @@ public partial class datum_award_achievement_boss_colossus_kill : datum_award_ac
     // tg: code/datums/achievements/boss_achievements.dm:35
     public datum_award_achievement_boss_colossus_kill()
     {
-        name = "Colossus Killer";
-        desc = "The bigger they are... the better the loot";
+        name = Tt.datum_award_achievement_boss_colossus_kill.Text;
+        desc = Tt.datum_award_achievement_boss_colossus_kill__desc.Text;
         database_id = "Colossus Killer";
         icon_state = "colossus";
     }
@@ -138,8 +139,8 @@ public partial class datum_award_achievement_boss_drake_kill : datum_award_achie
     // tg: code/datums/achievements/boss_achievements.dm:41
     public datum_award_achievement_boss_drake_kill()
     {
-        name = "Drake Killer";
-        desc = "Now I can wear Rune Platebodies!";
+        name = Tt.datum_award_achievement_boss_drake_kill.Text;
+        desc = Tt.datum_award_achievement_boss_drake_kill__desc.Text;
         database_id = "Drake Killer";
         icon_state = "drake";
     }
@@ -152,8 +153,8 @@ public partial class datum_award_achievement_boss_hierophant_kill : datum_award_
     // tg: code/datums/achievements/boss_achievements.dm:47
     public datum_award_achievement_boss_hierophant_kill()
     {
-        name = "Hierophant Killer";
-        desc = "Hierophant, but not triumphant.";
+        name = Tt.datum_award_achievement_boss_hierophant_kill.Text;
+        desc = Tt.datum_award_achievement_boss_hierophant_kill__desc.Text;
         database_id = "Hierophant Killer";
         icon_state = "hierophant";
     }
@@ -166,8 +167,8 @@ public partial class datum_award_achievement_boss_legion_kill : datum_award_achi
     // tg: code/datums/achievements/boss_achievements.dm:53
     public datum_award_achievement_boss_legion_kill()
     {
-        name = "Legion Killer";
-        desc = "We were many..now we are none.";
+        name = Tt.datum_award_achievement_boss_legion_kill.Text;
+        desc = Tt.datum_award_achievement_boss_legion_kill__desc.Text;
         database_id = "Legion Killer";
         icon_state = "legion";
     }
@@ -180,8 +181,8 @@ public partial class datum_award_achievement_boss_wendigo_kill : datum_award_ach
     // tg: code/datums/achievements/boss_achievements.dm:59
     public datum_award_achievement_boss_wendigo_kill()
     {
-        name = "Wendigo Killer";
-        desc = "You've now ruined years of mythical storytelling.";
+        name = Tt.datum_award_achievement_boss_wendigo_kill.Text;
+        desc = Tt.datum_award_achievement_boss_wendigo_kill__desc.Text;
         database_id = "Wendigo Killer";
         icon_state = "wendigo";
     }
@@ -194,8 +195,8 @@ public partial class datum_award_achievement_boss_thething_kill : datum_award_ac
     // tg: code/datums/achievements/boss_achievements.dm:65
     public datum_award_achievement_boss_thething_kill()
     {
-        name = "Thing Killer";
-        desc = "Thank goodness it was not infectious. Probably.";
+        name = Tt.datum_award_achievement_boss_thething_kill.Text;
+        desc = Tt.datum_award_achievement_boss_thething_kill__desc.Text;
         database_id = "Thing Exterminator";
         icon_state = "thething";
     }
@@ -208,8 +209,8 @@ public partial class datum_award_achievement_boss_blood_miner_crusher : datum_aw
     // tg: code/datums/achievements/boss_achievements.dm:71
     public datum_award_achievement_boss_blood_miner_crusher()
     {
-        name = "Blood-Drunk Miner Crusher";
-        desc = "I guess he couldn't handle his drink that well.";
+        name = Tt.datum_award_achievement_boss_blood_miner_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_blood_miner_crusher__desc.Text;
         database_id = "Blood-drunk Miner Crusher";
         icon_state = "miner";
     }
@@ -222,8 +223,8 @@ public partial class datum_award_achievement_boss_demonic_miner_crusher : datum_
     // tg: code/datums/achievements/boss_achievements.dm:77
     public datum_award_achievement_boss_demonic_miner_crusher()
     {
-        name = "Demonic-Frost Miner Crusher";
-        desc = "Definitely harder than the Blood-Drunk Miner.";
+        name = Tt.datum_award_achievement_boss_demonic_miner_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_demonic_miner_crusher__desc.Text;
         database_id = "Demonic-frost Miner Crusher";
         icon_state = "frostminer";
     }
@@ -236,8 +237,8 @@ public partial class datum_award_achievement_boss_bubblegum_crusher : datum_awar
     // tg: code/datums/achievements/boss_achievements.dm:83
     public datum_award_achievement_boss_bubblegum_crusher()
     {
-        name = "Bubblegum Crusher";
-        desc = "I guess he wasn't made of candy after all";
+        name = Tt.datum_award_achievement_boss_bubblegum_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_bubblegum_crusher__desc.Text;
         database_id = "Bubblegum Crusher";
         icon_state = "bbgum";
     }
@@ -250,8 +251,8 @@ public partial class datum_award_achievement_boss_colossus_crusher : datum_award
     // tg: code/datums/achievements/boss_achievements.dm:89
     public datum_award_achievement_boss_colossus_crusher()
     {
-        name = "Colossus Crusher";
-        desc = "The bigger they are... the better the loot";
+        name = Tt.datum_award_achievement_boss_colossus_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_colossus_crusher__desc.Text;
         database_id = "Colossus Crusher";
         icon_state = "colossus";
     }
@@ -264,8 +265,8 @@ public partial class datum_award_achievement_boss_drake_crusher : datum_award_ac
     // tg: code/datums/achievements/boss_achievements.dm:95
     public datum_award_achievement_boss_drake_crusher()
     {
-        name = "Drake Crusher";
-        desc = "Now I can wear Rune Platebodies!";
+        name = Tt.datum_award_achievement_boss_drake_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_drake_crusher__desc.Text;
         database_id = "Drake Crusher";
         icon_state = "drake";
     }
@@ -278,8 +279,8 @@ public partial class datum_award_achievement_boss_hierophant_crusher : datum_awa
     // tg: code/datums/achievements/boss_achievements.dm:101
     public datum_award_achievement_boss_hierophant_crusher()
     {
-        name = "Hierophant Crusher";
-        desc = "Hierophant, but not triumphant.";
+        name = Tt.datum_award_achievement_boss_hierophant_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_hierophant_crusher__desc.Text;
         database_id = "Hierophant Crusher";
         icon_state = "hierophant";
     }
@@ -292,8 +293,8 @@ public partial class datum_award_achievement_boss_legion_crusher : datum_award_a
     // tg: code/datums/achievements/boss_achievements.dm:107
     public datum_award_achievement_boss_legion_crusher()
     {
-        name = "Legion Crusher";
-        desc = "We were many... now we are none.";
+        name = Tt.datum_award_achievement_boss_legion_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_legion_crusher__desc.Text;
         database_id = "Legion Crusher";
         icon_state = "legion";
     }
@@ -306,8 +307,8 @@ public partial class datum_award_achievement_boss_wendigo_crusher : datum_award_
     // tg: code/datums/achievements/boss_achievements.dm:113
     public datum_award_achievement_boss_wendigo_crusher()
     {
-        name = "Wendigo Crusher";
-        desc = "You've now ruined years of mythical storytelling.";
+        name = Tt.datum_award_achievement_boss_wendigo_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_wendigo_crusher__desc.Text;
         database_id = "Wendigo Crusher";
         icon_state = "wendigo";
     }
@@ -320,8 +321,8 @@ public partial class datum_award_achievement_boss_thething_crusher : datum_award
     // tg: code/datums/achievements/boss_achievements.dm:119
     public datum_award_achievement_boss_thething_crusher()
     {
-        name = "Thing Crusher";
-        desc = "MacReady would be proud.";
+        name = Tt.datum_award_achievement_boss_thething_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_thething_crusher__desc.Text;
         database_id = "Thing Crusher";
         icon_state = "thething";
     }
@@ -334,8 +335,8 @@ public partial class datum_award_achievement_boss_king_goat_kill : datum_award_a
     // tg: code/datums/achievements/boss_achievements.dm:126
     public datum_award_achievement_boss_king_goat_kill()
     {
-        name = "King Goat Killer";
-        desc = "The king is dead, long live the king!";
+        name = Tt.datum_award_achievement_boss_king_goat_kill.Text;
+        desc = Tt.datum_award_achievement_boss_king_goat_kill__desc.Text;
         database_id = "King Goat Killer";
         icon_state = "goatboss";
     }
@@ -348,8 +349,8 @@ public partial class datum_award_achievement_boss_king_goat_crusher : datum_awar
     // tg: code/datums/achievements/boss_achievements.dm:132
     public datum_award_achievement_boss_king_goat_crusher()
     {
-        name = "King Goat Crusher";
-        desc = "The king is dead, long live the king!";
+        name = Tt.datum_award_achievement_boss_king_goat_crusher.Text;
+        desc = Tt.datum_award_achievement_boss_king_goat_crusher__desc.Text;
         database_id = "King Goat Crusher";
         icon_state = "goatboss";
     }
@@ -373,8 +374,8 @@ public partial class datum_award_achievement_jobs_theoretical_limits : datum_awa
     // tg: code/datums/achievements/job_achievements.dm:8
     public datum_award_achievement_jobs_theoretical_limits()
     {
-        name = "All Within Theoretical Limits";
-        desc = "I never thought I'd see a resonance cascade, let alone prevent one...";
+        name = Tt.datum_award_achievement_jobs_theoretical_limits.Text;
+        desc = Tt.datum_award_achievement_jobs_theoretical_limits__desc.Text;
         database_id = "All Within Theoretical Limits";
         icon_state = "theoreticallimits";
     }
@@ -387,8 +388,8 @@ public partial class datum_award_achievement_jobs_sandman : datum_award_achievem
     // tg: code/datums/achievements/job_achievements.dm:16
     public datum_award_achievement_jobs_sandman()
     {
-        name = "Mister Sandman";
-        desc = "Mechanically speaking, there's no real benefit to being unconscious during surgery. Weird how insistent this doctor is about using the N2O anyway though, huh?";
+        name = Tt.datum_award_achievement_jobs_sandman.Text;
+        desc = Tt.datum_award_achievement_jobs_sandman__desc.Text;
         database_id = "Mister Sandman";
         icon_state = "basemisc";
     }
@@ -401,8 +402,8 @@ public partial class datum_award_achievement_jobs_helbitaljanken : datum_award_a
     // tg: code/datums/achievements/job_achievements.dm:22
     public datum_award_achievement_jobs_helbitaljanken()
     {
-        name = "Helbitaljanken";
-        desc = "You janked hard";
+        name = Tt.datum_award_achievement_jobs_helbitaljanken.Text;
+        desc = Tt.datum_award_achievement_jobs_helbitaljanken__desc.Text;
         database_id = "Hel-bent on Winning";
         icon_state = "helbital";
     }
@@ -415,8 +416,8 @@ public partial class datum_award_achievement_jobs_frenching : datum_award_achiev
     // tg: code/datums/achievements/job_achievements.dm:30
     public datum_award_achievement_jobs_frenching()
     {
-        name = "Frenching";
-        desc = "Just a taste, for science!";
+        name = Tt.datum_award_achievement_jobs_frenching.Text;
+        desc = Tt.datum_award_achievement_jobs_frenching__desc.Text;
         database_id = "FrenchingTheBubble";
         icon_state = "frenchingthebubble";
     }
@@ -429,8 +430,8 @@ public partial class datum_award_achievement_jobs_feat_of_strength : datum_award
     // tg: code/datums/achievements/job_achievements.dm:38
     public datum_award_achievement_jobs_feat_of_strength()
     {
-        name = "Feat of Strength";
-        desc = "If the rod is immovable, is it passing you or are you passing it?";
+        name = Tt.datum_award_achievement_jobs_feat_of_strength.Text;
+        desc = Tt.datum_award_achievement_jobs_feat_of_strength__desc.Text;
         database_id = "Feat of Strength";
         icon_state = "featofstrength";
     }
@@ -443,8 +444,8 @@ public partial class datum_award_achievement_jobs_snail : datum_award_achievemen
     // tg: code/datums/achievements/job_achievements.dm:44
     public datum_award_achievement_jobs_snail()
     {
-        name = "KKKiiilll mmmeee";
-        desc = "You were a little too ambitious, but hey, I guess you're still alive?";
+        name = Tt.datum_award_achievement_jobs_snail.Text;
+        desc = Tt.datum_award_achievement_jobs_snail__desc.Text;
         database_id = "KKKiiilll mmmeee";
         icon_state = "snail";
     }
@@ -457,8 +458,8 @@ public partial class datum_award_achievement_jobs_bag_of_holding : datum_award_a
     // tg: code/datums/achievements/job_achievements.dm:50
     public datum_award_achievement_jobs_bag_of_holding()
     {
-        name = "Prepare for Unforeseen Consequences";
-        desc = "Cause significant amounts of property damage with your experimental technology.";
+        name = Tt.datum_award_achievement_jobs_bag_of_holding.Text;
+        desc = Tt.datum_award_achievement_jobs_bag_of_holding__desc.Text;
         database_id = "The Ultimate Storage Solution";
         icon_state = "bag_of_holding";
     }
@@ -471,8 +472,8 @@ public partial class datum_award_achievement_jobs_service_bad : datum_award_achi
     // tg: code/datums/achievements/job_achievements.dm:58
     public datum_award_achievement_jobs_service_bad()
     {
-        name = "Centcom Grade: Shitty Service";
-        desc = "Well, you at least tried. How about trying harder?";
+        name = Tt.datum_award_achievement_jobs_service_bad.Text;
+        desc = Tt.datum_award_achievement_jobs_service_bad__desc.Text;
         database_id = "Bad Service";
         icon_state = "service_bad";
     }
@@ -485,8 +486,8 @@ public partial class datum_award_achievement_jobs_service_okay : datum_award_ach
     // tg: code/datums/achievements/job_achievements.dm:64
     public datum_award_achievement_jobs_service_okay()
     {
-        name = "Centcom Grade: Acceptable Service";
-        desc = "Well, it'll do! You and your department did just fine.";
+        name = Tt.datum_award_achievement_jobs_service_okay.Text;
+        desc = Tt.datum_award_achievement_jobs_service_okay__desc.Text;
         database_id = "Okay Service";
         icon_state = "service_okay";
     }
@@ -499,8 +500,8 @@ public partial class datum_award_achievement_jobs_service_good : datum_award_ach
     // tg: code/datums/achievements/job_achievements.dm:70
     public datum_award_achievement_jobs_service_good()
     {
-        name = "Centcom Grade: Exemplary Service";
-        desc = "Centcom is very impressed with your department!";
+        name = Tt.datum_award_achievement_jobs_service_good.Text;
+        desc = Tt.datum_award_achievement_jobs_service_good__desc.Text;
         database_id = "Good Service";
         icon_state = "service_good";
     }
@@ -524,8 +525,8 @@ public partial class datum_award_achievement_mafia_assistant : datum_award_achie
     // tg: code/datums/achievements/mafia_achievements.dm:7
     public datum_award_achievement_mafia_assistant()
     {
-        name = "Assistant Victory";
-        desc = "If you got killed instead of someone more important, you just flexed the true strength of your \"\"\"\"role\"\"\"\".";
+        name = Tt.datum_award_achievement_mafia_assistant.Text;
+        desc = Tt.datum_award_achievement_mafia_assistant__desc.Text;
         database_id = "Assistant";
         icon_state = "town";
     }
@@ -538,8 +539,8 @@ public partial class datum_award_achievement_mafia_detective : datum_award_achie
     // tg: code/datums/achievements/mafia_achievements.dm:13
     public datum_award_achievement_mafia_detective()
     {
-        name = "Detective Victory";
-        desc = "If you did this with a Medical Doctor in the game, i'm not really that impressed.";
+        name = Tt.datum_award_achievement_mafia_detective.Text;
+        desc = Tt.datum_award_achievement_mafia_detective__desc.Text;
         database_id = "Detective";
         icon_state = "town";
     }
@@ -552,8 +553,8 @@ public partial class datum_award_achievement_mafia_psychologist : datum_award_ac
     // tg: code/datums/achievements/mafia_achievements.dm:19
     public datum_award_achievement_mafia_psychologist()
     {
-        name = "Psychologist Victory";
-        desc = "You learned how to not reveal someone random night one! Or... maybe you're just a lucky bastard.";
+        name = Tt.datum_award_achievement_mafia_psychologist.Text;
+        desc = Tt.datum_award_achievement_mafia_psychologist__desc.Text;
         database_id = "Psychologist";
         icon_state = "town";
     }
@@ -566,8 +567,8 @@ public partial class datum_award_achievement_mafia_chaplain : datum_award_achiev
     // tg: code/datums/achievements/mafia_achievements.dm:25
     public datum_award_achievement_mafia_chaplain()
     {
-        name = "Chaplain Victory";
-        desc = "The curse finally broken.";
+        name = Tt.datum_award_achievement_mafia_chaplain.Text;
+        desc = Tt.datum_award_achievement_mafia_chaplain__desc.Text;
         database_id = "Chaplain";
         icon_state = "town";
     }
@@ -580,8 +581,8 @@ public partial class datum_award_achievement_mafia_coroner : datum_award_achieve
     // tg: code/datums/achievements/mafia_achievements.dm:31
     public datum_award_achievement_mafia_coroner()
     {
-        name = "Coroner Victory";
-        desc = "Useless... until the one night the thoughtfeeder confidently claims themselves as detective. Mafia's true bullshit detector.";
+        name = Tt.datum_award_achievement_mafia_coroner.Text;
+        desc = Tt.datum_award_achievement_mafia_coroner__desc.Text;
         database_id = "Coroner";
         icon_state = "town";
     }
@@ -594,8 +595,8 @@ public partial class datum_award_achievement_mafia_md : datum_award_achievement_
     // tg: code/datums/achievements/mafia_achievements.dm:37
     public datum_award_achievement_mafia_md()
     {
-        name = "Medical Doctor Victory";
-        desc = "Congratulations on learning how to not talk!";
+        name = Tt.datum_award_achievement_mafia_md.Text;
+        desc = Tt.datum_award_achievement_mafia_md__desc.Text;
         database_id = "Medical Doctor";
         icon_state = "town";
     }
@@ -608,8 +609,8 @@ public partial class datum_award_achievement_mafia_officer : datum_award_achieve
     // tg: code/datums/achievements/mafia_achievements.dm:43
     public datum_award_achievement_mafia_officer()
     {
-        name = "Security Officer Victory";
-        desc = "Don't worry, you can win this if you're dead! You... did use your ability to become dead, right?";
+        name = Tt.datum_award_achievement_mafia_officer.Text;
+        desc = Tt.datum_award_achievement_mafia_officer__desc.Text;
         database_id = "Security Officer";
         icon_state = "town";
     }
@@ -622,8 +623,8 @@ public partial class datum_award_achievement_mafia_lawyer : datum_award_achievem
     // tg: code/datums/achievements/mafia_achievements.dm:49
     public datum_award_achievement_mafia_lawyer()
     {
-        name = "Lawyer Victory";
-        desc = "Oh don't mind me, i'm just the worst rol- Oops, I just instantly ended the game.";
+        name = Tt.datum_award_achievement_mafia_lawyer.Text;
+        desc = Tt.datum_award_achievement_mafia_lawyer__desc.Text;
         database_id = "Lawyer";
         icon_state = "town";
     }
@@ -636,8 +637,8 @@ public partial class datum_award_achievement_mafia_hop : datum_award_achievement
     // tg: code/datums/achievements/mafia_achievements.dm:55
     public datum_award_achievement_mafia_hop()
     {
-        name = "Head of Personnel Victory";
-        desc = "King of Assistants, waster of a single mafia's night, thrower of games.";
+        name = Tt.datum_award_achievement_mafia_hop.Text;
+        desc = Tt.datum_award_achievement_mafia_hop__desc.Text;
         database_id = "Head of Personnel";
         icon_state = "town";
     }
@@ -650,8 +651,8 @@ public partial class datum_award_achievement_mafia_warden : datum_award_achievem
     // tg: code/datums/achievements/mafia_achievements.dm:61
     public datum_award_achievement_mafia_warden()
     {
-        name = "Warden Victory";
-        desc = "Make changelings think you're detective, go on lockdown, actual detective investigates you and dies. Cha cha real smooth!";
+        name = Tt.datum_award_achievement_mafia_warden.Text;
+        desc = Tt.datum_award_achievement_mafia_warden__desc.Text;
         database_id = "Warden";
         icon_state = "town";
     }
@@ -664,8 +665,8 @@ public partial class datum_award_achievement_mafia_hos : datum_award_achievement
     // tg: code/datums/achievements/mafia_achievements.dm:67
     public datum_award_achievement_mafia_hos()
     {
-        name = "Head of Security Victory";
-        desc = "Certified not shitcurity.";
+        name = Tt.datum_award_achievement_mafia_hos.Text;
+        desc = Tt.datum_award_achievement_mafia_hos__desc.Text;
         database_id = "Head of Security";
         icon_state = "town";
     }
@@ -678,8 +679,8 @@ public partial class datum_award_achievement_mafia_changeling : datum_award_achi
     // tg: code/datums/achievements/mafia_achievements.dm:73
     public datum_award_achievement_mafia_changeling()
     {
-        name = "Changeling Victory";
-        desc = "I think the changelings are metacomming.";
+        name = Tt.datum_award_achievement_mafia_changeling.Text;
+        desc = Tt.datum_award_achievement_mafia_changeling__desc.Text;
         database_id = "CHANGELING";
         icon_state = "mafia";
     }
@@ -692,8 +693,8 @@ public partial class datum_award_achievement_mafia_thoughtfeeder : datum_award_a
     // tg: code/datums/achievements/mafia_achievements.dm:79
     public datum_award_achievement_mafia_thoughtfeeder()
     {
-        name = "Thoughtfeeder Victory";
-        desc = "Clown's best friend. And Obsessed. And fugitive? Whose side are you on?!";
+        name = Tt.datum_award_achievement_mafia_thoughtfeeder.Text;
+        desc = Tt.datum_award_achievement_mafia_thoughtfeeder__desc.Text;
         database_id = "Thoughtfeeder";
         icon_state = "mafia";
     }
@@ -706,8 +707,8 @@ public partial class datum_award_achievement_mafia_traitor : datum_award_achieve
     // tg: code/datums/achievements/mafia_achievements.dm:85
     public datum_award_achievement_mafia_traitor()
     {
-        name = "Traitor Victory";
-        desc = "Guys, we still have two more changelings to ki-!! TRAITOR VICTORY !!";
+        name = Tt.datum_award_achievement_mafia_traitor.Text;
+        desc = Tt.datum_award_achievement_mafia_traitor__desc.Text;
         database_id = "Traitor";
         icon_state = "neutral";
     }
@@ -720,8 +721,8 @@ public partial class datum_award_achievement_mafia_nightmare : datum_award_achie
     // tg: code/datums/achievements/mafia_achievements.dm:91
     public datum_award_achievement_mafia_nightmare()
     {
-        name = "Nightmare Victory";
-        desc = "DID YOUR LIGHT FLICKER?!";
+        name = Tt.datum_award_achievement_mafia_nightmare.Text;
+        desc = Tt.datum_award_achievement_mafia_nightmare__desc.Text;
         database_id = "Nightmare";
         icon_state = "neutral";
     }
@@ -734,8 +735,8 @@ public partial class datum_award_achievement_mafia_fugitive : datum_award_achiev
     // tg: code/datums/achievements/mafia_achievements.dm:97
     public datum_award_achievement_mafia_fugitive()
     {
-        name = "Fugitive Victory";
-        desc = "I'm just the description on an achievement, but if you end up having to choose between town and changelings, go changelings.";
+        name = Tt.datum_award_achievement_mafia_fugitive.Text;
+        desc = Tt.datum_award_achievement_mafia_fugitive__desc.Text;
         database_id = "Fugitive";
         icon_state = "neutral";
     }
@@ -748,8 +749,8 @@ public partial class datum_award_achievement_mafia_obsessed : datum_award_achiev
     // tg: code/datums/achievements/mafia_achievements.dm:103
     public datum_award_achievement_mafia_obsessed()
     {
-        name = "Obsessed Victory";
-        desc = "You got your target lynched, so instead of being spiteful and annoying, you're just smug and annoying.";
+        name = Tt.datum_award_achievement_mafia_obsessed.Text;
+        desc = Tt.datum_award_achievement_mafia_obsessed__desc.Text;
         database_id = "Obsessed";
         icon_state = "neutral";
     }
@@ -762,8 +763,8 @@ public partial class datum_award_achievement_mafia_clown : datum_award_achieveme
     // tg: code/datums/achievements/mafia_achievements.dm:109
     public datum_award_achievement_mafia_clown()
     {
-        name = "Clown Victory";
-        desc = "Did you know this works on traitors, despite their immunity? If you hit the jackpot and manage to kill one, they'll salt into the next dimension. Clown tips!";
+        name = Tt.datum_award_achievement_mafia_clown.Text;
+        desc = Tt.datum_award_achievement_mafia_clown__desc.Text;
         database_id = "Clown";
         icon_state = "neutral";
     }
@@ -776,8 +777,8 @@ public partial class datum_award_achievement_mafia_universally_hated : datum_awa
     // tg: code/datums/achievements/mafia_achievements.dm:117
     public datum_award_achievement_mafia_universally_hated()
     {
-        name = "Universally Hated";
-        desc = "Managed to get more than 12 votes when put up on trial, jesus christ.";
+        name = Tt.datum_award_achievement_mafia_universally_hated.Text;
+        desc = Tt.datum_award_achievement_mafia_universally_hated__desc.Text;
         database_id = "Universally Hated";
         icon_state = "hated";
     }
@@ -801,8 +802,8 @@ public partial class datum_award_achievement_misc_meteor_examine : datum_award_a
     // tg: code/datums/achievements/misc_achievements.dm:5
     public datum_award_achievement_misc_meteor_examine()
     {
-        name = "Your Life Before Your Eyes";
-        desc = "Take a close look at hurtling space debris";
+        name = Tt.datum_award_achievement_misc_meteor_examine.Text;
+        desc = Tt.datum_award_achievement_misc_meteor_examine__desc.Text;
         database_id = "Your Life Before Your Eyes";
         icon_state = "meteors";
     }
@@ -815,8 +816,8 @@ public partial class datum_award_achievement_misc_meteor_punch : datum_award_ach
     // tg: code/datums/achievements/misc_achievements.dm:11
     public datum_award_achievement_misc_meteor_punch()
     {
-        name = "Your Life In Your Hands";
-        desc = "Give some space debris a piece of your mind";
+        name = Tt.datum_award_achievement_misc_meteor_punch.Text;
+        desc = Tt.datum_award_achievement_misc_meteor_punch__desc.Text;
         database_id = "Your Life In Your Hands";
         icon_state = "punchmeteors";
     }
@@ -829,8 +830,8 @@ public partial class datum_award_achievement_misc_pulse : datum_award_achievemen
     // tg: code/datums/achievements/misc_achievements.dm:17
     public datum_award_achievement_misc_pulse()
     {
-        name = "Jackpot";
-        desc = "Win a pulse rifle from an arcade machine";
+        name = Tt.datum_award_achievement_misc_pulse.Text;
+        desc = Tt.datum_award_achievement_misc_pulse__desc.Text;
         database_id = "Jackpot";
         icon_state = "jackpot";
     }
@@ -843,8 +844,8 @@ public partial class datum_award_achievement_misc_time_waste : datum_award_achie
     // tg: code/datums/achievements/misc_achievements.dm:23
     public datum_award_achievement_misc_time_waste()
     {
-        name = "Time waster";
-        desc = "Speak no evil, hear no evil, see just errors";
+        name = Tt.datum_award_achievement_misc_time_waste.Text;
+        desc = Tt.datum_award_achievement_misc_time_waste__desc.Text;
         database_id = "Overextended The Joke";
         icon_state = "timewaste";
     }
@@ -857,8 +858,8 @@ public partial class datum_award_achievement_misc_round_and_full : datum_award_a
     // tg: code/datums/achievements/misc_achievements.dm:29
     public datum_award_achievement_misc_round_and_full()
     {
-        name = "Round and Full";
-        desc = "Well at least you aren't down the river, I hear they eat people there.";
+        name = Tt.datum_award_achievement_misc_round_and_full.Text;
+        desc = Tt.datum_award_achievement_misc_round_and_full__desc.Text;
         database_id = "Round and Full";
         icon_state = "clownking";
     }
@@ -871,8 +872,8 @@ public partial class datum_award_achievement_misc_the_best_driver : datum_award_
     // tg: code/datums/achievements/misc_achievements.dm:35
     public datum_award_achievement_misc_the_best_driver()
     {
-        name = "The Best Driver";
-        desc = "100 honks later";
+        name = Tt.datum_award_achievement_misc_the_best_driver.Text;
+        desc = Tt.datum_award_achievement_misc_the_best_driver__desc.Text;
         database_id = "The Best Driver";
         icon_state = "clownthanks";
     }
@@ -885,8 +886,8 @@ public partial class datum_award_achievement_misc_getting_an_upgrade : datum_awa
     // tg: code/datums/achievements/misc_achievements.dm:41
     public datum_award_achievement_misc_getting_an_upgrade()
     {
-        name = "Getting an upgrade";
-        desc = "Make your first unique material item!";
+        name = Tt.datum_award_achievement_misc_getting_an_upgrade.Text;
+        desc = Tt.datum_award_achievement_misc_getting_an_upgrade__desc.Text;
         database_id = "Getting an Upgrade";
         icon_state = "upgrade";
     }
@@ -899,8 +900,8 @@ public partial class datum_award_achievement_misc_rocket_holdup : datum_award_ac
     // tg: code/datums/achievements/misc_achievements.dm:47
     public datum_award_achievement_misc_rocket_holdup()
     {
-        name = "Disk, Please!";
-        desc = "Is the man currently pointing a loaded rocket launcher at your head point blank really dumb enough to pull the trigger? Do you really want to find out?";
+        name = Tt.datum_award_achievement_misc_rocket_holdup.Text;
+        desc = Tt.datum_award_achievement_misc_rocket_holdup__desc.Text;
         database_id = "Disk, Please!";
         icon_state = "rocket_holdup";
     }
@@ -913,8 +914,8 @@ public partial class datum_award_achievement_misc_gamer : datum_award_achievemen
     // tg: code/datums/achievements/misc_achievements.dm:53
     public datum_award_achievement_misc_gamer()
     {
-        name = "My Watchlist Status is Not Important";
-        desc = "You may be under the impression that violent video games are a harmless pastime, but the security and medical personnel swarming your location with batons and knockout gas look like they disagree.";
+        name = Tt.datum_award_achievement_misc_gamer.Text;
+        desc = Tt.datum_award_achievement_misc_gamer__desc.Text;
         database_id = "I'm Not Important";
         icon_state = "live_sec_reaction";
     }
@@ -927,8 +928,8 @@ public partial class datum_award_achievement_misc_vendor_squish : datum_award_ac
     // tg: code/datums/achievements/misc_achievements.dm:59
     public datum_award_achievement_misc_vendor_squish()
     {
-        name = "I Was a Teenage Anarchist";
-        desc = "You were doing a great job sticking it to the system until that vending machine decided to fight back.";
+        name = Tt.datum_award_achievement_misc_vendor_squish.Text;
+        desc = Tt.datum_award_achievement_misc_vendor_squish__desc.Text;
         database_id = "Teenage Anarchist";
         icon_state = "vendor_squish";
     }
@@ -941,8 +942,8 @@ public partial class datum_award_achievement_misc_swirlie : datum_award_achievem
     // tg: code/datums/achievements/misc_achievements.dm:65
     public datum_award_achievement_misc_swirlie()
     {
-        name = "A Bowl-d New World";
-        desc = "There's a lot of grisly ways to kick it on the Spinward Periphery, but drowning to death in a toilet probably wasn't what you had in mind. Probably.";
+        name = Tt.datum_award_achievement_misc_swirlie.Text;
+        desc = Tt.datum_award_achievement_misc_swirlie__desc.Text;
         database_id = "Bowl-d";
         icon_state = "swirlie";
     }
@@ -955,8 +956,8 @@ public partial class datum_award_achievement_misc_selfouch : datum_award_achieve
     // tg: code/datums/achievements/misc_achievements.dm:71
     public datum_award_achievement_misc_selfouch()
     {
-        name = "How Do I Switch Hands???";
-        desc = "If you saw someone casually club themselves upside the head with a toolbox anywhere in the galaxy but here, you'd probably be pretty concerned for them.";
+        name = Tt.datum_award_achievement_misc_selfouch.Text;
+        desc = Tt.datum_award_achievement_misc_selfouch__desc.Text;
         database_id = "Hands???";
         icon_state = "self_touch";
     }
@@ -969,8 +970,8 @@ public partial class datum_award_achievement_misc_cleanboss : datum_award_achiev
     // tg: code/datums/achievements/misc_achievements.dm:77
     public datum_award_achievement_misc_cleanboss()
     {
-        name = "One Lean, Mean, Cleaning Machine";
-        desc = "How does it feel to know that your workplace values a mop bucket on wheels more than you?";
+        name = Tt.datum_award_achievement_misc_cleanboss.Text;
+        desc = Tt.datum_award_achievement_misc_cleanboss__desc.Text;
         database_id = "Cleanboss";
         icon_state = "cleanboss";
     }
@@ -983,8 +984,8 @@ public partial class datum_award_achievement_misc_rule8 : datum_award_achievemen
     // tg: code/datums/achievements/misc_achievements.dm:83
     public datum_award_achievement_misc_rule8()
     {
-        name = "Rule 8";
-        desc = "Call an admin this is ILLEGAL!!";
+        name = Tt.datum_award_achievement_misc_rule8.Text;
+        desc = Tt.datum_award_achievement_misc_rule8__desc.Text;
         database_id = "Rule 8";
         icon_state = "rule8";
     }
@@ -997,8 +998,8 @@ public partial class datum_award_achievement_misc_speed_round : datum_award_achi
     // tg: code/datums/achievements/misc_achievements.dm:89
     public datum_award_achievement_misc_speed_round()
     {
-        name = "Long shift";
-        desc = "Well, that didn't take long.";
+        name = Tt.datum_award_achievement_misc_speed_round.Text;
+        desc = Tt.datum_award_achievement_misc_speed_round__desc.Text;
         database_id = "longshift";
         icon_state = "longshift";
     }
@@ -1011,8 +1012,8 @@ public partial class datum_award_achievement_misc_lookoutsir : datum_award_achie
     // tg: code/datums/achievements/misc_achievements.dm:95
     public datum_award_achievement_misc_lookoutsir()
     {
-        name = "Look Out, Sir!";
-        desc = "Either awarded for making the ultimate sacrifice for your comrades, or a really dumb attempt at grenade jumping.";
+        name = Tt.datum_award_achievement_misc_lookoutsir.Text;
+        desc = Tt.datum_award_achievement_misc_lookoutsir__desc.Text;
         database_id = "Look Out, Sir!";
         icon_state = "martyr";
     }
@@ -1025,8 +1026,8 @@ public partial class datum_award_achievement_misc_gottem : datum_award_achieveme
     // tg: code/datums/achievements/misc_achievements.dm:101
     public datum_award_achievement_misc_gottem()
     {
-        name = "HA, GOTTEM";
-        desc = "Made you look!";
+        name = Tt.datum_award_achievement_misc_gottem.Text;
+        desc = Tt.datum_award_achievement_misc_gottem__desc.Text;
         database_id = "GOTTEM";
         icon_state = "gottem";
     }
@@ -1039,8 +1040,8 @@ public partial class datum_award_achievement_misc_ascension : datum_award_achiev
     // tg: code/datums/achievements/misc_achievements.dm:107
     public datum_award_achievement_misc_ascension()
     {
-        name = "Ascension";
-        desc = "Caedite eos. Novit enim Dominus qui sunt eius.";
+        name = Tt.datum_award_achievement_misc_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_ascension__desc.Text;
         database_id = "Ascension";
         icon_state = "ascension";
     }
@@ -1053,8 +1054,8 @@ public partial class datum_award_achievement_misc_ash_ascension : datum_award_ac
     // tg: code/datums/achievements/misc_achievements.dm:113
     public datum_award_achievement_misc_ash_ascension()
     {
-        name = "Nightwatcher's Eyes";
-        desc = "You've risen above the flames, became one with the ashes. You've been reborn as one with the Nightwatcher.";
+        name = Tt.datum_award_achievement_misc_ash_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_ash_ascension__desc.Text;
         database_id = "Ash";
         icon_state = "ashascend";
     }
@@ -1067,8 +1068,8 @@ public partial class datum_award_achievement_misc_flesh_ascension : datum_award_
     // tg: code/datums/achievements/misc_achievements.dm:119
     public datum_award_achievement_misc_flesh_ascension()
     {
-        name = "Vortex of Arms";
-        desc = "You've became something more, something greater. A piece of the emperor resides within you, and you within him.";
+        name = Tt.datum_award_achievement_misc_flesh_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_flesh_ascension__desc.Text;
         database_id = "Flesh";
         icon_state = "fleshascend";
     }
@@ -1081,8 +1082,8 @@ public partial class datum_award_achievement_misc_rust_ascension : datum_award_a
     // tg: code/datums/achievements/misc_achievements.dm:125
     public datum_award_achievement_misc_rust_ascension()
     {
-        name = "Hills of Rust";
-        desc = "You've summoned a piece of the Hill of rust, and so the Hills welcome you.";
+        name = Tt.datum_award_achievement_misc_rust_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_rust_ascension__desc.Text;
         database_id = "Rust";
         icon_state = "rustascend";
     }
@@ -1095,8 +1096,8 @@ public partial class datum_award_achievement_misc_void_ascension : datum_award_a
     // tg: code/datums/achievements/misc_achievements.dm:131
     public datum_award_achievement_misc_void_ascension()
     {
-        name = "All that perish";
-        desc = "Place of a different being, different time. Everything ends there... but maybe it is just the beginning?";
+        name = Tt.datum_award_achievement_misc_void_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_void_ascension__desc.Text;
         database_id = "Void";
         icon_state = "voidascend";
     }
@@ -1109,8 +1110,8 @@ public partial class datum_award_achievement_misc_blade_ascension : datum_award_
     // tg: code/datums/achievements/misc_achievements.dm:137
     public datum_award_achievement_misc_blade_ascension()
     {
-        name = "Silver and Steel";
-        desc = "You've become the master of all duellists - the paragon of blades.";
+        name = Tt.datum_award_achievement_misc_blade_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_blade_ascension__desc.Text;
         database_id = "Blade";
         icon_state = "bladeascend";
     }
@@ -1123,8 +1124,8 @@ public partial class datum_award_achievement_misc_cosmic_ascension : datum_award
     // tg: code/datums/achievements/misc_achievements.dm:143
     public datum_award_achievement_misc_cosmic_ascension()
     {
-        name = "It arrived";
-        desc = "You managed to teleport an entity on the station that really shouldn't be there.";
+        name = Tt.datum_award_achievement_misc_cosmic_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_cosmic_ascension__desc.Text;
         database_id = "Cosmos";
         icon_state = "cosmicascend";
     }
@@ -1137,8 +1138,8 @@ public partial class datum_award_achievement_misc_lock_ascension : datum_award_a
     // tg: code/datums/achievements/misc_achievements.dm:149
     public datum_award_achievement_misc_lock_ascension()
     {
-        name = "Secrets of the Locked Labyrinth";
-        desc = "You managed to open a gate into the mansus.";
+        name = Tt.datum_award_achievement_misc_lock_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_lock_ascension__desc.Text;
         database_id = "Knock";
         icon_state = "lockascend";
     }
@@ -1151,8 +1152,8 @@ public partial class datum_award_achievement_misc_moon_ascension : datum_award_a
     // tg: code/datums/achievements/misc_achievements.dm:155
     public datum_award_achievement_misc_moon_ascension()
     {
-        name = "The Last Act";
-        desc = "You managed to become the ringleader and slay the lie.";
+        name = Tt.datum_award_achievement_misc_moon_ascension.Text;
+        desc = Tt.datum_award_achievement_misc_moon_ascension__desc.Text;
         database_id = "Moon";
         icon_state = "moonascend";
     }
@@ -1165,8 +1166,8 @@ public partial class datum_award_achievement_misc_grand_ritual_finale : datum_aw
     // tg: code/datums/achievements/misc_achievements.dm:161
     public datum_award_achievement_misc_grand_ritual_finale()
     {
-        name = "Archmage";
-        desc = "Made a big impression on the station with your phenomenal cosmic power.";
+        name = Tt.datum_award_achievement_misc_grand_ritual_finale.Text;
+        desc = Tt.datum_award_achievement_misc_grand_ritual_finale__desc.Text;
         database_id = "Archmage";
         icon_state = "archmage";
     }
@@ -1179,8 +1180,8 @@ public partial class datum_award_achievement_misc_toolbox_soul : datum_award_ach
     // tg: code/datums/achievements/misc_achievements.dm:167
     public datum_award_achievement_misc_toolbox_soul()
     {
-        name = "SOUL'd Out";
-        desc = "My eternal soul was destroyed to make a toolbox look funny and all I got was this achievement...";
+        name = Tt.datum_award_achievement_misc_toolbox_soul.Text;
+        desc = Tt.datum_award_achievement_misc_toolbox_soul__desc.Text;
         database_id = "Toolsoul";
         icon_state = "toolbox_soul";
     }
@@ -1193,8 +1194,8 @@ public partial class datum_award_achievement_misc_hot_damn : datum_award_achieve
     // tg: code/datums/achievements/misc_achievements.dm:173
     public datum_award_achievement_misc_hot_damn()
     {
-        name = "Hot Damn!";
-        desc = "Sometimes you need to make some noise to make a point.";
+        name = Tt.datum_award_achievement_misc_hot_damn.Text;
+        desc = Tt.datum_award_achievement_misc_hot_damn__desc.Text;
         database_id = "Hot Damn!";
         icon_state = "hotdamn";
     }
@@ -1207,8 +1208,8 @@ public partial class datum_award_achievement_misc_cayenne_disk : datum_award_ach
     // tg: code/datums/achievements/misc_achievements.dm:179
     public datum_award_achievement_misc_cayenne_disk()
     {
-        name = "Very Important Piscis";
-        desc = "You can rest well now.";
+        name = Tt.datum_award_achievement_misc_cayenne_disk.Text;
+        desc = Tt.datum_award_achievement_misc_cayenne_disk__desc.Text;
         database_id = "Very Important Piscis";
         icon_state = "cayenne_disk";
     }
@@ -1221,8 +1222,8 @@ public partial class datum_award_achievement_misc_tram_surfer : datum_award_achi
     // tg: code/datums/achievements/misc_achievements.dm:185
     public datum_award_achievement_misc_tram_surfer()
     {
-        name = "Tram Surfer";
-        desc = "Lights out, guerilla radio!";
+        name = Tt.datum_award_achievement_misc_tram_surfer.Text;
+        desc = Tt.datum_award_achievement_misc_tram_surfer__desc.Text;
         database_id = "Tram Surfer";
         icon_state = "tram_surfer";
     }
@@ -1235,8 +1236,8 @@ public partial class datum_award_achievement_misc_cult_shuttle_omfg : datum_awar
     // tg: code/datums/achievements/misc_achievements.dm:191
     public datum_award_achievement_misc_cult_shuttle_omfg()
     {
-        name = "WHAT JUST HAPPENED";
-        desc = "As a blood cultist, be part of a team that summons 3 shuttle curses within 10 seconds. Imagine cleaning up after them, g r o s s!";
+        name = Tt.datum_award_achievement_misc_cult_shuttle_omfg.Text;
+        desc = Tt.datum_award_achievement_misc_cult_shuttle_omfg__desc.Text;
         database_id = "WHAT JUST HAPPENED";
         icon_state = "cult_shuttle_omfg";
     }
@@ -1249,8 +1250,8 @@ public partial class datum_award_achievement_misc_clickbait : datum_award_achiev
     // tg: code/datums/achievements/misc_achievements.dm:197
     public datum_award_achievement_misc_clickbait()
     {
-        name = "Clickbait";
-        desc = "Where's my free smartphone?!?";
+        name = Tt.datum_award_achievement_misc_clickbait.Text;
+        desc = Tt.datum_award_achievement_misc_clickbait__desc.Text;
         database_id = "Clickbait";
         icon_state = "bait";
     }
@@ -1263,8 +1264,8 @@ public partial class datum_award_achievement_misc_narsupreme : datum_award_achie
     // tg: code/datums/achievements/misc_achievements.dm:203
     public datum_award_achievement_misc_narsupreme()
     {
-        name = "If Nar'Sie is so good, why isn't there a...";
-        desc = "Even interdimensional space deitys need a friend.";
+        name = Tt.datum_award_achievement_misc_narsupreme.Text;
+        desc = Tt.datum_award_achievement_misc_narsupreme__desc.Text;
         database_id = "Narsupreme";
         icon_state = "narsupreme";
     }
@@ -1277,8 +1278,8 @@ public partial class datum_award_achievement_misc_springlock : datum_award_achie
     // tg: code/datums/achievements/misc_achievements.dm:209
     public datum_award_achievement_misc_springlock()
     {
-        name = "The Man Inside the MODsuit";
-        desc = "Ignore the warning label on a springlock MODsuit.";
+        name = Tt.datum_award_achievement_misc_springlock.Text;
+        desc = Tt.datum_award_achievement_misc_springlock__desc.Text;
         database_id = "The Man Inside the Modsuit";
         icon_state = "springlock";
     }
@@ -1291,8 +1292,8 @@ public partial class datum_award_achievement_misc_healthy : datum_award_achievem
     // tg: code/datums/achievements/misc_achievements.dm:215
     public datum_award_achievement_misc_healthy()
     {
-        name = "The Picture of Health";
-        desc = "Don't be such a baby, it's just a heart attack. You've bounced back from worse!";
+        name = Tt.datum_award_achievement_misc_healthy.Text;
+        desc = Tt.datum_award_achievement_misc_healthy__desc.Text;
         database_id = "Heart Healthy";
         icon_state = "picofhealth";
     }
@@ -1305,8 +1306,8 @@ public partial class datum_award_achievement_misc_gods_wrath : datum_award_achie
     // tg: code/datums/achievements/misc_achievements.dm:221
     public datum_award_achievement_misc_gods_wrath()
     {
-        name = "God's Wrath";
-        desc = "Did you think you could get away with defiling the word of God?";
+        name = Tt.datum_award_achievement_misc_gods_wrath.Text;
+        desc = Tt.datum_award_achievement_misc_gods_wrath__desc.Text;
         database_id = "God's Wrath";
         icon_state = "godswrath";
     }
@@ -1319,8 +1320,8 @@ public partial class datum_award_achievement_misc_earthquake_victim : datum_awar
     // tg: code/datums/achievements/misc_achievements.dm:227
     public datum_award_achievement_misc_earthquake_victim()
     {
-        name = "A Nasty Fall";
-        desc = "...And the earth opened its mouth and swallowed them and their station- all the HOP's men and all their possessions.";
+        name = Tt.datum_award_achievement_misc_earthquake_victim.Text;
+        desc = Tt.datum_award_achievement_misc_earthquake_victim__desc.Text;
         database_id = "Earthquake Victim";
         icon_state = "earthquake";
     }
@@ -1333,8 +1334,8 @@ public partial class datum_award_achievement_misc_debt_extinguished : datum_awar
     // tg: code/datums/achievements/misc_achievements.dm:233
     public datum_award_achievement_misc_debt_extinguished()
     {
-        name = "Outdebted";
-        desc = "I've paid my dues, shift after shift... I've done my sentence but commited no griff...";
+        name = Tt.datum_award_achievement_misc_debt_extinguished.Text;
+        desc = Tt.datum_award_achievement_misc_debt_extinguished__desc.Text;
         database_id = "Debt Extinguished";
         icon_state = "outdebted";
     }
@@ -1347,8 +1348,8 @@ public partial class datum_award_achievement_misc_sisyphus : datum_award_achieve
     // tg: code/datums/achievements/misc_achievements.dm:239
     public datum_award_achievement_misc_sisyphus()
     {
-        name = "Ordeal of Sisyphus";
-        desc = "Successfully carry a boulder from Lavaland all the way to Centcom, without ever dropping it. We must imagine you're happy to unlock this.";
+        name = Tt.datum_award_achievement_misc_sisyphus.Text;
+        desc = Tt.datum_award_achievement_misc_sisyphus__desc.Text;
         database_id = "Sisyphus";
         icon_state = "sisyphus";
     }
@@ -1361,8 +1362,8 @@ public partial class datum_award_achievement_misc_cigarettes : datum_award_achie
     // tg: code/datums/achievements/misc_achievements.dm:245
     public datum_award_achievement_misc_cigarettes()
     {
-        name = "Unhealthy Snacks";
-        desc = "You were curious to taste it. And then another. You must have more!";
+        name = Tt.datum_award_achievement_misc_cigarettes.Text;
+        desc = Tt.datum_award_achievement_misc_cigarettes__desc.Text;
         database_id = "Cigarettes";
         icon_state = "cigarettes";
     }
@@ -1375,8 +1376,8 @@ public partial class datum_award_achievement_misc_sharkdragon : datum_award_achi
     // tg: code/datums/achievements/misc_achievements.dm:251
     public datum_award_achievement_misc_sharkdragon()
     {
-        name = "You're What You Eat";
-        desc = "Nutritionists often recommend a balanced and varied diet. However that clearly isn't the case for some creatures.";
+        name = Tt.datum_award_achievement_misc_sharkdragon.Text;
+        desc = Tt.datum_award_achievement_misc_sharkdragon__desc.Text;
         database_id = "Sharkdragon";
         icon_state = "dragon_plus_fish";
     }
@@ -1389,8 +1390,8 @@ public partial class datum_award_achievement_misc_desensitized : datum_award_ach
     // tg: code/datums/achievements/misc_achievements.dm:257
     public datum_award_achievement_misc_desensitized()
     {
-        name = "In Flanders Fields";
-        desc = "You have witnessed more death and despair in one shift than most TerraGov marines have seen across an entire tour of duty. Perhaps one day you'll find peace. But not today.";
+        name = Tt.datum_award_achievement_misc_desensitized.Text;
+        desc = Tt.datum_award_achievement_misc_desensitized__desc.Text;
         database_id = "In Flanders Fields";
         icon_state = "desensitized";
     }
@@ -1403,8 +1404,8 @@ public partial class datum_award_achievement_misc_spicy_handshake : datum_award_
     // tg: code/datums/achievements/misc_achievements.dm:264
     public datum_award_achievement_misc_spicy_handshake()
     {
-        name = "Spicy Handshake";
-        desc = "Betray someone's trust in a way they'll never forget.";
+        name = Tt.datum_award_achievement_misc_spicy_handshake.Text;
+        desc = Tt.datum_award_achievement_misc_spicy_handshake__desc.Text;
         database_id = "Spicy Handshake";
         icon_state = "spicy_handshake";
     }
@@ -1417,8 +1418,8 @@ public partial class datum_award_achievement_misc_down_low_too_slow : datum_awar
     // tg: code/datums/achievements/misc_achievements.dm:270
     public datum_award_achievement_misc_down_low_too_slow()
     {
-        name = "Low Blow";
-        desc = "Outwit your fellow man in a display that any schoolchild could be proud of.";
+        name = Tt.datum_award_achievement_misc_down_low_too_slow.Text;
+        desc = Tt.datum_award_achievement_misc_down_low_too_slow__desc.Text;
         database_id = "Down Low Too Slow";
         icon_state = "down_low_too_slow";
     }
@@ -1431,8 +1432,8 @@ public partial class datum_award_achievement_misc_souvenir : datum_award_achieve
     // tg: code/datums/achievements/misc_achievements.dm:276
     public datum_award_achievement_misc_souvenir()
     {
-        name = "And All I Got Was This Lousy Achievement";
-        desc = "Take home a souvenir.";
+        name = Tt.datum_award_achievement_misc_souvenir.Text;
+        desc = Tt.datum_award_achievement_misc_souvenir__desc.Text;
         database_id = "Syndicate T-Shirt Achievement";
         icon_state = "souvenir";
     }
@@ -1445,8 +1446,8 @@ public partial class datum_award_achievement_misc_samaritan : datum_award_achiev
     // tg: code/datums/achievements/misc_achievements.dm:282
     public datum_award_achievement_misc_samaritan()
     {
-        name = "Good Samaritan";
-        desc = "Save a life with a timely intervention.";
+        name = Tt.datum_award_achievement_misc_samaritan.Text;
+        desc = Tt.datum_award_achievement_misc_samaritan__desc.Text;
         database_id = "Good Samaritan";
         icon_state = "samaritan";
     }
@@ -1459,8 +1460,8 @@ public partial class datum_award_achievement_misc_red_pill : datum_award_achieve
     // tg: code/datums/achievements/misc_achievements.dm:288
     public datum_award_achievement_misc_red_pill()
     {
-        name = "Red Pill";
-        desc = "Let's see how deep this rabbit hole goes.";
+        name = Tt.datum_award_achievement_misc_red_pill.Text;
+        desc = Tt.datum_award_achievement_misc_red_pill__desc.Text;
         database_id = "Red Pill";
         icon_state = "red_pill";
     }
@@ -1473,8 +1474,8 @@ public partial class datum_award_achievement_misc_kong : datum_award_achievement
     // tg: code/datums/achievements/misc_achievements.dm:294
     public datum_award_achievement_misc_kong()
     {
-        name = "Rise of Kong";
-        desc = "I'm king of the jungle baby!!";
+        name = Tt.datum_award_achievement_misc_kong.Text;
+        desc = Tt.datum_award_achievement_misc_kong__desc.Text;
         database_id = "Rise of Kong";
         icon_state = "kong";
     }
@@ -1487,8 +1488,8 @@ public partial class datum_award_achievement_misc_no_parking : datum_award_achie
     // tg: code/datums/achievements/misc_achievements.dm:300
     public datum_award_achievement_misc_no_parking()
     {
-        name = "You Can't Park Here";
-        desc = "Attempted to park in someone else's reserved space.";
+        name = Tt.datum_award_achievement_misc_no_parking.Text;
+        desc = Tt.datum_award_achievement_misc_no_parking__desc.Text;
         database_id = "You Can't Park here";
         icon_state = "no_parking";
     }
@@ -1501,8 +1502,8 @@ public partial class datum_award_achievement_misc_clever_girl : datum_award_achi
     // tg: code/datums/achievements/misc_achievements.dm:306
     public datum_award_achievement_misc_clever_girl()
     {
-        name = "Clever Girl";
-        desc = "Life finds a way.";
+        name = Tt.datum_award_achievement_misc_clever_girl.Text;
+        desc = Tt.datum_award_achievement_misc_clever_girl__desc.Text;
         database_id = "Clever Girl";
         icon_state = "clever_girl";
     }
@@ -1526,8 +1527,8 @@ public partial class datum_award_achievement_skill_legendary_miner : datum_award
     // tg: code/datums/achievements/skill_achievements.dm:5
     public datum_award_achievement_skill_legendary_miner()
     {
-        name = "Legendary miner";
-        desc = "No mere rock can stop me!";
+        name = Tt.datum_award_achievement_skill_legendary_miner.Text;
+        desc = Tt.datum_award_achievement_skill_legendary_miner__desc.Text;
         database_id = "Legendary Miner";
         icon_state = "mining";
     }
@@ -1540,8 +1541,8 @@ public partial class datum_award_achievement_skill_legendary_fisher : datum_awar
     // tg: code/datums/achievements/skill_achievements.dm:11
     public datum_award_achievement_skill_legendary_fisher()
     {
-        name = "Legendary fisher";
-        desc = "Give a spaceman a fish and you feed him for a while; teach a spaceman to fish and you feed him until the shuttle arrives.";
+        name = Tt.datum_award_achievement_skill_legendary_fisher.Text;
+        desc = Tt.datum_award_achievement_skill_legendary_fisher__desc.Text;
         database_id = "Legendary Fisher";
         icon_state = "fishing_hat";
     }
@@ -1557,7 +1558,7 @@ public partial class datum_award_score
     // tg: code/datums/achievements/_awards.dm:138
     public datum_award_score()
     {
-        desc = "you did it sooo many times.";
+        desc = Tt.datum_award_score__desc.Text;
         category = "Scores";
     }
 
@@ -1576,8 +1577,8 @@ public partial class datum_award_score_achievements_score
     // tg: code/datums/achievements/_awards.dm:183
     public datum_award_score_achievements_score()
     {
-        name = "Achievements Unlocked";
-        desc = "Don't worry, metagaming is all that matters.";
+        name = Tt.datum_award_score_achievements_score.Text;
+        desc = Tt.datum_award_score_achievements_score__desc.Text;
         icon_state = "elephant";
         database_id = "Achievements Score";
     }
@@ -1606,8 +1607,8 @@ public partial class datum_award_score_progress_fish
     // tg: code/datums/achievements/progress_scores.dm:3
     public datum_award_score_progress_fish()
     {
-        name = "Fish Species Caught";
-        desc = "How many different species of fish you've caught so far. Gotta fish 'em all.";
+        name = Tt.datum_award_score_progress_fish.Text;
+        desc = Tt.datum_award_score_progress_fish__desc.Text;
         database_id = "Fish Score";
     }
 
@@ -1629,8 +1630,8 @@ public partial class datum_award_score_progress_pda_themes
     // tg: code/datums/achievements/progress_scores.dm:77
     public datum_award_score_progress_pda_themes()
     {
-        name = "Unlocked PDA Themes";
-        desc = "Any special PDA theme that you've installed on your PDA, which will then be added to your roundstart PDA on future rounds as well.";
+        name = Tt.datum_award_score_progress_pda_themes.Text;
+        desc = Tt.datum_award_score_progress_pda_themes__desc.Text;
         database_id = "PDA Themes";
         track_high_scores = 0;
     }
@@ -1643,8 +1644,8 @@ public partial class datum_award_score_tendril_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:2
     public datum_award_score_tendril_score()
     {
-        name = "Tendril Score";
-        desc = "Watch your step";
+        name = Tt.datum_award_score_tendril_score.Text;
+        desc = Tt.datum_award_score_tendril_score__desc.Text;
         database_id = "Tendrils Killed";
     }
 }
@@ -1656,8 +1657,8 @@ public partial class datum_award_score_boss_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:7
     public datum_award_score_boss_score()
     {
-        name = "Bosses Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_boss_score.Text;
+        desc = Tt.datum_award_score_boss_score__desc.Text;
         database_id = "Bosses Killed";
     }
 }
@@ -1669,8 +1670,8 @@ public partial class datum_award_score_blood_miner_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:12
     public datum_award_score_blood_miner_score()
     {
-        name = "Blood-Drunk Miners Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_blood_miner_score.Text;
+        desc = Tt.datum_award_score_blood_miner_score__desc.Text;
         database_id = "BDMs Killed";
     }
 }
@@ -1682,8 +1683,8 @@ public partial class datum_award_score_demonic_miner_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:17
     public datum_award_score_demonic_miner_score()
     {
-        name = "Demonic-Frost Miners Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_demonic_miner_score.Text;
+        desc = Tt.datum_award_score_demonic_miner_score__desc.Text;
         database_id = "DFMs Killed";
     }
 }
@@ -1695,8 +1696,8 @@ public partial class datum_award_score_bubblegum_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:22
     public datum_award_score_bubblegum_score()
     {
-        name = "Bubblegums Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_bubblegum_score.Text;
+        desc = Tt.datum_award_score_bubblegum_score__desc.Text;
         database_id = "Bubblegum Killed";
     }
 }
@@ -1708,8 +1709,8 @@ public partial class datum_award_score_colussus_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:27
     public datum_award_score_colussus_score()
     {
-        name = "Colossus Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_colussus_score.Text;
+        desc = Tt.datum_award_score_colussus_score__desc.Text;
         database_id = "Colossus Killed";
     }
 }
@@ -1721,8 +1722,8 @@ public partial class datum_award_score_drake_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:32
     public datum_award_score_drake_score()
     {
-        name = "Drakes Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_drake_score.Text;
+        desc = Tt.datum_award_score_drake_score__desc.Text;
         database_id = "Drakes Killed";
     }
 }
@@ -1734,8 +1735,8 @@ public partial class datum_award_score_hierophant_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:37
     public datum_award_score_hierophant_score()
     {
-        name = "Hierophants Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_hierophant_score.Text;
+        desc = Tt.datum_award_score_hierophant_score__desc.Text;
         database_id = "Hierophants Killed";
     }
 }
@@ -1747,8 +1748,8 @@ public partial class datum_award_score_legion_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:42
     public datum_award_score_legion_score()
     {
-        name = "Legions Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_legion_score.Text;
+        desc = Tt.datum_award_score_legion_score__desc.Text;
         database_id = "Legion Killed";
     }
 }
@@ -1760,8 +1761,8 @@ public partial class datum_award_score_swarmer_beacon_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:47
     public datum_award_score_swarmer_beacon_score()
     {
-        name = "Swarmer Beacons Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_swarmer_beacon_score.Text;
+        desc = Tt.datum_award_score_swarmer_beacon_score__desc.Text;
         database_id = "Swarmer Beacs Killed";
     }
 }
@@ -1773,8 +1774,8 @@ public partial class datum_award_score_wendigo_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:52
     public datum_award_score_wendigo_score()
     {
-        name = "Wendigos Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_wendigo_score.Text;
+        desc = Tt.datum_award_score_wendigo_score__desc.Text;
         database_id = "Wendigos Killed";
     }
 }
@@ -1786,8 +1787,8 @@ public partial class datum_award_score_thething_score : datum_award_score
     // tg: code/datums/achievements/boss_scores.dm:57
     public datum_award_score_thething_score()
     {
-        name = "The Thing Killed";
-        desc = "You've killed HOW many?";
+        name = Tt.datum_award_score_thething_score.Text;
+        desc = Tt.datum_award_score_thething_score__desc.Text;
         database_id = "The Thing Killed";
     }
 }
@@ -1799,8 +1800,8 @@ public partial class datum_award_score_chef_tourist_score : datum_award_score
     // tg: code/datums/achievements/job_scores.dm:5
     public datum_award_score_chef_tourist_score()
     {
-        name = "Tourists Served as Chef Highscore";
-        desc = "Your highscore on serving tourist bots as chef.";
+        name = Tt.datum_award_score_chef_tourist_score.Text;
+        desc = Tt.datum_award_score_chef_tourist_score__desc.Text;
         database_id = "Tourists Served As Chef";
     }
 }
@@ -1812,8 +1813,8 @@ public partial class datum_award_score_bartender_tourist_score : datum_award_sco
     // tg: code/datums/achievements/job_scores.dm:12
     public datum_award_score_bartender_tourist_score()
     {
-        name = "Tourists Served as Bartender Highscore";
-        desc = "Your highscore on serving tourist bots as bartender.";
+        name = Tt.datum_award_score_bartender_tourist_score.Text;
+        desc = Tt.datum_award_score_bartender_tourist_score__desc.Text;
         database_id = "Tourists Served As Bartender";
     }
 }
@@ -1825,8 +1826,8 @@ public partial class datum_award_score_hardcore_random : datum_award_score
     // tg: code/datums/achievements/misc_scores.dm:3
     public datum_award_score_hardcore_random()
     {
-        name = "Hardcore random points";
-        desc = "Well, I might be a blind, deaf, crippled guy, but hey, at least I'm alive.";
+        name = Tt.datum_award_score_hardcore_random.Text;
+        desc = Tt.datum_award_score_hardcore_random__desc.Text;
         database_id = "Hardcore Random Score";
     }
 }
@@ -1838,8 +1839,8 @@ public partial class datum_award_score_maintenance_pill : datum_award_score
     // tg: code/datums/achievements/misc_scores.dm:9
     public datum_award_score_maintenance_pill()
     {
-        name = "Maintenance Pills Consumed";
-        desc = "Wait why?";
+        name = Tt.datum_award_score_maintenance_pill.Text;
+        desc = Tt.datum_award_score_maintenance_pill__desc.Text;
         database_id = "Maintenance Pill Score";
     }
 }
@@ -1851,8 +1852,8 @@ public partial class datum_award_score_intento_score : datum_award_score
     // tg: code/datums/achievements/misc_scores.dm:15
     public datum_award_score_intento_score()
     {
-        name = "Intento Score";
-        desc = "A blast from the future?";
+        name = Tt.datum_award_score_intento_score.Text;
+        desc = Tt.datum_award_score_intento_score__desc.Text;
         database_id = "Intento Score";
     }
 }
@@ -1864,8 +1865,8 @@ public partial class datum_award_score_style_score : datum_award_score
     // tg: code/datums/achievements/misc_scores.dm:21
     public datum_award_score_style_score()
     {
-        name = "Style Score";
-        desc = "You might not be a robot, but you were damn close.";
+        name = Tt.datum_award_score_style_score.Text;
+        desc = Tt.datum_award_score_style_score__desc.Text;
         database_id = "Style Score";
     }
 }

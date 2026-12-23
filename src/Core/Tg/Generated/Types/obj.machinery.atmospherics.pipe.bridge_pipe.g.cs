@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_atmospherics_pipe_bridge_pipe;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class obj_machinery_atmospherics_pipe_bridge_pipe
     {
         icon = Dm.resource("icons/obj/pipes_n_cables/bridge_pipe.dmi");
         icon_state = "bridge_center";
-        name = "bridge pipe";
-        desc = "A one meter section of regular pipe used to connect pipenets over pipes.";
+        name = Tt.obj_machinery_atmospherics_pipe_bridge_pipe.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_bridge_pipe__desc.Text;
         layer = 2.54f;
         dir = 2;
         initialize_directions = 3;
@@ -1350,7 +1351,7 @@ public partial class obj_machinery_atmospherics_pipe_bridge_pipe_scrubbers : obj
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_bridge_pipe_scrubbers.Text;
     }
 }
 
@@ -1482,7 +1483,7 @@ public partial class obj_machinery_atmospherics_pipe_bridge_pipe_supply : obj_ma
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_bridge_pipe_supply.Text;
     }
 }
 

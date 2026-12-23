@@ -22,7 +22,8 @@ public enum TextArgKind : byte
 
 /// <summary>One argument of a <see cref="TextRecord"/>.</summary>
 /// <param name="Gender">tg's gender of the atom named (<c>male</c>, <c>female</c>, <c>neuter</c>, <c>plural</c>), for a name; else null.</param>
-public readonly record struct TextArg(TextArgKind Kind, string Text, float Number = 0, string Gender = null, TextRecord Nested = null);
+/// <param name="Key">For a name that is still the one the atom's type gives it, the hash of that name's key; else 0.</param>
+public readonly record struct TextArg(TextArgKind Kind, string Text, float Number = 0, string Gender = null, TextRecord Nested = null, ulong Key = 0);
 
 /// <summary>
 /// The key and the arguments behind one English text. The key is sent as the 64-bit hash of its id (the core's

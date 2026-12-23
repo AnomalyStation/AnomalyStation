@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_admin_verb;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_admin_verb_debug_hallucination_weighted_list_per_type
     // tg: code/__HELPERS/hallucinations.dm:172
     public datum_admin_verb_debug_hallucination_weighted_list_per_type()
     {
-        name = "Show Hallucination Weights";
+        name = Tt.datum_admin_verb_debug_hallucination_weighted_list_per_type.Text;
         description = "View the weight of each hallucination subtype in the random weighted list.";
         category = "Debug";
         permissions = 32;
@@ -44,7 +45,7 @@ public partial class datum_admin_verb_test_movable_UI : datum_admin_verb
     // tg: code/_onclick/hud/screen_objects/movable_screen_objects.dm:47
     public datum_admin_verb_test_movable_UI()
     {
-        name = "Spawn Movable UI Object";
+        name = Tt.datum_admin_verb_test_movable_UI.Text;
         description = "Spawn a movable UI object for testing.";
         category = "Debug";
         permissions = 32;
@@ -59,7 +60,7 @@ public partial class datum_admin_verb_test_snap_ui : datum_admin_verb
     // tg: code/_onclick/hud/screen_objects/movable_screen_objects.dm:61
     public datum_admin_verb_test_snap_ui()
     {
-        name = "Spawn Snap UI Object";
+        name = Tt.datum_admin_verb_test_snap_ui.Text;
         description = "Spawn a snap UI object for testing.";
         category = "Debug";
         permissions = 32;
@@ -74,7 +75,7 @@ public partial class datum_admin_verb_restart_controller
     // tg: code/controllers/admin.dm:47
     public datum_admin_verb_restart_controller()
     {
-        name = "Restart Controller";
+        name = Tt.datum_admin_verb_restart_controller.Text;
         description = "Restart one of the various periodic loop controllers for the game (be careful!)";
         category = "Debug";
         permissions = 32;
@@ -89,7 +90,7 @@ public partial class datum_admin_verb_debug_controller
     // tg: code/controllers/admin.dm:59
     public datum_admin_verb_debug_controller()
     {
-        name = "Debug Controller";
+        name = Tt.datum_admin_verb_debug_controller.Text;
         description = "Debug the various periodic loop controllers for the game (be careful!)";
         category = "Debug";
         permissions = 32;
@@ -104,7 +105,7 @@ public partial class datum_admin_verb_cmd_controller_view_ui
     // tg: code/controllers/master.dm:146
     public datum_admin_verb_cmd_controller_view_ui()
     {
-        name = "Controller Overview";
+        name = Tt.datum_admin_verb_cmd_controller_view_ui.Text;
         description = "View the current states of the Subsystem Controllers.";
         category = "Debug";
         permissions = 48;
@@ -119,7 +120,7 @@ public partial class datum_admin_verb_pause_camera_updates
     // tg: code/controllers/subsystem/cameras.dm:336
     public datum_admin_verb_pause_camera_updates()
     {
-        name = "Toggle Camera Updates";
+        name = Tt.datum_admin_verb_pause_camera_updates.Text;
         description = "Stop security cameras from updating, meaning what they see now is what they will see forever.";
         category = "Debug";
         permissions = 2;
@@ -134,7 +135,7 @@ public partial class datum_admin_verb_check_bomb_impacts
     // tg: code/controllers/subsystem/explosions.dm:89
     public datum_admin_verb_check_bomb_impacts()
     {
-        name = "Check Bomb Impact";
+        name = Tt.datum_admin_verb_check_bomb_impacts.Text;
         description = "See what the effect of a bomb would be.";
         category = "Debug";
         permissions = 32;
@@ -149,7 +150,7 @@ public partial class datum_admin_verb_ipintel_allow
     // tg: code/controllers/subsystem/ipintel.dm:198
     public datum_admin_verb_ipintel_allow()
     {
-        name = "Whitelist Player VPN";
+        name = Tt.datum_admin_verb_ipintel_allow.Text;
         description = "Allow a player to connect even if they are using a VPN.";
         category = "Admin.IPIntel";
         permissions = 4;
@@ -164,7 +165,7 @@ public partial class datum_admin_verb_ipintel_revoke
     // tg: code/controllers/subsystem/ipintel.dm:223
     public datum_admin_verb_ipintel_revoke()
     {
-        name = "Revoke Player VPN Whitelist";
+        name = Tt.datum_admin_verb_ipintel_revoke.Text;
         description = "Revoke a player's VPN whitelist.";
         category = "Admin.IPIntel";
         permissions = 4;
@@ -179,7 +180,7 @@ public partial class datum_admin_verb_load_away_mission
     // tg: code/controllers/subsystem/mapping.dm:602
     public datum_admin_verb_load_away_mission()
     {
-        name = "Load Away Mission";
+        name = Tt.datum_admin_verb_load_away_mission.Text;
         description = "Load a specific away mission for the station.";
         category = "Admin.Events";
         permissions = 8;
@@ -194,7 +195,7 @@ public partial class datum_admin_verb_dynamic_panel
     // tg: code/controllers/subsystem/dynamic/dynamic_admin.dm:1
     public datum_admin_verb_dynamic_panel()
     {
-        name = "Dynamic Panel";
+        name = Tt.datum_admin_verb_dynamic_panel.Text;
         description = "Mess with dynamic.";
         category = "Admin.Game";
         permissions = 2;
@@ -209,7 +210,7 @@ public partial class datum_admin_verb_dynamic_tester
     // tg: code/controllers/subsystem/dynamic/dynamic_testing.dm:3
     public datum_admin_verb_dynamic_tester()
     {
-        name = "Dynamic Tester";
+        name = Tt.datum_admin_verb_dynamic_tester.Text;
         description = "See dynamic probabilities.";
         category = "Debug";
         permissions = 32;
@@ -224,7 +225,7 @@ public partial class datum_admin_verb_achievements_cleanup
     // tg: code/datums/achievements/admin_panel.dm:70
     public datum_admin_verb_achievements_cleanup()
     {
-        name = "Achievements Admin Panel";
+        name = Tt.datum_admin_verb_achievements_cleanup.Text;
         description = "View achievements management panel.";
         category = "Admin";
         permissions = 2;
@@ -239,7 +240,7 @@ public partial class datum_admin_verb_validate_puzzgrids
     // tg: code/datums/components/puzzgrid.dm:283
     public datum_admin_verb_validate_puzzgrids()
     {
-        name = "Validate Puzzgrid Config";
+        name = Tt.datum_admin_verb_validate_puzzgrids.Text;
         description = "Validate the puzzgrid config to ensure it's set up correctly.";
         category = "Debug";
         permissions = 32;
@@ -254,7 +255,7 @@ public partial class datum_admin_verb_station_traits_panel
     // tg: code/datums/station_traits/admin_panel.dm:1
     public datum_admin_verb_station_traits_panel()
     {
-        name = "Modify Station Traits";
+        name = Tt.datum_admin_verb_station_traits_panel.Text;
         description = "Modify the station traits for the next round.";
         category = "Admin.Events";
         permissions = 8;
@@ -269,7 +270,7 @@ public partial class datum_admin_verb_spawn_atom
     // tg: code/modules/admin/admin.dm:38
     public datum_admin_verb_spawn_atom()
     {
-        name = "Spawn";
+        name = Tt.datum_admin_verb_spawn_atom.Text;
         description = "Spawn an atom.";
         category = "Debug";
         permissions = 4096;
@@ -284,7 +285,7 @@ public partial class datum_admin_verb_spawn_atom_pod
     // tg: code/modules/admin/admin.dm:78
     public datum_admin_verb_spawn_atom_pod()
     {
-        name = "PodSpawn";
+        name = Tt.datum_admin_verb_spawn_atom_pod.Text;
         description = "Spawn an atom via supply drop.";
         category = "Debug";
         permissions = 4096;
@@ -299,7 +300,7 @@ public partial class datum_admin_verb_spawn_cargo
     // tg: code/modules/admin/admin.dm:99
     public datum_admin_verb_spawn_cargo()
     {
-        name = "Spawn Cargo";
+        name = Tt.datum_admin_verb_spawn_cargo.Text;
         description = "Spawn a cargo crate.";
         category = "Debug";
         permissions = 4096;
@@ -314,7 +315,7 @@ public partial class datum_admin_verb_create_or_modify_area
     // tg: code/modules/admin/admin.dm:111
     public datum_admin_verb_create_or_modify_area()
     {
-        name = "Create Or Modify Area";
+        name = Tt.datum_admin_verb_create_or_modify_area.Text;
         description = "Create of modify an area. wow.";
         category = "Debug";
         permissions = 32;
@@ -329,7 +330,7 @@ public partial class datum_admin_verb_fax_panel
     // tg: code/modules/admin/admin_fax_panel.dm:1
     public datum_admin_verb_fax_panel()
     {
-        name = "Fax Panel";
+        name = Tt.datum_admin_verb_fax_panel.Text;
         description = "View and respond to faxes sent to CC.";
         category = "Admin.Events";
         permissions = 2;
@@ -344,7 +345,7 @@ public partial class datum_admin_verb_investigate_show
     // tg: code/modules/admin/admin_investigate.dm:15
     public datum_admin_verb_investigate_show()
     {
-        name = "Investigate";
+        name = Tt.datum_admin_verb_investigate_show.Text;
         description = "Browse various detailed logs.";
         category = "Admin.Game";
         permissions = 0;
@@ -359,7 +360,7 @@ public partial class datum_admin_verb_message_pda
     // tg: code/modules/admin/admin_pda_message.dm:2
     public datum_admin_verb_message_pda()
     {
-        name = "PDA Message";
+        name = Tt.datum_admin_verb_message_pda.Text;
         description = "Send a message to a user's PDA.";
         category = "Admin.Events";
         permissions = 2;
@@ -374,7 +375,7 @@ public partial class datum_admin_verb_admin_verb_panel
     // tg: code/modules/admin/admin_verb_panel.dm:1
     public datum_admin_verb_admin_verb_panel()
     {
-        name = "Admin Verb Panel";
+        name = Tt.datum_admin_verb_admin_verb_panel.Text;
         description = "Browse and invoke admin verbs.";
         category = "Admin.Events";
         permissions = 0;
@@ -389,7 +390,7 @@ public partial class datum_admin_verb_hide_verbs : datum_admin_verb
     // tg: code/modules/admin/admin_verbs.dm:12
     public datum_admin_verb_hide_verbs()
     {
-        name = "Adminverbs - Hide All";
+        name = Tt.datum_admin_verb_hide_verbs.Text;
         description = "Hide most of your admin verbs.";
         category = "Admin";
         permissions = 0;
@@ -404,7 +405,7 @@ public partial class datum_admin_verb_admin_ghost
     // tg: code/modules/admin/admin_verbs.dm:19
     public datum_admin_verb_admin_ghost()
     {
-        name = "AGhost";
+        name = Tt.datum_admin_verb_admin_ghost.Text;
         description = "Become a ghost without DNR.";
         category = "Admin.Game";
         permissions = 2;
@@ -419,7 +420,7 @@ public partial class datum_admin_verb_invisimin
     // tg: code/modules/admin/admin_verbs.dm:62
     public datum_admin_verb_invisimin()
     {
-        name = "Invisimin";
+        name = Tt.datum_admin_verb_invisimin.Text;
         description = "Toggles ghost-like invisibility.";
         category = "Admin.Game";
         permissions = 2;
@@ -434,7 +435,7 @@ public partial class datum_admin_verb_toggle_admin_esp
     // tg: code/modules/admin/admin_verbs.dm:94
     public datum_admin_verb_toggle_admin_esp()
     {
-        name = "Toggle Admin ESP";
+        name = Tt.datum_admin_verb_toggle_admin_esp.Text;
         description = "Toggle to be able to see ghosts and invisimins.";
         category = "Admin.Game";
         permissions = 2;
@@ -449,7 +450,7 @@ public partial class datum_admin_verb_check_antagonists
     // tg: code/modules/admin/admin_verbs.dm:121
     public datum_admin_verb_check_antagonists()
     {
-        name = "Check Antagonists";
+        name = Tt.datum_admin_verb_check_antagonists.Text;
         description = "See all antagonists for the round.";
         category = "Admin.Game";
         permissions = 2;
@@ -464,7 +465,7 @@ public partial class datum_admin_verb_list_bombers
     // tg: code/modules/admin/admin_verbs.dm:128
     public datum_admin_verb_list_bombers()
     {
-        name = "List Bombers";
+        name = Tt.datum_admin_verb_list_bombers.Text;
         description = "Look at all bombs and their likely culprit.";
         category = "Admin.Game";
         permissions = 2;
@@ -479,7 +480,7 @@ public partial class datum_admin_verb_list_signalers
     // tg: code/modules/admin/admin_verbs.dm:132
     public datum_admin_verb_list_signalers()
     {
-        name = "List Signalers";
+        name = Tt.datum_admin_verb_list_signalers.Text;
         description = "View all signalers.";
         category = "Admin.Game";
         permissions = 2;
@@ -494,7 +495,7 @@ public partial class datum_admin_verb_list_law_changes
     // tg: code/modules/admin/admin_verbs.dm:136
     public datum_admin_verb_list_law_changes()
     {
-        name = "List Law Changes";
+        name = Tt.datum_admin_verb_list_law_changes.Text;
         description = "View all AI law changes.";
         category = "Debug";
         permissions = 2;
@@ -509,7 +510,7 @@ public partial class datum_admin_verb_show_manifest
     // tg: code/modules/admin/admin_verbs.dm:140
     public datum_admin_verb_show_manifest()
     {
-        name = "Show Manifest";
+        name = Tt.datum_admin_verb_show_manifest.Text;
         description = "View the shift's Manifest.";
         category = "Debug";
         permissions = 2;
@@ -524,7 +525,7 @@ public partial class datum_admin_verb_list_dna
     // tg: code/modules/admin/admin_verbs.dm:144
     public datum_admin_verb_list_dna()
     {
-        name = "List DNA";
+        name = Tt.datum_admin_verb_list_dna.Text;
         description = "View DNA.";
         category = "Debug";
         permissions = 2;
@@ -539,7 +540,7 @@ public partial class datum_admin_verb_list_fingerprints
     // tg: code/modules/admin/admin_verbs.dm:148
     public datum_admin_verb_list_fingerprints()
     {
-        name = "List Fingerprints";
+        name = Tt.datum_admin_verb_list_fingerprints.Text;
         description = "View fingerprints.";
         category = "Debug";
         permissions = 2;
@@ -554,7 +555,7 @@ public partial class datum_admin_verb_ban_panel
     // tg: code/modules/admin/admin_verbs.dm:152
     public datum_admin_verb_ban_panel()
     {
-        name = "Banning Panel";
+        name = Tt.datum_admin_verb_ban_panel.Text;
         description = "Ban players here.";
         category = "Admin";
         permissions = 4;
@@ -569,7 +570,7 @@ public partial class datum_admin_verb_unban_panel
     // tg: code/modules/admin/admin_verbs.dm:156
     public datum_admin_verb_unban_panel()
     {
-        name = "Unbanning Panel";
+        name = Tt.datum_admin_verb_unban_panel.Text;
         description = "Unban players here.";
         category = "Admin";
         permissions = 4;
@@ -584,7 +585,7 @@ public partial class datum_admin_verb_game_panel
     // tg: code/modules/admin/admin_verbs.dm:160
     public datum_admin_verb_game_panel()
     {
-        name = "Game Panel";
+        name = Tt.datum_admin_verb_game_panel.Text;
         description = "Look at the state of the game.";
         category = "Admin.Game";
         permissions = 2;
@@ -599,7 +600,7 @@ public partial class datum_admin_verb_poll_panel
     // tg: code/modules/admin/admin_verbs.dm:164
     public datum_admin_verb_poll_panel()
     {
-        name = "Server Poll Management";
+        name = Tt.datum_admin_verb_poll_panel.Text;
         description = "View and manage polls.";
         category = "Admin";
         permissions = 512;
@@ -614,7 +615,7 @@ public partial class datum_admin_verb_stealth
     // tg: code/modules/admin/admin_verbs.dm:201
     public datum_admin_verb_stealth()
     {
-        name = "Stealth Mode";
+        name = Tt.datum_admin_verb_stealth.Text;
         description = "Toggle stealth.";
         category = "Admin";
         permissions = 256;
@@ -629,7 +630,7 @@ public partial class datum_admin_verb_drop_bomb
     // tg: code/modules/admin/admin_verbs.dm:247
     public datum_admin_verb_drop_bomb()
     {
-        name = "Drop Bomb";
+        name = Tt.datum_admin_verb_drop_bomb.Text;
         description = "Cause an explosion of varying strength at your location";
         category = "Admin.Fun";
         permissions = 8;
@@ -644,7 +645,7 @@ public partial class datum_admin_verb_drop_bomb_dynex
     // tg: code/modules/admin/admin_verbs.dm:285
     public datum_admin_verb_drop_bomb_dynex()
     {
-        name = "Drop DynEx Bomb";
+        name = Tt.datum_admin_verb_drop_bomb_dynex.Text;
         description = "Cause an explosion of varying strength at your location.";
         category = "Admin.Fun";
         permissions = 8;
@@ -659,7 +660,7 @@ public partial class datum_admin_verb_get_dynex_range
     // tg: code/modules/admin/admin_verbs.dm:295
     public datum_admin_verb_get_dynex_range()
     {
-        name = "Get DynEx Range";
+        name = Tt.datum_admin_verb_get_dynex_range.Text;
         description = "Get the estimated range of a bomb using explosive power.";
         category = "Debug";
         permissions = 8;
@@ -674,7 +675,7 @@ public partial class datum_admin_verb_get_dynex_power
     // tg: code/modules/admin/admin_verbs.dm:302
     public datum_admin_verb_get_dynex_power()
     {
-        name = "Get DynEx Power";
+        name = Tt.datum_admin_verb_get_dynex_power.Text;
         description = "Get the estimated required power of a bomb to reach the given range.";
         category = "Debug";
         permissions = 8;
@@ -689,7 +690,7 @@ public partial class datum_admin_verb_set_dynex_scale
     // tg: code/modules/admin/admin_verbs.dm:309
     public datum_admin_verb_set_dynex_scale()
     {
-        name = "Set DynEx Scale";
+        name = Tt.datum_admin_verb_set_dynex_scale.Text;
         description = "Set the scale multiplier on dynex explosions. Default 0.5.";
         category = "Debug";
         permissions = 8;
@@ -704,7 +705,7 @@ public partial class datum_admin_verb_atmos_control
     // tg: code/modules/admin/admin_verbs.dm:317
     public datum_admin_verb_atmos_control()
     {
-        name = "Atmos Control Panel";
+        name = Tt.datum_admin_verb_atmos_control.Text;
         description = "Open the atmospherics control panel.";
         category = "Debug";
         permissions = 48;
@@ -719,7 +720,7 @@ public partial class datum_admin_verb_reload_cards
     // tg: code/modules/admin/admin_verbs.dm:320
     public datum_admin_verb_reload_cards()
     {
-        name = "Reload Cards";
+        name = Tt.datum_admin_verb_reload_cards.Text;
         description = "Reload all TCG cards.";
         category = "Debug";
         permissions = 32;
@@ -734,7 +735,7 @@ public partial class datum_admin_verb_validate_cards
     // tg: code/modules/admin/admin_verbs.dm:326
     public datum_admin_verb_validate_cards()
     {
-        name = "Validate Cards";
+        name = Tt.datum_admin_verb_validate_cards.Text;
         description = "Validate the card settings.";
         category = "Debug";
         permissions = 32;
@@ -749,7 +750,7 @@ public partial class datum_admin_verb_test_cardpack_distribution
     // tg: code/modules/admin/admin_verbs.dm:337
     public datum_admin_verb_test_cardpack_distribution()
     {
-        name = "Test Cardpack Distribution";
+        name = Tt.datum_admin_verb_test_cardpack_distribution.Text;
         description = "Test the distribution of a card pack.";
         category = "Debug";
         permissions = 32;
@@ -764,7 +765,7 @@ public partial class datum_admin_verb_print_cards
     // tg: code/modules/admin/admin_verbs.dm:349
     public datum_admin_verb_print_cards()
     {
-        name = "Print Cards";
+        name = Tt.datum_admin_verb_print_cards.Text;
         description = "Print all cards to chat.";
         category = "Debug";
         permissions = 32;
@@ -779,7 +780,7 @@ public partial class datum_admin_verb_give_mob_action
     // tg: code/modules/admin/admin_verbs.dm:352
     public datum_admin_verb_give_mob_action()
     {
-        name = "Give Mob Action";
+        name = Tt.datum_admin_verb_give_mob_action.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -794,7 +795,7 @@ public partial class datum_admin_verb_remove_mob_action
     // tg: code/modules/admin/admin_verbs.dm:399
     public datum_admin_verb_remove_mob_action()
     {
-        name = "Remove Mob Action";
+        name = Tt.datum_admin_verb_remove_mob_action.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -809,7 +810,7 @@ public partial class datum_admin_verb_give_spell
     // tg: code/modules/admin/admin_verbs.dm:420
     public datum_admin_verb_give_spell()
     {
-        name = "Give Spell";
+        name = Tt.datum_admin_verb_give_spell.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -824,7 +825,7 @@ public partial class datum_admin_verb_remove_spell
     // tg: code/modules/admin/admin_verbs.dm:468
     public datum_admin_verb_remove_spell()
     {
-        name = "Remove Spell";
+        name = Tt.datum_admin_verb_remove_spell.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -839,7 +840,7 @@ public partial class datum_admin_verb_give_disease
     // tg: code/modules/admin/admin_verbs.dm:489
     public datum_admin_verb_give_disease()
     {
-        name = "Give Disease";
+        name = Tt.datum_admin_verb_give_disease.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -854,7 +855,7 @@ public partial class datum_admin_verb_object_say
     // tg: code/modules/admin/admin_verbs.dm:499
     public datum_admin_verb_object_say()
     {
-        name = "OSay";
+        name = Tt.datum_admin_verb_object_say.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -869,7 +870,7 @@ public partial class datum_admin_verb_build_mode_self
     // tg: code/modules/admin/admin_verbs.dm:509
     public datum_admin_verb_build_mode_self()
     {
-        name = "Toggle Build Mode Self";
+        name = Tt.datum_admin_verb_build_mode_self.Text;
         description = "Toggle build mode for yourself.";
         category = "Admin.Events";
         permissions = 1;
@@ -884,7 +885,7 @@ public partial class datum_admin_verb_check_ai_laws
     // tg: code/modules/admin/admin_verbs.dm:513
     public datum_admin_verb_check_ai_laws()
     {
-        name = "Check AI Laws";
+        name = Tt.datum_admin_verb_check_ai_laws.Text;
         description = "View the current AI laws.";
         category = "Admin.Game";
         permissions = 2;
@@ -899,7 +900,7 @@ public partial class datum_admin_verb_manage_sect
     // tg: code/modules/admin/admin_verbs.dm:516
     public datum_admin_verb_manage_sect()
     {
-        name = "Manage Religious Sect";
+        name = Tt.datum_admin_verb_manage_sect.Text;
         description = "Manages the chaplain's religion.";
         category = "Admin.Game";
         permissions = 2;
@@ -914,7 +915,7 @@ public partial class datum_admin_verb_deadmin
     // tg: code/modules/admin/admin_verbs.dm:540
     public datum_admin_verb_deadmin()
     {
-        name = "DeAdmin";
+        name = Tt.datum_admin_verb_deadmin.Text;
         description = "Shed your admin powers.";
         category = "Admin";
         permissions = 0;
@@ -929,7 +930,7 @@ public partial class datum_admin_verb_populate_world
     // tg: code/modules/admin/admin_verbs.dm:547
     public datum_admin_verb_populate_world()
     {
-        name = "Populate World";
+        name = Tt.datum_admin_verb_populate_world.Text;
         description = "Populate the world with test mobs.";
         category = "Debug";
         permissions = 32;
@@ -944,7 +945,7 @@ public partial class datum_admin_verb_toggle_ai_interact
     // tg: code/modules/admin/admin_verbs.dm:555
     public datum_admin_verb_toggle_ai_interact()
     {
-        name = "Toggle Admin AI Interact";
+        name = Tt.datum_admin_verb_toggle_ai_interact.Text;
         description = "Allows you to interact with most machines as an AI would as a ghost.";
         category = "Admin.Game";
         permissions = 2;
@@ -959,7 +960,7 @@ public partial class datum_admin_verb_debug_statpanel
     // tg: code/modules/admin/admin_verbs.dm:565
     public datum_admin_verb_debug_statpanel()
     {
-        name = "Debug Stat Panel";
+        name = Tt.datum_admin_verb_debug_statpanel.Text;
         description = "Toggles local debug of the stat panel";
         category = "Debug";
         permissions = 32;
@@ -974,7 +975,7 @@ public partial class datum_admin_verb_display_sendmaps : datum_admin_verb
     // tg: code/modules/admin/admin_verbs.dm:568
     public datum_admin_verb_display_sendmaps()
     {
-        name = "Send Maps Profile";
+        name = Tt.datum_admin_verb_display_sendmaps.Text;
         description = "View the profile.";
         category = "Debug";
         permissions = 32;
@@ -989,7 +990,7 @@ public partial class datum_admin_verb_spawn_debug_full_crew
     // tg: code/modules/admin/admin_verbs.dm:571
     public datum_admin_verb_spawn_debug_full_crew()
     {
-        name = "Spawn Debug Full Crew";
+        name = Tt.datum_admin_verb_spawn_debug_full_crew.Text;
         description = "Creates a full crew for the station, flling datacore and assigning minds and jobs.";
         category = "Debug";
         permissions = 32;
@@ -1004,7 +1005,7 @@ public partial class datum_admin_verb_debug_spell_requirements
     // tg: code/modules/admin/admin_verbs.dm:632
     public datum_admin_verb_debug_spell_requirements()
     {
-        name = "Debug Spell Requirements";
+        name = Tt.datum_admin_verb_debug_spell_requirements.Text;
         description = "View all spells and their requirements.";
         category = "Debug";
         permissions = 32;
@@ -1019,7 +1020,7 @@ public partial class datum_admin_verb_load_lazy_template
     // tg: code/modules/admin/admin_verbs.dm:664
     public datum_admin_verb_load_lazy_template()
     {
-        name = "Load/Jump Lazy Template";
+        name = Tt.datum_admin_verb_load_lazy_template.Text;
         description = "Loads a lazy template and/or jumps to it.";
         category = "Admin.Events";
         permissions = 2;
@@ -1034,7 +1035,7 @@ public partial class datum_admin_verb_library_control
     // tg: code/modules/admin/admin_verbs.dm:694
     public datum_admin_verb_library_control()
     {
-        name = "Library Management";
+        name = Tt.datum_admin_verb_library_control.Text;
         description = "List and manage the Library.";
         category = "Admin";
         permissions = 4;
@@ -1049,7 +1050,7 @@ public partial class datum_admin_verb_create_mob_worm
     // tg: code/modules/admin/admin_verbs.dm:700
     public datum_admin_verb_create_mob_worm()
     {
-        name = "Create Mob Worm";
+        name = Tt.datum_admin_verb_create_mob_worm.Text;
         description = "Attach a linked list of mobs to your marked mob.";
         category = "Admin.Fun";
         permissions = 8;
@@ -1064,7 +1065,7 @@ public partial class datum_admin_verb_give_ai_controller
     // tg: code/modules/admin/admin_verbs.dm:737
     public datum_admin_verb_give_ai_controller()
     {
-        name = "Give AI Controller";
+        name = Tt.datum_admin_verb_give_ai_controller.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -1079,7 +1080,7 @@ public partial class datum_admin_verb_clear_legacy_asset_cache : datum_admin_ver
     // tg: code/modules/admin/admin_verbs.dm:753
     public datum_admin_verb_clear_legacy_asset_cache()
     {
-        name = "Clear Legacy Asset Cache";
+        name = Tt.datum_admin_verb_clear_legacy_asset_cache.Text;
         description = "Clears the legacy asset cache, regenerating it immediately (may cause lag).";
         category = "Debug";
         permissions = 32;
@@ -1094,7 +1095,7 @@ public partial class datum_admin_verb_clear_smart_asset_cache : datum_admin_verb
     // tg: code/modules/admin/admin_verbs.dm:766
     public datum_admin_verb_clear_smart_asset_cache()
     {
-        name = "Clear Smart Asset Cache";
+        name = Tt.datum_admin_verb_clear_smart_asset_cache.Text;
         description = "Clear the smart asset cache, causing it to regenerate next round.";
         category = "Debug";
         permissions = 32;
@@ -1109,7 +1110,7 @@ public partial class datum_admin_verb_open_event_logger
     // tg: code/modules/admin/admin_verbs.dm:776
     public datum_admin_verb_open_event_logger()
     {
-        name = "Open Event Logger";
+        name = Tt.datum_admin_verb_open_event_logger.Text;
         description = "Open the event logger interface.";
         category = "Debug";
         permissions = 32;
@@ -1124,7 +1125,7 @@ public partial class datum_admin_verb_view_behavior_tree
     // tg: code/modules/admin/admin_verbs.dm:779
     public datum_admin_verb_view_behavior_tree()
     {
-        name = "View Behavior Tree";
+        name = Tt.datum_admin_verb_view_behavior_tree.Text;
         description = "Inspect the AI behavior tree of a mob.";
         category = "Debug";
         permissions = 32;
@@ -1139,7 +1140,7 @@ public partial class datum_admin_verb_new_blackmarket_item
     // tg: code/modules/admin/admin_verbs.dm:782
     public datum_admin_verb_new_blackmarket_item()
     {
-        name = "Create Black Market Item";
+        name = Tt.datum_admin_verb_new_blackmarket_item.Text;
         description = "Add an item to the black market for purchase.";
         category = "Admin.Events";
         permissions = 1;
@@ -1154,7 +1155,7 @@ public partial class datum_admin_verb_force_event
     // tg: code/modules/admin/force_event.dm:2
     public datum_admin_verb_force_event()
     {
-        name = "Trigger Event";
+        name = Tt.datum_admin_verb_force_event.Text;
         description = "Forces an event to occur.";
         category = "Admin.Events";
         permissions = 8;
@@ -1169,7 +1170,7 @@ public partial class datum_admin_verb_known_alts_panel
     // tg: code/modules/admin/known_alts.dm:184
     public datum_admin_verb_known_alts_panel()
     {
-        name = "Known Alts Panel";
+        name = Tt.datum_admin_verb_known_alts_panel.Text;
         description = "View a panel of known alts.";
         category = "Admin";
         permissions = 2;
@@ -1184,7 +1185,7 @@ public partial class datum_admin_verb_outfit_manager
     // tg: code/modules/admin/outfit_manager.dm:1
     public datum_admin_verb_outfit_manager()
     {
-        name = "Outfit Manager";
+        name = Tt.datum_admin_verb_outfit_manager.Text;
         description = "View and edit outfits.";
         category = "Debug";
         permissions = 34;
@@ -1199,7 +1200,7 @@ public partial class datum_admin_verb_painting_manager
     // tg: code/modules/admin/painting_manager.dm:1
     public datum_admin_verb_painting_manager()
     {
-        name = "Paintings Manager";
+        name = Tt.datum_admin_verb_painting_manager.Text;
         description = "View and redact paintings.";
         category = "Admin";
         permissions = 2;
@@ -1214,7 +1215,7 @@ public partial class datum_admin_verb_edit_admin_permissions
     // tg: code/modules/admin/permissionedit.dm:2
     public datum_admin_verb_edit_admin_permissions()
     {
-        name = "Permissions Panel";
+        name = Tt.datum_admin_verb_edit_admin_permissions.Text;
         description = "Edit admin permissions.";
         category = "Admin";
         permissions = 128;
@@ -1229,7 +1230,7 @@ public partial class datum_admin_verb_panel_sticky_ban
     // tg: code/modules/admin/stickyban.dm:484
     public datum_admin_verb_panel_sticky_ban()
     {
-        name = "Sticky Ban Panel";
+        name = Tt.datum_admin_verb_panel_sticky_ban.Text;
         description = "List and manage sticky bans.";
         category = "Admin";
         permissions = 4;
@@ -1244,7 +1245,7 @@ public partial class datum_admin_verb_display_tags
     // tg: code/modules/admin/tag.dm:55
     public datum_admin_verb_display_tags()
     {
-        name = "View Tags";
+        name = Tt.datum_admin_verb_display_tags.Text;
         description = "Display all of the tagged datums.";
         category = "Admin.Game";
         permissions = 2;
@@ -1259,7 +1260,7 @@ public partial class datum_admin_verb_trophy_manager
     // tg: code/modules/admin/trophy_manager.dm:1
     public datum_admin_verb_trophy_manager()
     {
-        name = "Trophy Manager";
+        name = Tt.datum_admin_verb_trophy_manager.Text;
         description = "View all trophies.";
         category = "Admin";
         permissions = 2;
@@ -1274,7 +1275,7 @@ public partial class datum_admin_verb_whitelist_player
     // tg: code/modules/admin/whitelist.dm:22
     public datum_admin_verb_whitelist_player()
     {
-        name = "Whitelist CKey";
+        name = Tt.datum_admin_verb_whitelist_player.Text;
         description = "Adds a ckey to the Whitelist file.";
         category = "Admin";
         permissions = 4;
@@ -1289,7 +1290,7 @@ public partial class datum_admin_verb_advanced_proc_call
     // tg: code/modules/admin/callproc/callproc.dm:95
     public datum_admin_verb_advanced_proc_call()
     {
-        name = "Advanced ProcCall";
+        name = Tt.datum_admin_verb_advanced_proc_call.Text;
         description = "Call a proc on any datum in the server.";
         category = "Debug";
         permissions = 32;
@@ -1304,7 +1305,7 @@ public partial class datum_admin_verb_call_proc_datum
     // tg: code/modules/admin/callproc/callproc.dm:233
     public datum_admin_verb_call_proc_datum()
     {
-        name = "Atom ProcCall";
+        name = Tt.datum_admin_verb_call_proc_datum.Text;
         description = "";
         category = null;
         permissions = 32;
@@ -1319,7 +1320,7 @@ public partial class datum_admin_verb_show_tip
     // tg: code/modules/admin/verbs/admin.dm:1
     public datum_admin_verb_show_tip()
     {
-        name = "Show Tip";
+        name = Tt.datum_admin_verb_show_tip.Text;
         description = "Sends a tip to all players.";
         category = "Admin";
         permissions = 2;
@@ -1334,7 +1335,7 @@ public partial class datum_admin_verb_announce
     // tg: code/modules/admin/verbs/admin.dm:19
     public datum_admin_verb_announce()
     {
-        name = "Announce";
+        name = Tt.datum_admin_verb_announce.Text;
         description = "Announce your desires to the world.";
         category = "Admin";
         permissions = 2;
@@ -1349,7 +1350,7 @@ public partial class datum_admin_verb_unprison
     // tg: code/modules/admin/verbs/admin.dm:30
     public datum_admin_verb_unprison()
     {
-        name = "UnPrison";
+        name = Tt.datum_admin_verb_unprison.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1364,7 +1365,7 @@ public partial class datum_admin_verb_cmd_admin_check_player_exp
     // tg: code/modules/admin/verbs/admin.dm:41
     public datum_admin_verb_cmd_admin_check_player_exp()
     {
-        name = "Player Playtime";
+        name = Tt.datum_admin_verb_cmd_admin_check_player_exp.Text;
         description = "View player playtime.";
         category = "Admin";
         permissions = 2;
@@ -1379,7 +1380,7 @@ public partial class datum_admin_verb_drop_everything
     // tg: code/modules/admin/verbs/admin.dm:153
     public datum_admin_verb_drop_everything()
     {
-        name = "Drop Everything";
+        name = Tt.datum_admin_verb_drop_everything.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1394,7 +1395,7 @@ public partial class datum_admin_verb_access_news_network
     // tg: code/modules/admin/verbs/admin_newscaster.dm:1
     public datum_admin_verb_access_news_network()
     {
-        name = "Access Newscaster Network";
+        name = Tt.datum_admin_verb_access_news_network.Text;
         description = "Allows you to view, add, and edit news feeds.";
         category = "Admin.Events";
         permissions = 2;
@@ -1409,7 +1410,7 @@ public partial class datum_admin_verb_cmd_admin_subtle_message
     // tg: code/modules/admin/verbs/adminevents.dm:3
     public datum_admin_verb_cmd_admin_subtle_message()
     {
-        name = "Subtle Message";
+        name = Tt.datum_admin_verb_cmd_admin_subtle_message.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1424,7 +1425,7 @@ public partial class datum_admin_verb_cmd_admin_headset_message
     // tg: code/modules/admin/verbs/adminevents.dm:23
     public datum_admin_verb_cmd_admin_headset_message()
     {
-        name = "Headset Message";
+        name = Tt.datum_admin_verb_cmd_admin_headset_message.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1439,7 +1440,7 @@ public partial class datum_admin_verb_cmd_admin_world_narrate
     // tg: code/modules/admin/verbs/adminevents.dm:69
     public datum_admin_verb_cmd_admin_world_narrate()
     {
-        name = "Global Narrate";
+        name = Tt.datum_admin_verb_cmd_admin_world_narrate.Text;
         description = "Send a direct narration to all connected players.";
         category = "Admin.Events";
         permissions = 2;
@@ -1454,7 +1455,7 @@ public partial class datum_admin_verb_cmd_admin_local_narrate
     // tg: code/modules/admin/verbs/adminevents.dm:79
     public datum_admin_verb_cmd_admin_local_narrate()
     {
-        name = "Local Narrate";
+        name = Tt.datum_admin_verb_cmd_admin_local_narrate.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1469,7 +1470,7 @@ public partial class datum_admin_verb_cmd_admin_direct_narrate
     // tg: code/modules/admin/verbs/adminevents.dm:95
     public datum_admin_verb_cmd_admin_direct_narrate()
     {
-        name = "Direct Narrate";
+        name = Tt.datum_admin_verb_cmd_admin_direct_narrate.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1484,7 +1485,7 @@ public partial class datum_admin_verb_cmd_admin_add_freeform_ai_law
     // tg: code/modules/admin/verbs/adminevents.dm:111
     public datum_admin_verb_cmd_admin_add_freeform_ai_law()
     {
-        name = "Add Custom AI Law";
+        name = Tt.datum_admin_verb_cmd_admin_add_freeform_ai_law.Text;
         description = "Add a custom law to the Silicons.";
         category = "Admin.Events";
         permissions = 2;
@@ -1499,7 +1500,7 @@ public partial class datum_admin_verb_toggle_nuke
     // tg: code/modules/admin/verbs/adminevents.dm:133
     public datum_admin_verb_toggle_nuke()
     {
-        name = "Toggle Nuke";
+        name = Tt.datum_admin_verb_toggle_nuke.Text;
         description = "Arm or disarm a nuke.";
         category = "Admin.Events";
         permissions = 34;
@@ -1514,7 +1515,7 @@ public partial class datum_admin_verb_change_sec_level
     // tg: code/modules/admin/verbs/adminevents.dm:152
     public datum_admin_verb_change_sec_level()
     {
-        name = "Set Security Level";
+        name = Tt.datum_admin_verb_change_sec_level.Text;
         description = "Changes the security level. Announcement effects only.";
         category = "Admin.Events";
         permissions = 2;
@@ -1529,7 +1530,7 @@ public partial class datum_admin_verb_command_report_footnote
     // tg: code/modules/admin/verbs/adminevents.dm:164
     public datum_admin_verb_command_report_footnote()
     {
-        name = "Command Report Footnote";
+        name = Tt.datum_admin_verb_command_report_footnote.Text;
         description = "Adds a footnote to the roundstart command report.";
         category = "Admin.Events";
         permissions = 2;
@@ -1544,7 +1545,7 @@ public partial class datum_admin_verb_command_report_content
     // tg: code/modules/admin/verbs/adminevents.dm:196
     public datum_admin_verb_command_report_content()
     {
-        name = "Command Report Content";
+        name = Tt.datum_admin_verb_command_report_content.Text;
         description = "Sets the main content of the roundstart command report.";
         category = "Admin.Events";
         permissions = 8;
@@ -1559,7 +1560,7 @@ public partial class datum_admin_verb_delay_command_report
     // tg: code/modules/admin/verbs/adminevents.dm:206
     public datum_admin_verb_delay_command_report()
     {
-        name = "Delay Command Report";
+        name = Tt.datum_admin_verb_delay_command_report.Text;
         description = "Prevents the roundstart command report from being sent; or forces it to send it delayed.";
         category = "Admin.Events";
         permissions = 8;
@@ -1574,7 +1575,7 @@ public partial class datum_admin_verb_admin_explosion
     // tg: code/modules/admin/verbs/adminfun.dm:1
     public datum_admin_verb_admin_explosion()
     {
-        name = "Explosion";
+        name = Tt.datum_admin_verb_admin_explosion.Text;
         description = "";
         category = null;
         permissions = 10;
@@ -1589,7 +1590,7 @@ public partial class datum_admin_verb_admin_emp
     // tg: code/modules/admin/verbs/adminfun.dm:29
     public datum_admin_verb_admin_emp()
     {
-        name = "EM Pulse";
+        name = Tt.datum_admin_verb_admin_emp.Text;
         description = "";
         category = null;
         permissions = 10;
@@ -1604,7 +1605,7 @@ public partial class datum_admin_verb_gib_them
     // tg: code/modules/admin/verbs/adminfun.dm:44
     public datum_admin_verb_gib_them()
     {
-        name = "Gib";
+        name = Tt.datum_admin_verb_gib_them.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1619,7 +1620,7 @@ public partial class datum_admin_verb_gib_self
     // tg: code/modules/admin/verbs/adminfun.dm:70
     public datum_admin_verb_gib_self()
     {
-        name = "Gibself";
+        name = Tt.datum_admin_verb_gib_self.Text;
         description = "Give yourself the same treatment you give others.";
         category = "Admin.Fun";
         permissions = 2;
@@ -1634,7 +1635,7 @@ public partial class datum_admin_verb_dust_self
     // tg: code/modules/admin/verbs/adminfun.dm:82
     public datum_admin_verb_dust_self()
     {
-        name = "Dustself";
+        name = Tt.datum_admin_verb_dust_self.Text;
         description = "Give yourself the same treatment you give others.";
         category = "Admin.Fun";
         permissions = 2;
@@ -1649,7 +1650,7 @@ public partial class datum_admin_verb_everyone_random
     // tg: code/modules/admin/verbs/adminfun.dm:94
     public datum_admin_verb_everyone_random()
     {
-        name = "Make Everyone Random";
+        name = Tt.datum_admin_verb_everyone_random.Text;
         description = "Make everyone have a random appearance.";
         category = "Admin.Fun";
         permissions = 16;
@@ -1664,7 +1665,7 @@ public partial class datum_admin_verb_mass_zombie_infection
     // tg: code/modules/admin/verbs/adminfun.dm:121
     public datum_admin_verb_mass_zombie_infection()
     {
-        name = "Mass Zombie Infection";
+        name = Tt.datum_admin_verb_mass_zombie_infection.Text;
         description = "Infects all humans with a latent organ that will zombify them on death.";
         category = "Admin.Fun";
         permissions = 2;
@@ -1679,7 +1680,7 @@ public partial class datum_admin_verb_mass_zombie_cure
     // tg: code/modules/admin/verbs/adminfun.dm:134
     public datum_admin_verb_mass_zombie_cure()
     {
-        name = "Mass Zombie Cure";
+        name = Tt.datum_admin_verb_mass_zombie_cure.Text;
         description = "Removes the zombie infection from all humans, returning them to normal.";
         category = "Admin.Fun";
         permissions = 2;
@@ -1694,7 +1695,7 @@ public partial class datum_admin_verb_polymorph_all
     // tg: code/modules/admin/verbs/adminfun.dm:146
     public datum_admin_verb_polymorph_all()
     {
-        name = "Polymorph All";
+        name = Tt.datum_admin_verb_polymorph_all.Text;
         description = "Applies the effects of the bolt of change to every single mob.";
         category = "Admin.Fun";
         permissions = 2;
@@ -1709,7 +1710,7 @@ public partial class datum_admin_verb_mass_modify_traits
     // tg: code/modules/admin/verbs/adminfun.dm:172
     public datum_admin_verb_mass_modify_traits()
     {
-        name = "Mass Modify Traits";
+        name = Tt.datum_admin_verb_mass_modify_traits.Text;
         description = "Adds or removes a trait from every mob.";
         category = "Admin.Fun";
         permissions = 8;
@@ -1724,7 +1725,7 @@ public partial class datum_admin_verb_admin_smite
     // tg: code/modules/admin/verbs/adminfun.dm:261
     public datum_admin_verb_admin_smite()
     {
-        name = "Smite";
+        name = Tt.datum_admin_verb_admin_smite.Text;
         description = "Smite a player with divine power.";
         category = "Admin.Fun";
         permissions = 10;
@@ -1739,7 +1740,7 @@ public partial class datum_admin_verb_cmd_player_panel
     // tg: code/modules/admin/verbs/admingame.dm:1
     public datum_admin_verb_cmd_player_panel()
     {
-        name = "Player Panel";
+        name = Tt.datum_admin_verb_cmd_player_panel.Text;
         description = "See all players and their Player Panel.";
         category = "Admin.Game";
         permissions = 2;
@@ -1754,7 +1755,7 @@ public partial class datum_admin_verb_show_player_panel
     // tg: code/modules/admin/verbs/admingame.dm:4
     public datum_admin_verb_show_player_panel()
     {
-        name = "Show Player Panel";
+        name = Tt.datum_admin_verb_show_player_panel.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1769,7 +1770,7 @@ public partial class datum_admin_verb_show_occupants_player_panel
     // tg: code/modules/admin/verbs/admingame.dm:155
     public datum_admin_verb_show_occupants_player_panel()
     {
-        name = "Show Occupants PP";
+        name = Tt.datum_admin_verb_show_occupants_player_panel.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1784,7 +1785,7 @@ public partial class datum_admin_verb_respawn_character
     // tg: code/modules/admin/verbs/admingame.dm:249
     public datum_admin_verb_respawn_character()
     {
-        name = "Respawn Character";
+        name = Tt.datum_admin_verb_respawn_character.Text;
         description = "Respawn a player that has been round removed in some manner. They must be a ghost.";
         category = "Admin.Game";
         permissions = 2;
@@ -1799,7 +1800,7 @@ public partial class datum_admin_verb_manage_job_slots
     // tg: code/modules/admin/verbs/admingame.dm:351
     public datum_admin_verb_manage_job_slots()
     {
-        name = "Manage Job Slots";
+        name = Tt.datum_admin_verb_manage_job_slots.Text;
         description = "Manage the number of available job slots.";
         category = "Admin.Game";
         permissions = 2;
@@ -1814,7 +1815,7 @@ public partial class datum_admin_verb_toggle_view_range : datum_admin_verb
     // tg: code/modules/admin/verbs/admingame.dm:395
     public datum_admin_verb_toggle_view_range()
     {
-        name = "Change View Range";
+        name = Tt.datum_admin_verb_toggle_view_range.Text;
         description = "Switch between 1x and custom views.";
         category = "Admin.Game";
         permissions = 2;
@@ -1829,7 +1830,7 @@ public partial class datum_admin_verb_combo_hud
     // tg: code/modules/admin/verbs/admingame.dm:404
     public datum_admin_verb_combo_hud()
     {
-        name = "Toggle Combo HUD";
+        name = Tt.datum_admin_verb_combo_hud.Text;
         description = "Toggles the Admin Combo HUD.";
         category = "Admin.Game";
         permissions = 2;
@@ -1844,7 +1845,7 @@ public partial class datum_admin_verb_show_traitor_panel
     // tg: code/modules/admin/verbs/admingame.dm:450
     public datum_admin_verb_show_traitor_panel()
     {
-        name = "Show Traitor Panel";
+        name = Tt.datum_admin_verb_show_traitor_panel.Text;
         description = "Edit mobs's memory and role";
         category = "Admin.Game";
         permissions = 2;
@@ -1859,7 +1860,7 @@ public partial class datum_admin_verb_show_skill_panel
     // tg: code/modules/admin/verbs/admingame.dm:462
     public datum_admin_verb_show_skill_panel()
     {
-        name = "Show Skill Panel";
+        name = Tt.datum_admin_verb_show_skill_panel.Text;
         description = "Edit mobs's experience and skill levels";
         category = "Admin.Game";
         permissions = 2;
@@ -1874,7 +1875,7 @@ public partial class datum_admin_verb_lag_switch_panel
     // tg: code/modules/admin/verbs/admingame.dm:473
     public datum_admin_verb_lag_switch_panel()
     {
-        name = "Show Lag Switches";
+        name = Tt.datum_admin_verb_lag_switch_panel.Text;
         description = "Display the controls for drastic lag mitigation.";
         category = "Admin.Game";
         permissions = 2;
@@ -1889,7 +1890,7 @@ public partial class datum_admin_verb_spawn_panel
     // tg: code/modules/admin/verbs/admingame.dm:497
     public datum_admin_verb_spawn_panel()
     {
-        name = "Spawn Panel";
+        name = Tt.datum_admin_verb_spawn_panel.Text;
         description = "Spawn Panel (TGUI).";
         category = "Admin.Game";
         permissions = 4096;
@@ -1904,7 +1905,7 @@ public partial class datum_admin_verb_jump_to_area
     // tg: code/modules/admin/verbs/adminjump.dm:1
     public datum_admin_verb_jump_to_area()
     {
-        name = "Jump To Area";
+        name = Tt.datum_admin_verb_jump_to_area.Text;
         description = "Jumps to the specified area.";
         category = "Admin.Game";
         permissions = 2;
@@ -1919,7 +1920,7 @@ public partial class datum_admin_verb_jump_to_turf
     // tg: code/modules/admin/verbs/adminjump.dm:21
     public datum_admin_verb_jump_to_turf()
     {
-        name = "Jump To Turf";
+        name = Tt.datum_admin_verb_jump_to_turf.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1934,7 +1935,7 @@ public partial class datum_admin_verb_jump_to_mob
     // tg: code/modules/admin/verbs/adminjump.dm:28
     public datum_admin_verb_jump_to_mob()
     {
-        name = "Jump To Mob";
+        name = Tt.datum_admin_verb_jump_to_mob.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -1949,7 +1950,7 @@ public partial class datum_admin_verb_jump_to_coord
     // tg: code/modules/admin/verbs/adminjump.dm:35
     public datum_admin_verb_jump_to_coord()
     {
-        name = "Jump To Coordinate";
+        name = Tt.datum_admin_verb_jump_to_coord.Text;
         description = "Jump to a specific coordinate in the game world.";
         category = "Admin.Game";
         permissions = 2;
@@ -1964,7 +1965,7 @@ public partial class datum_admin_verb_jump_to_key
     // tg: code/modules/admin/verbs/adminjump.dm:48
     public datum_admin_verb_jump_to_key()
     {
-        name = "Jump To Key";
+        name = Tt.datum_admin_verb_jump_to_key.Text;
         description = "Jump to a specific player.";
         category = "Admin.Game";
         permissions = 2;
@@ -1979,7 +1980,7 @@ public partial class datum_admin_verb_jump_to_ghost
     // tg: code/modules/admin/verbs/adminjump.dm:65
     public datum_admin_verb_jump_to_ghost()
     {
-        name = "Jump To Ghost";
+        name = Tt.datum_admin_verb_jump_to_ghost.Text;
         description = "Jump your body to your Aghost.";
         category = "Admin.Game";
         permissions = 2;
@@ -1994,7 +1995,7 @@ public partial class datum_admin_verb_get_mob
     // tg: code/modules/admin/verbs/adminjump.dm:80
     public datum_admin_verb_get_mob()
     {
-        name = "Get Mob";
+        name = Tt.datum_admin_verb_get_mob.Text;
         description = "Teleport a mob to your location.";
         category = "Admin.Game";
         permissions = 2;
@@ -2009,7 +2010,7 @@ public partial class datum_admin_verb_get_key
     // tg: code/modules/admin/verbs/adminjump.dm:103
     public datum_admin_verb_get_key()
     {
-        name = "Get Key";
+        name = Tt.datum_admin_verb_get_key.Text;
         description = "Teleport the player with the provided key to you.";
         category = "Admin.Game";
         permissions = 2;
@@ -2024,7 +2025,7 @@ public partial class datum_admin_verb_send_mob
     // tg: code/modules/admin/verbs/adminjump.dm:122
     public datum_admin_verb_send_mob()
     {
-        name = "Send Mob";
+        name = Tt.datum_admin_verb_send_mob.Text;
         description = "Teleport the specified mob to an area of your choosing.";
         category = "Admin.Game";
         permissions = 2;
@@ -2039,7 +2040,7 @@ public partial class datum_admin_verb_cmd_admin_pm_context
     // tg: code/modules/admin/verbs/adminpm.dm:16
     public datum_admin_verb_cmd_admin_pm_context()
     {
-        name = "Admin PM Mob";
+        name = Tt.datum_admin_verb_cmd_admin_pm_context.Text;
         description = "";
         category = null;
         permissions = 0;
@@ -2054,7 +2055,7 @@ public partial class datum_admin_verb_cmd_admin_pm_panel
     // tg: code/modules/admin/verbs/adminpm.dm:29
     public datum_admin_verb_cmd_admin_pm_panel()
     {
-        name = "Admin PM";
+        name = Tt.datum_admin_verb_cmd_admin_pm_panel.Text;
         description = "Show a list of clients to PM";
         category = "Admin";
         permissions = 0;
@@ -2069,7 +2070,7 @@ public partial class datum_admin_verb_cmd_admin_say
     // tg: code/modules/admin/verbs/adminsay.dm:1
     public datum_admin_verb_cmd_admin_say()
     {
-        name = "ASay";
+        name = Tt.datum_admin_verb_cmd_admin_say.Text;
         description = "Send a message to other admins";
         category = "Admin";
         permissions = 0;
@@ -2084,7 +2085,7 @@ public partial class datum_admin_verb_change_shuttle_events
     // tg: code/modules/admin/verbs/adminshuttle.dm:1
     public datum_admin_verb_change_shuttle_events()
     {
-        name = "Change Shuttle Events";
+        name = Tt.datum_admin_verb_change_shuttle_events.Text;
         description = "Change the events on a shuttle.";
         category = "Admin.Shuttle";
         permissions = 10;
@@ -2099,7 +2100,7 @@ public partial class datum_admin_verb_call_shuttle
     // tg: code/modules/admin/verbs/adminshuttle.dm:33
     public datum_admin_verb_call_shuttle()
     {
-        name = "Call Shuttle";
+        name = Tt.datum_admin_verb_call_shuttle.Text;
         description = "Force a shuttle call with additional modifiers.";
         category = "Admin.Shuttle";
         permissions = 2;
@@ -2114,7 +2115,7 @@ public partial class datum_admin_verb_cancel_shuttle
     // tg: code/modules/admin/verbs/adminshuttle.dm:50
     public datum_admin_verb_cancel_shuttle()
     {
-        name = "Cancel Shuttle";
+        name = Tt.datum_admin_verb_cancel_shuttle.Text;
         description = "Recall the shuttle, regardless of circumstances.";
         category = "Admin.Shuttle";
         permissions = 2;
@@ -2129,7 +2130,7 @@ public partial class datum_admin_verb_disable_shuttle
     // tg: code/modules/admin/verbs/adminshuttle.dm:64
     public datum_admin_verb_disable_shuttle()
     {
-        name = "Disable Shuttle";
+        name = Tt.datum_admin_verb_disable_shuttle.Text;
         description = "Those fuckers aren't getting out.";
         category = "Admin.Shuttle";
         permissions = 2;
@@ -2144,7 +2145,7 @@ public partial class datum_admin_verb_enable_shuttle
     // tg: code/modules/admin/verbs/adminshuttle.dm:87
     public datum_admin_verb_enable_shuttle()
     {
-        name = "Enable Shuttle";
+        name = Tt.datum_admin_verb_enable_shuttle.Text;
         description = "Those fuckers ARE getting out.";
         category = "Admin.Shuttle";
         permissions = 2;
@@ -2159,7 +2160,7 @@ public partial class datum_admin_verb_hostile_environment
     // tg: code/modules/admin/verbs/adminshuttle.dm:113
     public datum_admin_verb_hostile_environment()
     {
-        name = "Hostile Environment";
+        name = Tt.datum_admin_verb_hostile_environment.Text;
         description = "Disable the shuttle, naturally.";
         category = "Admin.Shuttle";
         permissions = 2;
@@ -2174,7 +2175,7 @@ public partial class datum_admin_verb_shuttle_panel
     // tg: code/modules/admin/verbs/adminshuttle.dm:132
     public datum_admin_verb_shuttle_panel()
     {
-        name = "Shuttle Manipulator";
+        name = Tt.datum_admin_verb_shuttle_panel.Text;
         description = "Opens the shuttle manipulator UI.";
         category = "Admin.Shuttle";
         permissions = 2;
@@ -2189,7 +2190,7 @@ public partial class datum_admin_verb_run_weather
     // tg: code/modules/admin/verbs/adminweather.dm:1
     public datum_admin_verb_run_weather()
     {
-        name = "Run Weather";
+        name = Tt.datum_admin_verb_run_weather.Text;
         description = "Triggers specific weather on the z-level you choose.";
         category = "Admin.Events";
         permissions = 10;
@@ -2204,7 +2205,7 @@ public partial class datum_admin_verb_stop_weather
     // tg: code/modules/admin/verbs/adminweather.dm:87
     public datum_admin_verb_stop_weather()
     {
-        name = "Stop All Active Weather";
+        name = Tt.datum_admin_verb_stop_weather.Text;
         description = "Stop all currently active weather.";
         category = "Admin.Events";
         permissions = 34;
@@ -2220,7 +2221,7 @@ public partial class datum_admin_verb_atmos_debug
     public datum_admin_verb_atmos_debug()
     {
         visibility_flag = "Map-Debug";
-        name = "Check Plumbing";
+        name = Tt.datum_admin_verb_atmos_debug.Text;
         description = "Verifies the integrity of the plumbing network.";
         category = "Mapping";
         permissions = 32;
@@ -2236,7 +2237,7 @@ public partial class datum_admin_verb_power_debug
     public datum_admin_verb_power_debug()
     {
         visibility_flag = "Map-Debug";
-        name = "Check Power";
+        name = Tt.datum_admin_verb_power_debug.Text;
         description = "Verifies the integrity of the power network.";
         category = "Mapping";
         permissions = 32;
@@ -2251,7 +2252,7 @@ public partial class datum_admin_verb_beaker_panel
     // tg: code/modules/admin/verbs/beakerpanel.dm:91
     public datum_admin_verb_beaker_panel()
     {
-        name = "Spawn Reagent Container";
+        name = Tt.datum_admin_verb_beaker_panel.Text;
         description = "Spawn a reagent container.";
         category = "Admin.Events";
         permissions = 4096;
@@ -2266,7 +2267,7 @@ public partial class datum_admin_verb_borg_panel
     // tg: code/modules/admin/verbs/borgpanel.dm:1
     public datum_admin_verb_borg_panel()
     {
-        name = "Show Borg Panel";
+        name = Tt.datum_admin_verb_borg_panel.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -2281,7 +2282,7 @@ public partial class datum_admin_verb_cinematic
     // tg: code/modules/admin/verbs/cinematic.dm:1
     public datum_admin_verb_cinematic()
     {
-        name = "Cinematic";
+        name = Tt.datum_admin_verb_cinematic.Text;
         description = "Show a cinematic to all players.";
         category = "Admin.Fun";
         permissions = 8;
@@ -2296,7 +2297,7 @@ public partial class datum_admin_verb_change_command_name
     // tg: code/modules/admin/verbs/commandreport.dm:11
     public datum_admin_verb_change_command_name()
     {
-        name = "Change Command Name";
+        name = Tt.datum_admin_verb_change_command_name.Text;
         description = "Change the name of Central Command.";
         category = "Admin.Events";
         permissions = 2;
@@ -2311,7 +2312,7 @@ public partial class datum_admin_verb_create_command_report
     // tg: code/modules/admin/verbs/commandreport.dm:20
     public datum_admin_verb_create_command_report()
     {
-        name = "Create Command Report";
+        name = Tt.datum_admin_verb_create_command_report.Text;
         description = "Create a command report to be sent to the station.";
         category = "Admin.Events";
         permissions = 2;
@@ -2326,7 +2327,7 @@ public partial class datum_admin_verb_generate_job_config : datum_admin_verb
     // tg: code/modules/admin/verbs/config_helpers.dm:3
     public datum_admin_verb_generate_job_config()
     {
-        name = "Generate Job Configuration";
+        name = Tt.datum_admin_verb_generate_job_config.Text;
         description = "Generate a job configuration (jobconfig.toml) file for the server. If TOML file already exists, will re-generate it based off the already existing config values. Will migrate from the old jobs.txt format if necessary.";
         category = "Server";
         permissions = 16;
@@ -2341,7 +2342,7 @@ public partial class datum_admin_verb_dsay
     // tg: code/modules/admin/verbs/deadsay.dm:2
     public datum_admin_verb_dsay()
     {
-        name = "DSay";
+        name = Tt.datum_admin_verb_dsay.Text;
         description = "Speak to the dead.";
         category = "Admin.Game";
         permissions = 0;
@@ -2356,7 +2357,7 @@ public partial class datum_admin_verb_toggle_game_debug
     // tg: code/modules/admin/verbs/debug.dm:1
     public datum_admin_verb_toggle_game_debug()
     {
-        name = "Debug-Game";
+        name = Tt.datum_admin_verb_toggle_game_debug.Text;
         description = "Toggles game debugging.";
         category = "Debug";
         permissions = 32;
@@ -2372,7 +2373,7 @@ public partial class datum_admin_verb_air_status
     public datum_admin_verb_air_status()
     {
         visibility_flag = "Map-Debug";
-        name = "Air Status In Location";
+        name = Tt.datum_admin_verb_air_status.Text;
         description = "Gets the air status for your current turf.";
         category = "Debug";
         permissions = 32;
@@ -2387,7 +2388,7 @@ public partial class datum_admin_verb_cmd_admin_robotize
     // tg: code/modules/admin/verbs/debug.dm:16
     public datum_admin_verb_cmd_admin_robotize()
     {
-        name = "Make Cyborg";
+        name = Tt.datum_admin_verb_cmd_admin_robotize.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -2402,7 +2403,7 @@ public partial class datum_admin_verb_cmd_del_all
     // tg: code/modules/admin/verbs/debug.dm:41
     public datum_admin_verb_cmd_del_all()
     {
-        name = "Del-All";
+        name = Tt.datum_admin_verb_cmd_del_all.Text;
         description = "Delete all datums with the specified type.";
         category = "Debug";
         permissions = 4128;
@@ -2417,7 +2418,7 @@ public partial class datum_admin_verb_cmd_del_all_force
     // tg: code/modules/admin/verbs/debug.dm:58
     public datum_admin_verb_cmd_del_all_force()
     {
-        name = "Force-Del-All";
+        name = Tt.datum_admin_verb_cmd_del_all_force.Text;
         description = "Forcibly delete all datums with the specified type.";
         category = "Debug";
         permissions = 4128;
@@ -2432,7 +2433,7 @@ public partial class datum_admin_verb_cmd_del_all_hard
     // tg: code/modules/admin/verbs/debug.dm:75
     public datum_admin_verb_cmd_del_all_hard()
     {
-        name = "Hard-Del-All";
+        name = Tt.datum_admin_verb_cmd_del_all_hard.Text;
         description = "Hard delete all datums with the specified type.";
         category = "Debug";
         permissions = 4128;
@@ -2447,7 +2448,7 @@ public partial class datum_admin_verb_cmd_debug_make_powernets
     // tg: code/modules/admin/verbs/debug.dm:117
     public datum_admin_verb_cmd_debug_make_powernets()
     {
-        name = "Make Powernets";
+        name = Tt.datum_admin_verb_cmd_debug_make_powernets.Text;
         description = "Regenerates all powernets for all cables.";
         category = "Debug";
         permissions = 48;
@@ -2463,7 +2464,7 @@ public partial class datum_admin_verb_cmd_admin_grantfullaccess
     public datum_admin_verb_cmd_admin_grantfullaccess()
     {
         visibility_flag = "Map-Debug";
-        name = "Grant Full Access";
+        name = Tt.datum_admin_verb_cmd_admin_grantfullaccess.Text;
         description = "Grant full access to a mob.";
         category = "Debug";
         permissions = 32;
@@ -2478,7 +2479,7 @@ public partial class datum_admin_verb_cmd_assume_direct_control
     // tg: code/modules/admin/verbs/debug.dm:166
     public datum_admin_verb_cmd_assume_direct_control()
     {
-        name = "Assume Direct Control";
+        name = Tt.datum_admin_verb_cmd_assume_direct_control.Text;
         description = "Assume direct control of a mob.";
         category = "Debug";
         permissions = 2;
@@ -2493,7 +2494,7 @@ public partial class datum_admin_verb_cmd_give_direct_control
     // tg: code/modules/admin/verbs/debug.dm:187
     public datum_admin_verb_cmd_give_direct_control()
     {
-        name = "Give Direct Control";
+        name = Tt.datum_admin_verb_cmd_give_direct_control.Text;
         description = "Give direct control of a mob to another player.";
         category = "Admin.Game";
         permissions = 2;
@@ -2509,7 +2510,7 @@ public partial class datum_admin_verb_cmd_admin_areatest
     public datum_admin_verb_cmd_admin_areatest()
     {
         visibility_flag = "Map-Debug";
-        name = "Test Areas";
+        name = Tt.datum_admin_verb_cmd_admin_areatest.Text;
         description = "Tests the areas for various machinery.";
         category = "Mapping";
         permissions = 32;
@@ -2525,7 +2526,7 @@ public partial class datum_admin_verb_cmd_admin_areatest_station
     public datum_admin_verb_cmd_admin_areatest_station()
     {
         visibility_flag = "Map-Debug";
-        name = "Test Areas (STATION ONLY)";
+        name = Tt.datum_admin_verb_cmd_admin_areatest_station.Text;
         description = "Tests the areas for various machinery on station z-levels.";
         category = "Mapping";
         permissions = 32;
@@ -2541,7 +2542,7 @@ public partial class datum_admin_verb_cmd_admin_areatest_station_no_maintenance
     public datum_admin_verb_cmd_admin_areatest_station_no_maintenance()
     {
         visibility_flag = "Map-Debug";
-        name = "Test Areas (STATION - NO MAINT)";
+        name = Tt.datum_admin_verb_cmd_admin_areatest_station_no_maintenance.Text;
         description = "Tests the areas for various machinery on station z-levels, excluding maintenance areas.";
         category = "Mapping";
         permissions = 32;
@@ -2557,7 +2558,7 @@ public partial class datum_admin_verb_cmd_admin_areatest_all
     public datum_admin_verb_cmd_admin_areatest_all()
     {
         visibility_flag = "Map-Debug";
-        name = "Test Areas (ALL)";
+        name = Tt.datum_admin_verb_cmd_admin_areatest_all.Text;
         description = "Tests the areas for various machinery on all z-levels.";
         category = "Mapping";
         permissions = 32;
@@ -2572,7 +2573,7 @@ public partial class datum_admin_verb_cmd_admin_rejuvenate
     // tg: code/modules/admin/verbs/debug.dm:470
     public datum_admin_verb_cmd_admin_rejuvenate()
     {
-        name = "Rejuvenate";
+        name = Tt.datum_admin_verb_cmd_admin_rejuvenate.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -2587,7 +2588,7 @@ public partial class datum_admin_verb_cmd_admin_delete
     // tg: code/modules/admin/verbs/debug.dm:483
     public datum_admin_verb_cmd_admin_delete()
     {
-        name = "Delete";
+        name = Tt.datum_admin_verb_cmd_admin_delete.Text;
         description = "";
         category = null;
         permissions = 4128;
@@ -2602,7 +2603,7 @@ public partial class datum_admin_verb_cmd_check_contents
     // tg: code/modules/admin/verbs/debug.dm:487
     public datum_admin_verb_cmd_check_contents()
     {
-        name = "Check Contents";
+        name = Tt.datum_admin_verb_cmd_check_contents.Text;
         description = "";
         category = null;
         permissions = 2;
@@ -2617,7 +2618,7 @@ public partial class datum_admin_verb_modify_goals
     // tg: code/modules/admin/verbs/debug.dm:494
     public datum_admin_verb_modify_goals()
     {
-        name = "Modify Goals";
+        name = Tt.datum_admin_verb_modify_goals.Text;
         description = "Modify the station goals for the shift.";
         category = "Debug";
         permissions = 2;
@@ -2632,7 +2633,7 @@ public partial class datum_admin_verb_debug_mob_lists
     // tg: code/modules/admin/verbs/debug.dm:506
     public datum_admin_verb_debug_mob_lists()
     {
-        name = "Debug Mob Lists";
+        name = Tt.datum_admin_verb_debug_mob_lists.Text;
         description = "For when you just gotta know.";
         category = "Debug";
         permissions = 32;
@@ -2647,7 +2648,7 @@ public partial class datum_admin_verb_del_log
     // tg: code/modules/admin/verbs/debug.dm:526
     public datum_admin_verb_del_log()
     {
-        name = "Display del() Log";
+        name = Tt.datum_admin_verb_del_log.Text;
         description = "Display del's log of everything that's passed through it.";
         category = "Debug";
         permissions = 32;
@@ -2662,7 +2663,7 @@ public partial class datum_admin_verb_display_overlay_log
     // tg: code/modules/admin/verbs/debug.dm:561
     public datum_admin_verb_display_overlay_log()
     {
-        name = "Display Overlay Log";
+        name = Tt.datum_admin_verb_display_overlay_log.Text;
         description = "Display SSoverlays log of everything that's passed through it.";
         category = "Debug";
         permissions = 32;
@@ -2677,7 +2678,7 @@ public partial class datum_admin_verb_init_log
     // tg: code/modules/admin/verbs/debug.dm:564
     public datum_admin_verb_init_log()
     {
-        name = "Display Initialize() Log";
+        name = Tt.datum_admin_verb_init_log.Text;
         description = "Displays a list of things that didn't handle Initialize() properly.";
         category = "Debug";
         permissions = 32;
@@ -2692,7 +2693,7 @@ public partial class datum_admin_verb_debug_color_test
     // tg: code/modules/admin/verbs/debug.dm:569
     public datum_admin_verb_debug_color_test()
     {
-        name = "Colorblind Testing";
+        name = Tt.datum_admin_verb_debug_color_test.Text;
         description = "Change your view to a budget version of colorblindness to test for usability.";
         category = "Debug";
         permissions = 32;
@@ -2707,7 +2708,7 @@ public partial class datum_admin_verb_debug_plane_masters
     // tg: code/modules/admin/verbs/debug.dm:574
     public datum_admin_verb_debug_plane_masters()
     {
-        name = "Edit/Debug Planes";
+        name = Tt.datum_admin_verb_debug_plane_masters.Text;
         description = "Edit and visualize plane masters and their connections (relays).";
         category = "Debug";
         permissions = 32;
@@ -2722,7 +2723,7 @@ public partial class datum_admin_verb_debug_huds
     // tg: code/modules/admin/verbs/debug.dm:587
     public datum_admin_verb_debug_huds()
     {
-        name = "Debug HUDs";
+        name = Tt.datum_admin_verb_debug_huds.Text;
         description = "Debug the data or antag HUDs.";
         category = "Debug";
         permissions = 32;
@@ -2737,7 +2738,7 @@ public partial class datum_admin_verb_jump_to_ruin
     // tg: code/modules/admin/verbs/debug.dm:591
     public datum_admin_verb_jump_to_ruin()
     {
-        name = "Jump to Ruin";
+        name = Tt.datum_admin_verb_jump_to_ruin.Text;
         description = "Displays a list of all placed ruins to teleport to.";
         category = "Debug";
         permissions = 32;
@@ -2753,7 +2754,7 @@ public partial class datum_admin_verb_place_ruin
     public datum_admin_verb_place_ruin()
     {
         visibility_flag = "Map-Debug";
-        name = "Spawn Ruin";
+        name = Tt.datum_admin_verb_place_ruin.Text;
         description = "Attempt to randomly place a specific ruin.";
         category = "Mapping";
         permissions = 32;
@@ -2768,7 +2769,7 @@ public partial class datum_admin_verb_unload_ctf
     // tg: code/modules/admin/verbs/debug.dm:658
     public datum_admin_verb_unload_ctf()
     {
-        name = "Unload CTF";
+        name = Tt.datum_admin_verb_unload_ctf.Text;
         description = "Despawns the majority of CTF.";
         category = "Debug";
         permissions = 32;
@@ -2783,7 +2784,7 @@ public partial class datum_admin_verb_run_empty_query
     // tg: code/modules/admin/verbs/debug.dm:661
     public datum_admin_verb_run_empty_query()
     {
-        name = "Run Empty Query";
+        name = Tt.datum_admin_verb_run_empty_query.Text;
         description = "Runs a specified number of empty queries.";
         category = "Debug";
         permissions = 32;
@@ -2798,7 +2799,7 @@ public partial class datum_admin_verb_test_pathfinding
     // tg: code/modules/admin/verbs/debug.dm:676
     public datum_admin_verb_test_pathfinding()
     {
-        name = "Toggle Pathfind Testing";
+        name = Tt.datum_admin_verb_test_pathfinding.Text;
         description = "Enables/Disables pathfinding testing action buttons";
         category = "Debug";
         permissions = 32;
@@ -2813,7 +2814,7 @@ public partial class datum_admin_verb_clear_turf_reservations
     // tg: code/modules/admin/verbs/debug.dm:684
     public datum_admin_verb_clear_turf_reservations()
     {
-        name = "Clear Dynamic Turf Reservations";
+        name = Tt.datum_admin_verb_clear_turf_reservations.Text;
         description = "Deallocates all reserved space, restoring it to round start conditions.";
         category = "Debug";
         permissions = 32;
@@ -2828,7 +2829,7 @@ public partial class datum_admin_verb_toggle_medal_disable
     // tg: code/modules/admin/verbs/debug.dm:698
     public datum_admin_verb_toggle_medal_disable()
     {
-        name = "Toggle Medal Disable";
+        name = Tt.datum_admin_verb_toggle_medal_disable.Text;
         description = "Toggles the safety lock on trying to contact the medal hub.";
         category = "Debug";
         permissions = 32;
@@ -2843,7 +2844,7 @@ public partial class datum_admin_verb_view_runtimes
     // tg: code/modules/admin/verbs/debug.dm:705
     public datum_admin_verb_view_runtimes()
     {
-        name = "View Runtimes";
+        name = Tt.datum_admin_verb_view_runtimes.Text;
         description = "Opens the runtime viewer.";
         category = "Debug";
         permissions = 32;
@@ -2858,7 +2859,7 @@ public partial class datum_admin_verb_pump_random_event
     // tg: code/modules/admin/verbs/debug.dm:717
     public datum_admin_verb_pump_random_event()
     {
-        name = "Pump Random Event";
+        name = Tt.datum_admin_verb_pump_random_event.Text;
         description = "Schedules the event subsystem to fire a new random event immediately. Some events may fire without notification.";
         category = "Debug";
         permissions = 32;
@@ -2874,7 +2875,7 @@ public partial class datum_admin_verb_start_line_profiling
     public datum_admin_verb_start_line_profiling()
     {
         visibility_flag = "Map-Debug";
-        name = "Start Line Profiling";
+        name = Tt.datum_admin_verb_start_line_profiling.Text;
         description = "Starts tracking line by line profiling for code lines that support it.";
         category = "Profile";
         permissions = 32;
@@ -2890,7 +2891,7 @@ public partial class datum_admin_verb_stop_line_profiling
     public datum_admin_verb_stop_line_profiling()
     {
         visibility_flag = "Map-Debug";
-        name = "Stop Line Profiling";
+        name = Tt.datum_admin_verb_stop_line_profiling.Text;
         description = "Stops tracking line by line profiling for code lines that support it.";
         category = "Profile";
         permissions = 32;
@@ -2906,7 +2907,7 @@ public partial class datum_admin_verb_show_line_profiling
     public datum_admin_verb_show_line_profiling()
     {
         visibility_flag = "Map-Debug";
-        name = "Show Line Profiling";
+        name = Tt.datum_admin_verb_show_line_profiling.Text;
         description = "Shows tracked profiling info from code lines that support it.";
         category = "Profile";
         permissions = 32;
@@ -2921,7 +2922,7 @@ public partial class datum_admin_verb_reload_configuration
     // tg: code/modules/admin/verbs/debug.dm:753
     public datum_admin_verb_reload_configuration()
     {
-        name = "Reload Configuration";
+        name = Tt.datum_admin_verb_reload_configuration.Text;
         description = "Reloads the configuration from the default path on the disk, wiping any in-round modifications.";
         category = "Debug";
         permissions = 32;
@@ -2936,7 +2937,7 @@ public partial class datum_admin_verb_check_timer_sources
     // tg: code/modules/admin/verbs/debug.dm:758
     public datum_admin_verb_check_timer_sources()
     {
-        name = "Check Timer Sources";
+        name = Tt.datum_admin_verb_check_timer_sources.Text;
         description = "Checks the sources of running timers.";
         category = "Debug";
         permissions = 32;
@@ -2951,7 +2952,7 @@ public partial class datum_admin_verb_reestablish_tts_connection
     // tg: code/modules/admin/verbs/debug.dm:772
     public datum_admin_verb_reestablish_tts_connection()
     {
-        name = "Re-establish Connection To TTS";
+        name = Tt.datum_admin_verb_reestablish_tts_connection.Text;
         description = "Re-establishes connection to the TTS server if possible";
         category = "Debug";
         permissions = 32;
@@ -2966,7 +2967,7 @@ public partial class datum_admin_verb_allow_browser_inspect
     // tg: code/modules/admin/verbs/debug.dm:783
     public datum_admin_verb_allow_browser_inspect()
     {
-        name = "Allow Browser Inspect";
+        name = Tt.datum_admin_verb_allow_browser_inspect.Text;
         description = "Allow browser debugging via inspect";
         category = "Debug";
         permissions = 32;
@@ -2981,7 +2982,7 @@ public partial class datum_admin_verb_check_missing_sprites
     // tg: code/modules/admin/verbs/debug.dm:840
     public datum_admin_verb_check_missing_sprites()
     {
-        name = "Debug Worn Item Sprites";
+        name = Tt.datum_admin_verb_check_missing_sprites.Text;
         description = "We're cancelling the Spritemageddon. (This will create a LOT of runtimes! Don't use on a live server!)";
         category = "Debug";
         permissions = 32;
@@ -2996,7 +2997,7 @@ public partial class datum_admin_verb_start_tracy
     // tg: code/modules/admin/verbs/debug.dm:902
     public datum_admin_verb_start_tracy()
     {
-        name = "Run Tracy Now";
+        name = Tt.datum_admin_verb_start_tracy.Text;
         description = "Start running the byond-tracy profiler immediately";
         category = "Debug";
         permissions = 32;
@@ -3011,7 +3012,7 @@ public partial class datum_admin_verb_queue_tracy
     // tg: code/modules/admin/verbs/debug.dm:926
     public datum_admin_verb_queue_tracy()
     {
-        name = "Toggle Tracy Next Round";
+        name = Tt.datum_admin_verb_queue_tracy.Text;
         description = "Toggle running the byond-tracy profiler next round";
         category = "Debug";
         permissions = 32;
@@ -3026,7 +3027,7 @@ public partial class datum_admin_verb_debug_mc_dependencies
     // tg: code/modules/admin/verbs/debug.dm:972
     public datum_admin_verb_debug_mc_dependencies()
     {
-        name = "Debug MC Dependencies";
+        name = Tt.datum_admin_verb_debug_mc_dependencies.Text;
         description = "Debug MC dependencies.";
         category = "Debug";
         permissions = 32;
@@ -3041,7 +3042,7 @@ public partial class datum_admin_verb_show_powernets
     // tg: code/modules/admin/verbs/debug.dm:976
     public datum_admin_verb_show_powernets()
     {
-        name = "Color Powernet Runs";
+        name = Tt.datum_admin_verb_show_powernets.Text;
         description = "Colors every node and cable of every powernet in a different color.";
         category = "Debug";
         permissions = 32;
@@ -3056,7 +3057,7 @@ public partial class datum_admin_verb_count_instances
     // tg: code/modules/admin/verbs/debug.dm:1009
     public datum_admin_verb_count_instances()
     {
-        name = "Count Atoms/Datums";
+        name = Tt.datum_admin_verb_count_instances.Text;
         description = "Count how many atom or datum instances there are of each type, then output it to a JSON to download.";
         category = "Debug";
         permissions = 32;
@@ -3072,7 +3073,7 @@ public partial class datum_admin_verb_export_save_to_dev_preference
     public datum_admin_verb_export_save_to_dev_preference()
     {
         visibility_flag = "Localhost";
-        name = "Export Save as Dev Preferences";
+        name = Tt.datum_admin_verb_export_save_to_dev_preference.Text;
         description = "Exports your savefile to be used by any guests that connect to your localost.";
         category = "Server";
         permissions = 32;
@@ -3088,7 +3089,7 @@ public partial class datum_admin_verb_debug_air_status
     public datum_admin_verb_debug_air_status()
     {
         visibility_flag = "Map-Debug";
-        name = "Debug Air Status";
+        name = Tt.datum_admin_verb_debug_air_status.Text;
         description = "";
         category = null;
         permissions = 32;
@@ -3104,7 +3105,7 @@ public partial class datum_admin_verb_fix_next_move
     public datum_admin_verb_fix_next_move()
     {
         visibility_flag = "Map-Debug";
-        name = "Fix Next Move";
+        name = Tt.datum_admin_verb_fix_next_move.Text;
         description = "Unfreezes all frozen mobs.";
         category = "Debug";
         permissions = 32;
@@ -3120,7 +3121,7 @@ public partial class datum_admin_verb_radio_report
     public datum_admin_verb_radio_report()
     {
         visibility_flag = "Map-Debug";
-        name = "Radio Report";
+        name = Tt.datum_admin_verb_radio_report.Text;
         description = "Shows a report of all radio devices and their filters.";
         category = "Debug";
         permissions = 32;
@@ -3135,7 +3136,7 @@ public partial class datum_admin_verb_reload_admins
     // tg: code/modules/admin/verbs/diagnostics.dm:66
     public datum_admin_verb_reload_admins()
     {
-        name = "Reload Admins";
+        name = Tt.datum_admin_verb_reload_admins.Text;
         description = "Reloads all admins from the database.";
         category = "Admin";
         permissions = 0;
@@ -3150,7 +3151,7 @@ public partial class datum_admin_verb_toggle_cdn
     // tg: code/modules/admin/verbs/diagnostics.dm:75
     public datum_admin_verb_toggle_cdn()
     {
-        name = "Toggle CDN";
+        name = Tt.datum_admin_verb_toggle_cdn.Text;
         description = "Toggles the CDN for the server.";
         category = "Server";
         permissions = 48;
@@ -3165,7 +3166,7 @@ public partial class datum_admin_verb_summon_ert
     // tg: code/modules/admin/verbs/ert.dm:266
     public datum_admin_verb_summon_ert()
     {
-        name = "Summon ERT";
+        name = Tt.datum_admin_verb_summon_ert.Text;
         description = "Summons an emergency response team.";
         category = "Admin.Fun";
         permissions = 8;
@@ -3180,7 +3181,7 @@ public partial class datum_admin_verb_fix_air
     // tg: code/modules/admin/verbs/fix_air.dm:2
     public datum_admin_verb_fix_air()
     {
-        name = "Fix Air";
+        name = Tt.datum_admin_verb_fix_air.Text;
         description = "Fixes air in a specified radius.";
         category = "Admin.Game";
         permissions = 2;
@@ -3195,7 +3196,7 @@ public partial class datum_admin_verb_toggle_fov : datum_admin_verb
     // tg: code/modules/admin/verbs/fov.dm:1
     public datum_admin_verb_toggle_fov()
     {
-        name = "Enable/Disable Field Of View";
+        name = Tt.datum_admin_verb_toggle_fov.Text;
         description = "Toggle FOV globally.";
         category = "Debug";
         permissions = 34;
@@ -3211,7 +3212,7 @@ public partial class datum_admin_verb_set_server_fps
     public datum_admin_verb_set_server_fps()
     {
         visibility_flag = "Map-Debug";
-        name = "Set Server FPS";
+        name = Tt.datum_admin_verb_set_server_fps.Text;
         description = "Sets game speed in frames-per-second. Can potentially break the game";
         category = "Debug";
         permissions = 32;
@@ -3226,7 +3227,7 @@ public partial class datum_admin_verb_get_server_logs
     // tg: code/modules/admin/verbs/getlogs.dm:1
     public datum_admin_verb_get_server_logs()
     {
-        name = "Get Server Logs";
+        name = Tt.datum_admin_verb_get_server_logs.Text;
         description = "View or retrieve logfiles.";
         category = "Admin";
         permissions = 2;
@@ -3241,7 +3242,7 @@ public partial class datum_admin_verb_get_current_logs
     // tg: code/modules/admin/verbs/getlogs.dm:4
     public datum_admin_verb_get_current_logs()
     {
-        name = "Get Current Logs";
+        name = Tt.datum_admin_verb_get_current_logs.Text;
         description = "View or retrieve logfiles for the current round.";
         category = "Admin";
         permissions = 2;
@@ -3256,7 +3257,7 @@ public partial class datum_admin_verb_ghost_pool_protection
     // tg: code/modules/admin/verbs/ghost_pool_protection.dm:3
     public datum_admin_verb_ghost_pool_protection()
     {
-        name = "Ghost Pool Protection";
+        name = Tt.datum_admin_verb_ghost_pool_protection.Text;
         description = "Choose which ways people can get into the round, or just clear it out completely for admin events.";
         category = "Admin.Events";
         permissions = 2;
@@ -3271,7 +3272,7 @@ public partial class datum_admin_verb_upload_jukebox_music
     // tg: code/modules/admin/verbs/jukebox_moderation.dm:1
     public datum_admin_verb_upload_jukebox_music()
     {
-        name = "Jukebox Upload Music";
+        name = Tt.datum_admin_verb_upload_jukebox_music.Text;
         description = "Upload a valid .ogg file to be accessed via the jukebox.";
         category = "Server";
         permissions = 16;
@@ -3286,7 +3287,7 @@ public partial class datum_admin_verb_browse_jukebox_music
     // tg: code/modules/admin/verbs/jukebox_moderation.dm:30
     public datum_admin_verb_browse_jukebox_music()
     {
-        name = "Jukebox Browse Music";
+        name = Tt.datum_admin_verb_browse_jukebox_music.Text;
         description = "Browse music files for moderation.";
         category = "Server";
         permissions = 16;
@@ -3301,7 +3302,7 @@ public partial class datum_admin_verb_law_panel
     // tg: code/modules/admin/verbs/lawpanel.dm:1
     public datum_admin_verb_law_panel()
     {
-        name = "Law Panel";
+        name = Tt.datum_admin_verb_law_panel.Text;
         description = "View the AI laws.";
         category = "Admin.Events";
         permissions = 2;
@@ -3316,7 +3317,7 @@ public partial class datum_admin_verb_machine_upgrade
     // tg: code/modules/admin/verbs/machine_upgrade.dm:1
     public datum_admin_verb_machine_upgrade()
     {
-        name = "Tweak Component Ratings";
+        name = Tt.datum_admin_verb_machine_upgrade.Text;
         description = "";
         category = null;
         permissions = 32;
@@ -3332,7 +3333,7 @@ public partial class datum_admin_verb_manipulate_organs
     public datum_admin_verb_manipulate_organs()
     {
         visibility_flag = "Map-Debug";
-        name = "Manipulate Organs";
+        name = Tt.datum_admin_verb_manipulate_organs.Text;
         description = "Manipulate the organs of a living carbon.";
         category = "Debug";
         permissions = 32;
@@ -3347,7 +3348,7 @@ public partial class datum_admin_verb_map_export
     // tg: code/modules/admin/verbs/map_export.dm:1
     public datum_admin_verb_map_export()
     {
-        name = "Map Export";
+        name = Tt.datum_admin_verb_map_export.Text;
         description = "Select a part of the map by coordinates and download it.";
         category = "Debug";
         permissions = 32;
@@ -3362,7 +3363,7 @@ public partial class datum_admin_verb_map_template_load
     // tg: code/modules/admin/verbs/map_template_loadverb.dm:1
     public datum_admin_verb_map_template_load()
     {
-        name = "Map Template - Place";
+        name = Tt.datum_admin_verb_map_template_load.Text;
         description = "Place a map template at your current location.";
         category = "Debug";
         permissions = 32;
@@ -3377,7 +3378,7 @@ public partial class datum_admin_verb_map_template_upload
     // tg: code/modules/admin/verbs/map_template_loadverb.dm:41
     public datum_admin_verb_map_template_upload()
     {
-        name = "Map Template - Upload";
+        name = Tt.datum_admin_verb_map_template_upload.Text;
         description = "Upload a map template to the server.";
         category = "Debug";
         permissions = 32;
@@ -3393,7 +3394,7 @@ public partial class datum_admin_verb_camera_view
     public datum_admin_verb_camera_view()
     {
         visibility_flag = "Map-Debug";
-        name = "Camera Range Display";
+        name = Tt.datum_admin_verb_camera_view.Text;
         description = "Shows the range of cameras on the station.";
         category = "Mapping";
         permissions = 32;
@@ -3409,7 +3410,7 @@ public partial class datum_admin_verb_sec_camera_report
     public datum_admin_verb_sec_camera_report()
     {
         visibility_flag = "Map-Debug";
-        name = "Camera Report";
+        name = Tt.datum_admin_verb_sec_camera_report.Text;
         description = "Get a printout of all camera issues.";
         category = "Mapping";
         permissions = 32;
@@ -3425,7 +3426,7 @@ public partial class datum_admin_verb_intercom_view
     public datum_admin_verb_intercom_view()
     {
         visibility_flag = "Map-Debug";
-        name = "Intercom Range Display";
+        name = Tt.datum_admin_verb_intercom_view.Text;
         description = "Shows the range of intercoms on the station.";
         category = "Mapping";
         permissions = 32;
@@ -3441,7 +3442,7 @@ public partial class datum_admin_verb_show_map_reports
     public datum_admin_verb_show_map_reports()
     {
         visibility_flag = "Map-Debug";
-        name = "Show Map Reports";
+        name = Tt.datum_admin_verb_show_map_reports.Text;
         description = "Displays a list of map reports.";
         category = "Mapping";
         permissions = 32;
@@ -3457,7 +3458,7 @@ public partial class datum_admin_verb_cmd_show_at_list
     public datum_admin_verb_cmd_show_at_list()
     {
         visibility_flag = "Map-Debug";
-        name = "Show roundstart AT list";
+        name = Tt.datum_admin_verb_cmd_show_at_list.Text;
         description = "Displays a list of active turfs coordinates at roundstart.";
         category = "Mapping";
         permissions = 32;
@@ -3473,7 +3474,7 @@ public partial class datum_admin_verb_cmd_show_at_markers
     public datum_admin_verb_cmd_show_at_markers()
     {
         visibility_flag = "Map-Debug";
-        name = "Show roundstart AT markers";
+        name = Tt.datum_admin_verb_cmd_show_at_markers.Text;
         description = "Places a marker on all active-at-roundstart turfs.";
         category = "Mapping";
         permissions = 32;
@@ -3488,7 +3489,7 @@ public partial class datum_admin_verb_enable_mapping_verbs
     // tg: code/modules/admin/verbs/mapping.dm:122
     public datum_admin_verb_enable_mapping_verbs()
     {
-        name = "Enable Mapping Verbs";
+        name = Tt.datum_admin_verb_enable_mapping_verbs.Text;
         description = "Enable all mapping verbs.";
         category = "Mapping";
         permissions = 32;
@@ -3504,7 +3505,7 @@ public partial class datum_admin_verb_disable_mapping_verbs
     public datum_admin_verb_disable_mapping_verbs()
     {
         visibility_flag = "Map-Debug";
-        name = "Disable Mapping Verbs";
+        name = Tt.datum_admin_verb_disable_mapping_verbs.Text;
         description = "Disable all mapping verbs.";
         category = "Mapping";
         permissions = 32;
@@ -3520,7 +3521,7 @@ public partial class datum_admin_verb_count_objects_on_z_level
     public datum_admin_verb_count_objects_on_z_level()
     {
         visibility_flag = "Map-Debug";
-        name = "Count Objects On Z-Level";
+        name = Tt.datum_admin_verb_count_objects_on_z_level.Text;
         description = "Counts the number of objects of a certain type on a specific z-level.";
         category = "Mapping";
         permissions = 32;
@@ -3536,7 +3537,7 @@ public partial class datum_admin_verb_count_objects_all
     public datum_admin_verb_count_objects_all()
     {
         visibility_flag = "Map-Debug";
-        name = "Count Objects All";
+        name = Tt.datum_admin_verb_count_objects_all.Text;
         description = "Counts the number of objects of a certain type in the game world.";
         category = "Mapping";
         permissions = 32;
@@ -3552,7 +3553,7 @@ public partial class datum_admin_verb_disable_communication
     public datum_admin_verb_disable_communication()
     {
         visibility_flag = "Map-Debug";
-        name = "Disable all communication verbs";
+        name = Tt.datum_admin_verb_disable_communication.Text;
         description = "Disables all communication verbs.";
         category = "Mapping";
         permissions = 32;
@@ -3568,7 +3569,7 @@ public partial class datum_admin_verb_create_mapping_job_icons
     public datum_admin_verb_create_mapping_job_icons()
     {
         visibility_flag = "Map-Debug";
-        name = "Generate job landmarks icons";
+        name = Tt.datum_admin_verb_create_mapping_job_icons.Text;
         description = "Generates job starting location landmarks.";
         category = "Mapping";
         permissions = 32;
@@ -3584,7 +3585,7 @@ public partial class datum_admin_verb_debug_z_levels
     public datum_admin_verb_debug_z_levels()
     {
         visibility_flag = "Map-Debug";
-        name = "Debug Z-Levels";
+        name = Tt.datum_admin_verb_debug_z_levels.Text;
         description = "Displays a list of all z-levels and their linkages.";
         category = "Mapping";
         permissions = 32;
@@ -3600,7 +3601,7 @@ public partial class datum_admin_verb_station_food_debug
     public datum_admin_verb_station_food_debug()
     {
         visibility_flag = "Map-Debug";
-        name = "Count Station Food";
+        name = Tt.datum_admin_verb_station_food_debug.Text;
         description = "Counts the number of food items on the station.";
         category = "Mapping";
         permissions = 32;
@@ -3616,7 +3617,7 @@ public partial class datum_admin_verb_station_stack_debug
     public datum_admin_verb_station_stack_debug()
     {
         visibility_flag = "Map-Debug";
-        name = "Count Station Stacks";
+        name = Tt.datum_admin_verb_station_stack_debug.Text;
         description = "Count the stacks of materials on station.";
         category = "Mapping";
         permissions = 32;
@@ -3632,7 +3633,7 @@ public partial class datum_admin_verb_check_for_obstructed_atmospherics
     public datum_admin_verb_check_for_obstructed_atmospherics()
     {
         visibility_flag = "Map-Debug";
-        name = "Check For Obstructed Atmospherics";
+        name = Tt.datum_admin_verb_check_for_obstructed_atmospherics.Text;
         description = "Checks for obstructions on atmospherics machines.";
         category = "Mapping";
         permissions = 32;
@@ -3648,7 +3649,7 @@ public partial class datum_admin_verb_modify_lights
     public datum_admin_verb_modify_lights()
     {
         visibility_flag = "Map-Debug";
-        name = "Toggle Light Debug";
+        name = Tt.datum_admin_verb_modify_lights.Text;
         description = "Toggles light debug mode.";
         category = "Mapping";
         permissions = 32;
@@ -3664,7 +3665,7 @@ public partial class datum_admin_verb_visualize_lights
     public datum_admin_verb_visualize_lights()
     {
         visibility_flag = "Map-Debug";
-        name = "Visualize Lighting Corners";
+        name = Tt.datum_admin_verb_visualize_lights.Text;
         description = "Visualizes the corners of all lights on the station.";
         category = "Mapping";
         permissions = 32;
@@ -3679,7 +3680,7 @@ public partial class datum_admin_verb_admin_change_map : datum_admin_verb
     // tg: code/modules/admin/verbs/maprotation.dm:1
     public datum_admin_verb_admin_change_map()
     {
-        name = "Change Map";
+        name = Tt.datum_admin_verb_admin_change_map.Text;
         description = "Set the next map.";
         category = "Server";
         permissions = 16;
@@ -3694,7 +3695,7 @@ public partial class datum_admin_verb_admin_revert_map : datum_admin_verb
     // tg: code/modules/admin/verbs/maprotation.dm:118
     public datum_admin_verb_admin_revert_map()
     {
-        name = "Revert Map Vote";
+        name = Tt.datum_admin_verb_admin_revert_map.Text;
         description = "Revert the map vote, allowing a new vote.";
         category = "Server";
         permissions = 16;
@@ -3709,7 +3710,7 @@ public partial class datum_admin_verb_panic_bunker
     // tg: code/modules/admin/verbs/panicbunker.dm:1
     public datum_admin_verb_panic_bunker()
     {
-        name = "Toggle Panic Bunker";
+        name = Tt.datum_admin_verb_panic_bunker.Text;
         description = "Toggles the panic bunker for the server.";
         category = "Server";
         permissions = 16;
@@ -3724,7 +3725,7 @@ public partial class datum_admin_verb_toggle_interviews
     // tg: code/modules/admin/verbs/panicbunker.dm:27
     public datum_admin_verb_toggle_interviews()
     {
-        name = "Toggle PB Interviews";
+        name = Tt.datum_admin_verb_toggle_interviews.Text;
         description = "Toggle whether new players will be interviewed or blocked from connecting.";
         category = "Server";
         permissions = 16;
@@ -3739,7 +3740,7 @@ public partial class datum_admin_verb_player_ticket_history
     // tg: code/modules/admin/verbs/player_ticket_history.dm:22
     public datum_admin_verb_player_ticket_history()
     {
-        name = "Player Ticket History";
+        name = Tt.datum_admin_verb_player_ticket_history.Text;
         description = "Allows you to view the ticket history of a player.";
         category = "Admin";
         permissions = 2;
@@ -3754,7 +3755,7 @@ public partial class datum_admin_verb_play_sound
     // tg: code/modules/admin/verbs/playsound.dm:6
     public datum_admin_verb_play_sound()
     {
-        name = "Play Global Sound";
+        name = Tt.datum_admin_verb_play_sound.Text;
         description = "Play a sound to all connected players.";
         category = "Admin.Fun";
         permissions = 2048;
@@ -3769,7 +3770,7 @@ public partial class datum_admin_verb_play_local_sound
     // tg: code/modules/admin/verbs/playsound.dm:43
     public datum_admin_verb_play_local_sound()
     {
-        name = "Play Local Sound";
+        name = Tt.datum_admin_verb_play_local_sound.Text;
         description = "Plays a sound only you can hear.";
         category = "Admin.Fun";
         permissions = 2048;
@@ -3784,7 +3785,7 @@ public partial class datum_admin_verb_play_direct_mob_sound
     // tg: code/modules/admin/verbs/playsound.dm:51
     public datum_admin_verb_play_direct_mob_sound()
     {
-        name = "Play Direct Mob Sound";
+        name = Tt.datum_admin_verb_play_direct_mob_sound.Text;
         description = "Play a sound directly to a mob.";
         category = "Admin.Fun";
         permissions = 2048;
@@ -3799,7 +3800,7 @@ public partial class datum_admin_verb_play_web_sound
     // tg: code/modules/admin/verbs/playsound.dm:189
     public datum_admin_verb_play_web_sound()
     {
-        name = "Play Internet Sound";
+        name = Tt.datum_admin_verb_play_web_sound.Text;
         description = "Play a given internet sound to all players.";
         category = "Admin.Fun";
         permissions = 2048;
@@ -3814,7 +3815,7 @@ public partial class datum_admin_verb_set_round_end_sound
     // tg: code/modules/admin/verbs/playsound.dm:207
     public datum_admin_verb_set_round_end_sound()
     {
-        name = "Set Round End Sound";
+        name = Tt.datum_admin_verb_set_round_end_sound.Text;
         description = "Set the sound that plays on round end.";
         category = "Admin.Fun";
         permissions = 2048;
@@ -3829,7 +3830,7 @@ public partial class datum_admin_verb_stop_sounds
     // tg: code/modules/admin/verbs/playsound.dm:219
     public datum_admin_verb_stop_sounds()
     {
-        name = "Stop All Playing Sounds";
+        name = Tt.datum_admin_verb_stop_sounds.Text;
         description = "Stops all playing sounds for EVERYONE.";
         category = "Debug";
         permissions = 0;
@@ -3844,7 +3845,7 @@ public partial class datum_admin_verb_policy_panel
     // tg: code/modules/admin/verbs/policy_panel.dm:1
     public datum_admin_verb_policy_panel()
     {
-        name = "Policy Panel";
+        name = Tt.datum_admin_verb_policy_panel.Text;
         description = "View all policy the server has set.";
         category = "Admin";
         permissions = 2;
@@ -3859,7 +3860,7 @@ public partial class datum_admin_verb_possess
     // tg: code/modules/admin/verbs/possess.dm:2
     public datum_admin_verb_possess()
     {
-        name = "Possess Obj";
+        name = Tt.datum_admin_verb_possess.Text;
         description = "Possess an object.";
         category = "Admin.Fun";
         permissions = 64;
@@ -3874,7 +3875,7 @@ public partial class datum_admin_verb_release
     // tg: code/modules/admin/verbs/possess.dm:20
     public datum_admin_verb_release()
     {
-        name = "Release Object";
+        name = Tt.datum_admin_verb_release.Text;
         description = "Stop possessing an object.";
         category = "Admin.Fun";
         permissions = 64;
@@ -3889,7 +3890,7 @@ public partial class datum_admin_verb_reestablish_db_connection : datum_admin_ve
     // tg: code/modules/admin/verbs/reestablish_db_connection.dm:1
     public datum_admin_verb_reestablish_db_connection()
     {
-        name = "Reestablish DB Connection";
+        name = Tt.datum_admin_verb_reestablish_db_connection.Text;
         description = "Attempts to (re)establish the DB Connection";
         category = "Server";
         permissions = 0;
@@ -3904,7 +3905,7 @@ public partial class datum_admin_verb_requests
     // tg: code/modules/admin/verbs/requests.dm:2
     public datum_admin_verb_requests()
     {
-        name = "Requests Manager";
+        name = Tt.datum_admin_verb_requests.Text;
         description = "Open the request manager panel to view all requests during this round";
         category = "Admin.Game";
         permissions = 0;
@@ -3919,7 +3920,7 @@ public partial class datum_admin_verb_secrets
     // tg: code/modules/admin/verbs/secrets.dm:3
     public datum_admin_verb_secrets()
     {
-        name = "Secrets";
+        name = Tt.datum_admin_verb_secrets.Text;
         description = "Abuse harder than you ever have before with this handy dandy semi-misc stuff menu.";
         category = "Admin.Game";
         permissions = 0;
@@ -3934,7 +3935,7 @@ public partial class datum_admin_verb_select_equipment
     // tg: code/modules/admin/verbs/selectequipment.dm:1
     public datum_admin_verb_select_equipment()
     {
-        name = "Select Equipment";
+        name = Tt.datum_admin_verb_select_equipment.Text;
         description = "";
         category = null;
         permissions = 8;
@@ -3949,7 +3950,7 @@ public partial class datum_admin_verb_toggle_random_events
     // tg: code/modules/admin/verbs/server.dm:3
     public datum_admin_verb_toggle_random_events()
     {
-        name = "Toggle Random Events";
+        name = Tt.datum_admin_verb_toggle_random_events.Text;
         description = "Toggles random events on or off.";
         category = "Server";
         permissions = 16;
@@ -3964,7 +3965,7 @@ public partial class datum_admin_verb_toggle_hub : datum_admin_verb
     // tg: code/modules/admin/verbs/server.dm:9
     public datum_admin_verb_toggle_hub()
     {
-        name = "Toggle Hub";
+        name = Tt.datum_admin_verb_toggle_hub.Text;
         description = "Toggles the server's visilibility on the BYOND Hub.";
         category = "Server";
         permissions = 16;
@@ -3979,7 +3980,7 @@ public partial class datum_admin_verb_restart
     // tg: code/modules/admin/verbs/server.dm:25
     public datum_admin_verb_restart()
     {
-        name = "Reboot World";
+        name = Tt.datum_admin_verb_restart.Text;
         description = "Restarts the world immediately.";
         category = "Server";
         permissions = 16;
@@ -3994,7 +3995,7 @@ public partial class datum_admin_verb_cancel_reboot
     // tg: code/modules/admin/verbs/server.dm:78
     public datum_admin_verb_cancel_reboot()
     {
-        name = "Cancel Reboot";
+        name = Tt.datum_admin_verb_cancel_reboot.Text;
         description = "Cancels a pending world reboot.";
         category = "Server";
         permissions = 16;
@@ -4009,7 +4010,7 @@ public partial class datum_admin_verb_end_round
     // tg: code/modules/admin/verbs/server.dm:84
     public datum_admin_verb_end_round()
     {
-        name = "End Round";
+        name = Tt.datum_admin_verb_end_round.Text;
         description = "Forcibly ends the round and allows the server to restart normally.";
         category = "Server";
         permissions = 16;
@@ -4024,7 +4025,7 @@ public partial class datum_admin_verb_toggle_ooc
     // tg: code/modules/admin/verbs/server.dm:91
     public datum_admin_verb_toggle_ooc()
     {
-        name = "Toggle OOC";
+        name = Tt.datum_admin_verb_toggle_ooc.Text;
         description = "Toggle the OOC channel on or off.";
         category = "Server";
         permissions = 2;
@@ -4039,7 +4040,7 @@ public partial class datum_admin_verb_toggle_ooc_dead
     // tg: code/modules/admin/verbs/server.dm:97
     public datum_admin_verb_toggle_ooc_dead()
     {
-        name = "Toggle Dead OOC";
+        name = Tt.datum_admin_verb_toggle_ooc_dead.Text;
         description = "Toggle the OOC channel for dead players on or off.";
         category = "Server";
         permissions = 2;
@@ -4054,7 +4055,7 @@ public partial class datum_admin_verb_toggle_vote_dead
     // tg: code/modules/admin/verbs/server.dm:103
     public datum_admin_verb_toggle_vote_dead()
     {
-        name = "Toggle Dead Vote";
+        name = Tt.datum_admin_verb_toggle_vote_dead.Text;
         description = "Toggle the vote for dead players on or off.";
         category = "Server";
         permissions = 2;
@@ -4069,7 +4070,7 @@ public partial class datum_admin_verb_start_now
     // tg: code/modules/admin/verbs/server.dm:106
     public datum_admin_verb_start_now()
     {
-        name = "Start Now";
+        name = Tt.datum_admin_verb_start_now.Text;
         description = "Start the round RIGHT NOW.";
         category = "Server";
         permissions = 16;
@@ -4084,7 +4085,7 @@ public partial class datum_admin_verb_delay_round_end
     // tg: code/modules/admin/verbs/server.dm:133
     public datum_admin_verb_delay_round_end()
     {
-        name = "Delay Round End";
+        name = Tt.datum_admin_verb_delay_round_end.Text;
         description = "Prevent the server from restarting.";
         category = "Server";
         permissions = 16;
@@ -4099,7 +4100,7 @@ public partial class datum_admin_verb_toggle_enter
     // tg: code/modules/admin/verbs/server.dm:156
     public datum_admin_verb_toggle_enter()
     {
-        name = "Toggle Entering";
+        name = Tt.datum_admin_verb_toggle_enter.Text;
         description = "Toggle the ability to enter the game.";
         category = "Server";
         permissions = 16;
@@ -4114,7 +4115,7 @@ public partial class datum_admin_verb_toggle_ai
     // tg: code/modules/admin/verbs/server.dm:164
     public datum_admin_verb_toggle_ai()
     {
-        name = "Toggle AI";
+        name = Tt.datum_admin_verb_toggle_ai.Text;
         description = "Toggle the ability to choose AI jobs.";
         category = "Server";
         permissions = 16;
@@ -4129,7 +4130,7 @@ public partial class datum_admin_verb_toggle_respawn
     // tg: code/modules/admin/verbs/server.dm:175
     public datum_admin_verb_toggle_respawn()
     {
-        name = "Toggle Respawn";
+        name = Tt.datum_admin_verb_toggle_respawn.Text;
         description = "Toggle the ability to respawn.";
         category = "Server";
         permissions = 16;
@@ -4144,7 +4145,7 @@ public partial class datum_admin_verb_delay
     // tg: code/modules/admin/verbs/server.dm:212
     public datum_admin_verb_delay()
     {
-        name = "Delay Pre-Game";
+        name = Tt.datum_admin_verb_delay.Text;
         description = "Delay the game start.";
         category = "Server";
         permissions = 16;
@@ -4159,7 +4160,7 @@ public partial class datum_admin_verb_set_admin_notice
     // tg: code/modules/admin/verbs/server.dm:230
     public datum_admin_verb_set_admin_notice()
     {
-        name = "Set Admin Notice";
+        name = Tt.datum_admin_verb_set_admin_notice.Text;
         description = "Set an announcement that appears to everyone who joins the server. Only lasts this round.";
         category = "Server";
         permissions = 16;
@@ -4174,7 +4175,7 @@ public partial class datum_admin_verb_toggle_guests
     // tg: code/modules/admin/verbs/server.dm:251
     public datum_admin_verb_toggle_guests()
     {
-        name = "Toggle Guests";
+        name = Tt.datum_admin_verb_toggle_guests.Text;
         description = "Toggle the ability for guests to enter the game.";
         category = "Server";
         permissions = 16;
@@ -4189,7 +4190,7 @@ public partial class datum_admin_verb_spawn_obj_as_mob
     // tg: code/modules/admin/verbs/spawnobjasmob.dm:1
     public datum_admin_verb_spawn_obj_as_mob()
     {
-        name = "Spawn Object-Mob";
+        name = Tt.datum_admin_verb_spawn_obj_as_mob.Text;
         description = "Spawn an object as if it were a mob.";
         category = "Debug";
         permissions = 4096;
@@ -4204,7 +4205,7 @@ public partial class datum_admin_verb_sprite_auditor : datum_admin_verb
     // tg: code/modules/admin/verbs/sprite_auditor.dm:38
     public datum_admin_verb_sprite_auditor()
     {
-        name = "Audit Player-made Sprites";
+        name = Tt.datum_admin_verb_sprite_auditor.Text;
         description = "View sprites created by players this round.";
         category = "Admin";
         permissions = 2;
@@ -4219,7 +4220,7 @@ public partial class datum_admin_verb_lua_editor
     // tg: code/modules/admin/verbs/lua/lua_editor.dm:285
     public datum_admin_verb_lua_editor()
     {
-        name = "Open Lua Editor";
+        name = Tt.datum_admin_verb_lua_editor.Text;
         description = "Its codin' time.";
         category = "Debug";
         permissions = 32;
@@ -4234,7 +4235,7 @@ public partial class datum_admin_verb_sdql2_query
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:198
     public datum_admin_verb_sdql2_query()
     {
-        name = "SDQL2 Query";
+        name = Tt.datum_admin_verb_sdql2_query.Text;
         description = "Run a SDQL2 query.";
         category = "Debug";
         permissions = 32;
@@ -4249,7 +4250,7 @@ public partial class datum_admin_verb_mark_datum
     // tg: code/modules/admin/view_variables/mark_datum.dm:13
     public datum_admin_verb_mark_datum()
     {
-        name = "Mark Object";
+        name = Tt.datum_admin_verb_mark_datum.Text;
         description = "";
         category = null;
         permissions = 0;
@@ -4264,7 +4265,7 @@ public partial class datum_admin_verb_tag_datum
     // tg: code/modules/admin/view_variables/tag_datum.dm:15
     public datum_admin_verb_tag_datum()
     {
-        name = "Tag Datum";
+        name = Tt.datum_admin_verb_tag_datum.Text;
         description = "";
         category = null;
         permissions = 0;
@@ -4279,7 +4280,7 @@ public partial class datum_admin_verb_debug_variables
     // tg: code/modules/admin/view_variables/view_variables.dm:4
     public datum_admin_verb_debug_variables()
     {
-        name = "View Variables";
+        name = Tt.datum_admin_verb_debug_variables.Text;
         description = "";
         category = null;
         permissions = 0;
@@ -4294,7 +4295,7 @@ public partial class datum_admin_verb_generate_pipe_spritesheet : datum_admin_ve
     // tg: code/modules/atmospherics/machinery/pipes/pipe_spritesheet_helper.dm:1
     public datum_admin_verb_generate_pipe_spritesheet()
     {
-        name = "Generate Pipe Spritesheet";
+        name = Tt.datum_admin_verb_generate_pipe_spritesheet.Text;
         description = "Generates the pipe spritesheets.";
         category = "Debug";
         permissions = 32;
@@ -4309,7 +4310,7 @@ public partial class datum_admin_verb_centcom_podlauncher
     // tg: code/modules/cargo/centcom_podlauncher.dm:19
     public datum_admin_verb_centcom_podlauncher()
     {
-        name = "Config/Launch Supplypod";
+        name = Tt.datum_admin_verb_centcom_podlauncher.Text;
         description = "Configure and launch a CentCom supplypod full of whatever your heart desires!";
         category = "Admin.Events";
         permissions = 2;
@@ -4324,7 +4325,7 @@ public partial class datum_admin_verb_set_ooc_color
     // tg: code/modules/client/verbs/ooc.dm:150
     public datum_admin_verb_set_ooc_color()
     {
-        name = "Set Player OOC Color";
+        name = Tt.datum_admin_verb_set_ooc_color.Text;
         description = "Modifies the global OOC color.";
         category = "Server";
         permissions = 8;
@@ -4339,7 +4340,7 @@ public partial class datum_admin_verb_reset_ooc_color
     // tg: code/modules/client/verbs/ooc.dm:159
     public datum_admin_verb_reset_ooc_color()
     {
-        name = "Reset Player OOC Color";
+        name = Tt.datum_admin_verb_reset_ooc_color.Text;
         description = "Returns player OOC color to default.";
         category = "Server";
         permissions = 8;
@@ -4354,7 +4355,7 @@ public partial class datum_admin_verb_adventure_manager
     // tg: code/modules/explorer_drone/manager.dm:86
     public datum_admin_verb_adventure_manager()
     {
-        name = "Adventure Manager";
+        name = Tt.datum_admin_verb_adventure_manager.Text;
         description = "View and edit adventures.";
         category = "Debug";
         permissions = 32;
@@ -4369,7 +4370,7 @@ public partial class datum_admin_verb_fishing_calculator
     // tg: code/modules/fishing/admin.dm:1
     public datum_admin_verb_fishing_calculator()
     {
-        name = "Fishing Calculator";
+        name = Tt.datum_admin_verb_fishing_calculator.Text;
         description = "A calculator... for fishes?";
         category = "Debug";
         permissions = 32;
@@ -4384,7 +4385,7 @@ public partial class datum_admin_verb_toggle_lobby_transparency : datum_admin_ve
     // tg: code/modules/lobby_menu/lobby_menu.dm:25
     public datum_admin_verb_toggle_lobby_transparency()
     {
-        name = "Toggle Lobby Transparency";
+        name = Tt.datum_admin_verb_toggle_lobby_transparency.Text;
         description = "Toggles the lobby background between opaque and transparent.";
         category = "Admin";
         permissions = 2;
@@ -4399,7 +4400,7 @@ public partial class datum_admin_verb_log_viewer_new
     // tg: code/modules/logging/log_holder.dm:35
     public datum_admin_verb_log_viewer_new()
     {
-        name = "View Round Logs";
+        name = Tt.datum_admin_verb_log_viewer_new.Text;
         description = "View the rounds logs.";
         category = "Admin";
         permissions = 2;
@@ -4414,7 +4415,7 @@ public partial class datum_admin_verb_makepAI
     // tg: code/modules/pai/debug.dm:1
     public datum_admin_verb_makepAI()
     {
-        name = "Make pAI";
+        name = Tt.datum_admin_verb_makepAI.Text;
         description = "Specify a location to spawn a pAI device, then specify a key to play that pAI";
         category = "Admin.Fun";
         permissions = 8;
@@ -4429,7 +4430,7 @@ public partial class datum_admin_verb_debug_nature_map_generator
     // tg: code/modules/procedural_mapping/mapGenerator.dm:139
     public datum_admin_verb_debug_nature_map_generator()
     {
-        name = "Test Nature Map Generator";
+        name = Tt.datum_admin_verb_debug_nature_map_generator.Text;
         description = "Test the nature map generator";
         category = "Debug";
         permissions = 32;
@@ -4444,7 +4445,7 @@ public partial class datum_admin_verb_generate_wikichem_list : datum_admin_verb
     // tg: code/modules/reagents/chemistry/chem_wiki_render.dm:1
     public datum_admin_verb_generate_wikichem_list()
     {
-        name = "Parse Wikichems";
+        name = Tt.datum_admin_verb_generate_wikichem_list.Text;
         description = "Parse and generate a text file for wikichem.";
         category = "Debug";
         permissions = 32;
@@ -4459,7 +4460,7 @@ public partial class datum_admin_verb_reta_manual_trigger
     // tg: code/modules/reta/reta_debug.dm:6
     public datum_admin_verb_reta_manual_trigger()
     {
-        name = "RETA Door Access";
+        name = Tt.datum_admin_verb_reta_manual_trigger.Text;
         description = "Manually trigger RETA access for testing";
         category = "Admin.Events";
         permissions = 2;
@@ -4474,7 +4475,7 @@ public partial class datum_admin_verb_reset_tram
     // tg: code/modules/transport/admin.dm:1
     public datum_admin_verb_reset_tram()
     {
-        name = "Reset Tram";
+        name = Tt.datum_admin_verb_reset_tram.Text;
         description = "Reset a tram controller or its contents.";
         category = "Debug";
         permissions = 34;
@@ -4489,7 +4490,7 @@ public partial class datum_admin_verb_view_all_circuits
     // tg: code/modules/wiremod/core/admin_panel.dm:2
     public datum_admin_verb_view_all_circuits()
     {
-        name = "View All Circuits";
+        name = Tt.datum_admin_verb_view_all_circuits.Text;
         description = "List all circuits in the game.";
         category = "Admin.Game";
         permissions = 2;
@@ -4504,7 +4505,7 @@ public partial class datum_admin_verb_load_circuit
     // tg: code/modules/wiremod/core/duplicator.dm:223
     public datum_admin_verb_load_circuit()
     {
-        name = "Load Circuit";
+        name = Tt.datum_admin_verb_load_circuit.Text;
         description = "Loads a circuit from a file or direct input.";
         category = "Admin.Fun";
         permissions = 1024;

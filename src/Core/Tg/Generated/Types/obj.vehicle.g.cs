@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_vehicle;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,8 +33,8 @@ public partial class obj_vehicle
     // tg: code/modules/vehicles/_vehicle.dm:2
     public obj_vehicle()
     {
-        name = "generic vehicle";
-        desc = "Yell at coderbus.";
+        name = Tt.obj_vehicle.Text;
+        desc = Tt.obj_vehicle__desc.Text;
         icon = Dm.resource("icons/mob/rideables/vehicles.dmi");
         icon_state = "error";
         abstract_type = typeof(obj_vehicle);
@@ -156,8 +157,8 @@ public partial class obj_vehicle_sealed_mecha_durand
     // tg: code/modules/vehicles/mecha/combat/durand.dm:2
     public obj_vehicle_sealed_mecha_durand()
     {
-        desc = "An aging combat exosuit utilized by the Nanotrasen corporation. Originally developed to combat hostile alien lifeforms.";
-        name = Dm.text("\\improper Durand");
+        desc = Tt.obj_vehicle_sealed_mecha_durand__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_durand.Text;
         icon_state = "durand";
         base_icon_state = "durand";
         movedelay = 4;
@@ -187,8 +188,8 @@ public partial class obj_vehicle_sealed_mecha_gygax : obj_vehicle_sealed_mecha
     // tg: code/modules/vehicles/mecha/combat/gygax.dm:2
     public obj_vehicle_sealed_mecha_gygax()
     {
-        desc = "A lightweight, security exosuit. Popular among private and corporate security.";
-        name = Dm.text("\\improper Gygax");
+        desc = Tt.obj_vehicle_sealed_mecha_gygax__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_gygax.Text;
         icon_state = "gygax";
         base_icon_state = "gygax";
         movedelay = 3;
@@ -222,8 +223,8 @@ public partial class obj_vehicle_sealed_mecha_gygax_dark
     // tg: code/modules/vehicles/mecha/combat/gygax.dm:37
     public obj_vehicle_sealed_mecha_gygax_dark()
     {
-        desc = "A lightweight exosuit, painted in a dark scheme. This model's armor has been upgraded with a cutting-edge armor composite, resulting in greater protection and performance at the cost of modularity.";
-        name = Dm.text("\\improper Dark Gygax");
+        desc = Tt.obj_vehicle_sealed_mecha_gygax_dark__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_gygax_dark.Text;
         ui_theme = "syndicate";
         icon_state = "darkgygax";
         base_icon_state = "darkgygax";
@@ -261,8 +262,8 @@ public partial class obj_vehicle_sealed_mecha_honker
     // tg: code/modules/vehicles/mecha/combat/honker.dm:2
     public obj_vehicle_sealed_mecha_honker()
     {
-        desc = "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!";
-        name = Dm.text("\\improper H.O.N.K");
+        desc = Tt.obj_vehicle_sealed_mecha_honker__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_honker.Text;
         ui_theme = "neutral";
         icon_state = "honker";
         base_icon_state = "honker";
@@ -294,8 +295,8 @@ public partial class obj_vehicle_sealed_mecha_honker_dark
     // tg: code/modules/vehicles/mecha/combat/honker.dm:45
     public obj_vehicle_sealed_mecha_honker_dark()
     {
-        desc = "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. This one has been painted black for maximum fun. HONK!";
-        name = Dm.text("\\improper Dark H.O.N.K");
+        desc = Tt.obj_vehicle_sealed_mecha_honker_dark__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_honker_dark.Text;
         ui_theme = "syndicate";
         icon_state = "darkhonker";
         max_integrity = 300;
@@ -338,8 +339,8 @@ public partial class obj_vehicle_sealed_mecha_marauder
     // tg: code/modules/vehicles/mecha/combat/marauder.dm:2
     public obj_vehicle_sealed_mecha_marauder()
     {
-        desc = "Heavy-duty, combat exosuit, developed after the Durand model. Rarely found among civilian populations. Its bleeding edge armour ensures maximum usability and protection at the cost of some modularity.";
-        name = Dm.text("\\improper Marauder");
+        desc = Tt.obj_vehicle_sealed_mecha_marauder__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_marauder.Text;
         icon_state = "marauder";
         base_icon_state = "marauder";
         movedelay = 5;
@@ -384,8 +385,8 @@ public partial class obj_vehicle_sealed_mecha_marauder_seraph : obj_vehicle_seal
     // tg: code/modules/vehicles/mecha/combat/marauder.dm:143
     public obj_vehicle_sealed_mecha_marauder_seraph()
     {
-        desc = "Heavy-duty, command-type exosuit. This is a custom model, utilized only by high-ranking military personnel.";
-        name = Dm.text("\\improper Seraph");
+        desc = Tt.obj_vehicle_sealed_mecha_marauder_seraph__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_marauder_seraph.Text;
         icon_state = "seraph";
         base_icon_state = "seraph";
         movedelay = 3;
@@ -412,8 +413,8 @@ public partial class obj_vehicle_sealed_mecha_marauder_mauler
     // tg: code/modules/vehicles/mecha/combat/marauder.dm:179
     public obj_vehicle_sealed_mecha_marauder_mauler()
     {
-        desc = "Heavy-duty, combat exosuit, developed off of the existing Marauder model, its hardened exterior prevents the use of add-on armor packages.";
-        name = Dm.text("\\improper Mauler");
+        desc = Tt.obj_vehicle_sealed_mecha_marauder_mauler__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_marauder_mauler.Text;
         ui_theme = "syndicate";
         icon_state = "mauler";
         base_icon_state = "mauler";
@@ -456,8 +457,8 @@ public partial class obj_vehicle_sealed_mecha_phazon
     // tg: code/modules/vehicles/mecha/combat/phazon.dm:2
     public obj_vehicle_sealed_mecha_phazon()
     {
-        name = Dm.text("\\improper Phazon");
-        desc = "This is a Phazon exosuit. The pinnacle of scientific research and pride of Nanotrasen, it uses cutting edge anomalous technology and expensive materials.";
+        name = Tt.obj_vehicle_sealed_mecha_phazon.Text;
+        desc = Tt.obj_vehicle_sealed_mecha_phazon__desc.Text;
         icon_state = "phazon";
         base_icon_state = "phazon";
         movedelay = 2;
@@ -488,8 +489,8 @@ public partial class obj_vehicle_sealed_mecha_reticence : obj_vehicle_sealed_mec
     // tg: code/modules/vehicles/mecha/combat/reticence.dm:2
     public obj_vehicle_sealed_mecha_reticence()
     {
-        desc = "A silent, fast, and nigh-invisible miming exosuit. Popular among mimes and mime assassins.";
-        name = Dm.text("\\improper reticence");
+        desc = Tt.obj_vehicle_sealed_mecha_reticence__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_reticence.Text;
         icon_state = "reticence";
         base_icon_state = "reticence";
         movedelay = 1;
@@ -536,8 +537,8 @@ public partial class obj_vehicle_sealed_mecha_savannah_ivanov
     // tg: code/modules/vehicles/mecha/combat/savannah_ivanov.dm:16
     public obj_vehicle_sealed_mecha_savannah_ivanov()
     {
-        name = Dm.text("\\improper Savannah-Ivanov");
-        desc = "An insanely overbulked mecha that handily crushes single-pilot opponents. The price is that you need two pilots to use it.";
+        name = Tt.obj_vehicle_sealed_mecha_savannah_ivanov.Text;
+        desc = Tt.obj_vehicle_sealed_mecha_savannah_ivanov__desc.Text;
         icon = Dm.resource("icons/mob/rideables/coop_mech.dmi");
         base_icon_state = "savannah_ivanov";
         icon_state = "savannah_ivanov_0_0";
@@ -569,8 +570,8 @@ public partial class obj_vehicle_sealed_mecha_odysseus
     // tg: code/modules/vehicles/mecha/medical/odysseus.dm:2
     public obj_vehicle_sealed_mecha_odysseus()
     {
-        desc = "A nimble DeForest Odysseus exosuit, designed and outfitted for frontline medical support and rapid response.";
-        name = Dm.text("\\improper Odysseus");
+        desc = Tt.obj_vehicle_sealed_mecha_odysseus__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_odysseus.Text;
         icon_state = "odysseus";
         base_icon_state = "odysseus";
         movedelay = 2;
@@ -600,8 +601,8 @@ public partial class obj_vehicle_sealed_mecha_vim
     // tg: code/modules/vehicles/mecha/miniature/vim.dm:8
     public obj_vehicle_sealed_mecha_vim()
     {
-        name = Dm.text("\\improper Vim");
-        desc = "A miniature exosuit from Nanotrasen, developed to let the irreplaceable station pets live a little longer.";
+        name = Tt.obj_vehicle_sealed_mecha_vim.Text;
+        desc = Tt.obj_vehicle_sealed_mecha_vim__desc.Text;
         icon_state = "vim";
         base_icon_state = "vim";
         max_integrity = 50;
@@ -645,8 +646,8 @@ public partial class obj_vehicle_sealed_mecha_clarke
     // tg: code/modules/vehicles/mecha/working/clarke.dm:3
     public obj_vehicle_sealed_mecha_clarke()
     {
-        desc = "Combining man and machine for a better, stronger miner. Can even resist lava! Due to its tracks it cannot strafe.";
-        name = Dm.text("\\improper Clarke");
+        desc = Tt.obj_vehicle_sealed_mecha_clarke__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_clarke.Text;
         icon_state = "clarke";
         base_icon_state = "clarke";
         max_temperature = 65000;
@@ -687,8 +688,8 @@ public partial class obj_vehicle_sealed_mecha_ripley
     // tg: code/modules/vehicles/mecha/working/ripley.dm:2
     public obj_vehicle_sealed_mecha_ripley()
     {
-        desc = "Autonomous Power Loader Unit MK-I. Designed primarily around heavy lifting, the Ripley can be outfitted with utility equipment to fill a number of roles.";
-        name = Dm.text("\\improper APLU MK-I \"Ripley\"");
+        desc = Tt.obj_vehicle_sealed_mecha_ripley__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_ripley.Text;
         icon_state = "ripley";
         base_icon_state = "ripley";
         silicon_icon_state = "ripley-empty";
@@ -725,8 +726,8 @@ public partial class obj_vehicle_sealed_mecha_ripley_mk2 : obj_vehicle_sealed_me
     // tg: code/modules/vehicles/mecha/working/ripley.dm:69
     public obj_vehicle_sealed_mecha_ripley_mk2()
     {
-        desc = "Autonomous Power Loader Unit MK-II. This prototype Ripley is refitted with a pressurized cabin, trading its prior speed for atmospheric protection and armor.";
-        name = Dm.text("\\improper APLU MK-II \"Ripley\"");
+        desc = Tt.obj_vehicle_sealed_mecha_ripley_mk2__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_ripley_mk2.Text;
         icon_state = "ripleymkii";
         base_icon_state = "ripleymkii";
         fast_pressure_step_in = 2;
@@ -752,8 +753,8 @@ public partial class obj_vehicle_sealed_mecha_ripley_paddy
     // tg: code/modules/vehicles/mecha/working/ripley.dm:95
     public obj_vehicle_sealed_mecha_ripley_paddy()
     {
-        desc = "Autonomous Power Loader Unit Subtype Paddy. A Modified MK-I Ripley design intended for light security use.";
-        name = Dm.text("\\improper APLU \"Paddy\"");
+        desc = Tt.obj_vehicle_sealed_mecha_ripley_paddy__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_ripley_paddy.Text;
         icon_state = "paddy";
         base_icon_state = "paddy";
         movedelay = 5;
@@ -808,8 +809,8 @@ public partial class obj_vehicle_sealed_mecha_ripley_deathripley : obj_vehicle_s
     // tg: code/modules/vehicles/mecha/working/ripley.dm:188
     public obj_vehicle_sealed_mecha_ripley_deathripley()
     {
-        desc = "OH SHIT IT'S THE DEATHSQUAD WE'RE ALL GONNA DIE";
-        name = Dm.text("\\improper DEATH-RIPLEY");
+        desc = Tt.obj_vehicle_sealed_mecha_ripley_deathripley__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_ripley_deathripley.Text;
         icon_state = "deathripley";
         base_icon_state = "deathripley";
         fast_pressure_step_in = 2;
@@ -838,7 +839,7 @@ public partial class obj_vehicle_sealed_mecha_ripley_deathripley_real : obj_vehi
     // tg: code/modules/vehicles/mecha/working/ripley.dm:210
     public obj_vehicle_sealed_mecha_ripley_deathripley_real()
     {
-        desc = "OH SHIT IT'S THE DEATHSQUAD WE'RE ALL GONNA DIE. FOR REAL";
+        desc = Tt.obj_vehicle_sealed_mecha_ripley_deathripley_real__desc.Text;
     }
 
     // tg: code/modules/vehicles/mecha/working/ripley.dm:211
@@ -856,8 +857,8 @@ public partial class obj_vehicle_sealed_mecha_ripley_mining
     // tg: code/modules/vehicles/mecha/working/ripley.dm:220
     public obj_vehicle_sealed_mecha_ripley_mining()
     {
-        desc = "An old, dusty mining Ripley.";
-        name = Dm.text("\\improper APLU \"Miner\"");
+        desc = Tt.obj_vehicle_sealed_mecha_ripley_mining__desc.Text;
+        name = Tt.obj_vehicle_sealed_mecha_ripley_mining.Text;
     }
 }
 
@@ -868,8 +869,8 @@ public partial class obj_vehicle_sealed_mecha_ripley_cargo
     // tg: code/modules/vehicles/mecha/working/ripley.dm:249
     public obj_vehicle_sealed_mecha_ripley_cargo()
     {
-        name = Dm.text("\\improper APLU \"Big Bess\"");
-        desc = "An ailing, old, repurposed cargo hauler. Most of its equipment wires are frayed or missing and its frame is rusted.";
+        name = Tt.obj_vehicle_sealed_mecha_ripley_cargo.Text;
+        desc = Tt.obj_vehicle_sealed_mecha_ripley_cargo__desc.Text;
         icon_state = "hauler";
         base_icon_state = "hauler";
         silicon_icon_state = "hauler-empty";
@@ -910,8 +911,8 @@ public partial class obj_vehicle_sealed_car_clowncar
     // tg: code/modules/vehicles/cars/clowncar.dm:2
     public obj_vehicle_sealed_car_clowncar()
     {
-        name = "clown car";
-        desc = "How someone could even fit in there is byond me.";
+        name = Tt.obj_vehicle_sealed_car_clowncar.Text;
+        desc = Tt.obj_vehicle_sealed_car_clowncar__desc.Text;
         icon_state = "clowncar";
         max_integrity = 150;
         armor_type = typeof(datum_armor_car_clowncar);
@@ -947,8 +948,8 @@ public partial class obj_vehicle_sealed_car_speedwagon
     // tg: code/modules/vehicles/cars/speedwagon.dm:3
     public obj_vehicle_sealed_car_speedwagon()
     {
-        name = "BM Speedwagon";
-        desc = "Push it to the limit, walk along the razor's edge.";
+        name = Tt.obj_vehicle_sealed_car_speedwagon.Text;
+        desc = Tt.obj_vehicle_sealed_car_speedwagon__desc.Text;
         icon = Dm.resource("icons/obj/toys/car.dmi");
         icon_state = "speedwagon";
         layer = 3.8f;
@@ -970,7 +971,7 @@ public partial class obj_vehicle_ridden
     // tg: code/modules/vehicles/ridden.dm:2
     public obj_vehicle_ridden()
     {
-        name = "ridden vehicle";
+        name = Tt.obj_vehicle_ridden.Text;
         can_buckle = 1;
         max_buckled_mobs = 1;
         buckle_lying = 0;
@@ -986,8 +987,8 @@ public partial class obj_vehicle_ridden_scooter
     // tg: code/modules/vehicles/scooter.dm:2
     public obj_vehicle_ridden_scooter()
     {
-        name = "scooter";
-        desc = "A fun way to get around.";
+        name = Tt.obj_vehicle_ridden_scooter.Text;
+        desc = Tt.obj_vehicle_ridden_scooter__desc.Text;
         icon_state = "scooter";
         are_legs_exposed = 1;
     }
@@ -1015,8 +1016,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard
     // tg: code/modules/vehicles/scooter.dm:39
     public obj_vehicle_ridden_scooter_skateboard()
     {
-        name = "skateboard";
-        desc = "An old, battered skateboard. It's still rideable, but probably unsafe.";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard__desc.Text;
         icon_state = "skateboard";
         density = 0;
     }
@@ -1036,8 +1037,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_pro
     // tg: code/modules/vehicles/scooter.dm:187
     public obj_vehicle_ridden_scooter_skateboard_pro()
     {
-        name = "skateboard";
-        desc = "An EightO brand professional skateboard. Looks a lot more stable than the average board.";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_pro.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_pro__desc.Text;
         icon_state = "skateboard2";
         board_item_type = typeof(obj_item_melee_skateboard_pro);
         instability = 6;
@@ -1051,8 +1052,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_pro_holodeck
     // tg: code/modules/holodeck/items.dm:169
     public obj_vehicle_ridden_scooter_skateboard_pro_holodeck()
     {
-        name = "holographic skateboard";
-        desc = "A holographic copy of the EightO brand professional skateboard.";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_pro_holodeck.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_pro_holodeck__desc.Text;
         instability = 6;
     }
 }
@@ -1064,8 +1065,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard
     // tg: code/modules/vehicles/scooter.dm:197
     public obj_vehicle_ridden_scooter_skateboard_hoverboard()
     {
-        name = "hoverboard";
-        desc = "A blast from the past, so retro!";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_hoverboard.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_hoverboard__desc.Text;
         board_item_type = typeof(obj_item_melee_skateboard_hoverboard);
         instability = 3;
         icon_state = "hoverboard_red";
@@ -1079,8 +1080,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarde
     // tg: code/modules/vehicles/scooter.dm:216
     public obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded()
     {
-        name = "holy skateboard";
-        desc = "A board blessed by the gods with the power to grind for our sins. Has the initials 'J.C.' on the underside.";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded__desc.Text;
         board_item_type = typeof(obj_item_melee_skateboard_holyboard);
         instability = 3;
         icon_state = "hoverboard_holy";
@@ -1094,8 +1095,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard_admin : ob
     // tg: code/modules/vehicles/scooter.dm:230
     public obj_vehicle_ridden_scooter_skateboard_hoverboard_admin()
     {
-        name = Dm.text("\\improper Board Of Directors");
-        desc = "The engineering complexity of a spaceship concentrated inside of a board. Just as expensive, too.";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_hoverboard_admin.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_hoverboard_admin__desc.Text;
         board_item_type = typeof(obj_item_melee_skateboard_hoverboard_admin);
         instability = 0;
         icon_state = "hoverboard_nt";
@@ -1109,8 +1110,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_improvised
     // tg: code/modules/vehicles/scooter.dm:237
     public obj_vehicle_ridden_scooter_skateboard_improvised()
     {
-        name = "improvised skateboard";
-        desc = "An unfinished scooter which can only barely be called a skateboard. It's still rideable, but probably unsafe. Looks like you'll need to add a few rods to make handlebars.";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_improvised.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_improvised__desc.Text;
         board_item_type = typeof(obj_item_melee_skateboard_improvised);
         instability = 12;
     }
@@ -1127,8 +1128,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates 
     // tg: code/modules/vehicles/scooter.dm:347
     public obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates()
     {
-        name = "roller skates";
-        desc = "An EightO brand pair of roller skates. Vintage, yet functional!";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates__desc.Text;
         instability = 8;
         component_type = typeof(datum_component_riding_vehicle_scooter_skateboard_wheelys_rollerskates);
     }
@@ -1141,8 +1142,8 @@ public partial class obj_vehicle_ridden_scooter_skateboard_wheelys_skishoes : ob
     // tg: code/modules/vehicles/scooter.dm:353
     public obj_vehicle_ridden_scooter_skateboard_wheelys_skishoes()
     {
-        name = "ski shoes";
-        desc = "A pair of shoes equipped with foldable skis! Very handy to move in snowy environments unimpeded.";
+        name = Tt.obj_vehicle_ridden_scooter_skateboard_wheelys_skishoes.Text;
+        desc = Tt.obj_vehicle_ridden_scooter_skateboard_wheelys_skishoes__desc.Text;
         instability = 8;
         wheel_name = "skis";
         component_type = typeof(datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes);
@@ -1156,8 +1157,8 @@ public partial class obj_vehicle_ridden_atv
     // tg: code/modules/vehicles/atv.dm:3
     public obj_vehicle_ridden_atv()
     {
-        name = "all-terrain vehicle";
-        desc = "An all-terrain vehicle built for traversing rough terrain with ease. One of the few old-Earth technologies that are still relevant on most planet-bound outposts.";
+        name = Tt.obj_vehicle_ridden_atv.Text;
+        desc = Tt.obj_vehicle_ridden_atv__desc.Text;
         icon_state = "atv";
         max_integrity = 150;
         armor_type = typeof(datum_armor_ridden_atv);
@@ -1182,8 +1183,8 @@ public partial class obj_vehicle_ridden_bicycle
     // tg: code/modules/vehicles/bicycle.dm:2
     public obj_vehicle_ridden_bicycle()
     {
-        name = "bicycle";
-        desc = "Keep away from electricity.";
+        name = Tt.obj_vehicle_ridden_bicycle.Text;
+        desc = Tt.obj_vehicle_ridden_bicycle__desc.Text;
         icon_state = "bicycle";
         max_integrity = 150;
         integrity_failure = 0.5f;
@@ -1197,8 +1198,8 @@ public partial class obj_vehicle_ridden_lavaboat
     // tg: code/modules/vehicles/lavaboat.dm:3
     public obj_vehicle_ridden_lavaboat()
     {
-        name = "lava boat";
-        desc = "A boat used for traversing lava.";
+        name = Tt.obj_vehicle_ridden_lavaboat.Text;
+        desc = Tt.obj_vehicle_ridden_lavaboat__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/dragonboat.dmi");
         icon_state = "goliath_boat";
         icon_preview = Dm.resource("icons/obj/fluff/previews.dmi");
@@ -1216,8 +1217,8 @@ public partial class obj_vehicle_ridden_lavaboat_plasma : obj_vehicle_ridden_lav
     // tg: code/modules/vehicles/lavaboat.dm:66
     public obj_vehicle_ridden_lavaboat_plasma()
     {
-        name = "plasma boat";
-        desc = "A boat used for traversing the streams of plasma without turning into an icecube.";
+        name = Tt.obj_vehicle_ridden_lavaboat_plasma.Text;
+        desc = Tt.obj_vehicle_ridden_lavaboat_plasma__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/dragonboat.dmi");
         icon_state = "goliath_boat";
         resistance_flags = 128;
@@ -1232,8 +1233,8 @@ public partial class obj_vehicle_ridden_lavaboat_dragon
     // tg: code/modules/vehicles/lavaboat.dm:101
     public obj_vehicle_ridden_lavaboat_dragon()
     {
-        name = "mysterious boat";
-        desc = "This boat moves where you will it, without the need for an oar.";
+        name = Tt.obj_vehicle_ridden_lavaboat_dragon.Text;
+        desc = Tt.obj_vehicle_ridden_lavaboat_dragon__desc.Text;
         icon_state = "dragon_boat";
         resistance_flags = 131;
         key_type = null;
@@ -1254,8 +1255,8 @@ public partial class obj_vehicle_ridden_wheelchair
     // tg: code/modules/vehicles/wheelchair.dm:2
     public obj_vehicle_ridden_wheelchair()
     {
-        name = "wheelchair";
-        desc = "A chair with big wheels. It looks like you can move in this on your own.";
+        name = Tt.obj_vehicle_ridden_wheelchair.Text;
+        desc = Tt.obj_vehicle_ridden_wheelchair__desc.Text;
         icon = Dm.resource("icons/mob/rideables/vehicles.dmi");
         icon_state = "wheelchair";
         layer = 3;
@@ -1288,8 +1289,8 @@ public partial class obj_vehicle_ridden_wheelchair_motorized
     // tg: code/modules/vehicles/motorized_wheelchair.dm:2
     public obj_vehicle_ridden_wheelchair_motorized()
     {
-        name = "motorized wheelchair";
-        desc = "A chair with big wheels. It seems to have a motor in it.";
+        name = Tt.obj_vehicle_ridden_wheelchair_motorized.Text;
+        desc = Tt.obj_vehicle_ridden_wheelchair_motorized__desc.Text;
         icon_state = "motorized_wheelchair";
         overlay_icon = "motorized_wheelchair_overlay";
         foldabletype = null;
@@ -1319,7 +1320,7 @@ public partial class obj_vehicle_ridden_wheelchair_gold : obj_vehicle_ridden_whe
     public obj_vehicle_ridden_wheelchair_gold()
     {
         material_flags = 13;
-        desc = "Damn, must've been through a lot.";
+        desc = Tt.obj_vehicle_ridden_wheelchair_gold__desc.Text;
         icon_state = "gold_wheelchair";
         overlay_icon = "gold_wheelchair_overlay";
         max_integrity = 200;
@@ -1345,8 +1346,8 @@ public partial class obj_vehicle_ridden_janicart
     // tg: code/modules/vehicles/pimpin_ride.dm:5
     public obj_vehicle_ridden_janicart()
     {
-        name = "janicart (pimpin' ride)";
-        desc = "A brave janitor cyborg gave its life to produce such an amazing combination of speed and utility.";
+        name = Tt.obj_vehicle_ridden_janicart.Text;
+        desc = Tt.obj_vehicle_ridden_janicart__desc.Text;
         icon_state = "pussywagon";
         key_type = typeof(obj_item_key_janitor);
         movedelay = 1;
@@ -1386,8 +1387,8 @@ public partial class obj_vehicle_ridden_secway
     // tg: code/modules/vehicles/secway.dm:3
     public obj_vehicle_ridden_secway()
     {
-        name = "secway";
-        desc = "A brave security cyborg gave its life to help you look like a complete tool.";
+        name = Tt.obj_vehicle_ridden_secway.Text;
+        desc = Tt.obj_vehicle_ridden_secway__desc.Text;
         icon_state = "secway";
         max_integrity = 60;
         armor_type = typeof(datum_armor_ridden_secway);
@@ -1405,7 +1406,7 @@ public partial class obj_vehicle_ridden_speedbike
     // tg: code/modules/vehicles/speedbike.dm:2
     public obj_vehicle_ridden_speedbike()
     {
-        name = "Speedbike";
+        name = Tt.obj_vehicle_ridden_speedbike.Text;
         icon = Dm.resource("icons/obj/toys/bike.dmi");
         icon_state = "speedbike_blue";
         layer = 3.8f;

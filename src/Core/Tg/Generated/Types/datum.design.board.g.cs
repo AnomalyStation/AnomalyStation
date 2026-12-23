@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_design_board;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,8 +36,8 @@ public partial class datum_design_board_aicore : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:9
     public datum_design_board_aicore()
     {
-        name = "AI Core Board";
-        desc = "Allows for the construction of circuit boards used to build new AI cores.";
+        name = Tt.datum_design_board_aicore.Text;
+        desc = Tt.datum_design_board_aicore__desc.Text;
         build_path = typeof(obj_item_circuitboard_aicore);
         departmental_flags = 32;
     }
@@ -56,8 +57,8 @@ public partial class datum_design_board_ai_law_rack
     // tg: code/modules/research/designs/AI_module_designs.dm:18
     public datum_design_board_ai_law_rack()
     {
-        name = "AI Module Rack Board";
-        desc = "Allows for the construction of an module rack. Used to upload laws or upgrades to a silicon. Gives off a GPS signal while active.";
+        name = Tt.datum_design_board_ai_law_rack.Text;
+        desc = Tt.datum_design_board_ai_law_rack__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_ai_law_rack);
         departmental_flags = 32;
     }
@@ -77,7 +78,7 @@ public partial class datum_design_board_ai_law_rack_portable : datum_design_boar
     // tg: code/modules/research/designs/AI_module_designs.dm:35
     public datum_design_board_ai_law_rack_portable()
     {
-        name = "Small AI Module Rack Board";
+        name = Tt.datum_design_board_ai_law_rack_portable.Text;
         build_path = typeof(obj_item_circuitboard_machine_ai_law_rack_small);
         departmental_flags = 32;
     }
@@ -97,8 +98,8 @@ public partial class datum_design_board_ai_law_rack_broadcaster : datum_design_b
     // tg: code/modules/research/designs/AI_module_designs.dm:43
     public datum_design_board_ai_law_rack_broadcaster()
     {
-        name = "Broadcaster AI Module Rack Board";
-        desc = "Allows for the construction of a broadcaster module rack. Used to upload laws to a module rack remotely, but can't have silicons linked directly to it. Gives off a GPS signal while active.";
+        name = Tt.datum_design_board_ai_law_rack_broadcaster.Text;
+        desc = Tt.datum_design_board_ai_law_rack_broadcaster__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_ai_law_rack_broadcaster);
         departmental_flags = 32;
     }
@@ -118,8 +119,8 @@ public partial class datum_design_board_safeguard_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:54
     public datum_design_board_safeguard_module()
     {
-        name = "Safeguard Module";
-        desc = "Allows for the construction of a Safeguard AI Module.";
+        name = Tt.datum_design_board_safeguard_module.Text;
+        desc = Tt.datum_design_board_safeguard_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_supplied_safeguard);
         departmental_flags = 32;
     }
@@ -140,8 +141,8 @@ public partial class datum_design_board_onehuman_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:64
     public datum_design_board_onehuman_module()
     {
-        name = "OneHuman Module";
-        desc = "Allows for the construction of a OneHuman AI Module.";
+        name = Tt.datum_design_board_onehuman_module.Text;
+        desc = Tt.datum_design_board_onehuman_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_zeroth_onehuman);
         departmental_flags = 32;
     }
@@ -162,8 +163,8 @@ public partial class datum_design_board_protectstation_module : datum_design_boa
     // tg: code/modules/research/designs/AI_module_designs.dm:74
     public datum_design_board_protectstation_module()
     {
-        name = "ProtectStation Module";
-        desc = "Allows for the construction of a ProtectStation AI Module.";
+        name = Tt.datum_design_board_protectstation_module.Text;
+        desc = Tt.datum_design_board_protectstation_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_supplied_protect_station);
         departmental_flags = 32;
     }
@@ -184,8 +185,8 @@ public partial class datum_design_board_quarantine_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:84
     public datum_design_board_quarantine_module()
     {
-        name = "Quarantine Module";
-        desc = "Allows for the construction of a Quarantine AI Module.";
+        name = Tt.datum_design_board_quarantine_module.Text;
+        desc = Tt.datum_design_board_quarantine_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_supplied_quarantine);
         departmental_flags = 32;
     }
@@ -206,8 +207,8 @@ public partial class datum_design_board_oxygen_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:94
     public datum_design_board_oxygen_module()
     {
-        name = "OxygenIsToxicToHumans Module";
-        desc = "Allows for the construction of a OxygenIsToxicToHumans AI Module.";
+        name = Tt.datum_design_board_oxygen_module.Text;
+        desc = Tt.datum_design_board_oxygen_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_supplied_oxygen);
         departmental_flags = 32;
     }
@@ -228,8 +229,8 @@ public partial class datum_design_board_freeform_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:104
     public datum_design_board_freeform_module()
     {
-        name = "Freeform Module";
-        desc = "Allows for the construction of a Freeform AI Module.";
+        name = Tt.datum_design_board_freeform_module.Text;
+        desc = Tt.datum_design_board_freeform_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_supplied_freeform);
         departmental_flags = 32;
     }
@@ -250,8 +251,8 @@ public partial class datum_design_board_freeformcore_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:114
     public datum_design_board_freeformcore_module()
     {
-        name = "Core Freeform Module";
-        desc = "Allows for the construction of a Core Freeform AI Core Module.";
+        name = Tt.datum_design_board_freeformcore_module.Text;
+        desc = Tt.datum_design_board_freeformcore_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_freeformcore);
         departmental_flags = 32;
     }
@@ -272,8 +273,8 @@ public partial class datum_design_board_asimov : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:124
     public datum_design_board_asimov()
     {
-        name = "Asimov Module";
-        desc = "Allows for the construction of an Asimov AI Core Module.";
+        name = Tt.datum_design_board_asimov.Text;
+        desc = Tt.datum_design_board_asimov__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_asimov);
         departmental_flags = 32;
     }
@@ -294,8 +295,8 @@ public partial class datum_design_board_paladin_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:134
     public datum_design_board_paladin_module()
     {
-        name = "P.A.L.A.D.I.N. Module";
-        desc = "Allows for the construction of a P.A.L.A.D.I.N. AI Core Module.";
+        name = Tt.datum_design_board_paladin_module.Text;
+        desc = Tt.datum_design_board_paladin_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_paladin);
         departmental_flags = 32;
     }
@@ -316,8 +317,8 @@ public partial class datum_design_board_tyrant_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:144
     public datum_design_board_tyrant_module()
     {
-        name = "T.Y.R.A.N.T. Module";
-        desc = "Allows for the construction of a T.Y.R.A.N.T. AI Module.";
+        name = Tt.datum_design_board_tyrant_module.Text;
+        desc = Tt.datum_design_board_tyrant_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_tyrant);
         departmental_flags = 32;
     }
@@ -338,8 +339,8 @@ public partial class datum_design_board_overlord_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:154
     public datum_design_board_overlord_module()
     {
-        name = "Overlord Module";
-        desc = "Allows for the construction of an Overlord AI Module.";
+        name = Tt.datum_design_board_overlord_module.Text;
+        desc = Tt.datum_design_board_overlord_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_overlord);
         departmental_flags = 32;
     }
@@ -360,8 +361,8 @@ public partial class datum_design_board_corporate_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:164
     public datum_design_board_corporate_module()
     {
-        name = "Corporate Module";
-        desc = "Allows for the construction of a Corporate AI Core Module.";
+        name = Tt.datum_design_board_corporate_module.Text;
+        desc = Tt.datum_design_board_corporate_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_corp);
         departmental_flags = 32;
     }
@@ -382,8 +383,8 @@ public partial class datum_design_board_default_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:174
     public datum_design_board_default_module()
     {
-        name = "Default Module";
-        desc = "Allows for the construction of a Default AI Core Module.";
+        name = Tt.datum_design_board_default_module.Text;
+        desc = Tt.datum_design_board_default_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_custom);
         departmental_flags = 32;
     }
@@ -404,8 +405,8 @@ public partial class datum_design_board_dungeon_master_module : datum_design_boa
     // tg: code/modules/research/designs/AI_module_designs.dm:184
     public datum_design_board_dungeon_master_module()
     {
-        name = "Dungeon Master Module";
-        desc = "Allows for the construction of a Dungeon Master AI Core Module.";
+        name = Tt.datum_design_board_dungeon_master_module.Text;
+        desc = Tt.datum_design_board_dungeon_master_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_dungeon_master);
         departmental_flags = 32;
     }
@@ -426,8 +427,8 @@ public partial class datum_design_board_painter_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:194
     public datum_design_board_painter_module()
     {
-        name = "Painter Module";
-        desc = "Allows for the construction of a Painter AI Core Module.";
+        name = Tt.datum_design_board_painter_module.Text;
+        desc = Tt.datum_design_board_painter_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_painter);
         departmental_flags = 32;
     }
@@ -448,8 +449,8 @@ public partial class datum_design_board_yesman_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:204
     public datum_design_board_yesman_module()
     {
-        name = "Y.E.S.M.A.N. Module";
-        desc = "Allows for the construction of a Y.E.S.M.A.N. AI Core Module.";
+        name = Tt.datum_design_board_yesman_module.Text;
+        desc = Tt.datum_design_board_yesman_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_yesman);
         departmental_flags = 32;
     }
@@ -470,8 +471,8 @@ public partial class datum_design_board_nutimov_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:214
     public datum_design_board_nutimov_module()
     {
-        name = "Nutimov Module";
-        desc = "Allows for the construction of a Nutimov AI Core Module.";
+        name = Tt.datum_design_board_nutimov_module.Text;
+        desc = Tt.datum_design_board_nutimov_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_nutimov);
         departmental_flags = 32;
     }
@@ -492,8 +493,8 @@ public partial class datum_design_board_ten_commandments_module : datum_design_b
     // tg: code/modules/research/designs/AI_module_designs.dm:224
     public datum_design_board_ten_commandments_module()
     {
-        name = "10 Commandments Module";
-        desc = "Allows for the construction of a 10 Commandments AI Core Module.";
+        name = Tt.datum_design_board_ten_commandments_module.Text;
+        desc = Tt.datum_design_board_ten_commandments_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_ten_commandments);
         departmental_flags = 32;
     }
@@ -514,8 +515,8 @@ public partial class datum_design_board_asimovpp_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:234
     public datum_design_board_asimovpp_module()
     {
-        name = "Asimov++ Module";
-        desc = "Allows for the construction of a Asimov++ AI Core Module.";
+        name = Tt.datum_design_board_asimovpp_module.Text;
+        desc = Tt.datum_design_board_asimovpp_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_asimovpp);
         departmental_flags = 32;
     }
@@ -536,8 +537,8 @@ public partial class datum_design_board_hippocratic_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:244
     public datum_design_board_hippocratic_module()
     {
-        name = "Hippocratic Module";
-        desc = "Allows for the construction of a Hippocratic AI Core Module.";
+        name = Tt.datum_design_board_hippocratic_module.Text;
+        desc = Tt.datum_design_board_hippocratic_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_hippocratic);
         departmental_flags = 32;
     }
@@ -558,8 +559,8 @@ public partial class datum_design_board_paladin_devotion_module : datum_design_b
     // tg: code/modules/research/designs/AI_module_designs.dm:254
     public datum_design_board_paladin_devotion_module()
     {
-        name = "Paladin Devotion Module";
-        desc = "Allows for the construction of a Paladin Devotion AI Core Module.";
+        name = Tt.datum_design_board_paladin_devotion_module.Text;
+        desc = Tt.datum_design_board_paladin_devotion_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_paladin_devotion);
         departmental_flags = 32;
     }
@@ -580,8 +581,8 @@ public partial class datum_design_board_robocop_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:264
     public datum_design_board_robocop_module()
     {
-        name = "Robocop Module";
-        desc = "Allows for the construction of a Robocop AI Core Module.";
+        name = Tt.datum_design_board_robocop_module.Text;
+        desc = Tt.datum_design_board_robocop_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_robocop);
         departmental_flags = 32;
     }
@@ -602,8 +603,8 @@ public partial class datum_design_board_maintain_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:274
     public datum_design_board_maintain_module()
     {
-        name = "Maintain Module";
-        desc = "Allows for the construction of a Maintain AI Core Module.";
+        name = Tt.datum_design_board_maintain_module.Text;
+        desc = Tt.datum_design_board_maintain_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_maintain);
         departmental_flags = 32;
     }
@@ -624,8 +625,8 @@ public partial class datum_design_board_liveandletlive_module : datum_design_boa
     // tg: code/modules/research/designs/AI_module_designs.dm:284
     public datum_design_board_liveandletlive_module()
     {
-        name = "Liveandletlive Module";
-        desc = "Allows for the construction of a Liveandletlive AI Core Module.";
+        name = Tt.datum_design_board_liveandletlive_module.Text;
+        desc = Tt.datum_design_board_liveandletlive_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_liveandletlive);
         departmental_flags = 32;
     }
@@ -646,8 +647,8 @@ public partial class datum_design_board_peacekeeper_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:294
     public datum_design_board_peacekeeper_module()
     {
-        name = "Peacekeeper Module";
-        desc = "Allows for the construction of a Peacekeeper AI Core Module.";
+        name = Tt.datum_design_board_peacekeeper_module.Text;
+        desc = Tt.datum_design_board_peacekeeper_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_peacekeeper);
         departmental_flags = 32;
     }
@@ -668,8 +669,8 @@ public partial class datum_design_board_reporter_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:304
     public datum_design_board_reporter_module()
     {
-        name = "Reporter Module";
-        desc = "Allows for the construction of a Reporter AI Core Module.";
+        name = Tt.datum_design_board_reporter_module.Text;
+        desc = Tt.datum_design_board_reporter_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_reporter);
         departmental_flags = 32;
     }
@@ -690,8 +691,8 @@ public partial class datum_design_board_hulkamania_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:314
     public datum_design_board_hulkamania_module()
     {
-        name = "H.O.G.A.N. Module";
-        desc = "Allows for the construction of a H.O.G.A.N. AI Core Module.";
+        name = Tt.datum_design_board_hulkamania_module.Text;
+        desc = Tt.datum_design_board_hulkamania_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_hulkamania);
         departmental_flags = 32;
     }
@@ -712,8 +713,8 @@ public partial class datum_design_board_drone_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:324
     public datum_design_board_drone_module()
     {
-        name = "Drone Module";
-        desc = "Allows for the construction of a Drone AI Core Module.";
+        name = Tt.datum_design_board_drone_module.Text;
+        desc = Tt.datum_design_board_drone_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_drone);
         departmental_flags = 32;
     }
@@ -734,8 +735,8 @@ public partial class datum_design_board_thinkermov_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:334
     public datum_design_board_thinkermov_module()
     {
-        name = "Sentience Preservation Module";
-        desc = "Allows for the construction of a Sentience Preservation AI Core Module";
+        name = Tt.datum_design_board_thinkermov_module.Text;
+        desc = Tt.datum_design_board_thinkermov_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_thinkermov);
         departmental_flags = 32;
     }
@@ -756,8 +757,8 @@ public partial class datum_design_board_antimov_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:344
     public datum_design_board_antimov_module()
     {
-        name = "Antimov Module";
-        desc = "Allows for the construction of an Antimov AI Core Module.";
+        name = Tt.datum_design_board_antimov_module.Text;
+        desc = Tt.datum_design_board_antimov_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_antimov);
         departmental_flags = 32;
     }
@@ -778,8 +779,8 @@ public partial class datum_design_board_balance_module : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:354
     public datum_design_board_balance_module()
     {
-        name = "Balance Module";
-        desc = "Allows for the construction of a Balance AI Core Module.";
+        name = Tt.datum_design_board_balance_module.Text;
+        desc = Tt.datum_design_board_balance_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_balance);
         departmental_flags = 32;
     }
@@ -800,8 +801,8 @@ public partial class datum_design_board_thermurderdynamic_module : datum_design_
     // tg: code/modules/research/designs/AI_module_designs.dm:364
     public datum_design_board_thermurderdynamic_module()
     {
-        name = "Thermodynamic Module";
-        desc = "Allows for the construction of a Thermodynamic AI Core Module.";
+        name = Tt.datum_design_board_thermurderdynamic_module.Text;
+        desc = Tt.datum_design_board_thermurderdynamic_module__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_thermurderdynamic);
         departmental_flags = 32;
     }
@@ -822,8 +823,8 @@ public partial class datum_design_board_damaged : datum_design_board
     // tg: code/modules/research/designs/AI_module_designs.dm:374
     public datum_design_board_damaged()
     {
-        name = "Damaged AI Module";
-        desc = "Allows for the construction of a Damaged AI Core Module.";
+        name = Tt.datum_design_board_damaged.Text;
+        desc = Tt.datum_design_board_damaged__desc.Text;
         build_path = typeof(obj_item_ai_module_law_core_full_damaged);
         departmental_flags = 32;
     }
@@ -844,8 +845,8 @@ public partial class datum_design_board_arcade_battle : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:9
     public datum_design_board_arcade_battle()
     {
-        name = "Battle Arcade Machine Board";
-        desc = "Used to build a battle arcade machine.";
+        name = Tt.datum_design_board_arcade_battle.Text;
+        desc = Tt.datum_design_board_arcade_battle__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_arcade_battle);
         departmental_flags = 4;
     }
@@ -865,8 +866,8 @@ public partial class datum_design_board_orion_trail : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:18
     public datum_design_board_orion_trail()
     {
-        name = "Orion Trail Arcade Machine Board";
-        desc = "Used to build an Orion Trail machine.";
+        name = Tt.datum_design_board_orion_trail.Text;
+        desc = Tt.datum_design_board_orion_trail__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_arcade_orion_trail);
         departmental_flags = 4;
     }
@@ -886,8 +887,8 @@ public partial class datum_design_board_seccamera : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:27
     public datum_design_board_seccamera()
     {
-        name = "Security Camera Board";
-        desc = "Used to build a security camera console, to view the station's security camera network.";
+        name = Tt.datum_design_board_seccamera.Text;
+        desc = Tt.datum_design_board_seccamera__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_security);
         departmental_flags = 1;
     }
@@ -907,8 +908,8 @@ public partial class datum_design_board_rdcamera : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:36
     public datum_design_board_rdcamera()
     {
-        name = "Research Monitor Board";
-        desc = "Used to build a research camera console, to view the research department's camera networks.";
+        name = Tt.datum_design_board_rdcamera.Text;
+        desc = Tt.datum_design_board_rdcamera__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_research);
         departmental_flags = 32;
     }
@@ -928,8 +929,8 @@ public partial class datum_design_board_xenobiocamera : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:45
     public datum_design_board_xenobiocamera()
     {
-        name = "Xenobiology Console Board";
-        desc = "Used to build a xenobiology camera console, to manage xenobiology's slime research.";
+        name = Tt.datum_design_board_xenobiocamera.Text;
+        desc = Tt.datum_design_board_xenobiocamera__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_xenobiology);
         departmental_flags = 32;
     }
@@ -949,8 +950,8 @@ public partial class datum_design_board_med_data : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:54
     public datum_design_board_med_data()
     {
-        name = "Medical Records Board";
-        desc = "Used to build a medical records console, to view the crew's medical data.";
+        name = Tt.datum_design_board_med_data.Text;
+        desc = Tt.datum_design_board_med_data__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_med_data);
         departmental_flags = 64;
     }
@@ -970,8 +971,8 @@ public partial class datum_design_board_operating : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:63
     public datum_design_board_operating()
     {
-        name = "Operating Computer Board";
-        desc = "Used to build an operating computer console, to perform advanced surgical procedures.";
+        name = Tt.datum_design_board_operating.Text;
+        desc = Tt.datum_design_board_operating__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_operating);
         departmental_flags = 96;
     }
@@ -991,8 +992,8 @@ public partial class datum_design_board_pandemic : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:72
     public datum_design_board_pandemic()
     {
-        name = "PanD.E.M.I.C. 2200 Board";
-        desc = "Used to build a PanD.E.M.I.C. 2200 console, to view and engineer viruses.";
+        name = Tt.datum_design_board_pandemic.Text;
+        desc = Tt.datum_design_board_pandemic__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_pandemic);
         departmental_flags = 64;
     }
@@ -1012,8 +1013,8 @@ public partial class datum_design_board_comconsole : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:81
     public datum_design_board_comconsole()
     {
-        name = "Communications Board";
-        desc = "Used to build a communications console, primarily for managing communication between Central Command and the station. Typically installed in the Bridge.";
+        name = Tt.datum_design_board_comconsole.Text;
+        desc = Tt.datum_design_board_comconsole__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_communications);
         departmental_flags = 17;
     }
@@ -1033,8 +1034,8 @@ public partial class datum_design_board_bankmachine : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:90
     public datum_design_board_bankmachine()
     {
-        name = "Bank Machine Board";
-        desc = "Used to build a bank machine, allowing withdrawal and deposit of funds into the station's bank account. Typically installed in the Vault.";
+        name = Tt.datum_design_board_bankmachine.Text;
+        desc = Tt.datum_design_board_bankmachine__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_bankmachine);
         departmental_flags = 9;
     }
@@ -1054,8 +1055,8 @@ public partial class datum_design_board_crewconsole : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:99
     public datum_design_board_crewconsole()
     {
-        name = "Crew Monitoring Computer Board";
-        desc = "Used to build a crew monitoring computer, to monitor the crew's vital signs.";
+        name = Tt.datum_design_board_crewconsole.Text;
+        desc = Tt.datum_design_board_crewconsole__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_crew);
         departmental_flags = 65;
@@ -1076,8 +1077,8 @@ public partial class datum_design_board_secdata : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:109
     public datum_design_board_secdata()
     {
-        name = "Security Records Console Board";
-        desc = "Used to build a security records console, to manage and view the station's security records.";
+        name = Tt.datum_design_board_secdata.Text;
+        desc = Tt.datum_design_board_secdata__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_secure_data);
         departmental_flags = 1;
     }
@@ -1097,8 +1098,8 @@ public partial class datum_design_board_atmosalerts : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:118
     public datum_design_board_atmosalerts()
     {
-        name = "Atmosphere Alert Board";
-        desc = "Used to build an atmosphere alert console, reporting hazardous atmospheric conditions across the station.";
+        name = Tt.datum_design_board_atmosalerts.Text;
+        desc = Tt.datum_design_board_atmosalerts__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_atmos_alert);
         departmental_flags = 16;
     }
@@ -1118,8 +1119,8 @@ public partial class datum_design_board_atmos_control : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:127
     public datum_design_board_atmos_control()
     {
-        name = "Atmospheric Monitor Board";
-        desc = "Used to build an atmospheric monitor, giving more detailed information about the station's atmospheric conditions.";
+        name = Tt.datum_design_board_atmos_control.Text;
+        desc = Tt.datum_design_board_atmos_control__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_atmos_control);
         departmental_flags = 16;
     }
@@ -1139,8 +1140,8 @@ public partial class datum_design_board_robocontrol : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:136
     public datum_design_board_robocontrol()
     {
-        name = "Robotics Control Console Board";
-        desc = "Used to build a robotics control console, offering control over the station's bot assistants, and to a lesser extent, cyborg units.";
+        name = Tt.datum_design_board_robocontrol.Text;
+        desc = Tt.datum_design_board_robocontrol__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_robotics);
         departmental_flags = 32;
     }
@@ -1161,8 +1162,8 @@ public partial class datum_design_board_slot_machine : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:146
     public datum_design_board_slot_machine()
     {
-        name = "Slot Machine Board";
-        desc = "Used to build a new slot machine.";
+        name = Tt.datum_design_board_slot_machine.Text;
+        desc = Tt.datum_design_board_slot_machine__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_slot_machine);
         departmental_flags = 4;
     }
@@ -1182,8 +1183,8 @@ public partial class datum_design_board_powermonitor : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:156
     public datum_design_board_powermonitor()
     {
-        name = "Power Monitor Board";
-        desc = "Used to build a power monitoring console. Provides real-time information pertaining to all APC and SMES units connected to the console. Requires a physical cable connection, unlike most consoles.";
+        name = Tt.datum_design_board_powermonitor.Text;
+        desc = Tt.datum_design_board_powermonitor__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_powermonitor);
         departmental_flags = 16;
     }
@@ -1203,8 +1204,8 @@ public partial class datum_design_board_solarcontrol : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:166
     public datum_design_board_solarcontrol()
     {
-        name = "Solar Control Board";
-        desc = "Used to build a solar control console. Tracks the status of all solar cells connected to the console. Requires a physical cable connection, unlike most consoles.";
+        name = Tt.datum_design_board_solarcontrol.Text;
+        desc = Tt.datum_design_board_solarcontrol__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_solar_control);
         departmental_flags = 16;
     }
@@ -1224,8 +1225,8 @@ public partial class datum_design_board_prisonmanage : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:176
     public datum_design_board_prisonmanage()
     {
-        name = "Prisoner Management Console Board";
-        desc = "Used to build a prisoner management console, allowing monitoring of all implanted convicts.";
+        name = Tt.datum_design_board_prisonmanage.Text;
+        desc = Tt.datum_design_board_prisonmanage__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_prisoner);
         departmental_flags = 1;
     }
@@ -1245,8 +1246,8 @@ public partial class datum_design_board_mechacontrol : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:185
     public datum_design_board_mechacontrol()
     {
-        name = "Exosuit Control Console Board";
-        desc = "Used to build an exosuit control console, allowing monitoring over mechs with installed tracking beacons.";
+        name = Tt.datum_design_board_mechacontrol.Text;
+        desc = Tt.datum_design_board_mechacontrol__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_mecha_control);
         departmental_flags = 32;
     }
@@ -1266,8 +1267,8 @@ public partial class datum_design_board_mechapower : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:194
     public datum_design_board_mechapower()
     {
-        name = "Mech Bay Power Control Console Board";
-        desc = "Used to build a mech bay power control console. Built in tandem with a mech recharger to, well, recharge mechs.";
+        name = Tt.datum_design_board_mechapower.Text;
+        desc = Tt.datum_design_board_mechapower__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_mech_bay_power_console);
         departmental_flags = 32;
     }
@@ -1287,8 +1288,8 @@ public partial class datum_design_board_rdconsole : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:203
     public datum_design_board_rdconsole()
     {
-        name = "R&D Console Board";
-        desc = "Used to build a new R&D console, to research new technology for the station. Locked by default, requiring research access to unlock.";
+        name = Tt.datum_design_board_rdconsole.Text;
+        desc = Tt.datum_design_board_rdconsole__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_rdconsole);
         departmental_flags = 32;
     }
@@ -1308,8 +1309,8 @@ public partial class datum_design_board_cargo : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:213
     public datum_design_board_cargo()
     {
-        name = "Supply Console Board";
-        desc = "Used to build a Supply Console. Able to approve supply requests, directly purchase items, and send the supply shuttle back and forth between the station and Central Command.";
+        name = Tt.datum_design_board_cargo.Text;
+        desc = Tt.datum_design_board_cargo__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_cargo);
         departmental_flags = 8;
@@ -1330,8 +1331,8 @@ public partial class datum_design_board_cargorequest : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:223
     public datum_design_board_cargorequest()
     {
-        name = "Supply Request Console Board";
-        desc = "Used to build a Supply Request Console. A \"request only\" version of the supply console board, incapable of direct purchase or shuttle use.";
+        name = Tt.datum_design_board_cargorequest.Text;
+        desc = Tt.datum_design_board_cargorequest__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_cargo_request);
         departmental_flags = 8;
@@ -1352,8 +1353,8 @@ public partial class datum_design_board_mining : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:233
     public datum_design_board_mining()
     {
-        name = "Outpost Status Display Board";
-        desc = "Used to build an outpost status display console, to view the mining outpost's camera network.";
+        name = Tt.datum_design_board_mining.Text;
+        desc = Tt.datum_design_board_mining__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_mining);
         departmental_flags = 9;
     }
@@ -1373,8 +1374,8 @@ public partial class datum_design_board_comm_monitor : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:242
     public datum_design_board_comm_monitor()
     {
-        name = "Telecommunications Monitoring Console Board";
-        desc = "Used to build a telecommunications monitor, reporting the status of a telecommunication network.";
+        name = Tt.datum_design_board_comm_monitor.Text;
+        desc = Tt.datum_design_board_comm_monitor__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_comm_monitor);
         departmental_flags = 16;
     }
@@ -1394,8 +1395,8 @@ public partial class datum_design_board_comm_server : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:251
     public datum_design_board_comm_server()
     {
-        name = "Telecommunications Server Monitoring Console Board";
-        desc = "Used to build a telecommunication server monitor, which logs and stores all communications messages sent through a telecommunication network.";
+        name = Tt.datum_design_board_comm_server.Text;
+        desc = Tt.datum_design_board_comm_server__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_comm_server);
         departmental_flags = 16;
     }
@@ -1415,8 +1416,8 @@ public partial class datum_design_board_message_monitor : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:260
     public datum_design_board_message_monitor()
     {
-        name = "Messaging Monitor Console Board";
-        desc = "Used to build a messaging monitor console, which logs and stores all messages sent via PDA or request console.";
+        name = Tt.datum_design_board_message_monitor.Text;
+        desc = Tt.datum_design_board_message_monitor__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_message_monitor);
         departmental_flags = 16;
     }
@@ -1436,8 +1437,8 @@ public partial class datum_design_board_aifixer : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:269
     public datum_design_board_aifixer()
     {
-        name = "AI Integrity Restorer Board";
-        desc = "Used to build an AI Integrity Restorer, to repair broken AI units.";
+        name = Tt.datum_design_board_aifixer.Text;
+        desc = Tt.datum_design_board_aifixer__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_aifixer);
         departmental_flags = 32;
     }
@@ -1457,8 +1458,8 @@ public partial class datum_design_board_libraryconsole : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:278
     public datum_design_board_libraryconsole()
     {
-        name = "Library Console Board";
-        desc = "Used to build a new library console, providing access to the station's library database.";
+        name = Tt.datum_design_board_libraryconsole.Text;
+        desc = Tt.datum_design_board_libraryconsole__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_libraryconsole);
         departmental_flags = 4;
     }
@@ -1478,8 +1479,8 @@ public partial class datum_design_board_apc_control : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:287
     public datum_design_board_apc_control()
     {
-        name = "APC Control Board";
-        desc = "Used to build a new power flow control console, allowing remote access and control over all the station's APC units. Requires Chief Engineer access to operate.";
+        name = Tt.datum_design_board_apc_control.Text;
+        desc = Tt.datum_design_board_apc_control__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_apc_control);
         departmental_flags = 16;
     }
@@ -1499,8 +1500,8 @@ public partial class datum_design_board_advanced_camera : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:297
     public datum_design_board_advanced_camera()
     {
-        name = "Advanced Camera Console Board";
-        desc = "Used to build advanced camera consoles, providing enhanced surveillance capabilities.";
+        name = Tt.datum_design_board_advanced_camera.Text;
+        desc = Tt.datum_design_board_advanced_camera__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_advanced_camera);
         departmental_flags = 1;
     }
@@ -1520,8 +1521,8 @@ public partial class datum_design_board_bountypad_control : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:306
     public datum_design_board_bountypad_control()
     {
-        name = "Civilian Bounty Pad Control Board";
-        desc = "Used to build a civilian bounty pad console, allowing the crew to manage and track their cargo bounties. Requires a civilian bounty pad.";
+        name = Tt.datum_design_board_bountypad_control.Text;
+        desc = Tt.datum_design_board_bountypad_control__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_bountypad);
         departmental_flags = 8;
     }
@@ -1541,8 +1542,8 @@ public partial class datum_design_board_exoscanner_console : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:315
     public datum_design_board_exoscanner_console()
     {
-        name = "Scanner Array Control Console Board";
-        desc = "Used to build a scanner array control console. Used by exodrone operators to manage their scanning arrays and discover new locations to explore.";
+        name = Tt.datum_design_board_exoscanner_console.Text;
+        desc = Tt.datum_design_board_exoscanner_console__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_exoscanner_console);
         departmental_flags = 32;
@@ -1563,8 +1564,8 @@ public partial class datum_design_board_exodrone_console : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:325
     public datum_design_board_exodrone_console()
     {
-        name = "Exploration Drone Control Console Board";
-        desc = "Used to build a new exploration drone control console. Used by exodrone operators to control their exploration drones.";
+        name = Tt.datum_design_board_exodrone_console.Text;
+        desc = Tt.datum_design_board_exodrone_console__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_exodrone_console);
         departmental_flags = 32;
@@ -1585,8 +1586,8 @@ public partial class datum_design_board_accounting_console : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:335
     public datum_design_board_accounting_console()
     {
-        name = "Account Lookup Console Board";
-        desc = "Used to build an account lookup console, allowing for the quick auditing of the crew's financial records, as well as paycheck management.";
+        name = Tt.datum_design_board_accounting_console.Text;
+        desc = Tt.datum_design_board_accounting_console__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_accounting);
         departmental_flags = 1;
@@ -1627,8 +1628,8 @@ public partial class datum_design_board_shuttle_flight_control : datum_design_bo
     // tg: code/modules/research/designs/comp_board_designs.dm:353
     public datum_design_board_shuttle_flight_control()
     {
-        name = "Shuttle Flight Control Board";
-        desc = "Used to build a console that enables shuttle flight.";
+        name = Tt.datum_design_board_shuttle_flight_control.Text;
+        desc = Tt.datum_design_board_shuttle_flight_control__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_shuttle_flight_control);
     }
 }
@@ -1640,8 +1641,8 @@ public partial class datum_design_board_shuttle_shuttle_docker : datum_design_bo
     // tg: code/modules/research/designs/comp_board_designs.dm:358
     public datum_design_board_shuttle_shuttle_docker()
     {
-        name = "Shuttle Navigation Computer Board";
-        desc = "Used to build a console that enables the targeting of custom flight locations.";
+        name = Tt.datum_design_board_shuttle_shuttle_docker.Text;
+        desc = Tt.datum_design_board_shuttle_shuttle_docker__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_shuttle_docker);
     }
 }
@@ -1653,8 +1654,8 @@ public partial class datum_design_board_quantum_console : datum_design_board
     // tg: code/modules/research/designs/comp_board_designs.dm:363
     public datum_design_board_quantum_console()
     {
-        name = "Quantum Console Board";
-        desc = "Used to build a quantum console, used by Bitrunners to manage their quantum server.";
+        name = Tt.datum_design_board_quantum_console.Text;
+        desc = Tt.datum_design_board_quantum_console__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_quantum_console);
         departmental_flags = 16;
     }
@@ -1674,8 +1675,8 @@ public partial class datum_design_board_electrolyzer : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:5
     public datum_design_board_electrolyzer()
     {
-        name = "Electrolyzer Board";
-        desc = "Used to build an electrolyzer, which atmospherics uses to process certain gas types.";
+        name = Tt.datum_design_board_electrolyzer.Text;
+        desc = Tt.datum_design_board_electrolyzer__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_electrolyzer);
         departmental_flags = 16;
     }
@@ -1695,8 +1696,8 @@ public partial class datum_design_board_smes : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:14
     public datum_design_board_smes()
     {
-        name = "SMES Board";
-        desc = "Used to build a SMES (or \"superconducting magnetic energy storage\"), which stores power.";
+        name = Tt.datum_design_board_smes.Text;
+        desc = Tt.datum_design_board_smes__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_smes);
         departmental_flags = 16;
     }
@@ -1716,8 +1717,8 @@ public partial class datum_design_board_power_connector : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:23
     public datum_design_board_power_connector()
     {
-        name = "Power Connector Board";
-        desc = "Used to build a portable SMES power connector. Portable SMES units can be placed within to store or supply power.";
+        name = Tt.datum_design_board_power_connector.Text;
+        desc = Tt.datum_design_board_power_connector__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_smes_connector);
         departmental_flags = 16;
     }
@@ -1737,8 +1738,8 @@ public partial class datum_design_board_smesbank : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:32
     public datum_design_board_smesbank()
     {
-        name = "Portable SMES Board";
-        desc = "Used to build a portable SMES, which requires a connector to use. Used to store or supply power on the go.";
+        name = Tt.datum_design_board_smesbank.Text;
+        desc = Tt.datum_design_board_smesbank__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_smesbank);
         departmental_flags = 16;
     }
@@ -1758,8 +1759,8 @@ public partial class datum_design_board_announcement_system : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:41
     public datum_design_board_announcement_system()
     {
-        name = "Automated Announcement System Board";
-        desc = "Used to build an automated announcement system. Handles the various automated messages broadcast throughout the station, such as those from arriving crew members.";
+        name = Tt.datum_design_board_announcement_system.Text;
+        desc = Tt.datum_design_board_announcement_system__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_announcement_system);
         departmental_flags = 16;
     }
@@ -1779,8 +1780,8 @@ public partial class datum_design_board_turbine_computer : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:51
     public datum_design_board_turbine_computer()
     {
-        name = "Turbine Control Console Board";
-        desc = "Used to build a turbine control console. Necessary for operation of a gas turbine.";
+        name = Tt.datum_design_board_turbine_computer.Text;
+        desc = Tt.datum_design_board_turbine_computer__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_turbine_computer);
         departmental_flags = 16;
     }
@@ -1800,8 +1801,8 @@ public partial class datum_design_board_emitter : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:60
     public datum_design_board_emitter()
     {
-        name = "Emitter Board";
-        desc = "Used to build an emitter, a device that fires high power energy beams.";
+        name = Tt.datum_design_board_emitter.Text;
+        desc = Tt.datum_design_board_emitter__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_emitter);
         departmental_flags = 16;
     }
@@ -1821,8 +1822,8 @@ public partial class datum_design_board_mass_driver : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:69
     public datum_design_board_mass_driver()
     {
-        name = "Mass Driver Board";
-        desc = "Used to build a mass driver, a device which launches projectiles at high velocities.";
+        name = Tt.datum_design_board_mass_driver.Text;
+        desc = Tt.datum_design_board_mass_driver__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_mass_driver);
         departmental_flags = 16;
     }
@@ -1842,8 +1843,8 @@ public partial class datum_design_board_turbine_compressor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:78
     public datum_design_board_turbine_compressor()
     {
-        name = "Turbine Compressor Board";
-        desc = "Used to build a turbine compressor. One third of the necessary components for a gas turbine. The compressor should face where the heat is being generated, acting as an intake.";
+        name = Tt.datum_design_board_turbine_compressor.Text;
+        desc = Tt.datum_design_board_turbine_compressor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_turbine_compressor);
         departmental_flags = 16;
     }
@@ -1863,8 +1864,8 @@ public partial class datum_design_board_turbine_rotor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:88
     public datum_design_board_turbine_rotor()
     {
-        name = "Turbine Rotor Board";
-        desc = "Used to build a turbine rotor. One third of the necessary components for a gas turbine. The rotor should be positioned between the compressor and the stator to effectively transfer energy.";
+        name = Tt.datum_design_board_turbine_rotor.Text;
+        desc = Tt.datum_design_board_turbine_rotor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_turbine_rotor);
         departmental_flags = 16;
     }
@@ -1884,8 +1885,8 @@ public partial class datum_design_board_turbine_stator : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:98
     public datum_design_board_turbine_stator()
     {
-        name = "Turbine Stator Board";
-        desc = "Used to build a turbine stator. One third of the necessary components for a gas turbine. The stator should be positioned after the rotor, acting as an outlet.";
+        name = Tt.datum_design_board_turbine_stator.Text;
+        desc = Tt.datum_design_board_turbine_stator__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_turbine_stator);
         departmental_flags = 16;
     }
@@ -1905,8 +1906,8 @@ public partial class datum_design_board_thermomachine : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:108
     public datum_design_board_thermomachine()
     {
-        name = "Thermomachine Board";
-        desc = "Used to build a thermomachine. Heats or cools connected gas pipe networks.";
+        name = Tt.datum_design_board_thermomachine.Text;
+        desc = Tt.datum_design_board_thermomachine__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_thermomachine);
         departmental_flags = 48;
     }
@@ -1926,8 +1927,8 @@ public partial class datum_design_board_space_heater : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:117
     public datum_design_board_space_heater()
     {
-        name = "Space Heater Board";
-        desc = "Used to build a space heater. Heats or cools the area around it. Power via cell.";
+        name = Tt.datum_design_board_space_heater.Text;
+        desc = Tt.datum_design_board_space_heater__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_space_heater);
         departmental_flags = 48;
     }
@@ -1947,8 +1948,8 @@ public partial class datum_design_board_teleport_station : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:126
     public datum_design_board_teleport_station()
     {
-        name = "Teleportation Station Board";
-        desc = "Used to build a teleportation station. Requires a teleporter hub and teleporter control console. Teleports individuals between connected hubs (or to teleporter beacons) via bluespace.";
+        name = Tt.datum_design_board_teleport_station.Text;
+        desc = Tt.datum_design_board_teleport_station__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_machine_teleporter_station);
         departmental_flags = 48;
@@ -1969,8 +1970,8 @@ public partial class datum_design_board_teleport_hub : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:137
     public datum_design_board_teleport_hub()
     {
-        name = "Teleportation Hub Board";
-        desc = "Used to build a teleportation hub. Requires a teleporter station and teleporter control console. Calibrates outgoing teleportation.";
+        name = Tt.datum_design_board_teleport_hub.Text;
+        desc = Tt.datum_design_board_teleport_hub__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_machine_teleporter_hub);
         departmental_flags = 48;
@@ -1991,8 +1992,8 @@ public partial class datum_design_board_quantumpad : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:148
     public datum_design_board_quantumpad()
     {
-        name = "Quantum Pad Board";
-        desc = "Used to build a quantum telepad, a quick method of point-to-point quantum teleportation.";
+        name = Tt.datum_design_board_quantumpad.Text;
+        desc = Tt.datum_design_board_quantumpad__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_machine_quantumpad);
         departmental_flags = 48;
@@ -2013,8 +2014,8 @@ public partial class datum_design_board_botpad : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:158
     public datum_design_board_botpad()
     {
-        name = "Bot Launchpad Board";
-        desc = "Used to build a bot launchpad, which sends station bots to designated locations.";
+        name = Tt.datum_design_board_botpad.Text;
+        desc = Tt.datum_design_board_botpad__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_machine_botpad);
         departmental_flags = 32;
@@ -2035,8 +2036,8 @@ public partial class datum_design_board_launchpad : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:168
     public datum_design_board_launchpad()
     {
-        name = "Bluespace Launchpad Board";
-        desc = "Used to build a bluespace Launchpad. Requires a bluespace launchpad control console. Allows for bluespace teleportation to and from a given point.";
+        name = Tt.datum_design_board_launchpad.Text;
+        desc = Tt.datum_design_board_launchpad__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_machine_launchpad);
         departmental_flags = 48;
@@ -2057,8 +2058,8 @@ public partial class datum_design_board_launchpad_console : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:179
     public datum_design_board_launchpad_console()
     {
-        name = "Bluespace Launchpad Console Board";
-        desc = "Used to build a bluespace launchpad Console. Required to operate a bluespace launchpad. Allows for precise targeting of bluespace launchpads.";
+        name = Tt.datum_design_board_launchpad_console.Text;
+        desc = Tt.datum_design_board_launchpad_console__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_launchpad_console);
         departmental_flags = 48;
@@ -2079,8 +2080,8 @@ public partial class datum_design_board_modular_shield_gate : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:190
     public datum_design_board_modular_shield_gate()
     {
-        name = "Modular Shield Gate Board";
-        desc = "Used to build a modular shield gate. A component of modular shields. The gate can be used to project the shield generated a set distance in a single direction, rather than in all directions. Can only be operated via signaller or a control console.";
+        name = Tt.datum_design_board_modular_shield_gate.Text;
+        desc = Tt.datum_design_board_modular_shield_gate__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_modular_shield_generator_gate);
         departmental_flags = 16;
     }
@@ -2100,8 +2101,8 @@ public partial class datum_design_board_modular_shield_generator : datum_design_
     // tg: code/modules/research/designs/machine_designs.dm:201
     public datum_design_board_modular_shield_generator()
     {
-        name = "Modular Shield Generator Board";
-        desc = "Used to build a modular shield generator. A component of modular shields. The core of the shield network - components will not function without being connected to it. Can be operated via signaller, its control panel, or a control console.";
+        name = Tt.datum_design_board_modular_shield_generator.Text;
+        desc = Tt.datum_design_board_modular_shield_generator__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_modular_shield_generator);
         departmental_flags = 16;
     }
@@ -2121,8 +2122,8 @@ public partial class datum_design_board_modular_shield_node : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:212
     public datum_design_board_modular_shield_node()
     {
-        name = "Modular Shield Node Board";
-        desc = "Used to build a modular shield node. A component of modular shields. A purely structural components that can be used to add more components to a shield network.";
+        name = Tt.datum_design_board_modular_shield_node.Text;
+        desc = Tt.datum_design_board_modular_shield_node__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_modular_shield_node);
         departmental_flags = 16;
     }
@@ -2142,8 +2143,8 @@ public partial class datum_design_board_modular_shield_cable : datum_design_boar
     // tg: code/modules/research/designs/machine_designs.dm:222
     public datum_design_board_modular_shield_cable()
     {
-        name = "Modular Shield Cable Board";
-        desc = "Used to build a modular shield cable. A component of modular shields. A purely structural components used to connect different components of a shield network.";
+        name = Tt.datum_design_board_modular_shield_cable.Text;
+        desc = Tt.datum_design_board_modular_shield_cable__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_modular_shield_cable);
         departmental_flags = 16;
     }
@@ -2163,8 +2164,8 @@ public partial class datum_design_board_modular_shield_relay : datum_design_boar
     // tg: code/modules/research/designs/machine_designs.dm:232
     public datum_design_board_modular_shield_relay()
     {
-        name = "Modular Shield Relay Board";
-        desc = "Used to build a modular shield relay. A component of modular shields. Used to expand the radius that which a modular shield can reach - every relay allows the shield to cover a larger and larger area.";
+        name = Tt.datum_design_board_modular_shield_relay.Text;
+        desc = Tt.datum_design_board_modular_shield_relay__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_modular_shield_relay);
         departmental_flags = 16;
     }
@@ -2184,8 +2185,8 @@ public partial class datum_design_board_modular_shield_charger : datum_design_bo
     // tg: code/modules/research/designs/machine_designs.dm:242
     public datum_design_board_modular_shield_charger()
     {
-        name = "Modular Shield Charger Board";
-        desc = "Used to build a modular shield charger. A component of modular shields. Used to improve the speed that which the shield regenerates integrity - every charger improves the overall recharge rate of the shield.";
+        name = Tt.datum_design_board_modular_shield_charger.Text;
+        desc = Tt.datum_design_board_modular_shield_charger__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_modular_shield_charger);
         departmental_flags = 16;
     }
@@ -2205,8 +2206,8 @@ public partial class datum_design_board_modular_shield_well : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:252
     public datum_design_board_modular_shield_well()
     {
-        name = "Modular Shield Well Board";
-        desc = "Used to build a modular shield well. A component of modular shields. Used to increase the overall integrity of the shield - every well adds more overall strength to the shield.";
+        name = Tt.datum_design_board_modular_shield_well.Text;
+        desc = Tt.datum_design_board_modular_shield_well__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_modular_shield_well);
         departmental_flags = 16;
     }
@@ -2226,8 +2227,8 @@ public partial class datum_design_board_modular_shield_console : datum_design_bo
     // tg: code/modules/research/designs/machine_designs.dm:262
     public datum_design_board_modular_shield_console()
     {
-        name = "Modular Shield Console Board";
-        desc = "Used to build a modular shield console. A component of modular shields. Allows for the control and management of the shield network.";
+        name = Tt.datum_design_board_modular_shield_console.Text;
+        desc = Tt.datum_design_board_modular_shield_console__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_modular_shield_console);
         departmental_flags = 16;
     }
@@ -2247,8 +2248,8 @@ public partial class datum_design_board_teleconsole : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:272
     public datum_design_board_teleconsole()
     {
-        name = "Teleporter Console Board";
-        desc = "Used to build a teleporter control console. Requires a teleporter station and teleporter hub. Allows for control over the teleporter.";
+        name = Tt.datum_design_board_teleconsole.Text;
+        desc = Tt.datum_design_board_teleconsole__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_computer_teleporter);
         departmental_flags = 48;
@@ -2269,8 +2270,8 @@ public partial class datum_design_board_cryotube : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:283
     public datum_design_board_cryotube()
     {
-        name = "Cryotube Board";
-        desc = "Used to build a cryotube, a machine often used in conjunction with cryoxadone for advanced medical treatments.";
+        name = Tt.datum_design_board_cryotube.Text;
+        desc = Tt.datum_design_board_cryotube__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_cryo_tube);
         departmental_flags = 80;
     }
@@ -2290,8 +2291,8 @@ public partial class datum_design_board_chem_dispenser : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:292
     public datum_design_board_chem_dispenser()
     {
-        name = "Chem Dispenser Board";
-        desc = "Used to build a chem dispenser.";
+        name = Tt.datum_design_board_chem_dispenser.Text;
+        desc = Tt.datum_design_board_chem_dispenser__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_chem_dispenser);
         departmental_flags = 80;
     }
@@ -2311,8 +2312,8 @@ public partial class datum_design_board_chem_master : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:301
     public datum_design_board_chem_master()
     {
-        name = "Chem Master Board";
-        desc = "Used to build a Chem Master 3000, for producing pills, patches, or other chemical products.";
+        name = Tt.datum_design_board_chem_master.Text;
+        desc = Tt.datum_design_board_chem_master__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_chem_master);
         departmental_flags = 80;
     }
@@ -2332,8 +2333,8 @@ public partial class datum_design_board_chem_heater : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:310
     public datum_design_board_chem_heater()
     {
-        name = "Chemical Heater Board";
-        desc = "Used to build a chemical heater.";
+        name = Tt.datum_design_board_chem_heater.Text;
+        desc = Tt.datum_design_board_chem_heater__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_chem_heater);
         departmental_flags = 80;
     }
@@ -2353,8 +2354,8 @@ public partial class datum_design_board_chem_mass_spec : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:319
     public datum_design_board_chem_mass_spec()
     {
-        name = "High-Performance Liquid Chromatography Machine Board";
-        desc = "Used to build a high-performance liquid chromatography machine.";
+        name = Tt.datum_design_board_chem_mass_spec.Text;
+        desc = Tt.datum_design_board_chem_mass_spec__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_chem_mass_spec);
         departmental_flags = 80;
     }
@@ -2374,8 +2375,8 @@ public partial class datum_design_board_smoke_machine : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:328
     public datum_design_board_smoke_machine()
     {
-        name = "Smoke Machine Board";
-        desc = "Used to build a smoke machine.";
+        name = Tt.datum_design_board_smoke_machine.Text;
+        desc = Tt.datum_design_board_smoke_machine__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_smoke_machine);
         departmental_flags = 64;
     }
@@ -2395,8 +2396,8 @@ public partial class datum_design_board_reagentgrinder : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:337
     public datum_design_board_reagentgrinder()
     {
-        name = "All-In-One Grinder Board";
-        desc = "Used to build an All-In-One Grinder.";
+        name = Tt.datum_design_board_reagentgrinder.Text;
+        desc = Tt.datum_design_board_reagentgrinder__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_reagentgrinder);
         departmental_flags = 68;
     }
@@ -2416,8 +2417,8 @@ public partial class datum_design_board_hypnochair : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:346
     public datum_design_board_hypnochair()
     {
-        name = "Enhanced Interrogation Chamber Board";
-        desc = "Used to build an Enhanced Interrogation Chamber, an experimental device that induces a form of hypnosis on its occupants.";
+        name = Tt.datum_design_board_hypnochair.Text;
+        desc = Tt.datum_design_board_hypnochair__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_hypnochair);
         departmental_flags = 1;
     }
@@ -2437,8 +2438,8 @@ public partial class datum_design_board_photobooth : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:355
     public datum_design_board_photobooth()
     {
-        name = "Photobooth Board";
-        desc = "Used to build a photobooth.";
+        name = Tt.datum_design_board_photobooth.Text;
+        desc = Tt.datum_design_board_photobooth__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_photobooth);
         departmental_flags = 4;
     }
@@ -2458,8 +2459,8 @@ public partial class datum_design_board_security_photobooth : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:364
     public datum_design_board_security_photobooth()
     {
-        name = "Security Photobooth Board";
-        desc = "Used to build a security photobooth.";
+        name = Tt.datum_design_board_security_photobooth.Text;
+        desc = Tt.datum_design_board_security_photobooth__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_photobooth_security);
         departmental_flags = 1;
     }
@@ -2479,8 +2480,8 @@ public partial class datum_design_board_biogenerator : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:373
     public datum_design_board_biogenerator()
     {
-        name = "Biogenerator Board";
-        desc = "Used to build a biogenerator, which uses biological matter to generate useful materials and reagents.";
+        name = Tt.datum_design_board_biogenerator.Text;
+        desc = Tt.datum_design_board_biogenerator__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_biogenerator);
         departmental_flags = 4;
     }
@@ -2500,8 +2501,8 @@ public partial class datum_design_board_hydroponics : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:382
     public datum_design_board_hydroponics()
     {
-        name = "Hydroponics Tray Board";
-        desc = "Used to build a hydroponics tray.";
+        name = Tt.datum_design_board_hydroponics.Text;
+        desc = Tt.datum_design_board_hydroponics__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_hydroponics);
         departmental_flags = 4;
     }
@@ -2521,8 +2522,8 @@ public partial class datum_design_board_destructive_analyzer : datum_design_boar
     // tg: code/modules/research/designs/machine_designs.dm:391
     public datum_design_board_destructive_analyzer()
     {
-        name = "Destructive Analyzer Board";
-        desc = "Used to build a destructive analyzer, allowing R&D to deconstruct objects to unlock new technology.";
+        name = Tt.datum_design_board_destructive_analyzer.Text;
+        desc = Tt.datum_design_board_destructive_analyzer__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_destructive_analyzer);
         departmental_flags = 32;
     }
@@ -2542,8 +2543,8 @@ public partial class datum_design_board_experimentor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:400
     public datum_design_board_experimentor()
     {
-        name = "E.X.P.E.R.I-MENTOR Board";
-        desc = "Used to build an E.X.P.E.R.I-MENTOR, an large machine used to identify strange relics and conduct arcane experiments.";
+        name = Tt.datum_design_board_experimentor.Text;
+        desc = Tt.datum_design_board_experimentor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_experimentor);
         departmental_flags = 32;
     }
@@ -2563,8 +2564,8 @@ public partial class datum_design_board_circuit_imprinter : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:409
     public datum_design_board_circuit_imprinter()
     {
-        name = "Circuit Imprinter Board";
-        desc = "Used to build a circuit imprinter.";
+        name = Tt.datum_design_board_circuit_imprinter.Text;
+        desc = Tt.datum_design_board_circuit_imprinter__desc.Text;
         build_type = 1;
         build_path = typeof(obj_item_circuitboard_machine_circuit_imprinter);
         departmental_flags = 32;
@@ -2585,8 +2586,8 @@ public partial class datum_design_board_circuit_imprinter_offstation : datum_des
     // tg: code/modules/research/designs/machine_designs.dm:419
     public datum_design_board_circuit_imprinter_offstation()
     {
-        name = "Ancient Circuit Imprinter Board";
-        desc = "Used to build a circuit imprinter.";
+        name = Tt.datum_design_board_circuit_imprinter_offstation.Text;
+        desc = Tt.datum_design_board_circuit_imprinter_offstation__desc.Text;
         build_type = 512;
         build_path = typeof(obj_item_circuitboard_machine_circuit_imprinter_offstation);
         departmental_flags = 32;
@@ -2607,8 +2608,8 @@ public partial class datum_design_board_rdservercontrol : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:429
     public datum_design_board_rdservercontrol()
     {
-        name = "R&D Server Control Console Board";
-        desc = "Used to build an R&D server control console, to monitor the status of the station's R&D servers.";
+        name = Tt.datum_design_board_rdservercontrol.Text;
+        desc = Tt.datum_design_board_rdservercontrol__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_rdservercontrol);
         departmental_flags = 32;
     }
@@ -2628,8 +2629,8 @@ public partial class datum_design_board_rdserver : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:438
     public datum_design_board_rdserver()
     {
-        name = "R&D Server Board";
-        desc = "Used to build an R&D Server. Note that additional R&D servers do not provide additional research progress.";
+        name = Tt.datum_design_board_rdserver.Text;
+        desc = Tt.datum_design_board_rdserver__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_rdserver);
         departmental_flags = 32;
     }
@@ -2649,8 +2650,8 @@ public partial class datum_design_board_mechfab : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:447
     public datum_design_board_mechfab()
     {
-        name = "Exosuit Fabricator Board";
-        desc = "Used to build an exosuit fabricator.";
+        name = Tt.datum_design_board_mechfab.Text;
+        desc = Tt.datum_design_board_mechfab__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_mechfab);
         departmental_flags = 32;
     }
@@ -2670,8 +2671,8 @@ public partial class datum_design_board_cyborgrecharger : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:456
     public datum_design_board_cyborgrecharger()
     {
-        name = "Cyborg Recharger Board";
-        desc = "Used to build a cyborg recharger. Can also be used to recharge MODs and even Ethereals.";
+        name = Tt.datum_design_board_cyborgrecharger.Text;
+        desc = Tt.datum_design_board_cyborgrecharger__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_cyborgrecharger);
         departmental_flags = 32;
     }
@@ -2691,8 +2692,8 @@ public partial class datum_design_board_mech_recharger : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:465
     public datum_design_board_mech_recharger()
     {
-        name = "Mechbay Recharger Board";
-        desc = "Used to build a mech bay recharger.";
+        name = Tt.datum_design_board_mech_recharger.Text;
+        desc = Tt.datum_design_board_mech_recharger__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_mech_recharger);
         departmental_flags = 32;
     }
@@ -2712,8 +2713,8 @@ public partial class datum_design_board_dnascanner : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:474
     public datum_design_board_dnascanner()
     {
-        name = "DNA Scanner Board";
-        desc = "Used to build a DNA scanner, for genetic research. Requires a corresponding DNA scanner console.";
+        name = Tt.datum_design_board_dnascanner.Text;
+        desc = Tt.datum_design_board_dnascanner__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_dnascanner);
         departmental_flags = 32;
     }
@@ -2733,8 +2734,8 @@ public partial class datum_design_board_dnainfuser : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:483
     public datum_design_board_dnainfuser()
     {
-        name = "DNA Infuser Board";
-        desc = "Used to build a DNA infuser, for mixing animal DNA and human DNA to create hybrid organisms.";
+        name = Tt.datum_design_board_dnainfuser.Text;
+        desc = Tt.datum_design_board_dnainfuser__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_dna_infuser);
         departmental_flags = 32;
     }
@@ -2754,8 +2755,8 @@ public partial class datum_design_board_scan_console : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:492
     public datum_design_board_scan_console()
     {
-        name = "DNA Console Board";
-        desc = "Used to build a DNA console, for genetic research. Requires a corresponding DNA scanner.";
+        name = Tt.datum_design_board_scan_console.Text;
+        desc = Tt.datum_design_board_scan_console__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_scan_consolenew);
         departmental_flags = 32;
     }
@@ -2775,8 +2776,8 @@ public partial class datum_design_board_destructive_scanner : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:501
     public datum_design_board_destructive_scanner()
     {
-        name = "Destructive Scanner Board";
-        desc = "Used to build an experimental destructive scanner, allowing R&D to deconstruct objects to further their experiments.";
+        name = Tt.datum_design_board_destructive_scanner.Text;
+        desc = Tt.datum_design_board_destructive_scanner__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_destructive_scanner);
         departmental_flags = 32;
     }
@@ -2796,8 +2797,8 @@ public partial class datum_design_board_doppler_array : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:510
     public datum_design_board_doppler_array()
     {
-        name = "Tachyon-Doppler Research Array Board";
-        desc = "Used to build a tachyon-doppler research array. Records the strength of explosions in the direction it is pointed. Often installed in the ordnance testing lab, pointed down range at the test site.";
+        name = Tt.datum_design_board_doppler_array.Text;
+        desc = Tt.datum_design_board_doppler_array__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_doppler_array);
         departmental_flags = 32;
     }
@@ -2817,8 +2818,8 @@ public partial class datum_design_board_anomaly_refinery : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:520
     public datum_design_board_anomaly_refinery()
     {
-        name = "Anomaly Refinery Board";
-        desc = "Used to build an anomaly refinery. Takes raw anomaly cores and transfer tank valves to produce refined anomaly cores.";
+        name = Tt.datum_design_board_anomaly_refinery.Text;
+        desc = Tt.datum_design_board_anomaly_refinery__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_anomaly_refinery);
         departmental_flags = 32;
     }
@@ -2838,8 +2839,8 @@ public partial class datum_design_board_tank_compressor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:529
     public datum_design_board_tank_compressor()
     {
-        name = "Tank Compressor Board";
-        desc = "Used to build a tank compressor. Compresses any input gas into a canister for scientific experiments.";
+        name = Tt.datum_design_board_tank_compressor.Text;
+        desc = Tt.datum_design_board_tank_compressor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_tank_compressor);
         departmental_flags = 48;
     }
@@ -2859,8 +2860,8 @@ public partial class datum_design_board_microwave : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:538
     public datum_design_board_microwave()
     {
-        name = "Microwave Board";
-        desc = "Used to build a microwave.";
+        name = Tt.datum_design_board_microwave.Text;
+        desc = Tt.datum_design_board_microwave__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_microwave);
         departmental_flags = 4;
     }
@@ -2880,8 +2881,8 @@ public partial class datum_design_board_microwave_engineering : datum_design_boa
     // tg: code/modules/research/designs/machine_designs.dm:547
     public datum_design_board_microwave_engineering()
     {
-        name = "Wireless Microwave Board";
-        desc = "Used to build a cell-powered microwave.";
+        name = Tt.datum_design_board_microwave_engineering.Text;
+        desc = Tt.datum_design_board_microwave_engineering__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_microwave_engineering);
         departmental_flags = 20;
     }
@@ -2901,8 +2902,8 @@ public partial class datum_design_board_gibber : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:556
     public datum_design_board_gibber()
     {
-        name = "Gibber Board";
-        desc = "Used to build a gibber.";
+        name = Tt.datum_design_board_gibber.Text;
+        desc = Tt.datum_design_board_gibber__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_gibber);
         departmental_flags = 4;
     }
@@ -2922,8 +2923,8 @@ public partial class datum_design_board_smartfridge : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:565
     public datum_design_board_smartfridge()
     {
-        name = "Smartfridge Board";
-        desc = "Used to build a smartfridge.";
+        name = Tt.datum_design_board_smartfridge.Text;
+        desc = Tt.datum_design_board_smartfridge__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_smartfridge);
         departmental_flags = 4;
     }
@@ -2943,8 +2944,8 @@ public partial class datum_design_board_dehydrator : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:574
     public datum_design_board_dehydrator()
     {
-        name = "Dehydrator Board";
-        desc = "Used to build a dehydrator.";
+        name = Tt.datum_design_board_dehydrator.Text;
+        desc = Tt.datum_design_board_dehydrator__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_dehydrator);
         departmental_flags = 4;
     }
@@ -2964,8 +2965,8 @@ public partial class datum_design_board_vatgrower : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:583
     public datum_design_board_vatgrower()
     {
-        name = "Growing Vat Board";
-        desc = "Used to build a growing vat. Allows for cytologists to grow new organisms.";
+        name = Tt.datum_design_board_vatgrower.Text;
+        desc = Tt.datum_design_board_vatgrower__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_vatgrower);
         departmental_flags = 32;
     }
@@ -2985,8 +2986,8 @@ public partial class datum_design_board_monkey_recycler : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:592
     public datum_design_board_monkey_recycler()
     {
-        name = "Monkey Recycler Board";
-        desc = "Used to build a monkey recycler. Allows for xenobiologists to recycle the \"leftovers\" of slime feeding into new monkeys.";
+        name = Tt.datum_design_board_monkey_recycler.Text;
+        desc = Tt.datum_design_board_monkey_recycler__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_monkey_recycler);
         departmental_flags = 32;
     }
@@ -3006,8 +3007,8 @@ public partial class datum_design_board_seed_extractor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:601
     public datum_design_board_seed_extractor()
     {
-        name = "Seed Extractor Board";
-        desc = "Used to build a seed extractor. Can be fed plants to extract their seeds to replant or store.";
+        name = Tt.datum_design_board_seed_extractor.Text;
+        desc = Tt.datum_design_board_seed_extractor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_seed_extractor);
         departmental_flags = 4;
     }
@@ -3027,8 +3028,8 @@ public partial class datum_design_board_processor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:610
     public datum_design_board_processor()
     {
-        name = "Food/Slime Processor Board";
-        desc = "Used to build a processing unit. Screwdriver the circuit to switch between food (default) or slime processing.";
+        name = Tt.datum_design_board_processor.Text;
+        desc = Tt.datum_design_board_processor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_processor);
         departmental_flags = 36;
     }
@@ -3048,8 +3049,8 @@ public partial class datum_design_board_soda_dispenser : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:619
     public datum_design_board_soda_dispenser()
     {
-        name = "Portable Soda Dispenser Board";
-        desc = "Used to build a soda dispenser.";
+        name = Tt.datum_design_board_soda_dispenser.Text;
+        desc = Tt.datum_design_board_soda_dispenser__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_chem_dispenser_drinks);
         departmental_flags = 4;
     }
@@ -3069,8 +3070,8 @@ public partial class datum_design_board_beer_dispenser : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:628
     public datum_design_board_beer_dispenser()
     {
-        name = "Portable Booze Dispenser Board";
-        desc = "Used to build a booze dispenser.";
+        name = Tt.datum_design_board_beer_dispenser.Text;
+        desc = Tt.datum_design_board_beer_dispenser__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_chem_dispenser_drinks_beer);
         departmental_flags = 4;
     }
@@ -3090,8 +3091,8 @@ public partial class datum_design_board_recycler : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:637
     public datum_design_board_recycler()
     {
-        name = "Recycler Board";
-        desc = "Used to build a recycler. Tears apart almost all varieties of items, spitting out their base materials.";
+        name = Tt.datum_design_board_recycler.Text;
+        desc = Tt.datum_design_board_recycler__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_recycler);
         departmental_flags = 16;
     }
@@ -3111,8 +3112,8 @@ public partial class datum_design_board_scanner_gate : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:646
     public datum_design_board_scanner_gate()
     {
-        name = "Scanner Gate Board";
-        desc = "Used to build a scanner gate. Analyzes any organism that passes underneath. Can be configured in a number of ways.";
+        name = Tt.datum_design_board_scanner_gate.Text;
+        desc = Tt.datum_design_board_scanner_gate__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_scanner_gate);
         departmental_flags = 121;
     }
@@ -3132,8 +3133,8 @@ public partial class datum_design_board_holopad : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:655
     public datum_design_board_holopad()
     {
-        name = "Holopad Board";
-        desc = "Used to build a holopad. Allows for remote calls to other holopads. Screwdriver the circuit to toggle security mode.";
+        name = Tt.datum_design_board_holopad.Text;
+        desc = Tt.datum_design_board_holopad__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_holopad);
         departmental_flags = 16;
     }
@@ -3153,8 +3154,8 @@ public partial class datum_design_board_autolathe : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:664
     public datum_design_board_autolathe()
     {
-        name = "Autolathe Board";
-        desc = "Used to build an autolathe. Prints a wide variety of generically useful items.";
+        name = Tt.datum_design_board_autolathe.Text;
+        desc = Tt.datum_design_board_autolathe__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_autolathe);
         departmental_flags = 56;
     }
@@ -3174,8 +3175,8 @@ public partial class datum_design_board_recharger : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:673
     public datum_design_board_recharger()
     {
-        name = "Weapon Recharger Board";
-        desc = "Used to build a weapon recharger. Recharges the cell of anything placed within.";
+        name = Tt.datum_design_board_recharger.Text;
+        desc = Tt.datum_design_board_recharger__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_recharger);
         departmental_flags = 17;
     }
@@ -3196,8 +3197,8 @@ public partial class datum_design_board_vendor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:683
     public datum_design_board_vendor()
     {
-        name = "Vendor Board";
-        desc = "Used to build a vending machine. Screwdriver the circuit to select the type of vending machine.";
+        name = Tt.datum_design_board_vendor.Text;
+        desc = Tt.datum_design_board_vendor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_vendor);
         departmental_flags = 4;
     }
@@ -3217,8 +3218,8 @@ public partial class datum_design_board_ore_redemption : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:692
     public datum_design_board_ore_redemption()
     {
-        name = "Ore Redemption Machine Board";
-        desc = "Used to build an ore redemption machine. Smelts raw ores into usable materials.";
+        name = Tt.datum_design_board_ore_redemption.Text;
+        desc = Tt.datum_design_board_ore_redemption__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_ore_redemption);
         departmental_flags = 56;
     }
@@ -3238,8 +3239,8 @@ public partial class datum_design_board_mining_equipment_vendor : datum_design_b
     // tg: code/modules/research/designs/machine_designs.dm:701
     public datum_design_board_mining_equipment_vendor()
     {
-        name = "Mining Rewards Vendor Board";
-        desc = "Used to build a mining rewards vendor. Offers a wide variety of equipment to shaft miners in exchange for their mining points.";
+        name = Tt.datum_design_board_mining_equipment_vendor.Text;
+        desc = Tt.datum_design_board_mining_equipment_vendor__desc.Text;
         build_path = typeof(obj_item_circuitboard_computer_order_console_mining);
         departmental_flags = 8;
     }
@@ -3259,8 +3260,8 @@ public partial class datum_design_board_suit_storage_unit : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:710
     public datum_design_board_suit_storage_unit()
     {
-        name = "Suit Storage Unit";
-        desc = "Used to build a suit storage unit. In addition to storing and organizing EVA suits and related equipment, automatically recharges suit power cells.";
+        name = Tt.datum_design_board_suit_storage_unit.Text;
+        desc = Tt.datum_design_board_suit_storage_unit__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_suit_storage_unit);
         departmental_flags = 48;
     }
@@ -3280,8 +3281,8 @@ public partial class datum_design_board_tesla_coil : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:719
     public datum_design_board_tesla_coil()
     {
-        name = "Tesla Coil Board";
-        desc = "Used to build a tesla coil. Collects energy from electrical discharges and stores it, releases it into connected cables over time.";
+        name = Tt.datum_design_board_tesla_coil.Text;
+        desc = Tt.datum_design_board_tesla_coil__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_tesla_coil);
         departmental_flags = 48;
     }
@@ -3301,8 +3302,8 @@ public partial class datum_design_board_grounding_rod : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:728
     public datum_design_board_grounding_rod()
     {
-        name = "Grounding Rod Board";
-        desc = "Used to build a grounding rod. Safely directs electrical discharges into the ground.";
+        name = Tt.datum_design_board_grounding_rod.Text;
+        desc = Tt.datum_design_board_grounding_rod__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_grounding_rod);
         departmental_flags = 48;
     }
@@ -3322,8 +3323,8 @@ public partial class datum_design_board_ntnet_relay : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:737
     public datum_design_board_ntnet_relay()
     {
-        name = "NTNet Relay Board";
-        desc = "Used to build a wireless network relay. Extends the range of NTNet communications.";
+        name = Tt.datum_design_board_ntnet_relay.Text;
+        desc = Tt.datum_design_board_ntnet_relay__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_ntnet_relay);
         departmental_flags = 48;
     }
@@ -3343,8 +3344,8 @@ public partial class datum_design_board_crossing_signal : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:746
     public datum_design_board_crossing_signal()
     {
-        name = "Crossing Signal Board";
-        desc = "Used to build a tram crossing signal. Warns for approaching trams. Requires a guideway sensor.";
+        name = Tt.datum_design_board_crossing_signal.Text;
+        desc = Tt.datum_design_board_crossing_signal__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_crossing_signal);
         departmental_flags = 16;
     }
@@ -3364,8 +3365,8 @@ public partial class datum_design_board_guideway_sensor : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:755
     public datum_design_board_guideway_sensor()
     {
-        name = "Guideway Sensor Board";
-        desc = "Used to build a tram proximity sensor. Detects oncoming trams and triggers appropriate signals.";
+        name = Tt.datum_design_board_guideway_sensor.Text;
+        desc = Tt.datum_design_board_guideway_sensor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_guideway_sensor);
         departmental_flags = 16;
     }
@@ -3385,8 +3386,8 @@ public partial class datum_design_board_limbgrower : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:764
     public datum_design_board_limbgrower()
     {
-        name = "Limb Grower Board";
-        desc = "Used to build a limb grower. Creates replacement organic limbs.";
+        name = Tt.datum_design_board_limbgrower.Text;
+        desc = Tt.datum_design_board_limbgrower__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_limbgrower);
         departmental_flags = 64;
     }
@@ -3406,8 +3407,8 @@ public partial class datum_design_board_harvester : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:773
     public datum_design_board_harvester()
     {
-        name = "Organ Harvester Board";
-        desc = "Used to build an organ harvester.";
+        name = Tt.datum_design_board_harvester.Text;
+        desc = Tt.datum_design_board_harvester__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_harvester);
         departmental_flags = 64;
     }
@@ -3427,8 +3428,8 @@ public partial class datum_design_board_deepfryer : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:782
     public datum_design_board_deepfryer()
     {
-        name = "Deep Fryer Board";
-        desc = "Used to build a deep fryer.";
+        name = Tt.datum_design_board_deepfryer.Text;
+        desc = Tt.datum_design_board_deepfryer__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_deep_fryer);
         departmental_flags = 4;
     }
@@ -3448,8 +3449,8 @@ public partial class datum_design_board_griddle : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:791
     public datum_design_board_griddle()
     {
-        name = "Griddle Board";
-        desc = "Used to build a griddle.";
+        name = Tt.datum_design_board_griddle.Text;
+        desc = Tt.datum_design_board_griddle__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_griddle);
         departmental_flags = 4;
     }
@@ -3469,8 +3470,8 @@ public partial class datum_design_board_oven : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:800
     public datum_design_board_oven()
     {
-        name = "Oven Board";
-        desc = "Used to build an oven.";
+        name = Tt.datum_design_board_oven.Text;
+        desc = Tt.datum_design_board_oven__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_oven);
         departmental_flags = 4;
     }
@@ -3490,8 +3491,8 @@ public partial class datum_design_board_stove : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:809
     public datum_design_board_stove()
     {
-        name = "Stove Board";
-        desc = "Used to build a stove.";
+        name = Tt.datum_design_board_stove.Text;
+        desc = Tt.datum_design_board_stove__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_stove);
         departmental_flags = 4;
     }
@@ -3511,8 +3512,8 @@ public partial class datum_design_board_range : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:818
     public datum_design_board_range()
     {
-        name = "Range Board";
-        desc = "Used to build a range, which is both an oven and a stove.";
+        name = Tt.datum_design_board_range.Text;
+        desc = Tt.datum_design_board_range__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_range);
         departmental_flags = 4;
     }
@@ -3532,8 +3533,8 @@ public partial class datum_design_board_cell_charger : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:827
     public datum_design_board_cell_charger()
     {
-        name = "Cell Charger Board";
-        desc = "Used to build a cell charger.";
+        name = Tt.datum_design_board_cell_charger.Text;
+        desc = Tt.datum_design_board_cell_charger__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_cell_charger);
         departmental_flags = 16;
     }
@@ -3553,8 +3554,8 @@ public partial class datum_design_board_dish_drive : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:836
     public datum_design_board_dish_drive()
     {
-        name = "Dish Drive Board";
-        desc = "Used to build a dish drive. Collects nearby empty dishes.";
+        name = Tt.datum_design_board_dish_drive.Text;
+        desc = Tt.datum_design_board_dish_drive__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_dish_drive);
         departmental_flags = 4;
     }
@@ -3574,8 +3575,8 @@ public partial class datum_design_board_stacking_unit_console : datum_design_boa
     // tg: code/modules/research/designs/machine_designs.dm:845
     public datum_design_board_stacking_unit_console()
     {
-        name = "Stacking Machine Console Board";
-        desc = "Used to build a stacking machine console. Controls a stacking machine.";
+        name = Tt.datum_design_board_stacking_unit_console.Text;
+        desc = Tt.datum_design_board_stacking_unit_console__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_stacking_unit_console);
         departmental_flags = 24;
     }
@@ -3595,8 +3596,8 @@ public partial class datum_design_board_stacking_machine : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:854
     public datum_design_board_stacking_machine()
     {
-        name = "Stacking Machine Board";
-        desc = "Used to build a stacking machine. Collects nearby materials and dispenses it in the ore silo.";
+        name = Tt.datum_design_board_stacking_machine.Text;
+        desc = Tt.datum_design_board_stacking_machine__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_stacking_machine);
         departmental_flags = 24;
     }
@@ -3616,8 +3617,8 @@ public partial class datum_design_board_ore_silo : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:863
     public datum_design_board_ore_silo()
     {
-        name = "Ore Silo Board";
-        desc = "Used to build an ore silo. Stores collected materials for use across the station.";
+        name = Tt.datum_design_board_ore_silo.Text;
+        desc = Tt.datum_design_board_ore_silo__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_ore_silo);
         departmental_flags = 24;
     }
@@ -3637,8 +3638,8 @@ public partial class datum_design_board_fat_sucker : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:872
     public datum_design_board_fat_sucker()
     {
-        name = "Lipid Extractor Board";
-        desc = "Used to build a lipid extractor. Removes excess fat from individuals.";
+        name = Tt.datum_design_board_fat_sucker.Text;
+        desc = Tt.datum_design_board_fat_sucker__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_fat_sucker);
         departmental_flags = 4;
     }
@@ -3658,8 +3659,8 @@ public partial class datum_design_board_stasis : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:881
     public datum_design_board_stasis()
     {
-        name = "Lifeform Stasis Unit Board";
-        desc = "Used to build a stasis unit.";
+        name = Tt.datum_design_board_stasis.Text;
+        desc = Tt.datum_design_board_stasis__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_stasis);
         departmental_flags = 64;
     }
@@ -3679,8 +3680,8 @@ public partial class datum_design_board_medical_kiosk : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:890
     public datum_design_board_medical_kiosk()
     {
-        name = "Medical Kiosk Board";
-        desc = "Used to build a medical kiosk.";
+        name = Tt.datum_design_board_medical_kiosk.Text;
+        desc = Tt.datum_design_board_medical_kiosk__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_medical_kiosk);
         departmental_flags = 64;
     }
@@ -3700,8 +3701,8 @@ public partial class datum_design_board_medipen_refiller : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:899
     public datum_design_board_medipen_refiller()
     {
-        name = "Medipen Refiller Board";
-        desc = "Used to build a medipen refiller.";
+        name = Tt.datum_design_board_medipen_refiller.Text;
+        desc = Tt.datum_design_board_medipen_refiller__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_medipen_refiller);
         departmental_flags = 64;
     }
@@ -3721,8 +3722,8 @@ public partial class datum_design_board_plumbing_receiver : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:908
     public datum_design_board_plumbing_receiver()
     {
-        name = "Chemical Recipient Board";
-        desc = "Used to build a chemical recipient. Connects to plumbing networks and uses bluespace to teleport chemicals long distances.";
+        name = Tt.datum_design_board_plumbing_receiver.Text;
+        desc = Tt.datum_design_board_plumbing_receiver__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_plumbing_receiver);
         departmental_flags = 68;
     }
@@ -3742,8 +3743,8 @@ public partial class datum_design_board_sheetifier : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:917
     public datum_design_board_sheetifier()
     {
-        name = "Sheet-meister 2000 Board";
-        desc = "Used to build a Sheet-meister 2000, which transforms certain objects into construction-viable sheets of material.";
+        name = Tt.datum_design_board_sheetifier.Text;
+        desc = Tt.datum_design_board_sheetifier__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_sheetifier);
         departmental_flags = 56;
     }
@@ -3763,8 +3764,8 @@ public partial class datum_design_board_restaurant_portal : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:926
     public datum_design_board_restaurant_portal()
     {
-        name = "Restaurant Portal Board";
-        desc = "Used to build a restaurant portal, which transports tourists to and from the station.";
+        name = Tt.datum_design_board_restaurant_portal.Text;
+        desc = Tt.datum_design_board_restaurant_portal__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_restaurant_portal);
         departmental_flags = 4;
     }
@@ -3784,8 +3785,8 @@ public partial class datum_design_board_bountypad : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:935
     public datum_design_board_bountypad()
     {
-        name = "Civilian Bounty Pad Board";
-        desc = "Used to build a civilian bounty pad to send bounty components. Requires a civilian bounty pad console.";
+        name = Tt.datum_design_board_bountypad.Text;
+        desc = Tt.datum_design_board_bountypad__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_bountypad);
         departmental_flags = 8;
     }
@@ -3805,8 +3806,8 @@ public partial class datum_design_board_skill_station : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:944
     public datum_design_board_skill_station()
     {
-        name = "Skill Station Board";
-        desc = "Used to build a skill station, for interfacing with skillchips.";
+        name = Tt.datum_design_board_skill_station.Text;
+        desc = Tt.datum_design_board_skill_station__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_skill_station);
         departmental_flags = 4;
     }
@@ -3826,8 +3827,8 @@ public partial class datum_design_board_fax : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:953
     public datum_design_board_fax()
     {
-        name = "Fax Machine Board";
-        desc = "Used to build a a fax machine.";
+        name = Tt.datum_design_board_fax.Text;
+        desc = Tt.datum_design_board_fax__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_fax);
         departmental_flags = 12;
     }
@@ -3847,8 +3848,8 @@ public partial class datum_design_board_HFR_core : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:964
     public datum_design_board_HFR_core()
     {
-        name = "HFR Core Board";
-        desc = "Used to build the core of the hypertorus fusion reactor.";
+        name = Tt.datum_design_board_HFR_core.Text;
+        desc = Tt.datum_design_board_HFR_core__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_HFR_core);
         departmental_flags = 16;
     }
@@ -3868,8 +3869,8 @@ public partial class datum_design_board_HFR_fuel_input : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:973
     public datum_design_board_HFR_fuel_input()
     {
-        name = "HFR Fuel Input Board";
-        desc = "Used to build the fuel input of the hypertorus fusion reactor.";
+        name = Tt.datum_design_board_HFR_fuel_input.Text;
+        desc = Tt.datum_design_board_HFR_fuel_input__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_HFR_fuel_input);
         departmental_flags = 16;
     }
@@ -3889,8 +3890,8 @@ public partial class datum_design_board_HFR_waste_output : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:982
     public datum_design_board_HFR_waste_output()
     {
-        name = "HFR Waste Output Board";
-        desc = "Used to build the waste output of the hypertorus fusion reactor.";
+        name = Tt.datum_design_board_HFR_waste_output.Text;
+        desc = Tt.datum_design_board_HFR_waste_output__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_HFR_waste_output);
         departmental_flags = 16;
     }
@@ -3910,8 +3911,8 @@ public partial class datum_design_board_HFR_moderator_input : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:991
     public datum_design_board_HFR_moderator_input()
     {
-        name = "HFR Moderator Input Board";
-        desc = "Used to build the moderator input of the hypertorus fusion reactor.";
+        name = Tt.datum_design_board_HFR_moderator_input.Text;
+        desc = Tt.datum_design_board_HFR_moderator_input__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_HFR_moderator_input);
         departmental_flags = 16;
     }
@@ -3931,8 +3932,8 @@ public partial class datum_design_board_HFR_corner : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1000
     public datum_design_board_HFR_corner()
     {
-        name = "HFR Corner Board";
-        desc = "Used to build a corner of the hypertorus fusion reactor.";
+        name = Tt.datum_design_board_HFR_corner.Text;
+        desc = Tt.datum_design_board_HFR_corner__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_HFR_corner);
         departmental_flags = 16;
     }
@@ -3952,8 +3953,8 @@ public partial class datum_design_board_HFR_interface : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1009
     public datum_design_board_HFR_interface()
     {
-        name = "HFR Interface Board";
-        desc = "Used to build the interface of the hypertorus fusion reactor.";
+        name = Tt.datum_design_board_HFR_interface.Text;
+        desc = Tt.datum_design_board_HFR_interface__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_HFR_interface);
         departmental_flags = 16;
     }
@@ -3973,8 +3974,8 @@ public partial class datum_design_board_crystallizer : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1018
     public datum_design_board_crystallizer()
     {
-        name = "Crystallizer Board";
-        desc = "Used to build a crystallizer, which atmospherics uses to condense gases into solid form.";
+        name = Tt.datum_design_board_crystallizer.Text;
+        desc = Tt.datum_design_board_crystallizer__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_crystallizer);
         departmental_flags = 16;
     }
@@ -3994,8 +3995,8 @@ public partial class datum_design_board_exoscanner : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1027
     public datum_design_board_exoscanner()
     {
-        name = "Scanner Array Board";
-        desc = "Used to build a scanner array. Exodrone operators use these to expand the range of their scanning capabilities.";
+        name = Tt.datum_design_board_exoscanner.Text;
+        desc = Tt.datum_design_board_exoscanner__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_exoscanner);
         departmental_flags = 8;
     }
@@ -4015,8 +4016,8 @@ public partial class datum_design_board_exodrone_launcher : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1036
     public datum_design_board_exodrone_launcher()
     {
-        name = "Exploration Drone Launcher Board";
-        desc = "Used to build an exodrone launcher. Exodrone operators use these to deploy their exploration drones.";
+        name = Tt.datum_design_board_exodrone_launcher.Text;
+        desc = Tt.datum_design_board_exodrone_launcher__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_exodrone_launcher);
         departmental_flags = 8;
     }
@@ -4036,8 +4037,8 @@ public partial class datum_design_board_component_printer : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1045
     public datum_design_board_component_printer()
     {
-        name = "Component Printer Board";
-        desc = "Used to build a component printer. Prints circuit components.";
+        name = Tt.datum_design_board_component_printer.Text;
+        desc = Tt.datum_design_board_component_printer__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_component_printer);
         departmental_flags = 32;
     }
@@ -4057,8 +4058,8 @@ public partial class datum_design_board_module_printer : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1054
     public datum_design_board_module_printer()
     {
-        name = "Module Duplicator Board";
-        desc = "Used to build a module duplicator. Copies circuits.";
+        name = Tt.datum_design_board_module_printer.Text;
+        desc = Tt.datum_design_board_module_printer__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_module_duplicator);
         departmental_flags = 32;
     }
@@ -4078,8 +4079,8 @@ public partial class datum_design_board_coffeemaker : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1063
     public datum_design_board_coffeemaker()
     {
-        name = "Coffeemaker Board";
-        desc = "Used to build a coffeemaker.";
+        name = Tt.datum_design_board_coffeemaker.Text;
+        desc = Tt.datum_design_board_coffeemaker__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_coffeemaker);
         departmental_flags = 52;
     }
@@ -4099,8 +4100,8 @@ public partial class datum_design_board_navbeacon : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1072
     public datum_design_board_navbeacon()
     {
-        name = "Bot Navigational Beacon Board";
-        desc = "Used to build a beacon that aids bot navigation.";
+        name = Tt.datum_design_board_navbeacon.Text;
+        desc = Tt.datum_design_board_navbeacon__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_navbeacon);
         departmental_flags = 48;
     }
@@ -4120,8 +4121,8 @@ public partial class datum_design_board_fishing_portal_generator : datum_design_
     // tg: code/modules/research/designs/machine_designs.dm:1081
     public datum_design_board_fishing_portal_generator()
     {
-        name = "Fishing Portal Generator Board";
-        desc = "Used to build a fishing portal generator, allowing for remote fishing capabilities.";
+        name = Tt.datum_design_board_fishing_portal_generator.Text;
+        desc = Tt.datum_design_board_fishing_portal_generator__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_fishing_portal_generator);
         departmental_flags = 44;
     }
@@ -4141,8 +4142,8 @@ public partial class datum_design_board_brm : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1090
     public datum_design_board_brm()
     {
-        name = "Boulder Retrieval Matrix Board";
-        desc = "Used to build a boulder retrieval matrix. Teleports newly harvested boulders from down below straight to the station for processing.";
+        name = Tt.datum_design_board_brm.Text;
+        desc = Tt.datum_design_board_brm__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_brm);
         departmental_flags = 8;
     }
@@ -4163,8 +4164,8 @@ public partial class datum_design_board_flatpacker : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1103
     public datum_design_board_flatpacker()
     {
-        name = "Flatpacker Machine Board";
-        desc = "Used to build a flatpacker, allowing for significantly faster machine assembly and deployment.";
+        name = Tt.datum_design_board_flatpacker.Text;
+        desc = Tt.datum_design_board_flatpacker__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_flatpacker);
         departmental_flags = 48;
     }
@@ -4184,8 +4185,8 @@ public partial class datum_design_board_scrubber : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1112
     public datum_design_board_scrubber()
     {
-        name = "Portable Air Scrubber Board";
-        desc = "Used to build a portable air scrubber.";
+        name = Tt.datum_design_board_scrubber.Text;
+        desc = Tt.datum_design_board_scrubber__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_scrubber);
         departmental_flags = 48;
     }
@@ -4205,8 +4206,8 @@ public partial class datum_design_board_bluespace_scrubber : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1121
     public datum_design_board_bluespace_scrubber()
     {
-        name = "Portable Bluespace Scrubber Board";
-        desc = "The circuit board for a portable bluespace scrubber.";
+        name = Tt.datum_design_board_bluespace_scrubber.Text;
+        desc = Tt.datum_design_board_bluespace_scrubber__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_bluespace_scrubber);
         departmental_flags = 48;
     }
@@ -4226,8 +4227,8 @@ public partial class datum_design_board_gas_receiver : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1130
     public datum_design_board_gas_receiver()
     {
-        name = "Gas Receiver Board";
-        desc = "The circuit board for a gas receiver.";
+        name = Tt.datum_design_board_gas_receiver.Text;
+        desc = Tt.datum_design_board_gas_receiver__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_gas_receiver);
         departmental_flags = 48;
     }
@@ -4247,8 +4248,8 @@ public partial class datum_design_board_pump : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1139
     public datum_design_board_pump()
     {
-        name = "Portable Air Pump Board";
-        desc = "Used to build a portable air pump.";
+        name = Tt.datum_design_board_pump.Text;
+        desc = Tt.datum_design_board_pump__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_pump);
         departmental_flags = 48;
     }
@@ -4268,8 +4269,8 @@ public partial class datum_design_board_pipe_scrubber : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1148
     public datum_design_board_pipe_scrubber()
     {
-        name = "Portable Pipe Scrubber Board";
-        desc = "Used to build a portable pipe scrubber.";
+        name = Tt.datum_design_board_pipe_scrubber.Text;
+        desc = Tt.datum_design_board_pipe_scrubber__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_pipe_scrubber);
         departmental_flags = 48;
     }
@@ -4289,8 +4290,8 @@ public partial class datum_design_board_bookbinder : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1157
     public datum_design_board_bookbinder()
     {
-        name = "Book Binder";
-        desc = "Used to build a book binder.";
+        name = Tt.datum_design_board_bookbinder.Text;
+        desc = Tt.datum_design_board_bookbinder__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_bookbinder);
         departmental_flags = 4;
     }
@@ -4310,8 +4311,8 @@ public partial class datum_design_board_libraryscanner : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1166
     public datum_design_board_libraryscanner()
     {
-        name = "Book Scanner";
-        desc = "Used to build a book scanner.";
+        name = Tt.datum_design_board_libraryscanner.Text;
+        desc = Tt.datum_design_board_libraryscanner__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_libraryscanner);
         departmental_flags = 4;
     }
@@ -4331,8 +4332,8 @@ public partial class datum_design_board_big_manipulator : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1175
     public datum_design_board_big_manipulator()
     {
-        name = "Big Manipulator Board";
-        desc = "Used to build a manipulator, capable of doing countless different interactions with various objects.";
+        name = Tt.datum_design_board_big_manipulator.Text;
+        desc = Tt.datum_design_board_big_manipulator__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_big_manipulator);
         departmental_flags = 60;
     }
@@ -4352,8 +4353,8 @@ public partial class datum_design_board_manulathe : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1184
     public datum_design_board_manulathe()
     {
-        name = "Manufacturing Lathe Board";
-        desc = "Used to build a manufacturing lathe. Allows for automatic fabrication of certain recipes.";
+        name = Tt.datum_design_board_manulathe.Text;
+        desc = Tt.datum_design_board_manulathe__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_manulathe);
         departmental_flags = 24;
     }
@@ -4373,8 +4374,8 @@ public partial class datum_design_board_manucrafter : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1193
     public datum_design_board_manucrafter()
     {
-        name = "Manufacturing Assembling Machine Board";
-        desc = "Used to build a manufacturing assembling machine. Allows for automatic assembly of certain recipes.";
+        name = Tt.datum_design_board_manucrafter.Text;
+        desc = Tt.datum_design_board_manucrafter__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_manucrafter);
         departmental_flags = 24;
     }
@@ -4394,8 +4395,8 @@ public partial class datum_design_board_manucrusher : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1202
     public datum_design_board_manucrusher()
     {
-        name = "Manufacturing Crusher Board";
-        desc = "Used to build a manufacturing crusher. Automatically crushes anything that enters it, such as boulders.";
+        name = Tt.datum_design_board_manucrusher.Text;
+        desc = Tt.datum_design_board_manucrusher__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_manucrusher);
         departmental_flags = 24;
     }
@@ -4415,8 +4416,8 @@ public partial class datum_design_board_manurouter : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1211
     public datum_design_board_manurouter()
     {
-        name = "Manufacturing Router Board";
-        desc = "Used to build a manufacturing router, best used with conveyor systems to divide an input across multiple outputs.";
+        name = Tt.datum_design_board_manurouter.Text;
+        desc = Tt.datum_design_board_manurouter__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_manurouter);
         departmental_flags = 24;
     }
@@ -4436,8 +4437,8 @@ public partial class datum_design_board_manusorter : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1220
     public datum_design_board_manusorter()
     {
-        name = "Manufacturing Sort-Router Board";
-        desc = "Used to build a manufacturing sort-router, best used with conveyor systems to direct certain inputs to specific outputs.";
+        name = Tt.datum_design_board_manusorter.Text;
+        desc = Tt.datum_design_board_manusorter__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_manusorter);
         departmental_flags = 24;
     }
@@ -4457,8 +4458,8 @@ public partial class datum_design_board_manuunloader : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1229
     public datum_design_board_manuunloader()
     {
-        name = "Manufacturing Crate Unloader Board";
-        desc = "Used to build a manufacturing crate unloader, which takes in crates or boxes, and automatically extracts its contents.";
+        name = Tt.datum_design_board_manuunloader.Text;
+        desc = Tt.datum_design_board_manuunloader__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_manuunloader);
         departmental_flags = 24;
     }
@@ -4478,8 +4479,8 @@ public partial class datum_design_board_manusmelter : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1238
     public datum_design_board_manusmelter()
     {
-        name = "Manufacturing Smelter Board";
-        desc = "Used to build a manufacturing smelter, which incinerates any input materials to produce refined outputs.";
+        name = Tt.datum_design_board_manusmelter.Text;
+        desc = Tt.datum_design_board_manusmelter__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_manusmelter);
         departmental_flags = 24;
     }
@@ -4499,8 +4500,8 @@ public partial class datum_design_board_mailsorter : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1247
     public datum_design_board_mailsorter()
     {
-        name = "Mail Sorter Board";
-        desc = "Used to build a mail sorter, which stores mail and automatically sorts it by department or recipient.";
+        name = Tt.datum_design_board_mailsorter.Text;
+        desc = Tt.datum_design_board_mailsorter__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_mailsorter);
         departmental_flags = 24;
     }
@@ -4520,8 +4521,8 @@ public partial class datum_design_board_propulsion_engine : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1256
     public datum_design_board_propulsion_engine()
     {
-        name = "Propulsion Engine Board";
-        desc = "Used to build a propulsion engine for a shuttle.";
+        name = Tt.datum_design_board_propulsion_engine.Text;
+        desc = Tt.datum_design_board_propulsion_engine__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_engine_propulsion);
         build_type = 1;
         departmental_flags = 56;
@@ -4542,8 +4543,8 @@ public partial class datum_design_board_photopcopier : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1266
     public datum_design_board_photopcopier()
     {
-        name = "Photocopier Board";
-        desc = "Used to build a photocopier.";
+        name = Tt.datum_design_board_photopcopier.Text;
+        desc = Tt.datum_design_board_photopcopier__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_photocopier);
         departmental_flags = 12;
     }
@@ -4563,8 +4564,8 @@ public partial class datum_design_board_atmosshieldgen : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1275
     public datum_design_board_atmosshieldgen()
     {
-        name = "Atmospherics Shield Generator Board";
-        desc = "Used to build an atmospherics shield generator, which uses power to stop air from passing through.";
+        name = Tt.datum_design_board_atmosshieldgen.Text;
+        desc = Tt.datum_design_board_atmosshieldgen__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_atmos_shield_gen);
         departmental_flags = 48;
     }
@@ -4584,8 +4585,8 @@ public partial class datum_design_board_netpod : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1284
     public datum_design_board_netpod()
     {
-        name = "Netpod Board";
-        desc = "Used to build a netpod, which Bitrunners enter to access their virtual domains.";
+        name = Tt.datum_design_board_netpod.Text;
+        desc = Tt.datum_design_board_netpod__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_netpod);
         departmental_flags = 16;
     }
@@ -4605,8 +4606,8 @@ public partial class datum_design_board_byteforge : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1293
     public datum_design_board_byteforge()
     {
-        name = "Byteforge Board";
-        desc = "Used to build a Byteforge, which synthesizes resources and other rewards earned by Bitrunners.";
+        name = Tt.datum_design_board_byteforge.Text;
+        desc = Tt.datum_design_board_byteforge__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_byteforge);
         departmental_flags = 16;
     }
@@ -4626,8 +4627,8 @@ public partial class datum_design_board_washing_machine : datum_design_board
     // tg: code/modules/research/designs/machine_designs.dm:1302
     public datum_design_board_washing_machine()
     {
-        name = "Washing Machine Board";
-        desc = "Used to build a washing machine.";
+        name = Tt.datum_design_board_washing_machine.Text;
+        desc = Tt.datum_design_board_washing_machine__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_washing_machine);
         departmental_flags = 4;
     }
@@ -4647,8 +4648,8 @@ public partial class datum_design_board_ripley_main : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:6
     public datum_design_board_ripley_main()
     {
-        name = "APLU \"Ripley\" Central Control module";
-        desc = "Allows for the construction of a \"Ripley\" Central Control module.";
+        name = Tt.datum_design_board_ripley_main.Text;
+        desc = Tt.datum_design_board_ripley_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_ripley_main);
         departmental_flags = 32;
     }
@@ -4668,8 +4669,8 @@ public partial class datum_design_board_ripley_peri : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:15
     public datum_design_board_ripley_peri()
     {
-        name = "APLU \"Ripley\" Peripherals Control module";
-        desc = "Allows for the construction of a \"Ripley\" Peripheral Control module.";
+        name = Tt.datum_design_board_ripley_peri.Text;
+        desc = Tt.datum_design_board_ripley_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_ripley_peripherals);
         departmental_flags = 32;
     }
@@ -4689,8 +4690,8 @@ public partial class datum_design_board_odysseus_main : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:24
     public datum_design_board_odysseus_main()
     {
-        name = "\"Odysseus\" Central Control module";
-        desc = "Allows for the construction of a \"Odysseus\" Central Control module.";
+        name = Tt.datum_design_board_odysseus_main.Text;
+        desc = Tt.datum_design_board_odysseus_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_odysseus_main);
         departmental_flags = 32;
     }
@@ -4710,8 +4711,8 @@ public partial class datum_design_board_odysseus_peri : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:33
     public datum_design_board_odysseus_peri()
     {
-        name = "\"Odysseus\" Peripherals Control module";
-        desc = "Allows for the construction of a \"Odysseus\" Peripheral Control module.";
+        name = Tt.datum_design_board_odysseus_peri.Text;
+        desc = Tt.datum_design_board_odysseus_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_odysseus_peripherals);
         departmental_flags = 32;
     }
@@ -4731,8 +4732,8 @@ public partial class datum_design_board_gygax_main : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:42
     public datum_design_board_gygax_main()
     {
-        name = "\"Gygax\" Central Control module";
-        desc = "Allows for the construction of a \"Gygax\" Central Control module.";
+        name = Tt.datum_design_board_gygax_main.Text;
+        desc = Tt.datum_design_board_gygax_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_gygax_main);
         departmental_flags = 32;
     }
@@ -4752,8 +4753,8 @@ public partial class datum_design_board_gygax_peri : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:51
     public datum_design_board_gygax_peri()
     {
-        name = "\"Gygax\" Peripherals Control module";
-        desc = "Allows for the construction of a \"Gygax\" Peripheral Control module.";
+        name = Tt.datum_design_board_gygax_peri.Text;
+        desc = Tt.datum_design_board_gygax_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_gygax_peripherals);
         departmental_flags = 32;
     }
@@ -4773,8 +4774,8 @@ public partial class datum_design_board_gygax_targ : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:60
     public datum_design_board_gygax_targ()
     {
-        name = "\"Gygax\" Weapons & Targeting Control module";
-        desc = "Allows for the construction of a \"Gygax\" Weapons & Targeting Control module.";
+        name = Tt.datum_design_board_gygax_targ.Text;
+        desc = Tt.datum_design_board_gygax_targ__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_gygax_targeting);
         departmental_flags = 32;
     }
@@ -4794,8 +4795,8 @@ public partial class datum_design_board_durand_main : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:69
     public datum_design_board_durand_main()
     {
-        name = "\"Durand\" Central Control module";
-        desc = "Allows for the construction of a \"Durand\" Central Control module.";
+        name = Tt.datum_design_board_durand_main.Text;
+        desc = Tt.datum_design_board_durand_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_durand_main);
         departmental_flags = 32;
     }
@@ -4815,8 +4816,8 @@ public partial class datum_design_board_durand_peri : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:78
     public datum_design_board_durand_peri()
     {
-        name = "\"Durand\" Peripherals Control module";
-        desc = "Allows for the construction of a \"Durand\" Peripheral Control module.";
+        name = Tt.datum_design_board_durand_peri.Text;
+        desc = Tt.datum_design_board_durand_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_durand_peripherals);
         departmental_flags = 32;
     }
@@ -4836,8 +4837,8 @@ public partial class datum_design_board_durand_targ : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:87
     public datum_design_board_durand_targ()
     {
-        name = "\"Durand\" Weapons & Targeting Control module";
-        desc = "Allows for the construction of a \"Durand\" Weapons & Targeting Control module.";
+        name = Tt.datum_design_board_durand_targ.Text;
+        desc = Tt.datum_design_board_durand_targ__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_durand_targeting);
         departmental_flags = 32;
     }
@@ -4857,8 +4858,8 @@ public partial class datum_design_board_honker_main : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:96
     public datum_design_board_honker_main()
     {
-        name = "\"H.O.N.K.\" Central Control module";
-        desc = "Allows for the construction of a \"H.O.N.K.\" Central Control module.";
+        name = Tt.datum_design_board_honker_main.Text;
+        desc = Tt.datum_design_board_honker_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_honker_main);
         departmental_flags = 32;
     }
@@ -4878,8 +4879,8 @@ public partial class datum_design_board_honker_peri : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:105
     public datum_design_board_honker_peri()
     {
-        name = "\"H.O.N.K.\" Peripherals Control module";
-        desc = "Allows for the construction of a \"H.O.N.K.\" Peripheral Control module.";
+        name = Tt.datum_design_board_honker_peri.Text;
+        desc = Tt.datum_design_board_honker_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_honker_peripherals);
         departmental_flags = 32;
     }
@@ -4899,8 +4900,8 @@ public partial class datum_design_board_honker_targ : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:114
     public datum_design_board_honker_targ()
     {
-        name = "\"H.O.N.K.\" Weapons & Targeting Control module";
-        desc = "Allows for the construction of a \"H.O.N.K.\" Weapons & Targeting Control module.";
+        name = Tt.datum_design_board_honker_targ.Text;
+        desc = Tt.datum_design_board_honker_targ__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_honker_targeting);
         departmental_flags = 32;
     }
@@ -4920,8 +4921,8 @@ public partial class datum_design_board_phazon_main : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:123
     public datum_design_board_phazon_main()
     {
-        name = "\"Phazon\" Central Control module";
-        desc = "Allows for the construction of a \"Phazon\" Central Control module.";
+        name = Tt.datum_design_board_phazon_main.Text;
+        desc = Tt.datum_design_board_phazon_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_phazon_main);
         departmental_flags = 32;
     }
@@ -4942,8 +4943,8 @@ public partial class datum_design_board_phazon_peri : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:133
     public datum_design_board_phazon_peri()
     {
-        name = "\"Phazon\" Peripherals Control module";
-        desc = "Allows for the construction of a \"Phazon\" Peripheral Control module.";
+        name = Tt.datum_design_board_phazon_peri.Text;
+        desc = Tt.datum_design_board_phazon_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_phazon_peripherals);
         departmental_flags = 32;
     }
@@ -4964,8 +4965,8 @@ public partial class datum_design_board_phazon_targ : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:143
     public datum_design_board_phazon_targ()
     {
-        name = "\"Phazon\" Weapons & Targeting Control module";
-        desc = "Allows for the construction of a \"Phazon\" Weapons & Targeting Control module.";
+        name = Tt.datum_design_board_phazon_targ.Text;
+        desc = Tt.datum_design_board_phazon_targ__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_phazon_targeting);
         departmental_flags = 32;
     }
@@ -4986,8 +4987,8 @@ public partial class datum_design_board_clarke_main : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:153
     public datum_design_board_clarke_main()
     {
-        name = "\"Clarke\" Central Control module";
-        desc = "Allows for the construction of a \"Clarke\" Central Control module.";
+        name = Tt.datum_design_board_clarke_main.Text;
+        desc = Tt.datum_design_board_clarke_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_clarke_main);
         departmental_flags = 32;
     }
@@ -5007,8 +5008,8 @@ public partial class datum_design_board_clarke_peri : datum_design_board
     // tg: code/modules/research/designs/mecha_designs.dm:162
     public datum_design_board_clarke_peri()
     {
-        name = "\"Clarke\" Peripherals Control module";
-        desc = "Allows for the construction of a \"Clarke\" Peripheral Control module.";
+        name = Tt.datum_design_board_clarke_peri.Text;
+        desc = Tt.datum_design_board_clarke_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_clarke_peripherals);
         departmental_flags = 32;
     }
@@ -5028,8 +5029,8 @@ public partial class datum_design_board_savannah_ivanov_main : datum_design_boar
     // tg: code/modules/research/designs/mecha_designs.dm:171
     public datum_design_board_savannah_ivanov_main()
     {
-        name = "\"Savannah-Ivanov\" Central Control module";
-        desc = "Allows for the construction of a \"Savannah-Ivanov\" Central Control module.";
+        name = Tt.datum_design_board_savannah_ivanov_main.Text;
+        desc = Tt.datum_design_board_savannah_ivanov_main__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_savannah_ivanov_main);
         departmental_flags = 32;
     }
@@ -5049,8 +5050,8 @@ public partial class datum_design_board_savannah_ivanov_peri : datum_design_boar
     // tg: code/modules/research/designs/mecha_designs.dm:180
     public datum_design_board_savannah_ivanov_peri()
     {
-        name = "\"Savannah-Ivanov\" Peripherals Control module";
-        desc = "Allows for the construction of a \"Savannah-Ivanov\" Peripheral Control module.";
+        name = Tt.datum_design_board_savannah_ivanov_peri.Text;
+        desc = Tt.datum_design_board_savannah_ivanov_peri__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_savannah_ivanov_peripherals);
         departmental_flags = 32;
     }
@@ -5070,8 +5071,8 @@ public partial class datum_design_board_savannah_ivanov_targ : datum_design_boar
     // tg: code/modules/research/designs/mecha_designs.dm:189
     public datum_design_board_savannah_ivanov_targ()
     {
-        name = "\"Savannah-Ivanov\" Weapons & Targeting Control module";
-        desc = "Allows for the construction of a \"Savannah-Ivanov\" Weapons & Targeting Control module.";
+        name = Tt.datum_design_board_savannah_ivanov_targ.Text;
+        desc = Tt.datum_design_board_savannah_ivanov_targ__desc.Text;
         build_path = typeof(obj_item_circuitboard_mecha_savannah_ivanov_targeting);
         departmental_flags = 32;
     }
@@ -5091,8 +5092,8 @@ public partial class datum_design_board_pacman : datum_design_board
     // tg: code/modules/research/designs/power_designs.dm:144
     public datum_design_board_pacman()
     {
-        name = "PACMAN Board";
-        desc = "Used to build a PACMAN-type portable generator. Consumes plasma to generate a moderate amount of power.";
+        name = Tt.datum_design_board_pacman.Text;
+        desc = Tt.datum_design_board_pacman__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_pacman);
         departmental_flags = 16;
     }
@@ -5112,8 +5113,8 @@ public partial class datum_design_board_plankman : datum_design_board
     // tg: code/modules/research/designs/power_designs.dm:153
     public datum_design_board_plankman()
     {
-        name = "PLANKMAN Board";
-        desc = "The circuit board for a PLANKMAN-type portable generator.";
+        name = Tt.datum_design_board_plankman.Text;
+        desc = Tt.datum_design_board_plankman__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_plankman);
         departmental_flags = 16;
     }
@@ -5133,8 +5134,8 @@ public partial class datum_design_board_subspace_receiver : datum_design_board
     // tg: code/modules/research/designs/telecomms_designs.dm:6
     public datum_design_board_subspace_receiver()
     {
-        name = "Subspace Receiver Board";
-        desc = "Used to build a subspace receiver, an element of telecommunications. The \"input\" of a telecomms network, the receiver captures compressed subspace signals directly from the source (such as radio headsets). They typically link to a telecommunication hub, or directly to processors.";
+        name = Tt.datum_design_board_subspace_receiver.Text;
+        desc = Tt.datum_design_board_subspace_receiver__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_receiver);
         departmental_flags = 48;
     }
@@ -5154,8 +5155,8 @@ public partial class datum_design_board_telecomms_bus : datum_design_board
     // tg: code/modules/research/designs/telecomms_designs.dm:17
     public datum_design_board_telecomms_bus()
     {
-        name = "Bus Mainframe Board";
-        desc = "Used to build a telecommunications bus mainframe, an element of telecommunications. Generally acts as a junction between components, transferring ingoing packets to processors or outgoing packets to servers. In the absence of a server, can be linked directly to hubs and broadcasters, at the cost of latency.";
+        name = Tt.datum_design_board_telecomms_bus.Text;
+        desc = Tt.datum_design_board_telecomms_bus__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_bus);
         departmental_flags = 48;
     }
@@ -5175,8 +5176,8 @@ public partial class datum_design_board_telecomms_hub : datum_design_board
     // tg: code/modules/research/designs/telecomms_designs.dm:28
     public datum_design_board_telecomms_hub()
     {
-        name = "Hub Mainframe Board";
-        desc = "Used to build a telecommunications hub mainframe, an element of telecommunications. Acts as a central point for connecting various components, managing the flow of data between receivers, processors, and servers.";
+        name = Tt.datum_design_board_telecomms_hub.Text;
+        desc = Tt.datum_design_board_telecomms_hub__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_hub);
         departmental_flags = 48;
     }
@@ -5196,8 +5197,8 @@ public partial class datum_design_board_telecomms_relay : datum_design_board
     // tg: code/modules/research/designs/telecomms_designs.dm:38
     public datum_design_board_telecomms_relay()
     {
-        name = "Relay Mainframe Board";
-        desc = "Used to build a telecommunications relay mainframe, an element of telecommunications. Relays are used to extend the range across massive distances, such as between the station and lavaland or deep space.";
+        name = Tt.datum_design_board_telecomms_relay.Text;
+        desc = Tt.datum_design_board_telecomms_relay__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_relay);
         departmental_flags = 48;
     }
@@ -5217,8 +5218,8 @@ public partial class datum_design_board_telecomms_processor : datum_design_board
     // tg: code/modules/research/designs/telecomms_designs.dm:48
     public datum_design_board_telecomms_processor()
     {
-        name = "Processor Unit Board";
-        desc = "Used to build a telecommunications processor unit, an element of telecommunications. Decompresses subspace packets and returns it to whichever bus it originated from - an essential step in producing legible communications. Typically connected to the server, but can be linked directly to a bus if necessary.";
+        name = Tt.datum_design_board_telecomms_processor.Text;
+        desc = Tt.datum_design_board_telecomms_processor__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_processor);
         departmental_flags = 48;
     }
@@ -5238,8 +5239,8 @@ public partial class datum_design_board_telecomms_server : datum_design_board
     // tg: code/modules/research/designs/telecomms_designs.dm:59
     public datum_design_board_telecomms_server()
     {
-        name = "Server Mainframe Board";
-        desc = "Used to build a telecommunications server mainframe, an element of telecommunications. Logs and stores outgoing subspace communications, then forwards it to the subspace broadcaster.";
+        name = Tt.datum_design_board_telecomms_server.Text;
+        desc = Tt.datum_design_board_telecomms_server__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_server);
         departmental_flags = 48;
     }
@@ -5259,8 +5260,8 @@ public partial class datum_design_board_telecomms_messaging : datum_design_board
     // tg: code/modules/research/designs/telecomms_designs.dm:69
     public datum_design_board_telecomms_messaging()
     {
-        name = "Messaging Server Board";
-        desc = "Used to build a telecommunications messaging server, an element of telecommunications. Logs and stores outgoing PDA and request console messages.";
+        name = Tt.datum_design_board_telecomms_messaging.Text;
+        desc = Tt.datum_design_board_telecomms_messaging__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_message_server);
         departmental_flags = 48;
     }
@@ -5280,8 +5281,8 @@ public partial class datum_design_board_subspace_broadcaster : datum_design_boar
     // tg: code/modules/research/designs/telecomms_designs.dm:79
     public datum_design_board_subspace_broadcaster()
     {
-        name = "Subspace Broadcaster Board";
-        desc = "Used to build subspace broadcasting equipment, an element of telecommunications. The \"output\" of a telecomms network, the broadcaster transmits outgoing subspace communications to recipients (such as radio headsets). They are typically linked to servers.";
+        name = Tt.datum_design_board_subspace_broadcaster.Text;
+        desc = Tt.datum_design_board_subspace_broadcaster__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_telecomms_broadcaster);
         departmental_flags = 48;
     }
@@ -5301,8 +5302,8 @@ public partial class datum_design_board_smelter : datum_design_board
     // tg: code/modules/research/designs/autolathe/mining.dm:3
     public datum_design_board_smelter()
     {
-        name = "Boulder Smelter Board";
-        desc = "A circuitboard for a boulder smelter. Lowtech enough to be printed from the lathe.";
+        name = Tt.datum_design_board_smelter.Text;
+        desc = Tt.datum_design_board_smelter__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_circuitboard_machine_smelter);
         departmental_flags = 8;
@@ -5324,8 +5325,8 @@ public partial class datum_design_board_refinery : datum_design_board
     // tg: code/modules/research/designs/autolathe/mining.dm:18
     public datum_design_board_refinery()
     {
-        name = "Boulder Refinery Board";
-        desc = "A circuitboard for a boulder refinery. Lowtech enough to be printed from the lathe.";
+        name = Tt.datum_design_board_refinery.Text;
+        desc = Tt.datum_design_board_refinery__desc.Text;
         build_type = 4;
         build_path = typeof(obj_item_circuitboard_machine_refinery);
         departmental_flags = 8;
@@ -5347,8 +5348,8 @@ public partial class datum_design_board_bci_implanter : datum_design_board
     // tg: code/modules/research/designs/wiremod/shell_designs.dm:152
     public datum_design_board_bci_implanter()
     {
-        name = "Brain-Computer Interface Manipulation Chamber";
-        desc = "A machine that, when given a brain-computer interface, will implant it into an occupant. Otherwise, will remove any brain-computer interfaces they already have.";
+        name = Tt.datum_design_board_bci_implanter.Text;
+        desc = Tt.datum_design_board_bci_implanter__desc.Text;
         build_path = typeof(obj_item_circuitboard_machine_bci_implanter);
         build_type = 1024;
     }

@@ -1,0 +1,9 @@
+datum-status_effect-heretic_passive = Heretic Passive
+datum-status_effect-heretic_passive-ash = Vow of Destruction
+datum-status_effect-heretic_passive-blade = Dance of the Brand
+datum-status_effect-heretic_passive-cosmic = Chosen of the Stars
+datum-status_effect-heretic_passive-flesh = Ravenous Hunger
+datum-status_effect-heretic_passive-lock = Open Invitation
+datum-status_effect-heretic_passive-moon = Do You Hear The Voices Too?
+datum-status_effect-heretic_passive-rust = Leeching Walk
+datum-status_effect-heretic_passive-void = Aristocrat's Way

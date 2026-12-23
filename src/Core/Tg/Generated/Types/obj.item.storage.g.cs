@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_storage
     // tg: code/game/objects/items/storage/storage.dm:2
     public obj_item_storage()
     {
-        name = "storage";
+        name = Tt.obj_item_storage.Text;
         icon = Dm.resource("icons/obj/storage/storage.dmi");
         abstract_type = typeof(obj_item_storage);
         w_class = 3;
@@ -61,8 +62,8 @@ public partial class obj_item_storage_fancy_donut_box
     // tg: code/game/objects/items/storage/fancy.dm:91
     public obj_item_storage_fancy_donut_box()
     {
-        name = "donut box";
-        desc = "Mmm. Donuts.";
+        name = Tt.obj_item_storage_fancy_donut_box.Text;
+        desc = Tt.obj_item_storage_fancy_donut_box__desc.Text;
         icon = Dm.resource("icons/obj/food/donuts.dmi");
         icon_state = "donutbox_open";
         base_icon_state = "donutbox";
@@ -89,8 +90,8 @@ public partial class obj_item_storage_fancy_egg_box : obj_item_storage_fancy
         base_icon_state = "eggbox";
         lefthand_file = Dm.resource("icons/mob/inhands/items/food_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/food_righthand.dmi");
-        name = "egg box";
-        desc = "A carton for containing eggs.";
+        name = Tt.obj_item_storage_fancy_egg_box.Text;
+        desc = Tt.obj_item_storage_fancy_egg_box__desc.Text;
         spawn_type = typeof(obj_item_food_egg);
         spawn_count = 12;
         contents_tag = "egg";
@@ -105,8 +106,8 @@ public partial class obj_item_storage_fancy_egg_box_fertile : obj_item_storage_f
     // tg: code/game/objects/items/storage/fancy.dm:155
     public obj_item_storage_fancy_egg_box_fertile()
     {
-        name = "fertile egg box";
-        desc = "Only one thing here is fertile, and it's not the eggs.";
+        name = Tt.obj_item_storage_fancy_egg_box_fertile.Text;
+        desc = Tt.obj_item_storage_fancy_egg_box_fertile__desc.Text;
         spawn_type = typeof(obj_item_food_egg_fertile);
         spawn_count = 6;
     }
@@ -119,8 +120,8 @@ public partial class obj_item_storage_fancy_candle_box : obj_item_storage_fancy
     // tg: code/game/objects/items/storage/fancy.dm:165
     public obj_item_storage_fancy_candle_box()
     {
-        name = "candle pack";
-        desc = "A pack of red candles.";
+        name = Tt.obj_item_storage_fancy_candle_box.Text;
+        desc = Tt.obj_item_storage_fancy_candle_box__desc.Text;
         icon = Dm.resource("icons/obj/candle.dmi");
         icon_state = "candlebox5";
         base_icon_state = "candlebox";
@@ -148,8 +149,8 @@ public partial class obj_item_storage_fancy_cigarettes
     // tg: code/game/objects/items/storage/fancy.dm:184
     public obj_item_storage_fancy_cigarettes()
     {
-        name = Dm.text("\\improper Space Cigarettes packet");
-        desc = "The most popular brand of cigarettes, sponsors of the Space Olympics. On the back it advertises to be the only brand that can be smoked in the vacuum of space.";
+        name = Tt.obj_item_storage_fancy_cigarettes.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes__desc.Text;
         icon = Dm.resource("icons/obj/cigarettes.dmi");
         icon_state = "cig";
         inhand_icon_state = "cigpacket";
@@ -191,8 +192,8 @@ public partial class obj_item_storage_fancy_cigarettes_dromedaryco : obj_item_st
     // tg: code/game/objects/items/storage/fancy.dm:308
     public obj_item_storage_fancy_cigarettes_dromedaryco()
     {
-        name = Dm.text("\\improper DromedaryCo packet");
-        desc = "A packet of six imported DromedaryCo cancer sticks. A label on the packaging reads, \"Wouldn't a slow death make a change?\"";
+        name = Tt.obj_item_storage_fancy_cigarettes_dromedaryco.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_dromedaryco__desc.Text;
         icon_state = "dromedary";
         base_icon_state = "dromedary";
         spawn_type = typeof(obj_item_cigarette_dromedary);
@@ -219,8 +220,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_uplift : obj_item
     // tg: code/game/objects/items/storage/fancy.dm:320
     public obj_item_storage_fancy_cigarettes_cigpack_uplift()
     {
-        name = Dm.text("\\improper Uplift Smooth packet");
-        desc = "Your favorite brand, now menthol flavored.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_uplift.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_uplift__desc.Text;
         icon_state = "uplift";
         base_icon_state = "uplift";
         spawn_type = typeof(obj_item_cigarette_uplift);
@@ -247,8 +248,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_robust : obj_item
     // tg: code/game/objects/items/storage/fancy.dm:332
     public obj_item_storage_fancy_cigarettes_cigpack_robust()
     {
-        name = Dm.text("\\improper Robust packet");
-        desc = "Smoked by the robust.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_robust.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_robust__desc.Text;
         icon_state = "robust";
         base_icon_state = "robust";
         spawn_type = typeof(obj_item_cigarette_robust);
@@ -275,8 +276,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_robustgold : obj_
     // tg: code/game/objects/items/storage/fancy.dm:344
     public obj_item_storage_fancy_cigarettes_cigpack_robustgold()
     {
-        name = Dm.text("\\improper Robust Gold packet");
-        desc = "Smoked by the truly robust.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_robustgold.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_robustgold__desc.Text;
         icon_state = "robustg";
         base_icon_state = "robustg";
         spawn_type = typeof(obj_item_cigarette_robustgold);
@@ -303,8 +304,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_greytide : obj_it
     // tg: code/game/objects/items/storage/fancy.dm:356
     public obj_item_storage_fancy_cigarettes_cigpack_greytide()
     {
-        name = Dm.text("\\improper Mainthol Grey packet");
-        desc = "The thin grey line.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_greytide.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_greytide__desc.Text;
         icon_state = "greytide";
         base_icon_state = "greytide";
         spawn_type = typeof(obj_item_cigarette_greytide);
@@ -331,8 +332,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_carp : obj_item_s
     // tg: code/game/objects/items/storage/fancy.dm:368
     public obj_item_storage_fancy_cigarettes_cigpack_carp()
     {
-        name = Dm.text("\\improper Carp Classic packet");
-        desc = "Since 2313.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_carp.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_carp__desc.Text;
         icon_state = "carp";
         base_icon_state = "carp";
         spawn_type = typeof(obj_item_cigarette_carp);
@@ -359,8 +360,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_syndicate : obj_i
     // tg: code/game/objects/items/storage/fancy.dm:380
     public obj_item_storage_fancy_cigarettes_cigpack_syndicate()
     {
-        name = "cigarette packet";
-        desc = "An obscure brand of cigarettes.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_syndicate.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_syndicate__desc.Text;
         icon_state = "syndie";
         base_icon_state = "syndie";
         spawn_type = typeof(obj_item_cigarette_syndicate);
@@ -387,8 +388,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_midori : obj_item
     // tg: code/game/objects/items/storage/fancy.dm:392
     public obj_item_storage_fancy_cigarettes_cigpack_midori()
     {
-        name = Dm.text("\\improper Midori Tabako packet");
-        desc = "You can't understand the runes, but the packet smells funny.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_midori.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_midori__desc.Text;
         icon_state = "midori";
         base_icon_state = "midori";
         spawn_type = typeof(obj_item_cigarette_rollie_nicotine);
@@ -415,8 +416,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_candy
     // tg: code/game/objects/items/storage/fancy.dm:404
     public obj_item_storage_fancy_cigarettes_cigpack_candy()
     {
-        name = Dm.text("\\improper Timmy's First Candy Smokes packet");
-        desc = "Unsure about smoking? Want to bring your children safely into the family tradition? Look no more with this special packet! Includes 100%* Nicotine-Free candy cigarettes.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_candy.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_candy__desc.Text;
         icon_state = "candy";
         base_icon_state = "candy";
         contents_tag = "candy cigarette";
@@ -446,8 +447,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_shadyjims : obj_i
     // tg: code/game/objects/items/storage/fancy.dm:424
     public obj_item_storage_fancy_cigarettes_cigpack_shadyjims()
     {
-        name = Dm.text("\\improper Shady Jim's Super Slims packet");
-        desc = "Is your weight slowing you down? Having trouble running away from gravitational singularities? Can't stop stuffing your mouth? Smoke Shady Jim's Super Slims and watch all that fat burn away. Guaranteed results!";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_shadyjims.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_shadyjims__desc.Text;
         icon_state = "shadyjim";
         base_icon_state = "shadyjim";
         spawn_type = typeof(obj_item_cigarette_shadyjims);
@@ -474,8 +475,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_xeno : obj_item_s
     // tg: code/game/objects/items/storage/fancy.dm:436
     public obj_item_storage_fancy_cigarettes_cigpack_xeno()
     {
-        name = Dm.text("\\improper Xeno Filtered packet");
-        desc = "Loaded with 100% pure slime. And also nicotine.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_xeno.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_xeno__desc.Text;
         icon_state = "slime";
         base_icon_state = "slime";
         spawn_type = typeof(obj_item_cigarette_xeno);
@@ -502,8 +503,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_cannabis : obj_it
     // tg: code/game/objects/items/storage/fancy.dm:448
     public obj_item_storage_fancy_cigarettes_cigpack_cannabis()
     {
-        name = Dm.text("\\improper Freak Brothers' Special packet");
-        desc = "A label on the packaging reads, \"Endorsed by Phineas, Freddy and Franklin.\"";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_cannabis.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_cannabis__desc.Text;
         icon_state = "midori";
         base_icon_state = "midori";
         spawn_type = typeof(obj_item_cigarette_rollie_cannabis);
@@ -530,8 +531,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigpack_mindbreaker : obj
     // tg: code/game/objects/items/storage/fancy.dm:460
     public obj_item_storage_fancy_cigarettes_cigpack_mindbreaker()
     {
-        name = Dm.text("\\improper Leary's Delight packet");
-        desc = "Banned in over 36 galaxies.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigpack_mindbreaker.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigpack_mindbreaker__desc.Text;
         icon_state = "shadyjim";
         base_icon_state = "shadyjim";
         spawn_type = typeof(obj_item_cigarette_rollie_mindbreaker);
@@ -569,8 +570,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigars
     // tg: code/game/objects/items/storage/fancy.dm:507
     public obj_item_storage_fancy_cigarettes_cigars()
     {
-        name = Dm.text("\\improper premium cigar case");
-        desc = "A case of premium cigars. Very expensive.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigars.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigars__desc.Text;
         icon = Dm.resource("icons/obj/cigarettes.dmi");
         icon_state = "cigarcase";
         base_icon_state = "cigarcase";
@@ -603,8 +604,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigars_cohiba : obj_item_
     // tg: code/game/objects/items/storage/fancy.dm:539
     public obj_item_storage_fancy_cigarettes_cigars_cohiba()
     {
-        name = Dm.text("\\improper Cohiba Robusto cigar case");
-        desc = "A case of imported Cohiba cigars, renowned for their strong flavor.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigars_cohiba.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigars_cohiba__desc.Text;
         icon_state = "cohibacase";
         base_icon_state = "cohibacase";
         spawn_type = typeof(obj_item_cigarette_cigar_cohiba);
@@ -630,8 +631,8 @@ public partial class obj_item_storage_fancy_cigarettes_cigars_havana
     // tg: code/game/objects/items/storage/fancy.dm:550
     public obj_item_storage_fancy_cigarettes_cigars_havana()
     {
-        name = Dm.text("\\improper premium Havanian cigar case");
-        desc = "A case of classy Havanian cigars.";
+        name = Tt.obj_item_storage_fancy_cigarettes_cigars_havana.Text;
+        desc = Tt.obj_item_storage_fancy_cigarettes_cigars_havana__desc.Text;
         icon_state = "havanacase";
         base_icon_state = "havanacase";
         spawn_type = typeof(obj_item_cigarette_cigar_havana);
@@ -657,8 +658,8 @@ public partial class obj_item_storage_fancy_rollingpapers
     // tg: code/game/objects/items/storage/fancy.dm:475
     public obj_item_storage_fancy_rollingpapers()
     {
-        name = "rolling paper pack";
-        desc = "A pack of Nanotrasen brand rolling papers.";
+        name = Tt.obj_item_storage_fancy_rollingpapers.Text;
+        desc = Tt.obj_item_storage_fancy_rollingpapers__desc.Text;
         w_class = 1;
         icon = Dm.resource("icons/obj/cigarettes.dmi");
         icon_state = "cig_paper_pack";
@@ -690,8 +691,8 @@ public partial class obj_item_storage_fancy_heart_box : obj_item_storage_fancy
     // tg: code/game/objects/items/storage/fancy.dm:569
     public obj_item_storage_fancy_heart_box()
     {
-        name = "heart-shaped box";
-        desc = "A heart-shaped box for holding tiny chocolates.";
+        name = Tt.obj_item_storage_fancy_heart_box.Text;
+        desc = Tt.obj_item_storage_fancy_heart_box__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         inhand_icon_state = "chocolatebox";
         icon_state = "chocolatebox";
@@ -718,8 +719,8 @@ public partial class obj_item_storage_fancy_nugget_box
     // tg: code/game/objects/items/storage/fancy.dm:589
     public obj_item_storage_fancy_nugget_box()
     {
-        name = "nugget box";
-        desc = "A cardboard box used for holding chicken nuggies.";
+        name = Tt.obj_item_storage_fancy_nugget_box.Text;
+        desc = Tt.obj_item_storage_fancy_nugget_box__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "nuggetbox";
         base_icon_state = "nuggetbox";
@@ -741,7 +742,7 @@ public partial class obj_item_storage_fancy_nugget_box_red : obj_item_storage_fa
     // tg: code/game/objects/items/storage/fancy.dm:609
     public obj_item_storage_fancy_nugget_box_red()
     {
-        name = "red nugget box";
+        name = Tt.obj_item_storage_fancy_nugget_box_red.Text;
         icon_state = "rednuggetbox";
         base_icon_state = "rednuggetbox";
         inhand_icon_state = "rednuggetbox";
@@ -755,8 +756,8 @@ public partial class obj_item_storage_fancy_wing_box : obj_item_storage_fancy
     // tg: code/game/objects/items/storage/fancy.dm:615
     public obj_item_storage_fancy_wing_box()
     {
-        name = "red wing box";
-        desc = "A cardboard box used for holding chicken wangs.";
+        name = Tt.obj_item_storage_fancy_wing_box.Text;
+        desc = Tt.obj_item_storage_fancy_wing_box__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "redwingbox5";
         base_icon_state = "redwingbox";
@@ -779,8 +780,8 @@ public partial class obj_item_storage_fancy_fry_box : obj_item_storage_fancy
     // tg: code/game/objects/items/storage/fancy.dm:631
     public obj_item_storage_fancy_fry_box()
     {
-        name = "red fry box";
-        desc = "A cardboard box used for holding fries.";
+        name = Tt.obj_item_storage_fancy_fry_box.Text;
+        desc = Tt.obj_item_storage_fancy_fry_box__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "redfrybox2";
         base_icon_state = "redfrybox";
@@ -806,8 +807,8 @@ public partial class obj_item_storage_fancy_pickles_jar
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "pickles";
         base_icon_state = "pickles";
-        name = "pickles";
-        desc = "A jar for containing pickles.";
+        name = Tt.obj_item_storage_fancy_pickles_jar.Text;
+        desc = Tt.obj_item_storage_fancy_pickles_jar__desc.Text;
         spawn_type = typeof(obj_item_food_pickle);
         spawn_count = 10;
         contents_tag = "pickle";
@@ -835,8 +836,8 @@ public partial class obj_item_storage_fancy_coffee_condi_display
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "coffee_condi_display";
         base_icon_state = "coffee_condi_display";
-        name = "coffee condiments display";
-        desc = "A neat small wooden box, holding all your favorite coffee condiments.";
+        name = Tt.obj_item_storage_fancy_coffee_condi_display.Text;
+        desc = Tt.obj_item_storage_fancy_coffee_condi_display__desc.Text;
         contents_tag = "coffee condiment";
         resistance_flags = 4;
         foldable_result = typeof(obj_item_stack_sheet_mineral_wood);
@@ -860,8 +861,8 @@ public partial class obj_item_storage_fancy_coffee_cart_rack : obj_item_storage_
     // tg: code/modules/food_and_drinks/machinery/coffeemaker.dm:502
     public obj_item_storage_fancy_coffee_cart_rack()
     {
-        name = "coffeemaker cartridge rack";
-        desc = "A small rack for storing coffeemaker cartridges.";
+        name = Tt.obj_item_storage_fancy_coffee_cart_rack.Text;
+        desc = Tt.obj_item_storage_fancy_coffee_cart_rack__desc.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "coffee_cartrack1";
         base_icon_state = "coffee_cartrack";
@@ -880,8 +881,8 @@ public partial class obj_item_storage_crayons
     // tg: code/game/objects/items/crayons.dm:731
     public obj_item_storage_crayons()
     {
-        name = "box of crayons";
-        desc = "A box of crayons for all your rune drawing needs.";
+        name = Tt.obj_item_storage_crayons.Text;
+        desc = Tt.obj_item_storage_crayons__desc.Text;
         icon = Dm.resource("icons/obj/art/crayons.dmi");
         icon_state = "crayonbox";
         w_class = 2;
@@ -903,8 +904,8 @@ public partial class obj_item_storage_dice
     // tg: code/game/objects/items/dice.dm:7
     public obj_item_storage_dice()
     {
-        name = "bag of dice";
-        desc = "Contains all the luck you'll ever need.";
+        name = Tt.obj_item_storage_dice.Text;
+        desc = Tt.obj_item_storage_dice__desc.Text;
         icon = Dm.resource("icons/obj/toys/dice.dmi");
         icon_state = "dicebag";
         w_class = 2;
@@ -937,8 +938,8 @@ public partial class obj_item_storage_bag_mail : obj_item_storage_bag
     // tg: code/game/objects/items/mail.dm:350
     public obj_item_storage_bag_mail()
     {
-        name = "mail bag";
-        desc = "A bag for letters, envelopes, and other postage.";
+        name = Tt.obj_item_storage_bag_mail.Text;
+        desc = Tt.obj_item_storage_bag_mail__desc.Text;
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "mailbag";
         worn_icon_state = "mailbag";
@@ -957,8 +958,8 @@ public partial class obj_item_storage_bag_trash
     // tg: code/game/objects/items/storage/bags.dm:28
     public obj_item_storage_bag_trash()
     {
-        name = "trash bag";
-        desc = "It's the heavy-duty black polymer kind. Time to take out the trash!";
+        name = Tt.obj_item_storage_bag_trash.Text;
+        desc = Tt.obj_item_storage_bag_trash__desc.Text;
         icon = Dm.resource("icons/obj/service/janitor.dmi");
         icon_state = "trashbag";
         inhand_icon_state = "trashbag";
@@ -987,8 +988,8 @@ public partial class obj_item_storage_bag_trash_bluespace : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:85
     public obj_item_storage_bag_trash_bluespace()
     {
-        name = "trash bag of holding";
-        desc = "The latest and greatest in custodial convenience, a trashbag that is capable of holding vast quantities of garbage.";
+        name = Tt.obj_item_storage_bag_trash_bluespace.Text;
+        desc = Tt.obj_item_storage_bag_trash_bluespace__desc.Text;
         icon_state = "bluetrashbag";
         worn_icon_state = "bluetrashbag";
         inhand_icon_state = "bluetrashbag";
@@ -1027,8 +1028,8 @@ public partial class obj_item_storage_bag_ore
     // tg: code/game/objects/items/storage/bags.dm:98
     public obj_item_storage_bag_ore()
     {
-        name = "mining satchel";
-        desc = "This little bugger can be used to store and transport ores.";
+        name = Tt.obj_item_storage_bag_ore.Text;
+        desc = Tt.obj_item_storage_bag_ore__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "satchel";
         worn_icon_state = "satchel";
@@ -1045,7 +1046,7 @@ public partial class obj_item_storage_bag_ore_cyborg : obj_item_storage_bag_ore
     // tg: code/game/objects/items/storage/bags.dm:241
     public obj_item_storage_bag_ore_cyborg()
     {
-        name = "cyborg mining satchel";
+        name = Tt.obj_item_storage_bag_ore_cyborg.Text;
     }
 }
 
@@ -1056,8 +1057,8 @@ public partial class obj_item_storage_bag_ore_holding : obj_item_storage_bag_ore
     // tg: code/game/objects/items/storage/bags.dm:244
     public obj_item_storage_bag_ore_holding()
     {
-        name = "mining satchel of holding";
-        desc = "A revolution in convenience, this satchel allows for huge amounts of ore storage. It's been outfitted with anti-malfunction safety measures.";
+        name = Tt.obj_item_storage_bag_ore_holding.Text;
+        desc = Tt.obj_item_storage_bag_ore_holding__desc.Text;
         icon_state = "satchel_bspace";
         storage_type = typeof(datum_storage_bag_ore_holding);
     }
@@ -1077,7 +1078,7 @@ public partial class obj_item_storage_bag_plants : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:251
     public obj_item_storage_bag_plants()
     {
-        name = "plant bag";
+        name = Tt.obj_item_storage_bag_plants.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "plantbag";
         worn_icon_state = "plantbag";
@@ -1093,8 +1094,8 @@ public partial class obj_item_storage_bag_plants_portaseeder
     // tg: code/game/objects/items/storage/bags.dm:259
     public obj_item_storage_bag_plants_portaseeder()
     {
-        name = "portable seed extractor";
-        desc = "For the enterprising botanist on the go. Less efficient than the stationary model, it creates one seed per plant.";
+        name = Tt.obj_item_storage_bag_plants_portaseeder.Text;
+        desc = Tt.obj_item_storage_bag_plants_portaseeder__desc.Text;
         icon_state = "portaseeder";
     }
 
@@ -1113,7 +1114,7 @@ public partial class obj_item_storage_bag_plants_cyborg : obj_item_storage_bag_p
     // tg: code/game/objects/items/storage/bags.dm:288
     public obj_item_storage_bag_plants_cyborg()
     {
-        name = "cyborg plant bag";
+        name = Tt.obj_item_storage_bag_plants_cyborg.Text;
     }
 }
 
@@ -1124,8 +1125,8 @@ public partial class obj_item_storage_bag_sheetsnatcher : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:291
     public obj_item_storage_bag_sheetsnatcher()
     {
-        name = "sheet snatcher";
-        desc = "A patented Nanotrasen storage system designed for any kind of mineral sheet.";
+        name = Tt.obj_item_storage_bag_sheetsnatcher.Text;
+        desc = Tt.obj_item_storage_bag_sheetsnatcher__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "sheetsnatcher";
         worn_icon_state = "satchel";
@@ -1140,8 +1141,8 @@ public partial class obj_item_storage_bag_sheetsnatcher_borg : obj_item_storage_
     // tg: code/game/objects/items/storage/bags.dm:299
     public obj_item_storage_bag_sheetsnatcher_borg()
     {
-        name = "sheet snatcher 9000";
-        desc = "";
+        name = Tt.obj_item_storage_bag_sheetsnatcher_borg.Text;
+        desc = Tt.obj_item_storage_bag_sheetsnatcher_borg__desc.Text;
         storage_type = typeof(datum_storage_bag_sheet_snatcher_borg);
     }
 }
@@ -1153,8 +1154,8 @@ public partial class obj_item_storage_bag_sheetsnatcher_debug
     // tg: code/game/objects/items/storage/bags.dm:304
     public obj_item_storage_bag_sheetsnatcher_debug()
     {
-        name = "sheet snatcher EXTREME EDITION";
-        desc = "A Nanotrasen storage system designed which has been given post-market alterations to hold any type of sheet. Comes pre-populated with ";
+        name = Tt.obj_item_storage_bag_sheetsnatcher_debug.Text;
+        desc = Tt.obj_item_storage_bag_sheetsnatcher_debug__desc.Text;
         color = "#ff3737";
         w_class = 1;
         storage_type = typeof(datum_storage_bag_sheet_snatcher_debug);
@@ -1168,8 +1169,8 @@ public partial class obj_item_storage_bag_books : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:344
     public obj_item_storage_bag_books()
     {
-        name = "book bag";
-        desc = "A bag for books.";
+        name = Tt.obj_item_storage_bag_books.Text;
+        desc = Tt.obj_item_storage_bag_books__desc.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "bookbag";
         worn_icon_state = "bookbag";
@@ -1185,11 +1186,11 @@ public partial class obj_item_storage_bag_tray
     // tg: code/game/objects/items/storage/bags.dm:353
     public obj_item_storage_bag_tray()
     {
-        name = "serving tray";
+        name = Tt.obj_item_storage_bag_tray.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "tray";
         worn_icon_state = "tray";
-        desc = "A metal tray to lay food on.";
+        desc = Tt.obj_item_storage_bag_tray__desc.Text;
         force = 5;
         throwforce = 10;
         throw_speed = 3;
@@ -1218,10 +1219,10 @@ public partial class obj_item_storage_bag_tray_cafeteria : obj_item_storage_bag_
     // tg: code/game/objects/items/storage/bags.dm:424
     public obj_item_storage_bag_tray_cafeteria()
     {
-        name = "cafeteria tray";
+        name = Tt.obj_item_storage_bag_tray_cafeteria.Text;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         icon_state = "foodtray";
-        desc = "A cheap metal tray to pile today's meal onto.";
+        desc = Tt.obj_item_storage_bag_tray_cafeteria__desc.Text;
     }
 }
 
@@ -1232,11 +1233,11 @@ public partial class obj_item_storage_bag_chemistry : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:430
     public obj_item_storage_bag_chemistry()
     {
-        name = "chemistry bag";
+        name = Tt.obj_item_storage_bag_chemistry.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "bag";
         worn_icon_state = "chembag";
-        desc = "A bag for storing pills, patches, and bottles.";
+        desc = Tt.obj_item_storage_bag_chemistry__desc.Text;
         resistance_flags = 4;
         storage_type = typeof(datum_storage_bag_chemistry);
     }
@@ -1249,8 +1250,8 @@ public partial class obj_item_storage_bag_money
     // tg: code/game/objects/items/storage/bags.dm:439
     public obj_item_storage_bag_money()
     {
-        name = "money bag";
-        desc = "A bag for storing your profits.";
+        name = Tt.obj_item_storage_bag_money.Text;
+        desc = Tt.obj_item_storage_bag_money__desc.Text;
         icon_state = "moneybag";
         worn_icon_state = "moneybag";
         force = 10;
@@ -1277,11 +1278,11 @@ public partial class obj_item_storage_bag_bio : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:473
     public obj_item_storage_bag_bio()
     {
-        name = "bio bag";
+        name = Tt.obj_item_storage_bag_bio.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "biobag";
         worn_icon_state = "biobag";
-        desc = "A bag for the safe transportation and disposal of biowaste and other virulent materials.";
+        desc = Tt.obj_item_storage_bag_bio__desc.Text;
         resistance_flags = 4;
         storage_type = typeof(datum_storage_bag_bio);
     }
@@ -1294,11 +1295,11 @@ public partial class obj_item_storage_bag_xeno : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:482
     public obj_item_storage_bag_xeno()
     {
-        name = "science bag";
+        name = Tt.obj_item_storage_bag_xeno.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "xenobag";
         worn_icon_state = "xenobag";
-        desc = "A bag for the storage and transport of anomalous materials.";
+        desc = Tt.obj_item_storage_bag_xeno__desc.Text;
         resistance_flags = 4;
         storage_type = typeof(datum_storage_bag_xeno);
     }
@@ -1311,11 +1312,11 @@ public partial class obj_item_storage_bag_construction : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:491
     public obj_item_storage_bag_construction()
     {
-        name = "construction bag";
+        name = Tt.obj_item_storage_bag_construction.Text;
         icon = Dm.resource("icons/obj/tools.dmi");
         icon_state = "construction_bag";
         worn_icon_state = "construction_bag";
-        desc = "A bag for storing small construction components.";
+        desc = Tt.obj_item_storage_bag_construction__desc.Text;
         slot_flags = 98816;
         resistance_flags = 4;
         storage_type = typeof(datum_storage_bag_construction);
@@ -1329,8 +1330,8 @@ public partial class obj_item_storage_bag_harpoon_quiver
     // tg: code/game/objects/items/storage/bags.dm:501
     public obj_item_storage_bag_harpoon_quiver()
     {
-        name = "harpoon quiver";
-        desc = "A quiver for holding harpoons.";
+        name = Tt.obj_item_storage_bag_harpoon_quiver.Text;
+        desc = Tt.obj_item_storage_bag_harpoon_quiver__desc.Text;
         icon = Dm.resource("icons/obj/weapons/bows/quivers.dmi");
         icon_state = "quiver";
         inhand_icon_state = null;
@@ -1346,12 +1347,12 @@ public partial class obj_item_storage_bag_rebar_quiver
     // tg: code/game/objects/items/storage/bags.dm:514
     public obj_item_storage_bag_rebar_quiver()
     {
-        name = "rebar quiver";
+        name = Tt.obj_item_storage_bag_rebar_quiver.Text;
         icon = Dm.resource("icons/obj/weapons/bows/quivers.dmi");
         icon_state = "rebar_quiver";
         worn_icon_state = "rebar_quiver";
         inhand_icon_state = "rebar_quiver";
-        desc = "A oxygen tank cut in half, used for holding sharpened rods for the rebar crossbow.";
+        desc = Tt.obj_item_storage_bag_rebar_quiver__desc.Text;
         slot_flags = 21504;
         resistance_flags = 4;
         storage_type = typeof(datum_storage_bag_rebar_quiver);
@@ -1376,7 +1377,7 @@ public partial class obj_item_storage_bag_rebar_quiver_syndicate
         icon_state = "syndie_quiver_0";
         worn_icon_state = "syndie_quiver_0";
         inhand_icon_state = "holyquiver";
-        desc = "A specialized quiver meant to hold any kind of bolts intended for use with the rebar crossbow. Allows moving while reloading.Clearly a better design than a cut up oxygen tank...";
+        desc = Tt.obj_item_storage_bag_rebar_quiver_syndicate__desc.Text;
         slot_flags = 4096;
         w_class = 3;
         resistance_flags = 51;
@@ -1400,8 +1401,8 @@ public partial class obj_item_storage_bag_quiver : obj_item_storage_bag
     // tg: code/game/objects/items/storage/bags.dm:582
     public obj_item_storage_bag_quiver()
     {
-        name = "quiver";
-        desc = "Holds arrows for your bow. Good, because while pocketing arrows is possible, it surely can't be pleasant.";
+        name = Tt.obj_item_storage_bag_quiver.Text;
+        desc = Tt.obj_item_storage_bag_quiver__desc.Text;
         icon = Dm.resource("icons/obj/weapons/bows/quivers.dmi");
         icon_state = "quiver";
         inhand_icon_state = null;
@@ -1439,8 +1440,8 @@ public partial class obj_item_storage_bag_quiver_holy
     // tg: code/game/objects/items/storage/bags.dm:603
     public obj_item_storage_bag_quiver_holy()
     {
-        name = "divine quiver";
-        desc = "Holds arrows for your divine bow, where they wait to find their target.";
+        name = Tt.obj_item_storage_bag_quiver_holy.Text;
+        desc = Tt.obj_item_storage_bag_quiver_holy__desc.Text;
         icon_state = "holyquiver";
         inhand_icon_state = "holyquiver";
         worn_icon_state = "holyquiver";
@@ -1455,8 +1456,8 @@ public partial class obj_item_storage_bag_quiver_endless
     // tg: code/game/objects/items/storage/bags.dm:616
     public obj_item_storage_bag_quiver_endless()
     {
-        name = "endless quiver";
-        desc = "Holds arrows for your bow. A deep digital void is contained within.";
+        name = Tt.obj_item_storage_bag_quiver_endless.Text;
+        desc = Tt.obj_item_storage_bag_quiver_endless__desc.Text;
         storage_type = typeof(datum_storage_bag_quiver_endless);
     }
 }
@@ -1468,10 +1469,10 @@ public partial class obj_item_storage_bag_garment : obj_item_storage_bag
     // tg: code/game/objects/items/storage/garment.dm:2
     public obj_item_storage_bag_garment()
     {
-        name = "garment bag";
+        name = Tt.obj_item_storage_bag_garment.Text;
         icon = Dm.resource("icons/obj/storage/storage.dmi");
         icon_state = "garment_bag";
-        desc = "A bag for storing extra clothes and shoes.";
+        desc = Tt.obj_item_storage_bag_garment__desc.Text;
         slot_flags = 0;
         resistance_flags = 4;
         storage_type = typeof(datum_storage_bag_garment);
@@ -1485,8 +1486,8 @@ public partial class obj_item_storage_bag_garment_captain
     // tg: code/game/objects/items/storage/garment.dm:11
     public obj_item_storage_bag_garment_captain()
     {
-        name = "captain's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the captain.";
+        name = Tt.obj_item_storage_bag_garment_captain.Text;
+        desc = Tt.obj_item_storage_bag_garment_captain__desc.Text;
     }
 }
 
@@ -1497,8 +1498,8 @@ public partial class obj_item_storage_bag_garment_hos
     // tg: code/game/objects/items/storage/garment.dm:15
     public obj_item_storage_bag_garment_hos()
     {
-        name = "head of security's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the head of security.";
+        name = Tt.obj_item_storage_bag_garment_hos.Text;
+        desc = Tt.obj_item_storage_bag_garment_hos__desc.Text;
     }
 }
 
@@ -1509,8 +1510,8 @@ public partial class obj_item_storage_bag_garment_warden
     // tg: code/game/objects/items/storage/garment.dm:19
     public obj_item_storage_bag_garment_warden()
     {
-        name = "warden's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the warden.";
+        name = Tt.obj_item_storage_bag_garment_warden.Text;
+        desc = Tt.obj_item_storage_bag_garment_warden__desc.Text;
     }
 }
 
@@ -1521,8 +1522,8 @@ public partial class obj_item_storage_bag_garment_hop
     // tg: code/game/objects/items/storage/garment.dm:23
     public obj_item_storage_bag_garment_hop()
     {
-        name = "head of personnel's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the head of personnel.";
+        name = Tt.obj_item_storage_bag_garment_hop.Text;
+        desc = Tt.obj_item_storage_bag_garment_hop__desc.Text;
     }
 }
 
@@ -1533,8 +1534,8 @@ public partial class obj_item_storage_bag_garment_research_director
     // tg: code/game/objects/items/storage/garment.dm:27
     public obj_item_storage_bag_garment_research_director()
     {
-        name = "research director's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the research director.";
+        name = Tt.obj_item_storage_bag_garment_research_director.Text;
+        desc = Tt.obj_item_storage_bag_garment_research_director__desc.Text;
     }
 }
 
@@ -1545,8 +1546,8 @@ public partial class obj_item_storage_bag_garment_chief_medical
     // tg: code/game/objects/items/storage/garment.dm:31
     public obj_item_storage_bag_garment_chief_medical()
     {
-        name = "chief medical officer's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the chief medical officer.";
+        name = Tt.obj_item_storage_bag_garment_chief_medical.Text;
+        desc = Tt.obj_item_storage_bag_garment_chief_medical__desc.Text;
     }
 }
 
@@ -1557,8 +1558,8 @@ public partial class obj_item_storage_bag_garment_engineering_chief
     // tg: code/game/objects/items/storage/garment.dm:35
     public obj_item_storage_bag_garment_engineering_chief()
     {
-        name = "chief engineer's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the chief engineer.";
+        name = Tt.obj_item_storage_bag_garment_engineering_chief.Text;
+        desc = Tt.obj_item_storage_bag_garment_engineering_chief__desc.Text;
     }
 }
 
@@ -1569,8 +1570,8 @@ public partial class obj_item_storage_bag_garment_quartermaster
     // tg: code/game/objects/items/storage/garment.dm:39
     public obj_item_storage_bag_garment_quartermaster()
     {
-        name = "quartermasters's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the quartermaster.";
+        name = Tt.obj_item_storage_bag_garment_quartermaster.Text;
+        desc = Tt.obj_item_storage_bag_garment_quartermaster__desc.Text;
     }
 }
 
@@ -1581,8 +1582,8 @@ public partial class obj_item_storage_bag_garment_paramedic
     // tg: code/game/objects/items/storage/garment.dm:43
     public obj_item_storage_bag_garment_paramedic()
     {
-        name = "EMT's garment bag";
-        desc = "A bag for storing extra clothes and shoes. This one belongs to the emergency medical team.";
+        name = Tt.obj_item_storage_bag_garment_paramedic.Text;
+        desc = Tt.obj_item_storage_bag_garment_paramedic__desc.Text;
     }
 }
 
@@ -1595,8 +1596,8 @@ public partial class obj_item_storage_bag_fishing
     // tg: code/modules/fishing/fishing_equipment.dm:686
     public obj_item_storage_bag_fishing()
     {
-        name = "fishing bag";
-        desc = "A vibrant bag for storing caught fish.";
+        name = Tt.obj_item_storage_bag_fishing.Text;
+        desc = Tt.obj_item_storage_bag_fishing__desc.Text;
         icon = Dm.resource("icons/obj/fishing.dmi");
         icon_state = "fishing_bag";
         worn_icon_state = "fishing_bag";
@@ -1613,8 +1614,8 @@ public partial class obj_item_storage_bag_fishing_carpskin : obj_item_storage_ba
     // tg: code/modules/fishing/fishing_equipment.dm:704
     public obj_item_storage_bag_fishing_carpskin()
     {
-        name = "carpskin fishing bag";
-        desc = "A dapper fishing bag made from carpskin. You can store quite a lot of fishing gear in the small pockets formed by larger scales.";
+        name = Tt.obj_item_storage_bag_fishing_carpskin.Text;
+        desc = Tt.obj_item_storage_bag_fishing_carpskin__desc.Text;
         icon_state = "fishing_bag_carpskin";
         worn_icon_state = "fishing_bag_carpskin";
         resistance_flags = 32;
@@ -1630,8 +1631,8 @@ public partial class obj_item_storage_mail_counterfeit_device
     // tg: code/game/objects/items/mail.dm:497
     public obj_item_storage_mail_counterfeit_device()
     {
-        name = "GLA-2 mail counterfeit device";
-        desc = "A single-use device for spoofing official NT envelopes. Can hold one normal sized object, and can be programmed to arm its contents when opened.";
+        name = Tt.obj_item_storage_mail_counterfeit_device.Text;
+        desc = Tt.obj_item_storage_mail_counterfeit_device__desc.Text;
         w_class = 3;
         icon = Dm.resource("icons/obj/antags/syndicate_tools.dmi");
         icon_state = "mail_counterfeit_device";
@@ -1646,7 +1647,7 @@ public partial class obj_item_storage_mail_counterfeit_device_advanced
     // tg: code/game/objects/items/mail.dm:573
     public obj_item_storage_mail_counterfeit_device_advanced()
     {
-        name = "GLA-MACRO mail counterfeit device";
+        name = Tt.obj_item_storage_mail_counterfeit_device_advanced.Text;
         storage_type = typeof(datum_storage_mail_counterfeit_advanced);
     }
 }
@@ -1658,7 +1659,7 @@ public partial class obj_item_storage_mail_counterfeit_device_bluespace
     // tg: code/game/objects/items/mail.dm:582
     public obj_item_storage_mail_counterfeit_device_bluespace()
     {
-        name = "GLA-ULTRA mail counterfeit device";
+        name = Tt.obj_item_storage_mail_counterfeit_device_bluespace.Text;
         storage_type = typeof(datum_storage_mail_counterfeit_bluespace);
     }
 }
@@ -1670,8 +1671,8 @@ public partial class obj_item_storage_basket
     // tg: code/game/objects/items/storage/basket.dm:2
     public obj_item_storage_basket()
     {
-        name = "basket";
-        desc = "Handwoven basket.";
+        name = Tt.obj_item_storage_basket.Text;
+        desc = Tt.obj_item_storage_basket__desc.Text;
         icon = Dm.resource("icons/obj/storage/basket.dmi");
         icon_state = "basket";
         w_class = 4;
@@ -1687,7 +1688,7 @@ public partial class obj_item_storage_basket_easter : obj_item_storage_basket
     // tg: code/modules/events/holiday/easter.dm:48
     public obj_item_storage_basket_easter()
     {
-        name = "Easter Basket";
+        name = Tt.obj_item_storage_basket_easter.Text;
         storage_type = typeof(datum_storage_basket_easter);
     }
 }
@@ -1701,8 +1702,8 @@ public partial class obj_item_storage_briefcase
     // tg: code/game/objects/items/storage/briefcase.dm:2
     public obj_item_storage_briefcase()
     {
-        name = "briefcase";
-        desc = "It's made of AUTHENTIC faux-leather and has a price-tag still attached. Its owner must be a real professional.";
+        name = Tt.obj_item_storage_briefcase.Text;
+        desc = Tt.obj_item_storage_briefcase__desc.Text;
         icon = Dm.resource("icons/obj/storage/case.dmi");
         icon_state = "briefcase";
         inhand_icon_state = "briefcase";
@@ -1750,7 +1751,7 @@ public partial class obj_item_storage_briefcase_sniper
     // tg: code/game/objects/items/storage/briefcase.dm:70
     public obj_item_storage_briefcase_sniper()
     {
-        desc = "Its label reads \"genuine hardened Captain leather\", but suspiciously has no other tags or branding. Smells like L'Air du Temps.";
+        desc = Tt.obj_item_storage_briefcase_sniper__desc.Text;
         force = 10;
     }
 }
@@ -1764,8 +1765,8 @@ public partial class obj_item_storage_briefcase_secure
     // tg: code/game/objects/items/storage/briefcase.dm:87
     public obj_item_storage_briefcase_secure()
     {
-        name = "secure briefcase";
-        desc = "A large briefcase with a digital locking system.";
+        name = Tt.obj_item_storage_briefcase_secure.Text;
+        desc = Tt.obj_item_storage_briefcase_secure__desc.Text;
         icon_state = "secure";
         base_icon_state = "secure";
         inhand_icon_state = "sec-case";
@@ -1779,8 +1780,8 @@ public partial class obj_item_storage_briefcase_secure_digital_storage
     // tg: code/game/objects/items/storage/briefcase.dm:106
     public obj_item_storage_briefcase_secure_digital_storage()
     {
-        name = "digi-case";
-        desc = "It's made of AUTHENTIC digital leather and has a price-tag still attached. Its owner must be a real professional.";
+        name = Tt.obj_item_storage_briefcase_secure_digital_storage.Text;
+        desc = Tt.obj_item_storage_briefcase_secure_digital_storage__desc.Text;
         icon_state = "secure";
         base_icon_state = "secure";
         inhand_icon_state = "sec-case";
@@ -1842,8 +1843,8 @@ public partial class obj_item_storage_lockbox
     // tg: code/game/objects/items/storage/lockbox.dm:2
     public obj_item_storage_lockbox()
     {
-        name = "lockbox";
-        desc = "A locked box.";
+        name = Tt.obj_item_storage_lockbox.Text;
+        desc = Tt.obj_item_storage_lockbox__desc.Text;
         icon = Dm.resource("icons/obj/storage/case.dmi");
         icon_state = "lockbox+l";
         inhand_icon_state = "lockbox";
@@ -1868,7 +1869,7 @@ public partial class obj_item_storage_lockbox_loyalty
     // tg: code/game/objects/items/storage/lockbox.dm:97
     public obj_item_storage_lockbox_loyalty()
     {
-        name = "lockbox of mindshield implants";
+        name = Tt.obj_item_storage_lockbox_loyalty.Text;
     }
 
     // tg: code/game/objects/items/storage/lockbox.dm:98
@@ -1886,8 +1887,8 @@ public partial class obj_item_storage_lockbox_clusterbang
     // tg: code/game/objects/items/storage/lockbox.dm:106
     public obj_item_storage_lockbox_clusterbang()
     {
-        name = "lockbox of clusterbangs";
-        desc = "You have a bad feeling about opening this.";
+        name = Tt.obj_item_storage_lockbox_clusterbang.Text;
+        desc = Tt.obj_item_storage_lockbox_clusterbang__desc.Text;
     }
 
     // tg: code/game/objects/items/storage/lockbox.dm:108
@@ -1905,8 +1906,8 @@ public partial class obj_item_storage_lockbox_medal
     // tg: code/game/objects/items/storage/lockbox.dm:114
     public obj_item_storage_lockbox_medal()
     {
-        name = "medal box";
-        desc = "A locked box used to store medals of honor.";
+        name = Tt.obj_item_storage_lockbox_medal.Text;
+        desc = Tt.obj_item_storage_lockbox_medal__desc.Text;
         icon_state = "medalbox+l";
         inhand_icon_state = "syringe_kit";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/medical_lefthand.dmi");
@@ -1934,8 +1935,8 @@ public partial class obj_item_storage_lockbox_medal_hop
     // tg: code/game/objects/items/storage/lockbox.dm:167
     public obj_item_storage_lockbox_medal_hop()
     {
-        name = "Head of Personnel medal box";
-        desc = "A locked box used to store medals to be given to those exhibiting excellence in management.";
+        name = Tt.obj_item_storage_lockbox_medal_hop.Text;
+        desc = Tt.obj_item_storage_lockbox_medal_hop__desc.Text;
         icon_state = "hopbox+l";
         icon_locked = "hopbox+l";
         icon_closed = "hopbox";
@@ -1956,8 +1957,8 @@ public partial class obj_item_storage_lockbox_medal_sec
     // tg: code/game/objects/items/storage/lockbox.dm:180
     public obj_item_storage_lockbox_medal_sec()
     {
-        name = "security medal box";
-        desc = "A locked box used to store medals to be given to members of the security department.";
+        name = Tt.obj_item_storage_lockbox_medal_sec.Text;
+        desc = Tt.obj_item_storage_lockbox_medal_sec__desc.Text;
         icon_state = "secbox+l";
         icon_locked = "secbox+l";
         icon_closed = "secbox";
@@ -1978,8 +1979,8 @@ public partial class obj_item_storage_lockbox_medal_med
     // tg: code/game/objects/items/storage/lockbox.dm:188
     public obj_item_storage_lockbox_medal_med()
     {
-        name = "medical medal box";
-        desc = "A locked box used to store medals to be given to members of the medical department.";
+        name = Tt.obj_item_storage_lockbox_medal_med.Text;
+        desc = Tt.obj_item_storage_lockbox_medal_med__desc.Text;
         icon_state = "medbox+l";
         icon_locked = "medbox+l";
         icon_closed = "medbox";
@@ -2000,8 +2001,8 @@ public partial class obj_item_storage_lockbox_medal_cargo
     // tg: code/game/objects/items/storage/lockbox.dm:206
     public obj_item_storage_lockbox_medal_cargo()
     {
-        name = "cargo award box";
-        desc = "A locked box used to store awards to be given to members of the cargo department.";
+        name = Tt.obj_item_storage_lockbox_medal_cargo.Text;
+        desc = Tt.obj_item_storage_lockbox_medal_cargo__desc.Text;
         icon_state = "cargobox+l";
         icon_locked = "cargobox+l";
         icon_closed = "cargobox";
@@ -2022,8 +2023,8 @@ public partial class obj_item_storage_lockbox_medal_service
     // tg: code/game/objects/items/storage/lockbox.dm:217
     public obj_item_storage_lockbox_medal_service()
     {
-        name = "service award box";
-        desc = "A locked box used to store awards to be given to members of the service department.";
+        name = Tt.obj_item_storage_lockbox_medal_service.Text;
+        desc = Tt.obj_item_storage_lockbox_medal_service__desc.Text;
         icon_state = "srvbox+l";
         icon_locked = "srvbox+l";
         icon_closed = "srvbox";
@@ -2044,8 +2045,8 @@ public partial class obj_item_storage_lockbox_medal_sci
     // tg: code/game/objects/items/storage/lockbox.dm:228
     public obj_item_storage_lockbox_medal_sci()
     {
-        name = "science medal box";
-        desc = "A locked box used to store medals to be given to members of the science department.";
+        name = Tt.obj_item_storage_lockbox_medal_sci.Text;
+        desc = Tt.obj_item_storage_lockbox_medal_sci__desc.Text;
         icon_state = "scibox+l";
         icon_locked = "scibox+l";
         icon_closed = "scibox";
@@ -2066,8 +2067,8 @@ public partial class obj_item_storage_lockbox_medal_engineering
     // tg: code/game/objects/items/storage/lockbox.dm:241
     public obj_item_storage_lockbox_medal_engineering()
     {
-        name = "engineering medal box";
-        desc = "A locked box used to store awards to be given to members of the engineering department.";
+        name = Tt.obj_item_storage_lockbox_medal_engineering.Text;
+        desc = Tt.obj_item_storage_lockbox_medal_engineering__desc.Text;
         icon_state = "engbox+l";
         icon_locked = "engbox+l";
         icon_closed = "engbox";
@@ -2090,8 +2091,8 @@ public partial class obj_item_storage_lockbox_order
     // tg: code/game/objects/items/storage/lockbox.dm:254
     public obj_item_storage_lockbox_order()
     {
-        name = "order lockbox";
-        desc = "A box used to secure small cargo orders from being looted by those who didn't order it. Yeah, cargo tech, that means you.";
+        name = Tt.obj_item_storage_lockbox_order.Text;
+        desc = Tt.obj_item_storage_lockbox_order__desc.Text;
         icon_state = "secure";
         icon_closed = "secure";
         icon_locked = "secure_locked";
@@ -2111,8 +2112,8 @@ public partial class obj_item_storage_lockbox_dueling
     // tg: code/game/objects/items/storage/lockbox.dm:281
     public obj_item_storage_lockbox_dueling()
     {
-        name = "dueling pistol case";
-        desc = "Let's solve this like gentlespacemen.";
+        name = Tt.obj_item_storage_lockbox_dueling.Text;
+        desc = Tt.obj_item_storage_lockbox_dueling__desc.Text;
         icon_state = "medalbox+l";
         inhand_icon_state = "syringe_kit";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/medical_lefthand.dmi");
@@ -2141,8 +2142,8 @@ public partial class obj_item_storage_lockbox_bitrunning : obj_item_storage_lock
     // tg: code/game/objects/items/storage/lockbox.dm:303
     public obj_item_storage_lockbox_bitrunning()
     {
-        name = "base class curiosity";
-        desc = "Talk to a coder.";
+        name = Tt.obj_item_storage_lockbox_bitrunning.Text;
+        desc = Tt.obj_item_storage_lockbox_bitrunning__desc.Text;
         icon_state = "bitrunning+l";
         inhand_icon_state = "bitrunning";
         base_icon_state = "bitrunning";
@@ -2169,8 +2170,8 @@ public partial class obj_item_storage_lockbox_bitrunning_encrypted
     // tg: code/game/objects/items/storage/lockbox.dm:315
     public obj_item_storage_lockbox_bitrunning_encrypted()
     {
-        name = "encrypted curiosity";
-        desc = "Needs to be decrypted at the safehouse to be opened.";
+        name = Tt.obj_item_storage_lockbox_bitrunning_encrypted.Text;
+        desc = Tt.obj_item_storage_lockbox_bitrunning_encrypted__desc.Text;
         resistance_flags = 115;
     }
 }
@@ -2184,8 +2185,8 @@ public partial class obj_item_storage_lockbox_bitrunning_decrypted
     // tg: code/game/objects/items/storage/lockbox.dm:325
     public obj_item_storage_lockbox_bitrunning_decrypted()
     {
-        name = "decrypted curiosity";
-        desc = "Compiled from the virtual domain. An extra reward of a successful bitrunner.";
+        name = Tt.obj_item_storage_lockbox_bitrunning_decrypted.Text;
+        desc = Tt.obj_item_storage_lockbox_bitrunning_decrypted__desc.Text;
         storage_type = typeof(datum_storage_lockbox_bitrunning_decrypted);
     }
 }
@@ -2199,8 +2200,8 @@ public partial class obj_item_storage_lockbox_mind
     // tg: code/modules/lost_crew/lost_crew_manager.dm:123
     public obj_item_storage_lockbox_mind()
     {
-        name = "mind lockbox";
-        desc = "A locked box, openable only by one mind.";
+        name = Tt.obj_item_storage_lockbox_mind.Text;
+        desc = Tt.obj_item_storage_lockbox_mind__desc.Text;
     }
 }
 
@@ -2214,8 +2215,8 @@ public partial class obj_item_storage_medkit
     // tg: code/game/objects/items/storage/medkit.dm:12
     public obj_item_storage_medkit()
     {
-        name = "medkit";
-        desc = "It's an emergency medical kit for those serious boo-boos.";
+        name = Tt.obj_item_storage_medkit.Text;
+        desc = Tt.obj_item_storage_medkit__desc.Text;
         icon = Dm.resource("icons/obj/storage/medkit.dmi");
         icon_state = "medkit";
         inhand_icon_state = "medkit";
@@ -2238,7 +2239,7 @@ public partial class obj_item_storage_medkit_regular
     public obj_item_storage_medkit_regular()
     {
         icon_state = "medkit";
-        desc = "A first aid kit with the ability to heal common types of injuries.";
+        desc = Tt.obj_item_storage_medkit_regular__desc.Text;
     }
 }
 
@@ -2251,8 +2252,8 @@ public partial class obj_item_storage_medkit_emergency
     {
         icon_state = "medbriefcase";
         inhand_icon_state = "medkit-emergency";
-        name = "emergency medkit";
-        desc = "A very simple first aid kit meant to secure and stabilize serious wounds for later treatment.";
+        name = Tt.obj_item_storage_medkit_emergency.Text;
+        desc = Tt.obj_item_storage_medkit_emergency__desc.Text;
     }
 }
 
@@ -2263,10 +2264,10 @@ public partial class obj_item_storage_medkit_surgery
     // tg: code/game/objects/items/storage/medkit.dm:74
     public obj_item_storage_medkit_surgery()
     {
-        name = "surgical medkit";
+        name = Tt.obj_item_storage_medkit_surgery.Text;
         icon_state = "medkit_surgery";
         inhand_icon_state = "medkit-surgical";
-        desc = "A high capacity aid kit for doctors, full of medical supplies and basic surgical equipment.";
+        desc = Tt.obj_item_storage_medkit_surgery__desc.Text;
         storage_type = typeof(datum_storage_medkit_surgery);
     }
 }
@@ -2282,8 +2283,8 @@ public partial class obj_item_storage_medkit_surgery_syndie
     // tg: code/game/objects/items/storage/medkit.dm:113
     public obj_item_storage_medkit_surgery_syndie()
     {
-        name = "suspicous surgical medkit";
-        desc = "An suspicous coloured medkit full of advanced medical equipment.";
+        name = Tt.obj_item_storage_medkit_surgery_syndie.Text;
+        desc = Tt.obj_item_storage_medkit_surgery_syndie__desc.Text;
         icon_state = "medkit_tactical_lite";
         inhand_icon_state = "medkit-tactical-lite";
         damagetype_healed = "all_damage";
@@ -2299,7 +2300,7 @@ public partial class obj_item_storage_medkit_ancient
     public obj_item_storage_medkit_ancient()
     {
         icon_state = "oldfirstaid";
-        desc = "A first aid kit with the ability to heal common types of injuries.";
+        desc = Tt.obj_item_storage_medkit_ancient__desc.Text;
     }
 }
 
@@ -2310,7 +2311,7 @@ public partial class obj_item_storage_medkit_ancient_heirloom : obj_item_storage
     // tg: code/game/objects/items/storage/medkit.dm:156
     public obj_item_storage_medkit_ancient_heirloom()
     {
-        desc = "A first aid kit with the ability to heal common types of injuries. You start thinking of the good old days just by looking at it.";
+        desc = Tt.obj_item_storage_medkit_ancient_heirloom__desc.Text;
         empty = 1;
     }
 }
@@ -2322,8 +2323,8 @@ public partial class obj_item_storage_medkit_fire
     // tg: code/game/objects/items/storage/medkit.dm:160
     public obj_item_storage_medkit_fire()
     {
-        name = "burn treatment kit";
-        desc = "A specialized medical kit for when the ordnance lab <i>-spontaneously-</i> burns down.";
+        name = Tt.obj_item_storage_medkit_fire.Text;
+        desc = Tt.obj_item_storage_medkit_fire__desc.Text;
         icon_state = "medkit_burn";
         inhand_icon_state = "medkit-ointment";
         damagetype_healed = "burn";
@@ -2337,8 +2338,8 @@ public partial class obj_item_storage_medkit_toxin
     // tg: code/game/objects/items/storage/medkit.dm:184
     public obj_item_storage_medkit_toxin()
     {
-        name = "toxin treatment kit";
-        desc = "Used to treat toxic blood content and radiation poisoning.";
+        name = Tt.obj_item_storage_medkit_toxin.Text;
+        desc = Tt.obj_item_storage_medkit_toxin__desc.Text;
         icon_state = "medkit_toxin";
         inhand_icon_state = "medkit-toxin";
         damagetype_healed = "toxin";
@@ -2352,8 +2353,8 @@ public partial class obj_item_storage_medkit_o2
     // tg: code/game/objects/items/storage/medkit.dm:211
     public obj_item_storage_medkit_o2()
     {
-        name = "oxygen deprivation treatment kit";
-        desc = "A box full of oxygen goodies.";
+        name = Tt.obj_item_storage_medkit_o2.Text;
+        desc = Tt.obj_item_storage_medkit_o2__desc.Text;
         icon_state = "medkit_o2";
         inhand_icon_state = "medkit-o2";
         damagetype_healed = "oxygen";
@@ -2367,8 +2368,8 @@ public partial class obj_item_storage_medkit_brute
     // tg: code/game/objects/items/storage/medkit.dm:235
     public obj_item_storage_medkit_brute()
     {
-        name = "brute trauma treatment kit";
-        desc = "A first aid kit for when you get toolboxed.";
+        name = Tt.obj_item_storage_medkit_brute.Text;
+        desc = Tt.obj_item_storage_medkit_brute__desc.Text;
         icon_state = "medkit_brute";
         inhand_icon_state = "medkit-brute";
         damagetype_healed = "brute";
@@ -2382,8 +2383,8 @@ public partial class obj_item_storage_medkit_advanced
     // tg: code/game/objects/items/storage/medkit.dm:261
     public obj_item_storage_medkit_advanced()
     {
-        name = "advanced first aid kit";
-        desc = "An advanced kit to help deal with advanced wounds.";
+        name = Tt.obj_item_storage_medkit_advanced.Text;
+        desc = Tt.obj_item_storage_medkit_advanced__desc.Text;
         icon_state = "medkit_advanced";
         inhand_icon_state = "medkit-advanced";
         custom_premium_price = 600;
@@ -2398,7 +2399,7 @@ public partial class obj_item_storage_medkit_tactical_lite
     // tg: code/game/objects/items/storage/medkit.dm:282
     public obj_item_storage_medkit_tactical_lite()
     {
-        name = "combat first aid kit";
+        name = Tt.obj_item_storage_medkit_tactical_lite.Text;
         icon_state = "medkit_tactical_lite";
         inhand_icon_state = "medkit-tactical-lite";
         damagetype_healed = "all_damage";
@@ -2412,8 +2413,8 @@ public partial class obj_item_storage_medkit_tactical
     // tg: code/game/objects/items/storage/medkit.dm:303
     public obj_item_storage_medkit_tactical()
     {
-        name = "combat medical kit";
-        desc = "I hope you've got insurance.";
+        name = Tt.obj_item_storage_medkit_tactical.Text;
+        desc = Tt.obj_item_storage_medkit_tactical__desc.Text;
         icon_state = "medkit_tactical";
         inhand_icon_state = "medkit-tactical";
         damagetype_healed = "all_damage";
@@ -2428,8 +2429,8 @@ public partial class obj_item_storage_medkit_tactical_premium
     // tg: code/game/objects/items/storage/medkit.dm:334
     public obj_item_storage_medkit_tactical_premium()
     {
-        name = "premium combat medical kit";
-        desc = "May or may not contain traces of lead.";
+        name = Tt.obj_item_storage_medkit_tactical_premium.Text;
+        desc = Tt.obj_item_storage_medkit_tactical_premium__desc.Text;
         icon_state = "medkit_tactical_premium";
         inhand_icon_state = "medkit-tactical-premium";
         storage_type = typeof(datum_storage_medkit_tactical_premium);
@@ -2443,8 +2444,8 @@ public partial class obj_item_storage_medkit_coroner
     // tg: code/game/objects/items/storage/medkit.dm:367
     public obj_item_storage_medkit_coroner()
     {
-        name = "compact coroner's medkit";
-        desc = "A smaller medical kit designed primarily for assisting in dissecting the deceased, rather than treating the living.";
+        name = Tt.obj_item_storage_medkit_coroner.Text;
+        desc = Tt.obj_item_storage_medkit_coroner__desc.Text;
         icon = Dm.resource("icons/obj/storage/medkit.dmi");
         icon_state = "compact_coronerkit";
         inhand_icon_state = "coronerkit";
@@ -2461,8 +2462,8 @@ public partial class obj_item_storage_organbox
     // tg: code/game/objects/items/storage/medkit.dm:413
     public obj_item_storage_organbox()
     {
-        name = "organ transport box";
-        desc = "An advanced box with a cooling mechanism that uses cryostylane or other cold reagents to keep the organs or bodyparts inside preserved.";
+        name = Tt.obj_item_storage_organbox.Text;
+        desc = Tt.obj_item_storage_organbox__desc.Text;
         icon = Dm.resource("icons/obj/storage/case.dmi");
         icon_state = "organbox";
         base_icon_state = "organbox";
@@ -2486,8 +2487,8 @@ public partial class obj_item_storage_test_tube_rack
     // tg: code/game/objects/items/storage/medkit.dm:509
     public obj_item_storage_test_tube_rack()
     {
-        name = "test tube rack";
-        desc = "A wooden rack for storing test tubes.";
+        name = Tt.obj_item_storage_test_tube_rack.Text;
+        desc = Tt.obj_item_storage_test_tube_rack__desc.Text;
         icon_state = "rack";
         base_icon_state = "rack";
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
@@ -2520,8 +2521,8 @@ public partial class obj_item_storage_pill_bottle
     // tg: code/game/objects/items/storage/pillbottles.dm:6
     public obj_item_storage_pill_bottle()
     {
-        name = "pill bottle";
-        desc = "It's an airtight container for storing medication.";
+        name = Tt.obj_item_storage_pill_bottle.Text;
+        desc = Tt.obj_item_storage_pill_bottle__desc.Text;
         icon_state = "pill_canister";
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         inhand_icon_state = "contsolid";
@@ -2549,8 +2550,8 @@ public partial class obj_item_storage_pill_bottle_multiver : obj_item_storage_pi
     // tg: code/game/objects/items/storage/pillbottles.dm:39
     public obj_item_storage_pill_bottle_multiver()
     {
-        name = "bottle of multiver pills";
-        desc = "Contains pills used to counter toxins.";
+        name = Tt.obj_item_storage_pill_bottle_multiver.Text;
+        desc = Tt.obj_item_storage_pill_bottle_multiver__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_multiver);
     }
@@ -2574,8 +2575,8 @@ public partial class obj_item_storage_pill_bottle_epinephrine : obj_item_storage
     // tg: code/game/objects/items/storage/pillbottles.dm:48
     public obj_item_storage_pill_bottle_epinephrine()
     {
-        name = "bottle of epinephrine pills";
-        desc = "Contains pills used to stabilize patients.";
+        name = Tt.obj_item_storage_pill_bottle_epinephrine.Text;
+        desc = Tt.obj_item_storage_pill_bottle_epinephrine__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_epinephrine);
     }
@@ -2588,8 +2589,8 @@ public partial class obj_item_storage_pill_bottle_mutadone : obj_item_storage_pi
     // tg: code/game/objects/items/storage/pillbottles.dm:54
     public obj_item_storage_pill_bottle_mutadone()
     {
-        name = "bottle of mutadone pills";
-        desc = "Contains pills used to treat genetic abnormalities.";
+        name = Tt.obj_item_storage_pill_bottle_mutadone.Text;
+        desc = Tt.obj_item_storage_pill_bottle_mutadone__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_mutadone);
     }
@@ -2602,8 +2603,8 @@ public partial class obj_item_storage_pill_bottle_potassiodide : obj_item_storag
     // tg: code/game/objects/items/storage/pillbottles.dm:60
     public obj_item_storage_pill_bottle_potassiodide()
     {
-        name = "bottle of potassium iodide pills";
-        desc = "Contains pills used to reduce radiation damage.";
+        name = Tt.obj_item_storage_pill_bottle_potassiodide.Text;
+        desc = Tt.obj_item_storage_pill_bottle_potassiodide__desc.Text;
         spawn_count = 3;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_potassiodide);
     }
@@ -2616,8 +2617,8 @@ public partial class obj_item_storage_pill_bottle_probital : obj_item_storage_pi
     // tg: code/game/objects/items/storage/pillbottles.dm:66
     public obj_item_storage_pill_bottle_probital()
     {
-        name = "bottle of probital pills";
-        desc = "Contains pills used to treat brute damage. The tag in the bottle states 'Eat before ingesting, may cause fatigue'.";
+        name = Tt.obj_item_storage_pill_bottle_probital.Text;
+        desc = Tt.obj_item_storage_pill_bottle_probital__desc.Text;
         spawn_count = 4;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_probital);
     }
@@ -2630,8 +2631,8 @@ public partial class obj_item_storage_pill_bottle_iron : obj_item_storage_pill_b
     // tg: code/game/objects/items/storage/pillbottles.dm:72
     public obj_item_storage_pill_bottle_iron()
     {
-        name = "bottle of iron pills";
-        desc = "Contains pills used to reduce blood loss slowly. The tag in the bottle states 'Only take one each five minutes'.";
+        name = Tt.obj_item_storage_pill_bottle_iron.Text;
+        desc = Tt.obj_item_storage_pill_bottle_iron__desc.Text;
         spawn_count = 4;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_iron);
     }
@@ -2644,8 +2645,8 @@ public partial class obj_item_storage_pill_bottle_mannitol : obj_item_storage_pi
     // tg: code/game/objects/items/storage/pillbottles.dm:78
     public obj_item_storage_pill_bottle_mannitol()
     {
-        name = "bottle of mannitol pills";
-        desc = "Contains pills used to treat brain damage.";
+        name = Tt.obj_item_storage_pill_bottle_mannitol.Text;
+        desc = Tt.obj_item_storage_pill_bottle_mannitol__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_mannitol);
     }
@@ -2658,7 +2659,7 @@ public partial class obj_item_storage_pill_bottle_mannitol_braintumor : obj_item
     // tg: code/game/objects/items/storage/pillbottles.dm:85
     public obj_item_storage_pill_bottle_mannitol_braintumor()
     {
-        desc = "Contains diluted pills used to treat brain tumor symptoms. Take one when feeling lightheaded.";
+        desc = Tt.obj_item_storage_pill_bottle_mannitol_braintumor__desc.Text;
         spawn_count = 4;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_mannitol_braintumor);
     }
@@ -2671,8 +2672,8 @@ public partial class obj_item_storage_pill_bottle_stimulant : obj_item_storage_p
     // tg: code/game/objects/items/storage/pillbottles.dm:90
     public obj_item_storage_pill_bottle_stimulant()
     {
-        name = "bottle of stimulant pills";
-        desc = "Guaranteed to give you that extra burst of energy during a long shift!";
+        name = Tt.obj_item_storage_pill_bottle_stimulant.Text;
+        desc = Tt.obj_item_storage_pill_bottle_stimulant__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_stimulant);
     }
@@ -2685,8 +2686,8 @@ public partial class obj_item_storage_pill_bottle_sansufentanyl : obj_item_stora
     // tg: code/game/objects/items/storage/pillbottles.dm:96
     public obj_item_storage_pill_bottle_sansufentanyl()
     {
-        name = "bottle of experimental medication";
-        desc = "A bottle of pills developed by Interdyne Pharmaceuticals. They're used to treat Hereditary Manifold Sickness.";
+        name = Tt.obj_item_storage_pill_bottle_sansufentanyl.Text;
+        desc = Tt.obj_item_storage_pill_bottle_sansufentanyl__desc.Text;
         spawn_count = 6;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_sansufentanyl);
     }
@@ -2699,8 +2700,8 @@ public partial class obj_item_storage_pill_bottle_mining : obj_item_storage_pill
     // tg: code/game/objects/items/storage/pillbottles.dm:102
     public obj_item_storage_pill_bottle_mining()
     {
-        name = "bottle of patches";
-        desc = "Contains patches used to treat brute and burn damage.";
+        name = Tt.obj_item_storage_pill_bottle_mining.Text;
+        desc = Tt.obj_item_storage_pill_bottle_mining__desc.Text;
         spawn_count = 3;
         spawn_type = typeof(obj_item_reagent_containers_applicator_patch_libital);
     }
@@ -2713,8 +2714,8 @@ public partial class obj_item_storage_pill_bottle_zoom : obj_item_storage_pill_b
     // tg: code/game/objects/items/storage/pillbottles.dm:108
     public obj_item_storage_pill_bottle_zoom()
     {
-        name = "suspicious pill bottle";
-        desc = "The label is pretty old and almost unreadable, you recognize some chemical compounds.";
+        name = Tt.obj_item_storage_pill_bottle_zoom.Text;
+        desc = Tt.obj_item_storage_pill_bottle_zoom__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_zoom);
     }
@@ -2727,8 +2728,8 @@ public partial class obj_item_storage_pill_bottle_happy : obj_item_storage_pill_
     // tg: code/game/objects/items/storage/pillbottles.dm:114
     public obj_item_storage_pill_bottle_happy()
     {
-        name = "suspicious pill bottle";
-        desc = "There is a smiley on the top.";
+        name = Tt.obj_item_storage_pill_bottle_happy.Text;
+        desc = Tt.obj_item_storage_pill_bottle_happy__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_happy);
     }
@@ -2741,8 +2742,8 @@ public partial class obj_item_storage_pill_bottle_lsd : obj_item_storage_pill_bo
     // tg: code/game/objects/items/storage/pillbottles.dm:120
     public obj_item_storage_pill_bottle_lsd()
     {
-        name = "suspicious pill bottle";
-        desc = "There is a crude drawing which could be either a mushroom, or a deformed moon.";
+        name = Tt.obj_item_storage_pill_bottle_lsd.Text;
+        desc = Tt.obj_item_storage_pill_bottle_lsd__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_lsd);
     }
@@ -2755,8 +2756,8 @@ public partial class obj_item_storage_pill_bottle_aranesp : obj_item_storage_pil
     // tg: code/game/objects/items/storage/pillbottles.dm:126
     public obj_item_storage_pill_bottle_aranesp()
     {
-        name = "suspicious pill bottle";
-        desc = "The label has 'fuck disablers' hastily scrawled in black marker.";
+        name = Tt.obj_item_storage_pill_bottle_aranesp.Text;
+        desc = Tt.obj_item_storage_pill_bottle_aranesp__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_aranesp);
     }
@@ -2769,8 +2770,8 @@ public partial class obj_item_storage_pill_bottle_psicodine : obj_item_storage_p
     // tg: code/game/objects/items/storage/pillbottles.dm:132
     public obj_item_storage_pill_bottle_psicodine()
     {
-        name = "bottle of psicodine pills";
-        desc = "Contains pills used to treat mental distress and traumas.";
+        name = Tt.obj_item_storage_pill_bottle_psicodine.Text;
+        desc = Tt.obj_item_storage_pill_bottle_psicodine__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_psicodine);
     }
@@ -2783,8 +2784,8 @@ public partial class obj_item_storage_pill_bottle_penacid : obj_item_storage_pil
     // tg: code/game/objects/items/storage/pillbottles.dm:138
     public obj_item_storage_pill_bottle_penacid()
     {
-        name = "bottle of pentetic acid pills";
-        desc = "Contains pills to expunge radiation and toxins.";
+        name = Tt.obj_item_storage_pill_bottle_penacid.Text;
+        desc = Tt.obj_item_storage_pill_bottle_penacid__desc.Text;
         spawn_count = 3;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_penacid);
     }
@@ -2797,8 +2798,8 @@ public partial class obj_item_storage_pill_bottle_neurine : obj_item_storage_pil
     // tg: code/game/objects/items/storage/pillbottles.dm:144
     public obj_item_storage_pill_bottle_neurine()
     {
-        name = "bottle of neurine pills";
-        desc = "Contains pills to treat non-severe mental traumas.";
+        name = Tt.obj_item_storage_pill_bottle_neurine.Text;
+        desc = Tt.obj_item_storage_pill_bottle_neurine__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_neurine);
     }
@@ -2811,8 +2812,8 @@ public partial class obj_item_storage_pill_bottle_maintenance_pill
     // tg: code/game/objects/items/storage/pillbottles.dm:150
     public obj_item_storage_pill_bottle_maintenance_pill()
     {
-        name = "bottle of maintenance pills";
-        desc = "An old pill bottle. It smells musty.";
+        name = Tt.obj_item_storage_pill_bottle_maintenance_pill.Text;
+        desc = Tt.obj_item_storage_pill_bottle_maintenance_pill__desc.Text;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_maintenance);
     }
 }
@@ -2835,8 +2836,8 @@ public partial class obj_item_storage_pill_bottle_happinesspsych : obj_item_stor
     // tg: code/game/objects/items/storage/pillbottles.dm:166
     public obj_item_storage_pill_bottle_happinesspsych()
     {
-        name = "happiness pills";
-        desc = "Contains pills used as a last resort means to temporarily stabilize depression and anxiety. WARNING: side effects may include slurred speech, drooling, and severe addiction.";
+        name = Tt.obj_item_storage_pill_bottle_happinesspsych.Text;
+        desc = Tt.obj_item_storage_pill_bottle_happinesspsych__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_happinesspsych);
     }
@@ -2849,8 +2850,8 @@ public partial class obj_item_storage_pill_bottle_lsdpsych : obj_item_storage_pi
     // tg: code/game/objects/items/storage/pillbottles.dm:172
     public obj_item_storage_pill_bottle_lsdpsych()
     {
-        name = "mindbreaker toxin pills";
-        desc = "!FOR THERAPEUTIC USE ONLY! Contains pills used to alleviate the symptoms of Reality Dissociation Syndrome.";
+        name = Tt.obj_item_storage_pill_bottle_lsdpsych.Text;
+        desc = Tt.obj_item_storage_pill_bottle_lsdpsych__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_lsdpsych);
     }
@@ -2863,8 +2864,8 @@ public partial class obj_item_storage_pill_bottle_paxpsych : obj_item_storage_pi
     // tg: code/game/objects/items/storage/pillbottles.dm:178
     public obj_item_storage_pill_bottle_paxpsych()
     {
-        name = "pax pills";
-        desc = "Contains pills used to temporarily pacify patients that are deemed a harm to themselves or others.";
+        name = Tt.obj_item_storage_pill_bottle_paxpsych.Text;
+        desc = Tt.obj_item_storage_pill_bottle_paxpsych__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_paxpsych);
     }
@@ -2877,8 +2878,8 @@ public partial class obj_item_storage_pill_bottle_naturalbait : obj_item_storage
     // tg: code/game/objects/items/storage/pillbottles.dm:184
     public obj_item_storage_pill_bottle_naturalbait()
     {
-        name = "freshness jar";
-        desc = "Full of natural fish bait.";
+        name = Tt.obj_item_storage_pill_bottle_naturalbait.Text;
+        desc = Tt.obj_item_storage_pill_bottle_naturalbait__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_food_bait_natural);
     }
@@ -2891,8 +2892,8 @@ public partial class obj_item_storage_pill_bottle_ondansetron : obj_item_storage
     // tg: code/game/objects/items/storage/pillbottles.dm:190
     public obj_item_storage_pill_bottle_ondansetron()
     {
-        name = "ondansetron patches";
-        desc = "A bottle containing patches of ondansetron, a drug used to treat nausea and vomiting. May cause drowsiness.";
+        name = Tt.obj_item_storage_pill_bottle_ondansetron.Text;
+        desc = Tt.obj_item_storage_pill_bottle_ondansetron__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_patch_ondansetron);
     }
@@ -2905,8 +2906,8 @@ public partial class obj_item_storage_pill_bottle_immunodeficiency : obj_item_st
     // tg: code/game/objects/items/storage/pillbottles.dm:196
     public obj_item_storage_pill_bottle_immunodeficiency()
     {
-        name = "bottle of immune boosters";
-        desc = "Contains immune system boosters, used to manage chronic immunodeficiency.";
+        name = Tt.obj_item_storage_pill_bottle_immunodeficiency.Text;
+        desc = Tt.obj_item_storage_pill_bottle_immunodeficiency__desc.Text;
         spawn_count = 5;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_spaceacillin);
     }
@@ -2919,8 +2920,8 @@ public partial class obj_item_storage_pill_bottle_prescription_stimulant : obj_i
     // tg: code/game/objects/items/storage/pillbottles.dm:202
     public obj_item_storage_pill_bottle_prescription_stimulant()
     {
-        name = "bottle of prescribed stimulant pills";
-        desc = "A bottle of mild and medicinally approved stimulants to help prevent drowsiness. \nThe list of substances reads: Contains 3u modafinil, 5u synaptizine and 5u glucose. \nA warning label reads: <b>Take in moderation</b>.";
+        name = Tt.obj_item_storage_pill_bottle_prescription_stimulant.Text;
+        desc = Tt.obj_item_storage_pill_bottle_prescription_stimulant__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_prescription_stimulant);
     }
@@ -2933,8 +2934,8 @@ public partial class obj_item_storage_pill_bottle_sepsisillin : obj_item_storage
     // tg: code/game/objects/items/storage/pillbottles.dm:210
     public obj_item_storage_pill_bottle_sepsisillin()
     {
-        name = "bottle of sepsisillin pills";
-        desc = "Contains immune system suppressants, for assisting virology research. Do not confuse with spaceacillin.";
+        name = Tt.obj_item_storage_pill_bottle_sepsisillin.Text;
+        desc = Tt.obj_item_storage_pill_bottle_sepsisillin__desc.Text;
         spawn_count = 7;
         spawn_type = typeof(obj_item_reagent_containers_applicator_pill_sepsisillin);
     }
@@ -2947,8 +2948,8 @@ public partial class obj_item_storage_cans
     // tg: code/game/objects/items/storage/sixpack.dm:2
     public obj_item_storage_cans()
     {
-        name = "can ring";
-        desc = "Holds up to six drink cans, and select bottles.";
+        name = Tt.obj_item_storage_cans.Text;
+        desc = Tt.obj_item_storage_cans__desc.Text;
         icon = Dm.resource("icons/obj/storage/storage.dmi");
         icon_state = "canholder";
         inhand_icon_state = "cola";
@@ -2973,8 +2974,8 @@ public partial class obj_item_storage_cans_sixsoda
     // tg: code/game/objects/items/storage/sixpack.dm:26
     public obj_item_storage_cans_sixsoda()
     {
-        name = "soda bottle ring";
-        desc = "Holds six soda cans. Remember to recycle when you're done!";
+        name = Tt.obj_item_storage_cans_sixsoda.Text;
+        desc = Tt.obj_item_storage_cans_sixsoda__desc.Text;
     }
 }
 
@@ -2985,8 +2986,8 @@ public partial class obj_item_storage_cans_sixbeer
     // tg: code/game/objects/items/storage/sixpack.dm:34
     public obj_item_storage_cans_sixbeer()
     {
-        name = "beer can ring";
-        desc = "Holds six beers. Remember to recycle when you're done!";
+        name = Tt.obj_item_storage_cans_sixbeer.Text;
+        desc = Tt.obj_item_storage_cans_sixbeer__desc.Text;
     }
 }
 
@@ -2999,8 +3000,8 @@ public partial class obj_item_storage_cans_sixgamerdrink
     // tg: code/game/objects/items/storage/sixpack.dm:42
     public obj_item_storage_cans_sixgamerdrink()
     {
-        name = "gamer drink bottle ring";
-        desc = "Holds six gamer drink cans. Remember to recycle when you're done!";
+        name = Tt.obj_item_storage_cans_sixgamerdrink.Text;
+        desc = Tt.obj_item_storage_cans_sixgamerdrink__desc.Text;
     }
 
     // tg: code/game/objects/items/storage/sixpack.dm:46
@@ -3020,8 +3021,8 @@ public partial class obj_item_storage_cans_sixenergydrink
     // tg: code/game/objects/items/storage/sixpack.dm:60
     public obj_item_storage_cans_sixenergydrink()
     {
-        name = "energy drink bottle ring";
-        desc = "Holds six energy drink cans. Remember to recycle when you're done!";
+        name = Tt.obj_item_storage_cans_sixenergydrink.Text;
+        desc = Tt.obj_item_storage_cans_sixenergydrink__desc.Text;
     }
 
     // tg: code/game/objects/items/storage/sixpack.dm:64
@@ -3043,8 +3044,8 @@ public partial class obj_item_storage_toolbox
     // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:2
     public obj_item_storage_toolbox()
     {
-        name = "toolbox";
-        desc = "Danger. Very robust.";
+        name = Tt.obj_item_storage_toolbox.Text;
+        desc = Tt.obj_item_storage_toolbox__desc.Text;
         icon = Dm.resource("icons/obj/storage/toolbox.dmi");
         icon_state = "toolbox_default";
         inhand_icon_state = "toolbox_default";
@@ -3082,7 +3083,7 @@ public partial class obj_item_storage_toolbox_emergency
     // tg: code/game/objects/items/storage/toolboxes/emergency.dm:2
     public obj_item_storage_toolbox_emergency()
     {
-        name = "emergency toolbox";
+        name = Tt.obj_item_storage_toolbox_emergency.Text;
         icon_state = "red";
         inhand_icon_state = "toolbox_red";
         material_flags = 0;
@@ -3097,7 +3098,7 @@ public partial class obj_item_storage_toolbox_emergency_old : obj_item_storage_t
     // tg: code/game/objects/items/storage/toolboxes/emergency.dm:22
     public obj_item_storage_toolbox_emergency_old()
     {
-        name = "rusty red toolbox";
+        name = Tt.obj_item_storage_toolbox_emergency_old.Text;
         icon_state = "toolbox_red_old";
         has_latches = 0;
         material_flags = 0;
@@ -3115,7 +3116,7 @@ public partial class obj_item_storage_toolbox_emergency_turret
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:314
     public obj_item_storage_toolbox_emergency_turret()
     {
-        desc = "You feel a strange urge to hit this with a wrench.";
+        desc = Tt.obj_item_storage_toolbox_emergency_turret__desc.Text;
     }
 }
 
@@ -3132,8 +3133,8 @@ public partial class obj_item_storage_toolbox_fishing
     // tg: code/game/objects/items/storage/toolboxes/fishing.dm:3
     public obj_item_storage_toolbox_fishing()
     {
-        name = "fishing toolbox";
-        desc = "Contains everything you need for your fishing trip.";
+        name = Tt.obj_item_storage_toolbox_fishing.Text;
+        desc = Tt.obj_item_storage_toolbox_fishing__desc.Text;
         icon_state = "teal";
         inhand_icon_state = "toolbox_teal";
         material_flags = 0;
@@ -3149,8 +3150,8 @@ public partial class obj_item_storage_toolbox_fishing_small
     // tg: code/game/objects/items/storage/toolboxes/fishing.dm:26
     public obj_item_storage_toolbox_fishing_small()
     {
-        name = "compact fishing toolbox";
-        desc = "Contains everything you need for your fishing trip. Except for the bait.";
+        name = Tt.obj_item_storage_toolbox_fishing_small.Text;
+        desc = Tt.obj_item_storage_toolbox_fishing_small__desc.Text;
         w_class = 3;
         force = 5;
         throwforce = 5;
@@ -3165,8 +3166,8 @@ public partial class obj_item_storage_toolbox_fishing_master
     // tg: code/game/objects/items/storage/toolboxes/fishing.dm:40
     public obj_item_storage_toolbox_fishing_master()
     {
-        name = "super fishing toolbox";
-        desc = "Contains (almost) EVERYTHING you need for your fishing trip.";
+        name = Tt.obj_item_storage_toolbox_fishing_master.Text;
+        desc = Tt.obj_item_storage_toolbox_fishing_master__desc.Text;
         icon_state = "gold";
         inhand_icon_state = "toolbox_gold";
         fishing_modifier = -10;
@@ -3182,7 +3183,7 @@ public partial class obj_item_storage_toolbox_mechanical
     // tg: code/game/objects/items/storage/toolboxes/mechanical.dm:2
     public obj_item_storage_toolbox_mechanical()
     {
-        name = "mechanical toolbox";
+        name = Tt.obj_item_storage_toolbox_mechanical.Text;
         icon_state = "blue";
         inhand_icon_state = "toolbox_blue";
         material_flags = 0;
@@ -3196,7 +3197,7 @@ public partial class obj_item_storage_toolbox_mechanical_old : obj_item_storage_
     // tg: code/game/objects/items/storage/toolboxes/mechanical.dm:18
     public obj_item_storage_toolbox_mechanical_old()
     {
-        name = "rusty blue toolbox";
+        name = Tt.obj_item_storage_toolbox_mechanical_old.Text;
         icon_state = "toolbox_blue_old";
         has_latches = 0;
         has_soul = 1;
@@ -3210,8 +3211,8 @@ public partial class obj_item_storage_toolbox_mechanical_old_heirloom
     // tg: code/game/objects/items/storage/toolboxes/mechanical.dm:24
     public obj_item_storage_toolbox_mechanical_old_heirloom()
     {
-        name = "toolbox";
-        desc = "It's seen better days.";
+        name = Tt.obj_item_storage_toolbox_mechanical_old_heirloom.Text;
+        desc = Tt.obj_item_storage_toolbox_mechanical_old_heirloom__desc.Text;
         force = 5;
         w_class = 3;
         storage_type = typeof(datum_storage_toolbox_heirloom);
@@ -3225,7 +3226,7 @@ public partial class obj_item_storage_toolbox_mechanical_old_cleaner : obj_item_
     // tg: code/game/objects/items/storage/toolboxes/mechanical.dm:35
     public obj_item_storage_toolbox_mechanical_old_cleaner()
     {
-        name = "old blue toolbox";
+        name = Tt.obj_item_storage_toolbox_mechanical_old_cleaner.Text;
         icon_state = "toolbox_blue_old";
     }
 }
@@ -3237,8 +3238,8 @@ public partial class obj_item_storage_toolbox_mechanical_old_clean
     // tg: code/game/objects/items/storage/toolboxes/mechanical.dm:39
     public obj_item_storage_toolbox_mechanical_old_clean()
     {
-        name = "toolbox";
-        desc = "An old, blue toolbox, it looks robust.";
+        name = Tt.obj_item_storage_toolbox_mechanical_old_clean.Text;
+        desc = Tt.obj_item_storage_toolbox_mechanical_old_clean__desc.Text;
         icon_state = "oldtoolboxclean";
         inhand_icon_state = "toolbox_blue";
         has_latches = 0;
@@ -3256,8 +3257,8 @@ public partial class obj_item_storage_toolbox_medical
     // tg: code/game/objects/items/storage/toolboxes/medical.dm:2
     public obj_item_storage_toolbox_medical()
     {
-        name = "medical toolbox";
-        desc = "A toolbox painted soft white and light blue. This is getting ridiculous.";
+        name = Tt.obj_item_storage_toolbox_medical.Text;
+        desc = Tt.obj_item_storage_toolbox_medical__desc.Text;
         icon_state = "medical";
         inhand_icon_state = "toolbox_medical";
         w_class = 4;
@@ -3293,8 +3294,8 @@ public partial class obj_item_storage_toolbox_medical_coroner
     // tg: code/game/objects/items/storage/toolboxes/medical.dm:31
     public obj_item_storage_toolbox_medical_coroner()
     {
-        name = "coroner toolbox";
-        desc = "A toolbox painted soft white and dark grey. This is getting beyond ridiculous.";
+        name = Tt.obj_item_storage_toolbox_medical_coroner.Text;
+        desc = Tt.obj_item_storage_toolbox_medical_coroner__desc.Text;
         icon_state = "coroner";
         inhand_icon_state = "toolbox_coroner";
         w_class = 4;
@@ -3319,7 +3320,7 @@ public partial class obj_item_storage_toolbox_drone
     // tg: code/game/objects/items/storage/toolboxes/misc.dm:3
     public obj_item_storage_toolbox_drone()
     {
-        name = "mechanical toolbox";
+        name = Tt.obj_item_storage_toolbox_drone.Text;
         icon_state = "blue";
         inhand_icon_state = "toolbox_blue";
         material_flags = 0;
@@ -3333,8 +3334,8 @@ public partial class obj_item_storage_toolbox_artistic
     // tg: code/game/objects/items/storage/toolboxes/misc.dm:19
     public obj_item_storage_toolbox_artistic()
     {
-        name = "artistic toolbox";
-        desc = "A toolbox painted bright green. Why anyone would store art supplies in a toolbox is beyond you, but it has plenty of extra space.";
+        name = Tt.obj_item_storage_toolbox_artistic.Text;
+        desc = Tt.obj_item_storage_toolbox_artistic__desc.Text;
         icon_state = "green";
         inhand_icon_state = "toolbox_green";
         w_class = 6;
@@ -3350,7 +3351,7 @@ public partial class obj_item_storage_toolbox_haunted : obj_item_storage_toolbox
     // tg: code/game/objects/items/storage/toolboxes/misc.dm:37
     public obj_item_storage_toolbox_haunted()
     {
-        name = "old toolbox";
+        name = Tt.obj_item_storage_toolbox_haunted.Text;
     }
 
     // tg: code/game/objects/items/storage/toolboxes/misc.dm:38
@@ -3368,8 +3369,8 @@ public partial class obj_item_storage_toolbox_crafter
     // tg: code/game/objects/items/storage/toolboxes/misc.dm:41
     public obj_item_storage_toolbox_crafter()
     {
-        name = "crafter toolbox";
-        desc = "A toolbox painted hot pink. Full of crafting supplies!";
+        name = Tt.obj_item_storage_toolbox_crafter.Text;
+        desc = Tt.obj_item_storage_toolbox_crafter__desc.Text;
         icon_state = "pink";
         inhand_icon_state = "toolbox_pink";
         w_class = 6;
@@ -3385,7 +3386,7 @@ public partial class obj_item_storage_toolbox_electrical
     // tg: code/game/objects/items/storage/toolboxes/service.dm:2
     public obj_item_storage_toolbox_electrical()
     {
-        name = "electrical toolbox";
+        name = Tt.obj_item_storage_toolbox_electrical.Text;
         icon_state = "yellow";
         inhand_icon_state = "toolbox_yellow";
         material_flags = 0;
@@ -3399,7 +3400,7 @@ public partial class obj_item_storage_toolbox_syndicate
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:3
     public obj_item_storage_toolbox_syndicate()
     {
-        name = "suspicious looking toolbox";
+        name = Tt.obj_item_storage_toolbox_syndicate.Text;
         icon_state = "syndicate";
         inhand_icon_state = "toolbox_syndi";
         force = 15;
@@ -3418,8 +3419,8 @@ public partial class obj_item_storage_toolbox_ammobox
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:22
     public obj_item_storage_toolbox_ammobox()
     {
-        name = "ammo canister";
-        desc = "A metal canister designed to hold ammunition";
+        name = Tt.obj_item_storage_toolbox_ammobox.Text;
+        desc = Tt.obj_item_storage_toolbox_ammobox__desc.Text;
         icon_state = "ammobox";
         inhand_icon_state = "ammobox";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/toolbox_lefthand.dmi");
@@ -3437,8 +3438,8 @@ public partial class obj_item_storage_toolbox_ammobox_strilka310 : obj_item_stor
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:39
     public obj_item_storage_toolbox_ammobox_strilka310()
     {
-        name = ".310 Strilka ammo box (Surplus?)";
-        desc = "It contains a few clips. Goddamn, this thing smells awful. Has this been sitting in a warehouse for the last several centuries?";
+        name = Tt.obj_item_storage_toolbox_ammobox_strilka310.Text;
+        desc = Tt.obj_item_storage_toolbox_ammobox_strilka310__desc.Text;
         ammo_to_spawn = typeof(obj_item_ammo_box_speedloader_strilka310);
     }
 }
@@ -3461,7 +3462,7 @@ public partial class obj_item_storage_toolbox_ammobox_wt550m9 : obj_item_storage
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:48
     public obj_item_storage_toolbox_ammobox_wt550m9()
     {
-        name = "4.6x30mm ammo box";
+        name = Tt.obj_item_storage_toolbox_ammobox_wt550m9.Text;
         ammo_to_spawn = typeof(obj_item_ammo_box_magazine_wt550m9);
     }
 }
@@ -3473,7 +3474,7 @@ public partial class obj_item_storage_toolbox_ammobox_wt550m9ap : obj_item_stora
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:52
     public obj_item_storage_toolbox_ammobox_wt550m9ap()
     {
-        name = "4.6x30mm AP ammo box";
+        name = Tt.obj_item_storage_toolbox_ammobox_wt550m9ap.Text;
         ammo_to_spawn = typeof(obj_item_ammo_box_magazine_wt550m9_wtap);
     }
 }
@@ -3488,8 +3489,8 @@ public partial class obj_item_storage_toolbox_guncase
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:57
     public obj_item_storage_toolbox_guncase()
     {
-        name = "gun case";
-        desc = "A weapon's case. Has a blood-red 'S' stamped on the cover.";
+        name = Tt.obj_item_storage_toolbox_guncase.Text;
+        desc = Tt.obj_item_storage_toolbox_guncase__desc.Text;
         icon = Dm.resource("icons/obj/storage/case.dmi");
         icon_state = "infiltrator_case";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/toolbox_lefthand.dmi");
@@ -3511,8 +3512,8 @@ public partial class obj_item_storage_toolbox_guncase_traitor
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:79
     public obj_item_storage_toolbox_guncase_traitor()
     {
-        name = "makarov gun case";
-        desc = "A weapon's case. Has a blood-red 'S' stamped on the cover. There seems to be a strange switch along the side inside a plastic flap.";
+        name = Tt.obj_item_storage_toolbox_guncase_traitor.Text;
+        desc = Tt.obj_item_storage_toolbox_guncase_traitor__desc.Text;
         icon_state = "pistol_case";
         base_icon_state = "pistol_case";
     }
@@ -3525,7 +3526,7 @@ public partial class obj_item_storage_toolbox_guncase_traitor_ammunition : obj_i
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:141
     public obj_item_storage_toolbox_guncase_traitor_ammunition()
     {
-        name = "makarov 9mm magazine case";
+        name = Tt.obj_item_storage_toolbox_guncase_traitor_ammunition.Text;
         weapon_to_spawn = typeof(obj_item_ammo_box_magazine_m9mm);
     }
 }
@@ -3537,7 +3538,7 @@ public partial class obj_item_storage_toolbox_guncase_traitor_ammunition_donksof
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:151
     public obj_item_storage_toolbox_guncase_traitor_ammunition_donksoft()
     {
-        name = Dm.text("\\improper Donksoft riot pistol magazine case");
+        name = Tt.obj_item_storage_toolbox_guncase_traitor_ammunition_donksoft.Text;
         weapon_to_spawn = typeof(obj_item_ammo_box_magazine_toy_pistol_riot);
         extra_to_spawn = typeof(obj_item_ammo_box_magazine_toy_pistol_riot);
         ammo_box_to_spawn = typeof(obj_item_ammo_box_foambox_riot);
@@ -3551,7 +3552,7 @@ public partial class obj_item_storage_toolbox_guncase_traitor_donksoft : obj_ite
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:145
     public obj_item_storage_toolbox_guncase_traitor_donksoft()
     {
-        name = Dm.text("\\improper Donksoft riot pistol gun case");
+        name = Tt.obj_item_storage_toolbox_guncase_traitor_donksoft.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_automatic_pistol_toy_riot_clandestine);
         extra_to_spawn = typeof(obj_item_ammo_box_magazine_toy_pistol_riot);
         ammo_box_to_spawn = typeof(obj_item_ammo_box_foambox_riot);
@@ -3565,7 +3566,7 @@ public partial class obj_item_storage_toolbox_guncase_bulldog : obj_item_storage
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:157
     public obj_item_storage_toolbox_guncase_bulldog()
     {
-        name = "bulldog gun case";
+        name = Tt.obj_item_storage_toolbox_guncase_bulldog.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_shotgun_bulldog);
         extra_to_spawn = typeof(obj_item_ammo_box_magazine_m12g);
     }
@@ -3578,7 +3579,7 @@ public partial class obj_item_storage_toolbox_guncase_c20r : obj_item_storage_to
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:162
     public obj_item_storage_toolbox_guncase_c20r()
     {
-        name = "c-20r gun case";
+        name = Tt.obj_item_storage_toolbox_guncase_c20r.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_automatic_c20r);
         extra_to_spawn = typeof(obj_item_ammo_box_magazine_smgm45);
     }
@@ -3591,7 +3592,7 @@ public partial class obj_item_storage_toolbox_guncase_smartgun : obj_item_storag
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:167
     public obj_item_storage_toolbox_guncase_smartgun()
     {
-        name = "adielle smartgun case";
+        name = Tt.obj_item_storage_toolbox_guncase_smartgun.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_automatic_smartgun);
         extra_to_spawn = typeof(obj_item_ammo_box_magazine_smartgun);
     }
@@ -3604,7 +3605,7 @@ public partial class obj_item_storage_toolbox_guncase_clandestine : obj_item_sto
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:172
     public obj_item_storage_toolbox_guncase_clandestine()
     {
-        name = "clandestine gun case";
+        name = Tt.obj_item_storage_toolbox_guncase_clandestine.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_automatic_pistol_clandestine);
         extra_to_spawn = typeof(obj_item_ammo_box_magazine_m10mm);
     }
@@ -3617,7 +3618,7 @@ public partial class obj_item_storage_toolbox_guncase_m90gl
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:177
     public obj_item_storage_toolbox_guncase_m90gl()
     {
-        name = "m-90gl gun case";
+        name = Tt.obj_item_storage_toolbox_guncase_m90gl.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_automatic_m90);
         extra_to_spawn = typeof(obj_item_ammo_box_magazine_m223);
     }
@@ -3630,7 +3631,7 @@ public partial class obj_item_storage_toolbox_guncase_rocketlauncher
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:188
     public obj_item_storage_toolbox_guncase_rocketlauncher()
     {
-        name = "rocket launcher gun case";
+        name = Tt.obj_item_storage_toolbox_guncase_rocketlauncher.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_rocketlauncher);
         extra_to_spawn = typeof(obj_item_ammo_box_rocket);
     }
@@ -3643,7 +3644,7 @@ public partial class obj_item_storage_toolbox_guncase_revolver : obj_item_storag
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:197
     public obj_item_storage_toolbox_guncase_revolver()
     {
-        name = "revolver gun case";
+        name = Tt.obj_item_storage_toolbox_guncase_revolver.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_revolver_badass_nuclear);
         extra_to_spawn = typeof(obj_item_ammo_box_speedloader_c357);
     }
@@ -3656,7 +3657,7 @@ public partial class obj_item_storage_toolbox_guncase_sword_and_board
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:202
     public obj_item_storage_toolbox_guncase_sword_and_board()
     {
-        name = "energy sword and shield weapon case";
+        name = Tt.obj_item_storage_toolbox_guncase_sword_and_board.Text;
         weapon_to_spawn = typeof(obj_item_melee_energy_sword);
         extra_to_spawn = typeof(obj_item_shield_energy);
     }
@@ -3669,7 +3670,7 @@ public partial class obj_item_storage_toolbox_guncase_cqc
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:212
     public obj_item_storage_toolbox_guncase_cqc()
     {
-        name = Dm.text("\\improper CQC equipment case");
+        name = Tt.obj_item_storage_toolbox_guncase_cqc.Text;
         weapon_to_spawn = typeof(obj_item_book_granter_martial_cqc);
         extra_to_spawn = typeof(obj_item_storage_box_syndie_kit_imp_stealth);
     }
@@ -3682,7 +3683,7 @@ public partial class obj_item_storage_toolbox_guncase_doublesword
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:223
     public obj_item_storage_toolbox_guncase_doublesword()
     {
-        name = "double-bladed energy sword weapon case";
+        name = Tt.obj_item_storage_toolbox_guncase_doublesword.Text;
         weapon_to_spawn = typeof(obj_item_dualsaber);
         extra_to_spawn = typeof(obj_item_soap_syndie);
         storage_type = typeof(datum_storage_toolbox_guncase_doublesword);
@@ -3696,7 +3697,7 @@ public partial class obj_item_storage_toolbox_guncase_china_lake
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:236
     public obj_item_storage_toolbox_guncase_china_lake()
     {
-        name = "pump-action grenade launcher weapon case";
+        name = Tt.obj_item_storage_toolbox_guncase_china_lake.Text;
         weapon_to_spawn = typeof(obj_item_gun_ballistic_shotgun_china_lake);
         extra_to_spawn = typeof(obj_item_storage_belt_bandolier_china_lake_extra);
     }
@@ -3709,8 +3710,8 @@ public partial class obj_item_storage_toolbox_guncase_soviet : obj_item_storage_
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:247
     public obj_item_storage_toolbox_guncase_soviet()
     {
-        name = "ancient gun case";
-        desc = "A weapon's case. Has the symbol of the Third Soviet Union stamped on the side.";
+        name = Tt.obj_item_storage_toolbox_guncase_soviet.Text;
+        desc = Tt.obj_item_storage_toolbox_guncase_soviet__desc.Text;
         icon_state = "sakhno_case";
         inhand_icon_state = "sakhno_case";
         weapon_to_spawn = typeof(obj_effect_spawner_random_sakhno);
@@ -3725,8 +3726,8 @@ public partial class obj_item_storage_toolbox_guncase_monkeycase
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:255
     public obj_item_storage_toolbox_guncase_monkeycase()
     {
-        name = "monkey gun case";
-        desc = "Everything a monkey needs to truly go ape-shit. There's a paw-shaped hand scanner lock on the front of the case.";
+        name = Tt.obj_item_storage_toolbox_guncase_monkeycase.Text;
+        desc = Tt.obj_item_storage_toolbox_guncase_monkeycase__desc.Text;
         storage_type = typeof(datum_storage_toolbox_guncase_monkey);
     }
 }
@@ -3743,8 +3744,8 @@ public partial class obj_item_storage_wallet
     // tg: code/game/objects/items/storage/wallets.dm:2
     public obj_item_storage_wallet()
     {
-        name = "wallet";
-        desc = "It can hold a few small and personal things.";
+        name = Tt.obj_item_storage_wallet.Text;
+        desc = Tt.obj_item_storage_wallet__desc.Text;
         icon_state = "wallet";
         w_class = 2;
         resistance_flags = 4;
@@ -3772,7 +3773,7 @@ public partial class obj_item_storage_wallet_money
     // tg: code/game/objects/items/storage/wallets.dm:140
     public obj_item_storage_wallet_money()
     {
-        desc = "It can hold a few small and personal things. This one reeks of toilet water.";
+        desc = Tt.obj_item_storage_wallet_money__desc.Text;
     }
 }
 
@@ -3785,7 +3786,7 @@ public partial class obj_item_storage_bubblegum_wrapper
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:247
     public obj_item_storage_bubblegum_wrapper()
     {
-        name = "bubblegum wrapper";
+        name = Tt.obj_item_storage_bubblegum_wrapper.Text;
         icon = Dm.resource("icons/obj/food/food.dmi");
         icon_state = "bubblegum_wrapper";
         w_class = 1;
@@ -3801,8 +3802,8 @@ public partial class obj_item_storage_card_binder : obj_item_storage
     // tg: code/game/objects/items/tcg/tcg.dm:425
     public obj_item_storage_card_binder()
     {
-        name = "card binder";
-        desc = "The perfect way to keep your collection of cards safe and valuable.";
+        name = Tt.obj_item_storage_card_binder.Text;
+        desc = Tt.obj_item_storage_card_binder__desc.Text;
         icon = Dm.resource("icons/obj/toys/tcgmisc.dmi");
         icon_state = "binder";
         inhand_icon_state = "album";
@@ -3822,8 +3823,8 @@ public partial class obj_item_storage_spooky
     // tg: code/modules/events/holiday/halloween.dm:54
     public obj_item_storage_spooky()
     {
-        name = "trick-o-treat bag";
-        desc = "A pumpkin-shaped bag that holds all sorts of goodies!";
+        name = Tt.obj_item_storage_spooky.Text;
+        desc = Tt.obj_item_storage_spooky__desc.Text;
         icon = Dm.resource("icons/obj/holiday/halloween_items.dmi");
         icon_state = "treatbag";
     }
@@ -3836,8 +3837,8 @@ public partial class obj_item_storage_fish_case
     // tg: code/modules/fishing/aquarium/aquarium_kit.dm:23
     public obj_item_storage_fish_case()
     {
-        name = "stasis fish case";
-        desc = "A resizable case keeping the fish inside in stasis.";
+        name = Tt.obj_item_storage_fish_case.Text;
+        desc = Tt.obj_item_storage_fish_case__desc.Text;
         icon = Dm.resource("icons/obj/storage/case.dmi");
         icon_state = "fishbox";
         w_class = 2;
@@ -3891,7 +3892,7 @@ public partial class obj_item_storage_fish_case_syndicate
     // tg: code/modules/fishing/aquarium/aquarium_kit.dm:62
     public obj_item_storage_fish_case_syndicate()
     {
-        name = "ominous fish case";
+        name = Tt.obj_item_storage_fish_case_syndicate.Text;
     }
 }
 
@@ -3902,7 +3903,7 @@ public partial class obj_item_storage_fish_case_tiziran
     // tg: code/modules/fishing/aquarium/aquarium_kit.dm:73
     public obj_item_storage_fish_case_tiziran()
     {
-        name = "imported fish case";
+        name = Tt.obj_item_storage_fish_case_tiziran.Text;
     }
 }
 
@@ -3913,8 +3914,8 @@ public partial class obj_item_storage_fish_case_blackmarket
     // tg: code/modules/fishing/aquarium/aquarium_kit.dm:86
     public obj_item_storage_fish_case_blackmarket()
     {
-        name = "ominous fish case";
-        desc = "A resizable case keeping the fish inside in stasis. This one holds a faint cadaverine smell.";
+        name = Tt.obj_item_storage_fish_case_blackmarket.Text;
+        desc = Tt.obj_item_storage_fish_case_blackmarket__desc.Text;
     }
 }
 
@@ -3925,9 +3926,9 @@ public partial class obj_item_storage_fish_case_bluespace : obj_item_storage_fis
     // tg: code/modules/fishing/aquarium/aquarium_kit.dm:113
     public obj_item_storage_fish_case_bluespace()
     {
-        name = "bluespace fish case";
+        name = Tt.obj_item_storage_fish_case_bluespace.Text;
         icon_state = "fishbox_bluespace";
-        desc = "An improved fish case to keep large fish in stasis in a compact little space.";
+        desc = Tt.obj_item_storage_fish_case_bluespace__desc.Text;
         w_class = 3;
         storage_type = typeof(datum_storage_fish_case);
     }
@@ -3947,8 +3948,8 @@ public partial class obj_item_storage_drone_tools
     // tg: code/modules/mob/living/basic/drone/drone_tools.dm:2
     public obj_item_storage_drone_tools()
     {
-        name = "built-in tools";
-        desc = "Access your built-in tools.";
+        name = Tt.obj_item_storage_drone_tools.Text;
+        desc = Tt.obj_item_storage_drone_tools__desc.Text;
         icon = Dm.resource("icons/hud/screen_drone.dmi");
         icon_state = "tool_storage";
         storage_type = typeof(datum_storage_drone);
@@ -3966,8 +3967,8 @@ public partial class obj_item_storage_photo_album
     // tg: code/modules/photography/photos/album.dm:5
     public obj_item_storage_photo_album()
     {
-        name = "photo album";
-        desc = "A big book used to store photos and mementos.";
+        name = Tt.obj_item_storage_photo_album.Text;
+        desc = Tt.obj_item_storage_photo_album__desc.Text;
         icon = Dm.resource("icons/obj/art/camera.dmi");
         icon_state = "album";
         inhand_icon_state = "album";
@@ -3987,7 +3988,7 @@ public partial class obj_item_storage_photo_album_hos
     // tg: code/modules/photography/photos/album.dm:87
     public obj_item_storage_photo_album_hos()
     {
-        name = "photo album (Head of Security)";
+        name = Tt.obj_item_storage_photo_album_hos.Text;
         icon_state = "album_blue";
         persistence_id = "HoS";
     }
@@ -4000,7 +4001,7 @@ public partial class obj_item_storage_photo_album_rd
     // tg: code/modules/photography/photos/album.dm:96
     public obj_item_storage_photo_album_rd()
     {
-        name = "photo album (Research Director)";
+        name = Tt.obj_item_storage_photo_album_rd.Text;
         icon_state = "album_blue";
         persistence_id = "RD";
     }
@@ -4013,7 +4014,7 @@ public partial class obj_item_storage_photo_album_hop
     // tg: code/modules/photography/photos/album.dm:105
     public obj_item_storage_photo_album_hop()
     {
-        name = "photo album (Head of Personnel)";
+        name = Tt.obj_item_storage_photo_album_hop.Text;
         icon_state = "album_blue";
         persistence_id = "HoP";
     }
@@ -4026,7 +4027,7 @@ public partial class obj_item_storage_photo_album_captain
     // tg: code/modules/photography/photos/album.dm:114
     public obj_item_storage_photo_album_captain()
     {
-        name = "photo album (Captain)";
+        name = Tt.obj_item_storage_photo_album_captain.Text;
         icon_state = "album_blue";
         persistence_id = "Captain";
     }
@@ -4039,7 +4040,7 @@ public partial class obj_item_storage_photo_album_cmo
     // tg: code/modules/photography/photos/album.dm:123
     public obj_item_storage_photo_album_cmo()
     {
-        name = "photo album (Chief Medical Officer)";
+        name = Tt.obj_item_storage_photo_album_cmo.Text;
         icon_state = "album_blue";
         persistence_id = "CMO";
     }
@@ -4052,7 +4053,7 @@ public partial class obj_item_storage_photo_album_qm
     // tg: code/modules/photography/photos/album.dm:132
     public obj_item_storage_photo_album_qm()
     {
-        name = "photo album (Quartermaster)";
+        name = Tt.obj_item_storage_photo_album_qm.Text;
         icon_state = "album_blue";
         persistence_id = "QM";
     }
@@ -4065,7 +4066,7 @@ public partial class obj_item_storage_photo_album_ce
     // tg: code/modules/photography/photos/album.dm:141
     public obj_item_storage_photo_album_ce()
     {
-        name = "photo album (Chief Engineer)";
+        name = Tt.obj_item_storage_photo_album_ce.Text;
         icon_state = "album_blue";
         persistence_id = "CE";
     }
@@ -4078,7 +4079,7 @@ public partial class obj_item_storage_photo_album_bar
     // tg: code/modules/photography/photos/album.dm:150
     public obj_item_storage_photo_album_bar()
     {
-        name = "photo album (Bar)";
+        name = Tt.obj_item_storage_photo_album_bar.Text;
         icon_state = "album_blue";
         persistence_id = "bar";
     }
@@ -4091,7 +4092,7 @@ public partial class obj_item_storage_photo_album_syndicate : obj_item_storage_p
     // tg: code/modules/photography/photos/album.dm:159
     public obj_item_storage_photo_album_syndicate()
     {
-        name = "photo album (Syndicate)";
+        name = Tt.obj_item_storage_photo_album_syndicate.Text;
         icon_state = "album_red";
         persistence_id = "syndicate";
     }
@@ -4104,7 +4105,7 @@ public partial class obj_item_storage_photo_album_library
     // tg: code/modules/photography/photos/album.dm:164
     public obj_item_storage_photo_album_library()
     {
-        name = "photo album (Library)";
+        name = Tt.obj_item_storage_photo_album_library.Text;
         icon_state = "album_blue";
         persistence_id = "library";
     }
@@ -4117,7 +4118,7 @@ public partial class obj_item_storage_photo_album_chapel
     // tg: code/modules/photography/photos/album.dm:173
     public obj_item_storage_photo_album_chapel()
     {
-        name = "photo album (Chapel)";
+        name = Tt.obj_item_storage_photo_album_chapel.Text;
         icon_state = "album_blue";
         persistence_id = "chapel";
     }
@@ -4130,7 +4131,7 @@ public partial class obj_item_storage_photo_album_listeningstation : obj_item_st
     // tg: code/modules/photography/photos/album.dm:182
     public obj_item_storage_photo_album_listeningstation()
     {
-        name = "photo album (Listening Station)";
+        name = Tt.obj_item_storage_photo_album_listeningstation.Text;
         icon_state = "album_red";
         persistence_id = "listeningstation";
     }
@@ -4143,7 +4144,7 @@ public partial class obj_item_storage_photo_album_icemoonlisteningstation : obj_
     // tg: code/modules/photography/photos/album.dm:187
     public obj_item_storage_photo_album_icemoonlisteningstation()
     {
-        name = "photo album (Icemoon Outpost)";
+        name = Tt.obj_item_storage_photo_album_icemoonlisteningstation.Text;
         icon_state = "album_red";
         persistence_id = "icemooncomms";
     }
@@ -4156,7 +4157,7 @@ public partial class obj_item_storage_photo_album_prison
     // tg: code/modules/photography/photos/album.dm:192
     public obj_item_storage_photo_album_prison()
     {
-        name = "photo album (Prison)";
+        name = Tt.obj_item_storage_photo_album_prison.Text;
         icon_state = "album_blue";
         persistence_id = "prison";
     }
@@ -4180,7 +4181,7 @@ public partial class obj_item_storage_photo_album_hall_of_fame : obj_item_storag
     // tg: code/modules/photography/photos/album.dm:204
     public obj_item_storage_photo_album_hall_of_fame()
     {
-        name = "photo album (Hall of Fame)";
+        name = Tt.obj_item_storage_photo_album_hall_of_fame.Text;
         icon_state = "album_red";
         persistence_id = "hall_of_fame";
     }
@@ -4197,8 +4198,8 @@ public partial class obj_item_storage_portable_chem_mixer
     // tg: code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:2
     public obj_item_storage_portable_chem_mixer()
     {
-        name = "portable chemical mixer";
-        desc = "A portable device that dispenses and mixes chemicals using the beakers inserted inside.";
+        name = Tt.obj_item_storage_portable_chem_mixer.Text;
+        desc = Tt.obj_item_storage_portable_chem_mixer__desc.Text;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "portablechemicalmixer_open";
         worn_icon_state = "portable_chem_mixer";
@@ -4228,8 +4229,8 @@ public partial class obj_item_storage_part_replacer
     // tg: code/modules/research/part_replacer.dm:3
     public obj_item_storage_part_replacer()
     {
-        name = "rapid part exchange device";
-        desc = "Special mechanical module made to store, sort, and apply standard machine parts.";
+        name = Tt.obj_item_storage_part_replacer.Text;
+        desc = Tt.obj_item_storage_part_replacer__desc.Text;
         icon_state = "RPED";
         inhand_icon_state = "RPED";
         worn_icon_state = "RPED";
@@ -4254,8 +4255,8 @@ public partial class obj_item_storage_part_replacer_bluespace
     // tg: code/modules/research/part_replacer.dm:56
     public obj_item_storage_part_replacer_bluespace()
     {
-        name = "bluespace rapid part exchange device";
-        desc = "A version of the RPED that allows for replacement of parts and scanning from a distance, along with the ability to store larger components.";
+        name = Tt.obj_item_storage_part_replacer_bluespace.Text;
+        desc = Tt.obj_item_storage_part_replacer_bluespace__desc.Text;
         icon_state = "BS_RPED";
         inhand_icon_state = "BS_RPED";
         w_class = 3;
@@ -4301,8 +4302,8 @@ public partial class obj_item_storage_part_replacer_cyborg : obj_item_storage_pa
     // tg: code/modules/research/part_replacer.dm:189
     public obj_item_storage_part_replacer_cyborg()
     {
-        name = "rapid part exchange device";
-        desc = "Special mechanical module made to store, sort, and apply standard machine parts. This one has an extra large compartment for oversized components.";
+        name = Tt.obj_item_storage_part_replacer_cyborg.Text;
+        desc = Tt.obj_item_storage_part_replacer_cyborg__desc.Text;
         icon_state = "borgrped";
         inhand_icon_state = "RPED";
         lefthand_file = Dm.resource("icons/mob/inhands/items/devices_lefthand.dmi");
@@ -4318,7 +4319,7 @@ public partial class obj_item_storage_part_replacer_cyborg_small : obj_item_stor
     // tg: code/modules/research/part_replacer.dm:198
     public obj_item_storage_part_replacer_cyborg_small()
     {
-        desc = "Special mechanical module made to store, sort, and apply standard machine parts. This one has even less space than your regular RPED";
+        desc = Tt.obj_item_storage_part_replacer_cyborg_small__desc.Text;
         icon_state = "RPED";
         storage_type = typeof(datum_storage_rped_compact);
     }
@@ -4331,8 +4332,8 @@ public partial class obj_item_storage_pod
     // tg: code/modules/shuttle/mobile_port/variants/emergency/pods.dm:131
     public obj_item_storage_pod()
     {
-        name = "emergency space suits";
-        desc = "A wall mounted safe containing space suits. Will only open in emergencies.";
+        name = Tt.obj_item_storage_pod.Text;
+        desc = Tt.obj_item_storage_pod__desc.Text;
         anchored = 1;
         density = 0;
         icon = Dm.resource("icons/obj/storage/storage.dmi");

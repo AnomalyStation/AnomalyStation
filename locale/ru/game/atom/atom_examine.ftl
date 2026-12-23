@@ -71,7 +71,7 @@ is = { CAPITALIZE(CASE($a1, "nom")) } - { $a2 }.
 # machine draft
 text-4 = <em>{ $a1 }</em>
 # machine draft
-text-5 = \a { $a1 }
+text-5 = { $a1 }
 # machine draft
 text-6 = { $a1 }{ $a2 }<em>{ $a3 }</em>
 # machine draft
