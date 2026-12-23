@@ -28,3 +28,5 @@ text = { CASE($a1, "nom") } ({ $a2 })
     .ins = { CASE($a1, "ins") } ({ $a2 })
     .pre = { CASE($a1, "pre") } ({ $a2 })
     .gender = { GENDER($a1) }
+# machine draft
+its-hip-to-eat-bees = ЕСТЬ ПЧЁЛ — ЭТО МОДНО!

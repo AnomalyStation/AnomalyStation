@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_awaymissions_cordon;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,7 +107,7 @@ public partial class area_misc_cordon : area_misc
         object dot = await base.Entered(arrived, old_area, old_locs);
         foreach (mob_living enterer in Dm.each<mob_living>(arrived.get_all_contents_type(typeof(mob_living))))
         {
-            to_chat(enterer, span_userdanger("This was a bad idea..."));
+            to_chat(enterer, span_userdanger(I18n.T(Tx.this_was_a_bad_idea)));
             await enterer.dust(just_ash: TRUE, drop_items: FALSE, force: TRUE);
         }
         return dot;

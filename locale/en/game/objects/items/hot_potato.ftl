@@ -16,3 +16,4 @@ you-try-to-force-onto-but-it = You try to force { $a1 } onto { $a2 }, but it is 
 you-hear-a-mechanical-click-and-two = You hear a mechanical click and two buzzes.
 has-primed-a-hot-potato = { $a1 } has primed a Hot Potato!
 primed = primed { $a1 }
+hot-hot-hot = Hot Hot Hot!

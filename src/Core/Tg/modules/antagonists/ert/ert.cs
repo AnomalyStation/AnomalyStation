@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_ert_ert;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,17 +97,17 @@ public partial class datum_antagonist_ert : datum_antagonist
         if (ert_team == null)
             return;
 
-        to_chat(owner, Dm.text("<span class='warningplain'><B><font size=3 color=red>You are the [].</font></B></span>", name));
+        to_chat(owner, I18n.T(Tx.you_are_the, name));
 
-        string missiondesc = Dm.text("Your squad is being sent on a mission to [] by Nanotrasen's Security Division.", station_name());
+        string missiondesc = I18n.T(Tx.your_squad_is_being_sent_on_a, station_name());
         if (Dm.truthy(leader)) //If Squad Leader
-            missiondesc += " Lead your squad to ensure the completion of the mission. Board the shuttle when your team is ready.";
+            missiondesc = I18n.T(Tx.lead_your_squad_to_ensure_the_completion, missiondesc);
         else
-            missiondesc += " Follow orders given to you by your squad leader.";
+            missiondesc = I18n.T(Tx.follow_orders_given_to_you_by_your, missiondesc);
         if (!Dm.truthy(rip_and_tear))
-            missiondesc += " Avoid civilian casualties when possible.";
+            missiondesc = I18n.T(Tx.avoid_civilian_casualties_when_possible, missiondesc);
 
-        missiondesc += Dm.text("<span class='warningplain'><BR><B>Your Mission</B> : []</span>", ert_team.mission.explanation_text);
+        missiondesc = I18n.T(Tx.your_mission, missiondesc, ert_team.mission.explanation_text);
         to_chat(owner, missiondesc);
     }
 }
@@ -119,9 +120,9 @@ public partial class datum_antagonist_ert_official : datum_antagonist_ert
     {
         await base.greet();
         if (ert_team != null)
-            to_chat(owner, Dm.text("<span class='warningplain'>Central Command is sending you to [] with the task: []</span>", station_name(), ert_team.mission.explanation_text));
+            to_chat(owner, I18n.T(Tx.central_command_is_sending_you_to_with, station_name(), ert_team.mission.explanation_text));
         else
-            to_chat(owner, Dm.text("<span class='warningplain'>Central Command is sending you to [] with the task: []</span>", station_name(), mission.explanation_text));
+            to_chat(owner, I18n.T(Tx.central_command_is_sending_you_to_with, station_name(), mission.explanation_text));
     }
 
     // tg: code/modules/antagonists/ert/ert.dm:66
@@ -136,7 +137,7 @@ public partial class datum_antagonist_ert_official : datum_antagonist_ert
             return;
         var missionobj = await Dm.new_async(typeof(datum_objective)) as datum_objective;
         missionobj.owner = owner;
-        missionobj.explanation_text = Dm.text("Conduct a routine performance review of [] and its Captain.", station_name());
+        missionobj.explanation_text = I18n.Kept(Tx.conduct_a_routine_performance_review_of, station_name());
         missionobj.completed = TRUE;
         mission = missionobj;
         Dm.combine(ref objectives, mission);

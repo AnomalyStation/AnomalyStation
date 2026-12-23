@@ -6,3 +6,7 @@ you-are-a-butter-bear = Вы масляный медведь!
 your-name-is-now = Теперь вас зовут <b>{ $a1 }</b>!
 # machine draft
 you-are-would-you-like-to-change = Вы — { $a1 }. Хотите сменить имя на другое?
+# machine draft
+name-change = Смена имени
+# machine draft
+slips-on-s-butter = { CAPITALIZE(CASE($a1, "nom")) } поскальзывается на масле { CASE($a2, "gen") }!

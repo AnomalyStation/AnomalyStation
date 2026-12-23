@@ -41,7 +41,7 @@ station-economic-summary = <div class='panel stationborder'><span class='header'
 # BandaStation: code/__HELPERS/roundend.dm
 service-statistics = <span class='service'>Статистика обслуживания:</span><br>
 # BandaStation: code/__HELPERS/roundend.dm
-the-served-customer-and-made = { $a1 } обслужил { $a2 } гостей и заработал { $a3 }{ $a4 }.<br>
+the-served-customer-and-made = { CAPITALIZE($a1) } обслужил { $a2 } гостей и заработал { $a3 }{ $a4 }.<br>
 # BandaStation: code/__HELPERS/roundend.dm
 in-total-they-earned = В общем заработав { $a1 }{ $a2 }{ $a3 }<br>
 # BandaStation: code/__HELPERS/roundend.dm

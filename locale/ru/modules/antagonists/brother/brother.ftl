@@ -29,7 +29,7 @@ converted = преобразовано
 # BandaStation: code/modules/antagonists/brother/brother.dm
 you-are-a-blood-brother = Вы - кровный брат.
 # BandaStation: code/modules/antagonists/brother/brother.dm
-is-no-longer-your-brother = { $a1 } больше не ваш кровный брат!
+is-no-longer-your-brother = { CAPITALIZE($a1) } больше не ваш кровный брат!
 # machine draft
 has-been-converted-to-aid-you-as = { CAPITALIZE(CASE($a1, "nom")) } обращён{ GENDER($a1) ->
        *[male] {""}
@@ -39,3 +39,7 @@ has-been-converted-to-aid-you-as = { CAPITALIZE(CASE($a1, "nom")) } обращё
     }, чтобы помогать вам как брат!
 # BandaStation: code/modules/antagonists/brother/brother.dm
 you-cannot-recruit-any-more-brothers = Вы больше не можете пробуждать кровных братьев.
+# machine draft
+how-many-more-people-should-be-able = Сколько ещё людей можно будет завербовать?
+# machine draft
+adjust-conversions-remaining = Изменить число оставшихся вербовок

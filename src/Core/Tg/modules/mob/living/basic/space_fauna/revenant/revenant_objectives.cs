@@ -19,7 +19,7 @@ public partial class datum_objective_revenant : datum_objective
     public override async DmTask New(params object[] __extra)
     {
         target_amount = rand(350, 600);
-        explanation_text = I18n.T(Tx.absorb_points_of_essence_from_humans, target_amount);
+        explanation_text = I18n.Kept(Tx.absorb_points_of_essence_from_humans, target_amount);
         await base.New(__extra);
     }
 

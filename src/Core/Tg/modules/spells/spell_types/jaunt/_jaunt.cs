@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_jaunt__jaunt;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,14 +54,14 @@ public partial class datum_action_cooldown_spell_jaunt : datum_action_cooldown_s
         if (!Dm.truthy(check_teleport_valid(owner, owner_turf, TELEPORT_CHANNEL_MAGIC)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_danger("Some dull, universal force is stopping you from jaunting here."));
+                to_chat(owner, span_danger(I18n.T(Tx.some_dull_universal_force_is_stopping_yo)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(owner_turf.turf_flags, NOJAUNT)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_danger("An otherwordly force is preventing you from jaunting here."));
+                to_chat(owner, span_danger(I18n.T(Tx.an_otherwordly_force_is_preventing_you_f)));
             return FALSE;
         }
 

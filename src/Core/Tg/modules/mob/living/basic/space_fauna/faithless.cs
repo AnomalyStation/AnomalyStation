@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_faithless;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class mob_living_basic_faithless : mob_living_basic
         if (prob(paralyze_chance))
         {
             await living_target.Paralyze(paralyze_duration);
-            living_target.visible_message(span_danger(Dm.text("\\The [] knocks \\the [] down!", this, target)), span_userdanger(Dm.text("\\The [] knocks you down!", this)));
+            living_target.visible_message(span_danger(I18n.T(Tx.knocks_down, this, target)), span_userdanger(I18n.T(Tx.knocks_you_down, this)));
         }
         return dot;
     }

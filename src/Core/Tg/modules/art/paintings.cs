@@ -327,7 +327,7 @@ public partial class obj_item_canvas : obj_item
             return;
         if (!Dm.truthy(painting_metadata.loaded_from_json))
         {
-            if (!Dm.eq(await tgui_alert(user, "The painting hasn't been archived yet and will be lost at the end of the shift if not placed in an elegible frame. Continue?", "Unarchived Painting", Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.the_painting_hasnt_been_archived_yet_and), I18n.T(Tx.unarchived_painting), Dm.list("Yes", "No")), "Yes"))
                 return;
         }
         mob_living living_user = user;
@@ -568,13 +568,13 @@ public partial class obj_item_canvas : obj_item
     {
         if (Dm.truthy(painting_metadata.loaded_from_json)) // No renaming old paintings
             return TRUE;
-        object new_name = await tgui_input_text(user, "What do you want to name the painting?", "Title Your Masterpiece", max_length: MAX_NAME_LEN);
+        object new_name = await tgui_input_text(user, I18n.T(Tx.what_do_you_want_to_name_the), I18n.T(Tx.title_your_masterpiece), max_length: MAX_NAME_LEN);
         new_name = reject_bad_name(new_name, allow_numbers: TRUE, ascii_only: FALSE, strict: TRUE, cap_after_symbols: FALSE);
         if (new_name == null)
             return FALSE;
         if (!Dm.eq(new_name, painting_metadata.title) && Dm.truthy(await user.can_perform_action(this)))
             painting_metadata.title = new_name;
-        switch (Dm.str(await tgui_alert(user, "Do you want to sign it or remain anonymous?", "Sign painting?", Dm.list("Yes", "No", "Cancel"))))
+        switch (Dm.str(await tgui_alert(user, I18n.T(Tx.do_you_want_to_sign_it_or), I18n.T(Tx.sign_painting), Dm.list("Yes", "No", "Cancel"))))
         {
             case "Yes":
                 return TRUE;

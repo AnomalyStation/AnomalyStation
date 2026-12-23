@@ -89,3 +89,6 @@ theres-not-enough-nutrition-in-for-it = There's not enough nutrition in { $a1 } 
 you-deliver-a-chefs-kiss-over-declaring = You deliver a chef's kiss over { $a1 }, declaring it perfect.
 delivers-a-chefs-kiss-over = { $a1 } delivers a chef's kiss over { $a2 }.
 blown-by = { $a1 } blown by { $a2 }
+on-the-cheek = {" "}on the cheek
+blows-at = <b>{ $a1 }</b> blows \a { $a2 } at { $a3 }!
+gives = <b>{ $a1 }</b> gives { $a2 } \a { $a3 }{ $a4 }!!

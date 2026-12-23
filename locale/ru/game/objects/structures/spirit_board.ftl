@@ -18,3 +18,5 @@ its-too-bright-here-to-use = Здесь слишком ярко, чтобы ис
 doesnt-seem-to-be-paying-attention = { CAPITALIZE(CASE($a1, "nom")) }, похоже, не обращает внимания...
 # machine draft
 there-arent-enough-people-around-to-use = Вокруг недостаточно людей, чтобы использовать { CASE($a1, "acc") }!
+# machine draft
+spirit-board = Спиритическая доска

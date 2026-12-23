@@ -121,3 +121,45 @@ unknown-ai = неизвестный ИИ
 relayed-speech = Переданная речь:
 # machine draft
 text = ({ WORD($a1) })
+# machine draft
+customize = Настроить
+# machine draft
+system-new-remote-host-has-connected-to = <span class={ $a1 }>\[ СИСТЕМА \] К КАНАЛУ ПОДКЛЮЧИЛСЯ НОВЫЙ УДАЛЁННЫЙ УЗЕЛ -- ID: { $a2 }</span>
+# machine draft
+what-is-the-nature-of-your-emergency = Что у вас за чрезвычайная ситуация? (Требуется символов: { $a1 }.)
+# machine draft
+confirm-shuttle-call = Подтвердите вызов шаттла
+# machine draft
+which-network-would-you-like-to-view = Какую сеть хотите просмотреть?
+# machine draft
+camera-network = Сеть камер
+# machine draft
+choose-a-color-for-your-hologram = Выберите цвет своей голограммы
+# machine draft
+hologram-color = Цвет голограммы
+# machine draft
+what-kind-of-hologram-do-you-want = Какую голограмму вы хотите?
+# machine draft
+would-you-like-to-base-it-off = Взять за основу экипировку вашего текущего персонажа или члена экипажа из манифеста?
+# machine draft
+no-suitable-records-found-aborting = Подходящих записей не найдено. Отмена.
+# machine draft
+select-a-crew-member = Выберите члена экипажа
+# machine draft
+station-member = Член экипажа станции
+# machine draft
+warning-your-ai-hologram-will-take-the = ВНИМАНИЕ: голограмма ИИ примет облик вашего выбранного персонажа ({ $a1 }). Вы уверены, что хотите продолжить?
+# machine draft
+select-a-hologram = Выберите голограмму
+# machine draft
+hologram = Голограмма
+# machine draft
+exe-removed-from-host-terminal-and-store = { $a1 }: { $a2 } ({ $a3 }.exe) удалён с главного терминала и сохранён в локальной памяти.
+# machine draft
+which-body-to-control = Каким телом управлять?
+# machine draft
+direct-control = Прямое управление
+# machine draft
+choose-which-camera-you-want-to-view = Выберите камеру для просмотра
+# machine draft
+cameras = Камеры

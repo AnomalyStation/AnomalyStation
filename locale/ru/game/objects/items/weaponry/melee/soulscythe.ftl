@@ -40,3 +40,5 @@ you-start-charging = вы начинаете заряжаться...
 charges-at = { CAPITALIZE(CASE($a1, "nom")) } бросается на { CASE($a2, "acc") }!
 # machine draft
 you-charge-at = Вы бросаетесь на { CASE($a1, "acc") }!
+# machine draft
+soulscythe-soul = душа косы душ

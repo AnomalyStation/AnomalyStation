@@ -782,7 +782,7 @@ public partial class obj_machinery_microwave : obj_machinery
                     I18n.T(Tx.has_overheated_their_pda, cooker.real_name),
                     source: this,
                     notify_flags: NOTIFY_CATEGORY_NOFLASH,
-                    header: "Hunger Games: Catching Fire"
+                    header: I18n.T(Tx.hunger_games_catching_fire)
                 );
             }
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_secbot_super_beepsky;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class mob_living_basic_bot_secbot_grievous : mob_living_basic_bot
     public virtual void on_weapon_transform(obj_item source = null, mob user = null, object active = null)
     {
         if (Dm.truthy(active))
-            visible_message(span_warning(Dm.text("[] ignites his energy swords!", this)));
+            visible_message(span_warning(I18n.T(Tx.ignites_his_energy_swords, this)));
         sword_active = Dm.num(active);
         Waiting.NoSleep(update_icon_state());
     }
@@ -61,7 +62,7 @@ public partial class mob_living_basic_bot_secbot_grievous : mob_living_basic_bot
         if (!Dm.truthy(sword_active))
             return NONE;
 
-        visible_message(span_warning(Dm.text("[] deflects [] with its energy swords!", source, hitting_projectile)));
+        visible_message(span_warning(I18n.T(Tx.deflects_with_its_energy_swords, source, hitting_projectile)));
         playsound(source as atom, Dm.resource("sound/items/weapons/blade1.ogg"), 50, TRUE);
         return COMPONENT_BULLET_BLOCKED;
     }
@@ -72,7 +73,7 @@ public partial class mob_living_basic_bot_secbot_grievous : mob_living_basic_bot
         base.on_entered(source, movable_target);
         if (!ismob(movable_target) || Dm.eq(Dm.num(!Dm.truthy((ai_controller as datum_ai_controller).blackboard[BB_CURRENT_TARGET])), movable_target))
             return;
-        visible_message(span_warning(Dm.text("[] flails his swords and cuts []!", this, movable_target)));
+        visible_message(span_warning(I18n.T(Tx.flails_his_swords_and_cuts, this, movable_target)));
         playsound(this, Dm.resource("sound/mobs/non-humanoids/beepsky/beepskyspinsabre.ogg"), 100, TRUE, -1);
         Waiting.Detach(ClickOn(movable_target));
     }

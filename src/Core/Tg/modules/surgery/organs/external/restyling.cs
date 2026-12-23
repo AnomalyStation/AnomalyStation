@@ -122,13 +122,13 @@ public partial class obj_item_organ : obj_item
         object new_style = await tgui_input_list(trimmer, I18n.T(Tx.select_a_new_style), I18n.T(Tx.grooming), restyles);
 
         trimmer.visible_message(
-            span_notice(I18n.T(Tx.tries_to_change, trimmer, original_target == trimmer ? trimmer.p_their() : original_target.name + "'s", name)),
-            span_notice(I18n.T(Tx.you_try_to_change, original_target == trimmer ? I18n.T(Tx.your) : original_target.name + "'s", name)));
+            span_notice(I18n.T(Tx.tries_to_change, trimmer, original_target == trimmer ? trimmer.p_their() : I18n.T(Tx.s, original_target.name), name)),
+            span_notice(I18n.T(Tx.you_try_to_change, original_target == trimmer ? I18n.T(Tx.your) : I18n.T(Tx.s, original_target.name), name)));
         if (Dm.truthy(new_style) && Dm.truthy(await do_after(trimmer, style_speed, target: original_target)))
         {
             trimmer.visible_message(
-                span_notice(I18n.T(Tx.successfully_changes, trimmer, original_target == trimmer ? trimmer.p_their() : original_target.name + "'s", name)),
-                span_notice(I18n.T(Tx.you_successfully_change, original_target == trimmer ? I18n.T(Tx.your) : original_target.name + "'s", name)));
+                span_notice(I18n.T(Tx.successfully_changes, trimmer, original_target == trimmer ? trimmer.p_their() : I18n.T(Tx.s, original_target.name), name)),
+                span_notice(I18n.T(Tx.you_successfully_change, original_target == trimmer ? I18n.T(Tx.your) : I18n.T(Tx.s, original_target.name), name)));
 
             await simple_change_sprite(restyles[new_style]); //turn name to type and pass it on
         }

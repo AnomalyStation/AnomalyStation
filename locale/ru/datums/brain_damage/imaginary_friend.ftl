@@ -32,3 +32,5 @@ you-cannot-send-custom-emotes-banned = Вы не можете отправлят
 you-have-managed-to-hold-on-as = Вам удалось уцелеть в виде плода воображения нового носителя!
 # machine draft
 text-2 = { $a1 } { $a2 }
+# machine draft
+s = { CASE($a1, "gen") }

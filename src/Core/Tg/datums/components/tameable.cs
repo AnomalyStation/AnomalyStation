@@ -107,12 +107,12 @@ public partial class datum_component_tameable : datum_component
     // tg: code/datums/components/tameable.dm:74
     public virtual async DmTask rename_pet(mob_living animal = null, mob_living tamer = null)
     {
-        object chosen_name = await sanitize_name(await tgui_input_text(tamer, "Choose your pet's name!", "Name pet", animal.name, MAX_NAME_LEN), allow_numbers: TRUE);
+        object chosen_name = await sanitize_name(await tgui_input_text(tamer, I18n.T(Tx.choose_your_pets_name), I18n.T(Tx.name_pet), animal.name, MAX_NAME_LEN), allow_numbers: TRUE);
         if (QDELETED(animal) || Dm.eq(chosen_name, animal.name))
             return;
         if (!Dm.truthy(chosen_name))
         {
-            to_chat(tamer, span_warning("Please enter a valid name."));
+            to_chat(tamer, span_warning(I18n.T(Tx.please_enter_a_valid_name)));
             await rename_pet(animal, tamer);
             return;
         }

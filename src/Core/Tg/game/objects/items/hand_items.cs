@@ -632,7 +632,7 @@ public partial class obj_item_hand_item_kisser : obj_item_hand_item
     {
         atom target = interacting_with;
         obj_projectile blown_kiss = Dm.@new(kiss_type, get_turf(user)) as obj_projectile;
-        user.visible_message(Dm.text("<b>[]</b> blows \\a [] at []!", user, blown_kiss, target), span_notice(I18n.T(Tx.you_blow_at, blown_kiss, target)));
+        user.visible_message(I18n.T(Tx.blows_at, user, blown_kiss, target), span_notice(I18n.T(Tx.you_blow_at, blown_kiss, target)));
 
         //Shooting Code:
         blown_kiss.original = target;
@@ -653,8 +653,8 @@ public partial class obj_item_hand_item_kisser : obj_item_hand_item
             return TRUE;
 
         cheek_kiss = Dm.num(offerer.zone_selected != BODY_ZONE_PRECISE_MOUTH);
-        offerer.visible_message(span_notice(I18n.T(Tx.leans_in_slightly_offering_a_kiss, offerer, Dm.truthy(cheek_kiss) ? " on the cheek" : "")),
-            span_notice(I18n.T(Tx.you_lean_in_slightly_indicating_youd_lik, Dm.truthy(cheek_kiss) ? " on the cheek" : "")), null, 2);
+        offerer.visible_message(span_notice(I18n.T(Tx.leans_in_slightly_offering_a_kiss, offerer, Dm.truthy(cheek_kiss) ? I18n.T(Tx.on_the_cheek) : "")),
+            span_notice(I18n.T(Tx.you_lean_in_slightly_indicating_youd_lik, Dm.truthy(cheek_kiss) ? I18n.T(Tx.on_the_cheek) : "")), null, 2);
         await offerer.apply_status_effect(typeof(datum_status_effect_offering_no_item_received), this);
         return TRUE;
     }
@@ -668,7 +668,7 @@ public partial class obj_item_hand_item_kisser : obj_item_hand_item
 
         obj_projectile blown_kiss = Dm.@new(kiss_type, get_turf(offerer)) as obj_projectile;
         string cheek = Dm.truthy(cheek_kiss) ? " on the cheek" : "";
-        offerer.visible_message(Dm.text("<b>[]</b> gives [] \\a [][]!!", offerer, taker, blown_kiss, cheek), span_notice(I18n.T(Tx.you_give, taker, blown_kiss, cheek)), ignored_mobs: taker);
+        offerer.visible_message(I18n.T(Tx.gives, offerer, taker, blown_kiss, cheek), span_notice(I18n.T(Tx.you_give, taker, blown_kiss, cheek)), ignored_mobs: taker);
         to_chat(taker, span_nicegreen(I18n.T(Tx.gives_you, offerer, blown_kiss, cheek)));
         offerer.face_atom(taker);
         taker.face_atom(offerer);

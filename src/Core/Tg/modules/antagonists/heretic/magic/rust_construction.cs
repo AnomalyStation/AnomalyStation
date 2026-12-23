@@ -51,7 +51,7 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction : dat
 
         var living_owner = (mob_living)owner;
         invocation = span_danger(I18n.T(Tx.drags_hand_upwards_as_a_wall_of, owner, owner.p_their(), living_owner.usable_hands == 1 ? "" : "s", cast_on));
-        invocation_self_message = span_notice(I18n.T(Tx.you_drag_upwards_as_a_wall_of, living_owner.usable_hands == 1 ? "a hand" : "your hands", cast_on));
+        invocation_self_message = span_notice(I18n.T(Tx.you_drag_upwards_as_a_wall_of, living_owner.usable_hands == 1 ? I18n.T(Tx.a_hand) : I18n.T(Tx.your_hands), cast_on));
         return dot;
     }
 

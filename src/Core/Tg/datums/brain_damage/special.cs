@@ -33,13 +33,13 @@ public partial class datum_brain_trauma_special_godwoken : datum_brain_trauma_sp
         if (SPT_PROB(2, seconds_per_tick))
         {
             if (prob(33) && (Dm.truthy(owner.IsStun()) || Dm.truthy(owner.IsParalyzed()) || Dm.truthy(owner.IsUnconscious())))
-                await speak("unstun", TRUE);
+                await speak(I18n.T(Tx.unstun), TRUE);
             else if (prob(60) && owner.health <= owner.crit_threshold)
-                await speak("heal", TRUE);
+                await speak(I18n.T(Tx.heal), TRUE);
             else if (prob(30) && Dm.truthy(owner.combat_mode))
-                await speak("aggressive");
+                await speak(I18n.T(Tx.aggressive));
             else
-                await speak("neutral", Dm.num(prob(25)));
+                await speak(I18n.T(Tx.neutral), Dm.num(prob(25)));
         }
     }
 

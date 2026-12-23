@@ -196,7 +196,7 @@ public partial class obj_structure_marker_beacon : obj_structure
         if (tool is obj_item_light_eater)
         {
             obj_effect_decal_cleanable_ash A = Dm.@new<obj_effect_decal_cleanable_ash>(drop_location() as atom);
-            A.desc += I18n.T(Tx.looks_like_this_used_to_be_some, Dm.text("\\a []", this));
+            A.desc += I18n.T(Tx.looks_like_this_used_to_be_some, I18n.T(Tx.text, this));
             visible_message(span_danger(I18n.T(Tx.is_disintegrated_by, this, tool)));
             playsound(this, Dm.resource("sound/items/tools/welder.ogg"), 50, TRUE);
             qdel(this);

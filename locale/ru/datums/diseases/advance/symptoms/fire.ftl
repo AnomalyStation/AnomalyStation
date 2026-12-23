@@ -1,5 +1,5 @@
 # BandaStation: code/datums/status_effects/debuffs/fire_stacks.dm
-catches-fire = { $a1 } загорается!
+catches-fire = { CAPITALIZE($a1) } загорается!
 # machine draft
 your-skin-erupts-into-an-inferno = Ваша кожа вспыхивает адским пламенем!
 # machine draft

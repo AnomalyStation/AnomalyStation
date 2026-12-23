@@ -190,13 +190,13 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                     var id_card = held_item?.GetID() as obj_item_card_id;
                     if (id_card == null)
                     {
-                        to_chat(user, span_warning("You need to swipe your ID!"));
+                        to_chat(user, span_warning(I18n.T(Tx.you_need_to_swipe_your_id)));
                         playsound(this, "sound/machines/terminal/terminal_prompt_deny.ogg", 50, FALSE);
                         return dot;
                     }
                     if (!Dm.@in(ACCESS_CAPTAIN, id_card.access))
                     {
-                        to_chat(user, span_warning("You are not authorized to do this!"));
+                        to_chat(user, span_warning(I18n.T(Tx.you_are_not_authorized_to_do_this)));
                         playsound(this, "sound/machines/terminal/terminal_prompt_deny.ogg", 50, FALSE);
                         return dot;
                     }
@@ -207,7 +207,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                     return dot;
                 if (Dm.num(SSsecurity_level.get_current_level_as_number()) >= SEC_LEVEL_DELTA)
                 {
-                    to_chat(user, span_warning("Central Command has placed a lock on the alert level due to a doomsday!"));
+                    to_chat(user, span_warning(I18n.T(Tx.central_command_has_placed_a_lock_on)));
                     return dot;
                 }
                 if (Dm.eq(SSsecurity_level.get_current_level_as_number(), new_sec_level))
@@ -215,7 +215,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
 
                 SSsecurity_level.set_level(new_sec_level);
 
-                to_chat(user, span_notice("Authorization confirmed. Modifying security level."));
+                to_chat(user, span_notice(I18n.T(Tx.authorization_confirmed_modifying_securi)));
                 playsound(this, "sound/machines/terminal/terminal_prompt_confirm.ogg", 50, FALSE);
 
                 // Only notify people if an actual change happened
@@ -264,17 +264,17 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 if (emagged)
                 {
                     message_syndicate(message, user);
-                    to_chat(user, span_danger("SYSERR @l(19833)of(transmit.dm): !@$ MESSAGE TRANSMITTED TO SYNDICATE COMMAND."));
+                    to_chat(user, span_danger(I18n.T(Tx.syserr_l_19833_of_transmit_dm_message)));
                 }
                 else if (Dm.truthy(syndicate))
                 {
                     message_syndicate(message, user);
-                    to_chat(user, span_danger("Message transmitted to Syndicate Command."));
+                    to_chat(user, span_danger(I18n.T(Tx.message_transmitted_to_syndicate_command)));
                 }
                 else
                 {
                     message_centcom(message, user);
-                    to_chat(user, span_notice("Message transmitted to Central Command."));
+                    to_chat(user, span_notice(I18n.T(Tx.message_transmitted_to_central_command)));
                 }
 
                 object associates = emagged || Dm.truthy(syndicate) ? I18n.T(Tx.the_syndicate) : I18n.T(Tx.centcom);
@@ -373,7 +373,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                     return dot;
                 if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
                     return dot;
-                to_chat(user, span_notice("Backup routing data restored."));
+                to_chat(user, span_notice(I18n.T(Tx.backup_routing_data_restored)));
                 playsound(this, "sound/machines/terminal/terminal_prompt_confirm.ogg", 50, FALSE);
                 obj_flags = Dm.bitand(obj_flags, Dm.bitnot(EMAGGED));
                 break;
@@ -439,7 +439,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                     authenticated = TRUE;
                     authorize_access = SSid_access.get_region_access_list(Dm.list(REGION_ALL_STATION)) as DmList;
                     authorize_name = "Unknown";
-                    to_chat(user, span_warning(Dm.text("[] lets out a quiet alarm as its login is overridden.", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.lets_out_a_quiet_alarm_as_its, this)));
                     playsound(this, "sound/machines/terminal/terminal_alert.ogg", 25, FALSE);
                 }
                 else if (isliving(user))
@@ -525,7 +525,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
     {
         if (toggle_uses == toggle_max_uses) //you have used up free uses already, do it one more time and start a cooldown
         {
-            to_chat(user, span_warning(Dm.text("This was your last free use without cooldown, you will not be able to use this again for [].", DisplayTimeText(EMERGENCY_ACCESS_COOLDOWN))));
+            to_chat(user, span_warning(I18n.T(Tx.this_was_your_last_free_use_without, DisplayTimeText(EMERGENCY_ACCESS_COOLDOWN))));
             emergency_access_cooldown = Dm.world.time + EMERGENCY_ACCESS_COOLDOWN; // COOLDOWN_START
             ++toggle_uses; //add a use so that this if() is false the next time you try this button
             return FALSE;
@@ -534,7 +534,7 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
         if (!(emergency_access_cooldown <= Dm.world.time)) // !COOLDOWN_FINISHED
         {
             string time_left = DisplayTimeText(emergency_access_cooldown - Dm.world.time, 1); // COOLDOWN_TIMELEFT
-            to_chat(user, span_warning(Dm.text("Emergency Access is still in cooldown for []!", time_left)));
+            to_chat(user, span_warning(I18n.T(Tx.emergency_access_is_still_in_cooldown_fo, time_left)));
             return TRUE; //dont use the button, we are in cooldown
         }
         else if ((Dm.num(last_toggled) + EMERGENCY_ACCESS_COOLDOWN) < Dm.world.time)
@@ -857,10 +857,10 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
         bool is_ai = HAS_SILICON_ACCESS(user);
         if (!Dm.truthy(GLOB.communications_controller.can_announce(user, is_ai ? TRUE : FALSE)))
         {
-            to_chat(user, span_alert("Intercomms recharging. Please stand by."));
+            to_chat(user, span_alert(I18n.T(Tx.intercomms_recharging_please_stand_by)));
             return;
         }
-        object input = await tgui_input_text(user, "Message to announce to the station crew", "Announcement", max_length: MAX_MESSAGE_LEN);
+        object input = await tgui_input_text(user, I18n.T(Tx.message_to_announce_to_the_station_crew), I18n.T(Tx.announcement), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(input) || !Dm.truthy(await user.can_perform_action(this, ALLOW_SILICON_REACH)))
             return;
         if (Dm.truthy(await user.try_speak(input)))
@@ -874,9 +874,9 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
             //No cheating, mime/random mute guy!
             input = "...";
             user.visible_message(
-                span_notice(Dm.text("[] holds down []'s announcement button, leaving the mic on in awkward silence.", user, this)),
-                span_notice("You leave the mic on in awkward silence..."),
-                span_hear("You hear an awkward silence, somehow."),
+                span_notice(I18n.T(Tx.holds_down_s_announcement_button_leaving, user, this)),
+                span_notice(I18n.T(Tx.you_leave_the_mic_on_in_awkward)),
+                span_hear(I18n.T(Tx.you_hear_an_awkward_silence_somehow)),
                 vision_distance: 4);
         }
 

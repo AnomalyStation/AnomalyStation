@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_pony;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class mob_living_basic_pony : mob_living_basic
         await base.tamed(tamer, food, __extra);
         playsound(this, Dm.resource("sound/mobs/non-humanoids/pony/snort.ogg"), 50);
         await AddElement(typeof(datum_element_ridable), typeof(datum_component_riding_creature_pony));
-        visible_message(span_notice(Dm.text("[] snorts happily.", this)));
+        visible_message(span_notice(I18n.T(Tx.snorts_happily, this)));
         Dm.@new<obj_effect_temp_visual_heart>(loc);
 
         DmList tamed_emotes = TgState.Current.mob_living_basic_pony__tamed_emotes ??= Dm.list(
@@ -90,7 +91,7 @@ public partial class mob_living_basic_pony : mob_living_basic
     // tg: code/modules/mob/living/basic/farm_animals/pony.dm:103
     public virtual void whinny_angrily()
     {
-        manual_emote("whinnies ANGRILY!");
+        manual_emote(I18n.T(Tx.whinnies_angrily));
         playsound(this, pick(Dm.list(
             Dm.resource("sound/mobs/non-humanoids/pony/whinny01.ogg"),
             Dm.resource("sound/mobs/non-humanoids/pony/whinny02.ogg"),

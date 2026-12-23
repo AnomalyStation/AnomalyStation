@@ -36,3 +36,13 @@ gibtonite-deposit = залежь гибтонита
 an-active-gibtonite-reserve-run = Активное месторождение гибтонита. Бегите!
 # machine draft
 an-inactive-gibtonite-reserve-the-ore-ca = Неактивное месторождение гибтонита. Руду можно извлечь.
+# machine draft
+raaaaaaaargh = ;РРРААААААААРГХ!
+# machine draft
+hnnnnnnnnnggggggh = ;ХНННННННННГГГГГГХ!
+# machine draft
+gwaaaaaaaarrrhhh = ;ГВААААААААРРРХХХ!
+# machine draft
+nnnnnnnngggggggghh = ННННННННГГГГГГГГХХ!
+# machine draft
+aaaaaaarrrgh = ;АААААААРРРГХ!

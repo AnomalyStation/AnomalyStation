@@ -22,3 +22,7 @@ access-denied-no-master = access denied: no master
 holomatrix = holomatrix { $a1 }
 radio = { $a1 } radio { $a2 }
 personality-wiped = personality wiped
+enter-any-additional-directives-you-woul = Enter any additional directives you would like your pAI personality to follow. Note that these directives will not override the personality's allegiance to its imprinted master. Conflicting directives will be ignored.
+pai-directive-configuration = pAI Directive Configuration
+are-you-certain-you-wish-to-delete = Are you certain you wish to delete the current personality? This action cannot be undone.
+personality-wipe = Personality Wipe

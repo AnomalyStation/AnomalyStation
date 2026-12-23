@@ -90,7 +90,7 @@ public partial class datum_martial_art_jungle_arts : datum_martial_art
             default:
             {
                 atk_verb = Dm.str(pick("chomp", "gnaw", "chew"));
-                if (Dm.truthy(await defender.check_block(attacker, 0, Dm.text("[]'s []", attacker, atk_verb), UNARMED_ATTACK)))
+                if (Dm.truthy(await defender.check_block(attacker, 0, I18n.T(Tx.s, attacker, atk_verb), UNARMED_ATTACK)))
                     return MARTIAL_ATTACK_FAIL;
 
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_BITE);

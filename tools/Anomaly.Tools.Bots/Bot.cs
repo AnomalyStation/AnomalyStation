@@ -502,6 +502,11 @@ public sealed partial class Bot : IDisposable
                 else Stats.DecodeErrors++;
                 break;
 
+            case MessageId.EntityNames:
+                // version 125: only a client of another language is sent it, but one the bot cannot read is a decode error
+                if (!Codec.TryDecode(message, out EntityNamesMessage _, out _)) Stats.DecodeErrors++;
+                break;
+
             case MessageId.Motion:
                 // version 42: the capsule mobs' positions on the unreliable channel (the move counters count its entries, resends included)
                 if (!_snapshotApplied) break;

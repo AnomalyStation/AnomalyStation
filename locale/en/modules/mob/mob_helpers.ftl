@@ -10,3 +10,4 @@ play = Play
 view = View
 click-to-play = Click to play.
 click-to-view = Click to view.
+ghost-control = ghost control

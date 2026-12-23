@@ -38,7 +38,7 @@ public partial class datum_action_cooldown_mob_cooldown_bot_foam : datum_action_
     // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot_abilities.dm:30
     public override async DmTask<object> Activate(atom target = null)
     {
-        owner.visible_message(span_danger(Dm.text("[] whirs and bubbles violently, before releasing a plume of froth!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.whirs_and_bubbles_violently_before_relea, owner)));
         await do_foam(foam_range, owner, owner.loc as turf); // gaps F1
         StartCooldown();
         return TRUE;

@@ -50,24 +50,24 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
         }
         if (HAS_TRAIT(user, TRAIT_FORBID_MINING_SHUTTLE_CONSOLE_OUTSIDE_STATION) && !Dm.truthy(is_station_level(user.z))) //Free golems and other mobs with this trait will not be able to use the shuttle from outside the station Z
         {
-            to_chat(user, span_warning("You get the feeling you shouldn't mess with this."));
+            to_chat(user, span_warning(I18n.T(Tx.you_get_the_feeling_you_shouldnt_mess)));
             return dot;
         }
         if (!Dm.truthy(user.can_read(this, reading_check_flags: READING_CHECK_LITERACY))) //Illiterate mobs which aren't otherwise blocked from using computers will send the shuttle to a random valid destination
         {
-            to_chat(user, span_warning("You start mashing buttons at random!"));
+            to_chat(user, span_warning(I18n.T(Tx.you_start_mashing_buttons_at_random)));
             if (Dm.truthy(await do_after(user, 10 * SECONDS, target: this)))
             {
                 DmList dest_list = get_valid_destinations();
                 if (!Dm.truthy(dest_list.len)) //No valid destinations
                 {
-                    to_chat(user, span_warning("The console shows a flashing error message, but you can't comprehend it."));
+                    to_chat(user, span_warning(I18n.T(Tx.the_console_shows_a_flashing_error_messa)));
                     return dot;
                 }
                 var random_destination = (DmList)pick(dest_list);
                 if (Dm.eq(await send_shuttle(random_destination["id"], user), SHUTTLE_CONSOLE_SUCCESS))
                     return dot;
-                to_chat(user, span_warning("The console shows a flashing error message, but you can't comprehend it."));
+                to_chat(user, span_warning(I18n.T(Tx.the_console_shows_a_flashing_error_messa)));
             }
             return dot;
         }
@@ -216,7 +216,7 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
         }
         if (Dm.eq(await SSshuttle.moveShuttle(shuttleId, dest_id, TRUE), DOCKING_SUCCESS))
         {
-            await say("Shuttle departing. Please stand away from the doors.");
+            await say(I18n.T(Tx.shuttle_departing_please_stand_away_from));
             log_shuttle(Dm.text("[] has sent shuttle \"[]\" towards \"[]\", using [].", key_name(user), shuttleId, dest_id, this));
             return SHUTTLE_CONSOLE_SUCCESS;
         }
@@ -232,7 +232,7 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
         mob user = usr;
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            to_chat(user, span_danger("Access denied."));
+            to_chat(user, span_danger(I18n.T(Tx.access_denied)));
             return null;
         }
 
@@ -242,22 +242,22 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
                 switch (Dm.str(await send_shuttle(@params["shuttle_id"], user))) //Try to send the shuttle, tell the user what happened
                 {
                     case SHUTTLE_CONSOLE_ACCESSDENIED:
-                        to_chat(user, span_warning("Access denied."));
+                        to_chat(user, span_warning(I18n.T(Tx.access_denied)));
                         return null;
                     case SHUTTLE_CONSOLE_ENDGAME:
-                        to_chat(user, span_warning("You've already escaped. Never going back to that place again!"));
+                        to_chat(user, span_warning(I18n.T(Tx.youve_already_escaped_never_going_back_t)));
                         return null;
                     case SHUTTLE_CONSOLE_RECHARGING:
-                        to_chat(user, span_warning("Shuttle engines are not ready for use."));
+                        to_chat(user, span_warning(I18n.T(Tx.shuttle_engines_are_not_ready_for_use)));
                         return null;
                     case SHUTTLE_CONSOLE_INTRANSIT:
-                        to_chat(user, span_warning("Shuttle already in transit."));
+                        to_chat(user, span_warning(I18n.T(Tx.shuttle_already_in_transit)));
                         return null;
                     case SHUTTLE_CONSOLE_DESTINVALID:
-                        to_chat(user, span_warning("Invalid destination."));
+                        to_chat(user, span_warning(I18n.T(Tx.invalid_destination)));
                         return null;
                     case SHUTTLE_CONSOLE_ERROR:
-                        to_chat(user, span_warning("Unable to comply."));
+                        to_chat(user, span_warning(I18n.T(Tx.unable_to_comply)));
                         return null;
                     case SHUTTLE_CONSOLE_SUCCESS:
                         return TRUE; //No chat message here because the send_shuttle proc makes the console itself speak
@@ -274,12 +274,12 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
             case "request":
                 if (!(request_cooldown <= Dm.world.time)) // COOLDOWN_FINISHED, inline (rules 11.1)
                 {
-                    to_chat(user, span_warning("CentCom is still processing last authorization request!"));
+                    to_chat(user, span_warning(I18n.T(Tx.centcom_is_still_processing_last_authori)));
                     return null;
                 }
                 request_cooldown = Dm.world.time + 1 * MINUTES; // COOLDOWN_START, inline
-                to_chat(user, span_notice("Your request has been received by CentCom."));
-                to_chat(GLOB.admins, Dm.text("<b>SHUTTLE: <font color='#3d5bc3'>[] (<A href='byond://?_src_=holder;[];move_shuttle=[]'>Move Shuttle</a>)(<A href='byond://?_src_=holder;[];unlock_shuttle=[]'>Lock/Unlock Shuttle</a>)</b> is requesting to move or unlock the shuttle.</font>", ADMIN_LOOKUPFLW(user), HrefToken(), shuttleId, HrefToken(), REF(this)));
+                to_chat(user, span_notice(I18n.T(Tx.your_request_has_been_received_by_centco)));
+                to_chat(GLOB.admins, I18n.T(Tx.shuttle_move_shuttle_lock_unlock_shuttle, ADMIN_LOOKUPFLW(user), HrefToken(), shuttleId, HrefToken(), REF(this)));
                 return TRUE;
         }
         return null;

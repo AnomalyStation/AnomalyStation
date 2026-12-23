@@ -7,7 +7,7 @@ you-can-click-and-drag-it-to-2 = Вы можете щёлкнуть и пере�
 # machine draft
 the-top-is-screwed-on = Крышка <b>привинчена</b>.
 # machine draft
-s-wheels = { $a1 } { $a2 } колёса { CASE($a3, "gen") }.
+s-wheels = { CAPITALIZE($a1) } { $a2 } колёса { CASE($a3, "gen") }.
 # machine draft
 retracts = втягивает
 # machine draft

@@ -1336,3 +1336,201 @@ pulverises = крушит
 without-leaving-a-mark = , не оставив и следа!
 # machine draft
 weakening-the-generator-sustaining-it = , ослабляя питающий его генератор!
+# machine draft
+anger = злите
+# machine draft
+angers = злит
+# machine draft
+bounces-off-of = стукается о
+# machine draft
+brush = приглаживаете
+# machine draft
+brush-aside = отстраняете
+# machine draft
+brushes = приглаживает
+# machine draft
+brushes-aside = отстраняет
+# machine draft
+clang-against = лязгаете о
+# machine draft
+clangs = лязгает о
+# machine draft
+cleanse-the-world-of = истребляете
+# machine draft
+cleanses-the-world-of = истребляет
+# machine draft
+dip-a-finger-into = окунаете палец в
+# machine draft
+dips-a-finger-into = окунает палец в
+# machine draft
+disrupt = развеиваете
+# machine draft
+disrupts = развеивает
+# machine draft
+flail-at = молотите
+# machine draft
+flails-at = молотит
+# machine draft
+foolishly-push = глупо толкаете
+# machine draft
+foolishly-pushes = глупо толкает
+# machine draft
+gently-move-aside = мягко отодвигаете
+# machine draft
+gently-moves-aside = мягко отодвигает
+# machine draft
+gently-nudges = мягко подталкивает
+# machine draft
+gently-nudges-aside = мягко отпихивает
+# machine draft
+gently-push = мягко толкаете
+# machine draft
+gently-push-aside = мягко отстраняете
+# machine draft
+gently-pushes = мягко толкает
+# machine draft
+gently-pushes-aside = мягко отстраняет
+# machine draft
+gently-scoop-and-pour-aside = мягко зачерпываете и отливаете
+# machine draft
+gently-scoops-and-pours-aside = мягко зачерпывает и отливает
+# machine draft
+glare-at = сверлите взглядом
+# machine draft
+glares-at = сверлит взглядом
+# machine draft
+harmlessly-punch = безвредно лупите
+# machine draft
+harmlessly-punches = безвредно лупит
+# machine draft
+make-a-weak-beta-attack-at = по-омежьи слабо атакуете
+# machine draft
+makes-a-weak-beta-attack-at = по-омежьи слабо атакует
+# machine draft
+pass-through = проходите сквозь
+# machine draft
+passes-through = проходит сквозь
+# machine draft
+pat = похлопываете
+# machine draft
+pats = похлопывает
+# machine draft
+peel = чистите
+# machine draft
+peels = чистит
+# machine draft
+pet = гладите
+# machine draft
+pets = гладит
+# machine draft
+punch-through = пробиваете кулаком
+# machine draft
+punches-through = пробивает кулаком
+# machine draft
+push = толкаете
+# machine draft
+push-aside = отталкиваете
+# machine draft
+push-the-unwieldy-frame-of = с натугой толкаете
+# machine draft
+pushes = толкает
+# machine draft
+pushes-aside = отталкивает
+# machine draft
+pushes-the-unwieldy-frame-of = с натугой толкает
+# machine draft
+put-your-hand-through = просовываете руку сквозь
+# machine draft
+puts-their-hand-through = просовывает руку сквозь
+# machine draft
+reluctantly-poke = неохотно тыкаете
+# machine draft
+reluctantly-pokes = неохотно тыкает
+# machine draft
+reluctantly-sink-a-finger-into = неохотно погружаете палец в
+# machine draft
+reluctantly-sinks-a-finger-into = неохотно погружает палец в
+# machine draft
+rub = трёте
+# machine draft
+rubs = трёт
+# machine draft
+shoo = прогоняете
+# machine draft
+shoos = прогоняет
+# machine draft
+sink-your-hands-into-the-spongy-flesh = запускаете руки в губчатую плоть и мнёте
+# machine draft
+sinks-his-hands-into-the-spongy-flesh = запускает руки в губчатую плоть и мнёт
+# machine draft
+skeptically-poke = скептически тыкаете
+# machine draft
+skeptically-pokes = скептически тыкает
+# machine draft
+skoff-at = высмеиваете
+# machine draft
+skoffs-at = высмеивает
+# machine draft
+squash = давите
+# machine draft
+squashes = давит
+# machine draft
+squish-into = вминаетесь в
+# machine draft
+squishes-into = вминается в
+# machine draft
+step-on = наступаете на
+# machine draft
+steps-on = наступает на
+# machine draft
+stomp-on = топчете
+# machine draft
+stomps-on = топчет
+# machine draft
+submit-to = покорно ублажаете
+# machine draft
+submits-to = покорно ублажает
+# machine draft
+swat-away = отшвыриваете
+# machine draft
+swats-away = отшвыривает
+# machine draft
+swing-through = рассекаете
+# machine draft
+swings-through = рассекает
+# machine draft
+take-a-bite-out-of = надкусываете
+# machine draft
+takes-a-bite-out-of = надкусывает
+# machine draft
+think-better-of-touching = передумываете трогать
+# machine draft
+thinks-better-of-touching = передумывает трогать
+# machine draft
+touch = трогаете
+# machine draft
+touches-2 = трогает
+# machine draft
+tries-desperately-to-appease = отчаянно пытается умилостивить
+# machine draft
+tries-to-assert-dominance-over = пытается подмять под себя
+# machine draft
+tries-to-awkwardly-hug = пытается неуклюже обнять
+# machine draft
+tries-to-shut-up = пытается заткнуть
+# machine draft
+try-desperately-to-appease = отчаянно пытаетесь умилостивить
+# machine draft
+try-to-assert-dominance-over = пытаетесь подмять под себя
+# machine draft
+try-to-awkwardly-hug = пытаетесь неуклюже обнять
+# machine draft
+try-to-shut-up = пытаетесь заткнуть
+# machine draft
+viciously-beat = жестоко избиваете
+# machine draft
+viciously-beats = жестоко избивает
+# machine draft
+wave-away = отгоняете взмахом
+# machine draft
+waves-away = отгоняет взмахом

@@ -371,9 +371,9 @@ public partial class datum_component_two_handed : datum_component
         // update the items name to remove the wielded status
         float sf = findtext(parent_item.name, " (Wielded)", -10); // 10 == length(" (Wielded)")
         if (Dm.truthy(sf))
-            parent_item.name = copytext(parent_item.name, 1, sf);
+            parent_item.name = I18n.LeftOf(parent_item.name, copytext(parent_item.name, 1, sf));
         else
-            parent_item.name = Dm.text("[]", Dm.initial(parent_item, (obj_item p) => p.name));
+            parent_item.name = Dm.initial(parent_item, (obj_item p) => p.name);
 
         // Update icons
         parent_item.update_appearance();

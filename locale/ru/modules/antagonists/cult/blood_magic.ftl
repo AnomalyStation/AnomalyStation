@@ -151,8 +151,26 @@ you-need-a-free-hand-for-this = Для этого обряда нужна сво
 # machine draft
 your-hands-glow-with-power-overwhelming = <b>Ваши руки светятся ВСЕСОКРУШАЮЩЕЙ МОЩЬЮ!!!</b>
 # machine draft
-is-by-blood-magic = { CAPITALIZE(CASE($a1, "nom")) } исцеляется магией крови!
+is-by-blood-magic = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } магией крови!
 # machine draft
 reveal-runes = Проявить руны
 # machine draft
 conceal-runes = Скрыть руны
+# machine draft
+s = { CASE($a1, "gen") }{" "}
+# machine draft
+partially-healed = частично исцеляется
+# machine draft
+fully-healed = полностью исцеляется
+# machine draft
+spell-to-remove = Какое заклинание убрать
+# machine draft
+current-spells = Текущие заклинания
+# machine draft
+blood-spell-to-prepare = Какое заклинание крови подготовить
+# machine draft
+spell-choices = Выбор заклинания
+# machine draft
+rune-to-teleport-to = Руна, к которой телепортироваться
+# machine draft
+teleportation-target = Цель телепортации

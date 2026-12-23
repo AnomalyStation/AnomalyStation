@@ -77,7 +77,7 @@ public partial class obj_machinery_barsign : obj_machinery
         if (sign != null && Dm.truthy(sign.rename_area))
             name = I18n.Kept(Tx.text, initial_name, sign.name);
         else
-            name = Dm.text("[]", initial_name);
+            name = initial_name;
         return dot;
     }
 
@@ -318,7 +318,7 @@ public partial class obj_machinery_barsign : obj_machinery
     // tg: code/game/machinery/barsigns.dm:215
     public virtual async DmTask pick_sign(mob user = null)
     {
-        object picked_name = await tgui_input_list(user, "Available Signage", "Bar Sign", sort_list(get_bar_names() as DmList) as DmList);
+        object picked_name = await tgui_input_list(user, I18n.T(Tx.available_signage), I18n.T(Tx.bar_sign), sort_list(get_bar_names() as DmList) as DmList);
         if (picked_name == null)
             return;
         set_sign_by_name(picked_name);

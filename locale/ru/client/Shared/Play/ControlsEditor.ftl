@@ -37,4 +37,4 @@ action = Действие { $a1 }
 # machine draft
 second-row-action = Действие второго ряда { $a1 }
 # machine draft
-is-already-used-by-clear-it-there = { $a1 } уже используется: { $a2 }. Сначала уберите клавишу там или выберите другую.
+is-already-used-by-clear-it-there = { CAPITALIZE($a1) } уже используется: { $a2 }. Сначала уберите клавишу там или выберите другую.

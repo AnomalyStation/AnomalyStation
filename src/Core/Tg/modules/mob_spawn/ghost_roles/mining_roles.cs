@@ -256,7 +256,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_ash_walker : obj_effe
             notify_ghosts(
                 I18n.T(Tx.an_ash_walker_egg_is_ready_to, spawner_area.name),
                 source: this,
-                header: "Ash Walker Egg",
+                header: I18n.T(Tx.ash_walker_egg_2),
                 click_interact: TRUE,
                 ignore_key: POLL_IGNORE_ASHWALKER,
                 notify_flags: NOTIFY_CATEGORY_NOFLASH);

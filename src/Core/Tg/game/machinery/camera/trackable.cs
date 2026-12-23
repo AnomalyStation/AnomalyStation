@@ -211,7 +211,7 @@ public partial class datum_trackable : datum
         if (tracker == null || Dm.eq(tracker.stat, DEAD))
             return;
 
-        object target_name = await tgui_input_list(tracker, "Select a target", "Tracking", find_trackable_mobs());
+        object target_name = await tgui_input_list(tracker, I18n.T(Tx.select_a_target), I18n.T(Tx.tracking), find_trackable_mobs());
         if (!Dm.truthy(target_name) || target_name == null)
             return;
         datum_weakref mob_ref = (humans[target_name] == null ? others[target_name] : humans[target_name]) as datum_weakref;

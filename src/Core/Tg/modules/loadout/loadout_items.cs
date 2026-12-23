@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_loadout_loadout_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -232,8 +233,8 @@ public partial class datum_loadout_item : datum
         DmList loadout = manager.preferences.read_preference(typeof(datum_preference_loadout)) as DmList;
         object input_name = await tgui_input_text(
             user: user,
-            message: Dm.text("What name do you want to give the []? Leave blank to clear.", name),
-            title: Dm.text("[] name", name),
+            message: I18n.T(Tx.what_name_do_you_want_to_give, name),
+            title: I18n.T(Tx.name, name),
             @default: (loadout?[item_path] as DmList)?[INFO_NAMED], // plop in existing name (if any)
             max_length: MAX_NAME_LEN);
         if (QDELETED(this) || QDELETED(user) || QDELETED(manager) || QDELETED(manager.preferences))

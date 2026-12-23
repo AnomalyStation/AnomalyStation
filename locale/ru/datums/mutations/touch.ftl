@@ -52,4 +52,4 @@ crushes-you-psychically-with-a-snap-of = давит вас психически 
 # machine draft
 lays-hands-on-but-it-shears-with = { CAPITALIZE(CASE($a1, "nom")) } возлагает руки на { CASE($a2, "acc") }, но прикосновение рассекает { CASE($a3, "acc") } ослепительной энергией!
 # machine draft
-hurting-you = { $a1 } { $a2 }, причиняя вам боль!
+hurting-you = { CAPITALIZE($a1) } { $a2 }, причиняя вам боль!

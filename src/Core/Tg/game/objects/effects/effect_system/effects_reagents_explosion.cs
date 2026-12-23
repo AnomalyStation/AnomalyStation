@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_effect_system_effects_reagents_explosion;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_effect_system_reagents_explosion : datum_effect_syste
         if (explosion_source == null)
             stack_trace("Reagent explosion triggered without a source atom. This explosion may have incomplete logging.", "code/game/objects/effects/effect_system/effects_reagents_explosion.dm", 27);
         if (Dm.truthy(explosion_message))
-            location.visible_message(span_danger("The solution violently explodes!"), span_hear("You hear an explosion!"));
+            location.visible_message(span_danger(I18n.T(Tx.the_solution_violently_explodes)), span_hear(I18n.T(Tx.you_hear_an_explosion)));
         await dyn_explosion(location, amount, flash_range: flashing_factor, flame_range: flaming_factor == null ? null : Dm.num(flaming_factor), explosion_cause: explosion_source);
         return null;
     }

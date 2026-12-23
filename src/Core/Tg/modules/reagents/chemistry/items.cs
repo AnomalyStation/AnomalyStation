@@ -161,7 +161,7 @@ public partial class obj_item_ph_meter : obj_item
         if (Dm.truthy(interacting_with._listen_lookup?[COMSIG_ON_REAGENT_SCAN]))
             interacting_with._SendSignal(COMSIG_ON_REAGENT_SCAN, Dm.list(interacting_with, user)); // SEND_SIGNAL(interacting_with, COMSIG_ON_REAGENT_SCAN, user)
         DmList out_message = Dm.list();
-        to_chat(user, "<i>The chemistry meter beeps and displays:</i>");
+        to_chat(user, I18n.T(Tx.the_chemistry_meter_beeps_and_displays));
         Dm.append(out_message, Dm.text("<b>Total volume: [] Current temperature: []K Total pH: []\n", round(Dm.num(cont.volume), 0.01f), round(holder.chem_temp, 0.1f), round(holder.ph, 0.01f)));
         Dm.append(out_message, Dm.text("Chemicals found in []:</b>\n", interacting_with.name));
         if (Dm.truthy(holder.is_reacting))

@@ -30,3 +30,7 @@ have-shoved-a-into-face = { CAPITALIZE(CASE($a1, "nom")) } засунули { CA
 shows-the-to-you = { CAPITALIZE(CASE($a1, "nom")) } показывает вам { CASE($a2, "acc") }.
 # machine draft
 shows-a-to = { CAPITALIZE(CASE($a1, "nom")) } показывает { CASE($a2, "acc") } { CASE($a3, "dat") }.
+# machine draft
+the-testimony-contradicts-the-evidence = Показания противоречат уликам!
+# machine draft
+objection = Протестую!!

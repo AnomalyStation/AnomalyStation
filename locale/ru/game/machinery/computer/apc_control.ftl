@@ -35,4 +35,4 @@ set-apc-to = ЛКП { $a1 }: задано «{ $a2 ->
 # machine draft
 turned-apc-s-breaker = Выключатель ЛКП { CASE($a1, "gen") }: { $a2 }
 # BandaStation: code/game/machinery/computer/apc_control.dm
-does-not-support-ai-control = { $a1 } не доступен для контроля ИИ.
+does-not-support-ai-control = { CAPITALIZE($a1) } не доступен для контроля ИИ.

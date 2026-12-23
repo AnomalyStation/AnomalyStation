@@ -19,12 +19,12 @@ public partial class datum_round_event_processor_overload : datum_round_event
     // tg: code/modules/events/processor_overload.dm:12
     public override async DmTask announce__proc(object fake = null)
     {
-        object alert = pick("Exospheric bubble inbound. Processor overload is likely. Please contact you*%xp25)`6cq-BZZT",
-            "Exospheric bubble inbound. Processor overload is likel*1eta;c5;'1v¬-BZZZT",
-            "Exospheric bubble inbound. Processor ov#MCi46:5.;@63-BZZZZT",
-            "Exospheric bubble inbo'Fz\\k55_@-BZZZZZT",
-            "Exospheri:%£ QCbyj^j</.3-BZZZZZZT",
-            "!!hy%;f3l7e,<$^-BZZZZZZZT");
+        object alert = pick(I18n.T(Tx.exospheric_bubble_inbound_processor_over),
+            I18n.T(Tx.exospheric_bubble_inbound_processor_over_2),
+            I18n.T(Tx.exospheric_bubble_inbound_processor_ov_m),
+            I18n.T(Tx.exospheric_bubble_inbofz_55_bzzzzzt),
+            I18n.T(Tx.exospheri_qcbyj_j_3_bzzzzzzt),
+            I18n.T(Tx.hy_f3l7e_bzzzzzzzt));
 
         //AIs are always aware of processor overload
         foreach (mob_living_silicon_ai ai in Dm.each<mob_living_silicon_ai>(GLOB.ai_list))

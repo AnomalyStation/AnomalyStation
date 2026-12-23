@@ -63,3 +63,17 @@ the-emergency-shuttle-will-launch-in-sec = Эвакуационный шаттл
     }
 # machine draft
 system-error = СИСТЕМНАЯ ОШИБКА:
+# machine draft
+please-equip-your-id-card-into-your = Вставьте ID-карту в слот для ID, чтобы авторизоваться.
+# machine draft
+error-network-connectivity-console-has-l = Ошибка — сетевое соединение: консоль потеряла связь с шаттлом.
+# machine draft
+you-dont-have-an-id = У вас нет ID-карты.
+# machine draft
+the-access-level-of-your-card-is = Уровень доступа вашей карты недостаточно высок.
+# machine draft
+navigational-protocol-error-rebooting-sy = Ошибка навигационного протокола! Перезагрузка систем.
+# machine draft
+error-catastrophic-software-error-detect = Ошибка — обнаружен катастрофический программный сбой. Ввод временно заблокирован.
+# machine draft
+software-override-initiated = Запущено переопределение программы.

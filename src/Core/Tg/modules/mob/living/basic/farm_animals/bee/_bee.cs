@@ -366,7 +366,7 @@ public partial class obj_item_queen_bee : obj_item
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         user.visible_message(span_suicide(I18n.T(Tx.eats_it_looks_like_trying_to_commit, user, this, user.p_theyre())));
-        await user.say("IT'S HIP TO EAT BEES!");
+        await user.say(I18n.T(Tx.its_hip_to_eat_bees));
         qdel(this);
         return TOXLOSS;
     }

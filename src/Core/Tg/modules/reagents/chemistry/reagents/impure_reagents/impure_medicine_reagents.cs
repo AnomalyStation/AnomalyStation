@@ -999,7 +999,7 @@ public partial class datum_reagent_inverse_ammoniated_mercury : datum_reagent_in
         if (SPT_PROB(7.5f, seconds_per_tick))
         {
             await mob.emote("scream");
-            await mob.say(pick("AAAAAAAHHHHH!!", "OOOOH NOOOOOO!!", "GGGUUUUHHHHH!!", "AIIIIIEEEEEE!!", "HAHAHAHAHAAAAAA!!", "OORRRGGGHHH!!", "AAAAAAAJJJJJJJJJ!!"), forced: type);
+            await mob.say(pick(I18n.T(Tx.aaaaaaahhhhh), I18n.T(Tx.ooooh_noooooo), I18n.T(Tx.ggguuuuhhhhh), I18n.T(Tx.aiiiiieeeeee), I18n.T(Tx.hahahahahaaaaaa), I18n.T(Tx.oorrrggghhh), I18n.T(Tx.aaaaaaajjjjjjjjj)), forced: type);
         }
         return dot;
     }
@@ -1256,7 +1256,7 @@ public partial class datum_reagent_inverse_happiness : datum_reagent_inverse
         await base.on_mob_metabolize(affected_mob, __extra);
         await affected_mob.add_mood_event("sadness_inverse", typeof(datum_mood_event_sadness_inverse));
         if (Dm.in_to(Dm.num(volume), 1, INFINITY)) // prevents microdosing from repeating this line
-            await affected_mob.say("What?? No... NO...", forced: type);
+            await affected_mob.say(I18n.T(Tx.what_no_no), forced: type);
     }
 
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1117
@@ -1302,7 +1302,7 @@ public partial class datum_reagent_inverse_happiness : datum_reagent_inverse
             if (SPT_PROB(25, seconds_per_tick))
                 await mob.emote(pick("cry", "frown", "pout", "whimper", "sigh"));
             if (SPT_PROB(3, seconds_per_tick))
-                await mob.say(pick("Why are we still here? Just to suffer?", "To live is to suffer!", "Life is suffering. It is the nature of existence!", "Each day we wake up is another day closer to death.", "Sometimes I can hear my bones straining under the weight of all the lives I'm not living.", "There are no beautiful surfaces without a terrible depth."), forced: type);
+                await mob.say(pick(I18n.T(Tx.why_are_we_still_here_just_to), I18n.T(Tx.to_live_is_to_suffer), I18n.T(Tx.life_is_suffering_it_is_the_nature), I18n.T(Tx.each_day_we_wake_up_is_another), I18n.T(Tx.sometimes_i_can_hear_my_bones_straining), I18n.T(Tx.there_are_no_beautiful_surfaces_without)), forced: type);
         }
         return dot;
     }
@@ -1316,7 +1316,7 @@ public partial class datum_reagent_inverse_baldium : datum_reagent_inverse
     {
         await base.on_mob_metabolize(affected_mob, __extra);
         affected_mob.add_shared_particles(typeof(particles_smoke_steam_mald));
-        affected_mob.manual_emote("inhales sharply.");
+        affected_mob.manual_emote(I18n.T(Tx.inhales_sharply));
         to_chat(affected_mob, span_warning(I18n.T(Tx.you_cant_help_but_find_everything_more)));
     }
 
@@ -1326,7 +1326,7 @@ public partial class datum_reagent_inverse_baldium : datum_reagent_inverse
         await base.on_mob_end_metabolize(affected_mob, metabolization_ratio);
         await affected_mob.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, "#fe0000");
         affected_mob.remove_shared_particles(typeof(particles_smoke_steam_mald));
-        affected_mob.manual_emote("exhales sharply.");
+        affected_mob.manual_emote(I18n.T(Tx.exhales_sharply));
         to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_an_intense_burning_sensation_as)));
     }
 
@@ -1353,18 +1353,18 @@ public partial class datum_reagent_inverse_baldium : datum_reagent_inverse
                 await goonchem_vortex(angery_blast, 1, 4);
                 to_chat(mob, span_warning(I18n.T(Tx.you_cant_control_yourself_as_you_yell)));
                 await mob.emote("scream");
-                await mob.say(pick("RAGE!! UNLEASH THE RAGE!!", "I'M SO ANGRY!!", "WHY I OUGHTA...", "AAARRRGGHH!!"), forced: type);
+                await mob.say(pick(I18n.T(Tx.rage_unleash_the_rage), I18n.T(Tx.im_so_angry), I18n.T(Tx.why_i_oughta), I18n.T(Tx.aaarrrgghh)), forced: type);
             }
             else
             {
                 to_chat(mob, span_warning(I18n.T(Tx.you_calmly_yet_firmly_state_your_discont)));
-                await mob.say(pick("Aaahhhh...", "Rage, woo yeah...", "I'm slightly upset..."), forced: type);
+                await mob.say(pick(I18n.T(Tx.aaahhhh), I18n.T(Tx.rage_woo_yeah), I18n.T(Tx.im_slightly_upset)), forced: type);
             }
         }
         else if (Dm.in_to(sw__1, 6, INFINITY))
         {
             if (SPT_PROB(10, seconds_per_tick))
-                mob.manual_emote(pick("breathes rapidly!", "huffs, and puffs...", "stares MENACINGLY!", "sighs AGGRESSIVELY!", "sheds a tear ANGRILY!"));
+                mob.manual_emote(pick(I18n.T(Tx.breathes_rapidly), I18n.T(Tx.huffs_and_puffs), I18n.T(Tx.stares_menacingly), I18n.T(Tx.sighs_aggressively), I18n.T(Tx.sheds_a_tear_angrily)));
         }
         return dot;
     }

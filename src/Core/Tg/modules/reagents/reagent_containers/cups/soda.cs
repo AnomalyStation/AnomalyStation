@@ -56,11 +56,11 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
         await holder.trans_to(user, holder.total_volume, transferred_by: user); //a big sip
         await sleep(0.5f * SECONDS);
         await user.say(Dm.str(pick(
-            "Now, Outbomb Cuban Pete, THAT was a game.",
-            "All these new fangled arcade games are too slow. I prefer the classics.",
-            "They don't make 'em like Orion Trail anymore.",
-            "You know what they say. Worst day of spess carp fishing is better than the best day at work.",
-            "They don't make 'em like good old-fashioned singularity engines anymore.")));
+            I18n.T(Tx.now_outbomb_cuban_pete_that_was_a),
+            I18n.T(Tx.all_these_new_fangled_arcade_games_are),
+            I18n.T(Tx.they_dont_make_em_like_orion_trail),
+            I18n.T(Tx.you_know_what_they_say_worst_day),
+            I18n.T(Tx.they_dont_make_em_like_good_old))));
         if (user is mob_living_carbon_human drinker)
         {
             if (Dm.num(drinker.age) >= 30)
@@ -69,10 +69,10 @@ public partial class obj_item_reagent_containers_cup_soda_cans : obj_item_reagen
                 await sleep(5 * SECONDS);
                 playsound(drinker, Dm.resource("sound/items/drink.ogg"), 80, TRUE);
                 await drinker.say(Dm.str(pick(
-                    "Another day, another dollar.",
-                    "I wonder if I should hold?",
-                    "Diversifying is for young'ns.",
-                    "Yeap, times were good back then.")));
+                    I18n.T(Tx.another_day_another_dollar),
+                    I18n.T(Tx.i_wonder_if_i_should_hold),
+                    I18n.T(Tx.diversifying_is_for_youngns),
+                    I18n.T(Tx.yeap_times_were_good_back_then))));
                 return MANUAL_SUICIDE_NONLETHAL;
             }
         }

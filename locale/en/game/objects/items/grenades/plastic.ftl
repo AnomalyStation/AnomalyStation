@@ -6,3 +6,6 @@ has-planted-on-with-a-second-fuse = { $a1 } has planted \a { $a2 } on { $a3 } wi
 explosive-planted = Explosive Planted
 you-plant-the-bomb-timer-counting-down = You plant the bomb. Timer counting down from { $a1 }.
 activates-and-holds-it-above-head-it = { $a1 } activates { $a2 } and holds it above { $a3 } head! It looks like { $a4 } going out with a bang!
+please-set-the-timer = Please set the timer
+c4-timer = C4 Timer
+for-no-raisin = FOR NO RAISIN!!

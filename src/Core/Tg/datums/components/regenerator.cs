@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_regenerator;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,7 +95,7 @@ public partial class datum_component_regenerator : datum_component
         if (!Dm.truthy(should_be_regenning(parent as mob_living)))
             return;
         mob_living living_parent = parent as mob_living;
-        living_parent.visible_message(span_notice(Dm.text("[]'s wounds begin to knit closed!", living_parent)));
+        living_parent.visible_message(span_notice(I18n.T(Tx.s_wounds_begin_to_knit_closed, living_parent)));
         START_PROCESSING(SSobj, this);
         regeneration_start_timer = null;
         if (!Dm.truthy(outline_colour))

@@ -76,3 +76,4 @@ only-and-people-designate-as-being-such = Only { $a1 } and people { $a2 } design
 not-enough-energy = not enough energy!
 the-shield-didnt-absorb-the-damage = the shield didn't absorb the damage!
 absorbed = absorbed!
+text = \the { $a1 }

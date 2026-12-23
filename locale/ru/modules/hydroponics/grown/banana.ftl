@@ -12,3 +12,5 @@ you-dont-really-know-what-to-do = Вы не знаете, что с этим д�
 is-deliberately-slipping-on-it-looks-lik = { CAPITALIZE(CASE($a1, "nom")) } нарочно поскальзывается на { CASE($a2, "pre") }! Похоже на попытку самоубийства!
 # machine draft
 theres-a-banana-label-on-one-of = На одном из бананчиков есть наклейка, но подробности на ней не разобрать.
+# machine draft
+bang = БАХ!

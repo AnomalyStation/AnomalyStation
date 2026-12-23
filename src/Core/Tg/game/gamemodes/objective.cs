@@ -354,9 +354,9 @@ public partial class datum_objective_assassinate : datum_objective
     {
         base.update_explanation_text();
         if (target?.current != null)
-            explanation_text = Dm.text("Assassinate [], the [].", target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
+            explanation_text = I18n.Kept(Tx.assassinate_the, target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 
     // tg: code/game/gamemodes/objective.dm:237
@@ -416,9 +416,9 @@ public partial class datum_objective_mutiny : datum_objective
     {
         base.update_explanation_text();
         if (target?.current != null)
-            explanation_text = Dm.text("Assassinate or exile [], the [].", target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
+            explanation_text = I18n.Kept(Tx.assassinate_or_exile_the, target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 }
 
@@ -441,9 +441,9 @@ public partial class datum_objective_maroon : datum_objective
     public override void update_explanation_text()
     {
         if (target?.current != null)
-            explanation_text = Dm.text("Prevent [], the [], from escaping alive.", target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
+            explanation_text = I18n.Kept(Tx.prevent_the_from_escaping_alive, target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 
     // tg: code/game/gamemodes/objective.dm:309
@@ -483,9 +483,9 @@ public partial class datum_objective_debrain : datum_objective
     {
         base.update_explanation_text();
         if (target?.current != null)
-            explanation_text = Dm.text("Steal the brain of [], the [].", target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
+            explanation_text = I18n.Kept(Tx.steal_the_brain_of_the, target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 
     // tg: code/game/gamemodes/objective.dm:340
@@ -515,9 +515,9 @@ public partial class datum_objective_protect : datum_objective //The opposite of
     {
         base.update_explanation_text();
         if (target?.current != null)
-            explanation_text = Dm.text("Protect [], the [].", target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
+            explanation_text = I18n.Kept(Tx.protect_the, target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 
     // tg: code/game/gamemodes/objective.dm:366
@@ -541,9 +541,9 @@ public partial class datum_objective_jailbreak : datum_objective
     {
         base.update_explanation_text();
         if (target?.current != null)
-            explanation_text = Dm.text("Ensure that [], the [] escapes alive and out of custody.", target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
+            explanation_text = I18n.Kept(Tx.ensure_that_the_escapes_alive_and_out, target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 
     // tg: code/game/gamemodes/objective.dm:391
@@ -567,9 +567,9 @@ public partial class datum_objective_jailbreak_detain : datum_objective_jailbrea
     {
         base.update_explanation_text();
         if (target?.current != null)
-            explanation_text = Dm.text("Ensure that [], the [] is delivered to Nanotrasen alive and in custody.", target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
+            explanation_text = I18n.Kept(Tx.ensure_that_the_is_delivered_to_nanotras, target.name, !Dm.truthy(target_role_type) ? (object)target.assigned_role.title : english_list(target.get_special_roles() as DmList));
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 }
 
@@ -710,18 +710,18 @@ public partial class datum_objective_escape_escape_with_identity : datum_objecti
         if (target?.current != null)
         {
             target_real_name = target.current.real_name;
-            explanation_text = Dm.text("Escape on the shuttle or an escape pod with the identity of [], the []", target_real_name, target.assigned_role.title);
+            explanation_text = I18n.Kept(Tx.escape_on_the_shuttle_or_an_escape, target_real_name, target.assigned_role.title);
             mob_living_carbon_human H = null;
             if (ishuman(target.current))
                 H = (mob_living_carbon_human)target.current;
             if (H != null && !Dm.eq(H.get_id_name(), target_real_name))
                 target_missing_id = 1;
             else
-                explanation_text += " while wearing their identification card";
+                explanation_text = I18n.Kept(Tx.while_wearing_their_identification_card, explanation_text);
             explanation_text += "."; //Proper punctuation is important!
         }
         else
-            explanation_text = "Escape on the shuttle or an escape pod alive and without being in custody.";
+            explanation_text = I18n.T(Tx.escape_on_the_shuttle_or_an_escape_2);
     }
 
     // tg: code/game/gamemodes/objective.dm:543
@@ -865,13 +865,13 @@ public partial class datum_objective_steal : datum_objective
         {
             targetinfo = item;
             steal_target = targetinfo.targetitem;
-            explanation_text = Dm.text("Steal [].", targetinfo.name);
+            explanation_text = I18n.Kept(Tx.steal, targetinfo.name);
             await give_special_equipment(targetinfo.special_equipment);
             return steal_target;
         }
         else
         {
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
             return null;
         }
     }
@@ -958,7 +958,7 @@ public partial class datum_objective_capture : datum_objective
     public override void update_explanation_text()
     {
         base.update_explanation_text();
-        explanation_text = Dm.text("Capture [] lifeform\\s with an energy net. Live, rare specimens are worth more.", target_amount);
+        explanation_text = I18n.Kept(Tx.capture_lifeform_with_an_energy_net_live, target_amount);
     }
 
     // tg: code/game/gamemodes/objective.dm:718
@@ -1044,9 +1044,9 @@ public partial class datum_objective_protect_object : datum_objective
     {
         base.update_explanation_text();
         if (protect_target != null)
-            explanation_text = Dm.text("Protect \\the [] at all costs.", protect_target);
+            explanation_text = I18n.Kept(Tx.protect_at_all_costs, protect_target);
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 
     // tg: code/game/gamemodes/objective.dm:769
@@ -1103,7 +1103,7 @@ public partial class datum_objective_absorb : datum_objective
     public override void update_explanation_text()
     {
         base.update_explanation_text();
-        explanation_text = Dm.text("Extract [] compatible genome\\s.", target_amount);
+        explanation_text = I18n.Kept(Tx.extract_compatible_genome, target_amount);
     }
 
     // tg: code/game/gamemodes/objective.dm:804
@@ -1220,9 +1220,9 @@ public partial class datum_objective_destroy : datum_objective
     {
         base.update_explanation_text();
         if (target?.current != null)
-            explanation_text = Dm.text("Destroy [], the experimental AI.", target.name);
+            explanation_text = I18n.Kept(Tx.destroy_the_experimental_ai, target.name);
         else
-            explanation_text = "Free objective.";
+            explanation_text = I18n.T(Tx.free_objective);
     }
 
     // tg: code/game/gamemodes/objective.dm:889

@@ -114,7 +114,7 @@ public partial class datum_element_spooky : datum_element
         human.visible_message(span_warning(I18n.T(Tx.has_given_up_on_life_as_a, human)));
         to_chat(human, span_boldnotice(I18n.T(Tx.you_are_a_spooky_skeleton)));
         to_chat(human,
-            span_boldnotice(I18n.T(Tx.a_new_life_and_identity_has_begun, Dm.truthy(too_spooky) ? " Help your fellow skeletons into bringing out the spooky-pocalypse." : "")));
+            span_boldnotice(I18n.T(Tx.a_new_life_and_identity_has_begun, Dm.truthy(too_spooky) ? I18n.T(Tx.help_your_fellow_skeletons_into_bringing) : "")));
         Waiting.Detach(change_name(human)); //time for a new name!
 
         if (!Dm.truthy(too_spooky))

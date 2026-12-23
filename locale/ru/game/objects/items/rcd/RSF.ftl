@@ -5,7 +5,7 @@ cant-hold-any-more = { CAPITALIZE(CASE($a1, "nom")) } не может вмест
 # machine draft
 now-holds = { CAPITALIZE(CASE($a1, "nom")) } теперь содержит { $a2 }/{ $a3 } { $a4 }.
 # machine draft
-text = { $a1 } { $a2 }...
+text = { CAPITALIZE($a1) } { $a2 }...
 # machine draft
 you-do-not-have-enough-power-to = У вас недостаточно энергии для использования { CASE($a1, "gen") }.
 # machine draft

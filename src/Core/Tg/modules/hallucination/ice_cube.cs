@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_ice_cube;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_hallucination_ice : datum_hallucination
         if (hallucinator.client != null)
             Dm.combine(hallucinator.client.images, ice_overlay);
         ADD_TRAIT(hallucinator, TRAIT_IMMOBILIZED, HALLUCINATION_TRAIT);
-        to_chat(hallucinator, span_userdanger("You become frozen in a cube!"));
+        to_chat(hallucinator, span_userdanger(I18n.T(Tx.you_become_frozen_in_a_cube)));
         await hallucinator.cause_hallucination(typeof(datum_hallucination_fake_alert_cold), "ice hallucination", Dm.named("duration", Dm.num(ice_duration) + 6 * SECONDS));
         if (Dm.truthy(play_ice_sound))
             await hallucinator.cause_hallucination(typeof(datum_hallucination_fake_sound_weird_ice_crack), "ice hallucination");

@@ -1,3 +1,12 @@
 must-not-be-manifested = must not be manifested!
 need-to-be-in-ranged-mode = need to be in ranged mode!
 snare-deployed = snare deployed
+you-activate-your-night-vision = You activate your night vision.
+you-increase-your-night-vision = You increase your night vision.
+you-maximize-your-night-vision = You maximize your night vision.
+you-deactivate-your-night-vision = You deactivate your night vision.
+you-enter-scouting-mode = You enter scouting mode.
+you-return-to-your-normal-mode = You return to your normal mode.
+choose-a-snare-to-replace = Choose a snare to replace.
+remove-snare = Remove Snare
+has-crossed = { $a1 } has crossed { $a2 }.

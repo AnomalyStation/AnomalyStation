@@ -21,7 +21,7 @@ public partial class datum_antagonist_traitor_contractor_support : datum_antagon
     {
         var generic_objective = Dm.@new<datum_objective>();
         generic_objective.name = I18n.T(Tx.follow_contractors_orders);
-        generic_objective.explanation_text = "Follow your orders. Assist agents in this mission area.";
+        generic_objective.explanation_text = I18n.T(Tx.follow_your_orders_assist_agents_in_this);
         generic_objective.completed = TRUE;
         Dm.append(ref objectives, generic_objective);
         return DmTask.CompletedTask;

@@ -7,7 +7,7 @@ the-organ-must-not-have-been-surgically = орган не должен был п
 # machine draft
 you-begin-to-make-an-incision-in = Вы начинаете делать надрез в лёгких { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
-begins-to-make-an-incision-in = { $a1 } начинает делать разрез на { CASE($a2, "gen") }.
+begins-to-make-an-incision-in = { CAPITALIZE($a1) } начинает делать разрез на { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 you-feel-a-stabbing-pain-in-your = Вы чувствуете колющую боль в груди!
 # machine draft
@@ -17,7 +17,7 @@ successfully-excises-s-most-damaged-lobe = { CAPITALIZE(CASE($a1, "nom")) } ус
 # machine draft
 you-screw-up-failing-to-excise-s = Вы ошибаетесь и не можете иссечь повреждённую долю { CASE($a1, "gen") }!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
-screws-up = { $a1 } совершает ошибку!
+screws-up = { CAPITALIZE($a1) } совершает ошибку!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 you-feel-a-sharp-stab-in-your = Вы чувствуете резкий укол в груди; у вас перехватывает дыхание, и каждый вдох причиняет боль!
 # machine draft
@@ -113,9 +113,9 @@ your-vision-blurs-but-it-seems-like = Зрение затуманено, но к
 # machine draft
 you-begin-to-fix-s-brain = Вы начинаете чинить мозг { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_brainwash.dm
-begins-to-fix-s-brain = { $a1 } начинает лечить мозг { CASE($a2, "gen") }.
+begins-to-fix-s-brain = { CAPITALIZE($a1) } начинает лечить мозг { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_brainwash.dm
-begins-to-perform-surgery-on-s-brain = { $a1 } приступает к выполнению операции на мозге { CASE($a2, "gen") }.
+begins-to-perform-surgery-on-s-brain = { CAPITALIZE($a1) } приступает к выполнению операции на мозге { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_lobotomy.dm
 your-head-pounds-with-unimaginable-pain = Ваша голова пульсирует от невообразимой боли!
 # machine draft
@@ -123,7 +123,7 @@ you-succeed-in-fixing-s-brain = Вам удаётся исправить моз�
 # machine draft
 successfully-fixes-s-brain = { CAPITALIZE(CASE($a1, "nom")) } успешно исправляет мозг { CASE($a2, "gen") }!
 # BandaStation: code/modules/surgery/operations/operation_bioware.dm
-completes-the-surgery-on-s-brain = { $a1 } завершает операцию на мозге у { $a2 }.
+completes-the-surgery-on-s-brain = { CAPITALIZE($a1) } завершает операцию на мозге у { $a2 }.
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 the-pain-in-your-head-receeds-thinking = Боль в голове отступает, думать становится немного легче!
 # machine draft
@@ -131,7 +131,7 @@ s-brain-looks-like-it-could-be = Мозг { CASE($a1, "gen") }, похоже, м
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 you-screw-up-causing-more-damage = Вы совершаете ошибку, нанося еще больше повреждений!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
-screws-up-causing-brain-damage = { $a1 } совершает ошибку, вызывая повреждение мозга!
+screws-up-causing-brain-damage = { CAPITALIZE($a1) } совершает ошибку, вызывая повреждение мозга!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 your-head-throbs-with-horrible-pain-thin = Ваша голова пульсирует от ужасной боли; даже думать больно!
 # machine draft

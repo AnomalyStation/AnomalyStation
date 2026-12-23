@@ -8,3 +8,4 @@ alt-click-to-select-a-color-current = Alt-click to select a color. Current color
 you-start-picking-up = You start picking { $a1 } up...
 looks-like-this-used-to-be-some = {"\u000A"}Looks like this used to be { $a1 } some time ago.
 is-disintegrated-by = { $a1 } is disintegrated by { $a2 }!
+text = \a { $a1 }

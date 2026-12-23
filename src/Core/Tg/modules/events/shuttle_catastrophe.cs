@@ -44,17 +44,17 @@ public partial class datum_round_event_shuttle_catastrophe : datum_round_event
         object cause = pick(Dm.text("was attacked by [] Operatives", syndicate_name()), "mysteriously teleported away", "had its refuelling crew mutiny",
             "was found with its engines stolen", "[REDACTED]", "flew into the sunset, and melted", "learned something from a very wise cow, and left on its own",
             "had cloning devices on it", "had its shuttle inspector put the shuttle in reverse instead of park, causing the shuttle to crash into the hangar");
-        string message = Dm.text("Your emergency shuttle []. ", cause);
+        string message = I18n.T(Tx.your_emergency_shuttle, cause);
 
         if (Dm.truthy(SSshuttle.shuttle_insurance))
         {
-            message += "Luckily, your shuttle insurance has covered the costs of repair!";
+            message = I18n.T(Tx.luckily_your_shuttle_insurance_has_cover, message);
             if (SSeconomy.get_dep_account(ACCOUNT_CAR) != null)
-                message += Dm.text(" You have been awarded a bonus from [] for smart spending.", command_name());
+                message = I18n.T(Tx.you_have_been_awarded_a_bonus_from, message, command_name());
         }
         else
         {
-            message += Dm.text("Your replacement shuttle will be the [] until further notice.", new_shuttle.name);
+            message = I18n.T(Tx.your_replacement_shuttle_will_be_the_unt, message, new_shuttle.name);
         }
         priority_announce(message, I18n.T(Tx.spacecraft_engineering, command_name()));
     }

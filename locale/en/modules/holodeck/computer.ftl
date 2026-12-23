@@ -7,3 +7,4 @@ no-card-swipe-port = no card swipe port!
 safety-protocols-destroyed = safety protocols destroyed
 you-override-the-safety-and-security-pro = You override the safety and security protocols.
 warning-automatic-shutoff-and-derezzing = Warning. Automatic shutoff and derezzing protocols have been corrupted. Please call Nanotrasen maintenance and do not use the simulator.
+the-holodeck-overloads = The holodeck overloads!

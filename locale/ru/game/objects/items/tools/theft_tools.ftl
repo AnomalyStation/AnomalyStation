@@ -8,7 +8,7 @@ is-rubbing-against-self-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } трё�
 # BandaStation: code/game/objects/items/tools/theft_tools.dm
 container-is-sealing = Контейнер герметизируется...
 # BandaStation: code/game/objects/items/tools/theft_tools.dm
-is-sealed-s-radiation-is-contained = { $a1 } надежно запечатывается, радиация { CASE($a2, "gen") } сдерживается.
+is-sealed-s-radiation-is-contained = { CAPITALIZE($a1) } надежно запечатывается, радиация { CASE($a2, "gen") } сдерживается.
 # BandaStation: code/game/objects/items/tools/theft_tools.dm
 the-is-stuck-to-your-hand = { CAPITALIZE(CASE($a1, "nom")) } застревает на вашей руке!
 # BandaStation: code/game/objects/items/tools/theft_tools.dm

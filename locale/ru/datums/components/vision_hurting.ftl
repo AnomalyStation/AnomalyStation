@@ -1,2 +1,2 @@
 # machine draft
-text = { $a1 } { $a2 }!
+text = { CAPITALIZE($a1) } { $a2 }!

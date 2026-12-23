@@ -190,7 +190,7 @@ public partial class obj_item_toy_eightball_haunted : obj_item_toy_eightball
         notify_ghosts(
             I18n.T(Tx.is_shaking_hoping_to_get_an_answer, user.real_name, this, selected_message),
             source: this,
-            header: "Magic eightball",
+            header: I18n.T(Tx.magic_eightball),
             click_interact: TRUE
         );
         return TRUE;

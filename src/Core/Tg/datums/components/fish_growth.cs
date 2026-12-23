@@ -108,7 +108,7 @@ public partial class datum_component_fish_growth : datum_component
             result = Dm.@new(result_type, location) as atom_movable;
             if (location != source.loc)
             {
-                result.visible_message(span_boldnotice(I18n.T(Tx.jumps_out_of, Dm.text("\\A []", result), source.loc)));
+                result.visible_message(span_boldnotice(I18n.T(Tx.jumps_out_of, I18n.T(Tx.text_2, result), source.loc)));
                 playsound(result, Dm.resource("sound/effects/fish_splash.ogg"), 60);
             }
             if (isbasicmob(result))
@@ -126,7 +126,7 @@ public partial class datum_component_fish_growth : datum_component
         if (is_evo || location == source.loc)
         {
             string message_verb = Dm.truthy(del_on_grow) ? I18n.T(Tx.grows_into) : I18n.T(Tx.lays);
-            location.visible_message(span_notice(I18n.T(Tx.text, source, message_verb, Dm.text("\\a []", result))), vision_distance: 3);
+            location.visible_message(span_notice(I18n.T(Tx.text, source, message_verb, I18n.T(Tx.text_3, result))), vision_distance: 3);
         }
 
         if (Dm.truthy(inherit_name) && HAS_TRAIT(source, TRAIT_WAS_RENAMED))

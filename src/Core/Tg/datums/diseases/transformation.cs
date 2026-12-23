@@ -108,7 +108,7 @@ public partial class datum_disease_transformation : datum_disease
 
     private async DmTask replace_banned_player__body(mob_living new_mob)
     {
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(Dm.text("Do you want to play as []?", span_notice(Dm.str(affected_mob.real_name))), check_jobban: bantype, role: bantype, poll_time: 5 * SECONDS, checked_target: affected_mob, alert_pic: affected_mob, role_name_text: "transformation victim") as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, span_notice(Dm.str(affected_mob.real_name))), check_jobban: bantype, role: bantype, poll_time: 5 * SECONDS, checked_target: affected_mob, alert_pic: affected_mob, role_name_text: I18n.T(Tx.transformation_victim)) as mob;
         if (chosen_one != null)
         {
             to_chat(affected_mob, span_userdanger(I18n.T(Tx.your_mob_has_been_taken_over_by)));
@@ -161,7 +161,7 @@ public partial class datum_disease_transformation_jungle_flu : datum_disease_tra
         else if (stage == 4)
         {
             if (SPT_PROB(1.5f, seconds_per_tick))
-                await affected_mob.say(pick(Dm.list("Eeee!", "Eeek, ook ook!", "Eee-eeek!", "Ungh, ungh.")), forced: "jungle fever");
+                await affected_mob.say(pick(Dm.list(I18n.T(Tx.eeee), I18n.T(Tx.eeek_ook_ook), I18n.T(Tx.eee_eeek), I18n.T(Tx.ungh_ungh))), forced: "jungle fever");
         }
         return dot;
     }
@@ -181,7 +181,7 @@ public partial class datum_disease_transformation_robot : datum_disease_transfor
         if (stage == 3)
         {
             if (SPT_PROB(4, seconds_per_tick))
-                await affected_mob.say(pick(Dm.list("beep, beep!", "Beep, boop", "Boop...bop")), forced: "robotic transformation");
+                await affected_mob.say(pick(Dm.list(I18n.T(Tx.beep_beep), I18n.T(Tx.beep_boop), I18n.T(Tx.boop_bop))), forced: "robotic transformation");
             if (SPT_PROB(2, seconds_per_tick))
             {
                 to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_a_stabbing_pain_in_your)));
@@ -191,7 +191,7 @@ public partial class datum_disease_transformation_robot : datum_disease_transfor
         else if (stage == 4)
         {
             if (SPT_PROB(10, seconds_per_tick))
-                await affected_mob.say(pick(Dm.list("beep, beep!", "Boop bop boop beep.", "I wwwaaannntt tttoo dddiiieeee...", "kkkiiiill mmme")), forced: "robotic transformation");
+                await affected_mob.say(pick(Dm.list(I18n.T(Tx.beep_beep), I18n.T(Tx.boop_bop_boop_beep), I18n.T(Tx.i_wwwaaannntt_tttoo_dddiiieeee), I18n.T(Tx.kkkiiiill_mmme))), forced: "robotic transformation");
         }
         return dot;
     }
@@ -219,7 +219,7 @@ public partial class datum_disease_transformation_xeno : datum_disease_transform
         else if (stage == 4)
         {
             if (SPT_PROB(10, seconds_per_tick))
-                await affected_mob.say(pick(Dm.list("Going to... devour you...", "Hsssshhhhh!", "You look delicious.")), forced: "xenomorph transformation");
+                await affected_mob.say(pick(Dm.list(I18n.T(Tx.going_to_devour_you), I18n.T(Tx.hsssshhhhh), I18n.T(Tx.you_look_delicious))), forced: "xenomorph transformation");
         }
         return dot;
     }
@@ -279,12 +279,12 @@ public partial class datum_disease_transformation_corgi : datum_disease_transfor
         if (stage == 3)
         {
             if (SPT_PROB(4, seconds_per_tick))
-                await affected_mob.say(pick(Dm.list("Woof!", "YAP")), forced: "corgi transformation");
+                await affected_mob.say(pick(Dm.list(I18n.T(Tx.woof), I18n.T(Tx.yap))), forced: "corgi transformation");
         }
         else if (stage == 4)
         {
             if (SPT_PROB(10, seconds_per_tick))
-                await affected_mob.say(pick(Dm.list("AUUUUUU", "Bark!")), forced: "corgi transformation");
+                await affected_mob.say(pick(Dm.list(I18n.T(Tx.auuuuuu), I18n.T(Tx.bark))), forced: "corgi transformation");
         }
         return dot;
     }

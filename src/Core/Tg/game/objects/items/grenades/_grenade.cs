@@ -294,7 +294,7 @@ public partial class obj_item_grenade : obj_item
 
         dot = TRUE;
 
-        object newtime = await tgui_input_list(user, "Please enter a new detonation time", "Detonation Timer", possible_fuse_time);
+        object newtime = await tgui_input_list(user, I18n.T(Tx.please_enter_a_new_detonation_time), I18n.T(Tx.detonation_timer), possible_fuse_time);
         if (newtime == null)
             return dot;
         if (!Dm.truthy(await user.can_perform_action(this)))

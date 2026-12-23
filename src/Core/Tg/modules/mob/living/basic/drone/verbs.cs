@@ -22,7 +22,7 @@ public partial class mob_living_basic_drone : mob_living_basic
     // tg: code/modules/mob/living/basic/drone/verbs.dm:6  GAME_VERB(/mob/living/basic/drone, check_laws, "Check Laws", "Drone"): the body
     public virtual void __gvb_check_laws(DmList structured_args = null)
     {
-        to_chat(this, "<b>Drone Laws</b>");
+        to_chat(this, I18n.T(Tx.drone_laws));
         to_chat(this, laws);
     }
 

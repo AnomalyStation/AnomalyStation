@@ -8,3 +8,5 @@ swallows-whole = { CAPITALIZE(CASE($a1, "nom")) } поглощает { CASE($a2,
 chokes-on-and-dies = { CAPITALIZE(CASE($a1, "nom")) } давится { CASE($a2, "ins") } и умирает!
 # machine draft
 starts-growing-unnaturally = { CAPITALIZE(CASE($a1, "nom")) } начинает неестественно расти...
+# machine draft
+i-must-go-my-people-need-me = Мне пора. Мой народ нуждается во мне.

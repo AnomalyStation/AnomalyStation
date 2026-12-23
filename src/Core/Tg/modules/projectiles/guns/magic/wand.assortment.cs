@@ -242,7 +242,7 @@ public partial class obj_item_gun_magic_wand_nothing : obj_item_gun_magic_wand
     {
         var animated_wand = Dm.@new<obj_item_gun_magic_wand_animate>(loc);
         animated_wand.charges = charges;
-        animated_wand.name = name + "?";
+        animated_wand.name = I18n.Kept(Tx.name_doubt, name);
 
         qdel(this);
         return await animated_wand.animate_atom_living(owner);

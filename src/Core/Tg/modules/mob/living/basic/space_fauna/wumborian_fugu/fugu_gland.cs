@@ -49,7 +49,7 @@ public partial class obj_item_fugu_gland : obj_item
         animal.melee_damage_upper = Dm.max(Dm.num(animal.melee_damage_upper) * 2, 10);
         await animal.update_transform(2);
         await animal.AddElement(typeof(datum_element_wall_tearer));
-        to_chat(user, span_info(Dm.text("You increase the size of [], giving [] a surge of strength!", animal, animal.p_them())));
+        to_chat(user, span_info(I18n.T(Tx.you_increase_the_size_of_giving_a, animal, animal.p_them())));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }

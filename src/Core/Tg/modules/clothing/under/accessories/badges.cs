@@ -32,7 +32,7 @@ public partial class obj_item_clothing_accessory_lawyers_badge : obj_item_clothi
     {
         object dot = await base.interact(user, __extra);
         if (prob(1))
-            await user.say("The testimony contradicts the evidence!", forced: Dm.text("[]", this));
+            await user.say(I18n.T(Tx.the_testimony_contradicts_the_evidence), forced: Dm.text("[]", this));
         await user.point_at(this);
         return dot;
     }
@@ -53,7 +53,7 @@ public partial class obj_item_clothing_accessory_lawyers_badge : obj_item_clothi
     [SignalHandler]
     public virtual void table_slam(mob_living source = null, obj_structure_table the_table = null)
     {
-        Waiting.Detach(source.say("Objection!!", spans: Dm.list(SPAN_YELL), forced: Dm.text("[]", this)));
+        Waiting.Detach(source.say(I18n.T(Tx.objection), spans: Dm.list(SPAN_YELL), forced: Dm.text("[]", this)));
     }
 }
 

@@ -10,3 +10,4 @@ you-feel-like-you-could-walk-straight = You feel like you could walk straight th
 turns-the-into = { $a1 } turns the { $a2 } into { $a3 }!
 points-at = { $a1 } points { $a2 } at { $a3 }!
 interrupted = interrupted!
+spectral-blade = Spectral blade

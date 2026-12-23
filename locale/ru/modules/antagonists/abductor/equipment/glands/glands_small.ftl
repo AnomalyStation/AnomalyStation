@@ -20,3 +20,17 @@ you-feel-unlike-yourself = Вы чувствуете себя не в своей
 you-feel-a-spike-of-pain-in = Вы чувствуете резкую боль в голове.
 # machine draft
 you-feel-very-stretchy = Вы чувствуете себя очень эластично.
+# machine draft
+s-skin-starts-emitting-electric-arcs = Кожа { CASE($a1, "gen") } начинает испускать электрические дуги!
+# machine draft
+vomits-a-cloud-of-plasma = { CAPITALIZE(CASE($a1, "nom")) } изрыгает облако плазмы!
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }
+# machine draft
+lays-an-egg = откладывает яйцо.
+# machine draft
+squats-down-and-croons = приседает и напевает.
+# machine draft
+begins-making-a-huge-racket = поднимает страшный шум.
+# machine draft
+begins-clucking-raucously = начинает оглушительно кудахтать.

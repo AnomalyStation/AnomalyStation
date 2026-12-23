@@ -64,3 +64,11 @@ radio = { $a2 ->
     } по радио
 # machine draft
 personality-wiped = личность стёрта
+# machine draft
+enter-any-additional-directives-you-woul = Введите дополнительные директивы, которым должна следовать личность пИИ. Учтите, что они не отменят верность личности своему запечатлённому хозяину. Противоречащие директивы будут проигнорированы.
+# machine draft
+pai-directive-configuration = Настройка директив пИИ
+# machine draft
+are-you-certain-you-wish-to-delete = Вы уверены, что хотите удалить текущую личность? Это действие нельзя отменить.
+# machine draft
+personality-wipe = Стирание личности

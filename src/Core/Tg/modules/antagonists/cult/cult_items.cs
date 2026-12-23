@@ -115,9 +115,9 @@ public partial class obj_item_melee_cultblade_dagger : obj_item_melee_cultblade
     // tg: code/modules/antagonists/cult/cult_items.dm:54
     public override async DmTask<object> hit_reaction(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null, string damage_type = null)
     {
-        string block_message = Dm.text("[] parries [] with []", owner, attack_text, this);
+        string block_message = I18n.T(Tx.parries_with_2, owner, attack_text, this);
         if (owner.get_active_held_item() != this)
-            block_message = Dm.text("[] parries [] with [] in their offhand", owner, attack_text, this);
+            block_message = I18n.T(Tx.parries_with_in_their_offhand, owner, attack_text, this);
 
         // The projectile clause is always true in tg (a != x || a != y), so it never blocks anything alone.
         if (Dm.truthy(IS_CULTIST(owner)) && prob(final_block_chance ?? 0) && (attack_type != PROJECTILE_ATTACK || attack_type != OVERWHELMING_ATTACK))
@@ -949,9 +949,9 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
 
         string examine_text;
         if (Dm.truthy(bound))
-            examine_text = Dm.text("[] shines a dull, sickly green, the power emanating from it clearly bound by the runes on its blade. You could unbind it, and wield its fearsome power. But is it worth loosening the bindings of the spirit inside?", this);
+            examine_text = I18n.T(Tx.shines_a_dull_sickly_green_the_power, this);
         else
-            examine_text = Dm.text("[] flares a bright and malicious pale lime shade. Someone has unbound the spirit within, and power now clearly resonates from inside the blade, barely restrained and brimming with fury. You may attempt to bind it once more, sealing the horror, or try to harness its strength as a blade.", this);
+            examine_text = I18n.T(Tx.flares_a_bright_and_malicious_pale_lime, this);
 
         Dm.append(ref dot, span_cult(examine_text));
         return dot;
@@ -1075,7 +1075,7 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
     // tg: code/modules/antagonists/cult/cult_items.dm:339
     public virtual async DmTask unbind_blade(mob user = null)
     {
-        var holup = await tgui_alert(user, "Are you sure you wish to unseal the spirit within?", "Sealed Evil In A Jar", Dm.list("I need the power!", "Maybe not..."));
+        var holup = await tgui_alert(user, I18n.T(Tx.are_you_sure_you_wish_to_unseal), I18n.T(Tx.sealed_evil_in_a_jar), Dm.list("I need the power!", "Maybe not..."));
         if (!Dm.eq(holup, "I need the power!"))
             return;
         to_chat(user, span_cult_bold(I18n.T(Tx.you_start_focusing_on_the_power_of)));

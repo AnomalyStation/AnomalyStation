@@ -7,3 +7,4 @@ you-with-such-inhuman-strength-that-it = You { $a1 } { $a2 } with such inhuman s
 you-devour-and-a-confluence-of-skill = You devour { $a1 }, and a confluence of skill and power from the mushroom enhances your punches! You do need a short moment to charge these powerful punches.
 devours = { $a1 } devours { $a2 }.
 you-devour = You devour { $a1 }.
+s = { $a1 }'s { $a2 }

@@ -71,7 +71,7 @@ public partial class obj_machinery_computer_mecha : obj_machinery_computer
         {
             if (Dm.locate_ref(@params["tracker_ref"]) is not obj_item_mecha_parts_mecha_tracking our_mecha_tracker)
                 return dot;
-            object message = await tgui_input_text(usr, "Input message", "Transmit message", max_length: MAX_MESSAGE_LEN);
+            object message = await tgui_input_text(usr, I18n.T(Tx.input_message), I18n.T(Tx.transmit_message), max_length: MAX_MESSAGE_LEN);
             obj_vehicle_sealed_mecha our_mecha = our_mecha_tracker.chassis;
             if (Dm.truthy(trim(message)) && our_mecha != null)
             {

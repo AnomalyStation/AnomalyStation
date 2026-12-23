@@ -20,3 +20,7 @@ transfer-complete-is-now-stored-in = Transfer complete! { $a1 } is now stored in
 transfer-complete-youve-been-stored-in-s = Transfer complete! You've been stored in { $a1 }'s { $a2 }.
 apc-copy = { $a1 } APC Copy
 ai-eye = { $a1 } (AI Eye)
+are-you-sure-that-you-want-to = Are you sure that you want to shunt? This will take you out of your core!
+shunt-to = Shunt to { $a1 }?
+is-attempting-to-transfer-you-to-do = { $a1 } is attempting to transfer you to \a { $a2 }. Do you consent to this?
+apc-transfer = APC Transfer

@@ -20,3 +20,5 @@ control-of-your-mob-has-been-offered = Управление вашим перс�
 your-mob-has-been-taken-over-by = Ваш персонаж перешёл под управление призрака!
 # machine draft
 there-were-no-ghosts-willing-to-take = Ни один призрак не захотел взять управление.
+# machine draft
+ghost-control = управление призраком

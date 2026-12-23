@@ -44,7 +44,7 @@ replaced-with = { CAPITALIZE(CASE($a1, "nom")) } заменён{ GENDER($a1) ->
 # BandaStation: code/game/machinery/_machinery.dm
 it-contains-the-following-parts = Внутри имеются следующие компоненты:
 # machine draft
-text = { $a1 } { $a2 }.
+text = { CAPITALIZE($a1) } { $a2 }.
 # BandaStation: code/game/machinery/_machinery.dm
 it-looks-broken-and-non-functional = Выглядит сломано и нефункционально.
 # BandaStation: code/game/machinery/_machinery.dm
@@ -61,3 +61,7 @@ network-alert-hacking-attempt-detected = Сетевая тревога: обна
 in = {" "}в { $a1 }
 # BandaStation: code/game/machinery/_machinery.dm
 unable-to-pinpoint-location = . Невозможно определить местоположение
+# machine draft
+who-do-you-wish-to-unbuckle = Кого вы хотите отстегнуть?
+# machine draft
+unbuckle = Отстегнуть

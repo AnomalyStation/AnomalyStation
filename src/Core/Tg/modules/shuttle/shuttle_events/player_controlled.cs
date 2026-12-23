@@ -35,7 +35,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled
             check_jobban: role_type,
             poll_time: 10 * SECONDS,
             alert_pic: new_mob,
-            role_name_text: "shot at shuttle",
+            role_name_text: I18n.T(Tx.shot_at_shuttle),
             amount_to_pick: 1) as mob;
         // tg's precedence reads (no one && !anyway) || !isdead(chosen): with no ghost the mob is always deleted, even with
         // spawn_anyway_if_no_player; kept as tg runs it

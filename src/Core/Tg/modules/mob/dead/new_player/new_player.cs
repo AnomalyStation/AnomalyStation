@@ -179,12 +179,12 @@ public partial class mob_dead_new_player : mob_dead
         {
             if (Dm.truthy(client?.is_localhost()))
             {
-                to_chat(client.mob, span_notice("This character already played in this round, however this is bypassed as localhost."));
+                to_chat(client.mob, span_notice(I18n.T(Tx.this_character_already_played_in_this_ro)));
                 log_admin(Dm.text("[] is bypassing rejoining the round as the same character.", key_name_and_tag(client)));
             }
             else if (Dm.@in(Dm.text("[]", client.prefs.default_slot), persistent_client.joined_as_slots))
             {
-                await tgui_alert(usr, "You already have played this character in this round!");
+                await tgui_alert(usr, I18n.T(Tx.you_already_have_played_this_character_i));
                 return FALSE;
             }
         }
@@ -200,7 +200,7 @@ public partial class mob_dead_new_player : mob_dead
         {
             if (Dm.truthy(SSshuttle.arrivals.damaged) && Dm.truthy(config.Get(typeof(datum_config_entry_flag_arrivals_shuttle_require_safe_latejoin))))
             {
-                await tgui_alert(usr, "The arrivals shuttle is currently malfunctioning! You cannot join.");
+                await tgui_alert(usr, I18n.T(Tx.the_arrivals_shuttle_is_currently_malfun));
                 return FALSE;
             }
 
@@ -215,7 +215,7 @@ public partial class mob_dead_new_player : mob_dead
 
         if (!Dm.truthy(SSjob.assign_role(this, job, TRUE)))
         {
-            await tgui_alert(usr, "There was an unexpected error putting you into your requested job. If you cannot join with any job, you should contact an admin.");
+            await tgui_alert(usr, I18n.T(Tx.there_was_an_unexpected_error_putting_yo));
             return FALSE;
         }
 
@@ -409,7 +409,7 @@ public partial class mob_dead_new_player : mob_dead
         {
             if (Dm.truthy(warn))
             {
-                to_chat(this, span_danger("You have no jobs enabled, along with return to lobby if job is unavailable. This makes you ineligible for any round start role, please update your job preferences."));
+                to_chat(this, span_danger(I18n.T(Tx.you_have_no_jobs_enabled_along_with)));
             }
             ready = PLAYER_NOT_READY;
             if (has_antags)

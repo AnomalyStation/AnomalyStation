@@ -45,3 +45,17 @@ charge-reloaded = { $a1 ->
     }
 # machine draft
 you-are-beginning-to-feel-the-after = Вы начинаете ощущать последствия укола.
+# machine draft
+emits-an-electromagnetic-pulse-upon-impa = { CAPITALIZE(CASE($a1, "nom")) } испускает электромагнитный импульс при ударе!
+# machine draft
+flares-brightly-releasing-an-electromagn = { CAPITALIZE(CASE($a1, "nom")) } ярко вспыхивает, испуская электромагнитный импульс!
+# machine draft
+teleports-to-your-hand = { CAPITALIZE(CASE($a1, "nom")) } телепортируется вам в руку
+# machine draft
+sheathes-itself-in-your-belt = { CAPITALIZE(CASE($a1, "nom")) } сам вкладывается в ваш пояс
+# machine draft
+teleports-under-you = { CAPITALIZE(CASE($a1, "nom")) } телепортируется вам под ноги
+# machine draft
+you-catch = вы ловите { CASE($a1, "acc") }
+# machine draft
+lands-under-you = { CAPITALIZE(CASE($a1, "nom")) } приземляется вам под ноги

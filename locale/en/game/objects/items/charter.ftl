@@ -14,3 +14,4 @@ has-designated-the-as = { $a1 } has designated the { $a2 } as { $a3 }
 captains-banner = Captain's Banner
 banner-of = banner of { $a1 }
 the-banner-bears-the-official-coat-of = The banner bears the official coat of arms of Nanotrasen, signifying that { $a1 } has been claimed by Captain { $a2 } in the name of the company.
+custom-station-rename-proposes-to-rename = <b><font color=orange>CUSTOM STATION RENAME:</font></b>{ $a1 } proposes to rename the { $a2 } to { $a3 } (will autoapprove in { $a4 }). { $a5 } (<A href='byond://?_src_=holder;{ $a6 };reject_custom_name={ $a7 }'>REJECT</A>) { $a8 }

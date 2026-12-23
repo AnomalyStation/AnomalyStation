@@ -209,7 +209,7 @@ public partial class datum_component_fantasy : datum_component
         QDEL_LIST(appliedComponents);
         await master.remove_fantasy_bonuses(quality);
 
-        master.name = Dm.text("[]", originalName);
+        master.name = originalName as string;
     }
 
     // tg: code/datums/components/fantasy/_fantasy.dm:142

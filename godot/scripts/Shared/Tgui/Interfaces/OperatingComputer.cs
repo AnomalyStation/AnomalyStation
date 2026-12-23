@@ -39,7 +39,7 @@ public static class OperatingComputer
         string query = c.UseState(QueryKey, "");
         // tg: index.tsx:21  useFuzzySearch({ searchArray: surgeries, getSearchString: (item) => `${item.name} ${item.tool_rec}` })
         IReadOnlyList<UiValue> results = query.Length == 0 ? Array.Empty<UiValue>()
-            : surgeries.Where(s => (s.Str("name") + " " + s.Str("tool_rec")).Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+            : surgeries.Where(s => Loc.Matches(query, s.Str("name"), s.Str("tool_rec"))).ToList();
         string[] pinned = c.UseState(PinnedKey, Array.Empty<string>());
 
         UiNode Tab(int index, string text) => new UiNode(UiKind.Tab) { Key = "tab" + index, Text = text, Selected = tab == index, OnClick = () => c.SetState(TabKey, index) };

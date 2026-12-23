@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_sheep;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,15 +45,15 @@ public partial class mob_living_basic_sheep : mob_living_basic
         if (Dm.truthy(cult_converted))
         {
             foreach (object cultist in Dm.each(invokers))
-                to_chat(cultist, span_cult_italic(Dm.text("[] has already been sacrificed!", this)));
+                to_chat(cultist, span_cult_italic(I18n.T(Tx.has_already_been_sacrificed, this)));
             return Dm.bitor(STOP_SACRIFICE, SILENCE_SACRIFICE_MESSAGE);
         }
 
         foreach (object cultist in Dm.each(invokers))
-            to_chat(cultist, span_cult_italic("This feels a bit too cliché, don't you think?"));
+            to_chat(cultist, span_cult_italic(I18n.T(Tx.this_feels_a_bit_too_clich_dont)));
 
         cult_converted = TRUE;
-        Waiting.Detach(say("BAAAAAAAAH!"));
+        Waiting.Detach(say(I18n.T(Tx.baaaaaaaah)));
         update_appearance(UPDATE_ICON);
         return STOP_SACRIFICE;
     }

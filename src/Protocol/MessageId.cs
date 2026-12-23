@@ -173,4 +173,8 @@ public enum MessageId : byte
 
     /// <summary>Version 125: <see cref="Anomaly.Protocol.KeyedText"/>: server to client, Control channel (a <see cref="ServerText"/> with the templates and arguments behind its text, for a client that shows another language).</summary>
     KeyedText = 50,
+
+    /// <summary>Version 125: <see cref="Anomaly.Protocol.EntityNamesMessage"/>: server to client, State channel (the keys and arguments behind the names that code
+    /// made for things, after the tick's Delta when they change, for a client that shows another language).</summary>
+    EntityNames = 51,
 }

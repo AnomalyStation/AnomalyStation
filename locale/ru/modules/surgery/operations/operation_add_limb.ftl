@@ -13,7 +13,7 @@ replace-the-patients-missing-limb-with = Замените отсутствующ
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 you-begin-to-attach-s-to = Вы начинаете заменять отсутствующий { $a1 } в { $a2 }...
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-begins-to-attach-s-to = { $a1 } начинает заменять отсутствующую { $a2 } в { $a3 }.
+begins-to-attach-s-to = { CAPITALIZE($a1) } начинает заменять отсутствующую { $a2 } в { $a3 }.
 # machine draft
 you-feel-an-uncomfortable-sensation-wher = Вы испытываете неприятное ощущение там, где должна быть ваша { CASE($a1, "nom") }!
 # machine draft
@@ -27,24 +27,24 @@ you-feel-synthetic-sensation-wash-from-y = Вы ощущаете синтети�
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 you-attach = Вы прикрепляете { $a1 }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-finishes-attaching = { $a1 } завершает прикрепление { $a2 }!
+finishes-attaching = { CAPITALIZE($a1) } завершает прикрепление { $a2 }!
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-finishes-the-attachment-procedure = { $a1 } заканчивает процедуру прикрепления!
+finishes-the-attachment-procedure = { CAPITALIZE($a1) } заканчивает процедуру прикрепления!
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 you-feel-a-strange-sensation-as-takes = Вы испытываете странное ощущение, когда { $a1 } занимает место вашей руки!
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 you-begin-to-to-s-body = Вы начинаете прикреплять { $a1 } { $a2 } к телу у { CASE($a3, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-begins-to-to-s-body = { $a1 } начинает прикреплять { $a2 } { $a3 } к телу у { CASE($a4, "gen") }.
+begins-to-to-s-body = { CAPITALIZE($a1) } начинает прикреплять { $a2 } { $a3 } к телу у { CASE($a4, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-begins-to-something-to-s-body = { $a1 } начинает прикреплять { $a2 } к телу у { CASE($a3, "gen") }.
+begins-to-something-to-s-body = { CAPITALIZE($a1) } начинает прикреплять { $a2 } к телу у { CASE($a3, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-begins-to-to-your-body = { $a1 } прикрепляет { $a2 } { $a3 } к вашему телу!
+begins-to-to-your-body = { CAPITALIZE($a1) } прикрепляет { $a2 } { $a3 } к вашему телу!
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 you-finish-to-s-body = Вы заканчиваете прикреплять { $a1 } { $a2 }  к телу у { CASE($a3, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-finishes-to-s-body = { $a1 } заканчивает прикреплять { $a2 } { $a3 } к телу у { CASE($a4, "gen") }.
+finishes-to-s-body = { CAPITALIZE($a1) } заканчивает прикреплять { $a2 } { $a3 } к телу у { CASE($a4, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-finishes-the-procedure = { $a1 } завершает процедуру { $a2 }!
+finishes-the-procedure = { CAPITALIZE($a1) } завершает процедуру { $a2 }!
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 you-feel-more-secure-as-your-prosthetic = Вы чувствуете себя в большей безопасности, так как ваш протез надежно прикреплен к вашему телу!

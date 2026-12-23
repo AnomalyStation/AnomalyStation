@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_arrivals;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
             {
                 damaged = FALSE;
                 if (console != null)
-                    await console.say("Repairs complete, launching soon.");
+                    await console.say(I18n.T(Tx.repairs_complete_launching_soon));
             }
             return;
         }
@@ -111,7 +112,7 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
         {
             damaged = TRUE;
             if (console != null)
-                await console.say("Alert, hull breach detected!");
+                await console.say(I18n.T(Tx.alert_hull_breach_detected));
             await aas_config_announce(typeof(datum_aas_config_entry_arrivals_broken), Dm.list(), command_span: TRUE);
             if (!Dm.eq(mode, SHUTTLE_CALL))
             {
@@ -215,7 +216,7 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
         if (Dm.eq(mode, SHUTTLE_CALL) && Dm.num(timeLeft(1)) > dockTime)
         {
             if (console != null)
-                Waiting.Detach(console.say(Dm.truthy(damaged) ? "Initiating emergency docking for repairs!" : Dm.text("Now approaching: [].", station_name())));
+                Waiting.Detach(console.say(Dm.truthy(damaged) ? I18n.T(Tx.initiating_emergency_docking_for_repairs) : I18n.T(Tx.now_approaching, station_name())));
             hyperspace_sound(HYPERSPACE_LAUNCH, areas); //for the new guy
             setTimer(dockTime);
         }
@@ -239,7 +240,7 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
                 {
                     mode = SHUTTLE_IDLE;
                     if (console != null)
-                        await console.say(Dm.text("Launch cancelled, [].", cancel_reason));
+                        await console.say(I18n.T(Tx.launch_cancelled, cancel_reason));
                     return null;
                 }
             }
@@ -249,7 +250,7 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
         if (!Dm.truthy(dot) && !docked && !Dm.truthy(damaged))
         {
             if (console != null)
-                await console.say("Welcome to your new life, employees!");
+                await console.say(I18n.T(Tx.welcome_to_your_new_life_employees));
             foreach (datum_callback C in Dm.each<datum_callback>(queued_announces))
                 await C.Invoke();
             // LAZYCLEARLIST(queued_announces) (__HELPERS/_lists.dm), expanded inline
@@ -286,7 +287,7 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
         if (Dm.eq(mode, SHUTTLE_IDLE))
         {
             if (console != null)
-                await console.say(Dm.truthy(pickingup) ? "Departing immediately for new employee pickup." : "Shuttle departing.");
+                await console.say(Dm.truthy(pickingup) ? I18n.T(Tx.departing_immediately_for_new_employee_p) : I18n.T(Tx.shuttle_departing));
             obj_docking_port_stationary target = target_dock;
             if (QDELETED(target))
                 target = SSshuttle.getDock("arrival_stationary") as obj_docking_port_stationary;
@@ -302,7 +303,7 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
 
         await Launch(TRUE);
 
-        to_chat(user, span_notice("Calling your shuttle. One moment..."));
+        to_chat(user, span_notice(I18n.T(Tx.calling_your_shuttle_one_moment)));
         while (!Dm.eq(mode, SHUTTLE_CALL) && !Dm.truthy(damaged))
             await stoplag();
     }

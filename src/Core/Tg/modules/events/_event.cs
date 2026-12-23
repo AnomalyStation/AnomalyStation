@@ -225,7 +225,7 @@ public partial class datum_round_event : datum
     // tg: code/modules/events/_event.dm:235
     public virtual void announce_deadchat(object random = null, object cause = null)
     {
-        deadchat_broadcast(Dm.text(" has just been[] triggered[]!", Dm.truthy(random) ? " randomly" : "", Dm.truthy(cause) ? Dm.text(" by []", cause) : ""),
+        deadchat_broadcast(I18n.T(Tx.has_just_been_triggered, Dm.truthy(random) ? " randomly" : "", Dm.truthy(cause) ? I18n.T(Tx.by, cause) : ""),
             Dm.text("<b>[]</b>", control.name), message_type: DEADCHAT_ANNOUNCEMENT); //STOP ASSUMING IT'S BADMINS!
     }
 

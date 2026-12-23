@@ -1,5 +1,5 @@
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
-will-not-work-on-the-dead = { $a1 } не сработает на мёртвых!
+will-not-work-on-the-dead = { CAPITALIZE($a1) } не сработает на мёртвых!
 # machine draft
 crushes-over-the-milky-goo-quickly-regen = { CAPITALIZE(CASE($a1, "nom")) } раздавливает { CASE($a2, "acc") } над { CASE($a3, "ins") }, и молочная слизь быстро заживляет все раны!
 # machine draft
@@ -14,7 +14,7 @@ crushes-over-self-the-milky-goo-quickly = { CAPITALIZE(CASE($a1, "nom")) } ра�
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
 you-squeeze-and-it-bursts-in-your = Вы раздавливаете { CASE($a1, "acc") } и он лопается в вашей руке, покрывая вас молочной слизью, которая быстро заживляет ваши ранения!
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
-the-boils-over = { $a1 } закипает!
+the-boils-over = { CAPITALIZE($a1) } закипает!
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
 the-milky-goo-in-the-extract-gets = Молочное желе из экстракта разливается на пол!
 # machine draft
@@ -30,11 +30,11 @@ some-of-s-clothing-gets-coated-in = Часть одежды { CASE($a1, "acc") }
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
 you-feel-satiated = Ты чувствуешь себя сытым.
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
-disappears-in-a-shower-of-sparks = { $a1 } испаряется в столпе искр!
+disappears-in-a-shower-of-sparks = { CAPITALIZE($a1) } испаряется в столпе искр!
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
 the-milky-goo-teleports-you-somewhere-it = Молочное желе телепортирует тебя в запомненное место!
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
-sparks-briefly-but-is-prevented-from-tel = { $a1 } немного искрит, но не может телепортироваться!
+sparks-briefly-but-is-prevented-from-tel = { CAPITALIZE($a1) } немного искрит, но не может телепортироваться!
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
 you-try-to-forget-how-you-feel = Ты пытаешься забыть где ты находился.
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
@@ -49,7 +49,7 @@ the-milky-goo-coating-leaves-a-different = Молочная слизь покр�
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
 you-feel-faster = Ты чувствуешь себя... <i>быстрее.</i>
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm
-the-suddenly-changes-color = { $a1 } внезапно меняет цвет!
+the-suddenly-changes-color = { CAPITALIZE($a1) } внезапно меняет цвет!
 # machine draft
 you-feel-more-calm = Вы чувствуете себя спокойнее.
 # BandaStation: code/modules/research/xenobiology/crossbreeding/regenerative.dm

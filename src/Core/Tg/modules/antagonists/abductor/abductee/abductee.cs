@@ -116,7 +116,7 @@ public partial class datum_objective_abductee_capture : datum_objective_abductee
             explanation_text += Dm.text(" a [].", target.title);
         }
         else
-            explanation_text += " someone.";
+            explanation_text = I18n.Kept(Tx.someone, explanation_text);
     }
 }
 
@@ -129,7 +129,7 @@ public partial class datum_objective_abductee_calling : datum_objective_abductee
         await base.New(__extra);
         var D = pick(GLOB.dead_mob_list) as mob;
         if (D != null)
-            explanation_text = Dm.text("You know that [] has perished. Hold a seance to call [] from the spirit realm.", D, D.p_them());
+            explanation_text = I18n.Kept(Tx.you_know_that_has_perished_hold_a, D, D.p_them());
     }
 }
 
@@ -141,6 +141,6 @@ public partial class datum_objective_abductee_forbiddennumber : datum_objective_
     {
         await base.New(__extra);
         var number = rand(2, 10);
-        explanation_text = Dm.text("Ignore anything in a set of [], they don't exist.", number);
+        explanation_text = I18n.Kept(Tx.ignore_anything_in_a_set_of_they, number);
     }
 }

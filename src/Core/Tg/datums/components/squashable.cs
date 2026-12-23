@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_squashable;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,27 +78,27 @@ public partial class datum_component_squashable : datum_component
             {
                 if (HAS_TRAIT(crossing_mob, TRAIT_PACIFISM))
                 {
-                    crossing_mob.visible_message(span_notice(Dm.text("[] carefully steps over [].", crossing_mob, parent_as_living)), span_notice(Dm.text("You carefully step over [] to avoid hurting it.", parent_as_living)));
+                    crossing_mob.visible_message(span_notice(I18n.T(Tx.carefully_steps_over, crossing_mob, parent_as_living)), span_notice(I18n.T(Tx.you_carefully_step_over_to_avoid_hurting, parent_as_living)));
                     return;
                 }
                 if (should_squash)
                 {
-                    crossing_mob.visible_message(span_notice(Dm.text("[] squashed [].", crossing_mob, parent_as_living)), span_notice(Dm.text("You squashed [].", parent_as_living)));
+                    crossing_mob.visible_message(span_notice(I18n.T(Tx.squashed, crossing_mob, parent_as_living)), span_notice(I18n.T(Tx.you_squashed, parent_as_living)));
                     Squish(parent_as_living);
                 }
                 else
-                    parent_as_living.visible_message(span_notice(Dm.text("[] avoids getting crushed.", parent_as_living)));
+                    parent_as_living.visible_message(span_notice(I18n.T(Tx.avoids_getting_crushed, parent_as_living)));
             }
         }
         else if (isstructure(crossing_movable))
         {
             if (should_squash)
             {
-                crossing_movable.visible_message(span_notice(Dm.text("[] is crushed under [].", parent_as_living, crossing_movable)));
+                crossing_movable.visible_message(span_notice(I18n.T(Tx.is_crushed_under, parent_as_living, crossing_movable)));
                 Squish(parent_as_living);
             }
             else
-                parent_as_living.visible_message(span_notice(Dm.text("[] avoids getting crushed.", parent_as_living)));
+                parent_as_living.visible_message(span_notice(I18n.T(Tx.avoids_getting_crushed, parent_as_living)));
         }
     }
 

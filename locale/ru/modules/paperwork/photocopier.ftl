@@ -15,9 +15,9 @@ payment-system-shorted = платёжную систему замкнуло
 # machine draft
 an-error-message-flashes-across-s-screen = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Картридж с тонером не найден. Прерывание."
 # machine draft
-an-error-message-flashes-across-s-screen-2 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно тонера для выполнения операции."
+an-error-message-flashes-across-s-screen-2 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно тонера для выполнения { $a2 }операции."
 # machine draft
-an-error-message-flashes-across-s-screen-3 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно бумаги для выполнения операции."
+an-error-message-flashes-across-s-screen-3 = На экране { CASE($a1, "gen") } мелькает сообщение об ошибке: "Недостаточно бумаги для выполнения { $a2 }операции."
 # machine draft
 an-error-message-flashes-across-s-screen-4 = На экране { CASE($a1, "gen") } мигает сообщение об ошибке.
 # machine draft
@@ -93,3 +93,5 @@ is-shoved-out-of-the-way-by = { CAPITALIZE(CASE($a1, "nom")) } оттолкну�
 the-ink-level-gauge-on-the-side = Индикатор уровня чернил сбоку показывает { $a1 }%
 # machine draft
 no-images-saved = нет сохранённых изображений!
+# machine draft
+full = полной{" "}

@@ -216,7 +216,7 @@ public partial class obj_structure_beebox : obj_structure
         }
         else
         {
-            object option = await tgui_alert(user, "Which piece do you wish to remove?", "Apiary Adjustment", Dm.list("Honey Frame", "Queen Bee"));
+            object option = await tgui_alert(user, I18n.T(Tx.which_piece_do_you_wish_to_remove), I18n.T(Tx.apiary_adjustment), Dm.list("Honey Frame", "Queen Bee"));
             if (!Dm.truthy(option) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
                 return dot;
             switch (option as string)

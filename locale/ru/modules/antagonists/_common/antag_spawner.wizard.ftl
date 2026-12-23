@@ -10,3 +10,5 @@ unable-to-reach-your-apprentice-you-can = Не удаётся связаться
 you-should-probably-wait-until-you-reach = Вам, пожалуй, стоит подождать, пока вы не доберётесь до станции.
 # machine draft
 the-bottles-contents-usually-pop-and-boi = Содержимое бутылки обычно постоянно пузырится и кипит, но сейчас оно жутко неподвижно и спокойно. Возможно, стоит попробовать позже.
+# machine draft
+wizard-apprentice = ученик мага

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_anomalies_anomalies_pyroclastic;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_effect_anomaly_pyro : obj_effect_anomaly
     {
         already_polling = TRUE;
         chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: ROLE_SENTIENCE, poll_time: poll_time, checked_target: this,
-            ignore_category: POLL_IGNORE_PYROSLIME, alert_pic: this, role_name_text: "pyroclastic anomaly slime") as mob;
+            ignore_category: POLL_IGNORE_PYROSLIME, alert_pic: this, role_name_text: I18n.T(Tx.pyroclastic_anomaly_slime)) as mob;
     }
 
     // tg: code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:45

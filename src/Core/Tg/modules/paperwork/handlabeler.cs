@@ -358,7 +358,7 @@ public partial class obj_item_label : obj_item
     // tg: code/modules/paperwork/handlabeler.dm:318
     public virtual void apply_label()
     {
-        sticking_to.name += Dm.text(" ([])", label_name);
+        sticking_to.name = I18n.Kept(Tx.name_label, sticking_to.name, I18n.Verbatim(Dm.text("[]", label_name)));
         ADD_TRAIT(sticking_to, TRAIT_HAS_LABEL, REF(this));
     }
 
@@ -366,8 +366,8 @@ public partial class obj_item_label : obj_item
     // tg: code/modules/paperwork/handlabeler.dm:323
     public virtual void remove_label()
     {
-        sticking_to.name = replacetext(sticking_to.name, Dm.text("([])", label_name), "") as string; // Remove the label text from the parent's name, wherever it's located.
-        sticking_to.name = trim(sticking_to.name) as string; // Shave off any white space from the beginning or end of the parent's name.
+        // Remove the label text from the parent's name, wherever it's located, and shave off any white space from its beginning or end.
+        sticking_to.name = I18n.LeftOf(sticking_to.name, trim(replacetext(sticking_to.name, Dm.text("([])", label_name), "") as string) as string);
         REMOVE_TRAIT(sticking_to, TRAIT_HAS_LABEL, REF(this));
     }
 

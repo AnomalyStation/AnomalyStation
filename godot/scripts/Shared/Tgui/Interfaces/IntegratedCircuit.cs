@@ -573,7 +573,7 @@ public static class IntegratedCircuit
             if (!tabs.Contains(category))
                 tabs.Add(category);
             if (currentSearch != "")
-                return val.Str("name").Contains(currentSearch, System.StringComparison.OrdinalIgnoreCase);
+                return Loc.Matches(currentSearch, val.Str("name"));
             return selectedTab == Tx.all.Text || selectedTab == category;
         }).ToList();
         int trueLength = shownComponents.Count;

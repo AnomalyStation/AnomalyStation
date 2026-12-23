@@ -33,7 +33,7 @@ remove-item-first = уберите предмет!
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
 no-fuel = нет топлива!
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
-is-stuck-in-your-hand = { $a1 } застревает на руке!
+is-stuck-in-your-hand = { CAPITALIZE($a1) } застревает на руке!
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
 you-put-the-on = Вы положили { CASE($a1, "acc") } на { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/items/rcd/RPLD.dm

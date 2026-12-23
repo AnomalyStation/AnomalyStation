@@ -1,1 +1,17 @@
 no-active-ais-with-minds = No active AIs with minds.
+assassinate-the = Assassinate { $a1 }, the { $a2 }.
+free-objective = Free objective.
+assassinate-or-exile-the = Assassinate or exile { $a1 }, the { $a2 }.
+prevent-the-from-escaping-alive = Prevent { $a1 }, the { $a2 }, from escaping alive.
+steal-the-brain-of-the = Steal the brain of { $a1 }, the { $a2 }.
+protect-the = Protect { $a1 }, the { $a2 }.
+ensure-that-the-escapes-alive-and-out = Ensure that { $a1 }, the { $a2 } escapes alive and out of custody.
+ensure-that-the-is-delivered-to-nanotras = Ensure that { $a1 }, the { $a2 } is delivered to Nanotrasen alive and in custody.
+escape-on-the-shuttle-or-an-escape = Escape on the shuttle or an escape pod with the identity of { $a1 }, the { $a2 }
+while-wearing-their-identification-card = { $a1 } while wearing their identification card
+escape-on-the-shuttle-or-an-escape-2 = Escape on the shuttle or an escape pod alive and without being in custody.
+steal = Steal { $a1 }.
+capture-lifeform-with-an-energy-net-live = Capture { $a1 } lifeform\s with an energy net. Live, rare specimens are worth more.
+protect-at-all-costs = Protect \the { $a1 } at all costs.
+extract-compatible-genome = Extract { $a1 } compatible genome\s.
+destroy-the-experimental-ai = Destroy { $a1 }, the experimental AI.

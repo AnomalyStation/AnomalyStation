@@ -20,3 +20,5 @@ emergency-shuttle-arrival = Прибытие эвакуационного шат
 emergency-shuttle-uplink-alert = Система оповещения эвакуационного шаттла
 # machine draft
 has-docked-with-the-station-you-have = { CAPITALIZE(CASE($a1, "nom")) }: стыковка со станцией завершена. Время на посадку: { $a2 }.
+# machine draft
+you-feel-reality-distort-for-a-moment = Вы чувствуете, как реальность на мгновение искажается...

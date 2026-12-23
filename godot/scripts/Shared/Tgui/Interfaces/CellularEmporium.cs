@@ -49,7 +49,7 @@ public static class CellularEmporium
 
         // tg: CellularEmporium.tsx:73  filteredItems: the search over name, desc and helptext, else the category; by name
         List<Ability> filteredItems = (searchText.Length > 0
-                ? abilities.Where(item => string.Join(" ", item.Name, item.Desc, item.Helptext).Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                ? abilities.Where(item => Loc.Matches(searchText, item.Name, item.Desc, item.Helptext))
                 : abilities.Where(item => item.Category == selectedCategory))
             .OrderBy(a => a.Name, StringComparer.CurrentCulture).ToList();
 

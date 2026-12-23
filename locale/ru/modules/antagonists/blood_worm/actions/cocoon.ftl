@@ -56,3 +56,9 @@ there-are-only-candidates-for-hatchlings = Кандидатов на личин�
 the-blood-worm-cocoon-you-rolled-a = Кокон кровяного червя, в котором вам досталась роль личинки, отменён. Увы.
 # machine draft
 it-can-be-broken-to-prevent-the-3 = Его можно разбить, чтобы не дать кровяному червю размножиться, но выглядит он чрезвычайно прочным.
+# machine draft
+mature = Взросление
+# machine draft
+reproduce = Размножение
+# machine draft
+ghost-shortage = Нехватка призраков

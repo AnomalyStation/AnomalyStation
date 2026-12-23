@@ -22,3 +22,7 @@ pads-have-open-panels = У площадок открыты панели!
 detects-no-mecha-on-the-pad = { CAPITALIZE(CASE($a1, "nom")) } не обнаруживает мехов на площадке!
 # machine draft
 the-target-pad-does-not-allow-lifeforms = Целевая площадка не пропускает живые организмы!
+# machine draft
+are-you-sure = Вы уверены?
+# machine draft
+unlink-orbital-pad = Отвязать орбитальную платформу

@@ -1,3 +1,14 @@
 medibot = \improper Medibot
 a-little-medical-robot-he-looks-somewhat = A little medical robot. He looks somewhat underwhelmed.
 reagent-synthesis-circuits-shorted = reagent synthesis circuits shorted
+buzzes-oddly = { $a1 } buzzes oddly!
+psych-alert-crewmember-recorded-displayi = PSYCH ALERT: Crewmember { $a1 } recorded displaying antisocial tendencies torturing bots in { $a2 }. Please schedule psych evaluation.
+is-healthy-your-programming-prevents-you = { $a1 } is healthy! Your programming prevents you from tending the wounds of anyone with less than { $a2 } { $a3 } damage.
+is-trying-to-tend-the-wounds-of = { $a1 } is trying to tend the wounds of { $a2 }
+is-trying-to-tend-your-wounds = { $a1 } is trying to tend your wounds!
+tends-the-wounds-of = { $a1 } tends the wounds of { $a2 }!
+tends-your-wounds = { $a1 } tends your wounds!
+places-tools-back-into = { $a1 } places { $a2 } tools back into { $a3 }.
+is-now-healthy = { $a1 } is now healthy!
+new-knowledge-found-surgical-efficacy-im = New knowledge found! Surgical efficacy improved to { $a1 }%!
+error-surgical-efficacy-decreased-to = Error! Surgical efficacy decreased to { $a1 }%!

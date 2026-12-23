@@ -47,7 +47,7 @@ already-has-attached-to-it = К { CASE($a1, "dat") } уже прикреплен
 # machine draft
 doesnt-have-an-igniter-to-connect-to = У { CASE($a1, "gen") } нет воспламенителя, к которому можно подключить { CASE($a2, "acc") }!
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # machine draft
 you-attach-underneath-s-lid = Вы прикрепляете { CASE($a1, "acc") } под крышку { CASE($a2, "gen") }.
 # machine draft
@@ -136,3 +136,7 @@ detach-assembly = Отсоединить сборку
 attach-assembly = Присоединить сборку
 # machine draft
 attach-cell = Подключить батарею
+# machine draft
+you-add-to = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
+# machine draft
+s-contents-spill-all-over-you = Содержимое { CASE($a1, "gen") } выплёскивается на вас!

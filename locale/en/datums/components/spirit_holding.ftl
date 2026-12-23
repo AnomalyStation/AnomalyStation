@@ -19,3 +19,4 @@ you-were-exorcised = You were exorcised!
 exorcises = { $a1 } exorcises { $a2 }!
 you-successfully-exorcise = You successfully exorcise { $a1 }!
 you-were-destroyed = You were destroyed!
+possessed-blade = possessed blade

@@ -3,7 +3,7 @@ operate-on-a-deceased-slime = оперирование умершего слай
 # BandaStation: code/modules/surgery/operations/operation_core.dm
 you-begin-to-extract-s-core = Вы начинаете извлекать ядро из { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_core.dm
-begins-to-extract-s-core = { $a1 } начинает извлекать ядро из { CASE($a2, "gen") }.
+begins-to-extract-s-core = { CAPITALIZE($a1) } начинает извлекать ядро из { CASE($a2, "gen") }.
 # machine draft
 you-successfully-extract-core-from = Вы успешно извлекаете из { CASE($a3, "gen") } { $a1 } { $a1 ->
         [one] ядро

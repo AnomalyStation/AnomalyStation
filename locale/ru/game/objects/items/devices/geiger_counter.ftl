@@ -20,11 +20,11 @@ on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
 off = выключается
 # BandaStation: code/modules/clothing/belts/polymorph_belt.dm
-scans-with = { $a1 } просканировал { $a2 } через { $a3 }.
+scans-with = { CAPITALIZE($a1) } просканировал { $a2 } через { $a3 }.
 # machine draft
 you-scan-s-radiation-levels-with = Вы сканируете уровень радиации { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }...
 # machine draft
-is-free-of-radioactive-contamination = { $a1 } { $a2 ->
+is-free-of-radioactive-contamination = { CAPITALIZE($a1) } { $a2 ->
          [Subject] Субъект свободен
         *[Target] Цель свободна
     } от радиоактивного заражения.

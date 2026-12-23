@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_dog_dog_bt;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_bt_node_ai_behavior_basic_melee_attack_dog : datum_bt
             return;
         Waiting.Detach(living_pawn.do_attack_animation(target, ATTACK_EFFECT_DISARM));
         playsound(target, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE, -1);
-        target.visible_message(span_danger(Dm.text("[] paws ineffectually at []!", living_pawn, target)), span_danger(Dm.text("[] paws ineffectually at you!", living_pawn)));
+        target.visible_message(span_danger(I18n.T(Tx.paws_ineffectually_at, living_pawn, target)), span_danger(I18n.T(Tx.paws_ineffectually_at_you, living_pawn)));
     }
 }
 
@@ -83,12 +84,12 @@ public partial class datum_bt_node_ai_behavior_find_hated_dog_target : datum_bt_
                 continue;
             if (dog.buckled != null)
             {
-                dog.audible_message(span_notice(Dm.text("[] growls at [], yet [] [] much too comfy to move.", dog, iter_living, dog.p_they(), dog.p_are())), hearing_distance: COMBAT_MESSAGE_RANGE);
+                dog.audible_message(span_notice(I18n.T(Tx.growls_at_yet_much_too_comfy_to, dog, iter_living, dog.p_they(), dog.p_are())), hearing_distance: COMBAT_MESSAGE_RANGE);
                 continue;
             }
             if (strategy == null || !Dm.truthy(Waiting.NoSleep(strategy.is_valid_target(dog, iter_living))))
                 continue;
-            dog.audible_message(span_warning(Dm.text("[] growls at [], seemingly annoyed by [] presence.", dog, iter_living, iter_living.p_their())), hearing_distance: COMBAT_MESSAGE_RANGE);
+            dog.audible_message(span_warning(I18n.T(Tx.growls_at_seemingly_annoyed_by_presence, dog, iter_living, iter_living.p_their())), hearing_distance: COMBAT_MESSAGE_RANGE);
             controller.set_blackboard_key(target_key, iter_living);
             controller.set_blackboard_key(BB_DOG_HARASS_HARM, FALSE);
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
@@ -113,7 +114,7 @@ public partial class datum_bt_node_ai_behavior_idle_dog : datum_bt_node_ai_behav
 
         obj_item carry_item = controller.blackboard[BB_SIMPLE_CARRY_ITEM] as obj_item;
         if (carry_item != null && SPT_PROB(5, seconds_per_tick))
-            living_pawn.visible_message(span_notice(Dm.text("[] gently teethes on \\the [] in [] mouth.", living_pawn, carry_item, living_pawn.p_their())), vision_distance: COMBAT_MESSAGE_RANGE);
+            living_pawn.visible_message(span_notice(I18n.T(Tx.gently_teethes_on_in_mouth, living_pawn, carry_item, living_pawn.p_their())), vision_distance: COMBAT_MESSAGE_RANGE);
 
         float move_chance = Dm.truthy(controller.blackboard[BB_DOG_IS_SLOW]) ? 2.5f : 5;
         if (isturf(living_pawn.loc) && living_pawn.pulledby == null)
@@ -125,7 +126,7 @@ public partial class datum_bt_node_ai_behavior_idle_dog : datum_bt_node_ai_behav
             }
             else if (SPT_PROB(2, seconds_per_tick))
             {
-                living_pawn.manual_emote(pick("dances around.", Dm.text("chases [] tail!", living_pawn.p_their())));
+                living_pawn.manual_emote(pick(I18n.T(Tx.dances_around), I18n.T(Tx.chases_tail, living_pawn.p_their())));
                 Waiting.NoSleep(living_pawn.AddComponent(typeof(datum_component_spinny)));
             }
         }

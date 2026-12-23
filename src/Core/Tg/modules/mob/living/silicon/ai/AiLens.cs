@@ -65,7 +65,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         foreach (object tag in Dm.each(list))
             if (list[tag] is obj_machinery_camera camera && Dm.truthy(camera.can_use()))
                 usable.Add(tag);
-        object choice = await tgui_input_list(this, "Choose a camera lens", "Camera-only view", usable);
+        object choice = await tgui_input_list(this, I18n.T(Tx.choose_a_camera_lens), I18n.T(Tx.camera_only_view), usable);
         if (choice != null && _lens == null && list[choice] is obj_machinery_camera chosen)
             await StartLens(chosen);
     }

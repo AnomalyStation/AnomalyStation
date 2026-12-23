@@ -143,7 +143,7 @@ public partial class obj_effect_anomaly_ectoplasm : obj_effect_anomaly
 
             Dm.@new<obj_structure_ghost_portal>(get_turf(this), candidate_list);
 
-            priority_announce("Anomaly has reached critical mass. Ectoplasmic outburst detected.", "Anomaly Alert");
+            priority_announce(I18n.T(Tx.anomaly_has_reached_critical_mass_ectopl), I18n.T(Tx.anomaly_alert));
         }
     }
 
@@ -250,7 +250,7 @@ public partial class obj_structure_ghost_portal : obj_structure
             Dm.append(ref candidate_list, GLOB.dead_player_list);
         }
 
-        var candidates = await SSpolling.poll_candidates(I18n.T(Tx.would_you_like_to_participate_in_a), check_jobban: ROLE_SENTIENCE, poll_time: 10 * SECONDS, group: candidate_list, alert_pic: this, role_name_text: "ghost swarm") as DmList;
+        var candidates = await SSpolling.poll_candidates(I18n.T(Tx.would_you_like_to_participate_in_a), check_jobban: ROLE_SENTIENCE, poll_time: 10 * SECONDS, group: candidate_list, alert_pic: this, role_name_text: I18n.T(Tx.ghost_swarm)) as DmList;
         foreach (mob_dead_observer candidate_ghost in Dm.each_cast<mob_dead_observer>(candidates))
         {
             var new_ghost = Dm.@new<mob_living_basic_ghost_swarm>(get_turf(this));

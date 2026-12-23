@@ -172,8 +172,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         object message = await tgui_input_text(
             this,
-            "WARNING: Misuse of this verb can result in you being job banned. More help is available in 'Announcement Help'",
-            "Announcement",
+            I18n.T(Tx.warning_misuse_of_this_verb_can_result),
+            I18n.T(Tx.announcement),
             last_announcement,
             max_length: MAX_MESSAGE_LEN
         );

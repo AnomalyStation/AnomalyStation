@@ -202,7 +202,7 @@ public partial class obj_item_hot_potato : obj_item
             notify_ghosts(
                 I18n.T(Tx.has_primed_a_hot_potato, user.real_name),
                 source: this,
-                header: "Hot Hot Hot!"
+                header: I18n.T(Tx.hot_hot_hot)
             );
         }
         return null;

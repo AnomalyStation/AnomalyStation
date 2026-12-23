@@ -26,3 +26,11 @@ you-exit-your-previous-host = Вы покидаете { CASE($a1, "acc") }, св
 you-hear-organic-matter-ripping-and-tear = Вы слышите, как рвется и разрывается органическая масса!
 # machine draft
 wriggles-out-of = { CAPITALIZE(CASE($a1, "nom")) } выкручивается из { CASE($a2, "gen") }!
+# machine draft
+alien-larva = личинка чужого
+    .gen = личинки чужого
+    .dat = личинке чужого
+    .acc = личинку чужого
+    .ins = личинкой чужого
+    .pre = личинке чужого
+    .gender = female

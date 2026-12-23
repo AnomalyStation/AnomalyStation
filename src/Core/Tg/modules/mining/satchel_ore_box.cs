@@ -89,7 +89,7 @@ public partial class obj_structure_ore_box : obj_structure
         {
             user.visible_message(span_notice(I18n.T(Tx.pries_apart, user, this)),
                 span_notice(I18n.T(Tx.you_pry_apart, this)),
-                span_hear("You hear splitting wood."));
+                span_hear(I18n.T(Tx.you_hear_splitting_wood)));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
         }

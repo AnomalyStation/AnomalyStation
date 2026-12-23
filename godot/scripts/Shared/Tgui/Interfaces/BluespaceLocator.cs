@@ -45,7 +45,7 @@ public static class BluespaceLocator
 
         string searchQuery = c.UseState("searchQuery", "");
         string selectedName = c.UseState<string>("selectedImplantName", trackimplants[0].Str("name"));
-        List<UiValue> filtered = trackimplants.Where(i => i.Str("name").Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
+        List<UiValue> filtered = trackimplants.Where(i => Loc.Matches(searchQuery, i.Str("name"))).ToList();
         // tg: the effect that keeps the selection among the filtered ones
         UiValue selected = filtered.FirstOrDefault(i => i.Str("name") == selectedName) ?? filtered.FirstOrDefault();
 

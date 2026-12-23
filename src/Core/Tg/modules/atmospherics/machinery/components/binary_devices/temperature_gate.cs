@@ -196,7 +196,7 @@ public partial class obj_machinery_atmospherics_components_binary_temperature_ga
         object dot = base.can_unwrench__proc(user);
         if (Dm.truthy(dot) && Dm.truthy(on) && Dm.truthy(is_operational))
         {
-            to_chat(user, span_warning(Dm.text("You cannot unwrench [], turn it off first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_unwrench_turn_it_off_first, this)));
             return FALSE;
         }
         return dot;
@@ -210,9 +210,9 @@ public partial class obj_machinery_atmospherics_components_binary_temperature_ga
         {
             inverted = Dm.truthy(inverted) ? FALSE : TRUE;
             if (Dm.truthy(inverted))
-                to_chat(user, span_notice(Dm.text("You set the []'s sensors to release gases when the temperature is higher than the setted one.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_set_the_s_sensors_to_release, this)));
             else
-                to_chat(user, span_notice(Dm.text("You set the []'s sensors to the default settings.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_set_the_s_sensors_to_the, this)));
         }
         _ = dot;
         return TRUE;

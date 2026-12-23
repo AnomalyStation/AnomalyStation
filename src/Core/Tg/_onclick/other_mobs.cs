@@ -79,7 +79,7 @@ public partial class mob_living_carbon : mob_living
                 return FALSE;
             }
 
-            to_chat(this, span_notice("You look at your arm and sigh."));
+            to_chat(this, span_notice(I18n.T(Tx.you_look_at_your_arm_and_sigh)));
             return FALSE;
         }
 

@@ -43,3 +43,4 @@ this-factory-blob-is-already-sustaining = This factory blob is already sustainin
 this-factory-blob-is-too-damaged-to = This factory blob is too damaged to sustain a blobbernaut.
 you-attempt-to-produce-a-blobbernaut = You attempt to produce a blobbernaut.
 you-could-not-conjure-a-sentience-for = You could not conjure a sentience for your blobbernaut. Your points have been refunded. Try again later.
+blobbernaut = blobbernaut

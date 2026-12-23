@@ -40,3 +40,4 @@ is-inhaling-it-looks-like-trying-to = { $a1 } is inhaling { $a2 }! It looks like
 s-punishment = { $a1 }'s punishment
 a-prison-for-those-who-lost-s = A prison for those who lost { $a1 }'s game.
 text = { $a1 }: { $a2 }
+a-shade = a shade

@@ -57,7 +57,7 @@ public partial class obj_machinery_camera : obj_machinery
         if (camera_construction_state == CAMERA_STATE_WIRED)
         {
             tool.play_tool_sound(this);
-            object input = await tgui_input_text(user, "Which networks would you like to connect this camera to? Separate networks with a comma. No Spaces!\nFor example: SS13,Security,Secret", "Set Network", "SS13", max_length: MAX_NAME_LEN);
+            object input = await tgui_input_text(user, I18n.T(Tx.which_networks_would_you_like_to_connect), I18n.T(Tx.set_network), "SS13", max_length: MAX_NAME_LEN);
             if (input == null)
                 return ITEM_INTERACT_BLOCKING;
             DmList tempnetwork = splittext(input, ",") as DmList;
@@ -136,7 +136,7 @@ public partial class obj_machinery_camera : obj_machinery
             Dm.append(ref droppable_parts, proximity_monitor);
         if (!Dm.truthy(length(droppable_parts)))
             return ITEM_INTERACT_BLOCKING;
-        object choice = await tgui_input_list(user, "Select a part to remove", "Part Removal", sort_names(droppable_parts) as DmList);
+        object choice = await tgui_input_list(user, I18n.T(Tx.select_a_part_to_remove), I18n.T(Tx.part_removal), sort_names(droppable_parts) as DmList);
         if (choice == null)
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))

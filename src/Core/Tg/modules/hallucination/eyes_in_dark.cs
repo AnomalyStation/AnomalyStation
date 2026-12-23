@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_eyes_in_dark;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class datum_hallucination_eyes_in_dark : datum_hallucination
             return FALSE;
 
         if (prob(5))
-            to_chat(hallucinator, span_warning("You feel like you're being watched..."));
+            to_chat(hallucinator, span_warning(I18n.T(Tx.you_feel_like_youre_being_watched)));
 
         turf selected = pick(valid) as turf;
         feedback_details += Dm.text("Eye coords: [], [], []", selected.x, selected.y, selected.z);

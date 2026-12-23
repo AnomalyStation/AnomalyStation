@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_others_pod;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class datum_storage_pod : datum_storage
     {
         if (Dm.truthy(locked) && isliving(to_show)) //Observers get to see anyway
         {
-            to_chat(to_show, span_warning("The storage unit will only unlock during a Red or Delta security alert."));
+            to_chat(to_show, span_warning(I18n.T(Tx.the_storage_unit_will_only_unlock_during)));
             return FALSE;
         }
         return await base.open_storage(to_show);

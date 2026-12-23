@@ -176,7 +176,7 @@ public partial class obj_item_seeds_replicapod : obj_item_seeds
             // Prevent accidental harvesting. Make sure the user REALLY wants to do this if there's a chance of this coming from a living creature.
             if (user.client != null && (mind != null || Dm.truthy(ckey)))
             {
-                object choice = await tgui_alert(user, "The pod is currently devoid of soul. There is a possibility that a soul could claim this creature, or you could harvest it for seeds.", "Harvest Seeds?", Dm.list("Harvest Seeds", "Cancel"));
+                object choice = await tgui_alert(user, I18n.T(Tx.the_pod_is_currently_devoid_of_soul), I18n.T(Tx.harvest_seeds), Dm.list("Harvest Seeds", "Cancel"));
                 if (!Dm.eq(choice, "Harvest Seeds"))
                     return result;
             }
@@ -185,14 +185,14 @@ public partial class obj_item_seeds_replicapod : obj_item_seeds
             // parent.update_tray() qdels this seed.
             if (QDELETED(this))
             {
-                to_chat(user, text: "This pod has already had its seeds harvested!", type: MESSAGE_TYPE_INFO);
+                to_chat(user, text: I18n.T(Tx.this_pod_has_already_had_its_seeds), type: MESSAGE_TYPE_INFO);
                 return result;
             }
 
             // Make sure they can still interact with the parent hydroponics tray.
             if (!Dm.truthy(await user.can_perform_action(parent)))
             {
-                to_chat(user, text: Dm.text("You are no longer able to harvest the seeds from []!", parent), type: MESSAGE_TYPE_INFO);
+                to_chat(user, text: I18n.T(Tx.you_are_no_longer_able_to_harvest, parent), type: MESSAGE_TYPE_INFO);
                 return result;
             }
 

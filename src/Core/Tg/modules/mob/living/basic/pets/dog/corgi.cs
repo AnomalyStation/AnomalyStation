@@ -144,25 +144,25 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
 
         if (Dm.truthy(shaved))
         {
-            to_chat(user, span_warning(Dm.text("You can't shave this corgi, [] [] already been shaved!", p_they(), p_have())));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_shave_this_corgi_already_been, p_they(), p_have())));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(can_be_shaved))
         {
-            to_chat(user, span_warning(Dm.text("You can't shave this corgi, [] []n't have a fur coat!", p_they(), p_do())));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_shave_this_corgi_nt_have, p_they(), p_do())));
             return ITEM_INTERACT_BLOCKING;
         }
 
         user.visible_message(
-            span_notice(Dm.text("[] starts to shave [] using \\the [].", user, this, tool)),
-            span_notice(Dm.text("You start to shave [] using \\the []...", this, tool)),
-            span_hear("You hear electric buzzing."));
+            span_notice(I18n.T(Tx.starts_to_shave_using, user, this, tool)),
+            span_notice(I18n.T(Tx.you_start_to_shave_using, this, tool)),
+            span_hear(I18n.T(Tx.you_hear_electric_buzzing)));
 
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
-        user.visible_message(span_notice(Dm.text("[] shaves []'s hair using \\the [].", user, this, tool)));
+        user.visible_message(span_notice(I18n.T(Tx.shaves_s_hair_using, user, this, tool)));
         playsound(get_turf(this), Dm.resource("sound/items/hair-clippers.ogg"), 20, TRUE);
         shaved = TRUE;
         icon_living = Dm.text("[]_shaved", icon_living);
@@ -298,7 +298,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
         {
             if (user != null)
             {
-                user.visible_message(span_notice(Dm.text("[] pets [].", user, this)), span_notice(Dm.text("You rest your hand on []'s head for a moment.", this)));
+                user.visible_message(span_notice(I18n.T(Tx.pets, user, this)), span_notice(I18n.T(Tx.you_rest_your_hand_on_s_head, this)));
                 if (Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
                     return null;
                 await user.add_mood_event(REF(this), typeof(datum_mood_event_pet_animal), this);
@@ -308,14 +308,14 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
 
         if (user != null && !Dm.truthy(await user.temporarilyRemoveItemFromInventory(item_to_add)))
         {
-            to_chat(user, span_warning(Dm.text("\\The [] is stuck to your hand, you cannot put it on []'s head!", item_to_add, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, item_to_add, this)));
             return FALSE;
         }
 
         //Various hats and items (worn on his head) change Ian's behaviour. His attributes are reset when a hat is removed.
         if (!ispath(item_to_add.dog_fashion, typeof(datum_dog_fashion_head)))
         {
-            to_chat(user, span_warning(Dm.text("You set [] on []'s head, but it falls off!", item_to_add, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_set_on_s_head_but_it, item_to_add, this)));
             await item_to_add.forceMove(drop_location() as atom);
             if (prob(25))
                 await step_rand(item_to_add);
@@ -326,12 +326,12 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
         if (user != null)
         {
             if (IS_DEAD_OR_FAKING(this))
-                to_chat(user, span_notice(Dm.text("There is merely a dull, lifeless look in []'s eyes as you put \\the [] on [].", real_name, item_to_add, p_them())));
+                to_chat(user, span_notice(I18n.T(Tx.there_is_merely_a_dull_lifeless_look, real_name, item_to_add, p_them())));
             else
                 user.visible_message(
-                    span_notice(Dm.text("[] puts [] on []'s head. [] looks at [] and barks once.", user, item_to_add, real_name, this, user)),
-                    span_notice(Dm.text("You put [] on []'s head. [] gives you a peculiar look, then wags [] tail once and barks.", item_to_add, real_name, this, p_their())),
-                    span_hear("You hear a friendly-sounding bark."));
+                    span_notice(I18n.T(Tx.puts_on_s_head_looks_at_and, user, item_to_add, real_name, this, user)),
+                    span_notice(I18n.T(Tx.you_put_on_s_head_gives_you, item_to_add, real_name, this, p_their())),
+                    span_hear(I18n.T(Tx.you_hear_a_friendly_sounding_bark)));
         }
 
         await item_to_add.forceMove(this);
@@ -386,7 +386,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
     // tg: code/modules/mob/living/basic/pets/dog/corgi.dm:301
     public virtual void bork()
     {
-        object emote = pick("barks!", "woofs!", "yaps.", "pants.");
+        object emote = pick(I18n.T(Tx.barks), I18n.T(Tx.woofs), I18n.T(Tx.yaps), I18n.T(Tx.pants));
         manual_emote(emote);
     }
 
@@ -418,7 +418,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
             inventory_head = null;
         }
         await place_on_head(pick(possible_headwear) as obj_item);
-        visible_message(span_notice(Dm.text("[] puts [] on [] own head, somehow.", this, inventory_head, p_their())));
+        visible_message(span_notice(I18n.T(Tx.puts_on_own_head_somehow, this, inventory_head, p_their())));
     }
 
     ///Deadchat plays command that drops the current hat off Ian.
@@ -427,7 +427,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
     {
         if (inventory_head == null)
             return;
-        visible_message(span_notice(Dm.text("[] vigorously shakes [] head, dropping [] to the ground.", this, p_their(), inventory_head)));
+        visible_message(span_notice(I18n.T(Tx.vigorously_shakes_head_dropping_to_the_g, this, p_their(), inventory_head)));
         await inventory_head.forceMove(drop_location() as atom);
         inventory_head = null;
         update_corgi_fluff();
@@ -626,7 +626,7 @@ public partial class mob_living_basic_pet_dog_corgi_narsie : mob_living_basic_pe
     {
         if (!Dm.truthy(is_type_in_list(prey, edible_types)) || istype(prey, type))
             return;
-        visible_message(span_warning(Dm.text("Dark magic resonating from [] devours []!", this, prey)), "<span class='cult big bold'>DELICIOUS SOULS</span>");
+        visible_message(span_warning(I18n.T(Tx.dark_magic_resonating_from_devours, this, prey)), I18n.T(Tx.delicious_souls));
         playsound(this, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 75, TRUE);
         Dm.@new<obj_effect_temp_visual_cult_sac>(get_turf(prey));
         Waiting.Detach(narsie_act());
@@ -659,7 +659,7 @@ public partial class mob_living_basic_pet_dog_corgi_narsie : mob_living_basic_pe
     {
         if (stat == DEAD) //Nar'Sie loves her doggy
         {
-            visible_message(span_warning(Dm.text("[] arises again, revived by the dark magicks!", this)), span_cult_large("RISE"));
+            visible_message(span_warning(I18n.T(Tx.arises_again_revived_by_the_dark_magicks, this)), span_cult_large(I18n.T(Tx.rise)));
             await revive(ADMIN_HEAL_ALL); //also means that a dead Nars-Ian can consume a pet and revive
         }
         await adjust_brute_loss(-Dm.num(maxHealth));

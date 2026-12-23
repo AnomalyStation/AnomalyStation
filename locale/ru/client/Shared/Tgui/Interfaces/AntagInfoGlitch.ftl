@@ -13,7 +13,7 @@ organic-life-must-be-terminated = ОРГАНИЧЕСКАЯ ЖИЗНЬ ДОЛЖН
 # machine draft
 initialize = Initialize({ $a1 })
 # machine draft
-is-a-crime-your-mission-organic-intruder = { $a1 } — преступление. Ваша миссия: { $a2 } органических нарушителей ради целостности системы.
+is-a-crime-your-mission-organic-intruder = { CAPITALIZE($a1) } — преступление. Ваша миссия: { $a2 } органических нарушителей ради целостности системы.
 # machine draft
 const = const { $a1 } =
 # machine draft
@@ -31,4 +31,4 @@ ranged-weaponry-is-ballistic-defense-is = Дальнобойное оружие:
 # machine draft
 you-are-an-advanced-combat-unit-you = Вы — передовая боевая единица. Вас оснастили { $a1 }.
 # machine draft
-organic-life-at-any-cost = { $a1 } органическую жизнь любой ценой.
+organic-life-at-any-cost = { CAPITALIZE($a1) } органическую жизнь любой ценой.

@@ -473,12 +473,12 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
             case "activate":
                 if (QDELETED(beaker1))
                 {
-                    await say("Missing input beaker!");
+                    await say(I18n.T(Tx.missing_input_beaker));
                     return null;
                 }
                 if (QDELETED(beaker2))
                 {
-                    await say("Missing output beaker!");
+                    await say(I18n.T(Tx.missing_output_beaker));
                     return null;
                 }
 
@@ -487,7 +487,7 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
                 estimate_time();
                 if (delay_time <= 0)
                 {
-                    await say("No work to be done!");
+                    await say(I18n.T(Tx.no_work_to_be_done));
                     return null;
                 }
 

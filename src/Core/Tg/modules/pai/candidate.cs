@@ -94,7 +94,7 @@ public partial class datum_pai_candidate : datum
         {
             fdel(path);
             if (!Dm.truthy(silent))
-                await tgui_alert(user, "Your savefile was incompatible with this version and was deleted.");
+                await tgui_alert(user, I18n.T(Tx.your_savefile_was_incompatible_with_this));
             return FALSE;
         }
 

@@ -588,10 +588,10 @@ public partial class obj_item_organ : obj_item
         colored ??= TRUE;
         bool c = Dm.truthy(colored);
         if (Dm.num(scanpower) >= SCANPOWER_ADVANCED && Dm.truthy(Dm.bitand(organ_flags, ORGAN_HAZARDOUS)))
-            return conditional_tooltip(Dm.text("[]Harmful Foreign Body[]", c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T(Tx.remove_surgically), add_tooltips);
+            return conditional_tooltip(I18n.T(Tx.harmful_foreign_body, c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T(Tx.remove_surgically), add_tooltips);
 
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_EMP)))
-            return conditional_tooltip(Dm.text("[]EMP-Derived Failure[]", c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T(Tx.repair_or_replace_surgically), add_tooltips);
+            return conditional_tooltip(I18n.T(Tx.emp_derived_failure, c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T(Tx.repair_or_replace_surgically), add_tooltips);
 
         string tech_text = "";
         if (Dm.truthy(owner.has_reagent(typeof(datum_reagent_inverse_technetium))))

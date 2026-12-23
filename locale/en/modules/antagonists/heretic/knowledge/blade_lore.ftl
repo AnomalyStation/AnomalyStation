@@ -6,3 +6,4 @@ entered-duelist-stance = entered duelist stance
 effect-owner-throws-off-the-stun = %EFFECT_OWNER throws off the stun!
 you-throw-off-the-stun = You throw off the stun!
 effect-owner-theyre-standing-stalwartly = %EFFECT_OWNER_THEYRE standing stalwartly.
+and-ready-to-strike-out = {" "}and ready to strike out

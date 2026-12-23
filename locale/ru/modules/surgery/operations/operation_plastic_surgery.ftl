@@ -11,7 +11,7 @@ you-begin-to-alter-s-appearance = Вы начинаете менять внеш�
 # machine draft
 begins-to-alter-s-appearance = { CAPITALIZE(CASE($a1, "nom")) } начинает менять внешность { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
-begins-to-make-an-incision-in = { $a1 } начинает делать разрез на { CASE($a2, "gen") }.
+begins-to-make-an-incision-in = { CAPITALIZE($a1) } начинает делать разрез на { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_plastic_surgery.dm
 you-feel-a-slicing-pain-across-your = Вы чувствуете режущую боль по всему лицу!
 # machine draft

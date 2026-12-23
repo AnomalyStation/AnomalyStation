@@ -235,7 +235,7 @@ public partial class datum_objective_assassinate_obsessed : datum_objective_assa
     public override void update_explanation_text()
     {
         if (target?.current != null)
-            explanation_text = I18n.T(Tx.murder_the, target.name, Dm.truthy(target_role_type) ? english_list(target.get_special_roles() as DmList) : target.assigned_role.title);
+            explanation_text = I18n.Kept(Tx.murder_the, target.name, Dm.truthy(target_role_type) ? english_list(target.get_special_roles() as DmList) : target.assigned_role.title);
         else
         {
             message_admins(Dm.text("WARNING! [] obsessed objectives forged without an obsession!", ADMIN_LOOKUPFLW(owner)));
@@ -252,7 +252,7 @@ public partial class datum_objective_assassinate_jealous : datum_objective_assas
     public override void update_explanation_text()
     {
         if (target?.current != null && obsessed_target != null)
-            explanation_text = I18n.T(Tx.murder_s_coworker, target.name, obsessed_target);
+            explanation_text = I18n.Kept(Tx.murder_s_coworker, target.name, obsessed_target);
         else
         {
             explanation_text = I18n.T(Tx.free_objective);
@@ -298,7 +298,7 @@ public partial class datum_objective_spendtime : datum_objective //spend some ti
             timer = 5 * MINUTES + Dm.num(pick(-60 * SECONDS, 0));
 
         if (target?.current != null)
-            explanation_text = I18n.T(Tx.spend_around_while_theyre_alive, DisplayTimeText(timer), target.name);
+            explanation_text = I18n.Kept(Tx.spend_around_while_theyre_alive, DisplayTimeText(timer), target.name);
         else
         {
             explanation_text = I18n.T(Tx.free_objective);
@@ -323,7 +323,7 @@ public partial class datum_objective_hug : datum_objective//this objective isn't
             hugs_needed = rand(4, 6);
 
         if (target?.current != null)
-            explanation_text = I18n.T(Tx.hug_times_while_theyre_alive, target.name, hugs_needed);
+            explanation_text = I18n.Kept(Tx.hug_times_while_theyre_alive, target.name, hugs_needed);
 
         else
         {
@@ -346,7 +346,7 @@ public partial class datum_objective_polaroid : datum_objective //take a picture
     public override void update_explanation_text()
     {
         if (target?.current != null)
-            explanation_text = I18n.T(Tx.take_a_photo_of_while_theyre_alive, target.name);
+            explanation_text = I18n.Kept(Tx.take_a_photo_of_while_theyre_alive, target.name);
         else
         {
             explanation_text = I18n.T(Tx.free_objective);
@@ -373,7 +373,7 @@ public partial class datum_objective_steal_heirloom_thief : datum_objective_stea
     public override void update_explanation_text()
     {
         if (steal_target != null)
-            explanation_text = I18n.T(Tx.steal_s_family_heirloom_they_cherish, target, steal_target);
+            explanation_text = I18n.Kept(Tx.steal_s_family_heirloom_they_cherish, target, steal_target);
         else
         {
             explanation_text = I18n.T(Tx.free_objective);

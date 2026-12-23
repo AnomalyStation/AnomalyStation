@@ -44,7 +44,7 @@ carefully-pinch-a-nerve-in-s-neck = { CAPITALIZE(CASE($a1, "nom")) } аккур�
 # BandaStation: code/datums/martial/sleeping_carp.dm
 pinches-something-in-your-neck-and-you = { CAPITALIZE(CASE($a1, "nom")) } бьёт в какое-то место на вашей шее, выводя вас из сознания!
 # BandaStation: code/datums/martial/cqc.dm
-snaps-the-neck-of = { $a1 } сворачивает шею { CASE($a2, "dat") }!
+snaps-the-neck-of = { CAPITALIZE($a1) } сворачивает шею { CASE($a2, "dat") }!
 # BandaStation: code/datums/martial/sleeping_carp.dm
 your-neck-is-snapped-by = { CAPITALIZE(CASE($a1, "nom")) } свернул вашу шею!
 # BandaStation: code/datums/martial/cqc.dm
@@ -57,10 +57,10 @@ you-deflect = Вы отражаете { CASE($a1, "acc") }!
 carefully-dodges-s = { CAPITALIZE(CASE($a1, "nom")) } аккуратно уклоняется от { CASE($a3, "gen") } { CASE($a2, "gen") }!
 # BandaStation: code/datums/martial/sleeping_carp.dm
 you-take-great-care-to-remain-untouched = Вы прилагаете значительные усилия чтобы уклониться от { CASE($a2, "gen") } { CASE($a1, "gen") }!
-# BandaStation: code/datums/martial/sleeping_carp.dm
-cleanly-avoids-with-incredible-speed = { CAPITALIZE(CASE($a1, "nom")) } чисто уворачивается от { $a2 } с невероятной скоростью!
-# BandaStation: code/datums/martial/sleeping_carp.dm
-you-dodge = Вы уворачиваетесь от { $a1 }
+# machine draft
+cleanly-avoids-with-incredible-speed = { CAPITALIZE(CASE($a1, "nom")) } чисто уворачивается от { CASE($a2, "gen") } с невероятной скоростью!
+# machine draft
+you-dodge = Вы уворачиваетесь от { CASE($a1, "gen") }
 # BandaStation: code/datums/martial/sleeping_carp.dm
 you-club-yourself-over-the-head-with = Вы огреваете себя по голове { CASE($a1, "ins") }.
 # BandaStation: code/datums/martial/sleeping_carp.dm
@@ -90,7 +90,7 @@ you-with = Вы { $a1 ->
        *[slam] лупите
     } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }!
 # BandaStation: code/datums/martial/sleeping_carp.dm
-collapses = { $a1 } падает!
+collapses = { CAPITALIZE($a1) } падает!
 # BandaStation: code/datums/martial/sleeping_carp.dm
 your-legs-give-out = Ваши ноги подкашиваются!
 # BandaStation: code/datums/martial/sleeping_carp.dm
@@ -116,3 +116,11 @@ effortlessly-swats-aside-can-block-bulle = { CAPITALIZE(CASE($a1, "nom")) } бе
         [plural] умеют
        *[male] умеет
     } отбивать пули голыми руками!
+# machine draft
+s-grab = захват { CASE($a1, "gen") }
+    .gen = захвата { CASE($a1, "gen") }
+    .dat = захвату { CASE($a1, "gen") }
+    .acc = захват { CASE($a1, "gen") }
+    .ins = захватом { CASE($a1, "gen") }
+    .pre = захвате { CASE($a1, "gen") }
+    .gender = male

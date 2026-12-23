@@ -11,3 +11,4 @@ emits-a-low-hum = { $a1 } emits a low hum.
 begins-to-glow-and-vibrate-its-going = { $a1 } begins to glow and vibrate. It's going to blow!
 is-stuck-to-your-hand = \The { $a1 } is stuck to your hand!
 you-put-in-the-chamber = You put { $a1 } in the chamber.
+text = { $a1 } { $a2 }

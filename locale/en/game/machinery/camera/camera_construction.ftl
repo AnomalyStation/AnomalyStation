@@ -18,3 +18,7 @@ welding = { $a1 }welding...
 stopped-welding = stopped { $a1 }welding!
 welded = welded
 unwelded = unwelded
+which-networks-would-you-like-to-connect = Which networks would you like to connect this camera to? Separate networks with a comma. No Spaces!{"\u000A"}For example: SS13,Security,Secret
+set-network = Set Network
+select-a-part-to-remove = Select a part to remove
+part-removal = Part Removal

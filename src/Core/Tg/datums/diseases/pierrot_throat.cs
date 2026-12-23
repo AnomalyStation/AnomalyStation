@@ -41,7 +41,7 @@ public partial class datum_disease_pierrot_throat : datum_disease
         else if (stage == 4)
         {
             if (SPT_PROB(2.5f, seconds_per_tick))
-                await affected_mob.say(pick(Dm.list("HONK!", "Honk!", "Honk.", "Honk?", "Honk!!", "Honk?!", "Honk...")), forced: "pierrot's throat");
+                await affected_mob.say(pick(Dm.list(I18n.T(Tx.honk), I18n.T(Tx.honk_2), I18n.T(Tx.honk_3), I18n.T(Tx.honk_4), I18n.T(Tx.honk_5), I18n.T(Tx.honk_6), I18n.T(Tx.honk_7))), forced: "pierrot's throat");
         }
         return dot;
     }

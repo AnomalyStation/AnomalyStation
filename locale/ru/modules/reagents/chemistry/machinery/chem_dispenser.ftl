@@ -26,3 +26,17 @@ creates-and-dispenses-chemicals = Создаёт и раздаёт химиче�
 already-emagged = уже емагнут!
 # machine draft
 safeties-shorted-out = предохранители закорочены
+# machine draft
+clear = Очистить?
+# machine draft
+the-container-is-full = Ёмкость полна!
+# machine draft
+not-enough-energy-to-complete-operation = Недостаточно энергии для завершения операции!
+# machine draft
+clear-all-recipes = Очистить все рецепты?
+# machine draft
+what-do-you-want-to-name-this = Как назвать этот рецепт?
+# machine draft
+recipe-name = Название рецепта
+# machine draft
+already-exists-do-you-want-to-overwrite = «{ $a1 }» уже существует, перезаписать?

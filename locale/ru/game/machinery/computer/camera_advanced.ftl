@@ -12,3 +12,7 @@ you-move-downwards = Вы двигаетесь вниз.
 you-cant-move-downwards = Вы не можете двигаться вниз!
 # machine draft
 repackaging = переупаковка...
+# machine draft
+camera-to-view = Камера для просмотра
+# machine draft
+cameras = Камеры

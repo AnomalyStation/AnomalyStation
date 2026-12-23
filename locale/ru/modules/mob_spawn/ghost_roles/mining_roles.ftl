@@ -16,3 +16,5 @@ ash-walker-egg = яйцо пепельного ходока
     .gender = neuter
 # machine draft
 a-man-sized-yellow-egg-spawned-from = Жёлтое яйцо в человеческий рост, отложенное каким-то непостижимым существом. Внутри таится силуэт гуманоида.
+# machine draft
+ash-walker-egg-2 = Яйцо пепельного ходока

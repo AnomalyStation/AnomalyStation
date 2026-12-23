@@ -27,3 +27,11 @@ overlapping-detected = обнаружено наложение: { $a1 ->
     }!
 # machine draft
 destroy-duct = Разрушить трубу
+# machine draft
+select-a-layer = Выберите слой
+# machine draft
+layer = Слой
+# machine draft
+color = Цвет
+# machine draft
+select-a-color = Выберите цвет

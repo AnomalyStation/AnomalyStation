@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_chasm;
 
 namespace Anomaly.Core.Tg;
 
@@ -233,8 +234,8 @@ public partial class datum_component_chasm : datum_component
             }
 
             // send to the turf below
-            dropped_thing.visible_message(span_boldwarning(Dm.text("[] falls into []!", dropped_thing, parent)), span_userdanger(Dm.text("[]", fall_message)));
-            below_turf.visible_message(span_boldwarning(Dm.text("[] falls from above!", dropped_thing)));
+            dropped_thing.visible_message(span_boldwarning(I18n.T(Tx.falls_into, dropped_thing, parent)), span_userdanger(Dm.text("[]", fall_message)));
+            below_turf.visible_message(span_boldwarning(I18n.T(Tx.falls_from_above, dropped_thing)));
             await dropped_thing.forceMove(below_turf);
             if (isliving(dropped_thing))
             {
@@ -257,7 +258,7 @@ public partial class datum_component_chasm : datum_component
             if (HAS_MIND_TRAIT(falling_mob, TRAIT_NAIVE))
             {
                 falling_mob.do_alert_animation();
-                dropped_thing.visible_message(span_boldwarning(Dm.text("[] kicks [] legs in the air, as if running in place!", dropped_thing, dropped_thing.p_their())));
+                dropped_thing.visible_message(span_boldwarning(I18n.T(Tx.kicks_legs_in_the_air_as_if, dropped_thing, dropped_thing.p_their())));
                 dropped_thing.Shake(1, 0, 2 * SECONDS, 0.3f * SECONDS);
                 await sleep(3 * SECONDS);
             }
@@ -271,7 +272,7 @@ public partial class datum_component_chasm : datum_component
             }
         }
 
-        dropped_thing.visible_message(span_boldwarning(Dm.text("[] falls into []!", dropped_thing, parent)), span_userdanger(Dm.text("[]", oblivion_message)));
+        dropped_thing.visible_message(span_boldwarning(I18n.T(Tx.falls_into, dropped_thing, parent)), span_userdanger(Dm.text("[]", oblivion_message)));
 
         object oldtransform = dropped_thing.transform;
         object oldcolor = dropped_thing.color;
@@ -313,7 +314,7 @@ public partial class datum_component_chasm : datum_component
 
         if (!Dm.truthy(await dropped_thing.forceMove(storage)))
         {
-            parent.visible_message(span_boldwarning(Dm.text("[] spits out []!", parent, dropped_thing)));
+            parent.visible_message(span_boldwarning(I18n.T(Tx.spits_out, parent, dropped_thing)));
             await dropped_thing.throw_at((atom)get_edge_target_turf((atom)parent, Dm.num(pick(GLOB.alldirs))), Dm.rand(1, 10), Dm.rand(1, 10));
         }
         else if (isliving(dropped_thing))
@@ -456,12 +457,12 @@ public partial class obj_effect_abstract_chasm_storage : obj_effect_abstract
         turf turf = get_turf(this);
         if (turf.GetComponent(typeof(datum_component_chasm)) != null)
         {
-            turf.visible_message(span_boldwarning(Dm.text("After a long climb, [] leaps out of []!", escapee, turf)));
+            turf.visible_message(span_boldwarning(I18n.T(Tx.after_a_long_climb_leaps_out_of, escapee, turf)));
         }
         else
         {
             playsound(turf, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
-            turf.visible_message(span_boldwarning(Dm.text("[] busts through [], leaping out of the chasm below", escapee, turf)));
+            turf.visible_message(span_boldwarning(I18n.T(Tx.busts_through_leaping_out_of_the_chasm, escapee, turf)));
             Waiting.NoSleep(turf.ScrapeAway(2, flags: CHANGETURF_INHERIT_AIR));
         }
         ADD_TRAIT(escapee, TRAIT_MOVE_FLYING, CHASM_TRAIT); //Otherwise they instantly fall back in

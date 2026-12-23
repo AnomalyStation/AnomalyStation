@@ -16,3 +16,7 @@ not-linked = not linked!
 unable-to-deploy = unable to deploy!
 undeploying = undeploying...
 our-of-network-reach = our of network reach!
+beacon-to-connect-to = Beacon to connect to
+balloon-extraction-pack = Balloon Extraction Pack
+what-would-you-like-to-name-the = What would you like to name the beacon?
+fulton-beacon = Fulton Beacon

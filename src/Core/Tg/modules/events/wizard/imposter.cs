@@ -22,7 +22,7 @@ public partial class datum_round_event_wizard_imposter : datum_round_event_wizar
                 continue;
             var master = mind.has_antag_datum(typeof(datum_antagonist_wizard)) as datum_antagonist_wizard;
             var chosen_one = await SSpolling.poll_ghost_candidates(I18n.T(Tx.would_you_like_to_be_an, span_notice(I18n.T(Tx.imposter_wizard))),
-                check_jobban: ROLE_WIZARD, alert_pic: typeof(obj_item_clothing_head_wizard), jump_target: wizard, role_name_text: "imposter wizard", amount_to_pick: 1) as mob_dead_observer;
+                check_jobban: ROLE_WIZARD, alert_pic: typeof(obj_item_clothing_head_wizard), jump_target: wizard, role_name_text: I18n.T(Tx.imposter_wizard), amount_to_pick: 1) as mob_dead_observer;
             if (chosen_one == null)
                 return null;
             // DEVIATION(DV1021): the wizard, the candidate and the copy are checked again after the poll and the copy.

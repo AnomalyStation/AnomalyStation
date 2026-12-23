@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_puzzgrid;
 
 namespace Anomaly.Core.Tg;
 
@@ -184,7 +185,7 @@ public partial class datum_component_puzzgrid : datum_component
     public virtual async DmTask out_of_lives()
     {
         if (parent is atom_movable movable_parent)
-            await movable_parent.say("Ran out of lives!", forced: "puzzgrid component");
+            await movable_parent.say(I18n.T(Tx.ran_out_of_lives), forced: "puzzgrid component");
 
         fail();
     }
@@ -193,7 +194,7 @@ public partial class datum_component_puzzgrid : datum_component
     public virtual async DmTask out_of_time()
     {
         if (parent is atom_movable movable_parent)
-            await movable_parent.say("Ran out of time!", forced: "puzzgrid component");
+            await movable_parent.say(I18n.T(Tx.ran_out_of_time), forced: "puzzgrid component");
 
         fail();
     }

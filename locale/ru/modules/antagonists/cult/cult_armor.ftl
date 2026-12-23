@@ -9,7 +9,7 @@ i-wouldnt-advise-that = «Я бы этого не советовал».
 # machine draft
 an-overwhelming-sense-of-nausea-overpowe = Вас охватывает нестерпимая тошнота!
 # machine draft
-s-robes-neutralize-in-a-burst-of = Мантия { CASE($a1, "gen") } нейтрализует { $a2 } во вспышке кроваво-красных искр!
+s-robes-neutralize-in-a-burst-of = Мантия { CASE($a1, "gen") } нейтрализует { CASE($a2, "acc") } во вспышке кроваво-красных искр!
 # machine draft
 the-runed-shield-around-suddenly-disappe = Рунический щит вокруг { CASE($a1, "gen") } внезапно исчезает!
 # machine draft

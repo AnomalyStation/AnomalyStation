@@ -38,14 +38,14 @@ the-access-panel-looks-damaged-you-try = Панель доступа выгля�
 # machine draft
 refuses-to-unlock-its-access-panel = { CAPITALIZE(CASE($a1, "nom")) } отказывается разблокировать панель доступа.
 # machine draft
-refuses-to-unlock-its-access-panel-so = { CAPITALIZE(CASE($a1, "nom")) } отказывается разблокировать панель доступа... но вы всё равно открываете её!
+refuses-to-unlock-its-access-panel-so = { CAPITALIZE(CASE($a1, "nom")) } отказывается разблокировать панель доступа... но вы{ $a2 }всё равно открываете её!
 # machine draft
 did-not-respond-to-your-request-to-2 = { CAPITALIZE(CASE($a1, "nom")) } не ответил{ GENDER($a1) ->
         [female] а
         [neuter] о
-        [plural] ы
+        [plural] и
        *[male] {""}
-    } на ваш запрос на разблокировку замка крышки панели доступа. Вы всё равно открываете её.
+    } на ваш запрос на разблокировку замка крышки панели доступа. Вы{ $a2 }всё равно открываете её.
 # machine draft
 prying-open-access-panel = вскрываю панель доступа...
 # machine draft
@@ -66,3 +66,9 @@ you-feel-incredibly-confused-and-disorie = Вы чувствуете крайн�
 disconnected-neural-network = нейросеть отключена
 # machine draft
 did-not-respond-to-your-request-to = { CAPITALIZE(CASE($a1, "nom")) } не отвечает на ваш запрос разблокировать замок крышки панели доступа.
+# machine draft
+swipe-your-id-and = {" "}проводите своей ID-картой и{" "}
+# machine draft
+is-attempting-to-open-your-access-panel = { CAPITALIZE(CASE($a1, "nom")) } пытается открыть вашу панель доступа. Разблокировать крышку?
+# machine draft
+ai-access-panel = Панель доступа ИИ

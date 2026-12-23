@@ -53,7 +53,7 @@ you-offer = Вы предлагаете { CASE($a1, "acc") }{ $a2 }.
 # BandaStation: code/modules/mob/living/living_item_handling.dm
 youre-unable-to-take-anything-in-your = Вы не можете ничего взять в вашем положении!
 # BandaStation: code/modules/mob/living/living_item_handling.dm
-is-out-of-range = { $a1 } вне досягаемости!
+is-out-of-range = { CAPITALIZE($a1) } вне досягаемости!
 # machine draft
 is-no-longer-holding-the-item-they = { CAPITALIZE(CASE($a1, "nom")) } больше не держит предмет, который предлагал!
 # BandaStation: code/modules/mob/living/living_item_handling.dm
@@ -76,6 +76,6 @@ tries-to-hand-over-but-its-stuck = { CAPITALIZE(CASE($a1, "nom")) } пытает
         [plural] ним
     }....
 # BandaStation: code/modules/mob/living/living_item_handling.dm
-takes-from = { $a1 } берёт { CASE($a2, "acc") } от { CASE($a3, "gen") }.
+takes-from = { CAPITALIZE($a1) } берёт { CASE($a2, "acc") } от { CASE($a3, "gen") }.
 # BandaStation: code/modules/mob/living/living_item_handling.dm
 you-take-from = Вы берёте { CASE($a1, "acc") } от { CASE($a2, "gen") }.

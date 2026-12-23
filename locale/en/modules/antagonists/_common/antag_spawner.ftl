@@ -6,3 +6,4 @@ is-your-superior-follow-any-and-all = { $a1 } is your superior. Follow any, and 
 should-they-perish-or-be-otherwise-unava = Should they perish, or be otherwise unavailable, you're to assist other active agents in this mission area to the best of your ability.
 starts-swelling-unhealthily-in-size-it-l = { $a1 } starts swelling unhealthily in size. It looks like they had an allergic reaction to becoming a { $a2 }!
 as-your-monkey-features-morph-you-feel = As your monkey features morph, you feel your allergies coming in. Oh no.
+do-you-want-to-play-as-a = Do you want to play as a reinforcement { $a1 }?

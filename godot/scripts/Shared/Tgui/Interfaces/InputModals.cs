@@ -214,7 +214,7 @@ public static class ListInputWindow
         bool searchBarVisible = c.UseState("searchBarVisible", items.Count > 9);
         string searchQuery = c.UseState("searchQuery", "");
 
-        List<string> filteredItems = items.Where(item => item != null && item.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
+        List<string> filteredItems = items.Where(item => item != null && Loc.Matches(searchQuery, item)).ToList();
         string Entry(int at) => at >= 0 && at < filteredItems.Count ? filteredItems[at] : null;
 
         // User presses up or down on keyboard
@@ -311,7 +311,7 @@ public static class CheckboxInput
 
         List<string> selections = c.UseState("selections", new List<string>());
         string searchQuery = c.UseState("searchQuery", "");
-        List<string> toDisplay = items.Where(item => item != null && item.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
+        List<string> toDisplay = items.Where(item => item != null && Loc.Matches(searchQuery, item)).ToList();
 
         void SelectItem(string name)
         {

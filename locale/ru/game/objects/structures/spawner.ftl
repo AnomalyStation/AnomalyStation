@@ -32,3 +32,5 @@ awakens-glowing-an-eerie-red-as-it = { CAPITALIZE(CASE($a1, "nom")) } пробу
 awoken = пробуждение!
 # machine draft
 completely-falls-apart-the-screams-of-th = { CAPITALIZE(CASE($a1, "nom")) } полностью разваливается, крики проклятых достигают лихорадочной высоты и медленно тают в пустоте.
+# machine draft
+sentient-spawner-created = Создан разумный спавнер

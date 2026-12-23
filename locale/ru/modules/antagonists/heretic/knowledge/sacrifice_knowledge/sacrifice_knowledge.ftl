@@ -27,7 +27,7 @@ no-sacrifice-targets-could-be-found = Не удалось найти ни одн
 # machine draft
 your-targets-have-been-determined-your-l = Ваши цели определены. Живое сердце позволит вам отслеживать их местоположение. Идите и принесите их в жертву!
 # machine draft
-the = { $a1 }, { WORD($a2) }.
+the = { CAPITALIZE($a1) }, { WORD($a2) }.
 # machine draft
 your-patrons-accept-your-offer = Ваши покровители принимают ваше подношение
 # machine draft

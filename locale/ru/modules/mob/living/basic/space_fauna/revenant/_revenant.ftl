@@ -1,7 +1,7 @@
 # BandaStation: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm
 cant-move = нельзя двигаться!
 # BandaStation: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm
-violently-flinches = { $a1 } резко вздрагивает!
+violently-flinches = { CAPITALIZE($a1) } резко вздрагивает!
 # BandaStation: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm
 holy-energies-block-your-path = Святая энергия преграждают вам путь!
 # machine draft
@@ -64,3 +64,5 @@ lost-e = Потеряно { $a1 }E { $a2 }.
 do-you-want-to-be-reforming = Хотите играть за { $a1 } (перерождение)?
 # machine draft
 a-blue-dust-appears-from-thin-air = Из ниоткуда появляется голубая пыль и оседает.
+# machine draft
+reforming-revenant = восстанавливающийся ревенант

@@ -203,7 +203,7 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
         if (weapon != null)
             weapon.force = Dm.initial(weapon, (obj_item p) => p.force);
         balloon_alert(user as mob, I18n.T(Tx.safeties_disabled));
-        audible_message(span_danger(Dm.text("[] buzzes oddly!", this)));
+        audible_message(span_danger(I18n.T(Tx.buzzes_oddly, this)));
         return null;
     }
 
@@ -378,7 +378,7 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
         if (!(iscarbon(target) && Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED))) && !Dm.truthy(is_type_in_typecache(target, huntable_trash)))
             return NONE;
 
-        visible_message(span_danger(Dm.text("[] sprays hydrofluoric acid at []!", this, target)));
+        visible_message(span_danger(I18n.T(Tx.sprays_hydrofluoric_acid_at, this, target)));
         playsound(this, Dm.resource("sound/effects/spray2.ogg"), 50, TRUE, -6);
         Waiting.NoSleep(target.acid_act(75, 10));
         return COMPONENT_CANCEL_ATTACK_CHAIN;

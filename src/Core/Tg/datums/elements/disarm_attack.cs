@@ -53,7 +53,7 @@ public partial class datum_element_disarm_attack : datum_element
     {
         if (!Dm.truthy(user.can_disarm(victim)) || !Dm.truthy(can_disarm_attack(source, victim, user)))
             return COMPONENT_SECONDARY_CANCEL_ATTACK_CHAIN;
-        if (Dm.truthy(Waiting.NoSleep(victim.check_block(source, 0, Dm.text("\\the []", source), MELEE_ATTACK, 0))))
+        if (Dm.truthy(Waiting.NoSleep(victim.check_block(source, 0, I18n.T(Tx.text, source), MELEE_ATTACK, 0))))
             return COMPONENT_SECONDARY_CANCEL_ATTACK_CHAIN;
         Waiting.Detach(user.disarm(victim, source));
         user.changeNext_move(Dm.num(Dm.truthy(source.secondary_attack_speed) ? source.secondary_attack_speed : source.attack_speed));

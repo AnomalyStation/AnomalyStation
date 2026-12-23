@@ -38,7 +38,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         base.update_resting();
         update_appearance(UPDATE_ICON_STATE);
         if (loc != card)
-            visible_message(span_notice(I18n.T(Tx.text, this, Dm.truthy(resting) ? "lays down for a moment..." : "perks up from the ground.")));
+            visible_message(span_notice(I18n.T(Tx.text, this, Dm.truthy(resting) ? I18n.T(Tx.lays_down_for_a_moment) : I18n.T(Tx.perks_up_from_the_ground))));
     }
 
     // tg: code/modules/pai/shell.dm:16

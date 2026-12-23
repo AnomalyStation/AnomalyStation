@@ -1,5 +1,5 @@
 # BandaStation: code/game/objects/items/storage/boxes/job_boxes.dm
-hugs = { $a1 } обнимает { $a2 }.
+hugs = { CAPITALIZE($a1) } обнимает { $a2 }.
 # BandaStation: code/game/objects/items/storage/boxes/job_boxes.dm
 you-hug = Вы обнимаете { $a1 }.
 # machine draft

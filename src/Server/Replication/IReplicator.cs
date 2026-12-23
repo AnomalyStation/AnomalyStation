@@ -61,6 +61,9 @@ public readonly record struct PrivateInputs(int Session, long ClientId, long Own
     /// <summary>Version 122: the own mob's clicks the client must not guess (<see cref="OwnBlock.GuessLimits"/>).</summary>
     public OwnGuessLimits GuessLimits { get; init; }
 
+    /// <summary>Version 125: the client shows a language other than English, so it is sent the records behind the names (<see cref="IReplicator.TakeEntityNames"/>).</summary>
+    public bool Localized { get; init; }
+
     internal bool ToolPassesSpills { get; init; }
     internal float FullPileUnits { get; init; }
 
@@ -213,6 +216,9 @@ public interface IReplicator
 
     /// <summary>Version 100 also (DV698): the Actions message of a session's last <see cref="BuildPrivate"/> or join (its action buttons, their states or the palette changed), or null.</summary>
     ActionsMessage TakeActions(int session) => null;
+
+    /// <summary>Version 125: the names made by code that a session's last <see cref="BuildPrivate"/> or join showed for the first time or changed (only for <see cref="PrivateInputs.Localized"/>).</summary>
+    IReadOnlyList<EntityName> TakeEntityNames(int session) => Array.Empty<EntityName>();
 
     /// <summary>
     /// Version 42: the Motion messages of a session for the last <see cref="BuildDelta"/>, after its <see cref="BuildPrivate"/> (the observer

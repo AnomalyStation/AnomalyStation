@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_delusions;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,7 +104,7 @@ public partial class datum_hallucination_delusion : datum_hallucination
 
         if (Dm.truthy(play_wabbajack))
         {
-            to_chat(hallucinator, span_hear("...wabbajack...wabbajack..."));
+            to_chat(hallucinator, span_hear(I18n.T(Tx.wabbajack_wabbajack)));
             hallucinator.playsound_local(get_turf(hallucinator), Dm.resource("sound/effects/magic/staff_change.ogg"), 50, TRUE);
         }
 

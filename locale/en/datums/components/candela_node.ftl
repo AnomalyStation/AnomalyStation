@@ -5,3 +5,6 @@ the-network-is-currently = The network is currently { $a1 }.
 network-linked = network linked!
 connection-lost = connection lost!
 fully-operational = fully operational{ $a1 }
+keeping-all-connected-beacons-and-equipm = keeping all connected beacons and equipment active and{" "}
+and-overclocked = {" "}and overclocked
+missing-a-power-source = missing a power source

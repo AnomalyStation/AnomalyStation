@@ -358,7 +358,7 @@ public partial class datum_preferences : datum
             // DEVIATION(DV230): the colour being picked shows on the preview at once; a cancel puts the old one back
             object new_color = await tgui_color_picker(
                 World.Current.usr,
-                "Select new color",
+                I18n.T(Tx.select_new_color),
                 null,
                 Dm.truthy(default_value) ? default_value : COLOR_WHITE,
                 on_preview: color =>

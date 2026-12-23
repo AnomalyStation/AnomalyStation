@@ -72,7 +72,7 @@ public partial class datum_element_door_pryer : datum_element
     {
         if (!Dm.truthy(airlock_target.hasPower()))
         {
-            attacker.visible_message(span_warning(Dm.text("[] forces the [] to open.", attacker, airlock_target)));
+            attacker.visible_message(span_warning(I18n.T(Tx.forces_the_to_open, attacker, airlock_target)));
             await airlock_target.open(FORCING_DOOR_CHECKS, attacker);
             return;
         }
@@ -83,7 +83,7 @@ public partial class datum_element_door_pryer : datum_element
             return;
         }
 
-        attacker.visible_message(message: span_warning(Dm.text("[] starts forcing the [] open!", attacker, airlock_target)), blind_message: span_hear("You hear a metal screeching sound."));
+        attacker.visible_message(message: span_warning(I18n.T(Tx.starts_forcing_the_open, attacker, airlock_target)), blind_message: span_hear(I18n.T(Tx.you_hear_a_metal_screeching_sound)));
 
         playsound(airlock_target, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, TRUE);
         airlock_target.balloon_alert(attacker, I18n.T(Tx.prying));
@@ -94,7 +94,7 @@ public partial class datum_element_door_pryer : datum_element
         }
         if (Dm.truthy(airlock_target.locked))
             return;
-        attacker.visible_message(span_warning(Dm.text("[] forces the [] to open.", attacker, airlock_target)));
+        attacker.visible_message(span_warning(I18n.T(Tx.forces_the_to_open, attacker, airlock_target)));
         await airlock_target.open(BYPASS_DOOR_CHECKS, attacker);
         await airlock_target.take_damage(AIRLOCK_PRY_DAMAGE, BRUTE, sound_effect: FALSE);
     }

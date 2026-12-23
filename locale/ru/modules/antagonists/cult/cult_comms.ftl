@@ -46,3 +46,33 @@ you-reach-through-the-veil-with-your-2 = Вы тянетесь мысленны�
 clear-the-blood-mark = Снять кровавую метку
 # machine draft
 remove-the-blood-mark-you-previously-set = Убрать кровавую метку, поставленную вами ранее.
+# machine draft
+your-message-contains-are-you-sure-you = Ваше сообщение содержит "{ $a1 }". "{ $a2 }", Вы уверены, что хотите сказать это?
+# machine draft
+soft-blocked-word = Слабо-допустимое слово
+# machine draft
+message-to-tell-to-the-other-acolytes = Сообщение для других послушников
+# machine draft
+voice-of-blood = Голос крови
+# machine draft
+select-another-cult-member-to-pass-the = Выберите другого культиста, которому передать роль Мастера культа.
+# machine draft
+pass-the-mantle = Передать мантию
+# machine draft
+are-you-sure-that-you-want-to = Вы уверены, что хотите сделать { CASE($a1, "acc") } новым Мастером? Это можно сделать только один раз!
+# machine draft
+can-no-longer-take-on-the-role = { CAPITALIZE(CASE($a1, "nom")) } больше не может принять роль Мастера.
+# machine draft
+is-offering-their-role-as-the-cults = { CAPITALIZE(CASE($a1, "nom")) } предлагает вам свою роль Мастера культа! Принять её?
+# machine draft
+take-the-mantle = Принять мантию
+# machine draft
+has-declined-your-offer = { CAPITALIZE(CASE($a1, "nom")) } отклоняет ваше предложение.
+# machine draft
+carta-forbici = Ц'арта форбичи!
+# machine draft
+pleggh-entrath = Пле'г е'нтрат!
+# machine draft
+barhah-hra-zargaris = Бархах хра зар'гарис!
+# machine draft
+nath-reth-shyro-eth-drekkathnor = Н'ат рет ш'йро эт д'реккатнор!!!

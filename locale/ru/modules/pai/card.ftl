@@ -18,3 +18,5 @@ unavailable-nt-blacklisted = недоступно: чёрный список NT
 request-sent-too-recently = запрос отправлен слишком недавно
 # machine draft
 pai-assistance-requested = запрошена помощь пИИ
+# machine draft
+pai-request = Запрос пИИ!

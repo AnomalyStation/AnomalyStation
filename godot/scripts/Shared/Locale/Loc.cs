@@ -32,6 +32,7 @@ public static class Loc
     public static void Set(LocaleData language, FluentMessages messages = null)
     {
         lock (Cache) Cache.Clear();
+        Names.Clear();
         if (language != null && messages != null) ReadKeys();
         Messages = language == null ? null : messages;
         Current = language;
@@ -81,8 +82,9 @@ public static class Loc
 
     /// <summary>
     /// The translation of an English text, or null when the language has none (or English is in use). A text that
-    /// is no key as a whole is tried in parts, as interface code builds labels: <c>Name: value</c> by its name and
-    /// its value, and a text with marks or numbers around it (<c>▸ Display</c>, <c>folder #12</c>) by its words.
+    /// is no key as a whole is tried in parts, as interface code builds labels: <c>Name: value</c>, <c>Name (Job)</c> and the like
+    /// by the texts on both sides, a list of names or a name with its count (<c>2x crowbar</c>) by the names, and a text with marks
+    /// or numbers around it (<c>▸ Display</c>, <c>folder #12</c>) by its words.
     /// </summary>
     public static string Find(string english)
     {
@@ -90,39 +92,81 @@ public static class Loc
         lock (Cache)
         {
             if (Cache.TryGetValue(english, out string known)) return known;
-            string found = Whole(english) ?? Parts(english);
+            string found = Label(english) ?? Parts(english, record: true);
             if (Cache.Count >= CacheLimit) Cache.Clear();
             Cache[english] = found;
             return found;
         }
     }
 
-    private static string Parts(string text)
+    /// <summary>
+    /// True when a search box's words are in the texts of window data, in their English or as the player sees them. Ignores case.
+    /// </summary>
+    public static bool Matches(string search, params string[] english)
+        => string.Join(" ", english).Contains(search, StringComparison.OrdinalIgnoreCase)
+            || english.Any(text => Find(text)?.Contains(search, StringComparison.OrdinalIgnoreCase) == true);
+
+    // A whole text of the interface: a job's title stands alone in many windows, so there it is more than a word of a sentence.
+    private static string Label(string text, bool jobs = true) => Whole(text) ?? (jobs ? JobTitle(text) : null);
+
+    private static string JobTitle(string text)
     {
-        int colon = text.IndexOf(": ", StringComparison.Ordinal);
-        if (colon > 0)
+        foreach (TextKey key in _words[text])
+            if (key.Id.StartsWith("misc/jobs/", StringComparison.Ordinal) && Entry(key) is var (group, name) && Messages.Has(group, name))
+                return Messages.Render(group, name, null);
+        return null;
+    }
+
+    private static readonly string[] Joints = [": ", " | ", " - "];
+
+    // a name with its amount before or after it, as windows write it: "2x crowbar", "water 10u", "iron sheet 5x"
+    private static readonly System.Text.RegularExpressions.Regex Counted =
+        new(@"^(\d[\d.]*x )(.+)$|^(.+)( \d[\d.]*[xu])$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    private static string Parts(string text, bool record)
+    {
+        static string Part(string part) => Label(part) ?? Parts(part, record: false);
+
+        // a list of names: only when every one of them is known, for a sentence has commas too
+        if (text.Contains(", "))
         {
-            string head = text.Substring(0, colon), tail = text.Substring(colon + 2);
-            string headFound = Whole(head) ?? Whole(head + ":")?.TrimEnd(':') ?? Words(head, record: false);
-            string tailFound = Whole(tail) ?? Words(tail, record: false);
-            if (headFound != null || tailFound != null)
-            {
-                if (headFound == null) Miss(head);
-                return (headFound ?? head) + ": " + (tailFound ?? tail);
-            }
+            string[] names = text.Split(", ");
+            int known = 0;
+            while (known < names.Length && Part(names[known]) is { } name) names[known++] = name;
+            if (known == names.Length) return string.Join(", ", names);
         }
-        return Words(text, record: true);
+        foreach (string joint in Joints)
+        {
+            int at = text.IndexOf(joint, StringComparison.Ordinal);
+            if (at <= 0) continue;
+            string head = text.Substring(0, at), tail = text.Substring(at + joint.Length);
+            string headFound = Label(head) ?? (joint == ": " ? Whole(head + ":")?.TrimEnd(':') : null) ?? Words(head, record: false);
+            string tailFound = Part(tail);
+            if (headFound == null && tailFound == null) continue;
+            if (headFound == null && record && joint == ": ") Miss(head);
+            return (headFound ?? head) + joint + (tailFound ?? tail);
+        }
+        int open = text.EndsWith(')') ? text.LastIndexOf(" (", StringComparison.Ordinal) : -1;
+        if (open > 0)
+        {
+            string head = text.Substring(0, open), inner = text.Substring(open + 2, text.Length - open - 3);
+            string headFound = Part(head), innerFound = Part(inner);
+            if (headFound != null || innerFound != null) return (headFound ?? head) + " (" + (innerFound ?? inner) + ")";
+        }
+        if (Counted.Match(text) is { Success: true } counted && Label(counted.Groups[2].Value + counted.Groups[3].Value) is { } thing)
+            return counted.Groups[1].Value + thing + counted.Groups[4].Value;
+        return Words(text, record);
     }
 
     // the text between the first and the last letter, translated, with what is around it kept
-    private static string Words(string text, bool record)
+    private static string Words(string text, bool record, bool jobs = true)
     {
         int start = 0, end = text.Length;
         while (start < end && !char.IsLetter(text[start])) start++;
         while (end > start && !char.IsLetter(text[end - 1])) end--;
         if (start == end) return null;
         string core = text.Substring(start, end - start);
-        string found = start == 0 && end == text.Length ? null : Whole(core);
+        string found = start == 0 && end == text.Length ? null : Label(core, jobs);
         if (found == null)
         {
             if (record) Miss(core);
@@ -221,13 +265,22 @@ public static class Loc
     public static (string Group, string Name)? EntryOf(string english)
         => KeyOf(Messages, english, IsName) is { } key ? Entry(key) : null;
 
-    /// <summary>The entry, in the language in use, of a word that code passes into sentences; null when there is none.</summary>
-    public static (string Group, string Name)? WordOf(string english)
+    /// <summary>
+    /// The entry, in the language in use, of a word that code passes into sentences; null when there is none. A word that is a verb and
+    /// a noun in English ("cut": to cut, a cut) has an entry for each: <paramref name="noun"/> says which one the sentence asks for.
+    /// </summary>
+    public static (string Group, string Name)? WordOf(string english, bool noun = false)
     {
         if (Messages is not { } messages || _words == null) return null;
+        (string Group, string Name)? other = null;
         foreach (TextKey key in _words[english])
-            if (Entry(key) is var entry && messages.Has(entry.Group, entry.Name)) return entry;
-        return null;
+        {
+            var entry = Entry(key);
+            if (!messages.Has(entry.Group, entry.Name)) continue;
+            if (entry.Group is "misc/verbs" or "misc/says" != noun) return entry;
+            other ??= entry;
+        }
+        return other;
     }
 
     /// <summary>A word that code passes into sentences (a radio channel's name), in the language in use; the word itself when there is none.</summary>
@@ -289,7 +342,38 @@ public static class Loc
     /// </summary>
     public static string Name(string english, Anomaly.Protocol.TextRecord record)
     {
-        if (record == null || Render(record, raw => raw) is not { } name) return T(english);
+        if (record == null || Rendered(record) is not { } name) return T(english);
+        return name;
+    }
+
+    /// <summary>
+    /// The name of a thing of the replica as drawing code looks it up with <see cref="T(string)"/>: rendered already when code made the name and
+    /// the server sent its record, else the English text.
+    /// </summary>
+    public static string NameOf(Anomaly.Protocol.ReplicaWorld world, long entity, string english)
+    {
+        if (string.IsNullOrEmpty(english)) return english;
+        if (world?.NameRecordOf(entity) is { } record) return Rendered(record) ?? english;
+        // The name with no record is found by its English when drawn. What is found is settled here: the whole name, or the name
+        // inside marks and numbers ("monkey (517)"). A thing's name is no label of a window, and taking it apart as one ("Name (Job)")
+        // would translate half of what a player typed.
+        if (Messages != null)
+            lock (Cache)
+                if (!Cache.ContainsKey(english)) Cache[english] = Whole(english) ?? Words(english, record: true, jobs: false);
+        return english;
+    }
+
+    // The names rendered from their records in the language in use: a name tag asks every frame.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Anomaly.Protocol.TextRecord, string> Names = new();
+
+    private static string Rendered(Anomaly.Protocol.TextRecord record)
+    {
+        if (!Names.TryGetValue(record, out string name))
+        {
+            name = Render(record, raw => raw);
+            if (name == null) return null;
+            Names.AddOrUpdate(record, name);
+        }
         lock (Cache) Cache[name] = name;
         return name;
     }
@@ -316,6 +400,13 @@ public static class Loc
                 case Anomaly.Protocol.TextArgKind.Nested:
                     // a text with its own record: rendered and then shown as it is; untranslated, it is still a name
                     LocaleArg[] inner = _keys.TryGetValue(a.Nested.Key, out TextKey own) ? ArgsOf(messages, a.Nested, tagged) : null;
+                    // a text that is its one value and nothing else but an English article (a name passed on as what an attack is called)
+                    // is that value, with its forms
+                    if (inner is { Length: 1 } && own.Template is "[]" or "\\the []" or "\\The []" or "\\a []")
+                    {
+                        args[i] = inner[0];
+                        break;
+                    }
                     string nested = inner == null ? null : Render(messages, own, inner);
                     if (nested == null && a.Text.Contains('<')) nested = tagged(a.Text);
                     args[i] = nested != null ? new LocaleArg(nested, gender: a.Gender) { Raw = true } : Name(messages, a);

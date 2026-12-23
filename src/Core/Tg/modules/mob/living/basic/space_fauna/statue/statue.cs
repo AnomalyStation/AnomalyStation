@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_statue_statue;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class datum_action_cooldown_spell_aoe_blindness : datum_action_co
     // tg: code/modules/mob/living/basic/space_fauna/statue/statue.dm:117
     public override async DmTask<object> cast(atom cast_on = null)
     {
-        cast_on.visible_message(span_danger(Dm.text("[] glares their eyes.", cast_on)));
+        cast_on.visible_message(span_danger(I18n.T(Tx.glares_their_eyes, cast_on)));
         return await base.cast(cast_on);
     }
 

@@ -504,8 +504,8 @@ public partial class obj_item_toy_plush_ratplush : obj_item_toy_plush
     {
         clash_target = P;
         P.clashing = TRUE;
-        Waiting.Detach(say("YOU."));
-        Waiting.Detach(P.say("Ratvar?!"));
+        Waiting.Detach(say(I18n.T(Tx.you)));
+        Waiting.Detach(P.say(I18n.T(Tx.ratvar)));
         obj_item_toy_plush a_winnar_is = null;
         float victory_chance = 10;
         for (int i = 1; i <= 10; i++) //We only fight ten times max
@@ -580,8 +580,8 @@ public partial class obj_item_toy_plush_ratplush : obj_item_toy_plush
         a_winnar_is ??= pick(this, P) as obj_item_toy_plush;
         if (a_winnar_is == this)
         {
-            Waiting.Detach(say(pick("DIE.", "ROT.")));
-            Waiting.Detach(P.say(pick("Nooooo...", "Not die. To y-", "Die. Ratv-", "Sas tyen re-")));
+            Waiting.Detach(say(pick(I18n.T(Tx.die), I18n.T(Tx.rot))));
+            Waiting.Detach(P.say(pick(I18n.T(Tx.nooooo), I18n.T(Tx.not_die_to_y), I18n.T(Tx.die_ratv), I18n.T(Tx.sas_tyen_re))));
             playsound(this, Dm.resource("sound/effects/magic/clockwork/anima_fragment_attack.ogg"), 50, TRUE, frequency: 2);
             playsound(P, Dm.resource("sound/effects/magic/demon_dies.ogg"), 50, TRUE, frequency: 2);
             await explosion(P, light_impact_range: 1);
@@ -590,8 +590,8 @@ public partial class obj_item_toy_plush_ratplush : obj_item_toy_plush
         }
         else
         {
-            Waiting.Detach(say("NO! I will not be banished again..."));
-            Waiting.Detach(P.say(pick("Ha.", "Ra'sha fonn dest.", "You fool. To come here.")));
+            Waiting.Detach(say(I18n.T(Tx.no_i_will_not_be_banished_again)));
+            Waiting.Detach(P.say(pick(I18n.T(Tx.ha), I18n.T(Tx.rasha_fonn_dest), I18n.T(Tx.you_fool_to_come_here))));
             playsound(this, Dm.resource("sound/effects/magic/clockwork/anima_fragment_death.ogg"), 62, TRUE, frequency: 2);
             playsound(P, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 50, TRUE, frequency: 2);
             await explosion(this, light_impact_range: 1);

@@ -251,10 +251,10 @@ public partial class obj_machinery_keycard_auth : obj_machinery
         message_admins(Dm.text("[] triggered and [] confirmed event []", ADMIN_LOOKUPFLW(triggerer), ADMIN_LOOKUPFLW(confirmer), @event));
 
         area A1 = get_area(triggerer) as area;
-        deadchat_broadcast(Dm.text(" triggered [] at [].", @event, span_name(Dm.text("[]", A1?.name))), span_name(Dm.text("[]", triggerer)), triggerer, message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.triggered_at, @event, span_name(Dm.text("[]", A1?.name))), span_name(Dm.text("[]", triggerer)), triggerer, message_type: DEADCHAT_ANNOUNCEMENT);
 
         area A2 = get_area(confirmer) as area;
-        deadchat_broadcast(Dm.text(" confirmed [] at [].", @event, span_name(Dm.text("[]", A2?.name))), span_name(Dm.text("[]", confirmer)), confirmer, message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.confirmed_at, @event, span_name(Dm.text("[]", A2?.name))), span_name(Dm.text("[]", confirmer)), confirmer, message_type: DEADCHAT_ANNOUNCEMENT);
         switch (@event)
         {
             case KEYCARD_RED_ALERT:

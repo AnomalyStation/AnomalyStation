@@ -294,7 +294,7 @@ public partial class datum_action_innate_camera_jump : datum_action_innate
         DmList cameras_by_tag = SScameras.get_available_camera_by_tag_list(origin.networks, origin.z_lock);
 
         playsound(origin, "sound/machines/terminal/terminal_prompt.ogg", 25, FALSE);
-        object camera = await tgui_input_list(usr, "Camera to view", "Cameras", cameras_by_tag);
+        object camera = await tgui_input_list(usr, I18n.T(Tx.camera_to_view), I18n.T(Tx.cameras), cameras_by_tag);
         if (camera == null)
             return null;
 

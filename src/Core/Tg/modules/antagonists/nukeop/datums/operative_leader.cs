@@ -82,8 +82,8 @@ public partial class datum_antagonist_nukeop_leader : datum_antagonist_nukeop
         object randomname = pick(GLOB.last_names);
         object newname = await tgui_input_text(
             owner.current,
-            Dm.text("You are the nuclear operative []. Please choose a last name for your family.", title),
-            "Name change",
+            I18n.T(Tx.you_are_the_nuclear_operative_please_cho, title),
+            I18n.T(Tx.name_change),
             randomname,
             max_length: MAX_NAME_LEN);
         if (!Dm.truthy(newname))

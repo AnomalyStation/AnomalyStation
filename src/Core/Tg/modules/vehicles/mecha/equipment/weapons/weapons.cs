@@ -176,7 +176,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_honker : obj_it
         if (!Dm.truthy(action_checks(target)))
             return null;
         playsound(chassis, Dm.resource("sound/items/airhorn/airhorn.ogg"), 100, TRUE);
-        to_chat(source, Dm.text("[]<font color='red' size='5'>HONK</font>", icon2html(this, source)));
+        to_chat(source, I18n.T(Tx.honk, icon2html(this, source)));
         DmList heard = hearers(6, chassis);
         Dm.remove(heard, chassis); // ohearers
         foreach (mob_living_carbon M in Dm.each<mob_living_carbon>(heard))
@@ -186,7 +186,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_honker : obj_it
             turf turf_check = get_turf(M);
             if (isspaceturf(turf_check) && !Dm.truthy(await turf_check.Adjacent(this))) //in space nobody can hear you honk.
                 continue;
-            to_chat(M, "<font color='red' size='7'>HONK</font>");
+            to_chat(M, I18n.T(Tx.honk_2));
             await M.SetSleeping(0);
             await M.adjust_stutter(40 * SECONDS);
             await M.sound_damage(deafen: 30 * SECONDS);
@@ -368,7 +368,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     {
         object dot = await base.action(source, target, modifiers);
         if (Dm.truthy(dot))
-            to_chat(usr, Dm.text("[]<font color='red' size='5'>HONK</font>", icon2html(this, usr)));
+            to_chat(usr, I18n.T(Tx.honk, icon2html(this, usr)));
         return dot;
     }
 

@@ -17,3 +17,5 @@ you-stamp-the-cardboard-its-a-clown = You stamp the cardboard! It's a clown box!
 you-stamp-the-cardboard-in-a-sinister = You stamp the cardboard in a sinister way.
 craft-iron-rods = Craft iron rods
 craft-floor-tiles = Craft floor tiles
+your = your
+s = { $a1 }'s

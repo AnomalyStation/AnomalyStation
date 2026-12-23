@@ -45,7 +45,7 @@ public partial class datum_antagonist_syndicate_monkey : datum_antagonist
         mob monky_master = Dm.arg(__extra, 0) as mob;
         datum_objective_syndicate_monkey objective = Dm.@new<datum_objective_syndicate_monkey>();
         objective.monky_master = monky_master as mob_living;
-        objective.explanation_text = I18n.T(Tx.you_are_a_badass_monkey_syndicate_agent, monky_master);
+        objective.explanation_text = I18n.Kept(Tx.you_are_a_badass_monkey_syndicate_agent, monky_master);
         objective.owner = owner;
         objectives.Add(objective);
     }

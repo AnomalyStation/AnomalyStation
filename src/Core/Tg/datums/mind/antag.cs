@@ -314,7 +314,7 @@ public partial class datum_mind : datum
         if (Dm.truthy(creator.is_antag()))
         {
             message_admins(Dm.text("[] has been created by [], an antagonist.", ADMIN_LOOKUPFLW(current), ADMIN_LOOKUPFLW(creator)));
-            to_chat(current, span_userdanger(Dm.text("Despite your creator's current allegiances, your true master remains []. If their loyalties change, so do yours. This will never change unless your creator's body is destroyed.", creator.real_name)));
+            to_chat(current, span_userdanger(I18n.T(Tx.despite_your_creators_current_allegiance, creator.real_name)));
         }
     }
 
@@ -331,11 +331,11 @@ public partial class datum_mind : datum
     public virtual async DmTask announce_objectives()
     {
         float obj_count = 1;
-        to_chat(current, span_notice("Your current objectives:"));
+        to_chat(current, span_notice(I18n.T(Tx.your_current_objectives)));
         foreach (object o in Dm.each(get_all_objectives()))
         {
             datum_objective objective = (datum_objective)o;
-            to_chat(current, Dm.text("<B>[] #[]</B>: []", objective.objective_name, obj_count, objective.explanation_text));
+            to_chat(current, I18n.T(Tx.text, objective.objective_name, obj_count, objective.explanation_text));
             obj_count++;
         }
         // Objectives are often stored in the static data of antag uis, so we should update those as well

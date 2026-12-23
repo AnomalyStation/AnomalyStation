@@ -6,3 +6,5 @@ interrupted = прервано!
 tearing = разрывание...
 # machine draft
 its-too-strong = слишком прочно!
+# machine draft
+begins-tearing-through = { CAPITALIZE(CASE($a1, "nom")) } начинает прорываться сквозь { CASE($a2, "acc") }!

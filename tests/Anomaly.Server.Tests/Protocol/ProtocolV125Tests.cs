@@ -55,6 +55,28 @@ public class ProtocolV125Tests
     }
 
     [Fact]
+    public void EntityNamesRoundTripAndTheReplicaKeepsThem()
+    {
+        // an ID card: the name, the job (a text with its own key) and the frame round it
+        var card = new TextRecord(5, [new TextArg(TextArgKind.Raw, "Ann's ID Card"), new TextArg(TextArgKind.Nested, " (Assistant)", Nested: new TextRecord(6, [new TextArg(TextArgKind.Raw, "Assistant")]))]);
+        byte[] bytes = Codec.Encode(new EntityNamesMessage([new EntityName(70000, card), new EntityName(3, null)]));
+        Assert.Equal(67, bytes.Length); // id, count; 3 of the entity, the flag and 59 of the record; the entity and the flag
+        Assert.InRange(TextRecords.SizeOf(card), 59, TextRecords.MaxNameRecordBytes);
+        Assert.True(Codec.TryDecode(bytes, out EntityNamesMessage back, out ProtocolError error), error.ToString());
+        Assert.Equal(new[] { (70000L, (ulong?)5), (3L, null) }, back.Names.Select(n => (n.Entity, n.Record?.Key)));
+
+        var replica = new ReplicaWorld();
+        replica.Apply(new EntityNamesMessage([new EntityName(3, card)]));
+        Assert.True(replica.TryApply(bytes, out _, out error), error.ToString());
+        Assert.Equal((5UL, null), (replica.NameRecordOf(70000).Key, replica.NameRecordOf(3)));
+
+        Assert.False(Codec.TryDecode(new byte[] { 51, 1, 0, 0 }, out back, out _)); // no entity
+        Assert.False(Codec.TryDecode(new byte[] { 51, 1, 3, 2 }, out back, out _)); // an unknown flag
+        Assert.False(Codec.TryDecode(bytes.AsSpan(0, bytes.Length - 1), out back, out _));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(new EntityNamesMessage([new EntityName(0, card)])));
+    }
+
+    [Fact]
     public void AHoverAnswerCarriesItsNamesRecord()
     {
         var record = new TextRecord(5, [new TextArg(TextArgKind.Raw, "Ann"), new TextArg(TextArgKind.Nested, "in", Nested: new TextRecord(6, []))]);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_mulebot_mulebot_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_bt_node_ai_behavior_handle_delivery : datum_bt_node_a
             {
                 bot_pawn.radio_channel = RADIO_CHANNEL_SUPPLY; //Supply channel
                 bot_pawn.buzz(MULEBOT_MOOD_CHIME);
-                bot_pawn.speak(Dm.text("Destination [] reached. Unloading [].", RUNECHAT_BOLD(beacon.location), bot_pawn.load), bot_pawn.radio_channel);
+                bot_pawn.speak(I18n.T(Tx.destination_reached_unloading, RUNECHAT_BOLD(beacon.location), bot_pawn.load), bot_pawn.radio_channel);
                 Waiting.NoSleep(bot_pawn.unload(load_direction));
             }
         }
@@ -91,7 +92,7 @@ public partial class datum_bt_node_ai_behavior_handle_delivery : datum_bt_node_a
                 {
                     Waiting.NoSleep(bot_pawn.load__proc(atom_to_pick_up));
                     if (Dm.truthy(Dm.bitand(bot_pawn.mulebot_delivery_flags, MULEBOT_REPORT_DELIVERY_MODE)))
-                        bot_pawn.speak(Dm.text("Now loading [] at [].", bot_pawn.load, RUNECHAT_BOLD(get_area_name(bot_pawn))), bot_pawn.radio_channel);
+                        bot_pawn.speak(I18n.T(Tx.now_loading_at, bot_pawn.load, RUNECHAT_BOLD(get_area_name(bot_pawn))), bot_pawn.radio_channel);
                 }
             }
         }

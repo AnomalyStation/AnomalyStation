@@ -22,3 +22,6 @@ adding-cable = adding cable...
 is-useless = { $a1 } is useless!
 wont-fit = { $a1 } won't fit!
 needs-a-processor = needs a processor!
+and-neural-network = {" "}and neural network
+this-is-inactive-would-you-like-to = This { $a1 } is inactive, would you like to make an inactive AI?
+installing-ai = Installing AI { $a1 }

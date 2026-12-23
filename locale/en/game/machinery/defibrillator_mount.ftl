@@ -28,3 +28,5 @@ you-slide-out-from-and-unhook-the = You slide out { $a1 } from { $a2 } and unhoo
 unhooks-from = { $a1 } unhooks { $a2 } from { $a3 }.
 you-slide-out-from-and-unhook-the-2 = You slide out { $a1 } from { $a2 } and unhook the charging cables.
 deconstructing = deconstructing...
+you-are-already = You are already
+someone-else-is = Someone else is

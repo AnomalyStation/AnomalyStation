@@ -19,6 +19,8 @@ locale/
     misc/pronouns.ftl, zones.ftl, verbs.ftl, jobs.ftl,
       says.ftl, channels.ftl                            words the game puts into sentences
     misc/emote_messages.ftl                             what an emote shows: "laughs."
+    misc/speech.ftl                                     what animals and robots say and do: "Woof!"
+    misc/messages.ftl                                   whole messages from the game data: moods, quirks, reactions
     misc/labels.ftl                                     other interface labels
 godot/assets/locale/
   ru/
@@ -247,7 +249,8 @@ Before a pull request, run `check` and `stats`. `check` must report no problems.
 | `update` | brings translations up to date with English (see below) |
 | `draft-export` | writes the untranslated entries as numbered lists into `build/locale/drafts` |
 | `draft-apply` | puts the answered lists back, marked as machine drafts; `--replace` also changes entries that have a translation |
-| `words` | for developers: adds new attack verbs, body parts, jobs, say verbs, radio channels and emote texts of the game's data to `misc/verbs.ftl`, `misc/zones.ftl`, `misc/jobs.ftl`, `misc/says.ftl`, `misc/channels.ftl` and `misc/emote_messages.ftl` |
+| `words` | for developers: adds new attack verbs, body parts, jobs, say verbs, radio channels and emote texts of the game's data to `misc/verbs.ftl`, `misc/zones.ftl`, `misc/jobs.ftl`, `misc/says.ftl`, `misc/channels.ftl` and `misc/emote_messages.ftl`, what animals and robots say to `misc/speech.ftl`, whole messages of the data to `misc/messages.ftl`, and labels that windows get from the data (program names, access names, design categories, vending advertisements and the like) to `misc/labels.ftl` |
+| `unkeyed` | for developers: lists the messages that the code shows to a player with no key; `--wrap` prepares them for `assign-keys` |
 | `pieces` | lists the messages that get an English word from the code, for `draft-export --keys` |
 | `assign-keys` | for developers: gives new text in the code a key and writes it into `locale/en`; `--client` does it for the interface |
 | `import-banda` | does not work at the moment |

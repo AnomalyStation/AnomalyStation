@@ -1,0 +1,3 @@
+your-looses-a-spray-of-blood = Your { $a1 } looses a spray of blood!
+the-blood-doesnt-stop-flowing-yet-doesnt = The blood doesn't stop flowing, yet { $a1 } doesn't seem to hurt...
+your-stops-bleeding = Your { $a1 } stops bleeding.

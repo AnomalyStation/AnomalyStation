@@ -24,3 +24,5 @@ you-have-been-recovered-from-the-wreckag = Вас извлекли из обло
 backup-files-recovered = Резервные файлы восстановлены
 # machine draft
 the-remains-of-your-file-system-have = Остатки вашей файловой системы восстановлены на мобильном устройстве хранения данных.
+# machine draft
+exe-salvaged-from-and-stored-within-loca = { $a1 }: { $a2 } ({ $a3 }.exe) спасён из { CASE($a4, "gen") } и сохранён в локальной памяти.

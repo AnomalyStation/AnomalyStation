@@ -102,11 +102,11 @@ public partial class mob_living_basic_slime
             layer = MOB_ABOVE_PIGGYBACK_LAYER; //appear above the target mob
             await target_mob.apply_status_effect(typeof(datum_status_effect_slime_leech), this);
             target_mob.visible_message(
-                span_danger(Dm.text("[] latches onto []!", name, target_mob)),
-                span_userdanger(Dm.text("[] latches onto []!", name, target_mob)),
+                span_danger(I18n.T(Tx.latches_onto, name, target_mob)),
+                span_userdanger(I18n.T(Tx.latches_onto, name, target_mob)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
-            to_chat(this, span_notice(Dm.text("<i>I start feeding on []...</i>", target_mob)));
+            to_chat(this, span_notice(I18n.T(Tx.i_start_feeding_on, target_mob)));
             balloon_alert(this, I18n.T(Tx.feeding_started));
         }
         else
@@ -122,7 +122,7 @@ public partial class mob_living_basic_slime
 
         if (!Dm.truthy(silent))
         {
-            visible_message(span_warning(Dm.text("[] lets go of []!", this, buckled)), span_notice(Dm.text("You let go of []", buckled)));
+            visible_message(span_warning(I18n.T(Tx.lets_go_of, this, buckled)), span_notice(I18n.T(Tx.you_let_go_of, buckled)));
             balloon_alert(this, I18n.T(Tx.feeding_stopped));
         }
         remove_offsets(FEEDING_OFFSET);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_egg_layer;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,16 +73,16 @@ public partial class datum_component_egg_layer : datum_component
             mob_living potentially_dead_horse = at_least_atom as mob_living;
             if (potentially_dead_horse.stat == DEAD)
             {
-                to_chat(attacker, span_warning(Dm.text("[] is dead!", parent)));
+                to_chat(attacker, span_warning(I18n.T(Tx.is_dead, parent)));
                 return COMPONENT_CANCEL_ATTACK_CHAIN;
             }
         }
         if (Dm.num(eggs_left) > Dm.num(max_eggs_held))
         {
-            to_chat(attacker, span_warning(Dm.text("[] doesn't seem hungry!", parent)));
+            to_chat(attacker, span_warning(I18n.T(Tx.doesnt_seem_hungry, parent)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
-        attacker.visible_message(span_notice(Dm.text("[] hand-feeds [] to [].", attacker, food, parent)), span_notice(Dm.text("You hand-feed [] to [].", food, parent)));
+        attacker.visible_message(span_notice(I18n.T(Tx.hand_feeds_to, attacker, food, parent)), span_notice(I18n.T(Tx.you_hand_feed_to, food, parent)));
         at_least_atom.visible_message(pick(feed_messages));
         qdel(food);
         eggs_left = Dm.num(eggs_left) + Dm.min(Dm.num(eggs_left) + Dm.num(eggs_added_from_eating), Dm.num(max_eggs_held));
@@ -102,7 +103,7 @@ public partial class datum_component_egg_layer : datum_component
         if (!Dm.truthy(eggs_left) || !SPT_PROB(1.5f, seconds_per_tick))
             return null;
 
-        at_least_atom.visible_message(span_alertalien(Dm.text("[] []", at_least_atom, pick(lay_messages))));
+        at_least_atom.visible_message(span_alertalien(I18n.T(Tx.text, at_least_atom, pick(lay_messages))));
         eggs_left = Dm.num(eggs_left) - 1;
         obj_item egg = Dm.@new(egg_type, get_turf(at_least_atom)) as obj_item;
         egg.pixel_x = rand(-6, 6);

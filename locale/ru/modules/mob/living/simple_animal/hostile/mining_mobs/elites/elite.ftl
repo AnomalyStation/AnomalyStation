@@ -17,7 +17,7 @@ you-have-been-chosen-to-play-as = <b>Вы выбраны для игры за Э
 # machine draft
 the-stirring-stops-and-nothing-emerges-p = Помешивание прекращается, и ничего не появляется.  Возможно, попробуйте позже.
 # BandaStation: code/modules/bitrunning/netpod/container.dm
-emerges-from = { $a1 } покидает { CASE($a2, "acc") }!
+emerges-from = { CAPITALIZE($a1) } покидает { CASE($a2, "acc") }!
 # machine draft
 has-been-awakened-in = { CAPITALIZE(CASE($a1, "nom")) } пробуждается в { CASE($a2, "pre") }!
 # machine draft
@@ -25,7 +25,7 @@ has-been-challenged-in = В { CASE($a2, "pre") } брошен вызов: { $a1 
 # machine draft
 as-drops-the-core-into-appears-to = Когда { CAPITALIZE(CASE($a1, "nom")) } бросает ядро в { CASE($a2, "acc") }, { CAPITALIZE(CASE($a3, "nom")) } как будто раздувается.
 # machine draft
-this-one-seems-to-glow-with-a = { $a1 }  Этот, похоже, светится с большой интенсивностью.
+this-one-seems-to-glow-with-a = { CAPITALIZE($a1) }  Этот, похоже, светится с большой интенсивностью.
 # machine draft
 suddenly-reappears-above = { CAPITALIZE(CASE($a1, "nom")) } внезапно появляется над { CASE($a2, "ins") }!
 # machine draft
@@ -64,4 +64,14 @@ convulses-as-your-arm-enters-its-radius = { CAPITALIZE(CASE($a1, "nom")) } бь�
 # machine draft
 it-appears-is-unable-to-be-revived = Похоже, { CASE($a1, "acc") } сейчас не получится воскресить. Возможно, стоит попробовать позже.
 # machine draft
-however-this-one-appears-to-be-less = { $a1 } Однако этот экземпляр выглядит не таким диким и спокойнее ведёт себя с людьми.
+however-this-one-appears-to-be-less = { CAPITALIZE($a1) } Однако этот экземпляр выглядит не таким диким и спокойнее ведёт себя с людьми.
+# machine draft
+re-enter-the-tumor = Вернуться в опухоль?
+# machine draft
+despawn-yourself = Убрать себя из игры?
+# machine draft
+lavaland-elite = элита лаваленда
+# machine draft
+lavaland-elite-awakened = Элита лаваленда пробудилась
+# machine draft
+lavaland-elite-challenged = Элита лаваленда получила вызов

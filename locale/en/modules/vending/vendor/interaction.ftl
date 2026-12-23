@@ -14,3 +14,7 @@ vending-restock = Vending: Restock
 yields = { $a1 } yields { $a2 }{ $a3 }!
 and-some = {" "}and some { $a1 }
 seems-to-resist-your-mental-grasp = { $a1 } seems to resist your mental grasp!
+several-free-goodies = several free goodies
+a-free-goody = a free goody
+you-should-probably-unscrew-the-service = You should probably unscrew the service panel first!
+theres-nothing-to-restock = There's nothing to restock!

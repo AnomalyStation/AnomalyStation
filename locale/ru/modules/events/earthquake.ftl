@@ -8,3 +8,5 @@ damn-i-wonder-what-that-rumbling-noise = Интересно, а что это з
 planetary-monitoring-systems-indicate-a = Системы планетарного мониторинга предсказывают разрушительное сейсмическое событие в ближайшем будущем.
 # machine draft
 seismic-report = Сейсмическая сводка
+# machine draft
+rumble-rumble-rumble = Грохот, грохот, грохот!

@@ -12,3 +12,7 @@ is-pretending-to-melt-face-off-with = { $a1 } is pretending to melt { $a2 } face
 tries-to-light-with-but-it-doesnt = { $a1 } tries to light { $a2 } with { $a3 }, but it doesn't do anything. Dumbass.
 tries-to-light-with-but-only-succeeds = { $a1 } tries to light { $a2 } with { $a3 }, but only succeeds in utterly destroying it. Dumbass.
 casually-lights-with-damn = { $a1 } casually lights { $a2 } with { $a3 }. Damn.
+mode = { $a1 } mode\s
+shot = { $a1 } shot\s
+immense-pain = immense pain
+their-wounds = their wounds

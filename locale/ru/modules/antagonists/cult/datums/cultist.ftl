@@ -16,3 +16,5 @@ you-are-the-cults-master-as-the = <span class='warningplain'>Вы — Масте
 you-have-been-demoted-from-being-the = Вы лишены звания Мастера культа, теперь вы простой послушник!
 # machine draft
 the-cults-master-has-fallen-in = Мастер культа, { $a1 }, пал здесь: { $a2 }!
+# machine draft
+these-will-help-you-start-the-cult = Всё это поможет вам основать культ на этой станции. Используйте с умом и помните: вы не одни.</span>

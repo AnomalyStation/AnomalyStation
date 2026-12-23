@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_capture_the_flag_ctf_voting;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class datum_ctf_voting_controller : datum
             await toggle_id_ctf(activated_id: game_id);
         }
         else
-            to_chat(user, span_notice(Dm.text("CTF has been requested. []/[] have readied up.", volunteer_count, CTF_REQUIRED_PLAYERS)));
+            to_chat(user, span_notice(I18n.T(Tx.ctf_has_been_requested_have_readied_up, volunteer_count, CTF_REQUIRED_PLAYERS)));
     }
 
     /// Removes an existing vote for user.
@@ -64,7 +65,7 @@ public partial class datum_ctf_voting_controller : datum
             return;
 
         volunteers.Remove(user.ckey);
-        to_chat(user, span_notice("Removed vote for CTF."));
+        to_chat(user, span_notice(I18n.T(Tx.removed_vote_for_ctf)));
     }
 }
 

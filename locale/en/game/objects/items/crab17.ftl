@@ -14,3 +14,4 @@ the-credit-deposit-machine-at-has-been = The credit deposit machine at { $a1 } h
 you-have-lost-of-your-funds-a = You have lost { $a1 }% of your funds! A spacecoin credit deposit machine is located at: { $a2 }.
 protocol-crab-17-has-been-activated-a = Protocol CRAB-17 has been activated. A space-coin market has been launched at the station!
 the-spacecoin-bubble-has-popped-get-to = The spacecoin bubble has popped! Get to the credit deposit machine at { $a1 } and cash out before you lose all of your funds!
+crab-17-protocol = CRAB-17 Protocol

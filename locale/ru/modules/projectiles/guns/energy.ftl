@@ -5,9 +5,9 @@ standard-models-of-this-projectile-weapo = У стандартных модел�
 # machine draft
 a-theoretically-infinite-number-of-shots = теоретически бесконечное число выстрелов в режиме { CASE($a1, "gen") } из-за эзотерического или несуществующего наступательного потенциала.
 # machine draft
-on-mode-before-collapsing-from = { $a1 } в режиме «{ $a2 }», прежде чем рухнуть.
+on-mode-before-collapsing-from = { CAPITALIZE($a1) } в режиме «{ $a2 }», прежде чем цель рухнет от { $a3 }.
 # machine draft
-on-mode-before-collapsing-from-immense-p = { $a1 } на режиме { $a2 }, прежде чем рухнуть от нестерпимой боли.
+on-mode-before-collapsing-from-immense-p = { CAPITALIZE($a1) } на режиме { $a2 }, прежде чем рухнуть от нестерпимой боли.
 # BandaStation: code/modules/projectiles/guns/energy.dm
 a-theoretically-infinite-number-of-shots-2 = теоретически бесконечное количество выстрелов на режиме - { $a1 }.
 # machine draft
@@ -36,3 +36,19 @@ tries-to-light-with-but-it-doesnt = { CAPITALIZE(CASE($a1, "nom")) } пытае�
 casually-lights-with-damn = { CAPITALIZE(CASE($a1, "nom")) } небрежно поджигает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }. Чёрт.
 # machine draft
 tries-to-light-with-but-only-succeeds = { CAPITALIZE(CASE($a1, "nom")) } пытается зажечь { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }, но лишь полностью это уничтожает. Вот болван.
+# machine draft
+mode = { $a1 } { $a1 ->
+        [one] режим
+        [few] режима
+       *[many] режимов
+    }
+# machine draft
+shot = { $a1 } { $a1 ->
+        [one] выстрел
+        [few] выстрела
+       *[many] выстрелов
+    }
+# machine draft
+immense-pain = невыносимой боли
+# machine draft
+their-wounds = полученных ран

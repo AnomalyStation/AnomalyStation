@@ -149,7 +149,7 @@ public partial class datum_reagent_heretic_rust : datum_reagent
         if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_consumable_milk))))
         {
             if (SPT_PROB(5, seconds_per_tick))
-                mob.visible_message(span_warning(Dm.text("[] []", mob, pick(I18n.T(Tx.dry_heaves), I18n.T(Tx.coughs), I18n.T(Tx.splutters)))));
+                mob.visible_message(span_warning(I18n.T(Tx.text, mob, pick(I18n.T(Tx.dry_heaves), I18n.T(Tx.coughs), I18n.T(Tx.splutters)))));
         }
         return dot;
     }

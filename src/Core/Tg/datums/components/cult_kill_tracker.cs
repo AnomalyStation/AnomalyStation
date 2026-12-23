@@ -84,9 +84,9 @@ public partial class datum_component_cult_kill_tracker : datum_component
     public virtual object on_sacrificed(obj_item source = null, obj_effect_rune_convert rune = null)
     {
         float num_slain = Dm.length(cultists_slain);
-        string displayed_message = Dm.text("[] glows an unholy red and begins to transform...", source);
+        string displayed_message = I18n.T(Tx.glows_an_unholy_red_and_begins_to, source);
         if (num_slain != 0 && GET_ATOM_BLOOD_DNA_LENGTH(source) != 0)
-            displayed_message += Dm.text(" The blood of [] fallen cultist[] is absorbed into []!", num_slain, num_slain == 1 ? "" : "s", source);
+            displayed_message = I18n.T(Tx.the_blood_of_fallen_cultist_is_absorbed, displayed_message, num_slain, num_slain == 1 ? "" : "s", source);
 
         source.visible_message(span_cult_italic(displayed_message));
         if (num_slain == 0)

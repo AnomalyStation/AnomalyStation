@@ -86,7 +86,7 @@ public partial class obj_item_ammo_box : obj_item
         DmList readout = Dm.list();
         if (caliber != null && Dm.truthy(max_ammo)) // Text references a 'magazine' as only magazines generally have the caliber variable initialized
         {
-            Dm.append(ref readout, I18n.T(Tx.up_to_can_be_found_within_this, span_warning(Dm.text("[] [] []s", max_ammo, caliber, casing_phrasing))));
+            Dm.append(ref readout, I18n.T(Tx.up_to_can_be_found_within_this, span_warning(I18n.T(Tx.s, max_ammo, caliber, casing_phrasing))));
         }
         obj_item_ammo_casing mag_ammo = get_and_shuffle_round();
         if (mag_ammo != null)
@@ -313,7 +313,7 @@ public partial class obj_item_ammo_box : obj_item
         {
             if (!Dm.truthy(silent))
             {
-                to_chat(user, span_notice(I18n.T(Tx.you_load_into, num_loaded > 1 ? Dm.text("[] []s", num_loaded, casing_phrasing) : Dm.text("a []", casing_phrasing), this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_load_into, num_loaded > 1 ? I18n.T(Tx.s_2, num_loaded, casing_phrasing) : I18n.T(Tx.a, casing_phrasing), this)));
                 playsound(this, Dm.resource("sound/items/weapons/gun/general/mag_bullet_insert.ogg"), 60, TRUE);
             }
             update_appearance();

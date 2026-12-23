@@ -30,3 +30,6 @@ you-somehow-shoot-yourself-in-the-face = You somehow shoot yourself in the face!
 of-those-are-live-rounds = { $a1 } of those are live rounds.
 it-can-be-spun-with = It can be spun with { $a1 }.
 you-can-change-length-of-your-pause = You can change length of your pause before pulling the trigger with { $a1 }.
+cowardly = {" "}cowardly
+everything-suddenly-goes-black = {" "}<b>Everything suddenly goes black.</b>
+followed-by-a-thud = , followed by a thud

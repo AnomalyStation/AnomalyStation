@@ -39,7 +39,7 @@ public partial class mob_living_basic_pet_dog_breaddog : mob_living_basic_pet_do
         await candidate.brainmob.mind.transfer_to(this);
         to_chat(this, I18n.T(Tx.youre_a_harmless_dog_bread_hybrid_that, span_boldbig(I18n.T(Tx.you_are_a_bread_dog))));
         object default_name = "Kobun";
-        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.you_are_would_you_like_to_change, this), "Name change", default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
+        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T(Tx.you_are_would_you_like_to_change, this), I18n.T(Tx.name_change), default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
         if (Dm.truthy(new_name))
         {
             to_chat(this, span_notice(I18n.T(Tx.your_name_is_now, new_name)));

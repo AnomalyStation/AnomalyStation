@@ -168,7 +168,7 @@ public partial class datum_action_cooldown_spell_pointed_percept_hallucination :
                 continue;
             // if cooked by chef, or if EITHER 5% chance OR its april fools. a || (b || c)
             if (HAS_TRAIT_FROM(pancakes, TRAIT_HANDMADE, REF(chef.mind)) || (prob(5) || Dm.truthy(check_holidays(APRIL_FOOLS))))
-                await chef.say("Ma fuckin' pancakes!");
+                await chef.say(I18n.T(Tx.ma_fuckin_pancakes));
         }
 
         playsound(pancakes, "sound/effects/fuse.ogg", 80);

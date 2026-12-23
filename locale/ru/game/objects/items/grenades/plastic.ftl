@@ -18,3 +18,9 @@ explosive-planted = Взрывчатка заложена
 you-plant-the-bomb-timer-counting-down = Вы закладываете бомбу. Таймер отсчитывает с { $a1 }.
 # machine draft
 activates-and-holds-it-above-head-it = { CAPITALIZE(CASE($a1, "nom")) } активирует { CASE($a2, "acc") } и поднимает над головой! Похоже, это будет уход с огоньком!
+# machine draft
+please-set-the-timer = Установите таймер
+# machine draft
+c4-timer = Таймер C4
+# machine draft
+for-no-raisin = БЕЗ КАКОЙ-ЛИБО ПРИЧИНЫ!!

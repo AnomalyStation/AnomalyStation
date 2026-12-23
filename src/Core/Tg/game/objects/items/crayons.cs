@@ -748,12 +748,12 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         if (Dm.truthy(is_capped) || !Dm.truthy(actually_paints) || !Dm.truthy(await use_charges(user, 10, FALSE)))
         {
             user.visible_message(span_suicide(I18n.T(Tx.shakes_up_with_a_rattle_and_lifts, user, this, user.p_their())));
-            await user.say("MEDIOCRE!!", forced: "spraycan suicide");
+            await user.say(I18n.T(Tx.mediocre), forced: "spraycan suicide");
             return SHAME;
         }
 
         user.visible_message(span_suicide(I18n.T(Tx.shakes_up_with_a_rattle_and_lifts_2, user, this, user.p_their(), user.p_their())));
-        await user.say("WITNESS ME!!", forced: "spraycan suicide");
+        await user.say(I18n.T(Tx.witness_me), forced: "spraycan suicide");
         if (Dm.truthy(pre_noise) || Dm.truthy(post_noise))
             playsound(this, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
         if (Dm.truthy(can_change_colour))

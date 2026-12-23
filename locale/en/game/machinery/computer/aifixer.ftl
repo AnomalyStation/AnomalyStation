@@ -10,3 +10,5 @@ you-have-been-downloaded-to-a-mobile = You have been downloaded to a mobile stor
 exe-removed-from-host-terminal-and-store = { $a1 } ({ $a2 }.exe) removed from host terminal and stored within local memory.
 error-reconstruction-in-progress = ERROR: Reconstruction in progress.
 error-unable-to-locate-artificial-intell = ERROR: Unable to locate artificial intelligence.
+your-core-files-are-being-restored = Your core files are being restored!
+not-enough-energy-restoration-cancelled = Not enough energy. Restoration cancelled.

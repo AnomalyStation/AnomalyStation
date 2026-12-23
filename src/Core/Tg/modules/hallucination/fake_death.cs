@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_fake_death;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_hallucination_death : datum_hallucination
         await hallucinator.apply_status_effect(typeof(datum_status_effect_grouped_screwy_hud_fake_dead), REF(this));
         hallucinator.add_traits(Dm.list(TRAIT_MUTE, TRAIT_EMOTEMUTE), REF(this));
 
-        to_chat(hallucinator, span_deadsay(Dm.text("<b>[]</b> has died at <b>[]</b>.", hallucinator.real_name, get_area_name(hallucinator))));
+        to_chat(hallucinator, span_deadsay(I18n.T(Tx.has_died_at, hallucinator.real_name, get_area_name(hallucinator))));
 
         float delay = 0;
 

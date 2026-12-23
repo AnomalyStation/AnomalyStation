@@ -134,7 +134,7 @@ public partial class obj_machinery_power_manufacturing_lathe : obj_machinery_pow
             datum_design design = SSresearch.techweb_designs[design_path] as datum_design;
             name_to_id[design.name] = design_path;
         }
-        object result = await tgui_input_list(user, "Select Design", "Select Design", (DmList)sort_list(name_to_id));
+        object result = await tgui_input_list(user, I18n.T(Tx.select_design), I18n.T(Tx.select_design), (DmList)sort_list(name_to_id));
         if (result == null)
             return ITEM_INTERACT_FAILURE;
         chosen_design_path = name_to_id[result];

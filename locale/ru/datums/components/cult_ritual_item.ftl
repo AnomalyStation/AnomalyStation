@@ -1,5 +1,5 @@
 # machine draft
-text = { CAPITALIZE(CASE($a1, "nom")) } начинает чертить странный знак!
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }!
 # machine draft
 you-are-already-drawing-a-rune = Вы уже чертите руну.
 # machine draft
@@ -25,9 +25,9 @@ the-veil-is-not-weak-enough-here = Завеса здесь недостаточ�
 # machine draft
 the-veil-is-not-yet-weak-enough = Завеса ещё недостаточно тонка для этой руны - она станет доступна через { $a1 }.
 # machine draft
-you-begin-drawing-a-sigil-of-the = Вы начинаете чертить знак Геометра.
+you-begin-drawing-a-sigil-of-the = Вы { $a1 }начинаете чертить знак Геометра.
 # machine draft
-creates-a-strange-circle = { CAPITALIZE(CASE($a1, "nom")) } создаёт странный круг.
+creates-a-strange-circle = { CAPITALIZE(CASE($a1, "nom")) } создаёт странный круг{ $a2 }.
 # machine draft
 you-finish-drawing-the-arcane-markings-o = Вы заканчиваете чертить таинственные знаки Геометра.
 # machine draft
@@ -58,3 +58,31 @@ this-rune-cannot-be-scribed-here-the = Эту руну нельзя начерт
 higher-dimensional-affairs = { $a1 }: Отдел паранормальных явлений
 # machine draft
 figments-from-an-eldritch-god-are-being = Существа из обрывков потустороннего бога призываются из неведомого измерения: { $a1 }, место — { $a2 }. Сорвите ритуал любой ценой!
+# machine draft
+cuts-open-arm-and-begins-writing-in = вскрывает себе руку и начинает писать собственной кровью
+# machine draft
+begins-sketching-out-a-strange-design = начинает чертить странный знак
+# machine draft
+slice-open-your-arm-and = разрезаете себе руку и{" "}
+# machine draft
+in-own-blood = {" "}собственной кровью
+# machine draft
+erasing-this-rune-may-work-against-your = Стирание этой руны ({ $a1 }) может помешать вашим целям.
+# machine draft
+begin-to-erase-the-rune = Начать стирать руну «{ $a1 }»?
+# machine draft
+choose-a-rite-to-scribe = Выберите обряд для начертания
+# machine draft
+sigils-of-power = Сигилы силы
+# machine draft
+keyword-for-the-new-rune = Ключевое слово для новой руны
+# machine draft
+words-of-power = Слова силы
+# machine draft
+this-is-the-final-step-to-summon = Это ПОСЛЕДНИЙ шаг к призыву Нар'Си. Это долгий и мучительный ритуал, и экипаж узнает о вашем присутствии.
+# machine draft
+are-you-prepared-for-the-final-battle = Вы готовы к последней битве?
+# machine draft
+has-begun-scribing-a-narsie-rune = { CAPITALIZE(CASE($a1, "nom")) } начинает чертить руну Нар'Си!
+# machine draft
+maranax-infirmux = Маранакс Инфирмукс!

@@ -70,7 +70,7 @@ public partial class obj_structure_spirit_board : obj_structure
             notify_ghosts(
                 I18n.T(Tx.someone_has_begun_playing_with_in, this, get_area(this)),
                 source: this,
-                header: "Spirit board");
+                header: I18n.T(Tx.spirit_board));
         }
 
         object new_planchette = await tgui_input_list(ghost, I18n.T(Tx.choose_the_letter), I18n.T(Tx.seance), ghosty_options);

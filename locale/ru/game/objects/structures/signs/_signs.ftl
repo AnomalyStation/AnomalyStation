@@ -37,7 +37,7 @@ fastens-to = { CAPITALIZE(CASE($a1, "nom")) } пристёгивает { CASE($a
 # machine draft
 you-attach-the-sign-to = Вы прикрепляете табличку к { CASE($a1, "dat") }.
 # machine draft
-it-can-be-placed-on-a-wall = { $a1 } Это можно разместить на стене.
+it-can-be-placed-on-a-wall = { CAPITALIZE($a1) } Это можно разместить на стене.
 # machine draft
 repair = Починить
 # machine draft

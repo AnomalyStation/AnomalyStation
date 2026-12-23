@@ -7,3 +7,4 @@ you-insert-into = You insert \the { $a1 } into \the { $a2 }.
 there-is-no-card-in = There is no card in \the { $a1 }.
 safeties-prevent-you-from-removing-the-c = Safeties prevent you from removing the card until reconstruction is complete...
 you-remove-from = You remove { $a1 } from { $a2 }.
+your-core-files-are-being-restored = Your core files are being restored!

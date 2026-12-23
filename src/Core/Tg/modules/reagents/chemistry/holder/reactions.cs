@@ -349,7 +349,7 @@ public partial class datum_reagents : datum
                 extract.extract_uses--;
                 if (extract.extract_uses <= 0) // give the notification that the slime core is dead
                 {
-                    my_atom.visible_message(span_notice(Dm.text("[] \\The []'s power is consumed in the reaction.", iconhtml, my_atom)));
+                    my_atom.visible_message(span_notice(I18n.T(Tx.s_power_is_consumed_in_the_reaction, iconhtml, my_atom)));
                     extract.name = I18n.T(Tx.used_slime_extract);
                     extract.desc = I18n.T(Tx.this_extract_has_been_used_up);
                     extract.can_grind = FALSE;

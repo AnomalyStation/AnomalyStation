@@ -8,3 +8,9 @@ is-slitting-throat-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } пер�
 is-slitting-own-throat-with-it-looks = { CAPITALIZE(CASE($a1, "nom")) } перерезает собственное горло { CASE($a3, "ins") }! Похоже на попытку самоубийства!
 # machine draft
 forcefully-drives-into-eye-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } с силой вгоняет { CASE($a2, "acc") } себе в глаз! Похоже на попытку самоубийства!
+# machine draft
+accidentally-cuts-self-while-pulling-out = { CAPITALIZE(CASE($a1, "nom")) } случайно режется, вытаскивая { CASE($a3, "acc") } из зубов! Ну и растяпа!
+# machine draft
+you-accidentally-cut-your-mouth-with = Вы случайно режете себе рот { CASE($a1, "ins") }!
+# machine draft
+accidentally-swallows = { CAPITALIZE(CASE($a1, "nom")) } случайно глотает { CASE($a2, "acc") }!

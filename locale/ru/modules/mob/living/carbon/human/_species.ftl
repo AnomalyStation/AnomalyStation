@@ -135,49 +135,49 @@ no-species-lore-set-file-a-bug = Лор вида не задан, отправь
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 brutal-weakness = Слабость к ушибам
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-weak-to-brute-damage = { $a1 } слабы к получению ушибов.
+are-weak-to-brute-damage = { CAPITALIZE($a1) } слабы к получению ушибов.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 brutal-resilience = Устойчивость к ушибам
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-resilient-to-brute-damage = { $a1 } устойчивы к получению ушибов.
+are-resilient-to-brute-damage = { CAPITALIZE($a1) } устойчивы к получению ушибов.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 burn-weakness = Слабость к ожогам
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-weak-to-burn-damage = { $a1 } слабы к получению ожогов.
+are-weak-to-burn-damage = { CAPITALIZE($a1) } слабы к получению ожогов.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 burn-resilience = Устойчивость к ожогам
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-resilient-to-burn-damage = { $a1 } устойчивы к получению ожогов.
+are-resilient-to-burn-damage = { CAPITALIZE($a1) } устойчивы к получению ожогов.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 shock-vulnerability = Уязвимость к шоку
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-vulnerable-to-being-shocked = { $a1 } уязвимы к ударам от тока.
+are-vulnerable-to-being-shocked = { CAPITALIZE($a1) } уязвимы к ударам от тока.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 shock-resilience = Устойчивость к току
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-resilient-to-being-shocked = { $a1 } устойчивы к ударам от тока.
+are-resilient-to-being-shocked = { CAPITALIZE($a1) } устойчивы к ударам от тока.
 # machine draft
 tough-frame = Прочный каркас
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 heat-vulnerability = Уязвимость к жаре
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-vulnerable-to-high-temperatures = { $a1 } уязвимы к высоким температурам.
+are-vulnerable-to-high-temperatures = { CAPITALIZE($a1) } уязвимы к высоким температурам.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 heat-resilience = Устойчивость к жаре
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-resilient-to-hotter-environments = { $a1 } устойчивы к высоким температурам.
+are-resilient-to-hotter-environments = { CAPITALIZE($a1) } устойчивы к высоким температурам.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 cold-vulnerability = Уязвимость к холоду
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-vulnerable-to-cold-temperatures = { $a1 } узвимы к низким температурам.
+are-vulnerable-to-cold-temperatures = { CAPITALIZE($a1) } узвимы к низким температурам.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 cold-resilience = Устойчивость к холоду
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-are-resilient-to-colder-environments = { $a1 } устойчивы к низким температурам.
+are-resilient-to-colder-environments = { CAPITALIZE($a1) } устойчивы к низким температурам.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 bloodletted = Обескровленный
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-do-not-have-blood = { $a1 } не имеют крови.
+do-not-have-blood = { CAPITALIZE($a1) } не имеют крови.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 blood-is-which-can-make-receiving-medica = Кровь у { $a1 } - { $a2 }, что может затруднить получение медицинской помощи.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
@@ -207,7 +207,7 @@ have-no-genes-making-genetic-scrambling = У { $a1 } нет генов, что �
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 no-respiration = Бездыханные
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-have-no-need-to-breathe = { $a1 } не нужно дышать!
+have-no-need-to-breathe = { CAPITALIZE($a1) } не нужно дышать!
 # machine draft
 undead = Нежить
 # machine draft
@@ -234,7 +234,7 @@ livers-are-capable-of-rapidly-shrugging = { $a1 }: печень способна
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 breathing = Дышит { $a1 }
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-must-breathe-to-survive-you-receive-a = { $a1 } должны дышать { $a2 }, чтобы выжить. Вы получаете баллон по прибытии.
+must-breathe-to-survive-you-receive-a = { CAPITALIZE($a1) } должны дышать { $a2 }, чтобы выжить. Вы получаете баллон по прибытии.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 native-speaker = Родной язык
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
@@ -242,8 +242,8 @@ alongside-gain-the-ability-to-speak = Вместе с { $a1 }, { $a2 } так ж
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 foreign-speaker = Иностраннцы
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
-may-not-speak-but-they-can-speak = { $a1 } не могут говорить на { $a2 }, но зато знают { $a3 }.
+may-not-speak-but-they-can-speak = { CAPITALIZE($a1) } не могут говорить на { $a2 }, но зато знают { $a3 }.
 # machine draft
-are-more-resistant-to-slashing-and-stabb = { $a1 } лучше противостоят режущим и колющим ударам, но более уязвимы к дробящим.
+are-more-resistant-to-slashing-and-stabb = { CAPITALIZE($a1) } лучше противостоят режущим и колющим ударам, но более уязвимы к дробящим.
 # machine draft
 text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!

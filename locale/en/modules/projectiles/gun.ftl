@@ -45,3 +45,4 @@ has-decided-to-spare-your-life = { $a1 } has decided to spare your life!
 pulls-the-trigger = { $a1 } pulls the trigger!
 you-pull-the-trigger = You pull the trigger!
 as-you-open-you-see-inside = As you open { $a1 }, you see { $a2 } inside! { $a3 }
+point-blank-at = {" "}point blank at { $a1 }!

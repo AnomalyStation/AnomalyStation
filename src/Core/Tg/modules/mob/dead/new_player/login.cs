@@ -55,11 +55,11 @@ public partial class mob_dead_new_player : mob_dead
             to_chat(this, Dm.text("<div class=\"motd\">[]</div>", motd), handle_whitespace: FALSE);
 
         if (Dm.truthy(GLOB.admin_notice))
-            to_chat(this, span_notice(Dm.text("<b>Admin Notice:</b>\n \t []", GLOB.admin_notice)));
+            to_chat(this, span_notice(I18n.T(Tx.admin_notice, GLOB.admin_notice)));
 
         object spc = config.Get(typeof(datum_config_entry_number_soft_popcap));
         if (Dm.truthy(spc) && Dm.ge(living_player_count(), spc))
-            to_chat(this, span_notice(Dm.text("<b>Server Notice:</b>\n \t []", config.Get(typeof(datum_config_entry_string_soft_popcap_message)))));
+            to_chat(this, span_notice(I18n.T(Tx.server_notice, config.Get(typeof(datum_config_entry_string_soft_popcap_message)))));
 
         add_sight(SEE_TURFS);
 

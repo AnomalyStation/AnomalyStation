@@ -64,3 +64,11 @@ the-hdd-housing-is-completely-broken-it = отсек жёсткого диска
 the-hdd-housing-is-completely-broken-and = отсек диска разбит, все провода перерезаны!
 # machine draft
 the-inside-is-scorched-and-all-the = внутри всё обуглено, провода сгорели!
+# machine draft
+master = { CASE($a1, "nom") } (главный)
+    .gen = { CASE($a1, "gen") } (главный)
+    .dat = { CASE($a1, "dat") } (главный)
+    .acc = { CASE($a1, "acc") } (главный)
+    .ins = { CASE($a1, "ins") } (главный)
+    .pre = { CASE($a1, "pre") } (главный)
+    .gender = { GENDER($a1) }

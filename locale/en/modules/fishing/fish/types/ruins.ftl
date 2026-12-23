@@ -10,3 +10,4 @@ has-no-skin-how-embarrassing = { $a1 } has no skin! How embarrassing!
 doesnt-want-s-skin-how-embarrassing = { $a1 } doesn't want { $a2 }'s skin! How embarrassing!
 is-dead-just-looks-like-a-doofus = { $a1 } is dead! { $a2 } just looks like a doofus!
 starts-glowing-eerily = { $a1 } starts glowing eerily...
+aaaaaaaaaaaahhhhhhhhhh = AAAAAAAAAAAAHHHHHHHHHH!!!!!!!!!!!!!!

@@ -8,3 +8,4 @@ download-interrupted = download interrupted
 unavailable-nt-blacklisted = unavailable: NT blacklisted
 request-sent-too-recently = request sent too recently
 pai-assistance-requested = pAI assistance requested
+pai-request = pAI Request!

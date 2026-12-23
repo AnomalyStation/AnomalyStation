@@ -15,4 +15,8 @@ you-clear-all-active-holograms-and-reset = Вы очищаете все акти
 # machine draft
 you-clear-all-active-holograms-and-overl = Вы очищаете все активные голограммы и перегружаете свой энергетический проектор!
 # machine draft
-clearview = Включить или выключить прозрачный обзор
+clearview = { $a1 } прозрачный обзор
+# machine draft
+turn-off = Отключить
+# machine draft
+temporarily-activate = Временно включить

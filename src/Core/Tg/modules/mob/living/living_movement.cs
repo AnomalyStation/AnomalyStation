@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_living_movement;
 
 namespace Anomaly.Core.Tg;
 
@@ -228,7 +229,7 @@ public partial class mob_living : mob
         if (Dm.truthy(Dm.bitand(flags, ZMOVE_INCAPACITATED_CHECKS)) && Dm.truthy(incapacitated))
         {
             if (Dm.truthy(Dm.bitand(flags, ZMOVE_FEEDBACK)))
-                to_chat(rider ?? (object)this, span_warning(Dm.text("[] can't do that right now!", rider != null ? this : "You")));
+                to_chat(rider ?? (object)this, span_warning(I18n.T(Tx.cant_do_that_right_now, rider != null ? this : "You")));
             return FALSE;
         }
         if (!Dm.truthy(buckled) || !Dm.truthy(Dm.bitand(flags, ZMOVE_ALLOW_BUCKLED)))
@@ -250,7 +251,7 @@ public partial class mob_living : mob
         if (!Dm.truthy(Dm.bitand(flags, ZMOVE_CAN_FLY_CHECKS)) && !Dm.truthy(buckled.anchored))
             return buckled.can_z_move(direction, start, destination, flags, this);
         if (Dm.truthy(Dm.bitand(flags, ZMOVE_FEEDBACK)))
-            to_chat(this, span_warning(Dm.text("Unbuckle from [] first.", buckled)));
+            to_chat(this, span_warning(I18n.T(Tx.unbuckle_from_first, buckled)));
         return FALSE;
     }
 

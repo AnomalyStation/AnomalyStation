@@ -846,7 +846,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             {
                 playsound(loc, Dm.resource("sound/items/weapons/slash.ogg"), 25, TRUE, -1);
                 visible_message(span_danger(I18n.T(Tx.disarmed, biter, this)),
-                                span_userdanger(I18n.T(Tx.disarmed_you, biter)), span_hear("You hear aggressive shuffling!"), null, biter);
+                                span_userdanger(I18n.T(Tx.disarmed_you, biter)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling)), null, biter);
                 to_chat(biter, span_danger(I18n.T(Tx.you_disarm, this)));
             }
             else if (biter.client == null || prob(5)) // only natural monkeys get to stun reliably, (they only do it occasionaly)
@@ -857,7 +857,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     await Paralyze(40);
                     log_combat(biter, this, "pinned");
                     visible_message(span_danger(I18n.T(Tx.pins_down, biter, this)),
-                                    span_userdanger(I18n.T(Tx.pins_you_down, biter)), span_hear("You hear shuffling and a muffled groan!"), null, biter);
+                                    span_userdanger(I18n.T(Tx.pins_you_down, biter)), span_hear(I18n.T(Tx.you_hear_shuffling_and_a_muffled_groan)), null, biter);
                     to_chat(biter, span_danger(I18n.T(Tx.you_pin_down, this)));
                 }
                 else
@@ -865,7 +865,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                     await Knockdown(30);
                     log_combat(biter, this, "tackled");
                     visible_message(span_danger(I18n.T(Tx.tackles_down, biter, this)),
-                                    span_userdanger(I18n.T(Tx.tackles_you_down, biter)), span_hear("You hear aggressive shuffling followed by a loud thud!"), null, biter);
+                                    span_userdanger(I18n.T(Tx.tackles_you_down, biter)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling_followed_b)), null, biter);
                     to_chat(biter, span_danger(I18n.T(Tx.you_tackle_down, this)));
                 }
             }
@@ -1096,7 +1096,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (!Dm.truthy(dot))
             return dot;
         string hulk_verb = (string)pick("smash", "pummel");
-        if (Dm.truthy(await check_block(user, 15, Dm.text("the []ing", hulk_verb), UNARMED_ATTACK)))
+        if (Dm.truthy(await check_block(user, 15, I18n.T(Tx.the_ing, hulk_verb), UNARMED_ATTACK)))
             return dot;
         obj_item_bodypart_arm active_arm = user.get_active_hand() as obj_item_bodypart_arm;
         playsound(loc, active_arm?.unarmed_attack_sound, 25, TRUE, -1);

@@ -370,7 +370,7 @@ public partial class obj_item_clothing_neck_petcollar : obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:514
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        tagname = await sanitize_name(await tgui_input_text(user, "Would you like to change the name on the tag?", "Pet Naming", "Spot", MAX_NAME_LEN));
+        tagname = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.would_you_like_to_change_the_name), I18n.T(Tx.pet_naming), "Spot", MAX_NAME_LEN));
         if (!Dm.truthy(tagname) || length(tagname) == 0)
         {
             name = initial(this, "name") as string;

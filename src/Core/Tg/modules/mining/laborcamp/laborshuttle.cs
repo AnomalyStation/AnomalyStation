@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_laborcamp_laborshuttle;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,13 +21,13 @@ public partial class obj_machinery_computer_shuttle_labor_one_way : obj_machiner
         var M = SSshuttle.getShuttle("laborcamp") as obj_docking_port_mobile;
         if (M == null)
         {
-            to_chat(user, span_warning("Cannot locate shuttle!"));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_locate_shuttle)));
             return FALSE;
         }
         var S = M.get_docked() as obj_docking_port_stationary;
         if (Dm.eq(S?.name, "laborcamp_away"))
         {
-            to_chat(user, span_warning("Shuttle is already at the outpost!"));
+            to_chat(user, span_warning(I18n.T(Tx.shuttle_is_already_at_the_outpost)));
             return FALSE;
         }
         return TRUE;

@@ -412,7 +412,7 @@ public partial class obj_item_slimepotion_sentience : obj_item_slimepotion
             checked_target: dumb_mob,
             ignore_category: POLL_IGNORE_SENTIENCE_POTION,
             alert_pic: dumb_mob,
-            role_name_text: "intelligence potion",
+            role_name_text: I18n.T(Tx.intelligence_potion_2),
             chat_text_border_icon: this) as mob;
         await on_poll_concluded(user, dumb_mob, chosen_one as mob_dead_observer);
         return ITEM_INTERACT_SUCCESS;

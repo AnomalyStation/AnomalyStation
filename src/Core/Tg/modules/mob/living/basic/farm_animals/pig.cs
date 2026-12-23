@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_pig;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,6 +40,6 @@ public partial class mob_living_basic_pig : mob_living_basic
     {
         await base.tamed(tamer, food, __extra);
         await AddElement(typeof(datum_element_ridable), typeof(datum_component_riding_creature_pig));
-        visible_message(span_notice(Dm.text("[] snorts respectfully.", this)));
+        visible_message(span_notice(I18n.T(Tx.snorts_respectfully, this)));
     }
 }

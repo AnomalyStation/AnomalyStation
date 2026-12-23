@@ -93,7 +93,7 @@ only-credit-for-a-chance = Всего { $a1 } кр. за шанс
 # machine draft
 credit = { $a1 } кр.
 # machine draft
-credit-2 = { $a1 } кр.!
+credit-2 = { CAPITALIZE($a1) } кр.!
 # machine draft
 so-far-people-have-spun-time = Всего вращений на сегодня: { $a1 }
 # machine draft

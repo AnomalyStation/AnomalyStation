@@ -465,7 +465,7 @@ public partial class obj_machinery_computer_holodeck : obj_machinery_computer
         {
             Waiting.NoSleep(emergency_shutdown());
             damaged = TRUE;
-            visible_message("The holodeck overloads!");
+            visible_message(I18n.T(Tx.the_holodeck_overloads));
             foreach (turf holo_turf in Dm.each<turf>(linked))
             {
                 if (prob(30))

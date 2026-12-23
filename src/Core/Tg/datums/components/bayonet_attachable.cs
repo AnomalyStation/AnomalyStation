@@ -86,7 +86,7 @@ public partial class datum_component_bayonet_attachable : datum_component
             return;
         }
 
-        Dm.append(ref examine_list, I18n.T(Tx.it_has_affixed_to_it, bayonet, Dm.truthy(removable) ? "" : "permanently "));
+        Dm.append(ref examine_list, I18n.T(Tx.it_has_affixed_to_it, bayonet, Dm.truthy(removable) ? "" : I18n.T(Tx.permanently)));
         if (Dm.truthy(removable))
             Dm.append(ref examine_list, span_info(I18n.T(Tx.looks_like_it_can_be_unscrewed_from, bayonet, bayonet)));
     }

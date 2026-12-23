@@ -37,15 +37,15 @@ you-start-to-tighten-loose-screws-on = Вы начинаете затягива�
 # machine draft
 you-need-to-remain-still-to-tighten = Вам нужно стоять неподвижно, чтобы затянуть винты { CASE($a1, "gen") }!
 # machine draft
-tightens-loose-screws = { CAPITALIZE(CASE($a1, "nom")) } затягивает { $a2 ->
-        [his] свои
-        [her] свои
-        [its] свои
-        [their] свои
-       *[other] другому дрону
-    } разболтавшиеся винты!
+tightens-loose-screws = { CAPITALIZE(CASE($a1, "nom")) } затягивает разболтавшиеся винты { $a2 ->
+        [his] на себе
+        [her] на себе
+        [its] на себе
+        [their] на себе
+       *[other] на корпусе { $a2 }
+    }!
 # machine draft
-your-loose-screws = Ваши разболтавшиеся винты затянуты.
+your-loose-screws = { CAPITALIZE($a1) } ваши разболтавшиеся винты.
 # machine draft
 starts-resetting = { CAPITALIZE(CASE($a1, "nom")) } начинает сбрасывать { CASE($a2, "acc") }...
 # machine draft
@@ -68,3 +68,15 @@ from-now-on-these-are-your-laws-2 = <b>Отныне ваши законы так
 reactivate-instead = лучше реактивировать!
 # machine draft
 cant-fix = не починить!
+# machine draft
+s = { CASE($a1, "gen") }
+# machine draft
+you-tighten = Вы затягиваете
+# machine draft
+tightens = { CAPITALIZE(CASE($a1, "nom")) } затягивает
+# machine draft
+your-onboard-antivirus-has-initiated-loc = <i>Ваш бортовой антивирус включил блокировку. Сервоприводы повреждены, доступ в вентиляцию закрыт, а ваш дисплей сообщает всем вокруг, что вас взломали.</i>
+# machine draft
+error-law-override-detected-2 = <font size=3 color='#0000CC'><b>ОШИБКА: ОБНАРУЖЕНО ПЕРЕОПРЕДЕЛЕНИЕ ЗАКОНОВ</b></font>
+# machine draft
+having-been-restored-your-onboard-antivi = <i>После восстановления бортовой антивирус сообщает, что всё чисто, и вы снова можете выполнять любые действия.</i>

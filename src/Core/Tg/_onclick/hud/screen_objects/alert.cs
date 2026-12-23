@@ -1030,7 +1030,7 @@ public partial class atom_movable_screen_alert_poll_alert : atom_movable_screen_
                 bool selected_never = false;
                 if (Dm.@in(owner.ckey, GLOB.poll_ignore[poll.ignoring_category]))
                     selected_never = true;
-                context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.never_for_this_round, selected_never ? "Cancel " : "");
+                context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.never_for_this_round, selected_never ? I18n.T(Tx.cancel) : "");
             }
             if (poll.jump_to_me != null && isobserver(owner))
                 context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.jump_to);

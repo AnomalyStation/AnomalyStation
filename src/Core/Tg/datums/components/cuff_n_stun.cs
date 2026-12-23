@@ -89,8 +89,8 @@ public partial class datum_component_stun_n_cuff : datum_component
         }
 
         playsound(living_parent, Dm.resource("sound/items/weapons/cablecuff.ogg"), 30, TRUE);
-        human_target.visible_message(span_danger(Dm.text("[] is trying to put zipties on []!", parent, human_target)),
-            span_danger(Dm.text("[] is trying to put zipties on you!", parent)));
+        human_target.visible_message(span_danger(I18n.T(Tx.is_trying_to_put_zipties_on, parent, human_target)),
+            span_danger(I18n.T(Tx.is_trying_to_put_zipties_on_you, parent)));
 
         if (!Dm.truthy(await do_after(living_parent, Dm.num(handcuff_timer), target: human_target)))
             return;
@@ -110,8 +110,8 @@ public partial class datum_component_stun_n_cuff : datum_component
         log_combat(parent as atom, human_target, "honked");
 
         human_target.visible_message(
-            span_danger(Dm.text("[] stuns []!", parent, human_target)),
-            span_userdanger(Dm.text("[] stuns you!", parent)));
+            span_danger(I18n.T(Tx.stuns, parent, human_target)),
+            span_userdanger(I18n.T(Tx.stuns_you, parent)));
         stun_cooldown = world.time + Dm.num(stun_cooldown_timer); // COOLDOWN_START, inline
         if (post_stun_callback != null)
             await post_stun_callback.Invoke(human_target);

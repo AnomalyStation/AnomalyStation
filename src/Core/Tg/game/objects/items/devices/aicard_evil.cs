@@ -89,7 +89,7 @@ public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
             checked_target: this,
             ignore_category: POLL_IGNORE_SYNDICATE,
             alert_pic: this,
-            role_name_text: "Nuclear Operative Modsuit AI",
+            role_name_text: I18n.T(Tx.nuclear_operative_modsuit_ai),
             chat_text_border_icon: mutable_appearance(icon, "syndicard-full")) as mob;
         await on_poll_concluded(user, op_datum, chosen_one);
     }

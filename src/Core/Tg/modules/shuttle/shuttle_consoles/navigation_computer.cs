@@ -614,7 +614,7 @@ public partial class datum_action_innate_camera_jump_shuttle_docker : datum_acti
         }
 
         playsound(console, "sound/machines/terminal/terminal_prompt.ogg", 25, FALSE);
-        object selected = await tgui_input_list(usr, "Choose location to jump to", "Locations", sort_list(L) as DmList);
+        object selected = await tgui_input_list(usr, I18n.T(Tx.choose_location_to_jump_to), I18n.T(Tx.locations), sort_list(L) as DmList);
         if (selected == null)
         {
             playsound(console, "sound/machines/terminal/terminal_prompt_deny.ogg", 25, FALSE);

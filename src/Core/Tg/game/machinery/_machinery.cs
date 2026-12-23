@@ -818,7 +818,7 @@ public partial class obj_machinery : obj
                 return TRUE;
         }
 
-        object unbuckled = await tgui_input_list(user, "Who do you wish to unbuckle?", "Unbuckle", sort_names(buckled_mobs) as DmList);
+        object unbuckled = await tgui_input_list(user, I18n.T(Tx.who_do_you_wish_to_unbuckle), I18n.T(Tx.unbuckle), sort_names(buckled_mobs) as DmList);
         if (unbuckled == null)
             return FALSE;
         if (Dm.truthy(await user_unbuckle_mob(unbuckled as mob_living, user)))

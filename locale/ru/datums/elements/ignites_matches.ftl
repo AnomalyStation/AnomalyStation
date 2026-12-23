@@ -15,3 +15,19 @@ you-swipe-over-too-fast-snapping-it = Вы слишком быстро пров�
 swipes-over-igniting-it = { CAPITALIZE(CASE($a1, "nom")) } проводит { CASE($a2, "ins") } по { CASE($a3, "dat") }, поджигая его.
 # machine draft
 you-swipe-over-igniting-it = Вы проводите { CASE($a1, "ins") } по { CASE($a2, "dat") }, поджигая его.
+# machine draft
+text = { $a2 }
+    .gen = { CASE($a2, "gen") }
+    .dat = { CASE($a2, "dat") }
+    .acc = { CASE($a2, "acc") }
+    .ins = { CASE($a2, "ins") }
+    .pre = { CASE($a2, "pre") }
+    .gender = { GENDER($a2) }
+# machine draft
+your = { $a1 }
+    .gen = { CASE($a1, "gen") }
+    .dat = { CASE($a1, "dat") }
+    .acc = { CASE($a1, "acc") }
+    .ins = { CASE($a1, "ins") }
+    .pre = { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

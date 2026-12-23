@@ -164,7 +164,7 @@ public partial class datum_hallucination_station_message_supermatter_delam : dat
     public override async DmTask<object> do_fake_alert()
     {
         Dm.output_to(hallucinator, sound(Dm.resource("sound/effects/magic/charge.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-        to_chat(hallucinator, span_bolddanger("You feel reality distort for a moment..."));
+        to_chat(hallucinator, span_bolddanger(I18n.T(Tx.you_feel_reality_distort_for_a_moment)));
         return null;
     }
 }

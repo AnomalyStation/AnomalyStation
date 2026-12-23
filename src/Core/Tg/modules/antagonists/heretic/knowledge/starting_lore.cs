@@ -83,7 +83,7 @@ public partial class datum_heretic_knowledge_spell_basic : datum_heretic_knowled
         if (cast_on.get_active_held_item() is not obj_item_fishing_rod held_rod || HAS_TRAIT(held_rod, TRAIT_ROD_MANSUS_INFUSED))
             return NONE;
 
-        Waiting.Detach(cast_on.say(message: "R'CH T'H F'SH!", forced: "fishing rod infusion invocation"));
+        Waiting.Detach(cast_on.say(message: I18n.T(Tx.rch_th_fsh), forced: "fishing rod infusion invocation"));
         playsound(cast_on, Dm.initial(typeof(datum_action_cooldown_spell_touch_mansus_grasp), (datum_action_cooldown_spell p) => p.sound), 15);
         cast_on.visible_message(span_notice(I18n.T(Tx.snaps_fingers_next_to_covering_it_in, cast_on, cast_on.p_their(), held_rod)));
 

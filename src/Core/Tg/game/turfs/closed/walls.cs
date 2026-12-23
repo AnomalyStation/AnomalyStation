@@ -234,7 +234,7 @@ public partial class turf_closed_wall : turf_closed
         if (prob(hardness))
         {
             playsound(this, Dm.resource("sound/effects/meteorimpact.ogg"), 100, TRUE);
-            await user.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"), forced: "hulk");
+            await user.say(pick(I18n.T(Tx.raaaaaaaargh), I18n.T(Tx.hnnnnnnnnnggggggh), I18n.T(Tx.gwaaaaaaaarrrhhh), I18n.T(Tx.nnnnnnnngggggggghh), I18n.T(Tx.aaaaaaarrrgh)), forced: "hulk");
             await hulk_recoil(arm, user);
             await dismantle_wall(1);
         }

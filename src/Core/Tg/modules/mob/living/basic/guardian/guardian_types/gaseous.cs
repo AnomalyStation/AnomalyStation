@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_gaseous;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,7 +147,7 @@ public partial class datum_action_cooldown_mob_cooldown_expel_gas : datum_action
         foreach (Type gas in Dm.each_cast<Type>(possible_gases))
             gas_selection[Dm.initial(gas, (datum_gas p) => p.name)] = gas;
 
-        object picked_gas = await tgui_input_list(owner, "Select a gas to emit.", "Gas Producer", gas_selection);
+        object picked_gas = await tgui_input_list(owner, I18n.T(Tx.select_a_gas_to_emit), I18n.T(Tx.gas_producer), gas_selection);
         StartCooldown();
         if (Dm.eq(picked_gas, "None"))
         {
@@ -163,12 +164,12 @@ public partial class datum_action_cooldown_mob_cooldown_expel_gas : datum_action
             mob_living_basic_guardian guardian_owner = (mob_living_basic_guardian)owner;
             if (!Dm.truthy(guardian_owner.is_deployed()))
             {
-                to_chat(owner, span_warning("You cannot release gas without being summoned!"));
+                to_chat(owner, span_warning(I18n.T(Tx.you_cannot_release_gas_without_being_sum)));
                 return null;
             }
         }
 
-        to_chat(owner, span_bolddanger(Dm.text("You start releasing [].", picked_gas)));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_start_releasing, picked_gas)));
         owner.investigate_log(Dm.text("set their gas type to [].", picked_gas), INVESTIGATE_ATMOS);
         bool had_gas = active_gas != null;
         active_gas = gas_type;
@@ -187,7 +188,7 @@ public partial class datum_action_cooldown_mob_cooldown_expel_gas : datum_action
     public virtual void stop_gas()
     {
         if (active_gas != null)
-            to_chat(this, span_notice("You stop releasing gas.")); // tg sends it to the action (src), not the owner: nobody reads it
+            to_chat(this, span_notice(I18n.T(Tx.you_stop_releasing_gas))); // tg sends it to the action (src), not the owner: nobody reads it
         active_gas = null;
         QDEL_NULL(ref mob_smoke);
         UnregisterSignal(owner, COMSIG_LIVING_LIFE);

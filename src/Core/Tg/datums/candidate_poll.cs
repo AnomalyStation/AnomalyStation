@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_candidate_poll;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class datum_candidate_poll : datum
         {
             if (!Dm.truthy(silent))
             {
-                to_chat(candidate, span_danger("Sorry, you were too late for the consideration!"));
+                to_chat(candidate, span_danger(I18n.T(Tx.sorry_you_were_too_late_for_the)));
                 Dm.output_to(candidate, sound(Dm.resource("sound/machines/buzz/buzz-sigh.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
             }
             return FALSE;
@@ -155,7 +156,7 @@ public partial class datum_candidate_poll : datum
         if (ignore_list == null)
             GLOB.poll_ignore[ignoring_category] = Dm.list();
         Dm.append(GLOB.poll_ignore[ignoring_category] as DmList, candidate.ckey);
-        to_chat(candidate, span_danger("Choice registered: Never for this round."));
+        to_chat(candidate, span_danger(I18n.T(Tx.choice_registered_never_for_this_round)));
         remove_candidate(candidate, silent: TRUE);
     }
 
@@ -163,7 +164,7 @@ public partial class datum_candidate_poll : datum
     public virtual void undo_never_for_this_round(mob candidate = null)
     {
         Dm.remove(GLOB.poll_ignore[ignoring_category] as DmList, candidate.ckey);
-        to_chat(candidate, span_notice("Choice registered: Eligible for this round"));
+        to_chat(candidate, span_notice(I18n.T(Tx.choice_registered_eligible_for_this_roun)));
     }
 
     // tg: code/datums/candidate_poll.dm:141
@@ -194,7 +195,7 @@ public partial class datum_candidate_poll : datum
         {
             client chosen_client = chosen.client;
             foreach (mob poll_recipient in Dm.each_cast<mob>(poll_recipients))
-                to_chat(poll_recipient, span_ooc(Dm.text("[][][] was selected.", isobserver(poll_recipient) ? FOLLOW_LINK(poll_recipient, chosen_client.mob) : null, span_warning(Dm.text(" [] Poll: ", full_capitalize(role))), key_name(chosen_client, include_name: FALSE))));
+                to_chat(poll_recipient, span_ooc(I18n.T(Tx.was_selected, isobserver(poll_recipient) ? FOLLOW_LINK(poll_recipient, chosen_client.mob) : null, span_warning(I18n.T(Tx.poll, full_capitalize(role))), key_name(chosen_client, include_name: FALSE))));
         }
     }
 }

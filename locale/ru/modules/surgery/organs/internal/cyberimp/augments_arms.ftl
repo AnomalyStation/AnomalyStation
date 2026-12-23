@@ -66,3 +66,11 @@ you = Вы { $a1 ->
         [bash] дубасите
        *[slam] впечатываете
     } { CASE($a2, "acc") }{ $a3 }!
+# machine draft
+s = атака { CASE($a1, "gen") }
+    .gen = атаки { CASE($a1, "gen") }
+    .dat = атаке { CASE($a1, "gen") }
+    .acc = атаку { CASE($a1, "gen") }
+    .ins = атакой { CASE($a1, "gen") }
+    .pre = атаке { CASE($a1, "gen") }
+    .gender = female

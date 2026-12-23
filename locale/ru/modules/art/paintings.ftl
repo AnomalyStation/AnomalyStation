@@ -64,3 +64,15 @@ painting = картина - { $a1 }
 too-far-away = слишком далеко!
 # machine draft
 frame-set-to = рама изменена
+# machine draft
+the-painting-hasnt-been-archived-yet-and = Картина ещё не заархивирована и пропадёт в конце смены, если не поместить её в подходящую раму. Продолжить?
+# machine draft
+unarchived-painting = Незаархивированная картина
+# machine draft
+what-do-you-want-to-name-the = Как вы хотите назвать картину?
+# machine draft
+title-your-masterpiece = Назовите свой шедевр
+# machine draft
+do-you-want-to-sign-it-or = Хотите подписать картину или остаться анонимом?
+# machine draft
+sign-painting = Подписать картину?

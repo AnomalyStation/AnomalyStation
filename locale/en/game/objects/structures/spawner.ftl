@@ -15,3 +15,4 @@ the-gateway-will-create-one-weak-proteon = The gateway will create one weak prot
 awakens-glowing-an-eerie-red-as-it = { $a1 } awakens, glowing an eerie red as it stirs from its stupor!
 awoken = awoken!
 completely-falls-apart-the-screams-of-th = { $a1 } completely falls apart, the screams of the damned reaching a feverous pitch before slowly fading away into nothing.
+sentient-spawner-created = Sentient Spawner Created

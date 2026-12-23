@@ -42,7 +42,7 @@ public partial class obj_item_gun_energy_pulse_prize : obj_item_gun_energy_pulse
         notify_ghosts(
             I18n.T(Tx.someone_won_a_pulse_rifle_as_a),
             source: this,
-            header: "Pulse rifle prize"
+            header: I18n.T(Tx.pulse_rifle_prize)
         );
         return dot;
     }

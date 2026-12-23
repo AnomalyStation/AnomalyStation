@@ -27,3 +27,7 @@ burger = бургер «{ $a1 }»
     .ins = бургером «{ $a1 }»
     .pre = бургере «{ $a1 }»
     .gender = male
+# machine draft
+ooooooo = ОоОоОоо.
+# machine draft
+ooooooooooo = ОоооООооОоо!!

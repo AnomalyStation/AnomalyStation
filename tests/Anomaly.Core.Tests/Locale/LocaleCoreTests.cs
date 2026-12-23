@@ -46,7 +46,7 @@ public class LocaleCoreTests
             System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "said.ftl"),
                 "takes = { $a1 }, { WORD($a1) }, { CASE($a1, \"acc\") }, { GENDER($a1) }, { $a1 ->\n    [open] открыто\n    [She] вот она\n   *[other] иначе\n }\n"
                 + "open = раскрыт\n    .acc = раскрытый\n");
-            var fluent = new FluentMessages(folder, "ru", null, english => english == "she" ? ("words", "she") : null);
+            var fluent = new FluentMessages(folder, "ru", null, (english, _) => english == "she" ? ("words", "she") : null);
             string Takes(LocaleArg arg) => fluent.Render("said", "takes", new[] { arg });
 
             Assert.Equal("she, она, её, female, иначе", Takes(new LocaleArg("she") { Raw = true }));
@@ -231,6 +231,24 @@ public class KeptNameTests
     }
 
     [Fact]
+    public void ANameCutBackHasItsRecordAgainAndAPlayersTextHasNone()
+    {
+        using (new Anomaly.Core.Kernel.World(117).Enter())
+        {
+            var frozen = new Anomaly.Core.DmShim.TextKey("test/frozen", "zw-frozen []", null);
+            string Thawed(string name)
+            {
+                string made = Anomaly.Core.DmShim.I18n.Kept(frozen, name);
+                return Anomaly.Core.DmShim.I18n.LeftOf(made, made.Replace("zw-frozen ", ""));
+            }
+            string own = Thawed(new Anomaly.Core.Tg.obj_item_screwdriver().name), players = Thawed(new string("screwdriver"));
+            Assert.Equal(("screwdriver", "screwdriver"), (own, players));
+            Assert.Same(Anomaly.Core.Tg.Texts.types_obj_item.obj_item_screwdriver, Anomaly.Core.DmShim.I18n.OfString(own).Key);
+            Assert.Null(Anomaly.Core.DmShim.I18n.OfString(players));
+        }
+    }
+
+    [Fact]
     public void AnEntrysFormsTakeItsValues()
     {
         string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "anomaly-kept-" + Guid.NewGuid().ToString("N"));
@@ -281,6 +299,36 @@ public class NameKeyTests
             // a message of the same text made earlier does not take the name's place
             Anomaly.Core.DmShim.I18n.T(new Anomaly.Core.DmShim.TextKey("test/same", "screwdriver", null));
             Assert.Equal(Anomaly.Core.DmShim.I18n.ArgKind.Name, Told(new Anomaly.Core.Tg.obj_item_screwdriver()).Kind);
+        }
+    }
+}
+
+/// <summary>What a mob says out of its type's data has a key; the same words of a player have none.</summary>
+public class MobLineTests
+{
+    [Fact]
+    public void AnAnimalsLineIsKnownByItsKeyAndAPlayersIsNot()
+    {
+        var world = new Anomaly.Core.Kernel.World(118);
+        using (world.Enter())
+        {
+            var dog = new Anomaly.Core.Tg.mob_living_basic_pet_dog_corgi();
+            Assert.Null(Anomaly.Core.Tg.GlobalProcs.game_words(dog, "Woof!")); // nobody asks for records
+            Anomaly.Core.DmShim.I18n.SetRecording(world, true);
+
+            Anomaly.Core.Tg.obj_item_screwdriver machine = new();
+            dog.ckey = "zw-player";
+            Assert.Null(Anomaly.Core.Tg.GlobalProcs.game_words(dog, "Woof!"));
+            dog.ckey = null;
+            Assert.Equal("misc/speech/woof", Anomaly.Core.Tg.GlobalProcs.game_words(dog, "Woof!").Key.Id);
+            // say() encodes what it is given
+            Assert.StartsWith("misc/speech/", Anomaly.Core.Tg.GlobalProcs.game_words(machine, "I&#39;m still waiting for food").Key.Id);
+            Assert.Null(Anomaly.Core.Tg.GlobalProcs.game_words(dog, "zw-woof"));
+
+            // a text marked as a player's own stays theirs, and any text comes back the same
+            string own = Anomaly.Core.DmShim.I18n.Verbatim("Bark!");
+            Assert.Same(own, Anomaly.Core.Tg.GlobalProcs.mob_line(own));
+            Assert.Equal("Bark!", Anomaly.Core.Tg.GlobalProcs.mob_line("Bark!"));
         }
     }
 }

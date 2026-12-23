@@ -78,7 +78,7 @@ public partial class obj_item_soulstone : obj_item
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[]", base_name);
+        name = base_name as string;
         if (Dm.truthy(spent))
         {
             // "dull soulstone"
@@ -399,7 +399,7 @@ public partial class obj_item_soulstone : obj_item
             ignore_category: POLL_IGNORE_SHADE,
             alert_pic: typeof(mob_living_basic_shade),
             jump_target: this,
-            role_name_text: "a shade",
+            role_name_text: I18n.T(Tx.a_shade),
             chat_text_border_icon: typeof(mob_living_basic_shade)) as mob;
         await on_poll_concluded(user as mob_living, victim, chosen_one as mob_dead_observer);
         return TRUE; //it'll probably get someone ;)

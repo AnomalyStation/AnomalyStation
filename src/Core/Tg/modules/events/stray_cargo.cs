@@ -182,7 +182,7 @@ public partial class datum_round_event_stray_cargo : datum_round_event
     public virtual void create_ghost_notification(object landing_marker = null)
     {
         create_ghost_notification__target_appearance ??= (mutable_appearance)mutable_appearance(Dm.resource("icons/obj/supplypods_32x32.dmi"), "LZ");
-        notify_ghosts(Dm.text("[] has summoned a supply crate!", control.name), source: get_turf(landing_marker), header: "Cargo Inbound", alert_overlay: create_ghost_notification__target_appearance);
+        notify_ghosts(I18n.T(Tx.has_summoned_a_supply_crate, control.name), source: get_turf(landing_marker), header: I18n.T(Tx.cargo_inbound), alert_overlay: create_ghost_notification__target_appearance);
     }
 
     ///Picks an area that wouldn't risk critical damage if hit by a pod explosion

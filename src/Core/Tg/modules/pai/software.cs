@@ -233,7 +233,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
             return FALSE;
         }
         balloon_alert(this, I18n.T(Tx.requesting_dna_sample));
-        if (!Dm.eq(await tgui_alert(holder, I18n.T(Tx.is_requesting_a_dna_sample_from_you, this), "Checking DNA", Dm.list("Yes", "No")), "Yes"))
+        if (!Dm.eq(await tgui_alert(holder, I18n.T(Tx.is_requesting_a_dna_sample_from_you, this), I18n.T(Tx.checking_dna), Dm.list("Yes", "No")), "Yes"))
         {
             balloon_alert(this, I18n.T(Tx.dna_sample_refused));
             return FALSE;

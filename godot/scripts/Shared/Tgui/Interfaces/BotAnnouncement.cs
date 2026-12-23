@@ -36,7 +36,7 @@ public static class BotAnnouncement
             for (int index = 0; index < lines.Count; index++)
             {
                 string line = lines[index].AsStr();
-                if (search.Length > 0 && !line.Contains(search, StringComparison.OrdinalIgnoreCase))
+                if (search.Length > 0 && !Loc.Matches(search, line))
                     continue;
                 int i = index;
                 list.With(new UiNode(UiKind.StackItem) { Key = "line:" + line }.With(new UiNode(UiKind.Button)
@@ -55,7 +55,7 @@ public static class BotAnnouncement
             for (int index = 0; index < button_data.Count; index++)
             {
                 UiValue button = button_data[index];
-                if (search.Length > 0 && !button.Str("name").Contains(search, StringComparison.OrdinalIgnoreCase))
+                if (search.Length > 0 && !Loc.Matches(search, button.Str("name")))
                     continue;
                 int i = index;
                 string channel = button.Str("channel");

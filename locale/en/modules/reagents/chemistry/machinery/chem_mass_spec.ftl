@@ -19,3 +19,6 @@ replace-input-beaker = Replace input beaker
 insert-output-beaker = Insert output beaker
 replace-output-beaker = Replace output beaker
 deconstruct = Deconstruct
+missing-input-beaker = Missing input beaker!
+missing-output-beaker = Missing output beaker!
+no-work-to-be-done = No work to be done!

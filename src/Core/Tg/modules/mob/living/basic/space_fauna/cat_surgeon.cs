@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_cat_surgeon;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class mob_living_basic_cat_butcherer : mob_living_basic
         if (QDELETED(tail))
             return;
 
-        visible_message(span_warning(Dm.text("[] severs []'s tail off in one swift swipe!", this, attacked)), span_warning(Dm.text("You sever []'s tail off.", attacked)));
+        visible_message(span_warning(I18n.T(Tx.severs_s_tail_off_in_one_swift, this, attacked)), span_warning(I18n.T(Tx.you_sever_s_tail_off, attacked)));
         Waiting.Detach(tail.Remove(attacked));
         Waiting.NoSleep(tail.forceMove(drop_location() as atom));
     }

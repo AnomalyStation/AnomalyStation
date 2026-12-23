@@ -7,3 +7,6 @@ lock-destroyed = lock destroyed
 open-storage = Open storage
 panel-2 = { $a1 } panel
 hack-panel-open = Hack panel open
+sparks-fly-from = Sparks fly from { $a1 }!
+you-hear-a-faint-electrical-spark = You hear a faint electrical spark.
+you-set-the-pincode-to = You set the { $a1 } pincode to { $a2 }.

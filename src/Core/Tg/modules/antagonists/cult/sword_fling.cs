@@ -55,30 +55,30 @@ public partial class datum_action_cooldown_spell_pointed_sword_fling : datum_act
         {
             var loccer = (mob)sword_loc;
             float resist_chance = 20;
-            string fail_text = Dm.text("You struggle, but [] keeps [] grip on you!", loccer, loccer.p_their());
+            string fail_text = I18n.T(Tx.you_struggle_but_keeps_grip_on_you, loccer, loccer.p_their());
             System.Type particle_to_spawn = null;
             if (Dm.truthy(IS_CULTIST_OR_CULTIST_MOB(loccer)))
             {
                 resist_chance = 5; // your mastahs
-                fail_text = Dm.text("You struggle, but []'s grip is unnaturally hard to resist!", loccer);
+                fail_text = I18n.T(Tx.you_struggle_but_s_grip_is_unnaturally, loccer);
                 particle_to_spawn = typeof(obj_effect_temp_visual_cult_sparks);
             }
             if (IS_HERETIC_OR_MONSTER(loccer) || IS_LUNATIC(loccer))
             {
                 resist_chance = 10;
-                fail_text = Dm.text("You struggle, but [] deftly handles the grip movement.", loccer);
+                fail_text = I18n.T(Tx.you_struggle_but_deftly_handles_the_grip, loccer);
                 particle_to_spawn = typeof(obj_effect_temp_visual_eldritch_sparks);
             }
             if (Dm.truthy(loccer.mind?.holy_role)) // IS_PRIEST()
             {
                 resist_chance = 6;
-                fail_text = Dm.text("You struggle, but []'s holy grip holds tight against your thrashing.", loccer);
+                fail_text = I18n.T(Tx.you_struggle_but_s_holy_grip_holds, loccer);
                 particle_to_spawn = typeof(obj_effect_temp_visual_blessed);
             }
             if (Dm.truthy(IS_WIZARD(loccer)))
             {
                 resist_chance = 3; // magic master
-                fail_text = Dm.text("You struggle, but []'s handle on magic easily neutralizes your movement.", loccer);
+                fail_text = I18n.T(Tx.you_struggle_but_s_handle_on_magic, loccer);
                 particle_to_spawn = typeof(obj_effect_particle_effect_sparks_electricity);
             }
 

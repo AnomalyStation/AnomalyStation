@@ -189,6 +189,7 @@ public sealed partial class ReplicaWorld
 
         ValidateSnapshotTables(snapshot);
         ValidateSnapshotOwn(snapshot);
+        _nameRecords.Clear(); // version 125: the server tells them anew after a Snapshot
         _types.Clear();
         _types.AddRange(snapshot.Types);
         var next = new Dictionary<long, ReplicaEntity>(snapshot.Entities.Count);
@@ -361,6 +362,11 @@ public sealed partial class ReplicaWorld
                 if (!Codec.TryDecode(message, out ActionsMessage actions, out error))
                     return false;
                 Apply(actions);
+                return true;
+            case MessageId.EntityNames: // version 125
+                if (!Codec.TryDecode(message, out EntityNamesMessage names, out error))
+                    return false;
+                Apply(names);
                 return true;
             default:
                 error = ProtocolError.WrongMessage;

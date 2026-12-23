@@ -291,7 +291,7 @@ public partial class obj_machinery_requests_console : obj_machinery
                 GLOB.news_network.submit_article(message, department, NEWSCASTER_STATION_ANNOUNCEMENTS, null);
                 usr.log_talk(message, LOG_SAY, tag: Dm.text("station announcement from []", this));
                 message_admins(Dm.text("[] has made a station announcement from [] at [].", ADMIN_LOOKUPFLW(usr), this, AREACOORD(usr)));
-                deadchat_broadcast(Dm.text(" made a station announcement from [].", span_name(Dm.text("[]", get_area_name(usr, TRUE)))), span_name(Dm.text("[]", usr.real_name)), usr, message_type: DEADCHAT_ANNOUNCEMENT);
+                deadchat_broadcast(I18n.T(Tx.made_a_station_announcement_from, span_name(Dm.text("[]", get_area_name(usr, TRUE)))), span_name(Dm.text("[]", usr.real_name)), usr, message_type: DEADCHAT_ANNOUNCEMENT);
 
                 announcement_cooldown = world.time + ANNOUNCEMENT_COOLDOWN_TIME; // COOLDOWN_START
                 announcement_authenticated = FALSE;

@@ -52,3 +52,9 @@ replace-input-beaker = Заменить входную мензурку
 insert-output-beaker = Вставить выходную мензурку
 # machine draft
 replace-output-beaker = Заменить выходную мензурку
+# machine draft
+missing-input-beaker = Нет входной мензурки!
+# machine draft
+missing-output-beaker = Нет выходной мензурки!
+# machine draft
+no-work-to-be-done = Нечего делать!

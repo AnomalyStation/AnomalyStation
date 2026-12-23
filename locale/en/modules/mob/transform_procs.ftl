@@ -7,3 +7,4 @@ do-you-want-to-play-as = Do you want to play as { $a1 }?
 oh-god-sorry-we-cant-find-an = Oh god sorry we can't find an unoccupied AI spawn location, so we're spawning you on top of someone.
 you-are-now-an-alien-hiss = You are now an alien. Hiss.
 you-are-now-a-slime-blorble = You are now a slime. Blorble.
+cyborg = cyborg

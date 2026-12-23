@@ -73,21 +73,21 @@ public partial class datum_holocall : datum
                 {
                     if (Dm.truthy(connected_holopad.secure))
                     {
-                        await calling_pad.say("Auto-connection refused, falling back to call mode.");
-                        await connected_holopad.say("Incoming call.");
+                        await calling_pad.say(I18n.T(Tx.auto_connection_refused_falling_back_to));
+                        await connected_holopad.say(I18n.T(Tx.incoming_call));
                     }
                     else
-                        await connected_holopad.say("Incoming connection.");
+                        await connected_holopad.say(I18n.T(Tx.incoming_connection));
                 }
                 else
-                    await connected_holopad.say("Incoming call.");
+                    await connected_holopad.say(I18n.T(Tx.incoming_call));
                 connected_holopad.set_holocall(this);
             }
         }
 
         if (dialed_holopads.len == 0)
         {
-            await calling_pad.say("Connection failure.");
+            await calling_pad.say(I18n.T(Tx.connection_failure));
             qdel(this);
             return;
         }
@@ -146,10 +146,10 @@ public partial class datum_holocall : datum
         if (H == connected_holopad)
         {
             area A = get_area(connected_holopad) as area;
-            Waiting.NoSleep(calling_holopad.say(Dm.text("[] holopad disconnected.", A)));
+            Waiting.NoSleep(calling_holopad.say(I18n.T(Tx.holopad_disconnected, A)));
         }
         else if (H == calling_holopad && connected_holopad != null)
-            Waiting.NoSleep(connected_holopad.say(Dm.text("[] disconnected.", user)));
+            Waiting.NoSleep(connected_holopad.say(I18n.T(Tx.disconnected, user)));
 
         ConnectionFailure(H, true);
     }
@@ -161,7 +161,7 @@ public partial class datum_holocall : datum
         if (disconnected_holopad == connected_holopad || disconnected_holopad == calling_holopad)
         {
             if (!graceful && disconnected_holopad != calling_holopad)
-                Waiting.NoSleep(calling_holopad.say("Connection failure."));
+                Waiting.NoSleep(calling_holopad.say(I18n.T(Tx.connection_failure)));
             qdel(this);
             return;
         }
@@ -172,7 +172,7 @@ public partial class datum_holocall : datum
         if (dialed_holopads.len == 0)
         {
             if (graceful)
-                Waiting.NoSleep(calling_holopad.say("Call rejected."));
+                Waiting.NoSleep(calling_holopad.say(I18n.T(Tx.call_rejected)));
             qdel(this);
         }
     }
@@ -218,7 +218,7 @@ public partial class datum_holocall : datum
         hangup = Dm.@new<datum_action_innate_end_holocall>(eye, this);
         await hangup.Grant(user);
         playsound(answering_holopad, Dm.resource("sound/machines/ping.ogg"), 100);
-        await answering_holopad.say("Connection established.");
+        await answering_holopad.say(I18n.T(Tx.connection_established));
     }
 
     //Checks the validity of a holocall and qdels itself if it's not. Returns TRUE if valid, FALSE otherwise
@@ -242,7 +242,7 @@ public partial class datum_holocall : datum
             {
                 dot = world.time < (Dm.num(call_start_time) + HOLOPAD_MAX_DIAL_TIME);
                 if (!dot)
-                    Waiting.NoSleep(calling_holopad.say("No answer received."));
+                    Waiting.NoSleep(calling_holopad.say(I18n.T(Tx.no_answer_received)));
             }
         }
 

@@ -64,3 +64,5 @@ you-insert-the-straw-readying-it-for = Вы вставляете соломин�
 empty = Опустошить
 # machine draft
 engage-nozzle = Включить насадку
+# machine draft
+you-add-to = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }.

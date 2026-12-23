@@ -171,9 +171,9 @@ public partial class datum_basketball_controller : datum
     {
         message_admins("The players have spoken! Voting has enabled the basketball minigame!");
         notify_ghosts(
-            "Basketball minigame is about to start!",
+            I18n.T(Tx.basketball_minigame_is_about_to_start),
             source: home_hoop,
-            header: "Basketball Minigame",
+            header: I18n.T(Tx.basketball_minigame),
             ghost_sound: Dm.resource("sound/effects/ghost2.ogg"),
             notify_volume: 75);
 

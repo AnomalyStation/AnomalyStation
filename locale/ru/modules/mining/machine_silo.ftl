@@ -37,3 +37,9 @@ panel = { $a1 ->
  }
 # machine draft
 log-silo = Журнал хранилища
+# machine draft
+silo-err-id-interface-failure-please-con = ОШИБКА ХРАНИЛИЩА: сбой интерфейса ID. Обратитесь к главе персонала.
+# machine draft
+silo-err-you-are-banned-from-using = ОШИБКА ХРАНИЛИЩА: вам запрещено пользоваться этим рудным хранилищем.
+# machine draft
+a-scroll-of-red-text-occludes-your = Поле зрения застилает свиток красного текста: КОНТРОЛЬ ДОСТУПА _отключён_ для КРЕМНИЕВОГО ИНТЕРФЕЙСА.

@@ -38,10 +38,14 @@ starts-to-fix-some-of-the-dents = { CAPITALIZE(CASE($a1, "nom")) } начина�
         [her] у себя
         [its] у себя
         [their] у себя
-       *[other] у другого
+       *[other] у { $a2 }
     } ({ CASE($a3, "nom") }).
 # machine draft
 you-start-fixing-some-of-the-dents = Вы начинаете выправлять вмятины { $a1 ->
         [your] у себя
-       *[other] у другого
+       *[other] у { $a1 }
     } ({ CASE($a2, "nom") }).
+# machine draft
+s = { CASE($a1, "gen") }
+# machine draft
+your = свой

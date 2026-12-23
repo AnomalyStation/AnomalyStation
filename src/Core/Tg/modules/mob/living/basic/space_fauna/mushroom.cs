@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_mushroom;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,14 +67,14 @@ public partial class mob_living_basic_mushroom : mob_living_basic
             return dot;
         }
         target.faint_ticker++;
-        visible_message(span_notice(Dm.text("[] chews a bit on [].", this, target)));
+        visible_message(span_notice(I18n.T(Tx.chews_a_bit_on, this, target)));
         return dot;
     }
 
     // tg: code/modules/mob/living/basic/space_fauna/mushroom.dm:97
     public virtual async DmTask consume_mushroom(mob_living_basic_mushroom consumed = null)
     {
-        visible_message(span_warning(Dm.text("[] devours []!", this, consumed)));
+        visible_message(span_warning(I18n.T(Tx.devours, this, consumed)));
         float level_gain = consumed.powerlevel - powerlevel;
         if (level_gain >= 0 && !Dm.truthy(ckey) && !Dm.truthy(consumed.bruised)) //Player shrooms can't level up to become robust gods.
             await consumed.level_up(level_gain);
@@ -116,7 +117,7 @@ public partial class mob_living_basic_mushroom : mob_living_basic
     // tg: code/modules/mob/living/basic/space_fauna/mushroom.dm:126
     public virtual async DmTask recover(obj_item mush_meal = null)
     {
-        visible_message(span_notice(Dm.text("[] eats []!", this, mush_meal)));
+        visible_message(span_notice(I18n.T(Tx.eats, this, mush_meal)));
         update_mushroomcap();
         qdel(mush_meal);
         if (recovery_cooldown > world.time) // !COOLDOWN_FINISHED

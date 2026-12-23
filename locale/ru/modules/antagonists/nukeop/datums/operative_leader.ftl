@@ -12,3 +12,7 @@ nuclear-bomb-code = код ядерной бомбы
     .ins = кодом ядерной бомбы
     .pre = коде ядерной бомбы
     .gender = male
+# machine draft
+name-change = Смена имени
+# machine draft
+you-are-the-nuclear-operative-please-cho = Вы ядерный оперативник: { WORD($a1) }. Выберите фамилию для своей семьи.

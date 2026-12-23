@@ -982,7 +982,7 @@ public partial class obj_item_card_id : obj_item_card
             return NONE;
         if (LAZYLEN(registered_account.being_dumped) > 0)
         {
-            await registered_account.bank_card_talk(span_warning("内部服务器错误"), TRUE);
+            await registered_account.bank_card_talk(span_warning(I18n.T(Tx.text_5)), TRUE);
             return CLICK_ACTION_SUCCESS;
         }
         if (Dm.truthy(registered_account.account_debt))
@@ -1392,7 +1392,7 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
             balloon_alert(user, I18n.T(Tx.take_the_cap_off_first));
             return ITEM_INTERACT_BLOCKING;
         }
-        object choice = await tgui_alert(usr, "Recolor Department or Subdepartment?", "Recoloring ID...", Dm.list("Department", "Subdepartment"));
+        object choice = await tgui_alert(usr, I18n.T(Tx.recolor_department_or_subdepartment), I18n.T(Tx.recoloring_id), Dm.list("Department", "Subdepartment"));
         if (choice == null
             || QDELETED(user)
             || QDELETED(this)
@@ -2042,7 +2042,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
     {
         if (!Dm.truthy(await user.can_perform_action(user, Dm.bitor(NEED_DEXTERITY, FORBID_TELEKINESIS_REACH))))
             return await base.attack_self(user, modifiers, __extra);
-        object popup_input = await tgui_input_list(user, "Choose Action", "Agent ID", Dm.list("Show", "Forge/Reset", "Change Account ID"));
+        object popup_input = await tgui_input_list(user, I18n.T(Tx.choose_action), I18n.T(Tx.agent_id), Dm.list("Show", "Forge/Reset", "Change Account ID"));
         if (!Dm.truthy(popup_input) || !Dm.truthy(await after_input_check(user)))
             return TRUE;
         if (Dm.eq(popup_input, "Change Account ID"))
@@ -2069,7 +2069,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
         }
 
         ///forge the ID if not forged.s
-        object input_name = await tgui_input_text(user, "What name would you like to put on this card? Leave blank to randomise.", "Agent card name", Dm.truthy(registered_name) ? registered_name : (user is mob_living_carbon_human ? user.real_name : user.name), max_length: MAX_NAME_LEN, encode: FALSE);
+        object input_name = await tgui_input_text(user, I18n.T(Tx.what_name_would_you_like_to_put_2), I18n.T(Tx.agent_card_name), Dm.truthy(registered_name) ? registered_name : (user is mob_living_carbon_human ? user.real_name : user.name), max_length: MAX_NAME_LEN, encode: FALSE);
 
         if (!Dm.truthy(await after_input_check(user)))
             return TRUE;
@@ -2086,17 +2086,17 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
                 input_name = Dm.text("[] []", pick(GLOB.first_names), pick(GLOB.last_names));
         }
 
-        object target_occupation = await tgui_input_text(user, "What occupation would you like to put on this card?\nNote: This will not grant any access levels.", "Agent card job assignment", Dm.truthy(assignment) ? assignment : "Assistant", max_length: MAX_NAME_LEN);
+        object target_occupation = await tgui_input_text(user, I18n.T(Tx.what_occupation_would_you_like_to_put), I18n.T(Tx.agent_card_job_assignment), Dm.truthy(assignment) ? assignment : "Assistant", max_length: MAX_NAME_LEN);
         if (!Dm.truthy(await after_input_check(user)))
             return TRUE;
         float default_age = AGE_MIN;
         if (user is mob_living_carbon_human human_user)
             default_age = Dm.truthy(human_user.age) ? Math.Clamp(Dm.num(human_user.age), AGE_MIN, AGE_MAX) : AGE_MIN;
-        object new_age = await tgui_input_number(user, "Choose the ID's age", "Agent card age", default_age, AGE_MAX, AGE_MIN);
+        object new_age = await tgui_input_number(user, I18n.T(Tx.choose_the_ids_age), I18n.T(Tx.agent_card_age), default_age, AGE_MAX, AGE_MIN);
         if (!Dm.truthy(await after_input_check(user)))
             return TRUE;
 
-        object wallet_spoofing = await tgui_alert(user, "Activate wallet ID spoofing, allowing this card to force itself to occupy the visible ID slot in wallets?", "Wallet ID Spoofing", Dm.list("Yes", "No"));
+        object wallet_spoofing = await tgui_alert(user, I18n.T(Tx.activate_wallet_id_spoofing_allowing_thi), I18n.T(Tx.wallet_id_spoofing), Dm.list("Yes", "No"));
         if (!Dm.truthy(await after_input_check(user)))
             return null;
 

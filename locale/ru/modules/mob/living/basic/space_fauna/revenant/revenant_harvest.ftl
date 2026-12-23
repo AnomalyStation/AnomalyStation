@@ -29,7 +29,10 @@ such-a-feast-will-yield-much-essence = Вот это пир! { CAPITALIZE(CASE($
 # machine draft
 ah-the-perfect-soul-will-yield-massive = Ах, идеальная душа. { CAPITALIZE(CASE($a1, "nom")) } даст вам огромный объём эссенции.
 # machine draft
-you-are-not-close-enough-to-siphon = Вы слишком далеко, чтобы высасывать эту душу. Связь разорвана.
+you-are-not-close-enough-to-siphon = Вы слишком далеко, чтобы высасывать { $a1 ->
+        [their] эту душу
+       *[other] душу { $a1 }
+    }. Связь разорвана.
 # machine draft
 now-powerful-enough-to-fight-off-your = Теперь у цели достаточно сил, чтобы сопротивляться высасыванию!
 # machine draft
@@ -58,3 +61,5 @@ the-perfection-of-s-soul-has-increased = Совершенство души { CAS
 s-soul-has-been-considerably-weakened-an = Душа { CASE($a1, "gen") } сильно ослаблена и пока больше не даст эссенции.
 # machine draft
 violet-lights-dancing-in-your-vision-get = Фиолетовые огни, пляшущие перед глазами, всё бли--
+# machine draft
+s = { CASE($a1, "gen") }

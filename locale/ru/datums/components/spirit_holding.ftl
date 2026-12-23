@@ -45,3 +45,5 @@ you-were-destroyed = Вы были уничтожены!
 the-new-vessel-for-your-spirit-has = Новое вместилище вашего духа уничтожено! Вы остаётесь неприкаянным призраком.
 # machine draft
 your-blade-did-not-select-a-valid = Ваш клинок не выбрал подходящее имя! Подождите, пока он попробует снова.
+# machine draft
+possessed-blade = одержимый клинок

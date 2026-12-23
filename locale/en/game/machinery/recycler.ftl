@@ -4,3 +4,4 @@ off = off
 on = on
 fades-away = { $a1 } fades away!
 safeties-disabled = safeties disabled
+arrrrrrrrrrrgh = ARRRRRRRRRRRGH!!!

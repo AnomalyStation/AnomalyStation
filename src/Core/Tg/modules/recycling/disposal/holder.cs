@@ -265,7 +265,7 @@ public partial class obj_structure_disposalholder : obj_structure
         if (Dm.truthy(user.incapacitated))
             return null;
         foreach (mob M in Dm.each<mob>(range(5, get_turf(this))))
-            M.show_message(Dm.text("<FONT size=[]>CLONG, clong!</FONT>", max(0, 5 - get_dist(this, M))), MSG_AUDIBLE);
+            M.show_message(I18n.T(Tx.clong_clong, max(0, 5 - get_dist(this, M))), MSG_AUDIBLE);
         playsound(loc, Dm.resource("sound/effects/clang.ogg"), 50, FALSE, FALSE);
         return null;
     }

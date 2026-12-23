@@ -15,3 +15,5 @@ dexterity-reduced-temporarily = dexterity reduced temporarily!
 dexterity-regained = dexterity regained!
 youre-the-incredibly-inebriated-leftover = You're the incredibly inebriated leftovers of your host's consciousness! Make sure to act the part and leave a trail of confusion and chaos in your wake.
 while-youre-drunk-youre-not-suicidal-do = While you're drunk, you're not suicidal. Do not commit suicide or put the body in danger. You have a minor license to grief just like a clown, but do not kill anyone or create a situation leading to the body being put in danger or at risk of being harmed.
+s = { $a1 }'s
+brainwashed-mind = brainwashed mind

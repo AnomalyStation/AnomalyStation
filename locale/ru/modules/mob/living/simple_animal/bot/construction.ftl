@@ -122,3 +122,69 @@ securing-flashlight = крепим фонарик...
 flashlight-secured = фонарик закреплён
 # machine draft
 assembly-finished = сборка завершена
+# machine draft
+you-add-to = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
+# machine draft
+you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
+# machine draft
+you-must-take-out-of-first = Сначала нужно достать { CASE($a1, "acc") } из { CASE($a2, "gen") }!
+# machine draft
+you-add-to-beep-boop = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }. Бип-буп!
+# machine draft
+you-weld-the-vest-to = Вы привариваете жилет к { CASE($a1, "dat") }.
+# machine draft
+you-need-one-length-of-cable-to = Чтобы провести проводку в ED-209, нужен один отрезок кабеля!
+# machine draft
+you-start-to-wire = Вы начинаете проводить проводку в { CASE($a1, "pre") }...
+# machine draft
+you-wire = Вы проводите проводку в { CASE($a1, "pre") }.
+# machine draft
+you-start-attaching-the-gun-to-the = Вы начинаете крепить оружие к каркасу...
+# machine draft
+you-complete-the-ed-209 = Вы завершаете сборку ED-209.
+# machine draft
+you-add-to-boop-beep = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }. Буп-бип!
+# machine draft
+you-complete-the-medbot-beep-boop = Вы завершаете сборку медбота. Бип-буп!
+# machine draft
+you-add-the-to = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }!
+# machine draft
+you-add-the-to-honk = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }! Хонк!
+# machine draft
+you-weld-a-hole-in = Вы проплавляете отверстие в { CASE($a1, "pre") }!
+# machine draft
+you-disconnect-the-signaler-from-the-hel = Вы отсоединяете сигнальное устройство от шлема.
+# machine draft
+you-add-to-2 = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }!
+# machine draft
+you-weld-the-hole-in-shut = Вы завариваете отверстие в { CASE($a1, "pre") }!
+# machine draft
+you-detach-the-proximity-sensor-from = Вы отсоединяете датчик приближения от { CASE($a1, "gen") }.
+# machine draft
+you-complete-the-securitron-beep-boop = Вы завершаете сборку секьюритрона! Бип-буп.
+# machine draft
+you-adjust-s-arm-slots-to-mount = Вы перенастраиваете крепления рук { CASE($a1, "gen") } под дополнительное оружие.
+# machine draft
+the-superglue-binding-s-toy-swords-to = Суперклей, крепивший игрушечные мечи { CASE($a1, "gen") } к корпусу, лопается!
+# machine draft
+you-superglue-onto-one-of-s-arm = Вы приклеиваете { CASE($a1, "acc") } суперклеем к одному из креплений руки { CASE($a2, "gen") }.
+# machine draft
+you-complete-the-securitron-something-se = Вы завершаете сборку секьюритрона!.. С ним что-то не так..?
+# machine draft
+you-unbolt-s-energy-swords = Вы откручиваете энергетические мечи { CASE($a1, "gen") }.
+# machine draft
+you-bolt-onto-one-of-s-arm = Вы прикручиваете { CASE($a1, "acc") } к одному из креплений руки { CASE($a2, "gen") }.
+# machine draft
+you-add-the-to-beep-boop = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc") }! Бип-буп!
+# machine draft
+you-weld-a-water-hole-in = Вы проплавляете водяное отверстие в { CASE($a1, "pre") }!
+# machine draft
+you-disconnect-the-hygienebot-assembly = Вы разбираете заготовку гигиенобота.
+# machine draft
+you-weld-close-the-water-hole-in = Вы завариваете водяное отверстие в { CASE($a1, "pre") }!
+# machine draft
+you-need-one-fluid-duct-to-finish = Чтобы закончить { CASE($a1, "acc") }, нужен один жидкостный патрубок
+# machine draft
+you-start-to-pipe-up = Вы начинаете подводить трубы к { CASE($a1, "dat") }...
+# machine draft
+you-pipe-up = Вы подводите трубы к { CASE($a1, "dat") }.

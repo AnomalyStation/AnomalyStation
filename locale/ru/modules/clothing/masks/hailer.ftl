@@ -24,3 +24,7 @@ is-heating-up-dangerously-from-overuse = { CAPITALIZE(CASE($a1, "nom")) } опа
 s-power-modulator-overloads-and-breaks = Модулятор мощности { CASE($a1, "gen") } перегружается и ломается.
 # machine draft
 you-adjust-the-restrictor-but-nothing-ha = Вы настраиваете ограничитель, но ничего не происходит — вероятно, он сломан.
+# machine draft
+s-compli-o-nator = Послушинатор { CASE($a1, "gen") }: <font color='red' size='4'><b>{ WORD($a2) }</b></font>
+# machine draft
+halt = <font color='red' size='5'><b>СТОЯТЬ!</b></font>

@@ -12,3 +12,4 @@ bursts-out-of-in-a-shower-of = { $a1 } bursts out of { $a2 } in a shower of gore
 you-exit-your-previous-host = You exit { $a1 }, your previous host.
 you-hear-organic-matter-ripping-and-tear = You hear organic matter ripping and tearing!
 wriggles-out-of = { $a1 } wriggles out of { $a2 }!
+alien-larva = alien larva

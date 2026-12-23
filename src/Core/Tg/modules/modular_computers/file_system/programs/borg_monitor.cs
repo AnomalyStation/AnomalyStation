@@ -167,7 +167,7 @@ public partial class datum_computer_file_program_borg_monitor : datum_computer_f
             to_chat(user, span_warning(I18n.T(Tx.error_could_not_open_a_connection_to, robot)));
             return FALSE;
         }
-        object message = await tgui_input_text(user, "Message to be sent to remote cyborg", "Send Message", max_length: MAX_MESSAGE_LEN);
+        object message = await tgui_input_text(user, I18n.T(Tx.message_to_be_sent_to_remote_cyborg), I18n.T(Tx.send_message), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(message))
             return FALSE;
         return await send_message(message, robot, user);

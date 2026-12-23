@@ -34,3 +34,7 @@ hits-s-setting-it-off-what-a = { CAPITALIZE(CASE($a1, "nom")) } попадает
 primes-then-eats-it-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } взводит { CASE($a2, "acc") } и съедает! Похоже, это попытка покончить с собой!
 # machine draft
 you-pull-the-pin-on-attached-to = Вы выдёргиваете чеку из { CASE($a1, "gen") }. К ней привязана розовая ленточка с надписью «{ $a2 }»
+# machine draft
+please-enter-a-new-detonation-time = Введите новое время детонации
+# machine draft
+detonation-timer = Таймер детонации

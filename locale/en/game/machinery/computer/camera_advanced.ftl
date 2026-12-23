@@ -5,3 +5,5 @@ you-cant-move-upwards = You can't move upwards!
 you-move-downwards = You move downwards.
 you-cant-move-downwards = You can't move downwards!
 repackaging = repackaging...
+camera-to-view = Camera to view
+cameras = Cameras

@@ -12,3 +12,11 @@ replica-pod-seed-pack = плод копия пода (семена)
     .gender = male
 # machine draft
 these-seeds-grow-into-replica-pods-they = Из этих семян вырастают репликаторные коконы. Говорят, их используют для сбора людей.
+# machine draft
+the-pod-is-currently-devoid-of-soul = Сейчас в коконе нет души. Возможно, какая-то душа займёт это существо, а можно собрать с него семена.
+# machine draft
+harvest-seeds = Собрать семена?
+# machine draft
+this-pod-has-already-had-its-seeds = Семена с этого кокона уже собраны!
+# machine draft
+you-are-no-longer-able-to-harvest = Вы больше не можете собрать семена с { CASE($a1, "gen") }!

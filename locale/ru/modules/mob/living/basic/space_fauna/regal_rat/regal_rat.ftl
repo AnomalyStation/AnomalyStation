@@ -216,3 +216,9 @@ one-of-your-soldiers = это ваш солдат!
 licked = облизано
 # machine draft
 you-feel-full = вы сыты!
+# machine draft
+starts-licking-passionately = { CAPITALIZE(CASE($a1, "nom")) } начинает страстно лизать { CASE($a2, "acc") }!
+# machine draft
+you-start-licking = Вы начинаете лизать { CASE($a1, "acc") }...
+# machine draft
+you-hear-a-disgusting-slurping-sound = Вы слышите отвратительное чавканье...

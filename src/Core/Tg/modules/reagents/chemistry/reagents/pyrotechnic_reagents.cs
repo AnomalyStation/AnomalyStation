@@ -300,7 +300,7 @@ public partial class datum_reagent_smoke_powder : datum_reagent
         {
             mob_living_carbon victim = holder.my_atom as mob_living_carbon;
             if (victim.stat != DEAD)
-                victim.visible_message(span_warning(Dm.text("[] starts violently coughing up smoke!", victim)));
+                victim.visible_message(span_warning(I18n.T(Tx.starts_violently_coughing_up_smoke, victim)));
             await victim.adjust_organ_loss(ORGAN_SLOT_LUNGS, volume / 15);
         }
         await do_chem_smoke(amount: volume / 1.5f, holder: holder.my_atom, location: location, carry: holder, silent: FALSE, log: TRUE);

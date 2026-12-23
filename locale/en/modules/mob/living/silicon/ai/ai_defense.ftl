@@ -25,3 +25,6 @@ disconnecting-neural-network = disconnecting neural network...
 the-voltage-inside-the-wires-rises-drama = The voltage inside the wires rises dramatically!
 you-feel-incredibly-confused-and-disorie = You feel incredibly confused and disorientated.
 disconnected-neural-network = disconnected neural network
+swipe-your-id-and = {" "}swipe your ID and{" "}
+is-attempting-to-open-your-access-panel = { $a1 } is attempting to open your access panel, unlock the cover?
+ai-access-panel = AI Access Panel

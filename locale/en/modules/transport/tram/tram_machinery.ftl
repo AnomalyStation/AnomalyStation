@@ -12,3 +12,4 @@ tram-controller-error-please-contact-the = Tram controller error. Please contact
 the-tram-is-already-here-please-board = The tram is already here. Please board the tram and select a destination.
 theres-a-small-inscription-on-the-button = There's a small inscription on the button...
 this-calls-the-tram-it-does-not = THIS CALLS THE TRAM! IT DOES NOT OPERATE IT! The console on the tram tells it where to go!
+you-are-too-far-away-to-activate = You are too far away to activate the button!

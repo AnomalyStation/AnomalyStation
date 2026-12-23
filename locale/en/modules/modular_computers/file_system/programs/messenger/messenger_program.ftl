@@ -10,3 +10,4 @@ error-network-unavailable-please-try-aga = ERROR: Network unavailable, please tr
 error-server-is-not-responding = ERROR: Server is not responding.
 pda-message-sent-to = PDA message sent to { $a1 }: "{ $a2 }"
 pda-message-from = <b>PDA message from { $a1 }, </b>"{ $a2 }"{ $a3 } { $a4 }
+nt-messaging = NT Messaging{ $a1 }

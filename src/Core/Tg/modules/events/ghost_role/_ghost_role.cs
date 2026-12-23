@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_ghost_role__ghost_role;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class datum_round_event_ghost_role : datum_round_event
                 return;
             case NOT_ENOUGH_PLAYERS:
                 message_admins(Dm.text("[] cannot be spawned due to lack of players signing up.", role_name));
-                deadchat_broadcast(Dm.text(" did not get enough candidates ([]) to spawn.", minimum_required), Dm.text("<b>[]</b>", role_name), message_type: DEADCHAT_ANNOUNCEMENT);
+                deadchat_broadcast(I18n.T(Tx.did_not_get_enough_candidates_to_spawn, minimum_required), Dm.text("<b>[]</b>", role_name), message_type: DEADCHAT_ANNOUNCEMENT);
                 kill();
                 return;
             case SUCCESSFUL_SPAWN:

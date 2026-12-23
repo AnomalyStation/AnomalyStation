@@ -113,3 +113,7 @@ puts-against-their-lips-but-s-psychic = { CAPITALIZE(CASE($a1, "nom")) } под�
 puts-against-their-lips-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к губам! Похоже, сейчас прозвучат какие-то слова!
 # machine draft
 you-start-pulling-and-twisting-trying-to = Вы начинаете тянуть и выкручивать { CASE($a1, "acc") }, пытаясь разделить пополам...
+# machine draft
+err-umm-uhh-erm = Э-э, м-м... э... эм...
+# machine draft
+wails = завывает!

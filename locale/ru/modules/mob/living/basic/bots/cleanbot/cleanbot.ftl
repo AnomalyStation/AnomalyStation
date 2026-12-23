@@ -18,3 +18,7 @@ safeties-disabled = предохранители отключены
 attaching-knife = крепим нож...
 # machine draft
 couldnt-attach = не удалось прикрепить!
+# machine draft
+buzzes-oddly = { CAPITALIZE(CASE($a1, "nom")) } странно жужжит!
+# machine draft
+sprays-hydrofluoric-acid-at = { CAPITALIZE(CASE($a1, "nom")) } обрызгивает { CASE($a2, "acc") } плавиковой кислотой!

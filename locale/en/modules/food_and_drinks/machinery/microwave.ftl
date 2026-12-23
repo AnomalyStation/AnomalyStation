@@ -71,3 +71,4 @@ repair = Repair
 show-menu = Show menu
 change-to = Change to { $a1 }
 start = Start { $a1 }
+hunger-games-catching-fire = Hunger Games: Catching Fire

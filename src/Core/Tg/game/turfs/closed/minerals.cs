@@ -1295,7 +1295,7 @@ public partial class turf_closed_mineral : turf_closed
             if (src == null)
                 return;
             playsound(src, Dm.resource("sound/effects/meteorimpact.ogg"), 100, TRUE);
-            await H.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"), forced: "hulk");
+            await H.say(pick(I18n.T(Tx.raaaaaaaargh), I18n.T(Tx.hnnnnnnnnnggggggh), I18n.T(Tx.gwaaaaaaaarrrhhh), I18n.T(Tx.nnnnnnnngggggggghh), I18n.T(Tx.aaaaaaarrrgh)), forced: "hulk");
             await src.gets_drilled(H);
         }
     }

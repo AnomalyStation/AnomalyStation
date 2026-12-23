@@ -134,7 +134,7 @@ public static class OreRedemptionMachine
         IEnumerable<UiValue> materials = c.Data.Arr("materials").Where(m => m != null && !m.IsNull);
         // createSearch: a case-insensitive substring of the name
         IEnumerable<UiValue> filtered = searchItem.Length > 0
-            ? materials.Where(m => m.Str("name").Contains(searchItem, StringComparison.OrdinalIgnoreCase))
+            ? materials.Where(m => Loc.Matches(searchItem, m.Str("name")))
             : materials.Where(m => m.Str("category") == tab);
         var table = new UiNode(UiKind.Table) { Key = "materials" };
         foreach (UiValue material in filtered)

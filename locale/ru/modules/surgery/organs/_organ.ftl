@@ -52,3 +52,7 @@ organ = орган
     .ins = органом
     .pre = органе
     .gender = male
+# machine draft
+harmful-foreign-body = { $a1 }Вредное инородное тело{ $a2 }
+# machine draft
+emp-derived-failure = { $a1 }Отказ из-за ЭМИ{ $a2 }

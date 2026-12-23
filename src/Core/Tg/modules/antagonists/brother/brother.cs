@@ -203,7 +203,7 @@ public partial class datum_antagonist_brother : datum_antagonist
     // tg: code/modules/antagonists/brother/brother.dm:130
     public virtual async DmTask update_recruitments_remaining(mob admin = null)
     {
-        object new_count = await tgui_input_number(admin, "How many more people should be able to be recruited?", "Adjust Conversions Remaining", @default: 1, min_value: 0);
+        object new_count = await tgui_input_number(admin, I18n.T(Tx.how_many_more_people_should_be_able), I18n.T(Tx.adjust_conversions_remaining), @default: 1, min_value: 0);
         if (new_count == null)
             return;
         await team.set_brothers_left(Dm.num(new_count));

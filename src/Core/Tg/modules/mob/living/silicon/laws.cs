@@ -47,7 +47,7 @@ public partial class mob_living_silicon : mob_living
             return;
         DmList the_laws = laws.get_law_list(include_zeroth: TRUE) as DmList;
         object lawtext = the_laws.Join("<br/>");
-        deadchat_broadcast(Dm.text("'s <b>laws were changed.</b> <a href='byond://?src=[]&dead=1&printlawtext=[]'>View</a>", REF(this), url_encode(lawtext)), span_name(Dm.text("[]", this)), follow_target: this, message_type: DEADCHAT_LAWCHANGE);
+        deadchat_broadcast(I18n.T(Tx.s_laws_were_changed_view, REF(this), url_encode(lawtext)), span_name(Dm.text("[]", this)), follow_target: this, message_type: DEADCHAT_LAWCHANGE);
     }
 
     /**

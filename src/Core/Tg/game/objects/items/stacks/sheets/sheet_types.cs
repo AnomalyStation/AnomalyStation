@@ -478,7 +478,7 @@ public partial class obj_item_stack_sheet_mineral_wood : obj_item_stack_sheet_mi
         {
             if (ReferenceEquals(user, target))
             {
-                user.visible_message(span_notice(I18n.T(Tx.starts_to_fix_their, user, affecting.name)), span_notice(I18n.T(Tx.you_start_fixing, ReferenceEquals(target, user) ? "your" : Dm.str(target) + "'s", affecting.name)));
+                user.visible_message(span_notice(I18n.T(Tx.starts_to_fix_their, user, affecting.name)), span_notice(I18n.T(Tx.you_start_fixing, ReferenceEquals(target, user) ? I18n.T(Tx.your) : I18n.T(Tx.s, target), affecting.name)));
                 if (!Dm.truthy(await do_after(user, 5 * SECONDS, target)))
                     return ITEM_INTERACT_FAILURE;
             }

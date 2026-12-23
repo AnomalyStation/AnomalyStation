@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_recipes_medicine;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_chemical_reaction_medicine_inacusiate : datum_chemica
     // tg: code/modules/reagents/chemistry/recipes/medicine.dm:77
     public override async DmTask<object> overheated(datum_reagents holder = null, datum_equilibrium equilibrium = null, object step_volume_added = null, params object[] __extra)
     {
-        holder.my_atom.audible_message(span_notice(Dm.text("[]The [] suddenly gives out a loud bang!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
+        holder.my_atom.audible_message(span_notice(I18n.T(Tx.the_suddenly_gives_out_a_loud_bang, icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
         await explode_deafen(holder, equilibrium, 0.5f, 10, 3);
         return null;
     }
@@ -48,7 +49,7 @@ public partial class datum_chemical_reaction_medicine_inacusiate : datum_chemica
     public override async DmTask<object> overly_impure(datum_reagents holder = null, datum_equilibrium equilibrium = null, object step_volume_added = null)
     {
         float power = equilibrium.reacted_vol / 10;
-        holder.my_atom.audible_message(span_notice(Dm.text("[]The [] suddenly gives out an ear-crushingly loud bang!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
+        holder.my_atom.audible_message(span_notice(I18n.T(Tx.the_suddenly_gives_out_an_ear_crushingly, icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
         await explode_deafen(holder, equilibrium, power / 2, power * 2, Dm.max(power / 2, 3));
         await clear_products(holder);
         return null;

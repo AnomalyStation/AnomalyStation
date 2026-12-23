@@ -40,3 +40,5 @@ is-latched-on-too-tight-get-help = { CAPITALIZE(CASE($a1, "nom")) } слишко
     }! Позовите на помощь или дождитесь, пока отпустит!
 # machine draft
 theres-something-moving-inside-of = Внутри { CASE($a1, "gen") } что-то шевелится!
+# machine draft
+aaaa = АААА!!

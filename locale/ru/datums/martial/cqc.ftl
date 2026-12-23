@@ -26,7 +26,7 @@ you = { $a1 ->
        *[other] Вы проводите приём CQC против { CASE($a2, "gen") }!
     }
 # BandaStation: code/datums/martial/cqc.dm
-slams-into-the-ground = { $a1 } швыряет { CASE($a2, "acc") } на землю!
+slams-into-the-ground = { CAPITALIZE($a1) } швыряет { CASE($a2, "acc") } на землю!
 # machine draft
 youre-slammed-into-the-ground-by = { CAPITALIZE(CASE($a1, "nom")) } впечатывает вас в землю!
 # BandaStation: code/datums/elements/high_fiver.dm
@@ -46,13 +46,13 @@ youre-kicked-back-by = Вы были отброшены { CASE($a1, "ins") }!
 # BandaStation: code/datums/martial/cqc.dm
 you-kick-back = Вы отбрасываете { CASE($a1, "acc") } назад!
 # BandaStation: code/datums/martial/cqc.dm
-punches-s-neck = { $a1 } бьёт { CASE($a2, "acc") } в шею!
+punches-s-neck = { CAPITALIZE($a1) } бьёт { CASE($a2, "acc") } в шею!
 # BandaStation: code/datums/martial/cqc.dm
 your-neck-is-punched-by = Вас бьёт в шею { $a1 }!
 # BandaStation: code/datums/martial/cqc.dm
 you-punch-s-neck = Вы бьёте { CASE($a1, "acc") } в шею!
 # BandaStation: code/datums/martial/cqc.dm
-locks-into-a-restraining-position = { $a1 } берёт { CASE($a2, "acc") } в захват!
+locks-into-a-restraining-position = { CAPITALIZE($a1) } берёт { CASE($a2, "acc") } в захват!
 # BandaStation: code/datums/martial/cqc.dm
 youre-locked-into-a-restraining-position = { CAPITALIZE(CASE($a1, "nom")) } берёт вас в захват!
 # BandaStation: code/datums/martial/cqc.dm
@@ -66,7 +66,7 @@ your-abdomen-neck-and-back-are-struck = Вы чувствуете, как { $a1 
 # BandaStation: code/datums/martial/cqc.dm
 you-strike-s-abdomen-neck-and-back = Вы наносите последовательные удары по животу, шее и спине { CASE($a1, "dat") }!
 # BandaStation: code/datums/martial/cqc.dm
-violently-grabs = { $a1 } яростно хватает { CASE($a2, "acc") }!
+violently-grabs = { CAPITALIZE($a1) } яростно хватает { CASE($a2, "acc") }!
 # BandaStation: code/datums/martial/cqc.dm
 youre-grabbed-violently-by = Вас яростно хватает { $a1 }!
 # BandaStation: code/datums/martial/cqc.dm
@@ -74,7 +74,7 @@ you-hear-sounds-of-aggressive-fondling = Вы слышите звуки ярос
 # BandaStation: code/datums/martial/cqc.dm
 you-violently-grab = Вы яростно хватаете { CASE($a1, "acc") }!
 # BandaStation: code/datums/martial/cqc.dm
-snaps-the-neck-of = { $a1 } сворачивает шею { CASE($a2, "dat") }!
+snaps-the-neck-of = { CAPITALIZE($a1) } сворачивает шею { CASE($a2, "dat") }!
 # BandaStation: code/datums/martial/sleeping_carp.dm
 your-neck-is-snapped-by = { CAPITALIZE(CASE($a1, "nom")) } свернул вашу шею!
 # BandaStation: code/datums/martial/cqc.dm
@@ -82,7 +82,7 @@ you-hear-a-sickening-snap = Вы слышите мерзкий хруст!
 # BandaStation: code/datums/martial/cqc.dm
 in-a-swift-motion-you-snap-the = Одним быстрым движением вы сворачиваете шею { CASE($a1, "gen") }!
 # BandaStation: code/datums/martial/cqc.dm
-leg-sweeps = { $a1 } делает подсечку { CASE($a2, "dat") }!
+leg-sweeps = { CAPITALIZE($a1) } делает подсечку { CASE($a2, "dat") }!
 # BandaStation: code/datums/martial/cqc.dm
 your-legs-are-sweeped-by = { CAPITALIZE(CASE($a1, "nom")) } делает вам подсечку!
 # BandaStation: code/datums/martial/cqc.dm
@@ -100,17 +100,17 @@ youre-ed-by = { $a1 ->
        *[other] { CAPITALIZE(CASE($a2, "nom")) } проводит против вас приём CQC!
     }
 # BandaStation: code/datums/martial/cqc.dm
-puts-into-a-chokehold = { $a1 } берёт { CASE($a2, "acc") } на удушающий захват!
+puts-into-a-chokehold = { CAPITALIZE($a1) } берёт { CASE($a2, "acc") } на удушающий захват!
 # BandaStation: code/datums/martial/cqc.dm
 youre-put-into-a-chokehold-by = { CAPITALIZE(CASE($a1, "nom")) } берёт вас на удушающий захват!
 # BandaStation: code/datums/martial/cqc.dm
 you-put-into-a-chokehold = Вы берёте { CASE($a1, "acc") } в удушающий захват!
 # machine draft
-strikes-s-jaw-with-their-hand = { CAPITALIZE(CASE($a1, "nom")) } бьёт по челюсти { CASE($a2, "gen") } рукой!
+strikes-s-jaw-with-their-hand = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a2, "acc") } рукой в челюсть{ $a3 }!
 # machine draft
 strikes-your-jaw-leaving-you-disoriented = { CAPITALIZE(CASE($a1, "nom")) } бьёт вас в челюсть, { $a2 } вы дезориентированы!
 # machine draft
-you-strike-s-jaw-leaving-disoriented = Вы бьёте по челюсти { CASE($a1, "gen") }, дезориентируя { CASE($a3, "acc") }!
+you-strike-s-jaw-leaving-disoriented = Вы бьёте { CASE($a1, "acc") } в челюсть,{ $a2 } дезориентируя { CASE($a3, "acc") }!
 # BandaStation: code/datums/martial/cqc.dm
 fails-to-disarm = У { $a1 } не выходит разоружить { CASE($a2, "acc") }!
 # BandaStation: code/datums/martial/cqc.dm
@@ -138,3 +138,13 @@ text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
         [dodges] уклоняется от атаки
        *[blocks] блокирует атаку
     }: { $a3 }!
+# machine draft
+disarming-of = , выбивая из рук { CASE($a2, "acc") }
+# machine draft
+disarming-you-of-and = {" "}выбивает у вас из рук { CASE($a1, "acc") }, и
+# machine draft
+disarming-of-and = {" "}выбивая из рук { CASE($a2, "acc") } и
+# machine draft
+cqc-kick = Пинок CQC
+# machine draft
+consecutive-cqc = Комбо CQC

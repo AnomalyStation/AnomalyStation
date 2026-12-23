@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_cow__cow;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class mob_living_basic_cow : mob_living_basic
     public override async DmTask tamed(mob_living tamer = null, obj_item food = null, params object[] __extra)
     {
         await base.tamed(tamer, food, __extra);
-        visible_message(Dm.text("[] [] as it seems to bond with [].", this, tame_message, tamer), Dm.text("You [], recognizing [] as your new pal.", self_tame_message, tamer));
+        visible_message(I18n.T(Tx.as_it_seems_to_bond_with, this, tame_message, tamer), I18n.T(Tx.you_recognizing_as_your_new_pal, self_tame_message, tamer));
         await AddElement(typeof(datum_element_ridable), typeof(datum_component_riding_creature_cow));
     }
 

@@ -15,3 +15,5 @@ can-now-be-attached-modified-and-refuell = { $a1 } can now be attached, modified
 you-add-a-rod-to-a-welder = You add a rod to a welder, starting to build a flamethrower.
 you-need-one-rod-to-start-building = You need one rod to start building a flamethrower!
 casually-lights-with-what-a-badass = { $a1 } casually lights { $a2 } with { $a3 }, what a badass.
+s = { $a1 }'s
+your = your

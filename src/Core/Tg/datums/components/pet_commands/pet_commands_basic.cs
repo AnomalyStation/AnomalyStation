@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_pet_commands_pet_commands_basic;
 
 namespace Anomaly.Core.Tg;
 
@@ -221,7 +222,7 @@ public partial class datum_pet_command_attack : datum_pet_command
     {
         mob_living living_parent = parent;
         living_parent.balloon_alert_to_viewers(Dm.text("[]", refuse_reaction));
-        living_parent.visible_message(span_notice(Dm.text("[] refuses to attack [].", living_parent, target)));
+        living_parent.visible_message(span_notice(I18n.T(Tx.refuses_to_attack, living_parent, target)));
     }
 
     // tg: code/datums/components/pet_commands/pet_commands_basic.dm:181

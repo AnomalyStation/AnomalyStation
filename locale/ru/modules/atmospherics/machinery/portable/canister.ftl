@@ -47,3 +47,7 @@ remove-cell = Вынуть батарею
 repair = Починить
 # machine draft
 remove-tank = Извлечь баллон
+# machine draft
+new-release-pressure = Новое давление выпуска
+# machine draft
+canister-pressure = Давление в канистре

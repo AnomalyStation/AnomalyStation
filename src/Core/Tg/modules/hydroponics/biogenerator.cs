@@ -354,13 +354,13 @@ public partial class obj_machinery_biogenerator : obj_machinery
 
         if (Dm.truthy(processing))
         {
-            await say("Already working!");
+            await say(I18n.T(Tx.already_working));
             return;
         }
 
         if (Dm.locate<obj_item_food>(contents) == null)
         {
-            await say("No food items found!");
+            await say(I18n.T(Tx.no_food_items_found));
             return;
         }
 
@@ -490,7 +490,7 @@ public partial class obj_machinery_biogenerator : obj_machinery
             datum_reagents beaker_reagents = beaker.reagents as datum_reagents;
             if (Dm.num(beaker_reagents.maximum_volume) - Dm.num(beaker_reagents.total_volume) < Dm.num(amount))
             {
-                await say("Warning: Attached container does not have enough free capacity!");
+                await say(I18n.T(Tx.warning_attached_container_does_not_have));
                 return FALSE;
             }
 

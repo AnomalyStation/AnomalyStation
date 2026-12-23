@@ -1,2 +1,14 @@
 lets-out-a-few-sparks = { $a1 } lets out a few sparks!
 id-authenticator-short-circuited = id authenticator short-circuited
+points-transferred = Points transferred.
+no-valid-id-for-point-transfer-detected = No valid id for point transfer detected.
+shuttle-not-found = Shuttle not found.
+prisoners-may-only-be-released-one-at = Prisoners may only be released one at a time.
+shuttle-already-at-station = Shuttle already at station.
+no-permission-to-dock-could-be-granted = No permission to dock could be granted.
+labor-sentence-finished-shuttle-returnin = Labor sentence finished, shuttle returning.
+takeoff-aborted-prisoners-may-only-be-re = Takeoff aborted. Prisoners may only be released one at a time.
+no-goal-required-for-this-id = No goal required for this ID.
+id = ID: { $a1 }.
+points-collected = Points Collected: { $a1 } / { $a2 }.
+collect-points-by-bringing-smelted-miner = Collect points by bringing smelted minerals to the Labor Shuttle stacking machine. Reach your quota to earn your release.

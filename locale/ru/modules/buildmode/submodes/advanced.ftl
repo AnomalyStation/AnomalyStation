@@ -1,5 +1,5 @@
 # machine draft
-right-mouse-button-on-buildmode-button-l = { $a1 } -> Правая кнопка мыши на кнопке режима строительства{"\u000A"}{ $a2 } -> Левая кнопка мыши + Alt на turf/obj{"\u000A"}{ $a3 } -> Левая кнопка мыши на turf/obj{"\u000A"}{ $a4 } -> Правая кнопка мыши{"\u000A"}{"\u000A"}Используйте кнопку в левом верхнем углу, чтобы изменить направление строящихся объектов.
+right-mouse-button-on-buildmode-button-l = { CAPITALIZE($a1) } -> Правая кнопка мыши на кнопке режима строительства{"\u000A"}{ $a2 } -> Левая кнопка мыши + Alt на turf/obj{"\u000A"}{ $a3 } -> Левая кнопка мыши на turf/obj{"\u000A"}{ $a4 } -> Правая кнопка мыши{"\u000A"}{"\u000A"}Используйте кнопку в левом верхнем углу, чтобы изменить направление строящихся объектов.
 # machine draft
 set-object-type = Задать тип объекта
 # machine draft
@@ -19,7 +19,7 @@ that-path-is-not-allowed = Этот путь не разрешён.
 # machine draft
 is-not-something-that-can-be-built = { CAPITALIZE(CASE($a1, "nom")) } нельзя построить.
 # machine draft
-selected = { $a1 } ({ $a2 }) выбран{ GENDER($a1) ->
+selected = { CAPITALIZE($a1) } ({ $a2 }) выбран{ GENDER($a1) ->
        *[male] {""}
         [female] а
         [neuter] о

@@ -14,3 +14,5 @@ shoves-the-up-your-face = { $a1 } shoves the { $a2 } up your face!
 have-shoved-a-into-face = { $a1 } have shoved a { $a2 } into { $a3 } face.
 shows-the-to-you = { $a1 } shows the { $a2 } to you.
 shows-a-to = { $a1 } shows a { $a2 } to { $a3 }.
+the-testimony-contradicts-the-evidence = The testimony contradicts the evidence!
+objection = Objection!!

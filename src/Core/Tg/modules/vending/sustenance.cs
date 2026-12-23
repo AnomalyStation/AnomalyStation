@@ -26,12 +26,12 @@ public partial class obj_machinery_vending_sustenance : obj_machinery_vending
         {
             if (!Dm.truthy(req_access))
             {
-                await speak("No valid prisoner account found. Vending is not permitted.");
+                await speak(I18n.T(Tx.no_valid_prisoner_account_found_vending));
                 return null;
             }
             if (!Dm.truthy(await allowed__proc(living_user)))
             {
-                await speak("No valid permissions. Vending is not permitted.");
+                await speak(I18n.T(Tx.no_valid_permissions_vending_is_not_perm));
                 return null;
             }
         }

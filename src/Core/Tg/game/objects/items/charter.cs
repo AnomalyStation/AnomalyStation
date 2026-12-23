@@ -77,7 +77,7 @@ public partial class obj_item_station_charter : obj_item
         // Autoapproves after a certain time
         response_timer_id = _addtimer(Dm.@new<datum_callback>(this, nameof(rename_station), new_name, user.name, user.real_name, key_name(user)), approval_time, TIMER_STOPPABLE, file: "code/game/objects/items/charter.dm", line: 59);
         to_chat(GLOB.admins,
-            span_adminnotice(Dm.text("<b><font color=orange>CUSTOM STATION RENAME:</font></b>[] proposes to rename the [] to [] (will autoapprove in []). [] (<A href='byond://?_src_=holder;[];reject_custom_name=[]'>REJECT</A>) []", ADMIN_LOOKUPFLW(user), name_type, new_name, DisplayTimeText(approval_time), ADMIN_SMITE(user), HrefToken(forceGlobal: TRUE), REF(this), ADMIN_CENTCOM_REPLY(user))),
+            span_adminnotice(I18n.T(Tx.custom_station_rename_proposes_to_rename, ADMIN_LOOKUPFLW(user), name_type, new_name, DisplayTimeText(approval_time), ADMIN_SMITE(user), HrefToken(forceGlobal: TRUE), REF(this), ADMIN_CENTCOM_REPLY(user))),
             type: MESSAGE_TYPE_PRAYER);
         foreach (client admin_client in Dm.each<client>(GLOB.admins))
         {

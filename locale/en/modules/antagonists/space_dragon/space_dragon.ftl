@@ -10,3 +10,4 @@ the-has-failed = <span class='redtext big'>The { $a1 } has failed!</span>
 the-was-assisted-by = <br>The { $a1 } was assisted by:
 who-played-space-carps = <li><b>{ $a1 }</b>, who played <b>{ $a2 }</b> space carps.</li>
 your-possible-rift-locations-are = {" "}Your possible rift locations are: { $a1 }
+text = { $a1 }{ $a2 }

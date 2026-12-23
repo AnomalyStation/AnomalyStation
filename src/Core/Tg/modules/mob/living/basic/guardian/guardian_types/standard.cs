@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_standard;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class datum_action_select_guardian_battlecry : datum_action
         if (!Dm.truthy(dot))
             return dot;
         mob_living_basic_guardian_standard stand = (mob_living_basic_guardian_standard)owner;
-        object input = await tgui_input_text(owner, "What do you want your battlecry to be?", "Battle Cry", max_length: max_length);
+        object input = await tgui_input_text(owner, I18n.T(Tx.what_do_you_want_your_battlecry_to), I18n.T(Tx.battle_cry), max_length: max_length);
         if (!Dm.truthy(input))
             return dot;
         stand.battlecry = Dm.str(input);

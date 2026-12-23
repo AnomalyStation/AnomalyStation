@@ -124,7 +124,7 @@ public static class Cargo
         // tg: Cargo/helpers.ts:15  the first page of what matches the search
         IEnumerable<UiValue> packs = active == "search_results"
             ? categories.SelectMany(category => category.Get("packs").Items)
-                .Where(pack => pack.Str("name")?.Contains(searchText, StringComparison.OrdinalIgnoreCase) == true || pack.Str("desc")?.Contains(searchText, StringComparison.OrdinalIgnoreCase) == true)
+                .Where(pack => Loc.Matches(searchText, pack.Str("name"), pack.Str("desc")))
                 .Take(25)
             : categories.FirstOrDefault(category => category.Str("name") == active)?.Get("packs").Items ?? Array.Empty<UiValue>();
         var sorted = packs.OrderBy(pack => pack.Str("name"), StringComparer.Ordinal).ToList();

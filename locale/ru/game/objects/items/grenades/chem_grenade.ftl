@@ -7,7 +7,7 @@ you-scan-the-grenade-but-detect-nothing = Вы сканируете гранат
 # machine draft
 you-scan-the-grenade-and-detect-the = Вы сканируете гранату и обнаруживаете следующие реагенты:
 # machine draft
-units-of-in = { $a1 } { $a1 ->
+units-of-in = { CAPITALIZE($a1) } { $a1 ->
         [one] единица
        *[few] единицы
         [many] единиц
@@ -59,3 +59,7 @@ you-set-the-time-release-to-units = Вы выставляете замедлит
        *[few] единицы
         [many] единиц
     } за детонацию.
+# machine draft
+please-enter-a-new-spread-amount = Введите новый радиус разброса
+# machine draft
+grenade-spread = Разброс гранаты

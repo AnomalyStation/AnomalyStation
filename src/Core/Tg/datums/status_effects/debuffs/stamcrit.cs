@@ -74,7 +74,7 @@ public partial class datum_status_effect_incapacitating_stamcrit : datum_status_
             return dot;
 
         if (!IS_UNCONSCIOUS_OR_CRIT(owner))
-            to_chat(owner, span_notice("You're too exhausted to keep going..."));
+            to_chat(owner, span_notice(I18n.T(Tx.youre_too_exhausted_to_keep_going)));
         owner.add_traits(Dm.list(TRAIT_INCAPACITATED, TRAIT_IMMOBILIZED, TRAIT_FLOORED), STAMINA);
         return dot;
     }
@@ -111,7 +111,7 @@ public partial class datum_status_effect_incapacitating_stamcrit : datum_status_
         // COOLDOWN_FINISHED(src, warn_cd) (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         if (this.warn_cd <= world.time && !IS_UNCONSCIOUS_OR_CRIT(owner))
         {
-            to_chat(owner, span_notice("You start to recover from the exhaustion!"));
+            to_chat(owner, span_notice(I18n.T(Tx.you_start_to_recover_from_the_exhaustion)));
             owner.visible_message(span_warning(I18n.T(Tx.starts_to_recover_from_the_exhaustion, owner)), ignored_mobs: owner);
             // COOLDOWN_START(src, warn_cd, 2.5 SECONDS) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
             this.warn_cd = world.time + (2.5f * SECONDS);

@@ -86,7 +86,7 @@ public partial class mob_living_basic_cockroach_bloodroach : mob_living_basic_co
             Dm.@new<obj_effect_decal_cleanable_blood>(messy_turf);
             foreach (mob_living mob_in_turf in Dm.each<mob_living>(messy_turf))
             {
-                mob_in_turf.visible_message(span_danger(Dm.text("[] is splattered with blood!", mob_in_turf)), span_userdanger("You're splattered with blood!"));
+                mob_in_turf.visible_message(span_danger(I18n.T(Tx.is_splattered_with_blood, mob_in_turf)), span_userdanger(I18n.T(Tx.youre_splattered_with_blood)));
                 await mob_in_turf.add_blood_DNA(Dm.list(Dm.kv("Non-human DNA", random_human_blood_type())));
                 await mob_in_turf.add_mood_event("splattered_with_blood", typeof(datum_mood_event_splattered_with_blood));
                 playsound(mob_in_turf, Dm.resource("sound/effects/splat.ogg"), 50, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE);
@@ -117,10 +117,10 @@ public partial class mob_living_basic_cockroach_hauberoach : mob_living_basic_co
             return FALSE; //We failed to run the invoke. Might be because we're a structure. Let the squashable element handle it then!
         if (!HAS_TRAIT(living_target, TRAIT_PIERCEIMMUNE))
         {
-            living_target.visible_message(span_danger(Dm.text("[] steps onto []'s spike!", living_target, cockroach)), span_userdanger(Dm.text("You step onto []'s spike!", cockroach)));
+            living_target.visible_message(span_danger(I18n.T(Tx.steps_onto_s_spike, living_target, cockroach)), span_userdanger(I18n.T(Tx.you_step_onto_s_spike, cockroach)));
             return TRUE;
         }
-        living_target.visible_message(span_notice(Dm.text("[] squashes [], not even noticing its spike.", living_target, cockroach)), span_notice(Dm.text("You squashed [], not even noticing its spike.", cockroach)));
+        living_target.visible_message(span_notice(I18n.T(Tx.squashes_not_even_noticing_its_spike, living_target, cockroach)), span_notice(I18n.T(Tx.you_squashed_not_even_noticing_its_spike, cockroach)));
         return FALSE;
     }
 }

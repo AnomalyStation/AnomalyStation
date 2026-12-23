@@ -6,3 +6,4 @@ is-not-currently-being-shaken = { $a1 } is not currently being shaken.
 what-is-your-question = What is your question?
 eightball = Eightball
 is-shaking-hoping-to-get-an-answer = { $a1 } is shaking { $a2 }, hoping to get an answer to "{ $a3 }"
+magic-eightball = Magic eightball

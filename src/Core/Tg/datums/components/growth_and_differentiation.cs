@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_growth_and_differentiation;
 
 namespace Anomaly.Core.Tg;
 
@@ -181,7 +182,7 @@ public partial class datum_component_growth_and_differentiation : datum_componen
         object new_mob_name = initial(growth_path, "name");
 
         if (!Dm.truthy(silent))
-            old_mob.visible_message(span_warning(Dm.text("[] grows into \\a []!", old_mob, new_mob_name)));
+            old_mob.visible_message(span_warning(I18n.T(Tx.grows_into, old_mob, new_mob_name)));
 
         mob_living transformed_mob = await old_mob.change_mob_type(growth_path, old_mob.loc, new_name: new_mob_name, delete_old_mob: TRUE) as mob_living;
         if (Dm.truthy(initial(growth_path, "unique_name")))

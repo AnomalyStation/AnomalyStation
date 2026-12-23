@@ -109,7 +109,7 @@ public static partial class GlobalProcs
             whomst += I18n.T(Tx.job, span_notice(M.mind.assigned_role.title));
         if (length(M.mind?.get_special_roles()) > 0)
             whomst += I18n.T(Tx.status, span_boldnotice(Dm.str(english_list(M.mind?.get_special_roles() as DmList))));
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, whomst), check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, checked_target: M, alert_pic: M, role_name_text: "ghost control") as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, whomst), check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, checked_target: M, alert_pic: M, role_name_text: I18n.T(Tx.ghost_control)) as mob;
 
         if (chosen_one != null)
         {

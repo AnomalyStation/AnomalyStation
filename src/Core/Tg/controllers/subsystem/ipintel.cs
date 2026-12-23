@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_ipintel;
 
 namespace Anomaly.Core.Tg;
 
@@ -259,7 +260,7 @@ public partial class client
                 log_access(Dm.text("IPINTEL: [] was flagged as a VPN with []% likelihood.", ckey, Dm.num(intel?.result) * 100));
                 if (reject_bad_intel)
                 {
-                    to_chat_immediate(this, span_boldnotice("Your connection has been detected as a VPN."));
+                    to_chat_immediate(this, span_boldnotice(I18n.T(Tx.your_connection_has_been_detected_as_a)));
                     connection_rejected = true;
                 }
                 else
@@ -271,7 +272,7 @@ public partial class client
                 log_access(Dm.text("IPINTEL: [] was unable to be checked due to the rate limit.", ckey));
                 if (reject_rate_limited)
                 {
-                    to_chat_immediate(this, span_boldnotice("New connections are not being allowed at this time."));
+                    to_chat_immediate(this, span_boldnotice(I18n.T(Tx.new_connections_are_not_being_allowed_at)));
                     connection_rejected = true;
                 }
                 else
@@ -283,7 +284,7 @@ public partial class client
                 log_access(Dm.text("IPINTEL: [] unable to be checked due to an error.", ckey));
                 if (reject_unknown_intel)
                 {
-                    to_chat_immediate(this, span_boldnotice("Your connection cannot be processed at this time."));
+                    to_chat_immediate(this, span_boldnotice(I18n.T(Tx.your_connection_cannot_be_processed_at_t)));
                     connection_rejected = true;
                 }
                 else
@@ -302,11 +303,11 @@ public partial class client
         if (Dm.truthy(appeal_url))
             contact_where.Add(Dm.text("<a href='[]'>Ban Appeals</a>", appeal_url));
 
-        string message_string = "Your connection has been rejected at this time. If you believe this is in error or have any questions please contact an admin";
+        string message_string = I18n.T(Tx.your_connection_has_been_rejected_at_thi);
         if (Dm.truthy(length(contact_where)))
-            message_string += Dm.text(" at []", english_list(contact_where));
+            message_string = I18n.T(Tx.at, message_string, english_list(contact_where));
         else
-            message_string += " somehow.";
+            message_string = I18n.T(Tx.somehow, message_string);
         message_string += ".";
 
         to_chat_immediate(this, span_userdanger(message_string));

@@ -1,2 +1,15 @@
 meteors-have-been-detected-on-collision = Meteors have been detected on collision course with the station.
 meteor-alert = Meteor Alert
+flames-and-ruin = Flames and ruin!
+dooooooooom = Dooooooooom!!
+hahahahahaha-ahahahahahahahahaa = HAHAHAHAHAHA!! AHAHAHAHAHAHAHAHAA!!
+hee-hee-hee-hoo-hoo-hoo-ha = Hee hee hee!! Hoo hoo hoo!! Ha ha haaa!!
+ohohohohohoho = Ohohohohohoho!!
+cower-in-fear-puny-mortals = Cower in fear, puny mortals!
+tremble-before-my-glory = Tremble before my glory!
+pick-a-god-and-pray = Pick a god and pray!
+its-no-use = It's no use!
+if-the-gods-wanted-you-to-live = If the gods wanted you to live, they would not have created me!
+god-stays-in-heaven-out-of-fear = God stays in heaven out of fear of what I have created!
+ruination-is-come = Ruination is come!
+all-of-creation-bend-to-my-will = All of creation, bend to my will!

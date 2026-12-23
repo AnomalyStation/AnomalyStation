@@ -288,17 +288,17 @@ public partial class turf_open_lava : turf_open
         {
             if (locate<obj_structure_lattice_catwalk_lava>(this) != null)
             {
-                to_chat(user, span_warning("There is already a lattice here!"));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_lattice_here)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await ((obj_item_stack_rods_lava)tool).use(1)))
             {
-                to_chat(user, span_warning("You need one rod to build a heatproof lattice."));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_rod_to_build_a)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            to_chat(user, span_notice("You construct a lattice."));
+            to_chat(user, span_notice(I18n.T(Tx.you_construct_a_lattice)));
             playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
             Dm.@new<obj_structure_lattice_catwalk_lava>(locate(x, y, z));
             return ITEM_INTERACT_SUCCESS;
@@ -310,7 +310,7 @@ public partial class turf_open_lava : turf_open
             var ciggie = (obj_item_cigarette)tool;
             if (Dm.truthy(ciggie.lit))
             {
-                to_chat(user, span_warning(Dm.text("\\The [] is already lit!", ciggie)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_lit, ciggie)));
                 return ITEM_INTERACT_BLOCKING;
             }
 

@@ -67,7 +67,7 @@ public partial class obj_item_food_cheese_wheel : obj_item_food_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:71
     public virtual void consume_cheese()
     {
-        visible_message(span_revenwarning("...and is consumed in a vortex of chaos!"));
+        visible_message(span_revenwarning(I18n.T(Tx.and_is_consumed_in_a_vortex_of)));
         do_sparks(number: 1, cardinal_only: TRUE, source: get_turf(this));
         qdel(this);
     }

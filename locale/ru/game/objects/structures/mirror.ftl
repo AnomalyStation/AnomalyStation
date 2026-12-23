@@ -106,3 +106,27 @@ nothing-to-shave = нечего брить!
 deconstruct = Разобрать
 # machine draft
 open-customize-radial = Открыть меню внешности
+# machine draft
+it-can-be-improved = это можно улучшить
+# machine draft
+it-needs-to-be-changed = это нужно изменить
+# machine draft
+it-must-be-different = всё должно быть иначе
+# machine draft
+i-must-become-anew = мне нужно переродиться
+# machine draft
+i-need-to-be-different = мне нужно стать другим
+# machine draft
+i-want-to-be-something-else = я хочу быть чем-то другим
+# machine draft
+theyre-simply-not-right = они просто не те
+# machine draft
+they-must-be-replaced = их нужно заменить
+# machine draft
+they-are-both-wrong = они оба неправильные
+# machine draft
+something-else-would-be-better = что-нибудь другое подошло бы лучше
+# machine draft
+it-must-be-changed = его нужно изменить
+# machine draft
+something-more-appropriate-would-be-good = что-нибудь более подходящее было бы кстати

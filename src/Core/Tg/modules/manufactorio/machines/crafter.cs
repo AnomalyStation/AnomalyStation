@@ -85,7 +85,7 @@ public partial class obj_machinery_power_manufacturing_crafter : obj_machinery_p
             if (Dm.ispath(as_obj, typeof(obj)) && !Dm.ispath(as_obj, typeof(obj_effect)) && !Dm.truthy(Dm.initial(as_obj, (obj p) => p.anchored)))
                 Dm.append(available, potential_recipe);
         }
-        object result = await tgui_input_list(user, "Recipe", "Select Recipe", available);
+        object result = await tgui_input_list(user, I18n.T(Tx.recipe), I18n.T(Tx.select_recipe), available);
         if (result == null || result == recipe || !Dm.truthy(await user.can_perform_action(this)))
             return ITEM_INTERACT_FAILURE;
         recipe = result;
@@ -115,7 +115,7 @@ public partial class obj_machinery_power_manufacturing_crafter : obj_machinery_p
             {
                 deltimer(craft_timer);
                 craft_timer = null;
-                Waiting.NoSleep(say("Power failure!"));
+                Waiting.NoSleep(say(I18n.T(Tx.power_failure)));
             }
             return null;
         }
@@ -156,7 +156,7 @@ public partial class obj_machinery_power_manufacturing_crafter : obj_machinery_p
         object result = await craftsman.construct_item(this, recipe);
         if (result is string failure)
         {
-            await say(Dm.text("Crafting failed[]", failure));
+            await say(I18n.T(Tx.crafting_failed, failure));
             return;
         }
         if (isstack(result)) //it doesn't have hands to pick up stacks so let's try to merge them instead

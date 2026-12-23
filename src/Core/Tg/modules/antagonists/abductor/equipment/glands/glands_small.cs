@@ -89,7 +89,7 @@ public partial class obj_item_organ_heart_gland_egg : obj_item_organ_heart_gland
     // tg: code/modules/antagonists/abductor/equipment/glands/egg.dm:12
     public override async DmTask activate()
     {
-        owner.visible_message(span_alertalien(Dm.text("[] []", owner, pick(Dm.list("lays an egg.", "squats down and croons.", "begins making a huge racket.", "begins clucking raucously.")))));
+        owner.visible_message(span_alertalien(I18n.T(Tx.text, owner, pick(Dm.list(I18n.T(Tx.lays_an_egg), I18n.T(Tx.squats_down_and_croons), I18n.T(Tx.begins_making_a_huge_racket), I18n.T(Tx.begins_clucking_raucously))))));
         object T = owner.drop_location();
         Dm.@new<obj_item_food_egg_gland>(T);
         await DmTask.CompletedTask;
@@ -117,7 +117,7 @@ public partial class obj_item_organ_heart_gland_electric : obj_item_organ_heart_
     // tg: code/modules/antagonists/abductor/equipment/glands/electric.dm:19
     public override async DmTask activate()
     {
-        owner.visible_message(span_danger(Dm.text("[]'s skin starts emitting electric arcs!", owner)),
+        owner.visible_message(span_danger(I18n.T(Tx.s_skin_starts_emitting_electric_arcs, owner)),
             span_warning(I18n.T(Tx.you_feel_electric_energy_building_up_ins)));
         playsound(get_turf(owner), SFX_SPARKS, 100, TRUE, -1, SHORT_RANGE_SOUND_EXTRARANGE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(zap)), rand(3 * SECONDS, 10 * SECONDS), file: "code/modules/antagonists/abductor/equipment/glands/electric.dm", line: 24);
@@ -149,7 +149,7 @@ public partial class obj_item_organ_heart_gland_plasma : obj_item_organ_heart_gl
     {
         if (owner == null)
             return;
-        owner.visible_message(span_danger(Dm.text("[] vomits a cloud of plasma!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.vomits_a_cloud_of_plasma, owner)));
         if (get_turf(owner) is turf_open T)
             T.atmos_spawn_air(Dm.text("[]=50;[]", GAS_PLASMA, TURF_TEMPERATURE(T20C)));
         await owner.vomit(VOMIT_CATEGORY_DEFAULT);

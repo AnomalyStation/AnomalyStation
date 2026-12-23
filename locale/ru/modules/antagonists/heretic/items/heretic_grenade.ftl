@@ -10,3 +10,5 @@ dry-heaves = рвотные позывы!
 coughs = кашляет!
 # machine draft
 splutters = фыркает!
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }

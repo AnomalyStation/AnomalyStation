@@ -5,3 +5,6 @@ turned = turned { $a1 }
 target-temperature-set-to-k = target temperature set to { $a1 } K
 turn = Turn { $a1 }
 maximize-target-temperature = Maximize target temperature
+you-cannot-unwrench-turn-it-off-first = You cannot unwrench { $a1 }, turn it off first!
+you-set-the-s-sensors-to-release = You set the { $a1 }'s sensors to release gases when the temperature is higher than the setted one.
+you-set-the-s-sensors-to-the = You set the { $a1 }'s sensors to the default settings.

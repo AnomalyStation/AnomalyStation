@@ -1,0 +1,16 @@
+failed-to-establish-database-connection = Failed to establish database connection.
+you-dont-seem-to-be = You don't seem to be { $a1 }.
+something-went-horribly-wrong-processing = Something went horribly wrong processing your vote. Please contact an administrator, they should have gotten a message about this.
+selected-poll-is-not-open = Selected poll is not open.
+poll-revoting-is-disabled-and-youve-alre = Poll revoting is disabled and you've already replied to this poll.
+vote-successful = Vote successful.
+your-vote-could-not-be-saved = Your vote could not be saved.
+no-option-was-selected = No option was selected.
+the-text-you-entered-was-blank-or = The text you entered was blank or too long. Please correct the text and submit again.
+no-ratings-were-selected = No ratings were selected.
+no-options-were-selected = No options were selected.
+allowed-option-count-exceeded-only-the-f = Allowed option count exceeded, only the first { $a1 } selected options have been saved.
+no-ordering-data-found-please-try-again = No ordering data found. Please try again or contact an administrator.
+invalid-votes-were-trimmed-from-your-bal = invalid votes were trimmed from your ballot, please revote .
+your-reply = Your reply:
+poll = Poll: { $a1 }

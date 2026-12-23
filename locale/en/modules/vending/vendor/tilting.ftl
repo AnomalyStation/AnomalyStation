@@ -13,3 +13,5 @@ is-pinned-underneath = { $a1 } is pinned underneath { $a2 }!
 you-are-pinned-down-by = You are pinned down by { $a1 }!
 rights = { $a1 } rights { $a2 }.
 you-right = You right { $a1 }.
+your-legs-shatter-with-a-sickening-crunc = Your legs shatter with a sickening crunch!
+oh-f = Oh f-

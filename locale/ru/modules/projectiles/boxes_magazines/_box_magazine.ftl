@@ -13,6 +13,23 @@ you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "a
 # BandaStation: code/modules/projectiles/boxes_magazines/_box_magazine.dm
 you-remove-a-from = Вы извлекаете патрон из { CASE($a2, "gen") }!
 # machine draft
-it-has-remaining = Внутри ещё остались боеприпасы: <b>{ $a1 }</b> ({ $a2 }).
+it-has-remaining = Внутри ещё <b>{ $a1 }</b> { $a1 ->
+        [one] патрон
+        [few] патрона
+       *[many] патронов
+    }.
 # machine draft
 is-ready = Наготове: <b>{ $a1 }</b>.
+# machine draft
+s = { $a1 } { $a1 ->
+        [one] патрона
+       *[other] патронов
+    } калибра { $a2 }
+# machine draft
+s-2 = { $a1 } { $a1 ->
+        [one] патрон
+        [few] патрона
+       *[many] патронов
+    }
+# machine draft
+a = патрон

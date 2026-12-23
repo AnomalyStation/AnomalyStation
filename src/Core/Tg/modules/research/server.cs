@@ -169,7 +169,7 @@ public partial class obj_machinery_rnd_server_master : obj_machinery_rnd_server
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = Dm.text("\\improper Master ") + name;
+        name = I18n.Kept(Tx.master, name);
         desc = Dm.text("[]\n[]", desc, I18n.T(Tx.it_looks_incredibly_resistant_to_damage));
         source_code_hdd = Dm.@new<obj_item_disk_computer_hdd_theft>(this);
 

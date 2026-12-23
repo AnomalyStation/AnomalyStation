@@ -20,3 +20,5 @@ you-process-and-find-yourself-able-to = Вы перерабатываете { CA
     }!
 # machine draft
 you-insert-into-s-compartment-and-it = Вы вставляете { CASE($a1, "acc") } в отсек { CASE($a2, "gen") }, и раздаётся писк: идёт обработка данных.
+# machine draft
+nuclear-operative-modsuit-ai = ИИ МОДсьюта ядерных оперативников

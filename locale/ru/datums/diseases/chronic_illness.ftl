@@ -9,7 +9,7 @@ you-feel-a-buzzing-in-your-brain = Вы чувствуете жужжание в
 # machine draft
 you-feel-a-gruesome-pain-in-your = Вы чувствуете жуткую боль в груди!
 # BandaStation: code/datums/martial/sleeping_carp.dm
-collapses = { $a1 } падает!
+collapses = { CAPITALIZE($a1) } падает!
 # machine draft
 your-vision-blurs-as-you-faint = Ваше зрение мутнеет, и вы теряете сознание!
 # machine draft

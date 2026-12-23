@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_eyeball__eyeball;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class mob_living_basic_eyeball : mob_living_basic
         if (A is obj_item_food_grown_carrotlike_carrot)
         {
             await adjust_brute_loss(-5);
-            to_chat(this, span_warning(Dm.text("You eat []! It restores some health!", A)));
+            to_chat(this, span_warning(I18n.T(Tx.you_eat_it_restores_some_health, A)));
             qdel(A);
             return TRUE;
         }
@@ -93,7 +94,7 @@ public partial class mob_living_basic_eyeball : mob_living_basic
     {
         if (eye_healing > world.time) // !COOLDOWN_FINISHED
             return;
-        to_chat(target, span_warning(Dm.text("[] seems to be healing your []!", this, eyes.zone)));
+        to_chat(target, span_warning(I18n.T(Tx.seems_to_be_healing_your, this, eyes.zone)));
         await eyes.apply_organ_damage(-1 * healing_factor);
         Dm.@new<obj_effect_temp_visual_heal>(get_turf(target), COLOR_HEALING_CYAN);
         await befriend(target);

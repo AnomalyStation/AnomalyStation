@@ -33,6 +33,6 @@ needs = нужно { $a1 } { $a1 ->
 # machine draft
 nanotrasen-usage-of-corporate-machinery = Нанотрейзен: использование корпоративного оборудования
 # machine draft
-deducted-from-your-account = { $a1 } { $a2 } списано с вашего счёта.
+deducted-from-your-account = { CAPITALIZE($a1) } { $a2 } списано с вашего счёта.
 # machine draft
 try-pulling-a-valid-id-space-cash = Попробуйте при использовании { CASE($a1, "gen") } тащить за собой действующую ID-карту, космокредиты, голочип или монету!

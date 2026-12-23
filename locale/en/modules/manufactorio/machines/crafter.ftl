@@ -6,3 +6,7 @@ text = { $a1 } { $a2 }
 of = { $a1 } of
 a = a
 set = set
+recipe = Recipe
+select-recipe = Select Recipe
+power-failure = Power failure!
+crafting-failed = Crafting failed{ $a1 }

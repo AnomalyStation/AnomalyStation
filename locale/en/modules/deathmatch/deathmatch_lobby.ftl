@@ -7,3 +7,4 @@ lobby-was-closed-due-to-not-starting = Lobby ({ $a1 }) was closed due to not sta
 the-game-has-ended-the-winner-is = THE GAME HAS ENDED.<BR>THE WINNER IS: { $a1 }.
 has-died-remain = { $a1 } HAS DIED.<br>{ $a2 } REMAIN.
 not-enough-players-to-start-yet = Not enough players to start yet.
+no-one = no one

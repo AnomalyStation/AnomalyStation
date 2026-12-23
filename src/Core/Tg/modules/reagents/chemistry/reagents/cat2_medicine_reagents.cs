@@ -54,7 +54,7 @@ public partial class datum_reagent_medicine_c2_helbital : datum_reagent_medicine
             notify_ghosts(
                 I18n.T(Tx.has_entered_a_game_of_rock_paper, mob.real_name),
                 source: mob,
-                header: "Who Will Win?");
+                header: I18n.T(Tx.who_will_win));
             reaping = TRUE;
             if (Dm.truthy(await mob.apply_status_effect(typeof(datum_status_effect_necropolis_curse), CURSE_BLINDING)))
                 helbent = TRUE;

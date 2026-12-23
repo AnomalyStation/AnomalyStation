@@ -62,7 +62,7 @@ unstable = { GENDER($a1) ->
     } { CASE($a1, "pre") }
     .gender = { GENDER($a1) }
 # machine draft
-it-seems-to-be-collapsing-in-on = { $a1 } Похоже, она схлопывается внутрь себя.
+it-seems-to-be-collapsing-in-on = { CAPITALIZE($a1) } Похоже, она схлопывается внутрь себя.
 # machine draft
 supermatter-charged = заряженная суперматерией { $a1 }
     .gen = заряженной суперматерией { CASE($a1, "gen") }
@@ -72,4 +72,4 @@ supermatter-charged = заряженная суперматерией { $a1 }
     .pre = заряженной суперматерией { CASE($a1, "pre") }
     .gender = female
 # machine draft
-it-glows-fiercely-with-inner-fire = { $a1 } Внутри неё яростно пылает огонь.
+it-glows-fiercely-with-inner-fire = { CAPITALIZE($a1) } Внутри неё яростно пылает огонь.

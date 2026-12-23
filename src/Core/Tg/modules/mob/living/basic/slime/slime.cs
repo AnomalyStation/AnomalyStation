@@ -250,10 +250,10 @@ public partial class mob_living_basic_slime : mob_living_basic
             {
                 our_slime.adjust_power_level(-SLIME_EXTRA_SHOCK_COST);
                 Waiting.NoSleep(borg_target.apply_damage(our_slime.powerlevel * rand(6, 10), BRUTE, spread_damage: TRUE, wound_bonus: CANT_WOUND));
-                borg_target.visible_message(span_danger(Dm.text("\\The [] shocks []!", our_slime, borg_target)), span_userdanger(Dm.text("\\The [] shocks you!", our_slime)));
+                borg_target.visible_message(span_danger(I18n.T(Tx.shocks, our_slime, borg_target)), span_userdanger(I18n.T(Tx.shocks_you, our_slime)));
             }
             else
-                borg_target.visible_message(span_danger(Dm.text("\\The [] fails to hurt []!", our_slime, borg_target)), span_userdanger(Dm.text("\\The [] failed to hurt you!", our_slime)));
+                borg_target.visible_message(span_danger(I18n.T(Tx.fails_to_hurt, our_slime, borg_target)), span_userdanger(I18n.T(Tx.failed_to_hurt_you, our_slime)));
 
             return COMPONENT_HOSTILE_NO_ATTACK;
         }
@@ -265,7 +265,7 @@ public partial class mob_living_basic_slime : mob_living_basic
             if (!prob(stunprob))
                 return NONE; // normal attack
 
-            carbon_target.visible_message(span_danger(Dm.text("\\The [] shocks []!", our_slime, carbon_target)), span_userdanger(Dm.text("\\The [] shocks you!", our_slime)));
+            carbon_target.visible_message(span_danger(I18n.T(Tx.shocks, our_slime, carbon_target)), span_userdanger(I18n.T(Tx.shocks_you, our_slime)));
 
             do_sparks(5, TRUE, carbon_target);
             float power = our_slime.powerlevel + rand(0, 3);
@@ -289,8 +289,8 @@ public partial class mob_living_basic_slime : mob_living_basic
             if (target_slime.buckled != null)
             {
                 target_slime.stop_feeding(TRUE);
-                visible_message(span_danger(Dm.text("[] pulls [] off!", our_slime, target_slime)),
-                    span_danger(Dm.text("You pull [] off!", target_slime)));
+                visible_message(span_danger(I18n.T(Tx.pulls_off, our_slime, target_slime)),
+                    span_danger(I18n.T(Tx.you_pull_off, target_slime)));
                 return NONE; // normal attack
             }
 
@@ -312,7 +312,7 @@ public partial class mob_living_basic_slime : mob_living_basic
     public virtual void spawn_corecross()
     {
         DmList crossbreeds = TgState.Current.mob_living_basic_slime__crossbreeds ??= (DmList)subtypesof(typeof(obj_item_slimecross));
-        visible_message(span_danger(Dm.text("[] shudders, its mutated core consuming the rest of its body!", this)));
+        visible_message(span_danger(I18n.T(Tx.shudders_its_mutated_core_consuming_the, this)));
         playsound(this, Dm.resource("sound/effects/magic/smoke.ogg"), 50, TRUE);
         object selected_crossbreed_path = null;
         foreach (object crossbreed_path in Dm.each(crossbreeds))
@@ -326,7 +326,7 @@ public partial class mob_living_basic_slime : mob_living_basic
         if (selected_crossbreed_path != null)
             Dm.@new((Type)selected_crossbreed_path, loc);
         else
-            visible_message(span_warning("The mutated core shudders, and collapses into a puddle, unable to maintain its form."));
+            visible_message(span_warning(I18n.T(Tx.the_mutated_core_shudders_and_collapses)));
         qdel(this);
     }
 

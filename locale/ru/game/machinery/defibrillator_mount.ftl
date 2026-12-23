@@ -8,7 +8,7 @@ its-locking-clamps-can-be-engaged-by = Его зажимы можно { $a1 ->
 # machine draft
 theres-no-defibrillator-unit-loaded = Блок дефибриллятора не загружен!
 # machine draft
-holding-s-paddles = Электроды { CASE($a2, "gen") } уже в руках!
+holding-s-paddles = { CAPITALIZE($a1) } электроды { CASE($a2, "gen") }!
 # machine draft
 s-paddles-overextend-and-come-out-of = Дефибрилляторные пластины { CASE($a1, "gen") } вытягиваются и вылетают из ваших рук!
 # machine draft
@@ -16,7 +16,7 @@ theres-already-a-defibrillator-in = В { CASE($a1, "pre") } уже есть де
 # machine draft
 only-defibrilators-containing-a-cell-can = К { CASE($a1, "dat") } можно подключить только дефибрилляторы с батареей!
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # machine draft
 hooks-up-to = { CAPITALIZE(CASE($a1, "nom")) } подключает { CASE($a2, "acc") } к { CASE($a3, "dat") }!
 # machine draft
@@ -64,3 +64,7 @@ deconstructing = разборка...
 due-to-a-security-situation-its-locking = Из-за угрозы безопасности фиксаторы можно переключить, проведя любой ID-картой.
 # machine draft
 you-slide-out-from-and-unhook-the = Вы вынимаете { CASE($a1, "acc") } из { CASE($a2, "gen") } и отсоединяете зарядные кабели, опуская на пол.
+# machine draft
+you-are-already = Вы уже держите
+# machine draft
+someone-else-is = Кто-то другой держит

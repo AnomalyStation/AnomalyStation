@@ -44,3 +44,5 @@ speakers = динамики { CASE($a1, "gen") }
     .ins = динамиками { CASE($a1, "gen") }
     .pre = динамиках { CASE($a1, "gen") }
     .gender = plural
+# machine draft
+text-3 = { $a1 }

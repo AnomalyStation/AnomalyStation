@@ -1,23 +1,29 @@
 # machine draft
-text = { $a1 } { $a2 } { $a3 }.
+text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }.
 # machine draft
-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас.
+you = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } вас.
 # machine draft
-you-2 = Вы { $a1 } { $a2 }.
+you-2 = Вы { WORD($a1) } { CASE($a2, "acc") }.
 # BandaStation: code/modules/mob/living/living_defense.dm
 you-dont-want-to-hurt = Вы не хотите причинить вред { CASE($a1, "dat") }!
-# BandaStation: code/modules/mob/living/basic/basic_defense.dm
+# machine draft
 s-punch = удар { CASE($a1, "gen") }
+    .gen = удара { CASE($a1, "gen") }
+    .dat = удару { CASE($a1, "gen") }
+    .acc = удар { CASE($a1, "gen") }
+    .ins = ударом { CASE($a1, "gen") }
+    .pre = ударе { CASE($a1, "gen") }
+    .gender = male
 # machine draft
-you-3 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас!
-# BandaStation: code/datums/martial/cqc.dm
-you-4 = Вы { $a1 } { $a2 }!
+you-3 = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } вас!
 # machine draft
-text-3 = { $a1 } { $a2 } { $a3 }{ $a4 }!
+you-4 = Вы { WORD($a1) } { CASE($a2, "acc") }!
+# machine draft
+text-3 = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }{ $a4 }!
 # machine draft
 pushing = , толкая { CASE($a1, "acc") }
 # machine draft
-you-5 = Вы { $a1 } { $a2 }{ $a3 }!
+you-5 = Вы { WORD($a1) } { CASE($a2, "acc") }{ $a3 }!
 # BandaStation: code/datums/martial/kaza_ruk.dm
 you-hear-aggressive-shuffling = Вы слышите агрессивное шарканье!
 # machine draft
@@ -45,3 +51,5 @@ you-slash-at = Вы режете { CASE($a1, "acc") }!
 shakes-violently-its-parts-coming-loose = { CAPITALIZE(CASE($a1, "nom")) }] сильно трясется, а детали разбалтываются!
 # BandaStation: code/modules/mob/living/basic/basic_defense.dm
 suddenly-bursts-apart = { CAPITALIZE(CASE($a1, "nom")) }] внезапно разрывается на части!
+# machine draft
+text-2 = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!

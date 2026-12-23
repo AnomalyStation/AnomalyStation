@@ -55,4 +55,4 @@ enables-download-of-a-unique-personality = Позволяет скачать у�
 # machine draft
 adjusts-the-sensitivity-for-damage-treat = Настраивает чувствительность лечения повреждений.
 # machine draft
-the-control-panel = { $a1 } панель управления.
+the-control-panel = { CAPITALIZE($a1) } панель управления.

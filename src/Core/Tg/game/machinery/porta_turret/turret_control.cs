@@ -290,7 +290,7 @@ public partial class obj_machinery_turretid : obj_machinery
         shoot_cyborgs = Dm.truthy(shoot_cyborgs) ? FALSE : TRUE;
         if (Dm.truthy(user))
         {
-            string status = Dm.truthy(shoot_cyborgs) ? "Shooting Borgs" : "Not Shooting Borgs";
+            string status = Dm.truthy(shoot_cyborgs) ? I18n.T(Tx.shooting_borgs) : I18n.T(Tx.not_shooting_borgs);
             balloon_alert(user, LOWER_TEXT(status));
             add_hiddenprint(user);
             log_combat(user, this, Dm.text("[]", status));

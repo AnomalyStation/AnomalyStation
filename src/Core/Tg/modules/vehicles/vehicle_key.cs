@@ -28,7 +28,7 @@ public partial class obj_item_key_security : obj_item_key
         }
         user.visible_message(span_suicide(I18n.T(Tx.is_putting_in_ear_and_starts_motor_2,
             user, this, user.p_their(), user.p_their(), user.p_theyre())));
-        await user.say("Vroom vroom!!", forced: "secway key suicide"); //Not doing a shamestate here, because even if they fail to speak they're spinning.
+        await user.say(I18n.T(Tx.vroom_vroom), forced: "secway key suicide"); //Not doing a shamestate here, because even if they fail to speak they're spinning.
         _addtimer(Dm.@new<datum_callback>(user, nameof(mob_living.gib)), 2 * SECONDS, file: "code/modules/vehicles/vehicle_key.dm", line: 28);
         return MANUAL_SUICIDE;
     }

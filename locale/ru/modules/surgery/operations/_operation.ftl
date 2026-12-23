@@ -76,13 +76,13 @@ you-feel-a-dull-numb-sensation-as = Вы испытываете притупле
 # BandaStation: code/modules/surgery/operations/_operation.dm
 you-begin-to-operate-on = Вы начинаете оперировать { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/_operation.dm
-begins-to-operate-on = { $a1 } начинает оперировать { CASE($a2, "gen") }.
+begins-to-operate-on = { CAPITALIZE($a1) } начинает оперировать { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/_operation.dm
 you-succeed = Вы преуспеваете.
 # BandaStation: code/modules/surgery/operations/_operation.dm
-succeeds = { $a1 } преуспел!
+succeeds = { CAPITALIZE($a1) } преуспел!
 # BandaStation: code/modules/surgery/operations/_operation.dm
-finishes = { $a1 } заканчивает операцию.
+finishes = { CAPITALIZE($a1) } заканчивает операцию.
 # BandaStation: code/modules/surgery/operations/_operation.dm
 you-almost-had-it-though = {" "}А ведь у вас почти получилось...
 # BandaStation: code/modules/surgery/operations/_operation.dm
@@ -94,7 +94,7 @@ intentionally = {" "}Намеренно.
 # BandaStation: code/modules/surgery/operations/_operation.dm
 you-screw-up = Вы облажались!{ $a1 }
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
-screws-up = { $a1 } совершает ошибку!
+screws-up = { CAPITALIZE($a1) } совершает ошибку!
 # machine draft
 operate-on-target = операция: { CASE($a1, "nom") } (цель: { CASE($a2, "nom") })
 # machine draft

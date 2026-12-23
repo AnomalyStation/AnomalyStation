@@ -41,7 +41,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite : mob_livin
         {
             if (T.mychild == this && T.activity == obj_structure_elite_tumor.TUMOR_PASSIVE)
             {
-                object elite_remove = await tgui_alert(usr, "Re-enter the tumor?", "Despawn yourself?", Dm.list("Yes", "No"));
+                object elite_remove = await tgui_alert(usr, I18n.T(Tx.re_enter_the_tumor), I18n.T(Tx.despawn_yourself), Dm.list("Yes", "No"));
                 if (Dm.eq(elite_remove, "No") || QDELETED(this) || !Dm.truthy(await Adjacent(T)))
                     return null;
                 T.mychild = null;
@@ -204,7 +204,7 @@ public partial class obj_structure_elite_tumor : obj_structure
                 return dot;
             }
             visible_message(span_boldwarning(I18n.T(Tx.something_within_stirs, this)));
-            mob chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: ROLE_SENTIENCE, role: ROLE_SENTIENCE, poll_time: 5 * SECONDS, checked_target: this, ignore_category: POLL_IGNORE_LAVALAND_ELITE, alert_pic: this, role_name_text: "lavaland elite") as mob;
+            mob chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: ROLE_SENTIENCE, role: ROLE_SENTIENCE, poll_time: 5 * SECONDS, checked_target: this, ignore_category: POLL_IGNORE_LAVALAND_ELITE, alert_pic: this, role_name_text: I18n.T(Tx.lavaland_elite)) as mob;
             if (chosen_one != null)
             {
                 audible_message(span_boldwarning(I18n.T(Tx.the_stirring_sounds_increase_in_volume)));
@@ -237,7 +237,7 @@ public partial class obj_structure_elite_tumor : obj_structure
             notify_ghosts(
                 I18n.T(Tx.has_been_awakened_in, mychild, get_area(this)),
                 source: mychild,
-                header: "Lavaland Elite awakened",
+                header: I18n.T(Tx.lavaland_elite_awakened),
                 notify_flags: NOTIFY_CATEGORY_NOFLASH);
         }
         mychild.log_message(Dm.text("has been awakened by []!", key_name(activator)), LOG_GAME, color: "#960000");
@@ -260,7 +260,7 @@ public partial class obj_structure_elite_tumor : obj_structure
             notify_ghosts(
                 I18n.T(Tx.has_been_challenged_in, mychild, get_area(this)),
                 source: mychild,
-                header: "Lavaland Elite challenged",
+                header: I18n.T(Tx.lavaland_elite_challenged),
                 notify_flags: NOTIFY_CATEGORY_NOFLASH);
         }
         mychild.log_message(Dm.text("has been challenged by []!", key_name(activator)), LOG_GAME, color: "#960000");

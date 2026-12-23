@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_awaymissions_zlevel;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,12 +53,12 @@ public static partial class GlobalProcs
             map = pick_n_take(GLOB.potentialRandomZlevels);
         else
         {
-            to_chat(world, span_boldannounce("No valid away mission files, loading aborted."));
+            to_chat(world, span_boldannounce(I18n.T(Tx.no_valid_away_mission_files_loading_abor)));
             return null;
         }
-        to_chat(world, span_boldannounce("Loading away mission..."));
+        to_chat(world, span_boldannounce(I18n.T(Tx.loading_away_mission)));
         object loaded = await load_new_z_level(map, "Away Mission", config_gateway);
-        to_chat(world, span_boldannounce(Dm.text("Away mission [].", Dm.truthy(loaded) ? "loaded" : "aborted due to errors")));
+        to_chat(world, span_boldannounce(I18n.T(Tx.away_mission, Dm.truthy(loaded) ? "loaded" : I18n.T(Tx.aborted_due_to_errors))));
         if (!Dm.truthy(loaded))
         {
             message_admins(Dm.text("Away mission [] loading failed due to errors.", map));

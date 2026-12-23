@@ -234,7 +234,7 @@ void fragment() {
             foreach (StorageItem i in _nearby)
             {
                 if (i.Entity == place.Item)
-                    return (i.Appearance, i.Name);
+                    return (i.Appearance, Loc.NameOf(_replica, i.Entity, i.Name));
             }
         }
         foreach (CarriedStorage s in Storages?.Storages ?? Array.Empty<CarriedStorage>())
@@ -244,7 +244,7 @@ void fragment() {
                 foreach (StorageItem i in s.Items)
                 {
                     if (i.Entity == place.Item)
-                        return (i.Appearance, i.Name);
+                        return (i.Appearance, Loc.NameOf(_replica, i.Entity, i.Name));
                 }
             }
         }
@@ -867,7 +867,7 @@ void fragment() {
         // package 3: the held item's name leads the hint strip (the server's names of the items in the own hands)
         // DV695: while the own body is dragged the strip names it, with or without a held item
         bool selfDrag = SelfDrag && !CursorMode;
-        string heldName = selfDrag ? Shared.SelfDrag.HintName : leftActive ? Hotbar?.LeftHand : rightActive ? Hotbar?.RightHand : null;
+        string heldName = selfDrag ? Shared.SelfDrag.HintName : Loc.NameOf(_replica, HeldItem, leftActive ? Hotbar?.LeftHand : rightActive ? Hotbar?.RightHand : null);
         float named = 0f, hint = human && (selfDrag || _options.HeldStrip) ? HintNatural(UiTokens.BarUnit(metrics), heldName, selfDrag, out named) : 0f;
         LiveHudLayout hintColumn = human ? (Dock == null ? _layout : LiveHud.Layout(metrics, true)) : default;
         _hands = LiveHud.Hands(metrics, leftActive, rightActive, hintColumn, hint, named, CursorMode,
@@ -1021,7 +1021,7 @@ void fragment() {
                 continue; // the other container with no room left to pin it: not drawn (DV809: the compact view never pins it)
             LiveHudView.PanelScene scene = pinned ? _pinnedBack : _panelScenesCol[p];
             StoragePanelRects rects = _column.Panels[p];
-            (scene.Rects, scene.Title, scene.Room, scene.Locked, scene.Header) = (rects, panel.Title, panel.Room, panel.Locked, null);
+            (scene.Rects, scene.Title, scene.Room, scene.Locked, scene.Header) = (rects, Loc.NameOf(_replica, panel.Storage, panel.Title), panel.Room, panel.Locked, null);
             // the storage's picture: the item drawn in its slot or hand, or for the other container the thing where it lies (none for one in another's bag)
             TableRef own = StorageColumn.PictureOf(_replica.Screen, panel.Storage);
             if (own.IsNone && _replica.TryGet(panel.Storage, out ReplicaEntity lying))
@@ -1054,7 +1054,7 @@ void fragment() {
             _stripBack.Rects = new StoragePanelRects(strip.Backing, strip.Title, default, Array.Empty<HudRect>());
             (_stripBack.Title, _stripBack.Room, _stripBack.Locked, _stripBack.Header) = (StorageColumn.NearbyTitle, _nearby.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), false, null);
             _stripBack.FooterRect = strip.Footer;
-            _stripBack.Footer = NearbyAimed != 0 ? _nearby.FirstOrDefault(i => i.Entity == NearbyAimed).Name : null;
+            _stripBack.Footer = NearbyAimed != 0 ? Loc.NameOf(_replica, NearbyAimed, _nearby.FirstOrDefault(i => i.Entity == NearbyAimed).Name) : null;
             _stripBack.Cells.Clear();
             _stripCells.Rects = new StoragePanelRects(default, default, default, strip.Cells);
             (_stripCells.Title, _stripCells.Room, _stripCells.Header) = (null, null, null);
@@ -1360,7 +1360,7 @@ void fragment() {
             }
             _stripShownCells.Add(cell);
         }
-        string label = highlight >= 0 ? LiveHud.HintName(items[highlight].Name, float.PositiveInfinity, _ => 0f) : storage?.Locked == true ? Tx.locked.Text : Tx.empty.Text;
+        string label = highlight >= 0 ? LiveHud.HintName(Loc.NameOf(_replica, items[highlight].Entity, items[highlight].Name), float.PositiveInfinity, _ => 0f) : storage?.Locked == true ? Tx.locked.Text : Tx.empty.Text;
         float top = cells.Length > 0 ? cells[0].Bottom + MathF.Round(4f * unit) : MathF.Round(metrics.Height / 2f + UiTokens.SlotStripDrop * unit);
         _slotStrip.Show(_stripShownCells, label, new Vector2(metrics.Width / 2f, top), unit, _view.LabelPercent);
     }

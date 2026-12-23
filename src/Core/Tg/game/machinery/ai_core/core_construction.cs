@@ -112,7 +112,7 @@ public partial class obj_structure_ai_core : obj_structure
                     alert_source = (atom_movable)await ai_structure_to_mob() ?? alert_source;
                 else
                     UPDATE_STATE(CORE_STATE_FINISHED);
-                alert_source.balloon_alert(user, I18n.T(Tx.connected_monitor, core_mmi?.brainmob?.mind != null ? " and neural network" : ""));
+                alert_source.balloon_alert(user, I18n.T(Tx.connected_monitor, core_mmi?.brainmob?.mind != null ? I18n.T(Tx.and_neural_network) : ""));
                 return ITEM_INTERACT_SUCCESS;
             }
             case CORE_STATE_FINISHED:
@@ -287,7 +287,7 @@ public partial class obj_structure_ai_core : obj_structure
 
         if (!Dm.truthy(mmi.brain_check(user)))
         {
-            bool wants_install = Dm.eq(await tgui_alert(user, Dm.text("This [] is inactive, would you like to make an inactive AI?", AI_CORE_BRAIN(mmi)), Dm.text("Installing AI []", AI_CORE_BRAIN(mmi)), Dm.list("Yes", "No")), "Yes");
+            bool wants_install = Dm.eq(await tgui_alert(user, I18n.T(Tx.this_is_inactive_would_you_like_to, AI_CORE_BRAIN(mmi)), I18n.T(Tx.installing_ai, AI_CORE_BRAIN(mmi)), Dm.list("Yes", "No")), "Yes");
             if (!wants_install)
                 return FALSE;
             if (QDELETED(this) || QDELETED(user) || QDELETED(mmi) || !Dm.truthy(user.is_holding(mmi)) || !Dm.truthy(await Adjacent(user)))

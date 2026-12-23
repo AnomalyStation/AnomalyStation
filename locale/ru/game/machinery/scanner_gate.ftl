@@ -29,7 +29,7 @@ obesity = ожирение
 # BandaStation: code/game/machinery/scanner_gate.dm
 detection-bypassed = Отмена сканирования на { $a1 }.
 # machine draft
-not-detected = { $a1 } не обнаружено!!
+not-detected = { CAPITALIZE($a1) } не обнаружено!!
 # machine draft
 detected = { CAPITALIZE(CASE($a1, "nom")) } обнаружен{ GENDER($a1) ->
        *[male] {""}

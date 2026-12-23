@@ -28,7 +28,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation : obj_effe
         notify_ghosts(
             I18n.T(Tx.someone_just_woke_up_on_charlie_station),
             source: dot as atom, //the spawned mob
-            header: "Join in, help out!",
+            header: I18n.T(Tx.join_in_help_out),
             click_interact: TRUE,
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
         return dot;

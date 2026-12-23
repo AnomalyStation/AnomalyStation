@@ -9,3 +9,5 @@ bluespace-artillery-firing-protocols-hav = Bluespace Artillery firing protocols 
 unlocked = unlocked
 locked = locked
 weapons-systems-update = Weapons Systems Update:
+triggered-at = {" "}triggered { $a1 } at { $a2 }.
+confirmed-at = {" "}confirmed { $a1 } at { $a2 }.

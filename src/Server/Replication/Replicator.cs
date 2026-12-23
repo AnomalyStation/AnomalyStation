@@ -2372,6 +2372,7 @@ public sealed partial class Replicator : IReplicator
             UpdateHotbar(player, tick, full, !InventoryKeys.BeltHotbarIn(owner._world)); // version 100 also (DV693), before the tables' new rows are taken: its pictures are among them; version 106: the mode
             UpdateStorages(owner, player, tick, full); // version 100 also (DV696), the same
             UpdateActions(owner._world.Time, tick); // version 100 also (DV698): the action buttons among this tick's screen objects
+            UpdateNames(owner, player, inputs.Localized, full); // version 125: of what the lines above send
 
             // The private tables' new entries (all of them in a join: the tables start afresh).
             AppearanceTables t = Tables;

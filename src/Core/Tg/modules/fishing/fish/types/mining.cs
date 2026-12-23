@@ -171,7 +171,7 @@ public partial class obj_item_fish_boned : obj_item_fish
         await user.spawn_gibs();
         await user.drop_everything(del_on_drop: FALSE, force: FALSE, del_if_nodrop: FALSE);
         user.set_species(typeof(datum_species_skeleton));
-        await user.say("AAAAAAAAAAAAHHHHHHHHHH!!!!!!!!!!!!!!", forced: "bone fish suicide");
+        await user.say(I18n.T(Tx.aaaaaaaaaaaahhhhhhhhhh), forced: "bone fish suicide");
         if (prob(90))
         {
             _addtimer(Dm.@new<datum_callback>(user, nameof(mob_living.death)), 3 * SECONDS, file: "code/modules/fishing/fish/types/mining.dm", line: 165);

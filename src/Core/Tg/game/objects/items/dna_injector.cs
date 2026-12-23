@@ -59,7 +59,7 @@ public partial class obj_item_dnainjector : obj_item
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.Kept(Tx.text, Dm.initial(this, (obj_item_dnainjector p) => p.desc), Dm.truthy(used) ? "This one is used up." : null);
+        desc = I18n.Kept(Tx.text, Dm.initial(this, (obj_item_dnainjector p) => p.desc), Dm.truthy(used) ? I18n.T(Tx.this_one_is_used_up) : null);
         return dot;
     }
 

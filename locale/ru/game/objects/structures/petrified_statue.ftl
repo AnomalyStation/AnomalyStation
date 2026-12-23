@@ -21,4 +21,4 @@ if-it-takes-forever-i-will-wait = Если это займёт вечность,
 # machine draft
 you-slowly-come-back-to-your-senses = Вы медленно приходите в себя. Вы снова владеете собой!
 # machine draft
-this-one-seems-a-bit-more-smooth = { $a1 } Этот выглядит чуть более... гладким, чем обычный мозг. Наверное, всё ещё сгодится.
+this-one-seems-a-bit-more-smooth = { CAPITALIZE($a1) } Этот выглядит чуть более... гладким, чем обычный мозг. Наверное, всё ещё сгодится.

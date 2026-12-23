@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_AI_modules_full_lawsets;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_ai_module_law_core_full_asimov : obj_item_ai_modul
     public override async DmTask<object> configure(mob user = null)
     {
         object dot = TRUE;
-        object targName = await tgui_input_text(user, "Enter a new subject that Asimov is concerned with.", "Asimov", subject, max_length: MAX_NAME_LEN);
+        object targName = await tgui_input_text(user, I18n.T(Tx.enter_a_new_subject_that_asimov_is), I18n.T(Tx.asimov), subject, max_length: MAX_NAME_LEN);
         if (!Dm.truthy(targName) || !Dm.truthy(user.is_holding(this)))
             return dot;
         subject = targName as string;
@@ -36,7 +37,7 @@ public partial class obj_item_ai_module_law_core_full_asimovpp : obj_item_ai_mod
     public override async DmTask<object> configure(mob user = null)
     {
         object dot = TRUE;
-        object target_name = await tgui_input_text(user, "Enter a new subject that Asimov++ is concerned with.", "Asimov++", subject, max_length: MAX_NAME_LEN);
+        object target_name = await tgui_input_text(user, I18n.T(Tx.enter_a_new_subject_that_asimov_is_2), I18n.T(Tx.asimov_2), subject, max_length: MAX_NAME_LEN);
         if (!Dm.truthy(target_name) || !Dm.truthy(user.is_holding(this)))
             return dot;
         laws.Cut();

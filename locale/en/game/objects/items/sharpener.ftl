@@ -10,3 +10,4 @@ text = { $a1 } { $a2 }
 at-least-it-used-to = { $a1 } At least, it used to.
 worn-out = worn out { $a1 }
 text-2 = { $a1 }{ $a2 }
+worn-out-2 = worn out{" "}

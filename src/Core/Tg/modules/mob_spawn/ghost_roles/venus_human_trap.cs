@@ -64,7 +64,7 @@ public partial class obj_effect_mob_spawn_ghost_role_venus_human_trap : obj_effe
         notify_ghosts(
             I18n.T(Tx.has_borne_fruit, this),
             source: this,
-            header: "Venus Human Trap",
+            header: I18n.T(Tx.venus_human_trap),
             click_interact: TRUE,
             ignore_key: POLL_IGNORE_VENUSHUMANTRAP);
     }

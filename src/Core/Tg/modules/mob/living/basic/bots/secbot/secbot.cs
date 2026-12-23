@@ -123,7 +123,7 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
         speed += 3;
         _addtimer(Dm.@new<datum_callback>(this, nameof(speed__varset), speed - 3), 6 * SECONDS, file: "code/modules/mob/living/basic/bots/secbot/secbot.dm", line: 99);
         playsound(this, Dm.resource("sound/machines/defib/defib_zap.ogg"), 50);
-        visible_message(span_warning(Dm.text("[] shakes and speeds up!", this)));
+        visible_message(span_warning(I18n.T(Tx.shakes_and_speeds_up, this)));
         return null;
     }
 
@@ -199,9 +199,9 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
         // Turns an oversight into a feature. Beepsky will now announce when pacifists taunt him over sec comms.
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            user.visible_message(span_notice(Dm.text("[] taunts [], daring [] to give chase!", user, this, p_them())),
-                span_notice(Dm.text("You taunt [], daring [] to chase you!", this, p_them())), span_hear("You hear someone shout a daring taunt!"), DEFAULT_MESSAGE_RANGE, user);
-            speak(Dm.text("Taunted by pacifist scumbag [] in [].", RUNECHAT_BOLD(user), get_area(this)), radio_channel);
+            user.visible_message(span_notice(I18n.T(Tx.taunts_daring_to_give_chase, user, this, p_them())),
+                span_notice(I18n.T(Tx.you_taunt_daring_to_chase_you, this, p_them())), span_hear(I18n.T(Tx.you_hear_someone_shout_a_daring_taunt)), DEFAULT_MESSAGE_RANGE, user);
+            speak(I18n.T(Tx.taunted_by_pacifist_scumbag_in, RUNECHAT_BOLD(user), get_area(this)), radio_channel);
 
             // Interrupt the attack chain. We've already handled this scenario for pacifists.
             return null;
@@ -213,7 +213,7 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/secbot/secbot.dm:158
     public virtual void retrieve_emag_message()
     {
-        audible_message(span_danger(Dm.text("[] buzzes oddly!", this)));
+        audible_message(span_danger(I18n.T(Tx.buzzes_oddly, this)));
     }
 
     // tg: code/modules/mob/living/basic/bots/secbot/secbot.dm:161
@@ -245,7 +245,7 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
         if (Dm.truthy(Dm.bitand(security_mode_flags, SECBOT_DECLARE_ARRESTS)))
         {
             area location = get_area(this) as area;
-            speak(Dm.text("[] level [] scumbag [] in [].", Dm.truthy(Dm.bitand(security_mode_flags, SECBOT_HANDCUFF_TARGET)) ? "Arresting" : "Detaining", threat, RUNECHAT_BOLD(current_target), location), radio_channel);
+            speak(I18n.T(Tx.level_scumbag_in, Dm.truthy(Dm.bitand(security_mode_flags, SECBOT_HANDCUFF_TARGET)) ? "Arresting" : "Detaining", threat, RUNECHAT_BOLD(current_target), location), radio_channel);
         }
         await payment_check(current_target as mob_living_carbon_human);
         update_bot_mode(new_mode: BOT_PREP_ARREST);

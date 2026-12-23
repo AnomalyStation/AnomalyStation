@@ -28,7 +28,7 @@ public sealed class FluentMessages
     private readonly string _folder;
     private readonly CultureInfo _culture;
     private readonly Func<string, (string Group, string Name)?> _nameEntry;
-    private readonly Func<string, (string Group, string Name)?> _wordEntry;
+    private readonly Func<string, bool, (string Group, string Name)?> _wordEntry;
     private readonly Dictionary<string, FluentBundle> _groups = new(StringComparer.Ordinal);
 
     /// <summary>What went wrong while reading or rendering, each problem once: a file's syntax errors, a message's failures.</summary>
@@ -40,8 +40,11 @@ public sealed class FluentMessages
     /// Finds the entry of a name by its English text: its value is the name's plain form, its attributes
     /// (<c>.gen</c>, <c>.acc</c>...) the other forms and <c>.gender</c>. Null, or a null answer: the name is shown as it is.
     /// </param>
-    /// <param name="wordEntry">Finds the entry of a word (<see cref="IsWords"/>) by exactly its English text, as <paramref name="nameEntry"/> does a name's.</param>
-    public FluentMessages(string folder, string code, Func<string, (string Group, string Name)?> nameEntry, Func<string, (string Group, string Name)?> wordEntry = null)
+    /// <param name="wordEntry">
+    /// Finds the entry of a word (<see cref="IsWords"/>) by exactly its English text, as <paramref name="nameEntry"/> does a name's. Its second
+    /// argument is true when the translation asks for a form or a gender: English has words that are a noun and a verb ("cut").
+    /// </param>
+    public FluentMessages(string folder, string code, Func<string, (string Group, string Name)?> nameEntry, Func<string, bool, (string Group, string Name)?> wordEntry = null)
     {
         _folder = folder;
         _culture = new NamedCulture(code);
@@ -50,10 +53,10 @@ public sealed class FluentMessages
     }
 
     /// <summary>
-    /// True for a group of words that code passes into sentences: pronouns, body zones, attack verbs, job titles, say verbs, radio channels. Their entries are
+    /// True for a group of words that code passes into sentences: pronouns, body zones, attack verbs, job titles, say verbs, radio channels, phrases of the types' data. Their entries are
     /// like a name's, and are found by a translation's functions only, never as the translation of a whole text.
     /// </summary>
-    public static bool IsWords(string group) => group is "misc/pronouns" or "misc/zones" or "misc/verbs" or "misc/jobs" or "misc/says" or "misc/channels";
+    public static bool IsWords(string group) => group is "misc/pronouns" or "misc/zones" or "misc/verbs" or "misc/jobs" or "misc/says" or "misc/channels" or "misc/phrases";
 
     /// <summary>
     /// The message <paramref name="name"/> of <paramref name="group"/> with <paramref name="args"/> as <c>$a1</c>,
@@ -156,26 +159,26 @@ public sealed class FluentMessages
 
         // What the functions read: a name's own entry, else that of the word the English text is, else that of the
         // text's own key. tg capitalizes words in code, so "He" is the word "he" with a capital.
-        private ((string Group, string Name)? Entry, bool Capital) Known()
+        private ((string Group, string Name)? Entry, bool Capital) Known(bool noun)
         {
             if (_arg.Verbatim) return (null, false);
             string english = _arg.English ?? _arg.Text;
             if (_entry != null || !(_arg.Raw || _arg.English != null) || string.IsNullOrEmpty(english)) return (_entry, false);
-            if (_lang._wordEntry?.Invoke(english) is { } word) return (word, false);
-            return char.IsUpper(english[0]) && _lang._wordEntry?.Invoke(char.ToLowerInvariant(english[0]) + english.Substring(1)) is { } lower
+            if (_lang._wordEntry?.Invoke(english, noun) is { } word) return (word, false);
+            return char.IsUpper(english[0]) && _lang._wordEntry?.Invoke(char.ToLowerInvariant(english[0]) + english.Substring(1), noun) is { } lower
                 ? (lower, true) : (_arg.Entry, false);
         }
 
         private string Form(string attribute, bool orPlain)
         {
-            var (entry, capital) = Known();
+            var (entry, capital) = Known(noun: attribute != null);
             string text = Read(entry, attribute) ?? (orPlain ? Read(entry, null) : null);
             return text == null ? AsString() : capital ? LocaleData.Capitalize(text) : text;
         }
 
-        public string Gender => Read(Known().Entry, "gender") ?? _arg.Gender ?? "other";
+        public string Gender => Read(Known(noun: true).Entry, "gender") ?? _arg.Gender ?? "other";
         // a phrase the code joined from words ("ineffectively" and a verb) has no entry as a whole: it is said word by word
-        public string Word => _arg.Raw && Known().Entry == null && (_arg.English ?? _arg.Text) is { } phrase && phrase.Contains(' ')
+        public string Word => _arg.Raw && Known(noun: false).Entry == null && (_arg.English ?? _arg.Text) is { } phrase && phrase.Contains(' ')
             ? string.Join(' ', Array.ConvertAll(phrase.Split(' '), part => new NameValue(new LocaleArg(part) { Raw = true }, _lang).Word))
             : Form(null, false);
         // a form is named by its first three letters: "accusative" is .acc

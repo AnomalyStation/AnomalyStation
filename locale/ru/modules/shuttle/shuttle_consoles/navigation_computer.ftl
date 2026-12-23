@@ -52,3 +52,7 @@ old = { GENDER($a1) ->
        *[male] старом
     } { CASE($a1, "pre") }
     .gender = { GENDER($a1) }
+# machine draft
+locations = Локации
+# machine draft
+choose-location-to-jump-to = Выберите, куда прыгнуть

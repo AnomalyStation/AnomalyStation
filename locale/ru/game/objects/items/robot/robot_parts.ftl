@@ -48,7 +48,7 @@ error-servo-motors-unresponsive = Ошибка: сервомоторы не от
 # machine draft
 you-cannot-install-the-frame-has-to = Вы не можете установить { CASE($a1, "acc") }, рама должна стоять на земле, чтобы всё было совершенно точно!
 # BandaStation: code/modules/research/rdconsole.dm
-is-stuck-to-your-hand = { $a1 } застрял в вашей руке!
+is-stuck-to-your-hand = { CAPITALIZE($a1) } застрял в вашей руке!
 # machine draft
 you-need-to-use-a-multitool-to = Чтобы назвать { CASE($a1, "acc") }, нужен мультитул!
 # machine draft

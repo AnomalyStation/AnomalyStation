@@ -132,7 +132,7 @@ public partial class datum_station_alert : datum
                 chosen_camera = named_cameras[1];
             else
             {
-                chosen_camera = await tgui_input_list(ai, "Choose a camera to jump to", "Camera Selection", named_cameras);
+                chosen_camera = await tgui_input_list(ai, I18n.T(Tx.choose_a_camera_to_jump_to), I18n.T(Tx.camera_selection), named_cameras);
                 if (chosen_camera == null)
                     return null;
             }

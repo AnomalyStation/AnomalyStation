@@ -26,3 +26,5 @@ the-tram-is-already-here-please-board = Трамвай уже в пункте н
 theres-a-small-inscription-on-the-button = На кнопке есть маленькая надпись...
 # machine draft
 this-calls-the-tram-it-does-not = ЭТО ВЫЗЫВАЕТ ТРАМВАЙ! ОНО НЕ УПРАВЛЯЕТ ИМ! Консоль в трамвае указывает, куда ехать!
+# machine draft
+you-are-too-far-away-to-activate = Вы слишком далеко, чтобы нажать кнопку!

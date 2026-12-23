@@ -228,7 +228,7 @@ public partial class obj_item_aicard : obj_item
                     flush = FALSE;
                 else
                 {
-                    object confirm = await tgui_alert(usr as mob, "Are you sure you want to wipe this card's memory?", name, Dm.list("Yes", "No"));
+                    object confirm = await tgui_alert(usr as mob, I18n.T(Tx.are_you_sure_you_want_to_wipe), name, Dm.list("Yes", "No"));
                     if (Dm.eq(confirm, "Yes") && !Dm.truthy(await base.ui_act(action, @params, ui, state)))
                     {
                         flush = TRUE;

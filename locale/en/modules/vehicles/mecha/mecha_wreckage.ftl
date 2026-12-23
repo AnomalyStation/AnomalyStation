@@ -11,3 +11,4 @@ no-ai-backups-found = No AI backups found.
 the-remains-of-your-file-system-have = The remains of your file system have been recovered on a mobile storage device.
 you-have-been-recovered-from-the-wreckag = You have been recovered from the wreckage!
 backup-files-recovered = Backup files recovered
+exe-salvaged-from-and-stored-within-loca = { $a1 }: { $a2 } ({ $a3 }.exe) salvaged from { $a4 } and stored within local memory.

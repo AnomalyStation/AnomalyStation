@@ -120,11 +120,11 @@ public partial class obj_structure_railing : obj_structure
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item I = null)
     {
         object dot = await base.wrench_act(user, I);
-        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_the_floor, Dm.truthy(anchored) ? "unfasten the railing from" : "fasten the railing to")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_the_floor, Dm.truthy(anchored) ? I18n.T(Tx.unfasten_the_railing_from) : I18n.T(Tx.fasten_the_railing_to))));
         if (Dm.truthy(await I.use_tool(this, user, volume: 75, extra_checks: Dm.@new<datum_callback>(this, nameof(check_anchored), anchored))))
         {
             await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
-            to_chat(user, span_notice(I18n.T(Tx.you_the_floor, Dm.truthy(anchored) ? "fasten the railing to" : "unfasten the railing from")));
+            to_chat(user, span_notice(I18n.T(Tx.you_the_floor, Dm.truthy(anchored) ? I18n.T(Tx.fasten_the_railing_to) : I18n.T(Tx.unfasten_the_railing_from))));
         }
         _ = dot;
         return TRUE;

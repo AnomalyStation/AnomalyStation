@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_anomalies_anomalies_bluespace;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,7 +76,7 @@ public partial class obj_effect_anomaly_bluespace : obj_effect_anomaly
         var beacon_turf = get_turf(chosen) as turf; // the turf of origin we're travelling TO
 
         playsound(beacon_turf, "sound/effects/phasein.ogg", 100, TRUE);
-        priority_announce("Massive bluespace translocation detected.", "Anomaly Alert");
+        priority_announce(I18n.T(Tx.massive_bluespace_translocation_detected), I18n.T(Tx.anomaly_alert));
 
         DmList flashers = Dm.list();
         foreach (mob_living living in Dm.each<mob_living>(viewers(beacon_turf, null)))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_capture_the_flag_ctf_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,9 +60,9 @@ public partial class datum_ctf_controller : datum
         {
             obj_machinery_ctf_spawner spawner = (teams[team] as datum_ctf_team).spawner;
             notify_ghosts(
-                Dm.text("[] has been activated!", spawner.name),
+                I18n.T(Tx.has_been_activated, spawner.name),
                 source: spawner,
-                header: "CTF has been activated");
+                header: I18n.T(Tx.ctf_has_been_activated));
         }
     }
 
@@ -158,12 +159,12 @@ public partial class datum_ctf_controller : datum
             DmList enemy_team_members = get_players(team);
             if (Dm.@in(user.ckey, enemy_team_members))
             {
-                to_chat(user, span_warning("No switching teams while the round is going!"));
+                to_chat(user, span_warning(I18n.T(Tx.no_switching_teams_while_the_round_is)));
                 return false;
             }
             else if (friendly_team_members.Count > enemy_team_members.Count)
             {
-                to_chat(user, span_warning(Dm.text("[] has more team members than []! Try joining [] team to even things up.", team_color, team, team)));
+                to_chat(user, span_warning(I18n.T(Tx.has_more_team_members_than_try_joining, team_color, team, team)));
                 return false;
             }
         }

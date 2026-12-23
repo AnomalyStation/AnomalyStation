@@ -8,3 +8,5 @@ s-down-with = { $a1 } { $a2 }s { $a3 } down with { $a4 }.
 s-you-down-with = { $a1 } { $a2 }s you down with { $a3 }.
 one-full-bottle-can-restore-a-corpse = One full bottle can restore a corpse husked by burns.
 s-burns-need-to-be-repaired-first = { $a1 }'s burns need to be repaired first before synthflesh will unhusk it!
+extended-sprays = extended sprays
+short-bursts = short bursts

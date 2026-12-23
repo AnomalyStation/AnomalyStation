@@ -270,7 +270,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
             return COMPONENT_ORE_SILO_ALLOW;
         if (Dm.truthy(user_data[ID_READ_FAILURE]))
         {
-            Waiting.NoSleep(physical_receptacle.say("SILO ERR: ID interface failure. Please contact the Head of Personnel."));
+            Waiting.NoSleep(physical_receptacle.say(I18n.T(Tx.silo_err_id_interface_failure_please_con)));
             return COMPONENT_ORE_SILO_DENY;
         }
         if (!Dm.truthy(user_data["account_id"]) || !isnum(user_data["account_id"]))
@@ -282,7 +282,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
         }
         if (Dm.truthy(banned_users.Find(user_data["account_id"])))
         {
-            Waiting.NoSleep(physical_receptacle.say("SILO ERR: You are banned from using this ore silo."));
+            Waiting.NoSleep(physical_receptacle.say(I18n.T(Tx.silo_err_you_are_banned_from_using)));
             return COMPONENT_ORE_SILO_DENY;
         }
         return COMPONENT_ORE_SILO_ALLOW;
@@ -433,7 +433,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
         bool emagged = Dm.truthy(Dm.bitand(obj_flags, EMAGGED));
         if ((isAI(user) || iscyborg(user) || isdrone(user)) && !emagged)
         {
-            to_chat(user, span_danger("A scroll of red text occludes your vision: ACCESS ENFORCEMENT _disabled_ for SILICON INTERFACE."));
+            to_chat(user, span_danger(I18n.T(Tx.a_scroll_of_red_text_occludes_your)));
             Waiting.NoSleep(user.flash_act(intensity: 1, affect_silicon: TRUE));
             handle_access_action_feedback(
                 BAN_ATTEMPT_FAILURE_SOULLESS_MACHINE,

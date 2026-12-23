@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_ai_behaviors_befriend_target;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_bt_node_ai_behavior_befriend_target : datum_bt_node_a
         Waiting.NoSleep(living_pawn.befriend(living_target));
         object befriend_text = controller.blackboard[befriend_message];
         if (Dm.truthy(befriend_text))
-            to_chat(living_target, span_nicegreen(Dm.text("[] []", living_pawn, befriend_text)));
+            to_chat(living_target, span_nicegreen(I18n.T(Tx.text, living_pawn, befriend_text)));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }
 

@@ -7,16 +7,16 @@ if-the-limb-has-bones-they-must = если в конечности есть ко
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
 you-begin-to-repair-s-damaged-wings = Вы начинаете чинить повреждённые крылья { CASE($a1, "gen") }...
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
-begins-to-repair-s-damaged-wings = { $a1 } начинает чинить повреждённые крылья { CASE($a2, "gen") }.
+begins-to-repair-s-damaged-wings = { CAPITALIZE($a1) } начинает чинить повреждённые крылья { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
-begins-to-perform-surgery-on-s-damaged = { $a1 } начинает операцию на повреждённых крыльях { CASE($a2, "gen") }.
+begins-to-perform-surgery-on-s-damaged = { CAPITALIZE($a1) } начинает операцию на повреждённых крыльях { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
 your-wings-sting-like-hell = Ваши крылья адски жгутся!
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
 you-succeed-in-repairing-s-wings = Вам удаётся полностью восстановить крылья { CASE($a1, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
-successfully-repairs-s-wings = { $a1 } успешно восстанавливает крылья { CASE($a2, "gen") }!
+successfully-repairs-s-wings = { CAPITALIZE($a1) } успешно восстанавливает крылья { CASE($a2, "gen") }!
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
-completes-the-surgery-on-s-wings = { $a1 } завершает операцию на крыльях { CASE($a2, "gen") }.
+completes-the-surgery-on-s-wings = { CAPITALIZE($a1) } завершает операцию на крыльях { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_wing_repair.dm
 you-can-feel-your-wings-again = Вы снова чувствуете свои крылья!

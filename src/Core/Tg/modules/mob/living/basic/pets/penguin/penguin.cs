@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_penguin_penguin;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class mob_living_basic_pet_penguin : mob_living_basic_pet
 
         if (!Dm.truthy(can_lay_eggs))
             return dot;
-        Waiting.NoSleep(AddComponent(typeof(datum_component_egg_layer), typeof(obj_item_food_egg_penguin_egg), Dm.list(typeof(obj_item_food_fishmeat)), null, Dm.list("lays an egg.", "squats down and croons.", "begins making a huge racket.", "begins clucking raucously."), 0f, 1f, 1f, Dm.@new<datum_callback>(this, nameof(lay_penguin_egg))));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_egg_layer), typeof(obj_item_food_egg_penguin_egg), Dm.list(typeof(obj_item_food_fishmeat)), null, Dm.list(I18n.T(Tx.lays_an_egg), I18n.T(Tx.squats_down_and_croons), I18n.T(Tx.begins_making_a_huge_racket), I18n.T(Tx.begins_clucking_raucously)), 0f, 1f, 1f, Dm.@new<datum_callback>(this, nameof(lay_penguin_egg))));
         return dot;
     }
 

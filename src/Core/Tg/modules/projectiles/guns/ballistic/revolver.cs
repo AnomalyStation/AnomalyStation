@@ -390,8 +390,8 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
             if (loaded_rounds != 0 && is_target_face)
                 await shooter.add_mood_event("russian_roulette_win", typeof(datum_mood_event_russian_roulette_win), loaded_rounds);
             shooter.visible_message(
-                span_danger(I18n.T(Tx.points_at_pulls_the_trigger_and_nothing, shooter, is_target_face ? "" : " cowardly", this, shooter.p_their(), aimed_at_readable)),
-                span_danger(I18n.T(Tx.you_point_at_your_pull_the_trigger, is_target_face ? "" : " cowardly", this, aimed_at_readable)),
+                span_danger(I18n.T(Tx.points_at_pulls_the_trigger_and_nothing, shooter, is_target_face ? "" : I18n.T(Tx.cowardly), this, shooter.p_their(), aimed_at_readable)),
+                span_danger(I18n.T(Tx.you_point_at_your_pull_the_trigger, is_target_face ? "" : I18n.T(Tx.cowardly), this, aimed_at_readable)),
                 span_hear(I18n.T(Tx.you_hear_a_click)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
@@ -399,9 +399,9 @@ public partial class obj_item_gun_ballistic_revolver_russian : obj_item_gun_ball
         }
 
         shooter.visible_message(
-            span_danger(I18n.T(Tx.aims_at_as_it_goes_off, shooter, is_target_face ? "" : " cowardly", this, shooter.p_their(), aimed_at_readable)),
-            span_danger(I18n.T(Tx.you_aim_at_your_as_it_goes, is_target_face ? "" : " cowardly", this, aimed_at_readable, shooter.stat >= HARD_CRIT ? " <b>Everything suddenly goes black.</b>" : "")),
-            span_hear(I18n.T(Tx.you_hear_a_grunt, !IS_UNCONSCIOUS_OR_CRIT(shooter) ? "" : ", followed by a thud")),
+            span_danger(I18n.T(Tx.aims_at_as_it_goes_off, shooter, is_target_face ? "" : I18n.T(Tx.cowardly), this, shooter.p_their(), aimed_at_readable)),
+            span_danger(I18n.T(Tx.you_aim_at_your_as_it_goes, is_target_face ? "" : I18n.T(Tx.cowardly), this, aimed_at_readable, shooter.stat >= HARD_CRIT ? I18n.T(Tx.everything_suddenly_goes_black) : "")),
+            span_hear(I18n.T(Tx.you_hear_a_grunt, !IS_UNCONSCIOUS_OR_CRIT(shooter) ? "" : I18n.T(Tx.followed_by_a_thud))),
             vision_distance: COMBAT_MESSAGE_RANGE,
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         await shoot_self(shooter as mob_living_carbon_human, check_zone(shooter.zone_selected));

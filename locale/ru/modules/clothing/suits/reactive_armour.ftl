@@ -16,7 +16,7 @@ blocks-sending-out-jets-of-flame = { CAPITALIZE(CASE($a1, "nom")) } блокир
 # machine draft
 just-makes-worse-by-spewing-molten-death = { CAPITALIZE(CASE($a1, "nom")) } только усугубляет { CASE($a2, "acc") }, изрыгая расплавленную смерть на { CASE($a3, "acc") }!
 # machine draft
-is-hit-by-in-the-chest = { CAPITALIZE(CASE($a1, "nom")) } получает удар { CASE($a2, "gen") } в грудь!
+is-hit-by-in-the-chest = { CAPITALIZE(CASE($a1, "nom")) } получает в грудь ({ CASE($a2, "nom") })!
 # machine draft
 activates-cloaking-the-wrong-person = { CAPITALIZE(CASE($a1, "nom")) } активируется, скрывая не того человека!
 # machine draft
@@ -34,7 +34,7 @@ goes-on-the-table = { CAPITALIZE(CASE($a1, "nom")) } ЛОЖИТСЯ НА СТО�
 # machine draft
 the-reactive-teleport-system-flings-clea-3 = Реактивная телепортационная система отбрасывает { CASE($a1, "acc") } от { CASE($a2, "gen") } и впечатывает { CASE($a3, "acc") } в созданный стеклянный стол!
 # machine draft
-goes-on-the-glass-table = { $a1 } ПАДАЕТ НА СТЕКЛЯННЫЙ СТОЛ!!!
+goes-on-the-glass-table = { CAPITALIZE($a1) } ПАДАЕТ НА СТЕКЛЯННЫЙ СТОЛ!!!
 # machine draft
 blocks-sending-out-mental-pulses = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, выпуская ментальные импульсы!
 # machine draft

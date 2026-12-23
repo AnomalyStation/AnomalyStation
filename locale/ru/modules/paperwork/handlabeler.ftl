@@ -51,3 +51,11 @@ label-renamed = метка переименована
 label-removed = метка снята
 # machine draft
 it-has-a-label-with-some-words = Есть этикетка с какой-то надписью. Снимите её ручным этикетировщиком.
+# machine draft
+name-label = { CASE($a1, "nom") } ({ $a2 })
+    .gen = { CASE($a1, "gen") } ({ $a2 })
+    .dat = { CASE($a1, "dat") } ({ $a2 })
+    .acc = { CASE($a1, "acc") } ({ $a2 })
+    .ins = { CASE($a1, "ins") } ({ $a2 })
+    .pre = { CASE($a1, "pre") } ({ $a2 })
+    .gender = { GENDER($a1) }

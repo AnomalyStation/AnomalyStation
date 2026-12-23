@@ -36,3 +36,5 @@ you-need-to-swipe-with-an-id = You need to swipe { $a1 } with an ID card first.
 you-print-a-new-barcode = You print a new barcode.
 you-clear-the-registered-account = You clear the registered account.
 profit-will-be-received-if-a-package = { $a1 }% profit will be received if a package with a barcode is sold.
+how-much-would-you-like-to-pay = How much would you like to pay out to the registered card?
+percentage-profit = Percentage Profit ({ $a1 }% - { $a2 }%)

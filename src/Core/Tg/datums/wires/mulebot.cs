@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_mulebot;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,35 +50,35 @@ public partial class datum_wires_mulebot : datum_wires
                 if (Dm.truthy(is_cut(WIRE_MOTOR1)) && Dm.truthy(is_cut(WIRE_MOTOR2)))
                 {
                     ADD_TRAIT(mule, TRAIT_IMMOBILIZED, MOTOR_LACK_TRAIT);
-                    holder.audible_message(span_hear(Dm.text("The motors of [] go silent.", mule)), null, 1);
+                    holder.audible_message(span_hear(I18n.T(Tx.the_motors_of_go_silent, mule)), null, 1);
                 }
                 else if (HAS_TRAIT_FROM(mule, TRAIT_IMMOBILIZED, MOTOR_LACK_TRAIT))
                 {
                     REMOVE_TRAIT(mule, TRAIT_IMMOBILIZED, MOTOR_LACK_TRAIT);
-                    holder.audible_message(span_hear(Dm.text("The motors of [] whir to life!", mule)), null, 1);
+                    holder.audible_message(span_hear(I18n.T(Tx.the_motors_of_whir_to_life, mule)), null, 1);
                 }
 
                 if (Dm.truthy(is_cut(WIRE_MOTOR1)))
                 {
                     await mule.set_varspeed(FAST_MOTOR_SPEED);
-                    holder.audible_message(span_hear(Dm.text("The motors of [] speed up!", mule)), null, 1);
+                    holder.audible_message(span_hear(I18n.T(Tx.the_motors_of_speed_up, mule)), null, 1);
                 }
                 else if (Dm.truthy(is_cut(WIRE_MOTOR2)))
                 {
                     await mule.set_varspeed(AVERAGE_MOTOR_SPEED);
-                    holder.audible_message(span_hear(Dm.text("The motors of [] whir.", mule)), null, 1);
+                    holder.audible_message(span_hear(I18n.T(Tx.the_motors_of_whir, mule)), null, 1);
                 }
                 else
                 {
                     await mule.set_varspeed(SLOW_MOTOR_SPEED);
-                    holder.audible_message(span_hear(Dm.text("The motors of [] move gently.", mule)), null, 1);
+                    holder.audible_message(span_hear(I18n.T(Tx.the_motors_of_move_gently, mule)), null, 1);
                 }
                 break;
             case WIRE_AVOIDANCE:
                 if (source != null)
                 {
                     log_combat(source, mule, Dm.text("[] the MULE safety wire of", Dm.truthy(is_cut(WIRE_AVOIDANCE)) ? "cut" : "mended"));
-                    holder.audible_message(span_hear(Dm.text("Something inside [] clicks ominously!", mule)), null, 1);
+                    holder.audible_message(span_hear(I18n.T(Tx.something_inside_clicks_ominously, mule)), null, 1);
                 }
                 break;
         }
@@ -92,20 +93,20 @@ public partial class datum_wires_mulebot : datum_wires
         switch (wire as string)
         {
             case WIRE_POWER1: case WIRE_POWER2:
-                holder.visible_message(span_notice(Dm.text("[] The charge light flickers.", icon2html(mule, viewers(holder)))));
+                holder.visible_message(span_notice(I18n.T(Tx.the_charge_light_flickers, icon2html(mule, viewers(holder)))));
                 break;
             case WIRE_AVOIDANCE:
-                holder.visible_message(span_notice(Dm.text("[] The external warning lights flash briefly.", icon2html(mule, viewers(holder)))));
+                holder.visible_message(span_notice(I18n.T(Tx.the_external_warning_lights_flash_briefl, icon2html(mule, viewers(holder)))));
                 flick(Dm.text("[]1", mule.base_icon_state), mule);
                 break;
             case WIRE_LOADCHECK:
-                holder.visible_message(span_notice(Dm.text("[] The load platform clunks.", icon2html(mule, viewers(holder)))));
+                holder.visible_message(span_notice(I18n.T(Tx.the_load_platform_clunks, icon2html(mule, viewers(holder)))));
                 break;
             case WIRE_MOTOR1: case WIRE_MOTOR2:
-                holder.visible_message(span_notice(Dm.text("[] The drive motor whines briefly.", icon2html(mule, viewers(holder)))));
+                holder.visible_message(span_notice(I18n.T(Tx.the_drive_motor_whines_briefly, icon2html(mule, viewers(holder)))));
                 break;
             default:
-                holder.visible_message(span_notice(Dm.text("[] You hear a radio crackle.", icon2html(mule, viewers(holder)))));
+                holder.visible_message(span_notice(I18n.T(Tx.you_hear_a_radio_crackle, icon2html(mule, viewers(holder)))));
                 break;
         }
     }

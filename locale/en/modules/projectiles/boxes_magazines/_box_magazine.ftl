@@ -7,3 +7,6 @@ you-load-into = You load { $a1 } into \the { $a2 }!
 you-remove-a-from = You remove a { $a1 } from { $a2 }!
 it-has-remaining = It has <b>{ $a1 }</b> { $a2 }\s remaining.
 is-ready = \A <b>{ $a1 }</b> is ready.
+s = { $a1 } { $a2 } { $a3 }s
+s-2 = { $a1 } { $a2 }s
+a = a { $a1 }

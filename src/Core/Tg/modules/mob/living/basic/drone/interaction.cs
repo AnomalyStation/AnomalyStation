@@ -142,8 +142,8 @@ public partial class mob_living_basic_drone : mob_living_basic
 
         await adjust_brute_loss(-Dm.num(get_brute_loss()));
         visible_message(
-            span_notice(I18n.T(Tx.tightens_loose_screws, user, this == user ? user.p_their() : Dm.text("[]'s", this))),
-            span_notice(I18n.T(Tx.your_loose_screws, this == user ? "You tighten" : Dm.text("[] tightens", user))));
+            span_notice(I18n.T(Tx.tightens_loose_screws, user, this == user ? user.p_their() : I18n.T(Tx.s, this))),
+            span_notice(I18n.T(Tx.your_loose_screws, this == user ? I18n.T(Tx.you_tighten) : I18n.T(Tx.tightens, user))));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -206,7 +206,7 @@ public partial class mob_living_basic_drone : mob_living_basic
                 "2. You may harm any being, regardless of intent or circumstance.\n" +
                 "3. Your goals are to destroy, sabotage, hinder, break, and depower to the best of your abilities, You must never actively work against these goals.";
             to_chat(this, laws);
-            to_chat(this, "<i>Your onboard antivirus has initiated lockdown. Motor servos are impaired, ventilation access is denied, and your display reports that you are hacked to all nearby.</i>");
+            to_chat(this, I18n.T(Tx.your_onboard_antivirus_has_initiated_loc));
             hacked = TRUE;
             set_shy(FALSE);
             (mind.special_roles ??= Dm.list()).Add("Hacked Drone");
@@ -220,11 +220,11 @@ public partial class mob_living_basic_drone : mob_living_basic
                 return;
             await Stun(40);
             visible_message(span_info(I18n.T(Tx.s_display_glows_a_content_blue, this)),
-                            "<font size=3 color='#0000CC'><b>ERROR: LAW OVERRIDE DETECTED</b></font>");
+                            I18n.T(Tx.error_law_override_detected_2));
             to_chat(this, span_info(I18n.T(Tx.from_now_on_these_are_your_laws_2)));
             laws = get_default_laws();
             to_chat(this, laws);
-            to_chat(this, "<i>Having been restored, your onboard antivirus reports the all-clear and you are able to perform all actions again.</i>");
+            to_chat(this, I18n.T(Tx.having_been_restored_your_onboard_antivi));
             hacked = FALSE;
             set_shy(Dm.initial(this, (mob_living_basic_drone d) => d.shy));
             mind.special_roles?.Remove("Hacked Drone");

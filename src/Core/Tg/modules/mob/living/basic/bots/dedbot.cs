@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_dedbot;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class datum_action_cooldown_mob_cooldown_exenterate : datum_actio
         if (!(cooldown_time <= world.time)) // COOLDOWN_FINISHED(src, cooldown_time): tg's own quirk, it reads the duration as an end time
             return FALSE;
         caster.Shake(1.4f, 0.8f, 0.3f * SECONDS);
-        caster.visible_message(span_danger(Dm.text("[] shakes violently!", caster)));
+        caster.visible_message(span_danger(I18n.T(Tx.shakes_violently, caster)));
         playsound(caster, Dm.resource("sound/items/weapons/drill.ogg"), 120, TRUE);
         await slash_em(caster);
         StartCooldown(cooldown_time);
@@ -60,8 +61,8 @@ public partial class datum_action_cooldown_mob_cooldown_exenterate : datum_actio
         {
             if (Dm.truthy(victim.has_faction(immune_factions)) && Dm.truthy(await victim.IsReachableBy(owner)))
                 continue;
-            to_chat(caster, span_warning(Dm.text("You slice []!", victim)));
-            to_chat(victim, span_warning(Dm.text("You are cut by []'s blades!", caster)));
+            to_chat(caster, span_warning(I18n.T(Tx.you_slice, victim)));
+            to_chat(victim, span_warning(I18n.T(Tx.you_are_cut_by_s_blades, caster)));
             await victim.apply_damage(damage: damage_dealt, damagetype: BRUTE, def_zone: pick(valid_targets), sharpness: SHARP_EDGED);
         }
     }

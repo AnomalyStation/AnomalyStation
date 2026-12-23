@@ -113,16 +113,16 @@ public partial class obj_machinery_monkey_recycler : obj_machinery
             return;
         if (!IS_UNCONSCIOUS_OR_CRIT(target))
         {
-            to_chat(user, span_warning("The monkey is struggling far too much to put it in the recycler."));
+            to_chat(user, span_warning(I18n.T(Tx.the_monkey_is_struggling_far_too_much)));
             return;
         }
         if (target.buckled != null || Dm.truthy(target.has_buckled_mobs()))
         {
-            to_chat(user, span_warning("The monkey is attached to something."));
+            to_chat(user, span_warning(I18n.T(Tx.the_monkey_is_attached_to_something)));
             return;
         }
         qdel(target);
-        to_chat(user, span_notice("You stuff the monkey into the machine."));
+        to_chat(user, span_notice(I18n.T(Tx.you_stuff_the_monkey_into_the_machine)));
         playsound(loc, Dm.resource("sound/machines/juicer.ogg"), 50, TRUE);
         float offset = prob(50) ? -2 : 2;
         animate(this, Dm.named("pixel_x", pixel_x + offset), Dm.named("time", 0.2f), Dm.named("loop", 200)); //start shaking
@@ -144,7 +144,7 @@ public partial class obj_machinery_monkey_recycler : obj_machinery
     {
         if (stored_matter >= 1)
         {
-            to_chat(user, span_notice("The machine hisses loudly as it condenses the ground monkey meat. After a moment, it dispenses a brand new monkey cube."));
+            to_chat(user, span_notice(I18n.T(Tx.the_machine_hisses_loudly_as_it_condense)));
             playsound(loc, Dm.resource("sound/machines/hiss.ogg"), 50, TRUE);
             float count = floor(stored_matter);
             for (int i = 1; i <= count; i++)

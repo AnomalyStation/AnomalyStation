@@ -175,7 +175,7 @@ public partial class obj_machinery_computer_launchpad : obj_machinery_computer
         }
         else if (Dm.eq(sw__1, "remove"))
         {
-            if (usr != null && Dm.eq(await tgui_alert(usr, "Are you sure?", "Unlink Launchpad", Dm.list("I'm Sure", "Abort")), "I'm Sure"))
+            if (usr != null && Dm.eq(await tgui_alert(usr, I18n.T(Tx.are_you_sure), I18n.T(Tx.unlink_launchpad), Dm.list("I'm Sure", "Abort")), "I'm Sure"))
             {
                 Dm.remove(ref launchpads, current_pad);
                 selected_id = null;

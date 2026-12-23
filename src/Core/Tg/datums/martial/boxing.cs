@@ -193,7 +193,7 @@ public partial class datum_martial_art_boxing : datum_martial_art
         string current_atk_verb = "punches";
         string current_atk_verbed = "punched";
 
-        if (Dm.truthy(await defender.check_block(attacker, damage, Dm.text("[]'s punch", attacker), UNARMED_ATTACK)))
+        if (Dm.truthy(await defender.check_block(attacker, damage, I18n.T(Tx.s_punch, attacker), UNARMED_ATTACK)))
             return FALSE;
 
         // Similar to a normal punch, should we have a value of 0 for our lower force, we simply miss outright.
@@ -475,9 +475,9 @@ public partial class datum_martial_art_boxing : datum_martial_art
         Dm.append(dot, I18n.T(Tx.you_focus_on_your_form_visualizing_how));
         Dm.append(dot, I18n.T(Tx.what_moves_you_perform_depend_on_what));
 
-        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice("Straight Punch")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice(I18n.T(Tx.straight_punch))));
         Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_opposite, span_notice("Jab")));
-        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice("Left/Right Hook")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice(I18n.T(Tx.left_right_hook))));
         Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_opposite, span_notice("Uppercut")));
 
         Dm.append(dot, I18n.T(Tx.while_in_throw_mode_you_can_block));
@@ -499,11 +499,11 @@ public partial class datum_martial_art_boxing_evil : datum_martial_art_boxing
         Dm.append(dot, I18n.T(Tx.you_contemplate_on_the_violence_ahead_vi));
         Dm.append(dot, I18n.T(Tx.what_moves_you_perform_depend_on_what));
 
-        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice("Straight Punch")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice(I18n.T(Tx.straight_punch))));
         Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_opposite, span_notice("Jab")));
-        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice("Left/Right Hook")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice(I18n.T(Tx.left_right_hook))));
         Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_opposite_2, span_notice("Uppercut")));
-        Dm.append(dot, I18n.T(Tx.any_combination_done_to_a_vulnerable_tar, span_notice("Sucker Punch")));
+        Dm.append(dot, I18n.T(Tx.any_combination_done_to_a_vulnerable_tar, span_notice(I18n.T(Tx.sucker_punch))));
 
         Dm.append(dot, I18n.T(Tx.while_in_throw_mode_you_can_block));
         return dot;
@@ -524,9 +524,9 @@ public partial class datum_martial_art_boxing_hunter : datum_martial_art_boxing
         Dm.append(dot, I18n.T(Tx.you_focus_on_your_fists_you_focus));
         Dm.append(dot, I18n.T(Tx.what_moves_you_perform_depend_on_what));
 
-        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice("Straight Punch")));
+        Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_matching, span_notice(I18n.T(Tx.straight_punch))));
         Dm.append(dot, I18n.T(Tx.left_left_right_right_with_the_opposite, span_notice("Jab")));
-        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice("Left/Right Hook")));
+        Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_matching, span_notice(I18n.T(Tx.left_right_hook))));
         Dm.append(dot, I18n.T(Tx.left_right_right_left_with_the_opposite_3, span_notice("Uppercut")));
 
         Dm.append(dot, I18n.T(Tx.while_in_throw_mode_you_can_block));

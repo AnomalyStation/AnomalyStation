@@ -19,3 +19,4 @@ s-chest-swings-open-like-a-door = { $a1 }'s chest swings open like a door!
 the-world-grows-large = The world grows large...
 shrinks-into-nothing = { $a1 } shrinks into nothing!
 you-shrink-into-nothing = You shrink into nothing!
+name-doubt = { $a1 }?

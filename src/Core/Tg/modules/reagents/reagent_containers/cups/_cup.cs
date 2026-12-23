@@ -613,7 +613,7 @@ public partial class obj_item_reagent_containers_cup_bucket : obj_item_reagent_c
         }
         if (tool is obj_item_assembly_prox_sensor) //This works with wooden buckets for now. Somewhat unintended, but maybe someone will add sprites for it soon(TM)
         {
-            to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_to, tool, this)));
             qdel(tool);
             obj_item_bot_assembly_cleanbot new_cleanbot_ass = await Dm.new_async<obj_item_bot_assembly_cleanbot>(null, this);
             await user.put_in_hands(new_cleanbot_ass);
@@ -632,7 +632,7 @@ public partial class obj_item_reagent_containers_cup_bucket : obj_item_reagent_c
             datum_reagents our_reagents = reagents as datum_reagents;
             if (Dm.truthy(our_reagents.total_volume))
             {
-                to_chat(user, span_userdanger(Dm.text("[]'s contents spill all over you!", this)));
+                to_chat(user, span_userdanger(I18n.T(Tx.s_contents_spill_all_over_you, this)));
                 await our_reagents.expose(user, TOUCH);
                 await our_reagents.clear_reagents();
             }

@@ -167,7 +167,7 @@ public partial class obj_machinery_vending
         {
             dot = ITEM_INTERACT_FAILURE;
             if (!Dm.truthy(panel_open))
-                to_chat(user, span_warning("You should probably unscrew the service panel first!"));
+                to_chat(user, span_warning(I18n.T(Tx.you_should_probably_unscrew_the_service)));
             else if (!Dm.truthy(is_operational))
                 to_chat(user, span_warning(I18n.T(Tx.does_not_respond, this)));
             else
@@ -230,7 +230,7 @@ public partial class obj_machinery_vending
     {
         if (restocked == 0)
         {
-            to_chat(user, span_warning("There's nothing to restock!"));
+            to_chat(user, span_warning(I18n.T(Tx.theres_nothing_to_restock)));
             return;
         }
 
@@ -283,7 +283,7 @@ public partial class obj_machinery_vending
     [DmPrivate]
     public virtual async DmTask freebie(float freebies = 0)
     {
-        visible_message(span_notice(I18n.T(Tx.yields, this, freebies > 1 ? "several free goodies" : "a free goody", credits_contained > 0 ? I18n.T(Tx.and_some, MONEY_NAME) : "")));
+        visible_message(span_notice(I18n.T(Tx.yields, this, freebies > 1 ? I18n.T(Tx.several_free_goodies) : I18n.T(Tx.a_free_goody), credits_contained > 0 ? I18n.T(Tx.and_some, MONEY_NAME) : "")));
 
         for (float i = 1, i__end = freebies; i <= i__end; i++)
         {

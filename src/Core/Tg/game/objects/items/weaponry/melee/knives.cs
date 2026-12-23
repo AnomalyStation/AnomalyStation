@@ -121,7 +121,7 @@ public partial class obj_item_knife_combat : obj_item_knife
         {
             await (user as mob_living).apply_damage(5, BRUTE, BODY_ZONE_HEAD);
             playsound(user, Dm.resource("sound/items/weapons/slice.ogg"), 50, TRUE);
-            user.visible_message(span_danger(Dm.text("[] accidentally cuts []self while pulling [] out of [] teeth! What a doofus!", user, user.p_them(), this, user.p_them())), span_userdanger(Dm.text("You accidentally cut your mouth with []!", this)));
+            user.visible_message(span_danger(I18n.T(Tx.accidentally_cuts_self_while_pulling_out, user, user.p_them(), this, user.p_them())), span_userdanger(I18n.T(Tx.you_accidentally_cut_your_mouth_with, this)));
         }
         return dot;
     }
@@ -135,7 +135,7 @@ public partial class obj_item_knife_combat : obj_item_knife
             if (user.get_item_by_slot(ITEM_SLOT_MASK) == this)
             {
                 await (user as mob_living).apply_status_effect(typeof(datum_status_effect_choke), this);
-                user.visible_message(span_danger(Dm.text("[] accidentally swallows []!", user, this)));
+                user.visible_message(span_danger(I18n.T(Tx.accidentally_swallows, user, this)));
                 playsound(user, Dm.resource("sound/items/eatfood.ogg"), 100, TRUE);
             }
         }

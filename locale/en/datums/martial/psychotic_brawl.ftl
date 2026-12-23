@@ -9,3 +9,5 @@ you = You { $a1 } { $a2 }!
 s-with-such-inhuman-strength-that-it = { $a1 } { $a2 }s { $a3 } with such inhuman strength that it sends { $a4 } flying backwards!
 youre-ed-by-with-such-inhuman-strength = You're { $a1 }ed by { $a2 } with such inhuman strength that it sends you flying backwards!
 you-with-such-inhuman-strength-that-it = You { $a1 } { $a2 } with such inhuman strength that it sends { $a3 } flying backwards!
+s-grab = { $a1 }'s grab
+s-2 = { $a1 }'s { $a2 }

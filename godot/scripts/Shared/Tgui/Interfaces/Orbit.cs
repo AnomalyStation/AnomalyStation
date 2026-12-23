@@ -510,8 +510,7 @@ public static class Orbit
     {
         if (string.IsNullOrEmpty(searchQuery))
             return true;
-        string query = searchQuery.ToLowerInvariant();
-        return new[] { "full_name", "name", "job", "ckey" }.Any(k => observable.Str(k, null)?.ToLowerInvariant().Contains(query, StringComparison.Ordinal) == true);
+        return new[] { "full_name", "name", "job", "ckey" }.Any(k => Loc.Matches(searchQuery, observable.Str(k, null)));
     }
 
     // tgui-core's capitalizeFirst

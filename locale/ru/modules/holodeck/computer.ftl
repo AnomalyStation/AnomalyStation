@@ -16,3 +16,5 @@ safety-protocols-destroyed = протоколы безопасности уни�
 you-override-the-safety-and-security-pro = Вы отключаете протоколы безопасности и защиты.
 # machine draft
 warning-automatic-shutoff-and-derezzing = Внимание. Протоколы автоматического отключения и дерезза повреждены. Вызовите техобслуживание Нанотрейзен и не используйте симулятор.
+# machine draft
+the-holodeck-overloads = Голодек перегружается!

@@ -33,3 +33,7 @@ you-have-the-absolute-bajeezus-knocked-o = You have the absolute bajeezus knocke
 you-knock-the-absolute-bajeezus-out-of = You knock the absolute bajeezus out of { $a1 } out with the terrifying { $a2 }{ $a3 }!!!
 no-grabbing-while-boxing = no grabbing while boxing!
 unsportsmanlike-behaviour = unsportsmanlike behaviour!
+s-punch = { $a1 }'s punch
+straight-punch = Straight Punch
+left-right-hook = Left/Right Hook
+sucker-punch = Sucker Punch

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio_machines_sorter;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,7 +111,7 @@ public partial class obj_machinery_power_manufacturing_sorter : obj_machinery_po
                         ui_act__filter_by_name[Dm.initial(to_do, (datum_sortrouter_filter p) => p.name)] = to_do;
                     ui_act__filter_by_name = (DmList)sort_list(ui_act__filter_by_name);
                 }
-                object target_type = await tgui_input_list(usr, "Select a filter", "New Filter", ui_act__filter_by_name);
+                object target_type = await tgui_input_list(usr, I18n.T(Tx.select_a_filter), I18n.T(Tx.new_filter), ui_act__filter_by_name);
                 if (target_type == null || !Dm.truthy(await usr.can_perform_action(this, ALLOW_SILICON_REACH)))
                     return dot;
                 target_type = ui_act__filter_by_name[target_type];

@@ -62,9 +62,9 @@ public partial class datum_component_gunpoint : datum_component
         float distance = max(Dm.num(get_dist(shooter, target)), 1); // treat 0 distance as adjacent
         string distance_description = (distance <= 1 ? "point blank " : "");
 
-        shooter.visible_message(span_danger(Dm.text("[] aims [] []at []!", shooter, weapon, distance_description, target)),
-            span_danger(Dm.text("You aim [] []at []!", weapon, distance_description, target)), ignored_mobs: target);
-        to_chat(target, span_userdanger(Dm.text("[] aims [] []at you!", shooter, weapon, distance_description)));
+        shooter.visible_message(span_danger(I18n.T(Tx.aims_at, shooter, weapon, distance_description, target)),
+            span_danger(I18n.T(Tx.you_aim_at, weapon, distance_description, target)), ignored_mobs: target);
+        to_chat(target, span_userdanger(I18n.T(Tx.aims_at_you, shooter, weapon, distance_description)));
 
         await shooter.Immobilize(0.75f * SECONDS / distance);
         if (!HAS_TRAIT(target, TRAIT_NOFEAR_HOLDUPS))
@@ -134,9 +134,9 @@ public partial class datum_component_gunpoint : datum_component
         if (A != target)
             return;
         mob_living shooter = parent as mob_living;
-        shooter.visible_message(span_danger(Dm.text("[] bumps into [] and fumbles [] aim!", shooter, target, shooter.p_their())),
-            span_danger(Dm.text("You bump into [] and fumble your aim!", target)), ignored_mobs: target);
-        to_chat(target, span_userdanger(Dm.text("[] bumps into you and fumbles [] aim!", shooter, shooter.p_their())));
+        shooter.visible_message(span_danger(I18n.T(Tx.bumps_into_and_fumbles_aim, shooter, target, shooter.p_their())),
+            span_danger(I18n.T(Tx.you_bump_into_and_fumble_your_aim, target)), ignored_mobs: target);
+        to_chat(target, span_userdanger(I18n.T(Tx.bumps_into_you_and_fumbles_aim, shooter, shooter.p_their())));
         qdel(this);
     }
 
@@ -147,9 +147,9 @@ public partial class datum_component_gunpoint : datum_component
     {
         if (T != target || Dm.truthy(LAZYACCESS(modifiers as DmList, RIGHT_CLICK)))
             return;
-        shooter.visible_message(span_danger(Dm.text("[] bumps into [] and fumbles [] aim!", shooter, target, shooter.p_their())),
-            span_danger(Dm.text("You bump into [] and fumble your aim!", target)), ignored_mobs: target);
-        to_chat(target, span_userdanger(Dm.text("[] bumps into you and fumbles [] aim!", shooter, shooter.p_their())));
+        shooter.visible_message(span_danger(I18n.T(Tx.bumps_into_and_fumbles_aim, shooter, target, shooter.p_their())),
+            span_danger(I18n.T(Tx.you_bump_into_and_fumble_your_aim, target)), ignored_mobs: target);
+        to_chat(target, span_userdanger(I18n.T(Tx.bumps_into_you_and_fumbles_aim, shooter, shooter.p_their())));
         qdel(this);
     }
 
@@ -162,15 +162,15 @@ public partial class datum_component_gunpoint : datum_component
         stage = Dm.num(new_stage);
         if (stage == 2)
         {
-            to_chat(parent, span_danger(Dm.text("You steady [] on [].", weapon, target)));
-            to_chat(target, span_userdanger(Dm.text("[] has steadied [] on you!", parent, weapon)));
+            to_chat(parent, span_danger(I18n.T(Tx.you_steady_on, weapon, target)));
+            to_chat(target, span_userdanger(I18n.T(Tx.has_steadied_on_you, parent, weapon)));
             damage_mult = GUNPOINT_MULT_STAGE_2;
             _addtimer(Dm.@new<datum_callback>(this, nameof(update_stage), 3), GUNPOINT_DELAY_STAGE_3, file: "code/datums/components/gunpoint.dm", line: 141);
         }
         else if (stage == 3)
         {
-            to_chat(parent, span_danger(Dm.text("You have fully steadied [] on [].", weapon, target)));
-            to_chat(target, span_userdanger(Dm.text("[] has fully steadied [] on you!", parent, weapon)));
+            to_chat(parent, span_danger(I18n.T(Tx.you_have_fully_steadied_on, weapon, target)));
+            to_chat(target, span_userdanger(I18n.T(Tx.has_fully_steadied_on_you, parent, weapon)));
             damage_mult = GUNPOINT_MULT_STAGE_3;
         }
     }
@@ -238,9 +238,9 @@ public partial class datum_component_gunpoint : datum_component
     public virtual void cancel(params object[] __extra)
     {
         mob_living shooter = parent as mob_living;
-        shooter.visible_message(span_danger(Dm.text("[] breaks [] aim on []!", shooter, shooter.p_their(), target)),
-            span_danger(Dm.text("You are no longer aiming [] at []." , weapon, target)), ignored_mobs: target);
-        to_chat(target, span_userdanger(Dm.text("[] breaks [] aim on you!", shooter, shooter.p_their())));
+        shooter.visible_message(span_danger(I18n.T(Tx.breaks_aim_on, shooter, shooter.p_their(), target)),
+            span_danger(I18n.T(Tx.you_are_no_longer_aiming_at , weapon, target)), ignored_mobs: target);
+        to_chat(target, span_userdanger(I18n.T(Tx.breaks_aim_on_you, shooter, shooter.p_their())));
         qdel(this);
     }
 
@@ -267,8 +267,8 @@ public partial class datum_component_gunpoint : datum_component
         if (prob(flinch_chance))
         {
             source.visible_message(
-                span_danger(Dm.text("[] flinches!", source)),
-                span_danger("You flinch!")
+                span_danger(I18n.T(Tx.flinches, source)),
+                span_danger(I18n.T(Tx.you_flinch))
             );
             Waiting.Detach(async_trigger_reaction());
         }
@@ -297,7 +297,7 @@ public partial class datum_component_gunpoint : datum_component
     [SignalHandler]
     public virtual object block_bumps_parent(mob bumped = null, mob_living bumper = null)
     {
-        to_chat(bumper, span_warning(Dm.text("[] [] holding [] at gunpoint, you cannot push past.", bumped, bumped.p_are(), target)));
+        to_chat(bumper, span_warning(I18n.T(Tx.holding_at_gunpoint_you_cannot_push_past, bumped, bumped.p_are(), target)));
         return COMPONENT_LIVING_BLOCK_PRE_MOB_BUMP;
     }
 
@@ -306,7 +306,7 @@ public partial class datum_component_gunpoint : datum_component
     [SignalHandler]
     public virtual object block_bumps_target(mob bumped = null, mob_living bumper = null)
     {
-        to_chat(bumper, span_warning(Dm.text("[] [] being held at gunpoint, it's not wise to push []!", bumped, bumped.p_are(), bumped.p_them())));
+        to_chat(bumper, span_warning(I18n.T(Tx.being_held_at_gunpoint_its_not_wise, bumped, bumped.p_are(), bumped.p_them())));
         return COMPONENT_LIVING_BLOCK_PRE_MOB_BUMP;
     }
 }

@@ -36,3 +36,7 @@ while-youre-drunk-youre-not-suicidal-do = Пока вы пьяны, вы не с
 you-feel-your-control-being-taken-away = Вы чувствуете, как у вас отнимают контроль... теперь всем управляет ваша другая личность!
 # machine draft
 your-master-left-you-an-objective-follow = Ваш хозяин оставил вам задание: <b>{ $a1 }</b>. Во что бы то ни стало выполняйте его, пока управляете телом.
+# machine draft
+s = { CASE($a1, "gen") }
+# machine draft
+brainwashed-mind = промытый разум

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_sound_sound;
 
 namespace Anomaly.Core.Tg;
 
@@ -305,7 +306,7 @@ public partial class mob : atom_movable
         }
 
         if (HAS_TRAIT(this, TRAIT_SOUND_DEBUGGED))
-            to_chat(this, span_admin(Dm.text("Max Range-[] Distance-[] Vol-[] Sound-[]", max_distance, distance, round(sound_to_use.volume, 0.01f), sound_to_use.file)));
+            to_chat(this, span_admin(I18n.T(Tx.max_range_distance_vol_sound, max_distance, distance, round(sound_to_use.volume, 0.01f), sound_to_use.file)));
 
         sound_to_use.port_pressure_unaffected = !Dm.truthy(pressure_affected); // PORT (DV37): the feed's muffle follows tg's flag
         Dm.output_to(this, sound_to_use); // SEND_SOUND(src, sound_to_use) (DIRECT_OUTPUT, rules 12)

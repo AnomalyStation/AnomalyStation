@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_hazard;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,8 +103,8 @@ public partial class obj_effect_client_image_holder_hallucination_danger_chasm :
     // tg: code/modules/hallucination/hazard.dm:80
     public override async DmTask on_hallucinator_entered(mob_living afflicted = null)
     {
-        to_chat(afflicted, span_userdanger("You fall into the chasm!"));
-        afflicted.visible_message(span_warning(Dm.text("[] falls to the ground suddenly!", afflicted)), ignored_mobs: afflicted);
+        to_chat(afflicted, span_userdanger(I18n.T(Tx.you_fall_into_the_chasm)));
+        afflicted.visible_message(span_warning(I18n.T(Tx.falls_to_the_ground_suddenly, afflicted)), ignored_mobs: afflicted);
         await afflicted.Paralyze(4 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), afflicted, span_notice("...It's surprisingly shallow.")), 1.5f * SECONDS, file: "code/modules/hallucination/hazard.dm", line: 84);
         datum_hallucination.QDEL_IN_HALLUCINATION(this, 3 * SECONDS, "code/modules/hallucination/hazard.dm", 85);

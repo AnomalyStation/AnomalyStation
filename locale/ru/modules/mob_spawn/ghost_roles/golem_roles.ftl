@@ -8,3 +8,5 @@ you-begin-prying-load-bearing-chunks-fro = Вы начинаете выламы�
 the-golem-crumbles-in-on-itself = Голем рассыпается сам в себя!
 # machine draft
 serve-and-assist-in-completing-goals-at = Служите { CASE($a1, "dat") } и помогайте { CASE($a2, "dat") } в достижении { WORD($a3) } целей любой ценой.
+# machine draft
+golem-shell = Оболочка голема

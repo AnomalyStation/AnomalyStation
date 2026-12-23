@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_escape_menu_escape_menu;
 
 namespace Anomaly.Core.Tg;
 
@@ -259,7 +260,7 @@ public partial class datum_escape_menu : datum
         {
             if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_see_own_notes))))
             {
-                to_chat(client.mob, span_notice("Seeing notes has been disabled on this server."));
+                to_chat(client.mob, span_notice(I18n.T(Tx.seeing_notes_has_been_disabled_on_this)));
                 return TRUE;
             }
             browse_messages(null, client.ckey, null, TRUE);
@@ -292,7 +293,7 @@ public partial class datum_escape_menu : datum
             else
                 LAZYADD(ref client.prefs.ignoring, ckey);
             client.prefs.save_preferences();
-            to_chat(client, span_notice(Dm.text("[] has been []ignored in OOC.", ckey, Dm.@in(ckey, client.prefs.ignoring) ? "" : "un")));
+            to_chat(client, span_notice(I18n.T(Tx.has_been_ignored_in_ooc, ckey, Dm.@in(ckey, client.prefs.ignoring) ? "" : "un")));
         }
         // the other resources (resource_bug, _github, _forums, _rules, _wiki, _config) are not sent (send_init)
 
@@ -316,7 +317,7 @@ public partial class mob_living : mob
                 return;
             }
         }
-        object response = await tgui_alert(usr, "Are you sure you want to ghost? You won't be able to re-enter your body!", "Confirm Ghost Observe", Dm.list("Ghost", "Stay in Body"));
+        object response = await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_want_to_ghost), I18n.T(Tx.confirm_ghost_observe), Dm.list("Ghost", "Stay in Body"));
         if (!Dm.eq(response, "Ghost"))
             return; //didn't want to ghost after-all
         ghostize(FALSE); // FALSE parameter is so we can never re-enter our body. U ded.
@@ -337,7 +338,7 @@ public partial class mob_eye : mob
     // tg: code/modules/mob/dead/observer/observer.dm:321  GAME_VERB_DESC(/mob/eye, ghost, ...): the body
     public virtual async DmTask __gvb_ghost(DmList structured_args = null)
     {
-        object response = await tgui_alert(usr, "Are you sure you want to ghost? If you ghost whilst still alive you cannot re-enter your body!", "Confirm Ghost Observe", Dm.list("Ghost", "Stay in Body"));
+        object response = await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_want_to_ghost_2), I18n.T(Tx.confirm_ghost_observe), Dm.list("Ghost", "Stay in Body"));
         if (!Dm.eq(response, "Ghost"))
             return;
         ghostize(FALSE);

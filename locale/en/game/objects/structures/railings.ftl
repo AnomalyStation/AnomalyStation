@@ -10,3 +10,5 @@ you-the-floor = You { $a1 } the floor.
 repair = Repair
 anchor-unanchor = Anchor/Unanchor
 deconstruct = Deconstruct
+unfasten-the-railing-from = unfasten the railing from
+fasten-the-railing-to = fasten the railing to

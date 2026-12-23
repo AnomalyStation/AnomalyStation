@@ -488,7 +488,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             return dot;
         name = current_soil != null ? "botanic tray" : Dm.initial(this, (atom a) => a.name);
         if (myseed != null)
-            name += Dm.text(" ([])", myseed.plantname);
+            name = I18n.Kept(Tx.name_plant, name, myseed.plantname);
         return dot;
     }
 
@@ -1234,7 +1234,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
                     continue; // Don't show genes that can't be removed.
                 current_traits[gene.name] = gene;
             }
-            object removed_trait = await tgui_input_list(user, I18n.T(Tx.trait_to_remove_from_the, myseed.plantname), "Plant Trait Removal", sort_list(current_traits) as DmList);
+            object removed_trait = await tgui_input_list(user, I18n.T(Tx.trait_to_remove_from_the, myseed.plantname), I18n.T(Tx.plant_trait_removal), sort_list(current_traits) as DmList);
             if (removed_trait == null)
                 return ITEM_INTERACT_BLOCKING;
 
@@ -1375,7 +1375,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
                 obj_item_seeds another_mut = Dm.@new((Type)muties) as obj_item_seeds;
                 fresh_mut_list[another_mut.plantname] = muties;
             }
-            object locked_mutation = await tgui_input_list(user, "Mutation to lock", "Plant Mutation Locks", sort_list(fresh_mut_list) as DmList);
+            object locked_mutation = await tgui_input_list(user, I18n.T(Tx.mutation_to_lock), I18n.T(Tx.plant_mutation_locks), sort_list(fresh_mut_list) as DmList);
             if (locked_mutation == null)
                 return ITEM_INTERACT_BLOCKING;
 
@@ -1504,7 +1504,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             return dot;
         if (!Dm.truthy(anchored))
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
-        object warning = await tgui_alert(user, "Are you sure you wish to empty the tray's nutrient beaker?", "Empty Tray Nutrients?", Dm.list("Yes", "No"));
+        object warning = await tgui_alert(user, I18n.T(Tx.are_you_sure_you_wish_to_empty), I18n.T(Tx.empty_tray_nutrients), Dm.list("Yes", "No"));
         if (Dm.eq(warning, "Yes") && Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             await empty_tray(user);
         update_appearance();

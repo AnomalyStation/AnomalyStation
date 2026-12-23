@@ -45,3 +45,5 @@ you-try-to-force-onto-but-it = Вы пытаетесь силой надеть {
 you-hear-a-mechanical-click-and-two = Вы слышите механический щелчок и два жужжания.
 # machine draft
 has-primed-a-hot-potato = { CAPITALIZE(CASE($a1, "nom")) } запускает Горячую картошку!
+# machine draft
+hot-hot-hot = Горячо-горячо-горячо!

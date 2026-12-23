@@ -90,7 +90,7 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
 
         if (Dm.eq(gamers[gamer], ORION_GAMER_PAMPHLET))
         {
-            await say("WARNING: Continued antisocial behavior detected: Dispensing self-help literature.");
+            await say(I18n.T(Tx.warning_continued_antisocial_behavior_de));
             Dm.@new<obj_item_paper_pamphlet_violent_video_games>(drop_location());
             gamers[gamer] = Dm.num(gamers[gamer]) - 1;
             return;

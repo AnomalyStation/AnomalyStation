@@ -9,3 +9,5 @@ has-borne-fruit = { CAPITALIZE(CASE($a1, "nom")) } принёс{ GENDER($a1) ->
     } плоды!
 # machine draft
 has-not-borne-fruit-yet = { CAPITALIZE(CASE($a1, "nom")) } ещё не плодоносил!
+# machine draft
+venus-human-trap = Венерина людоловка

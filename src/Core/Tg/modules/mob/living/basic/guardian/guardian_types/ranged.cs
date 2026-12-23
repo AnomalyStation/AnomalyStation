@@ -59,7 +59,7 @@ public partial class mob_living_basic_guardian_ranged : mob_living_basic_guardia
             lighting_cutoff_green = 10;
             lighting_cutoff_blue = 15;
             current_sight_mode = LIGHTING_CUTOFF_MEDIUM;
-            msg = "You activate your night vision.";
+            msg = I18n.T(Tx.you_activate_your_night_vision);
         }
         else if (sw__1 == LIGHTING_CUTOFF_MEDIUM)
         {
@@ -67,7 +67,7 @@ public partial class mob_living_basic_guardian_ranged : mob_living_basic_guardia
             lighting_cutoff_green = 25;
             lighting_cutoff_blue = 35;
             current_sight_mode = LIGHTING_CUTOFF_HIGH;
-            msg = "You increase your night vision.";
+            msg = I18n.T(Tx.you_increase_your_night_vision);
         }
         else if (sw__1 == LIGHTING_CUTOFF_HIGH)
         {
@@ -75,7 +75,7 @@ public partial class mob_living_basic_guardian_ranged : mob_living_basic_guardia
             lighting_cutoff_red = 35;
             lighting_cutoff_green = 35;
             lighting_cutoff_blue = 50;
-            msg = "You maximize your night vision.";
+            msg = I18n.T(Tx.you_maximize_your_night_vision);
         }
         else
         {
@@ -83,7 +83,7 @@ public partial class mob_living_basic_guardian_ranged : mob_living_basic_guardia
             lighting_cutoff_green = 0;
             lighting_cutoff_blue = 0;
             current_sight_mode = LIGHTING_CUTOFF_VISIBLE;
-            msg = "You deactivate your night vision.";
+            msg = I18n.T(Tx.you_deactivate_your_night_vision);
         }
         update_sight();
         to_chat(this, span_notice(msg));
@@ -105,7 +105,7 @@ public partial class datum_status_effect_guardian_scout_mode : datum_status_effe
 
         mob_living_basic_guardian guardian_mob = (mob_living_basic_guardian)owner;
         guardian_mob.unleash();
-        to_chat(owner, span_bolddanger("You enter scouting mode."));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_enter_scouting_mode)));
         await DmTask.CompletedTask;
         return TRUE;
     }
@@ -120,7 +120,7 @@ public partial class datum_status_effect_guardian_scout_mode : datum_status_effe
             COMSIG_GUARDIAN_RECALLED,
             COMSIG_MOB_CLICKON
         ));
-        to_chat(owner, span_bolddanger("You return to your normal mode."));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_return_to_your_normal_mode)));
         mob_living_basic_guardian guardian_mob = (mob_living_basic_guardian)owner;
         await guardian_mob.leash_to(owner, guardian_mob.summoner);
         return null;
@@ -171,7 +171,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_alarm_snare : d
 
         if (length(placed_snares) >= maximum_snares)
         {
-            object picked_snare = await tgui_input_list(owner, "Choose a snare to replace.", "Remove Snare", sort_names(placed_snares) as DmList);
+            object picked_snare = await tgui_input_list(owner, I18n.T(Tx.choose_a_snare_to_replace), I18n.T(Tx.remove_snare), sort_names(placed_snares) as DmList);
             if (picked_snare == null)
                 return FALSE;
             qdel(picked_snare);
@@ -251,7 +251,7 @@ public partial class obj_effect_abstract_surveillance_snare : obj_effect_abstrac
         if (isguardian(owner) && crossed_object == guardian_owner.summoner || (guardian_owner != null && Dm.truthy(guardian_owner.shares_summoner(crossed_object as mob_living_basic_guardian))))
             return;
 
-        string send_message = span_bolddanger(Dm.text("[] has crossed [].", crossed_object, name));
+        string send_message = span_bolddanger(I18n.T(Tx.has_crossed, crossed_object, name));
         if (!isguardian(owner) || guardian_owner.summoner == null)
         {
             to_chat(owner, send_message);

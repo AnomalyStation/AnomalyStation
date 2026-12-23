@@ -7,9 +7,9 @@ you-are-thrown-into-a-vast-void = Вас швыряет в бескрайнюю 
 # machine draft
 is-violently-sucked-into-the = { CAPITALIZE(CASE($a2, "nom")) } яростно засасывает { CASE($a1, "acc") }!
 # machine draft
-blocks-psykerboosting-s-mental-powers = { CAPITALIZE(CASE($a1, "nom")) } блокирует { $a2 }, подпитывая ментальные силы { CASE($a3, "gen") }!
+blocks-psykerboosting-s-mental-powers = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, подпитывая ментальные силы { CASE($a3, "gen") }!
 # machine draft
-blocks-draining-s-mental-powers = { CAPITALIZE(CASE($a1, "nom")) } блокирует { $a2 }, истощая ментальные силы { CASE($a3, "gen") }!
+blocks-draining-s-mental-powers = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, истощая ментальные силы { CASE($a3, "gen") }!
 # machine draft
 locator-recharging = локатор перезаряжается!
 # machine draft

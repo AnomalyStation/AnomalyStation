@@ -59,8 +59,8 @@ public partial class obj_projectile_energy_electrode : obj_projectile_energy
         if (fired_from == null)
         {
             target.visible_message(
-                span_warning(I18n.T(Tx.collide_with_harmlessly, this, target, isfloorturf(target.loc) ? Dm.text(", before falling to []", target.loc) : "")),
-                span_notice(I18n.T(Tx.collide_with_you_harmlessly, this, isfloorturf(target.loc) ? Dm.text(", before falling to []", target.loc) : ""))
+                span_warning(I18n.T(Tx.collide_with_harmlessly, this, target, isfloorturf(target.loc) ? I18n.T(Tx.before_falling_to, target.loc) : "")),
+                span_notice(I18n.T(Tx.collide_with_you_harmlessly, this, isfloorturf(target.loc) ? I18n.T(Tx.before_falling_to, target.loc) : ""))
             );
             return dot;
         }
@@ -189,7 +189,7 @@ public partial class datum_status_effect_tased : datum_status_effect
     {
         if (issilicon(owner) || istype(owner, typeof(mob_living_basic_bot)) /* isbot (is_helpers.dm:208) */ || isdrone(owner) || HAS_TRAIT(owner, TRAIT_PIERCEIMMUNE))
         {
-            owner.visible_message(span_warning(Dm.text("[] fail to catch [][]!", capitalize(electrode_name), owner, isfloorturf(owner.loc) ? Dm.text(", falling to []", owner.loc) : "")));
+            owner.visible_message(span_warning(I18n.T(Tx.fail_to_catch, capitalize(electrode_name), owner, isfloorturf(owner.loc) ? I18n.T(Tx.falling_to, owner.loc) : "")));
             return FALSE;
         }
 
@@ -207,11 +207,11 @@ public partial class datum_status_effect_tased : datum_status_effect
                 await owner.emote("scream");
             if (HAS_TRAIT(owner, TRAIT_HULK))
                 await owner.say(pick(Dm.list(
-                    ";RAAAAAAAARGH!",
-                    ";HNNNNNNNNNGGGGGGH!",
-                    ";GWAAAAAAAARRRHHH!",
-                    "NNNNNNNNGGGGGGGGHH!",
-                    ";AAAAAAARRRGH!"
+                    I18n.T(Tx.raaaaaaaargh),
+                    I18n.T(Tx.hnnnnnnnnnggggggh),
+                    I18n.T(Tx.gwaaaaaaaarrrhhh),
+                    I18n.T(Tx.nnnnnnnngggggggghh),
+                    I18n.T(Tx.aaaaaaarrrgh)
                 )), forced: "hulk");
         }
         if (ishuman(owner))
@@ -376,8 +376,8 @@ public partial class datum_status_effect_tased : datum_status_effect
         if (QDELING(this))
             return;
         owner.visible_message(
-            span_warning(Dm.text("[] stop shocking [][].", capitalize(electrode_name), owner, isfloorturf(owner.loc) ? Dm.text(", falling to []", owner.loc) : "")),
-            span_notice(Dm.text("[] stop shocking you[].", capitalize(electrode_name), isfloorturf(owner.loc) ? Dm.text(", falling to []", owner.loc) : ""))
+            span_warning(I18n.T(Tx.stop_shocking, capitalize(electrode_name), owner, isfloorturf(owner.loc) ? I18n.T(Tx.falling_to, owner.loc) : "")),
+            span_notice(I18n.T(Tx.stop_shocking_you, capitalize(electrode_name), isfloorturf(owner.loc) ? I18n.T(Tx.falling_to, owner.loc) : ""))
         );
         qdel(this);
     }
@@ -405,15 +405,15 @@ public partial class datum_status_effect_tased : datum_status_effect
         owner.shake_up_animation();
         playsound(owner, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE, -1);
         remover.visible_message(
-            span_warning(Dm.text("[] tries to remove [][]!", owner, electrode_name, remover == owner ? "" : Dm.text(" from []", owner))),
-            span_notice(Dm.text("You try to remove [][]!", electrode_name, remover == owner ? "" : Dm.text(" from []", owner)))
+            span_warning(I18n.T(Tx.tries_to_remove, owner, electrode_name, remover == owner ? "" : I18n.T(Tx.from, owner))),
+            span_notice(I18n.T(Tx.you_try_to_remove, electrode_name, remover == owner ? "" : I18n.T(Tx.from, owner)))
         );
         // If embedding was less... difficult to work with, I would make tasers rely on an embedded object to handle this
         if (!Dm.truthy(await do_after(remover, 5 * SECONDS, owner, extra_checks: Dm.@new<datum_callback>(this, nameof(try_remove_taser_checks)), interaction_key: id)))
             return;
         remover.visible_message(
-            span_warning(Dm.text("[] removes [] from [] body!", owner, electrode_name, remover == owner ? owner.p_their() : Dm.text("[]'s", owner))),
-            span_notice(Dm.text("You remove [][]!", electrode_name, remover == owner ? "" : Dm.text(" from []'s body", owner)))
+            span_warning(I18n.T(Tx.removes_from_body, owner, electrode_name, remover == owner ? owner.p_their() : Dm.text("[]'s", owner))),
+            span_notice(I18n.T(Tx.you_remove, electrode_name, remover == owner ? "" : I18n.T(Tx.from_s_body, owner)))
         );
         end_tase();
     }
@@ -450,8 +450,8 @@ public partial class datum_status_effect_tased : datum_status_effect
             }
         }
         disruptor.visible_message(
-            span_warning(Dm.text("[] gets tangled in []!", disruptor, electrode_name)),
-            span_warning(Dm.text("You get tangled in []!", electrode_name))
+            span_warning(I18n.T(Tx.gets_tangled_in, disruptor, electrode_name)),
+            span_warning(I18n.T(Tx.you_get_tangled_in, electrode_name))
         );
         if (!Dm.truthy(disruptor.check_stun_immunity(CANSTUN | CANKNOCKDOWN)))
         {

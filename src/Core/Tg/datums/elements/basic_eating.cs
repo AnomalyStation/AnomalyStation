@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_basic_eating;
 
 namespace Anomaly.Core.Tg;
 
@@ -134,15 +135,15 @@ public partial class datum_element_basic_eating : datum_element
         if (to_heal > 0)
         {
             object healed = Waiting.NoSleep(eater.heal_overall_damage(to_heal));
-            eater.visible_message(span_notice(Dm.text("[] []s [].", eater, eat_verb, target)), span_notice(Dm.text("You [] [][].", eat_verb, target, Dm.truthy(healed) ? ", restoring some health" : "")));
+            eater.visible_message(span_notice(I18n.T(Tx.s, eater, eat_verb, target)), span_notice(I18n.T(Tx.you, eat_verb, target, Dm.truthy(healed) ? I18n.T(Tx.restoring_some_health) : "")));
         }
         else if (to_damage > 0 && Dm.truthy(damage_type))
         {
             object damaged = Waiting.NoSleep(eater.apply_damage(to_damage, damage_type as string));
-            eater.visible_message(span_notice(Dm.text("[] []s [][]", eater, eat_verb, target, Dm.truthy(damaged) ? Dm.text(", and seems to hurt []!", eater.p_themselves()) : ".")), span_notice(Dm.text("You [] [][].", eat_verb, target, Dm.truthy(damaged) ? ", hurting yourself in the process" : "")));
+            eater.visible_message(span_notice(I18n.T(Tx.s_2, eater, eat_verb, target, Dm.truthy(damaged) ? I18n.T(Tx.and_seems_to_hurt, eater.p_themselves()) : ".")), span_notice(I18n.T(Tx.you, eat_verb, target, Dm.truthy(damaged) ? I18n.T(Tx.hurting_yourself_in_the_process) : "")));
         }
         else
-            eater.visible_message(span_notice(Dm.text("[] []s [].", eater, eat_verb, target)), span_notice(Dm.text("You [] [].", eat_verb, target)));
+            eater.visible_message(span_notice(I18n.T(Tx.s, eater, eat_verb, target)), span_notice(I18n.T(Tx.you_2, eat_verb, target)));
 
         Waiting.Detach(finish_eating(eater, target, feeder, to_heal));
         return TRUE;

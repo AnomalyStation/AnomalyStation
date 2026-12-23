@@ -21,3 +21,4 @@ choose-the-envelope-to-eject = Choose the envelope to eject
 reluctantly-spits-out = { $a1 } reluctantly spits out { $a2 }.
 is-stuck-to-your-hand-you-cannot = \the { $a1 } is stuck to your hand, you cannot put it in \the { $a2 }!
 you-change-s-i-o-settings-setting = You change { $a1 }'s I/O settings, setting the output to { $a2 }.
+no-more = {" "}no more{" "}

@@ -83,9 +83,9 @@ public partial class obj_item_eyesnatcher : obj_item
         await eyeballies.Remove(target);
         await eyeballies.forceMove(get_turf(target));
         notify_ghosts(
-            Dm.text("[] has just had their eyes snatched!", target.real_name),
+            I18n.T(Tx.has_just_had_their_eyes_snatched, target.real_name),
             source: target,
-            header: "Ouch!");
+            header: I18n.T(Tx.ouch));
         await target.emote("scream");
         if (prob(20))
             await target.emote("cry");

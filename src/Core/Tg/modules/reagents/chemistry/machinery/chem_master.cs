@@ -542,7 +542,7 @@ public partial class obj_machinery_chem_master : obj_machinery
             case "eject":
                 if (Dm.truthy(is_printing))
                 {
-                    await say("The buffer is locked while printing.");
+                    await say(I18n.T(Tx.the_buffer_is_locked_while_printing));
                     return null;
                 }
 
@@ -576,7 +576,7 @@ public partial class obj_machinery_chem_master : obj_machinery
             {
                 if (Dm.truthy(is_printing))
                 {
-                    await say("The buffer is locked while printing.");
+                    await say(I18n.T(Tx.the_buffer_is_locked_while_printing));
                     return null;
                 }
 
@@ -587,7 +587,7 @@ public partial class obj_machinery_chem_master : obj_machinery
                 if (Dm.eq(amount, -1)) // Set custom amount
                 {
                     mob user = ui.user; //Hold a reference of the user if the UI is closed
-                    amount = round(Dm.num(await tgui_input_number(user, "Enter amount to transfer", "Transfer amount", round_value: FALSE)), CHEMICAL_VOLUME_ROUNDING);
+                    amount = round(Dm.num(await tgui_input_number(user, I18n.T(Tx.enter_amount_to_transfer), I18n.T(Tx.transfer_amount), round_value: FALSE)), CHEMICAL_VOLUME_ROUNDING);
                     if (!Dm.truthy(amount) || !Dm.truthy(await user.can_perform_action(this)))
                         return FALSE;
                 }
@@ -595,7 +595,7 @@ public partial class obj_machinery_chem_master : obj_machinery
                 float should_transfer = Dm.truthy(is_transfering) || Dm.eq(target, "buffer") ? TRUE : FALSE; // we should always transfer if target is the buffer
                 if (Dm.truthy(should_transfer) && beaker == null) // if there's no beaker, we cannot transfer
                 {
-                    await say("No reagent container is inserted.");
+                    await say(I18n.T(Tx.no_reagent_container_is_inserted));
                     return FALSE;
                 }
 
@@ -687,8 +687,8 @@ public partial class obj_machinery_chem_master : obj_machinery
                     item_name_default = Dm.text("[] [] ([]u)", master_reagent.name, item_name_default, volume_in_each);
                 object item_name = await tgui_input_text(
                     usr,
-                    "Container name",
-                    "Name",
+                    I18n.T(Tx.container_name),
+                    I18n.T(Tx.name),
                     item_name_default,
                     max_length: MAX_NAME_LEN);
 

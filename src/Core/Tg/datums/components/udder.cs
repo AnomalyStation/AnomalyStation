@@ -138,7 +138,7 @@ public partial class obj_item_udder : obj_item
             return;
         }
         playsound(udder_mob.loc, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
-        udder_mob.visible_message(span_notice(Dm.text("[] gobbles up []!", udder_mob, food)), span_notice(Dm.text("You gobble up []!", food)));
+        udder_mob.visible_message(span_notice(I18n.T(Tx.gobbles_up, udder_mob, food)), span_notice(I18n.T(Tx.you_gobble_up, food)));
         atom_movable final_food = food;
         if (isstack(food)) //if stack, only consume 1
         {
@@ -212,14 +212,14 @@ public partial class obj_item_udder : obj_item
     {
         if (Dm.num((milk_holder.reagents as datum_reagents).total_volume) >= Dm.num(milk_holder.volume))
         {
-            to_chat(user, span_warning(Dm.text("[] is full.", milk_holder)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, milk_holder)));
             return;
         }
         object transferred = await (reagents as datum_reagents).trans_to(milk_holder, rand(5, 10));
         if (Dm.truthy(transferred))
-            user.visible_message(span_notice(Dm.text("[] milks [] using \\the [].", user, udder_mob, milk_holder)), span_notice(Dm.text("You milk [] using \\the [].", udder_mob, milk_holder)));
+            user.visible_message(span_notice(I18n.T(Tx.milks_using, user, udder_mob, milk_holder)), span_notice(I18n.T(Tx.you_milk_using, udder_mob, milk_holder)));
         else
-            to_chat(user, span_warning("The udder is dry. Wait a bit longer..."));
+            to_chat(user, span_warning(I18n.T(Tx.the_udder_is_dry_wait_a_bit)));
     }
 }
 

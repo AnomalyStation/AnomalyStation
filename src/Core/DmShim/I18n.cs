@@ -167,6 +167,24 @@ public static class I18n
     }
 
     /// <summary>
+    /// <paramref name="left"/>, what string work left of the kept text <paramref name="made"/> ("crowbar" of "frozen crowbar"), with
+    /// the record it had as a value of that text. One that was no text of the game there (a player's own) stays without a record.
+    /// </summary>
+    public static string LeftOf(string made, string left)
+    {
+        if (string.IsNullOrEmpty(left) || OfString(made) is not { } record) return left;
+        string shown = DmTextRender.StripMarkers(left);
+        foreach (Arg part in record.Args)
+        {
+            if (part.Text != shown || (part.Nested ?? (part.Key == null ? null : new Record(part.Key, Array.Empty<Arg>()))) is not { } own) continue;
+            left = new string(left.AsSpan());
+            OfKept.Add(left, own);
+            break;
+        }
+        return left;
+    }
+
+    /// <summary>
     /// A text that has no key: exactly <c>Dm.text(template, args)</c>, and never recorded. Only for text held in data
     /// and passed on, and for code that has not been given keys yet (the locale tool's <c>assign-keys</c> gives them).
     /// </summary>

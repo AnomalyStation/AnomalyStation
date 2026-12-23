@@ -137,7 +137,7 @@ public static class Uplink
         bool compactMode = c.UseState(CompactKey, false);
         List<Item> items = allItems.Where(value => searchText.Length == 0
             ? value.Category == selectedCategory
-            : value.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+            : Loc.Matches(searchText, value.Name)).ToList();
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "categories", Vertical = true, Fill = true };
         foreach (string category in categories)

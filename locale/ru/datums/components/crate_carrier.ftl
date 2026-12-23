@@ -14,3 +14,11 @@ too-many-crates = слишком много ящиков!
 grabbed-crate = ящик схвачен
 # machine draft
 dropped-crate = ящик отпущен
+# machine draft
+a-crate = ящик
+    .gen = ящика
+    .dat = ящику
+    .acc = ящик
+    .ins = ящиком
+    .pre = ящике
+    .gender = male

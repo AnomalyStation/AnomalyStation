@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_aggro_emote;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,6 +63,6 @@ public partial class datum_component_aggro_emote : datum_component
         if (Dm.truthy(living_only) && !isliving(new_target))
             return; // If we don't want to bark at food items or chairs or windows
         emote_chance = Dm.max(Dm.num(emote_chance) - Dm.num(subtract_chance), Dm.num(minimum_chance));
-        (source as mob)?.manual_emote(Dm.text("[] at [].", pick(emote_list), new_target));
+        (source as mob)?.manual_emote(I18n.T(Tx.at, pick(emote_list), new_target));
     }
 }

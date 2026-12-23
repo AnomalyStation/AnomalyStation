@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_jobmanagement;
 
 namespace Anomaly.Core.Tg;
 
@@ -127,7 +128,7 @@ public partial class datum_computer_file_program_job_management : datum_computer
                     if (Dm.num(length(SSjob.prioritized_jobs)) < 5)
                         SSjob.prioritized_jobs.Add(j);
                     else
-                        await computer.say("Error: CentCom employment protocols restrict prioritising more than 5 jobs.");
+                        await computer.say(I18n.T(Tx.error_centcom_employment_protocols_restr));
                 }
                 playsound(computer, Dm.resource("sound/machines/terminal/terminal_prompt_confirm.ogg"), 50, FALSE);
                 return TRUE;

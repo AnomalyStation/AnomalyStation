@@ -80,7 +80,7 @@ public partial class datum_element_falling_hazard : datum_element
             Waiting.NoSleep(poor_target.apply_damage(fall_damage * Dm.num(levels), spread_damage: TRUE, wound_bonus: fall_wound_bonus));
 
         poor_target.visible_message(
-            span_userdanger(I18n.T(Tx.falls_on, source, poor_target, Dm.truthy(crushes_people) ? Dm.text("crushing []", poor_target.p_them()) : Dm.text("hitting []", poor_target.p_them()), target_head != null ? "on the head!" : "!")),
+            span_userdanger(I18n.T(Tx.falls_on, source, poor_target, Dm.truthy(crushes_people) ? I18n.T(Tx.crushing, poor_target.p_them()) : I18n.T(Tx.hitting, poor_target.p_them()), target_head != null ? I18n.T(Tx.on_the_head) : "!")),
             span_userdanger(I18n.T(Tx.you_are_by, Dm.truthy(crushes_people) ? "crushed" : "hit", source)),
             span_hear(I18n.T(Tx.you_hear_a, Dm.truthy(crushes_people) ? "crash" : "bonk")));
 

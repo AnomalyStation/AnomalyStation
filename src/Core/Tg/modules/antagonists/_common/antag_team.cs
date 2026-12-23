@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists__common_antag_team;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,12 +92,12 @@ public partial class datum_team : datum
         DmList report = Dm.list();
 
         Dm.append(ref report, span_header(Dm.text("\\The []:", name)));
-        Dm.append(ref report, Dm.text("The []s were:", member_name));
+        Dm.append(ref report, I18n.T(Tx.the_s_were, member_name));
         Dm.append(ref report, printplayerlist(members));
 
         if (Dm.truthy(objectives.len))
         {
-            Dm.append(ref report, span_header("Team had following objectives:"));
+            Dm.append(ref report, span_header(I18n.T(Tx.team_had_following_objectives)));
             bool win = true;
             float objective_count = 1;
             foreach (object o in Dm.each(objectives))
@@ -104,13 +105,13 @@ public partial class datum_team : datum
                 datum_objective objective = (datum_objective)o;
                 if (!Dm.truthy(objective.check_completion()))
                     win = false;
-                Dm.append(ref report, Dm.text("<B>Objective #[]</B>: [] []", objective_count, objective.explanation_text, objective.get_roundend_success_suffix()));
+                Dm.append(ref report, I18n.T(Tx.objective, objective_count, objective.explanation_text, objective.get_roundend_success_suffix()));
                 objective_count++;
             }
             if (win)
-                Dm.append(ref report, span_greentext(Dm.text("The [] was successful!", name)));
+                Dm.append(ref report, span_greentext(I18n.T(Tx.the_was_successful, name)));
             else
-                Dm.append(ref report, span_redtext(Dm.text("The [] have failed!", name)));
+                Dm.append(ref report, span_redtext(I18n.T(Tx.the_have_failed, name)));
         }
 
         return Dm.text("<div class='panel redborder'>[]</div>", report.Join("<br>"));

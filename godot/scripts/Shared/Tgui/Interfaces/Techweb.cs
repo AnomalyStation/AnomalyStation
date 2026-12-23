@@ -237,9 +237,8 @@ public static class Techweb
             displayedNodes = nodes.Where(x =>
             {
                 Remapped.Node n = Cached(x);
-                return n != null && (n.Name.ToLowerInvariant().Contains(searchText, StringComparison.Ordinal)
-                    || n.Description.ToLowerInvariant().Contains(searchText, StringComparison.Ordinal)
-                    || n.UnlockedDesigns.Any(e => r.DesignCache.TryGetValue(e ?? "", out Remapped.Design d) && d.Name.ToLowerInvariant().Contains(searchText, StringComparison.Ordinal)));
+                return n != null && (Loc.Matches(searchText, n.Name, n.Description)
+                    || n.UnlockedDesigns.Any(e => r.DesignCache.TryGetValue(e ?? "", out Remapped.Design d) && Loc.Matches(searchText, d.Name)));
             });
         }
         else

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_honkbots_honkbot_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -159,7 +160,7 @@ public partial class datum_bt_node_ai_behavior_play_with_clown : datum_bt_node_a
         if (Dm.num(get_dist(controller.pawn, living_target)) > 1)
             return AI_BEHAVIOR_INSTANT;
         mob_living living_pawn = controller.pawn as mob_living;
-        living_pawn.manual_emote(Dm.text("celebrates with []!", living_target));
+        living_pawn.manual_emote(I18n.T(Tx.celebrates_with, living_target));
         Waiting.Detach(living_pawn.emote("flip"));
         Waiting.Detach(living_pawn.emote("beep"));
         return start_async();

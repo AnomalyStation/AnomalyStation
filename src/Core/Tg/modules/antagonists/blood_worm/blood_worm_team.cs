@@ -106,7 +106,7 @@ public partial class datum_team_blood_worm : datum_team
 
         Dm.append(ref report, "");
 
-        Dm.append(ref report, Dm.truthy(did_we_win()) ? span_greentext(Dm.text("The [] were successful!", name)) : span_redtext(Dm.text("The [] have failed!", name)));
+        Dm.append(ref report, Dm.truthy(did_we_win()) ? span_greentext(I18n.T(Tx.the_were_successful, name)) : span_redtext(I18n.T(Tx.the_have_failed, name)));
 
         return Dm.text("<div class='panel redborder'>[]</div>", report.Join("<br>"));
     }

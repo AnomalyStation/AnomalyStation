@@ -21,3 +21,4 @@ oh-god-code-eight-code-eight-its = Oh, God! Code Eight! CODE EIGHT! IT'S GONNA B
 explodes = { $a1 } explodes!
 the-orion-trail = The Orion Trail
 learn-how-our-ancestors-got-to-orion-2 = Learn how our ancestors got to Orion, and have fun in the process!
+warning-continued-antisocial-behavior-de = WARNING: Continued antisocial behavior detected: Dispensing self-help literature.

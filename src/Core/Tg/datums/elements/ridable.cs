@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_ridable;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,15 +79,15 @@ public partial class datum_element_ridable : datum_element
 
         if (arms_needed != 0 && !Dm.truthy(equip_buckle_inhands(potential_rider as mob_living_carbon_human, arms_needed, target_movable))) // can be either 1 (cyborg riding) or 2 (human piggybacking) hands
         {
-            potential_rider.visible_message(span_warning(Dm.text("[] can't get a grip on [] because [] hands are full!", potential_rider, target_movable, potential_rider.p_their())),
-                span_warning(Dm.text("You can't get a grip on [] because your hands are full!", target_movable)));
+            potential_rider.visible_message(span_warning(I18n.T(Tx.cant_get_a_grip_on_because_hands, potential_rider, target_movable, potential_rider.p_their())),
+                span_warning(I18n.T(Tx.you_cant_get_a_grip_on_because, target_movable)));
             return COMPONENT_BLOCK_BUCKLE;
         }
 
         if (Dm.truthy(Dm.bitand(ride_check_flags, RIDER_NEEDS_LEGS)) && HAS_TRAIT(potential_rider, TRAIT_FLOORED))
         {
-            potential_rider.visible_message(span_warning(Dm.text("[] can't get [] footing on []!", potential_rider, potential_rider.p_their(), target_movable)),
-                span_warning(Dm.text("You can't get your footing on []!", target_movable)));
+            potential_rider.visible_message(span_warning(I18n.T(Tx.cant_get_footing_on, potential_rider, potential_rider.p_their(), target_movable)),
+                span_warning(I18n.T(Tx.you_cant_get_your_footing_on, target_movable)));
             return COMPONENT_BLOCK_BUCKLE;
         }
 
@@ -96,8 +97,8 @@ public partial class datum_element_ridable : datum_element
         // CARRIER_NEEDS_ARM shouldn't apply if the ridden isn't even a living mob
         if (Dm.truthy(Dm.bitand(ride_check_flags, CARRIER_NEEDS_ARM)) && !Dm.truthy(equip_buckle_inhands(target_living as mob_living_carbon_human, 1, target_living, potential_rider))) // hardcode 1 hand for now
         {
-            target_living.visible_message(span_warning(Dm.text("[] can't get a grip on [] because [] hands are full!", target_living, potential_rider, target_living.p_their())),
-                span_warning(Dm.text("You can't get a grip on [] because your hands are full!", potential_rider)));
+            target_living.visible_message(span_warning(I18n.T(Tx.cant_get_a_grip_on_because_hands, target_living, potential_rider, target_living.p_their())),
+                span_warning(I18n.T(Tx.you_cant_get_a_grip_on_because, potential_rider)));
             return COMPONENT_BLOCK_BUCKLE;
         }
 
@@ -164,19 +165,19 @@ public partial class datum_element_ridable : datum_element
     {
         if (HAS_TRAIT(ridable_atom, TRAIT_SPEED_POTIONED))
         {
-            to_chat(user, span_warning(Dm.text("[] has already been coated with red, that's as fast as it'll go!", ridable_atom)));
+            to_chat(user, span_warning(I18n.T(Tx.has_already_been_coated_with_red_thats, ridable_atom)));
             return SPEED_POTION_STOP;
         }
         if (Dm.truthy(ridable_atom.has_buckled_mobs())) // effect won't take place til the next time someone mounts it, so just prevent that situation
         {
-            to_chat(user, span_warning(Dm.text("It's too dangerous to smear [] on [] while it's being ridden!", speed_potion, ridable_atom)));
+            to_chat(user, span_warning(I18n.T(Tx.its_too_dangerous_to_smear_on_while, speed_potion, ridable_atom)));
             return SPEED_POTION_STOP;
         }
         float speed_limit = Dm.round(Dm.num(config.Get(typeof(datum_config_entry_number_movedelay_run_delay))) * 0.85f, 0.01f);
         float theoretical_speed = Dm.num(initial(riding_component_type, "vehicle_move_delay"));
         if (theoretical_speed <= speed_limit) // i say speed but this is actually move delay, so you have to be ABOVE the speed limit to pass
         {
-            to_chat(user, span_warning(Dm.text("[] can't be made any faster!", ridable_atom)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_be_made_any_faster, ridable_atom)));
             return SPEED_POTION_STOP;
         }
         return null;
@@ -257,7 +258,7 @@ public partial class obj_item_riding_offhand : obj_item
         await user.unbuckle_mob(rider);
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_notice(Dm.text("You gently let go of [].", rider)));
+            to_chat(user, span_notice(I18n.T(Tx.you_gently_let_go_of, rider)));
             return null;
         }
         return rider;

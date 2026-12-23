@@ -27,3 +27,4 @@ flips-it-lands-on = { $a1 } flips { $a2 }. It lands on { $a3 }.
 you-flip-it-lands-on = You flip { $a1 }. It lands on { $a2 }.
 you-hear-the-clattering-of-loose-change = You hear the clattering of loose change.
 credit = credit{ $a1 }
+is-the-inflation-value = <span class='bounty'>{ $a1 } is the inflation value.</span>

@@ -27,3 +27,4 @@ s-lights-fade-away-as-slowly-turn = { $a1 }'s lights fade away as { $a2 } slowly
 punts-hard-sending-flying = { $a1 } punts { $a2 } hard, sending { $a3 } flying!
 punts-you-like-a-football = { $a1 } punts you like a football!
 you-hear-something-get-hit = You hear something get hit!
+ghost-in-the-machine = Ghost in the Machine

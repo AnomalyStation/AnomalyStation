@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_snails_snail_ability;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,8 +31,8 @@ public partial class datum_action_cooldown_mob_cooldown_shell_retreat : datum_ac
     public virtual void unretreat_from_shell()
     {
         owner.visible_message(
-            span_danger(Dm.text("[] slowly pops its head out of its shell!", owner)),
-            span_userdanger("You pop your head out of your shell.")
+            span_danger(I18n.T(Tx.slowly_pops_its_head_out_of_its, owner)),
+            span_userdanger(I18n.T(Tx.you_pop_your_head_out_of_your))
         );
         REMOVE_TRAIT(owner, TRAIT_SHELL_RETREATED, REF(this));
         UnregisterSignal(owner, Dm.list(COMSIG_MOVABLE_ATTEMPTED_MOVE, COMSIG_LIVING_DEATH));
@@ -42,8 +43,8 @@ public partial class datum_action_cooldown_mob_cooldown_shell_retreat : datum_ac
     public virtual void retreat_into_shell()
     {
         owner.visible_message(
-            span_danger(Dm.text("[] quickly escapes into its shell!", owner)),
-            span_userdanger("You hide in your shell..")
+            span_danger(I18n.T(Tx.quickly_escapes_into_its_shell, owner)),
+            span_userdanger(I18n.T(Tx.you_hide_in_your_shell))
         );
         RegisterSignals(owner, Dm.list(COMSIG_LIVING_DEATH, COMSIG_MOVABLE_ATTEMPTED_MOVE), nameof(unretreat_from_shell));
         ADD_TRAIT(owner, TRAIT_SHELL_RETREATED, REF(this));

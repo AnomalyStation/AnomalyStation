@@ -56,3 +56,5 @@ you-hear-the-clattering-of-loose-change = Вы слышите звон мело�
 you-stopped-the-chain-reaction-the-ores = Вы остановили цепную реакцию. ...Качество руды, похоже, ухудшилось.
 # machine draft
 credit = кр.
+# machine draft
+is-the-inflation-value = <span class='bounty'>{ $a1 } — значение инфляции.</span>

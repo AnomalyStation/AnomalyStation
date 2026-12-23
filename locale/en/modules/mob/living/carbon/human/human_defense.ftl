@@ -52,3 +52,5 @@ your-protects-your-legs-and-feet-from = Your { $a1 } protects your legs and feet
 ed = { $a1 } { $a2 }ed { $a3 }!
 you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh hitting flesh!
 you = You { $a1 } { $a2 }!
+the-ing = the { $a1 }ing
+you-hear-shuffling-and-a-muffled-groan = You hear shuffling and a muffled groan!

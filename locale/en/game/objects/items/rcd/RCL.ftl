@@ -7,3 +7,4 @@ the-last-of-the-pipe-cleaners-unreel = The last of the pipe cleaners unreel from
 its-empty = its empty!
 wires-jam = wires jam!
 is-empty = \The { $a1 } is empty!
+color-changed-to = Color changed to { $a1 }!

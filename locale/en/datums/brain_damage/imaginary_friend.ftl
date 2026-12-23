@@ -15,3 +15,4 @@ all-hope-is-lost-for-you-but = All hope is lost for you, but at least you may in
 you-cannot-directly-influence-the-world-2 = You cannot directly influence the world around you, but you can see what the host cannot.
 text = { $a1 }?
 text-2 = { $a1 } { $a2 }
+s = { $a1 }'s

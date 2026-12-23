@@ -54,7 +54,7 @@ public partial class datum_action_cooldown_spell_pointed : datum_action_cooldown
     // tg: code/modules/spells/spell_types/pointed/_pointed.dm:51
     public virtual async DmTask<object> on_activation(mob on_who = null)
     {
-        to_chat(on_who, span_notice(Dm.text("[] <B>Left-click to cast the spell on a target!</B>", active_msg)));
+        to_chat(on_who, span_notice(I18n.T(Tx.left_click_to_cast_the_spell_on, active_msg)));
         await build_all_button_icons();
         return TRUE;
     }
@@ -94,7 +94,7 @@ public partial class datum_action_cooldown_spell_pointed : datum_action_cooldown
     {
         if (cast_on == owner)
         {
-            to_chat(owner, span_warning(Dm.text("You cannot cast [] on yourself!", this)));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cannot_cast_on_yourself, this)));
             return FALSE;
         }
 

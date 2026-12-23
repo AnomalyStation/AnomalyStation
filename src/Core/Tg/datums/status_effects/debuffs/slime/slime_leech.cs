@@ -79,7 +79,7 @@ public partial class datum_status_effect_slime_leech : datum_status_effect
         if (owner.stat == DEAD) // our victim died
         {
             if (our_slime.client != null)
-                to_chat(our_slime, span_info("This subject does not have a strong enough life energy anymore..."));
+                to_chat(our_slime, span_info(I18n.T(Tx.this_subject_does_not_have_a_strong)));
 
             if (Dm.truthy(owner._listen_lookup?[COMSIG_SLIME_DRAINED]))
 

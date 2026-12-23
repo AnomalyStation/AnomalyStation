@@ -19,12 +19,12 @@ public partial class datum_round_event_communications_blackout : datum_round_eve
     // tg: code/modules/events/communications_blackout.dm:13
     public override async DmTask announce__proc(object fake = null)
     {
-        object alert = pick("Ionospheric anomalies detected. Temporary telecommunication failure imminent. Please contact you*%fj00)`5vc-BZZT",
-            "Ionospheric anomalies detected. Temporary telecommunication failu*3mga;b4;'1v¬-BZZZT",
-            "Ionospheric anomalies detected. Temporary telec#MCi46:5.;@63-BZZZZT",
-            "Ionospheric anomalies dete'fZ\\kg5_0-BZZZZZT",
-            "Ionospheri:%£ MCayj^j<.3-BZZZZZZT",
-            "#4nd%;f4y6,>£%-BZZZZZZZT");
+        object alert = pick(I18n.T(Tx.ionospheric_anomalies_detected_temporary),
+            I18n.T(Tx.ionospheric_anomalies_detected_temporary_2),
+            I18n.T(Tx.ionospheric_anomalies_detected_temporary_3),
+            I18n.T(Tx.ionospheric_anomalies_detefz_5_0_bzzzzzt),
+            I18n.T(Tx.ionospheri_mcayj_j_3_bzzzzzzt),
+            I18n.T(Tx.n4nd_f4y6_bzzzzzzzt));
 
         foreach (mob_living_silicon_ai A in Dm.each<mob_living_silicon_ai>(GLOB.ai_list)) //AIs are always aware of communication blackouts.
         {

@@ -85,7 +85,7 @@ public partial class obj_machinery_computer_aifixer : obj_machinery_computer
                     to_chat(usr, span_notice(I18n.T(Tx.reconstruction_in_progress_this_will_tak)));
                     playsound(this, Dm.resource("sound/machines/terminal/terminal_prompt_confirm.ogg"), 25, FALSE);
                     restoring = TRUE;
-                    occupier.notify_revival("Your core files are being restored!", source: this);
+                    occupier.notify_revival(I18n.T(Tx.your_core_files_are_being_restored), source: this);
                     dot = TRUE;
                 }
                 break;
@@ -98,7 +98,7 @@ public partial class obj_machinery_computer_aifixer : obj_machinery_computer
     {
         if (!Dm.truthy(await use_energy(active_power_usage, force: TRUE)))
         {
-            await say("Not enough energy. Restoration cancelled.");
+            await say(I18n.T(Tx.not_enough_energy_restoration_cancelled));
             return false;
         }
         float need_mob_update = 0;

@@ -30,3 +30,5 @@ you-have-lost-of-your-funds-a = Вы потеряли { $a1 }% из ваших �
 protocol-crab-17-has-been-activated-a = Протокол CRAB-17 был активирован. Машина для депозитов Космокоин была запущена на станцию!
 # BandaStation: code/game/objects/items/crab17.dm
 the-spacecoin-bubble-has-popped-get-to = Пузырь космофинансовой пирамиды лопнул! Доберитесь до машины для депозитов в { $a1 } и получите деньги до того, как они будут безвозвратно утеряны!
+# machine draft
+crab-17-protocol = Протокол «КРАБ-17»

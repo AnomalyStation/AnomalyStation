@@ -388,7 +388,7 @@ public partial class datum_component_riding : datum_component
             return NONE;
 
         if (other_unbuckle == CANNOT_FORCE_UNBUCKLE)
-            to_chat(unbuckler, span_warning(Dm.text("You can't dismount []'s rider[]!", source, Dm.length(source.buckled_mobs) == 1 ? "" : "s")));
+            to_chat(unbuckler, span_warning(I18n.T(Tx.you_cant_dismount_s_rider, source, Dm.length(source.buckled_mobs) == 1 ? "" : "s")));
         else if (other_unbuckle == CAN_DISARM_UNBUCKLE)
             parent_disarmed(source as mob_living, unbuckler);
 
@@ -411,31 +411,31 @@ public partial class datum_component_riding : datum_component
             {
                 string plural = Dm.length(source.buckled_mobs) == 1 ? "" : "s";
                 source.visible_message(
-                    span_warning(Dm.text("[] shoves [] around, trying to throw off [] rider[]!", disarmer, source, source.p_their(), plural)),
-                    span_warning(Dm.text("[] shoves you around, trying to throw off your rider[]!", disarmer, plural)),
+                    span_warning(I18n.T(Tx.shoves_around_trying_to_throw_off_rider, disarmer, source, source.p_their(), plural)),
+                    span_warning(I18n.T(Tx.shoves_you_around_trying_to_throw_off, disarmer, plural)),
                     vision_distance: COMBAT_MESSAGE_RANGE
                 );
                 if (Dm.truthy(source.is_blind()))
-                    to_chat(source, span_warning(Dm.text("Someone shoves you around, trying to throw off your rider[]!", plural)));
+                    to_chat(source, span_warning(I18n.T(Tx.someone_shoves_you_around_trying_to_thro, plural)));
                 if (!Dm.truthy(disarmer.is_blind()))
                 {
                     if (disarm_chance >= 50)
-                        to_chat(disarmer, span_warning(Dm.text("[] barely holds stable as you shove them around! Keep at it!", source)));
+                        to_chat(disarmer, span_warning(I18n.T(Tx.barely_holds_stable_as_you_shove_them, source)));
                     else if (disarm_chance >= 25)
-                        to_chat(disarmer, span_warning(Dm.text("[] holds stable as you shove them around! Weakening [] stability would help...", source, source.p_their())));
+                        to_chat(disarmer, span_warning(I18n.T(Tx.holds_stable_as_you_shove_them_around, source, source.p_their())));
                     else
-                        to_chat(disarmer, span_warning(Dm.text("[] effortlessly holds stable as you shove them around! You'd need to weaken [] stability...!", source, source.p_their())));
+                        to_chat(disarmer, span_warning(I18n.T(Tx.effortlessly_holds_stable_as_you_shove_t, source, source.p_their())));
                 }
             }
             return;
         }
 
         source.visible_message(
-            span_warning(Dm.text("As [] shoves [] around, [] is thrown from []!", disarmer, source, throwing, parent)),
-            span_warning(Dm.text("As [] shoves you around, [] is thrown from you!", disarmer, throwing))
+            span_warning(I18n.T(Tx.as_shoves_around_is_thrown_from, disarmer, source, throwing, parent)),
+            span_warning(I18n.T(Tx.as_shoves_you_around_is_thrown_from, disarmer, throwing))
         );
         if (Dm.truthy(source.is_blind()))
-            to_chat(source, span_warning(Dm.text("As someone shoves you around, you feel [] get thrown from you!", Dm.length(source.buckled_mobs) == 1 ? "your rider" : "one of your riders")));
+            to_chat(source, span_warning(I18n.T(Tx.as_someone_shoves_you_around_you_feel, Dm.length(source.buckled_mobs) == 1 ? I18n.T(Tx.your_rider) : I18n.T(Tx.one_of_your_riders))));
 
         Waiting.NoSleep(source.unbuckle_mob(throwing, force: TRUE));
         Waiting.NoSleep(throwing.Knockdown(Dm.truthy(throwing.has_status_effect(typeof(datum_status_effect_staggered))) ? SHOVE_KNOCKDOWN_COLLATERAL : SHOVE_KNOCKDOWN_HUMAN));
@@ -453,31 +453,31 @@ public partial class datum_component_riding : datum_component
             {
                 string how = disarm_chance >= 50 ? "barely" : (disarm_chance >= 25 ? "" : "effortlessly");
                 rider.visible_message(
-                    span_warning(Dm.text("[] shoves [] around, trying to throw [] off []!", disarmer, rider, rider.p_them(), parent)),
-                    span_warning(Dm.text("As [] shoves you around, you [] manage to hold on to []!", disarmer, how, parent)),
+                    span_warning(I18n.T(Tx.shoves_around_trying_to_throw_off, disarmer, rider, rider.p_them(), parent)),
+                    span_warning(I18n.T(Tx.as_shoves_you_around_you_manage_to, disarmer, how, parent)),
                     vision_distance: COMBAT_MESSAGE_RANGE
                 );
                 if (Dm.truthy(rider.is_blind()))
-                    to_chat(rider, span_warning(Dm.text("As someone shoves you around, you [] manage to hold on to []!", how, parent)));
+                    to_chat(rider, span_warning(I18n.T(Tx.as_someone_shoves_you_around_you_manage, how, parent)));
                 if (!Dm.truthy(disarmer.is_blind()))
                 {
                     if (disarm_chance >= 50)
-                        to_chat(disarmer, span_warning(Dm.text("[] barely holds on to [] as you shove them around! Keep at it!", rider, parent)));
+                        to_chat(disarmer, span_warning(I18n.T(Tx.barely_holds_on_to_as_you_shove, rider, parent)));
                     else if (disarm_chance >= 25)
-                        to_chat(disarmer, span_warning(Dm.text("[] holds on to [] as you shove them around! Weakening [] [] would help...", rider, parent, rider.p_their(), pick("balance", "grip", "hold"))));
+                        to_chat(disarmer, span_warning(I18n.T(Tx.holds_on_to_as_you_shove_them, rider, parent, rider.p_their(), pick("balance", "grip", "hold"))));
                     else
-                        to_chat(disarmer, span_warning(Dm.text("[] effortlessly holds on to [] as you shove them around! You'd need to weaken [] [] ...!", rider, parent, rider.p_their(), pick("balance", "grip", "hold"))));
+                        to_chat(disarmer, span_warning(I18n.T(Tx.effortlessly_holds_on_to_as_you_shove, rider, parent, rider.p_their(), pick("balance", "grip", "hold"))));
                 }
             }
             return;
         }
 
         rider.visible_message(
-            span_warning(Dm.text("As [] shoves [] around, [] lose[] [] [] and fall[] off []!", disarmer, rider, rider.p_they(), rider.p_s(), rider.p_their(), pick("balance", "grip", "hold"), rider.p_s(), parent)),
-            span_warning(Dm.text("As [] shoves you around, you lose your [] and fall off []!", disarmer, pick("balance", "grip", "hold"), parent))
+            span_warning(I18n.T(Tx.as_shoves_around_lose_and_fall_off, disarmer, rider, rider.p_they(), rider.p_s(), rider.p_their(), pick("balance", "grip", "hold"), rider.p_s(), parent)),
+            span_warning(I18n.T(Tx.as_shoves_you_around_you_lose_your, disarmer, pick("balance", "grip", "hold"), parent))
         );
         if (Dm.truthy(rider.is_blind()))
-            to_chat(rider, span_warning(Dm.text("As someone shoves you around, you lose your [] and fall off []!", pick("balance", "grip", "hold"), parent)));
+            to_chat(rider, span_warning(I18n.T(Tx.as_someone_shoves_you_around_you_lose, pick("balance", "grip", "hold"), parent)));
         atom_movable riding = parent as atom_movable;
         Waiting.NoSleep(riding.unbuckle_mob(rider, force: TRUE));
         if (Dm.truthy(rider.has_status_effect(typeof(datum_status_effect_staggered))))

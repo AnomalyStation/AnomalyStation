@@ -43,7 +43,7 @@ public partial class obj_item_assault_pod : obj_item
     // tg: code/modules/shuttle/mobile_port/variants/assault_pod.dm:34
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object target_area = await tgui_input_list(user, "Area to land", "Landing Zone", GLOB.teleportlocs);
+        object target_area = await tgui_input_list(user, I18n.T(Tx.area_to_land), I18n.T(Tx.landing_zone), GLOB.teleportlocs);
         if (target_area == null)
             return null;
         if (GLOB.teleportlocs[target_area] == null)

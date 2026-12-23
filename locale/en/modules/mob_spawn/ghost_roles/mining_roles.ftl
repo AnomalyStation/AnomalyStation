@@ -4,3 +4,4 @@ drag-the-corpses-of-men-and-beasts = <b>Drag the corpses of men and beasts to yo
 an-ash-walker-egg-is-ready-to = An ash walker egg is ready to hatch in \the { $a1 }.
 ash-walker-egg = ash walker egg
 a-man-sized-yellow-egg-spawned-from = A man-sized yellow egg, spawned from some unfathomable creature. A humanoid silhouette lurks within.
+ash-walker-egg-2 = Ash Walker Egg

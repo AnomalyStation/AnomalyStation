@@ -362,12 +362,12 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
                         float to_dispense = Dm.max(0, Dm.min(Dm.num(amount), holder.maximum_volume - holder.total_volume));
                         if (!Dm.truthy(to_dispense))
                         {
-                            await say("The container is full!");
+                            await say(I18n.T(Tx.the_container_is_full));
                             return null;
                         }
                         if (!Dm.truthy(await cell.use(to_dispense * power_cost)))
                         {
-                            await say("Not enough energy to complete operation!");
+                            await say(I18n.T(Tx.not_enough_energy_to_complete_operation));
                             return null;
                         }
                         beaker.add_hiddenprint(ui.user);
@@ -432,7 +432,7 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
                             continue;
                         if (!Dm.truthy(await cell.use(to_dispense * power_cost)))
                         {
-                            await say("Not enough energy to complete operation!");
+                            await say(I18n.T(Tx.not_enough_energy_to_complete_operation));
                             return null;
                         }
                         beaker.add_hiddenprint(ui.user);
@@ -446,7 +446,7 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
             }
 
             case "clear_recipes":
-                if (Dm.truthy(is_operational) && Dm.eq(await tgui_alert(ui.user, "Clear all recipes?", "Clear?", Dm.list("Yes", "No")), "Yes"))
+                if (Dm.truthy(is_operational) && Dm.eq(await tgui_alert(ui.user, I18n.T(Tx.clear_all_recipes), I18n.T(Tx.clear), Dm.list("Yes", "No")), "Yes"))
                 {
                     saved_recipes = Dm.list();
                     return TRUE;
@@ -465,10 +465,10 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
             {
                 if (!Dm.truthy(is_operational))
                     return null;
-                object name = await tgui_input_text(ui.user, "What do you want to name this recipe?", "Recipe Name", max_length: MAX_NAME_LEN, encode: FALSE);
+                object name = await tgui_input_text(ui.user, I18n.T(Tx.what_do_you_want_to_name_this), I18n.T(Tx.recipe_name), max_length: MAX_NAME_LEN, encode: FALSE);
                 if (!Dm.truthy(await ui.user.can_perform_action(this, ALLOW_SILICON_REACH)))
                     return null;
-                if (Dm.truthy(saved_recipes[name]) && Dm.eq(await tgui_alert(ui.user, Dm.text("\"[]\" already exists, do you want to overwrite it?", name), null, Dm.list("Yes", "No")), "No"))
+                if (Dm.truthy(saved_recipes[name]) && Dm.eq(await tgui_alert(ui.user, I18n.T(Tx.already_exists_do_you_want_to_overwrite, name), null, Dm.list("Yes", "No")), "No"))
                     return null;
                 if (Dm.truthy(name) && recording_recipe != null)
                 {

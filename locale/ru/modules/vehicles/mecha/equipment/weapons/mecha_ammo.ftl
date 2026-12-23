@@ -6,3 +6,5 @@ you-fold-flat = Вы складываете { CASE($a1, "acc") } плашмя.
 there-left = Осталось: { CASE($a3, "nom") } — { $a2 } шт.
 # machine draft
 use-in-hand-to-fold-it-into = Используйте в руке, чтобы сложить в лист железа.
+# machine draft
+empty = пустой{" "}

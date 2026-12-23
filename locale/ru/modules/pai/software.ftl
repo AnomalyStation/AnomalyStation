@@ -36,3 +36,5 @@ not-being-carried-2 = вас никто не несёт!
 no-master-detected = хозяин не обнаружен!
 # machine draft
 master-out-of-range = хозяин вне зоны действия!
+# machine draft
+checking-dna = Проверка ДНК

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_lightning;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,9 +117,9 @@ public partial class mob_living_basic_guardian_lightning : mob_living_basic_guar
     {
         await target.electrocute_act(shock_damage: 0, source: "lightning chain");
         target.visible_message(
-            span_danger(Dm.text("[] was shocked by the lightning chain!", target)),
-            span_userdanger("You are shocked by the lightning chain!"),
-            span_hear("You hear a heavy electrical crack.")
+            span_danger(I18n.T(Tx.was_shocked_by_the_lightning_chain, target)),
+            span_userdanger(I18n.T(Tx.you_are_shocked_by_the_lightning_chain)),
+            span_hear(I18n.T(Tx.you_hear_a_heavy_electrical_crack))
         );
     }
 }

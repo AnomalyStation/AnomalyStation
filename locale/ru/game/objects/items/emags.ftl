@@ -1,5 +1,5 @@
 # BandaStation: code/game/objects/items/cards_ids.dm
-shows-you = { $a1 } показывает: { $a2 } { $a3 }.
+shows-you = { CAPITALIZE($a1) } показывает: { $a2 } { $a3 }.
 # machine draft
 you-show = Вы показываете { CASE($a1, "acc") }.
 # machine draft

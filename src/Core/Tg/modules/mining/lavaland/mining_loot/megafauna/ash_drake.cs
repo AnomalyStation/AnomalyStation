@@ -106,7 +106,7 @@ public partial class obj_item_melee_ghost_sword : obj_item_melee
             I18n.T(Tx.is_raising, user.real_name, user.p_their(), name),
             source: user,
             ignore_key: POLL_IGNORE_SPECTRAL_BLADE,
-            header: "Spectral blade"
+            header: I18n.T(Tx.spectral_blade)
         );
         return null;
     }

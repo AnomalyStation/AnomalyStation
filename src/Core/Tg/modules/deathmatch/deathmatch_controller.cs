@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_deathmatch_deathmatch_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_deathmatch_controller
     public virtual async DmTask create_new_lobby(mob host = null)
     {
         lobbies[host.ckey] = Dm.@new(typeof(datum_deathmatch_lobby), host);
-        deadchat_broadcast(Dm.text(" has opened a new deathmatch lobby. <a href=byond://?src=[];join=1>(Join)</a>", REF(lobbies[host.ckey])), Dm.text("<B>[]</B>", host));
+        deadchat_broadcast(I18n.T(Tx.has_opened_a_new_deathmatch_lobby_join, REF(lobbies[host.ckey])), Dm.text("<B>[]</B>", host));
     }
 
     // tg: code/modules/deathmatch/deathmatch_controller.dm:32

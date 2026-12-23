@@ -261,11 +261,11 @@ public partial class mob_living_basic_drone : mob_living_basic
         if (Dm.truthy(Dm.bitand(dot, EMP_PROTECT_SELF)))
             return dot;
         await Stun(70);
-        to_chat(this, span_danger("<b>ER@%R: MME^RY CO#RU9T!</b> R&$b@0tin)..."));
+        to_chat(this, span_danger(I18n.T(Tx.er_r_mme_ry_co_ru9t_r)));
         if (Dm.num(severity) == 1)
         {
             await adjust_brute_loss(heavy_emp_damage);
-            to_chat(this, span_userdanger("HeAV% DA%^MMA+G TO I/O CIR!%UUT!"));
+            to_chat(this, span_userdanger(I18n.T(Tx.heav_da_mma_g_to_i_o)));
         }
         return dot;
     }
@@ -273,13 +273,13 @@ public partial class mob_living_basic_drone : mob_living_basic
     // tg: code/modules/mob/living/basic/drone/_drone.dm:287
     public virtual void alarm_triggered(datum source = null, object alarm_type = null, area source_area = null)
     {
-        to_chat(this, Dm.text("--- [] alarm detected in []!", alarm_type, source_area.name));
+        to_chat(this, I18n.T(Tx.alarm_detected_in, alarm_type, source_area.name));
     }
 
     // tg: code/modules/mob/living/basic/drone/_drone.dm:291
     public virtual void alarm_cleared(datum source = null, object alarm_type = null, area source_area = null)
     {
-        to_chat(this, Dm.text("--- [] alarm in [] has been cleared.", alarm_type, source_area.name));
+        to_chat(this, I18n.T(Tx.alarm_in_has_been_cleared, alarm_type, source_area.name));
     }
 
     // tg: code/modules/mob/living/basic/drone/_drone.dm:295

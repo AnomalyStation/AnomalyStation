@@ -12,8 +12,9 @@ effect-owner-throws-off-the-stun = %EFFECT_OWNER сбрасывает оглуш
 you-throw-off-the-stun = Вы сбрасываете оглушение!
 # machine draft
 looks-unnaturally-poised = { CAPITALIZE(CASE($a1, "nom")) } выглядит неестественно { GENDER($a1) ->
-         [female] собранной
-         [neuter] собранным
-         [plural] собранными
-        *[male] собранным
-    }.
+        [female] собранной
+        [plural] собранными
+       *[male] собранным
+    }{ $a2 }.
+# machine draft
+and-ready-to-strike-out = {" "}и вот-вот нанесёт удар

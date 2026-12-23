@@ -106,7 +106,7 @@ public partial class GameScene
     }
 
     private void ShowThingsHere()
-        => _thingsView.Show(_things.Layout, _things.Items.Select(e => (e.State.Appearance, string.IsNullOrEmpty(e.State.Name) ? "thing #" + e.Id : e.State.Name)),
+        => _thingsView.Show(_things.Layout, _things.Items.Select(e => (e.State.Appearance, string.IsNullOrEmpty(e.State.Name) ? "thing #" + e.Id : Loc.NameOf(_feed.Replica, e.Id, e.State.Name))),
             _things.AimedIndex, _inventoryMenu);
 
     // The aimed item as a target, for the hover and the prompts: none without one, or while its wheel is open (the wheel's target is hovered then).
@@ -141,7 +141,7 @@ public partial class GameScene
         else if (action == PlayAction.SecondaryClick)
         {
             (float x, float y) = _things.CellCentre(item);
-            OpenItemWheel(thing.Id, true, false, new Vector2(x, y), string.IsNullOrEmpty(thing.State.Name) ? "thing #" + thing.Id : thing.State.Name);
+            OpenItemWheel(thing.Id, true, false, new Vector2(x, y), string.IsNullOrEmpty(thing.State.Name) ? "thing #" + thing.Id : Loc.NameOf(_feed.Replica, thing.Id, thing.State.Name));
             if (App.Instance.Args.Automated)
                 GD.Print($"[anomaly] things here: the wheel of #{thing.Id}: {string.Join(", ", _radialModel.Entries.Select(e => "\"" + e.Label + "\""))}");
         }

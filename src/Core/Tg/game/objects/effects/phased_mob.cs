@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_phased_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class obj_effect_dummy_phased_mob : obj_effect_dummy
             // to try to land in a NOTELEPORT zone after it is created, AKA trying to exploit.
             if (jaunter is mob_living living_cheaterson)
             {
-                to_chat(living_cheaterson, span_userdanger("This area has a heavy universal force occupying it, and you are scattered to the cosmos!"));
+                to_chat(living_cheaterson, span_userdanger(I18n.T(Tx.this_area_has_a_heavy_universal_force)));
                 if (ishuman(living_cheaterson))
                 {
                     shake_camera(living_cheaterson, 20, 1);
@@ -149,12 +150,12 @@ public partial class obj_effect_dummy_phased_mob : obj_effect_dummy
 
         if (Dm.truthy(Dm.bitand(newloc.turf_flags, NOJAUNT)))
         {
-            to_chat(user, span_warning("Some strange aura is blocking the way."));
+            to_chat(user, span_warning(I18n.T(Tx.some_strange_aura_is_blocking_the_way)));
             return null;
         }
         if (Dm.truthy(Dm.bitand(destination_area.area_flags, NOTELEPORT)) || Dm.truthy(SSmapping.level_trait(newloc.z, ZTRAIT_NOPHASE)))
         {
-            to_chat(user, span_danger("Some dull, universal force is blocking the way. Its overwhelmingly oppressive force feels dangerous."));
+            to_chat(user, span_danger(I18n.T(Tx.some_dull_universal_force_is_blocking_th)));
             return null;
         }
 

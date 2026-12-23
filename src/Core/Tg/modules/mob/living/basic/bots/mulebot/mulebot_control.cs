@@ -105,7 +105,7 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
             {
                 object new_dest;
                 if (Dm.truthy(pda))
-                    new_dest = await tgui_input_list(user, "Enter Destination", "Mulebot Settings", GLOB.deliverybeacontags, controller.blackboard[BB_MULEBOT_DESTINATION_BEACON]);
+                    new_dest = await tgui_input_list(user, I18n.T(Tx.enter_destination), I18n.T(Tx.mulebot_settings), GLOB.deliverybeacontags, controller.blackboard[BB_MULEBOT_DESTINATION_BEACON]);
                 else
                     new_dest = @params["value"];
                 if (Dm.truthy(new_dest))
@@ -114,7 +114,7 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
             }
             case "setid":
             {
-                object new_id = await tgui_input_text(user, "Enter ID", "ID Assignment", id, max_length: MAX_NAME_LEN);
+                object new_id = await tgui_input_text(user, I18n.T(Tx.enter_id), I18n.T(Tx.id_assignment), id, max_length: MAX_NAME_LEN);
                 if (Dm.truthy(new_id))
                 {
                     set_id(new_id);
@@ -124,7 +124,7 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
             }
             case "sethome":
             {
-                object new_home = await tgui_input_list(user, "Enter Home", "Mulebot Settings", GLOB.deliverybeacontags, controller.blackboard[BB_MULEBOT_HOME_BEACON]);
+                object new_home = await tgui_input_list(user, I18n.T(Tx.enter_home), I18n.T(Tx.mulebot_settings), GLOB.deliverybeacontags, controller.blackboard[BB_MULEBOT_HOME_BEACON]);
                 if (Dm.truthy(new_home))
                     controller.set_blackboard_key(BB_MULEBOT_HOME_BEACON, new_home);
                 break;

@@ -10,3 +10,6 @@ saved-to-multitool-buffer = saved to multitool buffer
 panel = { $a1 } Panel
 log-silo = Log Silo
 deconstruct = Deconstruct
+silo-err-id-interface-failure-please-con = SILO ERR: ID interface failure. Please contact the Head of Personnel.
+silo-err-you-are-banned-from-using = SILO ERR: You are banned from using this ore silo.
+a-scroll-of-red-text-occludes-your = A scroll of red text occludes your vision: ACCESS ENFORCEMENT _disabled_ for SILICON INTERFACE.

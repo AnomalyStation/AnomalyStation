@@ -24,3 +24,4 @@ you-hear-loud-scraping-noises = You hear loud scraping noises.
 text = \proper { $a1 } { $a2 } { $a3 }
 log-to-link-later-with-air-sensor = Log to link later with air sensor
 repair = Repair
+you-cannot-unwrench-turn-it-off-first = You cannot unwrench { $a1 }, turn it off first!

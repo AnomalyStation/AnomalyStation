@@ -126,26 +126,26 @@ public partial class datum_team_cult : datum_team
         object victory = check_cult_victory();
 
         if (Dm.eq(victory, CULT_NARSIE_KILLED)) // Epic failure, you summoned your god and then someone killed it.
-            Dm.append(ref parts, "<span class='redtext big'>Nar'sie has been killed! The cult will haunt the universe no longer!</span>");
+            Dm.append(ref parts, I18n.T(Tx.narsie_has_been_killed_the_cult_will));
         else if (Dm.truthy(victory))
-            Dm.append(ref parts, "<span class='greentext big'>The cult has succeeded! Nar'Sie has snuffed out another torch in the void!</span>");
+            Dm.append(ref parts, I18n.T(Tx.the_cult_has_succeeded_narsie_has_snuffe));
         else
-            Dm.append(ref parts, "<span class='redtext big'>The staff managed to stop the cult! Dark words and heresy are no match for Nanotrasen's finest!</span>");
+            Dm.append(ref parts, I18n.T(Tx.the_staff_managed_to_stop_the_cult));
 
         if (objectives.len > 0)
         {
-            Dm.append(ref parts, "<b>The cultists' objectives were:</b>");
+            Dm.append(ref parts, I18n.T(Tx.the_cultists_objectives_were));
             int count = 1;
             foreach (datum_objective objective in Dm.each<datum_objective>(objectives))
             {
-                Dm.append(ref parts, Dm.text("<b>Objective #[]</b>: [] []", count, objective.explanation_text, objective.get_roundend_success_suffix()));
+                Dm.append(ref parts, I18n.T(Tx.objective, count, objective.explanation_text, objective.get_roundend_success_suffix()));
                 count++;
             }
         }
 
         if (members.len > 0)
         {
-            Dm.append(ref parts, span_header("The cultists were:"));
+            Dm.append(ref parts, span_header(I18n.T(Tx.the_cultists_were)));
             if (true_cultists != null && true_cultists.len > 0)
                 Dm.append(ref parts, printplayerlist(true_cultists));
             else
@@ -195,7 +195,7 @@ public partial class datum_team_cult : datum_team
             if (Dm.eq(cultist.current.stat, DEAD) || cultist.current.client == null)
                 continue;
 
-            to_chat(cultist.current, span_bold(span_cult_large(Dm.text("[] has marked [] in \\the [] as the cult's top priority, get there immediately!", marker, blood_target, target_area))));
+            to_chat(cultist.current, span_bold(span_cult_large(I18n.T(Tx.has_marked_in_as_the_cults_top, marker, blood_target, target_area))));
             Dm.output_to(cultist.current, sound(Dm.resource(Dm.str(SFX_HALLUCINATION_OVER_HERE)), 0, 1, 75)); // SEND_SOUND
             Dm.combine(cultist.current.client.images, blood_target_image);
             if (cultist.current.hud_used != null)

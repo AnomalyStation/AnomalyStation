@@ -86,7 +86,7 @@ public partial class datum_component_butchering : datum_component
 
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_warning("You don't want to harm other living beings!"));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_want_to_harm_other_living)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -419,7 +419,7 @@ public partial class datum_component_butchering : datum_component
     // tg: code/datums/components/butchering.dm:274
     public virtual async DmTask start_butcher(obj_item source = null, mob_living target = null, mob_living user = null)
     {
-        to_chat(user, span_notice(Dm.text("You begin to butcher []...", target)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_butcher, target)));
         playsound(target.loc, butcher_sound, 50, TRUE, -1);
         if (Dm.truthy(await do_after(user, Dm.num(speed), target)) && Dm.truthy(await target.Adjacent(source)))
             await on_butchering(user, target);
@@ -430,7 +430,7 @@ public partial class datum_component_butchering : datum_component
     {
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, victim)))
         {
-            to_chat(user, span_warning(Dm.text("You're already interacting with []!", victim)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_interacting_with, victim)));
             return;
         }
 
@@ -448,14 +448,14 @@ public partial class datum_component_butchering : datum_component
 
         if (!found_spot)
         {
-            to_chat(user, span_warning(Dm.text("You need a better spot to butcher []!", victim)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_a_better_spot_to_butcher, victim)));
             return;
         }
 
         obj_item_bodypart limb = victim.get_bodypart(deprecise_zone(user.zone_selected) as string) as obj_item_bodypart;
         if (limb == null)
         {
-            to_chat(user, span_warning(Dm.text("[] doesn't have a []!", victim, parse_zone(deprecise_zone(user.zone_selected) as string))));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_a, victim, parse_zone(deprecise_zone(user.zone_selected) as string))));
             return;
         }
 
@@ -515,8 +515,8 @@ public partial class datum_component_butchering : datum_component
         float bonus_chance = Dm.max(0, (final_effectiveness - 100) + Dm.num(bonus_modifier)); //so 125 total effectiveness = 25% extra chance
         if (Dm.truthy(Dm.bitand(target.flags_1, HOLOGRAM_1)))
         {
-            butcher.visible_message(span_notice(Dm.text("[] tries to butcher [], but it vanishes.", butcher, target)),
-                span_notice(Dm.text("You try to butcher [], but it vanishes.", target)));
+            butcher.visible_message(span_notice(I18n.T(Tx.tries_to_butcher_but_it_vanishes, butcher, target)),
+                span_notice(I18n.T(Tx.you_try_to_butcher_but_it_vanishes, target)));
             qdel(target);
             return;
         }
@@ -556,9 +556,9 @@ public partial class datum_component_butchering : datum_component
         if (butcher != null)
         {
             if (Dm.length(failures) > 0)
-                to_chat(butcher, span_warning(Dm.text("You fail to harvest some of the [] from [].", english_list(failures), target)));
+                to_chat(butcher, span_warning(I18n.T(Tx.you_fail_to_harvest_some_of_the, english_list(failures), target)));
             if (Dm.length(bonuses) > 0)
-                to_chat(butcher, span_info(Dm.text("You harvest some extra [] from []!", english_list(bonuses), target)));
+                to_chat(butcher, span_info(I18n.T(Tx.you_harvest_some_extra_from, english_list(bonuses), target)));
         }
 
         foreach (object guaranteed_remains in Dm.each(target.guaranteed_butcher_results))
@@ -609,8 +609,8 @@ public partial class datum_component_butchering : datum_component
         }
 
         if (butcher != null)
-            butcher.visible_message(span_notice(Dm.text("[] butchers [].", butcher, target)),
-                span_notice(Dm.text("You butcher [].", target)));
+            butcher.visible_message(span_notice(I18n.T(Tx.butchers_2, butcher, target)),
+                span_notice(I18n.T(Tx.you_butcher, target)));
         if (butcher_callback != null)
             await butcher_callback.Invoke(butcher, target);
         await target.harvest(butcher as mob_living);

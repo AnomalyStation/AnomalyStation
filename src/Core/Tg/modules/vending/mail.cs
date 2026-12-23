@@ -69,7 +69,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         int count = (int)Dm.length(mail_list);
-        Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_space_for_envelope_inside, count < 100 ? " " : " no more ", count < 100 ? Dm.text("[] ", 100 - count) : "")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_space_for_envelope_inside, count < 100 ? " " : I18n.T(Tx.no_more), count < 100 ? Dm.text("[] ", 100 - count) : "")));
         Dm.append(ref dot, span_notice(I18n.T(Tx.there_envelope_inside, count >= 2 ? "are" : "is", count != 0 ? count : "no")));
         if (Dm.truthy(panel_open))
             Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_rotate_the_output_direction)));

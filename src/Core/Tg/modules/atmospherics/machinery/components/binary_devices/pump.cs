@@ -158,7 +158,7 @@ public partial class obj_machinery_atmospherics_components_binary_pump : obj_mac
         object dot = base.can_unwrench__proc(user);
         if (Dm.truthy(dot) && Dm.truthy(on) && Dm.truthy(is_operational))
         {
-            to_chat(user, span_warning(Dm.text("You cannot unwrench [], turn it off first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_unwrench_turn_it_off_first, this)));
             return FALSE;
         }
         return dot;

@@ -26,3 +26,6 @@ you-swap-out-in-for = You swap out { $a1 } in { $a2 } for { $a3 }.
 you-add-to = You add { $a1 } to { $a2 }.
 you-eject-from = You eject { $a1 } from { $a2 }.
 you-eject-from-onto-the-ground = You eject { $a1 } from { $a2 } onto the ground.
+already-working = Already working!
+no-food-items-found = No food items found!
+warning-attached-container-does-not-have = Warning: Attached container does not have enough free capacity!

@@ -9,3 +9,4 @@ its-too-bright-here-to-use = It's too bright here to use { $a1 }!
 doesnt-seem-to-be-paying-attention = { $a1 } doesn't seem to be paying attention...
 there-arent-enough-people-around-to-use = There aren't enough people around to use { $a1 }!
 luigi-board = luigi board
+spirit-board = Spirit board

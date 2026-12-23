@@ -975,7 +975,7 @@ public partial class datum_controller_subsystem_job : datum_controller_subsystem
         Dm.remove(ref unassigned, player);
         if (!Dm.truthy(run_divide_occupation_pure))
         {
-            to_chat(player, span_infoplain("<b>You have failed to qualify for any job you desired.</b>"));
+            to_chat(player, span_infoplain(I18n.T(Tx.you_have_failed_to_qualify_for_any)));
             player.ready = PLAYER_NOT_READY;
         }
         return null;

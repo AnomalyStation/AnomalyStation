@@ -21,3 +21,4 @@ the-flour-seeps-into-spiking-you-with = The flour seeps into { $a1 }, spiking yo
 the-slimey-starch-seeps-into-painfully-d = The slimey starch seeps into { $a1 }, painfully drying some of it up and absorbing a little blood.
 the-slimey-starch-seeps-into-painfully-d-2 = The slimey starch seeps into { $a1 }, painfully drying it up and absorbing some of the blood.
 the-slimey-starch-seeps-into-spiking-you = The slimey starch seeps into { $a1 }, spiking you with intense pain! That probably wasn't a good idea...
+text = { $a1 } { $a2 }

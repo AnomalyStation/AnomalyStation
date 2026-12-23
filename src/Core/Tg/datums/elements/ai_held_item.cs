@@ -59,7 +59,7 @@ public partial class datum_element_ai_held_item : datum_element
         if (carried_item == null)
             return;
 
-        source.visible_message(span_danger(Dm.text("[] drops [] at []'s feet!", source, carried_item, user)));
+        source.visible_message(span_danger(I18n.T(Tx.drops_at_s_feet, source, carried_item, user)));
         Waiting.NoSleep(carried_item.forceMove(get_turf(user)));
         controller.clear_blackboard_key(BB_SIMPLE_CARRY_ITEM);
     }
@@ -94,7 +94,7 @@ public partial class datum_element_ai_held_item : datum_element
         if (carried_item == null)
             return;
 
-        ol_yeller.visible_message(span_danger(Dm.text("[] drops [] as [] die[].", ol_yeller, carried_item, ol_yeller.p_they(), ol_yeller.p_s())));
+        ol_yeller.visible_message(span_danger(I18n.T(Tx.drops_as_die, ol_yeller, carried_item, ol_yeller.p_they(), ol_yeller.p_s())));
         Waiting.NoSleep(carried_item.forceMove(ol_yeller.drop_location() as atom));
         (ol_yeller.ai_controller as datum_ai_controller).clear_blackboard_key(BB_SIMPLE_CARRY_ITEM);
     }

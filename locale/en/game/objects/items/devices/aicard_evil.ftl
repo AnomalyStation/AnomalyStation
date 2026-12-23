@@ -7,3 +7,4 @@ the-expended-card-incinerates-itself = The expended card incinerates itself.
 error-incompatible-object = Error! Incompatible object!
 you-insert-into-s-compartment-and-it = You insert { $a1 } into { $a2 }'s compartment, and it beeps as it processes the data.
 you-process-and-find-yourself-able-to = You process { $a1 }, and find yourself able to manipulate electronics from up to { $a2 } meters!
+nuclear-operative-modsuit-ai = Nuclear Operative Modsuit AI

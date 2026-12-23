@@ -20,3 +20,4 @@ you-must-open-the-maintenance-panel-firs = You must open the maintenance panel f
 requests-console-2 = requests console
 a-console-intended-to-send-requests-to = A console intended to send requests to different departments on the station.
 announcement = { $a1 } Announcement:
+made-a-station-announcement-from = {" "}made a station announcement from { $a1 }.

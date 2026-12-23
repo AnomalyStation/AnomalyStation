@@ -36,3 +36,25 @@ fades-away = { CAPITALIZE(CASE($a1, "nom")) } исчезает...
 power-increasing-your-is-now-at-power = Сила растёт! Ваш приём </span>{ $a1 }<span class='nicegreen'> теперь на уровне силы { $a2 }!
 # machine draft
 you-clench-your-fists-and-have-a = <b><i>Вы сжимаете кулаки, и на вас накатывают воспоминания о былых знаниях...</i></b>
+# machine draft
+s-grab = захват { CASE($a1, "gen") }
+    .gen = захвата { CASE($a1, "gen") }
+    .dat = захвату { CASE($a1, "gen") }
+    .acc = захват { CASE($a1, "gen") }
+    .ins = захватом { CASE($a1, "gen") }
+    .pre = захвате { CASE($a1, "gen") }
+    .gender = male
+# machine draft
+tornado-sweep = Вихревая подсечка
+# machine draft
+the-plasma-fist = Плазменный кулак
+# machine draft
+apotheosis = Апофеоз
+# machine draft
+tornado-sweep-2 = ТОРНАДО-ПОДСЕЧКА!
+# machine draft
+hyah = ХЬЯ!
+# machine draft
+plasma-fist = ПЛАЗМЕННЫЙ КУЛАК!
+# machine draft
+apotheosis-2 = АПОФЕОЗ!!

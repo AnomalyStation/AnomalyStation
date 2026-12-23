@@ -3,7 +3,7 @@ you-wrestle-with-but-it-wont-fold = Вы боретесь с { CASE($a1, "ins") 
 # machine draft
 there-are-too-many-things-inside-of = Внутри { CASE($a1, "gen") } слишком много вещей, чтобы сложить { CASE($a1, "acc") }!
 # BandaStation: code/game/objects/structures/crates_lockers/closets/bodybag.dm
-folds-up = { $a1 } сворачивает { CASE($a2, "acc") }.
+folds-up = { CAPITALIZE($a1) } сворачивает { CASE($a2, "acc") }.
 # machine draft
 remove = { $a1 ->
          [Paper] Снять бумагу

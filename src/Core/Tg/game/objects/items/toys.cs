@@ -1223,7 +1223,7 @@ public partial class obj_item_toy_figure : obj_item_toy
         if (cooldown <= world.time)
         {
             cooldown = world.time + 50;
-            to_chat(user, span_notice(I18n.T(Tx.says, this, toysay)));
+            to_chat(user, span_notice(I18n.T(Tx.says, this, mob_line(toysay))));
             playsound(user, toysound, 20, TRUE);
         }
         await DmTask.CompletedTask;

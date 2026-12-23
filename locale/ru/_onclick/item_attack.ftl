@@ -36,3 +36,11 @@ someone-hits-you = Кто-то ударяет вас{ $a1 }!
 in-the = {" "}в { CASE($a1, "acc") }
 # machine draft
 text = { $a1 }
+# machine draft
+text-2 = { $a1 }
+    .gen = { CASE($a1, "gen") }
+    .dat = { CASE($a1, "dat") }
+    .acc = { CASE($a1, "acc") }
+    .ins = { CASE($a1, "ins") }
+    .pre = { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

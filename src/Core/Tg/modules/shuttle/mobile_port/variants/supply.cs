@@ -363,7 +363,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
             {
                 var crate = await spawning_order.generate((atom)pick_n_take(empty_turfs)) as obj;
                 if (crate != null)
-                    crate.name = Dm.text("[] - #[]", crate.name, spawning_order.id);
+                    crate.name = I18n.Kept(Tx.crate_order, crate.name, spawning_order.id);
             }
 
             SSblackbox.record_feedback("nested tally", "cargo_imports", 1, Dm.list(Dm.text("[]", spawning_order.pack.get_cost()), Dm.text("[]", spawning_order.pack.name)));

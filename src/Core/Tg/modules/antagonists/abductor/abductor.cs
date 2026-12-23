@@ -299,11 +299,11 @@ public partial class datum_team_abductor_team : datum_team
                 won = false;
         }
         if (won)
-            Dm.append(ref result, Dm.text("<span class='greentext big'>[] team fulfilled its mission!</span>", name));
+            Dm.append(ref result, I18n.T(Tx.team_fulfilled_its_mission, name));
         else
-            Dm.append(ref result, Dm.text("<span class='redtext big'>[] team failed its mission.</span>", name));
+            Dm.append(ref result, I18n.T(Tx.team_failed_its_mission, name));
 
-        Dm.append(ref result, span_header(Dm.text("The abductors of [] were:", name)));
+        Dm.append(ref result, span_header(I18n.T(Tx.the_abductors_of_were, name)));
         foreach (datum_mind abductor_mind in Dm.each<datum_mind>(members))
             Dm.append(ref result, printplayer(abductor_mind));
         Dm.append(ref result, printobjectives(objectives));
@@ -319,7 +319,7 @@ public partial class datum_objective_experiment : datum_objective
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        explanation_text = Dm.text("Experiment on [] humans.", target_amount);
+        explanation_text = I18n.Kept(Tx.experiment_on_humans, target_amount);
     }
 
     // tg: code/modules/antagonists/abductor/abductor.dm:251

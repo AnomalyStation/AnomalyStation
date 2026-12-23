@@ -176,7 +176,7 @@ public partial class obj_item_clothing_mask_gas_sechailer : obj_item_clothing_ma
             return null;
         hailer_cooldown = Dm.num(world.time) + PHRASE_COOLDOWN; // COOLDOWN_START, inline
         datum_hailer_phrase the_phrase = Dm.@new(phrase) as datum_hailer_phrase; // initial(phrase.phrase_text): the phrase's vars
-        user.audible_message(Dm.text("[]'s Compli-o-Nator: <font color='red' size='4'><b>[]</b></font>", user, the_phrase.phrase_text));
+        user.audible_message(I18n.T(Tx.s_compli_o_nator, user, the_phrase.phrase_text));
         playsound(this, Dm.resource(Dm.text("sound/runtime/complionator/[].ogg", the_phrase.phrase_sound)), 100, FALSE, 4);
         qdel(the_phrase);
         return TRUE;
@@ -198,7 +198,7 @@ public partial class obj_item_clothing_mask_whistle : obj_item_clothing_mask
         if (whistle_cooldown > Dm.num(world.time)) // COOLDOWN_FINISHED, inline
             return null;
         whistle_cooldown = Dm.num(world.time) + 10 * SECONDS; // COOLDOWN_START, inline
-        user.audible_message("<font color='red' size='5'><b>HALT!</b></font>");
+        user.audible_message(I18n.T(Tx.halt));
         playsound(this, Dm.resource("sound/items/whistle/whistle.ogg"), 50, FALSE, 4);
         return null;
     }

@@ -20,3 +20,5 @@ deconstruct = Разобрать
 insert-item = Вставить предмет
 # machine draft
 transfer-contents = Переложить содержимое
+# machine draft
+you-hear-splitting-wood = Вы слышите треск раскалываемого дерева.

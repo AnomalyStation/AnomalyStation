@@ -113,7 +113,7 @@ public partial class datum_component_spirit_holding : datum_component
             checked_target: thing as atom_movable,
             ignore_category: POLL_IGNORE_POSSESSED_BLADE,
             alert_pic: thing,
-            role_name_text: "possessed blade",
+            role_name_text: I18n.T(Tx.possessed_blade),
             chat_text_border_icon: thing) as mob;
         await affix_spirit(user, chosen_one as mob_dead_observer);
     }

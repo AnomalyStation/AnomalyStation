@@ -51,7 +51,7 @@ public partial class datum_martial_art_psychotic_brawling : datum_martial_art
                 atk_verb = "cried looking at";
                 break;
             case 3:
-                if (Dm.truthy(await defender.check_block(attacker, 0, Dm.text("[]'s grab", attacker), UNARMED_ATTACK)))
+                if (Dm.truthy(await defender.check_block(attacker, 0, I18n.T(Tx.s_grab, attacker), UNARMED_ATTACK)))
                     return MARTIAL_ATTACK_FAIL;
                 if (Dm.eq(attacker.body_position, LYING_DOWN))
                     return MARTIAL_ATTACK_INVALID;
@@ -91,7 +91,7 @@ public partial class datum_martial_art_psychotic_brawling : datum_martial_art
             {
                 atk_verb = "headbutt";
                 float defender_damage = rand(5, 10);
-                if (Dm.truthy(await defender.check_block(attacker, defender_damage, Dm.text("[]'s []", attacker, atk_verb), UNARMED_ATTACK)))
+                if (Dm.truthy(await defender.check_block(attacker, defender_damage, I18n.T(Tx.s_2, attacker, atk_verb), UNARMED_ATTACK)))
                     return MARTIAL_ATTACK_FAIL;
 
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);
@@ -121,7 +121,7 @@ public partial class datum_martial_art_psychotic_brawling : datum_martial_art
             case 6:
             {
                 atk_verb = Dm.str(pick("kick", "hit", "slam"));
-                if (Dm.truthy(await defender.check_block(attacker, 0, Dm.text("[]'s []", attacker, atk_verb), UNARMED_ATTACK)))
+                if (Dm.truthy(await defender.check_block(attacker, 0, I18n.T(Tx.s_2, attacker, atk_verb), UNARMED_ATTACK)))
                     return MARTIAL_ATTACK_FAIL;
 
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);

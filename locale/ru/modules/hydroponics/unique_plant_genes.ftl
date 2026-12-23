@@ -60,3 +60,9 @@ the-have-already-been-harvested-for-sap = Сок из { CASE($a1, "gen") } уж�
 carefully-slices-open-a-pod-extracting-a = { CAPITALIZE(CASE($a1, "nom")) } осторожно вскрывает стручок { CASE($a2, "gen") }, добывая сок.
 # machine draft
 you-carefully-slice-the-s-pod-collecting = Вы аккуратно надрезаете стручок растения { $a1 }, собирая душистый, манящий сок.
+# machine draft
+smacks-with-flower-power = <font color='green'>{ CAPITALIZE(CASE($a1, "nom")) } шлёпает { CASE($a2, "acc") } { CASE($a4, "ins") }! <font color='orange'><b>СИЛА ЦВЕТОВ!</b></font></font>
+# machine draft
+smacks-you-with-flower-power = <font color='green'>{ CAPITALIZE(CASE($a1, "nom")) } шлёпает вас { CASE($a2, "ins") }!<font color='orange'><b>СИЛА ЦВЕТОВ!</b></font></font>
+# machine draft
+your-s-flower-power-strikes = <font color='green'><font color='orange'><b>СИЛА ЦВЕТОВ</b></font> вашего растения «{ $a1 }» поражает { CASE($a2, "acc") }!</font>

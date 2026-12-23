@@ -946,7 +946,7 @@ public partial class obj_structure_closet : obj_structure
             if (num_choices == 1)
                 choice = ((DmList)access_choices)[1];
             else
-                choice = await tgui_input_list(user, "Set Access Type", "Access Type", (DmList)access_choices);
+                choice = await tgui_input_list(user, I18n.T(Tx.set_access_type), I18n.T(Tx.access_type), (DmList)access_choices);
             if (choice == null)
                 return ITEM_INTERACT_BLOCKING;
 
@@ -1255,8 +1255,8 @@ public partial class obj_structure_closet : obj_structure
         turf T = get_turf(this);
         // tg: code/game/objects/structures/crates_lockers/closets.dm:1001
         add_fingerprint(user);
-        user.visible_message(span_warning(I18n.T(Tx.stuff_into, user, Dm.truthy(actuallyismob) ? "tries to " : "", O, this)),
-            span_warning(I18n.T(Tx.you_stuff_into, Dm.truthy(actuallyismob) ? "try to " : "", O, this)),
+        user.visible_message(span_warning(I18n.T(Tx.stuff_into, user, Dm.truthy(actuallyismob) ? I18n.T(Tx.tries_to) : "", O, this)),
+            span_warning(I18n.T(Tx.you_stuff_into, Dm.truthy(actuallyismob) ? I18n.T(Tx.try_to) : "", O, this)),
             span_hear(I18n.T(Tx.you_hear_clanging)));
         if (Dm.truthy(actuallyismob))
         {

@@ -39,7 +39,7 @@ arcane-and-forbidden-knowledge-floods-yo = Тайные и запретные з
 # machine draft
 the-mansus-has-modified-your-targets-go = Мансус изменил ваши цели. Найдите их!
 # machine draft
-the = { $a1 }, { $a2 ->
+the = { CAPITALIZE($a1) }, { $a2 ->
          [human] человек
         *[other] { $a2 }
     }.
@@ -64,3 +64,19 @@ sacrifice-at-least-crewmembers = { $a1 ->
     }
 # machine draft
 research-at-least-knowledge-from-the-man = Получите от Мансуса не менее { $a1 } знаний. Изначально изучено: { $a2 }.
+# machine draft
+objective = <b>Задача #{ $a1 }</b>: { $a2 } { $a3 }
+# machine draft
+sacrifices-made = <b>Принесено жертв:</b> { $a1 }
+# machine draft
+the-heretics-sacrifice-targets-were = Целями еретика для жертвоприношения были: { $a1 }.
+# machine draft
+ascension-forsaken = Вознесение отвергнуто
+# machine draft
+the-heretic-ascended = ЕРЕТИК ВОЗНЁССЯ!
+# machine draft
+the-heretic-was-successful-but-did-not = Еретик преуспел, но не вознёсся!
+# machine draft
+the-heretic-has-failed = Еретик потерпел неудачу.
+# machine draft
+knowledge-researched = <b>Изученные знания:</b>{" "}

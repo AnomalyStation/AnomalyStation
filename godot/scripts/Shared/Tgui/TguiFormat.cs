@@ -151,17 +151,11 @@ public static class TguiFormat
         return hours.ToString("00", CultureInfo.InvariantCulture) + ":" + minutes.ToString("00", CultureInfo.InvariantCulture) + ":" + seconds.ToString("00", CultureInfo.InvariantCulture);
     }
 
-    /// <summary>tgui-core's <c>createSearch(searchText, stringifier)</c>: matches when the item's text contains the search, case-insensitively (an empty search matches all).</summary>
+    /// <summary>tgui-core's <c>createSearch(searchText, stringifier)</c>: matches when the item's text, in English or as it is shown in the interface language, contains the search, case-insensitively (an empty search matches all).</summary>
     public static Func<T, bool> CreateSearch<T>(string searchText, Func<T, string> stringifier)
     {
-        string preparedSearch = (searchText ?? "").ToLowerInvariant().Trim();
-        return item =>
-        {
-            if (preparedSearch.Length == 0)
-                return true;
-            string text = stringifier(item);
-            return text != null && text.ToLowerInvariant().Trim().Contains(preparedSearch, StringComparison.Ordinal);
-        };
+        string preparedSearch = (searchText ?? "").Trim();
+        return item => preparedSearch.Length == 0 || Loc.Matches(preparedSearch, stringifier(item));
     }
 
     /// <summary>JavaScript's <c>String.prototype.localeCompare</c> for the interfaces' sorts (invariant, case-insensitive first).</summary>

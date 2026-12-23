@@ -196,7 +196,7 @@ public partial class datum_gateway_destination_gateway_home : datum_gateway_dest
             {
                 if (Dm.truthy(check_exile_implant(L)))
                 {
-                    Waiting.Detach(target_gateway.say(Dm.text("Rejecting []: Exile implant detected in contained lifeform.", AM)));
+                    Waiting.Detach(target_gateway.say(I18n.T(Tx.rejecting_exile_implant_detected_in_cont, AM)));
                     return FALSE;
                 }
             }
@@ -207,7 +207,7 @@ public partial class datum_gateway_destination_gateway_home : datum_gateway_dest
             {
                 if (Dm.truthy(check_exile_implant(L)))
                 {
-                    Waiting.Detach(target_gateway.say(Dm.text("Rejecting []: Exile implant detected in close proximity lifeform.", AM)));
+                    Waiting.Detach(target_gateway.say(I18n.T(Tx.rejecting_exile_implant_detected_in_clos, AM)));
                     return FALSE;
                 }
             }
@@ -480,7 +480,7 @@ public partial class obj_machinery_gateway : obj_machinery
         else
         {
             playsound(this, Dm.resource("sound/machines/gateway/gateway_calibrated.ogg"), 80, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-            to_chat(user, Dm.text("[]: \\black This gate's systems have been fine tuned. Travel to this gate will now be on target.", span_boldnotice(I18n.T(Tx.recalibration_successful))));
+            to_chat(user, I18n.T(Tx.this_gates_systems_have_been_fine_tuned, span_boldnotice(I18n.T(Tx.recalibration_successful))));
             calibrated = TRUE;
         }
         return TRUE;

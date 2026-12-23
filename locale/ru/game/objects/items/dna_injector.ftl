@@ -26,3 +26,5 @@ injects-you-with-the-syringe-with = { CAPITALIZE(CASE($a1, "nom")) } вводи�
 you-inject-yourself-with = Вы делаете себе укол { CASE($a1, "gen") }.
 # machine draft
 it-appears-that-does-not-have-compatible = Похоже, у { CASE($a1, "gen") } несовместимая ДНК.
+# machine draft
+this-one-is-used-up = Этот уже использован.

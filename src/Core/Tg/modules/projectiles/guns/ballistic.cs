@@ -837,7 +837,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         if (Dm.truthy(bolt_locked))
             Dm.append(ref dot, I18n.T(Tx.the_is_locked_back_and_needs_to, bolt_wording));
         if (suppressor != null)
-            Dm.append(ref dot, I18n.T(Tx.it_has_a_suppressor, Dm.truthy(can_unsuppress) ? "attached that can be removed with <b>alt+click</b>." : "that is integral or can't otherwise be removed."));
+            Dm.append(ref dot, I18n.T(Tx.it_has_a_suppressor, Dm.truthy(can_unsuppress) ? I18n.T(Tx.attached_that_can_be_removed_with_alt) : I18n.T(Tx.that_is_integral_or_cant_otherwise_be)));
         if (Dm.truthy(can_misfire))
         {
             Dm.append(ref dot, span_danger(I18n.T(Tx.you_get_the_feeling_this_might_explode)));

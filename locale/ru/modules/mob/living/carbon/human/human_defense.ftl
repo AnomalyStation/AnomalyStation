@@ -112,3 +112,13 @@ you = Вы { $a1 ->
         [smash] крушите
        *[other] мутузите
     } { CASE($a2, "acc") }!
+# machine draft
+the-ing = сокрушительный удар
+    .gen = сокрушительного удара
+    .dat = сокрушительному удару
+    .acc = сокрушительный удар
+    .ins = сокрушительным ударом
+    .pre = сокрушительном ударе
+    .gender = male
+# machine draft
+you-hear-shuffling-and-a-muffled-groan = Вы слышите шарканье и приглушенный стон!

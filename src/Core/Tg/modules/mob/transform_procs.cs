@@ -234,7 +234,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         to_chat(this, I18n.T(Tx.you_are_job_banned_from_cyborg_appeal));
         ghostize(FALSE);
 
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, span_notice(name)), check_jobban: JOB_CYBORG, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: "cyborg") as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_play_as, span_notice(name)), check_jobban: JOB_CYBORG, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: I18n.T(Tx.cyborg)) as mob;
         if (chosen_one != null)
         {
             message_admins(Dm.text("[] has taken control of ([]) to replace a jobbanned player.", key_name_admin(chosen_one), key_name_admin(this)));

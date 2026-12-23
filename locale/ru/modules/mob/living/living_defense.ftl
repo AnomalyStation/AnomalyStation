@@ -115,9 +115,21 @@ you-2 = Вы { WORD($a1) } { CASE($a2, "acc") }!
 # BandaStation: code/modules/mob/living/living_defense.dm
 you-dont-want-to-hurt-anyone = Вы не хотите никому причинить вред!
 # machine draft
-s = атаку { CASE($a1, "gen") }
-# BandaStation: code/modules/mob/living/living_defense.dm
-s-bite = укус { CAPITALIZE(CASE($a1, "gen")) }
+s = атака { CASE($a1, "gen") }
+    .gen = атаки { CASE($a1, "gen") }
+    .dat = атаке { CASE($a1, "gen") }
+    .acc = атаку { CASE($a1, "gen") }
+    .ins = атакой { CASE($a1, "gen") }
+    .pre = атаке { CASE($a1, "gen") }
+    .gender = female
+# machine draft
+s-bite = укус { CASE($a1, "gen") }
+    .gen = укуса { CASE($a1, "gen") }
+    .dat = укусу { CASE($a1, "gen") }
+    .acc = укус { CASE($a1, "gen") }
+    .ins = укусом { CASE($a1, "gen") }
+    .pre = укусе { CASE($a1, "gen") }
+    .gender = male
 # BandaStation: code/modules/mob/living/carbon/alien/alien_defense.dm
 bites = { CAPITALIZE(CASE($a1, "nom")) } кусает { CASE($a2, "acc") }!
 # BandaStation: code/modules/mob/living/carbon/alien/alien_defense.dm
@@ -140,10 +152,22 @@ rubs-its-head-against = { CAPITALIZE(CASE($a1, "nom")) } трется голов
 rubs-its-head-against-you = { CAPITALIZE(CASE($a1, "nom")) } трется головой об вас.
 # BandaStation: code/modules/mob/living/living_defense.dm
 you-rub-your-head-against = Вы третесь головой об { CASE($a1, "acc") }.
-# BandaStation: code/modules/mob/living/living_defense.dm
-s-tackle = попытку уронить от { CAPITALIZE(CASE($a1, "gen")) }
-# BandaStation: code/modules/mob/living/living_defense.dm
-s-slash = разрезающий удар от { CAPITALIZE(CASE($a1, "gen")) }
+# machine draft
+s-tackle = рывок { CASE($a1, "gen") }
+    .gen = рывка { CASE($a1, "gen") }
+    .dat = рывку { CASE($a1, "gen") }
+    .acc = рывок { CASE($a1, "gen") }
+    .ins = рывком { CASE($a1, "gen") }
+    .pre = рывке { CASE($a1, "gen") }
+    .gender = male
+# machine draft
+s-slash = удар { CASE($a1, "gen") }
+    .gen = удара { CASE($a1, "gen") }
+    .dat = удару { CASE($a1, "gen") }
+    .acc = удар { CASE($a1, "gen") }
+    .ins = ударом { CASE($a1, "gen") }
+    .pre = ударе { CASE($a1, "gen") }
+    .gender = male
 # BandaStation: code/modules/mob/living/living_defense.dm
 caresses-with-its-scythe-like-arm = { CAPITALIZE(CASE($a1, "nom")) } поглаживает { CASE($a2, "acc") } своей косоподобной рукой.
 # BandaStation: code/modules/mob/living/living_defense.dm
@@ -154,3 +178,21 @@ you-caress-with-your-scythe-like-arm = Вы поглаживаете { CASE($a1,
 you-dont-want-to-hurt = Вы не хотите причинить вред { CASE($a1, "dat") }!
 # machine draft
 text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!
+# machine draft
+s-grab = захват { CASE($a1, "gen") }
+    .gen = захвата { CASE($a1, "gen") }
+    .dat = захвату { CASE($a1, "gen") }
+    .acc = захват { CASE($a1, "gen") }
+    .ins = захватом { CASE($a1, "gen") }
+    .pre = захвате { CASE($a1, "gen") }
+    .gender = male
+# machine draft
+text-2 = { $a1 }
+    .gen = { CASE($a1, "gen") }
+    .dat = { CASE($a1, "dat") }
+    .acc = { CASE($a1, "acc") }
+    .ins = { CASE($a1, "ins") }
+    .pre = { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
+# machine draft
+you-cant-bite-with-your-mouth-covered = Вы не можете кусаться с закрытым ртом!

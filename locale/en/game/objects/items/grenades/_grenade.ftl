@@ -11,3 +11,5 @@ you-prime = You prime { $a1 }! { $a2 }!
 you-modify-the-time-delay-its-set = You modify the time delay. It's set to be instantaneous.
 you-modify-the-time-delay-its-set-2 = You modify the time delay. It's set for { $a1 }.
 hits-s-setting-it-off-what-a = { $a1 } hits { $a2 }'s { $a3 }, setting it off! What a shot!
+please-enter-a-new-detonation-time = Please enter a new detonation time
+detonation-timer = Detonation Timer

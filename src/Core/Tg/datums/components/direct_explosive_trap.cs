@@ -80,7 +80,7 @@ public partial class datum_component_direct_explosive_trap : datum_component
     public virtual void bomb_expired()
     {
         if (saboteur != null)
-            to_chat(saboteur, span_bolddanger("Failure! Your trap didn't catch anyone this time..."));
+            to_chat(saboteur, span_bolddanger(I18n.T(Tx.failure_your_trap_didnt_catch_anyone_thi)));
         qdel(this);
     }
 
@@ -102,9 +102,9 @@ public partial class datum_component_direct_explosive_trap : datum_component
         mob_living living_victim = (mob_living)victim;
         if (explosive_checks != null && !Dm.truthy(Waiting.NoSleep(explosive_checks.Invoke(living_victim))))
             return;
-        to_chat(living_victim, span_bolddanger(Dm.text("[] was boobytrapped!", source)));
+        to_chat(living_victim, span_bolddanger(I18n.T(Tx.was_boobytrapped, source)));
         if (saboteur != null)
-            to_chat(saboteur, span_bolddanger(Dm.text("Success! Your trap on [] caught []!", source, living_victim.name)));
+            to_chat(saboteur, span_bolddanger(I18n.T(Tx.success_your_trap_on_caught, source, living_victim.name)));
         atom parent_atom = (atom)parent;
         message_admins(Dm.text("Direct EX_ACT explosion with severity [] on []. Caused by direct_explosive_trap on: []. Set by: [].", explosive_force, ADMIN_LOOKUPFLW(victim), ADMIN_VERBOSEJMP(parent_atom), key_name(saboteur)));
         log_game(Dm.text("Direct EX_ACT explosion with severity [] on []. Caused by direct_explosive_trap on: [] at []. Set by: [].", explosive_force, key_name(victim), parent_atom.name, AREACOORD(parent_atom), key_name(saboteur)));

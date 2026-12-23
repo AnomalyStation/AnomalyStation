@@ -75,7 +75,7 @@ public partial class obj_item_fish_starfish : obj_item_fish
     {
         user.visible_message(span_suicide(I18n.T(Tx.swallows_and_looks_upwards, user, this)));
         if (prob(20))
-            await user.say("I must go. My people need me.", forced: "starfish suicide");
+            await user.say(I18n.T(Tx.i_must_go_my_people_need_me), forced: "starfish suicide");
         _addtimer(Dm.@new<datum_callback>(this, nameof(ascension), user), 1 * SECONDS, file: "code/modules/fishing/fish/types/air_space.dm", line: 118);
         return MANUAL_SUICIDE;
     }

@@ -8,3 +8,5 @@ access-analysis-module-shorted = access analysis module shorted
 there-seems-to-be-a-firewall-preventing = There seems to be a firewall preventing you from accessing this device!
 safeties = safeties { $a1 }
 text = { $a1 }
+shooting-borgs = Shooting Borgs
+not-shooting-borgs = Not Shooting Borgs

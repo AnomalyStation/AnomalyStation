@@ -12,3 +12,7 @@ message-sent-to = Сообщение отправлено { CASE($a1, "dat") }: 
 message-from-to = Сообщение от { CASE($a1, "gen") } для { CASE($a2, "gen") } — «{ $a3 }»
 # machine draft
 downloading-logs = загрузка логов
+# machine draft
+send-message = Отправить сообщение
+# machine draft
+message-to-be-sent-to-remote-cyborg = Сообщение для удалённого киборга

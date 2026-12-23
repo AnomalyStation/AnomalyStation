@@ -81,3 +81,7 @@ a-feeling-of-cold-splashes-on-as = { $a1 ->
     } обдаёт холодом — ваш лоб отражает магию, проникающую в разум!
 # machine draft
 text-2 = <b>{ CAPITALIZE(CASE($a1, "nom")) }</b> { $a2 }
+# machine draft
+you-can-almost-hear-something = <I>... Вы почти что-то слышите ...</I>
+# machine draft
+respawn = Возродиться

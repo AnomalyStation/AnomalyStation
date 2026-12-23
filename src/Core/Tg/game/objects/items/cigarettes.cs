@@ -56,7 +56,7 @@ public partial class obj_item_match : obj_item
         else if (Dm.truthy(broken))
             name = I18n.Kept(Tx.broken, Dm.initial(this, (obj_item_match p) => p.name));
         else
-            name = Dm.text("[]", Dm.initial(this, (obj_item_match p) => p.name));
+            name = Dm.initial(this, (obj_item_match p) => p.name);
         return dot;
     }
 

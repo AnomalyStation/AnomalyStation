@@ -16,3 +16,4 @@ the-liquid-fails-to-properly-stick-on-2 = The liquid fails to properly stick on 
 a-rubbery-liquid-partially-mends-it-seem = A rubbery liquid partially mends { $a1 }... It seems more is required to fully unhusk!
 your-body-is-trying-to-give-up = Your body is trying to give up, but your heart is still beating!
 you-feel-something-rupturing-inside-your = You feel something rupturing inside your chest!
+who-will-win = Who Will Win?

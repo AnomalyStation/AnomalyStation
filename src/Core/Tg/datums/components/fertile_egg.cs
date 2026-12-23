@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fertile_egg;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_component_fertile_egg : datum_component
         current_growth = Dm.num(current_growth) + rand(Dm.num(minimum_growth_rate), Dm.num(maximum_growth_rate)) * Dm.num(seconds_per_tick);
         if (Dm.num(current_growth) < Dm.num(total_growth_required))
             return null;
-        parent_atom.visible_message(span_notice(Dm.text("[] hatches with a quiet cracking sound.", parent)));
+        parent_atom.visible_message(span_notice(I18n.T(Tx.hatches_with_a_quiet_cracking_sound, parent)));
         Dm.@new(embryo_type, get_turf(parent_atom));
         if (post_hatch != null)
             Waiting.NoSleep(post_hatch.Invoke(embryo_type));

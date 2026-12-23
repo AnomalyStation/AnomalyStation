@@ -14,3 +14,4 @@ violates-your-face = { $a1 } violates your face!
 curls-up-into-a-ball = { $a1 } curls up into a ball!
 is-latched-on-too-tight-get-help = { $a1 } is latched on too tight! Get help or wait for it to let go!
 theres-something-moving-inside-of = There's something moving inside of \the { $a1 }!
+aaaa = AAAA!!

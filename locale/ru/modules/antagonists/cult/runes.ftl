@@ -188,3 +188,59 @@ dark-spirit-of = тёмный дух { $a1 }
     .ins = тёмным духом { $a1 }
     .pre = тёмном духе { $a1 }
     .gender = male
+# machine draft
+you-son-of-a-bitch-im-in = Ах ты сукин сын! Я внутри.
+# machine draft
+writhes-in-pain = { CAPITALIZE(CASE($a1, "nom")) } корчится от боли, { $a2 }!
+# machine draft
+even-as-wounds-heal-and-close = пока раны затягиваются
+# machine draft
+as-the-markings-below-glow-a-bloody = а метки под { GENDER($a1) ->
+        [female] ней
+        [plural] ними
+       *[other] ним
+    } вспыхивают кроваво-красным
+# machine draft
+aaaaaaaaaaaaaa = <i>ААААААААААААААА-</i>
+# machine draft
+rune-to-teleport-to = Руна, к которой телепортироваться
+# machine draft
+teleportation-target = Цель телепортации
+# machine draft
+you-hear-a-sharp-crack = <i>Вы слышите резкий треск.</i>
+# machine draft
+you = { $a1 }.
+# machine draft
+r-vision-blurs-and-you-suddenly-appear = Ваше зрение затуманивается, и вы внезапно оказываетесь в другом месте
+# machine draft
+send-everything-above-the-rune-away = {" "}Вы отправляете прочь всё, что находится над руной
+# machine draft
+r-vision-blurs-briefly-but-nothing-happe = Ваше зрение ненадолго затуманивается, но ничего не происходит
+# machine draft
+try-send-everything-above-the-rune-away = {" "}Вы пытаетесь отправить прочь всё, что находится над руной, но телепортация не удаётся
+# machine draft
+you-hear-a-boom = <i>Вы слышите грохот.</i>
+# machine draft
+cultist-to-revive = Культист для воскрешения
+# machine draft
+revive-cultist = Воскрешение культиста
+# machine draft
+do-you-want-to-play-as-an = Хотите сыграть за персонажа { $a1 } ({ $a2 })?
+# machine draft
+inactive-blood-cultist = неактивный культист крови
+# machine draft
+inactive-cultist = неактивный культист
+# machine draft
+your-physical-form-has-been-taken-over = Ваше физическое тело заняла другая душа из-за вашего бездействия! Напишите в ahelp, если хотите вернуть своё тело.
+# machine draft
+who-do-you-wish-to-call-to = Кого вы хотите призвать к { CASE($a1, "dat") }?
+# machine draft
+followers-of-the-geometer = Последователи Геометра
+# machine draft
+you-tear-open-a-connection-to-the = Вы разрываете проход в мир духов...
+# machine draft
+spirit-realm = Мир духов
+# machine draft
+manifest-rune-invoked-in = Руна проявления активирована в зоне «{ $a1 }».
+# machine draft
+manifest-rune = Руна проявления

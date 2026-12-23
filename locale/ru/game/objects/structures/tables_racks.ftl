@@ -7,7 +7,7 @@ flipping-table = переворачиваем стол...
 # BandaStation: code/game/objects/structures/tables_racks.dm
 flipping-table-upright = поднимаем стол...
 # BandaStation: code/game/objects/structures/tables_racks.dm
-empties-on = { $a1 } опустошает { CASE($a2, "acc") } на { CASE($a3, "acc") }.
+empties-on = { CAPITALIZE($a1) } опустошает { CASE($a2, "acc") } на { CASE($a3, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-start-disassembling = Вы начинаете разбирать { CASE($a1, "acc") }...
 # BandaStation: code/game/objects/structures/tables_racks.dm
@@ -17,7 +17,7 @@ you-already-have-docked = Вы уже пристыковали { CASE($a1, "acc"
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-cant-collect-with-that-much-on = Нельзя собрать { CASE($a1, "acc") } с грузом сверху!
 # BandaStation: code/game/objects/structures/tables_racks.dm
-collects = { $a1 } собирает { CASE($a2, "acc") }.
+collects = { CAPITALIZE($a1) } собирает { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-collect = Вы собираете { CASE($a1, "acc") }.
 # machine draft
@@ -27,7 +27,7 @@ amalgamation = сплав
 # BandaStation: code/game/objects/structures/tables_racks.dm
 piece = кусок
 # BandaStation: code/game/objects/structures/tables_racks.dm
-breaks = { $a1 } разбивается!
+breaks = { CAPITALIZE($a1) } разбивается!
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-hear-breaking-glass = Вы слышите звук разбивающегося стекла.
 # BandaStation: code/game/objects/structures/tables_racks.dm
@@ -43,21 +43,21 @@ you-start-weakening-the-reinforced-table = Вы начинаете ослабл�
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-weaken-the-table = Вы ослабляете стол.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-lays-down-on = { $a1 } ложится на { CASE($a2, "acc") }.
+lays-down-on = { CAPITALIZE($a1) } ложится на { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-lay-down-on = Вы ложитесь на { CASE($a1, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-lays-down-on-2 = { $a1 } кладёт { CASE($a2, "acc") } на { CASE($a3, "acc") }.
+lays-down-on-2 = { CAPITALIZE($a1) } кладёт { CASE($a2, "acc") } на { CASE($a3, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-lays-you-down-on = { $a1 } кладёт вас на { CASE($a2, "acc") }.
+lays-you-down-on = { CAPITALIZE($a1) } кладёт вас на { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-gets-up-from = { $a1 } встаёт с { CASE($a2, "gen") }.
+gets-up-from = { CAPITALIZE($a1) } встаёт с { CASE($a2, "gen") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-get-up-from = Вы встаёте с { CASE($a1, "gen") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-pulls-up-from = { $a1 } отстёгивает { CASE($a2, "acc") } с { CASE($a3, "gen") }.
+pulls-up-from = { CAPITALIZE($a1) } отстёгивает { CASE($a2, "acc") } с { CASE($a3, "gen") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-pulls-you-up-from = { $a1 } отстёгивает вас с { CASE($a2, "gen") }.
+pulls-you-up-from = { CAPITALIZE($a1) } отстёгивает вас с { CASE($a2, "gen") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 mask-already-attached = маска уже прикреплена!
 # BandaStation: code/game/objects/structures/tables_racks.dm
@@ -111,7 +111,7 @@ no-internals-connector = нет маски для подключения!
 # BandaStation: code/game/objects/structures/tables_racks.dm
 no-tank-attached = баллон не прикреплён!
 # BandaStation: code/game/objects/structures/tables_racks.dm
-begins-connecting-s-to-s = { $a1 } начинает подключать { CASE($a3, "acc") } от { CASE($a2, "gen") } к { GENDER($a4) ->
+begins-connecting-s-to-s = { CAPITALIZE($a1) } начинает подключать { CASE($a3, "acc") } от { CASE($a2, "gen") } к { GENDER($a4) ->
        *[male] его
         [female] её
         [neuter] их
@@ -125,7 +125,7 @@ you-begin-connecting-s-to-s = Вы начинаете подключать { $a2
         [plural] их
     } { $a4 }...
 # BandaStation: code/game/objects/structures/tables_racks.dm
-begins-connecting-s-to-your = { $a1 } начинает подключать { CASE($a3, "acc") } от { CASE($a2, "gen") } к вашим { $a4 }!
+begins-connecting-s-to-your = { CAPITALIZE($a1) } начинает подключать { CASE($a3, "acc") } от { CASE($a2, "gen") } к вашим { $a4 }!
 # machine draft
 you-connect-s-to-s = Вы соединяете { CASE($a2, "acc") } { CASE($a1, "gen") } с { CASE($a4, "ins") } { CASE($a3, "gen") }.
 # machine draft
@@ -133,19 +133,19 @@ connects-s-to-your = { CAPITALIZE(CASE($a1, "nom")) } соединяет { CASE(
 # BandaStation: code/game/objects/structures/tables_racks.dm
 s-tube-overextends-and-it-comes-out = Трубка { CASE($a1, "gen") } слишком растягивается, и она выскальзывает у вас из рук!
 # BandaStation: code/game/objects/structures/tables_racks.dm
-snaps-back-into = { $a1 } возвращается в { CASE($a2, "acc") }.
+snaps-back-into = { CAPITALIZE($a1) } возвращается в { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 its-held-together-by-a-couple-of = Он скрепляется парой <b>болтов</b>.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-kicks = { $a1 } пинает { CASE($a2, "acc") }.
+kicks = { CAPITALIZE($a1) } пинает { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-start-constructing-a-rack = Вы начинаете собирать подставку...
 # BandaStation: code/game/objects/structures/tables_racks.dm
-assembles = { $a1 } собирает { CASE($a2, "acc") }.
+assembles = { CAPITALIZE($a1) } собирает { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-assemble = Вы собираете { CASE($a1, "acc") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
-smashes-into-bits = { $a1 } разбивается на куски!
+smashes-into-bits = { CAPITALIZE($a1) } разбивается на куски!
 # BandaStation: code/game/objects/structures/tables_racks.dm
 you-hear-the-loud-cracking-of-wood = Вы слышите громкий треск раскалывающегося дерева.
 # machine draft

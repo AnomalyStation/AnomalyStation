@@ -34,7 +34,7 @@ enabled-high-power-mode = включён режим высокой мощнос�
 # machine draft
 you-crank-the-pressure-regulator-to-the = Вы выкручиваете регулятор давления на максимум, чтобы выпущенные шприцы мгновенно вводили содержимое.
 # BandaStation: code/modules/projectiles/guns/special/syringe_gun.dm
-is-too-big = { $a1 } не влезает!
+is-too-big = { CAPITALIZE($a1) } не влезает!
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 its-full = заполнено!
 # BandaStation: code/modules/projectiles/guns/special/syringe_gun.dm

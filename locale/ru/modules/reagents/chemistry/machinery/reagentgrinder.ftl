@@ -60,7 +60,7 @@ you-add-to = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "acc"
 # machine draft
 no-items-were-added = Предметы не были добавлены.
 # machine draft
-items-were-added-from-to = { $a1 } предметов добавлено из { CASE($a2, "gen") } в { CASE($a3, "acc") }.
+items-were-added-from-to = { CAPITALIZE($a1) } предметов добавлено из { CASE($a2, "gen") } в { CASE($a3, "acc") }.
 # machine draft
 was-added-to = { CAPITALIZE(CASE($a1, "nom")) } добавлен{ GENDER($a1) ->
        *[male] {""}

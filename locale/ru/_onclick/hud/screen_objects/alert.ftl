@@ -11,11 +11,11 @@ a-high-five = дать пять
 # BandaStation: code/_onclick/hud/screen_objects/alert.dm
 rushes-in-to-high-five-but = { $a1 } спешит, чтобы дать пять { $a2 }, но...
 # BandaStation: code/_onclick/hud/screen_objects/alert.dm
-falls-for-your-trick-just-as-planned = { $a1 } попался на твой трюк, как и планировалось, бросившись за несуществующей пятнюней! Классика!
+falls-for-your-trick-just-as-planned = { CAPITALIZE($a1) } попался на твой трюк, как и планировалось, бросившись за несуществующей пятнюней! Классика!
 # BandaStation: code/_onclick/hud/screen_objects/alert.dm
 you-go-in-for-s-high-five = Ты тянешься, чтобы дать { $a1 } пять, но...
 # BandaStation: code/_onclick/hud/screen_objects/alert.dm
-pulls-away-from-s-slap-at-the = { $a1 } убирает руку от шлепка { $a2 } в последнюю секунду, полностью уклоняясь от пятюни!
+pulls-away-from-s-slap-at-the = { CAPITALIZE($a1) } убирает руку от шлепка { $a2 } в последнюю секунду, полностью уклоняясь от пятюни!
 # machine draft
 fails-to-make-contact-with-your-hand = { CAPITALIZE(CASE($a1, "nom")) } не дотягивается до вашей руки, выставляя себя полным дураком!
 # BandaStation: code/_onclick/hud/screen_objects/alert.dm
@@ -39,7 +39,7 @@ poll = { $a1 ->
        *[Enter] Участвовать в опросе
     }
 # machine draft
-never-for-this-round = Вкл./выкл. «Никогда в этом раунде»
+never-for-this-round = { $a1 }«Никогда в этом раунде»
 # BandaStation: code/_onclick/hud/screen_objects/alert.dm
 recharging-stations-are-available-in = {" "}Станции зарядки доступны в { $a1 }.
 # BandaStation: code/_onclick/hud/screen_objects/alert.dm
@@ -124,3 +124,5 @@ examine = Осмотреть
 take = Взять { CASE($a1, "acc") }
 # machine draft
 jump-to = Переместиться
+# machine draft
+cancel = Отменить:{" "}

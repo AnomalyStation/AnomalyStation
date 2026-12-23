@@ -24,3 +24,23 @@ mulebot-2 = МУЛбот { $a1 }
     .ins = МУЛботом { $a1 }
     .pre = МУЛботе { $a1 }
     .gender = male
+# machine draft
+ghostly-figure = призрачная фигура
+    .gen = призрачной фигуры
+    .dat = призрачной фигуре
+    .acc = призрачную фигуру
+    .ins = призрачной фигурой
+    .pre = призрачной фигуре
+    .gender = female
+# machine draft
+has-no-power = У { CASE($a1, "gen") } нет питания!
+# machine draft
+s-maintenance-panel-is-open = Техническая панель { CASE($a1, "gen") } открыта!
+# machine draft
+makes-a-sighing-buzz = { CAPITALIZE(CASE($a1, "nom")) } издаёт вздыхающее жужжание.
+# machine draft
+makes-an-annoyed-buzzing-sound = { CAPITALIZE(CASE($a1, "nom")) } раздражённо жужжит.
+# machine draft
+makes-a-delighted-ping = { CAPITALIZE(CASE($a1, "nom")) } радостно пищит!
+# machine draft
+makes-a-chiming-sound = { CAPITALIZE(CASE($a1, "nom")) } издаёт мелодичный сигнал!

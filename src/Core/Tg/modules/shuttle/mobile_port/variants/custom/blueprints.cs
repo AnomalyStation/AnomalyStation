@@ -310,16 +310,16 @@ public partial class obj_item_shuttle_blueprints : obj_item
         bool clumsy_check = is_clumsy && Dm.truthy(prob(25));
         if (!(has_blueprints && is_closed_turf && is_shuttle_turf && off_shuttle && has_bottle && !clumsy_check && !bottle_empty))
         {
-            string msg = Dm.text("[] tries to christen the shuttle with []", user, hitting_implement != null ? Dm.text("[]", hitting_implement.get_examine_name()) : Dm.text("[] empty fist", user.p_their()));
-            string self_msg = Dm.text("You try to christen the shuttle with []", hitting_implement != null ? Dm.text("[]", hitting_implement.get_examine_name()) : "your empty fist");
+            string msg = I18n.T(Tx.tries_to_christen_the_shuttle_with, user, hitting_implement != null ? Dm.text("[]", hitting_implement.get_examine_name()) : I18n.T(Tx.empty_fist, user.p_their()));
+            string self_msg = I18n.T(Tx.you_try_to_christen_the_shuttle_with, hitting_implement != null ? Dm.text("[]", hitting_implement.get_examine_name()) : I18n.T(Tx.your_empty_fist));
             if (!is_closed_turf || clumsy_check)
             {
-                msg += Dm.text(", but miss[], hitting [] instead", user.p_es(), user.p_themselves());
-                self_msg += ", but miss, hitting yourself instead";
+                msg = I18n.T(Tx.but_miss_hitting_instead, msg, user.p_es(), user.p_themselves());
+                self_msg = I18n.T(Tx.but_miss_hitting_yourself_instead, self_msg);
                 msg += "!";
                 self_msg += "!";
                 if (is_clumsy)
-                    msg += " What a klutz!";
+                    msg = I18n.T(Tx.what_a_klutz, msg);
                 object old_combat_mode = user.combat_mode;
                 user.set_combat_mode(TRUE);
                 // Stupid code to bypass pacifism checks, since unintentional hits like this one shouldn't be blocked by pacifism
@@ -341,41 +341,41 @@ public partial class obj_item_shuttle_blueprints : obj_item
             {
                 if (!shuttle_exists)
                 {
-                    msg += ", but there was no shuttle to christen!";
-                    self_msg += ", but there was no shuttle to christen!";
+                    msg = I18n.T(Tx.but_there_was_no_shuttle_to_christen, msg);
+                    self_msg = I18n.T(Tx.but_there_was_no_shuttle_to_christen, self_msg);
                 }
                 else if (!off_shuttle)
                 {
-                    msg += Dm.text(", but you're suppossed to do that <i>outside</i> of []!", shuttle.p_them());
-                    self_msg += Dm.text(", but you're suppossed to do that <i>outside</i> of []!", shuttle.p_them());
+                    msg = I18n.T(Tx.but_youre_suppossed_to_do_that_outside, msg, shuttle.p_them());
+                    self_msg = I18n.T(Tx.but_youre_suppossed_to_do_that_outside, self_msg, shuttle.p_them());
                 }
                 else if (!is_shuttle_turf)
                 {
-                    msg += Dm.text(", but miss[], hitting [] instead!", user.p_es(), attacked);
-                    self_msg += Dm.text(", but miss, hitting [] instead!", attacked);
+                    msg = I18n.T(Tx.but_miss_hitting_instead_2, msg, user.p_es(), attacked);
+                    self_msg = I18n.T(Tx.but_miss_hitting_instead_3, self_msg, attacked);
                 }
                 else if (!has_bottle)
                 {
                     if (hitting_implement != null)
                     {
-                        msg += " - which isn't a glass bottle!";
-                        self_msg += " - which isn't a glass bottle!";
+                        msg = I18n.T(Tx.which_isnt_a_glass_bottle, msg);
+                        self_msg = I18n.T(Tx.which_isnt_a_glass_bottle, self_msg);
                     }
                     else
                     {
-                        msg += "! That's not how you're supposed to do it!";
-                        self_msg += "! Aren't you supposed to use a glass bottle?";
+                        msg = I18n.T(Tx.thats_not_how_youre_supposed_to_do, msg);
+                        self_msg = I18n.T(Tx.arent_you_supposed_to_use_a_glass, self_msg);
                     }
                 }
                 else if (bottle_empty)
                 {
-                    msg += Dm.text(", but there's no christening fluid in []!", bottle);
-                    self_msg += Dm.text(", but there's no christening fluid in []!", bottle);
+                    msg = I18n.T(Tx.but_theres_no_christening_fluid_in, msg, bottle);
+                    self_msg = I18n.T(Tx.but_theres_no_christening_fluid_in, self_msg, bottle);
                 }
                 else if (!has_blueprints)
                 {
-                    msg += Dm.text(", but [] no right to do so!", user.p_have());
-                    self_msg += ", but have no right to do so!";
+                    msg = I18n.T(Tx.but_no_right_to_do_so, msg, user.p_have());
+                    self_msg = I18n.T(Tx.but_have_no_right_to_do_so, self_msg);
                 }
                 await user.do_attack_animation(attacked, used_item: hitting_implement);
                 if (hitting_implement != null && bottle == null)
@@ -395,8 +395,9 @@ public partial class obj_item_shuttle_blueprints : obj_item
         else
         {
             user.visible_message(
-                span_notice(I18n.T(Tx.christens_the_shuttle_as_with,
-                    user, new_name, hitting_implement.get_examine_name()) + (Dm.num(((datum_reagents)bottle.reagents).total_volume) < 30 ? "" : ", though the dearth of christening fluid makes for an unimpressive display") + "."),
+                span_notice(I18n.T(Tx.text,
+                    I18n.T(Tx.christens_the_shuttle_as_with, user, new_name, hitting_implement.get_examine_name()),
+                    Dm.num(((datum_reagents)bottle.reagents).total_volume) < 30 ? "" : I18n.T(Tx.though_the_dearth_of_christening_fluid_m))),
                 span_notice(I18n.T(Tx.you_christen_the_shuttle_as_with, new_name, hitting_implement.get_examine_name())));
             await user.do_attack_animation(attacked, used_item: bottle);
             await bottle.smash(attacked, user);

@@ -128,8 +128,8 @@ public partial class obj_item_reagent_containers_condiment_saltshaker : obj_item
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         user.visible_message(span_suicide(I18n.T(Tx.begins_to_swap_forms_with_the_salt, user, user.p_theyre())));
-        string newname = Dm.text("[]", name);
-        name = Dm.text("[]", user.name);
+        string newname = name;
+        name = user.name;
         user.name = newname;
         user.real_name = newname;
         desc = I18n.T(Tx.salt_from_dead_crew_presumably);

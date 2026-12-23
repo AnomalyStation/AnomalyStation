@@ -148,3 +148,119 @@ whistles = свистит
 yells = кричит
 # BandaStation: modular_bandastation/translations/public/ru_verbs.toml
 zaps = искрит
+# machine draft
+chuckles = посмеивается
+# machine draft
+pines = колет хвоей
+# machine draft
+screeches = оглушает визгом
+# machine draft
+announces = объявляет
+# machine draft
+baas = блеет
+# machine draft
+barks = лает
+# machine draft
+barks-ominously = зловеще лает
+# machine draft
+bleats = блеет
+# machine draft
+borks = гавкает
+# machine draft
+brays = ревёт по-ослиному
+# machine draft
+bubbles = булькает
+# machine draft
+cackles = гогочет
+# machine draft
+cheeps = чирикает
+# machine draft
+chimes = звенит
+# machine draft
+clatters = гремит
+# machine draft
+clicks = щёлкает
+# machine draft
+clucks = кудахчет
+# machine draft
+creaks = скрипит
+# machine draft
+croons = напевает
+# machine draft
+geckers = тявкает
+# machine draft
+giggles = хихикает
+# machine draft
+growls = рычит
+# machine draft
+grunts = кряхтит
+# machine draft
+grunts-lowly = глухо кряхтит
+# machine draft
+guffaws = хохочет
+# machine draft
+honks = хонкает
+# machine draft
+howls = воет
+# machine draft
+jabbers = тараторит
+# machine draft
+laughs = смеётся
+# machine draft
+moos = мычит
+# machine draft
+moos-hauntingly = жутко мычит
+# machine draft
+mumbles = бормочет
+# machine draft
+neighs = ржёт
+# machine draft
+oinks = хрюкает
+# machine draft
+oscillates = осциллирует
+# machine draft
+polls = опрашивает
+# machine draft
+preaches = проповедует
+# machine draft
+puffs = пыхтит
+# machine draft
+purrs = мурлычет
+# machine draft
+quavers = дрожащим голосом говорит
+# machine draft
+remarks = замечает
+# machine draft
+resonates = резонирует
+# machine draft
+reverberates = раскатисто гудит
+# machine draft
+screams = кричит
+# machine draft
+seethes = кипит от злости
+# machine draft
+sniffles = шмыгает носом
+# machine draft
+squees = восторженно пищит
+# machine draft
+stutters = заикается
+# machine draft
+telepathically-cries = телепатически плачет
+# machine draft
+titters = подхихикивает
+# machine draft
+twitches = дёргается
+# machine draft
+vibrates = вибрирует
+# machine draft
+warbles = заливается трелью
+# machine draft
+weeps = плачет
+# machine draft
+winnies = ржёт
+# machine draft
+woofs = гавкает
+# machine draft
+yarrs = яррит
+# machine draft
+yawns = зевает

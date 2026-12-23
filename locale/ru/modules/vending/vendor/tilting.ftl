@@ -38,3 +38,7 @@ you-are-pinned-down-by = Вас прижимает { CASE($a1, "nom") }!
 rights = { CAPITALIZE(CASE($a1, "nom")) } ставит { CASE($a2, "acc") } прямо.
 # machine draft
 you-right = Вы ставите { CASE($a1, "acc") } прямо.
+# machine draft
+your-legs-shatter-with-a-sickening-crunc = Ваши ноги ломаются с тошнотворным хрустом!
+# machine draft
+oh-f = Ох, бл-

@@ -16,3 +16,5 @@ oh-god-sorry-we-cant-find-an = Мы очень извиняемся, но мы �
 you-are-now-an-alien-hiss = Теперь вы ксеноморф. Шшш.
 # machine draft
 you-are-now-a-slime-blorble = Теперь вы слайм. Бульк.
+# machine draft
+cyborg = киборг

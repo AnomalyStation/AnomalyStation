@@ -1,5 +1,5 @@
 # machine draft
-it-to-start-moving-up-to-start = { $a1 } — начать движение вверх; { $a2 } — начать движение вниз.
+it-to-start-moving-up-to-start = { CAPITALIZE($a1) } — начать движение вверх; { $a2 } — начать движение вниз.
 # BandaStation: code/game/objects/structures/ladders.dm
 left-click = ЛКМ
 # BandaStation: code/game/objects/structures/ladders.dm

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_eyeball_eyeball_ability;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,22 +20,22 @@ public partial class datum_action_cooldown_spell_pointed_death_glare : datum_act
     {
         if (cast_on is not mob_living living_target)
         {
-            to_chat(owner, span_warning("Only living things are affected by our glare!"));
+            to_chat(owner, span_warning(I18n.T(Tx.only_living_things_are_affected_by_our)));
             return FALSE;
         }
         if (Dm.truthy(living_target.has_movespeed_modifier(typeof(datum_movespeed_modifier_glare_slowdown))))
         {
-            to_chat(owner, span_warning("This target is already affected by a glare!"));
+            to_chat(owner, span_warning(I18n.T(Tx.this_target_is_already_affected_by_a)));
             return FALSE;
         }
         if (!Dm.truthy(can_see(living_target, owner, 9)))
         {
-            to_chat(owner, span_warning("This target cannot see our glare!"));
+            to_chat(owner, span_warning(I18n.T(Tx.this_target_cannot_see_our_glare)));
             return FALSE;
         }
         if (!Dm.eq(get_dir(living_target, owner), living_target.dir))
         {
-            to_chat(owner, span_warning("This target is facing away from us!"));
+            to_chat(owner, span_warning(I18n.T(Tx.this_target_is_facing_away_from_us)));
             return FALSE;
         }
 
@@ -47,7 +48,7 @@ public partial class datum_action_cooldown_spell_pointed_death_glare : datum_act
         await base.cast(cast_on);
         cast_on.add_filter("glare", 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", glare_outline), Dm.kv("size", 1f)));
         await (cast_on as mob_living).add_movespeed_modifier(typeof(datum_movespeed_modifier_glare_slowdown));
-        to_chat(cast_on, span_warning("You feel something watching you..."));
+        to_chat(cast_on, span_warning(I18n.T(Tx.you_feel_something_watching_you)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(remove_effect), cast_on), 5 * SECONDS, file: "code/modules/mob/living/basic/space_fauna/eyeball/eyeball_ability.dm", line: 32);
         return TRUE;
     }

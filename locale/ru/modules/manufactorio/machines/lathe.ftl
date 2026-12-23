@@ -14,3 +14,5 @@ sheets-of = { $a1 } { $a1 ->
 materials-dumped = материалы выгружены
 # machine draft
 dump-all-contained-materials = Выгрузить все материалы
+# machine draft
+select-design = Выбор чертежа

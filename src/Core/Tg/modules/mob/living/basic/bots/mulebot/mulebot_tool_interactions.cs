@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_mulebot_mulebot_tool_interactions;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,13 +30,13 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
             return null;
         if (cell == null)
         {
-            to_chat(user, span_warning(Dm.text("[] doesn't have a power cell!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_a_power_cell, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         cell.add_fingerprint(user);
         user.visible_message(
-            span_notice(Dm.text("[] crowbars [] out from [].", user, cell, this)),
-            span_notice(Dm.text("You pry [] out of [].", cell, this)));
+            span_notice(I18n.T(Tx.crowbars_out_from, user, cell, this)),
+            span_notice(I18n.T(Tx.you_pry_out_of, cell, this)));
         if (Dm.truthy(await Adjacent(user)) && !issilicon(user))
             await user.put_in_hands(cell);
         else
@@ -50,14 +51,14 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         {
             if (cell != null)
             {
-                to_chat(user, span_warning(Dm.text("[] already has a power cell!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_a_power_cell, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             user.visible_message(
-                span_notice(Dm.text("[] inserts \\a [] into [].", user, cell, this)),
-                span_notice(Dm.text("You insert [] into [].", cell, this)));
+                span_notice(I18n.T(Tx.inserts_into, user, cell, this)),
+                span_notice(I18n.T(Tx.you_insert_into, cell, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.truthy(is_wire_tool(tool)) && Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)))

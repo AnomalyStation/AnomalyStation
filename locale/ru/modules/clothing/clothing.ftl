@@ -63,7 +63,7 @@ adding-or-removing-items-from-makes-no = Добавление и извлече�
 # BandaStation: code/modules/clothing/clothing.dm
 it-has-a-tag-listing-its-protection = Имеется <a href='byond://?src={ $a1 };list_armor=1'>бирка</a>, указывающая классы защиты.
 # BandaStation: code/modules/clothing/clothing.dm
-looks-crisp-and-pristine = { $a1 } выглядит свежим и нетронутым.
+looks-crisp-and-pristine = { CAPITALIZE($a1) } выглядит свежим и нетронутым.
 # BandaStation: code/modules/clothing/clothing.dm
 thick = плотный
 # BandaStation: code/modules/clothing/clothing.dm

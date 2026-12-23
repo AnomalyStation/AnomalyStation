@@ -31,3 +31,31 @@ a-syndicate-fringe-group-has-declared-th = Маргинальная группи
 declaration-of-war = Объявление войны
 # machine draft
 nuclear-operative-outpost = Аванпост ядерных оперативников
+# machine draft
+consult-your-team-carefully-before-you-d = Тщательно посоветуйтесь с командой, прежде чем объявлять войну станции { $a1 }. Вы уверены, что хотите предупредить вражеский экипаж? На решение у вас { $a2 }.
+# machine draft
+declare-war = Объявить войну?
+# machine draft
+do-you-want-to-customize-your-declaratio = Хотите написать собственное объявление войны?
+# machine draft
+customize = Изменить?
+# machine draft
+insert-your-custom-declaration = Введите своё объявление
+# machine draft
+declaration = Объявление
+# machine draft
+are-you-sure-you-wish-to-force = Вы уверены, что хотите принудительно объявить войну?{ $a1 }
+# machine draft
+note-the-player-count-is-under-the = {" "}Учтите, что игроков меньше требуемого минимума.
+# machine draft
+do-you-want-to-customize-the-declaration = Хотите изменить объявление?
+# machine draft
+invalid-war-declaration = Недопустимое объявление войны.
+# machine draft
+poor-choice-of-words = Неудачный выбор слов
+# machine draft
+war-was-declared = Война объявлена
+# machine draft
+last-second-reminder-that-fake-war-decla = Последнее напоминание: ложное объявление войны — ужасная идея, и да, это запускает всё по-настоящему, так что будьте осторожны.
+# machine draft
+dont-do-it = Не надо

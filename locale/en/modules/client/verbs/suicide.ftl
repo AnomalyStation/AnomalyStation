@@ -6,3 +6,5 @@ you-need-to-be-conscious-to-commit = You need to be conscious to commit suicide!
 you-cant-commit-suicide-while-in-a = You can't commit suicide while in a critical condition!
 begins-to-fall-down-it-looks-like = { $a1 } begins to fall down. It looks like { $a2 } lost the will to live.
 you-hear-something-hitting-the-floor = You hear something hitting the floor.
+are-you-sure-you-want-to-commit = Are you sure you want to commit suicide?
+confirm-suicide = Confirm Suicide

@@ -46,7 +46,7 @@ public partial class datum_objective_assassinate_captain_replacement : datum_obj
     public override void update_explanation_text()
     {
         base.update_explanation_text();
-        explanation_text = Dm.text("Assassinate [], the Captain, and steal [] ID card.", target.name, target.p_their());
+        explanation_text = I18n.Kept(Tx.assassinate_the_captain_and_steal_id_car, target.name, target.p_their());
     }
 
     // tg: code/modules/jobs/job_types/head_of_personnel.dm:72

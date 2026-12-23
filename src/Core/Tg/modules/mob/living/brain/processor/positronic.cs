@@ -185,7 +185,7 @@ public partial class obj_item_brain_processor_positronic : obj_item_brain_proces
         notify_ghosts(
             I18n.T(Tx.@in, name, msg, get_area(this), Dm.truthy(requested_personality) ? I18n.T(Tx.personality_requested, requested_personality) : ""),
             source: this,
-            header: "Ghost in the Machine",
+            header: I18n.T(Tx.ghost_in_the_machine),
             click_interact: TRUE,
             ghost_sound: should_nag ? Dm.resource("sound/effects/ghost2.ogg") : null,
             ignore_key: POLL_IGNORE_POSIBRAIN,

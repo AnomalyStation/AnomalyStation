@@ -892,6 +892,7 @@ public sealed partial class ServerHost
             int n = _codec.EncodeDelta(frame.Tick, s.LastAppliedInputSeq, _locomotion.OwnBody(World, s.OwnEntity), frame.Body.Span, own.Bytes.Span, _deltaBuffer);
             Send(s, Channel.State, _deltaBuffer.AsSpan(0, n));
             SendMotion(s);
+            SendEntityNames(s); // version 125
             SendRadials(s);
             SendUiWindows(s);
             SendTooltip(s);
@@ -1037,6 +1038,13 @@ public sealed partial class ServerHost
             Send(s, Channel.State, Codec.Encode(storages));
     }
 
+    // Version 125: the records behind the names of the things the Delta or Snapshot just sent shows, for a client of another language.
+    private void SendEntityNames(Session s)
+    {
+        foreach (EntityName[] names in System.Linq.Enumerable.Chunk(_replicator.TakeEntityNames(s.Ordinal), TextRecords.MaxEntityNames))
+            Send(s, Channel.State, Codec.Encode(new EntityNamesMessage(names)));
+    }
+
     // Version 100 also (DV693): the own hotbar when its cells or the held names changed or a press was refused, after the Delta or Snapshot whose
     // private tables carry its pictures.
     private void SendHotbar(Session s)
@@ -1077,6 +1085,7 @@ public sealed partial class ServerHost
         {
             ActionsDone = s.ActionsReceived - (uint)s.PendingActions.Count,
             Access = s.Access,
+            Localized = s.Localized,
             HandsBlocked = s.HandsBlocked,
             GuessLimits = s.GuessLimits,
             ToolPassesSpills = s.ToolPassesSpills,
@@ -1110,6 +1119,7 @@ public sealed partial class ServerHost
         SendRuntimeResources(s);
         if (messages.MapGrid is { Length: > 0 }) Send(s, Channel.State, messages.MapGrid);
         if (messages.Snapshot is { Length: > 0 }) Send(s, Channel.State, messages.Snapshot);
+        SendEntityNames(s); // version 125: of what the Snapshot and the messages after it name
         SendRadials(s); // version 15: the menus open at the join
         SendUiWindows(s); // version 16: the tgui windows open at the join
         SendTooltip(s); // version 19: the tooltip shown at the join

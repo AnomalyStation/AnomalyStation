@@ -10,3 +10,7 @@ not-food = not food!
 feeding-started = feeding started
 latch-failed = latch failed!
 feeding-stopped = feeding stopped
+latches-onto = { $a1 } latches onto { $a2 }!
+i-start-feeding-on = <i>I start feeding on { $a1 }...</i>
+lets-go-of = { $a1 } lets go of { $a2 }!
+you-let-go-of = You let go of { $a1 }

@@ -18,3 +18,7 @@ you-could-it-by-with-a-multitool = You could { $a1 } it by { $a2 } with a multit
 error-ai-flush-is-in-progress-cannot = ERROR: AI flush is in progress, cannot execute transfer protocol.
 core-saved-to-buffer = core saved to buffer
 transmitters = { $a1 } transmitters
+to-the-stations-core-rack-or = {" "}to the station's core rack or
+and-neural-interface = and neural interface{" "}
+the-neural-interface-can-be-screwed-in = {" "}the neural interface can be <b>screwed</b> in.
+has-been-brought-online-at = {" "}has been brought online at <b>{ $a1 }</b>.

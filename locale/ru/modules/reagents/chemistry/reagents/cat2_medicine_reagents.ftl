@@ -34,3 +34,5 @@ the-liquid-fails-to-properly-stick-on = Жидкость не держится �
 the-liquid-fails-to-properly-stick-on-2 = Жидкость не держится как следует на { CASE($a1, "pre") }. Её недостаточно, чтобы убрать обугливание!
 # machine draft
 a-rubbery-liquid-partially-mends-it-seem = Резиновая жидкость частично заживляет { CASE($a1, "acc") }... Похоже, чтобы полностью убрать обугливание, нужно ещё!
+# machine draft
+who-will-win = Кто победит?

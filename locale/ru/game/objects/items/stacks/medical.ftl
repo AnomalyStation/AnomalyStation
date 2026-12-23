@@ -6,15 +6,15 @@ text = { $a1 ->
        *[applying] Накладываем на { CASE($a2, "acc") }
     }...
 # BandaStation: code/game/objects/items/stacks/medical.dm
-starts-to-apply-on-self = { $a1 } начинает применять { CASE($a2, "acc") } на себя...
+starts-to-apply-on-self = { CAPITALIZE($a1) } начинает применять { CASE($a2, "acc") } на себя...
 # BandaStation: code/game/objects/items/stacks/medical.dm
 you-begin-applying-on-yourself = Вы начинаете применять { CASE($a1, "acc") } на себя...
 # BandaStation: code/game/objects/items/stacks/medical.dm
-starts-to-apply-on = { $a1 } начинает применять { CASE($a2, "acc") } на { CASE($a3, "pre") }.
+starts-to-apply-on = { CAPITALIZE($a1) } начинает применять { CASE($a2, "acc") } на { CASE($a3, "pre") }.
 # BandaStation: code/game/objects/items/stacks/medical.dm
 you-begin-applying-on = Вы начинаете применять { CASE($a1, "acc") } на { CASE($a2, "pre") }...
 # BandaStation: code/game/objects/items/stacks/medical.dm
-applies-on = { $a1 } применяет { CASE($a2, "acc") } на { CASE($a3, "pre") }.
+applies-on = { CAPITALIZE($a1) } применяет { CASE($a2, "acc") } на { CASE($a3, "pre") }.
 # BandaStation: code/game/objects/items/stacks/medical.dm
 you-apply-on = Вы применяете { CASE($a1, "acc") } на { CASE($a2, "pre") }.
 # BandaStation: code/game/objects/items/stacks/medical.dm
@@ -120,7 +120,7 @@ worn = носимый { $a1 }
 # BandaStation: code/game/objects/items/stacks/medical.dm
 not-enough-gauze = не хватает марли!
 # BandaStation: code/game/objects/items/stacks/medical.dm
-cuts-into-pieces-of-cloth-with = { $a1 } разрезает { CASE($a2, "acc") } в куски ткани с помощью { CASE($a3, "gen") }.
+cuts-into-pieces-of-cloth-with = { CAPITALIZE($a1) } разрезает { CASE($a2, "acc") } в куски ткани с помощью { CASE($a3, "gen") }.
 # BandaStation: code/game/objects/items/stacks/medical.dm
 you-cut-into-pieces-of-cloth-with = Вы разрезаете { CASE($a1, "acc") } в куски ткани с помощью { CASE($a2, "gen") }.
 # BandaStation: code/game/objects/items/stacks/medical.dm
@@ -135,7 +135,7 @@ begins-tightening-around-neck-it-looks-l = { CAPITALIZE(CASE($a1, "nom")) } на
        *[male] он забыл
     }, как пользоваться медикаментами!
 # BandaStation: code/game/objects/items/stacks/medical.dm
-is-bludgeoning-self-with-it-looks-like = { $a1 } дубасит себя { CASE($a3, "ins") }! Кажется, { GENDER($a1) ->
+is-bludgeoning-self-with-it-looks-like = { CAPITALIZE($a1) } дубасит себя { CASE($a3, "ins") }! Кажется, { GENDER($a1) ->
        *[male] он
         [female] она
         [neuter] оно
@@ -153,14 +153,14 @@ opened = открыта
 # BandaStation: code/game/objects/items/stacks/medical.dm
 no-fractures = нет переломов!
 # BandaStation: code/game/objects/items/stacks/medical.dm
-is-squirting-all-of-into-mouth-thats = { $a1 } выдавливает { CASE($a2, "acc") } в свой рот! Это неправильная процедура! Кажется, { GENDER($a1) ->
+is-squirting-all-of-into-mouth-thats = { CAPITALIZE($a1) } выдавливает { CASE($a2, "acc") } в свой рот! Это неправильная процедура! Кажется, { GENDER($a1) ->
        *[male] он
         [female] она
         [neuter] оно
         [plural] они
     } пытается совершить суицид!
 # BandaStation: code/game/objects/items/stacks/medical.dm
-screws-up-like-an-idiot-and-still = { $a1 } облажался, как идиот, и всё равно умер!
+screws-up-like-an-idiot-and-still = { CAPITALIZE($a1) } облажался, как идиот, и всё равно умер!
 # machine draft
 heal = Лечить
 # machine draft

@@ -31,4 +31,6 @@ nanotrasen-star-observation-association = Ассоциация Обсерват�
 # machine draft
 all-attempts-at-evacuation-have-now-ceas = Все попытки эвакуации прекращены, и все активы изъяты из вашего сектора.{"\u000A"} Оставшимся выжившим с { CASE($a1, "gen") } - прощайте.
 # machine draft
-navigation-protocol-set-to-reorienting-b = Навигационный протокол изменён. Блюспейс-судно переориентируется на вектор выхода. Расчётное время — 15 секунд.
+navigation-protocol-set-to-reorienting-b = Навигационный протокол: { $a1 }. Блюспейс-судно переориентируется на вектор выхода. Расчётное время — 15 секунд.
+# machine draft
+backup-route = резервный маршрут

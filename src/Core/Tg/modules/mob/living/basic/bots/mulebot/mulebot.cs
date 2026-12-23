@@ -140,7 +140,7 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
                 Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_an_empty_compartment_where_a)));
         }
         if (load != null) //observer check is so we don't show the name of the ghost that's sitting on it to prevent metagaming who's ded.
-            Dm.append(ref dot, span_notice(I18n.T(Tx.is_on_its_load_platform, isobserver(load) ? "ghostly figure" : load)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_on_its_load_platform, isobserver(load) ? I18n.T(Tx.ghostly_figure) : load)));
         return dot;
     }
 
@@ -168,13 +168,13 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)))
         {
             if (user != null)
-                to_chat(user, span_warning(Dm.text("[]'s maintenance panel is open!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_maintenance_panel_is_open, this)));
             return FALSE;
         }
         if (!Dm.truthy(has_power()))
         {
             if (user != null)
-                to_chat(user, span_warning(Dm.text("[] has no power!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.has_no_power, this)));
             return FALSE;
         }
         return base.turn_on(user);
@@ -231,19 +231,19 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         switch (type as string)
         {
             case MULEBOT_MOOD_SIGH:
-                audible_message(span_hear(Dm.text("[] makes a sighing buzz.", this)));
+                audible_message(span_hear(I18n.T(Tx.makes_a_sighing_buzz, this)));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
                 break;
             case MULEBOT_MOOD_ANNOYED:
-                audible_message(span_hear(Dm.text("[] makes an annoyed buzzing sound.", this)));
+                audible_message(span_hear(I18n.T(Tx.makes_an_annoyed_buzzing_sound, this)));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, FALSE);
                 break;
             case MULEBOT_MOOD_DELIGHT:
-                audible_message(span_hear(Dm.text("[] makes a delighted ping!", this)));
+                audible_message(span_hear(I18n.T(Tx.makes_a_delighted_ping, this)));
                 playsound(this, Dm.resource("sound/machines/ping.ogg"), 50, FALSE);
                 break;
             case MULEBOT_MOOD_CHIME:
-                audible_message(span_hear(Dm.text("[] makes a chiming sound!", this)));
+                audible_message(span_hear(I18n.T(Tx.makes_a_chiming_sound, this)));
                 playsound(this, Dm.resource("sound/machines/chime.ogg"), 50, FALSE);
                 break;
         }

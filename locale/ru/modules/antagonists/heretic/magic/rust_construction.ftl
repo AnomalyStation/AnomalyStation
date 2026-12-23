@@ -8,7 +8,7 @@ drags-hand-upwards-as-a-wall-of = <b>{ CAPITALIZE(CASE($a1, "nom")) }</b> вск
        *[other] руку
     }, и из { CASE($a4, "gen") } вырастает стена ржавчины!
 # machine draft
-you-drag-upwards-as-a-wall-of = Вы делаете взмах вверх, и из { CASE($a2, "gen") } вырастает стена ржавчины.
+you-drag-upwards-as-a-wall-of = Вы взмахиваете { $a1 } вверх, и из { CASE($a2, "gen") } вырастает стена ржавчины.
 # machine draft
 rises-out-of = вырастает из { CASE($a1, "gen") }
 # machine draft
@@ -25,3 +25,7 @@ a-and-slams-into = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } и врезаетс�
 a-beneath-your-feet-and-slams-into = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } у вас под ногами и врезается в вас!
 # machine draft
 a = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }!
+# machine draft
+a-hand = рукой
+# machine draft
+your-hands = руками

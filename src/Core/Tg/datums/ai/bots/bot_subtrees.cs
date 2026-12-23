@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_bots_bot_subtrees;
 
 namespace Anomaly.Core.Tg;
 
@@ -326,8 +327,8 @@ public partial class datum_bt_node_ai_behavior_salute_authority : datum_bt_node_
         mob_living_basic_bot bot_pawn = (mob_living_basic_bot)controller.pawn;
         obj_item our_hat = Dm.locate<obj_item_clothing_head>(bot_pawn);
         if (our_hat != null)
-            Dm.append(ref salute_list, Dm.text("tips [] at ", our_hat));
-        bot_pawn.manual_emote((Dm.text("[] []!", pick(salute_list), controller.blackboard[target_key])));
+            Dm.append(ref salute_list, I18n.T(Tx.tips_at, our_hat));
+        bot_pawn.manual_emote((I18n.T(Tx.text, pick(salute_list), controller.blackboard[target_key])));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }
 

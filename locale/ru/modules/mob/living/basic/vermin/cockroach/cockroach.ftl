@@ -38,3 +38,20 @@ ice = { GENDER($a1) ->
     .gender = { GENDER($a1) }
 # machine draft
 this-one-seems-to-have-a-blue = { $a1 }<br>Этот отливает синевой и приспособился к холоду.
+# machine draft
+youre-splattered-with-blood = Вы забрызганы кровью!
+# machine draft
+is-splattered-with-blood = { CAPITALIZE(CASE($a1, "nom")) } забрызган{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[other] {""}
+    } кровью!
+# machine draft
+steps-onto-s-spike = { CAPITALIZE(CASE($a1, "nom")) } наступает на шип { CASE($a2, "gen") }!
+# machine draft
+you-step-onto-s-spike = Вы наступаете на шип { CASE($a1, "gen") }!
+# machine draft
+squashes-not-even-noticing-its-spike = { CAPITALIZE(CASE($a1, "nom")) } давит { CASE($a2, "acc") }, даже не заметив шипа.
+# machine draft
+you-squashed-not-even-noticing-its-spike = Вы раздавили { CASE($a1, "acc") }, даже не заметив шипа.

@@ -8,3 +8,6 @@ you-are-a-lost-soul-brought-back = You are a lost soul, brought back to the real
 the-wails-as-it-is-torn-back = The { $a1 } wails as it is torn back into the void!
 you-let-out-one-last-wail-as = You let out one last wail as you are sucked back into the realm of the dead. Then suddenly, you're back in the comforting embrace of the afterlife.
 you-hear-ethereal-wailing = You hear ethereal wailing.
+anomaly-has-reached-critical-mass-ectopl = Anomaly has reached critical mass. Ectoplasmic outburst detected.
+anomaly-alert = Anomaly Alert
+ghost-swarm = ghost swarm

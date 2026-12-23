@@ -42,3 +42,5 @@ is-dead-just-looks-like-a-doofus = { CAPITALIZE(CASE($a1, "nom")) } мёртв{ 
     } как придурок!
 # machine draft
 starts-glowing-eerily = { CAPITALIZE(CASE($a1, "nom")) } начинает жутко светиться...
+# machine draft
+aaaaaaaaaaaahhhhhhhhhh = ААААААААААААХХХХХХХХХХ!!!!!!!!!!!!!!

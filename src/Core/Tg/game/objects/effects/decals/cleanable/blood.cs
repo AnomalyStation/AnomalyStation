@@ -578,7 +578,7 @@ public partial class obj_effect_decal_cleanable_blood_trail : obj_effect_decal_c
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.Kept(Tx.a_trail_of, Dm.truthy(dried) ? "dried " : "", get_blood_string());
+        desc = I18n.Kept(Tx.a_trail_of, Dm.truthy(dried) ? I18n.T(Tx.dried) : "", get_blood_string());
         return dot;
     }
 

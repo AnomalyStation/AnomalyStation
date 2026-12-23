@@ -78,7 +78,7 @@ public partial class datum_antagonist_battlecruiser : datum_antagonist
             obj_machinery_nuclearbomb nuke = battlecruiser_team.nuke;
             antag_memory += Dm.text("<B>[] Code</B>: []<br>", nuke, nuke.r_code);
             owner.add_memory(typeof(datum_memory_key_nuke_code), Dm.named("nuclear_code", nuke.r_code));
-            to_chat(owner, Dm.text("The nuclear authorization code is: <B>[]</B>", nuke.r_code));
+            to_chat(owner, I18n.T(Tx.the_nuclear_authorization_code_is, nuke.r_code));
         }
         await base.on_gain();
     }

@@ -24,3 +24,9 @@ unconscious = без сознания!
 wait = ждать ещё: { $a1 }!
 # machine draft
 cant-speak = не можете говорить!
+# machine draft
+speak-with-the-voice-of-god = Говорить голосом бога
+# machine draft
+command = Командование
+# machine draft
+anomalous-crystal-activated = Активирован аномальный кристалл

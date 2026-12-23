@@ -81,13 +81,13 @@ public partial class datum_brain_trauma_special_imaginary_friend : datum_brain_t
     public virtual async DmTask get_ghost()
     {
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T(Tx.do_you_want_to_play_as, span_danger(Dm.text("[]'s", owner.real_name)), span_notice(I18n.T(Tx.imaginary_friend))),
+            question: I18n.T(Tx.do_you_want_to_play_as, span_danger(I18n.T(Tx.s, owner.real_name)), span_notice(I18n.T(Tx.imaginary_friend))),
             check_jobban: ROLE_PAI,
             poll_time: 20 * SECONDS,
             checked_target: owner,
             ignore_category: POLL_IGNORE_IMAGINARYFRIEND,
             alert_pic: owner,
-            role_name_text: "imaginary friend") as mob;
+            role_name_text: I18n.T(Tx.imaginary_friend)) as mob;
         await add_friend(chosen_one as mob_dead_observer);
     }
 

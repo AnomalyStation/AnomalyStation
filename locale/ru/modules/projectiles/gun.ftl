@@ -105,3 +105,5 @@ pulls-the-trigger = { CAPITALIZE(CASE($a1, "nom")) } спускает курок
 you-pull-the-trigger = Вы нажимаете на спуск!
 # machine draft
 as-you-open-you-see-inside = Открывая { CASE($a1, "acc") }, вы видите внутри { CASE($a2, "acc") }! { $a3 }
+# machine draft
+point-blank-at = {" "}в упор по { CASE($a1, "dat") }!

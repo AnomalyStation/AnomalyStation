@@ -164,10 +164,10 @@ public partial class datum_plant_gene_trait_attack_sunflower_attack : datum_plan
     {
         if (target is mob target_mob)
         {
-            user.visible_message(Dm.text("<font color='green'>[] smacks [] with [] []! <font color='orange'><b>FLOWER POWER!</b></font></font>", user, target_mob, user.p_their(), our_plant.name), ignored_mobs: Dm.list(target_mob, user));
+            user.visible_message(I18n.T(Tx.smacks_with_flower_power, user, target_mob, user.p_their(), our_plant.name), ignored_mobs: Dm.list(target_mob, user));
             if (target_mob != user)
-                to_chat(target_mob, Dm.text("<font color='green'>[] smacks you with []!<font color='orange'><b>FLOWER POWER!</b></font></font>", user, our_plant));
-            to_chat(user, Dm.text("<font color='green'>Your []'s <font color='orange'><b>FLOWER POWER</b></font> strikes []!</font>", our_plant.name, target_mob));
+                to_chat(target_mob, I18n.T(Tx.smacks_you_with_flower_power, user, our_plant));
+            to_chat(user, I18n.T(Tx.your_s_flower_power_strikes, our_plant.name, target_mob));
         }
 
         base.after_attack_effect(our_plant, target, user, __extra);
