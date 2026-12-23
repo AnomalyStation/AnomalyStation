@@ -8,3 +8,4 @@ you-unweld-the-scrubber = You unweld the scrubber.
 furiously-claws-at = { $a1 } furiously claws at { $a2 }!
 you-manage-to-clear-away-the-stuff = You manage to clear away the stuff blocking the scrubber.
 you-hear-loud-scraping-noises = You hear loud scraping noises.
+text = \proper { $a1 } { $a2 } { $a3 }

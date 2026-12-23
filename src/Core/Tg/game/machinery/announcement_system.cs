@@ -40,8 +40,8 @@ public partial class obj_machinery_announcement_system : obj_machinery
     public obj_machinery_announcement_system()
     {
         density = 1;
-        name = Dm.text("\\improper Automated Announcement System");
-        desc = "An automated announcement system that handles minor announcements over the radio.";
+        name = I18n.T(Tx.automated_announcement_system);
+        desc = I18n.T(Tx.an_automated_announcement_system_that_ha);
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
         icon_state = "AAS_On";
         base_icon_state = "AAS";

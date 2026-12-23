@@ -33,7 +33,10 @@ the-display-says-no-core-installed = На дисплее написано 'ЯД�
 # machine draft
 electricity-arcing-to-stock = электрическая дуга бьёт в заготовку!
 # machine draft
-stock = запас { CASE($a1, "gen") }
+stock = приклад { $a1 ->
+        [unfolded] разложен
+       *[folded] сложен
+    }
 # machine draft
 unfolded = разложено
 # machine draft

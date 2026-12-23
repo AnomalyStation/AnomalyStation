@@ -2234,7 +2234,7 @@ public partial class mob_living : mob
     {
         if (identifier == 0)
             identifier = rand(1, 999);
-        name = I18n.T(Tx.text, name, identifier);
+        name = I18n.Kept(Tx.text, name, identifier);
         real_name = name;
     }
 
@@ -3548,7 +3548,7 @@ public partial class mob_living : mob
     {
         image static_image = image(Dm.resource("icons/effects/effects.dmi"), this, "static") as image;
         static_image.@override = TRUE;
-        static_image.name = "unknown humanoid";
+        static_image.name = I18n.T(Tx.unknown_humanoid);
 
         return static_image;
     }

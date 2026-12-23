@@ -3,13 +3,16 @@ material-usage-cost-at = Затраты материалов: <b>{ $a1 }%</b>.
 # machine draft
 currently-configured-to-drop-printed-obj = Сейчас настроено сбрасывать напечатанные предметы <b>{ $a1 }</b>.
 # machine draft
-to-reset = { $a1 } для сброса.
+to-reset = <b>Альт-клик</b>, чтобы сбросить.
 # machine draft
-towards-a-direction-while-next-to-it = { CAPITALIZE(CASE($a1, "nom")) } в направлении (стоя рядом), чтобы изменить направление выброса.
+towards-a-direction-while-next-to-it = <b>Перетащите</b> в сторону (стоя рядом), чтобы изменить направление выброса.
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно { $a2 ->
+        [closed] закрыть
+       *[open] открыть
+    } <b>отвёрткой</b>.
 # machine draft
-the-machine-can-be-apart = Машину можно { $a1 } на части.
+the-machine-can-be-apart = Машину можно разобрать <b>ломом</b>.
 # machine draft
 no-power-to-dispense-sheets = Нет питания для выдачи листов
 # machine draft
@@ -57,6 +60,9 @@ uploading-design = загрузка проекта...
 # BandaStation: code/datums/elements/wall_tearer.dm
 interrupted = прервано!
 # machine draft
-the-following-design-couldnt-be-imported = Следующие чертежи не удалось импортировать: { $a1 } { $a2 }
+the-following-design-couldnt-be-imported = Не удалось импортировать { $a1 ->
+        [s] следующие чертежи
+       *[other] следующий чертёж
+    }: { $a2 }
 # machine draft
 this-fabricator-does-not-have-the-necess = У этого фабрикатора нет ключей, необходимых для расшифровки этого чертежа.

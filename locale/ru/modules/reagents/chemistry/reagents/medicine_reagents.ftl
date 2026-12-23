@@ -43,7 +43,7 @@ your-hands-spaz-out-and-you-drop = Ваши руки судорожно дёрг
 # machine draft
 youre-pretty-sure-you-just-felt-your = Вы почти уверены, что только что ваше сердце остановилось на секунду..
 # machine draft
-s-suddenly-sprout-stalks-and-turn-into = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } внезапно пускает стебли и превращается в { CASE($a3, "acc") }!
+s-suddenly-sprout-stalks-and-turn-into = { CAPITALIZE($a2) } { CASE($a1, "gen") } внезапно пускают стебли и превращаются в { CASE($a3, "acc") }!
 # machine draft
 eye-holes = прорези для глаз
 # machine draft

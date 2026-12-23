@@ -18,9 +18,19 @@ sends-a-powerful-shock-to-s-brain = { $a1 } посылает мощный раз
 sends-a-powerful-shock-to-s-brain-2 = { $a1 } посылает мощный разряд в мозг { $a2 }...
 # BandaStation: code/modules/surgery/operations/operation_revival.dm
 wakes-up-alive-and-aware = ...{ $a1 } приходит в себя - живой и в сознании!
-# BandaStation: code/modules/surgery/operations/operation_revival.dm
-convulse-then-lie-still = ...{ $a1 } дёргает { $a2 } в конвульсиях и замирает { $a3 }.
 # machine draft
-you-shock-s-brain-with-but-nt = Вы бьёте током мозг { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }, но { CAPITALIZE(CASE($a3, "nom")) } не реагирует.
+convulse-then-lie-still = ...{ WORD($a1) } дёрга{ GENDER($a1) ->
+        [female] ется
+        [neuter] ется
+        [plural] ются
+       *[male] ется
+    } в конвульсиях и замира{ GENDER($a1) ->
+        [female] ет
+        [neuter] ет
+        [plural] ют
+       *[male] ет
+    }.
 # machine draft
-shocks-s-brain-with-but-nt-react = { CAPITALIZE(CASE($a1, "nom")) } бьёт током мозг { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }, но { CAPITALIZE(CASE($a4, "nom")) } не реагирует.
+you-shock-s-brain-with-but-nt = Вы бьёте током мозг { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }, но реакции нет.
+# machine draft
+shocks-s-brain-with-but-nt-react = { CAPITALIZE(CASE($a1, "nom")) } бьёт током мозг { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }, но реакции нет.

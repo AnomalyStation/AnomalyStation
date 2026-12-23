@@ -9,7 +9,10 @@ circulators-updated = циркуляторы обновлены
 # machine draft
 anchor-it-down = закрепите!
 # machine draft
-panel = панель { $a1 }
+panel = панель { $a1 ->
+        [open] открыта
+       *[closed] закрыта
+    }
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # BandaStation: code/game/machinery/_machinery.dm

@@ -111,7 +111,11 @@ stares-deeply-into-the-eyes-of-and = { CAPITALIZE(CASE($a1, "nom")) } прист
         [plural] ются
     } покончить с собой!
 # machine draft
-a-plushie-depicting-an-unsettling-mothpe = Плюшевая игрушка, изображающая тревожного мотылюда. После убийства { $a1 } { $a2 } она уже не выглядит такой обнимательной...
+a-plushie-depicting-an-unsettling-mothpe = Плюшевая игрушка, изображающая тревожного мотылюда. После убийства { $a1 } { $a1 ->
+        [one] человека
+       *[few] человек
+        [many] человек
+    } она уже не выглядит такой обнимательной...
 # machine draft
 person = человек
 # machine draft

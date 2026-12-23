@@ -3,7 +3,10 @@ you-flip-the-hat-backwards = Вы поворачиваете шляпу задо
 # machine draft
 you-flip-the-hat-back-in-normal = Вы возвращаете шляпу в обычное положение.
 # machine draft
-alt-click-the-cap-to-flip-it = Alt-клик по крышке, чтобы перевернуть её { $a1 }.
+alt-click-the-cap-to-flip-it = Alt-клик по кепке, чтобы повернуть её { $a1 ->
+        [forwards] козырьком вперёд
+       *[backwards] козырьком назад
+    }.
 # machine draft
 forwards = вперёд
 # machine draft
@@ -13,17 +16,11 @@ started-propeller = винт запущен
 # machine draft
 stopped-propeller = винт остановлен
 # machine draft
-starts-spinning-as-fast-as-possible-it = { CAPITALIZE(CASE($a1, "nom")) } начинает вращать { CASE($a2, "acc") } как можно быстрее! Похоже, { GENDER($a3) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a3) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } улететь в закат... но небо недосягаемо для { CASE($a4, "gen") }...
+starts-spinning-as-fast-as-possible-it = { CAPITALIZE(CASE($a1, "nom")) } начинает вращать { CASE($a2, "acc") } как можно быстрее! Похоже на попытку улететь в закат... но небо недосягаемо для { GENDER($a4) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }...
 # machine draft
 starts-spinning-as-fast-as-possible-it-2 = { CAPITALIZE(CASE($a1, "nom")) } начинает вращать { CASE($a2, "acc") } как можно быстрее! Похоже, { GENDER($a3) ->
        *[male] он

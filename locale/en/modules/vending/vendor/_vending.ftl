@@ -8,3 +8,4 @@ text = \a { $a1 } { $a2 }
 is-fully-stocked = \The { $a1 } is fully stocked.
 it-should-have-a-handfull-of-stored = It should have a handfull of { $a1 } stored based on the missing items.
 it-should-have-at-least-a-full = It should have at least a full paycheck worth of { $a1 } inside!
+this-boards-card-reader-component-has-be = This board's card reader component has been cut out, along with its brand selection dial.

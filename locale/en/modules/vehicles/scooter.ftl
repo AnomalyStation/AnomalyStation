@@ -15,3 +15,5 @@ you-begin-to-deconstruct-and-remove-the = You begin to deconstruct and remove th
 you-deconstruct-the-wheels-on = You deconstruct the wheels on { $a1 }.
 you-pop-the-back-into-place = You pop the { $a1 } back into place.
 you-pop-out-the = You pop out the { $a1 }.
+wheely-heels = Wheely-Heels
+uses-patented-retractable-wheel-technolo = Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either.

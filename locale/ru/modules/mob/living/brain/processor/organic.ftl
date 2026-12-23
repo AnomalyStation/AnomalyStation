@@ -1,5 +1,5 @@
 # machine draft
-already-full = { CAPITALIZE(CASE($a1, "nom")) } уже полон!
+already-full = Уже занято!
 # machine draft
 is-inactive-slot-it-in-anyway = { CAPITALIZE(CASE($a1, "nom")) } неактивен, всё равно вставить?
 # machine draft
@@ -13,11 +13,14 @@ you-hear-a-wet-squelch = Вы слышите влажное хлюпанье...
 # machine draft
 s-indicator-light-turns-green = Индикатор { CASE($a1, "gen") } становится зелёным!
 # machine draft
-you-switch-s-radio-system = Вы переключаете радиосистему { CASE($a1, "gen") } { $a2 }.
+you-switch-s-radio-system = Вы переключаете радиосистему { CASE($a1, "gen") }.
 # machine draft
-radio-turned = рация { $a1 }
+radio-turned = рация { $a1 ->
+        [on] включена
+       *[other] выключена
+    }
 # machine draft
-scooping-into-your-hand = { CAPITALIZE(CASE($a1, "nom")) } зачерпывает { CASE($a2, "acc") } вам в руку
+scooping-into-your-hand = Вы { $a1 } зачерпываете { CASE($a2, "acc") } себе в руку
 # machine draft
 gently = осторожно
 # machine draft
@@ -56,3 +59,11 @@ if-used-to-create-an-ai-it = Если использовать для созда
 s-indicator-light-turns-red-and-its = Световой индикатор { CASE($a1, "gen") } загорается красным, а сигнализация мозговой активности резко пищит.
 # machine draft
 s-indicator-light-turns-yellow-and-its = Световой индикатор { CASE($a1, "gen") } загорается жёлтым, а сигнализация целостности мозга тихо пищит.
+# machine draft
+s-brain = мозг { $a1 }
+    .gen = мозга { $a1 }
+    .dat = мозгу { $a1 }
+    .acc = мозг { $a1 }
+    .ins = мозгом { $a1 }
+    .pre = мозге { $a1 }
+    .gender = male

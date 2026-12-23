@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_conjure_ed_swarm;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_action_cooldown_spell_conjure_summon_ed_swarm : datum
         if (summoned_object is not mob_living_basic_bot_secbot_ed209 summoned_bot)
             return;
 
-        summoned_bot.name = "Wizard's Justicebot";
+        summoned_bot.name = I18n.T(Tx.wizards_justicebot);
 
         summoned_bot.security_mode_flags = Dm.bitnot(SECBOT_DECLARE_ARRESTS);
         summoned_bot.bot_mode_flags = (int)summoned_bot.bot_mode_flags & ~BOT_MODE_REMOTE_ENABLED;

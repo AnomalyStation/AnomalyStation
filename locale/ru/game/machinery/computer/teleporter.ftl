@@ -20,3 +20,13 @@ locking-computer = Блокировка компьютера
 no-active-connected-stations-located = Активные подключённые станции не найдены.
 # machine draft
 select-a-station-to-lock-in = Выберите станцию для фиксации
+# BandaStation: modular_bandastation/translations/public/ru_names/teleporter_control_console.toml
+teleporter-control-console = консоль управления телепортом
+    .gen = консоли управления телепортом
+    .dat = консоли управления телепортом
+    .acc = консоль управления телепортом
+    .ins = консолью управления телепортом
+    .pre = консоли управления телепортом
+    .gender = female
+# machine draft
+used-to-control-a-linked-teleportation-h = Управляет связанными телепортационными хабом и станцией.

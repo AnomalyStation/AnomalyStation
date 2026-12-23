@@ -9,7 +9,10 @@ the-tv-is-broadcasting-something = Телевизор что-то трансли
 # machine draft
 theres-nothing-on-tv = <i>По телевизору ничего нет.</i>
 # machine draft
-the-volume-is-currently = Сейчас громкость: { $a1 }.
+the-volume-is-currently = Звук сейчас { $a1 ->
+         [on] включён
+        *[off] выключен
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm

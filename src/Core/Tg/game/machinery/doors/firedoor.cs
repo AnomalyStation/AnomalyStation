@@ -54,7 +54,7 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         if (prob(0.004f) && Dm.eq(icon, Dm.resource("icons/obj/doors/doorfireglass.dmi")))
         {
             base_icon_state = "sus";
-            desc = Dm.text("[] This one looks a bit sus...", desc);
+            desc = I18n.Kept(Tx.this_one_looks_a_bit_sus, desc);
         }
 
         RegisterSignal(this, COMSIG_MACHINERY_POWER_RESTORED, nameof(on_power_restore));
@@ -202,7 +202,7 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         object dot = base.update_name(updates);
         if (my_area == null || !Dm.truthy(id_tag))
             return dot;
-        name = Dm.text("[] [] []", get_area_name(my_area), Dm.initial(this, (atom p) => p.name), id_tag);
+        name = I18n.Kept(Tx.text, get_area_name(my_area), Dm.initial(this, (atom p) => p.name), id_tag);
         return dot;
     }
 

@@ -54,7 +54,7 @@ public partial class obj_item_assembly_holder : obj_item
     {
         await attach(A, user);
         await attach(A2, user);
-        name = I18n.T(Tx.assembly, A.name, A2.name);
+        name = I18n.Kept(Tx.assembly, A.name, A2.name);
         update_appearance();
         SSblackbox.record_feedback("tally", "assembly_made", 1, Dm.text("[]-[]", Dm.initial(A, (atom p) => p.name), Dm.initial(A2, (atom p) => p.name)));
     }

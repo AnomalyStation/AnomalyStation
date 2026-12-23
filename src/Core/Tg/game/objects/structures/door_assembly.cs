@@ -73,7 +73,7 @@ public partial class obj_structure_door_assembly : obj_structure
 
             state = AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS;
             to_chat(user, span_notice(I18n.T(Tx.you_wire_the_airlock_assembly)));
-            name = "wired airlock assembly";
+            name = I18n.T(Tx.wired_airlock_assembly);
             update_name();
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -95,7 +95,7 @@ public partial class obj_structure_door_assembly : obj_structure
 
             to_chat(user, span_notice(I18n.T(Tx.you_install_the_airlock_electronics)));
             state = AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER;
-            name = "near finished airlock assembly";
+            name = I18n.T(Tx.near_finished_airlock_assembly);
             electronics = (obj_item_electronics_airlock)tool;
             update_name();
             update_appearance();
@@ -123,12 +123,12 @@ public partial class obj_structure_door_assembly : obj_structure
                 {
                     to_chat(user, span_notice(I18n.T(Tx.you_install_windows_into_the_airlock_ass, sheet.name)));
                     heat_proof_finished = TRUE; //reinforced glass makes the airlock heat-proof
-                    name = "near finished heat-proofed window airlock assembly";
+                    name = I18n.T(Tx.near_finished_heat_proofed_window_airloc);
                 }
                 else
                 {
                     to_chat(user, span_notice(I18n.T(Tx.you_install_regular_glass_windows_into_t)));
-                    name = "near finished window airlock assembly";
+                    name = I18n.T(Tx.near_finished_window_airlock_assembly);
                 }
                 await sheet.use(1);
                 glass = TRUE;
@@ -265,7 +265,7 @@ public partial class obj_structure_door_assembly : obj_structure
                 return ITEM_INTERACT_BLOCKING;
 
             to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_airlock_assembly)));
-            name = "airlock assembly";
+            name = I18n.T(Tx.airlock_assembly);
             await set_anchored(FALSE);
             update_name();
             update_appearance();
@@ -299,7 +299,7 @@ public partial class obj_structure_door_assembly : obj_structure
             return ITEM_INTERACT_BLOCKING;
 
         to_chat(user, span_notice(I18n.T(Tx.you_secure_the_airlock_assembly)));
-        name = "secured airlock assembly";
+        name = I18n.T(Tx.secured_airlock_assembly);
         await set_anchored(TRUE);
         update_name();
         update_appearance();
@@ -321,7 +321,7 @@ public partial class obj_structure_door_assembly : obj_structure
         to_chat(user, span_notice(I18n.T(Tx.you_cut_the_wires_from_the_airlock)));
         Dm.@new<obj_item_stack_cable_coil>(get_turf(user), 1);
         state = AIRLOCK_ASSEMBLY_NEEDS_WIRES;
-        name = "secured airlock assembly";
+        name = I18n.T(Tx.secured_airlock_assembly);
         update_name();
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -343,7 +343,7 @@ public partial class obj_structure_door_assembly : obj_structure
 
         to_chat(user, span_notice(I18n.T(Tx.you_remove_the_airlock_electronics)));
         state = AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS;
-        name = "wired airlock assembly";
+        name = I18n.T(Tx.wired_airlock_assembly);
         obj_item_electronics_airlock ae;
         if (electronics == null)
             ae = Dm.@new<obj_item_electronics_airlock>(loc);
@@ -444,12 +444,12 @@ public partial class obj_structure_door_assembly : obj_structure
         if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_WIRES))
         {
             if (Dm.truthy(anchored))
-                name = "secured ";
+                name = I18n.T(Tx.secured);
         }
         else if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS))
-            name = "wired ";
+            name = I18n.T(Tx.wired);
         else if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER))
-            name = "near finished ";
+            name = I18n.T(Tx.near_finished);
         name += Dm.text("[][][] assembly", Dm.truthy(heat_proof_finished) ? "heat-proofed " : "", Dm.truthy(glass) ? "window " : "", base_name);
         return base.update_name(updates);
     }

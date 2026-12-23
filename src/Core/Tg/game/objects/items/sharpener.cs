@@ -64,11 +64,11 @@ public partial class obj_item_sharpener : obj_item
         if (!Dm.truthy(Dm.bitand(signal_out, COMPONENT_BLOCK_SHARPEN_SHARPNESS)))
             tool.sharpness = SHARP_EDGED; //When you whetstone something, it becomes an edged weapon, even if it was previously dull or pointy
         tool.throwforce = Dm.clamp(tool.throwforce + increment, 0, max);
-        tool.name = Dm.text("[] []", prefix, tool.name); //This adds a prefix and a space to the item's name regardless of what the prefix is
-        desc = Dm.text("[] At least, it used to.", desc);
+        tool.name = I18n.Kept(Tx.text, prefix, tool.name); //This adds a prefix and a space to the item's name regardless of what the prefix is
+        desc = I18n.Kept(Tx.at_least_it_used_to, desc);
         uses--; //this doesn't cause issues because we check if uses == 0 earlier in this proc
         if (uses == 0)
-            name = Dm.text("worn out []", name); //whetstone becomes used whetstone
+            name = I18n.Kept(Tx.worn_out, name); //whetstone becomes used whetstone
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -76,7 +76,7 @@ public partial class obj_item_sharpener : obj_item
     // tg: code/game/objects/items/sharpener.dm:67
     public override object update_name(float? updates = null)
     {
-        name = Dm.text("[][]", !Dm.truthy(uses) ? "worn out " : null, Dm.initial(this, "name"));
+        name = I18n.Kept(Tx.text_2, !Dm.truthy(uses) ? "worn out " : null, Dm.initial(this, "name"));
         return base.update_name(updates);
     }
 }

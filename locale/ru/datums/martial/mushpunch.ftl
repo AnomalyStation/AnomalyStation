@@ -10,3 +10,21 @@ you-devour-and-a-confluence-of-skill = Вы поглощаете { CASE($a1, "ac
 devours = { CAPITALIZE(CASE($a1, "nom")) } пожирает { CASE($a2, "acc") }.
 # machine draft
 you-devour = Вы пожираете { CASE($a1, "acc") }.
+# machine draft
+ed-with-such-inhuman-strength-that-it = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [smash] крушит
+        [crack] лупит
+       *[punch] бьёт
+    } { CASE($a3, "acc") } с такой нечеловеческой силой, что отбрасывает далеко назад!
+# machine draft
+youre-ed-by-with-such-inhuman-strength = { CAPITALIZE(CASE($a2, "nom")) } { $a1 ->
+        [smash] крушит
+        [crack] лупит
+       *[punch] бьёт
+    } вас с такой нечеловеческой силой, что вы отлетаете назад!
+# machine draft
+you-with-such-inhuman-strength-that-it = Вы { $a1 ->
+        [smash] крушите
+        [crack] лупите
+       *[punch] бьёте
+    } { CASE($a2, "acc") } с такой нечеловеческой силой, что отбрасываете далеко назад!

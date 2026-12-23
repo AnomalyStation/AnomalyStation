@@ -11,7 +11,7 @@ you-take-aim-at = Вы целитесь в { CASE($a1, "acc") }...
 # machine draft
 charges-lost = заряды потеряны!
 # machine draft
-makes-a-blazing-slash-at = { CAPITALIZE(CASE($a1, "nom")) } наносит { $a2 } пылающий удар по { CASE($a3, "dat") }!
+makes-a-blazing-slash-at = { CAPITALIZE(CASE($a1, "nom")) } наносит{ $a2 } пылающий удар по { CASE($a3, "dat") }!
 # machine draft
 devastating = {" "}разрушительный
 # machine draft

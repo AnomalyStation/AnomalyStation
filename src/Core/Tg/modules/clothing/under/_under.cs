@@ -25,7 +25,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
     // tg: code/modules/clothing/under/_under.dm:2-17
     public obj_item_clothing_under()
     {
-        name = "under";
+        name = I18n.T(Tx.under);
         icon = Dm.resource("icons/obj/clothing/under/default.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/under/default.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/suits_lefthand.dmi");

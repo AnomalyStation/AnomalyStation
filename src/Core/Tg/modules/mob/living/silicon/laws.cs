@@ -76,7 +76,7 @@ public partial class mob_living_silicon : mob_living
     public virtual void make_laws()
     {
         laws = Dm.@new<datum_ai_laws>();
-        laws.name = "Inherent Laws";
+        laws.name = I18n.T(Tx.inherent_laws);
     }
 
     /// Find the first law rack we can link to and link to it

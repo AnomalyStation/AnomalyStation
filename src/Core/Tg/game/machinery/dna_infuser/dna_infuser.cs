@@ -150,7 +150,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
             playsound(this, "sound/machines/printer.ogg", 100, TRUE);
             visible_message(span_notice(I18n.T(Tx.prints_an_error_report, this)));
             obj_item_paper printed_paper = Dm.@new<obj_item_paper>(loc);
-            printed_paper.name = I18n.T(Tx.error_report, fail_title);
+            printed_paper.name = I18n.Kept(Tx.error_report, fail_title);
             printed_paper.add_raw_text(fail_explanation);
             printed_paper.update_appearance();
         }

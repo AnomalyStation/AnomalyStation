@@ -12,3 +12,7 @@ flicks-some-of-at = { $a1 } flicks some of { $a2 } at { $a3 }!
 you-dip-your-hand-in = You dip your hand in { $a1 }.
 your-hand-is-full = your hand is full
 it-holds-units = It holds { $a1 } units.
+puddle = puddle
+a-shallow-patch-of-spilled-liquid = A shallow patch of spilled liquid.
+custodial-floor-drain = custodial floor drain
+roll-a-janitorial-cart-onto-the-grate = Roll a janitorial cart onto the grate and crowbar its mop bucket empty here.

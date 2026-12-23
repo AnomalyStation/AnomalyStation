@@ -666,7 +666,7 @@ public partial class obj_machinery_holopad : obj_machinery
             hologram.layer = FLY_LAYER; //Above all the other objects/mobs. Or the vast majority of them.
             SET_PLANE_EXPLICIT(hologram, ABOVE_GAME_PLANE, this);
             await hologram.set_anchored(TRUE); //So space wind cannot drag it.
-            hologram.name = Dm.text("[] (Hologram)", user.name); //If someone decides to right click.
+            hologram.name = I18n.Kept(Tx.hologram, user.name); //If someone decides to right click.
             set_holo(user, hologram);
 
             set_holo(user, hologram);
@@ -1005,7 +1005,7 @@ public partial class obj_machinery_holopad : obj_machinery
         hologram.layer = FLY_LAYER; //Above all the other objects/mobs. Or the vast majority of them.
         SET_PLANE_EXPLICIT(hologram, ABOVE_GAME_PLANE, this);
         Waiting.NoSleep(hologram.set_anchored(TRUE)); //So space wind cannot drag it.
-        hologram.name = Dm.text("[] (Hologram)", record.caller_name); //If someone decides to right click.
+        hologram.name = I18n.Kept(Tx.hologram, record.caller_name); //If someone decides to right click.
         set_holo(record, hologram);
 
         visible_message(span_notice(I18n.T(Tx.a_holographic_image_of_flickers_to_life, record.caller_name)));

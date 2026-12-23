@@ -203,8 +203,8 @@ public partial class obj_item_bountytrap : obj_item
     // tg: code/game/objects/structures/traps.dm:141
     public obj_item_bountytrap()
     {
-        name = "bounty trap";
-        desc = "A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. It's currently inactive.";
+        name = I18n.T(Tx.bounty_trap);
+        desc = I18n.T(Tx.a_trap_that_only_goes_off_when);
         icon = Dm.resource("icons/obj/weapons/restraints.dmi");
         icon_state = "bounty_trap_off";
     }
@@ -219,7 +219,7 @@ public partial class obj_item_bountytrap : obj_item
         radio.recalculateChannels();
         spark_system = Dm.@new<datum_effect_system_basic_spark_spread>(this, 4, TRUE);
         spark_system.attach(this);
-        name = Dm.text("[] #[]", name, rand(1, 999));
+        name = I18n.Kept(Tx.text, name, rand(1, 999));
         stored_trap = Dm.@new<obj_structure_trap_stun_hunter>(this);
         stored_trap.name = name;
         stored_trap.stored_item = this;

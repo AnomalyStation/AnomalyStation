@@ -1,5 +1,8 @@
 # machine draft
-its-pressure-limits-could-be-abled-with = Его пределы давления можно { $a1 }ить <b>мультитулом</b>.
+its-pressure-limits-could-be-abled-with = Его пределы давления можно { $a1 ->
+        [en] включить
+       *[dis] отключить
+    } <b>мультитулом</b>.
 # BandaStation: code/modules/language/common.dm
 en = энь
 # machine draft

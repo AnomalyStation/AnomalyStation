@@ -1,5 +1,5 @@
 # machine draft
-gets-overtaken-by-mold-gross = { CAPITALIZE(CASE($a1, "nom")) } покрывается плесенью{ $a2 }! Фу!
+gets-overtaken-by-mold-gross = Фу! На { CASE($a1, "pre") } теперь плесень{ $a2 }!
 # machine draft
 and-ants = {" "}и муравьи
 # machine draft

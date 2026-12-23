@@ -636,14 +636,16 @@ C#:  to_chat(user, span_notice(I18n.T("You [] [].", Dm.truthy(anchored) ? I18n.T
 DM:  balloon_alert(user, "can't reach!")
 C#:  balloon_alert(user, I18n.T("can't reach!"));
 DM:  name = "broken [initial(name)]"
-C#:  name = I18n.T("broken []", Dm.initial(this, (atom p) => p.name));
+C#:  name = I18n.T("broken []", Dm.initial(this, (atom p) => p.name));   (committed: I18n.Kept(Tx.broken, ...))
 
 committed, after assign-keys (code file game/objects/items/tools/crowbar.cs):
 C#:  to_chat(user, span_notice(I18n.T(Tx.you_start_prying_with, this, I)));
 ftl: you-start-prying-with = You start prying { $a1 } with { $a2 }...
 ```
 
-Type-level defaults of `name`, `desc` and similar vars are **not** wrapped: they are data, written as plain literals (or `Dm.text(...)` when they contain a text macro) and extracted by the type-tree converter as keys `(type, var)`. The key and arguments travel to a client that asked for them beside the English line (`docs/ai/specs/localization.md` 3.4).
+**A text that something keeps** (an assignment to an atom's `name` or `desc`) with arguments is `I18n.Kept(Tx.<name>, args...)`: write `I18n.Kept("...", args)` and run `assign-keys` (the form with the text does not compile). It returns the same string, whose record lasts as long as the string. Not for a player's own text. Pass the name on as it is: a copy (`Dm.text("[]", name)`) loses the record.
+
+Type-level defaults of `name` and `desc` in the constructor of a hand-written atom type are `I18n.T("...")` as well; those of generated types are entries of `locale/en/types`, written by the types converter. Other type-level text vars are data, written as plain literals (or `Dm.text(...)` when they contain a text macro). The key and arguments travel to a client that asked for them beside the English line (`docs/ai/specs/localization.md` 3.4).
 
 The default separator and filler words of tg's text helpers that join pieces (`english_list(list/input, nothing_text = "nothing", and_text = " and ", comma_text = ", ", final_comma_text = "")`, `__HELPERS/_lists.dm:243`, and `type_english_list`, `:265`) are plain literals too: they are data that reaches a player only through a caller's message, which the caller wraps. How a joined list is localized (word order, conjunctions) is an open item of `docs/ai/specs/presentation-seam.md`.
 
@@ -1628,9 +1630,9 @@ Status: **exists** means implemented and tested; **exists (skeleton)** means the
 | `Dm.append`, `Dm.remove`, `Dm.combine`, `Dm.mask`, `Dm.bitxor_assign` (each with a `ref` overload and a list overload without `ref`), `Dm.append_at`, `Dm.remove_at`, `Dm.combine_at`, `Dm.mask_at`, `Dm.bitxor_assign_at`, `Dm.inc_at`, `Dm.dec_at`, `Dm.postinc_at`, `Dm.preinc_at`, `Dm.postdec_at`, `Dm.predec_at`, `Dm.bitand`, `Dm.bitor`, `Dm.bitxor`, `Dm.bitnot`, `Dm.shl`, `Dm.shr` | exists |
 | `Dm.@in`, `Dm.in_to` (rule 4.7; v1 named it `in_range`, a tg `#define`), `Dm.each`, `Dm.each<T>`, `Dm.each<T>()` (the loop without `in`, 6.5), `Dm.each_cast<T>`, `Dm.each_as`, `DmAs` (the input types of `as`: `anything`, `area`, `turf`, `mob`, `obj`, `text`, `num`, `null`, `icon`, `sound`, `file`, `message`, `key`, `password`, `color`, `command_text`), `Dm.pairs`, `Dm.pairs<T>` (the loop sources `DmEach<T>`, `DmPairs<T>`) | exists |
 | `DmList` (indexer, `len`, `Add`, `Remove`, `RemoveAll`, `Cut`, `Copy`, `Find`, `Insert`, `Join`, `Swap`, `Splice`; `dm_owner`, the engine owner of a builtin list, told after every write through `IDmListOwner` (`ListChanged`); `dm_unique`, an engine list that holds an item once, BYOND's `client.screen`, M2 integration; `IsAlist`, DM's `istype(L, /alist)`, silicons SI4), `Dm.list`, `Dm.alist`, `Dm.kv` (`DmKeyValue`: `Key`, `Value`), `Dm.list_n`, `Dm.pick_weighted` | exists |
-| `Dm.str`, `Dm.text`, `I18n.T` (class `I18n` in `Anomaly.Core.DmShim`) | exists |
+| `Dm.str`, `Dm.text`, `I18n.T`, `I18n.Kept` (class `I18n` in `Anomaly.Core.DmShim`) | exists |
 | `TextKey` (`Id`, `Hash`, `Template`, `Text`, `Shown`, `HashOf`, `All`) and `TextGroup` (`Load`, `Key`, `Parse`): a text of the game by its key and the English file of one group of keys; the fields of the generated `Anomaly.Core.Tg.Texts.<group>` classes (`docs/ai/specs/localization.md` 3.3) | exists |
-| `I18n.SetRecording`, `I18n.IsRecording`, `I18n.Find`, `I18n.NoteName` (an atom's bare name passed on as text), `I18n.Record` (`Key`, `Args`), `I18n.Arg` (`Kind`, `Text`, `Number`, `Gender`, `Nested`, `Key`), `I18n.ArgKind` (`Raw`, `Name`, `Number`, `Nested`): the key and arguments behind a text, kept per world while a client asked for them (`docs/ai/specs/localization.md` 3.4) | exists |
+| `I18n.SetRecording`, `I18n.IsRecording`, `I18n.Find`, `I18n.Kept` and `I18n.OfString` (a kept text and its record, by the string itself), `I18n.Record` (`Key`, `Args`), `I18n.Arg` (`Kind`, `Text`, `Number`, `Gender`, `Nested`, `Key`), `I18n.ArgKind` (`Raw`, `Name`, `Number`, `Nested`): the key and arguments behind a text, kept per world while a client asked for them (`docs/ai/specs/localization.md` 3.4) | exists |
 | `Dm.textchar` (DM 515's `T[i]` on a text: the character at a UTF-16 position, rules 5.6; M9) | exists |
 | `[DmParams]` (`Names`), `[DmPath]` (`Path`), `[NotHashed]`, `[DmGlobalProcs]` (`Type`), `[DmTypeOrder]` (`TypeOrder`, `ProcOrder`: the assembly attribute that names the generated order classes, object-model.md section 9), `[DmPortType]` (`Type`: the assembly attribute that registers a class of the port's own whose path the generated order does not list, DV584), `[DmCallable]` (a public method of the Tg assembly that the port itself calls by name, as a signal listener, timer or callback target, and that tg does not define as a proc: the binder binds a method of that assembly only under a name tg defines (the generated `DmProcNames`) or with this attribute, DV1056) | exists |
 | `[DmInert]` (the inert mark of a generated DM type, D112: written only by the types converter, `docs/ai/specs/types-converter.md` 4.3; M3 P1) | exists |

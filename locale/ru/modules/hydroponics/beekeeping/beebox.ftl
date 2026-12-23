@@ -9,11 +9,7 @@ towards-a-new-honeycomb = { $a1 }% до новых сот.
 # machine draft
 towards-a-new-bee = { $a1 }% до новой пчелы.
 # machine draft
-there-uncollected-honeycomb-in-the-apiar = В пасеке { $a1 } { $a2 } { $a2 ->
-        [one] неизвлечённая
-       *[few] неизвлечённых
-        [many] неизвлечённых
-    } { $a3 }.
+there-uncollected-honeycomb-in-the-apiar = Несобранных сот в пасеке: { $a2 }.
 # machine draft
 theres-no-room-for-more-honeycomb = Больше нет места для сот!
 # machine draft
@@ -35,7 +31,10 @@ there-are-no-honey-frames-to-remove = Нет медовых рамок, кото
 # machine draft
 removes-a-frame-from-the-apiary = { CAPITALIZE(CASE($a1, "nom")) } вынимает рамку из улья.
 # machine draft
-scrapes-honeycomb-off-of-the-frame = { CAPITALIZE(CASE($a1, "nom")) } соскабливает соты { CASE($a2, "gen") }{ $a3 } с рамки.
+scrapes-honeycomb-off-of-the-frame = { CAPITALIZE(CASE($a1, "nom")) } соскабливает с рамки { $a2 ->
+        [a] соты
+       *[other] соты ({ $a2 } шт.)
+    }.
 # machine draft
 there-is-no-queen-bee-to-remove = Нет королевы пчёл, чтобы её убрать!
 # machine draft

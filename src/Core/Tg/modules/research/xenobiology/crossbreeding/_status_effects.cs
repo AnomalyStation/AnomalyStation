@@ -921,13 +921,13 @@ public partial class datum_status_effect_stabilized_bluespace : datum_status_eff
     {
         if (Dm.truthy(owner.has_status_effect(typeof(datum_status_effect_bluespacestabilization))))
         {
-            linked_alert.desc = "The stabilized bluespace extract is still aligning you with the bluespace axis.";
+            linked_alert.desc = I18n.T(Tx.the_stabilized_bluespace_extract_is_stil);
             linked_alert.icon_state = "slime_bluespace_off";
             return await base.tick(seconds_between_ticks);
         }
         else
         {
-            linked_alert.desc = "The stabilized bluespace extract will try to redirect you from harm!";
+            linked_alert.desc = I18n.T(Tx.the_stabilized_bluespace_extract_will_tr);
             linked_alert.icon_state = "slime_bluespace_on";
         }
 

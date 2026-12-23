@@ -1,10 +1,5 @@
-# BandaStation: code/modules/food_and_drinks/food/sweets.dm
-swallows-it-looks-like-trying-to-commit = { $a1 } swallows { $a2 }! Кажется, { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пытается совершить самоубийство!
+# machine draft
+swallows-it-looks-like-trying-to-commit = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") }! Похоже на попытку самоубийства!
 # machine draft
 you-hear-faint-whispers = Вы слышите слабый шёпот.
 # machine draft

@@ -1,7 +1,7 @@
 # machine draft
 the-curve-on-this-one-looks-particularly = Изгиб на этом выглядит особенно острым.
 # machine draft
-is-aiming-at-self-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } целится { CASE($a2, "ins") } в себя! Похоже, { $a3 } пытается покончить с собой!
+is-aiming-at-self-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } целится в себя из { CASE($a2, "gen") }! Похоже на попытку самоубийства!
 # machine draft
 laughs-so-hard-they-begin-to-suffocate = <B>{ $a1 }</B> смеётся так сильно, что начинает задыхаться!
 # machine draft

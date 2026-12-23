@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_string_lists;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,8 +69,8 @@ public partial class turf_closed_indestructible_baseturfs_ded : turf_closed_inde
     // tg: code/__HELPERS/string_lists.dm:29-32
     public turf_closed_indestructible_baseturfs_ded()
     {
-        name = "Report this";
-        desc = "It looks like base turfs went to the fucking moon, TELL YOUR LOCAL CODER TODAY";
+        name = I18n.T(Tx.report_this);
+        desc = I18n.T(Tx.it_looks_like_base_turfs_went_to);
         icon = Dm.resource("icons/turf/debug.dmi");
         icon_state = "fucked_baseturfs";
     }

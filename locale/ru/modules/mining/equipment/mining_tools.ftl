@@ -9,7 +9,10 @@ it-functions-as-a-tool = Работает как инструмент: { $a1 }.
 # machine draft
 this-weapon-has-no-random-critical-hits = <i>У этого оружия нет случайных критических попаданий.</i>
 # machine draft
-folded-big-slappy = сложен Большой Шлёпатель { $a1 }
+folded-big-slappy = Большой Шлёпатель { $a1 ->
+        [open] разложен
+       *[closed] сложен
+    }
 # machine draft
 the-weight-of-the-big-slappy-recoils = Вес Большого Шлёпа отдаёт отдачей!
 # machine draft

@@ -82,9 +82,9 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             malf.create_core_link(Dm.@new<obj_structure_ai_core>(malf.loc, CORE_STATE_FINISHED, malf.make_mmi()));
         await malf.forceMove(this); // move INTO the APC, not to its tile
         if (!Dm.truthy(findtext(occupier.name, "APC Copy")))
-            occupier.name = Dm.text("[] APC Copy", malf.name);
+            occupier.name = I18n.Kept(Tx.apc_copy, malf.name);
         malf.shunted = TRUE;
-        occupier.eyeobj.name = Dm.text("[] (AI Eye)", occupier.name);
+        occupier.eyeobj.name = I18n.Kept(Tx.ai_eye, occupier.name);
         await occupier.eyeobj.forceMove(loc);
         foreach (obj_item_pinpointer_nuke disk_pinpointers in Dm.each<obj_item_pinpointer_nuke>(GLOB.pinpointer_list))
             disk_pinpointers.switch_mode_to(TRACK_MALF_AI); //Pinpointer will track the shunted AI

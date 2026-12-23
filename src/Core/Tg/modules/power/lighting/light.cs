@@ -37,10 +37,10 @@ public partial class obj_machinery_light : obj_machinery
     // tg: code/modules/power/lighting/light.dm:3
     public obj_machinery_light()
     {
-        name = "light fixture";
+        name = I18n.T(Tx.light_fixture);
         icon = Dm.resource("icons/obj/lighting.dmi");
         icon_state = "tube";
-        desc = "A lighting fixture.";
+        desc = I18n.T(Tx.a_lighting_fixture);
         layer = WALL_OBJ_LAYER;
         max_integrity = 100;
         use_power = ACTIVE_POWER_USE;

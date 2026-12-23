@@ -1,12 +1,7 @@
 # machine draft
-heart-produces = Сердце { CASE($a1, "gen") } производит { CASE($a2, "acc") }.
+heart-produces = { CAPITALIZE(WORD($a1)) } сердце издаёт звук: { $a2 }.
 # machine draft
-clutches-at-chest-as-if-heart-is = { CAPITALIZE(CASE($a1, "nom")) } хватается за { CASE($a2, "acc") } грудь, как будто { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } сердце останавливается!
+clutches-at-chest-as-if-heart-is = { CAPITALIZE(CASE($a1, "nom")) } хватается за грудь, как будто сердце останавливается!
 # machine draft
 you-feel-a-terrible-pain-in-your = Вы чувствуете ужасную боль в груди, словно сердце остановилось!
 # machine draft
@@ -37,3 +32,13 @@ you-squeeze-to-make-it-beat-again = Вы сжимаете { CASE($a1, "acc") }, 
 you-feel-yourself-dying-but-you-refuse = Вы чувствуете, что умираете, но отказываетесь сдаваться!
 # machine draft
 apply-defibrillation-immediately-similar = Немедленно проведите дефибрилляцию. В экстренных случаях может подойти похожий разряд тока.
+# BandaStation: modular_bandastation/translations/public/ru_names/heart.toml
+heart = сердце
+    .gen = сердца
+    .dat = сердцу
+    .acc = сердце
+    .ins = сердцем
+    .pre = сердце
+    .gender = neuter
+# machine draft
+i-feel-bad-for-the-heartless-bastard = Мне жаль того бессердечного ублюдка, который это потерял.

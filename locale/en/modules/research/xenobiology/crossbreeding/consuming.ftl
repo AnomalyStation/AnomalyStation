@@ -12,3 +12,5 @@ you-can-taste = You can taste { $a1 }.
 briefly-vanishes-then-slams-forcefully-i = { $a1 } briefly vanishes... then slams forcefully into the ground
 you-briefly-vanish-and-are-returned-forc = You briefly vanish... and are returned forcefully to the ground.
 a-piece-of-breaks-off-while-you = A piece of { $a1 } breaks off while you chew, and falls to the ground.
+rainbow-cookie = rainbow cookie
+a-beautiful-rainbow-cookie-constantly-sh = A beautiful rainbow cookie, constantly shifting colors in the light.

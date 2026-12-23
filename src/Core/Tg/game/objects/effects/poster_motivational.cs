@@ -72,8 +72,8 @@ public partial class obj_structure_sign_poster_quirk : obj_structure_sign_poster
     // tg: code/game/objects/effects/poster_motivational.dm:42
     public obj_structure_sign_poster_quirk()
     {
-        name = "quirk poster";
-        desc = "A large piece of homemade space-resistant printed paper.";
+        name = I18n.T(Tx.quirk_poster);
+        desc = I18n.T(Tx.a_large_piece_of_homemade_space_resistan);
         poster_item_name = "homemade poster";
         poster_item_desc = "A poster made with love, some people will enjoy seeing it.";
         poster_item_icon_state = "rolled_legit";

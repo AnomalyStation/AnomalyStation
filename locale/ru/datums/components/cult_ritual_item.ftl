@@ -1,5 +1,5 @@
 # machine draft
-text = { $a1 } { $a2 }!
+text = { CAPITALIZE(CASE($a1, "nom")) } начинает чертить странный знак!
 # machine draft
 you-are-already-drawing-a-rune = Вы уже чертите руну.
 # machine draft
@@ -25,9 +25,9 @@ the-veil-is-not-weak-enough-here = Завеса здесь недостаточ�
 # machine draft
 the-veil-is-not-yet-weak-enough = Завеса ещё недостаточно тонка для этой руны - она станет доступна через { $a1 }.
 # machine draft
-you-begin-drawing-a-sigil-of-the = Вы { $a1 }начинаете чертить знак Геометра.
+you-begin-drawing-a-sigil-of-the = Вы начинаете чертить знак Геометра.
 # machine draft
-creates-a-strange-circle = { CAPITALIZE(CASE($a1, "nom")) } создаёт странный круг{ $a2 }.
+creates-a-strange-circle = { CAPITALIZE(CASE($a1, "nom")) } создаёт странный круг.
 # machine draft
 you-finish-drawing-the-arcane-markings-o = Вы заканчиваете чертить таинственные знаки Геометра.
 # machine draft

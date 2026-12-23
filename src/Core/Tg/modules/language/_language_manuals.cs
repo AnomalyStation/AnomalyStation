@@ -92,8 +92,8 @@ public partial class obj_item_language_manual_roundstart_species : obj_item_lang
             DmList available_languages = Dm.truthy(length(GLOB.uncommon_roundstart_languages)) ? GLOB.uncommon_roundstart_languages : Dm.list(typeof(datum_language_common));
             language = pick(available_languages) as Type;
         }
-        name = Dm.text("[] manual", Dm.initial(language, (datum_language p) => p.name));
-        desc = Dm.text("The book's cover reads: \"[] for Xenos - Learn common galactic tongues in seconds.\"", Dm.initial(language, (datum_language p) => p.name));
+        name = I18n.Kept(Tx.manual, Dm.initial(language, (datum_language p) => p.name));
+        desc = I18n.Kept(Tx.the_books_cover_reads_for_xenos_learn, Dm.initial(language, (datum_language p) => p.name));
         flavour_text = Dm.text("you feel empowered with a mastery over []", Dm.initial(language, (datum_language p) => p.name));
         return dot;
     }
@@ -106,7 +106,7 @@ public partial class obj_item_language_manual_roundstart_species_unlimited : obj
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = Dm.text("deluxe [] manual", Dm.initial(language, (datum_language p) => p.name));
+        name = I18n.Kept(Tx.deluxe_manual, Dm.initial(language, (datum_language p) => p.name));
         return dot;
     }
 }
@@ -118,7 +118,7 @@ public partial class obj_item_language_manual_roundstart_species_five : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = Dm.text("extended [] manual", Dm.initial(language, (datum_language p) => p.name));
+        name = I18n.Kept(Tx.extended_manual, Dm.initial(language, (datum_language p) => p.name));
         return dot;
     }
 }

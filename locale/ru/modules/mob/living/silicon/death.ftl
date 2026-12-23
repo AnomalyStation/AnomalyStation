@@ -1,5 +1,8 @@
 # machine draft
-is-powering-down-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } отключается. Похоже, { $a2 } пытается покончить с собой.
+is-powering-down-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } отключается. Похоже, { WORD($a2) } пыта{ GENDER($a2) ->
+        [plural] ются
+       *[other] ется
+    } покончить с собой.
 # machine draft
 you-hear-a-long-hissing-electronic-whine = Вы слышите долгий шипящий электронный вой.
 # machine draft

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_soup;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_food_bowled_wish : obj_item_food_bowled
         object dot = base.Initialize(mapload, __extra);
         if (prob(25))
         {
-            desc = "A wish come true!";
+            desc = I18n.T(Tx.a_wish_come_true);
             datum_reagents reagents = (datum_reagents)this.reagents;
             Waiting.NoSleep(reagents.add_reagent(typeof(datum_reagent_consumable_nutriment), 9));
             Waiting.NoSleep(reagents.add_reagent(typeof(datum_reagent_consumable_nutriment_vitamin), 1));

@@ -2,13 +2,13 @@
 it-has-installed = Установлен { $a1 }.
 # BandaStation: code/modules/projectiles/gun.dm
 looks-like-could-be-removed-with-some = { CAPITALIZE(CASE($a1, "nom")) } снимается с помощью <b>инструментов</b>.
-# BandaStation: code/modules/projectiles/gun.dm
-looks-like-firmly-locked-in-look-impossi = Кажется, что крепление { CAPITALIZE(CASE($a1, "gen")) } слишком крепко, { GENDER($a1) ->
-       *[male] его
+# machine draft
+looks-like-firmly-locked-in-look-impossi = { CAPITALIZE(CASE($a1, "nom")) }, похоже, сидит намертво — вытащить { GENDER($a1) ->
         [female] её
-        [neuter] их
+        [neuter] его
         [plural] их
-    } невозможно снять.
+       *[male] его
+    } невозможно.
 # machine draft
 it-doesnt-have-a-firing-pin-installed = В нём не установлен <b>ударник</b>, и он не будет стрелять.
 # BandaStation: code/game/machinery/_machinery.dm
@@ -28,13 +28,8 @@ fires-itself = { CAPITALIZE(CASE($a1, "nom")) } стреляет сам{ GENDER(
     }{ $a2 }
 # BandaStation: code/game/objects/items/toys.dm
 you-hear-a-gunshot = Вы слышите выстрел!
-# BandaStation: code/modules/projectiles/gun.dm
-fires-point-blank-at-self = { CAPITALIZE(CASE($a1, "nom")) } стреляет { CASE($a2, "gen") } в упор { GENDER($a1) ->
-       *[male] сам
-        [female] сама
-        [neuter] само
-        [plural] сами
-    } по себе!
+# machine draft
+fires-point-blank-at-self = { CAPITALIZE(CASE($a1, "nom")) } стреляет из { CASE($a2, "gen") } в упор в себя!
 # BandaStation: code/modules/projectiles/gun.dm
 you-fire-point-blank-at-yourself = Вы стреляете из { CASE($a1, "gen") } в упор по себе!
 # BandaStation: code/modules/projectiles/gun.dm
@@ -58,7 +53,10 @@ spins-around-finger-by-the-trigger-thats = { CAPITALIZE(CASE($a1, "nom")) } кр
 # BandaStation: code/modules/projectiles/gun.dm
 you-spin-around-your-finger-by-the = Вы крутите { CASE($a1, "acc") } вокруг пальца. Это довольно круто.
 # machine draft
-already-holding-up = уже держите { CASE($a1, "acc") } поднятым!
+already-holding-up = уже держите на прицеле { $a1 ->
+        [them] эту цель
+       *[someone] кого-то
+    }!
 # BandaStation: code/modules/projectiles/gun.dm
 cant-hold-yourself-up = вы не можете держать себя на прицеле!
 # BandaStation: code/modules/projectiles/gun.dm

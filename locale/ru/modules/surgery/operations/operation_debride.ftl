@@ -25,4 +25,4 @@ carves-away-some-of-the-healthy-flesh = { CAPITALIZE(CASE($a1, "nom")) } сре�
 # machine draft
 carves-away-some-of-the-healthy-flesh-2 = { CAPITALIZE(CASE($a1, "nom")) } срезает часть здоровой плоти с { CASE($a2, "gen") }!
 # machine draft
-the-infection-in-your-stings-like-hell = Инфекция жжётся адски ({ $a1 })! Будто вас режут ножом!
+the-infection-in-your-stings-like-hell = Инфекция в вашей { CASE($a1, "pre") } жжётся адски! Будто вас режут ножом!

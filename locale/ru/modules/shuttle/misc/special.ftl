@@ -24,3 +24,43 @@ here-is-your-change = {" "}Вот ваша сдача.
 received-you-need-more = { $a1 } { $a2 } получено. Вам нужно ещё { $a3 } { CASE($a4, "gen") }.
 # machine draft
 a-strange-purple-glow-wraps-itself-aroun = Странное фиолетовое свечение окутывает { CASE($a1, "acc") }, и сознание внезапно покидает тело.
+# machine draft
+oh-no-not-again = О нет, только не снова.
+# machine draft
+inert = { GENDER($a1) ->
+        [female] инертная
+        [neuter] инертное
+        [plural] инертные
+       *[male] инертный
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] инертной
+        [neuter] инертного
+        [plural] инертных
+       *[male] инертного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] инертной
+        [neuter] инертному
+        [plural] инертным
+       *[male] инертному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] инертную
+        [neuter] инертное
+        [plural] инертные
+       *[male] инертный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] инертной
+        [neuter] инертным
+        [plural] инертными
+       *[male] инертным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] инертной
+        [neuter] инертном
+        [plural] инертных
+       *[male] инертном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

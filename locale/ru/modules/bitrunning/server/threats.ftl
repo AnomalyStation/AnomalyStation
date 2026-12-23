@@ -14,3 +14,7 @@ criminals-still-remain-here-pilfering-yo = { $a1 } { $a1 ->
     } всё ещё здесь, грабя ваши владения. Уйти будет сложнее, пока с ними не разберутся.
 # BandaStation: code/modules/bitrunning/server/threats.dm
 quantum-server-critical-alert-unregister = ТРЕВОГА КВАНТОВОГО СЕРВЕРА: задействован незарегистрированный механический объект.
+# machine draft
+queue-deletion = Удаление очереди
+# machine draft
+the-server-is-resetting-oblivion-awaits = Сервер сбрасывается. Впереди забвение.

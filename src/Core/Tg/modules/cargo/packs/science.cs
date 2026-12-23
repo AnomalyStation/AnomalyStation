@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_packs_science;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_supply_pack_science_raw_anomaly : datum_supply_pack_s
                 if (anomaly != null)
                     anomaly_name = Dm.initial(anomaly, (atom p) => p.name);
             }
-            pack.desc = Dm.text("Contains the raw core of \\a [], ready to be implosion-compressed into a powerful artifact.", Dm.truthy(anomaly_name) ? anomaly_name : "anomaly");
+            pack.desc = I18n.Kept(Tx.contains_the_raw_core_of_ready_to, Dm.truthy(anomaly_name) ? anomaly_name : "anomaly");
             pack.contains = Dm.list(raw_core);
             pack.crate_name = LOWER_TEXT(pack.name);
             Dm.append(ref anomaly_packs, pack);

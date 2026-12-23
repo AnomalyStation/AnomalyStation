@@ -4,3 +4,11 @@ you-can-scroll-your-mouse-wheel-to = Вы можете прокручивать 
 you-set-the-layer-to = Вы устанавливаете слой { $a1 }.
 # machine draft
 you-can-right-click-a-fluid-duct = Можно щёлкнуть ПКМ по жидкостной трубе, чтобы настроить сантехнический RPD на её цвет и слой.
+# BandaStation: modular_bandastation/translations/public/ru_names/Plumbing_Constructor.toml
+plumbing-constructor = конструктор водопровода
+    .gen = конструктора водопровода
+    .dat = конструктору водопровода
+    .acc = конструктор водопровода
+    .ins = конструктором водопровода
+    .pre = конструкторе водопровода
+    .gender = male

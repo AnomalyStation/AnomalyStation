@@ -9,6 +9,6 @@ you-slurp-up-in-one-go = Вы выхлёбываете { CASE($a1, "acc") } за
 # machine draft
 ill-take-a-of = Мне { $a1 } { CASE($a2, "gen") }
 # machine draft
-pours-right-down-hatch = { CAPITALIZE(CASE($a1, "nom")) } выливает { CASE($a2, "acc") } прямо в люк { CASE($a3, "gen") }!
+pours-right-down-hatch = { CAPITALIZE(CASE($a1, "nom")) } выливает { CASE($a2, "acc") } прямо себе в глотку!
 # machine draft
 you-pour-down-your-hatch-in-one = Вы залпом выпиваете { CASE($a1, "acc") }.

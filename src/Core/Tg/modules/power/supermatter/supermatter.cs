@@ -47,8 +47,8 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
     // tg: code/modules/power/supermatter/supermatter.dm:18
     public obj_machinery_power_supermatter_crystal()
     {
-        name = "supermatter crystal";
-        desc = "A strangely translucent and iridescent crystal.";
+        name = I18n.T(Tx.supermatter_crystal);
+        desc = I18n.T(Tx.a_strangely_translucent_and_iridescent_c);
         icon = Dm.resource("icons/obj/machines/engine/supermatter.dmi");
         density = 1;
         anchored = 1;

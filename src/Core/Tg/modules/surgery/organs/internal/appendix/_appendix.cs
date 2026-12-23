@@ -21,7 +21,7 @@ public partial class obj_item_organ_appendix : obj_item_organ
     // tg: code/modules/surgery/organs/internal/appendix/_appendix.dm:6-18
     public obj_item_organ_appendix()
     {
-        name = "appendix";
+        name = I18n.T(Tx.appendix);
         icon_state = "appendix";
         base_icon_state = "appendix";
 

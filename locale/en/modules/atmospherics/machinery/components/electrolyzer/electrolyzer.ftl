@@ -19,3 +19,5 @@ inserted-cell = inserted cell
 close-panel = close panel!
 insert-cell-or-anchor = insert cell or anchor!
 turned = turned { $a1 }
+electrolyzer = electrolyzer
+a-portable-electrolyzer-allowing-for-on = A portable electrolyzer, allowing for on-site production of Hydrogen. Warranty void if used by clowns.

@@ -7,8 +7,11 @@ its-contents-are-currently-reacting = Внутри сейчас идёт реа�
 # machine draft
 there-is-no-beaker-inserted = Мензурка не вставлена.
 # machine draft
-its-heating-is-turned = Его нагрев: { $a1 }.
+its-heating-is-turned = Его нагрев { $a1 ->
+        [On] включён
+       *[Off] выключен
+    }.
 # machine draft
-its-panel-is-open-and-can-now = Его панель открыта, теперь его можно { $a1 } на части.
+its-panel-is-open-and-can-now = Панель открыта, теперь аппарат можно разобрать <b>ломом</b>.
 # machine draft
-its-panel-can-be-open = Его панель можно { $a1 } открыть
+its-panel-can-be-open = Панель можно открыть <b>ломом</b>

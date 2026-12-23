@@ -11,3 +11,5 @@ begins-to-vibrate-and-buzz-loudly = <b>{ $a1 } begins to vibrate and buzz loudly
 begins-vibrating-violently = <b>{ $a1 } begins vibrating violently!</b>
 no-cell-found = no cell found!
 insufficient-charge = insufficient charge!
+rapid-construction-device-rcd = rapid-construction-device (RCD)
+access-control = Access Control

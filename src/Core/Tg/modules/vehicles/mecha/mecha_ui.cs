@@ -307,7 +307,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 if (HAS_TRAIT(this, TRAIT_MECHA_DIAGNOSTIC_CREATED))
                     return FALSE;
                 obj_item_mecha_diagnostic diagnostic = Dm.@new<obj_item_mecha_diagnostic>(get_turf(this));
-                diagnostic.name = Dm.text("mecha holodiagnostic ([])", name);
+                diagnostic.name = I18n.Kept(Tx.mecha_holodiagnostic, name);
                 diagnostic.mech_data = this;
                 ADD_TRAIT(this, TRAIT_MECHA_DIAGNOSTIC_CREATED, REF(this));
                 break;

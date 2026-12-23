@@ -3,9 +3,13 @@ slips-out-of-the-spacetime-in-pain = { CAPITALIZE(CASE($a1, "nom")) } выска
 # machine draft
 swallows-whole-it-looks-like-theyre-tryi = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") } целиком! Похоже, они пытаются покончить с собой!
 # machine draft
-teleports-as-jostles-inside-of = { CAPITALIZE(CASE($a1, "nom")) } телепортируется, пока { CAPITALIZE(CASE($a2, "nom")) } дёргается внутри { CASE($a3, "gen") }!
+teleports-as-jostles-inside-of = { CAPITALIZE(CASE($a1, "nom")) } телепортируется, пока { CASE($a2, "nom") } дёргается внутри { GENDER($a3) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }!
 # machine draft
-bites-directly-into-and-squirms-away-fro = { CAPITALIZE(CASE($a1, "nom")) } вгрызается прямо в { CASE($a2, "acc") } и вырывается из хватки { CASE($a3, "gen") }!
+bites-directly-into-and-squirms-away-fro = { CAPITALIZE(CASE($a1, "nom")) } вгрызается прямо в { CASE($a2, "acc") } и вырывается из { WORD($a3) } хватки!
 # machine draft
 sinks-its-fangs-into-you = { CAPITALIZE(CASE($a1, "nom")) } впивается в вас клыками!!
 # machine draft
@@ -29,7 +33,12 @@ you-try-to-pet-but-it-sinks = Вы пытаетесь погладить { CASE(
         [plural] они
     } вонзает клыки в вашу руку!
 # machine draft
-s-suddenly-sprout-stalks-and-turn-into = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } внезапно пускает стебли и превращается в { CASE($a3, "acc") }!
+s-suddenly-sprout-stalks-and-turn-into = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } внезапно { GENDER($a2) ->
+        [male] пускает стебли и превращается
+        [female] пускает стебли и превращается
+        [neuter] пускает стебли и превращается
+       *[other] пускают стебли и превращаются
+    } в { CASE($a3, "acc") }!
 # machine draft
 eye-holes = прорези для глаз
 # machine draft
@@ -41,12 +50,7 @@ chokes-and-dies-wait-from-the-fish = { CAPITALIZE(CASE($a1, "nom")) } давит
 # machine draft
 s-skin-turns-into-quartz-upon-contact = Кожа { CASE($a1, "gen") } превращается в кварц при контакте с кислородом в воздухе!'
 # machine draft
-sticks-arm-deep-into-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } засовывает { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } руку глубоко в { CASE($a3, "acc") }! Похоже, это попытка принести себя ему в жертву!
+sticks-arm-deep-into-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } засовывает руку глубоко в { CASE($a3, "acc") }! Похоже, это попытка принести себя ему в жертву!
 # machine draft
 is-absorbed-into = { CAPITALIZE(CASE($a1, "nom")) } поглощается { CASE($a2, "ins") }!
 # machine draft
@@ -75,11 +79,14 @@ ears-to-shove-into = { CAPITALIZE(CASE($a1, "nom")) } ушей, чтобы за�
 # machine draft
 you-dont-have = У вас нет
 # machine draft
-you-start-shoving-into-ears-probably-a = Вы начинаете запихивать { CASE($a1, "acc") } в уши { CASE($a2, "gen") }. Наверное, плохая идея.
+you-start-shoving-into-ears-probably-a = Вы начинаете запихивать { CASE($a1, "acc") } { $a2 ->
+        [your] себе в уши
+       *[other] в уши ({ $a2 })
+    }. Наверное, плохая идея.
 # BandaStation: code/datums/wounds/burns.dm
 your = вас
 # machine draft
-as-youre-shoving-them-in-the-take = Пока вы засовываете их, { CAPITALIZE(CASE($a1, "nom")) } обретают собственную жизнь и грубо вползают прямо в уши { CASE($a2, "gen") }, полностью занимая их место и калеча { CASE($a3, "acc") } { CASE($a4, "acc") }!
+as-youre-shoving-them-in-the-take = Пока вы засовываете их, { CASE($a1, "nom") } обретают собственную жизнь и грубо вползают прямо в уши, полностью занимая их место и калеча { CASE($a4, "acc") }!
 # machine draft
 you-dont-feel-that-much-different-this = На этот раз вы не чувствуете особой разницы. Похоже, ваш мозг привык к эффекту { CASE($a1, "gen") }.
 # machine draft

@@ -203,7 +203,7 @@ public partial class datum_micro_organism_cell_line : datum_micro_organism
 
         //Here we make the changes for the atom, we apply a filter and change the name to indicate rarity.
         beautiful_mutant.add_filter("shiny mutation", 15, color_matrix_filter(mutant_shift_matrix, FILTER_COLOR_HSL) as DmList);
-        beautiful_mutant.name = Dm.text("[] []", rarity_affix, beautiful_mutant.name);
+        beautiful_mutant.name = I18n.Kept(Tx.text, rarity_affix, beautiful_mutant.name);
         if (isliving(beautiful_mutant)) //update the real name var if it's actually a living mob
         {
             mob_living living_mutie = (mob_living)beautiful_mutant;

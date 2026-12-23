@@ -114,6 +114,8 @@ public static partial class Codec
             WriteContextTailLabel(ref w, message.EmptyHand);
             WriteContextTailLabel(ref w, message.HeldUse);
             WriteContextTailLabel(ref w, message.HeldAlt);
+            if (message.NameRecord != null)
+                WriteRecord(ref w, message.NameRecord, 1);
         }
 
         return Finish(ref w, Limits.MaxContextHintsMessageBytes);
@@ -169,6 +171,8 @@ public static partial class Codec
                 result.HeldAlt = ReadContextTailLabel(ref r, tail, ContextTailHeldAlt);
                 result.HeldEquips = (tail & ContextTailEquips) != 0;
                 result.MoveHere = (tail & ContextTailMoveHere) != 0;
+                if ((tail & ContextTailNameRecord) != 0)
+                    result.NameRecord = ReadRecord(ref r, 1);
             }
 
             r.ExpectEnd();
@@ -184,13 +188,13 @@ public static partial class Codec
     }
 
     // Version 100 also (protocol.md section 100, "the hints, improved"): after the hints, only when one is set,
-    // [u8 flags: bit 0 empty-hand label, 1 held item's use label, 2 its alt label, 3 quick equip goes somewhere, 4 move here; bits 5-7 zero, never 0]
-    // then each label whose bit is set, in that order: [str(1..64)].
-    private const byte ContextTailEmptyHand = 1, ContextTailHeldUse = 2, ContextTailHeldAlt = 4, ContextTailEquips = 8, ContextTailMoveHere = 16;
-    private const byte ContextTailAll = ContextTailEmptyHand | ContextTailHeldUse | ContextTailHeldAlt | ContextTailEquips | ContextTailMoveHere;
+    // [u8 flags: bit 0 empty-hand label, 1 held item's use label, 2 its alt label, 3 quick equip goes somewhere, 4 move here, version 125: 5 the name's record; bits 6-7 zero, never 0]
+    // then each label whose bit is set, in that order: [str(1..64)], then the record as in a KeyedText.
+    private const byte ContextTailEmptyHand = 1, ContextTailHeldUse = 2, ContextTailHeldAlt = 4, ContextTailEquips = 8, ContextTailMoveHere = 16, ContextTailNameRecord = 32;
+    private const byte ContextTailAll = ContextTailEmptyHand | ContextTailHeldUse | ContextTailHeldAlt | ContextTailEquips | ContextTailMoveHere | ContextTailNameRecord;
 
     private static byte ContextTailFlags(ContextHintsMessage m) => (byte)((m.EmptyHand != null ? ContextTailEmptyHand : 0) | (m.HeldUse != null ? ContextTailHeldUse : 0)
-        | (m.HeldAlt != null ? ContextTailHeldAlt : 0) | (m.HeldEquips ? ContextTailEquips : 0) | (m.MoveHere ? ContextTailMoveHere : 0));
+        | (m.HeldAlt != null ? ContextTailHeldAlt : 0) | (m.HeldEquips ? ContextTailEquips : 0) | (m.MoveHere ? ContextTailMoveHere : 0) | (m.NameRecord != null ? ContextTailNameRecord : 0));
 
     private static void WriteContextTailLabel(ref WireWriter w, string label)
     {

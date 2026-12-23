@@ -51,7 +51,7 @@ public partial class datum_action_cooldown_spell_summonitem : datum_action_coold
         marked_item = to_mark;
         RegisterSignal(marked_item, COMSIG_QDELETING, nameof(on_marked_item_deleted));
 
-        name = Dm.text("Recall []", marked_item);
+        name = I18n.Kept(Tx.recall, marked_item);
         Waiting.NoSleep(build_all_button_icons());
     }
 

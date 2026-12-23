@@ -233,8 +233,8 @@ public partial class obj_effect_bug_moving : obj_effect
     // tg: code/game/objects/items/machine_wand.dm:148  (the generated constructor, kept here: hand mode, see the header)
     public obj_effect_bug_moving()
     {
-        name = "bug";
-        desc = "Where da bug goin?";
+        name = I18n.T(Tx.bug);
+        desc = I18n.T(Tx.where_da_bug_goin);
         icon_state = "fly";
         obj_flags = 2;
         max_integrity = 20;

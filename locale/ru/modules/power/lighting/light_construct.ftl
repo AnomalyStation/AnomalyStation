@@ -63,3 +63,13 @@ you-remove-the-wiring-from = Вы убираете проводку из { CASE(
 you-hear-clicking = Вы слышите щёлканье.
 # machine draft
 you-telekinetically-remove = Вы телекинетически убираете { CASE($a1, "acc") }.
+# machine draft
+light-fixture-frame = рама светильника
+    .gen = рамы светильника
+    .dat = раме светильника
+    .acc = раму светильника
+    .ins = рамой светильника
+    .pre = раме светильника
+    .gender = female
+# machine draft
+a-light-fixture-under-construction = Недостроенный светильник.

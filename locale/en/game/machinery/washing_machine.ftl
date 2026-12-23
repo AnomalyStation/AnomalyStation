@@ -6,3 +6,4 @@ is-stuck-to-your-hand-you-cannot = \The { $a1 } is stuck to your hand, you canno
 is-busy = { $a1 } is busy!
 is-trying-to-force-into = { $a1 } is trying to force { $a2 } into { $a3 }!
 close-the-door-first = Close the door first!
+the-colors-look-a-little-dodgy = { $a1 } The colors look a little dodgy.

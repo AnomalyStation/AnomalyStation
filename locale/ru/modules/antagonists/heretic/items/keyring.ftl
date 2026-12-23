@@ -29,3 +29,18 @@ you-use-to-link-and-together = Вы используете { CASE($a1, "acc") },
 link-2-2 = связь 2/2
 # machine draft
 link-1-2 = связь 1/2
+# machine draft
+text = { $a1 ->
+         [linked] разломы связаны
+        *[other] разломы связаны, прежние закрыты
+    }
+# BandaStation: modular_bandastation/translations/public/ru_names/crack_in_reality.toml
+crack-in-reality = разлом в реальности
+    .gen = разлома в реальности
+    .dat = разлому в реальности
+    .acc = разлом в реальности
+    .ins = разломом в реальности
+    .pre = разломе в реальности
+    .gender = male
+# machine draft
+a-crack-in-space-impossibly-deep-and = Трещина в пространстве, невообразимо глубокая и мучительная для глаз. Определённо небезопасно.

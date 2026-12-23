@@ -1,13 +1,13 @@
 # machine draft
 you-start-to-unwrap-the-package = Вы начинаете распаковывать посылку...
 # machine draft
-theres-a-attached-to-it-you-cant = К нему прикреплён { CASE($a1, "nom") }. Отсюда вы не можете это прочесть.
+theres-a-attached-to-it-you-cant = К нему что-то прикреплено: { $a1 }. Отсюда это не прочесть.
 # machine draft
-theres-a-attached-to-it = К нему прикреплён { $a1 }...
+theres-a-attached-to-it = К нему что-то прикреплено: { $a1 }...
 # machine draft
-theres-a-attached-to-the-side-the = К боку прикреплён { CAPITALIZE(CASE($a1, "nom")) }. Посылка предназначена для { CASE($a2, "gen") }
+theres-a-attached-to-the-side-the = Сбоку прикреплён <b>штрихкод</b>. Посылка предназначена на <b>экспорт.</b>
 # machine draft
-theres-a-with-the-destination-set-to = Там { $a1 } с пунктом назначения { $a2 }
+theres-a-with-the-destination-set-to = На посылке <b>сортировочная бирка</b>, пункт назначения: { $a2 }
 # machine draft
 you-successfully-removed-s-wrapping = Вы успешно снимаете обёртку с { CASE($a1, "gen") }!
 # machine draft

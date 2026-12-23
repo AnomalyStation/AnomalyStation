@@ -283,3 +283,41 @@ your-old-name-of-fades-away-and = Ваше старое имя { $a1 } угас�
 your-mind-tingles-as-you-are-fed = Когда вам скармливают зелье, ваш разум покалывает. Теперь вы слышите радиоволны!
 # machine draft
 your-skin-starts-forming-odd-patterns-pa = На вашей коже начинают проступать странные узоры, умиротворяющие существ вокруг.
+# machine draft
+fireproofed = { GENDER($a1) ->
+        [female] огнеупорная
+        [neuter] огнеупорное
+        [plural] огнеупорные
+       *[male] огнеупорный
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] огнеупорной
+        [neuter] огнеупорного
+        [plural] огнеупорных
+       *[male] огнеупорного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] огнеупорной
+        [neuter] огнеупорному
+        [plural] огнеупорным
+       *[male] огнеупорному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] огнеупорную
+        [neuter] огнеупорное
+        [plural] огнеупорные
+       *[male] огнеупорный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] огнеупорной
+        [neuter] огнеупорным
+        [plural] огнеупорными
+       *[male] огнеупорным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] огнеупорной
+        [neuter] огнеупорном
+        [plural] огнеупорных
+       *[male] огнеупорном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

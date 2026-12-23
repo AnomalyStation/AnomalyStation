@@ -1328,7 +1328,7 @@ public partial class obj_machinery_ai_law_rack_base_core : obj_machinery_ai_law_
         else
             designation = pick_n_take(core_designations);
 
-        name = Dm.text("\\proper [] '[]'", name, LOWER_TEXT(designation));
+        name = I18n.Kept(Tx.text_2, name, LOWER_TEXT(designation));
         return dot;
     }
 

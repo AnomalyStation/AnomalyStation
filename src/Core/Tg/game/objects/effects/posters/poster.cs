@@ -59,7 +59,7 @@ public partial class obj_item_poster : obj_item
         }
         if (ispath(poster_type, typeof(obj_structure_sign_poster))) // Make sure we have a valid poster_type before using it
         {
-            name = Dm.text("[] - []", Dm.initial(poster_type, (obj_structure_sign_poster p) => p.poster_item_name), Dm.initial(poster_type, (obj_structure_sign_poster p) => p.name));
+            name = I18n.Kept(Tx.text, Dm.initial(poster_type, (obj_structure_sign_poster p) => p.poster_item_name), Dm.initial(poster_type, (obj_structure_sign_poster p) => p.name));
             desc = Dm.initial(poster_type, (obj_structure_sign_poster p) => p.poster_item_desc);
             icon_state = Dm.initial(poster_type, (obj_structure_sign_poster p) => p.poster_item_icon_state);
         }
@@ -209,8 +209,8 @@ public partial class obj_structure_sign_poster : obj_structure_sign
         if (!Dm.truthy(ruined))
         {
             original_name = name; // can't use initial because of random posters
-            name = Dm.text("poster - []", name);
-            desc = Dm.text("A large piece of space-resistant printed paper. []", desc);
+            name = I18n.Kept(Tx.poster, name);
+            desc = I18n.Kept(Tx.a_large_piece_of_space_resistant_printed, desc);
         }
 
         Waiting.NoSleep(AddElement(typeof(datum_element_beauty), 300));

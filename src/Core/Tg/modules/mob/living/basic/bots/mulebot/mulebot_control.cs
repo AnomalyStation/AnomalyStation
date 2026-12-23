@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_mulebot_mulebot_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,7 +118,7 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
                 if (Dm.truthy(new_id))
                 {
                     set_id(new_id);
-                    name = Dm.text("\\improper MULEbot []", new_id);
+                    name = I18n.Kept(Tx.mulebot, new_id);
                 }
                 break;
             }

@@ -27,7 +27,10 @@ you-cant-retract-while-is-attached = Нельзя втянуть { CASE($a1, "ac
         [plural] ы
     } { $a2 }!
 # machine draft
-text = { $a1 } { $a2 }
+text = { CAPITALIZE(CASE($a2, "nom")) }: { $a1 ->
+        [extended] выдвинуто
+       *[collapsed] сложено
+    }
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 extended = вытянут
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm

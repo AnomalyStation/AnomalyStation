@@ -702,7 +702,7 @@ public partial class obj_projectile_kiss : obj_projectile
     public override async DmTask fire(object fire_angle = null, atom direct_target = null)
     {
         if (firer != null && !Dm.truthy(silent_blown))
-            name = Dm.text("[] blown by []", name, firer);
+            name = I18n.Kept(Tx.blown_by, name, firer);
 
         await base.fire(fire_angle, direct_target);
     }

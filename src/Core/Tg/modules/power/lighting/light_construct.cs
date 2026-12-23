@@ -28,8 +28,8 @@ public partial class obj_structure_light_construct : obj_structure
     // tg: code/modules/power/lighting/light_construct.dm:1
     public obj_structure_light_construct()
     {
-        name = "light fixture frame";
-        desc = "A light fixture under construction.";
+        name = I18n.T(Tx.light_fixture_frame);
+        desc = I18n.T(Tx.a_light_fixture_under_construction);
         icon = Dm.resource("icons/obj/lighting.dmi");
         icon_state = "tube-construct-stage1";
         anchored = TRUE;

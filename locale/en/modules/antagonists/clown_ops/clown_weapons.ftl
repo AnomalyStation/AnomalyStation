@@ -4,3 +4,4 @@ slitting-stomach-open-with = slitting { $a1 } stomach open with
 falling-on = falling on
 begins-to-beep = { $a1 } begins to beep.
 is-deliberately-slipping-on-it-looks-lik = { $a1 } is deliberately slipping on \the { $a2 }! It looks like \he's trying to commit suicide.
+bombanana-peel = bombanana peel

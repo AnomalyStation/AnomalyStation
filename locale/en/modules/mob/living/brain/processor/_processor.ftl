@@ -7,3 +7,5 @@ indicates-that-their-mind-is-completely = \The { $a1 } indicates that their mind
 indicates-that-their-mind-is-currently-i = \The { $a1 } indicates that their mind is currently inactive.
 indicates-that-their-mind-has-no-will = \The { $a1 } indicates that their mind has no will to live!
 indicates-that-the-brain-is-dead = \The { $a1 } indicates that the brain is dead!
+cerebral-processing-unit = \improper Cerebral Processing Unit
+pure-processing-potential-packed-into-a = Pure processing potential packed into a puny but powerful pundit.

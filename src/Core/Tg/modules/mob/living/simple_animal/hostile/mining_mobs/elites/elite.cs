@@ -336,7 +336,7 @@ public partial class obj_structure_elite_tumor : obj_structure
             icon_state = "advanced_tumor";
             boosted = TRUE;
             set_light_range(6);
-            desc = I18n.T(Tx.this_one_seems_to_glow_with_a, desc);
+            desc = I18n.Kept(Tx.this_one_seems_to_glow_with_a, desc);
             qdel(core);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -475,7 +475,7 @@ public partial class obj_item_tumor_shard : obj_item
         to_chat(elite, span_boldbig(I18n.T(Tx.note_that_you_now_share_the_loyalties, user)));
         elite.maxHealth = Dm.num(elite.maxHealth) * obj_structure_elite_tumor.ELITE_POST_BATTLE_HEALTH_MULTIPLIER;
         elite.health = elite.maxHealth;
-        elite.desc = I18n.T(Tx.however_this_one_appears_to_be_less, elite.desc);
+        elite.desc = I18n.Kept(Tx.however_this_one_appears_to_be_less, elite.desc);
         elite.sentience_type = SENTIENCE_ORGANIC;
         REMOVE_TRAIT(elite, TRAIT_UNCONVERTABLE, INNATE_TRAIT);
         qdel(this);

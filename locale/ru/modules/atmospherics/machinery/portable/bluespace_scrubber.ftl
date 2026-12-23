@@ -5,7 +5,10 @@ you-successfully-link-to-the = Вы успешно связываете { CASE($
 # BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
 saved-to-multitool-buffer = сохранён в буффер мультитула
 # machine draft
-turned = повёрнуто { $a1 }
+turned = { $a1 ->
+        [on] включено
+       *[off] выключено
+    }
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm

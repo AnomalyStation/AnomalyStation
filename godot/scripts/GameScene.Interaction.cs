@@ -290,6 +290,7 @@ public partial class GameScene
 
     private void OnHints(ContextHintsMessage hints)
     {
+        hints.Name = string.IsNullOrEmpty(hints.Name) ? hints.Name : Loc.Name(hints.Name, hints.NameRecord);
         KeyChips.Arrived(hints, _options.Hints); // DV760: readied for the mode, the wheel's entries too
         _session.HintsArrived(hints);
         // DV694: the answer to the hover of the inventory wheel's item brings its action buttons and tg's context entries

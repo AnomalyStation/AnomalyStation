@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_carp_magicarp;
 
 namespace Anomaly.Core.Tg;
 
@@ -112,7 +113,7 @@ public partial class mob_living_basic_carp_magic : mob_living_basic_carp
     public virtual void assign_spell()
     {
         Type spell_type = pick(allowed_projectile_types) as Type;
-        name = Dm.text("[] []", GLOB.magicarp_spell_types[spell_type], name);
+        name = I18n.Kept(Tx.text, GLOB.magicarp_spell_types[spell_type], name);
         Waiting.NoSleep(set_greyscale(colors: Dm.list(GLOB.magicarp_spell_colours[spell_type])));
 
         spell = Dm.@new<datum_action_cooldown_mob_cooldown_projectile_attack_magicarp_bolt>(this);

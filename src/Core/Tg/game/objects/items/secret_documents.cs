@@ -28,7 +28,7 @@ public partial class obj_item_documents_photocopy : obj_item_documents
     // tg: code/game/objects/items/secret_documents.dm:58  (the generated constructor, kept with the hand-written var above)
     public obj_item_documents_photocopy()
     {
-        desc = "A copy of some top-secret documents. Nobody will notice they aren't the originals... right?";
+        desc = I18n.T(Tx.a_copy_of_some_top_secret_documents);
     }
 
     // tg: code/game/objects/items/secret_documents.dm:64
@@ -58,7 +58,7 @@ public partial class obj_item_documents_photocopy : obj_item_documents
         }
 
         obj_item_toy_crayon C = (obj_item_toy_crayon)tool;
-        name = I18n.T(Tx.secret_documents, C.crayon_color);
+        name = I18n.Kept(Tx.secret_documents, C.crayon_color);
         icon_state = Dm.text("docs_[]", C.crayon_color);
         forgedseal = C.crayon_color;
         to_chat(user, span_notice(I18n.T(Tx.you_forge_the_official_seal_with_a, C.crayon_color)));

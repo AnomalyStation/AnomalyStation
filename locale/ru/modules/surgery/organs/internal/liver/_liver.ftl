@@ -27,24 +27,29 @@ a-diet-of-imitation-caviar-and-signs = Диета из имитации икры
 # machine draft
 s-eyes-are-slightly-yellow = Глаза { CASE($a1, "gen") } слегка желтоваты.
 # machine draft
-s-eyes-are-completely-yellow-and-visibly = Глаза { CASE($a1, "gen") } полностью жёлтые, и { CAPITALIZE(CASE($a2, "nom")) } { $a3 } явно страдает.
-# machine draft
-s-eyes-are-completely-yellow-and-swellin = Глаза { CASE($a1, "gen") } полностью жёлтые и набухли от гноя. { GENDER($a2) ->
-       *[male] Он
-        [female] Она
-        [neuter] Оно
-        [plural] Они
-    } { GENDER($a3) ->
-       *[male] не выглядит
-        [female] не выглядит
-        [neuter] не выглядит
-        [plural] не выглядят
-    } так, будто { GENDER($a4) ->
-       *[male] он
+s-eyes-are-completely-yellow-and-visibly = Глаза { CASE($a1, "gen") } полностью жёлтые, и { GENDER($a2) ->
         [female] она
         [neuter] оно
         [plural] они
-    } проживёт ещё долго.
+       *[male] он
+    } явно страда{ GENDER($a2) ->
+        [female] ет
+        [neuter] ет
+        [plural] ют
+       *[male] ет
+    }.
+# machine draft
+s-eyes-are-completely-yellow-and-swellin = Глаза { CASE($a1, "gen") } полностью жёлтые и набухли от гноя. Не похоже, что { GENDER($a4) ->
+        [female] она
+        [neuter] оно
+        [plural] они
+       *[male] он
+    } ещё долго протян{ GENDER($a4) ->
+        [female] ет
+        [neuter] ет
+        [plural] ут
+       *[male] ет
+    }.
 # machine draft
 you-feel-stabbing-pain-in-your-abdomen = Вы чувствуете колющую боль в животе!
 # machine draft
@@ -56,10 +61,18 @@ overwhelming-pain-knocks-you-out = Невыносимая боль лишает 
 # machine draft
 you-feel-as-if-your-guts-are = Вы чувствуете, будто ваши кишки вот-вот расплавятся!
 # machine draft
-your-feels-sore = { CAPITALIZE(CASE($a1, "nom")) } ноет.
+your-feels-sore = { $a1 ->
+        [liver] Ваша печень ноет.
+       *[other] Внизу живота ноет.
+    }
 # machine draft
 liver = печень
 # machine draft
 lower-abdomen = нижняя часть живота
 # machine draft
-your-feels-like-its-on-fire = Ваш { $a1 } как будто горит!
+your-feels-like-its-on-fire = { $a1 ->
+        [liver] Ваша печень как будто горит!
+       *[other] Внизу живота как будто горит!
+    }
+# machine draft
+pairing-suggestion-chianti-and-fava-bean = Рекомендуемое сочетание: кьянти и конские бобы.

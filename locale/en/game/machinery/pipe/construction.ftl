@@ -16,3 +16,4 @@ you-need-to-fasten-it-to-a = You need to fasten it to a pipe!
 you-fasten-the-meter-to-the-pipe = You fasten the meter to the pipe.
 you-need-to-fasten-it-to-the = You need to fasten it to the floor!
 you-fasten-the-meter-to = You fasten the meter to \the { $a1 }.
+fitting = { $a1 } fitting

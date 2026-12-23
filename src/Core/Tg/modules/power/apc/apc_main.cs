@@ -47,8 +47,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     // tg: code/modules/power/apc/apc_main.dm:18
     public obj_machinery_power_apc()
     {
-        name = "area power controller";
-        desc = "A control terminal for the area's electrical systems.";
+        name = I18n.T(Tx.area_power_controller);
+        desc = I18n.T(Tx.a_control_terminal_for_the_areas_electri);
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "apc0";
         use_power = NO_POWER_USE;
@@ -103,7 +103,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if (!Dm.truthy(req_access))
             req_access = Dm.list(ACCESS_ENGINE_EQUIP);
         if (Dm.truthy(auto_name))
-            name = I18n.T(Tx.apc, get_area_name(area, TRUE));
+            name = I18n.Kept(Tx.apc, get_area_name(area, TRUE));
 
         //Initialize its electronics
         set_wires(Dm.@new<datum_wires_apc>(this));
@@ -216,7 +216,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     {
         object dot = base.update_name(updates);
         if (Dm.truthy(auto_name))
-            name = I18n.T(Tx.apc, get_area_name(area, TRUE));
+            name = I18n.Kept(Tx.apc, get_area_name(area, TRUE));
         return dot;
     }
 

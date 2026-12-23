@@ -127,7 +127,7 @@ public partial class obj_item_storage_wallet : obj_item_storage
     public virtual void update_label()
     {
         if (front_id != null)
-            name = I18n.T(Tx.displaying, Dm.initial(this, (obj_item_storage_wallet p) => p.name), front_id);
+            name = I18n.Kept(Tx.displaying, Dm.initial(this, (obj_item_storage_wallet p) => p.name), front_id);
         else
             name = Dm.initial(this, (obj_item_storage_wallet p) => p.name);
     }

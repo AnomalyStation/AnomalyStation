@@ -1,12 +1,28 @@
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Техническую панель можно { $a2 ->
+        [closed] закрыть
+       *[open] открыть
+    } <b>отвёрткой</b>.
 # machine draft
-the-whole-machine-can-be-apart = Всю машину можно { $a1 } на части.
+the-whole-machine-can-be-apart = Всю машину можно разобрать <b>ломом</b>.
 # machine draft
 silo-err-no-account-id-found-please = ОШИБКА СИЛОСА: ID аккаунта не найден. Обратитесь к главе персонала.
 # machine draft
-you-press-the-button-to-ban-s = Вы нажимаете кнопку, чтобы { $a1 } аккаунт { CASE($a2, "gen") }...
+you-press-the-button-to-ban-s = Вы нажимаете кнопку, чтобы { $a1 ->
+        [un] разблокировать
+       *[other] заблокировать
+    } аккаунт { CASE($a2, "gen") }...
 # machine draft
 silo-err-bank-account-id-not-found = ОШИБКА БУНКЕРА: ID банковского счёта не найден. Применяется антикоммунистическая политика доступа к бункеру.
 # machine draft
 it-can-be-linked-to-techfabs-circuit = Его можно подключить мультитулом к техфабам, принтерам плат и протолатам.
+# machine draft
+ore-silo = рудное хранилище
+    .gen = рудного хранилища
+    .dat = рудному хранилищу
+    .acc = рудное хранилище
+    .ins = рудным хранилищем
+    .pre = рудном хранилище
+    .gender = neuter
+# machine draft
+an-all-in-one-bluespace-storage-and = Блюспейс-система хранения и передачи «всё в одном» для распределения минералов по станции.

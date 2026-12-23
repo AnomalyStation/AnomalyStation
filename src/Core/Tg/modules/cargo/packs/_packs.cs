@@ -60,7 +60,7 @@ public partial class datum_supply_pack : datum
             throw Dm.CRASH("tried to generate a supply pack without a valid crate type", "code/modules/cargo/packs/_packs.dm", 68);
 
         var C = (obj_structure_closet)Dm.@new(crate_type, A);
-        C.name = Dm.text("[][]", Dm.truthy(crate_name) ? crate_name : C.name, paying_account != null ? I18n.T(Tx.purchased_by, paying_account.account_holder) : "");
+        C.name = Dm.text("[][]", Dm.truthy(crate_name) ? crate_name : C.name, paying_account != null ? I18n.Kept(Tx.purchased_by, paying_account.account_holder) : "");
         if (paying_account != null) // adds component for locking the crate so only the buyer (or their department) can open it
             await C.AddComponent(typeof(datum_component_locked_to_account), paying_account);
 
@@ -148,7 +148,7 @@ public partial class datum_supply_pack_custom : datum_supply_pack
         object cost = __extra.Length > 1 ? __extra[1] : null;
         object contains = __extra.Length > 2 ? __extra[2] : null;
         await base.New();
-        name = I18n.T(Tx.s_mining_order, purchaser);
+        name = I18n.Kept(Tx.s_mining_order, purchaser);
         this.cost = Dm.num(cost);
         this.contains = contains as DmList;
     }
@@ -162,7 +162,7 @@ public partial class datum_supply_pack_custom_minerals : datum_supply_pack_custo
     {
         object purchaser = __extra.Length > 0 ? __extra[0] : null;
         await base.New(__extra);
-        name = I18n.T(Tx.s_materials_order, purchaser);
+        name = I18n.Kept(Tx.s_materials_order, purchaser);
     }
 
     ///Alters material amrkey & adjust order quantities if they exceed whats on the market
@@ -357,8 +357,8 @@ public partial class datum_supply_pack_materials_gas_canisters : datum_supply_pa
                 continue;
             var pack = Dm.@new<datum_supply_pack_materials>();
             object canname = Dm.initial(gas, "name");
-            pack.name = Dm.text("[] Canister", canname);
-            pack.desc = Dm.text("Contains a canister of [].", canname);
+            pack.name = I18n.Kept(Tx.canister, canname);
+            pack.desc = I18n.Kept(Tx.contains_a_canister_of, canname);
             if (Dm.truthy(Dm.bitand(Dm.initial(gas, "cargo_flags"), GAS_DANGEROUS)))
             {
                 pack.access = ACCESS_ATMOSPHERICS;

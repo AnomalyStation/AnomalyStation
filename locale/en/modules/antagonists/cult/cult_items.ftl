@@ -53,3 +53,5 @@ starts-reading-aloud-the-passage-in = { $a1 } starts reading aloud the passage i
 you-start-focusing-on-the-power-of = You start focusing on the power of the blade, letting it guide your fingers along the inscribed runes...
 has-unbound = { $a1 } has unbound { $a2 }!
 has-bound = { $a1 } has bound { $a2 }!
+text = { $a1 } { $a2 }
+spirit = { $a1 } Spirit

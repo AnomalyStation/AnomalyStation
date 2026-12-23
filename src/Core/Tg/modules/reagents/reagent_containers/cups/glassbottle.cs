@@ -297,7 +297,7 @@ public partial class obj_item_broken_bottle : obj_item
                 Dm.@new<obj_item_shard>(to_mimic.drop_location());
             playsound(this, SFX_SHATTER, 70, TRUE);
         }
-        name = Dm.text("broken []", to_mimic.name);
+        name = I18n.Kept(Tx.broken, to_mimic.name);
         to_mimic.transfer_fingerprints_to(this);
     }
 }
@@ -415,8 +415,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_absinthe : obj
         fullname = Dm.str(jointext(final_fullname, " "));
 
         // Actually finally setting the new name and desc
-        name = Dm.text("[] []", shortname, name);
-        desc = Dm.text("[] [] Inc.", desc, fullname);
+        name = I18n.Kept(Tx.text, shortname, name);
+        desc = I18n.Kept(Tx.inc, desc, fullname);
     }
 }
 
@@ -437,13 +437,13 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_sake : obj_ite
     {
         if (prob(10))
         {
-            name = "Fluffy Tail Sake";
+            name = I18n.T(Tx.fluffy_tail_sake);
             desc += " On the bottle is a picture of a kitsune with nine touchable tails.";
             icon_state = "sakebottle_k";
         }
         else if (prob(10))
         {
-            name = "Inubashiri's Home Brew";
+            name = I18n.T(Tx.inubashiris_home_brew);
             desc += " Awoo.";
             icon_state = "sakebottle_i";
         }
@@ -798,8 +798,8 @@ public partial class obj_item_reagent_containers_cup_glass_bottle_pruno : obj_it
         }
         else
             await holder.add_reagent(typeof(datum_reagent_consumable_ethanol_pruno), 50);
-        name = "bag of pruno";
-        desc = "Fermented prison wine made from fruit, sugar, and despair. You probably shouldn't drink this around Security.";
+        name = I18n.T(Tx.bag_of_pruno);
+        desc = I18n.T(Tx.fermented_prison_wine_made_from_fruit_su);
         icon_state = "trashbag1"; // pruno releases air as it ferments, we don't want to simulate this in atmos, but we can make it look like it did
         foreach (mob_living M in Dm.each<mob_living>(view(2, get_turf(this)))) // letting people and/or narcs know when the pruno is done
         {

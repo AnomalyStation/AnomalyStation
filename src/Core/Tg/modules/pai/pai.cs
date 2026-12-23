@@ -217,7 +217,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     public override void make_laws()
     {
         laws = Dm.@new<datum_ai_laws_pai>();
-        laws.name = "PAI Directives";
+        laws.name = I18n.T(Tx.pai_directives);
     }
 
     // tg: code/modules/pai/pai.dm:238
@@ -264,7 +264,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     // tg: code/modules/pai/pai.dm:261
     public override object update_desc(float? updates = null)
     {
-        desc = I18n.T(Tx.a_hard_light_holographic_avatar_represen, chassis);
+        desc = I18n.Kept(Tx.a_hard_light_holographic_avatar_represen, chassis);
         return base.update_desc(updates);
     }
 

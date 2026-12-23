@@ -50,11 +50,11 @@ public partial class obj_item_match : obj_item
     {
         object dot = base.update_name(updates);
         if (Dm.truthy(lit))
-            name = Dm.text("lit []", Dm.initial(this, (obj_item_match p) => p.name));
+            name = I18n.Kept(Tx.lit, Dm.initial(this, (obj_item_match p) => p.name));
         else if (Dm.truthy(burnt))
-            name = Dm.text("burnt []", Dm.initial(this, (obj_item_match p) => p.name));
+            name = I18n.Kept(Tx.burnt, Dm.initial(this, (obj_item_match p) => p.name));
         else if (Dm.truthy(broken))
-            name = Dm.text("broken []", Dm.initial(this, (obj_item_match p) => p.name));
+            name = I18n.Kept(Tx.broken, Dm.initial(this, (obj_item_match p) => p.name));
         else
             name = Dm.text("[]", Dm.initial(this, (obj_item_match p) => p.name));
         return dot;
@@ -65,11 +65,11 @@ public partial class obj_item_match : obj_item
     {
         object dot = base.update_desc(updates);
         if (Dm.truthy(lit))
-            desc = Dm.text("[] This one is lit.", Dm.initial(this, (obj_item_match p) => p.desc));
+            desc = I18n.Kept(Tx.this_one_is_lit, Dm.initial(this, (obj_item_match p) => p.desc));
         else if (Dm.truthy(burnt))
-            desc = Dm.text("[] This one has seen better days.", Dm.initial(this, (obj_item_match p) => p.desc));
+            desc = I18n.Kept(Tx.this_one_has_seen_better_days, Dm.initial(this, (obj_item_match p) => p.desc));
         else if (Dm.truthy(broken))
-            desc = Dm.text("[] This one is broken.", Dm.initial(this, (obj_item_match p) => p.desc));
+            desc = I18n.Kept(Tx.this_one_is_broken, Dm.initial(this, (obj_item_match p) => p.desc));
         else
             desc = Dm.initial(this, (obj_item_match p) => p.desc);
         return dot;

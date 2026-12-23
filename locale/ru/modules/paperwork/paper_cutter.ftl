@@ -1,5 +1,8 @@
 # machine draft
-blade = лезвие { CASE($a1, "gen") }
+blade = { $a1 ->
+        [Unsecure] Открепить
+       *[Secure] Закрепить
+    } лезвие
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 unsecure = От
 # machine draft
@@ -17,7 +20,10 @@ remove-blade = Извлечь лезвие
 # machine draft
 no-blade = нет лезвия!
 # machine draft
-secured = { $a1 }закреплено
+secured = { $a1 ->
+        [un] откреплено
+       *[other] закреплено
+    }
 # machine draft
 wont-fit = не влезет!
 # machine draft

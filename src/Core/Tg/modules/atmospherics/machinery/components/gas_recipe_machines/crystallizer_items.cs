@@ -52,7 +52,7 @@ public partial class obj_item_hypernoblium_crystal : obj_item
                 return ITEM_INTERACT_BLOCKING;
             }
             to_chat(user, span_notice(I18n.T(Tx.you_see_how_the_changes_color_its, worn_item)));
-            worn_item.name = Dm.text("pressure-resistant []", worn_item.name);
+            worn_item.name = I18n.Kept(Tx.pressure_resistant, worn_item.name);
             await worn_item.remove_atom_colour(WASHABLE_COLOUR_PRIORITY);
             await worn_item.add_atom_colour(color_transition_filter("#00fff7", SATURATION_OVERRIDE), FIXED_COLOUR_PRIORITY);
             worn_item.min_cold_protection_temperature = SPACE_SUIT_MIN_TEMP_PROTECT;

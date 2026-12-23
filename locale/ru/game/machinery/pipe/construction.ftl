@@ -34,3 +34,11 @@ you-need-to-fasten-it-to-the = Нужно закрепить это на пол�
 you-fasten-the-meter-to = Вы крепите счётчик к { CASE($a1, "dat") }.
 # machine draft
 shoves-in-mouth-and-turns-it-on = { CAPITALIZE(CASE($a1, "nom")) } засовывает { CASE($a2, "acc") } себе в рот и включает! Похоже, это попытка покончить с собой!
+# machine draft
+fitting = фитинг { CASE($a1, "gen") }
+    .gen = фитинга { CASE($a1, "gen") }
+    .dat = фитингу { CASE($a1, "gen") }
+    .acc = фитинг { CASE($a1, "gen") }
+    .ins = фитингом { CASE($a1, "gen") }
+    .pre = фитинге { CASE($a1, "gen") }
+    .gender = male

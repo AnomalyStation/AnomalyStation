@@ -1,9 +1,9 @@
 # machine draft
 s-bubbles-unnaturally-then-bursts-into-b = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } неестественно пузырится, а затем покрывается волдырями!
 # machine draft
-your-bubbles-unnaturally-then-bursts-int = Ваш { $a1 } неестественно пузырится, а затем покрывается волдырями!
+your-bubbles-unnaturally-then-bursts-int = { CAPITALIZE(CASE($a1, "nom")) } у вас неестественно пузырится, а затем покрывается волдырями!
 # machine draft
-your-feels-like-its-bubbling-then-burns = Ваш { $a1 } будто бы пузырится, а затем жжёт адским огнём!
+your-feels-like-its-bubbling-then-burns = У вас { CASE($a1, "nom") } будто пузырится, а затем горит адским огнём!
 # machine draft
 subject-is-irradiated-contamination-trac = Субъект облучён. Заражение произошло примерно { $a1 } назад. Текущий уровень токсинов: { $a2 }.
 # machine draft

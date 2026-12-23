@@ -7,7 +7,7 @@ printing-started = печать началась!
 # machine draft
 dropping = бросаете { CASE($a1, "acc") }
 # machine draft
-received-new-design = Получено новых проектов: { $a1 }{ $a2 }.
+received-new-design = Получено новых проектов: { $a1 }.
 # machine draft
 no-access-to-material-storage-please-con = Нет доступа к хранилищу материалов, обратитесь к квартирмейстеру.
 # machine draft

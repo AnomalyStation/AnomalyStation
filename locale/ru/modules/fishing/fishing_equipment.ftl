@@ -45,11 +45,11 @@ its-currently-unloaded-insert-a-syringe = Сейчас он не заряжен.
 # machine draft
 its-currently-loaded-with-use-it-to = Сейчас заряжено: { $a1 }. Используйте это, чтобы{" "}
 # machine draft
-a-gene-from-a-fish-or-aquatic = { $a1 } ген рыбы или водного существа.
+a-gene-from-a-fish-or-aquatic = Здесь можно { $a1 } ген из рыбы или водного существа.
 # machine draft
 extract = извлечь
 # machine draft
-the-gene-in-a-fish-or-aquatic = { $a1 } ген в рыбе или водном существе.
+the-gene-in-a-fish-or-aquatic = Здесь можно { $a1 } ген в рыбу или водное существо.
 # machine draft
 inject = ввести
 # machine draft
@@ -77,7 +77,7 @@ is-incompatible-with = { CAPITALIZE(CASE($a1, "nom")) } несовместим{ 
         [plural] ы
     } с { CASE($a2, "ins") }
 # machine draft
-cannot-the-deceased = { CAPITALIZE(CASE($a1, "nom")) } не может { $a2 } умершего { CASE($a3, "acc") }.
+cannot-the-deceased = { CAPITALIZE(CASE($a1, "nom")) } не работает с мёртвой рыбой ({ CASE($a3, "nom") }).
 # machine draft
 extract-traits-from = извлечь признаки из
 # machine draft
@@ -120,3 +120,13 @@ get-these-anchored-objects-out-of-the = Уберите эти закреплён
 remove-all-cables-and-pipes-around-me = Уберите все кабели и трубы вокруг меня на площади { $a1 }x{ $a2 }, иначе я не развернусь.
 # machine draft
 you-cant-inject-the-trait-into-either = Нельзя внедрить черту «{ $a1 }» в { CASE($a2, "acc") }: либо эта черта у рыбы уже есть, либо рыба с ней несовместима.
+# machine draft
+fish-trait-injector-2 = инъектор черт рыб
+    .gen = инъектора черт рыб
+    .dat = инъектору черт рыб
+    .acc = инъектор черт рыб
+    .ins = инъектором черт рыб
+    .pre = инъекторе черт рыб
+    .gender = male
+# machine draft
+a-single-use-injector-containing-a-speci = Одноразовый инъектор с определённой чертой, который можно применить к любой совместимой с ней (живой) рыбе.

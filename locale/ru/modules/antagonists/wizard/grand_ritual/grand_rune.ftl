@@ -30,3 +30,11 @@ the-chosen-grand-finale-will-only-be = Выбранный гранд-финал 
 the-ultimate-use-of-your-gathered-power = Высшее применение вашей собранной силы! Они никогда не ожидают, что вы продолжите делать то же самое, что и всё это время!
 # machine draft
 be-patient-or-select-another-option = Наберитесь терпения или выберите другой вариант.
+# machine draft
+continuation = продолжение
+    .gen = продолжения
+    .dat = продолжению
+    .acc = продолжение
+    .ins = продолжением
+    .pre = продолжении
+    .gender = neuter

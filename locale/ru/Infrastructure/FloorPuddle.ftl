@@ -12,7 +12,10 @@ is-frozen-solid = { CAPITALIZE(CASE($a1, "nom")) } полностью замёр
         [plural] ли
     }.
 # machine draft
-you-have-to-remove-your-first = Сначала нужно снять свой { CASE($a1, "acc") }!
+you-have-to-remove-your-first = Сначала нужно снять { $a1 ->
+        [headgear] головной убор
+       *[mask] маску
+    }!
 # machine draft
 kneels-down-to-drink-from = { CAPITALIZE(CASE($a1, "nom")) } опускается на колени, чтобы попить из { CASE($a2, "gen") }.
 # machine draft
@@ -35,3 +38,23 @@ it-holds-units = Вмещает { $a1 } { $a1 ->
        *[few] единицы
         [many] единиц
     }.
+# machine draft
+puddle = лужа
+    .gen = лужи
+    .dat = луже
+    .acc = лужу
+    .ins = лужей
+    .pre = луже
+    .gender = female
+# machine draft
+a-shallow-patch-of-spilled-liquid = Неглубокая лужица пролитой жидкости.
+# machine draft
+custodial-floor-drain = служебный напольный слив
+    .gen = служебного напольного слива
+    .dat = служебному напольному сливу
+    .acc = служебный напольный слив
+    .ins = служебным напольным сливом
+    .pre = служебном напольном сливе
+    .gender = male
+# machine draft
+roll-a-janitorial-cart-onto-the-grate = Закатите на решётку тележку уборщика и опорожните здесь её ведро для швабры с помощью лома.

@@ -528,7 +528,7 @@ public partial class obj_item_flashlight_flare : obj_item_flashlight
             return FALSE;
         object dot = await base.toggle_light();
 
-        name = Dm.text("lit []", Dm.initial(this, (obj_item_flashlight_flare p) => p.name));
+        name = I18n.Kept(Tx.lit, Dm.initial(this, (obj_item_flashlight_flare p) => p.name));
         attack_verb_continuous = string_list(Dm.list("burns", "singes")) as DmList;
         attack_verb_simple = string_list(Dm.list("burn", "singe")) as DmList;
         hitsound = Dm.resource("sound/items/tools/welder.ogg");
@@ -879,8 +879,8 @@ public partial class obj_item_flashlight_glowstick : obj_item_flashlight
     // tg: code/game/objects/items/devices/flashlight.dm:870
     public obj_item_flashlight_glowstick()
     {
-        name = "glowstick";
-        desc = "A military-grade glowstick.";
+        name = I18n.T(Tx.glowstick);
+        desc = I18n.T(Tx.a_military_grade_glowstick);
         custom_price = PAYCHECK_LOWER;
         w_class = WEIGHT_CLASS_SMALL;
         light_range = 3.5f;

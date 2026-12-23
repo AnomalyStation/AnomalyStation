@@ -29,6 +29,8 @@ public sealed class TextKey
 
     // The text with no arguments: the same every time.
     private string _plain;
+    // whether code has asked for that text: from then on the string is known by its key (I18n.OfString)
+    private bool _noted;
 
     internal TextKey(string id, string template, int[] order)
     {
@@ -54,7 +56,12 @@ public sealed class TextKey
     internal string Render(object[] args)
     {
         if (args is { Length: 0 })
-            return _plain ??= Template.IndexOf('[') < 0 && Template.IndexOf('\\') < 0 ? Template : DmTextRender.Template(Template, []);
+        {
+            if (_noted) return _plain;
+            I18n.NoteKeyText(this, Plain);
+            _noted = true;
+            return _plain;
+        }
         if (_order != null)
         {
             args ??= Dm.OneNull();
@@ -72,7 +79,9 @@ public sealed class TextKey
     /// The English text as a player sees it, without the marks of <c>\improper</c> and <c>\proper</c>; null for a text
     /// that takes arguments.
     /// </summary>
-    public string Shown => Template.Replace("\\[", "").Contains('[') ? null : DmTextRender.StripMarkers(Text);
+    public string Shown => Template.Replace("\\[", "").Contains('[') ? null : DmTextRender.StripMarkers(Plain);
+
+    private string Plain => _plain ??= Template.IndexOf('[') < 0 && Template.IndexOf('\\') < 0 ? Template : DmTextRender.Template(Template, []);
 
     /// <summary>
     /// Every key of the given generated classes (<c>TextKeyClasses.All</c> lists an assembly's), by <see cref="Hash"/>:

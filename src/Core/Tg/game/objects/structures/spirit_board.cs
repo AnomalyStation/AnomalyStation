@@ -22,7 +22,7 @@ public partial class obj_structure_spirit_board : obj_structure
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(1))
-            name = "luigi board";
+            name = I18n.T(Tx.luigi_board);
         planchette = ghosty_options[1];
         return dot;
     }

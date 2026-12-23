@@ -1,7 +1,10 @@
-# BandaStation: code/datums/components/seclight_attachable.dm
-attached = прикрепление { CASE($a1, "gen") }
 # machine draft
-its-fitted-with-a-bit = Оснащён насадкой { CASE($a1, "gen") }.
+attached = насадка заменена
+# machine draft
+its-fitted-with-a-bit = Установлена насадка: { $a1 ->
+        [screw] отвёртка
+       *[bolt] гайковёрт
+    }.
 # machine draft
 is-stabbing-into-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } вонзает { CASE($a2, "acc") } себе в { $a4 ->
         [temple] висок

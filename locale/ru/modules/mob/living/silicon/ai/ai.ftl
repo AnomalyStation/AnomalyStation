@@ -27,7 +27,10 @@ insufficient-backup-power = Недостаточно резервной энер
 # machine draft
 you-route-power-from-your-backup-battery = Вы направляете питание от резервной батареи, чтобы сдвинуть болты.
 # machine draft
-you-are-now-anchored = <b>Теперь вы { $a1 }закреплены.</b>
+you-are-now-anchored = <b>Теперь вы { $a1 ->
+        [un] не закреплены.
+       *[other] закреплены.
+    }</b>
 # machine draft
 apc-backdoor-is-no-longer-available = Бэкдор ЛКП больше недоступен.
 # machine draft
@@ -98,3 +101,19 @@ linked-core-not-detected = Связанное ядро не обнаружено
 to-look-at-other-parts-of-the = Чтобы посмотреть другие части станции, нажмите на себя и откройте меню камер.
 # machine draft
 hack-aborted-the-designated-apc-no-longe = Взлом прерван. Указанного АПЦ больше нет в энергосети.
+# machine draft
+ai-eye = { $a1 } (глаз ИИ)
+    .gen = { $a1 } (глаз ИИ)
+    .dat = { $a1 } (глаз ИИ)
+    .acc = { $a1 } (глаз ИИ)
+    .ins = { $a1 } (глаз ИИ)
+    .pre = { $a1 } (глаз ИИ)
+    .gender = male
+# machine draft
+unknown-ai = неизвестный ИИ
+    .gen = неизвестного ИИ
+    .dat = неизвестному ИИ
+    .acc = неизвестного ИИ
+    .ins = неизвестным ИИ
+    .pre = неизвестном ИИ
+    .gender = male

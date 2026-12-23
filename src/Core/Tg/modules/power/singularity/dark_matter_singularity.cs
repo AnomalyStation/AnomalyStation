@@ -57,8 +57,8 @@ public partial class obj_singularity_dark_matter : obj_singularity
     {
         datum_component_singularity resolved_singularity = singularity_component.resolve() as datum_component_singularity;
         resolved_singularity.chance_to_move_to_target += DARK_MATTER_SUPERMATTER_CHANCE_BONUS;
-        name = "Dark Lord Singuloth";
-        desc = "You managed to make a singularity from dark matter, which makes no sense at all, and then you threw a supermatter into it? Are you fucking insane? Fuck it, praise Lord Singuloth.";
+        name = I18n.T(Tx.dark_lord_singuloth);
+        desc = I18n.T(Tx.you_managed_to_make_a_singularity_from);
         consumed_supermatter = TRUE;
     }
 

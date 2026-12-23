@@ -1,7 +1,10 @@
 # machine draft
 this-mecha-doesnt-support-strafing = этот мех не поддерживает боковое перемещение!
 # machine draft
-strafing = обстрел { CASE($a1, "gen") }
+strafing = стрейф { $a1 ->
+        [on] включён
+       *[off] выключен
+    }
 # machine draft
 other-seat-occupied = другое сиденье занято!
 # machine draft
@@ -13,7 +16,10 @@ controlling-gunner-seat = управление местом стрелка
 # machine draft
 controlling-pilot-seat = управление пилотским креслом
 # machine draft
-text = { $a1 } { $a2 }!
+text = { CAPITALIZE(CASE($a1, "nom")) }: { $a2 ->
+        [on] вкл.
+       *[off] выкл.
+    }
 # machine draft
 toggle = Переключить { CASE($a1, "acc") }
 # machine draft

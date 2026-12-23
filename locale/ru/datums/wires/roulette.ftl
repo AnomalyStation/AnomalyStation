@@ -5,11 +5,17 @@ have-engaged = вступили!
 # machine draft
 have-disengaged = отключились.
 # machine draft
-the-main-circuit-is = Основная схема: { $a1 }.
+the-main-circuit-is = Основная схема { $a1 ->
+        [on] включена
+       *[off] выключена
+    }.
 # machine draft
-the-main-system-lock-appears-to-be = Основной системный замок, похоже, { $a1 }.
+the-main-system-lock-appears-to-be = Основной системный замок, похоже, { $a1 ->
+        [on] включён
+       *[off] выключен
+    }.
 # machine draft
-the-account-balance-system-appears-to-be = Система учёта баланса счетов, похоже, { $a1 }.
+the-account-balance-system-appears-to-be = Состояние системы учёта баланса счетов: { $a1 }.
 # machine draft
 connected-to = подключено к { CASE($a1, "dat") }
 # machine draft

@@ -39,8 +39,8 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
     // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:1
     public obj_machinery_spaceship_navigation_beacon()
     {
-        name = "radio navigation gigabeacon";
-        desc = "A device that constantly transmits its position over several different commonly used maritime navigation frequencies. Used to create shuttle navigation waypoints in unexplored or undeveloped areas.";
+        name = I18n.T(Tx.radio_navigation_gigabeacon);
+        desc = I18n.T(Tx.a_device_that_constantly_transmits_its_p);
         icon = Dm.resource("icons/obj/machines/navigation_beacon.dmi");
         icon_state = "beacon_active";
         base_icon_state = "beacon";
@@ -53,7 +53,7 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
         object dot = base.Initialize(mapload, __extra);
         Dm.combine(ref SSshuttle.beacon_list, this);
 
-        name = Dm.text("[] []-[]", Dm.initial(this, (obj_machinery_spaceship_navigation_beacon p) => p.name), z, rand(0, 999));
+        name = I18n.Kept(Tx.text, Dm.initial(this, (obj_machinery_spaceship_navigation_beacon p) => p.name), z, rand(0, 999));
 
         DmList multitool_tips = TgState.Current.obj_machinery_spaceship_navigation_beacon__Initialize__multitool_tips ??= Dm.list(
             Dm.kv(TOOL_MULTITOOL, Dm.list(

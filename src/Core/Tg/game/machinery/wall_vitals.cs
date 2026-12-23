@@ -30,8 +30,8 @@ public partial class obj_machinery_vitals_reader : obj_machinery
     // (types-converter.md 3.2, mode Hand), so the constructor the generator wrote is here.
     public obj_machinery_vitals_reader()
     {
-        name = "vitals display";
-        desc = "A screen that displays the vitals of a patient.";
+        name = I18n.T(Tx.vitals_display);
+        desc = I18n.T(Tx.a_screen_that_displays_the_vitals_of);
         icon = Dm.resource("icons/obj/machines/vitals_monitor.dmi");
         icon_state = "frame";
         verb_say = "beeps";

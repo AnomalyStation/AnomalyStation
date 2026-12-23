@@ -20,3 +20,4 @@ scanning = scanning...
 vent-scanned = vent scanned!
 youve-been-awarded-mining-points-for-dis = You've been awarded { $a1 } mining points for discovery of an ore vent.
 this-vent-was-first-discovered-by = {"\u000A"}This vent was first discovered by { $a1 }.
+ore-vent = { $a1 } ore vent

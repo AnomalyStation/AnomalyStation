@@ -1,9 +1,14 @@
 # machine draft
-s = { CASE($a1, "gen") } { $a2 } { $a3 }!
+s = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } { $a3 }!
 # machine draft
 text = <b>{ $a1 }</b>
 # machine draft
-your = Ваш { $a1 } { $a2 }!
+your = { GENDER($a1) ->
+        [male] Ваш
+        [neuter] Ваше
+        [plural] Ваши
+       *[female] Ваша
+    } { WORD($a1) } { $a2 }!
 # BandaStation: code/datums/wounds/_wounds.dm
 youre-already-interacting-with = Вы уже взаимодействуете с { CASE($a1, "ins") }!
 # machine draft
@@ -11,14 +16,14 @@ text-2 = { $a1 }{ $a2 }
 # BandaStation: code/datums/wounds/_wounds.dm
 there-is-a-holo-image-next-to = <br>Рядом с раной есть голо-изображение, указывающее на возможные варианты лечения.
 # machine draft
-is-fastened-in-a-sling-of = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 }закреплён{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
+is-fastened-in-a-sling-of = { CAPITALIZE(WORD($a1)) } { WORD($a2) } { $a3 } { GENDER($a2) ->
+        [female] закреплена
+        [neuter] закреплено
+        [plural] закреплены
+       *[male] закреплён
     } в петле из { CASE($a4, "gen") }
 # machine draft
-text-3 = { $a1 } { $a2 } { $a3 }
+text-3 = { CAPITALIZE(WORD($a1)) } { WORD($a2) } { $a3 }
 # machine draft
 its-suffering = Страдает от { $a1 } { $a2 }.
 # machine draft

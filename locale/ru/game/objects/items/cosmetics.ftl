@@ -11,15 +11,18 @@ you-wipe-off-s-lipstick = Вы стираете помаду с { CASE($a1, "gen
 # machine draft
 alt-click-to-change-the-style = Alt-клик, чтобы сменить стиль.
 # machine draft
-you-twist = Вы скручиваете { CASE($a1, "acc") } { $a2 }.
+you-twist = Вы { $a2 ->
+        [closed] закручиваете
+       *[open] выкручиваете
+    } { CASE($a1, "acc") }.
 # machine draft
 where-are-the-lips-on-that = А где у этого губы?
 # machine draft
-remove-mask = Снимите маску { CASE($a1, "gen") }!
+remove-mask = Сначала снимите маску!
 # machine draft
 you-need-to-wipe-off-the-old = Сначала нужно стереть старую помаду!
 # machine draft
-does-lips-with = { CAPITALIZE(CASE($a1, "nom")) } красит { $a2 } губы с помощью { CASE($a3, "gen") }.
+does-lips-with = { CAPITALIZE(CASE($a1, "nom")) } красит губы { CASE($a3, "ins") }.
 # machine draft
 you-take-a-moment-to-apply-perfect = Вы на секунду останавливаетесь, чтобы нанести { CASE($a1, "acc") }. Идеально!
 # machine draft
@@ -112,11 +115,11 @@ there-is-no-hair-to-shave = Нет волос, которые можно сбр�
 # machine draft
 there-is-not-enough-hair-left-to = Осталось слишком мало волос, чтобы брить!
 # machine draft
-starts-to-shave-head-with = { CAPITALIZE(CASE($a1, "nom")) } начинает брить голову { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }.
+starts-to-shave-head-with = { CAPITALIZE(CASE($a1, "nom")) } начинает брить себе голову с помощью { CASE($a3, "gen") }.
 # machine draft
 you-start-to-shave-your-head-with = Вы начинаете брить голову с помощью { CASE($a1, "gen") }...
 # machine draft
-shaves-head-with = { CAPITALIZE(CASE($a1, "nom")) } бреет { CASE($a2, "acc") } голову с помощью { CASE($a3, "gen") }.
+shaves-head-with = { CAPITALIZE(CASE($a1, "nom")) } бреет себе голову с помощью { CASE($a3, "gen") }.
 # machine draft
 you-finish-shaving-with = Вы заканчиваете бритьё с помощью { CASE($a1, "gen") }.
 # machine draft

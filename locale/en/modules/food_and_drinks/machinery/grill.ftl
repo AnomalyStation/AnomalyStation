@@ -18,3 +18,5 @@ no-fuel = no fuel!
 is-stuck-in-your-hand = { $a1 } is stuck in your hand!
 you-put-the-on = You put the { $a1 } on { $a2 }.
 unanchor-first = unanchor first!
+barbeque-grill = Barbeque grill
+just-like-the-old-days-smokes-items = Just like the old days. Smokes items over a light heat

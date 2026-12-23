@@ -1,7 +1,10 @@
 # machine draft
 goes-flying-off-s-head = { CAPITALIZE(CASE($a1, "nom")) } слетает с головы { CASE($a2, "gen") }!
 # machine draft
-theres-placed-on = На { CASE($a3, "pre") } лежит { $a1 } { $a2 }.
+theres-placed-on = На { CASE($a3, "pre") } { $a2 ->
+         [loosely] свободно лежит
+        *[other] лежит
+    } { $a1 }.
 # machine draft
 loosely = свободно
 # machine draft

@@ -1,5 +1,5 @@
 # machine draft
-it-can-be = Это можно { $a1 } { $a2 }
+it-can-be = Его можно <b>прикрутить</b> на место или <b>открутить</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
 anchored = прикручена
 # machine draft
@@ -9,35 +9,35 @@ into-place = на место.
 # machine draft
 its-missing-a-circuit-board = Отсутствует плата!
 # machine draft
-it-can-be-or-apart = Его можно { $a1 } или { $a2 } на части.
+it-can-be-or-apart = Его можно разобрать <b>сваркой</b> или <b>отвёрткой</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 welded = приварены
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # machine draft
-the-circuit-board-can-be-out = Печатную плату можно { $a1 }.
+the-circuit-board-can-be-out = Печатную плату можно вынуть <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
-a-circuit-board-is-installed-and-should = Печатная плата установлена и должна быть { $a1 } на месте.
+a-circuit-board-is-installed-and-should = Печатная плата установлена, её нужно <b>привинтить</b> на место.
 # machine draft
-the-circuit-board-can-be-loose = Печатную плату можно { $a1 }.
+the-circuit-board-can-be-loose = Печатную плату можно <b>открутить</b>.
 # machine draft
-it-should-be-with-5-cables = Это должно быть { $a1 } с 5 кабелями.
+it-should-be-with-5-cables = Нужно <b>подключить проводку</b>: 5 кабелей.
 # machine draft
 wired = подключён
 # machine draft
-its-wires-can-be = Его провода можно { $a1 }.
+its-wires-can-be = Провода можно <b>перерезать</b>.
 # BandaStation: modular_bandastation/translations/public/ru_verbs.toml
 cut = разрезаете
 # machine draft
-it-should-be-with-2-glass-panels = Его нужно { $a1 } с двумя стеклянными панелями.
+it-should-be-with-2-glass-panels = Нужно <b>вставить</b> 2 стеклянные панели.
 # machine draft
 fitted = подогнано
 # machine draft
-the-screen-can-be-out = Экран можно { $a1 } наружу.
+the-screen-can-be-out = Экран можно вынуть <b>ломом</b>.
 # machine draft
-the-monitor-should-be-on-to-complete = Монитор нужно { $a1 }, чтобы завершить.
+the-monitor-should-be-on-to-complete = Чтобы закончить сборку, монитор нужно <b>привинтить</b>.
 # machine draft
 circuit-already-installed = схема уже установлена!
 # machine draft
@@ -64,3 +64,11 @@ adding-glass = добавление стекла...
 frame-must-be-anchored = каркас должен быть закреплён!
 # machine draft
 monitor-connected = монитор подключён
+# machine draft
+computer-frame = рама компьютера
+    .gen = рамы компьютера
+    .dat = раме компьютера
+    .acc = раму компьютера
+    .ins = рамой компьютера
+    .pre = раме компьютера
+    .gender = female

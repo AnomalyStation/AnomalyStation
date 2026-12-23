@@ -7,7 +7,7 @@ you-scan-the-cardhand-with-your-x = Вы сканируете рентгенов
 # machine draft
 there-is-a-mark-on-the-corner = На углу карты в руке карт стоит отметка { $a1 }!
 # machine draft
-checks-cards = { CAPITALIZE(CASE($a1, "nom")) } проверяет карты { CASE($a2, "gen") }.
+checks-cards = { CAPITALIZE(CASE($a1, "nom")) } проверяет свои карты.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 deal-card = Раздать карты
 # BandaStation: code/game/objects/structures/tables_racks.dm

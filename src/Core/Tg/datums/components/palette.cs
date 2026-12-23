@@ -105,7 +105,7 @@ public partial class datum_component_palette : datum_component
             plus.appearance_flags = Dm.bitor(Dm.initial(typeof(image), (image i) => i.appearance_flags), RESET_COLOR);
             Dm.combine(ref element.overlays, plus); // /image/proc/add_overlay(x) is `overlays |= x` (overlays.dm:113)
             add_option.image = element;
-            add_option.name = Dm.text("Add Color ([])", selected_color);
+            add_option.name = I18n.Kept(Tx.add_color, selected_color);
             radial_list["add"] = add_option;
         }
         for (int index = 1; index <= Dm.length(colors); index++)

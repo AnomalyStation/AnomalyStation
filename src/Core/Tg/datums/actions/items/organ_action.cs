@@ -36,7 +36,7 @@ public partial class datum_action_item_action_organ_action_toggle : datum_action
     {
         await base.New(__extra);
         obj_item_organ organ_target = target as obj_item_organ;
-        name = I18n.T(Tx.toggle, organ_target.name);
+        name = I18n.Kept(Tx.toggle, organ_target.name);
     }
 }
 
@@ -49,7 +49,7 @@ public partial class datum_action_item_action_organ_action_use : datum_action_it
     {
         await base.New(__extra);
         obj_item_organ organ_target = target as obj_item_organ;
-        name = I18n.T(Tx.use, organ_target.name);
+        name = I18n.Kept(Tx.use, organ_target.name);
     }
 }
 

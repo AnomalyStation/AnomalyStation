@@ -9,4 +9,7 @@ your-punches-will-now-deal-burn-damage = ваши удары теперь буд
 # machine draft
 your-punches-will-now-deal-toxin-damage = ваши удары теперь наносят токсический урон
 # machine draft
-phasing = { CAPITALIZE(CASE($a1, "nom")) } фазируется
+phasing = фазирование { $a1 ->
+        [enabled] включено
+       *[disabled] отключено
+    }

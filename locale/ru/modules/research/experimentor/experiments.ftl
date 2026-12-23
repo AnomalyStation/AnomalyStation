@@ -35,7 +35,19 @@ malfunctions-releasing-a-flurry-of-chill = { CAPITALIZE(CASE($a1, "nom")) } да
 # machine draft
 s-crusher-goes-one-level-too-high = Крашер { CASE($a1, "gen") } поднимается на один уровень слишком высоко, врезаясь прямо в пространство-время!
 # machine draft
-and-the-experiment-was-a-failure = { $a1 } { $a2 }, и { $a3 }, эксперимент провалился.
+and-the-experiment-was-a-failure = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [shakes] трясётся
+        [vibrates] вибрирует
+        [shudders] содрогается
+        [honks] гудит
+       *[rumbles] грохочет
+    }, и { $a3 ->
+        [spins] крутится
+        [viscerates] потрошит всё вокруг
+        [smashes] крушит всё вокруг
+        [insults] сыплет оскорблениями
+       *[crushes] сминается
+    } — эксперимент провалился.
 # machine draft
 malfunctions-and-destroys-lashing-its-ar = { CAPITALIZE(CASE($a1, "nom")) } выходит из строя и уничтожает { CASE($a2, "acc") }, хлеща манипуляторами по людям поблизости!
 # machine draft

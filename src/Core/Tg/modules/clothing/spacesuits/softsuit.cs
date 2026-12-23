@@ -56,7 +56,7 @@ public partial class obj_item_clothing_suit_space_fragile : obj_item_clothing_su
         {
             to_chat(owner, span_warning(I18n.T(Tx.tears_from_the_damage_breaking_the_airti, this)));
             clothing_flags = Dm.bitand(clothing_flags, Dm.bitnot(STOPSPRESSUREDAMAGE));
-            name = I18n.T(Tx.torn, this);
+            name = I18n.Kept(Tx.torn, this);
             desc = I18n.T(Tx.a_bulky_suit_meant_to_protect_the);
             torn = TRUE;
             playsound(loc, Dm.resource("sound/items/weapons/slashmiss.ogg"), 50, TRUE);

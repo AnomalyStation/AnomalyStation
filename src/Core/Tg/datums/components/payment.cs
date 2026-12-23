@@ -153,7 +153,7 @@ public partial class datum_component_payment : datum_component
         if (physical_cash_total > 0)
         {
             var holochange = Dm.@new<obj_item_holochip>(user.loc, physical_cash_total); //Change is made in holocredits exclusively.
-            holochange.name = I18n.T(Tx.holochip, holochange.credits, MONEY_NAME_SINGULAR);
+            holochange.name = I18n.Kept(Tx.holochip, holochange.credits, MONEY_NAME_SINGULAR);
             if (ishuman(user))
             {
                 var paying_customer = (mob_living_carbon_human)user;

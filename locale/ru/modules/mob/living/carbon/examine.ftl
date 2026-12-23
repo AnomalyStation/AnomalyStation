@@ -1,167 +1,402 @@
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 youre-struggling-to-make-out-any-details = Вам сложно разглядеть какие-либо детали...
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-it-appears-that-brain-is-missing = Кажется, { $a1 } мозг отсутствует...
+# machine draft
+it-appears-that-brain-is-missing = Кажется, { WORD($a1) } мозг отсутствует...
 # machine draft
 text = { $a1 }
 # machine draft
-text-3 = { $a1 } { $a2 } { $a3 } { $a4 } { $a5 } { $a6 } { $a7 }!
+text-3 = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } инородный предмет: { $a3 } { $a4 } (место: { CASE($a7, "nom") })!
 # machine draft
 text-4 = <a href='byond://?src={ $a1 };remove_tourniquet={ $a2 }'>{ $a3 }</a>
 # machine draft
-tightly-secured-around = { $a1 } { $a2 } { $a3 } { $a4 } плотно закреплено вокруг { CASE($a5, "gen") } { CASE($a6, "gen") }.
+tightly-secured-around = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } туго затянуто: { $a3 } { $a4 } (место: { $a6 ->
+        [neck] шея
+       *[other] { CASE($a6, "nom") }
+    }).
 # machine draft
 text-5 = <a href='byond://?src={ $a1 };gauze_limb={ $a2 }'>{ $a3 }</a>
 # machine draft
 there-is-some-wrapped-around = Вокруг { CASE($a3, "gen") } { CASE($a4, "gen") } обмотано: { $a1 } { $a2 }.
 # machine draft
-looks = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } выглядит { $a3 }!
+looks = { CAPITALIZE(CASE($a2, "nom")) } { $a3 ->
+        [mangled] выглядит сплошным месивом
+        [smoldering] дымится
+       *[other] выглядит очень плохо
+    }!
 # machine draft
-is-missing = <B>{ CAPITALIZE(CASE($a1, "nom")) } { $a2 } отсутствует!</B>
+is-missing = <B>{ CAPITALIZE(CASE($a2, "nom")) } отсутствует!</B>
 # machine draft
-is-missing-2 = { $a1 } { $a2 } отсутствует!
+is-missing-2 = { CAPITALIZE(CASE($a2, "nom")) } отсутствует!
 # machine draft
-look-all-right-now = { CAPITALIZE(CASE($a1, "nom")) } выгляд{ $a2 } теперь нормально...
+look-all-right-now = { CAPITALIZE(WORD($a1)) } теперь выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } нормально...
 # machine draft
-really-keep-to-the-left = { CAPITALIZE(CASE($a1, "nom")) } всё время держится левее...
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-nt-seem-all-there = { $a1 } не выглядит полноценно...
+really-keep-to-the-left = { CAPITALIZE(WORD($a1)) } всё время держ{ GENDER($a1) ->
+        [plural] атся
+       *[other] ится
+    } левее...
 # machine draft
-minor = { $a1 } { $a2 } незначительный { $a3 }.
+nt-seem-all-there = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } каким-то неполным...
 # machine draft
-moderate = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } <b>умеренно</b> { $a3 }!
+minor = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } незначительные { $a3 ->
+        [bruising] ушибы
+        [burns] ожоги
+        [denting] вмятины
+        [charring] подпалины
+       *[other] { $a3 }
+    }.
 # machine draft
-severe = { $a1 } { $a2 } сильный { $a3 }!
+moderate = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } <b>умеренные</b> { $a3 ->
+        [bruising] ушибы
+        [burns] ожоги
+        [denting] вмятины
+        [charring] подпалины
+       *[other] { $a3 }
+    }!
 # machine draft
-restrained-by-s-grip = { $a1 } { $a2 } скован{ GENDER($a1) ->
-       *[male] {""}
+severe = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } серьёзные { $a3 ->
+        [bruising] ушибы
+        [burns] ожоги
+        [denting] вмятины
+        [charring] подпалины
+       *[other] { $a3 }
+    }!
+# machine draft
+restrained-by-s-grip = { CAPITALIZE(WORD($a1)) } скован{ GENDER($a1) ->
         [female] а
         [neuter] о
         [plural] ы
+       *[other] {""}
     } хваткой { CASE($a3, "gen") }.
 # machine draft
-severely-malnourished = { $a1 } { $a2 } сильно истощённым.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-plump-and-delicious-looking-like-a-fat = { $a1 } выглядит пухло и аппетитно - как маленький толстый поросенок. Вкусный поросенок.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-quite-chubby = <b>{ $a1 } довольно пухлый.</b>
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-look-a-bit-grossed-out = { $a1 } выглядит немного отвращенно.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-look-really-grossed-out = { $a1 } выглядит довольно отвращенно.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-look-extremely-disgusted = { $a1 } выглядит крайне отвращенно.
+severely-malnourished = { CAPITALIZE(WORD($a1)) } сильно истощ{ GENDER($a1) ->
+        [female] ена
+        [neuter] ено
+        [plural] ены
+       *[other] ён
+    }.
 # machine draft
-pale-skin = { $a1 } { $a2 } бледная кожа.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-look-like-pale-death = { $a1 } выглядит бледно, как сама смерть.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-resemble-a-crushed-empty-juice-pouch = <b>{ $a1 } напоминает раздавленный пустой пакетик из-под сока.</b>
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-blood-is-visible-in-open = Видна кровь из { $a1 } открытых{" "}
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-bleeding-from = { $a1 } кровоточит из{" "}
+plump-and-delicious-looking-like-a-fat = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } пухло и аппетитно - как маленький толстый поросенок. Вкусный поросенок.
+# machine draft
+quite-chubby = <b>{ CAPITALIZE(WORD($a1)) } довольно пухл{ GENDER($a1) ->
+        [female] ая
+        [neuter] ое
+        [plural] ые
+       *[other] ый
+    }.</b>
+# machine draft
+look-a-bit-grossed-out = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } немного брезгливо.
+# machine draft
+look-really-grossed-out = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } очень брезгливо.
+# machine draft
+look-extremely-disgusted = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } так, будто испытыва{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } крайнее отвращение.
+# machine draft
+pale-skin = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } бледная кожа.
+# machine draft
+look-like-pale-death = { CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } бледнее самой смерти.
+# machine draft
+resemble-a-crushed-empty-juice-pouch = <b>{ CAPITALIZE(WORD($a1)) } напомина{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } раздавленный пустой пакетик из-под сока.</b>
+# machine draft
+blood-is-visible-in-open = Видна кровь в открытых ранах:{" "}
+# machine draft
+bleeding-from = { CAPITALIZE(WORD($a1)) } истека{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } кровью, раны:{" "}
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 but-it-has-pooled-and-is-not = , но кровь скопилась и не течет.
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 incredibly-quickly = {" "}невероятно быстро
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-holding-to-slow-the-bleeding = { $a1 } прижимает { $a4 }, чтобы замедлить кровотечение!
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-emitting-a-gentle-blue-glow = { $a1 } излучает слабое голубое свечение!
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-nt-responding-to-anything-around-and-see = { $a1 } не реагирует на { $a3 } окружение и, кажется, спит.
 # machine draft
-a-holy-aura-about = { $a1 } { $a2 } святую ауру вокруг { CASE($a3, "gen") }.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-barely-conscious = { $a1 } едва находится в сознании.
+holding-to-slow-the-bleeding = { CAPITALIZE(WORD($a1)) } зажима{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } { CASE($a4, "acc") }, чтобы замедлить кровотечение!
 # machine draft
-a-stupid-expression-on-face = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } глупое выражение лица.
+emitting-a-gentle-blue-glow = { CAPITALIZE(WORD($a1)) } излуча{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } слабое голубое свечение!
+# machine draft
+nt-responding-to-anything-around-and-see = { CAPITALIZE(WORD($a1)) } ни на что вокруг не реагиру{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    } и, похоже, сп{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    }.
+# machine draft
+a-holy-aura-about = От { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } исходит святая аура.
+# machine draft
+barely-conscious = { CAPITALIZE(WORD($a1)) } едва в сознании.
+# machine draft
+a-stupid-expression-on-face = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } глупое выражение лица.
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 soul-is-pending = Душа всё ещё тут...
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-totally-catatonic-the-stresses-of-life-i = { $a1 } в полной кататонии. Стресс, связанный с жизнью в глубоком космосе, видимо, переселил { $a3 }. Восстановление маловероятно.
 # machine draft
-a-blank-absent-minded-stare-and-appears = { CAPITALIZE(CASE($a1, "nom")) } { GENDER($a2) ->
-       *[male] смотрит
-        [female] смотрит
-        [neuter] смотрит
-        [plural] смотрят
-    } пустым отсутствующим взглядом и, похоже, совершенно не реагирует ни на что. { GENDER($a3) ->
-       *[male] Он может
-        [female] Она может
-        [neuter] Оно может
-        [plural] Они могут
+totally-catatonic-the-stresses-of-life-i = { CAPITALIZE(WORD($a1)) } в полной кататонии. Тяготы жизни в глубоком космосе, видимо, оказались { GENDER($a1) ->
+        [female] ей
+        [plural] им
+       *[other] ему
+    } не по силам. Восстановление маловероятно.
+# machine draft
+a-blank-absent-minded-stare-and-appears = { CAPITALIZE(WORD($a1)) } смотр{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } пустым отсутствующим взглядом и, похоже, совершенно ни на что не реагиру{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    }. Возможно, { GENDER($a1) ->
+        [female] она может
+        [neuter] оно может
+        [plural] они могут
+       *[other] он может
     } скоро прийти в себя.
 # machine draft
-visible-scarring-you-can-look-again-to = { $a1 } { $a2 } заметные шрамы, вы можете посмотреть ещё раз, чтобы рассмотреть их ближе...
+visible-scarring-you-can-look-again-to = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } заметные шрамы, можно посмотреть ещё раз, чтобы разглядеть их получше...
 # machine draft
-several-bad-scars-you-can-look-again = { $a1 } { $a2 } несколько тяжёлых шрамов, вы можете посмотреть ещё раз, чтобы рассмотреть их ближе...
+several-bad-scars-you-can-look-again = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } несколько тяжёлых шрамов, можно посмотреть ещё раз, чтобы разглядеть их получше...
 # machine draft
-significantly-disfiguring-scarring-you-c = <i>{ CAPITALIZE(CASE($a1, "nom")) } { GENDER($a2) ->
-       *[male] имеет
-        [female] имеет
-        [neuter] имеет
-        [plural] имеют
-    } значительные обезображивающие шрамы, вы можете посмотреть ещё раз, чтобы рассмотреть ближе...</i>
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-just-absolutely-fucked-up-you-can-look = <b><i>{ $a1 } выглядит абсолютно ужасно; вы можете осмотреть подробнее, чтобы разглядеть шрамы...</i></b>
+significantly-disfiguring-scarring-you-c = <i>У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } сильно обезображивающие шрамы, можно посмотреть ещё раз, чтобы разглядеть их получше...</i>
 # machine draft
-skin-has-rotted-into-a-sickly-green = Кожа { CASE($a1, "gen") } сгнила и приобрела болезненно-зелёный цвет.
+just-absolutely-fucked-up-you-can-look = <b><i>{ CAPITALIZE(WORD($a1)) } выгляд{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    } абсолютно ужасно; можно посмотреть ещё раз, чтобы разглядеть шрамы...</i></b>
+# machine draft
+skin-has-rotted-into-a-sickly-green = { CAPITALIZE(WORD($a1)) } кожа сгнила и приобрела болезненно-зелёный цвет.
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 this-body-has-been-reduced-to-a = Это тело превратилось в гротескную шелуху.
 # machine draft
-a-skilled-hand-has-mapped-this-ones = Умелая рука изучила внутреннее устройство этого. Будущие эксперименты над { CASE($a1, "ins") } пройдут гораздо легче. <b><i>Изысканно.</i></b>
+a-skilled-hand-has-mapped-this-ones = Умелая рука изучила все внутренние хитросплетения этого тела. Будущие эксперименты над ним пройдут гораздо легче. <b><i>Изысканно.</i></b>
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 quirks = <b>Черты:</b> { $a1 }
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-limp-and-unresponsive-there-are-no-signs = { $a1 } выглядит обмякло и не реагирует; но { $a3 } душа ещё может вернуться...
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-limp-and-unresponsive-there-are-no-signs-2 = { $a1 } выглядит обмякло и не реагирует; нет признаков жизни...
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-limp-and-unresponsive-there-are-no-signs-3 = { $a1 } выглядит обмякло и не реагирует; нет признаков жизни, и { $a3 } душа ушла...
 # machine draft
-holding-in = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } держит { CASE($a3, "acc") } в { CASE($a4, "pre") } { CASE($a5, "pre") }.
+limp-and-unresponsive-there-are-no-signs = { CAPITALIZE(WORD($a1)) } обмяк{ GENDER($a1) ->
+        [female] ла
+        [neuter] ло
+        [plural] ли
+       *[other] {""}
+    } и не реагиру{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    }; признаков жизни нет, но другая душа ещё может занять { WORD($a3) } место...
 # machine draft
-a-in-place-of = { $a1 } { $a2 } { $a3 } вместо { $a4 } { $a5 }.
+limp-and-unresponsive-there-are-no-signs-2 = { CAPITALIZE(WORD($a1)) } обмяк{ GENDER($a1) ->
+        [female] ла
+        [neuter] ло
+        [plural] ли
+       *[other] {""}
+    } и не реагиру{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    }; нет признаков жизни...
 # machine draft
-text-6 = { $a1 } { $a2 } { $a3 } { $a4 }!
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-eyes-are-glowing-with-an-unnatural-red = <B>{ $a1 } глаза светятся неестественной красной аурой!</B>
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-eyes-are-bloodshot = <B>{ $a1 } глаза налиты кровью!</B>
+limp-and-unresponsive-there-are-no-signs-3 = { CAPITALIZE(WORD($a1)) } обмяк{ GENDER($a1) ->
+        [female] ла
+        [neuter] ло
+        [plural] ли
+       *[other] {""}
+    } и не реагиру{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    }; нет признаков жизни, и { WORD($a3) } душа ушла...
+# machine draft
+holding-in = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } в { CASE($a5, "pre") }: { $a3 }.
+# machine draft
+a-in-place-of = Вместо { CASE($a5, "gen") } у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
+# machine draft
+text-6 = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } { $a3 } руки скованы { $a4 ->
+        [handcuffed] наручниками
+       *[other] кабелем
+    }!
+# machine draft
+eyes-are-glowing-with-an-unnatural-red = <B>{ CAPITALIZE(WORD($a1)) } глаза светятся неестественной красной аурой!</B>
+# machine draft
+eyes-are-bloodshot = <B>{ CAPITALIZE(WORD($a1)) } глаза налиты кровью!</B>
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 with-attached = {" "}с прикрепленными: { $a1 }
 # machine draft
-wearing = { $a1 } { $a2 } носит { $a3 }{ $a4 }.
+wearing = На { GENDER($a1) ->
+        [female] ней
+        [plural] них
+       *[other] нём
+    }: { $a3 }{ $a4 }.
 # machine draft
-wearing-on-head = { $a1 } { $a2 } { CASE($a3, "acc") } на { $a4 } голове.
+wearing-on-head = На голове у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # machine draft
-on-face = { $a1 } { $a2 } { $a3 } на { $a4 } лице.
+on-face = На лице у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # machine draft
-wearing-around-neck = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, с { CASE($a3, "ins") } на шее { CASE($a4, "gen") }.
+wearing-around-neck = На шее у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # machine draft
-covering-eyes = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 }, закрывающий глаза { CASE($a4, "gen") }.
+covering-eyes = Глаза у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } закрывает: { $a3 }.
 # machine draft
-on-ears = { $a1 } { $a2 } { $a3 } на { $a4 } ушах.
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-wearing-2 = { $a1 } носит { $a3 }.
+on-ears = На ушах у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # machine draft
-carrying-on = { $a1 } { $a2 } { $a3 } на { $a4 } { $a5 }.
+wearing-2 = На { GENDER($a1) ->
+        [female] ней
+        [plural] них
+       *[other] нём
+    }: { $a3 }.
 # machine draft
-on-back = { $a1 } { $a2 } { $a3 } на { $a4 } спине.
+carrying-on = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } на { CASE($a5, "pre") } закреплено: { $a3 }.
 # machine draft
-in-place-of = { $a1 } { $a2 } { $a3 } вместо { $a4 } { $a5 }.
+on-back = За спиной у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # machine draft
-on-hands = { $a1 } { $a2 } { $a3 } на { $a4 } руках.
+in-place-of = Вместо { CASE($a5, "gen") } у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # machine draft
-stained-hand = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 }{ $a4 }-пятнистая рука{ $a5 }!
+on-hands = На руках у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # machine draft
-blood-stained-hand = { $a1 } { $a2 } { $a3 }окровавленную руку{ $a4 }!
+stained-hand = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } { $a5 ->
+        [s] руки
+       *[other] рука
+    } { $a4 ->
+        [blood] в крови
+       *[other] в пятнах ({ $a4 })
+    }!
 # machine draft
-about-waist = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 } вокруг { CASE($a4, "gen") } талии.
+blood-stained-hand = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } { $a4 ->
+        [s] окровавленные руки
+       *[other] окровавленная рука
+    }!
 # machine draft
-wearing-on-feet = { $a1 } { $a2 } { CASE($a3, "acc") } на { $a4 } ногах.
+about-waist = На поясе у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
+# machine draft
+wearing-on-feet = На ногах у { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }: { $a3 }.
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 rank = Должность: { $a1 }
 # BandaStation: code/modules/mob/living/carbon/examine.dm
@@ -197,7 +432,11 @@ add-citation-add-crime-add-note = <a href='byond://?src={ $a1 };hud=s;add_citati
 # machine draft
 s-medical-sensors-are-sparking = Медицинские датчики { CASE($a1, "gen") } искрят.
 # machine draft
-text-11 = { $a1 } { $a2 } { $a3 }.
+text-11 = У { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } есть: { $a3 }.
 # machine draft
 appear-to-be = { CAPITALIZE(CASE($a1, "nom")) } выглядит так: { $a3 }
 # machine draft

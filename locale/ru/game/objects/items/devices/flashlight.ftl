@@ -1,11 +1,11 @@
 # BandaStation: code/modules/modular_computers/computers/item/computer.dm
 disrupted = сбой!
 # machine draft
-is-putting-close-to-eyes-and-turning = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к глазам { CASE($a3, "gen") } и включает... но { $a4 } слеп{ GENDER($a4) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
+is-putting-close-to-eyes-and-turning = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к глазам и включает... но { GENDER($a1) ->
+        [female] она слепа
+        [neuter] оно слепо
+        [plural] они слепы
+       *[male] он слеп
     }!
 # machine draft
 is-putting-close-to-eyes-and-turning-2 = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } близко к { GENDER($a3) ->
@@ -25,7 +25,11 @@ is-putting-close-to-eyes-and-turning-2 = { CAPITALIZE(CASE($a1, "nom")) } под
         [plural] ются
     } покончить с собой!
 # machine draft
-youre-going-to-need-to-remove-that = Сначала нужно снять { CASE($a1, "acc") }!
+youre-going-to-need-to-remove-that = Сначала нужно снять { $a1 ->
+         [helmet] шлем
+         [mask] маску
+        *[glasses] очки
+    }!
 # machine draft
 helmet = шлем
 # machine draft
@@ -35,7 +39,7 @@ glasses = очки (приподнять)
 # machine draft
 doesnt-have-any-eyes = У { CASE($a1, "gen") } нет глаз!
 # machine draft
-shines-into-eyes = { CAPITALIZE(CASE($a1, "nom")) } светит { CASE($a2, "ins") } в глаза { CASE($a3, "gen") }.
+shines-into-eyes = { CAPITALIZE(CASE($a1, "nom")) } светит { CASE($a2, "ins") } в { WORD($a3) } глаза.
 # machine draft
 you-direct-to-into-your-eyes = Вы направляете { CASE($a1, "acc") } себе в глаза:{"\u000A"}
 # machine draft
@@ -47,31 +51,56 @@ directs-to-s-eyes = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE
 # machine draft
 you-direct-to-s-eyes = Вы направляете { CASE($a1, "acc") } в глаза { CASE($a2, "gen") }:{"\u000A"}
 # machine draft
-dont-react-to-the-light = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } не реагируют на свет!{"\u000A"}
+dont-react-to-the-light = { WORD($a1) } { $a2 ->
+        [pupils] зрачки
+        [apertures] диафрагмы
+        [flashlights] фонарики
+       *[other] зрительные органы
+    } не реагируют на свет!{"\u000A"}
 # machine draft
-contract-unevenly = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } неравномерно сокращаются!{"\u000A"}
+contract-unevenly = { WORD($a1) } { $a2 ->
+        [pupils] зрачки
+        [apertures] диафрагмы
+        [flashlights] фонарики
+       *[other] зрительные органы
+    } неравномерно сокращаются!{"\u000A"}
 # machine draft
-narrow = { $a1 } { $a2 } узкий.{"\u000A"}
+narrow = { WORD($a1) } { $a2 ->
+        [pupils] зрачки
+        [apertures] диафрагмы
+        [flashlights] фонарики
+       *[other] зрительные органы
+    } сужаются.{"\u000A"}
 # machine draft
-give-an-eerie-glow = { $a1 } { $a2 } жутким светом!{"\u000A"}
+give-an-eerie-glow = { WORD($a1) } { $a2 ->
+        [pupils] зрачки
+        [apertures] диафрагмы
+        [flashlights] фонарики
+       *[other] зрительные органы
+    } жутко светятся!{"\u000A"}
 # machine draft
-eyes-are-webbed-by-fibrous-black-tendril = <b>Глаза { CASE($a1, "gen") } опутаны волокнистыми чёрными щупальцами!</b>{"\u000A"}
+eyes-are-webbed-by-fibrous-black-tendril = <b>{ WORD($a1) } глаза опутаны волокнистыми чёрными щупальцами!</b>{"\u000A"}
 # machine draft
-are-responsive-but-entirely-unfocused = { $a1 } { $a2 } реагируют, но совершенно не сосредоточены.
+are-responsive-but-entirely-unfocused = { WORD($a1) } { $a2 ->
+        [pupils] зрачки
+        [apertures] диафрагмы
+        [flashlights] фонарики
+       *[other] зрительные органы
+    } реагируют, но совершенно не фокусируются.
 # machine draft
-eyes-are-wide-lazy-and-bloodshot = Глаза { CASE($a1, "gen") } широко раскрыты, ленивы и налиты кровью.
+eyes-are-wide-lazy-and-bloodshot = { WORD($a1) } глаза широко раскрыты, взгляд ленивый, белки налиты кровью.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 and = , и{" "}
 # machine draft
 text = { $a1 }
 # machine draft
-directs-to-mouth = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } ко рту { CASE($a3, "gen") }.
+directs-to-mouth = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } себе в рот.
 # machine draft
 you-point-into-your-mouth = Вы направляете { CASE($a1, "acc") } себе в рот:{"\u000A"}
 # machine draft
 you-cant-see-anything-without-a-mirror = Без зеркала вы ничего не видите.
 # machine draft
-inside-your-mouth = Внутри вашего рта { $a1 } { $a2 }.{"\u000A"}
+inside-your-mouth = Во рту у вас: { $a2 }.{"\u000A"}
 # BandaStation: code/modules/language/common.dm
 are = ар
 # BandaStation: code/modules/language/calcic.dm
@@ -79,33 +108,29 @@ is = ис
 # machine draft
 theres-nothing-inside-your-mouth = У вас во рту ничего нет.{"\u000A"}
 # machine draft
-you-have-implanted-pill = У вас имплантировано таблеток: { $a1 }{ $a2 }.{"\u000A"}
+you-have-implanted-pill = У вас имплантировано таблеток: { $a1 }.{"\u000A"}
 # machine draft
 directs-to-s-mouth = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } ко рту { CASE($a3, "gen") }.
 # machine draft
 you-point-into-s-mouth = Вы направляете { CASE($a1, "acc") } в рот { CASE($a2, "dat") }:{"\u000A"}
 # machine draft
-inside-mouth = Во рту { CASE($a1, "gen") } { $a2 } { $a3 }.{"\u000A"}
+inside-mouth = Во рту: { $a3 }.{"\u000A"}
 # machine draft
 doesnt-have-any-organs-in-mouth = У { CASE($a1, "gen") } во рту нет органов.{"\u000A"}
 # machine draft
-has-pill-implanted-in-teeth = У { CASE($a1, "gen") } { $a2 } { $a2 ->
-        [one] таблетка
-       *[few] таблетки
-        [many] таблеток
-    } вживлено в зубы.{"\u000A"}
+has-pill-implanted-in-teeth = В зубы { CASE($a1, "gen") } вживлено таблеток: { $a2 }.{"\u000A"}
 # machine draft
 your-lips-appear-blue = Ваши губы синеют!{"\u000A"}
 # machine draft
 your-lips-appear-healthy = Ваши губы выглядят здоровыми.{"\u000A"}
 # machine draft
-lips-appear-blue = { $a1 } губы выглядят синими!{"\u000A"}
+lips-appear-blue = { WORD($a1) } губы посинели!{"\u000A"}
 # machine draft
-lips-appear-healthy = Губы { CASE($a1, "gen") } выглядят здоровыми.{"\u000A"}
+lips-appear-healthy = { WORD($a1) } губы выглядят здоровыми.{"\u000A"}
 # machine draft
 you-press-a-finger-to-your-gums = Вы прижимаете палец к своим дёснам:{"\u000A"}
 # machine draft
-you-press-a-finger-to-gums = Вы прижимаете палец к дёснам { CASE($a1, "gen") }:{"\u000A"}
+you-press-a-finger-to-gums = Вы прижимаете палец к { WORD($a1) } дёснам:{"\u000A"}
 # machine draft
 color-returns-slowly = Цвет медленно возвращается!{"\u000A"}
 # machine draft
@@ -138,12 +163,7 @@ lights = { CAPITALIZE(CASE($a1, "nom")) } поджигает { CASE($a2, "acc") 
 # machine draft
 you-light = Вы поджигаете { CASE($a1, "acc") }!
 # machine draft
-holds-to-and-lights-it-like-a = { CAPITALIZE(CASE($a1, "nom")) } подносит { $a2 } { CASE($a3, "acc") } к { CASE($a4, "dat") } и поджигает { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    }, как настоящий романтик.
+holds-to-and-lights-it-like-a = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a3, "acc") } к { CASE($a4, "dat") } и прикуривает, как настоящий романтик.
 # machine draft
 you-hold-your-to-and-light-it = Вы подносите { CASE($a1, "acc") } к { CASE($a2, "dat") } и поджигаете { GENDER($a1) ->
        *[male] его
@@ -173,9 +193,10 @@ blinks-at-you = { CAPITALIZE(CASE($a1, "nom")) } подмигивает вам {
 # machine draft
 now-has-charge = В { CASE($a1, "pre") } теперь { $a2 } { $a2 ->
         [one] заряд
-       *[few] заряда
+        [few] заряда
         [many] зарядов
-    }{ $a3 }.
+       *[other] заряда
+    }.
 # machine draft
 needs-time-to-recharge = { CAPITALIZE(CASE($a1, "nom")) } нужно время на перезарядку!
 # machine draft
@@ -185,7 +206,7 @@ cracks-and-shakes = { CAPITALIZE(CASE($a1, "nom")) } хрустит и тряс�
 # machine draft
 you-crack-and-shake-turning-it-on = Вы встряхиваете { CASE($a1, "acc") }, включая его!
 # machine draft
-is-trying-to-squirt-s-fluids-into = { CAPITALIZE(CASE($a1, "nom")) } пытается брызнуть жидкостями { CASE($a2, "gen") } в глаза { CASE($a3, "dat") }... но там пусто!
+is-trying-to-squirt-s-fluids-into = { CAPITALIZE(CASE($a1, "nom")) } пытается брызнуть себе в глаза содержимым { CASE($a2, "gen") }... но там пусто!
 # machine draft
 requires-a-pyroclastic-anomaly-core-to-f = {" "}Для работы требуется ядро пирокластической аномалии.
 # machine draft
@@ -195,7 +216,10 @@ core-inserted = ядро вставлено
 # machine draft
 core-missing = ядро отсутствует!
 # machine draft
-pressure = давление { CASE($a1, "gen") }!
+pressure = { $a1 ->
+         [no] Нет давления
+        *[low] Низкое давление
+    }!
 # BandaStation: code/modules/language/spinwarder.dm
 no = но
 # BandaStation: code/modules/clothing/clothing.dm
@@ -206,3 +230,11 @@ dies-down = затихает...
 is-trying-to-squirt-s-fluids-into-2 = { CAPITALIZE(CASE($a1, "nom")) } пытается впрыснуть жидкости из { CASE($a2, "gen") } себе в глаза... но глаз-то нет!
 # machine draft
 is-squirting-s-fluids-into-eyes-it = { CAPITALIZE(CASE($a1, "nom")) } впрыскивает жидкости из { CASE($a2, "gen") } себе в глаза! Похоже, это попытка покончить с собой!
+# BandaStation: modular_bandastation/translations/public/ru_names/glowstick.toml
+glowstick = ХИС
+    .gen = ХИСа
+    .dat = ХИСу
+    .acc = ХИС
+    .ins = ХИСом
+    .pre = ХИСе
+    .gender = male

@@ -188,8 +188,8 @@ public partial class obj_item_storage_fancy_cigarettes : obj_item_storage_fancy
         await attached_coupon.generate(Dm.truthy(rigged_omen) ? COUPON_OMEN : null, null, user);
         attached_coupon = null;
         spawn_coupon = FALSE;
-        name = "discarded cigarette packet";
-        desc = "An old cigarette packet with the back torn off, worth less than nothing now.";
+        name = I18n.T(Tx.discarded_cigarette_packet);
+        desc = I18n.T(Tx.an_old_cigarette_packet_with_the_back);
         atom_storage.max_slots = 0;
         return null;
     }

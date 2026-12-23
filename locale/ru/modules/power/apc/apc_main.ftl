@@ -7,7 +7,13 @@ the-cover-is-broken-and-can-probably = Панель сломана, и её мо
 # BandaStation: code/modules/power/apc/apc_main.dm
 the-cover-is-missing-but-can-be = Панель отсутствует, но может быть заменена с использованием новой панели.
 # machine draft
-the-cover-is-and-the-power-cell = Крышка { $a1 }, а энергоячейка { $a2 }.
+the-cover-is-and-the-power-cell = Крышка { $a1 ->
+        [removed] снята
+       *[open] открыта
+    }, а энергоячейка { $a2 ->
+        [installed] установлена
+       *[missing] отсутствует
+    }.
 # BandaStation: code/modules/power/apc/apc_main.dm
 removed = убрана
 # BandaStation: code/game/objects/items/storage/lockbox.dm
@@ -17,7 +23,10 @@ installed = установлена
 # BandaStation: code/modules/clothing/under/_under.dm
 missing = отсутствуют
 # machine draft
-its-wired-up-the-electronics-are-install = Проводка { $a1 }.{"\u000A"}{"\u000A"}{"\u0009"}{"\u0009"}{"\u0009"}Электроника { $a2 } установлена.
+its-wired-up-the-electronics-are-install = Проводка { $a1 ->
+        [not] не подключена
+       *[other] подключена
+    }.{"\u000A"}{"\u000A"}{"\u0009"}{"\u0009"}{"\u0009"}Электроника { $a2 } установлена.
 # BandaStation: code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm
 not = не является
 # machine draft
@@ -48,3 +57,13 @@ disconnected-from = Отключено от { CASE($a1, "gen") }.
 remote-access-canceled-interface-locked = Удалённый доступ отменён. Интерфейс заблокирован.
 # BandaStation: code/modules/power/apc/apc_main.dm
 the-apc-does-not-respond-to-the = ЛКП не отвечает на команду!
+# BandaStation: modular_bandastation/translations/public/ru_names/area_power_controller.toml
+area-power-controller = локальный контроллер питания
+    .gen = локального контроллера питания
+    .dat = локальному контроллеру питания
+    .acc = локальный контроллер питания
+    .ins = локальным контроллером питания
+    .pre = локальном контроллере питания
+    .gender = male
+# machine draft
+a-control-terminal-for-the-areas-electri = Терминал управления электросистемами помещения.

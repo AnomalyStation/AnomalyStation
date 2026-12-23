@@ -485,8 +485,8 @@ public partial class turf_open_indestructible : turf_open
     // tg: code/game/turfs/open/_open.dm:295-303
     public turf_open_indestructible()
     {
-        name = "floor";
-        desc = "The floor you walk on. It looks near-impervious to damage.";
+        name = I18n.T(Tx.floor);
+        desc = I18n.T(Tx.the_floor_you_walk_on_it_looks);
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "floor";
         footstep = FOOTSTEP_FLOOR;
@@ -629,7 +629,7 @@ public partial class turf_open_indestructible_honk : turf_open_indestructible
     // tg: code/game/turfs/open/_open.dm:351-356
     public turf_open_indestructible_honk()
     {
-        name = "bananium floor";
+        name = I18n.T(Tx.bananium_floor);
         icon_state = "bananium";
         footstep = null;
         barefootstep = null;
@@ -675,8 +675,8 @@ public partial class turf_open_indestructible_necropolis : turf_open_indestructi
     // tg: code/game/turfs/open/_open.dm:374-384
     public turf_open_indestructible_necropolis()
     {
-        name = "necropolis floor";
-        desc = "It's regarding you suspiciously.";
+        name = I18n.T(Tx.necropolis_floor);
+        desc = I18n.T(Tx.its_regarding_you_suspiciously);
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "necro1";
         baseturfs = typeof(turf_open_indestructible_necropolis);
@@ -717,7 +717,7 @@ public partial class turf_open_indestructible_boss : turf_open_indestructible //
     // tg: code/game/turfs/open/_open.dm:395-400
     public turf_open_indestructible_boss()
     {
-        name = "necropolis floor";
+        name = I18n.T(Tx.necropolis_floor);
         icon = Dm.resource("icons/turf/boss_floors.dmi");
         icon_state = "boss";
         baseturfs = typeof(turf_open_indestructible_boss);
@@ -744,8 +744,8 @@ public partial class turf_open_indestructible_hierophant : turf_open_indestructi
     // tg: code/game/turfs/open/_open.dm:406-416
     public turf_open_indestructible_hierophant()
     {
-        name = "palestone floor";
-        desc = "A tiled floor made out of an odd pale stone.";
+        name = I18n.T(Tx.palestone_floor);
+        desc = I18n.T(Tx.a_tiled_floor_made_out_of_an);
         icon = Dm.resource("icons/turf/floors/hierophant_floor.dmi");
         icon_state = "hierophant_floor-255";
         base_icon_state = "hierophant_floor";
@@ -793,8 +793,8 @@ public partial class turf_open_indestructible_hierophant_two : turf_open_indestr
     // tg: code/game/turfs/open/_open.dm:429-434
     public turf_open_indestructible_hierophant_two()
     {
-        name = "runic palestone floor";
-        desc = "A tiled floor made out of an odd pale stone, inscribed with odd runes.";
+        name = I18n.T(Tx.runic_palestone_floor);
+        desc = I18n.T(Tx.a_tiled_floor_made_out_of_an_2);
         icon = Dm.resource("icons/turf/floors/hierophant_floor_alt.dmi");
         icon_state = "hierophant_floor_alt-255";
         base_icon_state = "hierophant_floor_alt";
@@ -809,8 +809,8 @@ public partial class turf_open_indestructible_paper : turf_open_indestructible
     // tg: code/game/turfs/open/_open.dm:440-447
     public turf_open_indestructible_paper()
     {
-        name = "notebook floor";
-        desc = "A floor made of invulnerable notebook paper.";
+        name = I18n.T(Tx.notebook_floor);
+        desc = I18n.T(Tx.a_floor_made_of_invulnerable_notebook_pa);
         icon_state = "paperfloor";
         footstep = null;
         barefootstep = null;
@@ -827,7 +827,7 @@ public partial class turf_open_indestructible_binary : turf_open_indestructible
     // tg: code/game/turfs/open/_open.dm:450-457
     public turf_open_indestructible_binary()
     {
-        name = "tear in the fabric of reality";
+        name = I18n.T(Tx.tear_in_the_fabric_of_reality);
         can_atmos_pass = ATMOS_PASS_NO;
         baseturfs = typeof(turf_open_indestructible_binary);
         icon_state = "binary";
@@ -898,9 +898,9 @@ public partial class turf_open_indestructible_plating : turf_open_indestructible
     // tg: code/game/turfs/open/_open.dm:481-486
     public turf_open_indestructible_plating()
     {
-        name = "plating";
+        name = I18n.T(Tx.plating);
         icon_state = "plating";
-        desc = "The attachment points are all bent to uselessness, looks nigh-impervious to damage.";
+        desc = I18n.T(Tx.the_attachment_points_are_all_bent_to);
         overfloor_placed = FALSE;
         underfloor_accessibility = UNDERFLOOR_INTERACTABLE;
         footstep = FOOTSTEP_PLATING;

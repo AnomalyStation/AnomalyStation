@@ -7,3 +7,5 @@ missing-input-beaker = Missing input beaker.
 it-can-be = It can be { $a1 } { $a2 }.
 its-maintenance-panel-can-be = Its maintenance panel can be { $a1 } { $a2 }.
 the-machine-can-be-apart = The machine can be { $a1 } apart.
+chemmaster-3000 = \improper ChemMaster 3000
+used-to-separate-chemicals-and-distribut = Used to separate chemicals and distribute them in a variety of forms.

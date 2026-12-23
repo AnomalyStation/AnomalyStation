@@ -23,3 +23,6 @@ why-couldnt-i-get-one-more-try = Why couldn't I get one more try?!
 the-smoke-slowly-clears-from = The smoke slowly clears from { $a1 }...
 your-skin-finally-settles-down-and-your = Your skin finally settles down and your throat no longer feels as dry... The brand disappearing confirms that the curse has been lifted.
 as-your-body-crumbles-you-feel-the = As your body crumbles, you feel the curse of the slot machine surge through your body!
+your-greed-is-catching-up-to-you = Your greed is catching up to you...
+you-really-dont-feel-good-right-now = You really don't feel good right now... But why stop now?
+real-winners-quit-before-they-reach-the = Real winners quit before they reach the ultimate prize.

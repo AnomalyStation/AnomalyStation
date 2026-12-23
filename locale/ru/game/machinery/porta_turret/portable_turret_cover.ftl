@@ -9,7 +9,10 @@ you-secure-the-exterior-bolts-on-the = Вы затягиваете внешни�
 # BandaStation: code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm
 access-denied = Доступ запрещен.
 # machine draft
-controls-are-now = Управление теперь { $a1 }.
+controls-are-now = Управление теперь { $a1 ->
+        [locked] заблокировано
+       *[unlocked] разблокировано
+    }.
 # machine draft
 threat-assessment-circuits-shorted = схемы оценки угроз закорочены
 # machine draft

@@ -3,6 +3,6 @@ now-interacting-with-computer = теперь взаимодействует с �
 # machine draft
 now-interacting-with-frame = теперь взаимодействуем с каркасом
 # machine draft
-you-can-toggle-interaction-between-compu = Вы можете переключать взаимодействие между компьютером и его рамой машины с помощью { CASE($a1, "gen") }, когда ваши руки пусты.
+you-can-toggle-interaction-between-compu = <b>ПКМ</b> пустой рукой переключает, с чем вы взаимодействуете: с компьютером или с его машинной рамой.
 # machine draft
-currently-interacting-with = Сейчас взаимодействует с { CASE($a1, "ins") }.
+currently-interacting-with = Сейчас взаимодействие идёт либо с компьютером, либо с его машинной рамой.

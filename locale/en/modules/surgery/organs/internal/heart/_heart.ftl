@@ -15,3 +15,5 @@ repair-tissue-damage-and-apply-defibrill = Repair tissue damage and apply defibr
 squeezes-to-make-it-beat-again = { $a1 } squeezes { $a2 } to make it beat again!
 you-squeeze-to-make-it-beat-again = You squeeze { $a1 } to make it beat again!
 you-feel-yourself-dying-but-you-refuse = You feel yourself dying, but you refuse to give up!
+heart = heart
+i-feel-bad-for-the-heartless-bastard = I feel bad for the heartless bastard who lost this.

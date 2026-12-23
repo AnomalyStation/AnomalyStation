@@ -236,8 +236,8 @@ public partial class obj_item_storage_box_ingredients : obj_item_storage_box
         object dot = base.Initialize(mapload, __extra);
         if (Dm.truthy(theme_name))
         {
-            name = I18n.T(Tx.text, name, theme_name);
-            desc = I18n.T(Tx.a_box_containing_supplementary_ingredien, theme_name);
+            name = I18n.Kept(Tx.text, name, theme_name);
+            desc = I18n.Kept(Tx.a_box_containing_supplementary_ingredien, theme_name);
             inhand_icon_state = "syringe_kit";
         }
         return dot;

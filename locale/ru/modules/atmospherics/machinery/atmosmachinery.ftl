@@ -21,3 +21,89 @@ is-sent-flying-by-pressure = { CAPITALIZE(CASE($a1, "nom")) } отброшен{ 
     } давлением!
 # machine draft
 the-pressure-sends-you-flying = Давление отправляет вас в полёт!
+# machine draft
+text = { CASE($a2, "nom") } (цвет: { $a1 ->
+        [omni] универсальный
+        [blue] синий
+        [red] красный
+        [green] зелёный
+        [orange] оранжевый
+        [cyan] голубой
+        [dark] тёмный
+        [yellow] жёлтый
+        [brown] коричневый
+        [pink] розовый
+        [purple] пурпурный
+       *[violet] фиолетовый
+    })
+    .gen = { CASE($a2, "gen") } (цвет: { $a1 ->
+        [omni] универсальный
+        [blue] синий
+        [red] красный
+        [green] зелёный
+        [orange] оранжевый
+        [cyan] голубой
+        [dark] тёмный
+        [yellow] жёлтый
+        [brown] коричневый
+        [pink] розовый
+        [purple] пурпурный
+       *[violet] фиолетовый
+    })
+    .dat = { CASE($a2, "dat") } (цвет: { $a1 ->
+        [omni] универсальный
+        [blue] синий
+        [red] красный
+        [green] зелёный
+        [orange] оранжевый
+        [cyan] голубой
+        [dark] тёмный
+        [yellow] жёлтый
+        [brown] коричневый
+        [pink] розовый
+        [purple] пурпурный
+       *[violet] фиолетовый
+    })
+    .acc = { CASE($a2, "acc") } (цвет: { $a1 ->
+        [omni] универсальный
+        [blue] синий
+        [red] красный
+        [green] зелёный
+        [orange] оранжевый
+        [cyan] голубой
+        [dark] тёмный
+        [yellow] жёлтый
+        [brown] коричневый
+        [pink] розовый
+        [purple] пурпурный
+       *[violet] фиолетовый
+    })
+    .ins = { CASE($a2, "ins") } (цвет: { $a1 ->
+        [omni] универсальный
+        [blue] синий
+        [red] красный
+        [green] зелёный
+        [orange] оранжевый
+        [cyan] голубой
+        [dark] тёмный
+        [yellow] жёлтый
+        [brown] коричневый
+        [pink] розовый
+        [purple] пурпурный
+       *[violet] фиолетовый
+    })
+    .pre = { CASE($a2, "pre") } (цвет: { $a1 ->
+        [omni] универсальный
+        [blue] синий
+        [red] красный
+        [green] зелёный
+        [orange] оранжевый
+        [cyan] голубой
+        [dark] тёмный
+        [yellow] жёлтый
+        [brown] коричневый
+        [pink] розовый
+        [purple] пурпурный
+       *[violet] фиолетовый
+    })
+    .gender = { GENDER($a2) }

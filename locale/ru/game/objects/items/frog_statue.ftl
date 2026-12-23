@@ -5,7 +5,10 @@ no-frog-linked = нет связанной лягушки!
 # machine draft
 there-are-currently-no-frogs-linked-to = К этой статуе сейчас не привязано ни одной лягушки!
 # machine draft
-using-it-will-the-beast = Это { $a1 } зверя!
+using-it-will-the-beast = Использование { $a1 ->
+        [release] выпустит
+       *[recall] вернёт обратно
+    } чудище!
 # machine draft
 release = отпустить
 # machine draft

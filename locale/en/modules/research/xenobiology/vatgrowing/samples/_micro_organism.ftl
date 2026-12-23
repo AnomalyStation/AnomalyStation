@@ -3,3 +3,4 @@ growth-progress = { $a1 } - growth progress: { $a2 }%
 requires = Requires:
 likes = Likes:
 hates = Hates:
+text = { $a1 } { $a2 }

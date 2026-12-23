@@ -110,7 +110,7 @@ public partial class obj_machinery_computer_atmos_control : obj_machinery_comput
         atmos_chambers[new_id] = new_name;
         last_chamber_id = (string)new_id;
 
-        name = I18n.T(Tx.text, new_name, Dm.truthy(control) ? I18n.T(Tx.control) : I18n.T(Tx.monitor));
+        name = I18n.Kept(Tx.text, new_name, Dm.truthy(control) ? I18n.T(Tx.control) : I18n.T(Tx.monitor));
 
         return TRUE;
     }

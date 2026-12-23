@@ -58,7 +58,7 @@ is-already-lit-2 = { CAPITALIZE(CASE($a1, "nom")) } уже зажжён{ GENDER(
         [plural] ы
     }!
 # machine draft
-holds-out-for-and-lights-2 = { CAPITALIZE(CASE($a1, "nom")) } протягивает { CASE($a2, "acc") } { CASE($a3, "dat") } и поджигает { CASE($a4, "acc") } { CASE($a5, "ins") }.
+holds-out-for-and-lights-2 = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } { CASE($a3, "dat") } и поджигает { CASE($a5, "acc") }.
 # machine draft
 puts-out = { CAPITALIZE(CASE($a1, "nom")) } тушит { CASE($a2, "acc") }.
 # machine draft

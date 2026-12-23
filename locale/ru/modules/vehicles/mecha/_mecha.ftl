@@ -1,5 +1,8 @@
 # machine draft
-equipment = снаряжение { CASE($a1, "gen") }
+equipment = { $a1 ->
+        [safe] вооружение на предохранителе
+       *[ready] вооружение готово
+    }
 # machine draft
 equipment-control-unit-has-been-rebooted = Блок управления оборудованием успешно перезагружен.
 # machine draft
@@ -62,11 +65,20 @@ cabin-cant-be-sealed = кабину не герметизировать!
 # BandaStation: code/modules/station_goals/meteor_shield.dm
 on-cooldown = на перезарядке!
 # machine draft
-cabin = каюта { CASE($a1, "gen") }
+cabin = кабина { $a1 ->
+        [sealed] загерметизирована
+       *[unsealed] разгерметизирована
+    }
 # machine draft
 s-lights-burn-out = Свет { CASE($a1, "gen") } перегорает!
 # machine draft
-text-2 = { $a1 } { $a2 }
+text-2 = { $a1 ->
+        [siren] Сирена
+       *[overclock] Разгон
+    }: { $a2 ->
+        [on] вкл.
+       *[off] выкл.
+    }
 # machine draft
 starts-heating-up-making-humming-sounds = { CAPITALIZE(CASE($a1, "nom")) } начинает нагреваться, издавая гудение.
 # machine draft
@@ -76,8 +88,21 @@ mech-has-no-lights = у меха нет фар!
 # machine draft
 no-power-for-lights = нет питания для света!
 # machine draft
-lights = свет { CASE($a1, "gen") }
+lights = свет { $a1 ->
+        [on] включён
+       *[off] выключен
+    }
 # machine draft
 it-looks-like-you-can-hit-the = Похоже, можно попасть прямо по пилоту, если целиться в центр или выше.
 # machine draft
 it-fully-encloses-its-occupants-protecti = Полностью закрывает тех, кто внутри, защищая их от атмосферы или её отсутствия.
+# machine draft
+exosuit = экзокостюм
+    .gen = экзокостюма
+    .dat = экзокостюму
+    .acc = экзокостюм
+    .ins = экзокостюмом
+    .pre = экзокостюме
+    .gender = male
+# machine draft
+exosuit-2 = Экзокостюм

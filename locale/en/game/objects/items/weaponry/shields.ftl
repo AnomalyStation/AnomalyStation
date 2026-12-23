@@ -14,3 +14,5 @@ the-mounted-bulb-has-burnt-out-you = The mounted bulb has burnt out. You can try
 activated = activated
 deactivated = deactivated
 activate-it-first = activate it first!
+strobe-shield = strobe shield
+a-shield-with-a-built-in-high = A shield with a built in, high intensity light capable of blinding and disorienting suspects. Takes regular handheld flashes as bulbs.

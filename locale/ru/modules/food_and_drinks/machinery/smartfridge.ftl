@@ -25,17 +25,17 @@ you-repair = Вы отремонтировали { CASE($a1, "acc") }
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 unweld-first = нужно отварить!
 # machine draft
-its-moorings-are-firmly-to-the-floor = Его крепления надёжно { $a1 } к полу.
+its-moorings-are-firmly-to-the-floor = Его крепления надёжно <b>приварены</b> к полу.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 welded = приварены
 # machine draft
-its-moorings-are-loose-and-can-be = Его крепления ослаблены и могут быть { $a1 } к полу.
+its-moorings-are-loose-and-can-be = Его крепления не закреплены, их можно <b>приварить</b> к полу.
 # machine draft
-it-is-down-on-the-floor = Оно { $a1 } на полу.
+it-is-down-on-the-floor = Он <b>прикручен</b> к полу.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 wrenched = прикручена
 # machine draft
-it-could-be-down = Это можно { $a1 }.
+it-could-be-down = Его можно <b>прикрутить</b> к полу.
 # machine draft
 s-magnetic-door-wont-open-without-power = Магнитная дверь { CASE($a1, "gen") } не откроется без питания!
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
@@ -49,7 +49,10 @@ there-is-nothing-in-to-put-in = В { CASE($a1, "pre") } нет ничего, ч�
 # machine draft
 loads-with = { CAPITALIZE(CASE($a1, "nom")) } заряжает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
 # machine draft
-you-with = Вы { $a1 } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
+you-with = Вы { $a1 ->
+        [fill] наполняете
+       *[load] загружаете
+    } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
 # machine draft
 fill = наполнить
 # machine draft
@@ -69,7 +72,7 @@ it-looks-like-this-unit-can-hold = Похоже, этот блок вмещае�
         [many] предметов
     }.
 # machine draft
-the-whole-rack-can-be-apart = Всю стойку можно { $a1 } на части.
+the-whole-rack-can-be-apart = Всю стойку можно разобрать <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft

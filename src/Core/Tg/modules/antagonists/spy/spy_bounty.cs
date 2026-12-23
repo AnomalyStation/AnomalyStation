@@ -359,7 +359,7 @@ public partial class datum_spy_bounty_objective_item : datum_spy_bounty
             return FALSE;
 
         desired_item = pick(valid_possible_items) as datum_objective_item;
-        name = I18n.T(Tx.theft, desired_item.name, difficulty == SPY_DIFFICULTY_HARD ? I18n.T(Tx.grand) : "");
+        name = I18n.Kept(Tx.theft, desired_item.name, difficulty == SPY_DIFFICULTY_HARD ? I18n.T(Tx.grand) : "");
         help = I18n.T(Tx.steal, desired_item.name, Dm.truthy(desired_item.steal_hint) ? Dm.text(": []", desired_item.steal_hint) : ".");
         return TRUE;
     }
@@ -664,7 +664,7 @@ public partial class datum_spy_bounty_targets_person_some_item : datum_spy_bount
     {
         obj_item desired_thing = find_desired_thing(crewmember as mob_living_carbon_human) as obj_item;
         target_original_desired_ref = WEAKREF(desired_thing) as datum_weakref;
-        name = I18n.T(Tx.s, crewmember.real_name, desired_thing.name);
+        name = I18n.Kept(Tx.s, crewmember.real_name, desired_thing.name);
         help = I18n.T(Tx.steal_from_you_can_accomplish_this_via, desired_thing, crewmember.real_name);
         return TRUE;
     }
@@ -697,7 +697,7 @@ public partial class datum_spy_bounty_targets_person_some_item_id : datum_spy_bo
     public override object target_found(mob crewmember = null)
     {
         object dot = base.target_found(crewmember);
-        name = I18n.T(Tx.s_id_card, crewmember.real_name);
+        name = I18n.Kept(Tx.s_id_card, crewmember.real_name);
         return dot;
     }
 }
@@ -722,7 +722,7 @@ public partial class datum_spy_bounty_targets_person_some_item_pda : datum_spy_b
     public override object target_found(mob crewmember = null)
     {
         object dot = base.target_found(crewmember);
-        name = I18n.T(Tx.s_pda, crewmember.real_name);
+        name = I18n.Kept(Tx.s_pda, crewmember.real_name);
         return dot;
     }
 }
@@ -742,7 +742,7 @@ public partial class datum_spy_bounty_targets_person_some_item_heirloom : datum_
     public override object target_found(mob crewmember = null)
     {
         object dot = base.target_found(crewmember);
-        name = I18n.T(Tx.s_heirloom, crewmember.real_name);
+        name = I18n.Kept(Tx.s_heirloom, crewmember.real_name);
         return dot;
     }
 }

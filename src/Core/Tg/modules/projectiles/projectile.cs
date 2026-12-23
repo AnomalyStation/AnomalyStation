@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_projectile : obj
     // generator writes only the vars it does not declare, types-converter.md 3.2)
     public obj_projectile()
     {
-        name = "projectile";
+        name = I18n.T(Tx.projectile);
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "bullet";
         abstract_type = typeof(obj_projectile);

@@ -23,7 +23,10 @@ ruptures = { CAPITALIZE(CASE($a1, "nom")) } лопается!
 # machine draft
 explodes = { CAPITALIZE(CASE($a1, "nom")) } взрывается!
 # machine draft
-tap = { $a1 } касание
+tap = кран { $a1 ->
+        [opened] открыт
+       *[closed] закрыт
+    }
 # BandaStation: code/game/machinery/_machinery.dm
 opened = открыта
 # BandaStation: code/game/machinery/_machinery.dm
@@ -31,13 +34,13 @@ closed = закрыта
 # machine draft
 your-is-already-full = Ваш { CASE($a1, "nom") } уже полон!
 # machine draft
-refills = { CAPITALIZE(CASE($a1, "nom")) } заправляет { CASE($a2, "acc") } { $a3 }.
+refills = { CAPITALIZE(CASE($a1, "nom")) } заправляет { CASE($a3, "acc") }.
 # machine draft
 you-refill = Вы заправляете { CASE($a1, "acc") }.
 # machine draft
 is-out-of-fuel = { CAPITALIZE(CASE($a1, "nom")) } без топлива!
 # machine draft
-catastrophically-fails-at-refilling = { CAPITALIZE(CASE($a1, "nom")) } с треском проваливает пополнение { CASE($a2, "gen") } { CASE($a3, "gen") }!
+catastrophically-fails-at-refilling = { CAPITALIZE(CASE($a1, "nom")) } с треском проваливает заправку { CASE($a3, "gen") }!
 # machine draft
 that-was-stupid-of-you = Это было глупо с вашей стороны.
 # machine draft
@@ -70,3 +73,41 @@ replacing-jug = замена кувшина...
 attached = прикрепление
 # machine draft
 flips-on-its-side-and-spills-everywhere = { CAPITALIZE(CASE($a1, "nom")) } опрокидывается на бок и всё разливает!
+# machine draft
+stationary = { GENDER($a1) ->
+        [female] стационарная
+        [neuter] стационарное
+        [plural] стационарные
+       *[male] стационарный
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] стационарной
+        [neuter] стационарного
+        [plural] стационарных
+       *[male] стационарного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] стационарной
+        [neuter] стационарному
+        [plural] стационарным
+       *[male] стационарному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] стационарную
+        [neuter] стационарное
+        [plural] стационарные
+       *[male] стационарный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] стационарной
+        [neuter] стационарным
+        [plural] стационарными
+       *[male] стационарным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] стационарной
+        [neuter] стационарном
+        [plural] стационарных
+       *[male] стационарном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

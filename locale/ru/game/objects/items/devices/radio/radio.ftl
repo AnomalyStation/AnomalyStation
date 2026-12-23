@@ -30,3 +30,13 @@ encryption-key-installed = ключ шифрования установлен
 overloads = { CAPITALIZE(CASE($a1, "nom")) } перегружается.
 # machine draft
 starts-bouncing-off-head-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает отбивать { CASE($a2, "acc") } от своей головы! Похоже, это попытка покончить с собой!
+# machine draft
+a-basic-handheld-radio-that-communicates = Простая портативная рация, связывающаяся с местными телекоммуникационными сетями.
+# BandaStation: modular_bandastation/translations/public/ru_names/station_bounced_radio.toml
+station-bounced-radio = рация
+    .gen = рации
+    .dat = рации
+    .acc = рацию
+    .ins = рацией
+    .pre = рации
+    .gender = female

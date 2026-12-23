@@ -1,5 +1,8 @@
 # machine draft
-the-pressure-plate-is = Нажимная плита: { $a1 }.
+the-pressure-plate-is = Нажимная плита { $a1 ->
+        [primed] взведена
+       *[safe] не взведена
+    }.
 # machine draft
 primed = взведено
 # machine draft

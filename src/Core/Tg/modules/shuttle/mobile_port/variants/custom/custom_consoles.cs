@@ -57,7 +57,7 @@ public partial class obj_machinery_computer_shuttle_custom_shuttle : obj_machine
             return dot;
         if (custom_port != null)
             custom_port.control_console = WEAKREF(this) as datum_weakref;
-        name = Dm.text("[] console", port.name);
+        name = I18n.Kept(Tx.console, port.name);
         return dot;
     }
 
@@ -138,7 +138,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custo
         object dot = await base.connect_to_shuttle(mapload, port, dock);
         if (!Dm.truthy(dot))
             return dot;
-        name = Dm.text("[] navigation computer", port.name);
+        name = I18n.Kept(Tx.navigation_computer, port.name);
         if (custom_port != null)
             custom_port.navigation_console = WEAKREF(this) as datum_weakref;
         RegisterSignal(port, COMSIG_SHUTTLE_EXPANDED, nameof(on_shuttle_expanded));
@@ -202,7 +202,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custo
                         my_port.unregister();
                         my_port.delete_after = TRUE;
                         my_port.shuttle_id = null;
-                        my_port.name = Dm.text("Old []", my_port.name);
+                        my_port.name = I18n.Kept(Tx.old, my_port.name);
                         my_port = null;
                     }
                     else

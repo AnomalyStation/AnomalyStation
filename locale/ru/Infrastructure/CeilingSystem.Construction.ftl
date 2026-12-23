@@ -7,6 +7,6 @@ slicing-joints = Нарезка { $a1 } суставов ...
 # machine draft
 too-damaged-use-a-welding-tool = слишком повреждён, используйте сварочный инструмент!
 # machine draft
-with = { $a1 } { $a2 } { $a3 } с { $a4 }{ $a5 }
+with = { $a1 } { WORD($a2) } { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }{ $a5 }
 # machine draft
-you-with = Вы { $a1 } { $a2 } с { $a3 }{ $a4 }
+you-with = Вы { WORD($a1) } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }{ $a4 }

@@ -1,5 +1,10 @@
-# BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
-with-a-sickening-crunch-reforms-into-an = С отвратительным хрустом, { $a1 } превращает { $a3 } в руку!
+# machine draft
+with-a-sickening-crunch-reforms-into-an = С отвратительным хрустом { CASE($a1, "nom") } превращает { $a3 ->
+         [blade] клинок
+         [tentacle] щупальце
+         [shield] щит
+        *[other] { $a3 }
+    } в руку!
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 we-assimilate-the-back-into-our-body = Мы ассимилируем { $a1 } обратно в наше тело.
 # BandaStation: code/modules/antagonists/changeling/powers/fakedeath.dm
@@ -14,8 +19,12 @@ not-enough-muscle = не хватает мышц!
 s-missing-arm-reforms-making-a-loud = Отсутствующая рука { CASE($a1, "gen") } реформируется, издавая громкий, жуткий звук!
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 your-arm-regrows-making-a-loud-crunchy = Ваша рука отрастает, издавая громкий хрустящий звук и причиняя вам сильную боль!
-# BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
-casts-off = { CAPITALIZE(CASE($a1, "nom")) } сбрасывает свой { $a3 }!
+# machine draft
+casts-off = { CAPITALIZE(CASE($a1, "nom")) } сбрасывает { $a3 ->
+         [armor] свою броню
+         [helmet] свой шлем
+        *[other] свой головной нарост
+    }!
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 we-cast-off-our = Мы сбрасываем нашу { $a1 }.
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
@@ -51,9 +60,9 @@ not-ready = не готово!
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 coils-tightly-around-neck-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } туго наматывает { CASE($a2, "acc") } на свою шею! Похоже на попытку самоубийства!
 # machine draft
-impales-with = { CAPITALIZE(CASE($a1, "nom")) } пронзает { CASE($a2, "acc") } { CASE($a3, "ins") } { CASE($a4, "ins") }!
+impales-with = { CAPITALIZE(CASE($a1, "nom")) } пронзает { CASE($a2, "acc") } { CASE($a4, "ins") }!
 # machine draft
-impales-you-with = { CAPITALIZE(CASE($a1, "nom")) } пронзает вас { CASE($a2, "ins") } { CASE($a3, "ins") }!
+impales-you-with = { CAPITALIZE(CASE($a1, "nom")) } пронзает вас { CASE($a3, "ins") }!
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 you-pull-towards-yourself = Вы притягиваете { CASE($a1, "acc") } к себе.
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm

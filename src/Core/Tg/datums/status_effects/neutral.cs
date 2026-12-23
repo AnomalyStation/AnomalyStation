@@ -365,7 +365,7 @@ public partial class datum_status_effect_in_love : datum_status_effect
         if (!Dm.truthy(dot))
             return dot;
 
-        linked_alert.desc = I18n.T(Tx.youre_in_love_with_how_lovely, date.real_name);
+        linked_alert.desc = I18n.Kept(Tx.youre_in_love_with_how_lovely, date.real_name);
         hearts = WEAKREF(date.add_alt_appearance(
             typeof(datum_atom_hud_alternate_appearance_basic_one_person),
             "in_love",

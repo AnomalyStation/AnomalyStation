@@ -5,3 +5,4 @@ is-now-tracking-and-visible-to-other = { $a1 } is now tracking, and visible to o
 fizzles-weakly = { $a1 } fizzles weakly.
 enter-the-desired-tag = Enter the desired tag
 gps-tag = GPS Tag
+text = { $a1 } ({ $a2 })

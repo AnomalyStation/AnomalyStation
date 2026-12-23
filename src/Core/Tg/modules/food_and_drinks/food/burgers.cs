@@ -26,7 +26,7 @@ public partial class obj_item_food_burger_plain : obj_item_food_burger
         Dm.@new<obj_effect_particle_effect_fluid_smoke>(get_turf(this));
         playsound(this, Dm.resource("sound/effects/smoke.ogg"), 50, TRUE);
         visible_message(span_warning(I18n.T(Tx.oh_ye_gods_is_ruined_but_what, this)));
-        name = "steamed ham";
+        name = I18n.T(Tx.steamed_ham);
         desc = Dm.str(pick("Ahh, Head of Personnel, welcome. I hope you're prepared for an unforgettable luncheon!",
             "And you call these steamed hams despite the fact that they are obviously microwaved?",
             "Aurora Station 13? At this time of shift, in this time of year, in this sector of space, localized entirely within your freezer?",
@@ -45,9 +45,9 @@ public partial class obj_item_food_burger_human : obj_item_food_burger
         foreach (datum_material_meat_mob_meat mob_meat_material in Dm.each<datum_material_meat_mob_meat>(custom_materials))
         {
             if (Dm.truthy(mob_meat_material.subjectname))
-                name = Dm.text("[] burger", mob_meat_material.subjectname);
+                name = I18n.Kept(Tx.burger, mob_meat_material.subjectname);
             else if (Dm.truthy(mob_meat_material.subjectjob))
-                name = Dm.text("[] burger", mob_meat_material.subjectjob);
+                name = I18n.Kept(Tx.burger, mob_meat_material.subjectjob);
         }
     }
 }

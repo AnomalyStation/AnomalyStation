@@ -896,7 +896,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  chromosomes by recycling at the DNA Console
             if (Dm.truthy(is_activator))
             {
-                injector.name = Dm.text("[] activator", mutation.name);
+                injector.name = I18n.Kept(Tx.activator, mutation.name);
                 injector.research = TRUE;
                 // If there's an operational connected scanner, we can use its upgrades
                 //  to improve our injector's genetic damage generation
@@ -916,7 +916,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             }
             else
             {
-                injector.name = Dm.text("[] mutator", mutation.name);
+                injector.name = I18n.Kept(Tx.mutator, mutation.name);
                 injector.force_mutate = TRUE;
                 // If there's an operational connected scanner, we can use its upgrades
                 //  to improve our injector's genetic damage generation
@@ -1633,7 +1633,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             // Force apply any mutations, this is functionality similar to mutators
             injector.force_mutate = TRUE;
-            injector.name = Dm.text("Advanced [] injector", inj_name);
+            injector.name = I18n.Kept(Tx.advanced_injector, inj_name);
 
             // If there's an operational connected scanner, we can use its upgrades
             //  to improve our injector's genetic damage generation

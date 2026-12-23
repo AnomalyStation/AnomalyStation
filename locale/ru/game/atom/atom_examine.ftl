@@ -1,7 +1,7 @@
 # machine draft
 text = <i>{ $a1 }</i>
-# BandaStation: code/game/atom/atom_examine.dm
-a = Это { $a3 } { $a4 }{ $a5 }.
+# machine draft
+a = Это { $a4 }{ $a5 }. Свойства: { $a3 }.
 # BandaStation: code/game/atom/atom_examine.dm
 a-2 = Это { $a3 }{ $a4 }.
 # BandaStation: code/game/atom/atom_examine.dm
@@ -62,8 +62,8 @@ it-looks-like-a-hologram = Похоже на голограмму.
 object = объект
 # BandaStation: code/game/atom/atom_examine.dm
 it-is-made-out-of = Объект сделан из { CASE($a1, "gen") }.
-# BandaStation: code/game/atom/atom_examine.dm
-made-of = из { $a1 }
+# machine draft
+made-of = (материалы: { $a1 })
 # machine draft
 text-3 = { $a1 }: { $a2 }
 # machine draft
@@ -84,3 +84,5 @@ it-is-extremely-solid-it-should-be = Это чрезвычайно крепка�
 thats = Это
 # machine draft
 this-is = Это
+# machine draft
+text-8 = { $a2 }

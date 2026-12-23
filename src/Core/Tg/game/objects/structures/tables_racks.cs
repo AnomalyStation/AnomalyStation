@@ -638,7 +638,7 @@ public partial class obj_structure_table_greyscale : obj_structure_table
     {
         await base.finalize_material_effects(materials);
         object english_list = get_material_english_list(materials);
-        desc = I18n.T(Tx.a_square_of_on_four_legs_it, Dm.length(materials) > 1 ? I18n.T(Tx.amalgamation) : I18n.T(Tx.piece), english_list);
+        desc = I18n.Kept(Tx.a_square_of_on_four_legs_it, Dm.length(materials) > 1 ? I18n.T(Tx.amalgamation) : I18n.T(Tx.piece), english_list);
     }
 }
 

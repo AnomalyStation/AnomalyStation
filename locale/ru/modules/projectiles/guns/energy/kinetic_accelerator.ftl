@@ -24,3 +24,41 @@ you-dont-have-room-remaining-needed-to = Для установки этого м
 you-install-the-modkit = Вы устанавливаете модуль.
 # BandaStation: code/modules/projectiles/guns/energy/kinetic_accelerator.dm
 choose-color = Выбор цвета
+# machine draft
+weakened = { GENDER($a1) ->
+        [female] ослабленная
+        [neuter] ослабленное
+        [plural] ослабленные
+       *[male] ослабленный
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] ослабленной
+        [neuter] ослабленного
+        [plural] ослабленных
+       *[male] ослабленного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] ослабленной
+        [neuter] ослабленному
+        [plural] ослабленным
+       *[male] ослабленному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] ослабленную
+        [neuter] ослабленное
+        [plural] ослабленные
+       *[male] ослабленный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] ослабленной
+        [neuter] ослабленным
+        [plural] ослабленными
+       *[male] ослабленным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] ослабленной
+        [neuter] ослабленном
+        [plural] ослабленных
+       *[male] ослабленном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

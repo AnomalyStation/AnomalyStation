@@ -3,7 +3,7 @@ my-flesh-turned-into-a-wheelchair-and = Моя плоть превратилас
 # machine draft
 oh-i-actually-feel-quite-alright = О, на самом деле я чувствую себя неплохо!
 # machine draft
-vomits-up = { CAPITALIZE(CASE($a1, "nom")) } выблёвывает { $a2 } { $a3 }!
+vomits-up = { CAPITALIZE(CASE($a1, "nom")) } выблёвывает { CASE($a3, "acc") }!
 # machine draft
 you-vomit-up-your = Вас вырвало { CASE($a1, "ins") }
 # machine draft

@@ -5,4 +5,7 @@ grows-into = вырастает в
 # machine draft
 lays = кладёт
 # machine draft
-text = { $a1 } { $a2 } { $a3 }.
+text = { $a1 } { $a2 ->
+         [lays] откладывает { CASE($a3, "acc") }
+        *[other] превращается в { CASE($a3, "acc") }
+    }.

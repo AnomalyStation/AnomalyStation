@@ -1,15 +1,15 @@
 # BandaStation: code/modules/antagonists/heretic/structures/mawed_crucible.dm
 its-at-stability = Стабильность: <b>{ $a1 }%</b>.
 # machine draft
-is-the-floor = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } пол.
+is-the-floor = { CAPITALIZE(CASE($a1, "nom")) }: { $a2 }.
 # machine draft
-unsecured-from = откреплено от
+unsecured-from = откреплено от пола
 # machine draft
 fades-away = { CAPITALIZE(CASE($a1, "nom")) } исчезает.
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 suddenly-appears = { CAPITALIZE(CASE($a1, "nom")) } внезапно появляется!
 # machine draft
-secured-to = прикреплено к
+secured-to = прикреплено к полу
 # machine draft
 the-magic-in-is-too-weak-it = Магия в { CASE($a1, "pre") } слишком слаба, она снова будет готова через <b>{ $a2 }</b>.
 # machine draft

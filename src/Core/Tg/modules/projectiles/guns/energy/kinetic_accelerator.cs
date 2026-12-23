@@ -271,7 +271,7 @@ public partial class obj_projectile_kinetic : obj_projectile
             await modkit_upgrade.projectile_prehit(this, target, kinetic_gun);
         if (!Dm.truthy(pressure_decrease_active) && !Dm.truthy(lavaland_equipment_pressure_check(get_turf(target))))
         {
-            name = Dm.text("weakened []", name);
+            name = I18n.Kept(Tx.weakened, name);
             damage = damage * pressure_decrease;
             pressure_decrease_active = TRUE;
         }
@@ -291,7 +291,7 @@ public partial class obj_projectile_kinetic : obj_projectile
     {
         if (!Dm.truthy(pressure_decrease_active) && !Dm.truthy(lavaland_equipment_pressure_check(get_turf(this))))
         {
-            name = Dm.text("weakened []", name);
+            name = I18n.Kept(Tx.weakened, name);
             damage = damage * pressure_decrease;
             pressure_decrease_active = TRUE;
         }

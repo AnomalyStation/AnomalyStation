@@ -1,5 +1,5 @@
 # machine draft
-is-gambling-with-death-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } играет со смертью! Похоже, { $a2 } пытается покончить с собой!
+is-gambling-with-death-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } играет со смертью! Похоже, это попытка покончить с собой!
 # machine draft
 ouch-bad-luck = Ох, не повезло.
 # machine draft

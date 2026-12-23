@@ -343,7 +343,7 @@ public partial class datum_component_butchering : datum_component
 
             foreach (obj_item_food_meat meat in Dm.each<obj_item_food_meat>(results))
             {
-                meat.name = I18n.T(Tx.s, target.owner.real_name, meat.name);
+                meat.name = I18n.Kept(Tx.s, target.owner.real_name, meat.name);
                 await meat.set_custom_materials(Dm.list(Dm.kv(await SSmaterials.get_material(typeof(datum_material_meat_mob_meat), target.owner), 4 * SHEET_MATERIAL_AMOUNT)));
                 meat.subjectname = Dm.str(target.owner.real_name);
                 meat.subjectjob = target.owner.job;

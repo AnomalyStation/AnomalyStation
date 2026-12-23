@@ -10,3 +10,5 @@ you-can-remove-a-secondary-magazine-by = You can remove a secondary magazine by 
 right-click-to-swap-the-magazine-to = Right-click to swap the magazine to the secondary position, and vice versa.
 secondary-loaded = secondary { $a1 } loaded
 right-click-to-shoot-the-hook = Right-click to shoot the hook.
+hook-modified-sawn-off-shotgun = hook modified sawn-off shotgun
+range-isnt-an-issue-when-you-can = Range isn't an issue when you can bring your victim to you.

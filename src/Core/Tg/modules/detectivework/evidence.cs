@@ -37,7 +37,7 @@ public partial class obj_item_evidencebag : obj_item
             return dot;
         }
         obj_item inserted = Dm.locate_type(typeof(obj_item), atom_storage.real_location) as obj_item;
-        desc = I18n.T(Tx.an_evidence_bag_containing, inserted, inserted?.desc);
+        desc = I18n.Kept(Tx.an_evidence_bag_containing, inserted, inserted?.desc);
         return dot;
     }
 

@@ -27,3 +27,4 @@ cant-install = can't install!
 circuit-installed = circuit installed
 cannot-place-in-this-area = cannot place in this area!
 control-circuitry-malfunctioning = control circuitry malfunctioning!
+text = { $a1 } { $a2 } { $a3 }

@@ -365,7 +365,7 @@ public partial class obj_item_paper : obj_item
         if (n_name == null || Dm.eq(n_name, ""))
             return;
         if ((loc == usr || istype(loc, typeof(obj_item_clipboard))) && !IS_UNCONSCIOUS_OR_CRIT(usr))
-            name = I18n.T(Tx.paper, Dm.truthy(n_name) ? I18n.T(Tx.text, n_name) : null);
+            name = I18n.Kept(Tx.paper, Dm.truthy(n_name) ? I18n.Kept(Tx.text, n_name) : null);
         add_fingerprint(usr);
         await update_static_data(usr);
     }

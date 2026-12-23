@@ -1,7 +1,10 @@
 # machine draft
 error-unauthorized-user = Ошибка - неавторизованный пользователь.
 # machine draft
-hatch = люк { CASE($a1, "gen") }
+hatch = { $a1 ->
+        [Close] Закрыть
+       *[Open] Открыть
+    } люк
 # machine draft
 integrity-compromised-repair-hull-with-a = Целостность нарушена, отремонтируйте корпус сварочным инструментом.
 # machine draft
@@ -32,3 +35,5 @@ you-cut-apart = Вы разрезаете { CASE($a1, "acc") } на части.
 a-sticker-on-its-side-says-max = Наклейка на боку гласит: <b>МАКС. БЕЗОПАСНОЕ ДАВЛЕНИЕ: { $a1 }; МАКС. БЕЗОПАСНАЯ ТЕМПЕРАТУРА: { $a2 }</b>.
 # machine draft
 warning-no-cell-installed-use-a-screwdri = Внимание: батарея не установлена, откройте люк отвёрткой и вставьте её.
+# machine draft
+text = { $a1 }. { $a2 }

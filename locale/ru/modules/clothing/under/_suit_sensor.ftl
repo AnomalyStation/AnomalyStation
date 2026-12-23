@@ -1,5 +1,5 @@
 # machine draft
-its-currently-broken-you-can-use-a = Сейчас сломан. Вы можете починить его куском { CASE($a1, "gen") }.
+its-currently-broken-you-can-use-a = Сейчас сломан. Починить можно куском <b>кабеля</b>.
 # machine draft
 its-currently-set-on = Сейчас настроено на «{ $a1 }».
 # machine draft

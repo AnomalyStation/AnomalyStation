@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_closed_indestructible;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,8 +22,8 @@ public partial class turf_closed_indestructible : turf_closed
     // tg: code/game/turfs/closed/indestructible.dm:2-8
     public turf_closed_indestructible()
     {
-        name = "wall";
-        desc = "Effectively impervious to conventional methods of destruction.";
+        name = I18n.T(Tx.wall);
+        desc = I18n.T(Tx.effectively_impervious_to_conventional_m);
         icon = Dm.resource("icons/turf/walls.dmi");
         explosive_resistance = 50;
         rust_resistance = RUST_RESISTANCE_ABSOLUTE;

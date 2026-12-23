@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_telecomms_machines_server;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class obj_machinery_telecomms_server : obj_machinery_telecomms
 
             // Give the log a name and store it
             string identifier = num2text(Dm.rand(-1000, 1000) + world.time);
-            log.name = Dm.text("data packet ([])", md5(identifier));
+            log.name = I18n.Kept(Tx.data_packet, md5(identifier));
             Dm.append(ref log_entries, log);
         }
 

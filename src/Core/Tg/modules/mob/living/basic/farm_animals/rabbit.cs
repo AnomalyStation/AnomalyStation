@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_rabbit;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class mob_living_basic_rabbit : mob_living_basic
         Waiting.NoSleep(AddElement(typeof(datum_element_can_be_held)));
         Waiting.NoSleep(AddElement(typeof(datum_element_swabable), CELL_LINE_TABLE_RABBIT, CELL_VIRUS_TABLE_GENERIC_MOB, 1f, 5f));
         if (prob(20)) // bunny
-            name = "bunny";
+            name = I18n.T(Tx.bunny);
         return dot;
     }
 }

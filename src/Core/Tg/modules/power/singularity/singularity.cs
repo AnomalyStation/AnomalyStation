@@ -397,8 +397,8 @@ public partial class obj_singularity : obj
     public virtual void consume_boh(obj boh = null)
     {
         collapsing = TRUE;
-        name = Dm.text("unstable []", Dm.initial<obj_singularity, string>(this, s => s.name));
-        desc = Dm.text("[] It seems to be collapsing in on itself.", Dm.initial<obj_singularity, string>(this, s => s.desc));
+        name = I18n.Kept(Tx.unstable, Dm.initial<obj_singularity, string>(this, s => s.name));
+        desc = I18n.Kept(Tx.it_seems_to_be_collapsing_in_on, Dm.initial<obj_singularity, string>(this, s => s.desc));
         visible_message(
             message: span_danger(I18n.T(Tx.as_consumes_it_begins_to_collapse_in, this, boh)),
             blind_message: span_hear(I18n.T(Tx.you_hear_aggressive_crackling)),
@@ -421,8 +421,8 @@ public partial class obj_singularity : obj
     // tg: code/modules/power/singularity/singularity.dm:324
     public virtual async DmTask supermatter_upgrade()
     {
-        name = Dm.text("supermatter-charged []", Dm.initial<obj_singularity, string>(this, s => s.name));
-        desc = Dm.text("[] It glows fiercely with inner fire.", Dm.initial<obj_singularity, string>(this, s => s.desc));
+        name = I18n.Kept(Tx.supermatter_charged, Dm.initial<obj_singularity, string>(this, s => s.name));
+        desc = I18n.Kept(Tx.it_glows_fiercely_with_inner_fire, Dm.initial<obj_singularity, string>(this, s => s.desc));
         consumed_supermatter = TRUE;
         await set_light(10);
     }

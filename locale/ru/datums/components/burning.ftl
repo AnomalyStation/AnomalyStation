@@ -1,5 +1,8 @@
 # machine draft
-burning = { CAPITALIZE(CASE($a1, "nom")) } горит!
+burning = { CAPITALIZE(WORD($a1)) } гор{ GENDER($a1) ->
+        [plural] ят
+       *[other] ит
+    }!
 # machine draft
 you-put-out-the-fire-on = Вы тушите огонь на { CASE($a1, "pre") }.
 # machine draft

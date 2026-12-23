@@ -48,7 +48,7 @@ public partial class obj_item_implant_radio_antenna : obj_item_implant_radio
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        radio.name = "internal antenna";
+        radio.name = I18n.T(Tx.internal_antenna);
         return dot;
     }
 }

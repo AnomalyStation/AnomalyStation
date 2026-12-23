@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_malf_ai_malf_ai_module_picker;
 
 namespace Anomaly.Core.Tg;
 
@@ -155,7 +156,7 @@ public partial class datum_module_picker : datum
                 else //Adding uses to an existing module
                 {
                     action.uses += Dm.initial(action.GetType(), (datum_action_innate_ai a) => a.uses);
-                    action.desc = Dm.text("[] It has [] use[] remaining.", Dm.initial(action.GetType(), (datum_action a) => a.desc), action.uses, action.uses == 1 ? "" : "s");
+                    action.desc = I18n.Kept(Tx.it_has_use_remaining, Dm.initial(action.GetType(), (datum_action a) => a.desc), action.uses, action.uses == 1 ? "" : "s");
                     await action.build_all_button_icons();
                 }
             }

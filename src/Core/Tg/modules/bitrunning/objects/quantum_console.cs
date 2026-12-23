@@ -22,7 +22,7 @@ public partial class obj_machinery_computer_quantum_console : obj_machinery_comp
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc = I18n.T(Tx.even_in_the_distant_year_nanotrasen_is, CURRENT_STATION_YEAR);
+        desc = I18n.Kept(Tx.even_in_the_distant_year_nanotrasen_is, CURRENT_STATION_YEAR);
         return dot;
     }
 

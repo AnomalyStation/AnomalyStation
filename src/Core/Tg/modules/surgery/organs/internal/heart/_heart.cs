@@ -20,8 +20,8 @@ public partial class obj_item_organ_heart : obj_item_organ
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:2-26
     public obj_item_organ_heart()
     {
-        name = "heart";
-        desc = "I feel bad for the heartless bastard who lost this.";
+        name = I18n.T(Tx.heart);
+        desc = I18n.T(Tx.i_feel_bad_for_the_heartless_bastard);
         icon_state = "heart-on";
         base_icon_state = "heart";
 

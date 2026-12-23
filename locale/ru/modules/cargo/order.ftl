@@ -31,7 +31,10 @@ direct-purchase-from = Прямая покупка у { CASE($a1, "gen") }<br/>
 # machine draft
 purchased-by = {" "}- Купил { $a1 }
 # machine draft
-order-2 = Заказ{ $a1 }: { $a2 }<br/>
+order-2 = { $a1 ->
+        [s] Заказы
+       *[other] Заказ
+    }: { $a2 }<br/>
 # machine draft
 destination = Пункт назначения: { $a1 }<br/>
 # machine draft

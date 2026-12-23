@@ -15,7 +15,7 @@ tag-is-intact = бирка цела.
 # machine draft
 honor-reclaimed = честь возвращена!
 # machine draft
-feel-unnaturally-heavy = { CAPITALIZE(CASE($a1, "nom")) } чувствует неестественную тяжесть.
+feel-unnaturally-heavy = На ощупь неестественно тяжёлая.
 # machine draft
 alt-click-to-remove-the-tag = Alt-клик, чтобы снять бирку!
 # machine draft

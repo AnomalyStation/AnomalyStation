@@ -189,8 +189,8 @@ public partial class obj_item_firelance : obj_item
     // tg: code/modules/explorer_drone/loot.dm:145  (the type's var overrides: the hand-written cell moves the var block to the hand)
     public obj_item_firelance()
     {
-        name = "fire lance";
-        desc = "Melts everything in front of you. Takes a while to start and operate.";
+        name = I18n.T(Tx.fire_lance);
+        desc = I18n.T(Tx.melts_everything_in_front_of_you_takes);
         icon = Dm.resource("icons/obj/exploration.dmi");
         icon_state = "firelance";
         inhand_icon_state = "firelance";

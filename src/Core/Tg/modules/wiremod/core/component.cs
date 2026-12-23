@@ -53,7 +53,7 @@ public partial class obj_item_circuit_component : obj_item
     {
         object dot = base.Initialize(mapload, __extra);
         if (Dm.eq(name, COMPONENT_DEFAULT_NAME))
-            name = Dm.text("[] []", LOWER_TEXT(display_name), COMPONENT_DEFAULT_NAME);
+            name = I18n.Kept(Tx.text, LOWER_TEXT(display_name), COMPONENT_DEFAULT_NAME);
         populate_options();
         Waiting.NoSleep(populate_ports());
         if (Dm.truthy(Dm.bitand(circuit_flags, CIRCUIT_FLAG_INPUT_SIGNAL)) && trigger_input == null)

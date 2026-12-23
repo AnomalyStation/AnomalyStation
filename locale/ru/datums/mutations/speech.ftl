@@ -1,5 +1,14 @@
 # machine draft
-busts-out-some-moves = <b>{ $a1 }</b> выдаёт движения { $a2 }!
+busts-out-some-moves = <b>{ $a1 }</b> выдаёт { $a2 ->
+        [swinging] свинговые
+        [fancy] вычурные
+        [stylish] стильные
+        [cool] крутые
+        [salacious] похабные
+        [bashing] сокрушительные
+        [smashing] сногсшибательные
+       *[other] зажигательные
+    } движения!
 # machine draft
 text = <b>{ $a1 }</b> { $a2 }!
 # machine draft

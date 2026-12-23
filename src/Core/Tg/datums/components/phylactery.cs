@@ -32,7 +32,7 @@ public partial class datum_component_phylactery : datum_component
 
         RegisterSignal(lich_mind, COMSIG_QDELETING, nameof(on_lich_mind_lost));
         RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, nameof(check_if_lich_died));
-        obj_parent.name = I18n.T(Tx.ensouled, obj_parent.name);
+        obj_parent.name = I18n.Kept(Tx.ensouled, obj_parent.name);
         await obj_parent.add_atom_colour(phylactery_color, ADMIN_COLOUR_PRIORITY);
         await obj_parent.AddComponent(typeof(datum_component_stationloving), FALSE, TRUE);
         RegisterSignal(obj_parent, COMSIG_ATOM_EXAMINE, nameof(on_examine));

@@ -88,3 +88,4 @@ youve-already-blessed-with-your-heart-an = You've already blessed { $a1 } with y
 theres-not-enough-nutrition-in-for-it = There's not enough nutrition in { $a1 } for it to be a proper meal.
 you-deliver-a-chefs-kiss-over-declaring = You deliver a chef's kiss over { $a1 }, declaring it perfect.
 delivers-a-chefs-kiss-over = { $a1 } delivers a chef's kiss over { $a2 }.
+blown-by = { $a1 } blown by { $a2 }

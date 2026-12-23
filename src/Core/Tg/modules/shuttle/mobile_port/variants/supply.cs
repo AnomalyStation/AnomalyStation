@@ -392,7 +392,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
             {
                 var our_crate = Dm.@new<obj_structure_closet_crate_secure>(pick_n_take(empty_turfs));
                 await our_crate.AddComponent(typeof(datum_component_locked_to_account), buying_account);
-                our_crate.name = I18n.T(Tx.goody_crate_purchased_by, buyer);
+                our_crate.name = I18n.Kept(Tx.goody_crate_purchased_by, buyer);
                 miscboxes[buyer] = our_crate;
             }
             else //free shipping in a case
@@ -400,7 +400,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
                 var our_case = Dm.@new<obj_item_storage_lockbox_order>(pick_n_take(empty_turfs));
                 miscboxes[buyer] = our_case;
                 our_case.buyer_account = buying_account;
-                our_case.name = I18n.T(Tx.goody_case_purchased_by, buyer);
+                our_case.name = I18n.Kept(Tx.goody_case_purchased_by, buyer);
             }
 
             foreach (datum_supply_order our_order in Dm.each_cast<datum_supply_order>(buying_account_orders))

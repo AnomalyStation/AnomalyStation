@@ -18,7 +18,7 @@ theres-a-pinned-to-the-front = Спереди приколот{ GENDER($a1) ->
         [plural] ы
     } { $a1 }...
 # machine draft
-the-attached-can-be-taken-down-with = Прикреплённый { CASE($a1, "acc") } можно снять с помощью { CASE($a2, "gen") }.
+the-attached-can-be-taken-down-with = Прикреплённый предмет ({ $a1 }) можно снять, нужны { $a2 }.
 # machine draft
 wirecutters = кусачки
 # machine draft
@@ -42,21 +42,30 @@ it-looks-a-bit-stronger = Выглядит немного сильнее.
 # machine draft
 it-looks-very-robust = Выглядит очень крепким.
 # machine draft
-emergency-temporary-access-is-enabled-fo = Экстренный временный доступ включён для ID-карт { CASE($a1, "gen") }.
+emergency-temporary-access-is-enabled-fo = Экстренный временный доступ включён для ID-карт отдела: { $a1 }.
 # machine draft
-shift-click-to-it = Shift-клик по { CASE($a1, "dat") }, чтобы { $a2 }.
+shift-click-to-it = Shift-клик по { CASE($a1, "dat") }, чтобы { $a2 ->
+         [open] открыть
+        *[close] закрыть
+    }.
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 close = перекрыть
 # machine draft
-ctrl-click-to-its-bolts = Ctrl-клик по { $a1 }, чтобы { $a2 } его болты.
+ctrl-click-to-its-bolts = Ctrl-клик по { CASE($a1, "dat") }, чтобы { $a2 ->
+         [raise] поднять
+        *[drop] опустить
+    } болты.
 # BandaStation: modular_bandastation/translations/public/ru_emotes.toml
 raise = поднять руку
 # machine draft
 drop = бросить
 # machine draft
-alt-click-to-it = Alt-клик { CASE($a1, "acc") }, чтобы { $a2 } его.
+alt-click-to-it = Alt-клик по { CASE($a1, "dat") }, чтобы { $a2 ->
+         [un-electrify] снять напряжение
+        *[other] навсегда подать напряжение
+    }.
 # machine draft
 un-electrify = снять напряжение
 # machine draft
@@ -90,7 +99,10 @@ you-headbutt-the-airlock = Вы бьёте шлюз головой!
 # machine draft
 has-no-maintenance-panel = У { CASE($a1, "gen") } нет панели техобслуживания!
 # machine draft
-you-the-maintenance-panel-of-the-airlock = Вы { $a1 } панель техобслуживания шлюза.
+you-the-maintenance-panel-of-the-airlock = Вы { $a1 ->
+        [open] открываете
+       *[close] закрываете
+    } панель техобслуживания шлюза.
 # machine draft
 you-start-cutting-through-the-outer-gril = Вы начинаете прорезать внешнюю решётку.
 # machine draft
@@ -102,11 +114,11 @@ cuts-down-from = { CAPITALIZE(CASE($a1, "nom")) } срезает { CASE($a2, "ac
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
 you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
 # machine draft
-you-start-prying-away-s = Вы начинаете отдирать { CASE($a2, "acc") } { CASE($a1, "gen") }.
+you-start-prying-away-s = Вы начинаете отдирать слой защиты { CASE($a1, "gen") }.
 # machine draft
 removes-s-shielding = { CAPITALIZE(CASE($a1, "nom")) } снимает защиту { CASE($a2, "gen") }.
 # machine draft
-you-remove-s = Вы снимаете { CASE($a2, "acc") } { CASE($a1, "gen") }.
+you-remove-s = Вы снимаете слой защиты с { CASE($a1, "gen") }.
 # machine draft
 panel-is-closed = панель закрыта!
 # machine draft
@@ -114,11 +126,11 @@ airlock-is-reinforced = шлюз усилен!
 # machine draft
 raising-bolts = поднятие болтов...
 # machine draft
-you-begin-cutting-the = Вы начинаете резать { CASE($a1, "acc") }...
+you-begin-cutting-the = Вы начинаете резать защиту...
 # machine draft
 cuts-through-s-shielding = { CAPITALIZE(CASE($a1, "nom")) } прорезает защитное поле { CASE($a2, "gen") }.
 # machine draft
-you-cut-through-s = Вы прорезаете { CASE($a2, "acc") } { CASE($a1, "gen") }.
+you-cut-through-s = Вы прорезаете защиту { CASE($a1, "gen") }.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 you-hear-welding = Вы слышите звук сварки.
 # machine draft
@@ -174,13 +186,22 @@ you-finish-repairing-the-airlock = Вы заканчиваете чинить ш
 # machine draft
 the-airlock-doesnt-need-repairing = Шлюз не нуждается в ремонте.
 # machine draft
-begins-the-airlock = { CAPITALIZE(CASE($a1, "nom")) } начинает { $a2 } шлюз.
+begins-the-airlock = { CAPITALIZE(CASE($a1, "nom")) } начинает { $a2 ->
+        [unwelding] разваривать
+       *[welding] заваривать
+    } шлюз.
 # machine draft
-you-begin-the-airlock = Вы начинаете { $a1 } шлюз...
+you-begin-the-airlock = Вы начинаете { $a1 ->
+        [unwelding] разваривать
+       *[welding] заваривать
+    } шлюз...
 # machine draft
-text = { $a1 } { $a2 } { $a3 }.
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [unwelds] разваривает
+       *[other] заваривает
+    } { CASE($a3, "acc") }.
 # machine draft
-you = Вы { $a1 }.
+you = Вы обрабатываете шлюз сваркой.
 # machine draft
 you-dont-have-the-dexterity-to-remove = У вас не хватает ловкости, чтобы снять пломбу!
 # machine draft
@@ -252,3 +273,13 @@ alert-cancelled-airlock-control-has-been = Тревога отменена. Уп
 upload-access-confirmed-loading-control = Доступ на загрузку подтверждён. Загрузка управляющей программы в ПО шлюза.
 # machine draft
 theres-already-something-pinned-to-this = К этому шлюзу уже что-то прикреплено! Уберите это кусачками.
+# machine draft
+airlock = Шлюз
+    .gen = Шлюза
+    .dat = Шлюзу
+    .acc = Шлюз
+    .ins = Шлюзом
+    .pre = Шлюзе
+    .gender = male
+# machine draft
+it-opens-and-closes = Открывается и закрывается.

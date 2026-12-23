@@ -11,3 +11,4 @@ suddenly-appears = { $a1 } suddenly appears!
 suddenly-appears-in-s-hand = { $a1 } suddenly appears in { $a2 }'s hand!
 has-no-translocation-crystals-to-link-to = { $a1 } has no translocation crystals to link to!
 you-cant-unlink-s-translocation-crystals = You can't unlink { $a1 }'s translocation crystals.
+recall = Recall { $a1 }

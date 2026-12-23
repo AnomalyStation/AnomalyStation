@@ -45,7 +45,7 @@ public partial class obj_item_ammo_casing_foam_dart : obj_item_ammo_casing
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.T(Tx.its_donk_or_dont, Dm.truthy(modified) ? I18n.T(Tx.although_this_one_doesnt_look_too_safe) : I18n.T(Tx.ages_8_and_up));
+        desc = I18n.Kept(Tx.its_donk_or_dont, Dm.truthy(modified) ? I18n.T(Tx.although_this_one_doesnt_look_too_safe) : I18n.T(Tx.ages_8_and_up));
         return dot;
     }
 

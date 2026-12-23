@@ -7,3 +7,5 @@ cant-wrap-while-open = can't wrap while open!
 cant-wrap = can't wrap!
 cant-wrap-while-anchored = can't wrap while anchored!
 wraps = { $a1 } wraps { $a2 }.
+floppy-disk-parcel = floppy disk parcel
+parcel = { $a1 } parcel

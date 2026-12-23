@@ -801,9 +801,9 @@ public partial class datum_action_toggle_buffer : datum_action
     public override void update_button_name(atom_movable_screen_movable_action_button button = null, float? force = null, params object[] __extra)
     {
         if (Dm.truthy(buffer_on))
-            name = "De-Activate Auto-Wash";
+            name = I18n.T(Tx.de_activate_auto_wash);
         else
-            name = "Activate Auto-Wash";
+            name = I18n.T(Tx.activate_auto_wash);
         base.update_button_name(button, force, __extra);
     }
 

@@ -25,4 +25,4 @@ successfully-augments-s-with = { CAPITALIZE(CASE($a1, "nom")) } успешно �
 # machine draft
 finishes-augmenting-s = { CAPITALIZE(CASE($a1, "nom")) } заканчивает аугментацию { CASE($a3, "gen") } { CASE($a2, "gen") }.
 # machine draft
-your-comes-awash-with-synthetic-sensatio = Ваш { $a1 } наполняется синтетическими ощущениями!
+your-comes-awash-with-synthetic-sensatio = Ваша { CASE($a1, "nom") } наполняется синтетическими ощущениями!

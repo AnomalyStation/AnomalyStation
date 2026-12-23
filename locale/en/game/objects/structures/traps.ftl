@@ -7,3 +7,6 @@ spontaneous-combustion = <B>Spontaneous combustion!</B>
 youre-frozen-solid = You're frozen solid!
 the-ground-quakes-beneath-your-feet = The ground quakes beneath your feet!
 with-a-crack-the-hostile-constructs-come = With a crack, the hostile constructs come out of hiding, stunning you!
+bounty-trap = bounty trap
+a-trap-that-only-goes-off-when = A trap that only goes off when a fugitive steps on it, announcing the location and stunning the target. It's currently inactive.
+text = { $a1 } #{ $a2 }

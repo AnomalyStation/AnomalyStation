@@ -7,6 +7,6 @@ flourishes = <span class='big notice'>{ $a1 } устремляет ввысь { 
 # BandaStation: code/game/objects/items/religion.dm
 you-raise-skywards-inspiring-your-allies = Вы устремляете ввысь { CASE($a1, "acc") }, вдохновляя своих союзников!
 # machine draft
-your-confidence-surges-as-flourishes = Ваша уверенность растёт, пока { CAPITALIZE(CASE($a1, "nom")) } красуется { $a2 } { $a3 }!
+your-confidence-surges-as-flourishes = Ваша уверенность растёт, пока { CASE($a1, "nom") } красуется { CASE($a3, "ins") }!
 # machine draft
 chants-deeply-and-waves-staff = { CAPITALIZE(CASE($a1, "nom")) } глубоко распевает и машет своим посохом!

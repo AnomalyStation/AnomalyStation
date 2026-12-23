@@ -1,43 +1,46 @@
 # machine draft
-it-can-be-with-a-pen = Можно { $a1 } ручкой.
+it-can-be-with-a-pen = На нём можно сделать пометку <b>ручкой</b>.
 # machine draft
 marked = отмечено
 # machine draft
-it-can-be-shut = Можно { $a1 } закрыть.
+it-can-be-shut = Его можно <b>заварить</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 welded = приварены
 # machine draft
-its-shut = Он { $a1 } закрыт.
+its-shut = Он <b>заварен</b>.
 # machine draft
-it-can-be-to-the-ground = Это можно { $a1 } к полу.
+it-can-be-to-the-ground = Его можно <b>прикрутить болтами</b> к полу.
 # machine draft
 bolted = заблокирован болтами
 # machine draft
-its-to-the-ground = Оно { $a1 } к земле.
+its-to-the-ground = Крепление к полу: { $a1 }.
 # machine draft
 attached-firmly = надёжно прикреплено
 # machine draft
-it-can-be-with-another-texture = Его можно { $a1 } другой текстурой.
+it-can-be-with-another-texture = Его можно <b>перекрасить</b>, сменив текстуру.
 # machine draft
 painted = покрашено
 # machine draft
-if-you-bump-into-while-running-you = Если вы врезаетесь в { CASE($a1, "acc") } на бегу, вы запрыгнете внутрь.
+if-you-bump-into-while-running-you = Если врезаться на бегу, вы запрыгнете внутрь.
 # machine draft
 you-can-install-airlock-electronics-for = Вы можете установить электронику шлюза для контроля доступа.
 # machine draft
-its-airlock-electronics-are-in-place = Электроника шлюза { $a1 } на месте.
+its-airlock-electronics-are-in-place = Электроника шлюза <b>привинчена</b> на место.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # machine draft
 you-can-install-a-card-reader-for = Вы можете установить кардридер для дополнительного контроля доступа.
 # machine draft
-the-card-reader-could-be-out = Кард-ридер можно { $a1 }.
+the-card-reader-could-be-out = Кард-ридер можно вынуть <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
 swipe-your-pda-with-an-id-card = Проведите КПК с ID-картой или просто ID-картой, чтобы изменить уровни доступа.
 # machine draft
-use-multitool-to-the-access-panel = Используйте мультитул, чтобы { $a1 } панель доступа.
+use-multitool-to-the-access-panel = Используйте мультитул, чтобы { $a1 ->
+        [unlock] отпереть
+       *[lock] запереть
+    } панель доступа.
 # machine draft
 unlock = отпереть
 # machine draft
@@ -51,7 +54,10 @@ is-in-the-way = { CAPITALIZE(CASE($a1, "nom")) } мешает!
 # machine draft
 theres-something-too-large-in-preventing = В { CASE($a1, "pre") } находится что-то слишком большое, не дающее закрыться.
 # machine draft
-access-panel = панель доступа { CASE($a1, "gen") }
+access-panel = панель доступа { $a1 ->
+         [locked] заблокирована
+        *[unlocked] разблокирована
+    }
 # machine draft
 set-closet-paintjob = Задать покраску шкафа
 # machine draft
@@ -110,17 +116,23 @@ slices-apart = { CAPITALIZE(CASE($a1, "nom")) } разрезает { CASE($a2, "
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 you-hear-welding = Вы слышите звук сварки.
 # machine draft
-text = { $a1 } { $a2 } { CASE($a3, "acc") }.
+text = { $a2 ->
+         [unwelded] { CAPITALIZE(CASE($a1, "nom")) } разваривает { CASE($a3, "acc") }.
+        *[other] { CAPITALIZE(CASE($a1, "nom")) } заваривает { CASE($a3, "acc") }.
+    }
 # machine draft
-you-with = Вы { $a1 } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
+you-with = Вы { $a1 ->
+         [unwelded] развариваете
+        *[weld] завариваете
+    } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
 # machine draft
 no-anchor-bolts = нет анкерных болтов!
 # machine draft
 nothing-to-anchor-to = не к чему закрепить!
 # machine draft
-stuff-into = { $a1 } { $a2 } запихивает { CASE($a3, "acc") } в { CASE($a4, "acc") }.
+stuff-into = { CAPITALIZE(CASE($a1, "nom")) } запихивает { CASE($a3, "acc") } в { CASE($a4, "acc") }.
 # machine draft
-you-stuff-into = Вы { $a1 } всякое { CASE($a2, "acc") } в { CASE($a3, "acc") }.
+you-stuff-into = Вы запихиваете { CASE($a2, "acc") } в { CASE($a3, "acc") }.
 # machine draft
 you-hear-clanging = Вы слышите лязг.
 # machine draft
@@ -150,9 +162,15 @@ not-your-locker = не ваш шкафчик!
 # BandaStation: code/game/machinery/barsigns.dm
 access-denied = в доступе отказано!
 # machine draft
-text-3 = { $a1 } { $a2 } { $a3 }.
+text-3 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [unlocks] отпирает
+        *[locks] запирает
+    } { CASE($a3, "acc") }.
 # machine draft
-you = Вы { $a1 } { $a2 }.
+you = Вы { $a1 ->
+         [unlocked] отпираете
+        *[locked] запираете
+    } { CASE($a2, "acc") }.
 # BandaStation: code/game/objects/structures/crates_lockers/closets.dm
 sparks-fly-from = Искры вылетают из панели замка!
 # BandaStation: code/game/objects/structures/crates_lockers/closets.dm
@@ -177,3 +195,15 @@ text-2 = { $a1 ->
         [unanchored] откреплено
        *[other] { $a1 }
     }
+# machine draft
+s-locker = шкафчик ({ WORD($a1) })
+    .gen = шкафчика ({ WORD($a1) })
+    .dat = шкафчику ({ WORD($a1) })
+    .acc = шкафчик ({ WORD($a1) })
+    .ins = шкафчиком ({ WORD($a1) })
+    .pre = шкафчике ({ WORD($a1) })
+    .gender = male
+# machine draft
+it-has-been-id-locked-to = { $a1 } Привязан к ID-карте: { $a2 }.
+# machine draft
+it-has-been-access-locked-to-s = { $a1 } Доступ только по должности: { WORD($a2) }.

@@ -35,12 +35,10 @@ you-begin-to-the-pull-the-lever = Вы начинаете тянуть рыча�
 # machine draft
 needs-to-be-wrenched-to-the-floor = { CAPITALIZE(CASE($a1, "nom")) } нужно прикрутить к полу гаечным ключом!
 # machine draft
-it-doesnt-look-like-can-fit-into = Похоже, { CAPITALIZE(CASE($a1, "nom")) } не мо{ GENDER($a1) ->
-       *[male] жет
-        [female] жет
-        [neuter] жет
-        [plural] гут
-    } как следует поместиться сюда!
+it-doesnt-look-like-can-fit-into = Похоже, { WORD($a1) } как следует сюда не { GENDER($a1) ->
+         [plural] поместятся
+        *[other] поместится
+    }!
 # machine draft
 you-need-to-raise-the-blade-before = Нужно поднять лезвие, прежде чем пристёгивать кого-то!
 # machine draft

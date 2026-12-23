@@ -235,7 +235,7 @@ public partial class obj_item_restraints_handcuffs_cable_zipties : obj_item_rest
     public override void on_uncuffed(datum source = null, mob_living wearer = null)
     {
         base.on_uncuffed(source, wearer);
-        desc = "A pair of broken zipties.";
+        desc = I18n.T(Tx.a_pair_of_broken_zipties);
         icon_state = "cuff_used";
         used = TRUE;
     }

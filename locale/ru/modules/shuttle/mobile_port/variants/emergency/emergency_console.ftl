@@ -21,7 +21,10 @@ the-flight-plans-for-the-shuttle-havent = Полётные планы шаттл
 # machine draft
 the-emergency-shuttle-is-already-loaded = Эвакуационный шаттл уже загружен повреждённой навигационной нагрузкой. Что вам ещё от него нужно?
 # machine draft
-you-to-override-s-navigational-protocols = Вы { $a1 }, чтобы переопределить навигационные протоколы { CASE($a2, "gen") }.
+you-to-override-s-navigational-protocols = Вы { $a1 ->
+        [begin] начинаете
+       *[continue] продолжаете
+    } взлом навигационных протоколов { CASE($a2, "gen") }.
 # machine draft
 begin = начать
 # machine draft

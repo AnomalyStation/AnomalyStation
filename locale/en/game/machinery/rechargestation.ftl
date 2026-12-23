@@ -5,3 +5,5 @@ restocking-from-ore-silo-disabled = Restocking from ore silo: disabled.
 error-ore-silo-connection-offline = Error: ore silo connection offline.
 error-ore-silo-access-denied = Error: ore silo access denied.
 restocking-from-ore-silo-enabled = Restocking from ore silo: enabled.
+recharging-station = recharging station
+this-device-recharges-energy-dependent-l = This device recharges energy-dependent lifeforms, like cyborgs, ethereals, and MODsuit users.

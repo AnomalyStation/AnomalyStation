@@ -37,10 +37,24 @@ bad = плохо
 # machine draft
 terrible = ужасный
 # machine draft
-the-fan-is-in-condition = Состояние вентилятора: { $a1 }.
+the-fan-is-in-condition = Состояние вентилятора: { $a1 ->
+        [perfect] отличное
+        [good] хорошее
+        [okay] нормальное
+        [bad] плохое
+       *[terrible] ужасное
+    }.
 # machine draft
 furiously-claws-at = { CAPITALIZE(CASE($a1, "nom")) } яростно царапает { CASE($a2, "acc") }!
 # machine draft
 you-manage-to-clear-away-the-stuff = Вам удаётся расчистить то, что блокировало вентиляцию.
 # machine draft
 you-hear-loud-scraping-noises = Вы слышите громкий скрежет.
+# machine draft
+text = { CASE($a2, "nom") } { $a3 } ({ $a1 })
+    .gen = { CASE($a2, "gen") } { $a3 } ({ $a1 })
+    .dat = { CASE($a2, "dat") } { $a3 } ({ $a1 })
+    .acc = { CASE($a2, "acc") } { $a3 } ({ $a1 })
+    .ins = { CASE($a2, "ins") } { $a3 } ({ $a1 })
+    .pre = { CASE($a2, "pre") } { $a3 } ({ $a1 })
+    .gender = { GENDER($a2) }

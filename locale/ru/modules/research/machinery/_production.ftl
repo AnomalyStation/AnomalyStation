@@ -5,17 +5,20 @@ build-time-at = Время сборки: <b>{ $a1 }%</b>.
 # machine draft
 currently-configured-to-drop-printed-obj = Сейчас настроено сбрасывать напечатанные предметы <b>{ $a1 }</b>.
 # machine draft
-to-reset = { $a1 } для сброса.
+to-reset = <b>Альт-клик</b>, чтобы сбросить.
 # machine draft
-towards-a-direction-while-next-to-it = { CAPITALIZE(CASE($a1, "nom")) } в направлении (стоя рядом), чтобы изменить направление выброса.
+towards-a-direction-while-next-to-it = <b>Перетащите</b> в сторону (стоя рядом), чтобы изменить направление выброса.
 # machine draft
-received-new-design = Получено новых проектов: { $a1 }{ $a2 }.
+received-new-design = Получено новых проектов: { $a1 }.
 # machine draft
 no-power-to-dispense-sheets = Нет питания для выдачи листов
 # machine draft
 warning-fabricator-is-busy = Внимание: фабрикатор занят!
 # machine draft
-not-enough-materials-to-complete-prototy = Недостаточно материалов для завершения прототипа{ $a1 }.
+not-enough-materials-to-complete-prototy = Недостаточно материалов для завершения { $a1 ->
+        [s] прототипов
+       *[other] прототипа
+    }.
 # machine draft
 unable-to-continue-production-power-fail = Невозможно продолжить производство, сбой питания.
 # machine draft

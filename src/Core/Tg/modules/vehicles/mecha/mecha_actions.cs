@@ -293,7 +293,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment : datum_action_
     public virtual async DmTask set_equipment(obj_item_mecha_parts_mecha_equipment passed_equipment = null)
     {
         equipment = passed_equipment;
-        name = I18n.T(Tx.toggle, equipment.name);
+        name = I18n.Kept(Tx.toggle, equipment.name);
         desc = equipment.desc;
         target = equipment;
         if (target != null)

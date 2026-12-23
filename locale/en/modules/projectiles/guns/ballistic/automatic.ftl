@@ -11,3 +11,5 @@ the-br-38-is-nanotrasens-latest-foray = The BR-38 is Nanotrasen's latest foray i
 can-fire-more-times-before-risking-syste = { $a1 } can fire { $a2 } more times before risking system degradation.
 is-in-the-process-of-system-degradation = { $a1 } is in the process of system degradation. It is currently at stage { $a2 } of { $a3 }. Use a multitool on { $a4 } to recalibrate. Alternatively, insert it into a weapon recharger.
 you-can-to-learn-a-little-more = You can { $a1 } to learn a little more about { $a2 }.
+m-90gl-carbine = \improper M-90gl Carbine
+a-three-round-burst-223-toploading-carbi = A three-round burst .223 toploading carbine, designated 'M-90gl'. Has an attached underbarrel grenade launcher.

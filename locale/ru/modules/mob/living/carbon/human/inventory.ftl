@@ -2,8 +2,12 @@
 wont-budge-its-impossible-to-put-it = { CAPITALIZE(CASE($a1, "nom")) } не сдвинуть, его невозможно надеть!
 # BandaStation: code/modules/mob/living/carbon/human/inventory.dm
 you-are-trying-to-equip-this-item = Вы пытаетесь экипировать предмет в слот, который не поддерживется кодом игры. Сообщите кодерам!
-# BandaStation: code/modules/mob/living/carbon/human/inventory.dm
-you-have-no-to-take-something-out = У вас нет { $a1 }, чтобы брать что-то оттуда!
+# machine draft
+you-have-no-to-take-something-out = У вас нет { $a1 ->
+        [belt] пояса
+        [backpack] рюкзака
+       *[other] нужной вещи
+    }, чтобы что-то оттуда достать!
 # machine draft
 you-cant-fit-into-your = Вы не можете поместить { CASE($a1, "acc") } в свой { CASE($a2, "acc") }!
 # BandaStation: code/modules/mob/living/carbon/human/inventory.dm

@@ -11,7 +11,7 @@ buzzes = { CAPITALIZE(CASE($a1, "nom")) } жужжит.
 # machine draft
 the-buzzes = { CAPITALIZE(CASE($a1, "nom")) } жужжит.
 # machine draft
-synthetic = синтетический { $a1 } { $a2 }
+synthetic = { WORD($a2) } (синтетика, { WORD($a1) })
 # machine draft
 the-status-display-reads-storing-up-to = Дисплей состояния показывает: хранение до <b>{ $a1 }u</b> реагентов.<br>Расход реагентов: <b>{ $a2 }%</b>.
 # machine draft

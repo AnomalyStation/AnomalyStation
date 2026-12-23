@@ -1,10 +1,25 @@
 # machine draft
-the-orange-light-is = Оранжевый свет: { $a1 }.
+the-orange-light-is = Оранжевый индикатор { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
-the-red-light-is = Красный свет: { $a1 }.
+the-red-light-is = Красный индикатор { $a1 ->
+        [blinking] мигает
+       *[off] не горит
+    }.
 # machine draft
-the-green-light-is = Зелёный свет: { $a1 }.
+the-green-light-is = Зелёный индикатор { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
-the-yellow-light-is = Жёлтый индикатор: { $a1 }.
+the-yellow-light-is = Жёлтый индикатор { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
-the-blue-light-is = Синий свет: { $a1 }.
+the-blue-light-is = Синий индикатор { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.

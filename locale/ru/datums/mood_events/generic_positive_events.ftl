@@ -67,18 +67,23 @@ i-couldve-gotten-up-myself = Я мог встать сам.
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
 helping-up-felt-good = Мне понравилось помогать { CASE($a1, "dat") }!
 # machine draft
-helped-me-up-how-nice-of = { CAPITALIZE(CASE($a1, "nom")) } помог мне встать, как мило со стороны { CASE($a1, "gen") }!
+helped-me-up-how-nice-of = { CAPITALIZE(CASE($a1, "nom")) } { GENDER($a1) ->
+        [female] помогла
+        [neuter] помогло
+        [plural] помогли
+       *[male] помог
+    } мне встать, как мило!
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
 gave-me-a-kiss-ahh = Поцелуй от { CASE($a1, "gen") }, ахх!!
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
 blew-a-kiss-at-me-i-must = Воздушный поцелуй от { CASE($a1, "gen") }, я настоящая находка!
 # machine draft
 ahaha-spilled-all-over-self-classic = Ахаха! { CAPITALIZE(CASE($a1, "nom")) } пролил{ GENDER($a1) ->
-       *[male] {""}
         [female] а
         [neuter] о
         [plural] и
-    } { CASE($a2, "acc") } { CASE($a3, "acc") } на себя! Классика.
+       *[male] {""}
+    } на себя { CASE($a3, "acc") }! Классика.
 # machine draft
 soda = газировка
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
@@ -91,13 +96,13 @@ go-swim-and-be-free = Иди, { $a1 }, плыви и будь свободна!
 returned-to-the-burden-of-the-deep = Возвращено в бремя глубин. Но действительно ли это милость, { $a1 }? Всегда найдётся рыба покрупнее...
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
 it-felt-nice-to-pet = Было приятно погладить { CASE($a1, "acc") }.
-# BandaStation: code/datums/mood_events/generic_positive_events.dm
-i-caress-as-squirm-under-my-touch = Я глажу { CASE($a1, "acc") }, когда { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } извиваются под моими прикосновениями, пребывая в блаженном неведении о том, насколько жесток этот мир.
+# machine draft
+i-caress-as-squirm-under-my-touch = Я глажу { CASE($a1, "acc") }, а под моими прикосновениями { GENDER($a1) ->
+        [female] она извивается
+        [neuter] оно извивается
+        [plural] они извиваются
+       *[male] он извивается
+    } в блаженном неведении о том, насколько жесток этот мир.
 # BandaStation: code/datums/mood_events/generic_positive_events.dm
 why-am-i-gambling-my-time-and = Почему я трачу свои деньги и время на азартные игры?
 # BandaStation: code/datums/mood_events/generic_positive_events.dm

@@ -32,9 +32,9 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
     public obj_machinery_syndicatebomb()
     {
         icon = Dm.resource("icons/obj/devices/assemblies.dmi");
-        name = "syndicate bomb";
+        name = I18n.T(Tx.syndicate_bomb);
         icon_state = "syndicate-bomb";
-        desc = "A large and menacing device. Can be bolted down with a wrench.";
+        desc = I18n.T(Tx.a_large_and_menacing_device_can_be);
         anchored = FALSE;
         density = FALSE;
         layer = BELOW_MOB_LAYER; //so people can't hide it and it's REALLY OBVIOUS
@@ -803,8 +803,8 @@ public partial class obj_item_bombcore_dimensional : obj_item_bombcore
     // tg: code/game/machinery/syndicatebomb.dm:662
     public obj_item_bombcore_dimensional()
     {
-        name = "multi-dimensional payload";
-        desc = "A wicked payload meant to wildly transmutate terrain over a wide area, a power no mere human should wield.";
+        name = I18n.T(Tx.multi_dimensional_payload);
+        desc = I18n.T(Tx.a_wicked_payload_meant_to_wildly_transmu);
         range_heavy = 17;
     }
 

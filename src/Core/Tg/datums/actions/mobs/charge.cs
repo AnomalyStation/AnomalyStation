@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_charge;
 
 namespace Anomaly.Core.Tg;
 
@@ -389,7 +390,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_hallucination_cha
             }
             mob_living_simple_animal_hostile_megafauna_bubblegum_hallucination our_clone = Dm.@new<mob_living_simple_animal_hostile_megafauna_bubblegum_hallucination>(place);
             our_clone.appearance = owner.appearance;
-            our_clone.name = Dm.text("[]'s hallucination", owner);
+            our_clone.name = I18n.Kept(Tx.s_hallucination, owner);
             our_clone.alpha = 127.5f;
             our_clone.move_through_mob = owner;
             our_clone.spawn_blood = spawn_blood;

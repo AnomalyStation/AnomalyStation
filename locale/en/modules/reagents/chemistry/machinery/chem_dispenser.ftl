@@ -5,3 +5,5 @@ buzzes = { $a1 } buzzes.
 you-hear-a-faint-buzz = You hear a faint buzz.
 cannot-find = { $a1 } cannot find <b>{ $a2 }</b>!
 malfunctions-spraying-chemicals-everywhe = { $a1 } malfunctions, spraying chemicals everywhere!
+chem-dispenser = chem dispenser
+creates-and-dispenses-chemicals = Creates and dispenses chemicals.

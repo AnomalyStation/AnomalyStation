@@ -11,4 +11,7 @@ your-eyes-start-to-bleed-profusely = Из ваших глаз обильно т�
 # machine draft
 you-drop-what-youre-holding-and-clutch = Вы роняете то, что держите, и хватаетесь за глаза!
 # machine draft
-you-feel-searing-pain-shoot-though-your = Вы чувствуете, как обжигающая боль пронзает ваш { $a1 } глаз!
+you-feel-searing-pain-shoot-though-your = Вы чувствуете, как обжигающая боль пронзает ваш { $a1 ->
+        [right] правый
+       *[left] левый
+    } глаз!

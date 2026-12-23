@@ -1,11 +1,10 @@
 # machine draft
-there-is-space-for-envelope-inside = Внутри{ $a1 }место для <b>{ $a2 }</b>конвертов.
+there-is-space-for-envelope-inside = Свободные места для конвертов внутри: <b>{ $a2 }</b>
 # machine draft
-there-envelope-inside = Внутри <b>{ $a2 }</b> { $a2 ->
-        [one] конверт
-       *[few] конверта
-        [many] конвертов
-    }.
+there-envelope-inside = Конвертов внутри: <b>{ $a2 ->
+        [no] нет
+       *[other] { $a2 }
+    }</b>.
 # machine draft
 alt-click-to-rotate-the-output-direction = Alt-клик, чтобы повернуть направление выхода.
 # machine draft

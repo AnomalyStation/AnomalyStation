@@ -59,7 +59,7 @@ public partial class obj_item_assault_pod : obj_item
         var landing_zone = Dm.@new<obj_docking_port_stationary>(T);
         landing_zone.shuttle_id = Dm.text("[]([])", lzname, REF(this));
         landing_zone.port_destinations = Dm.text("[]([])", lzname, REF(this));
-        landing_zone.name = "Landing Zone";
+        landing_zone.name = I18n.T(Tx.landing_zone);
         landing_zone.dwidth = dwidth;
         landing_zone.dheight = dheight;
         landing_zone.width = width;

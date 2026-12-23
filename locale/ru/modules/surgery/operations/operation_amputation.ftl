@@ -13,7 +13,7 @@ successfully-amputates-s = { CAPITALIZE(CASE($a1, "nom")) } успешно ам�
 # machine draft
 finishes-severing-s = { CAPITALIZE(CASE($a1, "nom")) } заканчивает отсекать { CASE($a3, "acc") } { CASE($a2, "gen") }.
 # machine draft
-you-can-no-longer-feel-your = Вы больше не чувствуете свой { CASE($a1, "acc") }!
+you-can-no-longer-feel-your = Вы больше не чувствуете свою { CASE($a1, "acc") }!
 # BandaStation: code/modules/surgery/operations/operation_amputation.dm
 if-operating-on-the-head-the-bone = при операции на голове кость должна быть распилена
 # BandaStation: code/modules/surgery/operations/operation_amputation.dm

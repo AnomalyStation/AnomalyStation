@@ -1,5 +1,8 @@
 # machine draft
-potion = зелье { CASE($a1, "gen") }
+potion = { $a1 ->
+        [Swap] Сменить
+       *[Insert] Вставить
+    } зелье
 # machine draft
 cant-insert = нельзя вставить!
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
@@ -7,11 +10,7 @@ swapped = заменена
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 inserted = вставлена
 # machine draft
-cube-stored = { $a1 } { $a1 ->
-        [one] куб
-       *[few] куба
-        [many] кубов
-    } сохранено
+cube-stored = Кубиков в запасе: { $a1 }
 # machine draft
 no-monkey-cubes = нет обезьяньих кубиков!
 # machine draft
@@ -53,7 +52,7 @@ not-a-monkey = вы не мартышка!
 # BandaStation: code/modules/antagonists/blood_worm/actions/revive_host.dm
 not-dead = ещё жив!
 # machine draft
-the-monkey-shoots-up-as-reclaimed-for = Обезьяна подскакивает, пока { CAPITALIZE(CASE($a1, "nom")) } перерабатывается!
+the-monkey-shoots-up-as-reclaimed-for = Обезьяна взмывает вверх и отправляется на переработку!
 # machine draft
 no-potion-loaded = Зелье не загружено.
 # machine draft

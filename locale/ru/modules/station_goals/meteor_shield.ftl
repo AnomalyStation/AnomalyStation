@@ -15,7 +15,10 @@ it-is-currently-disabled-you-can-interac = Устройство отключен
 # BandaStation: code/modules/station_goals/meteor_shield.dm
 but-something-seems-off-about-it = Но что-то в нём кажется подозрительным...
 # machine draft
-looking-for-button = ищет кнопку { CASE($a1, "gen") }
+looking-for-button = ищет кнопку { $a1 ->
+        [off] выключения
+       *[on] включения
+    }
 # BandaStation: code/datums/components/seclight_attachable.dm
 off = выключается
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm

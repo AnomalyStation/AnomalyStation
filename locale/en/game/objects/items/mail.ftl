@@ -20,3 +20,5 @@ mail-counterfeiting = Mail Counterfeiting
 arm-it = Arm it?
 choose-a-recipient = Choose a recipient
 enter-mail-title-or-leave-it-blank = Enter mail title, or leave it blank
+for = { $a1 } for { $a2 } ({ $a3 })
+dead-envelope = dead envelope

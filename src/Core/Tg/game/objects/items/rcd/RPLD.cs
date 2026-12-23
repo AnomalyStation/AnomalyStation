@@ -35,8 +35,8 @@ public partial class obj_item_construction_plumbing : obj_item_construction
     // tg: code/game/objects/items/rcd/RPLD.dm:2
     public obj_item_construction_plumbing()
     {
-        name = "Plumbing Constructor";
-        desc = "An expertly modified RCD outfitted to construct plumbing machinery.";
+        name = I18n.T(Tx.plumbing_constructor);
+        desc = I18n.T(Tx.an_expertly_modified_rcd_outfitted_to_co);
         icon_state = "plumberer2";
         inhand_icon_state = "plumberer";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/tools_lefthand.dmi");

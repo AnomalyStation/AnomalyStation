@@ -72,8 +72,8 @@ public partial class obj_machinery_door_buttons_access_button : obj_machinery_do
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "access_button_standby";
         base_icon_state = "access_button";
-        name = "access button";
-        desc = "A button used for the explicit purpose of opening an airlock.";
+        name = I18n.T(Tx.access_button);
+        desc = I18n.T(Tx.a_button_used_for_the_explicit_purpose);
     }
 
     // tg: code/game/machinery/embedded_controller/access_controller.dm:45
@@ -190,8 +190,8 @@ public partial class obj_machinery_door_buttons_airlock_controller : obj_machine
     // tg: code/game/machinery/embedded_controller/access_controller.dm:106
     public obj_machinery_door_buttons_airlock_controller()
     {
-        name = "access console";
-        desc = "A small console that can cycle opening between two airlocks.";
+        name = I18n.T(Tx.access_console);
+        desc = I18n.T(Tx.a_small_console_that_can_cycle_opening);
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "access_control_standby";
         base_icon_state = "access_control";

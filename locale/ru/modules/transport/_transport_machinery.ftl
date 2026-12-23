@@ -1,7 +1,7 @@
 # machine draft
-it-needs-someone-to = Нужно, чтобы кто-то { $a1 }.
+it-needs-someone-to = Требуется ремонт: { $a1 }.
 # machine draft
-it-can-be-deconstructed-with-a = Это можно разобрать с помощью { CASE($a1, "gen") }
+it-can-be-deconstructed-with-a = Это можно разобрать <b>ломом</b>.
 # machine draft
 percussive-maintenance = ударное обслуживание...
 # BandaStation: code/datums/elements/wall_tearer.dm

@@ -10,3 +10,4 @@ byte-by-byte-you-lose-your-sense = Byte by byte you lose your sense of self.
 your-mental-faculties-leave-you = Your mental faculties leave you.
 oblivion = oblivion...{" "}
 you-dont-think-this-is-what-narsie = You don't think this is what Nar'Sie had in mind when She asked for blood sacrifices...
+pai-directives = PAI Directives

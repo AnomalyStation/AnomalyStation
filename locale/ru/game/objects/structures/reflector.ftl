@@ -1,5 +1,8 @@
 # machine draft
-it-is-set-to-degrees-and-the = Установлено на { $a1 } градусов, вращение: { $a2 }.
+it-is-set-to-degrees-and-the = Установлено на { $a1 } градусов, вращение { $a2 ->
+         [unlocked] разблокировано
+        *[locked] заблокировано
+    }.
 # machine draft
 use-your-hand-to-adjust-its-direction = Используйте <b>руку</b>, чтобы изменить его направление.
 # machine draft
@@ -7,7 +10,10 @@ use-a-screwdriver-to-lock-the-rotation = Используйте <b>отвёрт�
 # machine draft
 use-screwdriver-to-unlock-the-rotation = Используйте <b>отвёртку</b>, чтобы разблокировать вращение.
 # machine draft
-you-s-rotation = Вы { $a1 } вращение { CASE($a2, "gen") }.
+you-s-rotation = Вы { $a1 ->
+         [unlock] разблокируете
+        *[lock] блокируете
+    } вращение { CASE($a2, "gen") }.
 # machine draft
 unweld-from-the-floor-first = Сначала отварите { CASE($a1, "acc") } от пола!
 # machine draft

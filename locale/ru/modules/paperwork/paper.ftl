@@ -9,21 +9,9 @@ paper = бумага{ $a1 }
 # machine draft
 text = - '{ $a1 }'
 # machine draft
-scratches-a-grid-on-wrist-with-the = { CAPITALIZE(CASE($a1, "nom")) } чертит сетку на { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } запястье бумагой! Похоже, { GENDER($a3) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a3) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
+scratches-a-grid-on-wrist-with-the = { CAPITALIZE(CASE($a1, "nom")) } чертит бумагой сетку на своём запястье! Похоже, { WORD($a3) } пыта{ GENDER($a3) ->
         [plural] ются
+       *[other] ется
     } совершить судоку...
 # machine draft
 alt-click-to-fold-it-into-a = Alt-клик по { CASE($a1, "dat") }, чтобы сложить бумажный самолётик.

@@ -1,10 +1,10 @@
-# BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
+# machine draft
 you-cant-insert-into-while-currently-act = Вы не можете вставить { CASE($a1, "acc") } в { CASE($a2, "acc") }, пока { GENDER($a2) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } активен в данный момент.
+        [female] она работает
+        [neuter] оно работает
+        [plural] они работают
+       *[male] он работает
+    }.
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
 there-is-already-a-core-in = Уже есть ядро в { CASE($a1, "acc") }.
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
@@ -47,3 +47,13 @@ transfer-valve-resulted-in-negligible-ex = Клапан перекачки пр�
 you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
 # machine draft
 a-small-panel-on-side-is-dislaying = Небольшая панель сбоку показывает уведомление. Что-то про прошивку?
+# machine draft
+anomaly-refinery = очиститель аномалий
+    .gen = очистителя аномалий
+    .dat = очистителю аномалий
+    .acc = очиститель аномалий
+    .ins = очистителем аномалий
+    .pre = очистителе аномалий
+    .gender = male
+# machine draft
+an-advanced-machine-capable-of-implosion = Сложная машина, способная имплозивным сжатием превращать сырые ядра аномалий в готовые артефакты. Оснащена также новейшей программой прогнозирования взрывов.

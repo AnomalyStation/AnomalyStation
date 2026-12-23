@@ -58,3 +58,4 @@ getting-the-price-of = Getting the price of
 exportable-contents-included = {" "}(exportable contents included)
 taken-as-processing-fee = <b>{ $a1 }</b> { $a2 } taken as processing fee\s.
 there-is-no-export-value-for-or = There is no export value for { $a1 } or any items within it.
+text = { $a1 } - { $a2 }

@@ -17,7 +17,10 @@ copy = Копировать
 # machine draft
 imprint = Запечатлеть
 # machine draft
-the-modlink-id-is-frequency-is-right = ID МОД-линка: { $a1 }, частота: { $a2 }. <b>Щёлкните правой кнопкой</b> мультитулом, чтобы скопировать или записать частоту.
+the-modlink-id-is-frequency-is-right = ID МОД-линка: { $a1 }, частота: { $a2 ->
+        [unset] не задана
+       *[other] { $a2 }
+    }. <b>Щёлкните правой кнопкой</b> мультитулом, чтобы скопировать или записать частоту.
 # machine draft
 unset = не задано
 # machine draft
@@ -58,3 +61,11 @@ the-battery-charge-reads-right-click-wit = Заряд батареи: { $a1 }%. 
 it-is-missing-a-battery-one-can = Батарея отсутствует, её можно установить, нажав по устройству энергоячейкой.
 # machine draft
 is-calling-you-left-click-this-to = { CAPITALIZE(CASE($a1, "nom")) } ({ $a2 }) вызывает вас! ЛКМ - принять вызов, ПКМ - отклонить.
+# machine draft
+text = { $a1 }{ $a2 }
+    .gen = { CASE($a1, "gen") }{ $a2 }
+    .dat = { CASE($a1, "dat") }{ $a2 }
+    .acc = { CASE($a1, "acc") }{ $a2 }
+    .ins = { CASE($a1, "ins") }{ $a2 }
+    .pre = { CASE($a1, "pre") }{ $a2 }
+    .gender = { GENDER($a1) }

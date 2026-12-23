@@ -1,5 +1,8 @@
 # machine draft
-is-pointing-at-self-going-to-label = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } на себя. { CAPITALIZE(CASE($a3, "nom")) } собирается отметить { CASE($a4, "acc") } как самоубийство!
+is-pointing-at-self-going-to-label = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } на себя. { WORD($a4) } собира{ GENDER($a4) ->
+        [plural] ются
+       *[other] ется
+    } наклеить на себя ярлык «самоубийство»!
 # machine draft
 no-labels-left = этикетки закончились!
 # machine draft

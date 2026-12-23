@@ -34,8 +34,8 @@ public partial class obj_item_melee_powerfist : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/powerfist.dm:10
     public obj_item_melee_powerfist()
     {
-        name = "power-fist";
-        desc = "A metal gauntlet with a piston-powered ram on top for that extra 'oomph' in your punch.";
+        name = I18n.T(Tx.power_fist);
+        desc = I18n.T(Tx.a_metal_gauntlet_with_a_piston_powered);
         icon = Dm.resource("icons/obj/antags/syndicate_tools.dmi");
         icon_state = "powerfist";
         inhand_icon_state = "powerfist";

@@ -49,7 +49,7 @@ public partial class obj_item_food_grown_apple : obj_item_food_grown
         {
             balloon_alert(user, I18n.T(Tx.there_is_a_hole_in_this, name));
             found_worm = TRUE;
-            desc = "It's a little piece of Eden. Serpent not included, contains a worm as a replacement.";
+            desc = I18n.T(Tx.its_a_little_piece_of_eden_serpent);
         }
         return dot;
     }
@@ -66,7 +66,7 @@ public partial class obj_item_food_grown_apple : obj_item_food_grown
         appleworm = null;
         tastes = Dm.list(Dm.kv("apple", 1));
         datum_component_edible edible = GetComponent(typeof(datum_component_edible)) as datum_component_edible; // IS_EDIBLE
-        desc = Dm.text("It's a little piece of Eden. The [] is gone.", pick("serpent", "worm", "extra protein", "friendly neighbor"));
+        desc = I18n.Kept(Tx.its_a_little_piece_of_eden_the, pick("serpent", "worm", "extra protein", "friendly neighbor"));
         if (edible == null)
             return null;
         edible.foodtypes = Dm.bitand(Dm.num(edible.foodtypes), Dm.bitnot(Dm.bitor(Dm.bitor(GROSS, MEAT), BUGS)));

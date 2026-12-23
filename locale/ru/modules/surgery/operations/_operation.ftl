@@ -9,17 +9,20 @@ nothing-to-do-with = ничего не сделать с данным инстр
 # machine draft
 attempts-to-close-own-with = { CAPITALIZE(CASE($a1, "nom")) } пытается закрыть { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }...
 # machine draft
-you-attempt-to-close-your-own-with = Вы пытаетесь закрыть свой { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }...
+you-attempt-to-close-your-own-with = Вы пытаетесь закрыть свою { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }...
 # machine draft
-you-hear-sounds = Вы слышите { $a1 } звуки.
+you-hear-sounds = Вы слышите { $a1 ->
+        [singeing] шипящие
+       *[stitching] шуршащие
+    } звуки.
 # BandaStation: code/modules/surgery/operations/_operation.dm
 singeing = шипение
 # BandaStation: code/modules/surgery/operations/_operation.dm
 stitching = шуршание
 # machine draft
-closes-own-with = { CAPITALIZE(CASE($a1, "nom")) } закрывает свой { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }.
+closes-own-with = { CAPITALIZE(CASE($a1, "nom")) } закрывает свою { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }.
 # machine draft
-you-close-your-own-with = Вы закрываете свой { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
+you-close-your-own-with = Вы закрываете свою { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
 # BandaStation: code/modules/surgery/operations/_operation.dm
 no-available-surgeries = Нет доступных операций.
 # BandaStation: code/modules/surgery/operations/_operation.dm
@@ -66,8 +69,8 @@ a-brief-pain = короткая боль
 your-body-tense-up = ваше тело напрягается
 # BandaStation: code/modules/surgery/operations/_operation.dm
 an-unnerving-sensation = неприятное ощущение
-# BandaStation: code/modules/surgery/operations/_operation.dm
-you-feel-as-you-are-operated-on = Вы чувствуете себя { $a1 }, когда вас оперируют.
+# machine draft
+you-feel-as-you-are-operated-on = Пока вас оперируют, вы чувствуете: { $a1 }.
 # BandaStation: code/modules/surgery/operations/_operation.dm
 you-feel-a-dull-numb-sensation-as = Вы испытываете притупленное покалывание, пока ваше тело оперируют.
 # BandaStation: code/modules/surgery/operations/_operation.dm
@@ -92,8 +95,8 @@ intentionally = {" "}Намеренно.
 you-screw-up = Вы облажались!{ $a1 }
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 screws-up = { $a1 } совершает ошибку!
-# BandaStation: code/modules/surgery/operations/_operation.dm
-operate-on-target = операция на { $a1 } (цель { $a2 })
+# machine draft
+operate-on-target = операция: { CASE($a1, "nom") } (цель: { CASE($a2, "nom") })
 # machine draft
 operate-on-patient = оперировать пациента
 # BandaStation: code/modules/surgery/operations/_operation.dm

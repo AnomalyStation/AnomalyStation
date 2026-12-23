@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_bot_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class obj_item_bot_assembly_ed209 : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
                 qdel(tool);
-                name = "legs/frame assembly";
+                name = I18n.T(Tx.legs_frame_assembly);
                 if (Dm.num(build_step) == ASSEMBLY_FIRST_STEP)
                 {
                     inhand_icon_state = "ed209_leg";
@@ -152,7 +153,7 @@ public partial class obj_item_bot_assembly_ed209 : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
                 qdel(tool);
-                name = "vest/legs/frame assembly";
+                name = I18n.T(Tx.vest_legs_frame_assembly);
                 inhand_icon_state = "ed209_shell";
                 icon_state = "ed209_shell";
                 build_step = Dm.num(build_step) + 1;
@@ -163,7 +164,7 @@ public partial class obj_item_bot_assembly_ed209 : obj_item_bot_assembly
                     return NONE;
                 if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 40)))
                     return ITEM_INTERACT_BLOCKING;
-                name = "shielded frame assembly";
+                name = I18n.T(Tx.shielded_frame_assembly);
                 to_chat(user, span_notice(Dm.text("You weld the vest to [].", this)));
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
@@ -175,7 +176,7 @@ public partial class obj_item_bot_assembly_ed209 : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
                 qdel(tool);
-                name = "covered and shielded frame assembly";
+                name = I18n.T(Tx.covered_and_shielded_frame_assembly);
                 inhand_icon_state = "ed209_hat";
                 icon_state = "ed209_hat";
                 build_step = Dm.num(build_step) + 1;
@@ -189,7 +190,7 @@ public partial class obj_item_bot_assembly_ed209 : obj_item_bot_assembly
                 build_step = Dm.num(build_step) + 1;
                 to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
                 qdel(tool);
-                name = "covered, shielded and sensored frame assembly";
+                name = I18n.T(Tx.covered_shielded_and_sensored_frame_asse);
                 inhand_icon_state = "ed209_prox";
                 icon_state = "ed209_prox";
                 return ITEM_INTERACT_SUCCESS;
@@ -209,7 +210,7 @@ public partial class obj_item_bot_assembly_ed209 : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 await coil.use(1);
                 to_chat(user, span_notice(Dm.text("You wire [].", this)));
-                name = "wired ED-209 assembly";
+                name = I18n.T(Tx.wired_ed_209_assembly);
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
 
@@ -218,7 +219,7 @@ public partial class obj_item_bot_assembly_ed209 : obj_item_bot_assembly
                     return NONE;
                 if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                     return ITEM_INTERACT_BLOCKING;
-                name = Dm.text("[] ED-209 assembly", tool.name);
+                name = I18n.Kept(Tx.ed_209_assembly, tool.name);
                 to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
                 inhand_icon_state = "ed209_taser";
                 icon_state = "ed209_taser";
@@ -267,7 +268,7 @@ public partial class obj_item_bot_assembly_repairbot : obj_item_bot_assembly
     {
         object dot = base.update_desc(updates);
         if (Dm.num(build_step) == ASSEMBLY_FIRST_STEP)
-            desc = "It's a toolbox with a giant monitor sticking out!.";
+            desc = I18n.T(Tx.its_a_toolbox_with_a_giant_monitor);
         else
             desc = Dm.initial(this, (obj_item_bot_assembly_repairbot p) => p.desc);
         return dot;
@@ -344,7 +345,7 @@ public partial class obj_item_bot_assembly_medbot : obj_item_bot_assembly
                 healthanalyzer = tool.type;
                 to_chat(user, span_notice(Dm.text("You add [] to [].", tool, this)));
                 qdel(tool);
-                name = "first aid/robot arm/health analyzer assembly";
+                name = I18n.T(Tx.first_aid_robot_arm_health_analyzer_asse);
                 add_overlay(Dm.text("[]_analyzer", base_icon_state));
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
@@ -386,7 +387,7 @@ public partial class obj_item_bot_assembly_honkbot : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 to_chat(user, span_notice(Dm.text("You add the [] to []!", tool, this)));
                 icon_state = "honkbot_proxy";
-                name = "incomplete Honkbot assembly";
+                name = I18n.T(Tx.incomplete_honkbot_assembly);
                 qdel(tool);
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
@@ -445,7 +446,7 @@ public partial class obj_item_bot_assembly_secbot : obj_item_bot_assembly
                         return ITEM_INTERACT_BLOCKING;
                     to_chat(user, span_notice(Dm.text("You add [] to []!", tool, this)));
                     add_overlay("hs_eye");
-                    name = "helmet/signaler/prox sensor assembly";
+                    name = I18n.T(Tx.helmet_signaler_prox_sensor_assembly);
                     qdel(tool);
                     build_step = Dm.num(build_step) + 1;
                     return ITEM_INTERACT_SUCCESS;
@@ -468,7 +469,7 @@ public partial class obj_item_bot_assembly_secbot : obj_item_bot_assembly
                     if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                         return ITEM_INTERACT_BLOCKING;
                     to_chat(user, span_notice(Dm.text("You add [] to []!", tool, this)));
-                    name = "helmet/signaler/prox sensor/robot arm assembly";
+                    name = I18n.T(Tx.helmet_signaler_prox_sensor_robot_arm_as);
                     add_overlay("hs_arm");
                     robot_arm = tool.type;
                     qdel(tool);
@@ -534,7 +535,7 @@ public partial class obj_item_bot_assembly_secbot : obj_item_bot_assembly
                     if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                         return ITEM_INTERACT_BLOCKING;
                     created_name = "General Beepsky";
-                    name = "helmet/signaler/prox sensor/robot arm/toy sword assembly";
+                    name = I18n.T(Tx.helmet_signaler_prox_sensor_robot_arm_to);
                     icon_state = "grievous_assembly";
                     to_chat(user, span_notice(Dm.text("You superglue [] onto one of []'s arm slots.", tool, this)));
                     qdel(tool);
@@ -575,7 +576,7 @@ public partial class obj_item_bot_assembly_secbot : obj_item_bot_assembly
                     if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                         return ITEM_INTERACT_BLOCKING;
                     created_name = "General Beepsky";
-                    name = "helmet/signaler/prox sensor/robot arm/energy sword assembly";
+                    name = I18n.T(Tx.helmet_signaler_prox_sensor_robot_arm_en);
                     icon_state = "grievous_assembly";
                     to_chat(user, span_notice(Dm.text("You bolt [] onto one of []'s arm slots.", tool, this)));
                     qdel(tool);
@@ -615,7 +616,7 @@ public partial class obj_item_bot_assembly_firebot : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 to_chat(user, span_notice(Dm.text("You add the [] to []!", tool, this)));
                 icon_state = "firebot_helmet";
-                desc = "An incomplete firebot assembly with a fire helmet.";
+                desc = I18n.T(Tx.an_incomplete_firebot_assembly_with_a_fi);
                 qdel(tool);
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
@@ -736,7 +737,7 @@ public partial class obj_item_bot_assembly_vim : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 balloon_alert(user, "leg attached");
                 icon_state = "vim_1";
-                desc = "Some kind of incomplete mechanism. It seems to be missing the headlights.";
+                desc = I18n.T(Tx.some_kind_of_incomplete_mechanism_it_see);
                 qdel(tool);
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
@@ -748,7 +749,7 @@ public partial class obj_item_bot_assembly_vim : obj_item_bot_assembly
                     return ITEM_INTERACT_SUCCESS;
                 balloon_alert(user, "flashlight added");
                 icon_state = "vim_2";
-                desc = "Some kind of incomplete mechanism. The flashlight is added, but not secured.";
+                desc = I18n.T(Tx.some_kind_of_incomplete_mechanism_the_fl);
                 qdel(tool);
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
@@ -761,7 +762,7 @@ public partial class obj_item_bot_assembly_vim : obj_item_bot_assembly
                     return ITEM_INTERACT_BLOCKING;
                 balloon_alert(user, "flashlight secured");
                 icon_state = "vim_3";
-                desc = "Some kind of incomplete mechanism. It seems nearly completed, and just needs a voice assembly.";
+                desc = I18n.T(Tx.some_kind_of_incomplete_mechanism_it_see_2);
                 build_step = Dm.num(build_step) + 1;
                 return ITEM_INTERACT_SUCCESS;
 

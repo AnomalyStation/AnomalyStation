@@ -11,7 +11,10 @@ on = { $a1 } на
 # BandaStation: code/modules/mob/living/carbon/human/human_helpers.dm
 fixes-some-of-the-s = { CAPITALIZE(CASE($a1, "nom")) } исправляет { $a2 } на { CASE($a4, "pre") } у { CASE($a3, "gen") }.
 # machine draft
-you-fix-some-of-the = Вы чините часть { $a1 } { $a2 } { $a3 }.
+you-fix-some-of-the = Вы частично залечиваете { $a1 } { CASE($a3, "pre") }{ $a2 ->
+        [your] {""}
+       *[other] {" "}у { $a2 }
+    }.
 # BandaStation: code/datums/wounds/burns.dm
 your = вас
 # machine draft

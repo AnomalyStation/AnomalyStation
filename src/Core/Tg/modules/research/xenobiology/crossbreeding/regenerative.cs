@@ -112,8 +112,8 @@ public partial class obj_item_slimecross_regenerative_metal : obj_item_slimecros
         mob_living living = (mob_living)target;
         living.visible_message(span_warning(I18n.T(Tx.the_milky_goo_hardens_and_reshapes_itsel, living)));
         obj_structure_closet C = Dm.@new<obj_structure_closet>(living.loc);
-        C.name = "slimy closet";
-        C.desc = "Looking closer, it seems to be made of a sort of solid, opaque, metal-like goo.";
+        C.name = I18n.T(Tx.slimy_closet);
+        C.desc = I18n.T(Tx.looking_closer_it_seems_to_be_made);
         if (Dm.num(living.mob_size) > C.max_mob_size) //Prevents capturing megafauna or other large mobs in the closets
         {
             C.bust_open();
@@ -193,7 +193,7 @@ public partial class obj_item_slimecross_regenerative_darkblue : obj_item_slimec
     // tg: code/modules/research/xenobiology/crossbreeding/regenerative.dm:131
     public virtual async DmTask fireproof(obj_item_clothing clothing_piece = null)
     {
-        clothing_piece.name = Dm.text("fireproofed []", clothing_piece.name);
+        clothing_piece.name = I18n.Kept(Tx.fireproofed, clothing_piece.name);
         await clothing_piece.remove_atom_colour(WASHABLE_COLOUR_PRIORITY);
         await clothing_piece.add_atom_colour(color_transition_filter(COLOR_NAVY, SATURATION_OVERRIDE), FIXED_COLOUR_PRIORITY);
         clothing_piece.max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT;

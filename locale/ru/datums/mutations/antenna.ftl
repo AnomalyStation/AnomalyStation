@@ -33,7 +33,10 @@ you-feel-something-foreign-enter-your-mi = Вы чувствуете, как ч�
 # machine draft
 drifting-memories-of-past-conversations = ...Уплывающие воспоминания о прошлых разговорах:
 # machine draft
-intent-to = ...Намерение: <b>{ $a1 }</b>.
+intent-to = ...Намерение: <b>{ $a1 ->
+         [harm] навредить
+        *[help] помочь
+    }</b>.
 # machine draft
 harm = вред
 # BandaStation: modular_bandastation/translations/public/ru_emotes.toml
@@ -49,3 +52,11 @@ you-attempt-to-analyze-s-current-thought = Вы пытаетесь проана�
     } разум - похоже, вам помешали.
 # machine draft
 you-analyze-s-current-thoughts = <i>Вы анализируете текущие мысли { CASE($a1, "gen") }...</i><br>&emsp;"{ $a2 }"...
+# machine draft
+internal-antenna = внутренняя антенна
+    .gen = внутренней антенны
+    .dat = внутренней антенне
+    .acc = внутреннюю антенну
+    .ins = внутренней антенной
+    .pre = внутренней антенне
+    .gender = female

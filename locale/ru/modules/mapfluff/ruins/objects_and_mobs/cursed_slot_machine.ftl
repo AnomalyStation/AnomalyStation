@@ -1,5 +1,5 @@
 # machine draft
-pulls-s-lever-with-a-glint-in = { CAPITALIZE(CASE($a1, "nom")) } дёргает рычаг { CASE($a2, "gen") } с блеском в глазах { CASE($a3, "gen") }!
+pulls-s-lever-with-a-glint-in = { CAPITALIZE(CASE($a1, "nom")) } дёргает рычаг { CASE($a2, "gen") } с блеском в глазах!
 # BandaStation: code/game/machinery/slotmachine.dm
 already-spinning = машина уже крутится!
 # machine draft

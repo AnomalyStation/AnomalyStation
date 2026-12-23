@@ -279,7 +279,7 @@ public partial class obj_structure_holopay : obj_structure
     public virtual async DmTask<object> assign_card(turf target = null, obj_item_card_id card = null)
     {
         linked_card = card;
-        desc = I18n.T(Tx.pays_directly_into_s_bank_account, card.registered_account.account_holder);
+        desc = I18n.Kept(Tx.pays_directly_into_s_bank_account, card.registered_account.account_holder);
         force_fee = card.holopay_fee;
         shop_logo = card.holopay_logo;
         name = card.holopay_name;

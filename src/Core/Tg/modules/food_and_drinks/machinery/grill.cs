@@ -28,8 +28,8 @@ public partial class obj_machinery_grill : obj_machinery
     // tg: code/modules/food_and_drinks/machinery/grill.dm:6 (the type's own var defaults: a hand-written var block, types-converter.md 3.2)
     public obj_machinery_grill()
     {
-        name = "Barbeque grill";
-        desc = "Just like the old days. Smokes items over a light heat";
+        name = I18n.T(Tx.barbeque_grill);
+        desc = I18n.T(Tx.just_like_the_old_days_smokes_items);
         icon = Dm.resource("icons/obj/machines/kitchen.dmi");
         icon_state = "grill_open";
         density = TRUE;

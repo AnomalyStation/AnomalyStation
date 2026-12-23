@@ -36,7 +36,7 @@ public partial class obj_machinery_light_switch : obj_machinery
         if (!Dm.truthy(area))
             area = get_area(this);
         if (Dm.truthy(autoname))
-            name = I18n.T(Tx.light_switch, the_area.name);
+            name = I18n.Kept(Tx.light_switch, the_area.name);
         if (Dm.truthy(mapload))
             Waiting.NoSleep(find_and_mount_on_atom());
         register_context();

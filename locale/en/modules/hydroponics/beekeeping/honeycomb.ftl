@@ -1,0 +1,1 @@
+honeycomb = honeycomb ({ $a1 })

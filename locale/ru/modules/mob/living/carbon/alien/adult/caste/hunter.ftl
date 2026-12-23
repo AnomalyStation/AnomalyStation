@@ -1,9 +1,9 @@
 # machine draft
 you-will-now-enemies = Теперь вы будете { $a1 } врагов!
 # machine draft
-leap-at = прыгает на
-# BandaStation: modular_bandastation/translations/public/ru_verbs.toml
-slash-at = режете
+leap-at = прыгать на
+# machine draft
+slash-at = рубить
 # machine draft
 you-are-too-fatigued-to-pounce-right = Вы слишком утомлены, чтобы прыгнуть сейчас!
 # machine draft

@@ -19,3 +19,5 @@ is-trying-to-force-into = { CAPITALIZE(CASE($a1, "nom")) } пытается за
 close-the-door-first = Сначала закройте дверь!
 # machine draft
 is-stuck-to-your-hand-you-cannot = { CAPITALIZE(CASE($a1, "nom")) } прилипает к вашей руке, положить это в стиральную машину не получается!
+# machine draft
+the-colors-look-a-little-dodgy = { $a1 } Цвета какие-то странные.

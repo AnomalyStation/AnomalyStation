@@ -83,3 +83,27 @@ notice-new-cyborg-connection-detected = УВЕДОМЛЕНИЕ - обнаруж�
 notice-new-cyborg-shell-detected = УВЕДОМЛЕНИЕ - обнаружена новая оболочка киборга: <a href='byond://?src={ $a1 };track={ $a2 }'>{ $a3 }</a>
 # machine draft
 your-frustration-has-empowered-you-you-c = Досада придала вам сил! Теперь вы быстрее поднимаетесь!
+# machine draft
+empty-ai-shell = пустая оболочка ИИ-{ $a1 }
+    .gen = пустой оболочки ИИ-{ $a1 }
+    .dat = пустой оболочке ИИ-{ $a1 }
+    .acc = пустую оболочку ИИ-{ $a1 }
+    .ins = пустой оболочкой ИИ-{ $a1 }
+    .pre = пустой оболочке ИИ-{ $a1 }
+    .gender = female
+# machine draft
+unformatted-cyborg = неформатированный киборг-{ $a1 }
+    .gen = неформатированного киборга-{ $a1 }
+    .dat = неформатированному киборгу-{ $a1 }
+    .acc = неформатированного киборга-{ $a1 }
+    .ins = неформатированным киборгом-{ $a1 }
+    .pre = неформатированном киборге-{ $a1 }
+    .gender = male
+# machine draft
+unknown-cyborg = неизвестный киборг
+    .gen = неизвестного киборга
+    .dat = неизвестному киборгу
+    .acc = неизвестного киборга
+    .ins = неизвестным киборгом
+    .pre = неизвестном киборге
+    .gender = male

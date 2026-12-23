@@ -107,7 +107,7 @@ public partial class datum_stack_recipe_radial : datum_stack_recipe
         if (Dm.truthy(desc))
             this.desc = desc;
         if (Dm.truthy(required_noun))
-            this.desc = Dm.add(this.desc, span_boldnotice(I18n.T(Tx.requires, Dm.truthy(desc) ? " - " : "", req_amount, required_noun)));
+            this.desc = Dm.add(this.desc, span_boldnotice(I18n.Kept(Tx.requires, Dm.truthy(desc) ? " - " : "", req_amount, required_noun)));
 
         // return ..(): the parent's New with the current values of all this definition's arguments (rules 7.5), so desc lands in
         // the parent's removed_mats position as in tg (a radial recipe has no removed materials).

@@ -39,12 +39,15 @@ tries-to-the-valve-on-your = { CAPITALIZE(CASE($a1, "nom")) } пытается {
 # machine draft
 you-try-to-the-valve-on-s = Вы пытаетесь { $a1 } вентиль на { CASE($a3, "pre") } у { CASE($a2, "gen") }...
 # machine draft
-the-valve-on-s = { $a1 } { $a2 } вентиль на { CASE($a3, "pre") } { CASE($a4, "gen") }.
+the-valve-on-s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вентиль на { CASE($a4, "pre") } у { CASE($a3, "gen") }.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 closes = перекрывает
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 opens = открывает
 # machine draft
-the-valve-on-your = { $a1 } { $a2 } вентиль на вашем { CASE($a3, "pre") }.
+the-valve-on-your = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вентиль у вас на { CASE($a3, "pre") }.
 # machine draft
-you-the-valve-on-s = Вы { $a1 } вентиль на { CASE($a2, "pre") } { CASE($a3, "gen") }.
+you-the-valve-on-s = Вы { $a1 ->
+        [close] перекрываете
+       *[open] открываете
+    } вентиль на { CASE($a3, "pre") } у { CASE($a2, "gen") }.

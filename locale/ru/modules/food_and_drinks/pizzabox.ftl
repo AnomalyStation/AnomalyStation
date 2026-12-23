@@ -7,7 +7,10 @@ the-bomb-seems-inert-use-your-other = { $a1 } Бомба кажется инер
 # machine draft
 it-looks-like-its-about-to-go = { $a1 } Похоже, оно вот-вот сработает!
 # machine draft
-the-s-tag-reads = { $a1 } Бирка { CASE($a2, "gen") } гласит: { $a3 }.
+the-s-tag-reads = { $a1 } На бирке { $a2 ->
+        [box] коробки
+       *[other] верхней коробки
+    } написано: { $a3 }.
 # machine draft
 top-box = верхний ящик
 # machine draft
@@ -43,7 +46,7 @@ writing-box-tag = написание бирки на коробке...
 # machine draft
 this-pizza-box-contains = В этой коробке из-под пиццы { $a1 }.
 # machine draft
-an-unarmed-bomb = необъявленная бомба
+an-unarmed-bomb = невзведённая бомба
 # machine draft
 an-armed-bomb = взведённая бомба
 # machine draft
@@ -84,3 +87,13 @@ a-pile-of-boxes-suited-for-pizzas = { $a1 ->
     [few] Стопка коробок для пиццы. Похоже, в стопке { $a1 } коробки.
    *[other] Стопка коробок для пиццы. Похоже, в стопке { $a1 } коробок.
     }
+# machine draft
+pizza-box = коробка для пиццы
+    .gen = коробки для пиццы
+    .dat = коробке для пиццы
+    .acc = коробку для пиццы
+    .ins = коробкой для пиццы
+    .pre = коробке для пиццы
+    .gender = female
+# machine draft
+a-box-suited-for-pizzas = Коробка, подходящая для пиццы.

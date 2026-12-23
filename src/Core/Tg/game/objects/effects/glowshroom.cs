@@ -35,7 +35,7 @@ public partial class obj_structure_glowshroom : obj_structure
     {
         visible_message(span_danger(I18n.T(Tx.melts_away, this)));
         obj_effect_decal_cleanable_molten_object I = Dm.@new<obj_effect_decal_cleanable_molten_object>(get_turf(this));
-        I.desc = I18n.T(Tx.looks_like_this_was_some_time_ago, this);
+        I.desc = I18n.Kept(Tx.looks_like_this_was_some_time_ago, this);
         qdel(this);
         return TRUE;
     }
@@ -47,8 +47,8 @@ public partial class obj_structure_glowshroom : obj_structure
     // tg: code/game/objects/effects/glowshroom.dm:3  (the generated constructor, kept with the hand-declared var: types-converter.md 3.2)
     public obj_structure_glowshroom()
     {
-        name = "glowshroom";
-        desc = "Mycena Bregprox, a species of mushroom that glows in the dark.";
+        name = I18n.T(Tx.glowshroom);
+        desc = I18n.T(Tx.mycena_bregprox_a_species_of_mushroom_th);
         anchored = 1;
         opacity = 0;
         density = 0;

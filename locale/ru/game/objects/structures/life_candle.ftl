@@ -4,11 +4,11 @@ reaches-out-and-pinches-the-flame-of = { CAPITALIZE(CASE($a1, "nom")) } тяне
 you-sever-the-connection-between-yoursel = Вы разрываете связь между собой и { CASE($a1, "ins") }.
 # machine draft
 touches-it-seems-to-respond-to-presence = { CAPITALIZE(CASE($a1, "nom")) } касается { CASE($a2, "gen") }. Похоже, { GENDER($a2) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } реагирует на присутствие { CASE($a3, "gen") }!
+         [female] она
+         [neuter] оно
+         [plural] они
+        *[male] он
+    } реагирует на присутствие { CASE($a1, "gen") }!
 # machine draft
 you-create-a-connection-between-you-and = Вы создаёте связь между собой и { CASE($a1, "ins") }.
 # machine draft

@@ -20,7 +20,7 @@ public partial class obj_item_sparring_contract : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.s_sparring_contract, GLOB.deity);
+        name = I18n.Kept(Tx.s_sparring_contract, GLOB.deity);
         return dot;
     }
 

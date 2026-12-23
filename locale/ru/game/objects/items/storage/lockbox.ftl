@@ -15,7 +15,10 @@ swipes-over-breaking-it = { $a1 } проводит { $a2 } по { CASE($a3, "acc
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 it-appears-to-be-broken = Похоже, он сломан.
 # machine draft
-alt-click-to-it = Alt+клик, чтобы { $a1 } это.
+alt-click-to-it = Alt+клик, чтобы { $a1 ->
+        [close] закрыть
+       *[open] открыть
+    } это.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 close = перекрыть
 # BandaStation: code/game/objects/items/storage/lockbox.dm

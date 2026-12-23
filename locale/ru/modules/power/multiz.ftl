@@ -1,8 +1,14 @@
 # machine draft
-hub-up = Хаб { CASE($a1, "gen") } ВКЛ.
+hub-up = Хаб СВЕРХУ: { $a1 ->
+        [Detected] обнаружен
+       *[Undetected] не обнаружен
+    }.
 # machine draft
 detected = Обнаружено
 # machine draft
 undetected = Не обнаружено
 # machine draft
-hub-down = Хаб { CASE($a1, "gen") } ВЫКЛ.
+hub-down = Хаб СНИЗУ: { $a1 ->
+        [Detected] обнаружен
+       *[Undetected] не обнаружен
+    }.

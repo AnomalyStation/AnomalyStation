@@ -41,7 +41,7 @@ public partial class obj_item_reagent_containers_blood : obj_item_reagent_contai
     {
         object dot = base.update_name(updates);
         if (!Dm.truthy(labeled))
-            name = I18n.T(Tx.blood_pack, blood_type != null ? Dm.text(" - []", Dm.initial(blood_type, (datum_blood_type p) => p.name)) : "");
+            name = I18n.Kept(Tx.blood_pack, blood_type != null ? Dm.text(" - []", Dm.initial(blood_type, (datum_blood_type p) => p.name)) : "");
         return dot;
     }
 

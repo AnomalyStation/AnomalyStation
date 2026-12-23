@@ -318,7 +318,7 @@ public partial class datum_action_innate_cult_blood_spell_veiling : datum_action
             foreach (obj_machinery_door_airlock_cult AL in Dm.each<obj_machinery_door_airlock_cult>(range(5, owner)))
                 AL.conceal();
             revealing = TRUE;
-            name = "Reveal Runes";
+            name = I18n.T(Tx.reveal_runes);
             button_icon_state = "back";
         }
         else
@@ -341,7 +341,7 @@ public partial class datum_action_innate_cult_blood_spell_veiling : datum_action
             foreach (obj_machinery_door_airlock_cult AL in Dm.each<obj_machinery_door_airlock_cult>(range(6, owner)))
                 AL.reveal();
             revealing = FALSE;
-            name = "Conceal Runes";
+            name = I18n.T(Tx.conceal_runes);
             button_icon_state = "gone";
         }
         SSblackbox.record_feedback("tally", "cult_spell_invoke", 1, "Conceal Runes");

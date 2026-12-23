@@ -20,7 +20,10 @@ isnt-connected-to-a-wire = { CAPITALIZE(CASE($a1, "nom")) } не подключ�
 # machine draft
 the-controls-are-locked = Управление заблокировано!
 # machine draft
-you-turn = Вы поворачиваете { CASE($a1, "acc") } { $a2 }.
+you-turn = Вы { $a1 ->
+        [on] включаете
+       *[off] выключаете
+    } { CASE($a2, "acc") }.
 # machine draft
 rips-free-from-its-moorings = { CAPITALIZE(CASE($a1, "nom")) } вырывает { CASE($a2, "acc") } из креплений!
 # machine draft
@@ -57,7 +60,10 @@ access-denied = Доступ запрещен.
 # machine draft
 the-controls-can-only-be-locked-when = Управление можно заблокировать, только когда { CAPITALIZE(CASE($a1, "nom")) } включён!
 # machine draft
-you-the-controls = Вы { $a1 } управление.
+you-the-controls = Вы { $a1 ->
+        [lock] блокируете
+       *[unlock] разблокируете
+    } управление.
 # machine draft
 remove-the-diode-disk-before-inserting-a = Извлеките диодный диск перед установкой оружия.
 # machine draft
@@ -78,3 +84,17 @@ its-moored-firmly-to-the-floor-you = Прочно закреплён на пол
 its-not-anchored-to-the-floor-you = Не закреплён на полу. Его можно зафиксировать <b>гаечным ключом</b>.
 # machine draft
 its-status-display-reads-emitting-one-be = Дисплей состояния гласит: испускается один луч с интервалом от <b>{ $a1 }</b> до <b>{ $a2 }</b>.
+# machine draft
+switch-to-manual-firing = перейти на ручную стрельбу
+    .gen = перейти на ручную стрельбу
+    .dat = перейти на ручную стрельбу
+    .acc = перейти на ручную стрельбу
+    .ins = перейти на ручную стрельбу
+    .pre = перейти на ручную стрельбу
+    .gender = neuter
+# machine draft
+the-emitter-will-only-fire-on-your = Излучатель будет стрелять только по вашей команде и в указанную вами цель.
+# machine draft
+switch-to-automatic-firing = Включить автоматический огонь
+# machine draft
+emitters-will-switch-to-periodic-firing = Эмиттеры перейдут на периодическую стрельбу по вашей последней цели

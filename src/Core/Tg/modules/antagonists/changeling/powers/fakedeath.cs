@@ -215,13 +215,13 @@ public partial class datum_action_changeling_fakedeath : datum_action_changeling
     {
         if (Dm.truthy(revive_ready))
         {
-            name = "Revive";
-            desc = "We arise once more.";
+            name = I18n.T(Tx.revive);
+            desc = I18n.T(Tx.we_arise_once_more);
         }
         else
         {
-            name = "Reviving Stasis";
-            desc = "We fall into a stasis, allowing us to regenerate and trick our enemies.";
+            name = I18n.T(Tx.reviving_stasis);
+            desc = I18n.T(Tx.we_fall_into_a_stasis_allowing_us);
         }
         base.update_button_name(button, force, __extra);
     }

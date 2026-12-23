@@ -14,3 +14,6 @@ no-opening-above = no opening above!
 somethings-in-the-way-above = something's in the way above!
 folds = { $a1 } folds { $a2 }.
 you-fold = You fold { $a1 }.
+stepladder = stepladder
+a-folding-two-sided-stepladder-unfold-it = A folding two-sided stepladder. Unfold it under an opening to climb to the deck above.
+a-two-sided-stepladder-its-platform-reac = A two-sided stepladder. Its platform reaches the deck above.

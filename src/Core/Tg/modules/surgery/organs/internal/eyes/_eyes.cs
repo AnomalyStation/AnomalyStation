@@ -25,7 +25,7 @@ public partial class obj_item_organ_eyes : obj_item_organ
     {
         name = BODY_ZONE_PRECISE_EYES;
         icon_state = "eyes";
-        desc = "I see you!";
+        desc = I18n.T(Tx.i_see_you);
         visual = TRUE;
         zone = BODY_ZONE_PRECISE_EYES;
         slot = ORGAN_SLOT_EYES;

@@ -20,3 +20,5 @@ resultant-detonation-failed-to-produce-e = Resultant detonation failed to produc
 success-resultant-detonation-has-theoret = Success. Resultant detonation has theoretical range of { $a1 }. Required radius was { $a2 }. Core production complete.
 transfer-valve-resulted-in-negligible-ex = Transfer valve resulted in negligible explosive power. Items ejected.
 you-remove-from = You remove { $a1 } from { $a2 }.
+anomaly-refinery = anomaly refinery
+an-advanced-machine-capable-of-implosion = An advanced machine capable of implosion-compressing raw anomaly cores into finished artifacts. Also equipped with state of the art bomb prediction software.

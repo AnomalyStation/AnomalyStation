@@ -11,7 +11,10 @@ error-this-device-does-not-have-mass = ОШИБКА: у этого устрой�
 # machine draft
 error-recipient-no-longer-exists = ОШИБКА: получатель больше не существует.
 # machine draft
-enter = Войти в { CASE($a1, "acc") }
+enter = { $a1 ->
+        [emojis] Введите эмодзи
+       *[other] Введите сообщение
+    }
 # machine draft
 error-recipient-has-receiving-disabled = ОШИБКА: у получателя отключён приём.
 # machine draft

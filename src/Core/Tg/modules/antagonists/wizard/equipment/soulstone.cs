@@ -49,7 +49,7 @@ public partial class obj_item_soulstone : obj_item
         foreach (mob_living_basic_shade sharded_shade in Dm.each<mob_living_basic_shade>(contents))
         {
             if (Dm.eq(theme, THEME_HOLY))
-                sharded_shade.name = I18n.T(Tx.purified, sharded_shade.real_name);
+                sharded_shade.name = I18n.Kept(Tx.purified, sharded_shade.real_name);
             else
                 sharded_shade.name = Dm.str(sharded_shade.real_name);
             sharded_shade.theme = theme;
@@ -82,14 +82,14 @@ public partial class obj_item_soulstone : obj_item
         if (Dm.truthy(spent))
         {
             // "dull soulstone"
-            name = I18n.T(Tx.dull, name);
+            name = I18n.Kept(Tx.dull, name);
         }
 
         mob_living_basic_shade shade = Dm.locate<mob_living_basic_shade>(contents);
         if (shade != null)
         {
             // "(dull) soulstone: Urist McCaptain"
-            name = Dm.text("[]: []", name, shade.real_name);
+            name = I18n.Kept(Tx.text, name, shade.real_name);
         }
         return dot;
     }
@@ -456,7 +456,7 @@ public partial class obj_item_soulstone : obj_item
         victim.stop_sound_channel(CHANNEL_HEARTBEAT);
         mob_living_basic_shade soulstone_spirit = Dm.@new<mob_living_basic_shade>(this);
         await soulstone_spirit.AddComponent(typeof(datum_component_soulstoned), this);
-        soulstone_spirit.name = I18n.T(Tx.shade_of, victim.real_name);
+        soulstone_spirit.name = I18n.Kept(Tx.shade_of, victim.real_name);
         soulstone_spirit.real_name = I18n.T(Tx.shade_of, victim.real_name);
         soulstone_spirit.PossessByPlayer(shade_controller.key);
         soulstone_spirit.copy_languages(victim, LANGUAGE_MIND);//Copies the old mobs languages into the new mob holder.
@@ -565,9 +565,9 @@ public partial class obj_item_soulstone_anybody_chaplain_sparring : obj_item_sou
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.s_punishment, GLOB.deity);
+        name = I18n.Kept(Tx.s_punishment, GLOB.deity);
         base_name = name;
-        desc = I18n.T(Tx.a_prison_for_those_who_lost_s, GLOB.deity);
+        desc = I18n.Kept(Tx.a_prison_for_those_who_lost_s, GLOB.deity);
         return dot;
     }
 }

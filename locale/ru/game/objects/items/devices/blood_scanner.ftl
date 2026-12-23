@@ -17,7 +17,7 @@ idiot-moved-with-a-needle-in-them = идиот двигался с иглой в
 # machine draft
 s-needle-is-ripped-out-tearing-a = Игла { CASE($a1, "gen") } вырвана, разрывая { CASE($a3, "acc") } { CASE($a2, "gen") }!
 # machine draft
-damnit-the-needle-is-torn-out-making = Чёрт! Игла вырвана, оставив крошечную дыру в { CASE($a1, "pre") } { CASE($a2, "pre") }.
+damnit-the-needle-is-torn-out-making = Чёрт! Игла вырвана и оставила крошечную дыру в { CASE($a2, "pre") }.
 # machine draft
 is-incompatible = { CAPITALIZE(CASE($a1, "nom")) } несовместим{ GENDER($a1) ->
        *[male] {""}

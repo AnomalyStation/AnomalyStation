@@ -153,7 +153,7 @@ public partial class obj_structure_plaque : obj_structure
             return ITEM_INTERACT_BLOCKING;
 
         name = Dm.text("\\improper []", namechoice); //We want improper here so examine doesn't get weird if somebody capitalizes the plaque title.
-        desc = I18n.T(Tx.the_plaque_reads, descriptionchoice);
+        desc = I18n.Kept(Tx.the_plaque_reads, descriptionchoice);
         engraved = TRUE; //The plaque now has a name, description, and can't be altered again.
         user.visible_message(span_notice(I18n.T(Tx.engraves, user, this)),
             span_notice(I18n.T(Tx.you_engrave, this)));
@@ -232,7 +232,7 @@ public partial class obj_item_plaque : obj_item
             return ITEM_INTERACT_BLOCKING;
 
         name = Dm.text("\\improper []", namechoice); //We want improper here so examine doesn't get weird if somebody capitalizes the plaque title.
-        desc = I18n.T(Tx.the_plaque_reads, descriptionchoice);
+        desc = I18n.Kept(Tx.the_plaque_reads, descriptionchoice);
         engraved = TRUE; //The plaque now has a name, description, and can't be altered again.
         user.visible_message(span_notice(I18n.T(Tx.engraves, user, this)),
             span_notice(I18n.T(Tx.you_engrave, this)));

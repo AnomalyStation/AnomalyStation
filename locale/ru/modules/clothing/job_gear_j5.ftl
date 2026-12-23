@@ -44,3 +44,5 @@ unties-the-neckerchief = { CAPITALIZE(CASE($a1, "nom")) } развязывает
 you-untie-the-neckerchief = Вы развязываете шейный платок.
 # machine draft
 is-strangling-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } душит себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!
+# machine draft
+text = { $a1 } { $a2 }

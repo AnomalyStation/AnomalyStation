@@ -517,7 +517,7 @@ public partial class obj_item_taperecorder : obj_item
             {
                 obj_item_paper transcript_paper__1 = Dm.@new<obj_item_paper>(get_turf(this));
                 transcript_paper__1.add_raw_text(transcribed_text);
-                transcript_paper__1.name = I18n.T(Tx.page, paper_name, page_count);
+                transcript_paper__1.name = I18n.Kept(Tx.page, paper_name, page_count);
                 transcript_paper__1.update_appearance();
                 transcribed_text = "";
                 page_count++;
@@ -528,7 +528,7 @@ public partial class obj_item_taperecorder : obj_item
 
         obj_item_paper transcript_paper = Dm.@new<obj_item_paper>(get_turf(this));
         transcript_paper.add_raw_text(transcribed_text);
-        transcript_paper.name = I18n.T(Tx.page, paper_name, page_count);
+        transcript_paper.name = I18n.Kept(Tx.page, paper_name, page_count);
         transcript_paper.update_appearance();
 
         balloon_alert(usr, I18n.T(Tx.transcript_printed_page, page_count));

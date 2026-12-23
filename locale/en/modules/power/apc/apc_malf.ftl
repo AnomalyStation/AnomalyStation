@@ -18,3 +18,5 @@ was-interrupted-transfer-canceled = { $a1 } was interrupted! Transfer canceled.
 transfers-to = { $a1 } transfers { $a2 } to { $a3 }!
 transfer-complete-is-now-stored-in = Transfer complete! { $a1 } is now stored in { $a2 }.
 transfer-complete-youve-been-stored-in-s = Transfer complete! You've been stored in { $a1 }'s { $a2 }.
+apc-copy = { $a1 } APC Copy
+ai-eye = { $a1 } (AI Eye)

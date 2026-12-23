@@ -3,7 +3,7 @@ no-wall-to-install-on = нет стены для установки!
 # machine draft
 charges-by-the-second-though-all-costs = Взимает плату посекундно, хотя при красной тревоге все расходы отменяются.
 # machine draft
-a-bandage-with = {" "}{ $a1 } повязку с помощью { CASE($a2, "gen") }.
+a-bandage-with = {" "}{ $a1 } повязку: { $a2 }.
 # machine draft
 purchase = Купить
 # machine draft
@@ -13,7 +13,7 @@ right-click = правый клик
 # machine draft
 it-has-bandage-stocked = Запас бинтов: { $a1 }.{ $a2 }
 # machine draft
-currently-has-in-it = В { CASE($a1, "pre") } сейчас { $a2 } { $a3 }.
+currently-has-in-it = { CAPITALIZE(CASE($a1, "nom")) } сейчас держит внутри { CASE($a3, "acc") }.
 # machine draft
 currently-is-using-it = { CAPITALIZE(CASE($a1, "nom")) } сейчас им пользуется.
 # machine draft
@@ -27,22 +27,17 @@ get-closer = подойди ближе!
 # machine draft
 bring-closer = поднесите { CASE($a1, "acc") } ближе!
 # machine draft
-removes-hand-from = { CAPITALIZE(CASE($a1, "nom")) } убирает { CASE($a2, "acc") } руку с { CASE($a3, "gen") }.
+removes-hand-from = { CAPITALIZE(CASE($a1, "nom")) } убирает руку из { CASE($a3, "gen") }.
 # machine draft
 you-remove-your-hand-from = Вы убираете руку из { CASE($a1, "gen") }.
 # machine draft
 you-hear-a-click = Вы слышите щелчок.
 # machine draft
-removes-hand-from-and-puts-it-in = { CAPITALIZE(CASE($a1, "nom")) } убирает { $a2 } руку с { CASE($a3, "gen") } и кладёт её в { $a4 } другую руку.
+removes-hand-from-and-puts-it-in = { CAPITALIZE(CASE($a1, "nom")) } вынимает руку из { CASE($a3, "gen") } и суёт туда другую.
 # machine draft
 you-remove-your-hand-from-and-put = Вы убираете руку с { CASE($a1, "gen") } и кладёте её в другую руку.
 # machine draft
-tries-to-put-hand-in-but-is = { CAPITALIZE(CASE($a1, "nom")) } пытается сунуть { $a2 } руку в { CASE($a3, "acc") }, но { CAPITALIZE(CASE($a4, "nom")) } уже занят{ GENDER($a4) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    } ею.
+tries-to-put-hand-in-but-is = { CAPITALIZE(CASE($a1, "nom")) } пытается сунуть руку в { CASE($a3, "acc") }, но аппарат уже занимает { CASE($a4, "nom") }.
 # machine draft
 you-try-to-put-your-hand-in = Вы пытаетесь сунуть руку в { CASE($a1, "acc") }, но { CAPITALIZE(CASE($a2, "nom")) } уже занят{ GENDER($a2) ->
        *[male] {""}
@@ -64,7 +59,7 @@ removes-s-hand-from = { CAPITALIZE(CASE($a1, "nom")) } убирает руку {
 # machine draft
 remove-your-hand-from = { CAPITALIZE(CASE($a1, "nom")) } убирает вашу руку из { CASE($a2, "gen") }.
 # machine draft
-you-remove-s-hand-from-and-put = Вы убираете руку { CASE($a1, "gen") } с { CASE($a2, "gen") } и кладёте её в { $a3 } другую руку.
+you-remove-s-hand-from-and-put = Вы вынимаете руку { CASE($a1, "gen") } из { CASE($a2, "gen") } и суёте туда другую.
 # machine draft
 removes-your-hand-from-and-puts-it = { CAPITALIZE(CASE($a1, "nom")) } убирает вашу руку с { CASE($a2, "gen") } и перекладывает её в другую вашу руку.
 # machine draft
@@ -112,7 +107,10 @@ restocks-with = { CAPITALIZE(CASE($a1, "nom")) } пополняет { CASE($a2, 
 # machine draft
 you-restock-with = Вы пополняете { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
 # machine draft
-nothing-happens-seems-doesnt-recognize-n = Ничего не происходит. { CAPITALIZE(CASE($a1, "nom")) }, кажется, не признаёт неорганические { CASE($a2, "acc") }.
+nothing-happens-seems-doesnt-recognize-n = Ничего не происходит. { CAPITALIZE(CASE($a1, "nom")) }, кажется, не распознаёт { $a2 ->
+         [limbs] неорганические конечности
+        *[beings] неорганических существ
+    }.
 # machine draft
 limbs = конечности
 # machine draft
@@ -142,4 +140,4 @@ you-put-s-hand-in-but-it = Вы суёте руку { CASE($a1, "gen") } в { CA
 # machine draft
 you-try-to-retrieve-some-gauze-but-3 = Вы пытаетесь достать марлю, но она застревает в окне выдачи.
 # machine draft
-several-instruments-and-syringes-work-on = Инструменты и шприцы обрабатывают вашу конечность ({ $a1 }). Вам становится немного лучше.
+several-instruments-and-syringes-work-on = Несколько инструментов и шприцев трудятся над участком: { WORD($a1) }. Вам становится немного лучше.

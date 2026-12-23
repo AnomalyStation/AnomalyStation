@@ -25,8 +25,8 @@ public partial class datum_market_item_stolen_good : datum_market_item
         object thing_price = Dm.arg(__extra, 1);
         await base.New();
         set_item(thing);
-        name = I18n.T(Tx.stolen, thing.name);
-        desc = I18n.T(Tx.a_stolen_from_somewhere_on_the_station, thing.name);
+        name = I18n.Kept(Tx.stolen, thing.name);
+        desc = I18n.Kept(Tx.a_stolen_from_somewhere_on_the_station, thing.name);
         price = thing_price;
     }
 }

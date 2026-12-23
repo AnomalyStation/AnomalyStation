@@ -37,9 +37,9 @@ public partial class obj_item_bodypart : obj_item
     public obj_item_bodypart()
     {
         // tg: code/modules/surgery/bodyparts/_bodyparts.dm:2
-        name = "limb";
+        name = I18n.T(Tx.limb);
         // tg: code/modules/surgery/bodyparts/_bodyparts.dm:3
-        desc = "Why is it detached...";
+        desc = I18n.T(Tx.why_is_it_detached);
         // tg: code/modules/surgery/bodyparts/_bodyparts.dm:4
         abstract_type = typeof(obj_item_bodypart);
         // tg: code/modules/surgery/bodyparts/_bodyparts.dm:5
@@ -462,7 +462,7 @@ public partial class obj_item_bodypart : obj_item
         if (Dm.truthy(innate_state))
             Waiting.NoSleep(add_surgical_state(innate_state));
 
-        name = Dm.text("[] []", limb_id, parse_zone(body_zone));
+        name = I18n.Kept(Tx.text_4, limb_id, parse_zone(body_zone));
         Waiting.NoSleep(update_limb(TRUE));
         Waiting.NoSleep(update_icon_dropped());
         refresh_bleed_rate();

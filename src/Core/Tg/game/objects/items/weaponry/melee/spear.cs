@@ -341,7 +341,7 @@ public partial class obj_item_spear_explosive : obj_item_spear
             QDEL_NULL(ref explosive);
         await G.forceMove(this);
         explosive = G;
-        desc = I18n.T(Tx.a_makeshift_spear_with_attached_to_it, G);
+        desc = I18n.Kept(Tx.a_makeshift_spear_with_attached_to_it, G);
     }
 
     // tg: code/game/objects/items/weaponry/melee/spear.dm:313

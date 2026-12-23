@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_status_effects_void_chill;
 
 namespace Anomaly.Core.Tg;
 
@@ -143,7 +144,7 @@ public partial class atom_movable_screen_alert_status_effect_void_chill : atom_m
         if (attached_effect is not datum_status_effect_void_chill chill_effect)
             return dot;
         if (Dm.num(chill_effect.stacks) >= 5)
-            desc = "You had your chance to run, now it's too late. You may never feel warmth again...";
+            desc = I18n.T(Tx.you_had_your_chance_to_run_now);
         return dot;
     }
 }

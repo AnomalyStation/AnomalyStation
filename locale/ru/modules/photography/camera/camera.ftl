@@ -73,4 +73,7 @@ disk-inserted = диск вставлен!
 # machine draft
 invalid-holodisk-target = Неверная цель голодиска.
 # machine draft
-printing = печать { CASE($a1, "gen") }
+printing = { $a1 ->
+        [monochrome] чёрно-белая печать
+       *[other] цветная печать
+    }

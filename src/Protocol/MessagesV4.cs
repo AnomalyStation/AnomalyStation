@@ -311,6 +311,9 @@ public sealed class ContextHintsMessage
     /// <summary>tg's screentip name (<c>used_name</c>: the atom's <c>name</c>, or a mob's override), at most <see cref="Limits.MaxContextNameBytes"/> bytes; null when tg shows no screentip (screentips off, <c>NO_SCREENTIPS_1</c>).</summary>
     public string Name { get; set; }
 
+    /// <summary>Version 125: the key and values behind <see cref="Name"/>, for a client that shows another language; null when the server knows none (a player's text) or the client did not ask.</summary>
+    public TextRecord NameRecord { get; set; }
+
     /// <summary>tg's context entries in tg's order of lines (LMB, RMB, Ctrl-LMB, Ctrl-RMB, Alt-LMB, Alt-RMB, Shift-LMB, Ctrl-Shift-LMB), at most <see cref="Limits.MaxContextHints"/>.</summary>
     public List<ContextHint> Hints { get; } = new();
 

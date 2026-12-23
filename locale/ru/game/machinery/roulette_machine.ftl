@@ -9,7 +9,7 @@ roulette-customization = Настройка рулетки
 # machine draft
 roulette-machine = Рулетка
 # machine draft
-owned-by-draws-directly-from-account = Принадлежит { CASE($a1, "dat") }, списывает напрямую со счёта { CASE($a2, "gen") }.
+owned-by-draws-directly-from-account = Принадлежит { CASE($a1, "dat") }, списывает деньги прямо со счёта владельца.
 # machine draft
 you-link-the-wheel-to-your-account = Вы привязываете колесо к своему аккаунту.
 # machine draft

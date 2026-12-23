@@ -1,5 +1,10 @@
 # machine draft
-is-knocked-right-off-feet = { CAPITALIZE(CASE($a1, "nom")) } сбит с ног!
+is-knocked-right-off-feet = { CAPITALIZE(CASE($a1, "nom")) } сбит{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[male] {""}
+    } с ног!
 # machine draft
 the-station-ai-is-not-to-interact = Искусственному интеллекту станции запрещено взаимодействовать с этими устройствами!
 # machine draft

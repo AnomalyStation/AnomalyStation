@@ -1,5 +1,5 @@
 # machine draft
-it-can-be = Это можно { $a1 } { $a2 }
+it-can-be = Его можно <b>прикрутить</b> на место или <b>открутить</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/grill.dm
 anchored = прикручена
 # machine draft
@@ -7,17 +7,17 @@ loose = свободно.
 # machine draft
 into-place = на место.
 # machine draft
-it-can-be-or-apart = Его можно { $a1 } или { $a2 } на части.
+it-can-be-or-apart = Его можно разобрать <b>сваркой</b> или <b>отвёрткой</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 welded = приварены
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # machine draft
-it-should-be-with-5-cables = Это должно быть { $a1 } с 5 кабелями.
+it-should-be-with-5-cables = Нужно <b>подключить проводку</b>: 5 кабелей.
 # machine draft
 wired = подключён
 # machine draft
-its-wires-can-be = Его провода можно { $a1 }.
+its-wires-can-be = Провода можно <b>перерезать</b>.
 # BandaStation: modular_bandastation/translations/public/ru_verbs.toml
 cut = разрезаете
 # machine draft
@@ -31,11 +31,11 @@ it-requires = Требуется { $a1 }.
 # machine draft
 no-more-components = больше нет компонентов
 # machine draft
-all-the-components-can-be-out = Все компоненты можно { $a1 }.
+all-the-components-can-be-out = Все компоненты можно вынуть <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
-the-frame-should-be-to-complete-it = Каркас должен быть { $a1 }, чтобы завершить его.
+the-frame-should-be-to-complete-it = Чтобы закончить сборку, каркас нужно <b>привинтить отвёрткой</b>.
 # machine draft
 needs-wiring = нужна проводка!
 # machine draft
@@ -49,7 +49,7 @@ you-add-to-2 = Вы добавляете { CASE($a1, "acc") } в { CASE($a2, "ac
 # machine draft
 removing-cables = снятие кабелей...
 # machine draft
-circuit-board-removed = печатная плата{ $a1 } извлечена
+circuit-board-removed = печатная плата извлечена
 # BandaStation: code/modules/food_and_drinks/machinery/stove.dm
 cant-add-that = нельзя это добавить!
 # BandaStation: code/modules/power/apc/apc_tool_act.dm

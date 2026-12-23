@@ -1,5 +1,5 @@
 # machine draft
-there-extinguisher-charges-left-in-this = В этом костюме осталось { $a1 } { $a2 } зарядов огнетушителя.
+there-extinguisher-charges-left-in-this = Осталось зарядов огнетушителя в этом костюме: { $a2 }.
 # machine draft
 s-suit-automatically-extinguishes = Костюм { CASE($a1, "gen") } автоматически тушит { CASE($a2, "acc") }!
 # machine draft

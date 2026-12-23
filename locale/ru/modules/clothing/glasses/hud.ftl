@@ -20,3 +20,5 @@ looks-through-and-looks-overwhelmed-with = { CAPITALIZE(CASE($a1, "nom")) } пр
 valid-man-is-wanter-arrest-he = ВАЛИД МЭН ХОЧЕТ, ЧТОБЫ ЕГО АРЕСТОВАЛИ!!
 # BandaStation: code/modules/clothing/glasses/hud.dm
 why-is-there-a-bar-on-my = ПОЧЕМУ У МЕНЯ НАД ГОЛОВОЙ ПОЛОСА?!!
+# machine draft
+the-display-is-flickering-slightly = { $a1 } Дисплей слегка мерцает.

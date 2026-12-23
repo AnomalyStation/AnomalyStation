@@ -1,11 +1,17 @@
 # machine draft
-currently = сейчас { $a1 }!
+currently = сейчас идёт { $a1 ->
+        [unsealing] разгерметизация
+       *[sealing] герметизация
+    }!
 # machine draft
 unsealing = распечатывание
 # machine draft
 sealing = запечатывается
 # machine draft
-s-its-parts-with-a-mechanical-hiss = { CAPITALIZE(CASE($a1, "nom")) } { CASE($a2, "gen") } { $a3 } свои части с механическим шипением.
+s-its-parts-with-a-mechanical-hiss = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } с механическим шипением { $a3 ->
+        [deploys] развёртывает
+       *[retracts] втягивает
+    } свои части.
 # machine draft
 deploys = развёртывает
 # machine draft
@@ -17,9 +23,15 @@ you-hear-a-mechanical-hiss = Вы слышите механическое шип
 # machine draft
 already-deployed = уже развёрнуто!
 # machine draft
-s-deploy-with-a-mechanical-hiss = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } раскрывается с механическим шипением.
+s-deploy-with-a-mechanical-hiss = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } раскрыва{ $a3 ->
+        [s] ется
+       *[other] ются
+    } с механическим шипением.
 # machine draft
-deploy-with-a-mechanical-hiss = { CAPITALIZE(CASE($a1, "nom")) } разворачивается с механическим шипением.
+deploy-with-a-mechanical-hiss = { CAPITALIZE(CASE($a1, "nom")) } разворачива{ $a2 ->
+        [s] ется
+       *[other] ются
+    } с механическим шипением.
 # machine draft
 cant-seal-retracting = не удаётся запечатать, втягивается!
 # machine draft
@@ -29,14 +41,15 @@ already-retracted = уже втянуто!
 # machine draft
 cant-unseal = нельзя распечатать!
 # machine draft
-s-retract-back-into-with-a-mechanical = { CAPITALIZE(CASE($a1, "nom")) } { CASE($a2, "gen") } втягивается обратно в { CASE($a3, "acc") } с механическим шипением.
+s-retract-back-into-with-a-mechanical = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } втягива{ $a3 ->
+        [s] ется
+       *[other] ются
+    } обратно в { CASE($a4, "acc") } с механическим шипением.
 # machine draft
-retract-back-into-with-a-mechanical-hiss = { CAPITALIZE(CASE($a1, "nom")) } втягива{ GENDER($a1) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } обратно в { CASE($a2, "acc") } с механическим шипением.
+retract-back-into-with-a-mechanical-hiss = { CAPITALIZE(CASE($a1, "nom")) } втягива{ $a2 ->
+        [s] ется
+       *[other] ются
+    } обратно в { CASE($a3, "acc") } с механическим шипением.
 # machine draft
 not-equipped = не экипировано!
 # machine draft
@@ -46,13 +59,13 @@ no-power-source = нет источника питания!
 # machine draft
 panel-open = панель открыта!
 # machine draft
-already = уже { $a1 }!
+already = уже идёт { $a1 }!
 # machine draft
 shutting-down = выключение
 # machine draft
 starting-up = запуск
 # machine draft
-modsuit = МОД-костюм { $a1 }.
+modsuit = МОД-костюм: { $a1 }.
 # machine draft
 control-unit-offline-module-capability-r = Блок управления отключён. Возможность модуля удалена.
 # machine draft
@@ -66,8 +79,8 @@ shut-down-parts-unsealed-goodbye = выключено. Части разгерм
 # machine draft
 systems-2 = <b>СИСТЕМЫ { $a1 }: "{ $a2 }"</b>
 # machine draft
-activated-welcome = АКТИВИРОВАНО. ДОБРО ПОЖАЛОВАТЬ
+activated-welcome = АКТИВИРОВАНЫ. ДОБРО ПОЖАЛОВАТЬ
 # machine draft
-deactivated-goodbye = ДЕАКТИВИРОВАН. ПРОЩАЙТЕ
+deactivated-goodbye = ДЕАКТИВИРОВАНЫ. ПРОЩАЙТЕ
 # machine draft
 text = { $a1 } { $a2 }.

@@ -17,9 +17,10 @@ explodes = { CAPITALIZE(CASE($a1, "nom")) } взрывается!
 # machine draft
 you-use-it-now-has-charge-remaining = Вы используете { CASE($a1, "acc") }. Осталось { $a2 } { $a2 ->
         [one] заряд
-       *[few] заряда
+        [few] заряда
         [many] зарядов
-    }{ $a3 }.
+       *[other] заряда
+    }.
 # machine draft
 it-has-charges-remaining = Осталось зарядов: { $a1 }.
 # machine draft

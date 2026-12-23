@@ -27,7 +27,7 @@ finishes-processing = { CAPITALIZE(CASE($a1, "nom")) } заканчивает о
 # machine draft
 crawls-free-of-the-processor = { CAPITALIZE(CASE($a1, "nom")) } выползает из процессора!
 # machine draft
-sucked-into = { $a1 } { $a2 } засасывает в { CASE($a3, "acc") }.
+sucked-into = В { CASE($a3, "acc") } засасывает: { $a1 }.
 # BandaStation: code/modules/language/common.dm
 are = ар
 # BandaStation: code/modules/language/calcic.dm

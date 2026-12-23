@@ -111,8 +111,8 @@ public partial class obj_item_organ_liver_dwarf : obj_item_organ_liver
 
     public obj_item_organ_liver_dwarf()
     {
-        name = "dwarven liver";
-        desc = "A heavy, dark liver, tough as old leather. It has seen a great deal of ale.";
+        name = I18n.T(Tx.dwarven_liver);
+        desc = I18n.T(Tx.a_heavy_dark_liver_tough_as_old);
         maxHealth = 2 * STANDARD_ORGAN_THRESHOLD;
     }
 

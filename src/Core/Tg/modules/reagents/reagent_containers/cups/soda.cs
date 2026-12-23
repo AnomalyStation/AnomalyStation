@@ -424,7 +424,7 @@ public partial class obj_item_reagent_containers_cup_soda_cans_lemon_lime : obj_
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = "lemon-lime soda";
+        name = I18n.T(Tx.lemon_lime_soda);
         return dot;
     }
 }
@@ -442,15 +442,15 @@ public partial class obj_item_reagent_containers_cup_soda_cans_beer_rice : obj_i
         {
             case "Ebisu Super Dry":
                 icon_state = "ebisu";
-                desc = "Mars' favourite rice beer brand, 200 years running.";
+                desc = I18n.T(Tx.mars_favourite_rice_beer_brand_200_years);
                 break;
             case "Shimauma Ichiban":
                 icon_state = "shimauma";
-                desc = "Mars' most middling rice beer brand. Not as popular as Ebisu, but it's comfortable in second place.";
+                desc = I18n.T(Tx.mars_most_middling_rice_beer_brand_not);
                 break;
             case "Moonlabor Malt's":
                 icon_state = "moonlabor";
-                desc = "Mars' underdog rice beer brand. Popular amongst the Yakuza, for reasons unknown.";
+                desc = I18n.T(Tx.mars_underdog_rice_beer_brand_popular_am);
                 break;
         }
         return dot;

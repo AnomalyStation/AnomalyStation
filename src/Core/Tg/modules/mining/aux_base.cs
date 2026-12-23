@@ -35,8 +35,8 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
     // tg: code/modules/mining/aux_base.dm:15  (the generated constructor, kept here: the hand-declared var above puts the class in hand mode)
     public obj_machinery_computer_auxiliary_base()
     {
-        name = "auxiliary base management console";
-        desc = "Allows a deployable expedition base to be dropped from the station to a designated mining location. It can also interface with the mining shuttle at the landing site if a mobile beacon is also deployed.";
+        name = I18n.T(Tx.auxiliary_base_management_console);
+        desc = I18n.T(Tx.allows_a_deployable_expedition_base_to_b);
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "pod_off";
         icon_keyboard = null;
@@ -335,7 +335,7 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
         var landing_zone = Dm.@new<obj_docking_port_stationary>(T);
         landing_zone.shuttle_id = Dm.text("colony_drop([])", REF(this));
         landing_zone.port_destinations = Dm.text("colony_drop([])", REF(this));
-        landing_zone.name = Dm.text("Landing Zone ([], [])", T.x, T.y);
+        landing_zone.name = I18n.Kept(Tx.landing_zone, T.x, T.y);
         landing_zone.dwidth = base_dock.dwidth;
         landing_zone.dheight = base_dock.dheight;
         landing_zone.width = base_dock.width;
@@ -488,7 +488,7 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
                 Mport = Dm.@new<obj_docking_port_stationary>(landing_spot);
                 Mport.shuttle_id = "landing_zone_dock";
                 Mport.port_destinations = "landing_zone_dock";
-                Mport.name = "auxiliary base landing site";
+                Mport.name = I18n.T(Tx.auxiliary_base_landing_site);
                 Mport.dwidth = SM.dwidth;
                 Mport.dheight = SM.dheight;
                 Mport.width = SM.width;

@@ -7,12 +7,7 @@ coin-inserted = монета вставлена
 # BandaStation: code/game/machinery/slotmachine.dm
 holochips-only = принимаются только голочипы!
 # machine draft
-inserted = { $a1 } { $a2 } вставлен{ GENDER($a2) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    }
+inserted = Внесено: { $a1 } кр.
 # BandaStation: code/game/machinery/slotmachine.dm
 coins-only = принимаются только монеты!
 # machine draft
@@ -28,7 +23,7 @@ slot-customization = Настройка слота
 # machine draft
 slot-machine = Игровой автомат
 # machine draft
-owned-by-draws-directly-from-account = Принадлежит { CASE($a1, "dat") }, списывает напрямую со счёта { CASE($a2, "gen") }.
+owned-by-draws-directly-from-account = Принадлежит { CASE($a1, "dat") }, списывает деньги прямо со счёта владельца.
 # machine draft
 you-link-the-slot-machine-to-s = Вы привязываете игровой автомат к счёту { CASE($a1, "gen") }.
 # BandaStation: code/game/machinery/slotmachine.dm

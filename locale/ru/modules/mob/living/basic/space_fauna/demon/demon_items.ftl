@@ -1,10 +1,9 @@
 # machine draft
-raises-to-mouth-and-tears-into-it = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } ко рту и вгрызается в { GENDER($a2) ->
-       *[male] него
+raises-to-mouth-and-tears-into-it = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } ко рту и вгрызается зубами в { GENDER($a2) ->
         [female] неё
-        [neuter] него
         [plural] них
-    } { $a3 } зубами!
+       *[other] него
+    }!
 # machine draft
 an-unnatural-hunger-consumes-you-you-rai = Вас снедает неестественный голод. Вы подносите { CASE($a1, "acc") } ко рту и пожираете!
 # machine draft

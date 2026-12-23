@@ -7,7 +7,7 @@ it-contains = Содержит { CASE($a1, "acc") }.
 # machine draft
 it-has-a-beaker-inside-it = Внутри есть мензурка.
 # machine draft
-alt-click-to-eject = Alt-клик, чтобы извлечь { CASE($a1, "acc") }.
+alt-click-to-eject = Alt-клик — извлечь ёмкость: { $a1 }.
 # machine draft
 the-beaker = мензурка
 # machine draft

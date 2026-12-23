@@ -103,7 +103,7 @@ public partial class obj_item_ammo_casing : obj_item
     // tg: code/modules/projectiles/ammunition/_ammunition.dm:116
     public override object update_desc(float? updates = null)
     {
-        desc = Dm.text("[][]", Dm.initial(this, (obj_item_ammo_casing p) => p.desc), loaded_projectile != null ? null : " This one is spent.");
+        desc = I18n.Kept(Tx.text, Dm.initial(this, (obj_item_ammo_casing p) => p.desc), loaded_projectile != null ? null : " This one is spent.");
         return base.update_desc(updates);
     }
 

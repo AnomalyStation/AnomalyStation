@@ -1,15 +1,38 @@
 # machine draft
-seizing-up-about-to-collapse-in-fear = { $a1 } { $a2 } цепенеет, вот-вот рухнув от страха!
+seizing-up-about-to-collapse-in-fear = { WORD($a1) } цепене{ GENDER($a1) ->
+        [plural] ют
+       *[other] ет
+    }, вот-вот рухнув от страха!
 # machine draft
-trembling-and-shaking-barely-standing-up = { CAPITALIZE(CASE($a1, "nom")) } дрожит и трясётся, едва держась на ногах!
+trembling-and-shaking-barely-standing-up = { WORD($a1) } дрож{ GENDER($a1) ->
+        [plural] ат
+       *[other] ит
+    } и тряс{ GENDER($a1) ->
+        [plural] утся
+       *[other] ётся
+    }, едва держась на ногах!
 # machine draft
 is-visibly-trembling-and-twitching-clear = { CAPITALIZE(CASE($a1, "nom")) } заметно дрожит и дёргается. { CAPITALIZE(CASE($a2, "nom")) } явно в бедственном положении!
 # machine draft
-looks-very-worried-about-something-alrig = { CAPITALIZE(CASE($a1, "nom")) } выглядит очень встревоженным. { $a2 } { $a3 } в порядке?
+looks-very-worried-about-something-alrig = { CAPITALIZE(CASE($a1, "nom")) } выглядит очень встревоженн{ GENDER($a1) ->
+        [female] ой
+        [neuter] ым
+        [plural] ыми
+       *[other] ым
+    }. Всё ли в порядке?
 # machine draft
-looks-rather-anxious-could-probably-use = { CAPITALIZE(CASE($a1, "nom")) } выглядит довольно встревоженным. { CAPITALIZE(CASE($a2, "nom")) }, наверное, не помешали бы объятия...
+looks-rather-anxious-could-probably-use = { CAPITALIZE(CASE($a1, "nom")) } выглядит довольно встревоженн{ GENDER($a1) ->
+        [female] ой
+        [neuter] ым
+        [plural] ыми
+       *[other] ым
+    }. { CAPITALIZE(CASE($a2, "dat")) }, наверное, не помешали бы объятия...
 # machine draft
-recoils-in-fear-as-waves-arms-and = { CAPITALIZE(CASE($a1, "nom")) } в страхе отшатывается, пока { CAPITALIZE(CASE($a2, "nom")) } машет { $a3 } руками и визжит на { CASE($a4, "acc") }!
+recoils-in-fear-as-waves-arms-and = { CAPITALIZE(CASE($a1, "nom")) } в страхе отшатывается, пока { CASE($a2, "nom") } машет руками и визжит на { GENDER($a4) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }!
 # machine draft
 the-shadows-lash-out-at-you-and = Тени набрасываются на вас, и вы падаете на землю от страха!
 # machine draft

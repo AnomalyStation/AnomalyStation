@@ -43,8 +43,8 @@ public partial class obj_item_modular_computer : obj_item
     // tg: code/modules/modular_computers/computers/item/computer.dm:4  (the type's own vars, kept with the Hand mode)
     public obj_item_modular_computer()
     {
-        name = "modular microcomputer";
-        desc = "A small portable microcomputer.";
+        name = I18n.T(Tx.modular_microcomputer);
+        desc = I18n.T(Tx.a_small_portable_microcomputer);
         icon = Dm.resource("icons/obj/machines/computer.dmi");
         icon_state = "laptop";
         light_on = 0;
@@ -1073,7 +1073,7 @@ public partial class obj_item_modular_computer : obj_item
             name = Dm.initial(this, (obj_item_modular_computer p) => p.name);
             return;
         }
-        name = Dm.text("[] ([])", saved_identification, saved_job);
+        name = I18n.Kept(Tx.text, saved_identification, saved_job);
     }
 
     // tg: code/modules/modular_computers/computers/item/computer.dm:879

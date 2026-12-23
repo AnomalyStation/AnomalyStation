@@ -26,7 +26,7 @@ public partial class obj_item_grenade_smokebomb : obj_item_grenade
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc = I18n.T(Tx.the_word_is_scribbled_on_it_in, pick(bruh_moment));
+        desc = I18n.Kept(Tx.the_word_is_scribbled_on_it_in, pick(bruh_moment));
         return dot;
     }
 

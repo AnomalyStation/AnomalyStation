@@ -3,7 +3,7 @@ wait-a-second-you-just-looked-at = Погодите... вы только что 
 # machine draft
 wait-a-second-was-that-a = Погодите-ка... это была...
 # machine draft
-shamefully-bops-self-with = { CAPITALIZE(CASE($a1, "nom")) } стыдливо стукает себя { CASE($a3, "ins") } { $a4 }.
+shamefully-bops-self-with = { CAPITALIZE(CASE($a1, "nom")) } стыдливо стукает себя { CASE($a4, "ins") }.
 # machine draft
 you-shamefully-bop-yourself-with-your = Вы со стыдом бьёте себя своим { CASE($a1, "ins") }.
 # machine draft
@@ -11,35 +11,45 @@ you-hear-a-dull-thud = Вы слышите глухой удар!
 # machine draft
 nevermind-mustve-been-your-imagination = Неважно... должно быть, вам показалось...
 # machine draft
-phew-you-moved-away-before-noticed-you = Фух... вы отошли раньше, чем { CAPITALIZE(CASE($a1, "nom")) } заметил, что вы видели { $a2 } { $a3 }...
+phew-you-moved-away-before-noticed-you = Фух... вы отошли раньше, чем { CASE($a1, "nom") } заметил{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] и
+       *[male] {""}
+    }, что вы видели { WORD($a2) } { CASE($a3, "acc") }...
 # machine draft
-bops-with-much-harder-than-intended-send = { CAPITALIZE(CASE($a1, "nom")) } шлёпает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") } { $a4 } гораздо сильнее, чем планировал, отправляя { CASE($a5, "acc") } в полёт!
+bops-with-much-harder-than-intended-send = { CAPITALIZE(CASE($a1, "nom")) } шлёпает { CASE($a2, "acc") } { CASE($a4, "ins") } гораздо сильнее, чем планировал{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] и
+       *[male] {""}
+    }, отправляя { CASE($a5, "acc") } в полёт!
 # machine draft
-you-bop-with-your-much-harder-than = Вы шлёпаете { CASE($a1, "acc") } своим { CASE($a2, "ins") } гораздо сильнее, чем планировали, отправляя { CASE($a3, "acc") } в полёт!
+you-bop-with-your-much-harder-than = Вы шлёпаете { CASE($a1, "acc") } { CASE($a2, "ins") } гораздо сильнее, чем планировали, отправляя { CASE($a3, "acc") } в полёт!
 # BandaStation: code/datums/elements/high_fiver.dm
 you-hear-a-sickening-sound-of-flesh = Вы слышите противный звук удара плоти о плоть!
 # machine draft
-bops-you-incredibly-hard-with-sending-yo = { CAPITALIZE(CASE($a1, "nom")) } невероятно сильно бьёт вас { CASE($a2, "ins") } { CASE($a3, "ins") }, отправляя вас в полёт!
+bops-you-incredibly-hard-with-sending-yo = { CAPITALIZE(CASE($a1, "nom")) } невероятно сильно бьёт вас { CASE($a3, "ins") }, отправляя вас в полёт!
 # machine draft
-bops-with = { CAPITALIZE(CASE($a1, "nom")) } стукает { CASE($a2, "acc") } с помощью { CASE($a3, "gen") } { $a4 }!
+bops-with = { CAPITALIZE(CASE($a1, "nom")) } стукает { CASE($a2, "acc") } { CASE($a4, "ins") }!
 # machine draft
 you-bop-with-your = Вы бьёте { CASE($a1, "acc") } своим { CASE($a2, "ins") }!
 # machine draft
-bops-you-with = { CAPITALIZE(CASE($a1, "nom")) } бьёт вас { CASE($a2, "ins") } { CASE($a3, "ins") }!
+bops-you-with = { CAPITALIZE(CASE($a1, "nom")) } бьёт вас { CASE($a3, "ins") }!
 # machine draft
 you-dont-think-you-can-give-this = Вам кажется, что вы не можете дать этому подзатыльник!
 # machine draft
-you-cant-noogie-no-skin-on-head = Вы не можете дать подзатыльник { CASE($a1, "dat") }, { $a2 } { $a3 } нет кожи на голове!
+you-cant-noogie-no-skin-on-head = Вы не можете натереть макушку { CASE($a1, "dat") }: на голове нет кожи!
 # machine draft
-on-sensitive-antennae = на { CASE($a1, "pre") } чувствительных антеннах
+on-sensitive-antennae = {" "}по чувствительным антеннам
 # machine draft
 on-your-highly-sensitive-antennae = на ваших очень чувствительных антеннах
 # machine draft
-begins-giving-a = { CAPITALIZE(CASE($a1, "nom")) } начинает давать { CASE($a2, "dat") } { CASE($a3, "acc") }!
+begins-giving-a = { CAPITALIZE(CASE($a1, "nom")) } начинает натирать кулаком голову { CASE($a2, "gen") }!
 # machine draft
-you-start-giving-a = Вы начинаете давать { CASE($a1, "dat") } { CASE($a2, "acc") }!
+you-start-giving-a = Вы начинаете натирать кулаком голову { CASE($a1, "gen") }!
 # machine draft
-starts-giving-you-a = { CAPITALIZE(CASE($a1, "nom")) } начинает давать вам { CASE($a2, "acc") }!
+starts-giving-you-a = { CAPITALIZE(CASE($a1, "nom")) } начинает натирать вам голову кулаком!
 # machine draft
 you-fail-to-give-a-noogie = Вам не удаётся потереть кулаком голову { CASE($a1, "dat") }!
 # machine draft
@@ -62,12 +72,7 @@ continues-giving-you-a-noogie = { CAPITALIZE(CASE($a1, "nom")) } продолж�
 # machine draft
 you-hear-someone-get-the-everloving-shit = Вы слышите, как кого-то отвесили так, что мало не покажется!
 # machine draft
-you-see-scoff-and-pull-back-arm = Вы видите, как { $a1 } усмехается и отводит { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } руку, а затем внезапно оказываетесь на земле с жутким звоном в ушах!
+you-see-scoff-and-pull-back-arm = Вы видите, как { CASE($a1, "nom") } усмехается и отводит руку, а затем внезапно оказываетесь на земле с жутким звоном в ушах!
 # machine draft
 facepalms = { CAPITALIZE(CASE($a1, "nom")) } бьёт себя ладонью по лицу!
 # machine draft
@@ -91,21 +96,20 @@ slaps = { CAPITALIZE(CASE($a1, "nom")) } шлёпает { CASE($a2, "acc") }!
 # machine draft
 you-slap = Вы шлёпаете { CASE($a1, "acc") }!
 # machine draft
-slaps-hand-on = { CAPITALIZE(CASE($a1, "nom")) } хлопает рукой по { CASE($a2, "dat") }.
+slaps-hand-on = { CAPITALIZE(CASE($a1, "nom")) } хлопает ладонью по { CASE($a3, "dat") }.
 # machine draft
 you-slap-your-hand-on = Вы хлопаете рукой по { CASE($a1, "dat") }.
 # machine draft
-slams-fist-down-on = { CAPITALIZE(CASE($a1, "nom")) } бьёт кулаком { CASE($a2, "gen") } по { CASE($a3, "dat") }!
+slams-fist-down-on = { CAPITALIZE(CASE($a1, "nom")) } бьёт кулаком по { CASE($a3, "dat") }!
 # machine draft
 you-slam-your-fist-down-on = Вы бьёте кулаком по { CASE($a1, "dat") }!
 # machine draft
 you-cant-act-gentlemanly-when-youre-lyin = Вы не можете вести себя по-джентльменски, лёжа на полу!
 # machine draft
-offers-hand-to-looking-to-help-them = { CAPITALIZE(CASE($a1, "nom")) } протягивает { CASE($a2, "acc") } руку { CASE($a3, "dat") }, собираясь помочь { GENDER($a3) ->
-       *[male] ему
+offers-hand-to-looking-to-help-them = { CAPITALIZE(CASE($a1, "nom")) } протягивает руку { CASE($a3, "dat") }, собираясь помочь { GENDER($a3) ->
         [female] ей
-        [neuter] ему
         [plural] им
+       *[male] ему
     } встать!
 # machine draft
 you-offer-your-hand-to-try-to = Вы протягиваете { CASE($a1, "dat") } руку, пытаясь помочь подняться!
@@ -120,7 +124,11 @@ you-help-up = Вы помогаете { CASE($a1, "dat") } встать!
 # machine draft
 you-hear-someone-helping-someone-else-up = Вы слышите, как кто-то помогает кому-то подняться!
 # machine draft
-you-take-s-hand-letting-help-your = Вы берёте { CASE($a1, "acc") } за руку, позволяя { CASE($a2, "dat") } помочь вам подняться! Как мило с их стороны!
+you-take-s-hand-letting-help-your = Вы берёте { CASE($a1, "acc") } за руку, позволяя { CASE($a2, "dat") } помочь вам подняться! Как мило с { GENDER($a1) ->
+        [female] её
+        [plural] их
+       *[male] его
+    } стороны!
 # machine draft
 takes-your-hand-allowing-you-to-pull = { CAPITALIZE(CASE($a1, "nom")) } берёт вас за руку, позволяя вам тянуть { CASE($a2, "acc") } за собой.
 # machine draft
@@ -152,13 +160,13 @@ stole-your = { CAPITALIZE(CASE($a1, "nom")) } украл{ GENDER($a1) ->
 # BandaStation: code/game/objects/items/hand_items.dm
 you-blow-at = Вы отправляете { CASE($a1, "acc") } { CASE($a2, "dat") }!
 # machine draft
-leans-in-slightly-offering-a-kiss = { CAPITALIZE(CASE($a1, "nom")) } слегка наклоняется, предлагая поцелуй{ $a2 }!
+leans-in-slightly-offering-a-kiss = { CAPITALIZE(CASE($a1, "nom")) } слегка наклоняется, предлагая поцелуй!
 # machine draft
-you-lean-in-slightly-indicating-youd-lik = Вы слегка наклоняетесь, показывая, что хотите предложить поцелуй{ $a1 }!
+you-lean-in-slightly-indicating-youd-lik = Вы слегка наклоняетесь, показывая, что хотите предложить поцелуй!
 # machine draft
-you-give = Вы даёте { CASE($a1, "dat") } { CASE($a2, "acc") }{ $a3 }!
+you-give = Вы дарите { CASE($a1, "dat") } { CASE($a2, "acc") }!
 # machine draft
-gives-you = { CAPITALIZE(CASE($a1, "nom")) } даёт вам { CASE($a2, "acc") }{ $a3 }!
+gives-you = { CAPITALIZE(CASE($a1, "nom")) } дарит вам { CASE($a2, "acc") }!
 # BandaStation: code/game/objects/items/hand_items.dm
 is-hit-by = { CAPITALIZE(CASE($a2, "nom")) } попадает по { CASE($a1, "dat") }.
 # BandaStation: code/game/objects/items/hand_items.dm
@@ -172,7 +180,7 @@ stammers-softly-for-a-moment-before-chok = тихо запинается на м
 # machine draft
 you-feel-your-tongue-disappear-down-your = Вы чувствуете, как язык проваливается в горло, пока вы пытаетесь вспомнить, как говорить!
 # machine draft
-locks-up-with-a-stunned-look-on = замирает с ошеломлённым выражением на { $a1 } лице, уставившись на { CASE($a2, "acc") }!
+locks-up-with-a-stunned-look-on = замирает с ошеломлённым лицом, уставившись на { CASE($a2, "acc") }!
 # machine draft
 the-ceiling = потолок
 # machine draft
@@ -180,12 +188,7 @@ your-brain-completely-fails-to-process-w = Ваш мозг совершенно 
 # machine draft
 whoa = Ого! { $a1 }
 # machine draft
-has-a-funny-look-on-face = У { CASE($a1, "gen") } забавное выражение на { GENDER($a1) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } лице.
+has-a-funny-look-on-face = У { CASE($a1, "gen") } забавное выражение лица.
 # machine draft
 wow-that-is-a-strong-after-taste = Ух ты, какой сильный привкус чеснока!
 # machine draft

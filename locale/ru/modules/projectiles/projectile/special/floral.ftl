@@ -3,7 +3,7 @@ the-radiation-beam-dissipates-harmlessly = Луч радиации безвре�
 # machine draft
 the-radiation-beam-singes-you = Луч радиации опаляет вас!
 # machine draft
-writhes-in-pain-as-vacuoles-boil = { CAPITALIZE(CASE($a1, "nom")) } корчится от боли, пока кипят вакуоли { CASE($a2, "gen") }.
+writhes-in-pain-as-vacuoles-boil = { CAPITALIZE(CASE($a1, "nom")) } корчится от боли — { WORD($a2) } вакуоли кипят.
 # machine draft
 you-writhe-in-pain-as-your-vacuoles = Вы корчитесь от боли, пока ваши вакуоли кипят!
 # machine draft

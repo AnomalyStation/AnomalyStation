@@ -104,8 +104,8 @@ public partial class obj_item_food_plumphelmetbiscuit : obj_item_food
         bool fey = prob(10);
         if (fey)
         {
-            name = "exceptional plump helmet biscuit";
-            desc = "Microwave is taken by a fey mood! It has cooked an exceptional plump helmet biscuit!";
+            name = I18n.T(Tx.exceptional_plump_helmet_biscuit);
+            desc = I18n.T(Tx.microwave_is_taken_by_a_fey_mood);
             food_reagents = Dm.list(
                 Dm.kv(typeof(datum_reagent_medicine_omnizine), 5),
                 Dm.kv(typeof(datum_reagent_consumable_nutriment), 1),
@@ -146,7 +146,7 @@ public partial class obj_item_food_cookie_sugar : obj_item_food_cookie
         if (Dm.truthy(seasonal_changes) && Dm.truthy(check_holidays(FESTIVE_SEASON)))
         {
             object shape = pick("tree", "bear", "santa", "stocking", "present", "cane");
-            desc = I18n.T(Tx.a_sugar_cookie_in_the_shape_of, shape);
+            desc = I18n.Kept(Tx.a_sugar_cookie_in_the_shape_of, shape);
             icon_state = Dm.text("sugarcookie_[]", shape);
         }
         return dot;

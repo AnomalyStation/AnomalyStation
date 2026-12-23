@@ -21,106 +21,105 @@ you-dont-want-to-harm = Вы не хотите причинить вред { CAS
 # machine draft
 cant-attack = нельзя атаковать!
 # machine draft
-s-misses = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } промахивается по { CASE($a3, "dat") }!
+s-misses = { CAPITALIZE(CASE($a1, "nom")) } промахивается по { CASE($a3, "dat") }!
 # machine draft
-you-avoid-s = Вы уклоняетесь от { CASE($a2, "gen") } { CASE($a1, "gen") }!
+you-avoid-s = Вы уклоняетесь от удара { CASE($a1, "gen") }!
 # BandaStation: code/datums/martial/cqc.dm
 you-hear-a-swoosh = Вы слышите свист!
 # machine draft
-your-misses = Ваш { $a1 } промахивается по { CASE($a2, "dat") }!
+your-misses = Вы промахиваетесь по { CASE($a2, "dat") }!
 # machine draft
-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас!
+you = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } вас!
 # BandaStation: code/datums/elements/high_fiver.dm
 you-hear-a-sickening-sound-of-flesh = Вы слышите противный звук удара плоти о плоть!
-# BandaStation: code/datums/martial/cqc.dm
-you-2 = Вы { $a1 } { $a2 }!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-s-briefly-winds = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } и выдувает воздух из { CASE($a3, "gen") }!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-you-are-briefly-winded-by-s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } и выдувает воздух из вас!
+# machine draft
+you-2 = Вы { WORD($a1) } { CASE($a2, "acc") }!
+# machine draft
+s-briefly-winds = { CAPITALIZE(CASE($a1, "nom")) } ударом ненадолго выбивает дух из { CASE($a3, "gen") }!
+# machine draft
+you-are-briefly-winded-by-s = { CAPITALIZE(CASE($a1, "nom")) } ударом ненадолго выбивает из вас дух!
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 you-hear-a-thud = Вы слышите стук!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-your-briefly-winds = Вы { $a1 }е и выдуваете воздух из { CASE($a2, "gen") }!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-s-hits-so-hard-their-eyes-water = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 } так сильно, что аж { GENDER($a3) ->
-       *[male] его
+# machine draft
+your-briefly-winds = Вы ненадолго выбиваете дух из { CASE($a2, "gen") }!
+# machine draft
+s-hits-so-hard-their-eyes-water = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a3, "acc") } так сильно, что у { GENDER($a3) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } слезятся глаза! Ауч!
+# machine draft
+you-are-hit-viciously-by-s-and = { CAPITALIZE(CASE($a1, "nom")) } так яростно бьёт вас, что у вас слезятся глаза!
+# machine draft
+your-causes-to-tear-up = Вы бьёте { CASE($a2, "acc") } так, что у { GENDER($a2) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } наворачиваются слёзы!
+# machine draft
+s-hits-so-hard-they-are-sent = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a3, "acc") } так сильно, что { GENDER($a3) ->
+        [female] она
+        [neuter] оно
+        [plural] они
+       *[other] он
+    } шата{ GENDER($a3) ->
+        [plural] ются
+       *[other] ется
+    } от боли! Чёрт!
+# machine draft
+you-are-hit-viciously-by-s-and-2 = { CAPITALIZE(CASE($a1, "nom")) } яростно бьёт вас, и всё вокруг расплывается!
+# machine draft
+your-causes-to-go-stumbling-about-in = От вашего удара { CASE($a2, "nom") } бред{ GENDER($a2) ->
+        [plural] ут
+       *[other] ёт
+    }, спотыкаясь, в полном замешательстве!
+# machine draft
+s-hits-so-hard-they-are-sent-2 = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a3, "acc") } так сильно, что { GENDER($a3) ->
+        [female] она
+        [neuter] оно
+        [plural] они
+       *[other] он
+    } шата{ GENDER($a3) ->
+        [plural] ются
+       *[other] ется
+    }, ничего не видя от боли! Проклятье!
+# machine draft
+you-are-hit-viciously-by-s-and-3 = { CAPITALIZE(CASE($a1, "nom")) } яростно бьёт вас, и всё вокруг расплывается в слепящей мути!
+# machine draft
+your-causes-to-go-stumbling-about-in-2 = От вашего удара { CASE($a2, "nom") } бред{ GENDER($a2) ->
+        [plural] ут
+       *[other] ёт
+    }, спотыкаясь вслепую, в полном замешательстве!
+# machine draft
+s-hits-so-hard-you-knock-them = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a3, "acc") } так сильно, что сбивает { GENDER($a3) ->
         [female] её
-        [neuter] их
         [plural] их
-    } глаза заслезились! Ауч!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-you-are-hit-viciously-by-s-and = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас так сильно, что аж ваши глаза заслезились!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-your-causes-to-tear-up = Вы { $a1 }е и заставляете прослезиться { $a2 }!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-s-hits-so-hard-they-are-sent = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 } так сильно, что { GENDER($a3) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } начинает корчиться от боли! Вау!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-you-are-hit-viciously-by-s-and-2 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас, и всё вокруг размазывается!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-your-causes-to-go-stumbling-about-in = Вы { $a1 }е { CASE($a2, "acc") }, и { GENDER($a2) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } начинает растерянно спотыкаться!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-s-hits-so-hard-they-are-sent-2 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 } так сильно, что { GENDER($a3) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } начинает слепо корчиться от боли! Емаё!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-you-are-hit-viciously-by-s-and-3 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас, и всё вокруг размазывается в слепой дымке!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-your-causes-to-go-stumbling-about-in-2 = Вы { $a1 }е { CASE($a2, "acc") }, и { GENDER($a2) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } начинает слепо и растерянно спотыкаться!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-s-hits-so-hard-you-knock-them = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 } так сильно, что отправляет { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] их
-        [plural] их
-    } в полёт! Вот это да!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-you-are-hit-viciously-by-s-and-4 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас и отправляет вас в полёт!
+       *[other] его
+    } с ног! Охренеть!
+# machine draft
+you-are-hit-viciously-by-s-and-4 = { CAPITALIZE(CASE($a1, "nom")) } яростно бьёт вас, и вы летите кувырком!
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 you-hear-a-sickening-thud = Вы слышите противный стук!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-your-lands-and-you-send-sailing-off = Вы { $a1 }е { CASE($a2, "acc") } и отправляете { GENDER($a2) ->
-       *[male] его
+# machine draft
+your-lands-and-you-send-sailing-off = Ваш удар достигает цели, и { CASE($a2, "nom") } лет{ GENDER($a2) ->
+        [plural] ят
+       *[other] ит
+    } с ног!
+# machine draft
+s-hits-so-hard-you-hit-them = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a3, "acc") } так сильно, что с громким хрустом сбивает { GENDER($a3) ->
         [female] её
-        [neuter] их
         [plural] их
-    } в полёт!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-s-hits-so-hard-you-hit-them = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { $a3 } так сильно, что отправляет { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] их
-        [plural] их
-    } в полёт с громким хрустом! Чёрт побери!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-you-are-hit-viciously-by-s-and-5 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас, и вы резко начинаете чувствовать невероятную боль, пока вас отправляют в полёт!
+       *[other] его
+    } с ног! Чёрт побери!
+# machine draft
+you-are-hit-viciously-by-s-and-5 = { CAPITALIZE(CASE($a1, "nom")) } яростно бьёт вас, и, летя кувырком, вы чувствуете невыносимую боль!
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 you-hear-a-sickening-crack-and-a = Вы слышите противный хруст и последующий стук!
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-your-lands-and-is-sent-crashing-to = Вы { $a1 }е { CASE($a2, "acc") } и отправляете { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] их
-        [plural] их
-    } в полёт с хрустом! Боже мой!
+# machine draft
+your-lands-and-is-sent-crashing-to = Ваш удар достигает цели, и { CASE($a2, "nom") } с чудовищной силой рух{ GENDER($a2) ->
+        [plural] ают
+       *[other] ает
+    } на пол! Боже мой!
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 attempts-to-touch = { CAPITALIZE(CASE($a1, "nom")) } пытается прикоснуться к { CASE($a2, "dat") }!
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
@@ -221,14 +220,17 @@ less = более
 alcohol-weakness = Слабость к алкоголю
 # machine draft
 alcohol-tolerance = Устойчивость к алкоголю
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-livers-are-susceptable-to-alcohol-than-h = Печень { $a1 } { $a2 } устойчива к алкоголю, чем у людей, примерно на { $a3 }%.
+# machine draft
+livers-are-susceptable-to-alcohol-than-h = { $a1 }: печень { $a2 } устойчива к алкоголю, чем человеческая, примерно на { $a3 }%.
 # machine draft
 toxin-resistant-liver = Печень, устойчивая к токсинам
 # machine draft
 toxin-vulnerable-liver = Печень, уязвимая к токсинам
-# BandaStation: code/modules/mob/living/carbon/human/_species.dm
-livers-are-capable-of-rapidly-shrugging = Печень { $a1 } могут быстро избавляется от { $a2 }u токсинов, что { $a3 }, чем у людей.
+# machine draft
+livers-are-capable-of-rapidly-shrugging = { $a1 }: печень способна быстро выводить { $a2 }u токсинов — это { $a3 ->
+        [more] больше
+       *[less] меньше
+    }, чем у людей.
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
 breathing = Дышит { $a1 }
 # BandaStation: code/modules/mob/living/carbon/human/_species.dm
@@ -243,3 +245,5 @@ foreign-speaker = Иностраннцы
 may-not-speak-but-they-can-speak = { $a1 } не могут говорить на { $a2 }, но зато знают { $a3 }.
 # machine draft
 are-more-resistant-to-slashing-and-stabb = { $a1 } лучше противостоят режущим и колющим ударам, но более уязвимы к дробящим.
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!

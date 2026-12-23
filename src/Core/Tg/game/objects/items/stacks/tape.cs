@@ -88,7 +88,7 @@ public partial class obj_item_stack_medical_wrap_sticky_tape : obj_item_stack_me
 
         target.set_embed(conferred_embed);
         to_chat(user, span_notice(I18n.T(Tx.you_finish_wrapping_with, target, this)));
-        target.name = I18n.T(Tx.text, prefix, target.name);
+        target.name = I18n.Kept(Tx.text, prefix, target.name);
 
         if (target is obj_item_grenade sticky_bomb)
             sticky_bomb.sticky = TRUE;

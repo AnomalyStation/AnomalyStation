@@ -411,8 +411,8 @@ public partial class obj_structure_carving_block : obj_structure
             new_statue.set_visuals(current_target);
             Waiting.NoSleep(new_statue.set_custom_materials(custom_materials));
             // var/mutable_appearance/ma = current_target: an appearance's name
-            new_statue.name = I18n.T(Tx.statue_of, appearance_name(current_target));
-            new_statue.desc = I18n.T(Tx.a_carved_statue_depicting, appearance_name(current_target));
+            new_statue.name = I18n.Kept(Tx.statue_of, appearance_name(current_target));
+            new_statue.desc = I18n.Kept(Tx.a_carved_statue_depicting, appearance_name(current_target));
             qdel(this);
         }
     }

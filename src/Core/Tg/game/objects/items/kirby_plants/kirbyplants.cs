@@ -63,7 +63,7 @@ public partial class obj_item_kirbyplants : obj_item
         object dot = base.update_name(updates);
         if (Dm.truthy(custom_plant_name))
             return dot;
-        name = I18n.T(Tx.text, Dm.truthy(dead) ? I18n.T(Tx.dead) : null, Dm.initial(this, (atom p) => p.name));
+        name = I18n.Kept(Tx.text, Dm.truthy(dead) ? I18n.T(Tx.dead) : null, Dm.initial(this, (atom p) => p.name));
         return dot;
     }
 
@@ -183,7 +183,7 @@ public partial class obj_item_kirbyplants_random_dead : obj_item_kirbyplants_ran
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.T(Tx.a_gift_from_the_botanical_staff_presente, Dm.truthy(dead) ? I18n.T(Tx.it_doesnt_look_very_healthy) : null);
+        desc = I18n.Kept(Tx.a_gift_from_the_botanical_staff_presente, Dm.truthy(dead) ? I18n.T(Tx.it_doesnt_look_very_healthy) : null);
         return dot;
     }
 }

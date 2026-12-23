@@ -13,12 +13,10 @@ you-die = Вы умираете...
 # machine draft
 do-you-want-your-possessions-identified = Хотите, чтобы ваши вещи опознали?
 # machine draft
-but-if-anything-look-healthier-than-befo = ...но если что, { CAPITALIZE(CASE($a1, "nom")) } выгляд{ GENDER($a1) ->
-       *[male] ит
-        [female] ит
-        [neuter] ит
+but-if-anything-look-healthier-than-befo = ...но, пожалуй, { WORD($a1) } выгляд{ GENDER($a1) ->
         [plural] ят
-    } здоровее, чем раньше.
+       *[other] ит
+    } даже здоровее, чем раньше.
 # machine draft
 you-irradiate-yourself-with-pure-positiv = Вы облучаете себя чистой положительной энергией! { $a1 }
 # machine draft

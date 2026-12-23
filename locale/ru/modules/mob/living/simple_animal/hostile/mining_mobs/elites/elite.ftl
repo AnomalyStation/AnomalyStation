@@ -1,5 +1,5 @@
 # machine draft
-reaches-for-with-arm-but-nothing-happens = { CAPITALIZE(CASE($a1, "nom")) } тянется к { CASE($a2, "dat") } { CASE($a3, "ins") } рукой, но ничего не происходит.
+reaches-for-with-arm-but-nothing-happens = { CAPITALIZE(CASE($a1, "nom")) } тянется к { CASE($a2, "dat") } рукой, но ничего не происходит.
 # machine draft
 you-reach-for-with-your-arm-but = Вы тянетесь рукой к { CASE($a1, "dat") }... но ничего не происходит.
 # machine draft

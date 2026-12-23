@@ -94,7 +94,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_shotgla
         if (HAS_TRAIT(this, TRAIT_WAS_RENAMED))
             return null;
         object dot = base.update_name(updates);
-        name = Dm.text("[]shot glass", Dm.truthy(length(((datum_reagents)reagents).reagent_list)) ? "filled " : "");
+        name = I18n.Kept(Tx.shot_glass, Dm.truthy(length(((datum_reagents)reagents).reagent_list)) ? "filled " : "");
         return dot;
     }
 
@@ -105,9 +105,9 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_shotgla
             return null;
         object dot = base.update_desc(updates);
         if (Dm.truthy(length(((datum_reagents)reagents).reagent_list)))
-            desc = "The challenge is not taking as many as you can, but guessing what it is before you pass out.";
+            desc = I18n.T(Tx.the_challenge_is_not_taking_as_many);
         else
-            desc = "A shot glass - the universal symbol for bad decisions.";
+            desc = I18n.T(Tx.a_shot_glass_the_universal_symbol_for);
         return dot;
     }
 }
@@ -131,7 +131,7 @@ public partial class obj_item_reagent_containers_cup_glass_drinkingglass_filled_
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = Dm.text("[] glass of water", pick("half full", "half empty"));
+        name = I18n.Kept(Tx.glass_of_water, pick("half full", "half empty"));
         return dot;
     }
 }

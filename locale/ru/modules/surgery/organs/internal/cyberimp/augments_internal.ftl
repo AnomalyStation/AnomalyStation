@@ -27,7 +27,7 @@ something-falls-to-the-ground-from-behin = Что-то падает на зем�
 # machine draft
 you-feel-something-fall-off-from-behind = Вы чувствуете, как что-то отваливается позади вашей головы.
 # machine draft
-s-brain-falls-off-the-back-of = Мозг { CASE($a1, "gen") } вываливается из затылка { CASE($a2, "gen") }!!!
+s-brain-falls-off-the-back-of = Мозг { CASE($a1, "gen") } вываливается из затылка!!!
 # machine draft
 you-feel-like-youre-missing-something = Вам кажется, что вам чего-то не хватает.
 # machine draft

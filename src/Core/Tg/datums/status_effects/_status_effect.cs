@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects__status_effect;
 
 namespace Anomaly.Core.Tg;
 
@@ -429,8 +430,8 @@ public partial class atom_movable_screen_alert_status_effect : atom_movable_scre
     // tg: code/datums/status_effects/_status_effect.dm:272-274  the var overrides of the type block (rules 10.2)
     public atom_movable_screen_alert_status_effect()
     {
-        name = "Curse of Mundanity";
-        desc = "You don't feel any different...";
+        name = I18n.T(Tx.curse_of_mundanity);
+        desc = I18n.T(Tx.you_dont_feel_any_different);
         maptext_y = 2;
     }
 

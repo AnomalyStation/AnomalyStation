@@ -54,3 +54,23 @@ the-name-is-written-in-blood-inside = Имя { CAPITALIZE(CASE($a1, "nom")) } н
 is-offering-self-to-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } приносит себя в жертву: { $a3 }! Похоже на попытку самоубийства!
 # machine draft
 must-be-bound = нужно переплести!
+# machine draft
+punctured-bible = пробитая библия
+    .gen = пробитой библии
+    .dat = пробитой библии
+    .acc = пробитую библию
+    .ins = пробитой библией
+    .pre = пробитой библии
+    .gender = female
+# machine draft
+a-memento-of-good-luck-or-perhaps = Памятный талисман удачи или, быть может, божественное вмешательство?
+# machine draft
+insuls = изоляшки
+    .gen = изоляшек
+    .dat = изоляшкам
+    .acc = изоляшки
+    .ins = изоляшками
+    .pre = изоляшках
+    .gender = plural
+# machine draft
+a-mere-copy-of-the-true-insuls = Всего лишь копия настоящих изоляшек.

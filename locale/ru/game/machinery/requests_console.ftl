@@ -21,7 +21,7 @@ emergency-calls-to-are-on-cooldown = Экстренные вызовы в { CASE
 # machine draft
 identification-not-provided = (Идентификация не предоставлена)
 # machine draft
-called-by = (Вызвал { $a1 }, { $a2 })
+called-by = (Вызвал { $a1 }, { WORD($a2) })
 # machine draft
 last-authentication = (Последняя аутентификация: { $a1 })
 # BandaStation: modular_bandastation/translations/public/ru_verbs.toml
@@ -36,3 +36,13 @@ you-modify-the-wiring = Вы изменяете проводку.
 you-reset-the-wiring = Вы сбрасываете проводку.
 # machine draft
 you-must-open-the-maintenance-panel-firs = Сначала нужно открыть техническую панель!
+# BandaStation: modular_bandastation/translations/public/ru_names/requests_console.toml
+requests-console-2 = консоль заявок
+    .gen = консоли заявок
+    .dat = консоли заявок
+    .acc = консоль заявок
+    .ins = консолью заявок
+    .pre = консоли заявок
+    .gender = female
+# machine draft
+a-console-intended-to-send-requests-to = Консоль для отправки запросов в разные отделы станции.

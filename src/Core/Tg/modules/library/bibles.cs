@@ -75,8 +75,8 @@ public partial class obj_item_book_bible : obj_item_book
         victim.visible_message(span_warning(I18n.T(Tx.takes_in_s_place, this, bullet, victim)));
         obj_structure_fluff_paper_stack pages = Dm.@new<obj_structure_fluff_paper_stack>(get_turf(this));
         await pages.setDir(pick(GLOB.alldirs));
-        name = "punctured bible";
-        desc = "A memento of good luck, or perhaps divine intervention?";
+        name = I18n.T(Tx.punctured_bible);
+        desc = I18n.T(Tx.a_memento_of_good_luck_or_perhaps);
         icon_state = "shot";
         if (!Dm.truthy(GLOB.bible_icon_state))
             GLOB.bible_icon_state = "shot"; // New symbol of your religion if you hadn't picked one
@@ -184,8 +184,8 @@ public partial class obj_item_book_bible : obj_item_book
                 break;
             case "insuls":
                 obj_item_clothing_gloves_color_fyellow insuls = Dm.@new<obj_item_clothing_gloves_color_fyellow>();
-                insuls.name = "insuls";
-                insuls.desc = "A mere copy of the true insuls.";
+                insuls.name = I18n.T(Tx.insuls);
+                insuls.desc = I18n.T(Tx.a_mere_copy_of_the_true_insuls);
                 insuls.siemens_coefficient = 0.99999f;
                 await user.equip_to_slot(insuls, ITEM_SLOT_GLOVES);
                 break;

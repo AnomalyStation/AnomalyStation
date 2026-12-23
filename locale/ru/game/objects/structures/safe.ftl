@@ -49,7 +49,10 @@ the-lock-seems-to-be-broken = {"\u000A"}Замок, похоже, сломан.
 # machine draft
 you-cannot-open-as-its-lock-is = Вы не можете открыть { CASE($a1, "acc") }, его замок заперт!
 # machine draft
-you = Вы { $a1 } { $a2 }.
+you = Вы { $a1 ->
+        [close] закрываете
+       *[open] открываете
+    } { CASE($a2, "acc") }.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 close = перекрыть
 # BandaStation: code/game/objects/items/storage/lockbox.dm
@@ -57,6 +60,12 @@ open = открыть
 # machine draft
 the-dial-will-not-turn-as-the = Диск не поворачивается, механизм уничтожен!
 # machine draft
-text = { $a1 }!
+text = { $a1 ->
+         [Spring] Дзынь
+         [Sprang] Бзынь
+         [Sproing] Пиу-у
+         [Clunk] Лязг
+        *[Krunk] Хрясь
+    }!
 # machine draft
 the-sounds-from-are-too-fast-and = Звуки { CASE($a1, "gen") } слишком быстрые и сливаются.

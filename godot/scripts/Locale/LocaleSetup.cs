@@ -62,7 +62,7 @@ public static class LocaleSetup
         if (_translation != null)
             TranslationServer.RemoveTranslation(_translation);
         _translation = null;
-        Loc.Set(data, data == null ? null : new FluentMessages(Path.Combine(MessagesRoot, use), use, Loc.EntryOf));
+        Loc.Set(data, data == null ? null : new FluentMessages(Path.Combine(MessagesRoot, use), use, Loc.EntryOf, Loc.WordOf));
         if (data != null)
         {
             _translation = new LocaleTranslation { Locale = data.Code };

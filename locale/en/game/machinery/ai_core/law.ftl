@@ -35,3 +35,4 @@ linked-silicon = linked silicon
 rack-connection-lost-recalculating-direc = Rack connection lost. Recalculating directives...
 this-is-your-module-rack = This is <b>your</b> module rack.
 slot = Slot { $a1 }
+text-2 = \proper { $a1 } '{ $a2 }'

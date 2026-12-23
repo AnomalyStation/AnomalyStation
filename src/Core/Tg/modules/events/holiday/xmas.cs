@@ -23,7 +23,7 @@ public partial class obj_item_toy_xmas_cracker : obj_item_toy
         {
             target.visible_message(span_notice(I18n.T(Tx.and_pop_pop, user, target, this)), span_notice(I18n.T(Tx.you_pull_with_pop, this, target)), span_hear(I18n.T(Tx.you_hear_a_pop)));
             var joke_paper = Dm.@new<obj_item_paper>(user.loc);
-            joke_paper.name = I18n.T(Tx.joke, pick(I18n.T(Tx.awful), I18n.T(Tx.terrible), I18n.T(Tx.unfunny)));
+            joke_paper.name = I18n.Kept(Tx.joke, pick(I18n.T(Tx.awful), I18n.T(Tx.terrible), I18n.T(Tx.unfunny)));
             joke_paper.add_raw_text(pick(I18n.T(Tx.what_did_one_snowman_say_to_the),
                 I18n.T(Tx.why_couldnt_the_snowman_get_laid_he),
                 I18n.T(Tx.where_are_santas_helpers_educated_nowher),

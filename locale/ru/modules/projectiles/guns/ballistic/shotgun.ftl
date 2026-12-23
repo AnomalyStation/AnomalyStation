@@ -3,9 +3,10 @@ there-is-a-secondary-magazine = Есть второй магазин.
 # machine draft
 it-has-round-remaining = Осталось { $a1 } { $a1 ->
         [one] патрон
-       *[few] патрона
+        [few] патрона
         [many] патронов
-    }{ $a2 }.
+       *[other] патрона
+    }.
 # machine draft
 shoot-with-right-click-to-swap-to = Стреляйте правой кнопкой, чтобы переключиться на запасной магазин после выстрела.
 # machine draft
@@ -26,3 +27,13 @@ switched-to-tube-a = переключено на трубку А
 if-the-magazine-is-empty-will-automatica = Если магазин опустеет, { CASE($a1, "nom") } автоматически переключится на запасной магазин.
 # machine draft
 right-click-to-swap-the-magazine-to = Правый клик, чтобы переключить магазин на запасной и обратно.
+# machine draft
+hook-modified-sawn-off-shotgun = обрез дробовика с крюком
+    .gen = обреза дробовика с крюком
+    .dat = обрезу дробовика с крюком
+    .acc = обрез дробовика с крюком
+    .ins = обрезом дробовика с крюком
+    .pre = обрезе дробовика с крюком
+    .gender = male
+# machine draft
+range-isnt-an-issue-when-you-can = Расстояние не помеха, когда можно притянуть жертву к себе.

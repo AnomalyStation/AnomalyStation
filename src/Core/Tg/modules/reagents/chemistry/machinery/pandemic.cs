@@ -272,8 +272,8 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
         DmList data = Dm.list(Dm.kv("viruses", Dm.list(adv_disease)));
 
         obj_item_reagent_containers_cup_tube bottle = Dm.@new<obj_item_reagent_containers_cup_tube>(drop_location());
-        bottle.name = I18n.T(Tx.culture_tube, adv_disease.name);
-        bottle.desc = I18n.T(Tx.a_small_test_tube_containing_culture_in, adv_disease.agent);
+        bottle.name = I18n.Kept(Tx.culture_tube, adv_disease.name);
+        bottle.desc = I18n.Kept(Tx.a_small_test_tube_containing_culture_in, adv_disease.agent);
         await ((datum_reagents)bottle.reagents).add_reagent(typeof(datum_reagent_blood), 20, data);
         wait = TRUE;
         update_appearance();
@@ -309,7 +309,7 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
         object id = index;
         datum_disease disease = SSdisease.archive_diseases[id] as datum_disease;
         obj_item_reagent_containers_cup_tube bottle = Dm.@new<obj_item_reagent_containers_cup_tube>(drop_location());
-        bottle.name = I18n.T(Tx.vaccine_tube, disease.name);
+        bottle.name = I18n.Kept(Tx.vaccine_tube, disease.name);
         await ((datum_reagents)bottle.reagents).add_reagent(typeof(datum_reagent_vaccine), 15, Dm.list(id));
         wait = TRUE;
         update_appearance();

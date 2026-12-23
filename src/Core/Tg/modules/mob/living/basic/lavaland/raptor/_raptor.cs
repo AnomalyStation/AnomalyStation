@@ -428,23 +428,23 @@ public partial class mob_living_basic_raptor : mob_living_basic
         switch (new_stage)
         {
             case RAPTOR_BABY:
-                name = "baby raptor";
-                desc = "Will this grow into something useful?";
+                name = I18n.T(Tx.baby_raptor);
+                desc = I18n.T(Tx.will_this_grow_into_something_useful);
                 icon = Dm.resource("icons/mob/simple/lavaland/raptor_baby.dmi");
                 base_icon_state = "baby";
                 base_pixel_w = 0;
                 mob_size = MOB_SIZE_TINY;
                 break;
             case RAPTOR_YOUNG:
-                name = "raptor youngling";
-                desc = "A young raptor that can grow into a robust, trusty steed. Rather naive at such an age, it shouldn't be too hard to tame.";
+                name = I18n.T(Tx.raptor_youngling);
+                desc = I18n.T(Tx.a_young_raptor_that_can_grow_into);
                 icon = Dm.resource("icons/mob/simple/lavaland/raptor_big.dmi");
                 base_icon_state = "young";
                 base_pixel_w = Dm.initial(this, (atom a) => a.base_pixel_w);
                 mob_size = MOB_SIZE_HUMAN;
                 break;
             case RAPTOR_ADULT:
-                name = "raptor";
+                name = I18n.T(Tx.raptor);
                 desc = Dm.initial(this, (atom a) => a.desc);
                 icon = Dm.resource("icons/mob/simple/lavaland/raptor_big.dmi");
                 base_icon_state = "raptor";

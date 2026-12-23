@@ -220,8 +220,8 @@ public partial class obj_item_shield_riot_flash : obj_item_shield_riot
     // tg: code/game/objects/items/weaponry/shields.dm:205  (the generated constructor, kept here: hand mode, see the header)
     public obj_item_shield_riot_flash()
     {
-        name = "strobe shield";
-        desc = "A shield with a built in, high intensity light capable of blinding and disorienting suspects. Takes regular handheld flashes as bulbs.";
+        name = I18n.T(Tx.strobe_shield);
+        desc = I18n.T(Tx.a_shield_with_a_built_in_high);
         icon_state = "flashshield";
         inhand_icon_state = "flashshield";
     }

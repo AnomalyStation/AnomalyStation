@@ -264,7 +264,7 @@ public partial class obj_effect_immortality_talisman : obj_effect
     {
         user.visible_message(span_danger(I18n.T(Tx.leaving_a_hole_in_place, user, vanish_description, user.p_their())));
 
-        desc = I18n.T(Tx.its_shaped_an_awful_lot_like, user.name);
+        desc = I18n.Kept(Tx.its_shaped_an_awful_lot_like, user.name);
         await setDir(user.dir);
 
         await user.forceMove(this);

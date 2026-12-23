@@ -8,3 +8,5 @@ you-both-serve-the-same-king = Вы оба служите одному коро�
 this-fool-serves-a-different-king = Этот глупец служит другому королю!
 # machine draft
 dripping-with-fuel-and-smells-terrible = Капает топливо и ужасно воняет.
+# machine draft
+theyre-toast = Поджарилась.

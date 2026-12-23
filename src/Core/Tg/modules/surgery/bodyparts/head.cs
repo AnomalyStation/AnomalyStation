@@ -23,7 +23,7 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
         // tg: code/modules/surgery/bodyparts/head.dm:2
         name = BODY_ZONE_HEAD;
         // tg: code/modules/surgery/bodyparts/head.dm:3
-        desc = "Didn't make sense not to live for fun, your brain gets smart but your head gets dumb.";
+        desc = I18n.T(Tx.didnt_make_sense_not_to_live_for);
         // tg: code/modules/surgery/bodyparts/head.dm:4
         icon = Dm.resource("icons/mob/human/bodyparts.dmi");
         // tg: code/modules/surgery/bodyparts/head.dm:5

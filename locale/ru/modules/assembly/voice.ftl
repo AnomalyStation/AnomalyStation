@@ -9,7 +9,10 @@ clicks = щёлкает.
 # machine draft
 you-set-into-mode = Вы переводите { CASE($a1, "acc") } в режим { CASE($a2, "gen") }.
 # machine draft
-recording-input = { CAPITALIZE(CASE($a1, "nom")) } записывает ввод.
+recording-input = { $a1 ->
+        [Now] Теперь ввод записывается.
+       *[other] Ввод больше не записывается.
+    }
 # machine draft
 now = Сейчас
 # machine draft

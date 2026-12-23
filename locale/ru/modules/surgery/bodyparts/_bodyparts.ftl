@@ -1,11 +1,17 @@
 # machine draft
-this-limb-has-bruising = На этой конечности { $a1 } синяков.
+this-limb-has-bruising = На этой конечности { $a1 ->
+        [severe] сильные
+       *[minor] лёгкие
+    } ушибы.
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
 severe = тяжёлые
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
 minor = лёгкие
 # machine draft
-this-limb-has-burns = На этой конечности { $a1 } ожогов.
+this-limb-has-burns = На этой конечности { $a1 ->
+        [severe] сильные
+       *[minor] лёгкие
+    } ожоги.
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
 no-damage = ноль повреждений
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
@@ -21,7 +27,7 @@ but-otherwise = , но в целом
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
 and-2 = {" "}и
 # machine draft
-your = <span class='{ $a1 }'>Ваш { $a2 }{ $a3 }{ $a4 }{ $a5 }.</span>
+your = <span class='{ $a1 }'>Ваша { CASE($a2, "nom") }{ $a3 }{ $a4 }{ $a5 }.</span>
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
 has = {" "}имеет{" "}
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
@@ -33,7 +39,7 @@ stuck-to = застревает у вас на
 # BandaStation: code/modules/mob/living/carbon/carbon_defense.dm
 embedded-in = впивается у вас в
 # machine draft
-there-is-your = {"\u0009"}<a href='byond://?src={ $a1 };embedded_object={ $a2 };embedded_limb={ $a3 }'>Есть { $a4 } { $a5 } { $a6 } ваш { $a7 }!</a>
+there-is-your = {"\u0009"}<a href='byond://?src={ $a1 };embedded_object={ $a2 };embedded_limb={ $a3 }'>{ $a4 } { CAPITALIZE(CASE($a5, "nom")) } { $a6 } { CASE($a7, "acc") }!</a>
 # machine draft
 text-2 = <a href='byond://?src={ $a1 };remove_tourniquet={ $a2 }'>{ $a3 } { CASE($a4, "acc") }</a>
 # machine draft
@@ -97,7 +103,7 @@ the-skin-on-is-opened = Кожа на { CASE($a1, "pre") } вскрыта.
 # machine draft
 blood-vessels-are-unclamped = кровеносные сосуды не зажаты{ $a1 }
 # machine draft
-and-bleeding = {" "}и кровоточит
+and-bleeding = {" "}и кровоточат
 # machine draft
 the-blood-vessels-in-are-unclamped = Кровеносные сосуды в { CASE($a1, "pre") } разжаты{ $a2 }
 # machine draft
@@ -128,7 +134,10 @@ a-layer-of-plastic-has-been-applied = На { CASE($a1, "acc") } нанесён �
 # machine draft
 the-chest-cavity-is-wide-open = грудная клетка широко раскрыта
 # machine draft
-chest-cavity-is-wide-open-2 = Грудная клетка { CASE($a1, "gen") } широко раскрыта!
+chest-cavity-is-wide-open-2 = { $a1 ->
+        [The] Грудная клетка
+       *[other] { CAPITALIZE(WORD($a1)) } грудная клетка
+    } широко раскрыта!
 # machine draft
 s = { CASE($a1, "gen") } { $a2 }.
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
@@ -145,3 +154,21 @@ forces-into-your-empty-socket-and-it = { CAPITALIZE(CASE($a1, "nom")) } вста
 you-could-perform-on-with = Вы могли бы выполнить { CASE($a1, "acc") } на { CASE($a2, "pre") } с помощью { CASE($a3, "gen") }...
 # machine draft
 s-seems-to-malfunction = { CAPITALIZE(CASE($a2, "nom")) } { CASE($a1, "gen") } вроде бы сбоит!
+# machine draft
+limb = конечность
+    .gen = конечности
+    .dat = конечности
+    .acc = конечность
+    .ins = конечностью
+    .pre = конечности
+    .gender = female
+# machine draft
+why-is-it-detached = Почему она отделена?..
+# machine draft
+text-4 = { $a2 } ({ $a1 })
+    .gen = { CASE($a2, "gen") } ({ $a1 })
+    .dat = { CASE($a2, "dat") } ({ $a1 })
+    .acc = { CASE($a2, "acc") } ({ $a1 })
+    .ins = { CASE($a2, "ins") } ({ $a1 })
+    .pre = { CASE($a2, "pre") } ({ $a1 })
+    .gender = { GENDER($a2) }

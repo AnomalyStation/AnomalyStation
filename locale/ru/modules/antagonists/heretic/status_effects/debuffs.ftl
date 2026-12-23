@@ -11,7 +11,7 @@ you-hunger-for-flesh = Вы жаждете плоти.
 # machine draft
 you-are-starving = Вы умираете от голода!
 # machine draft
-you-scratch-furiously-at-your-clothed = Вы яростно чешете прикрытую одеждой часть тела ({ $a1 })!
+you-scratch-furiously-at-your-clothed = Вы яростно чешете { CASE($a1, "acc") } прямо через одежду!
 # machine draft
 you-feel-the-decay = Вы чувствуете разложение...
 # machine draft

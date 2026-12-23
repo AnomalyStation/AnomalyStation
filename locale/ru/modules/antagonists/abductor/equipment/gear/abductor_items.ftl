@@ -134,3 +134,10 @@ warps-on-top-of-the-beacon = { CAPITALIZE(CASE($a1, "nom")) } телепорти
 hacking-toolset-selected = выбран набор инструментов для взлома
 # machine draft
 medical-toolset-selected = выбран набор медицинских инструментов
+# machine draft
+you-switch-the-baton-to-mode = Вы переключаете дубинку в режим { $a1 ->
+         [stunning] оглушения
+         [restraining] связывания
+         [probing] зондирования
+        *[other] усыпления
+    }.

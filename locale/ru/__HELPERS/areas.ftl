@@ -1,7 +1,7 @@
 # machine draft
 the-new-area-must-be-completely-airtight = Новая область должна быть полностью герметичной и не быть частью шаттла.
 # machine draft
-the-room-youre-in-is-too-big = Помещение, в котором вы находитесь, слишком большое. Оно на { $a1 }% больше допустимого.
+the-room-youre-in-is-too-big = Помещение, в котором вы находитесь, слишком большое. Превышение допустимого размера: { $a1 }%.
 # machine draft
 more-than-100 = больше 100
 # machine draft

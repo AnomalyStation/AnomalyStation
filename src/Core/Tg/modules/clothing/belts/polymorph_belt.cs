@@ -215,7 +215,7 @@ public partial class datum_action_cooldown_spell_shapeshift_polymorph_belt : dat
         unshift_owner();
         shapeshift_type = transform_type as Type;
         possible_shapes = Dm.list(transform_type);
-        desc = I18n.T(Tx.assume_your_form, Dm.initial((Type)transform_type, (mob_living p) => p.name));
+        desc = I18n.Kept(Tx.assume_your_form, Dm.initial((Type)transform_type, (mob_living p) => p.name));
         await build_all_button_icons(update_flags: UPDATE_BUTTON_NAME);
     }
 }

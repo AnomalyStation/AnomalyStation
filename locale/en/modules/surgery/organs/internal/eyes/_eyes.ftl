@@ -19,3 +19,4 @@ use-medication-such-as-prescription-glas = Use medication such as { $a1 }. Presc
 subject-is-nearsighted-from-eye-damage = Subject is nearsighted from eye damage.
 repair-surgically-or-use-medication-such = Repair surgically or use medication such as { $a1 }. Prescription glasses will assuage the effects.
 subject-is-nearsighted = Subject is nearsighted.
+i-see-you = I see you!

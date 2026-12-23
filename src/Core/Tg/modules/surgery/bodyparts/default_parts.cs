@@ -27,7 +27,7 @@ public partial class obj_item_bodypart_chest : obj_item_bodypart
         // tg: code/modules/surgery/bodyparts/default_parts.dm:3
         name = BODY_ZONE_CHEST;
         // tg: code/modules/surgery/bodyparts/default_parts.dm:4
-        desc = "It's impolite to stare at a person's chest.";
+        desc = I18n.T(Tx.its_impolite_to_stare_at_a_persons);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:5
         icon_state = "default_human_chest";
         // tg: code/modules/surgery/bodyparts/default_parts.dm:6
@@ -198,9 +198,9 @@ public partial class obj_item_bodypart_arm : obj_item_bodypart
         // tg: code/modules/surgery/bodyparts/default_parts.dm:117
         abstract_type = typeof(obj_item_bodypart_arm);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:118
-        name = "arm";
+        name = I18n.T(Tx.arm);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:119
-        desc = "Hey buddy give me a HAND and report this to the github because you shouldn't be seeing this.";
+        desc = I18n.T(Tx.hey_buddy_give_me_a_hand_and);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:120
         abstract_type = typeof(obj_item_bodypart_arm); // (tg sets it twice, :117 and :120)
         // (attack_verb_continuous, :121, attack_verb_simple, :122, unarmed_attack_verbs, :127, and
@@ -374,9 +374,9 @@ public partial class obj_item_bodypart_arm_left : obj_item_bodypart_arm
     public obj_item_bodypart_arm_left()
     {
         // tg: code/modules/surgery/bodyparts/default_parts.dm:272
-        name = "left arm";
+        name = I18n.T(Tx.left_arm);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:273
-        desc = "Did you know that the word 'sinister' stems originally from the Latin 'sinestra' (left hand), because the left hand was supposed to be possessed by the devil? This arm appears to be possessed by no one though.";
+        desc = I18n.T(Tx.did_you_know_that_the_word_sinister);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:277
         icon_state = "default_human_l_arm";
         // tg: code/modules/surgery/bodyparts/default_parts.dm:278
@@ -462,9 +462,9 @@ public partial class obj_item_bodypart_arm_right : obj_item_bodypart_arm
     public obj_item_bodypart_arm_right()
     {
         // tg: code/modules/surgery/bodyparts/default_parts.dm:321
-        name = "right arm";
+        name = I18n.T(Tx.right_arm);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:322
-        desc = "Over 87% of humans are right handed. That figure is much lower among humans missing their right arm.";
+        desc = I18n.T(Tx.over_87_of_humans_are_right_handed);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:324
         body_zone = BODY_ZONE_R_ARM;
         // tg: code/modules/surgery/bodyparts/default_parts.dm:325
@@ -556,9 +556,9 @@ public partial class obj_item_bodypart_leg : obj_item_bodypart
         // tg: code/modules/surgery/bodyparts/default_parts.dm:370
         abstract_type = typeof(obj_item_bodypart_leg);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:371
-        name = "leg";
+        name = I18n.T(Tx.leg);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:372
-        desc = "This item shouldn't exist. Talk about breaking a leg. Badum-Tss!";
+        desc = I18n.T(Tx.this_item_shouldnt_exist_talk_about_brea);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:373
         abstract_type = typeof(obj_item_bodypart_leg); // (tg sets it twice, :370 and :373)
         // (attack_verb_continuous, :374, attack_verb_simple, :375, unarmed_attack_verbs, :381, and
@@ -731,9 +731,9 @@ public partial class obj_item_bodypart_leg_left : obj_item_bodypart_leg
     public obj_item_bodypart_leg_left()
     {
         // tg: code/modules/surgery/bodyparts/default_parts.dm:463
-        name = "left leg";
+        name = I18n.T(Tx.left_leg);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:464
-        desc = "Some athletes prefer to tie their left shoelaces first for good luck. In this instance, it probably would not have helped.";
+        desc = I18n.T(Tx.some_athletes_prefer_to_tie_their_left);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:466
         icon_state = "default_human_l_leg";
         // tg: code/modules/surgery/bodyparts/default_parts.dm:467
@@ -817,9 +817,9 @@ public partial class obj_item_bodypart_leg_right : obj_item_bodypart_leg
     public obj_item_bodypart_leg_right()
     {
         // tg: code/modules/surgery/bodyparts/default_parts.dm:509
-        name = "right leg";
+        name = I18n.T(Tx.right_leg);
         // tg: code/modules/surgery/bodyparts/default_parts.dm:510
-        desc = "You put your right leg in, your right leg out. In, out, in, out, shake it all about. And apparently then it detaches.\nThe hokey pokey has certainly changed a lot since space colonisation.";
+        desc = I18n.T(Tx.you_put_your_right_leg_in_your);
         // alternative spellings of 'pokey' are available
         // tg: code/modules/surgery/bodyparts/default_parts.dm:514
         icon_state = "default_human_r_leg";

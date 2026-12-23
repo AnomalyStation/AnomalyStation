@@ -22,3 +22,4 @@ wont-fit-in-this-frame = { $a1 } won't fit in this frame.
 you-frame = You frame { $a1 }.
 you-need-a-reachable-wall-to-the = You need a reachable wall to the { $a1 } of this one to mount this frame!
 theres-already-an-item-on-the-wall = There's already an item on the wall to the { $a1 } of this one!
+painting = painting - { $a1 }

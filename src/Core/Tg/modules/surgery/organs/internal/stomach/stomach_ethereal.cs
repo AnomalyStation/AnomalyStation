@@ -23,9 +23,9 @@ public partial class obj_item_organ_stomach_ethereal : obj_item_organ_stomach
     // tg: code/modules/surgery/organs/internal/stomach/stomach_ethereal.dm:2  the var overrides of the type block (the class declares cell by hand, so the block is here)
     public obj_item_organ_stomach_ethereal()
     {
-        name = "biological battery";
+        name = I18n.T(Tx.biological_battery);
         icon_state = "stomach-p"; //Welp. At least it's more unique in functionaliy.
-        desc = "A crystal-like organ that stores the electric charge of ethereals.";
+        desc = I18n.T(Tx.a_crystal_like_organ_that_stores_the);
     }
 
     // tg: code/modules/surgery/organs/internal/stomach/stomach_ethereal.dm:5

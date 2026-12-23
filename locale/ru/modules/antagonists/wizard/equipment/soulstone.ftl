@@ -74,13 +74,13 @@ your-soul-has-been-captured-you-are-2 = Ваша душа захвачена! Т
         [plural] их
     } целей любой ценой.
 # machine draft
-s-soul-has-been-ripped-from-body = Душа { CASE($a1, "gen") } вырвана из тела { CASE($a2, "gen") } и заключена в { CASE($a3, "acc") }.
+s-soul-has-been-ripped-from-body = Душа { CASE($a1, "gen") } вырвана из тела и заключена в { CASE($a3, "acc") }.
 # machine draft
 there-were-no-spirits-willing-to-become = Не нашлось духов, желающих стать тенью.
 # machine draft
 a-spirit-has-entered-taking-upon-the = Дух вселился в { CASE($a1, "acc") }, приняв личность { CASE($a2, "gen") }.
 # machine draft
-is-inhaling-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } вдыхает { CASE($a2, "acc") }! Похоже, { $a3 } пытается посетить астральный план!
+is-inhaling-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } вдыхает { CASE($a2, "acc") }! Похоже на попытку посетить астральный план!
 # machine draft
 s-punishment = наказание { CASE($a1, "gen") }
 # machine draft
@@ -95,3 +95,11 @@ holds-above-head-and-forces-it-into = { CAPITALIZE(CASE($a1, "nom")) } подн�
 this-soul-is-mine-sacrifice-them = <b>"Эта душа моя.</b></span> <span class='cultlarge'>ПРИНЕСИТЕ ИХ В ЖЕРТВУ!"
 # machine draft
 the-soul-has-already-fled-its-mortal = Душа уже покинула свою смертную оболочку. Вы пытаетесь вернуть её...
+# machine draft
+text = { CASE($a1, "nom") }: { $a2 }
+    .gen = { CASE($a1, "gen") }: { $a2 }
+    .dat = { CASE($a1, "dat") }: { $a2 }
+    .acc = { CASE($a1, "acc") }: { $a2 }
+    .ins = { CASE($a1, "ins") }: { $a2 }
+    .pre = { CASE($a1, "pre") }: { $a2 }
+    .gender = { GENDER($a1) }

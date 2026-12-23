@@ -200,7 +200,7 @@ public partial class obj_item_healthanalyzer : obj_item
         obj_item_paper_medical_report report_paper = Dm.@new<obj_item_paper_medical_report>(get_turf(this));
 
         report_paper.color = "#99ccff";
-        report_paper.name = I18n.T(Tx.health_scan_report, server_timestamp(format: "hh:mm", ic_time: TRUE));
+        report_paper.name = I18n.Kept(Tx.health_scan_report, server_timestamp(format: "hh:mm", ic_time: TRUE));
         object report_text = Dm.text("<center><B>Health scan report</br>Time of retrieval: []</B></center><HR>", UNDERLINED_HTML_TEXT(Dm.text("[]", server_timestamp(format: "hh:mm", ic_time: TRUE)), Dm.text("Shift Time: []", round_timestamp(format: "hh:mm"))));
         Dm.append(ref report_text, last_scan_text);
 

@@ -18,3 +18,21 @@ you-free-up-your-module = Вы убираете свой модуль.
 you-drop = Вы роняете { CASE($a1, "acc") }.
 # BandaStation: code/datums/components/twohanded.dm
 you-are-now-carrying-with-one-hand = Вы теперь держите { CASE($a1, "acc") } одной рукой.
+# machine draft
+wielded = { CASE($a1, "nom") } (двумя руками)
+    .gen = { CASE($a1, "gen") } (двумя руками)
+    .dat = { CASE($a1, "dat") } (двумя руками)
+    .acc = { CASE($a1, "acc") } (двумя руками)
+    .ins = { CASE($a1, "ins") } (двумя руками)
+    .pre = { CASE($a1, "pre") } (двумя руками)
+    .gender = { GENDER($a1) }
+# machine draft
+offhand = { CASE($a1, "nom") } - вторая рука
+    .gen = { CASE($a1, "gen") } - вторая рука
+    .dat = { CASE($a1, "dat") } - вторая рука
+    .acc = { CASE($a1, "acc") } - вторая рука
+    .ins = { CASE($a1, "ins") } - вторая рука
+    .pre = { CASE($a1, "pre") } - вторая рука
+    .gender = { GENDER($a1) }
+# machine draft
+your-second-grip-on = Вы придерживаете { CASE($a1, "acc") } второй рукой.

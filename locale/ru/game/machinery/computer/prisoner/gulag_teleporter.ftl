@@ -10,3 +10,13 @@ s-id-card-goal-defaulting-to-points = Цель ID-карты { CASE($a1, "gen") 
 the-teleportation-makes-you-a-little-diz = От телепортации у вас слегка кружится голова.
 # machine draft
 warning-unable-to-transfer-prisoner-with = Внимание: нельзя переместить заключённого, не вставив действительную ID-карту заключённого!
+# machine draft
+labor-camp-teleporter-console = консоль телепортера трудового лагеря
+    .gen = консоли телепортера трудового лагеря
+    .dat = консоли телепортера трудового лагеря
+    .acc = консоль телепортера трудового лагеря
+    .ins = консолью телепортера трудового лагеря
+    .pre = консоли телепортера трудового лагеря
+    .gender = female
+# machine draft
+used-to-send-criminals-to-the-labor = Служит для отправки преступников в Трудовой лагерь.

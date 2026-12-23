@@ -7,11 +7,6 @@ low-specific-conductance = Низкая удельная проводимост�
 # machine draft
 alkalosis = Алкалоз
 # machine draft
-drops-to-the-ground-as-start-seizing = { CAPITALIZE(CASE($a1, "nom")) } падает на землю, когда { CAPITALIZE(CASE($a2, "nom")) } начина{ GENDER($a2) ->
-       *[male] ет
-        [female] ет
-        [neuter] ет
-        [plural] ют
-    } биться в судорогах.
+drops-to-the-ground-as-start-seizing = { CAPITALIZE(CASE($a1, "nom")) } падает на землю и начинает биться в судорогах.
 # machine draft
 saline-glucose-solution-was-supporting-y = Физиологический раствор с глюкозой поддерживал ваше кровообращение, и теперь вы восстанавливаетесь.

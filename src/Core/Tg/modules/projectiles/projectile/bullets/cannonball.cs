@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_bullets_cannonball;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,7 +123,7 @@ public partial class obj_projectile_bullet_ballista_spear_prod : obj_projectile_
         await AddComponent(typeof(datum_component_projectile_instance_drop), spear);
         if (spear is not obj_item_melee_baton_security_cattleprod prod)
             return; // IDK how you did this but you're going to have a boring projectile
-        name = Dm.text("ballistic []", Dm.initial(spear, (obj_item p) => p.name));
+        name = I18n.Kept(Tx.ballistic, Dm.initial(spear, (obj_item p) => p.name));
         held_prod = prod;
         RegisterSignals(held_prod, Dm.list(COMSIG_QDELETING, COMSIG_MOVABLE_MOVED), nameof(on_prod_left));
     }

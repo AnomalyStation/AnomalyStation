@@ -44,8 +44,8 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
     // tg: code/modules/research/anomaly/anomaly_refinery.dm:14  (the type's defaults: the class declares a var by hand, rules 10.2)
     public obj_machinery_research_anomaly_refinery()
     {
-        name = "anomaly refinery";
-        desc = "An advanced machine capable of implosion-compressing raw anomaly cores into finished artifacts. Also equipped with state of the art bomb prediction software.";
+        name = I18n.T(Tx.anomaly_refinery);
+        desc = I18n.T(Tx.an_advanced_machine_capable_of_implosion);
         circuit = typeof(obj_item_circuitboard_machine_anomaly_refinery);
         icon = Dm.resource("icons/obj/machines/research.dmi");
         base_icon_state = "explosive_compressor";

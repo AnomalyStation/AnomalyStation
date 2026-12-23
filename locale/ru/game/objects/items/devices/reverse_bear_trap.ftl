@@ -3,7 +3,7 @@ ding = *динь*
 # machine draft
 fiddles-with-and-pulls-at = { CAPITALIZE(CASE($a1, "nom")) } возится с { CASE($a2, "ins") } и тянет за него...
 # machine draft
-you-try-to-pull-at = Вы{ $a1 } пытаетесь тянуть { CASE($a2, "acc") }...
+you-try-to-pull-at = Вы пытаетесь стянуть { CASE($a2, "acc") }...
 # machine draft
 you-hear-clicking-and-ticking = <i>Вы слышите щелчки и тиканье.</i>
 # machine draft
@@ -15,7 +15,7 @@ you-force-open-the-padlock = Вы взламываете навесной зам
 # machine draft
 you-hear-a-single-pronounced-click = <i>Вы слышите один отчётливый щелчок!</i>
 # machine draft
-remove-headgear-first = Сначала снимите головной убор с { CASE($a1, "gen") }!
+remove-headgear-first = Сначала снимите { WORD($a1) } головной убор!
 # machine draft
 starts-forcing-onto-s-head = { CAPITALIZE(CASE($a1, "nom")) } начинает силой надевать { CASE($a2, "acc") } на голову { CASE($a3, "gen") }!
 # machine draft
@@ -39,6 +39,6 @@ reverse-bear-trap-armed = Обратный медвежий капкан взв�
 # machine draft
 s-jaws-snap-open-with-an-ear = Челюсти { CASE($a1, "gen") } раскрываются с оглушительным треском!
 # machine draft
-goes-off-in-s-mouth-ripping-head = { CAPITALIZE(CASE($a1, "nom")) } срабатывает во рту { CASE($a2, "gen") }, разрывая { CASE($a3, "acc") } голову на части!
+goes-off-in-s-mouth-ripping-head = { CAPITALIZE(CASE($a1, "nom")) } срабатывает во рту { CASE($a2, "gen") }, разрывая { WORD($a3) } голову на части!
 # BandaStation: code/modules/projectiles/guns/ballistic.dm
 goes-off = { CAPITALIZE(CASE($a1, "nom")) } выстреливает!

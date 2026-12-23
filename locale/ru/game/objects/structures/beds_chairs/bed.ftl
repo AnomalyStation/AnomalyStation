@@ -23,7 +23,10 @@ the-brakes-can-be-applied-with-an = Тормоза можно включить A
 # machine draft
 you-can-fold-it-up-with-a = Это можно сложить щелчком правой кнопки.
 # machine draft
-brakes = тормоза { CASE($a1, "gen") }
+brakes = { $a1 ->
+        [applied] тормоза включены
+       *[released] тормоза отпущены
+    }
 # machine draft
 applied = применено
 # machine draft
@@ -47,7 +50,10 @@ loads = { CAPITALIZE(CASE($a1, "nom")) } заряжает { CASE($a2, "acc") }.
 # machine draft
 you-load-into = Вы загружаете { CASE($a1, "acc") } в { CASE($a2, "acc") }.
 # machine draft
-the-dock-is = Док { $a1 }.
+the-dock-is = { $a1 ->
+        [loaded] Док занят.
+       *[empty] Док пуст.
+    }
 # machine draft
 loaded = заряжено
 # machine draft

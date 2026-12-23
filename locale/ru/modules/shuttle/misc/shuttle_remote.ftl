@@ -1,5 +1,5 @@
 # machine draft
-you-can-change-where-the-docks-using = Вы можете изменить место стыковки { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }.
+you-can-change-where-the-docks-using = Место стыковки шаттла «{ $a1 }» можно изменить: { $a2 }.
 # machine draft
 alt-right-click = alt + правый клик
 # machine draft

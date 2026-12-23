@@ -98,7 +98,7 @@ public partial class obj_machinery_vending : obj_machinery
                 if (circuit_value != null)
                 {
                     circuit_value.all_products_free = Dm.num(all_products_free); //sync up the circuit so the pricing schema is carried over if it's reconstructed.
-                    circuit_value.desc = "This board's card reader component has been cut out, along with its brand selection dial.";
+                    circuit_value.desc = I18n.T(Tx.this_boards_card_reader_component_has_be);
                 }
             }
         }

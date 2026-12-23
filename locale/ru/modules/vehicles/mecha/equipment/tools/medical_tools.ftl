@@ -12,7 +12,12 @@ successfully-loaded-into-life-support-fu = { CAPITALIZE(CASE($a1, "nom")) } ус
 # machine draft
 loads-into = { CAPITALIZE(CASE($a1, "nom")) } загружает { CASE($a2, "acc") } в { CASE($a3, "acc") }.
 # machine draft
-will-not-fit-into-the-sleeper-because = { CAPITALIZE(CASE($a1, "nom")) } не поместится в спальный бокс, потому что { CAPITALIZE(CASE($a2, "nom")) } пристёгнут к { CASE($a3, "dat") }!
+will-not-fit-into-the-sleeper-because = { CAPITALIZE(CASE($a1, "nom")) } не поместится в спальную капсулу, потому что пристёгнут{ GENDER($a1) ->
+        [female] а
+        [neuter] о
+        [plural] ы
+       *[male] {""}
+    } к { CASE($a3, "dat") }!
 # machine draft
 the-sleeper-is-already-occupied = Спальная капсула уже занята!
 # machine draft

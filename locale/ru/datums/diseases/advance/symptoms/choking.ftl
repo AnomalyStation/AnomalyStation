@@ -1,5 +1,9 @@
 # machine draft
-you-feel-very = Вы чувствуете себя очень { $a1 }.
+you-feel-very = { $a1 ->
+         [woozy] Вам очень дурно.
+         [faint] Вы вот-вот упадёте в обморок.
+        *[dizzy] У вас сильно кружится голова.
+    }
 # machine draft
 stops-breathing-as-if-their-lungs-have = { CAPITALIZE(CASE($a1, "nom")) } перестаёт дышать, словно лёгкие полностью разрушились!
 # machine draft

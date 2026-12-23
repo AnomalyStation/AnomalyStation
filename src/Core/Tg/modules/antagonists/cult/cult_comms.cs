@@ -444,8 +444,8 @@ public partial class datum_action_innate_cult_ghostmark : datum_action_innate_cu
         }
         else
         {
-            name = "Clear the Blood Mark";
-            desc = "Remove the Blood Mark you previously set.";
+            name = I18n.T(Tx.clear_the_blood_mark);
+            desc = I18n.T(Tx.remove_the_blood_mark_you_previously_set);
         }
         base.update_button_name(current_button, force, __extra);
     }

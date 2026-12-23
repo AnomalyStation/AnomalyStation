@@ -23,3 +23,7 @@ shakes = { $a1 } shakes { $a2 }!
 you-shake-up = You shake up { $a1 }!
 you-examine-closer-and-note-the-followin = <i>You examine { $a1 } closer, and note the following...</i>
 you-get-a-menacing-aura-of-fizziness = You get a menacing aura of fizziness from it...
+lemon-lime-soda = lemon-lime soda
+mars-favourite-rice-beer-brand-200-years = Mars' favourite rice beer brand, 200 years running.
+mars-most-middling-rice-beer-brand-not = Mars' most middling rice beer brand. Not as popular as Ebisu, but it's comfortable in second place.
+mars-underdog-rice-beer-brand-popular-am = Mars' underdog rice beer brand. Popular amongst the Yakuza, for reasons unknown.

@@ -37,8 +37,8 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
         icon = Dm.resource("icons/obj/machines/gravity_generator.dmi");
         icon_state = "portagrav";
         base_icon_state = "portagrav";
-        name = "Portable Gravity Unit";
-        desc = "Generates gravity around itself. Powered by wire or cell. Must be anchored before use.";
+        name = I18n.T(Tx.portable_gravity_unit);
+        desc = I18n.T(Tx.generates_gravity_around_itself_powered);
         max_integrity = 250;
         circuit = typeof(obj_item_circuitboard_machine_portagrav);
         armor_type = typeof(datum_armor_portable_gravity);

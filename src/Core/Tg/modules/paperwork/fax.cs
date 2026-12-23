@@ -756,7 +756,7 @@ public partial class obj_machinery_fax_auto_name : obj_machinery_fax
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         area current_area = get_area(this) as area;
-        name = I18n.T(Tx.s_fax_machine, current_area.name);
+        name = I18n.Kept(Tx.s_fax_machine, current_area.name);
         fax_name = Dm.text("[]", current_area.name);
         return base.Initialize(mapload, __extra);
     }
@@ -792,7 +792,7 @@ public partial class obj_machinery_fax_admin : obj_machinery_fax
             fax_name = Dm.text("[]", GLOB.nt_fax_department);
         if (!Dm.truthy(fax_id))
             fax_id = (special_networks["nanotrasen"] as DmList)["fax_id"];
-        name = I18n.T(Tx.fax_machine, fax_name);
+        name = I18n.Kept(Tx.fax_machine, fax_name);
         visible_to_network = FALSE;
         return base.Initialize(mapload, __extra);
     }

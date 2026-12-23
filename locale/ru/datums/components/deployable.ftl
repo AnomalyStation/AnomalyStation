@@ -1,5 +1,8 @@
 # machine draft
-it-can-be-used-in-hand-to = Его можно использовать <b>в руке</b>, чтобы развернуть в { CASE($a1, "acc") } { CASE($a2, "acc") }.
+it-can-be-used-in-hand-to = Его можно использовать <b>в руке</b>, чтобы развернуть: { $a1 ->
+         [a] { $a2 }
+        *[other] { $a2 } (×{ $a1 })
+    }.
 # BandaStation: code/modules/language/common.dm
 a = а
 # BandaStation: code/datums/components/deployable.dm

@@ -100,7 +100,7 @@ public partial class obj_item_paper_holy_writ : obj_item_paper
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         add_filter("holy_outline", 9, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#fdff6c")));
-        name = I18n.T(Tx.s_honorbound_rules, GLOB.deity);
+        name = I18n.Kept(Tx.s_honorbound_rules, GLOB.deity);
         default_raw_text = I18n.T(Tx.s_honorbound_rules_1_thou_shalt_not, GLOB.deity);
         return base.Initialize(mapload, __extra);
     }

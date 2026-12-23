@@ -41,7 +41,10 @@ you-cant-feed-the-cable-through-solid = Вы не можете протянут�
 # machine draft
 unwire-first = сначала снимите проводку!
 # machine draft
-anchored = { $a1 }откреплено
+anchored = { $a1 ->
+         [un] откреплено
+        *[other] закреплено
+    }
 # machine draft
 begins-cutting-through = { CAPITALIZE(CASE($a1, "nom")) } начинает прорезать { CASE($a2, "acc") }...
 # machine draft

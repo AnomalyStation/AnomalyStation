@@ -5,7 +5,7 @@ the-round-is-over-you-are-now = Раунд окончен! Теперь вы в�
 # BandaStation: code/__HELPERS/roundend.dm
 at-the-end-of-the-round = в конце раунда
 # machine draft
-when-it-was = когда это было { $a1 }
+when-it-was = когда ИИ был { $a1 }
 # BandaStation: code/__HELPERS/roundend.dm
 deactivated = деактивирован
 # BandaStation: code/__HELPERS/roundend.dm

@@ -3,4 +3,9 @@ you-transfer-your-chemicals-to-victim = Вы переносите свои хи�
 # machine draft
 chemicals-have-been-transferred-into-you = Химикаты были перелиты в вас от %ATTACKER!
 # machine draft
-attacking-with-will-transfer-reagents-in = Атаки с { CASE($a1, "ins") } будут { $a2 } передавать реагенты из вас жертве.
+attacking-with-will-transfer-reagents-in = Атаки с { CASE($a1, "ins") } будут { $a2 ->
+         [rarely] изредка
+         [sometimes] иногда
+         [often] часто
+        *[always] всегда
+    } передавать реагенты из вас жертве.

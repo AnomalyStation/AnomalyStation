@@ -1,2 +1,2 @@
-# BandaStation: code/modules/mob/living/living_defense.dm
-s = атаку { CAPITALIZE(CASE($a1, "acc")) }
+# machine draft
+s = { CASE($a2, "acc") } { CASE($a1, "gen") }

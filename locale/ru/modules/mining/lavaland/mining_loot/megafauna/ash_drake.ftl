@@ -1,7 +1,7 @@
 # machine draft
 you-call-out-for-aid-attempting-to = Вы призываете на помощь, пытаясь привлечь духов на свою сторону.
 # machine draft
-is-raising = { CAPITALIZE(CASE($a1, "nom")) } поднимает { $a2 } { $a3 }!
+is-raising = { CAPITALIZE(CASE($a1, "nom")) } поднимает { CASE($a3, "acc") }!
 # machine draft
 strikes-with-the-force-of-vengeful-spiri = { CAPITALIZE(CASE($a1, "nom")) } бьёт с силой { CASE($a2, "gen") } мстительных духов!
 # machine draft

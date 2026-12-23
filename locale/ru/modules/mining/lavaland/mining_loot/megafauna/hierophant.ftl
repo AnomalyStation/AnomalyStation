@@ -5,9 +5,9 @@ there-is-a-beacon-attached-at-the = На задней части рукояти 
 # machine draft
 xverwpsgexmrk = Хверпсгехмрк...
 # machine draft
-holds-into-the-air-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } поднимает { CASE($a2, "acc") } в воздух! Похоже, { $a3 } пытается покончить с собой!
+holds-into-the-air-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } поднимает { CASE($a2, "acc") } в воздух! Похоже на попытку самоубийства!
 # machine draft
-fades-out-leaving-belongings-behind = { CAPITALIZE(CASE($a1, "nom")) } исчезает, оставляя после себя вещи { CASE($a2, "gen") }!
+fades-out-leaving-belongings-behind = { CAPITALIZE(CASE($a1, "nom")) } исчезает, оставляя свои вещи позади!
 # machine draft
 blinking-enabled = моргание включено
 # machine draft
@@ -43,7 +43,7 @@ you-start-detaching-the-hierophant-beaco = Вы начинаете отсоед�
 # machine draft
 detaching-the-beacon = отсоединяем маяк...
 # machine draft
-places-a-strange-machine-beneath-feet = { CAPITALIZE(CASE($a1, "nom")) } помещает странную машину под ноги { CASE($a2, "gen") }!
+places-a-strange-machine-beneath-feet = { CAPITALIZE(CASE($a1, "nom")) } помещает странную машину себе под ноги!
 # machine draft
 you-detach-the-hierophant-beacon-allowin = Вы отсоединяете маяк иерофанта, что позволяет вам и вашим союзникам в любой момент телепортироваться к нему!
 # machine draft

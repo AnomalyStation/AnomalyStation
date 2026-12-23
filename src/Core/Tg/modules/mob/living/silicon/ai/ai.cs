@@ -1178,7 +1178,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             return dot;
         if (eyeobj != null)
         {
-            eyeobj.name = Dm.text("[] (AI Eye)", newname);
+            eyeobj.name = I18n.Kept(Tx.ai_eye, newname);
             modularInterface.imprint_id(name: real_name);
         }
 
@@ -1508,7 +1508,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         static_image.appearance_flags = Dm.bitor(static_image.appearance_flags, KEEP_TOGETHER);
         Dm.append(ref static_image.overlays, static_overlay);
         static_image.@override = TRUE;
-        static_image.name = "unknown AI";
+        static_image.name = I18n.T(Tx.unknown_ai);
 
         return static_image;
     }

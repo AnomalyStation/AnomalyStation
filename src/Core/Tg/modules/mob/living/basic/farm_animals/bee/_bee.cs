@@ -216,7 +216,7 @@ public partial class mob_living_basic_bee : mob_living_basic
         if (beegent != null) //clear the old since this one is going to have some new value
             RemoveElement(typeof(datum_element_venomous), beegent.type, injection_range, Dm.named("thrown_effect", TRUE));
         beegent = toxin;
-        name = Dm.text("[] ([])", Dm.initial(this, (atom a) => a.name), toxin.name);
+        name = I18n.Kept(Tx.text, Dm.initial(this, (atom a) => a.name), toxin.name);
         real_name = name;
         await AddElement(typeof(datum_element_venomous), beegent.type, injection_range, Dm.named("thrown_effect", TRUE));
         generate_bee_visuals();

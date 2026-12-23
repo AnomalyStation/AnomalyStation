@@ -58,3 +58,6 @@ added-in-new-sheets-you-now-have = Added in { $a1 } new sheets. You now have { $
 breaks-apart = \The { $a1 } breaks apart!
 removed-pai = removed pAI
 is-displaying = { $a1 } is displaying { $a2 }:
+modular-microcomputer = modular microcomputer
+a-small-portable-microcomputer = A small portable microcomputer.
+text = { $a1 } ({ $a2 })

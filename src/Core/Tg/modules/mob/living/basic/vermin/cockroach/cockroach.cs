@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_vermin_cockroach_cockroach;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,9 +21,9 @@ public partial class mob_living_basic_cockroach : mob_living_basic
         turf our_turf = get_turf(this) as turf;
         if (Dm.truthy(SSmapping.level_trait(our_turf.z, ZTRAIT_SNOWSTORM)) || Dm.truthy(SSmapping.level_trait(our_turf.z, ZTRAIT_ICE_RUINS)) || Dm.truthy(SSmapping.level_trait(our_turf.z, ZTRAIT_ICE_RUINS_UNDERGROUND)))
         {
-            name = Dm.text("ice-[]", name);
+            name = I18n.Kept(Tx.ice, name);
             real_name = name;
-            desc = Dm.text("[]<br>This one seems to have a blue tint and has adapted to the cold.", desc);
+            desc = I18n.Kept(Tx.this_one_seems_to_have_a_blue, desc);
             minimum_survivable_temperature = 140; // 40kelvin below icebox temp
             Waiting.NoSleep(add_atom_colour("#66ccff", FIXED_COLOUR_PRIORITY));
         }

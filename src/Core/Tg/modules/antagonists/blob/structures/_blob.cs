@@ -552,7 +552,7 @@ public partial class obj_structure_blob_normal : obj_structure_blob
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = I18n.T(Tx.text_5, (Dm.num(atom_integrity) <= 15) ? I18n.T(Tx.fragile) : (overmind != null ? null : I18n.T(Tx.dead)), Dm.initial(this, (obj_structure_blob_normal p) => p.name));
+        name = I18n.Kept(Tx.text_5, (Dm.num(atom_integrity) <= 15) ? I18n.T(Tx.fragile) : (overmind != null ? null : I18n.T(Tx.dead)), Dm.initial(this, (obj_structure_blob_normal p) => p.name));
         return dot;
     }
 

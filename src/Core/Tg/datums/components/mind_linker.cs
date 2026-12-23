@@ -257,8 +257,8 @@ public partial class datum_action_innate_linked_speech : datum_action_innate
         }
 
         datum_component_mind_linker linker = Target as datum_component_mind_linker;
-        name = I18n.T(Tx.speech, linker.network_name);
-        desc = I18n.T(Tx.send_a_psychic_message_to_everyone_conne, linker.network_name);
+        name = I18n.Kept(Tx.speech, linker.network_name);
+        desc = I18n.Kept(Tx.send_a_psychic_message_to_everyone_conne, linker.network_name);
         button_icon = linker.speech_action_icon;
         button_icon_state = linker.speech_action_icon_state;
         background_icon_state = linker.speech_action_background_icon_state;

@@ -38,7 +38,7 @@ public partial class obj_item : obj
     public obj_item()
     {
         // tg: code/game/objects/items.dm:3
-        name = "item";
+        name = I18n.T(Tx.item);
         // tg: code/game/objects/items.dm:4
         icon = Dm.resource("icons/obj/anomaly.dmi");
         // tg: code/game/objects/items.dm:5
@@ -1224,7 +1224,7 @@ public partial class obj_item : obj
             obj_effect_decal_cleanable_molten_object MO = Dm.@new<obj_effect_decal_cleanable_molten_object>(T);
             MO.pixel_x = rand(-16, 16);
             MO.pixel_y = rand(-16, 16);
-            MO.desc = Dm.text("Looks like this was \\an [] some time ago.", this);
+            MO.desc = I18n.Kept(Tx.looks_like_this_was_some_time_ago, this);
             await base.acid_melt();
         }
     }
@@ -1670,8 +1670,8 @@ public partial class obj_item : obj
                 {
                     // The glass shard that is spawned into the source item
                     var broken_glass = (obj_item_shard)await Dm.new_async(typeof(obj_item_shard), loc);
-                    broken_glass.name = Dm.text("broken []", name);
-                    broken_glass.desc = Dm.text("This used to be \\a [], but it sure isn't anymore.", name);
+                    broken_glass.name = I18n.Kept(Tx.broken, name);
+                    broken_glass.desc = I18n.Kept(Tx.this_used_to_be_but_it_sure, name);
                     playsound(victim, SFX_SHATTER, 25, TRUE);
                     qdel(this);
                     if (QDELETED(source_item))

@@ -282,7 +282,7 @@ public partial class obj_item_hilbertshotel : obj_item
     {
         var room_bottom_left = (turf)turf.dm_identity((turf)currentReservation.bottom_left_turfs[1]);
         var currentArea = (area_misc_hilbertshotel)get_area(room_bottom_left);
-        currentArea.name = Dm.text("Hilbert's Hotel Room []", currentRoomnumber);
+        currentArea.name = I18n.Kept(Tx.hilberts_hotel_room, currentRoomnumber);
         currentArea.parentSphere = this;
         currentArea.storageTurf = storageTurf as turf;
         currentArea.roomnumber = Dm.num(currentRoomnumber);
@@ -477,7 +477,7 @@ public partial class area_misc_hilbertshotel : area_misc
         var storageObj = Dm.@new<obj_item_abstracthotelstorage>(storageTurf);
         storageObj.roomNumber = roomnumber;
         storageObj.parentSphere = parentSphere;
-        storageObj.name = Dm.text("Room [] Storage", roomnumber);
+        storageObj.name = I18n.Kept(Tx.room_storage, roomnumber);
         for (float x = 0; x <= parentSphere.hotelRoomTemp.width - 1; x++)
         {
             for (float y = 0; y <= parentSphere.hotelRoomTemp.height - 1; y++)

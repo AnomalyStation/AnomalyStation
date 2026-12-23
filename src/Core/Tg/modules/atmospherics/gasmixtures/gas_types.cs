@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_gasmixtures_gas_types;
 
 namespace Anomaly.Core.Tg;
 
@@ -138,11 +139,11 @@ public partial class datum_gas_oxygen : datum_gas
     {
         id = GAS_O2;
         specific_heat = 20;
-        name = "Oxygen";
+        name = I18n.T(Tx.oxygen);
         rarity = 900;
         cargo_flags = GAS_PURCHASABLE;
         base_value = 0.2f;
-        desc = "The gas most life forms need to be able to survive. Also an oxidizer.";
+        desc = I18n.T(Tx.the_gas_most_life_forms_need_to);
         primary_color = "#0000ff";
     }
 }
@@ -156,11 +157,11 @@ public partial class datum_gas_nitrogen : datum_gas
     {
         id = GAS_N2;
         specific_heat = 20;
-        name = "Nitrogen";
+        name = I18n.T(Tx.nitrogen);
         rarity = 1000;
         cargo_flags = GAS_PURCHASABLE;
         base_value = 0.1f;
-        desc = "A very common gas that used to pad artificial atmospheres to habitable pressure.";
+        desc = I18n.T(Tx.a_very_common_gas_that_used_to);
         primary_color = "#ffff00";
     }
 }
@@ -174,11 +175,11 @@ public partial class datum_gas_carbon_dioxide : datum_gas
     {
         id = GAS_CO2;
         specific_heat = 30;
-        name = "Carbon Dioxide";
+        name = I18n.T(Tx.carbon_dioxide);
         rarity = 700;
         cargo_flags = Dm.bitor(GAS_PURCHASABLE, GAS_DANGEROUS);
         base_value = 0.2f;
-        desc = "What the fuck is Carbon Dioxide?";
+        desc = I18n.T(Tx.what_the_fuck_is_carbon_dioxide);
         // desc = "A colorless, odorless gas commonly produced by respiration and combustion. Potentially dangerous when inhaled in high concentrations."
         primary_color = COLOR_GRAY;
     }
@@ -193,13 +194,13 @@ public partial class datum_gas_plasma : datum_gas
     {
         id = GAS_PLASMA;
         specific_heat = 200;
-        name = "Plasma";
+        name = I18n.T(Tx.plasma);
         gas_overlay = "plasma";
         moles_visible = MOLES_GAS_VISIBLE;
         cargo_flags = GAS_DANGEROUS;
         rarity = 800;
         base_value = 1.5f;
-        desc = "A flammable gas with many curious properties. Its research is one of Nanotrasen's primary objectives.";
+        desc = I18n.T(Tx.a_flammable_gas_with_many_curious_proper);
         primary_color = "#ffc0cb";
     }
 }
@@ -213,14 +214,14 @@ public partial class datum_gas_water_vapor : datum_gas
     {
         id = GAS_WATER_VAPOR;
         specific_heat = 40;
-        name = "Water Vapor";
+        name = I18n.T(Tx.water_vapor);
         gas_overlay = "water_vapor";
         moles_visible = MOLES_GAS_VISIBLE;
         fusion_power = 8;
         rarity = 500;
         cargo_flags = GAS_PURCHASABLE;
         base_value = 0.5f;
-        desc = "Water, in gas form. Makes floors slippery and washes items on them.";
+        desc = I18n.T(Tx.water_in_gas_form_makes_floors_slippery);
         primary_color = "#b0c4de";
     }
 }
@@ -234,14 +235,14 @@ public partial class datum_gas_hypernoblium : datum_gas
     {
         id = GAS_HYPER_NOBLIUM;
         specific_heat = 2000;
-        name = "Hyper-Noblium";
+        name = I18n.T(Tx.hyper_noblium);
         gas_overlay = "freon";
         moles_visible = MOLES_GAS_VISIBLE;
         fusion_power = 10;
         rarity = 50;
         cargo_flags = GAS_EXPORTABLE;
         base_value = 2.5f;
-        desc = "The most noble gas of them all. High quantities actively prevents reactions from occurring.";
+        desc = I18n.T(Tx.the_most_noble_gas_of_them_all);
         primary_color = COLOR_TEAL;
     }
 }
@@ -255,14 +256,14 @@ public partial class datum_gas_nitrous_oxide : datum_gas
     {
         id = GAS_N2O;
         specific_heat = 40;
-        name = "Nitrous Oxide";
+        name = I18n.T(Tx.nitrous_oxide);
         gas_overlay = "nitrous_oxide";
         moles_visible = MOLES_GAS_VISIBLE * 2;
         fusion_power = 10;
         rarity = 600;
         cargo_flags = Dm.bitor(GAS_PURCHASABLE, GAS_DANGEROUS);
         base_value = 1.5f;
-        desc = "A gas known to causes drowsiness, euphoria, and eventually unconsciousness. Commonly used as an anesthetic for surgical procedures, and occasionally, as a recreational drug.";
+        desc = I18n.T(Tx.a_gas_known_to_causes_drowsiness_euphori);
         primary_color = "#ffe4c4";
     }
 }
@@ -276,14 +277,14 @@ public partial class datum_gas_nitrium : datum_gas
     {
         id = GAS_NITRIUM;
         specific_heat = 10;
-        name = "Nitrium";
+        name = I18n.T(Tx.nitrium);
         fusion_power = 7;
         gas_overlay = "nitrium";
         moles_visible = MOLES_GAS_VISIBLE;
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         rarity = 1;
         base_value = 6;
-        desc = "An experimental (and slightly toxic) performance enhancing gas that increases speed and alertness when inhaled.";
+        desc = I18n.T(Tx.an_experimental_and_slightly_toxic_perfo);
         primary_color = "#a52a2a";
     }
 }
@@ -297,14 +298,14 @@ public partial class datum_gas_tritium : datum_gas
     {
         id = GAS_TRITIUM;
         specific_heat = 10;
-        name = "Tritium";
+        name = I18n.T(Tx.tritium);
         gas_overlay = "tritium";
         moles_visible = MOLES_GAS_VISIBLE;
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         fusion_power = 5;
         rarity = 300;
         base_value = 2.5f;
-        desc = "A highly flammable and radioactive gas.";
+        desc = I18n.T(Tx.a_highly_flammable_and_radioactive_gas);
         primary_color = "#32cd32";
     }
 }
@@ -318,12 +319,12 @@ public partial class datum_gas_bz : datum_gas
     {
         id = GAS_BZ;
         specific_heat = 20;
-        name = "BZ";
+        name = I18n.T(Tx.bz);
         fusion_power = 8;
         rarity = 400;
         cargo_flags = Dm.bitor(Dm.bitor(GAS_PURCHASABLE, GAS_EXPORTABLE), GAS_DANGEROUS);
         base_value = 1.5f;
-        desc = "A powerful hallucinogenic nerve agent able to induce cognitive damage.";
+        desc = I18n.T(Tx.a_powerful_hallucinogenic_nerve_agent_ab);
         primary_color = "#9370db";
     }
 }
@@ -337,12 +338,12 @@ public partial class datum_gas_pluoxium : datum_gas
     {
         id = GAS_PLUOXIUM;
         specific_heat = 80;
-        name = "Pluoxium";
+        name = I18n.T(Tx.pluoxium);
         fusion_power = -10;
         rarity = 200;
         cargo_flags = GAS_EXPORTABLE;
         base_value = 2.5f;
-        desc = "An alternative to oxygen that is eight times more efficient at lung diffusion and even has minor healing properties - while itself not being an oxidizer.";
+        desc = I18n.T(Tx.an_alternative_to_oxygen_that_is_eight);
         primary_color = "#7b68ee";
     }
 }
@@ -356,13 +357,13 @@ public partial class datum_gas_miasma : datum_gas
     {
         id = GAS_MIASMA;
         specific_heat = 20;
-        name = "Miasma";
+        name = I18n.T(Tx.miasma);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         gas_overlay = "miasma";
         moles_visible = MOLES_GAS_VISIBLE * 60;
         rarity = 250;
         base_value = 1;
-        desc = "Miasma is not necessarily a gas, but more broadly refers to biological pollutants found in the atmosphere known to cause disease and nausea.";
+        desc = I18n.T(Tx.miasma_is_not_necessarily_a_gas_but);
         primary_color = COLOR_OLIVE;
     }
 }
@@ -376,14 +377,14 @@ public partial class datum_gas_freon : datum_gas
     {
         id = GAS_FREON;
         specific_heat = 600;
-        name = "Freon";
+        name = I18n.T(Tx.freon);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         gas_overlay = "freon";
         moles_visible = MOLES_GAS_VISIBLE * 30;
         fusion_power = -5;
         rarity = 10;
         base_value = 5;
-        desc = "A coolant gas. Primarily used for its endothermic reaction with oxygen.";
+        desc = I18n.T(Tx.a_coolant_gas_primarily_used_for_its);
         primary_color = "#afeeee";
     }
 }
@@ -397,12 +398,12 @@ public partial class datum_gas_hydrogen : datum_gas
     {
         id = GAS_HYDROGEN;
         specific_heat = 15;
-        name = "Hydrogen";
+        name = I18n.T(Tx.hydrogen);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         fusion_power = 2;
         rarity = 600;
         base_value = 1;
-        desc = "A highly flammable gas.";
+        desc = I18n.T(Tx.a_highly_flammable_gas);
         primary_color = "#ffffff";
     }
 }
@@ -416,13 +417,13 @@ public partial class datum_gas_healium : datum_gas
     {
         id = GAS_HEALIUM;
         specific_heat = 10;
-        name = "Healium";
+        name = I18n.T(Tx.healium);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         gas_overlay = "healium";
         moles_visible = MOLES_GAS_VISIBLE;
         rarity = 300;
         base_value = 5.5f;
-        desc = "An experimental alternative to anesthetic that induces a state of unconsciousness that accelerates healing and regeneration when inhaled.";
+        desc = I18n.T(Tx.an_experimental_alternative_to_anestheti);
         primary_color = "#fa8072";
     }
 }
@@ -436,13 +437,13 @@ public partial class datum_gas_proto_nitrate : datum_gas
     {
         id = GAS_PROTO_NITRATE;
         specific_heat = 30;
-        name = "Proto-Nitrate";
+        name = I18n.T(Tx.proto_nitrate);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         gas_overlay = "proto_nitrate";
         moles_visible = MOLES_GAS_VISIBLE;
         rarity = 200;
         base_value = 2.5f;
-        desc = "A volatile gas that has wildly different reactions with other gases.";
+        desc = I18n.T(Tx.a_volatile_gas_that_has_wildly_different);
         primary_color = "#adff2f";
     }
 }
@@ -456,13 +457,13 @@ public partial class datum_gas_zauker : datum_gas
     {
         id = GAS_ZAUKER;
         specific_heat = 350;
-        name = "Zauker";
+        name = I18n.T(Tx.zauker);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         gas_overlay = "zauker";
         moles_visible = MOLES_GAS_VISIBLE;
         rarity = 1;
         base_value = 7;
-        desc = "A highly toxic gas and difficult to produce gas. It breaks down when in contact with Nitrogen, making it relatively safe in Earth-like atmospheres.";
+        desc = I18n.T(Tx.a_highly_toxic_gas_and_difficult_to);
         primary_color = "#006400";
     }
 }
@@ -476,13 +477,13 @@ public partial class datum_gas_halon : datum_gas
     {
         id = GAS_HALON;
         specific_heat = 175;
-        name = "Halon";
+        name = I18n.T(Tx.halon);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         gas_overlay = "halon";
         moles_visible = MOLES_GAS_VISIBLE;
         rarity = 300;
         base_value = 4;
-        desc = "A potent fire suppressant. It removes Oxygen from high temperature fires and cools down the area.";
+        desc = I18n.T(Tx.a_potent_fire_suppressant_it_removes_oxy);
         primary_color = COLOR_PURPLE;
     }
 }
@@ -496,12 +497,12 @@ public partial class datum_gas_helium : datum_gas
     {
         id = GAS_HELIUM;
         specific_heat = 15;
-        name = "Helium";
+        name = I18n.T(Tx.helium);
         fusion_power = 7;
         rarity = 50;
         cargo_flags = GAS_EXPORTABLE;
         base_value = 3.5f;
-        desc = "An inert noble gas produced by the fusion of Hydrogen and its derivatives. Commonly known for being lighter than air and its ability to raise voice pitch when inhaled.";
+        desc = I18n.T(Tx.an_inert_noble_gas_produced_by_the);
         primary_color = "#f0f8ff";
     }
 }
@@ -515,14 +516,14 @@ public partial class datum_gas_antinoblium : datum_gas
     {
         id = GAS_ANTINOBLIUM;
         specific_heat = 1;
-        name = "Anti-Noblium";
+        name = I18n.T(Tx.anti_noblium);
         cargo_flags = Dm.bitor(GAS_DANGEROUS, GAS_EXPORTABLE);
         gas_overlay = "antinoblium";
         moles_visible = MOLES_GAS_VISIBLE;
         fusion_power = 20;
         rarity = 1;
         base_value = 10;
-        desc = "A mysterious and highly reactive gas known to replicate itself. It is highly sought after due to its rarity, and will export for a high price.";
+        desc = I18n.T(Tx.a_mysterious_and_highly_reactive_gas_kno);
         primary_color = COLOR_MAROON;
     }
 }

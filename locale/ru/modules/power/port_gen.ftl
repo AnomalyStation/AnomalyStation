@@ -1,5 +1,8 @@
 # machine draft
-you-the-access-panel = Вы { $a1 } панель доступа.
+you-the-access-panel = Вы { $a1 ->
+        [open] открываете
+       *[close] закрываете
+    } панель доступа.
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm

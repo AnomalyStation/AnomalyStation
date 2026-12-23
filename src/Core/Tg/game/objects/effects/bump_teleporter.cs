@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_bump_teleporter;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,8 +21,8 @@ public partial class obj_effect_bump_teleporter : obj_effect
     // tg: code/game/objects/effects/bump_teleporter.dm:3  (the var block: a hand-declared var makes the class hand-written)
     public obj_effect_bump_teleporter()
     {
-        name = "bump teleporter (forceMove)";
-        desc = "Use me when you want to move every single mob without any exceptions.";
+        name = I18n.T(Tx.bump_teleporter_forcemove);
+        desc = I18n.T(Tx.use_me_when_you_want_to_move);
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "x2";
         invisibility = 101;

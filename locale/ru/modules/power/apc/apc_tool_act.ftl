@@ -89,7 +89,10 @@ removed-the-board = плата извлечена
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 interface-is-broken = интерфейс сломан!
 # machine draft
-wires = провода { CASE($a1, "gen") }
+wires = провода { $a1 ->
+        [exposed] открыты
+       *[unexposed] скрыты
+    }
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 exposed = открыта
 # BandaStation: code/modules/power/apc/apc_tool_act.dm

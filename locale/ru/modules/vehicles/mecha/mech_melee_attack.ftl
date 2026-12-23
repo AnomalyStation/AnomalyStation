@@ -16,15 +16,24 @@ you-hear-aggressive-shuffling = Вы слышите агрессивное ша�
 you-push-out-of-the-way = Вы убираете { $a1 }.
 # BandaStation: code/_onclick/item_attack.dm
 you-dont-want-to-harm-other-living = Вы не хотите причинять вред другим живым существам!
-# BandaStation: code/_onclick/item_attack.dm
-your-armor-has-protected-your = Ваша броня защитила вашу { $a1 }!
-# BandaStation: code/_onclick/item_attack.dm
-your-armor-has-softened-a-hit-to = Ваша броня смягчила удар, нанесённый в вашу { $a1 }!
 # machine draft
-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас!
+your-armor-has-protected-your = Ваша броня защитила вам { CASE($a1, "acc") }!
 # machine draft
-you-hear-a-sickening-sound-of-flesh = Вы слышите тошнотворный звук плоти, { $a1 } плоть!
-# BandaStation: code/datums/martial/cqc.dm
-you-2 = Вы { $a1 } { $a2 }!
+your-armor-has-softened-a-hit-to = Ваша броня смягчила удар в { CASE($a1, "acc") }!
 # machine draft
-text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") }!
+you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [hits] бьёт
+       *[other] { WORD($a2) }
+    } вас!
+# machine draft
+you-hear-a-sickening-sound-of-flesh = Вы слышите тошнотворный звук удара плоти о плоть!
+# machine draft
+you-2 = Вы { $a1 ->
+        [hit] бьёте
+       *[other] { WORD($a1) }
+    } { CASE($a2, "acc") }!
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [hit] бьёт
+       *[other] { WORD($a2) }
+    } { CASE($a3, "acc") }!

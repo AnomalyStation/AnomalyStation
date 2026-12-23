@@ -1175,7 +1175,7 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
         await trapped_entity.mind.add_antag_datum(bozo);
 
         var path_spells = heretic_paths_to_haunted_sword_abilities[Dm.str(heretic_path)];
-        name = Dm.text("[] []", path_spells.prefix, name);
+        name = I18n.Kept(Tx.text, path_spells.prefix, name);
 
         // Creating the path spells.
         // The sword is created bound - so we do not grant it the spells just yet, but we still create and store them.
@@ -1272,7 +1272,7 @@ public partial class datum_action_item_action_haunted_blade : datum_action_item_
         if (blade != null)
         {
             button_icon_state = Dm.text("spirit_[]", Dm.truthy(blade.bound) ? "sealed" : "unsealed");
-            name = Dm.text("[] Spirit", Dm.truthy(blade.bound) ? "Unseal" : "Seal");
+            name = I18n.Kept(Tx.spirit, Dm.truthy(blade.bound) ? "Unseal" : "Seal");
         }
 
         base.apply_button_icon(button, force);

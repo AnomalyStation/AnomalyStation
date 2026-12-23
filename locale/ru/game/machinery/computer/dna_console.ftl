@@ -62,3 +62,27 @@ activates = { CAPITALIZE(CASE($a1, "nom")) } активируется!
 successfully-discovered = Успешно открыто: { $a1 }.
 # BandaStation: code/modules/food_and_drinks/machinery/deep_fryer.dm
 you-eject-from = Вы вытаскиваете { CASE($a1, "acc") } из { CASE($a2, "gen") }.
+# machine draft
+activator = активатор ({ $a1 })
+    .gen = активатора ({ $a1 })
+    .dat = активатору ({ $a1 })
+    .acc = активатор ({ $a1 })
+    .ins = активатором ({ $a1 })
+    .pre = активаторе ({ $a1 })
+    .gender = male
+# machine draft
+mutator = мутатор ({ $a1 })
+    .gen = мутатора ({ $a1 })
+    .dat = мутатору ({ $a1 })
+    .acc = мутатор ({ $a1 })
+    .ins = мутатором ({ $a1 })
+    .pre = мутаторе ({ $a1 })
+    .gender = male
+# machine draft
+advanced-injector = улучшенный инъектор «{ $a1 }»
+    .gen = улучшенного инъектора «{ $a1 }»
+    .dat = улучшенному инъектору «{ $a1 }»
+    .acc = улучшенный инъектор «{ $a1 }»
+    .ins = улучшенным инъектором «{ $a1 }»
+    .pre = улучшенном инъекторе «{ $a1 }»
+    .gender = male

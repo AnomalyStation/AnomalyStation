@@ -24,7 +24,7 @@ youre-hit-by-and-everything-suddenly-goe = { CAPITALIZE(CASE($a1, "nom")) } вр
 # BandaStation: code/game/objects/items/tools/theft_tools.dm
 everything-suddenly-goes-silent = Всё внезапно затихает.
 # machine draft
-reaches-out-and-tries-to-pick-up = { CAPITALIZE(CASE($a1, "nom")) } тянется и пытается поднять { CASE($a2, "acc") }. Тело { CASE($a3, "gen") } начинает светиться и вспыхивает пламенем, а затем рассыпается в прах!
+reaches-out-and-tries-to-pick-up = { CAPITALIZE(CASE($a1, "nom")) } тянется и пытается поднять { CASE($a2, "acc") }. { CAPITALIZE(WORD($a3)) } тело начинает светиться и вспыхивает пламенем, а затем рассыпается в прах!
 # BandaStation: code/game/objects/items/tools/theft_tools.dm
 you-reach-for-with-your-hands-that = Вы тянетесь к { CASE($a1, "dat") } руками. Это было глупо...
 # BandaStation: code/game/objects/items/tools/theft_tools.dm

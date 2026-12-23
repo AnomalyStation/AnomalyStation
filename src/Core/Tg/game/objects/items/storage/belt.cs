@@ -507,7 +507,7 @@ public partial class obj_item_storage_belt_military_snack : obj_item_storage_bel
     {
         object dot = base.Initialize(mapload, __extra);
         object sponsor = pick("Donk Co.", "Waffle Corp.", "Roffle Co.", "Gorlex Marauders", "Tiger Cooperative");
-        desc = I18n.T(Tx.a_set_of_snack_tical_webbing_worn, sponsor);
+        desc = I18n.Kept(Tx.a_set_of_snack_tical_webbing_worn, sponsor);
         return dot;
     }
 }

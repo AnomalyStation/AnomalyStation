@@ -27,3 +27,5 @@ you-need-a-multitool-to-access-debug = You need a multitool to access debug sett
 no-active-ais-detected = No active AIs detected.
 you-reset-s-ai-setting = You reset { $a1 }'s AI setting.
 you-set-s-ai-setting-to = You set { $a1 }'s AI setting to { $a2 }.
+cyborg-endoskeleton = cyborg endoskeleton
+a-complex-metal-backbone-with-standard-l = A complex metal backbone with standard limb sockets and pseudomuscle anchors.

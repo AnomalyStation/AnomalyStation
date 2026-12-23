@@ -3,7 +3,7 @@ alarms-detected = { $a1 }: обнаружено тревог: { $a2 }. -{" "}
 # machine draft
 alarms-cleared = { $a1 }: тревог { $a2 } сброшено. -{" "}
 # machine draft
-outer-shell-is-too-tough = Внешняя оболочка { CASE($a1, "gen") } слишком прочна.
+outer-shell-is-too-tough = { WORD($a1) } внешняя оболочка слишком прочна.
 # machine draft
 radio-not-detected = Рация не обнаружена.
 # machine draft

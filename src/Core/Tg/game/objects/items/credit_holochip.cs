@@ -62,7 +62,7 @@ public partial class obj_item_holochip : obj_item
     // tg: code/game/objects/items/credit_holochip.dm:39
     public override object update_name(float? updates = null)
     {
-        name = I18n.T(Tx.holochip, credits, MONEY_NAME_SINGULAR);
+        name = I18n.Kept(Tx.holochip, credits, MONEY_NAME_SINGULAR);
         return base.update_name(updates);
     }
 

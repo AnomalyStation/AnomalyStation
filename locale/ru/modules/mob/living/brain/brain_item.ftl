@@ -101,3 +101,13 @@ only-repairable-via-magic = Лечится только магией.
 permanent = (постоянная){" "}
 # machine draft
 mental-trauma = Психические травмы: { $a1 }.
+# machine draft
+brain = мозг
+    .gen = мозга
+    .dat = мозгу
+    .acc = мозг
+    .ins = мозгом
+    .pre = мозге
+    .gender = male
+# machine draft
+a-piece-of-juicy-meat-found-in = Сочный кусок мяса, найденный в голове человека.

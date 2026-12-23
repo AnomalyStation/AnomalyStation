@@ -22,3 +22,4 @@ off = off
 screwdriver = screwdriver
 centcom-personnel-do-not-attack = CentCom personnel. Do not attack.
 kill-kill-kill-kill-kill-kill = KILL KILL KILL KILL KILL KILL!!!
+unknown = Unknown

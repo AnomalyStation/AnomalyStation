@@ -88,8 +88,8 @@ public partial class atom_movable_screen_blob_blobbernaut : atom_movable_screen_
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.produce_blobbernaut, BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
-        desc = I18n.T(Tx.produces_a_strong_smart_blobbernaut_from, BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
+        name = I18n.Kept(Tx.produce_blobbernaut, BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
+        desc = I18n.Kept(Tx.produces_a_strong_smart_blobbernaut_from, BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
         return dot;
     }
 
@@ -111,8 +111,8 @@ public partial class atom_movable_screen_blob_resource_blob : atom_movable_scree
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.produce_resource_blob, BLOB_STRUCTURE_RESOURCE_COST);
-        desc = I18n.T(Tx.produces_a_resource_blob_for_resources_r, BLOB_STRUCTURE_RESOURCE_COST);
+        name = I18n.Kept(Tx.produce_resource_blob, BLOB_STRUCTURE_RESOURCE_COST);
+        desc = I18n.Kept(Tx.produces_a_resource_blob_for_resources_r, BLOB_STRUCTURE_RESOURCE_COST);
         return dot;
     }
 
@@ -134,8 +134,8 @@ public partial class atom_movable_screen_blob_node_blob : atom_movable_screen_bl
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.produce_node_blob, BLOB_STRUCTURE_NODE_COST);
-        desc = I18n.T(Tx.produces_a_node_blob_for_resources_node, BLOB_STRUCTURE_NODE_COST);
+        name = I18n.Kept(Tx.produce_node_blob, BLOB_STRUCTURE_NODE_COST);
+        desc = I18n.Kept(Tx.produces_a_node_blob_for_resources_node, BLOB_STRUCTURE_NODE_COST);
         return dot;
     }
 
@@ -157,8 +157,8 @@ public partial class atom_movable_screen_blob_factory_blob : atom_movable_screen
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.produce_factory_blob, BLOB_STRUCTURE_FACTORY_COST);
-        desc = I18n.T(Tx.produces_a_factory_blob_for_resources_fa, BLOB_STRUCTURE_FACTORY_COST);
+        name = I18n.Kept(Tx.produce_factory_blob, BLOB_STRUCTURE_FACTORY_COST);
+        desc = I18n.Kept(Tx.produces_a_factory_blob_for_resources_fa, BLOB_STRUCTURE_FACTORY_COST);
         return dot;
     }
 
@@ -184,13 +184,13 @@ public partial class atom_movable_screen_blob_readapt_strain : atom_movable_scre
             mob_eye_blob B = hud.mymob as mob_eye_blob;
             if (Dm.truthy(B.free_strain_rerolls))
             {
-                name = I18n.T(Tx.free, Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name));
+                name = I18n.Kept(Tx.free, Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name));
                 desc = I18n.T(Tx.randomly_rerolls_your_strain_for_free);
             }
             else
             {
-                name = I18n.T(Tx.text, Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name), BLOB_POWER_REROLL_COST);
-                desc = I18n.T(Tx.allows_you_to_choose_a_new_strain, BLOB_POWER_REROLL_CHOICES, BLOB_POWER_REROLL_COST);
+                name = I18n.Kept(Tx.text, Dm.initial(this, (atom_movable_screen_blob_readapt_strain p) => p.name), BLOB_POWER_REROLL_COST);
+                desc = I18n.Kept(Tx.allows_you_to_choose_a_new_strain, BLOB_POWER_REROLL_CHOICES, BLOB_POWER_REROLL_COST);
             }
         }
         await base.MouseEntered(location, control, @params);
@@ -215,8 +215,8 @@ public partial class atom_movable_screen_blob_relocate_core : atom_movable_scree
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.relocate_core, BLOB_POWER_RELOCATE_COST);
-        desc = I18n.T(Tx.swaps_a_node_and_your_core_for, BLOB_POWER_RELOCATE_COST);
+        name = I18n.Kept(Tx.relocate_core, BLOB_POWER_RELOCATE_COST);
+        desc = I18n.Kept(Tx.swaps_a_node_and_your_core_for, BLOB_POWER_RELOCATE_COST);
         return dot;
     }
 

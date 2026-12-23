@@ -88,3 +88,79 @@ the-slime-already-has-no-chance-of = У слайма уже нет шансов 
 you-feed-the-slime-the-omnistabilizer-it = Вы скармливаете слайму омностабилизатор. В этом цикле он не будет мутировать!
 # machine draft
 you-pour-the-potion-onto-and-the = Вы выливаете зелье на { CASE($a1, "acc") }, и жидкость застывает в его копию!
+# machine draft
+pressure-resistant = { GENDER($a1) ->
+        [female] герметичная
+        [neuter] герметичное
+        [plural] герметичные
+       *[male] герметичный
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] герметичной
+        [neuter] герметичного
+        [plural] герметичных
+       *[male] герметичного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] герметичной
+        [neuter] герметичному
+        [plural] герметичным
+       *[male] герметичному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] герметичную
+        [neuter] герметичное
+        [plural] герметичные
+       *[male] герметичный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] герметичной
+        [neuter] герметичным
+        [plural] герметичными
+       *[male] герметичным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] герметичной
+        [neuter] герметичном
+        [plural] герметичных
+       *[male] герметичном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
+# machine draft
+lavaproof = { GENDER($a1) ->
+        [female] лавостойкая
+        [neuter] лавостойкое
+        [plural] лавостойкие
+       *[male] лавостойкий
+    } { $a1 }
+    .gen = { GENDER($a1) ->
+        [female] лавостойкой
+        [neuter] лавостойкого
+        [plural] лавостойких
+       *[male] лавостойкого
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] лавостойкой
+        [neuter] лавостойкому
+        [plural] лавостойким
+       *[male] лавостойкому
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] лавостойкую
+        [neuter] лавостойкое
+        [plural] лавостойкие
+       *[male] лавостойкий
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] лавостойкой
+        [neuter] лавостойким
+        [plural] лавостойкими
+       *[male] лавостойким
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] лавостойкой
+        [neuter] лавостойком
+        [plural] лавостойких
+       *[male] лавостойком
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

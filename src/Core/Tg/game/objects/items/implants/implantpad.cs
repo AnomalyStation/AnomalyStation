@@ -201,7 +201,7 @@ public partial class obj_item_implantpad : obj_item
         }
         saved_deathrattle_group.register(inserted_implant);
         user.balloon_alert(user, I18n.T(Tx.registered_to_group, saved_deathrattle_group.name));
-        inserted_case.name = Dm.text("[] - []", Dm.initial(inserted_case, (obj_item_implantcase p) => p.name), saved_deathrattle_group.name);
+        inserted_case.name = I18n.Kept(Tx.text, Dm.initial(inserted_case, (obj_item_implantcase p) => p.name), saved_deathrattle_group.name);
         await update_static_data_for_all_viewers();
         return TRUE;
     }

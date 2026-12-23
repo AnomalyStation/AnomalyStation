@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_deathmatch_deathmatch_item_pad;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_effect_spawner_random_deathmatch_item_pad))]
 
@@ -28,7 +29,7 @@ public partial class obj_effect_spawner_random_deathmatch_item_pad : obj_effect_
 
     public obj_effect_spawner_random_deathmatch_item_pad()
     {
-        name = "deathmatch item pad";
+        name = I18n.T(Tx.deathmatch_item_pad);
         icon_state = "laser_gun"; // tg's random weapon spawner's marker (spawners/random/weapon.dm)
         // The pick weights: guns 3 (the heavy ones 1-2), their ammunition 2, melee 2, armour 2, grenades 1. The guns are tg's of the
         // deathmatch loadouts (deathmatch_loadouts.dm) and of the armory spawners (spawners/random/armory.dm); a gun spawns loaded.

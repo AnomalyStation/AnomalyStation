@@ -42,3 +42,5 @@ is-dead-you-cannot-drain-anymore-life = { $a1 } is dead, you cannot drain anymor
 pulses-in-sync-with-s-heartbeat-trying = { $a1 } pulses in sync with { $a2 }'s heartbeat, trying to keep { $a3 } alive.
 strange-metallic-coating-on-skin = { $a1 } { $a2 } strange metallic coating on { $a3 } skin.
 flashes-a-rainbow-of-colors-and-skin = { $a1 } flashes a rainbow of colors, and { $a2 } skin is coated in a milky regenerative goo!
+the-stabilized-bluespace-extract-is-stil = The stabilized bluespace extract is still aligning you with the bluespace axis.
+the-stabilized-bluespace-extract-will-tr = The stabilized bluespace extract will try to redirect you from harm!

@@ -5,3 +5,5 @@ removed = removed { $a1 }
 slot-occupied = slot occupied!
 installed = installed { $a1 }
 overloads-spewing-out-a-cloud-of-hot = { $a1 } overloads, spewing out a cloud of hot steam!
+hydro-vaporizer = hydro-vaporizer
+an-ingenious-little-device-manufactured = An ingenious little device manufactured for supporting an alternative method for respiration. Relying on a removable cell, the coil mechanism synthesizes a hydrogen oxygen mixture, which can then be used to moisturize the wearer's gills. {"\u000A"}The rate at which liquid is applied seems to be intended for skin which excells at retaining moisture. {"\u000A"}There is a picture of planet Marina stamped onto it. {"\u000A"}{"\u000A"}A label on its back warns about the potential dangers of electro-magnetic pulses.

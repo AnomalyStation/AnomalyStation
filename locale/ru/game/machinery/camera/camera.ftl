@@ -19,6 +19,14 @@ its-maintenance-panel-is-currently-open = Панель техобслужива�
 # BandaStation: code/game/machinery/camera/camera.dm
 it-can-reactivated-with-wirecutters = Она может быть перезапущена с помощью <b>кусачек</b>.
 # machine draft
-text-2 = { $a1 } { $a2 }!
+text-2 = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [deactivates] отключается
+       *[reactivates] снова включается
+    }!
 # BandaStation: code/game/machinery/camera/camera.dm
 the-screen-bursts-into-static = Статика покрывает экран!
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [deactivates] отключает
+       *[reactivates] снова включает
+    } { CASE($a3, "acc") }!

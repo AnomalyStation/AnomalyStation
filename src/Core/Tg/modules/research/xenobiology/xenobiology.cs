@@ -697,7 +697,7 @@ public partial class obj_item_slimepotion_fireproof : obj_item_slimepotion
             return ITEM_INTERACT_BLOCKING;
         }
         to_chat(user, span_notice(I18n.T(Tx.you_slather_the_blue_gunk_over_the, clothing)));
-        clothing.name = Dm.text("fireproofed []", clothing.name);
+        clothing.name = I18n.Kept(Tx.fireproofed, clothing.name);
         await clothing.remove_atom_colour(WASHABLE_COLOUR_PRIORITY);
         await clothing.add_atom_colour(color_transition_filter(COLOR_NAVY, SATURATION_OVERRIDE), FIXED_COLOUR_PRIORITY);
         clothing.max_heat_protection_temperature = FIRE_IMMUNITY_MAX_TEMP_PROTECT;

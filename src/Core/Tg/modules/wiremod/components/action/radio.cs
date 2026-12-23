@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_action_radio;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_circuit_component_radio : obj_item_circuit_compone
     {
         object dot = base.Initialize(mapload, __extra);
         if (signal_cooldown_time > 0)
-            desc = Dm.text("[] It has a [] second cooldown between sending signals.", desc, signal_cooldown_time * 0.1f);
+            desc = I18n.Kept(Tx.it_has_a_second_cooldown_between_sending, desc, signal_cooldown_time * 0.1f);
         return dot;
     }
 

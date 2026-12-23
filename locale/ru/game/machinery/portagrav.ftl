@@ -1,5 +1,8 @@
-# BandaStation: code/datums/components/food/edible.dm
-it-is = Состав пищи: { $a1 }.
+# machine draft
+it-is = Он { $a1 ->
+         [on] включён
+        *[off] выключен
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
@@ -15,6 +18,19 @@ it-is-anchored = Оно{ $a1 } закреплено.
 # machine draft
 not = {" "}не
 # machine draft
-right-click-to-toggle = <b>Щёлкните правой кнопкой</b>, чтобы переключить { CASE($a1, "acc") }.
+right-click-to-toggle = <b>Щёлкните правой кнопкой</b>, чтобы { $a1 ->
+         [off] выключить
+        *[on] включить
+    }.
 # machine draft
 sparks-fly-out-of = Из { CASE($a1, "gen") } летят искры!
+# machine draft
+portable-gravity-unit = Портативная гравитационная установка
+    .gen = Портативной гравитационной установки
+    .dat = Портативной гравитационной установке
+    .acc = Портативную гравитационную установку
+    .ins = Портативной гравитационной установкой
+    .pre = Портативной гравитационной установке
+    .gender = female
+# machine draft
+generates-gravity-around-itself-powered = Создаёт вокруг себя гравитацию. Питается от проводки или батареи. Перед использованием нужно закрепить.

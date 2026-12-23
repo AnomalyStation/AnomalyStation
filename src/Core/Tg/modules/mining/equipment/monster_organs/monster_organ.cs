@@ -141,7 +141,7 @@ public partial class obj_item_organ_monster_core : obj_item_organ
         inert = TRUE;
         deltimer(decay_timer);
         decay_timer = null;
-        name = I18n.T(Tx.decayed, name);
+        name = I18n.Kept(Tx.decayed, name);
         update_appearance();
         return TRUE;
     }

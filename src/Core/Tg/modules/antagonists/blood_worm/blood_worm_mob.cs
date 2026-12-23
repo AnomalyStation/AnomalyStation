@@ -160,7 +160,7 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[] ([])", Dm.initial(this, nameof(name)), id_number);
+        name = I18n.Kept(Tx.text, Dm.initial(this, nameof(name)), id_number);
         real_name = name;
         return dot;
     }

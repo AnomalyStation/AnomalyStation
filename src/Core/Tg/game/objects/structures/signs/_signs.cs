@@ -115,7 +115,7 @@ public partial class obj_structure_sign : obj_structure
         if (GetType() != typeof(obj_structure_sign_blank)) //If it's still just a basic sign backing, we can (and should) skip some of the below variable transfers.
         {
             unwrenched_sign.name = name; //Copy over the sign structure variables to the sign item we're creating when we unwrench a sign.
-            unwrenched_sign.desc = Dm.text("[] It can be placed on a wall.", desc);
+            unwrenched_sign.desc = I18n.Kept(Tx.it_can_be_placed_on_a_wall, desc);
             unwrenched_sign.icon = icon;
             unwrenched_sign.icon_state = icon_state;
             unwrenched_sign.sign_path = GetType();
@@ -317,7 +317,7 @@ public partial class obj_item_sign : obj_item
     {
         name = Dm.initial(fake_type, (obj_structure_sign p) => p.name);
         if (fake_type != typeof(obj_structure_sign_blank))
-            desc = I18n.T(Tx.it_can_be_placed_on_a_wall, Dm.initial(fake_type, (obj_structure_sign p) => p.desc));
+            desc = I18n.Kept(Tx.it_can_be_placed_on_a_wall, Dm.initial(fake_type, (obj_structure_sign p) => p.desc));
         else
             desc = Dm.initial(this, (atom p) => p.desc);
         icon_state = Dm.initial(fake_type, (obj_structure_sign p) => p.icon_state);

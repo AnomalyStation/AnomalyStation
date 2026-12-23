@@ -113,3 +113,5 @@ begins-prying-open = { $a1 } begins prying open { $a2 }.
 you-begin-digging-your-claws-into-with = You begin digging your claws into { $a1 } with all your might!
 you-hear-groaning-metal = You hear groaning metal...
 despite-your-efforts-managed-to-resist-y = Despite your efforts, { $a1 } managed to resist your attempts to open it!
+airlock = Airlock
+it-opens-and-closes = It opens and closes.

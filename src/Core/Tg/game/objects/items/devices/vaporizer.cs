@@ -30,8 +30,8 @@ public partial class obj_item_vaporizer : obj_item
     // tg: code/game/objects/items/devices/vaporizer.dm:6  (the generated constructor, kept here: hand mode, see the header)
     public obj_item_vaporizer()
     {
-        name = "hydro-vaporizer";
-        desc = "An ingenious little device manufactured for supporting an alternative method for respiration. Relying on a removable cell, the coil mechanism synthesizes a hydrogen oxygen mixture, which can then be used to moisturize the wearer's gills. \nThe rate at which liquid is applied seems to be intended for skin which excells at retaining moisture. \nThere is a picture of planet Marina stamped onto it. \n\nA label on its back warns about the potential dangers of electro-magnetic pulses.";
+        name = I18n.T(Tx.hydro_vaporizer);
+        desc = I18n.T(Tx.an_ingenious_little_device_manufactured);
         icon = Dm.resource("icons/obj/devices/tool.dmi");
         icon_state = "vaporizer";
         slot_flags = 512;

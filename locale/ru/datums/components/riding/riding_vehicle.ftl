@@ -20,7 +20,7 @@ you-cant-seem-to-hold-onto-to-2 = Вы не можете удержать { CASE
 # machine draft
 can-not-go-onto = { CAPITALIZE(CASE($a1, "nom")) } нельзя поместить на { CASE($a2, "acc") }!
 # machine draft
-going-slow-and-nice-at-speed-will = Медленное и аккуратное движение на скорости { $a1 } предотвратит столкновения с предметами.
+going-slow-and-nice-at-speed-will = Если ехать медленно и осторожно (<b>шагом</b>), вы не будете врезаться в предметы.
 # machine draft
 sputters-and-refuses-to-move = { CAPITALIZE(CASE($a1, "nom")) } фыркает и отказывается двигаться!
 # machine draft

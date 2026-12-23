@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell;
 
 namespace Anomaly.Core.Tg;
 
@@ -450,7 +451,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
 
         spell_level++;
         cooldown_time = Dm.max(Dm.num(cooldown_time) - cooldown_reduction_per_rank, 0.25f * SECONDS); // 0 second CD starts to break things.
-        name = Dm.text("[][]", get_spell_title(), Dm.initial(GetType(), (datum_action_cooldown_spell p) => p.name));
+        name = I18n.Kept(Tx.text, get_spell_title(), Dm.initial(GetType(), (datum_action_cooldown_spell p) => p.name));
         await build_all_button_icons(UPDATE_BUTTON_NAME);
         return TRUE;
     }
@@ -473,7 +474,7 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
         else
             cooldown_time = Dm.max(Dm.num(cooldown_time) + cooldown_reduction_per_rank, Dm.num(initial_cooldown));
 
-        name = Dm.text("[][]", get_spell_title(), Dm.initial(GetType(), (datum_action_cooldown_spell p) => p.name));
+        name = I18n.Kept(Tx.text, get_spell_title(), Dm.initial(GetType(), (datum_action_cooldown_spell p) => p.name));
         await build_all_button_icons(UPDATE_BUTTON_NAME);
         return TRUE;
     }

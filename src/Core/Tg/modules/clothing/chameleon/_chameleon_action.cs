@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_chameleon__chameleon_action;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_action_item_action_chameleon_change : datum_action_it
             return;
         }
 
-        name = Dm.text("Change [] Appearance", chameleon_name);
+        name = I18n.Kept(Tx.change_appearance, chameleon_name);
         await build_all_button_icons();
 
         chameleon_blacklist ??= Dm.list(); // LAZYINITLIST

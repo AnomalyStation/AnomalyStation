@@ -36,3 +36,21 @@ you-can-remove-the-with-a-prying = Вы можете снять { CASE($a1, "acc
 theres-already-fuel-loaded-inside = В { CASE($a1, "pre") } уже загружено топливо!
 # BandaStation: code/modules/research/anomaly/anomaly_refinery.dm
 you-remove-from = Вы извлекаете { CASE($a1, "acc") } из { CASE($a2, "acc") }.
+# machine draft
+exploration-drone = исследовательский дрон
+    .gen = исследовательского дрона
+    .dat = исследовательскому дрону
+    .acc = исследовательского дрона
+    .ins = исследовательским дроном
+    .pre = исследовательском дроне
+    .gender = male
+# machine draft
+a-long-range-semi-autonomous-exploration = Полуавтономный исследовательский дрон дальнего действия.
+# machine draft
+text = { CASE($a1, "nom") } { $a2 }
+    .gen = { CASE($a1, "gen") } { $a2 }
+    .dat = { CASE($a1, "dat") } { $a2 }
+    .acc = { CASE($a1, "acc") } { $a2 }
+    .ins = { CASE($a1, "ins") } { $a2 }
+    .pre = { CASE($a1, "pre") } { $a2 }
+    .gender = { GENDER($a1) }

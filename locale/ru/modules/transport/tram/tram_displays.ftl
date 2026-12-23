@@ -1,6 +1,12 @@
 # machine draft
-it-is-secured-to-the-tram-wall = Он прикреплён к стене трамвая с помощью { CASE($a1, "gen") }
+it-is-secured-to-the-tram-wall = Крепится к стене трамвая <b>болтами</b>.
 # machine draft
-securing = { $a1 }закрепление...
+securing = { $a1 ->
+        [un] открепление
+       *[other] закрепление
+    }...
 # machine draft
-secured = { $a1 }закреплено
+secured = { $a1 ->
+        [un] откреплено
+       *[other] закреплено
+    }

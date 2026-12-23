@@ -27,7 +27,7 @@ public partial class obj_item_circuitboard : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         if (Dm.truthy(name_extension))
-            name = Dm.text("[] []", Dm.initial(this, (obj_item_circuitboard c) => c.name), name_extension);
+            name = I18n.Kept(Tx.text_2, Dm.initial(this, (obj_item_circuitboard c) => c.name), name_extension);
         if (Dm.eq(icon_state, "circuit_map")) // some circuitboards have cool custom sprites
             Waiting.NoSleep(set_greyscale(new_config: typeof(datum_greyscale_config_circuit)));
         return base.Initialize(mapload, __extra);

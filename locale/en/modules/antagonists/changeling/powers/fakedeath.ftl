@@ -12,3 +12,7 @@ feign-death = Feign Death
 yes = Yes
 no = No
 already-reviving = already reviving!
+revive = Revive
+we-arise-once-more = We arise once more.
+reviving-stasis = Reviving Stasis
+we-fall-into-a-stasis-allowing-us = We fall into a stasis, allowing us to regenerate and trick our enemies.

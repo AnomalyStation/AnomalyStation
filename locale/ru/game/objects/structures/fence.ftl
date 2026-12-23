@@ -26,7 +26,10 @@ completely-cuts-through = { CAPITALIZE(CASE($a1, "nom")) } полностью п
 # machine draft
 the-hole-in-is-now-big-enough = Дыра в { CASE($a1, "pre") } теперь достаточно велика, чтобы пройти.
 # machine draft
-text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") }.
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [opens] открывает
+       *[closes] закрывает
+    } { CASE($a3, "acc") }.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 opens = открывает
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm

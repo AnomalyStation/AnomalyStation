@@ -1,26 +1,38 @@
 # machine draft
-chor = { $a1 }хор
+chor = { $a1 ->
+        [Unan] Открепить
+       *[An] Закрепить
+    }
 # machine draft
-panel = панель { CASE($a1, "gen") }
+panel = { $a1 ->
+        [Close] Закрыть панель
+       *[Open] Открыть панель
+    }
 # machine draft
 input-beaker-of-u-capacity-is-inserted = Вставлена мензурка ёмкостью { $a1 } ед.
 # machine draft
-its-input-beaker-can-be-ejected-with = Его входную мензурку можно извлечь щелчком { $a1 }.
+its-input-beaker-can-be-ejected-with = Входную мензурку можно извлечь: <b>Alt + ЛКМ</b>.
 # machine draft
-its-missing-an-input-beaker-insert-with = Не хватает входной мензурки. Вставьте с помощью { CASE($a1, "gen") }.
+its-missing-an-input-beaker-insert-with = Не хватает входной мензурки. Вставьте: <b>ЛКМ</b>.
 # machine draft
 output-beaker-of-u-capacity-is-inserted = Вставлена выходная мензурка ёмкостью { $a1 } ед.
 # machine draft
-its-output-beaker-can-be-ejected-with = Его выходную мензурку можно извлечь щелчком { $a1 }.
+its-output-beaker-can-be-ejected-with = Выходную мензурку можно извлечь: <b>Alt + ПКМ</b>.
 # machine draft
-its-missing-an-output-beaker-insert-with = Не хватает выходной мензурки, вставьте с помощью { CASE($a1, "gen") }.
+its-missing-an-output-beaker-insert-with = Не хватает выходной мензурки. Вставьте: <b>ПКМ</b>.
 # machine draft
-its-in-place = { $a1 } на месте.
+its-in-place = Он <b>прикручен</b> на месте.
 # machine draft
-needs-to-be-to-use = Для использования нужно: { $a1 }.
+needs-to-be-to-use = Для использования нужно <b>прикрутить гаечным ключом</b>.
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = { $a2 ->
+        [closed] Техническую панель можно <b>привинтить</b> на место.
+       *[open] Техническую панель можно <b>отвинтить</b>.
+    }
 # machine draft
-it-can-be-apart = Можно { $a1 } по частям.
+it-can-be-apart = Его можно разобрать <b>ломом</b>.
 # machine draft
-you-add-to-slot = Вы добавляете { CASE($a1, "acc") } в слот { CASE($a2, "gen") }.
+you-add-to-slot = Вы помещаете { CASE($a1, "acc") } в { $a2 ->
+        [output] выходной
+       *[input] входной
+    } слот.

@@ -14,3 +14,11 @@ multiple-camera-viewing-mode-activated = Режим просмотра неск�
 multiple-camera-viewing-mode-deactivated = Режим просмотра с нескольких камер отключён.
 # machine draft
 this-action-is-currently-disabled-contac = Это действие сейчас отключено. Обратитесь к администратору, чтобы включить эту функцию.
+# machine draft
+secondary-ai-eye = { $a1 } (дополнительный глаз ИИ)
+    .gen = { $a1 } (дополнительный глаз ИИ)
+    .dat = { $a1 } (дополнительный глаз ИИ)
+    .acc = { $a1 } (дополнительный глаз ИИ)
+    .ins = { $a1 } (дополнительный глаз ИИ)
+    .pre = { $a1 } (дополнительный глаз ИИ)
+    .gender = male

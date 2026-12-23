@@ -222,7 +222,7 @@ public partial class obj_item_reagent_containers_condiment_pack : obj_item_reage
         if (!Dm.truthy(reagents.total_volume))
         {
             icon_state = "condi_empty";
-            desc = "A small condiment pack. It is empty.";
+            desc = I18n.T(Tx.a_small_condiment_pack_it_is_empty);
             return;
         }
         datum_reagent main_reagent = reagents.get_master_reagent() as datum_reagent;
@@ -236,7 +236,7 @@ public partial class obj_item_reagent_containers_condiment_pack : obj_item_reage
         else
         {
             icon_state = "condi_mixed";
-            desc = Dm.text("A small condiment pack. The label says it contains [].", originalname);
+            desc = I18n.Kept(Tx.a_small_condiment_pack_the_label_says, originalname);
         }
     }
 }

@@ -7,3 +7,5 @@ has-begun-the-delamination-process = { $a1 } has begun the delamination process!
 meltdown-incoming = Meltdown Incoming
 warning-projected-time-until-full-crysta = WARNING: Projected time until full crystal delamination significantly lower than expected. Please inspect crystal for structural abnormalities or sabotage!
 theres-a-santa-hat-placed-atop-it = There's a santa hat placed atop it. How it got there without being dusted is a mystery.
+supermatter-crystal = supermatter crystal
+a-strangely-translucent-and-iridescent-c = A strangely translucent and iridescent crystal.

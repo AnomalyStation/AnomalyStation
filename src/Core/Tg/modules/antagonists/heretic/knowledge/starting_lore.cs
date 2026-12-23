@@ -164,7 +164,7 @@ public partial class datum_heretic_knowledge_living_heart : datum_heretic_knowle
         if (where_to_put_our_heart != null)
         {
             await where_to_put_our_heart.AddComponent(typeof(datum_component_living_heart));
-            desc = I18n.T(Tx.grants_you_a_living_heart_tied_to, where_to_put_our_heart.name);
+            desc = I18n.Kept(Tx.grants_you_a_living_heart_tied_to, where_to_put_our_heart.name);
             transmute_text = I18n.T(Tx.should_you_lose_your_you_can_transmute,
                 where_to_put_our_heart.name, where_to_put_our_heart.name, where_to_put_our_heart.name);
         }

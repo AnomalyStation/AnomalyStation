@@ -4,3 +4,6 @@ shatters = { $a1 } shatters.
 you-hear-a-small-glass-object-shatter = You hear a small glass object shatter.
 the-contents-of-splash-onto-you-as = The contents of { $a1 } splash onto you as you step on it!
 you-feel-the-contents-of-splash-onto = You feel the contents of { $a1 } splash onto you as you step on it!.
+a-replacement = A replacement { $a1 }.
+a-burnt-out = A burnt-out { $a1 }.
+a-broken = A broken { $a1 }.

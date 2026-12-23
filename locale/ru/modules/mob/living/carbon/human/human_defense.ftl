@@ -17,7 +17,7 @@ examines-self = { CAPITALIZE(CASE($a1, "nom")) } осматривает себя
 # BandaStation: code/modules/mob/living/carbon/human/human_defense.dm
 you-check-yourself-for-injuries = <b>Вы осматриваете себя на предмет ранений.</b>
 # machine draft
-your-is-missing = &rdsh; Ваш { CASE($a1, "nom") } отсутствует!
+your-is-missing = &rdsh; У вас нет { CASE($a1, "gen") }!
 # machine draft
 text-2 = { $a1 } { $a2 }
 # BandaStation: code/modules/mob/living/carbon/human/human_defense.dm
@@ -101,8 +101,14 @@ your-protects-your-arms-and-hands-from = { CAPITALIZE(CASE($a1, "nom")) } защ
 # BandaStation: code/modules/mob/living/carbon/human/human_defense.dm
 your-protects-your-legs-and-feet-from = { CAPITALIZE(CASE($a1, "nom")) } защищает ноги и ступы от кислоты!
 # machine draft
-ed = { $a1 } { $a2 } { CASE($a3, "acc") }!
+ed = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [smash] крушит
+       *[other] мутузит
+    } { CASE($a3, "acc") }!
 # BandaStation: code/datums/elements/high_fiver.dm
 you-hear-a-sickening-sound-of-flesh = Вы слышите противный звук удара плоти о плоть!
-# BandaStation: code/datums/martial/cqc.dm
-you = Вы { $a1 } { $a2 }!
+# machine draft
+you = Вы { $a1 ->
+        [smash] крушите
+       *[other] мутузите
+    } { CASE($a2, "acc") }!

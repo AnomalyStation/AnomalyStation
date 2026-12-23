@@ -51,7 +51,7 @@ public partial class obj_item_slimecross_recurring : obj_item_slimecross
         else if (extract.extract_uses <= 0)
         {
             extract.visible_message(span_warning(I18n.T(Tx.the_light_inside_flickers_and_dies_out, extract)));
-            extract.desc = "A tiny, inert core, bleeding dark, cerulean-colored goo.";
+            extract.desc = I18n.T(Tx.a_tiny_inert_core_bleeding_dark_cerulean);
             extract.icon_state = "prismatic";
             qdel(this);
         }

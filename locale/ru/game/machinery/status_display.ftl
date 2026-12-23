@@ -1,7 +1,13 @@
 # machine draft
-securing = { $a1 }закрепление...
+securing = { $a1 ->
+        [un] открепление
+       *[other] закрепление
+    }...
 # machine draft
-secured = { $a1 }закреплено
+secured = { $a1 ->
+        [un] откреплено
+       *[other] закреплено
+    }
 # machine draft
 it-doesnt-need-repairs = не нуждается в ремонте!
 # machine draft
@@ -21,7 +27,7 @@ the-display-says = <hr>На дисплее написано:
 # machine draft
 text-2 = {"\u0009"}<tt>{ $a1 }</tt>
 # machine draft
-its-currently-broadcasting-click-it-to-c = Сейчас { $a1 }вещание. <i>Щёлкните по нему, чтобы изменить это.</i>
+its-currently-broadcasting-click-it-to-c = Сейчас { $a1 }ведётся вещание. <i>Щёлкните по нему, чтобы изменить это.</i>
 # machine draft
 not = не{" "}
 # machine draft
@@ -30,3 +36,11 @@ no-backdrop-cant-broadcast = нет фона, нельзя вещать!
 feed-deactivated = подача отключена
 # machine draft
 feed-activated = подача включена
+# machine draft
+speakers = динамики { CASE($a1, "gen") }
+    .gen = динамиков { CASE($a1, "gen") }
+    .dat = динамикам { CASE($a1, "gen") }
+    .acc = динамики { CASE($a1, "gen") }
+    .ins = динамиками { CASE($a1, "gen") }
+    .pre = динамиках { CASE($a1, "gen") }
+    .gender = plural

@@ -112,7 +112,7 @@ public partial class mob_living_basic_regal_rat : mob_living_basic
 
         object selected_title = pick(titles);
         object selected_kingdom = pick(kingdoms);
-        name = Dm.text("[] [], the []", selected_title, selected_kingdom, pick(descriptors)); // ex "Tsar Maintenance, the Brute"
+        name = I18n.Kept(Tx.the, selected_title, selected_kingdom, pick(descriptors)); // ex "Tsar Maintenance, the Brute"
         special_moniker = Dm.text("You better not screw with [] []... How do you become a [] of that anyways?", p_their(), selected_kingdom, selected_title);
     }
 

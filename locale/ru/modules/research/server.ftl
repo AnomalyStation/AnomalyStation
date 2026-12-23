@@ -31,14 +31,22 @@ you-can-see-in-a-secure-housing = Вы видите { CASE($a1, "acc") } в за
 # machine draft
 you-destroy-the-housing-prying-free = Вы разрушаете корпус, высвобождая { CASE($a1, "acc") }.
 # machine draft
-there-are-wire-connected-to-you-start = К { CASE($a2, "dat") } подключено { $a1 } { $a1 ->
-        [one] провод
-       *[few] провода
-        [many] проводов
-    }. Вы начинаете перерезать { CASE($a3, "acc") }...
+there-are-wire-connected-to-you-start = { $a1 ->
+        [one] К { CASE($a2, "dat") } подключён { $a1 } провод. Вы начинаете перерезать { CASE($a3, "acc") }...
+        [few] К { CASE($a2, "dat") } подключено { $a1 } провода. Вы начинаете перерезать { CASE($a3, "acc") }...
+       *[many] К { CASE($a2, "dat") } подключено { $a1 } проводов. Вы начинаете перерезать { CASE($a3, "acc") }...
+    }
 # machine draft
 you-cut-the-final-wire-and-remove = Вы перерезаете последний провод и снимаете { CASE($a1, "acc") }.
 # machine draft
 you-delicately-cut-the-wire-wire-left = Вы аккуратно перерезаете провод. Осталось проводов: { $a1 }...
 # machine draft
 the-front-panel-is-closed-you-can = Передняя панель закрыта. Видны углубления, в которых могут быть <b>винты</b>.
+# machine draft
+text = { $a1 } { $a2 }
+    .gen = { CASE($a1, "gen") } { $a2 }
+    .dat = { CASE($a1, "dat") } { $a2 }
+    .acc = { CASE($a1, "acc") } { $a2 }
+    .ins = { CASE($a1, "ins") } { $a2 }
+    .pre = { CASE($a1, "pre") } { $a2 }
+    .gender = { GENDER($a1) }

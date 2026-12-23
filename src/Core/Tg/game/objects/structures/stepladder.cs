@@ -25,8 +25,8 @@ public partial class obj_item_stepladder : obj_item
 {
     public obj_item_stepladder()
     {
-        name = "stepladder";
-        desc = "A folding two-sided stepladder. Unfold it under an opening to climb to the deck above.";
+        name = I18n.T(Tx.stepladder);
+        desc = I18n.T(Tx.a_folding_two_sided_stepladder_unfold_it);
         icon = Dm.resource("icons/obj/custom/stepladder.dmi");
         icon_state = "stepladder_folded";
         inhand_icon_state = "stepladder_folded";
@@ -80,8 +80,8 @@ public partial class obj_structure_stepladder : obj_structure
 
     public obj_structure_stepladder()
     {
-        name = "stepladder";
-        desc = "A two-sided stepladder. Its platform reaches the deck above.";
+        name = I18n.T(Tx.stepladder);
+        desc = I18n.T(Tx.a_two_sided_stepladder_its_platform_reac);
         icon = Dm.resource("icons/obj/custom/stepladder.dmi");
         icon_state = state_open;
         density = TRUE;

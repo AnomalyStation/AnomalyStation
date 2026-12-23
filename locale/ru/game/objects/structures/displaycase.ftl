@@ -35,7 +35,7 @@ you-deactivate-the-hover-field-built-int = Вы отключаете парящ�
 # machine draft
 kicks-the-display-case = { CAPITALIZE(CASE($a1, "nom")) } пинает витрину.
 # machine draft
-you-can-attach-to-give-it-access = Вы можете прикрепить { CASE($a1, "acc") }, чтобы задать ограничения доступа.
+you-can-attach-to-give-it-access = Чтобы задать ограничения доступа, можно прикрепить деталь: { $a1 }.
 # machine draft
 airlock-electronics = электроника шлюза
 # machine draft
@@ -116,4 +116,4 @@ is-for-sale-for = { CAPITALIZE(CASE($a1, "nom")) } продаётся за { $a2
 # machine draft
 is-sparking-and-the-hover-field-generato = { CAPITALIZE(CASE($a1, "nom")) } искрит, и генератор поля парения, похоже, перегружен. Используйте мультитул, чтобы починить его.
 # machine draft
-can-be-finalized-using-or-turned-into = { CAPITALIZE(CASE($a1, "nom")) } можно доделать, использовав { $a2 }, или превратить в торговый лоток, добавив { $a3 }.
+can-be-finalized-using-or-turned-into = { CAPITALIZE(CASE($a1, "acc")) } можно доделать, добавив { $a2 }, или превратить в торговый лоток, добавив { $a3 }.

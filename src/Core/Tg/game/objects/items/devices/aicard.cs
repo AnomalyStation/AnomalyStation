@@ -125,7 +125,7 @@ public partial class obj_item_aicard : obj_item
     {
         object dot = base.update_name(updates);
         if (AI != null)
-            name = Dm.text("[] - []", Dm.initial(GetType(), (atom a) => a.name), AI.name);
+            name = I18n.Kept(Tx.text, Dm.initial(GetType(), (atom a) => a.name), AI.name);
         else
             name = Dm.str(Dm.initial(GetType(), (atom a) => a.name));
         return dot;

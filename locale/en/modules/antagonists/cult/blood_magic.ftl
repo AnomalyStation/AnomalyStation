@@ -75,3 +75,5 @@ you-need-charges-to-perform-this-rite = You need { $a1 } charges to perform this
 your-hands-glow-with-power = <b>Your hands glow with power!</b>
 you-need-a-free-hand-for-this = You need a free hand for this rite!
 your-hands-glow-with-power-overwhelming = <b>Your hands glow with POWER OVERWHELMING!!!</b>
+reveal-runes = Reveal Runes
+conceal-runes = Conceal Runes

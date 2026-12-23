@@ -710,7 +710,7 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             image overlay_image__1 = image(mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "nothing"), target);
-            overlay_image__1.name = "Unknown";
+            overlay_image__1.name = I18n.T(Tx.unknown);
             overlay_image__1.@override = TRUE;
             overlay_image__1.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
             SET_PLANE_EXPLICIT(overlay_image__1, ABOVE_GAME_PLANE, target);
@@ -732,7 +732,7 @@ public partial class obj_item_organ_eyes_robotic_tacvisor : obj_item_organ_eyes_
         Dm.append(appearance_copy.overlays, static_effect);
         appearance_copy.@override = TRUE;
         image overlay_image = image(appearance_copy, target);
-        overlay_image.name = "Unknown";
+        overlay_image.name = I18n.T(Tx.unknown);
         overlay_image.@override = TRUE;
         SET_PLANE_EXPLICIT(overlay_image, ABOVE_GAME_PLANE, target);
         return overlay_image;

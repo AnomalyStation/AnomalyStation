@@ -11,11 +11,11 @@ you-need-to-be-conscious-to-commit = Чтобы совершить самоуб�
 # machine draft
 you-cant-commit-suicide-while-in-a = Вы не можете покончить с собой в критическом состоянии!
 # machine draft
-begins-to-fall-down-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает падать. Похоже, { $a2 } потерял{ GENDER($a2) ->
-       *[male] {""}
+begins-to-fall-down-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } начинает падать. Похоже, { WORD($a2) } утратил{ GENDER($a2) ->
         [female] а
         [neuter] о
         [plural] и
+       *[male] {""}
     } волю к жизни.
 # machine draft
 you-hear-something-hitting-the-floor = Вы слышите, как что-то падает на пол.

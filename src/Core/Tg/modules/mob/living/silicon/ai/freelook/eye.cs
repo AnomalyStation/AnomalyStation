@@ -292,7 +292,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         eyeobj = Dm.@new<mob_eye_camera_ai>();
         Dm.append(ref all_eyes, eyeobj);
         eyeobj.ai = this;
-        eyeobj.name = Dm.text("[] (AI Eye)", name);
+        eyeobj.name = I18n.Kept(Tx.ai_eye, name);
         eyeobj.setLoc(loc, TRUE);
         set_eyeobj_visible(TRUE);
     }

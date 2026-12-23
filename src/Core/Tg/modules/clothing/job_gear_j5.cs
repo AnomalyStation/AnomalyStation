@@ -384,7 +384,7 @@ public partial class obj_item_clothing_accessory_medal_silver_emergency_services
     {
         object dot = base.Initialize(mapload, __extra);
         if (insignia_desc is string)
-            desc = Dm.text("[] []", desc, insignia_desc);
+            desc = I18n.Kept(Tx.text, desc, insignia_desc);
         return dot;
     }
 }

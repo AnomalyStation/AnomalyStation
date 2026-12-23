@@ -66,7 +66,7 @@ public partial class obj_item_photo : obj_item
             if (Dm.truthy(name_override))
                 name = P.picture_name;
             else
-                name = Dm.text("photo - []", P.picture_name);
+                name = I18n.Kept(Tx.photo_2, P.picture_name);
         }
         if (Dm.truthy(setdesc) && Dm.truthy(P.picture_desc))
             desc = P.picture_desc;
@@ -181,7 +181,7 @@ public partial class obj_item_photo : obj_item
         object n_name = await tgui_input_text(usr, I18n.T(Tx.what_would_you_like_to_label_the), I18n.T(Tx.photo_labelling), max_length: MAX_NAME_LEN);
         //loc.loc check is for making possible renaming photos in clipboards
         if (Dm.truthy(n_name) && (loc == usr || loc?.loc != null && loc.loc == usr) && !IS_UNCONSCIOUS_OR_CRIT(usr) && !Dm.truthy(usr.incapacitated))
-            name = I18n.T(Tx.photo, Dm.truthy(n_name) ? I18n.T(Tx.text, n_name) : null);
+            name = I18n.Kept(Tx.photo, Dm.truthy(n_name) ? I18n.Kept(Tx.text, n_name) : null);
         add_fingerprint(usr);
     }
 }

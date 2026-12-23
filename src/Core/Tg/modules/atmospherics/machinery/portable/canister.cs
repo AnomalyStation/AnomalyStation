@@ -50,7 +50,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
             create_gas();
 
         if (ispath(gas_type, typeof(datum_gas)))
-            desc = Dm.text("[]. []", ((DmList)GLOB.meta_gas_info[META_GAS_NAME])[gas_type], ((DmList)GLOB.meta_gas_info[META_GAS_DESC])[gas_type]);
+            desc = I18n.Kept(Tx.text, ((DmList)GLOB.meta_gas_info[META_GAS_NAME])[gas_type], ((DmList)GLOB.meta_gas_info[META_GAS_DESC])[gas_type]);
 
         update_window();
 

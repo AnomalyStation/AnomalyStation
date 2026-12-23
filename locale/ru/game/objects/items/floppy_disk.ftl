@@ -1,5 +1,5 @@
 # machine draft
-the-write-protect-tab-is-set-to = Переключатель защиты от записи установлен в положение { $a1 }.
+the-write-protect-tab-is-set-to = Переключатель защиты от записи: { $a1 }.
 # machine draft
 protected = защищено
 # machine draft
@@ -17,7 +17,7 @@ you-sign-the = Вы подписываете { CASE($a1, "acc") }.
 # machine draft
 the-write-protect-tab-seems-to-be = Переключатель защиты от записи, кажется, заклинило!
 # machine draft
-you-flip-the-write-protect-tab-to = Вы переключаете защиту от записи в положение { $a1 }.
+you-flip-the-write-protect-tab-to = Вы переключаете защиту от записи. Теперь: { $a1 }.
 # machine draft
 you-change-the-sticker-on-to = Вы меняете наклейку на { CASE($a1, "pre") } на '{ $a2 }'.
 # machine draft

@@ -25,7 +25,11 @@ navigate = Навигация
 # machine draft
 there = туда
 # machine draft
-cant-find-ladder-or-staircase-going = не найти лестницу { $a1 }!
+cant-find-ladder-or-staircase-going = не найти лестницу, ведущую { $a1 ->
+        [there] туда
+        [up] наверх
+       *[down] вниз
+    }!
 # machine draft
 failed-to-begin-navigation = не удалось начать навигацию!
 # machine draft

@@ -31,7 +31,10 @@ starts-charging-up = { CAPITALIZE(CASE($a1, "nom")) } начинает заря�
 # BandaStation: code/game/machinery/civilian_bounty/bounty_machinery.dm
 ready-for-delivery = Готов к доставке.
 # machine draft
-you-toggle = Вы переключаете { CASE($a1, "acc") }: { $a2 }.
+you-toggle = Вы { $a2 ->
+        [on] включаете
+       *[off] выключаете
+    } { CASE($a1, "acc") }.
 # machine draft
 the-scrambling-signal-can-now-be-tracked = Теперь сигнал глушителя можно отследить по GPS.
 # machine draft

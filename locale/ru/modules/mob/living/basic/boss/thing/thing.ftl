@@ -14,3 +14,11 @@ the-machine-is-currently-being-restraine = Машина сейчас удерж�
 overloading = перегрузка...
 # machine draft
 it-may-be-possible-to-overload-this = Возможно, это получится перегрузить и уничтожить защиту той твари...
+# machine draft
+hatch = люк
+    .gen = люка
+    .dat = люку
+    .acc = люк
+    .ins = люком
+    .pre = люке
+    .gender = male

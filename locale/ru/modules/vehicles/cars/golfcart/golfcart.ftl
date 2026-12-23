@@ -41,17 +41,17 @@ the-hood-is-open = Капюшон открыт!
 # machine draft
 you-can-see-inside = Внутри вы видите { CASE($a1, "acc") }.
 # machine draft
-it-needs-to-be-into-place = Это нужно { $a1 } на место.
+it-needs-to-be-into-place = Его нужно <b>прикрутить</b> на место.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 wrenched = прикручена
 # machine draft
-it-needs-to-be-down = Нужно { $a1 } вниз.
+it-needs-to-be-down = Его нужно <b>приварить</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 welded = приварены
 # machine draft
 there-is-no-power-cell-installed = Элемент питания не установлен.
 # machine draft
-the-instructions-say-that-it-needs-to = Инструкция гласит, что его нужно { $a1 } вместе.
+the-instructions-say-that-it-needs-to = Инструкция гласит, что детали нужно <b>свинтить</b> вместе.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # machine draft
@@ -66,3 +66,13 @@ assembles-the = { CAPITALIZE(CASE($a1, "nom")) } собирает { CASE($a2, "a
 you-assemble-the = Вы собираете { CASE($a1, "acc") }.
 # machine draft
 if-you-remove-the-cell-you-could = Если вынуть батарею, вероятно, можно установить другой источник питания...
+# machine draft
+golf-cart = гольф-кар
+    .gen = гольф-кара
+    .dat = гольф-кару
+    .acc = гольф-кар
+    .ins = гольф-каром
+    .pre = гольф-каре
+    .gender = male
+# machine draft
+an-all-purpose-cargo-hauling-vehicle = Универсальная машина для перевозки грузов.

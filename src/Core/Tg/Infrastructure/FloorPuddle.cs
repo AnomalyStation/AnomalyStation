@@ -529,8 +529,8 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
 {
     public obj_effect_decal_cleanable_mixed_spill()
     {
-        name = "puddle";
-        desc = "A shallow patch of spilled liquid.";
+        name = I18n.T(Tx.puddle);
+        desc = I18n.T(Tx.a_shallow_patch_of_spilled_liquid);
         icon = Dm.resource("icons/effects/blood.dmi"); // tg has no liquid puddle sprite; the splatter is tinted by its contents
         icon_state = "floor7"; // a still splatter: tg's hitsplatter states animate a droplet in flight
         mouse_opacity = MOUSE_OPACITY_ICON;
@@ -830,7 +830,7 @@ public partial class obj_structure_fluff_shower_drain_custodial : obj_structure_
 {
     public obj_structure_fluff_shower_drain_custodial()
     {
-        name = "custodial floor drain";
-        desc = "Roll a janitorial cart onto the grate and crowbar its mop bucket empty here.";
+        name = I18n.T(Tx.custodial_floor_drain);
+        desc = I18n.T(Tx.roll_a_janitorial_cart_onto_the_grate);
     }
 }

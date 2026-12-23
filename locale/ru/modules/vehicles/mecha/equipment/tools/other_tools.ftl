@@ -24,11 +24,7 @@ traces-in-target-minimal-cannot-be-used = { CAPITALIZE(CASE($a1, "nom")) } сл�
 # machine draft
 unit-is-full = Устройство заполнено.
 # machine draft
-unit-of-successfully-loaded = { $a1 } { $a1 ->
-        [one] единица
-       *[few] единицы
-        [many] единиц
-    } { CASE($a3, "gen") } успешно загружено.
+unit-of-successfully-loaded = Успешно загружено: { $a1 } ед. { CASE($a3, "gen") }.
 # machine draft
 already-has-this-thruster-package = { CAPITALIZE(CASE($a1, "nom")) } уже имеет этот пакет ускорителей!
 # machine draft

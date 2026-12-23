@@ -363,7 +363,7 @@ public partial class obj_machinery_limbgrower : obj_machinery
         /// The limb we're making with our buildpath, so we can edit it.
         //i need to create a body part manually using a set icon (otherwise it doesn't appear)
         var limb = (obj_item_bodypart)Dm.@new(buildpath, loc);
-        limb.name = I18n.T(Tx.synthetic, selected_category, limb.plaintext_zone);
+        limb.name = I18n.Kept(Tx.synthetic, selected_category, limb.plaintext_zone);
         limb.limb_id = selected_category;
         limb.species_color = "#62A262";
         await limb.update_icon_dropped();

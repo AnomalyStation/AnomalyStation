@@ -488,7 +488,7 @@ public partial class mob_living_basic_pet_dog_corgi_ian : mob_living_basic_pet_d
             icon_living = "old_corgi";
             held_state = "old_corgi";
             icon_dead = "old_corgi_dead";
-            desc = Dm.text("At a ripe old age of [], Ian's not as spry as he used to be, but he'll always be the HoP's beloved corgi.", record_age); //RIP
+            desc = I18n.Kept(Tx.at_a_ripe_old_age_of_ians, record_age); //RIP
             (ai_controller as datum_ai_controller)?.set_blackboard_key(BB_DOG_IS_SLOW, TRUE);
             is_slow = TRUE;
             speed = 2;

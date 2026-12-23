@@ -188,7 +188,7 @@ public partial class obj_item_hot_potato : obj_item
         update_appearance();
         if (Dm.truthy(sticky))
             ADD_TRAIT(this, TRAIT_NODROP, HOT_POTATO_TRAIT);
-        name = Dm.text("primed []", name);
+        name = I18n.Kept(Tx.primed, name);
         activation_time = Dm.num(timer) + Dm.num(world.time);
         detonation_timerid = _addtimer(Dm.@new<datum_callback>(this, nameof(detonate)), Dm.num(delay), TIMER_STOPPABLE, file: "code/game/objects/items/hot_potato.dm", line: 149);
         START_PROCESSING(SSfastprocess, this);

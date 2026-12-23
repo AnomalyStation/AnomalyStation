@@ -26,3 +26,5 @@ you-try-to-remove-the-light-but = You try to remove the light { $a1 }, but you b
 emergency-lights-for-this-fixture-have-b = Emergency lights for this fixture have been { $a1 }.
 disabled = disabled
 enabled = enabled
+light-fixture = light fixture
+a-lighting-fixture = A lighting fixture.

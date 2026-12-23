@@ -34,7 +34,7 @@ cant-fire-without-a-source-of-gas = { CAPITALIZE(CASE($a1, "nom")) } не мож
 # machine draft
 lets-out-a-weak-hiss-and-doesnt = { CAPITALIZE(CASE($a1, "nom")) } издаёт слабое шипение и не реагирует!
 # machine draft
-loses-grip-on-causing-it-to-go = { CAPITALIZE(CASE($a1, "nom")) } теряет хватку на { CASE($a3, "pre") }, из-за чего { $a2 } срабатывает!
+loses-grip-on-causing-it-to-go = { CAPITALIZE(CASE($a1, "nom")) } выпускает из рук { CASE($a3, "acc") }, и происходит выстрел!
 # machine draft
 slips-out-of-your-hands-and-goes = { CAPITALIZE(CASE($a1, "nom")) } выскальзывает из ваших рук и срабатывает!
 # machine draft

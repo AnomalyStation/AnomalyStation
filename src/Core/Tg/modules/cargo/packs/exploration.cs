@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_packs_exploration;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_supply_pack_exploration_catering : datum_supply_pack_
         foreach (obj_item_food food_item in Dm.each<obj_item_food>(container))
         {
             // makes all of our items GROSS
-            food_item.name = Dm.text("spoiled []", food_item.name);
+            food_item.name = I18n.Kept(Tx.spoiled, food_item.name);
             await food_item.AddComponentFrom(SOURCE_EDIBLE_INNATE, typeof(datum_component_edible), Dm.named("foodtypes", GROSS));
         }
         return dot;

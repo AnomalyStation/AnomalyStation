@@ -450,7 +450,7 @@ public partial class obj_structure_bodycontainer_morgue : obj_structure_bodycont
     {
         if (!Dm.truthy(arrived_bag.tag_name))
             return;
-        name = Dm.text("[] - ([])", Dm.initial(this, (atom p) => p.name), arrived_bag.tag_name);
+        name = I18n.Kept(Tx.text, Dm.initial(this, (atom p) => p.name), arrived_bag.tag_name);
         update_appearance(UPDATE_ICON);
     }
 

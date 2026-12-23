@@ -1,7 +1,10 @@
 # machine draft
 you-dont-have-a-tongue = У вас нет языка!
 # machine draft
-points-at-t-with-their = { CAPITALIZE(CASE($a1, "nom")) } указывает на %t своим { CASE($a2, "ins") }!
+points-at-t-with-their = { $a1 }указывает на %t { $a2 ->
+        [leg] ногой
+       *[toes] пальцами ног
+    }!
 # machine draft
 jumps-into-the-air-and = подпрыгивает и{" "}
 # machine draft
@@ -9,7 +12,10 @@ leg = нога
 # machine draft
 toes = пальцы ног
 # machine draft
-tries-to-point-at-t-with-their = { $a1 } пытается указать на %t своим { CASE($a2, "ins") }, падая при этом!
+tries-to-point-at-t-with-their = { $a1 }пытается указать на %t { $a2 ->
+        [leg] ногой
+       *[toes] пальцами ног
+    }, падая при этом!
 # machine draft
 gives-a-meaningful-glance-at-t = многозначительно смотрит на %t!
 # machine draft
@@ -17,7 +23,7 @@ motions-their-tongue-towards-t = движением языка указывае�
 # machine draft
 trying-to-motion-towards-t = { CAPITALIZE(CASE($a1, "nom")) } пытается жестом указать на %t.
 # machine draft
-bumps-head-on-the-ground = бьётся головой { CASE($a1, "gen") } о землю
+bumps-head-on-the-ground = бьётся головой о землю
 # machine draft
 makes-a-loud-and-pained-whimper = издаёт громкий болезненный скулёж.
 # BandaStation: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm

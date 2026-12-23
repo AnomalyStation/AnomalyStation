@@ -21,7 +21,7 @@ i-announce-to-you-a-great-joy = Объявляю вам великую радо�
 # machine draft
 no-manual-reloads = ручная перезарядка невозможна!
 # machine draft
-presses-palms-together = складывает { CASE($a1, "acc") } ладони вместе...
+presses-palms-together = складывает ладони вместе...
 # BandaStation: code/datums/elements/wall_tearer.dm
 interrupted = прервано!
 # BandaStation: code/modules/religion/burdened/psyker.dm

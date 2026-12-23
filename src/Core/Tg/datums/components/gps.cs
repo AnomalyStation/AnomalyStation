@@ -98,7 +98,7 @@ public partial class datum_component_gps_item : datum_component_gps
         atom A = (atom)parent;
         if (Dm.truthy(overlay_state))
             A.add_overlay(overlay_state);
-        A.name = Dm.text("[] ([])", Dm.initial(A, (atom p) => p.name), gpstag);
+        A.name = I18n.Kept(Tx.text, Dm.initial(A, (atom p) => p.name), gpstag);
         RegisterSignal(parent, COMSIG_ITEM_ATTACK_SELF, nameof(interact));
 
         if (Dm.truthy(debug_mode) && Dm.truthy(tracking))
@@ -328,7 +328,7 @@ public partial class datum_component_gps_item : datum_component_gps
             gpstag = a as string;
             dot = TRUE;
             usr.log_message(Dm.text("renamed [] to \"[] ([])\".", parentasatom, Dm.initial(parentasatom, (atom p) => p.name), gpstag), LOG_GAME);
-            parentasatom.name = Dm.text("[] ([])", Dm.initial(parentasatom, (atom p) => p.name), gpstag);
+            parentasatom.name = I18n.Kept(Tx.text, Dm.initial(parentasatom, (atom p) => p.name), gpstag);
         }
         else if (Dm.eq(action, "power"))
         {

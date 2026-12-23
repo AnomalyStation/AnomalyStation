@@ -24,8 +24,8 @@ public partial class obj_item_music_tape : obj_item
     // tg: code/game/objects/items/devices/boombox/music_tapes.dm:3  (the generated constructor, kept here: hand mode, see the header)
     public obj_item_music_tape()
     {
-        name = "tapedeck";
-        desc = "A special tape that holds music.";
+        name = I18n.T(Tx.tapedeck);
+        desc = I18n.T(Tx.a_special_tape_that_holds_music);
         icon_state = "tape_white";
         icon = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         inhand_icon_state = "analyzer";

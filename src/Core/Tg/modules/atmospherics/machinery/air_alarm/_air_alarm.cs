@@ -46,7 +46,7 @@ public partial class obj_machinery_airalarm : obj_machinery
         }
 
         if (Dm.eq(name, Dm.initial(this, (atom p) => p.name)))
-            name = Dm.text("[] Air Alarm", get_area_name(this));
+            name = I18n.Kept(Tx.air_alarm, get_area_name(this));
 
         tlv_collection = Dm.list();
         tlv_collection["pressure"] = Dm.@new<datum_tlv_pressure>();
@@ -156,7 +156,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[] Air Alarm", get_area_name(my_area));
+        name = I18n.Kept(Tx.air_alarm, get_area_name(my_area));
         return dot;
     }
 
@@ -823,7 +823,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     // tg: code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:677
     public virtual void give_engine_access()
     {
-        name = "engine air alarm";
+        name = I18n.T(Tx.engine_air_alarm);
         locked = FALSE;
         req_access = null;
         req_one_access = Dm.list(ACCESS_ATMOSPHERICS, ACCESS_ENGINEERING);
@@ -833,7 +833,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     // tg: code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:684
     public virtual void give_mixingchamber_access()
     {
-        name = "chamber air alarm";
+        name = I18n.T(Tx.chamber_air_alarm);
         locked = FALSE;
         req_access = null;
         req_one_access = Dm.list(ACCESS_ATMOSPHERICS, ACCESS_ORDNANCE);
@@ -843,8 +843,8 @@ public partial class obj_machinery_airalarm : obj_machinery
     // tg: code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:691
     public virtual void give_all_access()
     {
-        name = "all-access air alarm";
-        desc = "This particular atmos control unit appears to have no access restrictions.";
+        name = I18n.T(Tx.all_access_air_alarm);
+        desc = I18n.T(Tx.this_particular_atmos_control_unit_appea);
         locked = FALSE;
         req_access = null;
         req_one_access = null;

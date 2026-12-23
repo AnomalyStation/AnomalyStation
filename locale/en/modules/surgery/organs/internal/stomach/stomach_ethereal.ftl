@@ -6,3 +6,5 @@ begins-to-spark-violently = { $a1 } begins to spark violently!
 violently-discharges-energy = { $a1 } violently discharges energy!
 you-violently-discharge-energy = You violently discharge energy!
 youre-pretty-sure-you-just-felt-your = You're pretty sure you just felt your heart stop for a second there..
+biological-battery = biological battery
+a-crystal-like-organ-that-stores-the = A crystal-like organ that stores the electric charge of ethereals.

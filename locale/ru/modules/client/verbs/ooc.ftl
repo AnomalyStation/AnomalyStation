@@ -46,3 +46,5 @@ you-are-not-ignoring = Вы не игнорируете { $a1 }!
 you-are-no-longer-ignoring-on-the = Вы больше не игнорируете { $a1 } в канале OOC.
 # machine draft
 there-are-no-admin-notices-at-the = Сейчас нет объявлений администрации.
+# machine draft
+text = { $a1 }{"\u000A"} {"\u0009"} { $a2 }

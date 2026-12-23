@@ -18,6 +18,9 @@ is-praying-to-the-medical-wrench-to = { CAPITALIZE(CASE($a1, "nom")) } моли�
         [plural] ются
     } покончить с собой!
 # machine draft
-text = { $a1 } { $a2 }
+text = { CAPITALIZE(CASE($a1, "nom")) }: { $a2 ->
+        [restrained] сдержан
+       *[other] активирован, о горе!
+    }
 # machine draft
 is-beating-self-to-death-with-it = { CAPITALIZE(CASE($a1, "nom")) } забивает себя до смерти { CASE($a3, "ins") }! Похоже на попытку самоубийства!

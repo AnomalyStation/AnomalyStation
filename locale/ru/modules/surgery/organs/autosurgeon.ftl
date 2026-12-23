@@ -23,13 +23,8 @@ you-prepare-to-use-on = Вы собираетесь использовать { C
 presses-a-button-on-as-it-plunges = { CAPITALIZE(CASE($a1, "nom")) } нажимает на кнопку на { CASE($a2, "pre") }, и тот врезается в тело { CASE($a3, "gen") }.
 # BandaStation: code/modules/surgery/organs/autosurgeon.dm
 you-press-a-button-on-as-it = Вы нажимаете на кнопку на { CASE($a1, "pre") }, и тот врезается в тело { CASE($a2, "gen") }.
-# BandaStation: code/modules/surgery/organs/autosurgeon.dm
-presses-a-button-on-as-it-plunges-2 = { CAPITALIZE(CASE($a1, "nom")) } нажимает на кнопку на { CASE($a2, "pre") }, и тот врезается в { GENDER($a1) ->
-       *[male] него
-        [female] нее
-        [neuter] него
-        [plural] них
-    } тело.
+# machine draft
+presses-a-button-on-as-it-plunges-2 = { CAPITALIZE(CASE($a1, "nom")) } нажимает на кнопку на { CASE($a2, "pre") }, и тот вонзается в тело { CASE($a1, "gen") }.
 # BandaStation: code/modules/surgery/organs/autosurgeon.dm
 you-press-a-button-on-as-it-2 = Вы нажимаете на кнопку на { CASE($a1, "pre") }, и тот врезается в ваше тело.
 # machine draft
@@ -38,3 +33,13 @@ insertion-failed = вставка не удалась!
 theres-no-implant-in-for-you-to = Внутри { CASE($a1, "gen") } нет имплантов!
 # BandaStation: code/modules/surgery/organs/autosurgeon.dm
 you-remove-the-from = Вы убираете { CASE($a1, "acc") } из { CASE($a2, "gen") }.
+# machine draft
+text = { $a1 } ({ $a2 })
+    .gen = { CASE($a1, "gen") } ({ $a2 })
+    .dat = { CASE($a1, "dat") } ({ $a2 })
+    .acc = { CASE($a1, "acc") } ({ $a2 })
+    .ins = { CASE($a1, "ins") } ({ $a2 })
+    .pre = { CASE($a1, "pre") } ({ $a2 })
+    .gender = { GENDER($a1) }
+# machine draft
+looks-like-its-been-used-up = { $a1 } Похоже, он уже израсходован.

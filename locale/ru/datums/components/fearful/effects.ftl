@@ -5,7 +5,7 @@ your-heart-skips-a-beat = Ваше сердце пропускает удар.
 # machine draft
 you-feel-your-heart-lurching-in-your = Вы чувствуете, как ваше сердце колотится в груди...
 # machine draft
-clutches-chest-for-a-moment-then-collaps = { CAPITALIZE(CASE($a1, "nom")) } на мгновение хватается за { $a2 } грудь, затем падает на пол.
+clutches-chest-for-a-moment-then-collaps = { CAPITALIZE(CASE($a1, "nom")) } на мгновение хватается за грудь, затем падает на пол.
 # machine draft
 the-shadows-begin-to-creep-up-from = Тени начинают наползать из углов вашего зрения, а затем ничего нет...
 # machine draft

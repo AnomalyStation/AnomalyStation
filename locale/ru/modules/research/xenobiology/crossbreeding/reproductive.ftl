@@ -9,11 +9,21 @@ is-still-digesting = { CAPITALIZE(CASE($a1, "nom")) } всё ещё перева
 # machine draft
 there-are-no-monkey-cubes-in-the = В био-мешке нет обезьяньих кубиков!
 # machine draft
-you-feed-monkey-cube-to-and-it = Вы скармливаете { CASE($a1, "dat") } { $a2 } { $a2 ->
+you-feed-monkey-cube-to-and-it = Вы скармливаете { CASE($a3, "dat") } { $a1 } { $a1 ->
         [one] обезьяний кубик
-       *[few] обезьяньих кубика
-        [many] обезьяньих кубиков
-    }, и { CASE($a3, "nom") } тихо пульсирует.
+        [few] обезьяньих кубика
+       *[many] обезьяньих кубиков
+    }, и { GENDER($a3) ->
+        [female] она
+        [neuter] оно
+        [plural] они
+       *[male] он
+    } тихо пульсиру{ GENDER($a3) ->
+        [female] ет
+        [neuter] ет
+        [plural] ют
+       *[male] ет
+    }.
 # machine draft
 the-rejects = { CAPITALIZE(CASE($a1, "nom")) } отвергает { CASE($a2, "acc") }!
 # machine draft

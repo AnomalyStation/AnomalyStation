@@ -385,7 +385,7 @@ public partial class obj_structure_chrono_field : obj_structure
             mob_underlay.layer = FLOAT_LAYER;
             update_appearance();
 
-            desc = Dm.text("[]<br>[]", Dm.initial(this, (obj_structure_chrono_field p) => p.desc), span_info(I18n.T(Tx.it_appears_to_contain, target.name)));
+            desc = Dm.text("[]<br>[]", Dm.initial(this, (obj_structure_chrono_field p) => p.desc), span_info(I18n.Kept(Tx.it_appears_to_contain, target.name)));
         }
 
         START_PROCESSING(SSobj, this);

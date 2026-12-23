@@ -1,5 +1,5 @@
 # machine draft
-it-may-be-given-sentience-by = Ему может дать разум { CASE($a1, "nom") }.
+it-may-be-given-sentience-by = Наделить его разумом можно, { $a1 }.
 # machine draft
 using-it-in-hand = используя в руке
 # machine draft

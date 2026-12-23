@@ -35,9 +35,9 @@ public partial class obj_item_his_grace : obj_item
             {
                 gender = FEMALE;
                 if (Dm.truthy(awakened))
-                    name = "Her Grace";
+                    name = I18n.T(Tx.her_grace);
                 else if (!Dm.truthy(ascended))
-                    desc = "A toolbox painted bright pink. Looking at it makes you feel uneasy.";
+                    desc = I18n.T(Tx.a_toolbox_painted_bright_pink_looking_at);
                 icon_state = "pink";
                 inhand_icon_state = "toolbox_pink";
                 T.visible_message(span_boldwarning(I18n.T(Tx.starts_to_look_a_little_girly, this)));
@@ -46,9 +46,9 @@ public partial class obj_item_his_grace : obj_item
             {
                 gender = MALE;
                 if (Dm.truthy(awakened))
-                    name = "His Grace";
+                    name = I18n.T(Tx.his_grace);
                 else if (!Dm.truthy(ascended))
-                    desc = "A toolbox painted bright green. Looking at it makes you feel uneasy.";
+                    desc = I18n.T(Tx.a_toolbox_painted_bright_green_looking_a);
                 icon_state = "green";
                 inhand_icon_state = "toolbox_green";
                 T.visible_message(span_boldwarning(I18n.T(Tx.begins_to_look_a_little_more_manly, this)));
@@ -263,7 +263,7 @@ public partial class obj_item_his_grace : obj_item
         awakened = TRUE;
         user.visible_message(span_boldwarning(I18n.T(Tx.begins_to_rattle_thirsts, this, p_They())), span_his_grace(I18n.T(Tx.you_flick_s_latch_up_you_hope, this)));
         name = Dm.text("[]", p_Their()) + " Grace";
-        desc = "A bloodthirsty artifact created by a profane rite.";
+        desc = I18n.T(Tx.a_bloodthirsty_artifact_created_by_a_pro);
         adjust_bloodthirst(1);
         force_bonus = HIS_GRACE_FORCE_BONUS * Dm.num(LAZYLEN(contents));
         notify_ghosts(
@@ -295,9 +295,9 @@ public partial class obj_item_his_grace : obj_item
         playsound(loc, "sound/items/weapons/batonextend.ogg", 100, TRUE);
         name = Dm.initial(this, (obj_item_his_grace p) => p.name);
         if (gender == MALE)
-            desc = "A toolbox painted bright green. Looking at it makes you feel uneasy.";
+            desc = I18n.T(Tx.a_toolbox_painted_bright_green_looking_a);
         else if (gender == FEMALE)
-            desc = "A toolbox painted bright pink. Looking at it makes you feel uneasy.";
+            desc = I18n.T(Tx.a_toolbox_painted_bright_pink_looking_at);
         animate(this, Dm.named("transform", Dm.matrix()));
         force = Dm.initial(this, (obj_item_his_grace p) => p.force);
         force_bonus = Dm.initial(this, (obj_item_his_grace p) => p.force_bonus);
@@ -412,7 +412,7 @@ public partial class obj_item_his_grace : obj_item
             return;
         mob_living_carbon_human master = loc as mob_living_carbon_human;
         force_bonus += ascend_bonus;
-        desc = "A legendary toolbox and a distant artifact from The Age of Three Powers. On its three latches engraved are the words \"The Sun\", \"The Moon\", and \"The Stars\". The entire toolbox has the words \"The World\" engraved into its sides.";
+        desc = I18n.T(Tx.a_legendary_toolbox_and_a_distant_artifa);
         ascended = TRUE;
         update_appearance();
         playsound(this, "sound/effects/his_grace/his_grace_ascend.ogg", 100);
@@ -420,7 +420,7 @@ public partial class obj_item_his_grace : obj_item
         {
             await master.update_held_items();
             master.visible_message("<span class='his_grace big bold'>" + I18n.T(Tx.gods_will_be_watching) + "</span>");
-            name = I18n.T(Tx.s_mythical_toolbox_of_three_powers, master);
+            name = I18n.Kept(Tx.s_mythical_toolbox_of_three_powers, master);
             master.client?.give_award(typeof(datum_award_achievement_misc_ascension), master);
         }
     }

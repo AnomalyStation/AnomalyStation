@@ -181,7 +181,7 @@ public partial class obj_item_mail : obj_item
     // tg: code/game/objects/items/mail.dm:174
     public virtual object initialize_for_recipient(datum_mind recipient = null)
     {
-        name = Dm.text("[] for [] ([])", Dm.initial(this, (obj_item_mail p) => p.name), recipient.name, recipient.assigned_role.title);
+        name = I18n.Kept(Tx.@for, Dm.initial(this, (obj_item_mail p) => p.name), recipient.name, recipient.assigned_role.title);
         recipient_ref = WEAKREF(recipient) as datum_weakref;
 
         mob_living body = recipient.current as mob_living;
@@ -512,7 +512,7 @@ public partial class obj_item_mail_mail_strike : obj_item_mail
             stamped = FALSE;
         if (prob(35))
         {
-            name = "dead envelope";
+            name = I18n.T(Tx.dead_envelope);
             icon_state = "mail_large";
             goodie_count = 2;
             stamp_max = 2;
@@ -540,7 +540,7 @@ public partial class obj_item_mail_traitor_mail_strike : obj_item_mail_traitor
             stamped = FALSE;
         if (prob(35))
         {
-            name = "dead envelope";
+            name = I18n.T(Tx.dead_envelope);
             icon_state = "mail_large";
             goodie_count = 2;
             stamp_max = 2;

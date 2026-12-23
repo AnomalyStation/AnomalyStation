@@ -90,3 +90,4 @@ and = , and \a { $a1 }
 text-3 = , \a { $a1 }
 you-can-also-see-on-the-photo = You can also see { $a1 } on the photo{ $a2 }{ $a3 }
 looking-a-bit-hurt = , looking a bit hurt
+unknown-humanoid = unknown humanoid

@@ -75,7 +75,12 @@ detaching-the-tank = отсоединяем баллон...
 # BandaStation: code/game/objects/structures/tables_racks.dm
 tank-detached = баллон отсоединён
 # machine draft
-it-has-secured-to-it-with-a = К нему прикреплён { CAPITALIZE(CASE($a1, "nom")) } с помощью пары { CASE($a2, "gen") }.
+it-has-secured-to-it-with-a = К нему парой { $a2 } прикреплён{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    } { CASE($a1, "nom") }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 bolts = болтов
 # BandaStation: code/game/objects/structures/tables_racks.dm
@@ -83,7 +88,12 @@ you-can-connect-s-internals-to-by = Вы можете подключить { CAS
 # BandaStation: code/game/objects/structures/tables_racks.dm
 it-has-an-attachment-slot-for-an = Под ним имеется прорезь для крепления баллона.
 # machine draft
-it-has-attached-to-its-side-the = К его боку прикреплён { CAPITALIZE(CASE($a1, "nom")) }, трубка закреплена одним { CASE($a2, "ins") }.
+it-has-attached-to-its-side-the = Сбоку прикреплён{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    } { CASE($a1, "nom") }, трубка закреплена одним { $a2 }.
 # BandaStation: code/game/objects/structures/tables_racks.dm
 screw = винтом
 # BandaStation: code/game/objects/structures/tables_racks.dm

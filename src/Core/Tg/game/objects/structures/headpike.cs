@@ -25,8 +25,8 @@ public partial class obj_structure_headpike : obj_structure
     // tg: code/game/objects/structures/headpike.dm:2  (the generated constructor, kept here: hand mode, see the header)
     public obj_structure_headpike()
     {
-        name = "spooky head on a spear";
-        desc = "When you really want to send a message.";
+        name = I18n.T(Tx.spooky_head_on_a_spear);
+        desc = I18n.T(Tx.when_you_really_want_to_send_a);
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "headpike";
         density = 0;
@@ -74,7 +74,7 @@ public partial class obj_structure_headpike : obj_structure
     // tg: code/game/objects/structures/headpike.dm:46
     public override object update_name(float? updates = null)
     {
-        name = I18n.T(Tx.on_a, victim.get_face_name(), spear.name);
+        name = I18n.Kept(Tx.on_a, victim.get_face_name(), spear.name);
         return base.update_name(updates);
     }
 

@@ -47,7 +47,7 @@ has-awoken = { CAPITALIZE(CASE($a1, "nom")) } пробуждает { CASE($a2, "
 # machine draft
 all-hail = Славься, { $a1 }!
 # machine draft
-slowly-stops-rattling-and-falls-still-la = { CAPITALIZE(CASE($a1, "nom")) } медленно перестаёт греметь и затихает, { $a2 } защёлка захлопывается.
+slowly-stops-rattling-and-falls-still-la = { CAPITALIZE(CASE($a1, "nom")) } медленно перестаёт греметь и затихает, защёлка захлопывается.
 # machine draft
 swings-open-and-devours = { CAPITALIZE(CASE($a1, "nom")) } распахивается и пожирает { CASE($a2, "acc") }!
 # machine draft
@@ -114,3 +114,13 @@ gods-will-be-watching = Боги будут наблюдать.
 s-mythical-toolbox-of-three-powers = Мифический ящик с инструментами { CASE($a1, "gen") } с тремя силами
 # machine draft
 s-bloodlust-overcomes-you-must-be-fed = Жажда крови { CASE($a1, "gen") } захлёстывает вас. { CAPITALIZE(CASE($a2, "acc")) } нужно накормить, иначе едой станете вы.
+# machine draft
+a-toolbox-painted-bright-green-looking-a = Ящик с инструментами, выкрашенный в ярко-зелёный. От одного взгляда на него становится не по себе.
+# machine draft
+his-grace = Его Милость
+    .gen = Его Милости
+    .dat = Его Милости
+    .acc = Его Милость
+    .ins = Его Милостью
+    .pre = Его Милости
+    .gender = female

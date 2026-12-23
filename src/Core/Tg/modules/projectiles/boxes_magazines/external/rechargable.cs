@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_boxes_magazines_external_rechargable;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_ammo_box_magazine_recharge : obj_item_ammo_box_mag
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = Dm.text("[] It has [] shot\\s left.", Dm.initial(this, (obj_item p) => p.desc), stored_ammo.Count);
+        desc = I18n.Kept(Tx.it_has_shot_left, Dm.initial(this, (obj_item p) => p.desc), stored_ammo.Count);
         return dot;
     }
 

@@ -73,13 +73,13 @@ public partial class datum_component_item_as_prosthetic_limb : datum_component
         object sw__1 = bodyparent.body_zone;
         if (Dm.eq(sw__1, BODY_ZONE_R_ARM))
         {
-            bodyparent.name = I18n.T(Tx.right, prosthetic_item.name);
+            bodyparent.name = I18n.Kept(Tx.right, prosthetic_item.name);
             bodyparent.plaintext_zone = I18n.T(Tx.right, prosthetic_item.name);
             await bodyparent.owner.put_in_r_hand(prosthetic_item);
         }
         else if (Dm.eq(sw__1, BODY_ZONE_L_ARM))
         {
-            bodyparent.name = I18n.T(Tx.left, prosthetic_item.name);
+            bodyparent.name = I18n.Kept(Tx.left, prosthetic_item.name);
             bodyparent.plaintext_zone = I18n.T(Tx.left, prosthetic_item.name);
             await bodyparent.owner.put_in_l_hand(prosthetic_item);
         }

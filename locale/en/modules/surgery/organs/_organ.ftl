@@ -18,3 +18,4 @@ it = It
 feels-terrible = { $a1 } feels terrible!
 you-feel-it-unwise-to-eat-while = You feel it unwise to eat { $a1 } while you're undergoing surgery.
 the-only-thing-you-could-think-of = The only thing you could think of doing with { $a1 } right now is feeding it to { $a2 }, but that doesn't seem right.
+organ = organ

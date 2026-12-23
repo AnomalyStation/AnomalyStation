@@ -1,11 +1,11 @@
 # machine draft
 turns-into = <span class='{ $a1 }'>{ CAPITALIZE(CASE($a2, "nom")) } превращается в { CASE($a3, "acc") }!</span>
 # machine draft
-can-be-into-some = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } в { CASE($a3, "acc") }.
+can-be-into-some = { CAPITALIZE(CASE($a1, "acc")) } можно <b>поджарить на гриле</b> и получить { CASE($a3, "acc") }.
 # machine draft
 grilled = на гриле
 # machine draft
-can-be-into = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } в { CASE($a3, "acc") }.
+can-be-into = { CAPITALIZE(CASE($a1, "acc")) } можно <b>поджарить на гриле</b> и получить { CASE($a3, "acc") }.
 # machine draft
 probably-needs-to-be-cooked-a-bit = { CAPITALIZE(CASE($a1, "nom")) }, вероятно, нужно приготовить ещё немного!
 # machine draft

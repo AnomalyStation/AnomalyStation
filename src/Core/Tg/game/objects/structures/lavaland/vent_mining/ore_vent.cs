@@ -752,7 +752,7 @@ public partial class obj_structure_ore_vent : obj_structure
         else if (Dm.truthy(random))
             string_boulder_size = pick_weight(ore_vent_options);
 
-        name = Dm.text("[] ore vent", string_boulder_size);
+        name = I18n.Kept(Tx.ore_vent, string_boulder_size);
         switch (string_boulder_size as string)
         {
             case LARGE_VENT_TYPE:

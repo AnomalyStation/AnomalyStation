@@ -106,7 +106,7 @@ public partial class mob_living_basic_slime : mob_living_basic
         if (Dm.truthy(slime_name_regex.Find(name)))
         {
             object slime_id = rand(1, 1000);
-            name = Dm.text("[] [] slime ([])", slime_type.colour, life_stage, slime_id);
+            name = I18n.Kept(Tx.slime, slime_type.colour, life_stage, slime_id);
             real_name = name;
         }
         return base.update_name(updates);

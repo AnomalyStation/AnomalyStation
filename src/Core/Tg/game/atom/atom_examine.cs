@@ -259,7 +259,8 @@ public partial class atom : datum
         if (@override[EXAMINE_POSITION_ARTICLE] != null)
         {
             Dm.remove(ref @override, null); // IF there is no "before", don't try to join it
-            return jointext(@override, " ");
+            // the article is a value of its own: a language without articles leaves it out
+            return I18n.T(Tx.text_8, @override[EXAMINE_POSITION_ARTICLE], jointext(@override.Copy(EXAMINE_POSITION_ARTICLE + 1), " "));
         }
         if (@override[EXAMINE_POSITION_BEFORE] != null)
         {
@@ -280,7 +281,6 @@ public partial class mob_living : mob
         DmList name_override = Dm.list(visible_name);
         if (Dm.truthy(Dm.bitand((!Dm.truthy(user._listen_lookup?[COMSIG_LIVING_PERCEIVE_EXAMINE_NAME]) ? (object)NONE : user._SendSignal(COMSIG_LIVING_PERCEIVE_EXAMINE_NAME, Dm.list(user, this, visible_name, name_override))), COMPONENT_EXAMINE_NAME_OVERRIDEN)))
             return name_override[1];
-        I18n.NoteName(this);
         return visible_name;
     }
 }

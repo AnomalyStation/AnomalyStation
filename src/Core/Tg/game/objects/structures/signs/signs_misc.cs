@@ -64,7 +64,7 @@ public partial class obj_structure_sign_tram_plate : obj_structure_sign
             return;
 
         tram_serial = tram.tram_registration.serial_number;
-        desc = I18n.T(Tx.a_plate_showing_details_from_the_manufac, tram_serial);
+        desc = I18n.Kept(Tx.a_plate_showing_details_from_the_manufac, tram_serial);
     }
 
     // tg: code/game/objects/structures/signs/signs_misc.dm:79

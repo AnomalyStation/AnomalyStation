@@ -16,3 +16,11 @@ your-explodes = Ваш { $a1 } взрывается!
 you-hear-a-loud-pop = Вы слышите громкий хлопок!
 # BandaStation: code/game/objects/items/granters/martial_arts/cqc.dm
 explodes = { CAPITALIZE(CASE($a1, "nom")) } взрывается!
+# machine draft
+pda = КПК
+    .gen = КПК
+    .dat = КПК
+    .acc = КПК
+    .ins = КПК
+    .pre = КПК
+    .gender = male

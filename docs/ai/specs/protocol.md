@@ -4086,7 +4086,7 @@ into a blob tile, nor walking through it with `PASSBLOB`).
 
 ## 129. Version 125 (D476: game text in the client's language)
 
-`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Three additions, all for localization
+`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Four additions, all for localization
 (`docs/ai/specs/localization.md` 3.4).
 
 The Hello's flags gain bit 3, `Hello.Localized`: the client shows a language other than English when it connects. The server
@@ -4115,7 +4115,7 @@ it, without repeating any text the client already has:
   (`TextKeyTests`) fails if two keys ever share a hash;
 - the arguments. An argument has a kind (`TextArgKind`: `Raw` text with no record, `Name` an atom's bare name with
   its gender, `Number` with its value as a single, `Nested` a text of the game with its own record, at most
-  `TextRecords.MaxDepth` (4) deep) and its English text. A `Name` argument ends with 8 bytes more, `TextArg.Key`: the `TextKey.Hash` of the name's
+  `TextRecords.MaxDepth` (8) deep) and its English text. A `Name` argument ends with 8 bytes more, `TextArg.Key`: the `TextKey.Hash` of the name's
   own key when the atom still has the name its type gives it (the nearest type, itself included, whose generated code
   names it), else 0. It tells types of one English name apart.
 
@@ -4123,8 +4123,14 @@ The server records while a connected client asks (`I18n.SetRecording` on the wor
 makes by a key with that key and its arguments, found again by the text's value, so the code that wraps a text in spans needs no
 change. A line going to a session that asked is walked as HTML (`LocaleHtml.Translate` with a lookup that only observes) and each
 part that is a recorded text becomes a run. A session that did not ask is sent the plain `ServerText`, as before, so an
-English client pays nothing. Only chat lines, `Output` lines and balloon alerts carry records; replicated names,
-tooltips and runechat do not.
+English client pays nothing. Only chat lines, `Output` lines, balloon alerts and the name in the answer to a hover carry
+records; replicated names, tooltips and runechat do not. A name that code gave a thing long ago has its record still
+(`I18n.OfString`).
+
+`ContextHintsMessage.NameRecord` is that last one: bit 5 (32) of the message's tail flags (section 100), set only for a session
+that asked and a name with a record; the record follows the tail's labels, written as in a run. The sender leaves a record
+out that could take more than `TextRecords.MaxNameRecordBytes` (2,048). The name itself no longer holds the `\proper` and `\improper`
+marks, for any client. A plain name costs 10 bytes an answer.
 
 The client (`Loc.Html`) renders its language's text of the key with the arguments, a name in the form
 the text asks for (from the entry of the argument's key, else from the entry of a name with that English text), and falls back to whole-text lookup and then to English for a part it has no translation of.

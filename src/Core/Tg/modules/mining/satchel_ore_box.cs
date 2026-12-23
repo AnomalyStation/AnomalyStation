@@ -155,7 +155,7 @@ public partial class obj_structure_ore_box : obj_structure
             }
             else
             {
-                name = "Boulders";
+                name = I18n.T(Tx.boulders);
                 amount = 1;
             }
 

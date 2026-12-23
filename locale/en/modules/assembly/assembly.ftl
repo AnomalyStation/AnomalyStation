@@ -7,3 +7,5 @@ can-now-be-attached = \The { $a1 } can now be attached!
 text = \The { $a1 } { $a2 }
 is-secured-and-ready-to-be-used = is secured and ready to be used!
 can-be-attached-to-other-things = can be attached to other things.
+assembly = assembly
+a-small-electronic-device-that-should-ne = A small electronic device that should never exist.

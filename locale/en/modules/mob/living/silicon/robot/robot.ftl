@@ -33,3 +33,6 @@ unfortunately-just-cant-seem-to-hold-ont = Unfortunately, { $a1 } just can't see
 locked-down = locked down!
 your-frustration-has-empowered-you-you-c = Your frustration has empowered you! You can now right yourself faster!
 is-knocked-off-of-by-the-charge = { $a1 } is knocked off of { $a2 } by the charge in { $a3 }'s chassis induced by the hyperkinetic dampener field!
+empty-ai-shell = Empty AI Shell-{ $a1 }
+unformatted-cyborg = Unformatted Cyborg-{ $a1 }
+unknown-cyborg = unknown cyborg

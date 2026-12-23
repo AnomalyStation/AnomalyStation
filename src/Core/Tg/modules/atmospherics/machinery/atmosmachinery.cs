@@ -637,7 +637,7 @@ public partial class obj_machinery_atmospherics : obj_machinery
     {
         updates ??= ALL;
         if (!Dm.truthy(override_naming) && !HAS_TRAIT(this, TRAIT_WAS_RENAMED))
-            name = Dm.text("[] []", GLOB.pipe_color_name[pipe_color], Dm.initial(this, (atom p) => p.name));
+            name = I18n.Kept(Tx.text, GLOB.pipe_color_name[pipe_color], Dm.initial(this, (atom p) => p.name));
         return base.update_name(updates);
     }
 

@@ -30,7 +30,10 @@ cutting-out = вырезание
 # machine draft
 puncturing = прокалывание
 # machine draft
-peekholes = { CAPITALIZE(CASE($a1, "nom")) } подглядывает...
+peekholes = { $a1 ->
+         [puncturing] Прокалываем
+        *[other] Вырезаем
+    } глазки...
 # BandaStation: code/datums/elements/wall_tearer.dm
 interrupted = прервано!
 # machine draft

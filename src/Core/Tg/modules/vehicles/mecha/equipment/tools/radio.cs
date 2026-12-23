@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_equipment_tools_radio;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,8 +21,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_radio : obj_item_mecha
     // tg: code/modules/vehicles/mecha/equipment/tools/radio.dm:3
     public obj_item_mecha_parts_mecha_equipment_radio()
     {
-        name = "mounted radio";
-        desc = "A basic component of every vehicle.";
+        name = I18n.T(Tx.mounted_radio);
+        desc = I18n.T(Tx.a_basic_component_of_every_vehicle);
         icon_state = "mecha_radio";
         equipment_slot = "mecha_utility";
     }

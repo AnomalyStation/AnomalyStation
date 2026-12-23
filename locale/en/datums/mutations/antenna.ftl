@@ -16,3 +16,4 @@ help = help
 true-identity-of = ...True identity of <b>{ $a1 }</b>.
 you-attempt-to-analyze-s-current-thought = You attempt to analyze { $a1 }'s current thoughts, but fail to penetrate { $a2 } mind - It seems you've been foiled.
 you-analyze-s-current-thoughts = <i>You analyze { $a1 }'s current thoughts...</i><br>&emsp;"{ $a2 }"...
+internal-antenna = internal antenna

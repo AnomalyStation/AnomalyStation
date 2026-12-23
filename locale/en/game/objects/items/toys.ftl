@@ -93,3 +93,4 @@ you-hear-a-bangammer-stroking-a-head = You hear a bangammer stroking a head.
 has-been-banned-for-no-reisin-by = { $a1 } has been banned FOR NO REISIN by { $a2 }!
 you-have-been-banned-for-no-reisin = You have been banned FOR NO REISIN by { $a1 }!
 you-hear-a-banhammer-banning-someone = You hear a banhammer banning someone.
+text-3 = { $a1 }{ $a2 }

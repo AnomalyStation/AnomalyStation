@@ -1,5 +1,14 @@
 # machine draft
-strange = странный { $a1 }
+strange = { $a1 ->
+        [device] странное устройство
+        [assembly] странная конструкция
+        [gadget] странный гаджет
+        [gizmo] странная штуковина
+        [contraption] странное приспособление
+        [machine] странная машина
+        [widget] странная фиговина
+       *[object] странный предмет
+    }
 # machine draft
 strange-relic = странная реликвия
 # machine draft

@@ -14,3 +14,4 @@ imminent-local-reality-failure-in-all-cr = Imminent local reality failure in: { 
 the-chosen-grand-finale-will-only-be = The chosen grand finale will only be available in <b>{ $a1 }</b>!
 the-ultimate-use-of-your-gathered-power = The ultimate use of your gathered power! They will never expect you to continue to do exactly the same kind of thing you've been doing this whole time!
 be-patient-or-select-another-option = Be patient, or select another option.
+continuation = Continuation

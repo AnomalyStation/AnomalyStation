@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_inhand_holder;
 
 namespace Anomaly.Core.Tg;
 
@@ -220,8 +221,8 @@ public partial class obj_item_mob_holder_drone : obj_item_mob_holder
             qdel(this);
             return dot;
         }
-        name = "drone (hiding)";
-        desc = "This drone is scared and has curled up into a ball!";
+        name = I18n.T(Tx.drone_hiding);
+        desc = I18n.T(Tx.this_drone_is_scared_and_has_curled);
         return dot;
     }
 

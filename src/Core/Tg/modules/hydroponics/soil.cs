@@ -99,8 +99,8 @@ public partial class obj_item_soil_sack : obj_item
     // tg: code/modules/hydroponics/soil.dm:116  (the generated constructor, kept with the hand-declared var: types-converter.md 3.2)
     public obj_item_soil_sack()
     {
-        name = "soil sack";
-        desc = "A large plastic bag containing commercial garden soil. It is packed with sand, peat and manure. While you might not care much for such mixture, the plants have strange tastes.";
+        name = I18n.T(Tx.soil_sack);
+        desc = I18n.T(Tx.a_large_plastic_bag_containing_commercia);
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "soil_sack";
         inhand_icon_state = "soil_sack";

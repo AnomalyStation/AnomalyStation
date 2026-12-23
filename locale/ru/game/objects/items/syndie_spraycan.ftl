@@ -23,17 +23,7 @@ all-done = всё готово!
 # BandaStation: code/game/objects/items/crayons.dm
 mediocre = БЕЗДАРНОСТЬ!!!
 # machine draft
-shakes-up-with-a-rattle-and-lifts-2 = { CAPITALIZE(CASE($a1, "nom")) } встряхивает { CASE($a2, "acc") }, гремя шариком, и подносит к { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } рту, распыляя краску на { GENDER($a4) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } зубы!
+shakes-up-with-a-rattle-and-lifts-2 = { CAPITALIZE(CASE($a1, "nom")) } встряхивает { CASE($a2, "acc") }, гремя шариком, и подносит ко рту, распыляя краску себе на зубы!
 # BandaStation: code/game/objects/items/crayons.dm
 witness-me = ОСВИДЕТЕЛЬСТВУЙТЕ МЕНЯ!!!
 # machine draft

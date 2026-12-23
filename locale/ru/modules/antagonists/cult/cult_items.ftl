@@ -117,3 +117,76 @@ you-start-focusing-on-the-power-of = Вы сосредотачиваетесь �
 has-unbound = { CAPITALIZE(CASE($a1, "nom")) } освобождает { CASE($a2, "acc") } от оков!
 # machine draft
 has-bound = { CAPITALIZE(CASE($a1, "nom")) } связывает { CASE($a2, "acc") }!
+# machine draft
+text = { $a1 ->
+        [ashen] пепельный
+        [sanguine] кровавый
+        [tenebrous] сумрачный
+        [keen] острый
+        [rusted] ржавый
+        [astral] астральный
+        [incisive] разящий
+        [shimmering] мерцающий
+       *[stillborn] мертворождённый
+    } { CASE($a2, "nom") }
+    .gen = { $a1 ->
+        [ashen] пепельного
+        [sanguine] кровавого
+        [tenebrous] сумрачного
+        [keen] острого
+        [rusted] ржавого
+        [astral] астрального
+        [incisive] разящего
+        [shimmering] мерцающего
+       *[stillborn] мертворождённого
+    } { CASE($a2, "gen") }
+    .dat = { $a1 ->
+        [ashen] пепельному
+        [sanguine] кровавому
+        [tenebrous] сумрачному
+        [keen] острому
+        [rusted] ржавому
+        [astral] астральному
+        [incisive] разящему
+        [shimmering] мерцающему
+       *[stillborn] мертворождённому
+    } { CASE($a2, "dat") }
+    .acc = { $a1 ->
+        [ashen] пепельный
+        [sanguine] кровавый
+        [tenebrous] сумрачный
+        [keen] острый
+        [rusted] ржавый
+        [astral] астральный
+        [incisive] разящий
+        [shimmering] мерцающий
+       *[stillborn] мертворождённый
+    } { CASE($a2, "acc") }
+    .ins = { $a1 ->
+        [ashen] пепельным
+        [sanguine] кровавым
+        [tenebrous] сумрачным
+        [keen] острым
+        [rusted] ржавым
+        [astral] астральным
+        [incisive] разящим
+        [shimmering] мерцающим
+       *[stillborn] мертворождённым
+    } { CASE($a2, "ins") }
+    .pre = { $a1 ->
+        [ashen] пепельном
+        [sanguine] кровавом
+        [tenebrous] сумрачном
+        [keen] остром
+        [rusted] ржавом
+        [astral] астральном
+        [incisive] разящем
+        [shimmering] мерцающем
+       *[stillborn] мертворождённом
+    } { CASE($a2, "pre") }
+    .gender = { GENDER($a2) }
+# machine draft
+spirit = { $a1 ->
+        [Unseal] Освободить дух
+       *[Seal] Запечатать дух
+    }

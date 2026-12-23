@@ -12,9 +12,9 @@ crafted = { CAPITALIZE(CASE($a1, "nom")) } изготовлен{ GENDER($a1) ->
 # machine draft
 you-made-item = Вы сделали { $a1 } { $a1 ->
         [one] предмет
-       *[few] предмета
-        [many] предметов
-    }{ $a2 }.
+        [few] предмета
+       *[many] предметов
+    }.
 # machine draft
 add-all-ingredients-into = Добавьте все ингредиенты в { CASE($a1, "acc") }
 # machine draft

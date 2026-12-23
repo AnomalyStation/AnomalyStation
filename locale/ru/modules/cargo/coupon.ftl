@@ -20,3 +20,13 @@ the-small-text-reads-you-will-be = Мелкий текст гласит: «Ва�
 the-coupon-reads-fuck-you-in-large = Купон гласит крупным жирным шрифтом: «<b>пошёл ты</b>»... это... это приз или как?
 # machine draft
 validates-the-coupon-as-authentic-but-re = { CAPITALIZE(CASE($a1, "nom")) } подтверждает подлинность купона, но отказывается его принять...
+# BandaStation: modular_bandastation/translations/public/ru_names/coupon.toml
+coupon = купон
+    .gen = купона
+    .dat = купону
+    .acc = купон
+    .ins = купоном
+    .pre = купоне
+    .gender = male
+# machine draft
+it-doesnt-matter-if-you-didnt-want = Неважно, что раньше оно вам было не нужно, - важно, что теперь у вас есть на это купон!

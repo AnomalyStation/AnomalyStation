@@ -23,3 +23,4 @@ your-feels-sore = Your { $a1 } feels sore.
 liver = liver
 lower-abdomen = lower abdomen
 your-feels-like-its-on-fire = Your { $a1 } feels like it's on fire!
+pairing-suggestion-chianti-and-fava-bean = Pairing suggestion: chianti and fava beans.

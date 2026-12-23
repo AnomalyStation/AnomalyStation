@@ -27,8 +27,8 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
     // constructor to the hand-written part, types-converter.md 3.2)
     public obj_machinery_chem_dispenser()
     {
-        name = "chem dispenser";
-        desc = "Creates and dispenses chemicals.";
+        name = I18n.T(Tx.chem_dispenser);
+        desc = I18n.T(Tx.creates_and_dispenses_chemicals);
         density = 1;
         icon = Dm.resource("icons/obj/medical/chemical.dmi");
         icon_state = "dispenser";

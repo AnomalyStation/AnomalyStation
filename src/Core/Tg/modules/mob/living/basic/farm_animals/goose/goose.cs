@@ -101,7 +101,7 @@ public partial class mob_living_basic_goose_vomit : mob_living_basic_goose
         // 5% chance every round to have anarchy mode deadchat control on birdboat.
         if (!prob(5))
             return dot;
-        desc = Dm.text("[] It's waddling more than usual. It seems to be possessed.", initial(this, "desc"));
+        desc = I18n.Kept(Tx.its_waddling_more_than_usual_it_seems, initial(this, "desc"));
         Waiting.NoSleep(deadchat_plays());
         return dot;
     }

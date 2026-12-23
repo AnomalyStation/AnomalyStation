@@ -1,5 +1,5 @@
 # machine draft
-lunges-out-on-touching-body-begins-to = { CAPITALIZE(CASE($a1, "nom")) } бросается на { CASE($a2, "acc") }, касаясь { CASE($a3, "gen") }... Тело { CASE($a4, "gen") } начинает сиять ярким светом, затем кристаллизуется изнутри и присоединяется к { CASE($a5, "dat") }!
+lunges-out-on-touching-body-begins-to = { CAPITALIZE(CASE($a1, "nom")) } бросается на { CASE($a2, "acc") }, касаясь { CASE($a3, "gen") }... { CAPITALIZE(WORD($a4)) } тело начинает сиять ярким светом, затем кристаллизуется изнутри и присоединяется к { CASE($a5, "dat") }!
 # BandaStation: code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm
 the-crystal-mass-lunges-on-you-and = Кристаллическая масса бросается на вас и бьёт вас в грудь. Ваше зрение наполняется ослепительным светом, и вы думаете про себя "Чёрт возьми."
 # BandaStation: code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm

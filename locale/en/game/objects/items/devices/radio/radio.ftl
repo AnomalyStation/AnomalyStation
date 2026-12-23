@@ -14,3 +14,7 @@ cannot-install = cannot install!
 encryption-key-installed = encryption key installed
 overloads = \The { $a1 } overloads.
 starts-bouncing-off-head-it-looks-like = { $a1 } starts bouncing { $a2 } off { $a3 } head! It looks like { $a4 } trying to commit suicide!
+station-bounced-radio = station bounced radio
+a-basic-handheld-radio-that-communicates = A basic handheld radio that communicates with local telecommunication networks.
+little-crew-assistants-first-radio = \improper Little-Crew: Assistant's First Radio
+a-little-crew-branded-toy-radio-in = A Little-Crew branded toy radio in the shape of a lovable pet. After Little-Crew HQ was hit with a Donksoft Nuke, these have become collector's items!

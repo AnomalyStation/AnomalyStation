@@ -4,3 +4,4 @@ you-begin-gently-hovering-above-ground-a = You begin gently hovering above groun
 struggling-to-keep-you-up-in-the = , struggling to keep you up in the air
 you-settle-gently-back-onto-the-ground = You settle gently back onto the ground{ $a1 }...
 on-your-back-breathing-out-a-sigh = , { $a1 } on your back breathing out a sigh of releif
+text = { $a1 } { $a2 }

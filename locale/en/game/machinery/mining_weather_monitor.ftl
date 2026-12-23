@@ -8,3 +8,4 @@ the-hums-as-it-summons-a = The { $a1 } hums as it summons a { $a2 }.
 someone-summoned-weather-on-the-station = Someone summoned weather on the station!
 the-emits-a-frustrated-buzz-as-nothing = The { $a1 } emits a frustrated buzz as nothing happens.
 expends-all-of-its-energy-and-disintegra = { $a1 } expends all of its energy and disintegrates!
+anomalous = anomalous { $a1 }

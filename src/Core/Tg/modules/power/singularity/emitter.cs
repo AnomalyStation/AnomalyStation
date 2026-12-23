@@ -685,8 +685,8 @@ public partial class datum_action_innate_proto_emitter_firing : datum_action_inn
         {
             playsound(proto_emitter, "sound/vehicles/mecha/mechmove01.ogg", 50, TRUE);
             proto_emitter.manual = FALSE;
-            name = "Switch to Manual Firing";
-            desc = "The emitter will only fire on your command and at your designated target";
+            name = I18n.T(Tx.switch_to_manual_firing);
+            desc = I18n.T(Tx.the_emitter_will_only_fire_on_your);
             button_icon_state = "mech_zoom_on";
             foreach (obj_item item in Dm.each<obj_item>(buckled_mob.held_items))
             {
@@ -697,8 +697,8 @@ public partial class datum_action_innate_proto_emitter_firing : datum_action_inn
             return null;
         }
         playsound(proto_emitter, "sound/vehicles/mecha/mechmove01.ogg", 50, TRUE);
-        name = "Switch to Automatic Firing";
-        desc = "Emitters will switch to periodic firing at your last target";
+        name = I18n.T(Tx.switch_to_automatic_firing);
+        desc = I18n.T(Tx.emitters_will_switch_to_periodic_firing);
         button_icon_state = "mech_zoom_off";
         proto_emitter.manual = TRUE;
         foreach (object things in Dm.each(buckled_mob.held_items))

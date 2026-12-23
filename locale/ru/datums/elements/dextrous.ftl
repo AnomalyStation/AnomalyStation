@@ -1,2 +1,5 @@
 # machine draft
-in = В руке ({ $a5 }): { $a3 }.
+in = { WORD($a1) } держ{ GENDER($a1) ->
+        [plural] ат
+       *[other] ит
+    } в { CASE($a5, "pre") }: { $a3 }.

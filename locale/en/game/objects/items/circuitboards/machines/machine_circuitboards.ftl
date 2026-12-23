@@ -39,3 +39,6 @@ you-the-boards-suction-function = You { $a1 } the board's suction function.
 enable = enable
 disable = disable
 you-the-boards-automatic-disposal-transm = You { $a1 } the board's automatic disposal transmission.
+n3000 = { $a1 } 3000
+slime-processor = Slime Processor
+food-processor = Food Processor

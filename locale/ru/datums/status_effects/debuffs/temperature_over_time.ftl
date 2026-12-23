@@ -1,4 +1,14 @@
 # machine draft
-sweating-bullets = { CAPITALIZE(CASE($a1, "nom")) } обливается потом!
+sweating-bullets = { CAPITALIZE(WORD($a1)) } облива{ GENDER($a1) ->
+        [female] ется
+        [neuter] ется
+        [plural] ются
+       *[male] ется
+    } потом!
 # machine draft
-shivering = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } дрожит!
+shivering = { CAPITALIZE(WORD($a1)) } дрож{ GENDER($a1) ->
+        [female] ит
+        [neuter] ит
+        [plural] ат
+       *[male] ит
+    }!

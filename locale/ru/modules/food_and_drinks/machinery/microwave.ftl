@@ -11,7 +11,7 @@ this-model-is-wireless-powered-by-portab = Эта модель беспрово�
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 the-cell-slot-is-empty = Слот для батарейки пуст.
 # machine draft
-to-remove-the-power-cell = { $a1 } чтобы извлечь элемент питания.
+to-remove-the-power-cell = { $a1 }, чтобы извлечь элемент питания.
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 ctrl-click = Ктрл-Клик
 # machine draft
@@ -19,7 +19,7 @@ to-change-default-mode = { $a1 }, чтобы изменить режим по у
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 alt-click = Альт-Клик
 # machine draft
-to-start-cycle = { $a1 } для начала цикла { CASE($a2, "gen") }.
+to-start-cycle = { $a1 }, чтобы запустить { $a2 }.
 # BandaStation: code/game/objects/structures/ladders.dm
 right-click = ПКМ
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
@@ -41,7 +41,10 @@ is-empty = Внутри { CASE($a1, "gen") } пусто.
 # BandaStation: code/game/machinery/recharger.dm
 the-status-display-reads = Статус дисплей показывает:
 # machine draft
-mode = - Режим: <b>{ $a1 }</b>.
+mode = - Режим: <b>{ $a1 ->
+        [Charge] Зарядка
+       *[Cook] Готовка
+    }</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 charge = Зарядка
 # BandaStation: code/datums/id_trim/jobs.dm
@@ -71,7 +74,10 @@ its-too-dirty = слишком грязно!
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 its-broken = сломано!
 # machine draft
-cell = батарея { CASE($a1, "gen") }
+cell = { $a1 ->
+        [swapped] батарея заменена
+       *[inserted] батарея вставлена
+    }
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 swapped = заменена
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
@@ -95,13 +101,19 @@ you-insert-items-into = Вы вставляете { $a1 } предметов в 
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 its-empty = пусто!
 # machine draft
-set-to = установлено на { CASE($a1, "acc") }
+set-to = { $a1 ->
+        [charge] режим зарядки
+       *[cook] режим готовки
+    }
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 charge-3 = готовку
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 cook-2 = зарядку
 # machine draft
-sets-to = { CAPITALIZE(CASE($a1, "nom")) } переключает { CASE($a2, "acc") } на { CASE($a3, "acc") }.
+sets-to = { CAPITALIZE(CASE($a1, "nom")) } переключает { CASE($a2, "acc") } на { $a3 ->
+        [charge] зарядку
+       *[cook] готовку
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
 you-hear-make-an-informative-beep = { CAPITALIZE(CASE($a1, "nom")) } издает звук уведомления!
 # BandaStation: code/modules/food_and_drinks/machinery/microwave.dm

@@ -9,12 +9,7 @@ a-bloody-drillmark = Кровавый след от сверла
 # machine draft
 a-chilling-skull = Леденящий череп
 # machine draft
-is-etched-onto-the-side-of-the = { CAPITALIZE(CASE($a1, "nom")) } выгравирован{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    } сбоку на вентиляции.
+is-etched-onto-the-side-of-the = Сбоку на вентиляции выгравировано изображение: { $a1 }.
 # machine draft
 choose-a-material-to-add-remove = Выберите материал для добавления/удаления.
 # machine draft

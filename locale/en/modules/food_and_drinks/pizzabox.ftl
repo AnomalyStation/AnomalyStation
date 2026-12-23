@@ -39,3 +39,5 @@ place-bomb = Place bomb
 access-wires = Access wires
 this-pizza-box-is-anomalous-and-will = This pizza box is anomalous, and will produce infinite pizza.
 another-pizza-immediately-appears-in-the = Another pizza immediately appears in the box, what the hell?
+pizza-box = pizza box
+a-box-suited-for-pizzas = A box suited for pizzas.

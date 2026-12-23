@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_xeno_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class obj_effect_client_image_holder_hallucination_xeno : obj_eff
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        name = Dm.text("alien hunter ([])", rand(1, 1000));
+        name = I18n.Kept(Tx.alien_hunter, rand(1, 1000));
         return dot;
     }
 

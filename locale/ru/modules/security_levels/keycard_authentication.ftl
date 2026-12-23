@@ -13,7 +13,10 @@ access-restrictions-in-maintenance-areas = Ограничения на дост�
 # BandaStation: code/modules/security_levels/keycard_authentication.dm
 attention-station-wide-emergency-rescind = Внимание! Общестанционная чрезвычайная ситуация отменена
 # machine draft
-bluespace-artillery-firing-protocols-hav = Протоколы стрельбы блюспейс-артиллерии были { $a1 }
+bluespace-artillery-firing-protocols-hav = Протоколы стрельбы блюспейс-артиллерии { $a1 ->
+        [unlocked] разблокированы
+       *[locked] заблокированы
+    }
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 unlocked = разблокирован
 # BandaStation: code/modules/power/apc/apc_tool_act.dm

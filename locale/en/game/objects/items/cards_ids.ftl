@@ -138,3 +138,5 @@ honorific-set-display-first-name = honorific set: display first name
 honorific-set-display-last-name = honorific set: display last name
 honorific-set-start-of-full-name = honorific set: start of full name
 honorific-set-end-of-full-name = honorific set: end of full name
+retro-identification-card = retro identification card
+a-card-used-to-provide-id-and = A card used to provide ID and determine access across the station.

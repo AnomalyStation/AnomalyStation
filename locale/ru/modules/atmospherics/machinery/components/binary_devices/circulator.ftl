@@ -5,7 +5,10 @@ secure = сдерживающий
 # machine draft
 unsecure = не закреплено
 # machine draft
-set-to = установлено на { CASE($a1, "acc") }
+set-to = { $a1 ->
+        [cold] переключено на охлаждение
+       *[hot] переключено на нагрев
+    }
 # machine draft
 cold = холодный
 # machine draft
@@ -13,7 +16,10 @@ hot = горячий
 # machine draft
 anchor-it-down = закрепите!
 # machine draft
-panel = панель { $a1 }
+panel = { $a1 ->
+        [open] панель открыта
+       *[closed] панель закрыта
+    }
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # BandaStation: code/game/machinery/_machinery.dm

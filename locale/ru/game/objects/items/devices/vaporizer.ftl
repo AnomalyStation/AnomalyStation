@@ -12,3 +12,11 @@ slot-occupied = слот занят!
 installed = батарея установлена
 # BandaStation: code/game/objects/items/devices/vaporizer.dm
 overloads-spewing-out-a-cloud-of-hot = { CAPITALIZE(CASE($a1, "nom")) } перегружается и выпускает облако горячего пара!
+# BandaStation: modular_bandastation/translations/public/ru_names/hydro-vaporizer.toml
+hydro-vaporizer = гидро-испаритель
+    .gen = гидро-испарителя
+    .dat = гидро-испарителю
+    .acc = гидро-испаритель
+    .ins = гидро-испарителем
+    .pre = гидро-испарителе
+    .gender = male

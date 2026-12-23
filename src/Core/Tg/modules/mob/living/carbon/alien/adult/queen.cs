@@ -123,7 +123,7 @@ public partial class datum_action_cooldown_alien_promote : datum_action_cooldown
         await base.New(__extra);
         //not free
         if (promotion_plasma_cost != 0)
-            name = I18n.T(Tx.p, Dm.initial(this, (datum_action p) => p.name), promotion_plasma_cost);
+            name = I18n.Kept(Tx.p, Dm.initial(this, (datum_action p) => p.name), promotion_plasma_cost);
     }
 
     // tg: code/modules/mob/living/carbon/alien/adult/queen.dm:120

@@ -17,33 +17,13 @@ s-skin-melts-off = Кожа { CASE($a1, "gen") } плавится!
 # machine draft
 your-skin-melts-off = Ваша кожа плавится!
 # machine draft
-swallows-whole-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") } целиком! Похоже, { $a3 } пытается покончить с собой душой!
+swallows-whole-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") } целиком! Похоже на попытку душеубийства!
 # machine draft
 was-too-pure-for-this-world = { CAPITALIZE(CASE($a1, "nom")) } был слишком чист для этого мира...
 # machine draft
 you-finally-feel-at-peace = Вы наконец обретаете покой.
 # machine draft
-puts-hand-on-and-focuses-intently-it = { CAPITALIZE(CASE($a1, "nom")) } кладёт { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } руку на { CASE($a3, "acc") } и сосредоточенно концентрируется! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } перенести { GENDER($a5) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } кожу на { CASE($a6, "acc") }!
+puts-hand-on-and-focuses-intently-it = { CAPITALIZE(CASE($a1, "nom")) } кладёт руку на { CASE($a3, "acc") } и сосредоточенно концентрируется! Похоже на попытку перенести свою кожу на { CASE($a6, "acc") }!
 # machine draft
 has-no-skin-how-embarrassing = У { CASE($a1, "gen") } нет кожи! Как неловко!
 # machine draft

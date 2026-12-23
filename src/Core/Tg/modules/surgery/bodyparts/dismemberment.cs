@@ -333,7 +333,7 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
                 await pill.forceMove(this);
         }
 
-        name = I18n.T(Tx.s_head, owner.real_name);
+        name = I18n.Kept(Tx.s_head, owner.real_name);
 
         /// If our owner loses their head, update their name as their face ~cannot be seen~ does not exist anymore
         if (ishuman(owner))

@@ -7,3 +7,4 @@ you-unfasten = You unfasten \the { $a1 }.
 you-hear-ratchet = You hear ratchet.
 is-sent-flying-by-pressure = { $a1 } is sent flying by pressure!
 the-pressure-sends-you-flying = The pressure sends you flying!
+text = { $a1 } { $a2 }

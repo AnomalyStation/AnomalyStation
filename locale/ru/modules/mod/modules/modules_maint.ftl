@@ -22,7 +22,10 @@ bursts-into-flames-its-too-crisp = { CAPITALIZE(CASE($a1, "nom")) } вспыхи
         [plural] и
     }!
 # machine draft
-as-flips-flies-off-of-back = Когда { CAPITALIZE(CASE($a1, "nom")) } делает сальто, { CAPITALIZE(CASE($a2, "nom")) } слетает со спины { CASE($a3, "gen") }!
+as-flips-flies-off-of-back = Когда { CASE($a1, "nom") } делает сальто, { CASE($a2, "nom") } слета{ GENDER($a2) ->
+        [plural] ют
+       *[other] ет
+    } со спины!
 # machine draft
 its-too-late = Слишком поздно.
 # machine draft

@@ -3,7 +3,7 @@ it-looks-like-the-dents-could-be = Похоже, вмятины можно <i>з
 # machine draft
 you-might-be-able-to-build-ontop = Возможно, на нём можно строить с помощью <i>плиток</i>...
 # machine draft
-repair-the-plating-first-use-a-welding = Сначала почините обшивку! Используйте сварочный аппарат{ $a1 }, чтобы устранить повреждения.
+repair-the-plating-first-use-a-welding = Сначала почините обшивку! Используйте сварку, чтобы устранить повреждения.
 # machine draft
 you-need-two-rods-to-make-a = Для армированного пола нужно два прута!
 # machine draft
@@ -11,7 +11,7 @@ you-begin-reinforcing-the-floor = Вы начинаете укреплять п�
 # machine draft
 you-reinforce-the-floor = Вы укрепляете пол.
 # machine draft
-too-damaged-use-a-welding-tool = слишком повреждён, используйте сварочный{ $a1 } инструмент!
+too-damaged-use-a-welding-tool = повреждения слишком сильные, нужна сварка!
 # machine draft
 someone-is-buckled-to-unbuckle-to-move = К { CASE($a1, "dat") } кто-то пристёгнут! Отстегните { CASE($a2, "acc") }, чтобы убрать { CASE($a3, "acc") } с дороги.
 # machine draft

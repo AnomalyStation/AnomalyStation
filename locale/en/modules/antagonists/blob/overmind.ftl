@@ -19,3 +19,5 @@ will-be-able-to = will be able to
 can = can
 its-strain-is = Its strain is <font color="{ $a1 }">{ $a2 }</font>.
 blob-telepathy = <b>\[Blob Telepathy\] { $a1 }(<font color="{ $a2 }">{ $a3 }</font>)</b> { $a4 }
+blob-overmind = Blob Overmind
+the-overmind-it-controls-the-blob = The overmind. It controls the blob.

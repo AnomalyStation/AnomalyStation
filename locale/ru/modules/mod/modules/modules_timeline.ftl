@@ -13,7 +13,7 @@ already-freezing-time = время уже остановлено!
 # machine draft
 not-while-stopping-time = не во время остановки времени!
 # machine draft
-some-dull-universal-force-is-between-you = Между вами и { CASE($a1, "ins") } стоит какая-то тусклая универсальная сила.
+some-dull-universal-force-is-between-you = Между вами и целью стоит какая-то тусклая универсальная сила: { $a1 }.
 # machine draft
 current-timeline = текущая временная линия
 # machine draft

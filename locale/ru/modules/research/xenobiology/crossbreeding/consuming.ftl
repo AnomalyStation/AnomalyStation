@@ -26,3 +26,13 @@ briefly-vanishes-then-slams-forcefully-i = { CAPITALIZE(CASE($a1, "nom")) } не
 you-briefly-vanish-and-are-returned-forc = Вы на мгновение исчезаете... и вас насильно возвращает на землю.
 # machine draft
 a-piece-of-breaks-off-while-you = Пока вы жуёте, кусочек { CASE($a1, "gen") } откалывается и падает на пол.
+# machine draft
+rainbow-cookie = радужное печенье
+    .gen = радужного печенья
+    .dat = радужному печенью
+    .acc = радужное печенье
+    .ins = радужным печеньем
+    .pre = радужном печенье
+    .gender = neuter
+# machine draft
+a-beautiful-rainbow-cookie-constantly-sh = Прекрасное радужное печенье, постоянно меняющее цвета на свету.

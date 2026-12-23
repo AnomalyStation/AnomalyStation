@@ -311,7 +311,7 @@ public partial class datum_component_two_handed : datum_component
             parent_item.force = Dm.num(force_wielded);
         if (Dm.truthy(sharpened_increase))
             parent_item.force += Dm.num(sharpened_increase);
-        parent_item.name = Dm.text("[] (Wielded)", parent_item.name);
+        parent_item.name = I18n.Kept(Tx.wielded, parent_item.name);
         parent_item.update_appearance();
 
         if (iscyborg(user))
@@ -325,8 +325,8 @@ public partial class datum_component_two_handed : datum_component
 
         // Let's reserve the other hand
         offhand_item = Dm.@new<obj_item_offhand>(user);
-        offhand_item.name = Dm.text("[] - offhand", parent_item.name);
-        offhand_item.desc = Dm.text("Your second grip on [].", parent_item);
+        offhand_item.name = I18n.Kept(Tx.offhand, parent_item.name);
+        offhand_item.desc = I18n.Kept(Tx.your_second_grip_on, parent_item);
         offhand_item.wielded = TRUE;
         RegisterSignal(offhand_item, COMSIG_ITEM_DROPPED, nameof(on_drop));
         RegisterSignal(offhand_item, COMSIG_QDELETING, nameof(on_destroy));

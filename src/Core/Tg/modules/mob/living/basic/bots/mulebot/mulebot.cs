@@ -22,8 +22,8 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/mulebot/mulebot.dm:2
     public mob_living_basic_bot_mulebot()
     {
-        name = Dm.text("\\improper MULEbot");
-        desc = "A Multiple Utility Load Effector bot.";
+        name = I18n.T(Tx.mulebot);
+        desc = I18n.T(Tx.a_multiple_utility_load_effector_bot);
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "mulebot0";
         base_icon_state = "mulebot";
@@ -85,7 +85,7 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         set_id(Dm.truthy(suffix) ? suffix : assign_random_name());
         suffix = null;
         if (Dm.eq(name, Dm.text("\\improper MULEbot")))
-            name = Dm.text("\\improper MULEbot []", id);
+            name = I18n.Kept(Tx.mulebot_2, id);
         set_home(get_turf(this));
         controller.update_able_to_run();
         update_appearance();

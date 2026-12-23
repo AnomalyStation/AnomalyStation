@@ -27,7 +27,7 @@ public partial class obj_effect_anomaly_dimensional : obj_effect_anomaly
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional.dm:2
     public obj_effect_anomaly_dimensional()
     {
-        name = "dimensional anomaly";
+        name = I18n.T(Tx.dimensional_anomaly);
         icon_state = "dimensional";
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_dimensional);
         lifespan = ANOMALY_COUNTDOWN_TIMER * 20; // will generally be killed off by reaching max teleports first

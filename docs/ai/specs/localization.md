@@ -92,9 +92,14 @@ obj-item-crowbar--desc = Небольшой лом...
 - A name's entry gives the nominative as its value and the other cases and the gender as attributes; English
   names have no attributes. The description is an entry of its own, so its state comment (draft, imported,
   needs review) is its own too.
-- `locale/en/misc/names.ftl` holds names no type's generated code declares yet (set in hand-written code or at
-  run time) that a language has forms for; the client finds them by their English text. They get real keys in
-  step 4.5.
+- A name or a description that hand-written code sets is an entry of that code file's group, as any message. A name's entry
+  may have forms and a gender there too, with the values in them (`frozen = мёрзлый { $a1 }`, `.gen = мёрзлого
+  { CASE($a1, "gen") }`).
+- `locale/en/misc/names.ftl` holds names that no key gives (a variable, data) but a language has forms for; the client finds
+  them by their English text.
+- **The word files**: `misc/pronouns`, `misc/zones`, `misc/verbs` and `misc/jobs` hold the small words code passes into
+  sentences (a pronoun, a body zone, an attack verb, a job's title and its superiors). Their entries have forms and a gender as names have. A translation asks for
+  them with a function (3.5); they never translate a whole text.
 
 - Arguments are `$a1`, `$a2`, ... in the order the code passes them. An English text may use them in any order.
 - `language.toml` in a language's folder keeps what is not text: the language's own name, its genders, its keyboard
@@ -119,6 +124,8 @@ to_chat(user, span_notice(I18n.T(Tx.you_start_prying_with, this, I)));
   development checkout); a copy embedded at build is used when the folder is absent, so a missing folder breaks
   neither a test run nor a server. A key whose text is missing from the files at run time shows its id and logs
   once.
+- `I18n.Kept(Tx.<name>, args...)` is the same for a text that something keeps: an atom's name or description made with values.
+  Its record lasts as long as the string does (3.4).
 - `I18n.T(string, ...)` stays only for text that has no key yet (text held in data and passed on); the tool lists
   such calls. A text made that way is never recorded for the wire.
 - An English text is read by Linguini's parser (`TextGroup.Parse`) into a `Dm.text` template: `{ $a1 }` becomes
@@ -134,14 +141,29 @@ type; a number; a text with its own key; raw text that is never translated. The 
 that asked for it (one flag per session that says nothing about the language) and records what it needs only while
 such a client is connected.
 
+**A name set by code** is known by the string itself (`I18n.OfString`), not by its value: the text of a key without
+arguments is one string for the whole process, and a text of `I18n.Kept` has its record in a weak table for as long as anything
+holds the string. Both work whether the world records or not, since a thing is named long before a client asks. An atom's
+name and a string passed as an argument are looked up so first. A player's text that reads the same is another string and has no
+record. A copy made by string work (`"[]"` of a name, `replacetext`) loses the record.
+
+The answer to a hover (`ContextHintsMessage.NameRecord`) carries the record of the name at the crosshair, for the same clients.
+
 ### 3.5 On the client
 
-- One `FluentBundle` per language with the functions `CASE(name, form)`, `GENDER(arg)`, `CAPITALIZE(text)`. A name's
-  forms and gender are the attributes of its entry; a name with no entry is shown as it is in every form.
+- One `FluentBundle` per group of keys with the functions `CASE(arg, form)`, `GENDER(arg)`, `WORD(arg)`,
+  `CAPITALIZE(text)`. A name's forms and gender are the attributes of its entry; a name with no entry is shown as it is in
+  every form.
+- An argument that is plain text (`Raw`) is shown as it is. `CASE`, `GENDER` and `WORD` look it up in the word files by its
+  English, exactly or with its capital dropped ("He" finds `he`, and the answer gets the capital back). A word with no entry
+  stays as it is, with the argument's own gender or "other". So the translation decides that an argument is a word: a
+  player's text equal to "he" or "chest" stays as written where the sentence shows it bare.
+- A selector over an argument goes by its English, also when the argument is a text with its own key that is shown
+  translated (`{ $a1 -> [open] ... }`). `CASE` and `GENDER` of such a text read the attributes of its own entry.
 - A keyed part is rendered by the language's message; a language that lacks the message shows English.
 - The interface is translated through Godot's translation server as now, until its own step (4.4) gives its
   strings keys.
-- Text that arrives with no key (labels in window data, hint labels, names set at run time) is still found by its
+- Text that arrives with no key (labels in window data, hint labels, a mob's name tag, an item's name in a storage) is still found by its
   English text; each such channel gets keys in step 4.5.
 
 ### 3.6 The tool (`tools/Anomaly.Tools.Locale`)
@@ -151,7 +173,9 @@ such a client is connected.
 | `assign-keys` | Gives every `I18n.T("English", ...)` a key, writes its text into `en`, rewrites the call. The one-time rewrite, and the step after new code is written. Same text in one file shares a key. |
 | `update` | Brings every language up to `en`: new keys listed as missing, a changed English text marks its translation `needs review` and keeps it, a removed key's translation is moved to an `obsolete` file, never deleted silently. |
 | `stats`, `check` | Coverage by human text, machine drafts and missing; broken entries (unknown arguments, HTML tags or `%TOKENS` that differ, mixed scripts, a term outside the glossary). `check` also runs in the test suite. |
-| `draft-export`, `draft-apply` | Lists for drafting and their return, marked as machine drafts. |
+| `draft-export`, `draft-apply` | Lists for drafting and their return, marked as machine drafts. `--keys FILE` lists chosen keys with the Russian they have and their call sites; `--replace` puts an answer over a translation that is there. `--name` names the lists. |
+| `words` | Adds to `misc/verbs`, `misc/zones` and `misc/jobs` the attack verbs, zone names and job titles of the types' data that they lack: run after the types are generated anew. |
+| `pieces` | Lists the messages whose call passes a bare English word (`build/locale/pieces.txt`), for `draft-export --keys`. |
 | `import-banda` | BandaStation's text, by key. |
 
 ### 3.7 What is removed from the branch
@@ -423,11 +447,143 @@ Also left: the job's title and "absolutely everyone" in the greeting, the announ
 states," frame, a vending machine's slogan, "Drop"/"Equip" by the held item, and two labels of the chemical
 dispenser's window cut at its right edge in Russian.
 
-**Next in this step: the English pieces.** The pronoun and grammar helpers (`p_they`, `p_their`, `p_are`, `p_s`...),
-the body zones and the other small words code passes into a sentence get keys, so they arrive as texts the
-client can translate and whose gender a selector can read; the attack verbs, which are lists in the types' data,
-are found by their English in a group of their own, as the names no type declares are. Then the Russian lines
-that take such values are drafted again with the values in mind.
+**Done (2026-12-23): the word files, for the English pieces.** The words code passes into sentences are found by the
+translation that asks for them (3.5). Nothing changed on the wire or in how the server records a text.
+- `misc/pronouns` (31 entries) and `misc/zones` (18) are read by the code itself: the pronoun helpers (`p_they()`...) and
+  `parse_zone` return `<key>.Text`, so their English is in the language files; the value stays plain text and is not
+  recorded. The joined forms ("he's", "they've"), the names of stumps and the zones that name themselves ("eyes", "mouth")
+  are copies found by their text. `misc/verbs` (665) holds copies of the attack verbs of the types' data and of
+  hand-written code; the data stays as it is.
+- Russian: 21 pronouns and the 18 zones are written, as machine drafts. The helper verbs and endings (is, are, was, were,
+  has, have, does, do, s, es) have no Russian on purpose: a sentence leaves them out. `stats` counts them as missing, and
+  `draft-export` lists them.
+- A selector over a value with its own key never matched before, since it compared the translated text; it goes by the
+  English now. The two storage lines ("in"/"on") are corrected by hand.
+- The tool found 2,233 messages, in 2,340 calls, that pass such a piece: 2,229 without the admin tools.
+
+**Done (2026-12-23): the verbs, and the sentences drafted again.** The 664 attack verbs have Russian (one entry in the
+collected list was a parameter's name and is gone; the collector skips such now): the form without "-s" is what "Вы"
+do, the form with it the third person, always a verb that takes its target in the accusative. Of the 2,229 messages
+listed, 1,426 were written again and 803 left, most because they already read right. A sentence now chooses by the
+pronoun's gender ("На нём: ..." / "На ней: ..."), puts a body part in its case ("в левую руку"), takes the verb with
+`WORD`, selects over the small words, and leaves the helper verbs and endings out; 145 lines of BandaStation's that
+were changed are machine drafts now. An answer that added a tag the English does not have is rejected by the tool,
+so eleven maintenance-panel hints lost their bold. `check` is clean; the quick suite shows the four known failures
+only. State: 13,682 human, 64,412 machine drafts, 1,030 missing of 79,124 keys.
+
+What the drafting turned up:
+- **Values the code composes in English** cannot be translated by any sentence: a possessive made in the call
+  (`"[]'s"`, "their <name>", "his left arm"), `attack_text` ("Bob's chomp"), "N shots", and phrases with a space in
+  them passed as a value (" and ready to strike", "n't ", "ghostly figure", "no one", "travelling upwards"). About
+  sixty sentences lose a detail or still show such a value; each needs a key, or one sentence per case, in code.
+- **Fragments with a key of their own** ("your", "low", "off", "out", "pinched", "burned") fit only some of the
+  sentences they go into.
+- To compare with tg before touching, values that look wrong in the code: a hand count tested for legs, the
+  tourniquet passing the item's pronoun and not the user's, a pillow's pronoun, `p_them()` of the user where the
+  target is meant, "un" taken from `anchored` the wrong way round, a default `"\"chicken\""` with its quotes, and
+  tg's own typos ("Uncertfieid", "star" for "start", the verbs "graspes", "enamelles", "smoother").
+
+**Seen in the game after it (a Russian client and a second one as bystander and victim, the showroom map,
+2026-12-23).** No key, Fluent syntax or broken character. Three of the four lines that read worst are right now:
+attacks ("Вы лупцуете Jakki Lloyd в грудь с помощью карманного лома!", the bystander's "... атакует ... в грудь",
+the victim's "... лупцует вас в грудь"), the backpack ("Вы кладёте отвёртку в рюкзак."), and a mob's examine box has
+no English pronoun or helper verb ("На ней: ...", "На голове у неё: ...", "Она в полной кататонии."). What it
+still shows, and what the next parts are:
+1. **Names made at run time** inside those lines: "brown jumpsuit" (a colour put before the name), "a pair of
+   чёрные ботинки" (the article of `examine_title`), "Hanna Smith's ID Card (Assistant)", the job's title.
+2. **The examine lines made of fragments**: the tag line ("Это с возможностью переименования структура", "Это
+   кислотоупорный и огнеупорный машина", "структура из железо и стекло") and the hints whose word arrives inside
+   `EXAMINE_HINT` ("Можно приварены закрыть.", "Это можно заблокирован болтами к полу.", "Машину можно ломом на
+   части."). The maintenance-panel hint, drafted again here, reads right ("Его техническую панель можно открыть
+   отвёрткой.").
+3. Texts with no Russian at all: the ChemMaster's description and its hover name, the space heater's status
+   line, "Drag" in a hint, the announcements' frame and the security level text, "Drop"/"Equip" and "Rotate
+   left" of the interface, the chat box's prompt.
+
+Left open:
+- Words the code passes as bare literals ("on"/"off", "un", "screwed") stay English in the code and are translated by a
+  selector in each sentence. A value a selector cannot name (with a space, a dot or a tag in it, or an empty text) needs a
+  key in code.
+- Not in the word files: the verbs of petting and pushing animals (`response_help_continuous` and its kin, 140 texts).
+- `pieces` reads the code by the names of its variables and by literals. A word that comes through a field or a
+  parameter of another name is not listed, nor is a short text with a key of its own (`I18n.T(Tx.open)`) in a sentence that needs it in
+  another form.
+- An English word has one entry, whatever it means in a place: "her" is "её" as a possessive and as an object.
+- An attack verb typed into the code by hand and built there ("[]s") is in the file only if somebody adds it.
+
+**Done (2026-12-23): names and descriptions that code sets.** What was seen and why:
+- "brown jumpsuit" and the ChemMaster's description were literals in hand-written constructors, with no key. The ChemMaster's
+  examine box had its Russian name from the circuit board of the same name; at the crosshair the name arrived with the
+  `\improper` mark in it, so no lookup by text found it. This hit every such name whose type has the mark (about 2,000).
+- "a pair of" was joined to the name before anything knew the two apart: it is a value of its own now, which Russian leaves out.
+- An ID card's and a PDA's name lost its record: made at the round's start, before any client asked for records.
+
+What was built: `I18n.Kept` and the lookup by string (3.4), forms with values in them (3.2), the name's record in the answer
+to a hover, `misc/jobs` (220 words), and records nested up to 8 deep (an ID card's name inside "On her belt: ..." is the sixth
+level). `I18n.NoteName` is gone: a type's own name is found by its string.
+
+| Assignments in hand-written code | With a key now | Left |
+|---|---|---|
+| `name =` a literal | 367 | 104 |
+| `name =` a text with values | 185 | 72 |
+| `desc =` a literal | 262 | 7 |
+| `desc =` a text with values | 61 | 13 |
+| already through `I18n.T` | 475, of them 289 with values are `Kept` | 4 (admin) |
+
+Left by rule: subsystems, admin and debug tools, landmarks, docking ports, mapping helpers, key bindings, quirks, diseases, blood
+types and other datums' names, and texts that are nothing but a value. About 700 more assignments take a variable, another
+thing's name or a joined string; a name copied so keeps its record. The English is unchanged. 833 new keys and the 220 words:
+the Russian of 115 was copied from an entry with the same English, 106 of the words and about 50 other keys are written (the
+coloured jumpsuits, the ID card, the PDA, the locker of a person, the station's jobs and all superiors), the rest have none.
+
+Still open:
+- **Names outside the examine box, messages and the crosshair**: a mob's name tag, an item in a storage's grid or in a hand, and
+  window data are sent as English text only and found by it, so a name with values shows in English there. The replicated
+  name would need a record beside it (`NetField.Name`, every snapshot), which is not small.
+- **Copies lose the record**: `Dm.text("[]", name)`, `replacetext`, `capitalize`, `+`. About 50 names are set so.
+- Values of names that are English words: a pipe's colour, a quality ("sharpened"), an area's name, a reagent's, a material's.
+- A job title stays English in a sentence whose translation does not ask for it with `WORD` (memorials, moodlets, the arrival line).
+
+**Done (2026-12-23): the hints, the fragments and the drafts of the made names.**
+- **Examine hints.** A hint's word reaches its sentence inside `EXAMINE_HINT`, as a bold English value, so no
+  selector can see it and its own translation did not fit ("Можно приварены закрыть."). 243 of the 276 sentences
+  that take one were written again whole, with the Russian word in bold in the sentence itself; the tool lets a
+  translation add bold that the English gets as a value. The tag line under a thing's name is "Это машина
+  (материалы: железо и стекло). Свойства: ...", so nothing in it has to agree or stand in a case.
+- **Fragments.** A short text with a key of its own, put into another sentence, was translated alone ("можно
+  закрыта"). `pieces --keyed` lists such sentences: 619 that were not in the first lists, 411 written again (a
+  selector over the fragment's English, which a selector sees whatever the fragment's own Russian is), 25 answers
+  rejected for changing a tag and left as they were, and 28 fragments that were plainly wrong corrected by hand.
+- **Made names.** 649 of the 658 new names, descriptions and job words have drafts, the names with their forms
+  and, where a name holds another thing's name, the gender of that thing.
+- `I18n`'s two tables by string (a key's own text, a kept text) are on the list of the test that forbids static
+  state: they are facts about a string, as that list's other entries are. The quick suite showed the four known
+  failures and that test.
+- State: 13,720 human, 65,296 machine drafts, 1,161 missing of 80,177 keys.
+
+Found on the way, for the code: `LOCATION_*` texts ("in your left pocket"), `thtotext` ordinals, a mirror's
+`pick()` phrases, a wand's and a shower's mode, a magic school, an organ slot and a drone's Roman number reach
+sentences as English with no key; names that wrap the present name again may stack their prefix when set twice
+(inferred from the code, not tried); `modules/power/multiz.cs:31` checks the turf below for "hub UP" and the one
+above for "hub DOWN" (to compare with tg).
+
+**Seen in the game after it (a Russian client, the showroom map, 2026-12-23).** No key, Fluent syntax, broken
+character or cut text. What read badly in the run before reads right:
+- a clothed human: "На ней: бордовый комбинезон. ... На ней: ID-карта «Iantha Knapenberger» (Ассистент). На поясе
+  у неё: Iantha Knapenberger (Ассистент). На ногах у неё: чёрные ботинки.";
+- a locker: "Это структура (материалы: железо и стекло). Свойства: с возможностью переименования. Его можно
+  заварить. Его можно прикрутить болтами к полу."; a space heater: "Обогреватель выключен, а люк закрыт. ...
+  Щёлкните правой кнопкой, чтобы включить.";
+- the ChemMaster is "ХимМастер 3000" at the crosshair and its description is Russian;
+- the greeting: "Вы — Ассистент. Ваша должность — Ассистент, вы подчиняетесь напрямую абсолютно всем.";
+- attacks and the backpack line as before.
+
+Still English there: the arrival announcement ("[Common] The Automated Announcement System coldly states, ...
+регистрируется на должность: Assistant"), the round-start title card, the space heater's status line ("Heating
+power: ... Target temperature: ..."), the hover hints "Toggle power", "Rotate left", "Headpat", and "Drop" /
+"Equip" by the held item. Wording to look at: "Статус дисплей показывает", "Свойства: можно залезть", a table's
+"Это стол. Это стол, за ним едят.", a brand name with a neuter verb ("Getmore Chocolate Corp полностью
+заполнено."). Not seen: an open, locked or welded locker, the lobby, the windows.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

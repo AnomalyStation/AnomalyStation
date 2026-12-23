@@ -161,7 +161,7 @@ public partial class mob_living_basic_mouse : mob_living_basic
                 mouse.copy_corpse(this);
                 if (HAS_TRAIT(this, TRAIT_BEING_SHOCKED))
                 {
-                    mouse.desc = "They're toast.";
+                    mouse.desc = I18n.T(Tx.theyre_toast);
                     await mouse.add_atom_colour("#3A3A3A", FIXED_COLOUR_PRIORITY);
                 }
                 if (found_holder != null)

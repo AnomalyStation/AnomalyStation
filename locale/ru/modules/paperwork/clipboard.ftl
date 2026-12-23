@@ -1,19 +1,7 @@
 # machine draft
-begins-putting-head-into-the-clip-of = { CAPITALIZE(CASE($a1, "nom")) } начинает засовывать { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } голову в зажим { CASE($a3, "gen") }! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
+begins-putting-head-into-the-clip-of = { CAPITALIZE(CASE($a1, "nom")) } начинает засовывать голову в зажим { CASE($a3, "gen") }! Похоже, { WORD($a4) } пыта{ GENDER($a4) ->
         [plural] ются
+       *[other] ется
     } покончить с собой!
 # machine draft
 right-click-to-remove = Правый клик, чтобы убрать { CASE($a1, "acc") }.

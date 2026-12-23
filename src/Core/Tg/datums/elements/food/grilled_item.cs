@@ -30,23 +30,23 @@ public partial class datum_element_grilled_item : datum_element
         object sw__1 = grill_time; //no 0-20 to prevent spam
         if (Dm.in_to(sw__1, 20 * SECONDS, 30 * SECONDS))
         {
-            this_food.name = I18n.T(Tx.lightly_grilled, this_food.name);
+            this_food.name = I18n.Kept(Tx.lightly_grilled, this_food.name);
             this_food.desc += I18n.T(Tx.its_been_lightly_grilled);
         }
         else if (Dm.in_to(sw__1, 30 * SECONDS, 80 * SECONDS))
         {
-            this_food.name = I18n.T(Tx.grilled, this_food.name);
+            this_food.name = I18n.Kept(Tx.grilled, this_food.name);
             this_food.desc += I18n.T(Tx.its_been_grilled);
         }
         else if (Dm.in_to(sw__1, 80 * SECONDS, 100 * SECONDS))
         {
-            this_food.name = I18n.T(Tx.heavily_grilled, this_food.name);
+            this_food.name = I18n.Kept(Tx.heavily_grilled, this_food.name);
             this_food.desc += I18n.T(Tx.its_been_heavily_grilled);
         }
         else if (Dm.in_to(sw__1, 100 * SECONDS, INFINITY)) //grill marks reach max alpha
         {
-            this_food.name = I18n.T(Tx.powerfully_grilled, this_food.name);
-            this_food.desc = I18n.T(Tx.a_reminds_you_of_your_wife_wait, this_food.name);
+            this_food.name = I18n.Kept(Tx.powerfully_grilled, this_food.name);
+            this_food.desc = I18n.Kept(Tx.a_reminds_you_of_your_wife_wait, this_food.name);
         }
 
         if (Dm.num(grill_time) > 30 * SECONDS && this_food.GetComponent(typeof(datum_component_edible)) == null)

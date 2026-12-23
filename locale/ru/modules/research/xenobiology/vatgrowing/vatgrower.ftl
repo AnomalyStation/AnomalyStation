@@ -9,7 +9,10 @@ makes-a-splashing-noise = { CAPITALIZE(CASE($a1, "nom")) } издаёт плещ
 # machine draft
 sloshes = { CAPITALIZE(CASE($a1, "nom")) } плещется!
 # machine draft
-resampler = ресэмплер { CASE($a1, "gen") }
+resampler = ресэмплер { $a1 ->
+        [activated] активирован
+       *[deactivated] деактивирован
+    }
 # BandaStation: code/game/objects/items/weaponry/melee/baton.dm
 activated = активирован
 # BandaStation: code/__HELPERS/roundend.dm

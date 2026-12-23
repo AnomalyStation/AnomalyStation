@@ -169,8 +169,8 @@ public partial class obj_machinery_power_singularity_beacon_syndicate_no_escape 
     // tg: code/game/machinery/syndicatebeacon.dm:105
     public obj_machinery_power_singularity_beacon_syndicate_no_escape()
     {
-        name = "ominous beacon";
-        desc = "This looks very suspicious...";
+        name = I18n.T(Tx.ominous_beacon);
+        desc = I18n.T(Tx.this_looks_very_suspicious);
         processing_flags = START_PROCESSING_MANUALLY;
     }
 

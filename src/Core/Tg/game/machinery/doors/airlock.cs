@@ -78,7 +78,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     public obj_machinery_door_airlock()
     {
         opens_with_door_remote = TRUE;
-        name = "Airlock";
+        name = I18n.T(Tx.airlock);
         icon = Dm.resource("icons/obj/doors/airlocks/station/public.dmi");
         icon_state = "closed";
         base_icon_state = null;
@@ -2789,8 +2789,8 @@ public partial class obj_machinery_door_airlock_cult : obj_machinery_door_airloc
     {
         icon = Dm.resource("icons/obj/doors/airlocks/station/maintenance.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/station/overlays.dmi");
-        name = "Airlock";
-        desc = "It opens and closes.";
+        name = I18n.T(Tx.airlock);
+        desc = I18n.T(Tx.it_opens_and_closes);
         stealthy = TRUE;
         update_appearance();
     }

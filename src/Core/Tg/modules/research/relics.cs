@@ -53,7 +53,7 @@ public partial class obj_item_assembly_relic : obj_item_assembly
             themed_name_prefix = pick("experimental", "prototype", "artificial", "handcrafted", "ramshackle", "odd");
             themed_name_suffix = pick("device", "assembly", "gadget", "gizmo", "contraption", "machine", "widget", "object");
             real_name = Dm.text("[] []", pick(themed_name_prefix), pick(themed_name_suffix));
-            name = I18n.T(Tx.strange, pick(themed_name_suffix));
+            name = I18n.Kept(Tx.strange, pick(themed_name_suffix));
         }
         if (Dm.eq(artifact_theme, RELIC_NECROTECH))
         {

@@ -27,7 +27,7 @@ public partial class mob_living_carbon_alien : mob_living_carbon
     public mob_living_carbon_alien()
     {
         abstract_type = typeof(mob_living_carbon_alien);
-        name = "alien";
+        name = I18n.T(Tx.alien);
         icon = Dm.resource("icons/mob/nonhuman-player/alien.dmi");
         gender = FEMALE; //All xenos are girls!!
         dna = null;

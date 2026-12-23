@@ -26,3 +26,7 @@ exorcises = { $a1 } exorcises { $a2 }!
 you-try-to-open-the-book-and = You try to open the book AND IT BITES YOU!
 your-name-appears-on-the-inside-cover = Your name appears on the inside cover, in blood.
 the-name-is-written-in-blood-inside = The name { $a1 } is written in blood inside the cover.
+punctured-bible = punctured bible
+a-memento-of-good-luck-or-perhaps = A memento of good luck, or perhaps divine intervention?
+insuls = insuls
+a-mere-copy-of-the-true-insuls = A mere copy of the true insuls.

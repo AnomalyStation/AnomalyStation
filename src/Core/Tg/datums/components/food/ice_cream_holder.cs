@@ -89,9 +89,9 @@ public partial class datum_component_ice_cream_holder : datum_component
             object name_to_use = (filled_name is var or__1 && Dm.truthy(or__1) ? or__1 : Dm.initial(source, (atom a) => a.name));
             DmList unique_list = GlobalProcs.unique_list(scoops) as DmList;
             if (scoops_len > 1 && Dm.length(unique_list) == 1) // multiple flavours, and all of the same type
-                source.name = I18n.T(Tx.text, make_tuple(scoops_len), scoops[1], name_to_use); // "double vanilla" sounds cooler than just "vanilla"
+                source.name = I18n.Kept(Tx.text, make_tuple(scoops_len), scoops[1], name_to_use); // "double vanilla" sounds cooler than just "vanilla"
             else
-                source.name = I18n.T(Tx.text_2, english_list(unique_list), name_to_use);
+                source.name = I18n.Kept(Tx.text_2, english_list(unique_list), name_to_use);
         }
     }
 
@@ -111,10 +111,10 @@ public partial class datum_component_ice_cream_holder : datum_component
             if (!Dm.truthy(flavour?.desc)) //I scream.
                 source.desc = Dm.initial(source, (atom a) => a.desc);
             else
-                source.desc = replacetext(replacetext(I18n.T(Tx.text_2, flavour.desc_prefix, flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key);
+                source.desc = replacetext(replacetext(I18n.Kept(Tx.text_2, flavour.desc_prefix, flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key);
         }
         else /// Many flavours.
-            source.desc = I18n.T(Tx.a_delicious_filled_with_scoops_of_ice, Dm.initial(source, (atom a) => a.name), english_list(scoops), scoops_len);
+            source.desc = I18n.Kept(Tx.a_delicious_filled_with_scoops_of_ice, Dm.initial(source, (atom a) => a.name), english_list(scoops), scoops_len);
     }
 
     // tg: code/datums/components/food/ice_cream_holder.dm:111

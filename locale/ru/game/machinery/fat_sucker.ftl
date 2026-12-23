@@ -58,7 +58,10 @@ is-currently-occupied = { CAPITALIZE(CASE($a1, "nom")) } сейчас занят
         [plural] ы
     }!
 # machine draft
-must-be-closed-to-its-maintenance-hatch = { CAPITALIZE(CASE($a1, "nom")) } должен быть закрыт, чтобы { $a2 } его люк техобслуживания!
+must-be-closed-to-its-maintenance-hatch = { CAPITALIZE(CASE($a1, "nom")) } должен быть закрыт, чтобы { $a2 ->
+         [open] открыть
+        *[close] закрыть
+    } его люк техобслуживания!
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 close = перекрыть
 # BandaStation: code/game/objects/items/storage/lockbox.dm

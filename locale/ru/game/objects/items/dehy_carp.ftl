@@ -10,7 +10,7 @@ its-growing = Он растёт!
 # machine draft
 swells-up = { CAPITALIZE(CASE($a1, "nom")) } раздувается!
 # machine draft
-starts-eating-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } начинает есть { CASE($a2, "acc") }. Похоже, { $a3 } пытается покончить с собой!
+starts-eating-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } начинает есть { CASE($a2, "acc") }. Похоже, это попытка покончить с собой!
 # machine draft
 the-newly-grown-looks-up-at-you = Недавно выросший { CAPITALIZE(CASE($a1, "nom")) } смотрит на вас дружелюбными глазами.
 # machine draft

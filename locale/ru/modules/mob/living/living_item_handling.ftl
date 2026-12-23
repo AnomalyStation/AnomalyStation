@@ -1,9 +1,25 @@
 # machine draft
 you-gently-let-go-of = Вы осторожно отпускаете { CASE($a1, "acc") }.
 # machine draft
-text = { $a1 } { $a2 }{ $a3 } { $a4 }{ $a5 }
+text = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [toss] кидает
+        [hurl] швыряет
+        [chuck] запускает
+        [fling] мечет
+        [yeet] запуливает
+        [flick] щелчком отправляет
+       *[throw] бросает
+    } { CASE($a4, "acc") }.
 # machine draft
-you = Вы { $a1 } { $a2 }{ $a3 }
+you = Вы { $a1 ->
+        [toss] кидаете
+        [hurl] швыряете
+        [chuck] запускаете
+        [fling] мечете
+        [yeet] запуливаете
+        [flick] щелчком отправляете
+       *[throw] бросаете
+    } { CASE($a2, "acc") }.
 # BandaStation: code/modules/mob/living/living_item_handling.dm
 youre-already-offering-something = Вы уже передаёте что-то!
 # BandaStation: code/modules/mob/living/living_item_handling.dm
@@ -15,11 +31,17 @@ you-try-to-take-from-yourself-but = Вы пытаетесь взять { CASE($a
 # BandaStation: code/modules/mob/living/living_item_handling.dm
 you-take-from-yourself = Вы берёте { CASE($a1, "acc") } у себя
 # machine draft
-unable-to-take-anything-in-current-state = { CAPITALIZE(CASE($a1, "nom")) } не может ничего взять в своём нынешнем состоянии!
+unable-to-take-anything-in-current-state = { WORD($a1) } не мо{ GENDER($a1) ->
+        [plural] гут
+       *[other] жет
+    } ничего взять в своём нынешнем состоянии!
 # BandaStation: code/modules/mob/living/living_item_handling.dm
 you-have-to-be-beside = Вы должны быть рядом для передачи!
 # machine draft
-cant-hold-anything-you-offer = { CAPITALIZE(CASE($a1, "nom")) } не может удержать то, что вы предлагаете!
+cant-hold-anything-you-offer = { WORD($a1) } не мо{ GENDER($a1) ->
+        [plural] гут
+       *[other] жет
+    } удержать то, что вы предлагаете!
 # BandaStation: code/modules/mob/living/living_item_handling.dm
 theres-nobody-beside-you-to-take-it = Рядом с вами нет никого, кто мог бы взять это!
 # BandaStation: code/modules/mob/living/living_item_handling.dm

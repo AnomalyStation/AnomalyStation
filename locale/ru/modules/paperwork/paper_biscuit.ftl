@@ -1,5 +1,8 @@
 # machine draft
-tries-to-eat-trying-to-commit-suicide = { CAPITALIZE(CASE($a1, "nom")) } пытается съесть { CASE($a2, "acc") }! { CAPITALIZE(CASE($a3, "nom")) } пытается совершить самоубийство!
+tries-to-eat-trying-to-commit-suicide = { CAPITALIZE(CASE($a1, "nom")) } пытается съесть { CASE($a2, "acc") }! { WORD($a3) } пыта{ GENDER($a3) ->
+        [plural] ются
+       *[other] ется
+    } покончить с собой!
 # machine draft
 open-first = сначала откройте!
 # machine draft

@@ -26,8 +26,8 @@ public partial class obj_item_brain_processor : obj_item
     public obj_item_brain_processor()
     {
         abstract_type = typeof(obj_item_brain_processor);
-        name = Dm.text("\\improper Cerebral Processing Unit");
-        desc = "Pure processing potential packed into a puny but powerful pundit.";
+        name = I18n.T(Tx.cerebral_processing_unit);
+        desc = I18n.T(Tx.pure_processing_potential_packed_into_a);
         icon = Dm.resource("icons/obj/devices/assemblies.dmi");
         w_class = 3;
         custom_materials = null;

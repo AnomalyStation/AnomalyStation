@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_machinery_console_presets;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_machinery_modular_computer_preset_cargochat : obj_machi
         // REGISTER_REQUIRED_MAP_ITEM(1, 1): the unit tests' map item check (UNIT_TESTS)
         if (department_type != null)
         {
-            name = Dm.text("[] []", LOWER_TEXT(Dm.initial(department_type, (datum_job_department p) => p.department_name)), name);
+            name = I18n.Kept(Tx.text, LOWER_TEXT(Dm.initial(department_type, (datum_job_department p) => p.department_name)), name);
             cpu.name = name;
         }
         return dot;

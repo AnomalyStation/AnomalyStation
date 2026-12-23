@@ -42,3 +42,7 @@ a-pulse-of-blood-magic-surges-through = Импульс магии крови п�
 you-reach-through-the-veil-with-your = Вы тянетесь мысленным взором сквозь завесу и хватаете { CASE($a1, "acc") }! <b>Щёлкните где-нибудь рядом, чтобы телепортировать цель!</b>
 # machine draft
 you-reach-through-the-veil-with-your-2 = Вы тянетесь мысленным взором сквозь завесу и поднимаете { CASE($a1, "acc") }! <b>Щёлкните где-нибудь рядом, чтобы телепортировать предмет!</b>
+# machine draft
+clear-the-blood-mark = Снять кровавую метку
+# machine draft
+remove-the-blood-mark-you-previously-set = Убрать кровавую метку, поставленную вами ранее.

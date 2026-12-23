@@ -15,7 +15,14 @@ yourself-from-behind-angled-at-a-3 = вы сами, со спины, под уг
 # machine draft
 nothing-happens = Ничего не происходит?
 # machine draft
-it-reports-that-you-are-a-huh = Он сообщает, что вы { $a1 }. Что?
+it-reports-that-you-are-a-huh = Он сообщает, что вы { $a1 ->
+        [moron] придурок
+        [idiot] идиот
+        [cretin] кретин
+        [lowlife] отброс
+        [gump] болван
+       *[other] никчёмный тупица
+    }. Что?
 # machine draft
 it-tells-you-to-try-again-because = Он говорит попробовать снова, потому что вы всё делаете не так. Что?
 # machine draft

@@ -31,8 +31,8 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_core.dm:4
     public obj_machinery_atmospherics_components_unary_hypertorus_core()
     {
-        name = Dm.text("\\improper HFR core");
-        desc = "This is the Hypertorus Fusion Reactor core, an advanced piece of technology to finely tune the reaction inside of the machine. It has I/O for cooling gases.";
+        name = I18n.T(Tx.hfr_core);
+        desc = I18n.T(Tx.this_is_the_hypertorus_fusion_reactor_co);
         icon = Dm.resource("icons/obj/machines/atmospherics/hypertorus.dmi");
         icon_state = "core";
         base_icon_state = "core";

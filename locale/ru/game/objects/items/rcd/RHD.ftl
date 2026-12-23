@@ -1,7 +1,11 @@
 # machine draft
 it-currently-holds-matter-units = Сейчас содержит { $a1 }/{ $a2 } единиц материи.
 # machine draft
-remote-storage-link-state = Состояние связи с удалённым хранилищем: { $a1 }.
+remote-storage-link-state = Состояние связи с удалённым хранилищем: { $a1 ->
+        [ON] ВКЛ
+        [OFF] ВЫКЛ
+       *[other] ПРИОСТАНОВЛЕНО
+    }.
 # machine draft
 remote-connection-has-iron-in-equivalent = Удалённое подключение содержит железо, эквивалентное { $a1 } { $a1 ->
         [one] единице
@@ -27,6 +31,9 @@ no-remote-storage-connection = нет соединения с удалённым
 # machine draft
 no-silo-link-detected = связь с хранилищем не обнаружена.
 # machine draft
-silo-link-state = состояние связи с хранилищем: { $a1 }
+silo-link-state = состояние связи с хранилищем: { $a1 ->
+        [on] вкл
+       *[off] выкл
+    }
 # BandaStation: code/game/machinery/computer/records/records.dm
 out-of-range = слишком далеко!

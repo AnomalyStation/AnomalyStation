@@ -1,11 +1,17 @@
 # machine draft
-its-voicebox-is-currently-alt-click-to = Его голосовой модуль сейчас { $a1 }. <b>Alt-клик</b>, чтобы переключить.
+its-voicebox-is-currently-alt-click-to = Его голосовой модуль сейчас { $a1 ->
+        [disabled] выключен
+       *[enabled] включён
+    }. <b>Alt-клик</b>, чтобы переключить.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 disabled = выключено
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 enabled = включено
 # machine draft
-you-s-voicebox = Вы { $a1 } голосовой модуль { CASE($a2, "gen") }.
+you-s-voicebox = Вы { $a1 ->
+        [disabled] выключаете
+       *[enabled] включаете
+    } голосовой модуль { CASE($a2, "gen") }.
 # machine draft
 face = лицо { CASE($a1, "gen") }
 # machine draft

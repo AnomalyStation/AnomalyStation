@@ -5,7 +5,11 @@ you-pull-with-pop = Вы вытаскиваете { CASE($a1, "acc") } с пом
 # BandaStation: code/datums/components/slide_under_doors.dm
 you-hear-a-pop = Вы слышите хлопок.
 # machine draft
-joke = шутка { CASE($a1, "gen") }
+joke = { $a1 ->
+        [unfunny] несмешная
+        [awful] ужасная
+       *[terrible] кошмарная
+    } шутка
 # machine draft
 awful = ужасный
 # machine draft
@@ -29,7 +33,7 @@ santa-is-coming-to-town = Санта прибывает в город!
 # BandaStation: code/modules/events/holiday/xmas.dm
 unknown-transmission = Неизвестная радиопередача
 # machine draft
-santa-is-coming-to-town-do-you = Санта приезжает в город! Хотите стать { CASE($a1, "ins") }?
+santa-is-coming-to-town-do-you = Санта приезжает в город! Хотите стать <b>Сантой</b>?
 # machine draft
 santa = Санта
 # machine draft

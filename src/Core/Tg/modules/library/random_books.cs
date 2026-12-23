@@ -129,7 +129,7 @@ public static partial class GlobalProcs
                 data.set_title(book_deets.Title, trusted: TRUE);
                 data.set_author(book_deets.Author, trusted: TRUE);
                 data.set_content(book_deets.Content, trusted: TRUE);
-                to_randomize.name = Dm.text("Book: []", to_randomize.book_data.title);
+                to_randomize.name = I18n.Kept(Tx.book, to_randomize.book_data.title);
                 if (existing_book == null)
                     to_randomize.gen_random_icon_state();
             }

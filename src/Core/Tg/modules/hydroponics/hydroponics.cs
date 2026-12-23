@@ -24,8 +24,8 @@ public partial class obj_machinery_hydroponics : obj_machinery
     // tg: code/modules/hydroponics/hydroponics.dm:2  (the generated constructor, kept with the hand-declared var: types-converter.md 3.2)
     public obj_machinery_hydroponics()
     {
-        name = "hydroponics tray";
-        desc = "A basin used to grow plants in.";
+        name = I18n.T(Tx.hydroponics_tray);
+        desc = I18n.T(Tx.a_basin_used_to_grow_plants_in);
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "hydrotray";
         density = 1;

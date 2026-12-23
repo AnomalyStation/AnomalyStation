@@ -217,7 +217,7 @@ public partial class obj_item_label : obj_item
     {
         object dot = base.update_name(updates);
         if (Dm.truthy(label_name))
-            name = I18n.T(Tx.label, label_name);
+            name = I18n.Kept(Tx.label, label_name);
         return dot;
     }
 

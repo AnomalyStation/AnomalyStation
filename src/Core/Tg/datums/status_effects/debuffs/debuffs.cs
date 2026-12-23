@@ -890,8 +890,8 @@ public partial class datum_status_effect_his_wrath : datum_status_effect //does 
         object His = Dm.arg(__extra, 0);
         object Him = Dm.arg(__extra, 1);
         object dot = await base.on_creation(new_owner, __extra);
-        linked_alert.name = Dm.text("[] Wrath", His);
-        linked_alert.desc = Dm.text("You fled from [] Grace instead of feeding [], and now you suffer.", His, Him);
+        linked_alert.name = I18n.Kept(Tx.wrath, His);
+        linked_alert.desc = I18n.Kept(Tx.you_fled_from_grace_instead_of_feeding, His, Him);
         linked_alert.icon_state = Dm.text("[]_grace", lowertext(Dm.text("[]", His)));
         return dot;
     }

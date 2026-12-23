@@ -228,7 +228,7 @@ public partial class obj_item_mod_skin_applier : obj_item_mod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T(Tx.mod_skin_applier, skin);
+        name = I18n.Kept(Tx.mod_skin_applier, skin);
         return dot;
     }
 

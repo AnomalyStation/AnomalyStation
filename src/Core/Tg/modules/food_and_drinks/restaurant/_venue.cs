@@ -209,8 +209,8 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
     // tg: code/modules/food_and_drinks/restaurant/_venue.dm:162
     public obj_machinery_restaurant_portal()
     {
-        name = "restaurant portal";
-        desc = "A robot-only gate into the wonders of Space Station cuisine!";
+        name = I18n.T(Tx.restaurant_portal);
+        desc = I18n.T(Tx.a_robot_only_gate_into_the_wonders);
         icon = Dm.resource("icons/obj/machines/restaurant_portal.dmi");
         icon_state = "portal";
         base_icon_state = "portal";
@@ -420,7 +420,7 @@ public partial class obj_structure_holosign_robot_seat : obj_structure_holosign
     public obj_structure_holosign_robot_seat()
     {
         density = 0;
-        desc = "Used to indicate a place to sit for a robot tourist. I better be careful.";
+        desc = I18n.T(Tx.used_to_indicate_a_place_to_sit);
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "eating_zone";
         layer = 3.7f;

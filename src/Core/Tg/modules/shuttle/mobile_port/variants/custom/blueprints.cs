@@ -1112,7 +1112,7 @@ public partial class obj_item_shuttle_blueprints_borg : obj_item_shuttle_bluepri
     {
         // DEVIATION(DV938): tg assigns the name here and returns nothing, which update_name then stores as the name; the
         // assigned text is returned instead
-        name = Dm.text("shuttle blueprint database ([])", shuttle.name);
+        name = I18n.Kept(Tx.shuttle_blueprint_database, shuttle.name);
         return name;
     }
 }

@@ -44,7 +44,7 @@ public partial class obj_item_anomaly_releaser : obj_item
         {
             icon_state = used_icon_state;
             used = TRUE;
-            name = I18n.T(Tx.used, name);
+            name = I18n.Kept(Tx.used, name);
             qdel(core);
         }
         return ITEM_INTERACT_SUCCESS;

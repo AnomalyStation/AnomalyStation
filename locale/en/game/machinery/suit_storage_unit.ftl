@@ -61,3 +61,6 @@ the-unit-already-contains-a-backpack-or = The unit already contains a backpack o
 the-auxiliary-storage-compartment-is-ful = The auxiliary storage compartment is full!
 inserts-into = { $a1 } inserts { $a2 } into { $a3 }
 you-load-into = You load { $a1 } into { $a2 }.
+suit-storage-unit = { $a1 } suit storage unit
+owned-by = Owned by { $a1 }. { $a2 }
+its-a-suit-storage-unit = Its a { $a1 } suit storage unit. { $a2 }

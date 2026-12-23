@@ -11,6 +11,10 @@ this-artifact-can-only-affect-thralls-at = Этот артефакт может 
 # machine draft
 you-have-been-revived-by = Вас реанимирует <B>{ $a1 }</B>!
 # machine draft
-your-master-now-assist-even-if-it = { CAPITALIZE(CASE($a1, "nom")) } теперь ваш хозяин, помогайте { CASE($a2, "dat") }, даже если это стоит вам новой жизни!
+your-master-now-assist-even-if-it = { GENDER($a1) ->
+         [female] Она теперь ваша хозяйка, помогайте { CASE($a2, "dat") }, даже если это будет стоить вам новой жизни!
+         [plural] Они теперь ваши хозяева, помогайте { CASE($a2, "dat") }, даже если это будет стоить вам новой жизни!
+        *[male] Он теперь ваш хозяин, помогайте { CASE($a2, "dat") }, даже если это будет стоить вам новой жизни!
+    }
 # machine draft
 active-thralls = { $a1 }/{ $a2 } активных рабов.

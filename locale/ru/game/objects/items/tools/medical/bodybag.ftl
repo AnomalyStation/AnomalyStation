@@ -1,5 +1,5 @@
 # machine draft
-is-crawling-into-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } заползает в { CASE($a2, "acc") }! Похоже, { $a3 } пытается покончить с собой!
+is-crawling-into-it-looks-like-trying = { CAPITALIZE(CASE($a1, "nom")) } заползает в { CASE($a2, "acc") }! Похоже, это попытка покончить с собой!
 # machine draft
 you-can-make-out-the-shape-of = Сквозь ткань вы различаете очертания { $a2 } { $a2 ->
         [one] предмета

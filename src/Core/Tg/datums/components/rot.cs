@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_rot;
 
 namespace Anomaly.Core.Tg;
 
@@ -210,7 +211,7 @@ public partial class datum_component_rot : datum_component
 
         //We're running just under the "worst disease", since we don't want these to be too strong
         datum_disease_advance_random rand_disease = Dm.@new<datum_disease_advance_random>(rand(4 * Dm.num(strength) * time_scaling), rand(Dm.num(strength) * 5 * time_scaling));
-        rand_disease.name = "Unknown";
+        rand_disease.name = I18n.T(Tx.unknown);
         Waiting.NoSleep(react_to.ContactContractDisease(rand_disease, target_zone));
     }
 }

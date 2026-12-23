@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_objects_and_mobs_museum;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,8 +47,8 @@ public partial class obj_effect_replica_spawner : obj_effect
         new_replica.copy_overlays(appearance_object, cut_old: TRUE);
         new_replica.density = appearance_object.density; //for like nondense showers and stuff
 
-        new_replica.name = Dm.text("[][]", appearance_object.name, Dm.truthy(obvious_replica) ? " replica" : "");
-        new_replica.desc = Dm.text("[][]", appearance_object.desc, Dm.truthy(obvious_replica) ? " ..except this one is a replica." : "");
+        new_replica.name = I18n.Kept(Tx.text, appearance_object.name, Dm.truthy(obvious_replica) ? " replica" : "");
+        new_replica.desc = I18n.Kept(Tx.text, appearance_object.desc, Dm.truthy(obvious_replica) ? " ..except this one is a replica." : "");
 
         new_replica.pixel_y = pixel_y;
         new_replica.pixel_x = pixel_x;

@@ -290,8 +290,8 @@ public partial class obj_machinery_gateway : obj_machinery
     // tg: code/modules/awaymissions/gateway.dm:146
     public obj_machinery_gateway()
     {
-        name = "gateway";
-        desc = "A mysterious gateway built by unknown hands, it allows for faster than light travel to far-flung locations.";
+        name = I18n.T(Tx.gateway);
+        desc = I18n.T(Tx.a_mysterious_gateway_built_by_unknown_ha);
         icon = Dm.resource("icons/obj/machines/gateway.dmi");
         icon_state = "portal_frame";
         resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF;

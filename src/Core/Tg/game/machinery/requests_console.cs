@@ -86,8 +86,8 @@ public partial class obj_machinery_requests_console : obj_machinery
     // tg: code/game/machinery/requests_console.dm:13
     public obj_machinery_requests_console()
     {
-        name = "requests console";
-        desc = "A console intended to send requests to different departments on the station.";
+        name = I18n.T(Tx.requests_console_2);
+        desc = I18n.T(Tx.a_console_intended_to_send_requests_to);
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "req_comp_off";
         base_icon_state = "req_comp";
@@ -163,7 +163,7 @@ public partial class obj_machinery_requests_console : obj_machinery
         if (Dm.truthy(auto_name)) // If autonaming, just pick department and name from the area code.
         {
             department = Dm.text("[]", get_area_name(area, TRUE));
-            name = I18n.T(Tx.requests_console, department);
+            name = I18n.Kept(Tx.requests_console, department);
         }
         else
         {
@@ -172,10 +172,10 @@ public partial class obj_machinery_requests_console : obj_machinery
             else if (!Dm.truthy(department)) // if we have no department and no name, we'll have to be Unknown.
             {
                 department = "Unknown";
-                name = I18n.T(Tx.requests_console, department);
+                name = I18n.Kept(Tx.requests_console, department);
             }
             else
-                name = I18n.T(Tx.requests_console, department); // and if we have a 'department', our name should reflect that.
+                name = I18n.Kept(Tx.requests_console, department); // and if we have a 'department', our name should reflect that.
         }
 
         Dm.append(ref GLOB.req_console_all, this);

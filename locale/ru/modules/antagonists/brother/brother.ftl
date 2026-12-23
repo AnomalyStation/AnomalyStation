@@ -5,7 +5,7 @@ in-critical = в критическом состоянии
 # BandaStation: code/datums/actions/action.dm
 unconscious = без сознания!
 # machine draft
-mind-is-vacant = разум { CASE($a1, "gen") } пуст!
+mind-is-vacant = разум пуст!
 # BandaStation: code/modules/antagonists/brother/brother.dm
 thats-your-target = это ваша цель!
 # BandaStation: code/modules/antagonists/brother/brother.dm

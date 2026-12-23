@@ -4,3 +4,5 @@ flush-control = Flush Control
 remote-control-disabled-temporarily-plea = Remote control disabled temporarily. Please try again soon.
 remote-control-over-stopped = Remote control over { $a1 } stopped.
 ai-wire-cut-machine-uncontrollable = AI wire cut, machine uncontrollable.
+bug = bug
+where-da-bug-goin = Where da bug goin?

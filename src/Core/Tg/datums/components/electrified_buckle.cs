@@ -116,7 +116,7 @@ public partial class datum_component_electrified_buckle : datum_component
             parent_as_movable.add_overlay(requested_overlays);
         }
 
-        parent_as_movable.name = I18n.T(Tx.electrified, Dm.initial(parent_as_movable, (atom p) => p.name));
+        parent_as_movable.name = I18n.Kept(Tx.electrified, Dm.initial(parent_as_movable, (atom p) => p.name));
 
         shock_damage = Dm.num(damage_on_shock);
 

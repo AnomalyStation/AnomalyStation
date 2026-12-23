@@ -1,7 +1,7 @@
 # machine draft
-your-suddenly-malfunctions = Ваш { $a1 } вдруг даёт сбой!
+your-suddenly-malfunctions = Ваша { CASE($a1, "nom") } вдруг даёт сбой!
 # machine draft
-as-your-suddenly-malfunctions-it-causes = Когда ваш { CAPITALIZE(CASE($a1, "nom")) } внезапно ломается, вы падаете на землю!
+as-your-suddenly-malfunctions-it-causes = Ваша { CASE($a1, "nom") } внезапно даёт сбой, и вы падаете на землю!
 # machine draft
 your-s-logic-boards-temporarily-become-u = Логические платы { CASE($a1, "gen") } временно перестают отвечать!
 # machine draft
@@ -50,7 +50,10 @@ it-has-an-empty-eye-socket-for = В нём есть пустая глазниц�
 # machine draft
 it-has-two-eye-sockets-occupied-by = Две глазницы заняты вспышками.
 # machine draft
-you-can-remove-the-seated-flash-with = Вы можете снять установленную вспышку{ $a1 } <b>ломом</b>.
+you-can-remove-the-seated-flash-with = Вы можете снять { $a1 ->
+        [es] установленные вспышки
+       *[other] установленную вспышку
+    } <b>ломом</b>.
 # machine draft
 already-has-both-flash-eyes-present = У { CASE($a1, "gen") } уже есть оба глаза-вспышки!
 # machine draft

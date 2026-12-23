@@ -1,39 +1,9 @@
 # machine draft
 overloads-and-blinds-you = { CAPITALIZE(CASE($a1, "nom")) } перегружается и слепит вас!
 # machine draft
-is-putting-to-eyes-and-overloading-the = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } глазам и перегружает яркость! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+is-putting-to-eyes-and-overloading-the = { CAPITALIZE(CASE($a1, "nom")) } подносит { CASE($a2, "acc") } к своим глазам и перегружает яркость! Похоже на попытку самоубийства!
 # machine draft
-is-tightening-s-straps-around-neck-it = { CAPITALIZE(CASE($a1, "nom")) } затягивает ремни { CASE($a2, "gen") } вокруг { GENDER($a3) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } шеи! Похоже, { GENDER($a4) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a4) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+is-tightening-s-straps-around-neck-it = { CAPITALIZE(CASE($a1, "nom")) } затягивает ремни { CASE($a2, "gen") } вокруг своей шеи! Похоже на попытку самоубийства!
 # machine draft
 this-eyepatch-is-a-seal-that-contains = Эта повязка - печать, сдерживающая силу короля демонов. Если я её сниму, я обрушу на мир катаклизмическое разрушение.
 # machine draft

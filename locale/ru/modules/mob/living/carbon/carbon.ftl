@@ -23,9 +23,15 @@ you-attempt-to-break-this-will-take = Вы пытаетесь сломать { C
 # BandaStation: code/modules/mob/living/carbon/carbon.dm
 you-fail-to-break = Вам не удалось сломать { CASE($a1, "acc") }!
 # machine draft
-manages-to = { CAPITALIZE(CASE($a1, "nom")) } умудряется { $a2 } { CASE($a3, "acc") }!
+manages-to = { CAPITALIZE(CASE($a1, "nom")) } умудряется { $a2 ->
+        [break] сломать
+       *[other] снять
+    } { CASE($a3, "acc") }!
 # machine draft
-you-successfully = Вы успешно { $a1 } { CASE($a2, "acc") }.
+you-successfully = Вы успешно { $a1 ->
+        [break] ломаете
+       *[other] снимаете
+    } { CASE($a2, "acc") }.
 # BandaStation: code/modules/mob/living/carbon/carbon.dm
 dry-heaves = { CAPITALIZE(CASE($a1, "nom")) } всухую тужится!
 # BandaStation: code/modules/mob/living/carbon/carbon.dm
@@ -59,13 +65,13 @@ you-violently-crash-into = Вы жестоко врезаетесь в { CASE($a
 # BandaStation: code/modules/mob/living/carbon/carbon.dm
 extra-hard = {" "}с большой скоростью
 # machine draft
-crashes-into-but-blocked-the-worst-of = { CAPITALIZE(CASE($a1, "nom")) } врезается в { CASE($a2, "acc") }{ $a3 }, но { CAPITALIZE(CASE($a4, "nom")) } смягчает худшее!
+crashes-into-but-blocked-the-worst-of = { CAPITALIZE(CASE($a1, "nom")) } врезается в { CASE($a2, "acc") }{ $a3 }, но { CASE($a4, "nom") } смягчает худшее!
 # machine draft
-crashes-into-but-was-able-to-stay = { CAPITALIZE(CASE($a1, "nom")) } врезается в { CASE($a2, "acc") }{ $a3 }, но { CAPITALIZE(CASE($a4, "nom")) } удаётся устоять на ногах!
+crashes-into-but-was-able-to-stay = { CAPITALIZE(CASE($a1, "nom")) } врезается в { CASE($a2, "acc") }{ $a3 }, но { CASE($a4, "dat") } удаётся устоять на ногах!
 # machine draft
-you-violently-crash-into-but-managed-to-2 = Вы с силой врезаетесь в { CASE($a1, "acc") }{ $a2 }, но { CAPITALIZE(CASE($a3, "nom")) } удаётся устоять на ногах!
+you-violently-crash-into-but-managed-to-2 = Вы с силой врезаетесь в { CASE($a1, "acc") }{ $a2 }, но { CASE($a3, "dat") } удаётся устоять на ногах!
 # machine draft
-crashes-into-knocking-them-both-over = { CAPITALIZE(CASE($a1, "nom")) } врезается в { $a2 }{ $a3 }, сбивая обоих с ног!
+crashes-into-knocking-them-both-over = { CAPITALIZE(CASE($a1, "nom")) } врезается в { CASE($a2, "acc") }{ $a3 }, сбивая обоих с ног!
 # machine draft
 you-violently-crash-into-but-managed-to = Вы{ $a2 } врезаетесь в { CASE($a1, "acc") }, но { CASE($a3, "nom") } смягчает удар!
 # machine draft

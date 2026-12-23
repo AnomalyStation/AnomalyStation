@@ -31,7 +31,10 @@ blob = капля
 # machine draft
 you-are-the-overmind = Вы - сверхразум!
 # machine draft
-you-manually-place-your-blob-core-by = Вы можете вручную разместить ядро блоба, нажав кнопку «Разместить ядро блоба» в правом нижнем углу экрана.
+you-manually-place-your-blob-core-by = Вы { $a1 ->
+        [can] можете
+       *[other] сможете
+    } вручную разместить ядро блоба, нажав кнопку «Разместить ядро блоба» в правом нижнем углу экрана.
 # machine draft
 will-be-able-to = сможет
 # BandaStation: code/modules/language/common.dm
@@ -40,3 +43,13 @@ can = цань
 its-strain-is = Его штамм — <font color="{ $a1 }">{ $a2 }</font>.
 # machine draft
 blob-telepathy = <b>[Телепатия блоба] { $a1 }(<font color="{ $a2 }">{ $a3 }</font>)</b> { $a4 }
+# machine draft
+blob-overmind = Разум блоба
+    .gen = Разума блоба
+    .dat = Разуму блоба
+    .acc = Разум блоба
+    .ins = Разумом блоба
+    .pre = Разуме блоба
+    .gender = male
+# machine draft
+the-overmind-it-controls-the-blob = Надразум. Он управляет блобом.

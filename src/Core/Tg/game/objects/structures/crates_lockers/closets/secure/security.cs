@@ -438,7 +438,7 @@ public partial class obj_structure_closet_secure_closet_brig_genpop : obj_struct
 
         await say(I18n.T(Tx.prisoner_id_linked_to_locker));
         id_card = WEAKREF(tool) as datum_weakref;
-        name = I18n.T(Tx.genpop_storage_locker, (tool as obj_item_card_id).registered_name); // astype to the prisoner card: tg reads a plain card's name too, registered_name is on /id
+        name = I18n.Kept(Tx.genpop_storage_locker, (tool as obj_item_card_id).registered_name); // astype to the prisoner card: tg reads a plain card's name too, registered_name is on /id
         return ITEM_INTERACT_SUCCESS;
     }
 

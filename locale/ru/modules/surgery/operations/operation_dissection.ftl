@@ -11,11 +11,11 @@ you-dissect-but-dont-find-anything-parti = Вы производите вскр�
 # BandaStation: code/modules/surgery/operations/operation_dissection.dm
 dissects = { $a1 } производит вскрытие { CASE($a2, "gen") }.
 # machine draft
-you-dissect-discovering-point-of-data = Вы вскрываете { CASE($a1, "acc") }, обнаруживая { $a2 } { $a2 ->
+you-dissect-discovering-point-of-data = Вы вскрываете { CASE($a1, "acc") }, получая { $a2 } { $a2 ->
         [one] единицу
-       *[few] единицы
-        [many] единиц
-    }{ $a3 } данных!
+        [few] единицы
+       *[many] единиц
+    } данных!
 # BandaStation: code/modules/surgery/operations/operation_dissection.dm
 it-is-worth-research-points = Это стоит { $a1 } исследовательских очков.
 # machine draft

@@ -1,7 +1,15 @@
 # machine draft
 begins-to-shake-and-shift = { CAPITALIZE(CASE($a1, "nom")) } начинает трястись и сдвигаться.
 # machine draft
-spellbook-of = книга заклинаний { CASE($a1, "gen") }
+spellbook-of = книга заклинаний «{ $a1 ->
+        [fireball] Огненный шар
+        [smoke] Дым
+        [blind] Ослепление
+        [forcewall] Силовая стена
+        [knock] Отпирание
+        [barnyard] Скотный двор
+       *[charge] Зарядка
+    }»
 # machine draft
 for-a-moment-you-feel-like-you = На мгновение вам кажется, что вы даже не знаете, кто вы.
 # machine draft

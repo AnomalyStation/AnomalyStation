@@ -11,3 +11,4 @@ saws-open-and-pulls-out-a-brain = { $a1 } saws { $a2 } open and pulls out a brai
 you-saw-open-and-pull-out-a = You saw { $a1 } open and pull out a brain.
 was-damaged-in-the-process = { $a1 } was damaged in the process!
 the-head-of = The head of { $a1 }
+didnt-make-sense-not-to-live-for = Didn't make sense not to live for fun, your brain gets smart but your head gets dumb.

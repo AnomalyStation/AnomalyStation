@@ -10,3 +10,5 @@ repair-surgically-use-medication-such-as = Repair surgically, use medication suc
 subject-is-deaf = Subject is deaf.
 you-suddenly-feel-like-youve-lost-your = You suddenly feel like you've lost your balance.
 your-sense-of-balance-comes-back-to = Your sense of balance comes back to you.
+ears = ears
+there-are-three-parts-to-the-ear = There are three parts to the ear. Inner, middle and outer. Only one of these parts should be normally visible.

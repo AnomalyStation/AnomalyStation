@@ -27,17 +27,26 @@ pulls-you-from-s-grip = { CAPITALIZE(CASE($a1, "nom")) } оттаскивает 
 # BandaStation: code/modules/mob/living/living.dm
 you-pull-from-s-grip = Вы оттаскиваете { CASE($a1, "acc") } из захвата { CASE($a2, "gen") }
 # machine draft
-grabs = { CAPITALIZE(CASE($a1, "nom")) } хватает { CASE($a2, "acc") } { CASE($a3, "ins") }!
+grabs = { CAPITALIZE(CASE($a1, "nom")) } { $a3 ->
+        [passively] пассивно хватает { CASE($a2, "acc") }
+       *[other] хватает { CASE($a2, "acc") } за руки
+    }!
 # machine draft
 by-their-hands = их руками
 # machine draft
 passively = пассивно
 # machine draft
-grabs-you = { CAPITALIZE(CASE($a1, "nom")) } хватает вас { $a2 }!
+grabs-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [passively] пассивно хватает вас
+       *[other] хватает вас за руки
+    }!
 # machine draft
 by-your-hands = вашими руками
 # machine draft
-you-grab = Вы хватаете { CASE($a1, "acc") } { CASE($a2, "ins") }!
+you-grab = Вы { $a2 ->
+        [passively] пассивно хватаете { CASE($a1, "acc") }
+       *[other] хватаете { CASE($a1, "acc") } за руки
+    }!
 # BandaStation: code/modules/mob/living/living.dm
 grabs-passively = { CAPITALIZE(CASE($a1, "nom")) } пассивно хватает { CASE($a2, "acc") }!
 # BandaStation: code/modules/mob/living/living.dm
@@ -74,10 +83,10 @@ you-will-now-stand-up-as-soon = Вы встанете с пола как тол�
 you-stand-up = Вы встаете.
 # BandaStation: code/modules/mob/living/living.dm
 side = бок
-# BandaStation: code/modules/mob/living/living.dm
-scratches = { CAPITALIZE(CASE($a1, "nom")) } чешет у себя { $a3 }.
 # machine draft
-your-itches-you-scratch-it = Ваш { $a1 } чешется. Вы чешете его.
+scratches = { CAPITALIZE(CASE($a1, "nom")) } чешет себе { CASE($a3, "acc") }.
+# machine draft
+your-itches-you-scratch-it = У вас чешется { CASE($a1, "nom") }. Вы чешете это место.
 # machine draft
 your-itches = { CAPITALIZE(CASE($a1, "nom")) } чешется.{" "}
 # BandaStation: code/modules/mob/living/carbon/alien/adult/adult.dm
@@ -125,7 +134,7 @@ remove-mood-event = Убрать событие настроения
 # BandaStation: code/modules/mob/living/living.dm
 the-lazarus-injector-has-brought-you-bac = Вы вернулись к жизни благодаря инъектору лазаруса! Вы теперь дружественны ко всем.
 # machine draft
-serve-and-assist-in-completing-goals-at = Служите { CASE($a1, "dat") } и помогайте { CASE($a2, "dat") } в достижении { $a3 } целей любой ценой.
+serve-and-assist-in-completing-goals-at = Служите { CASE($a1, "dat") } и любой ценой помогайте { CASE($a2, "dat") } в достижении целей.
 # BandaStation: code/modules/mob/living/living.dm
 you-have-been-revived-by-a-malfunctionin = Вы вернулись к жизни благодаря неисправному инъектору лазаруса! Вы теперь слуга того, кто вас вернул к жизни.
 # BandaStation: code/modules/mob/living/living.dm
@@ -133,11 +142,11 @@ its-impossible-to-tell-whether-this-pers = Невозможно сказать, 
 # machine draft
 text-2 = { $a1 } { $a2 }
 # machine draft
-youd-estimate-fitness-level-at-about = Вы бы оценили уровень физической формы { CASE($a1, "gen") } примерно в...
+youd-estimate-fitness-level-at-about = Вы бы оценили { WORD($a1) } уровень физической формы примерно в...
 # BandaStation: code/modules/mob/living/living.dm
 what = Что?!? { $a1 }???
 # machine draft
-youd-estimate-fitness-level-at-about-2 = Вы бы оценили уровень физической формы { CASE($a1, "gen") } примерно в { $a2 }. { $a3 }
+youd-estimate-fitness-level-at-about-2 = Вы бы оценили { WORD($a1) } уровень физической формы примерно в { $a2 }. { $a3 }
 # BandaStation: code/modules/mob/living/living.dm
 pathetic = Жалость.
 # BandaStation: code/modules/mob/living/living.dm
@@ -182,3 +191,11 @@ text-3 = , { CASE($a1, "nom") }
 you-can-also-see-on-the-photo = На фото также видно { CASE($a1, "acc") }{ $a2 }{ $a3 }
 # machine draft
 looking-a-bit-hurt = , вид немного потрёпанный
+# machine draft
+unknown-humanoid = неизвестный гуманоид
+    .gen = неизвестного гуманоида
+    .dat = неизвестному гуманоиду
+    .acc = неизвестного гуманоида
+    .ins = неизвестным гуманоидом
+    .pre = неизвестном гуманоиде
+    .gender = male

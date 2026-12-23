@@ -18,3 +18,11 @@ incorrect-card-swiped = проведена неверная карта!
 correct-password = верный пароль
 # machine draft
 wrong-password = неверный пароль!
+# machine draft
+letter = письмо
+    .gen = письма
+    .dat = письму
+    .acc = письмо
+    .ins = письмом
+    .pre = письме
+    .gender = neuter

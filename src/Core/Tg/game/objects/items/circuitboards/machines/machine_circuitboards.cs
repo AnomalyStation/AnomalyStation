@@ -118,7 +118,7 @@ public partial class obj_item_circuitboard_machine_vendor : obj_item_circuitboar
     public virtual void set_type(Type typepath = null)
     {
         build_path = typepath;
-        name = I18n.T(Tx.vendor, Dm.initial(typepath, (atom p) => p.name));
+        name = I18n.Kept(Tx.vendor, Dm.initial(typepath, (atom p) => p.name));
         req_components = Dm.list(Dm.kv(Dm.initial(typepath, (obj_machinery_vending p) => p.refill_canister), 1));
         flatpack_components = Dm.list(Dm.initial(typepath, (obj_machinery_vending p) => p.refill_canister));
     }
@@ -140,13 +140,13 @@ public partial class obj_item_circuitboard_machine_hydroponics : obj_item_circui
     {
         if (build_path == typeof(obj_machinery_hydroponics_constructable_oldstyle))
         {
-            name = I18n.T(Tx.hydroponics_tray, name_extension);
+            name = I18n.Kept(Tx.hydroponics_tray, name_extension);
             build_path = typeof(obj_machinery_hydroponics_constructable);
             balloon_alert(user, I18n.T(Tx.defaulting_indicator_location));
         }
         else
         {
-            name = I18n.T(Tx.hydroponics_tray_alt, name_extension);
+            name = I18n.Kept(Tx.hydroponics_tray_alt, name_extension);
             build_path = typeof(obj_machinery_hydroponics_constructable_oldstyle);
             balloon_alert(user, I18n.T(Tx.moved_indicators_location));
         }
@@ -276,7 +276,7 @@ public partial class obj_item_circuitboard_machine_chem_master : obj_item_circui
         }
 
         build_path = new_path;
-        name = Dm.text("[] 3000", new_name);
+        name = I18n.Kept(Tx.n3000, new_name);
         to_chat(user, span_notice(I18n.T(Tx.you_change_the_circuit_board_setting_to, new_name)));
         return null;
     }
@@ -424,13 +424,13 @@ public partial class obj_item_circuitboard_machine_processor : obj_item_circuitb
         await DmTask.CompletedTask;
         if (build_path == typeof(obj_machinery_processor))
         {
-            name = "Slime Processor";
+            name = I18n.T(Tx.slime_processor);
             build_path = typeof(obj_machinery_processor_slime);
             to_chat(user, span_notice(I18n.T(Tx.name_protocols_successfully_updated)));
         }
         else
         {
-            name = "Food Processor";
+            name = I18n.T(Tx.food_processor);
             build_path = typeof(obj_machinery_processor);
             to_chat(user, span_notice(I18n.T(Tx.defaulting_name_protocols)));
         }

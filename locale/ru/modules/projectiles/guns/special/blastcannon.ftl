@@ -22,9 +22,19 @@ points-at = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "a
 # machine draft
 you-point-at = Вы направляете { CASE($a1, "acc") } на { CASE($a2, "acc") }!
 # machine draft
-opens-on-and-points-at = { CAPITALIZE(CASE($a1, "nom")) } открывает { CASE($a2, "acc") } на { CASE($a4, "pre") } и направляет { CASE($a5, "acc") } на { CASE($a6, "acc") }!
+opens-on-and-points-at = { CAPITALIZE(CASE($a1, "nom")) } открывает { CASE($a2, "acc") } на { CASE($a4, "pre") } и направляет { GENDER($a4) ->
+        [female] её
+        [neuter] его
+        [plural] их
+       *[male] его
+    } на { CASE($a6, "acc") }!
 # machine draft
-you-open-on-your-and-point-at = Вы открываете { CASE($a1, "acc") } на { CASE($a2, "pre") } и направляете { CASE($a3, "acc") } на { CASE($a4, "acc") }!
+you-open-on-your-and-point-at = Вы открываете { CASE($a1, "acc") } на { CASE($a2, "pre") } и направляете { GENDER($a2) ->
+        [female] её
+        [neuter] его
+        [plural] их
+       *[male] его
+    } на { CASE($a4, "acc") }!
 # machine draft
 lets-out-a-little-phut = { CAPITALIZE(CASE($a1, "nom")) } издаёт тихое «пхут».
 # machine draft

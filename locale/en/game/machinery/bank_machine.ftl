@@ -7,3 +7,5 @@ siphon-of-station-has-begun = Siphon of station { $a1 } has begun!
 error-console-not-in-reach-of-station = Error: Console not in reach of station, withdrawal cannot begin.
 station-withdrawal-halted = Station { $a1 } withdrawal halted.
 error-console-not-in-reach-of-station-2 = Error: Console not in reach of station. Siphon halted.
+bank-machine = bank machine
+a-machine-used-to-deposit-and-withdraw = A machine used to deposit and withdraw station funds.

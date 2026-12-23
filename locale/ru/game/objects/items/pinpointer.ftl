@@ -1,11 +1,17 @@
 # machine draft
-activates-pinpointer = { $a1 } { $a2 }активирует пинпоинтер { CASE($a3, "gen") }.
+activates-pinpointer = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [de] деактивирует
+       *[other] активирует
+    } свой пинпоинтер.
 # machine draft
-you-activate-your-pinpointer = Вы { CAPITALIZE(CASE($a1, "nom")) } свой пинпоинтер.
+you-activate-your-pinpointer = Вы { $a1 ->
+        [de] деактивируете
+       *[other] активируете
+    } свой пинпоинтер.
 # machine draft
 it-is-currently-tracking = Сейчас отслеживает { CASE($a1, "acc") }.
 # machine draft
-deactivates-pinpointer = { CAPITALIZE(CASE($a1, "nom")) } деактивирует пинпоинтер { CASE($a2, "gen") }.
+deactivates-pinpointer = { CAPITALIZE(CASE($a1, "nom")) } деактивирует свой пинпоинтер.
 # machine draft
 you-deactivate-your-pinpointer = Вы деактивируете свой пинпоинтер.
 # machine draft
@@ -21,7 +27,7 @@ person-to-track = Цель для слежения
 # machine draft
 pinpoint = Точно
 # machine draft
-activates-pinpointer-2 = { CAPITALIZE(CASE($a1, "nom")) } активирует пинпоинтер { CASE($a2, "gen") }.
+activates-pinpointer-2 = { CAPITALIZE(CASE($a1, "nom")) } активирует свой пинпоинтер.
 # machine draft
 you-activate-your-pinpointer-2 = Вы включаете свой пинпоинтер.
 # machine draft

@@ -1,11 +1,17 @@
 # machine draft
-alt-click-to-the-dust-cover = <b>alt + клик</b>, чтобы { $a1 } пылезащитную крышку.
+alt-click-to-the-dust-cover = <b>alt + клик</b>, чтобы { $a1 ->
+        [close] закрыть
+       *[open] открыть
+    } пылезащитную крышку.
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
 close = перекрыть
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # machine draft
-cover = крышка { CASE($a1, "gen") }
+cover = крышка { $a1 ->
+        [opened] открыта
+       *[closed] закрыта
+    }
 # BandaStation: code/game/machinery/_machinery.dm
 opened = открыта
 # BandaStation: code/game/machinery/_machinery.dm
@@ -28,4 +34,14 @@ can-fire-more-times-before-risking-syste = { CAPITALIZE(CASE($a1, "nom")) } мо
 # machine draft
 is-in-the-process-of-system-degradation = { CAPITALIZE(CASE($a1, "nom")) } в процессе деградации системы. Текущая стадия: { $a2 } из { $a3 }. Примените мультитул к { CASE($a4, "dat") } для перекалибровки. Либо вставьте в зарядник оружия.
 # machine draft
-you-can-to-learn-a-little-more = Вы можете { $a1 }, чтобы узнать немного больше о { CASE($a2, "pre") }.
+you-can-to-learn-a-little-more = Можно <b>осмотреть поближе</b>, чтобы узнать немного больше о { CASE($a2, "pre") }.
+# BandaStation: modular_bandastation/translations/public/ru_names/M-90gl_Carbine.toml
+m-90gl-carbine = карабин M-90gl
+    .gen = карабина M-90gl
+    .dat = карабину M-90gl
+    .acc = карабин M-90gl
+    .ins = карабином M-90gl
+    .pre = карабине M-90gl
+    .gender = male
+# machine draft
+a-three-round-burst-223-toploading-carbi = Карабин калибра .223 с верхней подачей и стрельбой очередями по три патрона, обозначение «M-90gl». Снабжён подствольным гранатомётом.

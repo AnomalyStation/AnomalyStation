@@ -17,13 +17,25 @@ pounce = наскок
 # machine draft
 leap = прыжок
 # machine draft
-s-at = { $a1 } { $a2 } на { CASE($a3, "acc") }!
+s-at = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [pounce] набрасывается
+        *[leap] прыгает
+    } на { CASE($a3, "acc") }!
 # machine draft
-you-at = Вы { $a1 } на { CASE($a2, "acc") }!
+you-at = Вы { $a1 ->
+         [pounce] набрасываетесь
+        *[leap] прыгаете
+    } на { CASE($a2, "acc") }!
 # machine draft
-s = { $a1 } { $a2 }!
+s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [pounce] делает наскок
+        *[leap] прыгает
+    }!
 # machine draft
-you = Вы { $a1 }!
+you = Вы { $a1 ->
+         [pounce] делаете наскок
+        *[leap] прыгаете
+    }!
 # machine draft
 tackle = захват
 # BandaStation: code/datums/components/tackle.dm
@@ -33,44 +45,48 @@ your-tackle-is-blocked-by-softening-the = { CAPITALIZE(CASE($a1, "nom")) } бл�
 # BandaStation: code/datums/components/tackle.dm
 blocks-s-tackle-attempt-softening-the-ef = { CAPITALIZE(CASE($a1, "nom")) } блокирует попытку захвата { CASE($a2, "gen") }, смягчяя эффект!
 # machine draft
-lands-a-solid-on-knocking-them-both = { CAPITALIZE(CASE($a1, "nom")) } наносит { CASE($a2, "acc") } по { CASE($a3, "dat") }, и оба тяжело падают!
+lands-a-solid-on-knocking-them-both = { CAPITALIZE(CASE($a1, "nom")) } проводит { $a2 ->
+         [pounce] удачный наскок
+        *[tackle] удачный захват
+    } против { CASE($a3, "gen") }, и оба тяжело падают!
 # machine draft
-you-land-a-solid-on-knocking-you = Вы наносите мощный { CASE($a1, "acc") } по { CASE($a2, "dat") }, и вы оба тяжело падаете!
+you-land-a-solid-on-knocking-you = Вы проводите { $a1 ->
+         [pounce] удачный наскок
+        *[tackle] удачный захват
+    } против { CASE($a2, "gen") }, и вы оба тяжело падаете!
 # machine draft
-lands-a-solid-on-you-knocking-you = { CAPITALIZE(CASE($a1, "nom")) } наносит { CASE($a2, "acc") } по вам, и вы оба тяжело падаете!
+lands-a-solid-on-you-knocking-you = { CAPITALIZE(CASE($a1, "nom")) } проводит { $a2 ->
+         [pounce] удачный наскок
+        *[tackle] удачный захват
+    } против вас, и вы оба тяжело падаете!
 # machine draft
-lands-an-expert-on-knocking-down-hard = { CAPITALIZE(CASE($a1, "nom")) } мастерски выполняет { CASE($a2, "acc") } против { CASE($a3, "gen") }, сильно сбивая { CASE($a4, "acc") } с ног и приземляясь на { GENDER($a5) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } ноги с пассивным захватом!
+lands-an-expert-on-knocking-down-hard = { CAPITALIZE(CASE($a1, "nom")) } мастерски выполняет { $a2 } против { CASE($a3, "gen") }, сильно сбивая { CASE($a4, "acc") } с ног и приземляясь на ноги с пассивным захватом!
 # machine draft
 you-land-an-expert-on-knocking-down = Вы мастерски выполняете { CASE($a1, "acc") } против { CASE($a2, "gen") }, сильно сбивая { CASE($a3, "acc") } с ног и приземляясь на ноги с пассивным захватом!
 # machine draft
-lands-a-on-briefly-staggering-them-both = { CAPITALIZE(CASE($a1, "nom")) } наносит { CASE($a2, "acc") } по { CASE($a3, "dat") }, ненадолго ошеломляя обоих!
+lands-a-on-briefly-staggering-them-both = { CAPITALIZE(CASE($a1, "nom")) } проводит { CASE($a2, "acc") } против { CASE($a3, "gen") }, ненадолго ошеломляя обоих!
 # machine draft
 you-land-a-on-briefly-staggering-and = Вы наносите { CASE($a1, "acc") } по { CASE($a2, "dat") }, ненадолго шатая { CASE($a3, "acc") } и себя!
 # machine draft
-lands-a-on-you-briefly-staggering-you = { CAPITALIZE(CASE($a1, "nom")) } наносит { CASE($a2, "acc") } по вам, ненадолго ошеломляя вас обоих!
+lands-a-on-you-briefly-staggering-you = { CAPITALIZE(CASE($a1, "nom")) } проводит { CASE($a2, "acc") } против вас, ненадолго ошеломляя вас обоих!
 # machine draft
 lands-a-weak-on-briefly-staggering = { CAPITALIZE(CASE($a1, "nom")) } наносит слабый { CASE($a2, "acc") } по { CASE($a3, "dat") }, ненадолго ошеломляя { CASE($a4, "acc") }!
 # machine draft
 you-land-a-weak-on-briefly-staggering = Вы наносите слабый { CASE($a1, "acc") } по { CASE($a2, "dat") }, ненадолго ошеломляя { CASE($a3, "acc") }!
 # machine draft
-lands-a-weak-on-you-staggering-you = { CAPITALIZE(CASE($a1, "nom")) } наносит вам слабый { CASE($a2, "acc") }, заставляя пошатнуться!
+lands-a-weak-on-you-staggering-you = { CAPITALIZE(CASE($a1, "nom")) } проводит против вас слабый { CASE($a2, "acc") }, заставляя пошатнуться!
 # machine draft
 lands-a-dreadful-on-briefly-knocking-to = { CAPITALIZE(CASE($a1, "nom")) } наносит ужасный { CASE($a2, "acc") } по { CASE($a3, "dat") }, ненадолго сбивая { CASE($a4, "acc") } с ног!
 # machine draft
-you-land-a-dreadful-on-briefly-knocking = Вы наносите ужасный { CASE($a1, "acc") } по { CASE($a2, "dat") }, ненадолго сбивая себя с ног!
+you-land-a-dreadful-on-briefly-knocking = Вы проводите ужасный { CASE($a1, "acc") } против { CASE($a2, "gen") }, ненадолго сбивая себя с ног!
 # machine draft
 lands-a-dreadful-on-you-briefly-knocking = { CAPITALIZE(CASE($a1, "nom")) } наносит вам ужасный { CASE($a2, "acc") }, ненадолго сбивая вас с ног!
 # machine draft
-botches-and-slams-head-into-knocking-sel = { CAPITALIZE(CASE($a1, "nom")) } портит { $a2 } { $a3 } и бьётся головой о { CASE($a5, "acc") }, оглушая себя!
+botches-and-slams-head-into-knocking-sel = { CAPITALIZE(CASE($a1, "nom")) } портит свой { $a3 } и бьётся головой о { CASE($a5, "acc") }, оглушая себя!
 # machine draft
 you-botch-your-and-slam-your-head = Вы портите свой { CASE($a1, "acc") } и бьётесь головой о { CASE($a2, "acc") }, оглушая себя!
 # machine draft
-botches-and-slams-head-into-you-knocking = { CAPITALIZE(CASE($a1, "nom")) } портит { $a2 } { $a3 } и бьётся головой о вас, оглушая себя!
+botches-and-slams-head-into-you-knocking = { CAPITALIZE(CASE($a1, "nom")) } портит свой { $a3 } и бьётся головой о вас, оглушая себя!
 # machine draft
 youre-really-glad-youre-wearing-protecti = Вы очень рады, что на вас защита!
 # machine draft
@@ -98,7 +114,7 @@ slams-head-first-into-suffering-major-cr = { CAPITALIZE(CASE($a1, "nom")) } вр
 # machine draft
 you-slam-head-first-into-and-the = Вы врезаетесь головой в { CASE($a1, "acc") }, и мир взрывается вокруг вас!
 # machine draft
-slams-hard-into-knocking-senseless = { CAPITALIZE(CASE($a1, "nom")) } с силой врезается в { CASE($a2, "acc") }, оглушая { CASE($a3, "acc") }!
+slams-hard-into-knocking-senseless = { CAPITALIZE(CASE($a1, "nom")) } с силой врезается в { CASE($a2, "acc") }, оглушая себя!
 # machine draft
 you-slam-hard-into-knocking-yourself-sen = Вы сильно врезаетесь в { CASE($a1, "acc") } и теряете сознание!
 # machine draft

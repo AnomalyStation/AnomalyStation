@@ -420,7 +420,7 @@ public partial class datum_component_shell : datum_component
         }
         RegisterSignal(circuitboard, COMSIG_CIRCUIT_ADD_COMPONENT_MANUALLY, nameof(on_circuit_add_component_manually));
         if (attached_circuit.display_name != "")
-            parent_atom.name = Dm.text("[] ([])", Dm.initial(parent_atom, (atom a) => a.name), strip_html(attached_circuit.display_name));
+            parent_atom.name = I18n.Kept(Tx.text, Dm.initial(parent_atom, (atom a) => a.name), strip_html(attached_circuit.display_name));
         attached_circuit.set_locked(FALSE);
 
         if (Dm.truthy(Dm.bitand(shell_flags, SHELL_FLAG_CIRCUIT_UNREMOVABLE)) || Dm.truthy(circuitboard.admin_only))

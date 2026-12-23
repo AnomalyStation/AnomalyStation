@@ -105,7 +105,7 @@ public partial class datum_fish_source_hydro_tray : datum_fish_source
             object created = await base.spawn_reward(reward_path, spawn_location, fishing_spot, __extra);
             if (created is mob_living created_reward)
             {
-                created_reward.name = I18n.T(Tx.small, created_reward.name);
+                created_reward.name = I18n.Kept(Tx.small, created_reward.name);
                 await created_reward.update_transform(0.75f);
             }
             return created;

@@ -1,7 +1,13 @@
 # machine draft
-panel = панель { CASE($a1, "gen") }
+panel = { $a1 ->
+        [Close] Закрыть панель
+       *[Open] Открыть панель
+    }
 # machine draft
-nchor = { $a1 }якорь
+nchor = { $a1 ->
+        [Una] Открепить
+       *[A] Закрепить
+    }
 # BandaStation: code/game/machinery/recharger.dm
 youre-too-far-away-to-examine-s = Вы слишком далеко, чтобы рассмотреть содержимое и дисплей { CASE($a1, "gen") }!
 # BandaStation: code/modules/reagents/chemistry/machinery/reagentgrinder.dm
@@ -17,19 +23,22 @@ u-of = { $a1 }u { CASE($a2, "gen") }
 # BandaStation: code/modules/food_and_drinks/machinery/stove.dm
 nothing = Ничего.
 # machine draft
-with-empty-hand-to-remove-beaker = { $a1 } пустой рукой, чтобы снять мензурку.
+with-empty-hand-to-remove-beaker = <b>ПКМ</b> пустой рукой, чтобы снять мензурку.
 # BandaStation: code/modules/reagents/chemistry/machinery/reagentgrinder.dm
 its-missing-a-beaker = Нет мензурки.
 # machine draft
 you-can-drag-a-storage-item-to = Вы можете перетащить предмет-хранилище, чтобы высыпать его содержимое в измельчитель.
 # machine draft
-it-can-be-loose = Можно { $a1 } свободно.
+it-can-be-loose = Можно <b>открутить</b> от пола.
 # machine draft
-needs-to-be-in-place-to-work = Должен быть { $a1 } на месте, чтобы работать.
+needs-to-be-in-place-to-work = Чтобы работать, нужно <b>прикрутить</b> на место.
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = { $a2 ->
+        [closed] Техническую панель можно <b>привинтить</b> на место.
+       *[open] Техническую панель можно <b>отвинтить</b>.
+    }
 # machine draft
-it-can-be-apart = Можно { $a1 } по частям.
+it-can-be-apart = Его можно разобрать <b>ломом</b>.
 # machine draft
 you-cannot-grind-juice-into-reagents = Нельзя измельчить или выжать { CASE($a1, "acc") } в реагенты!
 # machine draft

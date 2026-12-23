@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_mook_mook;
 
 namespace Anomaly.Core.Tg;
 
@@ -217,7 +218,7 @@ public partial class mob_living_basic_mining_mook : mob_living_basic_mining
     // tg: code/modules/mob/living/basic/lavaland/mook/mook.dm:187
     public override async DmTask<object> death(object gibbed = null, params object[] __extra)
     {
-        desc = "A deceased primitive. Upon closer inspection, it was suffering from severe cellular degeneration and its garments are machine made..."; //Can you guess the twist
+        desc = I18n.T(Tx.a_deceased_primitive_upon_closer_inspect); //Can you guess the twist
         return await base.death(gibbed, __extra);
     }
 

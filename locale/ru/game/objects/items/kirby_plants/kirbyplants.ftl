@@ -3,7 +3,7 @@ you-draw-from = Вы достаёте { CASE($a1, "acc") } из { CASE($a2, "gen
 # machine draft
 text = { $a1 }{ $a2 }
 # machine draft
-dead = мёртвый{" "}
+dead = увядшее{" "}
 # machine draft
 the-unidentifiable-plant-remnants-make-y = Неопознаваемые остатки растения вызывают желание посадить в горшок что-нибудь новое.
 # machine draft

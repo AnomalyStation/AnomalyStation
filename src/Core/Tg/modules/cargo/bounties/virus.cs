@@ -22,7 +22,7 @@ public partial class datum_bounty_virus : datum_bounty
         stat_value = rand(4, 11);
         if (rand(3) == 1)
             stat_value *= -1;
-        name = I18n.T(Tx.virus_of, stat_name, stat_value);
+        name = I18n.Kept(Tx.virus_of, stat_name, stat_value);
         description = I18n.T(Tx.nanotrasen_is_interested_in_a_virus_with, stat_name, stat_value);
         reward = Dm.num(reward) + rand(0, 4) * CARGO_CRATE_VALUE;
     }

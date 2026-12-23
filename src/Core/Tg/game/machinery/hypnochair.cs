@@ -27,8 +27,8 @@ public partial class obj_machinery_hypnochair : obj_machinery
     // (types-converter.md 3.2, mode Hand), so the constructor the generator wrote is here.
     public obj_machinery_hypnochair()
     {
-        name = "enhanced interrogation chamber";
-        desc = "A device used to perform \"enhanced interrogation\" through invasive mental conditioning.";
+        name = I18n.T(Tx.enhanced_interrogation_chamber);
+        desc = I18n.T(Tx.a_device_used_to_perform_enhanced_interr);
         icon = Dm.resource("icons/obj/machines/implant_chair.dmi");
         icon_state = "hypnochair";
         base_icon_state = "hypnochair";

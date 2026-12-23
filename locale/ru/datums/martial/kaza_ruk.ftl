@@ -3,13 +3,19 @@ you-know-the-arts-of = Вы знаете искусство { CASE($a1, "gen") }
 # machine draft
 you-suddenly-forget-the-arts-of = Вы внезапно забываете искусства { CASE($a1, "gen") }...
 # machine draft
-sweeps = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } сметает { CASE($a3, "acc") }!
+sweeps = { CAPITALIZE(CASE($a1, "nom")) } подсекает { CASE($a3, "acc") } { $a2 ->
+        [tail] хвостом
+       *[leg] ногой
+    }!
 # BandaStation: code/datums/martial/cqc.dm
 your-legs-are-sweeped-by = { CAPITALIZE(CASE($a1, "nom")) } делает вам подсечку!
 # BandaStation: code/datums/elements/high_fiver.dm
 you-hear-a-sickening-sound-of-flesh = Вы слышите противный звук удара плоти о плоть!
 # machine draft
-you-sweep = Вы { $a1 } сметаете { CASE($a2, "acc") }!
+you-sweep = Вы подсекаете { CASE($a2, "acc") } { $a1 ->
+        [tail] хвостом
+       *[leg] ногой
+    }!
 # machine draft
 pounds-on-the-chest = { CAPITALIZE(CASE($a1, "nom")) } бьёт { CASE($a2, "acc") } в грудь!
 # machine draft
@@ -36,9 +42,9 @@ you-hear-aggressive-shuffling = Вы слышите агрессивное ша�
 # BandaStation: code/modules/mob/living/carbon/human/human_defense.dm
 you-disarm = Вы обезоруживаете { CASE($a1, "acc") }!
 # machine draft
-follows-up-with-against = { CAPITALIZE(CASE($a1, "nom")) } продолжает { CASE($a2, "ins") } против { CASE($a3, "gen") }!
+follows-up-with-against = { CAPITALIZE(CASE($a1, "nom")) } продолжает атаку, добивая { CASE($a3, "acc") }!
 # machine draft
-you-deliver-against = Вы наносите { CASE($a1, "acc") } удар по { CASE($a2, "dat") }!
+you-deliver-against = Вы наносите добивающий удар по { CASE($a2, "dat") }!
 # machine draft
 assumes-a-neutral-stance = { CAPITALIZE(CASE($a1, "nom")) } принимает нейтральную стойку.
 # machine draft

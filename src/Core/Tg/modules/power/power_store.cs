@@ -45,7 +45,7 @@ public partial class obj_item_stock_parts_power_store : obj_item_stock_parts
         if (!Dm.truthy(empty) && !Dm.truthy(charge))
             charge = maxcharge;
         if (Dm.truthy(ratingdesc))
-            desc = Dm.text("[][]", desc, I18n.T(Tx.this_one_has_a_rating_of, display_energy(maxcharge), prob(10) ? I18n.T(Tx.and_you_should_not_swallow_it) : "")); //joke works better if it's not on every cell
+            desc = Dm.text("[][]", desc, I18n.Kept(Tx.this_one_has_a_rating_of, display_energy(maxcharge), prob(10) ? I18n.T(Tx.and_you_should_not_swallow_it) : "")); //joke works better if it's not on every cell
         update_appearance();
 
         RegisterSignal(this, COMSIG_ITEM_MAGICALLY_CHARGED, nameof(on_magic_charge));

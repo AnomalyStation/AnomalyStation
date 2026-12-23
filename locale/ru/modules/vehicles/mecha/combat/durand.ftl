@@ -1,4 +1,7 @@
 # machine draft
 insufficient-power = недостаточно питания
 # machine draft
-shield = щит { CASE($a1, "gen") }
+shield = щит { $a1 ->
+        [enabled] включён
+       *[disabled] выключен
+    }

@@ -37,7 +37,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
     // tg: code/game/objects/items/rcd/RCD.dm:6
     public obj_item_construction_rcd()
     {
-        name = "rapid-construction-device (RCD)";
+        name = I18n.T(Tx.rapid_construction_device_rcd);
         icon = Dm.resource("icons/obj/tools.dmi");
         icon_state = "rcd";
         inhand_icon_state = "rcd";
@@ -73,7 +73,7 @@ public partial class obj_item_construction_rcd : obj_item_construction
     {
         object dot = base.Initialize(mapload, __extra);
         airlock_electronics = Dm.@new<obj_item_electronics_airlock_rcd>(this);
-        airlock_electronics.name = "Access Control";
+        airlock_electronics.name = I18n.T(Tx.access_control);
         airlock_electronics.holder = this;
 
         root_category = GLOB.rcd_designs[1];

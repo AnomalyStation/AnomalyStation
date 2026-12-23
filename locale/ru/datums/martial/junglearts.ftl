@@ -1,29 +1,36 @@
 # machine draft
-s-tail-down-to-the-ground = Хвост { CASE($a1, "gen") } { $a2 } { $a3 } на землю!
+s-tail-down-to-the-ground = { CAPITALIZE(CASE($a1, "nom")) } хвостом валит { CASE($a3, "acc") } на землю!
 # machine draft
-your-body-twists-as-youre-to-the = Ваше тело скручивается, пока вас { $a1 } к земле хвостом { CASE($a2, "gen") }!
+your-body-twists-as-youre-to-the = Ваше тело скручивается, когда { CASE($a2, "nom") } хвостом тащит вас на землю!
 # machine draft
 you-hear-a-snap-followed-by-a = Вы слышите хруст, а затем глухой удар!
 # machine draft
-you-latch-your-tail-to-them-to = Вы цепляете хвостом { CASE($a1, "acc") }, прижимая { GENDER($a1) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } к земле!
+you-latch-your-tail-to-them-to = Вы обхватываете { CASE($a1, "acc") } хвостом и тащите на землю!
 # machine draft
-s-tail-in-one-quick-motion = Хвост { CASE($a1, "gen") } { $a2 } { $a3 } одним быстрым движением!
+s-tail-in-one-quick-motion = { CAPITALIZE(CASE($a1, "nom")) } одним быстрым движением хлещет { CASE($a3, "acc") } хвостом!
 # machine draft
-you-feel-a-sharp-sting-as-youre = Вы чувствуете резкий укол, когда вас { $a1 }: { CAPITALIZE(CASE($a2, "nom")) }!
+you-feel-a-sharp-sting-as-youre = Вы чувствуете резкую жгучую боль: { CASE($a2, "nom") } хлещет вас!
 # machine draft
 you-hear-a-sharp-whipping-noise = Вы слышите резкий хлёсткий звук!
 # machine draft
-in-one-motion-you-quickly = Одним движением вы { $a1 } { $a2 } быстро!
+in-one-motion-you-quickly = Одним движением вы быстро хлещете { CASE($a2, "acc") }!
 # machine draft
-s-violently = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") } яростно!
+s-violently = { CAPITALIZE(CASE($a1, "nom")) } яростно { $a2 ->
+        [chomp] кусает
+        [gnaw] грызёт
+       *[chew] жуёт
+    } { CASE($a3, "acc") }!
 # machine draft
-youre-viciously-ed-by = { CAPITALIZE(CASE($a2, "nom")) } жестоко { CASE($a1, "acc") } вас!
+youre-viciously-ed-by = { CAPITALIZE(CASE($a2, "nom")) } злобно { $a1 ->
+        [chomp] кусает
+        [gnaw] грызёт
+       *[chew] жуёт
+    } вас!
 # machine draft
 you-hear-a-violent-gnawing-sound = Вы слышите яростный грызущий звук!
 # machine draft
-you-with-vicious-force = Вы { $a1 } { CASE($a2, "acc") } с жестокой силой!
+you-with-vicious-force = Вы со злобной силой { $a1 ->
+        [chomp] кусаете
+        [gnaw] грызёте
+       *[chew] жуёте
+    } { CASE($a2, "acc") }!

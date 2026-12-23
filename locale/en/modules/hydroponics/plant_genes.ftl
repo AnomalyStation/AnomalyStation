@@ -11,3 +11,7 @@ the-spreads = The { $a1 } spreads!
 lets-out-burst-of-laughter = { $a1 } lets out burst of laughter.
 releases-freezing-air-consuming-its-nutr = { $a1 } releases freezing air, consuming its nutriments to heat its contents.
 releases-a-blast-of-hot-air-consuming = { $a1 } releases a blast of hot air, consuming its nutriments to cool its contents.
+smudge = { $a1 } smudge
+battery = { $a1 } battery
+a-rechargeable-plant-based-power-cell-th = A rechargeable plant-based power cell. This one has a rating of { $a1 }, and you should not swallow it.
+text = { $a1 } ({ $a2 })

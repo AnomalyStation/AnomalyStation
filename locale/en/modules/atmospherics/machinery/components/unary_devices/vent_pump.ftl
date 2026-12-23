@@ -21,3 +21,4 @@ the-fan-is-in-condition = The fan is in { $a1 } condition.
 furiously-claws-at = { $a1 } furiously claws at { $a2 }!
 you-manage-to-clear-away-the-stuff = You manage to clear away the stuff blocking the vent.
 you-hear-loud-scraping-noises = You hear loud scraping noises.
+text = \proper { $a1 } { $a2 } { $a3 }

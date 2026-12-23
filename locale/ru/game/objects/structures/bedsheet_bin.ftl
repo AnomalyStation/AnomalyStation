@@ -21,7 +21,10 @@ there-are-bed-sheets-in-the-bin = В контейнере { $a1 } { $a1 ->
         [many] простыней
     }.
 # machine draft
-nchor = { $a1 }якорь
+nchor = { $a1 ->
+         [Una] Открепить
+        *[A] Закрепить
+    }
 # machine draft
 the-must-be-empty-first = Сначала { CASE($a1, "nom") } должен быть пуст!
 # machine draft

@@ -41,8 +41,22 @@ wont-fit-in-this-frame = { CAPITALIZE(CASE($a1, "nom")) } не поместит�
 # machine draft
 you-frame = Вы обрамляете { CASE($a1, "acc") }.
 # machine draft
-you-need-a-reachable-wall-to-the = Вам нужна доступная стена { CASE($a1, "pre") } от этой, чтобы установить этот каркас!
+you-need-a-reachable-wall-to-the = Вам нужна доступная стена { $a1 ->
+         [right] справа
+        *[left] слева
+    } от этой, чтобы повесить эту раму!
 # machine draft
-theres-already-an-item-on-the-wall = На стене с { $a1 } стороны от этого уже есть предмет!
+theres-already-an-item-on-the-wall = На стене { $a1 ->
+         [right] справа
+        *[left] слева
+    } от этой уже есть предмет!
 # machine draft
 alt-click-to-change-select-a-new = <b>Alt-клик</b>, чтобы выбрать новый вид рамы этой картины.
+# machine draft
+painting = картина - { $a1 }
+    .gen = картины - { $a1 }
+    .dat = картине - { $a1 }
+    .acc = картину - { $a1 }
+    .ins = картиной - { $a1 }
+    .pre = картине - { $a1 }
+    .gender = female

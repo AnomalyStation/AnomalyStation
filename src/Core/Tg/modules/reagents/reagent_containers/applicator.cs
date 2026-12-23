@@ -22,7 +22,7 @@ public partial class obj_item_reagent_containers_applicator : obj_item_reagent_c
     {
         object dot = base.Initialize(mapload, __extra);
         if (Dm.truthy(((datum_reagents)reagents).total_volume) && Dm.truthy(rename_with_volume))
-            name = Dm.add(name, I18n.T(Tx.u, ((datum_reagents)reagents).total_volume)) as string;
+            name = Dm.add(name, I18n.Kept(Tx.u, ((datum_reagents)reagents).total_volume)) as string;
         return dot;
     }
 

@@ -7,7 +7,11 @@ the-auto-shut-off-is-programmed-to = Автоотключение запрогр
 # machine draft
 liquids-remaining = Осталось жидкостей: { $a1 }/{ $a2 }.
 # machine draft
-the-water-temperature-seems-to-be = Температура воды, похоже, { $a1 }.
+the-water-temperature-seems-to-be = Вода, похоже, { $a1 ->
+        [freezing] ледяная
+        [boiling] кипящая
+       *[normal] нормальная
+    }.
 # machine draft
 there-is-already-has-a-water-recycler = Здесь уже установлен рекуператор воды.
 # machine draft
@@ -21,7 +25,11 @@ you-begin-to-adjust-the-temperature-valv = Вы начинаете регули�
 # machine draft
 adjusts-the-shower-with = { CAPITALIZE(CASE($a1, "nom")) } настраивает душ с помощью { CASE($a2, "gen") }.
 # machine draft
-you-adjust-the-shower-with-to-temperatur = Вы настраиваете душ с помощью { CASE($a1, "gen") } на { $a2 } температуру.
+you-adjust-the-shower-with-to-temperatur = Вы настраиваете душ с помощью { CASE($a1, "gen") } на { $a2 ->
+        [freezing] ледяную воду
+        [boiling] кипяток
+       *[normal] обычную температуру
+    }.
 # machine draft
 is-freezing = { CAPITALIZE(CASE($a1, "nom")) } замерзает!
 # machine draft

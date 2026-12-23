@@ -17,8 +17,8 @@ initialized-subsystem-within = Подсистема { $a1 } инициализи
 # machine draft
 initialized-subsystem-with-errors-within = Подсистема { $a1 } инициализирована с ошибками в пределах
 # machine draft
-second = { $a1 } { $a2 } { $a3 ->
-        [one] секунду
-       *[few] секунды
-        [many] секунд
+second = { $a1 } { $a2 } { $a2 ->
+         [one] секунду
+         [many] секунд
+        *[few] секунды
     }!

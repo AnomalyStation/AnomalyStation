@@ -15,3 +15,6 @@ you-light-up = You light up { $a1 }.
 snuffs-out-s-flame = { $a1 } snuffs out { $a2 }'s flame.
 you-add-the-to = You add the { $a1 } to { $a2 }.
 you-remove-the-from = You remove the { $a1 } from { $a2 }.
+the-paper-looks-to-be-around-a = { $a1 } The paper looks to be around a pH of { $a2 }
+used = used { $a1 }
+an-electrode-attached-to-a-small-circuit = An electrode attached to a small circuit box that will display details of a solution. Can be toggled to provide a description of each of the reagents. The screen currently displays detected vol: { $a1 } detected pH:{ $a2 }.

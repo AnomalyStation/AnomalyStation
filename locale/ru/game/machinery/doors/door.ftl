@@ -1,13 +1,16 @@
 # machine draft
 due-to-a-security-threat-its-access = Из-за угрозы безопасности требования доступа к нему сняты!
 # machine draft
-its-maintenance-panel-is = Его панель техобслуживания { $a1 }.
+its-maintenance-panel-is = Его панель техобслуживания { $a1 ->
+         [open] открыта
+        *[other] <b>привинчена</b> на месте
+    }.
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # machine draft
 screwed-in-place = <b>привинчено</b> на месте
 # machine draft
-whirr-as-automatically-lift-access-requi = { CAPITALIZE(CASE($a1, "nom")) } жужжит, пока { CAPITALIZE(CASE($a2, "nom")) } автоматически снимает требования доступа!
+whirr-as-automatically-lift-access-requi = { CAPITALIZE(CASE($a1, "nom")) } жужжит, автоматически снимая требования доступа!
 # machine draft
 activating-unrestricted-latch = активация неограниченной защёлки...
 # machine draft

@@ -25,8 +25,8 @@ public partial class obj_machinery_recharge_station : obj_machinery
     // tg: code/game/machinery/rechargestation.dm:2
     public obj_machinery_recharge_station()
     {
-        name = "recharging station";
-        desc = "This device recharges energy-dependent lifeforms, like cyborgs, ethereals, and MODsuit users.";
+        name = I18n.T(Tx.recharging_station);
+        desc = I18n.T(Tx.this_device_recharges_energy_dependent_l);
         icon = Dm.resource("icons/obj/machines/borg_charger.dmi");
         icon_state = "borgcharger0";
         base_icon_state = "borgcharger";

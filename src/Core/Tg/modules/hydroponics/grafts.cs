@@ -26,8 +26,8 @@ public partial class obj_item_graft : obj_item
     // tg: code/modules/hydroponics/grafts.dm:5  (the generated constructor, kept with the hand-declared var: types-converter.md 3.2)
     public obj_item_graft()
     {
-        name = "plant graft";
-        desc = "A carefully cut graft off of a freshly grown plant. Can be grafted onto a plant in order to share unique plant traits onto a plant.";
+        name = I18n.T(Tx.plant_graft);
+        desc = I18n.T(Tx.a_carefully_cut_graft_off_of_a);
         w_class = 1;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "graft_plant";

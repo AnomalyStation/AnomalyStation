@@ -11,9 +11,9 @@ torn = рвётся
 # BandaStation: code/modules/clothing/clothing.dm
 burned = прогорает
 # machine draft
-the-on-s-is-away = { CAPITALIZE(CASE($a1, "nom")) } на { CASE($a3, "pre") } { CASE($a2, "gen") } { $a4 } прочь!
+the-on-s-is-away = { CAPITALIZE(CASE($a1, "nom")) } на { CASE($a3, "pre") } { CASE($a2, "gen") } { $a4 }!
 # machine draft
-the-on-your-is-away = { CAPITALIZE(CASE($a1, "nom")) } на вашем { CASE($a2, "pre") } { $a3 } прочь!
+the-on-your-is-away = { CAPITALIZE(CASE($a1, "nom")) } на вашей одежде ({ $a2 }) { $a3 }!
 # machine draft
 damaged = повреждено { $a1 }
 # machine draft
@@ -23,7 +23,15 @@ tattered = потрёпанный { $a1 }
 # BandaStation: code/modules/clothing/clothing.dm
 completely-shredded-and-require-mending = <b>Материалы одежды повреждены и требуют починки, прежде чем можно будет носить!</b>
 # machine draft
-the-is-useless-and-requires-mending = <b>{ CAPITALIZE(CASE($a1, "nom")) } бесполезен и требует починки!</b>
+the-is-useless-and-requires-mending = <b>{ CAPITALIZE(CASE($a1, "nom")) } { GENDER($a1) ->
+        [female] бесполезна
+        [neuter] бесполезно
+        [plural] бесполезны
+       *[male] бесполезен
+    } и { GENDER($a1) ->
+        [plural] требуют
+       *[other] требует
+    } починки!</b>
 # machine draft
 the-is-heavily-shredded = { CAPITALIZE(CASE($a1, "nom")) } сильно изорван{ GENDER($a1) ->
        *[male] {""}
@@ -141,7 +149,10 @@ it = Защищает
 # machine draft
 when-sealed-it = В запечатанном виде оно
 # machine draft
-will-protect-the-wearers-bodyparts-that = { CAPITALIZE(CASE($a1, "nom")) } защитит части тела владельца, которые оно покрывает, от { CASE($a2, "gen") }.
+will-protect-the-wearers-bodyparts-that = { $a1 ->
+        [It] Защищает
+       *[other] В герметичном состоянии защищает
+    } прикрываемые части тела владельца от этой угрозы: { $a2 }.
 # machine draft
 low-pressure = низкое давление
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
@@ -165,19 +176,39 @@ no-armor-or-durability-information-avail = Нет информации о про
 # BandaStation: code/modules/clothing/clothing.dm
 protection-classes = <b>КЛАССЫ ЗАЩИТЫ</b><hr>{ $a1 }
 # machine draft
-your-start-to-fall-apart = Ваш { $a1 } начинает разваливаться!
-# BandaStation: code/modules/clothing/clothing.dm
-start-to-fall-apart = { CAPITALIZE(CASE($a1, "nom")) } начинает распадаться на части!
+your-start-to-fall-apart = { GENDER($a1) ->
+        [female] Ваша
+        [neuter] Ваше
+        [plural] Ваши
+       *[male] Ваш
+    } { $a1 } { GENDER($a1) ->
+        [plural] начинают
+       *[other] начинает
+    } разваливаться!
+# machine draft
+start-to-fall-apart = { CAPITALIZE(CASE($a1, "nom")) } { GENDER($a1) ->
+        [plural] начинают
+       *[other] начинает
+    } разваливаться!
 # BandaStation: code/modules/clothing/clothing.dm
 is-consumed-until-naught-but-shreds-rema = { CAPITALIZE(CASE($a1, "nom")) } поглощается, оставляя от себя только небольшие ошмётки!
 # BandaStation: code/modules/clothing/clothing.dm
 falls-apart-into-little-bits = { CAPITALIZE(CASE($a1, "nom")) } распадается на маленькие кусочки!
-# BandaStation: code/modules/clothing/clothing.dm
-s-fall-off-completely-shredded = { CAPITALIZE(CASE($a2, "nom")) } спадает c { CASE($a1, "pre") }, полностью развалившись на кусочки!
-# BandaStation: code/modules/clothing/clothing.dm
-your-fall-off-completely-shredded = <b>{ CAPITALIZE(CASE($a1, "nom")) } спадает с вас, полностью развалившись на кусочки!</b>
-# BandaStation: code/modules/clothing/clothing.dm
-fall-apart-completely-shredded = { CAPITALIZE(CASE($a1, "nom")) } разваливается на кусочки!
+# machine draft
+s-fall-off-completely-shredded = { CAPITALIZE(CASE($a2, "nom")) } { GENDER($a2) ->
+        [plural] разваливаются на кусочки и спадают
+       *[other] разваливается на кусочки и спадает
+    } с { CASE($a1, "gen") }!
+# machine draft
+your-fall-off-completely-shredded = <b>{ CAPITALIZE(CASE($a1, "nom")) } { GENDER($a1) ->
+        [plural] разваливаются на кусочки и спадают
+       *[other] разваливается на кусочки и спадает
+    } с вас!</b>
+# machine draft
+fall-apart-completely-shredded = { CAPITALIZE(CASE($a1, "nom")) } { GENDER($a1) ->
+        [plural] разваливаются
+       *[other] разваливается
+    } на кусочки!
 # machine draft
 shredded = измельчено { $a1 }
 # BandaStation: code/modules/clothing/clothing.dm

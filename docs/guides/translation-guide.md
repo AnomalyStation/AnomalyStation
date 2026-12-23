@@ -16,6 +16,7 @@ locale/
     client/Hud/OptionsPanel.ftl                         the interface: menus, settings, HUD, windows
     misc/names.ftl                                      other names
     misc/emotes.ftl                                     emote names
+    misc/pronouns.ftl, zones.ftl, verbs.ftl, jobs.ftl   words the game puts into sentences
     misc/labels.ftl                                     other interface labels
 godot/assets/locale/
   ru/
@@ -144,6 +145,48 @@ leave the forms out.
 
 `misc/names.ftl` holds names that have no type entry yet. It works the same way.
 
+Some names are made while the game runs, and are messages in the file of the code that makes them: "broken bottle", "Ann's ID
+Card (Assistant)". They have forms too, with the values in them. Such a name can take its gender from the thing inside it:
+
+```ftl
+# English: { $a1 } ({ $a2 })
+text = { $a1 } ({ WORD($a2) })
+    .gen = { CASE($a1, "gen") } ({ WORD($a2) })
+    .acc = { CASE($a1, "acc") } ({ WORD($a2) })
+    .gender = { GENDER($a1) }
+```
+
+### Words inside sentences
+
+The game also puts small words into its sentences: a pronoun ("he"), a part of the body ("left arm"), an attack verb
+("slashes"), a job ("Assistant"). They are in `misc/pronouns.ftl`, `zones.ftl`, `verbs.ftl` and `jobs.ftl`, with forms and a gender like names:
+
+```ftl
+# locale/ru/misc/zones.ftl
+left-arm = левая рука
+    .acc = левую руку
+    .gender = female
+```
+
+A plain `{ $a2 }` shows such a word in English, because the game cannot tell it from something a player wrote. Say in the
+translation that it is a word:
+
+| Write | Get |
+|---|---|
+| `{ WORD($a2) }` | the word in your language: "левая рука" |
+| `{ CASE($a2, "acc") }` | one of its forms: "левую руку" |
+| `{ GENDER($a2) -> ... }` | a choice by its gender: of "he" it is `male` |
+
+```ftl
+# English: { $a1 } { $a2 } { $a3 } in the { $a4 }!
+hits-in-the = { $a1 } { WORD($a2) } { CASE($a3, "acc") } в { CASE($a4, "acc") }!
+```
+
+- An attack verb must be one that takes its target in the same form in every sentence. In Russian that is the accusative.
+- Leave out words your language does not need, such as "is", "has" or the ending "s". The Russian files have no entry for them.
+- For a word that is in none of the three files, such as "open" or "on", choose by the English word:
+  `{ $a1 -> [open] открыта *[closed] закрыта }`.
+
 A name the language has no entry for (a player's name, for example) stays as it is in every case. Write sentences so
 that they still read well then.
 
@@ -198,7 +241,9 @@ Before a pull request, run `check` and `stats`. `check` must report no problems.
 | `check` | finds broken translations: invalid Fluent, unknown keys or arguments, different HTML tags or `%` words, words that mix alphabets, wrong forms or genders |
 | `update` | brings translations up to date with English (see below) |
 | `draft-export` | writes the untranslated entries as numbered lists into `build/locale/drafts` |
-| `draft-apply` | puts the answered lists back, marked as machine drafts |
+| `draft-apply` | puts the answered lists back, marked as machine drafts; `--replace` also changes entries that have a translation |
+| `words` | for developers: adds new attack verbs, body parts and jobs of the game's data to `misc/verbs.ftl`, `misc/zones.ftl` and `misc/jobs.ftl` |
+| `pieces` | lists the messages that get an English word from the code, for `draft-export --keys` |
 | `assign-keys` | for developers: gives new text in the code a key and writes it into `locale/en`; `--client` does it for the interface |
 | `import-banda` | does not work at the moment |
 

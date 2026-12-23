@@ -101,7 +101,7 @@ public partial class datum_component_chuunibyou : datum_component
     {
         playsound(to_fire, Dm.resource("sound/effects/magic/staff_change.ogg"), 75, TRUE);
         to_fire.color = "#f825f8";
-        to_fire.name = Dm.text("chuuni-[]", to_fire.name);
+        to_fire.name = I18n.Kept(Tx.chuuni, to_fire.name);
         Waiting.NoSleep(to_fire.set_light(2, 2, LIGHT_COLOR_PINK, l_on: TRUE));
     }
 

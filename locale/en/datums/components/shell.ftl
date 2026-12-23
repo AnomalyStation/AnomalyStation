@@ -18,3 +18,4 @@ it-wont-fit = it won't fit!
 this-shell-has-no-usb-ports = this shell has no usb ports
 no-circuit-inside = no circuit inside
 circuit-is-locked = circuit is locked!
+text = { $a1 } ({ $a2 })

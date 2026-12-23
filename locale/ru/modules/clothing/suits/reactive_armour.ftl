@@ -1,5 +1,8 @@
 # machine draft
-is-now = { CAPITALIZE(CASE($a1, "nom")) } теперь { $a2 }.
+is-now = { CAPITALIZE(CASE($a1, "nom")) }: { $a2 ->
+        [active] включено
+       *[inactive] выключено
+    }.
 # machine draft
 the-reactive-armor-doesnt-do-much-no = Реактивная броня мало что делает! Никаких сюрпризов.
 # machine draft
@@ -19,12 +22,7 @@ activates-cloaking-the-wrong-person = { CAPITALIZE(CASE($a1, "nom")) } акти�
 # machine draft
 blocks-sending-out-arcs-of-lightning = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, выпуская дуги молний!
 # machine draft
-blocks-but-pulls-a-massive-charge-of = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, но втягивает в { GENDER($a3) ->
-       *[male] себя
-        [female] себя
-        [neuter] себя
-        [plural] себя
-    } огромный заряд энергии из окружающей среды!
+blocks-but-pulls-a-massive-charge-of = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, но втягивает в { CASE($a3, "acc") } огромный заряд энергии из окружающей среды!
 # machine draft
 blocks-converting-the-attack-into-a-wave = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, превращая атаку в волну силы!
 # machine draft
@@ -40,21 +38,11 @@ goes-on-the-glass-table = { $a1 } ПАДАЕТ НА СТЕКЛЯННЫЙ СТО�
 # machine draft
 blocks-sending-out-mental-pulses = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, выпуская ментальные импульсы!
 # machine draft
-blocks-but-pulls-a-massive-charge-of-2 = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, но втягивает в { GENDER($a3) ->
-       *[male] себя
-        [female] себя
-        [neuter] себя
-        [plural] себя
-    } огромный заряд ментальной энергии из окружающей среды!
+blocks-but-pulls-a-massive-charge-of-2 = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, но втягивает в { CASE($a3, "acc") } огромный заряд ментальной энергии из окружающей среды!
 # machine draft
 blocks-biohazard-body-scramble-released = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, биологическая угроза высвобождена!
 # machine draft
-blocks-but-pulls-a-massive-charge-of-3 = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, но втягивает в { GENDER($a3) ->
-       *[male] себя
-        [female] себя
-        [neuter] себя
-        [plural] себя
-    } огромный заряд биологически опасного материала из окружающей среды!
+blocks-but-pulls-a-massive-charge-of-3 = { CAPITALIZE(CASE($a1, "nom")) } блокирует { CASE($a2, "acc") }, но втягивает в { CASE($a3, "acc") } огромный заряд биологически опасного материала из окружающей среды!
 # machine draft
 youre-thrown-back-by-a-wave-of = Вас отбрасывает волной давления!
 # machine draft
@@ -64,7 +52,11 @@ the-lets-loose-a-burst-of-otherworldly = { CAPITALIZE(CASE($a1, "nom")) } вып
 # machine draft
 the-reactive-armor-alters-the-weather-ar = Реактивная броня изменяет погоду вокруг { CASE($a1, "gen") }, защищая { CASE($a2, "acc") } от { CASE($a3, "gen") }!
 # machine draft
-the-reactive-armor-malfunctions-calling = Реактивная броня даёт сбой, обрушивая бурю на { CASE($a1, "acc") }!
+the-reactive-armor-malfunctions-calling = Реактивная броня даёт сбой, обрушивая бурю на { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    }!
 # machine draft
 youve-been-struck-by-lightning = Вас поразила молния!
 # machine draft
@@ -72,4 +64,4 @@ youve-been-struck-by-an-arc-of = Вас ударила дуга молнии!
 # machine draft
 you-insert-into-the-chest-plate-and = Вы вставляете { CASE($a1, "acc") } в нагрудную пластину, и броня с тихим гулом оживает.
 # machine draft
-the-reactive-armor-interposes-matter-fro = Реактивная броня помещает материю из другого мира между { CASE($a1, "ins") } и { $a2 }!
+the-reactive-armor-interposes-matter-fro = Реактивная броня помещает материю из другого мира между { CASE($a1, "ins") } и { CASE($a2, "ins") }!

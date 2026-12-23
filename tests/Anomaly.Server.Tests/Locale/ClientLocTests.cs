@@ -31,7 +31,7 @@ public class ClientLocTests
         try
         {
             write(folder);
-            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf));
+            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf, Loc.WordOf));
             check();
             Assert.Empty(Loc.Messages.Problems);
         }
@@ -116,7 +116,7 @@ public class ClientLocTests
         Entry(appendix, "зк имя");
         try
         {
-            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf));
+            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf, Loc.WordOf));
             Assert.Equal("зк лом", Loc.T(crowbar.Shown));
             string capital = char.ToUpperInvariant(crowbar.Shown[0]) + crowbar.Shown.Substring(1);
             Assert.Equal("Зк лом", Loc.T(capital));
@@ -166,7 +166,7 @@ public class ClientLocTests
         })) });
         try
         {
-            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf));
+            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf, Loc.WordOf));
             Assert.Equal("Ann: зк отвёртку", Kick("Ann", "screwdriver", tool.Hash));
             Assert.Equal("Ann: зк ключ от бомбы", Kick("Ann", "screwdriver", nuke.Hash));
             Assert.Matches("^Ann: зк (отвёртку|ключ от бомбы)$", Kick("Ann", "screwdriver", 0));
@@ -185,6 +185,43 @@ public class ClientLocTests
             Loc.Set(null);
             Directory.Delete(folder, true);
         }
+    }
+
+    /// <summary>
+    /// A word that code passes into a sentence ("he", "chest", an attack verb) is found where the translation asks for it, and
+    /// nowhere else: a player's text equal to one is shown as it was written, as a value and as a whole text.
+    /// </summary>
+    [Fact]
+    public void AWordOfASentence_IsTranslatedOnlyWhereTheTranslationAsks()
+    {
+        TextKey kicks = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_larva_larva_defense.kicks;
+        TextKey pulses = Anomaly.Core.Tg.Texts.modules_mob_mob.pulses_red_as_absorbs_magic_energy;
+        TextKey stop = Anomaly.Core.Tg.Texts.datums_brain_damage_special.stop; // "Stop!"
+        string Line(TextKey key, params Anomaly.Protocol.TextArg[] args)
+            => Loc.Html("zq line", [new Anomaly.Protocol.TextRun(0, new Anomaly.Protocol.TextRecord(key.Hash, args))]);
+        static Anomaly.Protocol.TextArg Raw(string text) => new(Anomaly.Protocol.TextArgKind.Raw, text);
+        WithLanguage(folder =>
+        {
+            Write(folder, Anomaly.Core.Tg.Texts.misc_pronouns.he, "зк он\n    .gender = male");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_zones.chest, "зк грудь\n    .pre = зк груди");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_verbs.slashes, "зк режет");
+            Write(folder, kicks, "{ GENDER($a1) }: { WORD($a1) } { WORD($a2) }");
+            Write(folder, pulses, "{ $a1 }: { CASE($a2, \"pre\") }");
+            Write(folder, stop, "зк стой\n    .pre = зк стое");
+        }, () =>
+        {
+            Assert.Equal("male: Зк он зк режет", Line(kicks, Raw("He"), Raw("slashes")));
+            Assert.Equal("chest: зк груди", Line(pulses, Raw("chest"), Raw("chest")));
+            // a text with a key of its own gives the forms of that key's entry
+            Assert.Equal("chest: зк стое", Line(pulses, Raw("chest"),
+                new(Anomaly.Protocol.TextArgKind.Nested, "Stop!", Nested: new Anomaly.Protocol.TextRecord(stop.Hash, []))));
+            foreach (string word in new[] { "he", "He", "chest", "slashes" })
+            {
+                Assert.Null(Loc.Find(word));
+                Assert.Equal(word, Loc.T(word));
+                Assert.Equal("<b>" + word + "</b>", Loc.Html("<b>" + word + "</b>"));
+            }
+        });
     }
 
     [Fact]
@@ -223,7 +260,7 @@ public class ClientLocTests
         try
         {
             var lang = new LocaleData { Code = "zz" };
-            Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf));
+            Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf, Loc.WordOf));
             English(); // the language has no message for this key
             Assert.Equal("· имя зк settings", Loc.T(settings, YourName.Shown)); // its value is still shown in the language
             Assert.Equal("зк имя зк", Loc.T(stripping, YourName.Shown));
@@ -231,7 +268,7 @@ public class ClientLocTests
             Assert.Equal("зк Ann", Loc.T(stripping, "Ann"));
 
             Entry(settings, "{ $a1 ->\n    [one] { $a1 } зк\n    [few] { $a1 } зка\n   *[other] { $a1 } зков\n }");
-            Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf));
+            Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf, Loc.WordOf));
             Assert.Equal("21 зк", Loc.T(settings, 21));
             Assert.Equal("3 зка", Loc.T(settings, 3f));
             Assert.Equal("11 зков", Loc.T(settings, "11"));   // a number a window wrote out is still a number

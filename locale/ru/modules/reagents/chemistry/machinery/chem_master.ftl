@@ -1,7 +1,13 @@
 # machine draft
-panel = панель { CASE($a1, "gen") }
+panel = { $a1 ->
+        [Close] Закрыть панель
+       *[Open] Открыть панель
+    }
 # machine draft
-chor = { $a1 }хор
+chor = { $a1 ->
+        [Unan] Открепить
+       *[An] Закрепить
+    }
 # machine draft
 the-status-display-reads-reagent-buffer = Дисплей состояния показывает:<br>Ёмкость буфера реагентов: <b>{ $a1 }</b> ед.<br>Скорость печати: <b>{ $a2 }%</b>.
 # machine draft
@@ -11,8 +17,24 @@ right-click-with-empty-hand-to-remove = Нажмите правой кнопко
 # machine draft
 missing-input-beaker = Нет входной мензурки.
 # machine draft
-it-can-be = Это можно { $a1 } { $a2 }.
+it-can-be = { $a2 ->
+        [loose] Это можно <b>открутить</b> от пола.
+       *[other] Это можно <b>прикрутить</b> на место.
+    }
 # machine draft
-its-maintenance-panel-can-be = Его техническую панель можно { $a1 } { $a2 }.
+its-maintenance-panel-can-be = { $a2 ->
+        [close] Техническую панель можно <b>привинтить</b> на место.
+       *[open] Техническую панель можно <b>отвинтить</b>.
+    }
 # machine draft
-the-machine-can-be-apart = Машину можно { $a1 } на части.
+the-machine-can-be-apart = Машину можно разобрать <b>ломом</b>.
+# BandaStation: modular_bandastation/translations/public/ru_names/ChemMaster_3000.toml
+chemmaster-3000 = ХимМастер 3000
+    .gen = ХимМастера 3000
+    .dat = ХимМастеру 3000
+    .acc = ХимМастер 3000
+    .ins = ХимМастером 3000
+    .pre = ХимМастере 3000
+    .gender = male
+# machine draft
+used-to-separate-chemicals-and-distribut = Используется для разделения химикатов и выдачи их в самых разных формах.

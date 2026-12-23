@@ -5,29 +5,41 @@ nothing-to-secure-to = не к чему прикрепить!
 # machine draft
 unsecure-it-first = сначала открепите!
 # machine draft
-fastened = { $a1 }закреплено
+fastened = { $a1 ->
+        [un] не закреплено
+       *[other] закреплено
+    }
 # machine draft
-securing-to-floor = { $a1 }прикрепление к полу...
+securing-to-floor = { $a1 ->
+        [un] открепление от пола
+       *[other] прикрепление к полу
+    }...
 # machine draft
-secured = { $a1 }закреплено
+secured = { $a1 ->
+        [un] откреплено
+       *[other] закреплено
+    }
 # machine draft
 linked-core-to-rack = ядро связано со стойкой
 # machine draft
-to-see-what-modules-are-installed = { $a1 }, чтобы увидеть установленные модули.
+to-see-what-modules-are-installed = <b>Осмотрите внимательнее</b>, чтобы увидеть установленные модули.
 # machine draft
 otherwise-you-can-see-that-out-of = В остальном видно, что заполнено { $a1 } из { $a2 } слотов.
 # machine draft
 you-also-note-that-the-core-slot = Вы также замечаете, что слот ядра пуст!
 # machine draft
-it-is-to-the-floor = { CAPITALIZE(CASE($a1, "nom")) } к полу{ $a2 }.
+it-is-to-the-floor = Оно <b>прикручено</b> к полу{ $a2 }.
 # machine draft
-and = {" "}и { $a1 }
+and = {" "}и <b>закреплено металлическими кабелями</b>
 # machine draft
-but-not = , но не { CASE($a1, "acc") }
+but-not = , но не <b>закреплено металлическими кабелями</b>
 # machine draft
 you-cant-quite-make-out-which-modules = Отсюда вы не можете как следует разглядеть, какие модули установлены в { CASE($a1, "pre") }.
 # machine draft
-text = &bull; { $a1 }: { $a2 }
+text = &bull; { $a1 ->
+        [Core] Ядро
+       *[other] { $a1 }
+    }: { $a2 }
 # machine draft
 its-smoking = Он дымится.
 # machine draft
@@ -47,9 +59,15 @@ inserted-slot = вставлено в слот { $a1 }
 # machine draft
 removed-slot = слот { $a1 } убран
 # machine draft
-screwing-slot = { $a1 }откручивание слота { $a2 }...
+screwing-slot = { $a1 ->
+        [un] откручивание
+       *[other] прикручивание
+    } слота { $a2 }...
 # machine draft
-welding-slot = Сварочный слот { CASE($a2, "acc") }...
+welding-slot = { $a1 ->
+        [un] срезание сварки со слота
+       *[other] приваривание слота
+    } { $a2 }...
 # machine draft
 failed-to-unlink = не удалось отвязать!
 # machine draft
@@ -69,6 +87,14 @@ rack-connection-lost-recalculating-direc = Соединение со стойк�
 # machine draft
 this-is-your-module-rack = Это <b>ваша</b> стойка модулей.
 # machine draft
-if-you-got-a-bit-closer-you = Подойдя чуть ближе, вы, вероятно, сможете ({ $a1 }) увидеть, какие модули установлены.
+if-you-got-a-bit-closer-you = Подойдя чуть ближе, вы, вероятно, сможете <b>осмотреть внимательнее</b> и увидеть, какие модули установлены.
 # machine draft
 slot = Слот { $a1 }
+# machine draft
+text-2 = { CASE($a1, "nom") } «{ $a2 }»
+    .gen = { CASE($a1, "gen") } «{ $a2 }»
+    .dat = { CASE($a1, "dat") } «{ $a2 }»
+    .acc = { CASE($a1, "acc") } «{ $a2 }»
+    .ins = { CASE($a1, "ins") } «{ $a2 }»
+    .pre = { CASE($a1, "pre") } «{ $a2 }»
+    .gender = { GENDER($a1) }

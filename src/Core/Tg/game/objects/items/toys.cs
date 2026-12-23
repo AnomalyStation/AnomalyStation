@@ -222,7 +222,7 @@ public partial class obj_item_toy_balloon : obj_item_toy
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[][]", Dm.truthy(current_color) ? Dm.text("[] ", current_color) : null, Dm.initial(this, "name"));
+        name = I18n.Kept(Tx.text_3, Dm.truthy(current_color) ? Dm.text("[] ", current_color) : null, Dm.initial(this, "name"));
         return dot;
     }
 
@@ -1212,7 +1212,7 @@ public partial class obj_item_toy_figure : obj_item_toy
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc = I18n.T(Tx.a_space_life_brand, this);
+        desc = I18n.Kept(Tx.a_space_life_brand, this);
         Waiting.NoSleep(AddElement(typeof(datum_element_toy_talk)));
         return dot;
     }
@@ -1243,7 +1243,7 @@ public partial class obj_item_toy_dummy : obj_item_toy
             return null;
         doll_name = (string)new_name;
         to_chat(user, span_notice(I18n.T(Tx.you_name_the_dummy_as, doll_name)));
-        name = I18n.T(Tx.text_2, Dm.initial(this, (obj_item_toy_dummy p) => p.name), doll_name);
+        name = I18n.Kept(Tx.text_2, Dm.initial(this, (obj_item_toy_dummy p) => p.name), doll_name);
         return null;
     }
 

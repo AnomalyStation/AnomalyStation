@@ -78,3 +78,6 @@ pressure = { $a1 } pressure!
 no = no
 low = low
 dies-down = dies down...
+lit = lit { $a1 }
+glowstick = glowstick
+a-military-grade-glowstick = A military-grade glowstick.

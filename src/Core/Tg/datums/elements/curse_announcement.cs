@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_curse_announcement;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_element_curse_announcement : datum_element
         //modifications to the item so it looks cursed
         to_chat(cursed, span_userdanger(Dm.text("[]", announcement_message)));
         cursed_item.add_filter("cursed_item", 9, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", filter_color), Dm.kv("size", 1)));
-        cursed_item.name = Dm.text("[][]", cursed_item, new_name);
+        cursed_item.name = I18n.Kept(Tx.text, cursed_item, new_name);
 
         //this is from rpgloot, readd the quality suffix
         if (Dm.truthy(quality_suffix_text))

@@ -1,11 +1,20 @@
 # machine draft
-the-law-sync-module-is = Модуль синхронизации законов: { $a1 }.
+the-law-sync-module-is = Модуль синхронизации законов { $a1 ->
+        [on] включён
+       *[off] выключен
+    }.
 # machine draft
 the-intelligence-link-display-shows = Дисплей связи интеллекта показывает { $a1 }.
 # machine draft
-the-camera-light-is = Свет камеры: { $a1 }.
+the-camera-light-is = Индикатор камеры { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
-the-lockdown-indicator-is = Индикатор блокировки: { $a1 }.
+the-lockdown-indicator-is = Индикатор блокировки { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
 there-is-a-star-symbol-above-the = Над проводом ({ $a1 }) есть символ звезды.
 # machine draft

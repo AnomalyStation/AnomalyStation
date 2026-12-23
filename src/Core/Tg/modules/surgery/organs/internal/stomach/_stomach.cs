@@ -24,8 +24,8 @@ public partial class obj_item_organ_stomach : obj_item_organ
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:5-31
     public obj_item_organ_stomach()
     {
-        name = "stomach";
-        desc = "Onaka ga suite imasu.";
+        name = I18n.T(Tx.stomach);
+        desc = I18n.T(Tx.onaka_ga_suite_imasu);
         icon_state = "stomach";
 
         w_class = WEIGHT_CLASS_SMALL;

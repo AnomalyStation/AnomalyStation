@@ -1,12 +1,7 @@
 # machine draft
 you-can-scroll-your-mouse-wheel-to = Вы можете прокрутить <b>колёсико мыши</b>, чтобы сменить слой труб.
-# BandaStation: code/game/objects/items/rcd/RPD.dm
-points-the-end-of-the-rpd-down = { $a1 } вставляет дуло РЦД себе в горло и нажимает на курок! Кажется, { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пытается совершить самоубийство...
+# machine draft
+points-the-end-of-the-rpd-down = { CAPITALIZE(CASE($a1, "nom")) } вставляет конец РПД себе в горло и нажимает на кнопку! Кажется, это попытка покончить с собой...
 # machine draft
 s-screen-flashes-a-warning-cant-configur = Экран { CASE($a1, "gen") } мигает предупреждением: нельзя настроить трубу так, чтобы она соединялась только в одном направлении.
 # machine draft

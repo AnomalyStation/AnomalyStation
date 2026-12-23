@@ -78,8 +78,8 @@ public partial class obj_machinery_quantum_server : obj_machinery
                 ALERT_BITRUNNER_RESET,
                 typeof(atom_movable_screen_alert_bitrunning),
                 new_master: this) as atom_movable_screen_alert_bitrunning;
-            alert.name = "Queue Deletion";
-            alert.desc = "The server is resetting. Oblivion awaits.";
+            alert.name = I18n.T(Tx.queue_deletion);
+            alert.desc = I18n.T(Tx.the_server_is_resetting_oblivion_awaits);
 
             to_chat(baddie, span_userdanger(I18n.T(Tx.you_have_been_flagged_for_deletion_thank)));
         }

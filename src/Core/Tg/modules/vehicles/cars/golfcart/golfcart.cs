@@ -69,8 +69,8 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
     // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:11  (the generated constructor, kept here: hand mode, see the header)
     public obj_vehicle_ridden_golfcart()
     {
-        name = "golf cart";
-        desc = "An all-purpose cargo hauling vehicle.";
+        name = I18n.T(Tx.golf_cart);
+        desc = I18n.T(Tx.an_all_purpose_cargo_hauling_vehicle);
         icon = Dm.resource("icons/obj/toys/golfcart_split.dmi");
         icon_state = "front";
         max_integrity = 100;

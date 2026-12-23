@@ -17,7 +17,7 @@ public partial class obj_item_mecha_ammo : obj_item
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.text("[][]", Dm.truthy(rounds) ? null : "empty ", Dm.initial(this, "name"));
+        name = I18n.Kept(Tx.text, Dm.truthy(rounds) ? null : "empty ", Dm.initial(this, "name"));
         return dot;
     }
 

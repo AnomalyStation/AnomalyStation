@@ -58,7 +58,7 @@ public partial class obj_item_food_kamaboko : obj_item_food
     {
         object dot = base.Initialize(mapload, __extra);
         string design = Dm.str(Dm.pick("smiling", "spiral", "star", "sunrise"));
-        name = I18n.T(Tx.kamaboko, design);
+        name = I18n.Kept(Tx.kamaboko, design);
         icon_state = Dm.text("kamaboko_[]", design);
         return dot;
     }

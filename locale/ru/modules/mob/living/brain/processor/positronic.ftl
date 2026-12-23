@@ -29,7 +29,7 @@ you-press-the-manual-activation-button-a = Вы нажимаете кнопку 
 # machine draft
 you-cannot-re-enter-a-second-time = Вы не можете войти в { CASE($a1, "acc") } второй раз!
 # machine draft
-you-are-currently-from-playing-as = Сейчас вам { $a1 } играть за { CASE($a2, "acc") }!
+you-are-currently-from-playing-as = Вы { $a1 }: сейчас вы не можете играть за { CASE($a2, "acc") }!
 # machine draft
 banned = ЗАБАНЕН
 # machine draft
@@ -44,7 +44,7 @@ was-possessed-before-you-could-confirm = { CAPITALIZE(CASE($a1, "nom")) } { GEND
 # machine draft
 too-late = Слишком поздно
 # machine draft
-pings-as-lights-start-flashing = { CAPITALIZE(CASE($a1, "nom")) } пищит, и огни { CASE($a2, "gen") } начинают мигать!
+pings-as-lights-start-flashing = { CAPITALIZE(CASE($a1, "nom")) } пищит и начинает мигать огнями!
 # machine draft
 you-hear-something-make-a-ping-sound = Вы слышите, как что-то издаёт «пинг».
 # machine draft
@@ -52,11 +52,9 @@ in = { $a1 } { $a2 } в { CASE($a3, "pre") }! { $a4 }
 # machine draft
 personality-requested = Запрошена личность: [{ $a1 }]
 # machine draft
-s-lights-fade-away-as-slowly-turn = Огни { CASE($a1, "gen") } гаснут, пока { CAPITALIZE(CASE($a2, "nom")) } медленно впада{ GENDER($a2) ->
-       *[male] ет
-        [female] ет
-        [neuter] ет
+s-lights-fade-away-as-slowly-turn = Огни { CASE($a1, "gen") } гаснут, пока { CASE($a2, "nom") } медленно впада{ GENDER($a2) ->
         [plural] ют
+       *[other] ет
     } в спячку...
 # machine draft
 punts-hard-sending-flying = { CAPITALIZE(CASE($a1, "nom")) } сильно пинает { CASE($a2, "acc") }, отправляя { CASE($a3, "acc") } в полёт!

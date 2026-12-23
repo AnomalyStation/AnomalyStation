@@ -20,3 +20,13 @@ its-screws-are-very-loose = Его винты сильно разболтаны!
 a-message-repeatedly-flashes-on-its-disp = На дисплее непрерывно мигает сообщение: "ПЕРЕЗАГРУЗКА -- ТРЕБУЕТСЯ".
 # machine draft
 a-message-repeatedly-flashes-on-its-disp-2 = На дисплее непрерывно мигает сообщение: "ОШИБКА -- НЕ В СЕТИ".
+# BandaStation: modular_bandastation/translations/public/ru_names/Drone.toml
+drone = Дрон
+    .gen = Дрона
+    .dat = Дрону
+    .acc = Дрон
+    .ins = Дроном
+    .pre = Дроне
+    .gender = female
+# machine draft
+a-maintenance-drone-an-expendable-robot = Технический дрон, расходный робот, созданный для ремонта станции.

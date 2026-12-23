@@ -9,7 +9,7 @@ your-armor-absorbs-the-blow = Ваша броня поглощает удар!
 # BandaStation: code/modules/mob/living/living_defense.dm
 your-armor-softens-the-blow = Ваша броня смягчает удар!
 # machine draft
-in = {" "}в { CASE($a1, "pre") }
+in = {" "}в { CASE($a1, "acc") }
 # BandaStation: code/modules/mob/living/living_defense.dm
 youre-shot-by = { CAPITALIZE(CASE($a1, "nom")) } попадает по вам{ $a2 }!
 # BandaStation: code/game/objects/obj_defense.dm
@@ -75,7 +75,7 @@ you-from-a-shove-by = Вы { $a1 } от толчка { CASE($a2, "gen") }!
 # machine draft
 re-knocked-down = сбиты с ног
 # machine draft
-resist-falling-down = {" "}сопротивляются падению
+resist-falling-down = {" "}удерживаетесь на ногах
 # machine draft
 you-hear-aggressive-shuffling-2 = Вы слышите агрессивное шарканье { $a1 }
 # machine draft
@@ -83,18 +83,13 @@ followed-by-a-loud-thud = за которым следует громкий ст
 # machine draft
 you-shove = Вы толкаете { CASE($a1, "acc") }{ $a2 }!
 # machine draft
-kicks-onto-side = { CAPITALIZE(CASE($a1, "nom")) } пинает { CASE($a2, "acc") } на { CASE($a3, "acc") } сторону!
+kicks-onto-side = { CAPITALIZE(CASE($a1, "nom")) } пинком опрокидывает { CASE($a2, "acc") } на бок!
 # machine draft
 youre-kicked-onto-your-side-by = { CAPITALIZE(CASE($a1, "nom")) } пинком валит вас на бок!
 # BandaStation: code/modules/mob/living/carbon/human/human_defense.dm
 you-hear-aggressive-shuffling-followed-b = Вы слышите агрессивное шарканье с последующим громким стуком!
-# BandaStation: code/modules/mob/living/living_defense.dm
-you-kick-onto-side = Вы пинаете { CASE($a1, "acc") } в { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] их
-        [plural] их
-    } бок!
+# machine draft
+you-kick-onto-side = Вы пинком опрокидываете { CASE($a1, "acc") } на бок!
 # machine draft
 causing-to-drop = заставляя { CASE($a1, "acc") } уронить { CASE($a2, "acc") }
 # BandaStation: code/modules/mob/living/living_defense.dm
@@ -109,18 +104,18 @@ youre-shoved-by = Вас толкает { CASE($a1, "nom") }{ $a2 }!
 is-hit-by-2 = { CAPITALIZE(CASE($a2, "nom")) } врезается в { CASE($a1, "acc") }!
 # BandaStation: code/modules/mob/living/living_defense.dm
 youre-hit-by-2 = В вас врезается { $a1 }!
-# BandaStation: code/modules/mob/living/living_defense.dm
-your-armor-has-protected-your = Ваша броня защищает вашу { $a1 }.
+# machine draft
+your-armor-has-protected-your = Ваша броня защитила { CASE($a1, "acc") }.
 # machine draft
 your-armor-has-softened-hit-to-your = Ваша броня смягчила удар по { CASE($a1, "dat") }.
 # machine draft
-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас!
-# BandaStation: code/datums/martial/cqc.dm
-you-2 = Вы { $a1 } { $a2 }!
+you = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } вас!
+# machine draft
+you-2 = Вы { WORD($a1) } { CASE($a2, "acc") }!
 # BandaStation: code/modules/mob/living/living_defense.dm
 you-dont-want-to-hurt-anyone = Вы не хотите никому причинить вред!
-# BandaStation: code/modules/mob/living/living_defense.dm
-s = атаку { CAPITALIZE(CASE($a1, "acc")) }
+# machine draft
+s = атаку { CASE($a1, "gen") }
 # BandaStation: code/modules/mob/living/living_defense.dm
 s-bite = укус { CAPITALIZE(CASE($a1, "gen")) }
 # BandaStation: code/modules/mob/living/carbon/alien/alien_defense.dm
@@ -157,3 +152,5 @@ caresses-you-with-its-scythe-like-arm = { CAPITALIZE(CASE($a1, "nom")) } пог�
 you-caress-with-your-scythe-like-arm = Вы поглаживаете { CASE($a1, "acc") } своей косоподобной рукой.
 # BandaStation: code/modules/mob/living/living_defense.dm
 you-dont-want-to-hurt = Вы не хотите причинить вред { CASE($a1, "dat") }!
+# machine draft
+text = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }!

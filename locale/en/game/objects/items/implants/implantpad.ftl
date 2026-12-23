@@ -13,3 +13,4 @@ incompatible-deathrattle-group = incompatible deathrattle group!
 registered-to-group = registered to group { $a1 }
 group-already-set = group already set!
 registered-to-new-group = registered to new group { $a1 }
+text = { $a1 } - { $a2 }

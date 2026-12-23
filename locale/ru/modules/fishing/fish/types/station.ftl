@@ -1,5 +1,5 @@
 # machine draft
-swallows-whole-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") } целиком! Похоже, { $a3 } пытается покончить с собой!
+swallows-whole-it-looks-like-trying-to = { CAPITALIZE(CASE($a1, "nom")) } глотает { CASE($a2, "acc") } целиком! Похоже на попытку самоубийства!
 # machine draft
 bernard-fish = бернард-рыба
 # machine draft

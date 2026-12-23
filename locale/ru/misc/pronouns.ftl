@@ -1,0 +1,143 @@
+# machine draft
+he = он
+    .gen = его
+    .dat = ему
+    .acc = его
+    .ins = им
+    .pre = нём
+    .gender = male
+# machine draft
+she = она
+    .gen = её
+    .dat = ей
+    .acc = её
+    .ins = ей
+    .pre = ней
+    .gender = female
+# machine draft
+it = оно
+    .gen = его
+    .dat = ему
+    .acc = его
+    .ins = им
+    .pre = нём
+    .gender = neuter
+# machine draft
+they = они
+    .gen = их
+    .dat = им
+    .acc = их
+    .ins = ими
+    .pre = них
+    .gender = plural
+# machine draft
+him = его
+    .gen = его
+    .dat = ему
+    .acc = его
+    .ins = им
+    .pre = нём
+    .gender = male
+# machine draft
+her = её
+    .gen = её
+    .dat = ей
+    .acc = её
+    .ins = ей
+    .pre = ней
+    .gender = female
+# machine draft
+them = их
+    .gen = их
+    .dat = им
+    .acc = их
+    .ins = ими
+    .pre = них
+    .gender = plural
+# machine draft
+his = его
+    .gender = male
+# machine draft
+its = его
+    .gender = neuter
+# machine draft
+their = их
+    .gender = plural
+# machine draft
+hers = её
+    .gender = female
+# machine draft
+theirs = их
+    .gender = plural
+# machine draft
+himself = себя
+    .gen = себя
+    .dat = себе
+    .acc = себя
+    .ins = собой
+    .pre = себе
+    .gender = male
+# machine draft
+herself = себя
+    .gen = себя
+    .dat = себе
+    .acc = себя
+    .ins = собой
+    .pre = себе
+    .gender = female
+# machine draft
+itself = себя
+    .gen = себя
+    .dat = себе
+    .acc = себя
+    .ins = собой
+    .pre = себе
+    .gender = neuter
+# machine draft
+themselves = себя
+    .gen = себя
+    .dat = себе
+    .acc = себя
+    .ins = собой
+    .pre = себе
+    .gender = plural
+# machine draft
+he-s = он
+    .gen = его
+    .dat = ему
+    .acc = его
+    .ins = им
+    .pre = нём
+    .gender = male
+# machine draft
+she-s = она
+    .gen = её
+    .dat = ей
+    .acc = её
+    .ins = ей
+    .pre = ней
+    .gender = female
+# machine draft
+it-s = оно
+    .gen = его
+    .dat = ему
+    .acc = его
+    .ins = им
+    .pre = нём
+    .gender = neuter
+# machine draft
+they-re = они
+    .gen = их
+    .dat = им
+    .acc = их
+    .ins = ими
+    .pre = них
+    .gender = plural
+# machine draft
+they-ve = они
+    .gen = их
+    .dat = им
+    .acc = их
+    .ins = ими
+    .pre = них
+    .gender = plural

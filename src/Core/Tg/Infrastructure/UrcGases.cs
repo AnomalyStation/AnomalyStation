@@ -5,6 +5,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_UrcGases;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_gas_chlorine))]
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_gas_fluorine))]
@@ -19,9 +20,9 @@ public partial class datum_gas_chlorine : datum_gas
     {
         id = UrcGases.GAS_URC_CHLORINE;
         specific_heat = 23;
-        name = "Chlorine";
+        name = I18n.T(Tx.chlorine);
         rarity = 1;
-        desc = "A pale yellow, choking gas. It burns the skin and the lungs.";
+        desc = I18n.T(Tx.a_pale_yellow_choking_gas_it_burns);
         primary_color = "#FFFB89";
         // DEVIATION(DV987): the stock client has this amber overlay in atmospherics.dmi.
         gas_overlay = "nitryl_old";
@@ -37,9 +38,9 @@ public partial class datum_gas_fluorine : datum_gas
     {
         id = UrcGases.GAS_URC_FLUORINE;
         specific_heat = 21;
-        name = "Fluorine";
+        name = I18n.T(Tx.fluorine);
         rarity = 1;
-        desc = "A pale, violently reactive gas. Poisonous to breathe or touch.";
+        desc = I18n.T(Tx.a_pale_violently_reactive_gas_poisonous);
         primary_color = COLOR_GRAY;
         // DEVIATION(DV987): the stock client has this pale overlay in atmospherics.dmi.
         gas_overlay = "chem_gas_old";

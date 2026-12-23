@@ -47,3 +47,5 @@ only-repairable-via-magic = Only repairable via magic.
 permanent = Permanent{" "}
 irreparable-under-normal-circumstances = Irreparable under normal circumstances.
 mental-trauma = Mental trauma: { $a1 }.
+brain = brain
+a-piece-of-juicy-meat-found-in = A piece of juicy meat found in a person's head.

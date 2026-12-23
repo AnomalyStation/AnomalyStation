@@ -22,7 +22,7 @@ public partial class datum_quirk_item_quirk_photographer : datum_quirk_item_quir
         var photo_album = Dm.@new<obj_item_storage_photo_album_personal>(get_turf(human_holder));
         photo_album.persistence_id = Dm.text("personal_[]", human_holder.last_mind?.key); // this is a persistent album, the ID is tied to the account's key to avoid tampering
         photo_album.persistence_load();
-        photo_album.name = I18n.T(Tx.s_photo_album, human_holder.real_name);
+        photo_album.name = I18n.Kept(Tx.s_photo_album, human_holder.real_name);
 
         await give_item_to_holder(photo_album, Dm.list(LOCATION_BACKPACK, LOCATION_HANDS));
         await give_item_to_holder(

@@ -1,5 +1,5 @@
 # machine draft
-knocks-s-out-of-hands-with-a = { CAPITALIZE(CASE($a1, "nom")) } выбивает { CASE($a2, "acc") } { CASE($a3, "gen") } из рук { CASE($a4, "gen") } пинком!
+knocks-s-out-of-hands-with-a = { CAPITALIZE(CASE($a1, "nom")) } пинком выбивает из рук { CASE($a2, "gen") } { CASE($a3, "acc") }!
 # machine draft
 you-hear-a-thud-followed-by-a = Вы слышите глухой удар, а затем грохот.
 # machine draft

@@ -9,9 +9,9 @@ set-to-delam = установлено на делам
 # machine draft
 set-to-tram = установлено на трам
 # machine draft
-it-can-be-repaired-with-a = Это можно починить с помощью { CASE($a1, "gen") }.
+it-can-be-repaired-with-a = Это можно починить <b>сваркой</b>.
 # machine draft
-it-can-be-changed-to-display-tram = Его можно переключить на показ попаданий трамвая с помощью { CASE($a1, "gen") }.
+it-can-be-changed-to-display-tram = <b>Мультитулом</b> его можно переключить на показ наездов трамвая.
 # machine draft
 it-has-been-shift-since-the-last = Прошло { $a1 } { $a1 ->
         [one] смена
@@ -31,7 +31,7 @@ incredible = Невероятно!<br/>
 # machine draft
 the-supermatter-crystal-has-delaminated = Кристалл суперматерии расслоился, на случай если вы не заметили.
 # machine draft
-it-can-be-changed-to-display-delam = Можно изменить, чтобы показывать смены без расслоения, с помощью { CASE($a1, "gen") }.
+it-can-be-changed-to-display-delam = <b>Мультитулом</b> его можно переключить на показ смен без расслоения.
 # machine draft
 the-station-has-had-tram-incident-this = За эту смену на станции произошло { $a1 } { $a1 ->
         [one] происшествие

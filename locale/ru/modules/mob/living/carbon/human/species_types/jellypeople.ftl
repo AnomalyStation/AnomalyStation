@@ -37,7 +37,11 @@ gains-a-look-of-concentration-while-stan = { CAPITALIZE(CASE($a1, "nom")) } пр
 # machine draft
 but-fail-to-stand-perfectly-still = ...но не можете стоять совершенно неподвижно!
 # machine draft
-distorts-as-a-new-body-steps-out = { CAPITALIZE(CASE($a1, "nom")) } искажается, когда новое тело «выходит» из { CASE($a2, "gen") }.
+distorts-as-a-new-body-steps-out = { CAPITALIZE(CASE($a1, "nom")) } искажается, и из { GENDER($a1) ->
+        [female] неё
+        [plural] них
+       *[other] него
+    } «выходит» новое тело.
 # machine draft
 and-after-a-moment-of-disorentation-your = ...и после мгновения дезориентации вы оказываетесь рядом с самим собой!
 # machine draft

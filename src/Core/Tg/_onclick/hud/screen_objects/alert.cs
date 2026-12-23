@@ -169,8 +169,8 @@ public partial class atom_movable_screen_alert : atom_movable_screen
     {
         icon = Dm.resource("icons/hud/screen_alert.dmi");
         icon_state = "template";
-        name = "Alert";
-        desc = "Something seems to have gone wrong with this alert, so report this bug please";
+        name = I18n.T(Tx.alert);
+        desc = I18n.T(Tx.something_seems_to_have_gone_wrong_with);
         mouse_opacity = MOUSE_OPACITY_ICON;
     }
 
@@ -340,8 +340,8 @@ public partial class atom_movable_screen_alert_not_enough_oxy : atom_movable_scr
     // tg: code/_onclick/hud/screen_objects/alert.dm:205-207
     public atom_movable_screen_alert_not_enough_oxy()
     {
-        name = "Choking (No O2)";
-        desc = "You're not getting enough oxygen. Find some good air before you pass out! The box in your backpack has an oxygen tank and breath mask in it.";
+        name = I18n.T(Tx.choking_no_o2);
+        desc = I18n.T(Tx.youre_not_getting_enough_oxygen_find_som);
         icon_state = ALERT_NOT_ENOUGH_OXYGEN;
     }
 }
@@ -353,8 +353,8 @@ public partial class atom_movable_screen_alert_too_much_oxy : atom_movable_scree
     // tg: code/_onclick/hud/screen_objects/alert.dm:210-212
     public atom_movable_screen_alert_too_much_oxy()
     {
-        name = "Choking (O2)";
-        desc = "There's too much oxygen in the air, and you're breathing it in! Find some good air before you pass out!";
+        name = I18n.T(Tx.choking_o2);
+        desc = I18n.T(Tx.theres_too_much_oxygen_in_the_air);
         icon_state = ALERT_TOO_MUCH_OXYGEN;
     }
 }
@@ -366,8 +366,8 @@ public partial class atom_movable_screen_alert_not_enough_nitro : atom_movable_s
     // tg: code/_onclick/hud/screen_objects/alert.dm:215-217
     public atom_movable_screen_alert_not_enough_nitro()
     {
-        name = "Choking (No N2)";
-        desc = "You're not getting enough nitrogen. Find some good air before you pass out!";
+        name = I18n.T(Tx.choking_no_n2);
+        desc = I18n.T(Tx.youre_not_getting_enough_nitrogen_find_s);
         icon_state = ALERT_NOT_ENOUGH_NITRO;
     }
 }
@@ -379,8 +379,8 @@ public partial class atom_movable_screen_alert_too_much_nitro : atom_movable_scr
     // tg: code/_onclick/hud/screen_objects/alert.dm:220-222
     public atom_movable_screen_alert_too_much_nitro()
     {
-        name = "Choking (N2)";
-        desc = "There's too much nitrogen in the air, and you're breathing it in! Find some good air before you pass out!";
+        name = I18n.T(Tx.choking_n2);
+        desc = I18n.T(Tx.theres_too_much_nitrogen_in_the_air);
         icon_state = ALERT_TOO_MUCH_NITRO;
     }
 }
@@ -392,8 +392,8 @@ public partial class atom_movable_screen_alert_not_enough_co2 : atom_movable_scr
     // tg: code/_onclick/hud/screen_objects/alert.dm:225-227
     public atom_movable_screen_alert_not_enough_co2()
     {
-        name = "Choking (No CO2)";
-        desc = "You're not getting enough carbon dioxide. Find some good air before you pass out!";
+        name = I18n.T(Tx.choking_no_co2);
+        desc = I18n.T(Tx.youre_not_getting_enough_carbon_dioxide);
         icon_state = ALERT_NOT_ENOUGH_CO2;
     }
 }
@@ -405,8 +405,8 @@ public partial class atom_movable_screen_alert_too_much_co2 : atom_movable_scree
     // tg: code/_onclick/hud/screen_objects/alert.dm:230-232
     public atom_movable_screen_alert_too_much_co2()
     {
-        name = "Choking (CO2)";
-        desc = "There's too much carbon dioxide in the air, and you're breathing it in! Find some good air before you pass out!";
+        name = I18n.T(Tx.choking_co2);
+        desc = I18n.T(Tx.theres_too_much_carbon_dioxide_in_the);
         icon_state = ALERT_TOO_MUCH_CO2;
     }
 }
@@ -418,8 +418,8 @@ public partial class atom_movable_screen_alert_not_enough_plas : atom_movable_sc
     // tg: code/_onclick/hud/screen_objects/alert.dm:235-237
     public atom_movable_screen_alert_not_enough_plas()
     {
-        name = "Choking (No Plasma)";
-        desc = "You're not getting enough plasma. Find some good air before you pass out! The box in your backpack has a spare plasma tank.";
+        name = I18n.T(Tx.choking_no_plasma);
+        desc = I18n.T(Tx.youre_not_getting_enough_plasma_find_som);
         icon_state = ALERT_NOT_ENOUGH_PLASMA;
     }
 }
@@ -431,8 +431,8 @@ public partial class atom_movable_screen_alert_too_much_plas : atom_movable_scre
     // tg: code/_onclick/hud/screen_objects/alert.dm:240-242
     public atom_movable_screen_alert_too_much_plas()
     {
-        name = "Choking (Plasma)";
-        desc = "There's highly flammable, toxic plasma in the air and you're breathing it in. Find some fresh air. The box in your backpack has an oxygen tank and breath mask in it.";
+        name = I18n.T(Tx.choking_plasma);
+        desc = I18n.T(Tx.theres_highly_flammable_toxic_plasma_in);
         icon_state = ALERT_TOO_MUCH_PLASMA;
     }
 }
@@ -444,8 +444,8 @@ public partial class atom_movable_screen_alert_not_enough_n2o : atom_movable_scr
     // tg: code/_onclick/hud/screen_objects/alert.dm:245-247
     public atom_movable_screen_alert_not_enough_n2o()
     {
-        name = "Choking (No N2O)";
-        desc = "You're not getting enough N2O. Find some good air before you pass out!";
+        name = I18n.T(Tx.choking_no_n2o);
+        desc = I18n.T(Tx.youre_not_getting_enough_n2o_find_some);
         icon_state = ALERT_NOT_ENOUGH_N2O;
     }
 }
@@ -457,8 +457,8 @@ public partial class atom_movable_screen_alert_too_much_n2o : atom_movable_scree
     // tg: code/_onclick/hud/screen_objects/alert.dm:250-252
     public atom_movable_screen_alert_too_much_n2o()
     {
-        name = "Choking (N2O)";
-        desc = "There's sleeping gas in the air and you're breathing it in. Find some fresh air. The box in your backpack has an oxygen tank and breath mask in it.";
+        name = I18n.T(Tx.choking_n2o);
+        desc = I18n.T(Tx.theres_sleeping_gas_in_the_air_and);
         icon_state = ALERT_TOO_MUCH_N2O;
     }
 }
@@ -472,8 +472,8 @@ public partial class atom_movable_screen_alert_negative : atom_movable_screen_al
     // tg: code/_onclick/hud/screen_objects/alert.dm:351-354
     public atom_movable_screen_alert_negative()
     {
-        name = "Negative Gravity";
-        desc = "You're getting pulled upwards. While you won't have to worry about falling down anymore, you may accidentally fall upwards!";
+        name = I18n.T(Tx.negative_gravity);
+        desc = I18n.T(Tx.youre_getting_pulled_upwards_while_you_w);
         use_user_hud_icon = USER_HUD_STYLE_INHERIT;
         overlay_state = "negative";
     }
@@ -486,8 +486,8 @@ public partial class atom_movable_screen_alert_weightless : atom_movable_screen_
     // tg: code/_onclick/hud/screen_objects/alert.dm:357-363
     public atom_movable_screen_alert_weightless()
     {
-        name = "Weightless";
-        desc = "Gravity has ceased affecting you, and you're floating around aimlessly. You'll need something large and heavy, like a wall or lattice, to push yourself off if you want to move. A jetpack would enable free range of motion. A pair of magboots would let you walk around normally on the floor. Barring those, you can throw things, use a fire extinguisher, or shoot a gun to move around via Newton's 3rd Law of Motion.";
+        name = I18n.T(Tx.weightless);
+        desc = I18n.T(Tx.gravity_has_ceased_affecting_you_and_you);
         use_user_hud_icon = USER_HUD_STYLE_INHERIT;
         overlay_state = "weightless";
     }
@@ -500,8 +500,8 @@ public partial class atom_movable_screen_alert_highgravity : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/alert.dm:366-369
     public atom_movable_screen_alert_highgravity()
     {
-        name = "High Gravity";
-        desc = "You're getting crushed by high gravity, picking up items and movement will be slowed.";
+        name = I18n.T(Tx.high_gravity);
+        desc = I18n.T(Tx.youre_getting_crushed_by_high_gravity_pi);
         use_user_hud_icon = USER_HUD_STYLE_INHERIT;
         overlay_state = "paralysis";
     }
@@ -514,8 +514,8 @@ public partial class atom_movable_screen_alert_veryhighgravity : atom_movable_sc
     // tg: code/_onclick/hud/screen_objects/alert.dm:372-375
     public atom_movable_screen_alert_veryhighgravity()
     {
-        name = "Crushing Gravity";
-        desc = "You're getting crushed by high gravity, picking up items and movement will be slowed. You'll also accumulate brute damage!";
+        name = I18n.T(Tx.crushing_gravity);
+        desc = I18n.T(Tx.youre_getting_crushed_by_high_gravity_pi_2);
         use_user_hud_icon = USER_HUD_STYLE_INHERIT;
         overlay_state = "paralysis";
     }
@@ -628,8 +628,8 @@ public partial class atom_movable_screen_alert_succumb : atom_movable_screen_ale
     // tg: code/_onclick/hud/screen_objects/alert.dm:579-584
     public atom_movable_screen_alert_succumb()
     {
-        name = "Succumb";
-        desc = "Shuffle off this mortal coil.";
+        name = I18n.T(Tx.succumb);
+        desc = I18n.T(Tx.shuffle_off_this_mortal_coil);
         use_user_hud_icon = USER_HUD_STYLE_INHERIT;
         overlay_icon = Dm.resource("icons/mob/simple/mob.dmi");
         overlay_state = "ghost";
@@ -799,8 +799,8 @@ public partial class atom_movable_screen_alert_give : atom_movable_screen_alert
         mob_living offerer = offer.owner;
         obj_item receiving = offer.offered_item;
         object receiving_name = get_receiving_name(taker, offerer, receiving);
-        name = I18n.T(Tx.is_offering, offerer, receiving_name);
-        desc = I18n.T(Tx.is_offering_2, offerer, receiving_name, additional_desc_text);
+        name = I18n.Kept(Tx.is_offering, offerer, receiving_name);
+        desc = I18n.Kept(Tx.is_offering_2, offerer, receiving_name, additional_desc_text);
         icon_state = "template";
         cut_overlays();
         add_overlay(receiving);
@@ -1347,7 +1347,7 @@ public partial class atom_movable_screen_alert_bloodsense : atom_movable_screen_
         if (construct_owner != null && Dm.truthy(construct_owner.seeking) && construct_owner.construct_master != null)
         {
             blood_target = construct_owner.construct_master as atom;
-            desc = Dm.text("Your blood sense is leading you to []", construct_owner.construct_master);
+            desc = I18n.Kept(Tx.your_blood_sense_is_leading_you_to, construct_owner.construct_master);
         }
 
         // cult track
@@ -1372,7 +1372,7 @@ public partial class atom_movable_screen_alert_bloodsense : atom_movable_screen_
                     angle = 0;
                     cut_overlays();
                     icon_state = "runed_sense0";
-                    desc = Dm.text("Nar'Sie demands that [] be sacrificed before the summoning ritual can begin.", sac_objective.target);
+                    desc = I18n.Kept(Tx.narsie_demands_that_be_sacrificed_before, sac_objective.target);
                     add_overlay(sac_objective.sac_image);
                 }
                 else
@@ -1383,7 +1383,7 @@ public partial class atom_movable_screen_alert_bloodsense : atom_movable_screen_
                     DmList location_list = Dm.list();
                     foreach (area area_to_check in Dm.each<area>(summon_objective.summon_spots))
                         Dm.append(ref location_list, area_to_check.get_original_area_name());
-                    desc = Dm.text("The sacrifice is complete, summon Nar'Sie! The summoning can only take place in []!", english_list(location_list));
+                    desc = I18n.Kept(Tx.the_sacrifice_is_complete_summon_narsie, english_list(location_list));
                     if (Dm.eq(icon_state, "runed_sense1"))
                         return null;
                     animate(this, Dm.named("transform", null), Dm.named("time", 1), Dm.named("loop", 0));
@@ -1402,16 +1402,16 @@ public partial class atom_movable_screen_alert_bloodsense : atom_movable_screen_
         if (P == null || Q == null || !Dm.eq(P.z, Q.z)) //The target is on a different Z level, we cannot sense that far.
         {
             icon_state = "runed_sense2";
-            desc = "You can no longer sense your target's presence.";
+            desc = I18n.T(Tx.you_can_no_longer_sense_your_targets);
             return null;
         }
         if (isliving(blood_target))
         {
             var real_target = (mob_living)blood_target;
-            desc = Dm.text("You are currently tracking [] in []", real_target.real_name, get_area_name(blood_target));
+            desc = I18n.Kept(Tx.you_are_currently_tracking_in, real_target.real_name, get_area_name(blood_target));
         }
         else
-            desc = Dm.text("You are currently tracking [] in []", blood_target, get_area_name(blood_target));
+            desc = I18n.Kept(Tx.you_are_currently_tracking_in, blood_target, get_area_name(blood_target));
 
         float target_angle = Dm.num(get_angle(Q, P));
         float target_dist = get_dist(P, Q);

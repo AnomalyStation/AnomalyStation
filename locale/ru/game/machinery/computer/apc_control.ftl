@@ -27,7 +27,11 @@ on = Вкл
 # machine draft
 auto-on = Автовкл
 # machine draft
-set-apc-to = Задать ЛКП { $a1 } { $a2 } на { CASE($a3, "acc") }
+set-apc-to = ЛКП { $a1 }: задано «{ $a2 ->
+         [equipment] оборудование
+         [lighting] освещение
+        *[environ] среда
+    }» — { $a3 }
 # machine draft
 turned-apc-s-breaker = Выключатель ЛКП { CASE($a1, "gen") }: { $a2 }
 # BandaStation: code/game/machinery/computer/apc_control.dm

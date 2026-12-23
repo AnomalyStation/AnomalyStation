@@ -1,5 +1,5 @@
-# BandaStation: code/modules/surgery/operations/_operation.dm
-operate-on-target = операция на { $a1 } (цель { $a2 })
+# machine draft
+operate-on-target = операция: { CASE($a1, "nom") } (цель: { CASE($a2, "nom") })
 # BandaStation: code/modules/surgery/operations/operation_bioware.dm
 the-patient-must-not-have-undergone-prio = пациент ранее не должен был проходить { $a1 }
 # machine draft

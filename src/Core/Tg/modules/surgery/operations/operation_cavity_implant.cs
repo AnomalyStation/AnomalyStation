@@ -227,7 +227,7 @@ public partial class datum_surgery_operation_limb_undo_cavity_implant : datum_su
         obj_item_bodypart_chest limb = (obj_item_bodypart_chest)operating_on;
         // Not bothering to cache this as the chance of hitting the same cavity item in the same round is rather low
         datum_radial_menu_choice option = Dm.@new<datum_radial_menu_choice>();
-        option.name = I18n.T(Tx.remove, limb.cavity_item);
+        option.name = I18n.Kept(Tx.remove, limb.cavity_item);
         option.info = I18n.T(Tx.replace_the_embededd_in_the_patients_che, limb.cavity_item);
         option.image = await get_generic_limb_radial_image(BODY_ZONE_CHEST);
         Dm.append(((image)option.image).overlays, add_radial_overlays(limb.cavity_item));

@@ -41,7 +41,7 @@ s-shining-liquid-drains-into-a-flask = Сияющая жидкость из { CA
 # machine draft
 potion-created = зелье создано
 # machine draft
-grabs-your = { CAPITALIZE(CASE($a1, "nom")) } хватает вас за руку ({ $a2 })!
+grabs-your = { CAPITALIZE(CASE($a1, "nom")) } хватает вас за { CASE($a2, "acc") }!
 # machine draft
 crucible-full = тигель полон!
 # machine draft

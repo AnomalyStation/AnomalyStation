@@ -3,6 +3,6 @@ you-cannot-flatten-the-ammo-box-until = Нельзя сплющить короб
 # machine draft
 you-fold-flat = Вы складываете { CASE($a1, "acc") } плашмя.
 # machine draft
-there-left = Осталось: { $a1 } { $a2 } { $a3 }{ $a4 }.
+there-left = Осталось: { CASE($a3, "nom") } — { $a2 } шт.
 # machine draft
 use-in-hand-to-fold-it-into = Используйте в руке, чтобы сложить в лист железа.

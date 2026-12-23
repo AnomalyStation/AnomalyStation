@@ -29,7 +29,10 @@ you-begin-to-mend-the-incision-in = Вы начинаете прижигать �
 # BandaStation: code/modules/surgery/operations/operation_generic_basic.dm
 begins-to-mend-the-incision-in = { $a1 } начинает прижигать разрез на { CASE($a2, "gen") }.
 # machine draft
-you-are-being = Вас { $a1 }!
+you-are-being = Вас { $a1 ->
+        [pinched] сшивают
+       *[burned] прижигают
+    }!
 # BandaStation: code/modules/surgery/operations/operation_generic.dm
 pinched = сшивать
 # BandaStation: code/modules/clothing/clothing.dm

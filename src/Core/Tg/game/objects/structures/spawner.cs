@@ -139,7 +139,7 @@ public partial class obj_structure_spawner_nether : obj_structure_spawner
             {
                 mob_living_basic_blankbody newmob = Dm.@new<mob_living_basic_blankbody>(loc);
                 newmob.name = Dm.text("[]", living_mob);
-                newmob.desc = I18n.T(Tx.its_but_flesh_has_an_ashy_texture, living_mob, living_mob.p_their(), living_mob.p_their());
+                newmob.desc = I18n.Kept(Tx.its_but_flesh_has_an_ashy_texture, living_mob, living_mob.p_their(), living_mob.p_their());
                 visible_message(span_warning(I18n.T(Tx.reemerges_from_the_link, living_mob)));
                 qdel(living_mob);
             }

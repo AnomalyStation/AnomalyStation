@@ -13,8 +13,14 @@ namespace Anomaly.Core.Locale;
 /// a bundle of its own, made when one of its messages is first asked for.
 /// <para>
 /// A translation may use Fluent's selectors and these functions: <c>CASE($a1, "acc")</c>, the name in a grammatical
-/// form; <c>GENDER($a1)</c>, the gender of what is named, to select by; <c>CAPITALIZE(...)</c>. A number selects
-/// by the language's plural rules (<c>{ $a1 -> [one] ... }</c>).
+/// form; <c>GENDER($a1)</c>, the gender of what is named, to select by; <c>WORD($a1)</c>, a word of the game's English
+/// in the language; <c>CAPITALIZE(...)</c>. A number selects by the language's plural rules
+/// (<c>{ $a1 -> [one] ... }</c>).
+/// </para>
+/// <para>
+/// Code puts sentences together from small English words too ("he", "left arm", "slashes"). Such an argument is
+/// plain text, no different from what a player wrote, so it is shown as it is; only the three functions look it up
+/// among the word groups (<see cref="IsWords"/>), where the translation says that the argument is a word.
 /// </para>
 /// </summary>
 public sealed class FluentMessages
@@ -22,6 +28,7 @@ public sealed class FluentMessages
     private readonly string _folder;
     private readonly CultureInfo _culture;
     private readonly Func<string, (string Group, string Name)?> _nameEntry;
+    private readonly Func<string, (string Group, string Name)?> _wordEntry;
     private readonly Dictionary<string, FluentBundle> _groups = new(StringComparer.Ordinal);
 
     /// <summary>What went wrong while reading or rendering, each problem once: a file's syntax errors, a message's failures.</summary>
@@ -33,12 +40,20 @@ public sealed class FluentMessages
     /// Finds the entry of a name by its English text: its value is the name's plain form, its attributes
     /// (<c>.gen</c>, <c>.acc</c>...) the other forms and <c>.gender</c>. Null, or a null answer: the name is shown as it is.
     /// </param>
-    public FluentMessages(string folder, string code, Func<string, (string Group, string Name)?> nameEntry)
+    /// <param name="wordEntry">Finds the entry of a word (<see cref="IsWords"/>) by exactly its English text, as <paramref name="nameEntry"/> does a name's.</param>
+    public FluentMessages(string folder, string code, Func<string, (string Group, string Name)?> nameEntry, Func<string, (string Group, string Name)?> wordEntry = null)
     {
         _folder = folder;
         _culture = new NamedCulture(code);
         _nameEntry = nameEntry;
+        _wordEntry = wordEntry;
     }
+
+    /// <summary>
+    /// True for a group of words that code passes into sentences: pronouns, body zones, attack verbs, job titles. Their entries are
+    /// like a name's, and are found by a translation's functions only, never as the translation of a whole text.
+    /// </summary>
+    public static bool IsWords(string group) => group is "misc/pronouns" or "misc/zones" or "misc/verbs" or "misc/jobs";
 
     /// <summary>
     /// The message <paramref name="name"/> of <paramref name="group"/> with <paramref name="args"/> as <c>$a1</c>,
@@ -46,17 +61,20 @@ public sealed class FluentMessages
     /// </summary>
     public string Render(string group, string name, IReadOnlyList<LocaleArg> args)
     {
-        if (!Has(group, name)) return null;
+        return Has(group, name) ? Format(group, name, null, Values(args)) : null;
+    }
+
+    private Dictionary<string, IFluentType> Values(IReadOnlyList<LocaleArg> args)
+    {
         var values = new Dictionary<string, IFluentType>(args?.Count ?? 0);
         for (int i = 0; i < (args?.Count ?? 0); i++)
         {
             LocaleArg arg = args[i];
             values["a" + (i + 1).ToString(CultureInfo.InvariantCulture)] =
                 arg.Number is double number ? (FluentNumber)number
-                : arg.Raw && arg.Gender == null ? (FluentString)(arg.Text ?? "")
                 : new NameValue(arg, this);
         }
-        return Format(group, name, null, values);
+        return values;
     }
 
     /// <summary>True when the language has the message <paramref name="name"/> of <paramref name="group"/>.</summary>
@@ -94,7 +112,7 @@ public sealed class FluentMessages
     public FluentBundle Bundle(string ftl, string label)
     {
         var (bundle, errors) = LinguiniBuilder.Builder().CultureInfo(_culture).AddResource(ftl).SetUseIsolating(false)
-            .AddFunction("CASE", Case).AddFunction("GENDER", Gender).AddFunction("CAPITALIZE", Capitalize)
+            .AddFunction("CASE", Case).AddFunction("GENDER", Gender).AddFunction("WORD", Word).AddFunction("CAPITALIZE", Capitalize)
             .Build();
         if (errors is { Count: > 0 }) lock (Problems) Problems.Add(label + ": " + errors[0]);
         return bundle;
@@ -104,41 +122,64 @@ public sealed class FluentMessages
     {
         if (args.Count == 0) return (FluentString)"";
         string form = args.Count > 1 ? args[1].AsString() : "";
-        return (FluentString)(args[0] is NameValue name ? name.Form(form) : args[0].AsString());
+        return (FluentString)(args[0] is NameValue name ? name.Case(form) : args[0].AsString());
     }
 
     private static IFluentType Gender(IList<IFluentType> args, IDictionary<string, IFluentType> named)
         => (FluentString)(args.Count > 0 && args[0] is NameValue name ? name.Gender : "other");
 
+    private static IFluentType Word(IList<IFluentType> args, IDictionary<string, IFluentType> named)
+        => (FluentString)(args.Count == 0 ? "" : args[0] is NameValue name ? name.Word : args[0].AsString());
+
     private static IFluentType Capitalize(IList<IFluentType> args, IDictionary<string, IFluentType> named)
         => (FluentString)(args.Count > 0 ? LocaleData.Capitalize(args[0].AsString()) : "");
 
-    // A name as a Fluent value: shown bare it is the name's plain form in the language; the functions read its
+    // A text argument as a Fluent value. A name shown bare is its plain form in the language; the functions read its
     // forms and its gender. A name the language has no entry for is shown as it is, in every form, with the gender
-    // the game gave it.
-    private sealed class NameValue : IFluentType
+    // the game gave it. A raw text is shown bare as it is; the functions look it up as a word. For Linguini it is a
+    // string, the only text a selector compares with its variants: the English one, whatever is shown.
+    private sealed record NameValue : FluentString, IFluentType
     {
         private readonly LocaleArg _arg;
         private readonly FluentMessages _lang;
         private readonly (string Group, string Name)? _entry;
 
-        public NameValue(LocaleArg arg, FluentMessages lang)
+        public NameValue(LocaleArg arg, FluentMessages lang) : base((arg.English ?? arg.Text ?? "").AsSpan())
         {
             _arg = arg;
             _lang = lang;
             _entry = arg.Raw ? null : arg.Entry ?? lang._nameEntry?.Invoke(arg.Text ?? "");
         }
 
-        private string Read(string attribute) => _entry is var (group, name) ? _lang.Format(group, name, attribute, null) : null;
+        private string Read((string Group, string Name)? entry, string attribute)
+            => entry is var (group, name) ? _lang.Format(group, name, attribute, entry == _arg.Entry && _arg.EntryArgs != null ? _lang.Values(_arg.EntryArgs) : null) : null;
 
-        public string Gender => Read("gender") ?? _arg.Gender ?? "other";
+        // What the functions read: a name's own entry, else that of the word the English text is, else that of the
+        // text's own key. tg capitalizes words in code, so "He" is the word "he" with a capital.
+        private ((string Group, string Name)? Entry, bool Capital) Known()
+        {
+            string english = _arg.English ?? _arg.Text;
+            if (_entry != null || !(_arg.Raw || _arg.English != null) || string.IsNullOrEmpty(english)) return (_entry, false);
+            if (_lang._wordEntry?.Invoke(english) is { } word) return (word, false);
+            return char.IsUpper(english[0]) && _lang._wordEntry?.Invoke(char.ToLowerInvariant(english[0]) + english.Substring(1)) is { } lower
+                ? (lower, true) : (_arg.Entry, false);
+        }
+
+        private string Form(string attribute, bool orPlain)
+        {
+            var (entry, capital) = Known();
+            string text = Read(entry, attribute) ?? (orPlain ? Read(entry, null) : null);
+            return text == null ? AsString() : capital ? LocaleData.Capitalize(text) : text;
+        }
+
+        public string Gender => Read(Known().Entry, "gender") ?? _arg.Gender ?? "other";
+        public string Word => Form(null, false);
         // a form is named by its first three letters: "accusative" is .acc
-        public string Form(string form) => (form.Length < 3 ? null : Read(form.Substring(0, 3).ToLowerInvariant())) ?? AsString();
-        public string AsString() => Read(null) ?? _arg.Text ?? "";
-        public IFluentType Copy() => this;
-        public bool IsError() => false;
-        public bool Matches(IFluentType other, IScope scope) => other.AsString() == AsString();
-        public bool Equals(IFluentType other) => other is NameValue name && name.AsString() == AsString();
+        public string Case(string form) => Form(form.Length < 3 ? null : form.Substring(0, 3).ToLowerInvariant(), true);
+        public string AsString() => Read(_entry, null) ?? _arg.Text ?? "";
+        public new IFluentType Copy() => this;
+        // equal to a variant's plain string of the same text
+        protected override Type EqualityContract => typeof(FluentString);
     }
 
     // Linguini finds a language's plural rules by the culture's two-letter name. A culture that only answers the

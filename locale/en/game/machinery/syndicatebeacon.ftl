@@ -18,3 +18,5 @@ insufficient-charge-detected = Insufficient charge detected
 you-unbolt-from-the-floor = You unbolt \the { $a1 } from the floor.
 you-bolt-to-the-floor = You bolt \the { $a1 } to the floor.
 locked-in = Locked In.
+ominous-beacon = ominous beacon
+this-looks-very-suspicious = This looks very suspicious...

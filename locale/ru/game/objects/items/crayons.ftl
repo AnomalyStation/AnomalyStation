@@ -31,15 +31,39 @@ scribbles = Каракули
 # machine draft
 cant-use-there = там не использовать!
 # machine draft
-you-start-drawing-a-on = Вы начинаете рисовать { CASE($a1, "acc") } на { CASE($a2, "pre") }...
+you-start-drawing-a-on = Вы начинаете рисовать { $a1 ->
+        [rune] руну
+        [letter] букву
+        [number] цифру
+        [symbol] символ
+        [drawing] рисунок
+        [graffiti] граффити
+       *[other] знак препинания
+    } на { CASE($a2, "pre") }...
 # machine draft
 you-hear-spraying = Вы слышите распыление.
 # BandaStation: code/datums/storage/storage.dm
 no-room = нет места!
 # machine draft
-you-finish-drawing = Вы заканчиваете рисовать { CASE($a1, "acc") }.
+you-finish-drawing = Вы заканчиваете рисовать { $a1 ->
+        [rune] руну
+        [letter] букву
+        [number] цифру
+        [symbol] символ
+        [drawing] рисунок
+        [graffiti] граффити
+       *[other] знак препинания
+    }.
 # machine draft
-you-spray-a-on = Вы распыляете { CASE($a1, "acc") } на { CASE($a2, "acc") }
+you-spray-a-on = Вы распыляете { $a1 ->
+        [rune] руну
+        [letter] букву
+        [number] цифру
+        [symbol] символ
+        [drawing] рисунок
+        [graffiti] граффити
+       *[other] знак препинания
+    } на { CASE($a2, "acc") }
 # machine draft
 moved-too-far-away = вы отошли слишком далеко!
 # machine draft

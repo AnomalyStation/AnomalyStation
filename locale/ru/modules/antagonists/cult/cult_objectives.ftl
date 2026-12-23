@@ -1,5 +1,5 @@
 # machine draft
-sacrifice-the-via-invoking-an-offer-rune = Принесите в жертву цель: { $a1 } (должность: { $a2 }), проведя ритуал на руне подношения: цель должна лежать на ней, а вокруг — три послушника.
+sacrifice-the-via-invoking-an-offer-rune = Принесите в жертву цель: { $a1 } (должность: { WORD($a2) }), проведя ритуал на руне подношения: цель должна лежать на ней, а вокруг — три послушника.
 # machine draft
 the-veil-has-already-been-weakened-here = Завеса здесь уже ослаблена, переходите к последней цели.
 # machine draft

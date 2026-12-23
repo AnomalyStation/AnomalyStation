@@ -45,7 +45,7 @@ public partial class obj_item_clothing : obj_item
     // tg: code/modules/clothing/clothing.dm:2-6
     public obj_item_clothing()
     {
-        name = "clothing";
+        name = I18n.T(Tx.clothing);
         abstract_type = typeof(obj_item_clothing);
         resistance_flags = FLAMMABLE;
         max_integrity = 200;
@@ -333,11 +333,11 @@ public partial class obj_item_clothing : obj_item
 
         float sw__1 = Dm.num(zones_disabled);
         if (sw__1 == 1)
-            name = I18n.T(Tx.damaged, Dm.initial(this, (atom p) => p.name));
+            name = I18n.Kept(Tx.damaged, Dm.initial(this, (atom p) => p.name));
         else if (sw__1 == 2)
-            name = I18n.T(Tx.mangy, Dm.initial(this, (atom p) => p.name));
+            name = I18n.Kept(Tx.mangy, Dm.initial(this, (atom p) => p.name));
         else if (3 <= sw__1) // take better care of your shit, dude
-            name = I18n.T(Tx.tattered, Dm.initial(this, (atom p) => p.name));
+            name = I18n.Kept(Tx.tattered, Dm.initial(this, (atom p) => p.name));
 
         await update_clothes_damaged_state(CLOTHING_DAMAGED);
         update_appearance();
@@ -813,7 +813,7 @@ public partial class obj_item_clothing : obj_item
                 else
                     M.visible_message(span_danger(I18n.T(Tx.fall_apart_completely_shredded, this, p_s())), vision_distance: COMBAT_MESSAGE_RANGE);
             }
-            name = I18n.T(Tx.shredded, Dm.initial(this, (atom p) => p.name)); // change the name -after- the message, not before.
+            name = I18n.Kept(Tx.shredded, Dm.initial(this, (atom p) => p.name)); // change the name -after- the message, not before.
             update_appearance();
         }
         // SEND_SIGNAL(src, COMSIG_ATOM_DESTRUCTION, damage_flag) (rules 11.1 (e), a statement)

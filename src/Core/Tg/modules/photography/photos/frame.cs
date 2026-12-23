@@ -281,26 +281,26 @@ public partial class obj_structure_sign_picture_frame_portrait : obj_structure_s
         object sw__1 = rand(1, 4);
         if (Dm.eq(sw__1, 1)) // Deempisi
         {
-            name = Dm.text("\\improper Mr. Deempisi portrait");
+            name = I18n.T(Tx.mr_deempisi_portrait);
             icon_state = "frame-monkey";
-            desc = "Under the portrait a plaque reads: 'While the meat grinder may not have spared you, fear not. Not one part of you has gone to waste... You were delicious.'";
+            desc = I18n.T(Tx.under_the_portrait_a_plaque_reads_while);
         }
         else if (Dm.eq(sw__1, 2)) // A fruit
         {
-            name = "picture of a fruit";
+            name = I18n.T(Tx.picture_of_a_fruit);
             icon_state = "frame-fruit";
-            desc = "<i>Ceci n'est pas une orange.</i>";
+            desc = I18n.T(Tx.ceci_nest_pas_une_orange);
         }
         else if (Dm.eq(sw__1, 3)) // Rat
         {
-            name = Dm.text("\\improper Tom portrait");
-            desc = "Jerry the cat is still not amused.";
+            name = I18n.T(Tx.tom_portrait);
+            desc = I18n.T(Tx.jerry_the_cat_is_still_not_amused);
             icon_state = "frame-rat";
         }
         else if (Dm.eq(sw__1, 4)) // Ratvar
         {
-            name = "portrait of the imprisoned god";
-            desc = "Under the portrait a plaque reads: 'In loving memory of Ratvar, ancient powerful entity and rival of Nar'Sie, ultimately struck down by NT bluespace artillery at the hands of Outpost 17 crew. Rust in peace.'"; // common core lore.
+            name = I18n.T(Tx.portrait_of_the_imprisoned_god);
+            desc = I18n.T(Tx.under_the_portrait_a_plaque_reads_in); // common core lore.
             icon_state = "frame-ratvar";
         }
         portrait_name = name;
@@ -335,7 +335,7 @@ public partial class obj_structure_sign_picture_frame_portrait : obj_structure_s
     {
         object dot = base.update_desc(updates);
         if (framed != null)
-            desc = "Every time you look it makes you laugh.";
+            desc = I18n.T(Tx.every_time_you_look_it_makes_you);
         else
             desc = portrait_desc as string;
         return dot;

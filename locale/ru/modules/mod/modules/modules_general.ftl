@@ -40,7 +40,7 @@ dispensed = { CAPITALIZE(CASE($a1, "nom")) } выдан{ GENDER($a1) ->
 # machine draft
 lands-on-safely-but-barely-manages-to = { CAPITALIZE(CASE($a1, "nom")) } приземляется на { CASE($a2, "acc") } благополучно, но едва держится на ногах.
 # machine draft
-lands-on-safely-and-quite-stylishly-on = { CAPITALIZE(CASE($a1, "nom")) } приземляется на { CASE($a2, "acc") } в безопасности и очень стильно на { $a3 } ноги.
+lands-on-safely-and-quite-stylishly-on = { CAPITALIZE(CASE($a1, "nom")) } приземляется на { CASE($a2, "acc") } благополучно и весьма стильно — прямо на ноги.
 # machine draft
 protects-you-from-the-damage = { CAPITALIZE(CASE($a1, "nom")) } защищает вас от урона!
 # machine draft
@@ -60,16 +60,11 @@ remove-rod = Извлечь стержень
 # machine draft
 insert-rod = Вставить стержень
 # machine draft
-you-can-the-modsuit-gloves-to-open = Вы можете { $a1 } перчатки МОД-костюма, чтобы открыть интерфейс удочки, когда она закреплена и активирована.
+you-can-the-modsuit-gloves-to-open = После установки и включения { $a1 } по перчаткам МОД-костюма открывает интерфейс удочки.
 # machine draft
 right-click = правый клик
 # machine draft
-it-has-a-installed-to-remove-it = в нём установлен{ GENDER($a1) ->
-       *[male] {""}
-        [female] а
-        [neuter] о
-        [plural] ы
-    } { $a1 }. { CAPITALIZE(CASE($a2, "nom")) }, чтобы извлечь.
+it-has-a-installed-to-remove-it = установлено: { $a1 }. { $a2 }, чтобы извлечь.
 # machine draft
 right-click-2 = Правый клик
 # machine draft

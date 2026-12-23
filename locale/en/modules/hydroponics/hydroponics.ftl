@@ -61,3 +61,5 @@ cannot-be-planted-in = { $a1 } cannot be planted in { $a2 }!
 you-plant = You plant { $a1 }.
 use-ctrl-click-to-activate-autogrow-rmb = Use <b>Ctrl-Click</b> to activate autogrow. <b>RMB</b> to empty the tray's nutrients.
 the-status-display-reads-tray-efficiency = The status display reads: Tray efficiency at <b>{ $a1 }%</b>.
+hydroponics-tray = hydroponics tray
+a-basin-used-to-grow-plants-in = A basin used to grow plants in.

@@ -29,7 +29,7 @@ public partial class obj_item_paper_pamphlet_cybernetics : obj_item_paper_pamphl
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = Dm.text("A pamphlet encouraging the reader to implant themselves.[]", sample != null ? " Has an attached \"sample\"..." : "");
+        desc = I18n.Kept(Tx.a_pamphlet_encouraging_the_reader_to_imp, sample != null ? " Has an attached \"sample\"..." : "");
         return dot;
     }
 

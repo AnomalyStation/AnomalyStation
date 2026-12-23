@@ -9,7 +9,11 @@ you-put-in = Вы помещаете { CASE($a1, "acc") } в { CASE($a2, "acc") 
 # machine draft
 it-contains = Содержит { CASE($a1, "acc") }.
 # machine draft
-papers = бумаги { CASE($a1, "gen") }
+papers = { $a1 ->
+        [one] { $a1 } лист бумаги
+        [few] { $a1 } листа бумаги
+       *[many] { $a1 } листов бумаги
+    }
 # machine draft
 one-paper = один лист бумаги
 # machine draft

@@ -21,3 +21,89 @@ you-strengthen-improving-its-resistance = Вы укрепляете { CASE($a1, 
     } сопротивление атакам.
 # machine draft
 it-has-attachment-points-for-strapping-m = Есть крепления, на которые можно закрепить шкуру монстра для дополнительной защиты.
+# machine draft
+text = { $a1 ->
+        [empowered] { GENDER($a2) ->
+                [female] усиленная
+                [neuter] усиленное
+                [plural] усиленные
+               *[male] усиленный
+            }
+       *[reinforced] { GENDER($a2) ->
+                [female] укреплённая
+                [neuter] укреплённое
+                [plural] укреплённые
+               *[male] укреплённый
+            }
+    } { CASE($a2, "nom") }
+    .gen = { $a1 ->
+        [empowered] { GENDER($a2) ->
+                [female] усиленной
+                [neuter] усиленного
+                [plural] усиленных
+               *[male] усиленного
+            }
+       *[reinforced] { GENDER($a2) ->
+                [female] укреплённой
+                [neuter] укреплённого
+                [plural] укреплённых
+               *[male] укреплённого
+            }
+    } { CASE($a2, "gen") }
+    .dat = { $a1 ->
+        [empowered] { GENDER($a2) ->
+                [female] усиленной
+                [neuter] усиленному
+                [plural] усиленным
+               *[male] усиленному
+            }
+       *[reinforced] { GENDER($a2) ->
+                [female] укреплённой
+                [neuter] укреплённому
+                [plural] укреплённым
+               *[male] укреплённому
+            }
+    } { CASE($a2, "dat") }
+    .acc = { $a1 ->
+        [empowered] { GENDER($a2) ->
+                [female] усиленную
+                [neuter] усиленное
+                [plural] усиленные
+               *[male] усиленный
+            }
+       *[reinforced] { GENDER($a2) ->
+                [female] укреплённую
+                [neuter] укреплённое
+                [plural] укреплённые
+               *[male] укреплённый
+            }
+    } { CASE($a2, "acc") }
+    .ins = { $a1 ->
+        [empowered] { GENDER($a2) ->
+                [female] усиленной
+                [neuter] усиленным
+                [plural] усиленными
+               *[male] усиленным
+            }
+       *[reinforced] { GENDER($a2) ->
+                [female] укреплённой
+                [neuter] укреплённым
+                [plural] укреплёнными
+               *[male] укреплённым
+            }
+    } { CASE($a2, "ins") }
+    .pre = { $a1 ->
+        [empowered] { GENDER($a2) ->
+                [female] усиленной
+                [neuter] усиленном
+                [plural] усиленных
+               *[male] усиленном
+            }
+       *[reinforced] { GENDER($a2) ->
+                [female] укреплённой
+                [neuter] укреплённом
+                [plural] укреплённых
+               *[male] укреплённом
+            }
+    } { CASE($a2, "pre") }
+    .gender = { GENDER($a2) }

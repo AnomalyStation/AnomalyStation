@@ -54,3 +54,5 @@ fish-trait-injector = fish trait injector ({ $a1 })
 cannot-inject-traits-into-the-deceased = { $a1 } cannot inject traits into the deceased { $a2 }.
 you-cant-inject-the-trait-into-either = You can't inject the "{ $a1 }" trait into { $a2 }. { $a3 } either { $a4 } it or { $a5 } incompatible with it.
 you-inject-the-trait-into = You inject the "{ $a1 }" trait into { $a2 }.
+fish-trait-injector-2 = fish trait injector
+a-single-use-injector-containing-a-speci = A single-use injector containing a specific trait that can be used on any (living) fish compatible with it.

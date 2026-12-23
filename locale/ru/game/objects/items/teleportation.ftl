@@ -21,22 +21,7 @@ is-malfunctioning = { CAPITALIZE(CASE($a1, "nom")) } неисправен.
 # machine draft
 locked-in = Заперт.
 # machine draft
-is-creating-a-weak-portal-and-sticking = { CAPITALIZE(CASE($a1, "nom")) } создаёт слабый портал и просовывает в него { GENDER($a2) ->
-       *[male] его
-        [female] её
-        [neuter] его
-        [plural] их
-    } голову! Похоже, { GENDER($a3) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } пыта{ GENDER($a3) ->
-       *[male] ется
-        [female] ется
-        [neuter] ется
-        [plural] ются
-    } покончить с собой!
+is-creating-a-weak-portal-and-sticking = { CAPITALIZE(CASE($a1, "nom")) } создаёт слабый портал и просовывает в него голову! Похоже, это попытка покончить с собой!
 # machine draft
 the-portal-snaps-closed-taking-s-head = Портал захлопывается, забирая с собой голову { CASE($a1, "gen") }!
 # machine draft

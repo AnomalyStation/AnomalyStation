@@ -3,15 +3,15 @@ you-begin-removing-the-plate = Вы начинаете снимать пласт
 # machine draft
 it-looks-damaged-and-the-electrical-comp = Выглядит повреждённым, электрические компоненты оголены!
 # machine draft
-the-plate-can-be-repaired-using-a = Пластину можно починить с помощью { CASE($a1, "gen") }.
+the-plate-can-be-repaired-using-a = Пластину можно починить <b>листом титана</b>.
 # machine draft
 plate-replaced = плита заменена
 # machine draft
-it-is-secured-with-a-set-of = Закреплено набором { $a1 }. Чтобы снять плитку, используйте { CASE($a2, "acc") }
+it-is-secured-with-a-set-of = Держится на <b>винтах</b>. Чтобы снять плитку, используйте <b>отвёртку</b>.
 # machine draft
-you-can-to-remove-the-tile = Вы можете { $a1 }, чтобы убрать плитку.
+you-can-to-remove-the-tile = Плитку можно снять <b>ломом</b>.
 # machine draft
-it-can-be-re-secured-using-a = Это можно закрепить снова с помощью { CASE($a1, "gen") }
+it-can-be-re-secured-using-a = Можно снова закрепить <b>отвёрткой</b>.
 # machine draft
 begins-to-unscrew-the-tile = { CAPITALIZE(CASE($a1, "nom")) } начинает откручивать плитку...
 # machine draft
@@ -47,8 +47,14 @@ fairly-decent = вполне неплохо
 # machine draft
 mediocre = посредственный
 # machine draft
-those-could-work-as-a-throwing-weapon = Это может сгодиться как метательное оружие ({ $a1 }).
+those-could-work-as-a-throwing-weapon = Это может сгодиться как { $a1 ->
+        [superb] великолепное
+        [great] отличное
+        [good] хорошее
+        [mediocre] посредственное
+       *[other] вполне неплохое
+    } метательное оружие.
 # machine draft
-the-reinforcement-bolts-are-firmly-in-pl = Крепёжные болты { $a1 } и прочно держатся на месте. Чтобы снять пластину, используйте { $a2 }.
+the-reinforcement-bolts-are-firmly-in-pl = Крепёжные болты прочно <b>затянуты</b>. Чтобы снять пластину, используйте <b>гаечный ключ</b>.
 # machine draft
 you-wedge-into-the-tram-panels-gap = Вы вклиниваете { CASE($a1, "acc") } в зазор между панелью трама и рамой и начинаете поддевать...

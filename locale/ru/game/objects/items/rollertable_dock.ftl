@@ -1,5 +1,8 @@
 # machine draft
-the-dock-is = Док { $a1 }.
+the-dock-is = { $a1 ->
+        [loaded] Док занят.
+       *[empty] Док пуст.
+    }
 # machine draft
 loaded = заряжено
 # machine draft

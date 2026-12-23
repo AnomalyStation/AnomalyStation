@@ -1,11 +1,20 @@
 # machine draft
-what-so = Вот это { $a1 }! Так { $a2 }!
+what-so = Вот это шедевр! Как { $a2 ->
+        [trascended] возвышенно
+        [awe-inspiring] восхитительно
+        [bewitching] чарующе
+       *[impeccable] безупречно
+    }!
 # machine draft
-a-art-piece-easy-on-the-keen = { CAPITALIZE(CASE($a1, "nom")) } — { $a2 } предмет искусства, приятный для зоркого глаза.
+a-art-piece-easy-on-the-keen = { CAPITALIZE(WORD($a1)) } — { $a2 ->
+        [respectable] достойный
+        [commendable] похвальный
+       *[laudable] замечательный
+    } предмет искусства, приятный для зоркого глаза.
 # machine draft
 fair-to-middling-enough-to-be-called = { CAPITALIZE(CASE($a1, "nom")) } — так себе, достаточно, чтобы называться «арт-объектом».
 # machine draft
-wow-suck = Ого, { $a1 } отстой{ $a2 }.
+wow-suck = Ого, { WORD($a1) } — полный отстой.
 # machine draft
 stops-and-looks-intently-at = { CAPITALIZE(CASE($a1, "nom")) } останавливается и пристально смотрит на { CASE($a2, "acc") }.
 # machine draft
@@ -13,7 +22,7 @@ you-appraise = Вы оцениваете { CASE($a1, "acc") }... { $a2 }
 # machine draft
 you-start-appraising = Вы начинаете оценивать { CASE($a1, "acc") }...
 # machine draft
-what-so-2 = Какой { $a1 } { $a2 }. Так { $a3 }!
+what-so-2 = Вот это { $a1 }. И какой { $a3 }!
 # machine draft
 masterpiece = шедевр
 # machine draft

@@ -300,7 +300,7 @@ public partial class obj_item_dullahan_relay : obj_item
         detached_head.voice = headless.voice;
         detached_head.pitch = pitch;
         obj_item_organ_brain brain = Dm.locate<obj_item_organ_brain>(detached_head);
-        brain.name = Dm.text("[]'s brain", headless.name);
+        brain.name = I18n.Kept(Tx.s_brain, headless.name);
 
         detached_head.copy_appearance_from(headless, TRUE);
         Waiting.NoSleep(detached_head.update_icon_dropped());

@@ -416,8 +416,8 @@ public partial class turf_closed_mineral_gibtonite : turf_closed_mineral
         activated_overlay.pixel_x = 2;
         activated_overlay.pixel_y = 2;
         add_overlay(activated_overlay);
-        name = "gibtonite deposit";
-        desc = "An active gibtonite reserve. Run!";
+        name = I18n.T(Tx.gibtonite_deposit);
+        desc = I18n.T(Tx.an_active_gibtonite_reserve_run);
         stage = GIBTONITE_ACTIVE;
         visible_message(span_danger(I18n.T(Tx.theres_gibtonite_inside_its_going_to_exp)));
 
@@ -465,7 +465,7 @@ public partial class turf_closed_mineral_gibtonite : turf_closed_mineral
         cut_overlay(activated_overlay);
         activated_overlay.icon_state = "rock_Gibtonite_inactive";
         add_overlay(activated_overlay);
-        desc = "An inactive gibtonite reserve. The ore can be extracted.";
+        desc = I18n.T(Tx.an_inactive_gibtonite_reserve_the_ore_ca);
         stage = GIBTONITE_STABLE;
         if (det_time < 0)
             det_time = 0;

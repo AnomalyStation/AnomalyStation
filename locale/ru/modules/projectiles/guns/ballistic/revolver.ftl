@@ -9,11 +9,13 @@ how-long-will-you-pause-before-pulling = Как долго вы будете м�
 # machine draft
 do-you-feel-lucky = Чувствуете удачу?
 # machine draft
-youre-going-to-pause-second-before-pulli = Вы собираетесь сделать паузу в { $a1 } { $a1 ->
-        [one] секунду
-       *[few] секунды
-        [many] секунд
-    } перед спуском курка{ $a2 }.
+youre-going-to-pause-second-before-pulli = { $a1 ->
+        [0] Вы собираетесь сделать паузу в 0 секунд перед спуском курка... Удачи
+        [one] Вы собираетесь сделать паузу в { $a1 } секунду перед спуском курка.
+        [few] Вы собираетесь сделать паузу в { $a1 } секунды перед спуском курка.
+        [many] Вы собираетесь сделать паузу в { $a1 } секунд перед спуском курка.
+       *[other] Вы собираетесь сделать паузу в { $a1 } секунды перед спуском курка.
+    }
 # machine draft
 tries-to-fire-aimed-at-something-else = { CAPITALIZE(CASE($a1, "nom")) } пытается выстрелить из { CASE($a2, "gen") }, нацеленного на что-то другое, но лишь выглядит идиотом.
 # machine draft
@@ -23,9 +25,9 @@ what-a-horrible-night-to-have-a = Какая ужасная ночь... чтоб
 # machine draft
 you-need-to-be-holding-the-gun-2 = Чтобы стрелять, нужно держать оружие!
 # machine draft
-aims-at = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } на { $a3 } { $a4 }...
+aims-at = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } себе в { CASE($a4, "acc") }...
 # machine draft
-you-aim-at-your = Вы целитесь { CASE($a1, "ins") } в свой { CASE($a2, "acc") }...
+you-aim-at-your = Вы направляете { CASE($a1, "acc") } себе в { CASE($a2, "acc") }...
 # machine draft
 loses-nerve-and-puts-down = { CAPITALIZE(CASE($a1, "nom")) } теряет самообладание и опускает { CASE($a3, "acc") }.
 # machine draft
@@ -33,11 +35,11 @@ you-lose-your-nerve-and-put-down = Вы теряете самообладани�
 # machine draft
 you-hear-a-click = Вы слышите щелчок!
 # machine draft
-aims-at-as-it-goes-off = { $a1 }{ $a2 } целится { CASE($a3, "ins") } в { $a4 } { $a5 }, когда происходит выстрел!
+aims-at-as-it-goes-off = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a3, "acc") } себе в { CASE($a5, "acc") }, и тут происходит выстрел!
 # machine draft
-you-aim-at-your-as-it-goes = Вы{ $a1 } целитесь { CASE($a2, "ins") } в свой { CASE($a3, "acc") }, когда он срабатывает!{ $a4 }
+you-aim-at-your-as-it-goes = Вы направляете { CASE($a2, "acc") } себе в { CASE($a3, "acc") }, и тут происходит выстрел!
 # machine draft
-you-hear-a-grunt = Вы слышите кряхтение{ $a1 }!
+you-hear-a-grunt = Вы слышите кряхтение!
 # machine draft
 s-soul-is-captured-by = Душа { CASE($a1, "gen") } захвачена { CASE($a2, "ins") }!
 # machine draft
@@ -57,12 +59,15 @@ s-anti-combat-mechanism-prevents-you-fro = Антибоевой механизм
 # machine draft
 russian-roulette-is-stressful-enough-wit = Русская рулетка и без того достаточно нервное занятие, чтобы ещё сосредотачиваться на телекинезе!
 # machine draft
-points-at-pulls-the-trigger-and-nothing = { CAPITALIZE(CASE($a1, "nom")) }{ $a2 } направляет { CASE($a3, "acc") } на себя (цель: { $a5 }), спускает курок и... ничего не происходит!
+points-at-pulls-the-trigger-and-nothing = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a3, "acc") } себе в { CASE($a5, "acc") }, спускает курок и... ничего не происходит!
 # machine draft
-you-point-at-your-pull-the-trigger = Вы{ $a1 } направляете { CASE($a2, "acc") } на себя (цель: { $a3 }), спускаете курок и... ничего не происходит!
+you-point-at-your-pull-the-trigger = Вы направляете { CASE($a2, "acc") } себе в { CASE($a3, "acc") }, спускаете курок и... ничего не происходит!
 # machine draft
-of-those-are-live-rounds = Из них боевых патронов: { $a1 }.
+of-those-are-live-rounds = { $a1 ->
+        [None] Боевых патронов среди них нет.
+       *[other] Из них боевых патронов: { $a1 }.
+    }
 # machine draft
-it-can-be-spun-with = Барабан можно прокрутить с помощью { $a1 }.
+it-can-be-spun-with = Барабан можно прокрутить: <b>Альт-клик</b>.
 # machine draft
-you-can-change-length-of-your-pause = Длину паузы перед спуском курка можно изменить с помощью { $a1 }.
+you-can-change-length-of-your-pause = Длину паузы перед спуском курка можно изменить: <b>Alt + правый клик</b>.

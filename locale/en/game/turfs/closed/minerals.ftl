@@ -11,3 +11,6 @@ the-chain-reaction-stopped-the-gibtonite = The chain reaction stopped! The gibto
 only-a-more-advanced-species-could-break = Only a more advanced species could break a rock such as this one!
 the-rock-seems-to-be-too-strong = The rock seems to be too strong to destroy. Maybe I can break it once I become a master miner.
 digging = digging...
+gibtonite-deposit = gibtonite deposit
+an-active-gibtonite-reserve-run = An active gibtonite reserve. Run!
+an-inactive-gibtonite-reserve-the-ore-ca = An inactive gibtonite reserve. The ore can be extracted.

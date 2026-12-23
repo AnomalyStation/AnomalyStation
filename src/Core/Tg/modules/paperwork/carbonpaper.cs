@@ -59,7 +59,7 @@ public partial class obj_item_paper_carbon : obj_item_paper
         }
 
         obj_item_paper copy = this.copy(typeof(obj_item_paper_carbon_copy), loc.drop_location() as atom, FALSE) as obj_item_paper;
-        copy.name = I18n.T(Tx.copy, name);
+        copy.name = I18n.Kept(Tx.copy, name);
         to_chat(user, span_notice(I18n.T(Tx.you_tear_off_the_carbon_copy)));
         copied = TRUE;
         await update_icon_state();

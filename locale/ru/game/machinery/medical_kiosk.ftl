@@ -56,13 +56,13 @@ name-type-stage-cure = {"\u000A"}Имя: { $a1 }.{"\u000A"}Тип: { $a2 }.{"\u0
 # machine draft
 patient-is-currently-bleeding = {" "}Пациент истекает кровью!
 # machine draft
-patient-has-levels = {" "}У пациента { $a1 } уровень { $a2 }.
+patient-has-levels = {" "}Уровень вещества «{ $a2 }» у пациента: { $a1 }.
 # machine draft
 dangerously-low = ОПАСНО низкий
 # BandaStation: code/modules/clothing/clothing.dm
 low = низких
 # machine draft
-transfusion = { $a1 } переливание
+transfusion = переливание ({ $a1 })
 # machine draft
 a-large-meal = большая трапеза
 # machine draft
@@ -76,7 +76,7 @@ or = {" "}или{" "}
 # machine draft
 ignoring-treatment-may-lead-to-death = {" "}Игнорирование лечения может привести к смерти!
 # machine draft
-patient-has-type = {" "}У пациента { $a1 }, тип { $a2 }.
+patient-has-type = {" "}Группа крови пациента: { $a1 } ({ $a2 }).
 # machine draft
 patient-is-free-of-unique-brain-trauma = У пациента нет уникальных повреждений мозга.
 # machine draft

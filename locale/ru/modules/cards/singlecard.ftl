@@ -1,5 +1,5 @@
 # machine draft
-checks-card = { CAPITALIZE(CASE($a1, "nom")) } проверяет карту { CASE($a2, "gen") }.
+checks-card = { CAPITALIZE(CASE($a1, "nom")) } проверяет свою карту.
 # machine draft
 the-card-reads = На карте написано: { $a1 }.
 # machine draft
@@ -40,7 +40,17 @@ is-stacked-too-high = { CAPITALIZE(CASE($a1, "nom")) } сложен{ GENDER($a1)
 # machine draft
 deals-a-card = сдаёт карту
 # machine draft
-you-put-a-mark-in-the-corner = Вы ставите отметку { CASE($a1, "acc") } в углу { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }. Жульничество ради победы!
+you-put-a-mark-in-the-corner = Вы ставите { $a1 ->
+        [red] красную
+        [blue] синюю
+        [black] чёрную
+        [green] зелёную
+        [yellow] жёлтую
+        [orange] оранжевую
+        [purple] фиолетовую
+        [invisible] невидимую
+       *[other] цветную
+    } отметку в углу { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }. Жульничество ради победы!
 # machine draft
 flips-a-card = переворачивает карту
 # machine draft

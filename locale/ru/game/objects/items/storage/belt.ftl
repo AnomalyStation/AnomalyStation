@@ -21,11 +21,11 @@ you-cant-counterattack-yourself = Вы не можете контратаков�
 # machine draft
 they-are-too-unpredictable-to-counteratt = Они слишком непредсказуемы для контратаки!
 # machine draft
-widens-stance-hand-hovering-over = { CAPITALIZE(CASE($a1, "nom")) } расставляет ноги шире, { $a2 } рука зависает над { CASE($a3, "ins") }!
+widens-stance-hand-hovering-over = { CAPITALIZE(CASE($a1, "nom")) } расставляет ноги шире, рука зависает над { CASE($a4, "ins") }!
 # machine draft
 you-prepare-to-counterattack = Вы готовитесь к контратаке по { CASE($a1, "dat") }!
 # machine draft
-swiftly-draws-and-strikes-during-attack = { CAPITALIZE(CASE($a1, "nom")) } стремительно выхватывает { CASE($a2, "acc") } и бьёт { CASE($a3, "acc") } во время { $a4 } атаки!
+swiftly-draws-and-strikes-during-attack = { CAPITALIZE(CASE($a1, "nom")) } стремительно выхватывает { CASE($a2, "acc") } и бьёт { CASE($a3, "acc") } во время { WORD($a4) } атаки!
 # machine draft
 you-swiftly-draw-and-counter-attack = Вы быстро выхватываете { CASE($a1, "acc") } и контратакуете { CASE($a2, "acc") }!
 # machine draft
@@ -39,16 +39,11 @@ s-sheath-misfires-sending-their-blade-fl = Ножны { CASE($a1, "gen") } да�
 # machine draft
 your-sheath-misfires-sending-your-blade = Ваши ножны дают осечку, и клинок улетает прочь!
 # machine draft
-s-arm-is-mutilated-as-they-misfire = Рука { CASE($a1, "gen") } изувечена, пока { GENDER($a1) ->
-       *[male] он
-        [female] она
-        [neuter] оно
-        [plural] они
-    } даёт осечку { CASE($a2, "ins") } в ножнах!
+s-arm-is-mutilated-as-they-misfire = Руку { CASE($a1, "gen") } калечит из-за осечки клинка в ножнах!
 # machine draft
 your-arm-is-mutilated-as-you-fail = Вашу руку калечит, когда вы не можете безопасно выстрелить клинком!
 # machine draft
-s-arm-is-violently-torn-off-as = Руку { CASE($a1, "gen") } яростно отрывает, когда { $a2 } даёт осечку клинком в ножнах!
+s-arm-is-violently-torn-off-as = Руку { CASE($a1, "gen") } с силой отрывает из-за осечки клинка в ножнах!
 # machine draft
 your-arm-is-torn-off-as-you = Вашу руку отрывает, когда вы не можете безопасно выстрелить клинком!
 # machine draft
@@ -56,6 +51,6 @@ begins-belting-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } нач
 # machine draft
 a-set-of-snack-tical-webbing-worn = Комплект «снэк-тической» разгрузки, которую носят спортсмены VR-спортивного подразделения { $a1 }.
 # machine draft
-swiftly-draws-and-strikes-during-attack-2 = { CAPITALIZE(CASE($a1, "nom")) } стремительно выхватывает { CASE($a2, "acc") } и наносит удар по { CASE($a3, "dat") } во время атаки, так что рука отлетает прочь!
+swiftly-draws-and-strikes-during-attack-2 = { CAPITALIZE(CASE($a1, "nom")) } стремительно выхватывает { CASE($a2, "acc") } и бьёт { CASE($a3, "acc") } во время { WORD($a4) } атаки, так что { WORD($a5) } рука отлетает прочь!
 # machine draft
 you-feel-a-sharp-pain-as-your = Вы чувствуете резкую боль: сила удара калечит вашу руку!

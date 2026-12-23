@@ -118,7 +118,7 @@ public partial class datum_component_armor_plate : datum_component
         {
             if (Dm.truthy(upgrade_prefix) && !Dm.truthy(have_upgraded))
             {
-                target_for_upgrading.name = Dm.text("[] []", upgrade_prefix, target_for_upgrading.name);
+                target_for_upgrading.name = I18n.Kept(Tx.text, upgrade_prefix, target_for_upgrading.name);
                 have_upgraded = TRUE;
             }
             to_chat(user, span_info(I18n.T(Tx.you_strengthen_improving_its_resistance, target_for_upgrading)));

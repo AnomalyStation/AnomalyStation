@@ -46,3 +46,4 @@ in-this-mode-it-can-be-used = In this mode, it can be used to construct a custom
 the-currently-loaded-plans-are-for-a = The currently loaded plans are for a shuttle that no longer exists. It will default to shuttle construction mode.
 it-has-the-plans-for-currently-loaded = It has the plans for \the { $a1 } currently loaded, and can be used to expand { $a2 } or modify { $a3 } areas.
 this-is-the-master-blueprint-for-you-2 = This is the master blueprint for \the { $a1 }. You can copy it to a blank set of blueprints, or to another engineering cyborg with a shuttle database module installed.
+shuttle-blueprint-database = shuttle blueprint database ({ $a1 })

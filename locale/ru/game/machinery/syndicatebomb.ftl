@@ -17,7 +17,10 @@ you-wrench-the-bomb-from-the-floor = Вы отсоединяете бомбу о
 # machine draft
 the-bolts-are-locked-down = Болты заблокированы!
 # machine draft
-you-the-wire-panel = Вы { $a1 } панель проводов.
+you-the-wire-panel = Вы { $a1 ->
+         [open] открываете
+        *[close] закрываете
+    } панель проводов.
 # BandaStation: code/game/objects/items/storage/lockbox.dm
 open = открыть
 # BandaStation: code/modules/mob/living/carbon/human/human_stripping.dm
@@ -89,3 +92,23 @@ set-to = установлено на { CASE($a1, "acc") }
 found-triggered = Найдено: { $a1 }, сработало: { $a2 }.
 # machine draft
 alert-bomb-has-detonated-your-score-is = Внимание: бомба взорвалась. Ваш счёт теперь { $a1 } из { $a2 }. Сброс проводов...
+# machine draft
+syndicate-bomb = Бомба Синдиката
+    .gen = Бомбы Синдиката
+    .dat = Бомбе Синдиката
+    .acc = Бомбу Синдиката
+    .ins = Бомбой Синдиката
+    .pre = Бомбе Синдиката
+    .gender = female
+# machine draft
+a-large-and-menacing-device-can-be = Большое и грозное устройство. Можно прикрутить к полу гаечным ключом.
+# machine draft
+multi-dimensional-payload = многомерный заряд
+    .gen = многомерного заряда
+    .dat = многомерному заряду
+    .acc = многомерный заряд
+    .ins = многомерным зарядом
+    .pre = многомерном заряде
+    .gender = male
+# machine draft
+a-wicked-payload-meant-to-wildly-transmu = Зловещий заряд, созданный для буйной трансмутации местности на большой площади, - сила, которой не должен владеть простой смертный.

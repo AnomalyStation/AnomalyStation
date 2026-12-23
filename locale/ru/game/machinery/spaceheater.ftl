@@ -1,5 +1,11 @@
 # machine draft
-is-and-the-hatch-is = { CAPITALIZE(CASE($a1, "nom")) } { $a2 }, а люк { $a3 }.
+is-and-the-hatch-is = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+         [on] включён
+        *[off] выключен
+    }, а люк { $a3 ->
+         [open] открыт
+        *[closed] закрыт
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
@@ -13,13 +19,22 @@ the-charge-meter-reads = Индикатор заряда показывает { 
 # machine draft
 there-is-no-power-cell-installed = Элемент питания не установлен.
 # machine draft
-right-click-to-toggle = <b>Щёлкните правой кнопкой</b>, чтобы переключить { CASE($a1, "acc") }.
+right-click-to-toggle = <b>Щёлкните правой кнопкой</b>, чтобы { $a1 ->
+         [off] выключить
+        *[on] включить
+    }.
 # machine draft
 the-status-display-reads-heating-power-a = Дисплей состояния показывает:<br>Мощность нагрева: <b>{ $a1 } при эффективности { $a2 }%.</b><br>Целевая температура: <b>{ $a3 }°C { $a4 }°C - { $a5 }°C]</b>{"\u000A"}
 # machine draft
-s-the-hatch-on = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } люк { CASE($a3, "gen") }.
+s-the-hatch-on = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [open] открывает
+       *[close] закрывает
+    } люк { CASE($a3, "gen") }.
 # machine draft
-you-the-hatch-on = Вы { $a1 } люк { CASE($a2, "gen") }.
+you-the-hatch-on = Вы { $a1 ->
+        [open] открываете
+       *[close] закрываете
+    } люк { CASE($a2, "gen") }.
 # machine draft
 the-hatch-must-be-open-to-insert = Чтобы вставить элемент питания, люк должен быть открыт!
 # machine draft
@@ -35,7 +50,10 @@ no-charge = нет заряда!
 # machine draft
 not-operational = не работает!
 # machine draft
-turned = повёрнуто { $a1 }
+turned = { $a1 ->
+        [on] включено
+       *[off] выключено
+    }
 # machine draft
 reagent-conduction-power-j = Мощность проводимости реагентов: <b>{ $a1 }/J</b>
 # machine draft

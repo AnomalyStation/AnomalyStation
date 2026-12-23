@@ -427,7 +427,7 @@ public partial class obj_structure_mirror : obj_structure
         icon_state = "mirror_broke";
         playsound(this, SFX_SHATTER, 70, TRUE);
         if (Dm.eq(desc, Dm.initial(GetType(), (obj_structure_mirror m) => m.desc)))
-            desc = "Oh no, seven years of bad luck!";
+            desc = I18n.T(Tx.oh_no_seven_years_of_bad_luck);
         broken = TRUE;
         return dot;
     }

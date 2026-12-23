@@ -5,4 +5,6 @@ n-a = Н/Д
 # machine draft
 text = { $a1 }{ $a2 }
 # machine draft
-weakened = ослаблено{" "}
+weakened = ослабленный{" "}
+# machine draft
+text-2 = { $a1 }

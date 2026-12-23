@@ -17,3 +17,4 @@ you-hear-a-hollow-crackle = You hear a hollow crackle.
 you-hear-a-roar-as-the-crematorium = You hear a roar as the crematorium activates.
 thats-not-connected-to-anything = That's not connected to anything!
 stuffs-into = { $a1 } stuffs { $a2 } into { $a3 }.
+text = { $a1 } - ({ $a2 })

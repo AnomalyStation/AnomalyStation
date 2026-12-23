@@ -8,3 +8,5 @@ you-plant = Вы сажаете { CASE($a1, "acc") }.
 begins-throwing-seeds-on-the-ground = { CAPITALIZE(CASE($a1, "nom")) } начинает разбрасывать семена по земле...
 # machine draft
 you-plant-the-kudzu-you-monster = Вы сажаете кудзу. Вы чудовище.
+# machine draft
+swallows-the-pack-of-kudzu-seeds-it = { CAPITALIZE(CASE($a1, "nom")) } глотает пакет семян кудзу! Похоже на попытку самоубийства!

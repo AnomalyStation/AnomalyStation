@@ -28,3 +28,4 @@ cant-call = can't call!
 is-calling-you-left-click-this-to = { $a1 } ({ $a2 }) is calling you! Left-click this to accept the call. Right-click to deny it.
 call-denied = call denied!
 call-accepted = call accepted
+text = { $a1 }{ $a2 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_space_space;
 
 namespace Anomaly.Core.Tg;
 
@@ -134,7 +135,7 @@ public partial class turf_open_space : turf_open
     {
         icon = Dm.resource("icons/turf/space.dmi");
         icon_state = "space"; // MAP_SWITCH("space", "space_map"): the compile-time side (CBT defined, rules 1.7)
-        name = Dm.text("\\proper space");
+        name = I18n.T(Tx.space);
         overfloor_placed = FALSE;
         underfloor_accessibility = UNDERFLOOR_INTERACTABLE;
         turf_flags = NO_RUST;

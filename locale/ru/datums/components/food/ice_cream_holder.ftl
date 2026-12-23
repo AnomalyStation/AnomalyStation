@@ -1,7 +1,7 @@
 # machine draft
 text = { $a1 } { $a2 } { $a3 }
 # machine draft
-text-2 = { $a1 } { $a2 }
+text-2 = { WORD($a1) } { $a2 }
 # machine draft
 you-could-use-a-ice-cream-vat = вы можете использовать ванну для мороженого, чтобы наполнить его вкусным мороженым...
 # machine draft

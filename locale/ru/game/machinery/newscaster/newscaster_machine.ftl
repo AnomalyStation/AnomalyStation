@@ -37,11 +37,17 @@ interrupted-the-repair = ремонт прерван!
 # machine draft
 repaired = отремонтировано { $a1 }
 # machine draft
-you-start-securing = Вы начинаете { $a1 }закреплять { CASE($a2, "acc") }...
+you-start-securing = Вы начинаете { $a1 ->
+        [un] откреплять
+       *[other] закреплять
+    } { CASE($a2, "acc") }...
 # machine draft
 the-broken-remains-of-fall-on-the = Обломки { CASE($a1, "gen") } падают на землю.
 # machine draft
-you-secure = Вы { $a1 }закрепляете { CASE($a2, "acc") }.
+you-secure = Вы { $a1 ->
+        [un] открепляете
+       *[other] закрепляете
+    } { CASE($a2, "acc") }.
 # machine draft
 the-newscaster-controls-are-far-too-comp = Управление новостной станцией слишком сложно для вашего крошечного мозга!
 # machine draft

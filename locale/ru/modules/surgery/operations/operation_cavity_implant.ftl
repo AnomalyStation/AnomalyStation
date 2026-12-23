@@ -4,14 +4,14 @@ operate-on-chest-target-chest = операция на груди
 you-begin-to-open-cavity-wide = Вы начинаете широко раскрывать полость { CASE($a1, "gen") }...
 # machine draft
 begins-to-open-cavity-wide = { CAPITALIZE(CASE($a1, "nom")) } начинает широко раскрывать полость { CASE($a2, "gen") }.
-# BandaStation: code/modules/surgery/operations/operation_cavity_implant.dm
-you-can-feel-pressure-as-your-is = Вы чувствуете давление, когда ваша грудь широко расскрывается!
+# machine draft
+you-can-feel-pressure-as-your-is = Вы чувствуете давление: ваша { CASE($a1, "nom") } широко раскрывается!
 # machine draft
 you-begin-to-close-cavity = Вы начинаете закрывать полость { CASE($a1, "gen") }...
 # machine draft
 begins-to-close-cavity = { CAPITALIZE(CASE($a1, "nom")) } начинает закрывать полость { CASE($a2, "gen") }.
 # machine draft
-you-can-feel-pressure-as-your-is-2 = Вы чувствуете давление, пока ваш { CAPITALIZE(CASE($a1, "nom")) } закрывается!
+you-can-feel-pressure-as-your-is-2 = Вы чувствуете давление, пока ваша { CASE($a1, "nom") } закрывается!
 # machine draft
 you-begin-to-insert-into = Вы начинаете вставлять { CASE($a1, "acc") } в { CASE($a2, "acc") }...
 # machine draft

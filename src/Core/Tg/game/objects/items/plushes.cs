@@ -376,7 +376,7 @@ public partial class obj_item_toy_plush : obj_item_toy
         maternal_parent = Mama;
         paternal_parent = Dada;
         young = TRUE;
-        name = Dm.text("[] Jr", Mama); //Icelandic naming convention pending
+        name = I18n.Kept(Tx.jr, Mama); //Icelandic naming convention pending
         normal_desc = I18n.T(Tx.is_a_little_baby_of_and, this, maternal_parent, paternal_parent); //original desc won't be used so the child can have moods
         transform = Dm.mul(transform, 0.75f);
         update_desc();
@@ -727,10 +727,10 @@ public partial class obj_item_toy_plush_moth : obj_item_toy_plush
         user.visible_message(span_suicide(I18n.T(Tx.stares_deeply_into_the_eyes_of_and, user, this, user.p_them(), user.p_theyre())));
         suicide_count++;
         if (suicide_count < 3)
-            desc = I18n.T(Tx.a_plushie_depicting_an_unsettling_mothpe, suicide_count, suicide_count == 1 ? I18n.T(Tx.person) : I18n.T(Tx.people));
+            desc = I18n.Kept(Tx.a_plushie_depicting_an_unsettling_mothpe, suicide_count, suicide_count == 1 ? I18n.T(Tx.person) : I18n.T(Tx.people));
         else
         {
-            desc = I18n.T(Tx.a_plushie_depicting_a_creepy_mothperson, suicide_count);
+            desc = I18n.Kept(Tx.a_plushie_depicting_a_creepy_mothperson, suicide_count);
             divine = TRUE;
             resistance_flags = INDESTRUCTIBLE | FIRE_PROOF | ACID_PROOF | LAVA_PROOF;
         }
@@ -769,8 +769,8 @@ public partial class obj_item_toy_plush_monkey : obj_item_toy_plush
             await do_teleport(this, get_turf(this), 15, channel: TELEPORT_CHANNEL_BLUESPACE);
         else if (nana is obj_item_food_grown_banana_mime && !Dm.truthy(french))
         {
-            name = "peluche de singe";
-            desc = "L'étiquette indique: 'Oop eek! Je suis un chimpanzé!', avec 'Maintenant en TAILLE JUMBO!' sur l'autre face.";
+            name = I18n.T(Tx.peluche_de_singe);
+            desc = I18n.T(Tx.l_tiquette_indique_oop_eek_je_suis);
             french = TRUE;
         }
         // throw the peel at a random mob, or a random turf if there are none

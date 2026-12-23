@@ -123,3 +123,11 @@ looks-at-the-area-where-was = смотрит на место, где была п
 eats = { CAPITALIZE(CASE($a1, "nom")) } ест { CASE($a2, "acc") }!
 # BandaStation: code/datums/components/food/edible.dm
 you-eat = Вы едите { CASE($a1, "acc") }.
+# machine draft
+slice-of = ломтик { CASE($a1, "gen") }
+    .gen = ломтика { CASE($a1, "gen") }
+    .dat = ломтику { CASE($a1, "gen") }
+    .acc = ломтик { CASE($a1, "gen") }
+    .ins = ломтиком { CASE($a1, "gen") }
+    .pre = ломтике { CASE($a1, "gen") }
+    .gender = male

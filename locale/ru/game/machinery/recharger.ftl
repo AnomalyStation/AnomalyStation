@@ -25,7 +25,10 @@ your-gun-has-no-external-power-connector = Ваше оружие не имеет
 # BandaStation: code/game/machinery/recharger.dm
 remove-the-charging-item-first = Для начала вытащите заряжающийся предмет!
 # machine draft
-you = Вы { $a1 } { $a2 }.
+you = Вы { $a1 ->
+        [attached] прикручиваете
+       *[detached] откручиваете
+    } { CASE($a2, "acc") }.
 # machine draft
 has-finished-recharging = { CAPITALIZE(CASE($a1, "nom")) } завершает перезарядку!
 # machine draft

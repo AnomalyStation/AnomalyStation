@@ -23,3 +23,5 @@ connected-to = Connected to { $a1 }.
 disconnected-from = Disconnected from { $a1 }.
 remote-access-canceled-interface-locked = Remote access canceled. Interface locked.
 the-apc-does-not-respond-to-the = The APC does not respond to the command!
+area-power-controller = area power controller
+a-control-terminal-for-the-areas-electri = A control terminal for the area's electrical systems.

@@ -17,7 +17,7 @@ grabs-throat-struggling-for-breath = { CAPITALIZE(CASE($a1, "nom")) } хвата
 # machine draft
 you-suddenly-feel-like-you-cant-breathe = Вы вдруг чувствуете, что не можете дышать!
 # machine draft
-lungs-emit = лёгкие { CASE($a1, "gen") } издают { CASE($a2, "acc") }.
+lungs-emit = { CAPITALIZE(WORD($a1)) } лёгкие издают звук: { $a2 }.
 # machine draft
 your-lungs-hurt-madly = Ваши лёгкие безумно болят{ $a1 }!
 # machine draft
@@ -44,3 +44,21 @@ subjects-lungs-are-dilated-and-breathing = Лёгкие субъекта рас�
 subjects-lungs-are-completely-shut-subje = Лёгкие субъекта полностью сжаты. Субъект не может дышать и требует экстренной операции. При астме проведите шунтирование и введите ингаляцию альбутерола. Иначе замените лёгкие.
 # machine draft
 subjects-lungs-are-partially-shut-if-una = Лёгкие субъекта частично сжаты. Если дыхание невозможно, подключите баллон внутреннего дыхания высокого давления или замените лёгкие. При астме поможет ингаляционный альбутерол или шунтирование.
+# machine draft
+lungs = лёгкие
+    .gen = лёгких
+    .dat = лёгким
+    .acc = лёгкие
+    .ins = лёгкими
+    .pre = лёгких
+    .gender = plural
+# machine draft
+smoker-lungs = лёгкие курильщика
+    .gen = лёгких курильщика
+    .dat = лёгким курильщика
+    .acc = лёгкие курильщика
+    .ins = лёгкими курильщика
+    .pre = лёгких курильщика
+    .gender = plural
+# machine draft
+a-pair-of-lungs-that-look-sickly = Пара нездоровых на вид лёгких — результат долгого курения.

@@ -97,7 +97,7 @@ public partial class datum_job_chaplain : datum_job
                 break;
             case "servicianism":
             case "partying":
-                holy_bible.desc = "Happy, Full, Clean. Live it and give it.";
+                holy_bible.desc = I18n.T(Tx.happy_full_clean_live_it_and_give);
                 break;
             case "weeaboo":
             case "kawaii":

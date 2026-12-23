@@ -1,0 +1,60 @@
+using Anomaly.Core.DmShim;
+using Anomaly.Core.Tests.M4bAudio;
+using Anomaly.Core.Tg;
+using Xunit;
+using static Anomaly.Core.DmShim.Dm;
+using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.GlobalProcs;
+
+namespace Anomaly.Core.Tests.Locale;
+
+/// <summary>The words the game's helpers put into sentences: tg's English, read from <c>locale/en/misc</c>.</summary>
+public class WordHelperTests
+{
+    [Fact]
+    public void PronounsAndZonesAreTgsEnglish()
+    {
+        var r = new AudioRoom(12, 9, seed: 8811);
+        mob_living_carbon_human bob = r.Join(2, 2, "Bob");
+        r.In(() =>
+        {
+            string Of(datum who, object gender) => string.Join(" ", new[]
+            {
+                who.p_they(gender), who.p_They(gender), who.p_their(gender), who.p_Their(gender), who.p_theirs(gender), who.p_them(null, gender),
+                who.p_themselves(gender), who.p_theyre(gender), who.p_Theyre(gender), who.p_theyve(gender), who.p_Theyve(gender),
+                who.p_are(gender), who.p_were(gender), who.p_have(gender), who.p_do(gender), "-" + who.p_s(gender), "-" + who.p_es(gender),
+            });
+            const string it = "it It its Its its it itself it's It's it's It's is was has does -s -es";
+            var chair = Dm.@new<obj_structure_chair>(locate(6, 5, 1));
+            Assert.Equal("he He his His his him himself he's He's he's He's is was has does -s -es", Of(bob, MALE));
+            Assert.Equal("she She her Her hers her herself she's She's she's She's is was has does -s -es", Of(bob, FEMALE));
+            Assert.Equal("they They their Their theirs them themselves they're They're they've They've are were have do - -", Of(bob, PLURAL));
+            Assert.Equal(it, Of(bob, NEUTER));
+            // tg gives an object no p_theirs of its own
+            Assert.Equal("she She her Her its her herself she's She's she's She's is was has does -s -es", Of(chair, FEMALE));
+            Assert.Equal("they They their Their its them themselves they're They're they've They've are were have do - -", Of(chair, PLURAL));
+            Assert.Equal(it, Of(chair, NEUTER));
+            Assert.Equal(it, Of(new datum(), null));
+            Assert.Equal(("s", "es"), (plural_s("sheet"), plural_s("glass")));
+
+            foreach (var (zone, word) in new[]
+            {
+                (BODY_ZONE_CHEST, "chest"), (BODY_ZONE_HEAD, "head"), (BODY_ZONE_L_ARM, "left arm"), (BODY_ZONE_R_ARM, "right arm"),
+                (BODY_ZONE_L_LEG, "left leg"), (BODY_ZONE_R_LEG, "right leg"), (BODY_ZONE_PRECISE_L_HAND, "left hand"),
+                (BODY_ZONE_PRECISE_R_HAND, "right hand"), (BODY_ZONE_PRECISE_L_FOOT, "left foot"), (BODY_ZONE_PRECISE_R_FOOT, "right foot"),
+                (BODY_ZONE_PRECISE_GROIN, "groin"), (BODY_ZONE_PRECISE_EYES, "eyes"), (BODY_ZONE_PRECISE_MOUTH, "mouth"),
+            }) Assert.Equal(word, parse_zone(zone));
+            return 0;
+        });
+    }
+
+    /// <summary>What the code joins itself ("he's") and the zones it does not name have an entry of the same text.</summary>
+    [Fact]
+    public void TheJoinedPronounsAndTheOtherZonesHaveEntries()
+    {
+        string[] words = [.. TextKey.All([typeof(Anomaly.Core.Tg.Texts.misc_pronouns), typeof(Anomaly.Core.Tg.Texts.misc_zones)]).Values.Select(key => key.Text)];
+        Assert.Subset(new HashSet<string>(words), new HashSet<string> { "he's", "she's", "it's", "they're", "they've", "eyes", "mouth", "left arm stump" });
+        Assert.Equal(words.Length, words.Distinct().Count());
+    }
+}

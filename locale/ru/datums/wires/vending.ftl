@@ -1,12 +1,30 @@
 # machine draft
-the-orange-light-is = Оранжевый свет: { $a1 }.
+the-orange-light-is = Оранжевый индикатор { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
-the-red-light-is = Красный свет: { $a1 }.
+the-red-light-is = Красный индикатор { $a1 ->
+        [off] не горит
+       *[blinking] мигает
+    }.
 # machine draft
-the-green-light-is = Зелёный свет: { $a1 }.
+the-green-light-is = Зелёный индикатор { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
-a-light-is-on = Горит { $a1 } свет.
+a-light-is-on = Горит { $a1 ->
+        [purple] фиолетовый
+       *[yellow] жёлтый
+    } индикатор.
 # machine draft
-a-white-light-is = Белый свет: { $a1 }.
+a-white-light-is = Белый индикатор { $a1 ->
+        [on] горит
+       *[off] не горит
+    }.
 # machine draft
-the-speaker-light-is-the-language-is = Индикатор динамика: { $a1 }. Язык установлен на { CASE($a2, "acc") }.
+the-speaker-light-is-the-language-is = Индикатор динамика { $a1 ->
+        [on] горит
+       *[off] не горит
+    }. Выбран язык: { $a2 }.

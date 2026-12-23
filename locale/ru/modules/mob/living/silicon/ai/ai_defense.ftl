@@ -9,11 +9,20 @@ your-access-panel-lock-was-short-circuit = Замок вашей панели д
 # machine draft
 the-ais-bolt-motors-resist = болтовые моторы ИИ сопротивляются!
 # machine draft
-bolts = { CAPITALIZE(CASE($a1, "nom")) } болты...
+bolts = { $a1 ->
+        [tightening] затягиваем болты...
+       *[loosening] ослабляем болты...
+    }
 # machine draft
-bolts-being = болты { $a1 }...
+bolts-being = { $a1 ->
+        [tightened] болты затягивают...
+       *[loosened] болты ослабляют...
+    }
 # machine draft
-bolts-2 = болты { CASE($a1, "gen") }
+bolts-2 = { $a1 ->
+        [tightened] болты затянуты
+       *[loosened] болты ослаблены
+    }
 # machine draft
 bolt-it-down-first = сначала прикрутите к полу!
 # machine draft
@@ -29,13 +38,13 @@ the-access-panel-looks-damaged-you-try = Панель доступа выгля�
 # machine draft
 refuses-to-unlock-its-access-panel = { CAPITALIZE(CASE($a1, "nom")) } отказывается разблокировать панель доступа.
 # machine draft
-refuses-to-unlock-its-access-panel-so = { CAPITALIZE(CASE($a1, "nom")) } отказывается разблокировать панель доступа... но вы{ $a2 } всё равно открываете её!
+refuses-to-unlock-its-access-panel-so = { CAPITALIZE(CASE($a1, "nom")) } отказывается разблокировать панель доступа... но вы всё равно открываете её!
 # machine draft
 did-not-respond-to-your-request-to-2 = { CAPITALIZE(CASE($a1, "nom")) } не ответил{ GENDER($a1) ->
-       *[male] {""}
         [female] а
         [neuter] о
-        [plural] и
+        [plural] ы
+       *[male] {""}
     } на ваш запрос на разблокировку замка крышки панели доступа. Вы всё равно открываете её.
 # machine draft
 prying-open-access-panel = вскрываю панель доступа...

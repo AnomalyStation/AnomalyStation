@@ -71,8 +71,8 @@ public partial class obj_item_exodrone : obj_item
     // tg: code/modules/explorer_drone/exodrone.dm:22  (the type's var overrides: the hand-written location moves the var block to the hand)
     public obj_item_exodrone()
     {
-        name = "exploration drone";
-        desc = "A long range, semi-autonomous exploration drone.";
+        name = I18n.T(Tx.exploration_drone);
+        desc = I18n.T(Tx.a_long_range_semi_autonomous_exploration);
         icon = Dm.resource("icons/obj/exploration.dmi");
         icon_state = "drone";
         w_class = WEIGHT_CLASS_BULKY;
@@ -97,7 +97,7 @@ public partial class obj_item_exodrone : obj_item
             if (Dm.truthy(name_counter[name]))
             {
                 name_counter[name] = Dm.num(name_counter[name]) + 1;
-                name = Dm.text("[] \\Roman[]", name, name_counter[name]);
+                name = I18n.Kept(Tx.text, name, name_counter[name]);
             }
             else
                 name_counter[name] = 1;

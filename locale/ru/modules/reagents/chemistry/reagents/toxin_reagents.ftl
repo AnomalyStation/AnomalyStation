@@ -13,7 +13,7 @@ you-scratch-at-an-itch = Вы чешете зуд.
 # machine draft
 you-feel-horrendously-weak = Вы чувствуете ужасную слабость!
 # machine draft
-clutches-at-chest-as-if-heart-stopped = { CAPITALIZE(CASE($a1, "nom")) } хватается за грудь, будто { $a2 } сердце остановилось!
+clutches-at-chest-as-if-heart-stopped = { CAPITALIZE(CASE($a1, "nom")) } хватается за грудь, будто сердце остановилось!
 # machine draft
 you-feel-something-lumpy-come-up-as = Вы чувствуете что-то комковатое, когда вас рвёт.
 # machine draft

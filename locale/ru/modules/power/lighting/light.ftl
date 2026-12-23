@@ -1,5 +1,8 @@
 # machine draft
-it-is-turned = Состояние: { $a1 }.
+it-is-turned = Светильник { $a1 ->
+        [on] включён
+       *[off] выключен
+    }.
 # BandaStation: code/modules/food_and_drinks/machinery/stove_component.dm
 on = включить
 # BandaStation: code/datums/components/seclight_attachable.dm
@@ -58,7 +61,7 @@ you-cant-receive-charge-from-the = Вы не можете получить за�
 # machine draft
 you-telekinetically-remove-the-light = Вы телекинезом извлекаете лампу { $a1 }.
 # machine draft
-you-feel-your-burning-but-the-light = Вы чувствуете, как ваш { $a1 } горит, но свет начинает поддаваться...
+you-feel-your-burning-but-the-light = Вы чувствуете жжение в { CASE($a1, "pre") }, но лампочка начинает поддаваться...
 # machine draft
 you-manage-to-remove-the-light-shatterin = Вам удаётся снять лампу { CASE($a1, "acc") }, разбив { GENDER($a1) ->
        *[male] его
@@ -74,3 +77,13 @@ emergency-lights-for-this-fixture-have-b = Аварийное освещение
 disabled = выключено
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 enabled = включено
+# machine draft
+light-fixture = светильник
+    .gen = светильника
+    .dat = светильнику
+    .acc = светильник
+    .ins = светильником
+    .pre = светильнике
+    .gender = male
+# machine draft
+a-lighting-fixture = Осветительный прибор.

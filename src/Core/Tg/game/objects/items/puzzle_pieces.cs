@@ -479,8 +479,8 @@ public partial class obj_structure_puzzle_blockade : obj_structure
     // tg: code/game/objects/items/puzzle_pieces.dm:473 (the generated ctor, dropped with the hand-declared id)
     public obj_structure_puzzle_blockade()
     {
-        name = "shield gate";
-        desc = "A wall of solid light, likely defending something important. Virtually indestructible, must be a way around, or to disable it.";
+        name = I18n.T(Tx.shield_gate);
+        desc = I18n.T(Tx.a_wall_of_solid_light_likely_defending);
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "wave2";
         resistance_flags = 99;
@@ -564,8 +564,8 @@ public partial class obj_effect_puzzle_poddoor_open : obj_effect
     // tg: code/game/objects/items/puzzle_pieces.dm:528 (the generated ctor, dropped with the hand-declared id)
     public obj_effect_puzzle_poddoor_open()
     {
-        name = "puzzle-poddoor relay";
-        desc = "Activates pod doors if activated with a puzzle signal.";
+        name = I18n.T(Tx.puzzle_poddoor_relay);
+        desc = I18n.T(Tx.activates_pod_doors_if_activated_with_a);
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "";
         anchored = 1;
@@ -635,8 +635,8 @@ public partial class obj_effect_decal_puzzle_dots : obj_effect_decal
     // tg: code/game/objects/items/puzzle_pieces.dm:570 (the generated ctor, dropped with the hand-declared id)
     public obj_effect_decal_puzzle_dots()
     {
-        name = "dotted board";
-        desc = "A board filled with colored dots. What could this mean?";
+        name = I18n.T(Tx.dotted_board);
+        desc = I18n.T(Tx.a_board_filled_with_colored_dots_what);
         icon = Dm.resource("icons/obj/fluff/puzzle_small.dmi");
         icon_state = "puzzle_dots";
         layer = 2.08f;
@@ -706,7 +706,7 @@ public partial class obj_effect_decal_cleanable_crayon_puzzle : obj_effect_decal
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = "number";
+        name = I18n.T(Tx.number);
         if (Dm.truthy(puzzle_id))
             SSqueuelinks.add_to_queue(this, puzzle_id);
         return dot;
@@ -726,8 +726,8 @@ public partial class obj_effect_decal_cleanable_crayon_puzzle : obj_effect_decal
         icon_state = Dm.str(pick(pass_character));
         if (!Dm.truthy(text2num(icon_state)))
         {
-            name = "letter";
-            desc = "A letter vandalizing the station.";
+            name = I18n.T(Tx.letter);
+            desc = I18n.T(Tx.a_letter_vandalizing_the_station);
         }
     }
 }

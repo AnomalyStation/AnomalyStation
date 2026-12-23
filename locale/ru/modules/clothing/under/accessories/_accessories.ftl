@@ -7,7 +7,10 @@ too-many-accessories = слишком много аксессуаров!
 # machine draft
 falls-off-of = { CAPITALIZE(CASE($a1, "nom")) } падает с { CASE($a2, "gen") }!
 # machine draft
-wearing-suits = носит костюмы { CASE($a1, "gen") }
+wearing-suits = { $a1 ->
+        [below] носится под костюмом
+       *[above] носится поверх костюма
+    }
 # BandaStation: code/modules/mob/living/living.dm
 above = над
 # BandaStation: code/modules/mob/living/living.dm
@@ -17,4 +20,7 @@ it-can-be-attached-to-a-uniform = Это можно прикрепить к ун
 # machine draft
 it-can-be-worn-above-or-below = Его можно носить поверх или под костюмом. Щёлкните правой кнопкой для переключения.
 # machine draft
-wear-suit = Надеть костюм { CASE($a1, "gen") }
+wear-suit = { $a1 ->
+        [below] Носить под костюмом
+       *[above] Носить поверх костюма
+    }

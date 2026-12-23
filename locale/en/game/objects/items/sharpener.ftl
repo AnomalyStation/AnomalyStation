@@ -6,3 +6,7 @@ is-not-able-to-be-sharpened-right = { $a1 } is not able to be sharpened right no
 has-already-been-refined-before-it-canno = { $a1 } has already been refined before. It cannot be sharpened further!
 sharpens-with = { $a1 } sharpens { $a2 } with { $a3 }!
 you-sharpen-making-it-much-more-deadly = You sharpen { $a1 }, making it much more deadly than before.
+text = { $a1 } { $a2 }
+at-least-it-used-to = { $a1 } At least, it used to.
+worn-out = worn out { $a1 }
+text-2 = { $a1 }{ $a2 }

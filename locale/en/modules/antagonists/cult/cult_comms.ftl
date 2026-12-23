@@ -20,3 +20,5 @@ and-you-appear-elsewhere = ...And you appear elsewhere.
 a-pulse-of-blood-magic-surges-through = A pulse of blood magic surges through you as you shift { $a1 } through time and space.
 you-reach-through-the-veil-with-your = You reach through the veil with your mind's eye and seize { $a1 }! <b>Click anywhere nearby to teleport { $a2 }!</b>
 you-reach-through-the-veil-with-your-2 = You reach through the veil with your mind's eye and lift { $a1 }! <b>Click anywhere nearby to teleport it!</b>
+clear-the-blood-mark = Clear the Blood Mark
+remove-the-blood-mark-you-previously-set = Remove the Blood Mark you previously set.

@@ -56,3 +56,4 @@ you-get-the-feeling-this-might-explode = You get the feeling this might explode 
 given-the-state-of-the-gun-there = Given the state of the gun, there is a { $a1 }% chance it'll misfire.
 you-get-a-feeling-this-might-explode = You get a feeling this might explode if you fire it with the wrong ammunitions...
 given-the-state-of-the-gun-there-2 = Given the state of the gun, there is a { $a1 } chance it'll misfire.
+sawn-off = sawn-off { $a1 }

@@ -11,27 +11,33 @@ a-beaker-of-u-capacity-is-located = Внутри находится мензур
 # machine draft
 its-missing-a-beaker = Не хватает мензурки.
 # machine draft
-use-to-the-machine = Используйте { CASE($a1, "acc") }, чтобы { $a2 } машину.
+use-to-the-machine = Используйте { $a1 }, чтобы { $a2 ->
+        [Close] закрыть
+       *[Open] открыть
+    } машину.
 # machine draft
 alt-click = Альт-клик
 # machine draft
-use-to-turn-the-machine = Используйте { $a1 }, чтобы { $a2 } машину.
+use-to-turn-the-machine = Используйте { $a1 }, чтобы { $a2 ->
+        [Off] выключить
+       *[On] включить
+    } машину.
 # machine draft
 ctrl-click = Ctrl-клик
 # machine draft
-its-maintenance-panel-can-be-open = Панель техобслуживания можно открыть, { $a1 }.
+its-maintenance-panel-can-be-open = Техническую панель можно открыть <b>отвёрткой</b>.
 # BandaStation: code/modules/bitrunning/objects/byteforge.dm
 screwed = закрыта
 # machine draft
-can-be-apart = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } по частям.
+can-be-apart = { CAPITALIZE(CASE($a1, "acc")) } можно разобрать <b>ломом</b>.
 # BandaStation: code/modules/bitrunning/netpod/_netpod.dm
 pried = ломом
 # machine draft
-can-be-rotated-with-a = { CAPITALIZE(CASE($a1, "nom")) } можно повернуть с помощью { CASE($a2, "gen") }.
+can-be-rotated-with-a = { CAPITALIZE(CASE($a1, "acc")) } можно повернуть, используя { $a2 }.
 # machine draft
 wrench = гаечный ключ
 # machine draft
-can-be-open = { CAPITALIZE(CASE($a1, "nom")) } можно { $a2 } открыть.
+can-be-open = { CAPITALIZE(CASE($a1, "acc")) } можно открыть <b>ломом</b>.
 # machine draft
 beaker-present = мензурка на месте!
 # BandaStation: code/modules/food_and_drinks/machinery/icecream_vat.dm
@@ -55,9 +61,15 @@ successfully-broke-out-of = { CAPITALIZE(CASE($a1, "nom")) } успешно вы
 # machine draft
 you-successfully-break-out-of = Вы успешно вырываетесь из { CASE($a1, "gen") }!
 # machine draft
-turned = повёрнуто { $a1 }
+turned = { $a1 ->
+        [on] включено
+       *[off] выключено
+    }
 # machine draft
-door = дверь { $a1 }
+door = дверь { $a1 ->
+        [opened] открыта
+       *[closed] закрыта
+    }
 # machine draft
 starts-shoving-inside = { CAPITALIZE(CASE($a1, "nom")) } начинает заталкивать { CASE($a2, "acc") } внутрь { CASE($a3, "gen") }.
 # machine draft

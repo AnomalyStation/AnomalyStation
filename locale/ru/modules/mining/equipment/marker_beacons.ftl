@@ -3,7 +3,7 @@ you-need-more-space-to-place-a = Вам нужно больше места, чт
 # machine draft
 there-is-already-a-here = Здесь уже есть { $a1 }.
 # machine draft
-you-activate-and-anchor-in-place = Вы активируете и закрепляете { CASE($a1, "acc") } { CASE($a2, "acc") } на месте.
+you-activate-and-anchor-in-place = Вы активируете и закрепляете { CASE($a2, "acc") } на месте.
 # machine draft
 choose-a-color = Выберите цвет
 # machine draft

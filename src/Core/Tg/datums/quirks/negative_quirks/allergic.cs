@@ -65,7 +65,7 @@ public partial class datum_quirk_item_quirk_allergic : datum_quirk_item_quirk
         }
 
         allergy_string = jointext(allergy_chem_names, ", ");
-        name = I18n.T(Tx.extreme_allergies, allergy_string);
+        name = I18n.Kept(Tx.extreme_allergies, allergy_string);
         medical_record_text = I18n.T(Tx.patients_immune_system_responds_violentl, allergy_string);
         RegisterSignal(quirk_holder, COMSIG_MOB_REAGENT_TICK, nameof(block_metab));
         return DmTask.CompletedTask;

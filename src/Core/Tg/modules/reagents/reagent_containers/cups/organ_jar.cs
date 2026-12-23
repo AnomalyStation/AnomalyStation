@@ -75,8 +75,8 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar : obj_item
             return ITEM_INTERACT_BLOCKING;
         balloon_alert(user, Dm.text("inserted []", tool));
         held_organ = organ;
-        name = Dm.text("[] in a jar", tool.name);
-        desc = Dm.text("A jar with \\the [] inside it.", tool);
+        name = I18n.Kept(Tx.in_a_jar, tool.name);
+        desc = I18n.Kept(Tx.a_jar_with_inside_it, tool);
         check_organ_freeze();
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -179,8 +179,8 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar_brain_in_a
         held_organ = scarred_brain; // Put the brain inside the jar
         var holder = (datum_reagents)reagents;
         Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_toxin_formaldehyde), holder.maximum_volume)); // Fill the jar with formaldehyde
-        name = "brain in a jar"; // Set a custom name&description
-        desc = "A brain in a jar. You can see it twitching...";
+        name = I18n.T(Tx.brain_in_a_jar); // Set a custom name&description
+        desc = I18n.T(Tx.a_brain_in_a_jar_you_can);
         update_appearance();
         return dot;
     }

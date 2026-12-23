@@ -232,7 +232,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_scrubber :
         object dot = base.update_name(updates);
         if (Dm.truthy(override_naming))
             return dot;
-        name = Dm.text("\\proper [] [] []", get_area_name(this), name, id_tag);
+        name = I18n.Kept(Tx.text, get_area_name(this), name, id_tag);
         return dot;
     }
 

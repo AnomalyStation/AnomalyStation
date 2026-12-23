@@ -13,7 +13,10 @@ retracts = втягивает
 # machine draft
 extends = выдвигает
 # machine draft
-you-s-wheels = Вы { $a1 } колёса { CASE($a2, "gen") }.
+you-s-wheels = Вы { $a1 ->
+        [retract] втягиваете
+       *[extend] выдвигаете
+    } колёса { CASE($a2, "gen") }.
 # machine draft
 retract = втянуть
 # machine draft

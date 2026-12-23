@@ -1,11 +1,20 @@
 # machine draft
-s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") }!
-# BandaStation: code/modules/mob/living/carbon/alien/adult/adult_defense.dm
-s-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } вас!
+s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [slam] швыряет
+       *[other] бьёт
+    } { CASE($a3, "acc") }!
+# machine draft
+s-you = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
+        [slam] швыряет
+       *[other] бьёт
+    } вас!
 # BandaStation: code/datums/elements/high_fiver.dm
 you-hear-a-sickening-sound-of-flesh = Вы слышите противный звук удара плоти о плоть!
-# BandaStation: code/datums/martial/cqc.dm
-you = Вы { $a1 } { $a2 }!
+# machine draft
+you = Вы { $a1 ->
+        [slam] швыряете
+       *[other] бьёте
+    } { CASE($a2, "acc") }!
 # BandaStation: code/modules/mob/living/basic/basic_defense.dm
 punches = { CAPITALIZE(CASE($a1, "nom")) } бьет { CASE($a2, "acc") }!
 # BandaStation: code/modules/mob/living/carbon/alien/adult/adult_defense.dm

@@ -45,7 +45,7 @@ public partial class mob_living_basic_robot_customer : mob_living_basic
 
         icon = customer_info.base_icon;
         icon_state = customer_info.base_icon_state;
-        name = Dm.text("[]-bot", pick(customer_info.name_prefixes));
+        name = I18n.Kept(Tx.bot, pick(customer_info.name_prefixes));
         Waiting.NoSleep(add_atom_colour(rgb(rand(80, 255), rand(80, 255), rand(80, 255)), FIXED_COLOUR_PRIORITY));
         clothes_set = Dm.str(pick(customer_info.clothing_sets));
         update_appearance(UPDATE_ICON);

@@ -1,5 +1,5 @@
 # machine draft
-it-has-a-panel-that-could-be = У него есть панель { CASE($a1, "gen") }, с которой можно взаимодействовать...
+it-has-a-panel-that-could-be = Здесь есть панель ({ $a1 }), с которой можно взаимодействовать...
 # machine draft
 wire = провод
 # machine draft

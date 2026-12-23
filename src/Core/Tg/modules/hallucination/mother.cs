@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_mother;
 
 namespace Anomaly.Core.Tg;
 
@@ -128,7 +129,7 @@ public partial class obj_effect_client_image_holder_hallucination_your_mother : 
         {
             // getFlatIcon(...) is the 2D flattening of the look; the look itself is what the image takes here
             image_icon = image(Waiting.NoSleep(get_dynamic_human_appearance(typeof(datum_outfit_job_hop))));
-            name = "Head of Personnel";
+            name = I18n.T(Tx.head_of_personnel);
             return base.Initialize(mapload, __extra);
         }
 
