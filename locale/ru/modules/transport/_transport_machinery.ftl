@@ -14,3 +14,13 @@ it-doesnt-need-repairs = не нуждается в ремонте!
 repairing = ремонтируем...
 # BandaStation: code/modules/power/apc/apc_tool_act.dm
 repaired = отремонтирован
+# machine draft
+close-panel = Закрыть панель
+# machine draft
+deconstruct = Разобрать
+# machine draft
+open-panel = Открыть панель
+# machine draft
+repair-electronics = Починить электронику
+# machine draft
+repair-frame = Починить каркас

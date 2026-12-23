@@ -6,3 +6,4 @@ beeps-softly = beeps softly
 record-not-found = record not found!
 records-updated = records updated
 linked-to = linked to { $a1 }
+take-pictures = Take Pictures

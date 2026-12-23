@@ -35,7 +35,7 @@ public partial class mob_living_silicon : mob_living
         //Also includes the </a> for AI hrefs, for convenience.
         if (!HAS_TRAIT(this, TRAIT_CAN_GET_AI_TRACKING_MESSAGE))
             return "";
-        return Dm.text("[][]", Dm.truthy(radio_freq) ? " (" + Dm.str(speaker.GetJob()) + ")" : "", speaker.GetSource() != null ? "</a>" : "");
+        return Dm.text("[][]", Dm.truthy(radio_freq) ? " " + I18n.T(Tx.text, speaker.GetJob()) : "", speaker.GetSource() != null ? "</a>" : "");
     }
 }
 
@@ -230,7 +230,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 Dm.append(ref players, player_mob);
         }
 
-        minor_announce(capitalize(message), Dm.text("[] announces:", name), players: players, should_play_sound: Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.does_target_have_vox_off)));
+        minor_announce(I18n.Verbatim(Dm.str(capitalize(message))), I18n.T(Tx.announces, I18n.Verbatim(name)), players: players, should_play_sound: Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.does_target_have_vox_off)));
 
         foreach (object word in Dm.each(words))
             await play_vox_word(word, ai_turf, null);

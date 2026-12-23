@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_shuttle_catastrophe;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class datum_round_event_shuttle_catastrophe : datum_round_event
         {
             message += Dm.text("Your replacement shuttle will be the [] until further notice.", new_shuttle.name);
         }
-        priority_announce(message, Dm.text("[] Spacecraft Engineering", command_name()));
+        priority_announce(message, I18n.T(Tx.spacecraft_engineering, command_name()));
     }
 
     // tg: code/modules/events/shuttle_catastrophe.dm:40

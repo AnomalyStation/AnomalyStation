@@ -59,29 +59,29 @@ public partial class obj_machinery_chem_heater : obj_machinery
         {
             if (istype(held_item, typeof(obj_item_reagent_containers_dropper)) || istype(held_item, typeof(obj_item_reagent_containers_syringe)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Inject";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.inject);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             if (Dm.truthy(held_item.is_chem_container()))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Replace beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.replace_beaker);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
         else if (Dm.truthy(held_item.is_chem_container()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_beaker);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Open panel";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_panel);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -152,7 +152,7 @@ public partial class obj_machinery_chem_heater : obj_machinery
             return ITEM_INTERACT_BLOCKING;
 
         await ui_interact(user);
-        balloon_alert(user, "beaker added");
+        balloon_alert(user, I18n.T(Tx.beaker_added));
 
         return ITEM_INTERACT_SUCCESS;
     }

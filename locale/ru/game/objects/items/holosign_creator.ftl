@@ -14,3 +14,5 @@ turned-on-clearview = включена чёткая видимость
 you-clear-all-active-holograms-and-reset = Вы очищаете все активные голограммы и возвращаете проектор в нормальное состояние.
 # machine draft
 you-clear-all-active-holograms-and-overl = Вы очищаете все активные голограммы и перегружаете свой энергетический проектор!
+# machine draft
+clearview = Включить или выключить прозрачный обзор

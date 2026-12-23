@@ -24,3 +24,7 @@ for-left-in-stock = &bull; { $a1 } { $a2 } — { $a3 } { $a4 }; в наличи�
 out-of-stock = (НЕТ В НАЛИЧИИ)
 # machine draft
 for-left-in-stock-2 = &bull; { CASE($a1, "nom") } — { $a2 } { $a3 }; в наличии: { $a4 }
+# machine draft
+in-combat = идёт бой!
+# machine draft
+indisposed = нет настроения!

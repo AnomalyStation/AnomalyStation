@@ -4,3 +4,4 @@ meatsteak = { $a1 } meatsteak
 raw-cutlet = raw { $a1 } cutlet
 cutlet = { $a1 } cutlet
 text = { $a1 } { $a2 }
+cut = Cut

@@ -8,3 +8,5 @@ dish-swapped = блюдо заменено
 dish-added = блюдо добавлено
 # machine draft
 dish-removed = блюдо убрано
+# machine draft
+add-petri-dish = Добавить чашку Петри

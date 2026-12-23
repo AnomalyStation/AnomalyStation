@@ -63,3 +63,11 @@ assumes-the-lung-punch-stance = { CAPITALIZE(CASE($a1, "nom")) } принима�
 your-next-attack-will-be-a-lung = <b><i>Ваша следующая атака будет Ударом в лёгкие.</i></b>
 # machine draft
 place-your-cursor-over-a-move-at = Наведите курсор на приём в верхней части экрана, чтобы узнать, что он делает.
+# machine draft
+cleared = сброшено
+# machine draft
+neck-chop = рубящий удар по шее
+# machine draft
+low-sweep = низкая подсечка
+# machine draft
+lung-punch = удар в лёгкие

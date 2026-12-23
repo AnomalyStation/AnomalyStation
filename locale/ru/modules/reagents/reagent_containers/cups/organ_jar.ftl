@@ -32,3 +32,9 @@ brain-in-a-jar = мозг в банке
     .gender = male
 # machine draft
 a-brain-in-a-jar-you-can = Мозг в банке. Видно, как он подёргивается...
+# machine draft
+inserted = вставлено { $a1 }
+# BandaStation: code/game/objects/items/devices/vaporizer.dm
+removed = батарея извлечена
+# machine draft
+the-jar-already-contains = в банке уже есть { CASE($a1, "nom") }

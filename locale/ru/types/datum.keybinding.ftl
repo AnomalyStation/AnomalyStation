@@ -31,12 +31,12 @@ datum-keybinding-admin-invisimin = включить невидимость ад�
     .pre = включить невидимость админа
     .gender = neuter
 # machine draft
-datum-keybinding-admin-readmin = Реадмин
-    .gen = Реадмина
-    .dat = Реадмину
-    .acc = Реадмин
-    .ins = Реадмином
-    .pre = Реадмине
+datum-keybinding-admin-readmin = реадмин
+    .gen = реадмина
+    .dat = реадмину
+    .acc = реадмин
+    .ins = реадмином
+    .pre = реадмине
     .gender = male
 # BandaStation
 datum-keybinding-client-communication-me = Me

@@ -10,3 +10,11 @@ is-staring-sadly-at-cant-keep-living = { CAPITALIZE(CASE($a1, "nom")) } грус
 flashes-a-message-across-its-screen-new = На экране { CASE($a1, "gen") } вспыхивает сообщение: доступны для загрузки новые личности!
 # machine draft
 is-requesting-a-pai-companion-use-the = { CAPITALIZE(CASE($a1, "nom")) } ищет компаньона-пИИ! Нажмите кнопку пИИ, чтобы предложить свою кандидатуру.
+# machine draft
+download-interrupted = загрузка прервана
+# machine draft
+unavailable-nt-blacklisted = недоступно: чёрный список NT
+# machine draft
+request-sent-too-recently = запрос отправлен слишком недавно
+# machine draft
+pai-assistance-requested = запрошена помощь пИИ

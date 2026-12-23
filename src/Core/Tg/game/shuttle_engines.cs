@@ -93,13 +93,13 @@ public partial class obj_machinery_power_shuttle_engine : obj_machinery_power
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER) && Dm.eq(engine_state, ENGINE_WRENCHED))
-            context[SCREENTIP_CONTEXT_LMB] = "Weld to Floor";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.weld_to_floor);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER) && Dm.eq(engine_state, ENGINE_WELDED))
-            context[SCREENTIP_CONTEXT_LMB] = "Unweld from Floor";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unweld_from_floor);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH) && Dm.eq(engine_state, ENGINE_UNWRENCHED))
-            context[SCREENTIP_CONTEXT_LMB] = "Wrench to Floor";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.wrench_to_floor);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH) && Dm.eq(engine_state, ENGINE_WRENCHED))
-            context[SCREENTIP_CONTEXT_LMB] = "Unwrench from Floor";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unwrench_from_floor);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

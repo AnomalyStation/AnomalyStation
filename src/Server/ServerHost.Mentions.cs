@@ -20,6 +20,11 @@ public static class ChatMentionMarks
 
     public static bool IsOoc(string html) => OocLine.IsMatch(html);
 
+    private static readonly Regex Mention = new(@"<span class='mention'>(.*?)</span>", RegexOptions.CultureInvariant);
+
+    /// <summary>The text as it was before <see cref="Mark"/> marked the mentions in it; the same string when it has none.</summary>
+    public static string Unmark(string html) => html.Contains("<span class='mention'>") ? Mention.Replace(html, "@$1") : html;
+
     /// <summary>The line with each "@name" from <paramref name="from"/> on, for the longest of the HTML-encoded <paramref name="names"/> that stands there whole, as the name alone, in a "mention" span unless <paramref name="plain"/>.</summary>
     public static string Mark(string html, int from, IReadOnlyCollection<string> names, bool plain = false)
     {

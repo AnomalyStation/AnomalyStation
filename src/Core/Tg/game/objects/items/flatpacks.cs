@@ -163,7 +163,7 @@ public partial class obj_structure_flatpack_cart : obj_structure
 
         if (held_item is obj_item_flatpack)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Load pack";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.load_pack);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -233,5 +233,5 @@ public sealed partial class TgState
 {
     internal DmList obj_item_flatpack__Initialize__tool_behaviors = Dm.list(
         Dm.kv(TOOL_MULTITOOL, Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, "Deploy"))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.deploy)))));
 }

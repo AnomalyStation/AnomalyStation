@@ -175,19 +175,19 @@ public partial class obj_structure_fermenting_barrel : obj_structure
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? "Close" : "Open";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? I18n.T(Tx.close) : I18n.T(Tx.open);
 
             if (Dm.truthy(open) && Dm.truthy(length(contents)))
-                context[SCREENTIP_CONTEXT_RMB] = "Empty";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.empty_2);
 
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unanchor" : "Anchor";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unanchor) : I18n.T(Tx.anchor);
 
         else if (Dm.truthy(open) && (istype(held_item, typeof(obj_item_food_grown)) || istype(held_item, typeof(obj_item_storage_bag_plants))))
-            context[SCREENTIP_CONTEXT_LMB] = "Add to barrel";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_to_barrel);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

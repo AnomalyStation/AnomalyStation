@@ -18,3 +18,6 @@ fantastic-champions-of-safety = Fantastic! Champions of safety.<br/>
 lets-do-better-tomorrow = Let's do better tomorrow.<br/>
 good-work-nanotrasens-finest = Good work! Nanotrasen's finest!<br/>
 incredible-youre-probably-reading-this-f = Incredible! You're probably reading this from medbay.<br/>
+repair-display = repair display
+change-to-delam-mode = change to delam mode
+change-to-tram-mode = change to tram mode

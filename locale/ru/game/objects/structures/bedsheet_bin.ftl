@@ -57,3 +57,11 @@ you-take-out-of = Вы вынимаете { CASE($a1, "acc") } из { CASE($a2, 
 falls-out-of = { CAPITALIZE(CASE($a1, "nom")) } выпадает из { CASE($a2, "gen") }!
 # machine draft
 you-telekinetically-remove-from = Вы телекинетически снимаете { CASE($a1, "acc") } с { CASE($a2, "gen") }.
+# machine draft
+disassemble = Разобрать
+# machine draft
+take-bedsheet = Взять простыню
+# machine draft
+put-in = Положить
+# machine draft
+hide-item-in = Спрятать предмет

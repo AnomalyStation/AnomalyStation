@@ -34,17 +34,17 @@ public partial class obj_structure_plaque : obj_structure
         object sw__1 = held_item?.tool_behaviour;
         if (Dm.eq(sw__1, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(sw__1, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Unfasten";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unfasten);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_pen_fountain)) && !Dm.truthy(engraved))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Engrave";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.engrave);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

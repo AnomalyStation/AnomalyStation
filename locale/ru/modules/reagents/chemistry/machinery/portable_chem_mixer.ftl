@@ -19,3 +19,7 @@ a-beaker-can-be-inserted-to-dispense = Мензурку можно встави�
 a-beaker-of-u-capacity-is-inserted = Вставлена мензурка ёмкостью { $a1 }u.
 # machine draft
 it-can-be-ejected-with = Извлечь: <b>Альт-клик</b>.
+# machine draft
+lock-it-first = сначала заприте!
+# machine draft
+lock-first-to-use-alt-eject = для быстрого извлечения сначала заприте!

@@ -108,6 +108,6 @@ public sealed partial class TgState
 
     // tg: code/game/objects/structures/gym/punching_bag.dm:28  /obj/structure/punching_bag/Initialize's var/static/list/tool_behaviors
     internal DmList obj_structure_punching_bag__Initialize__tool_behaviors = Dm.list(
-        Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, "Deconstruct"))),
-        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, "Anchor"))));
+        Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.deconstruct)))),
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.anchor)))));
 }

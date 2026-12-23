@@ -183,28 +183,28 @@ public partial class obj_machinery_cryo_cell : obj_machinery
     // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:166
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn []", Dm.truthy(on) ? "off" : "on");
-        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.text("[] door", Dm.truthy(state_open) ? "Close" : "Open");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.turn, Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.door_2, Dm.truthy(state_open) ? "Close" : "Open");
         if (held_item == null)
             return CONTEXTUAL_SCREENTIP_SET;
 
         if (QDELETED(beaker) && istype(held_item, typeof(obj_item_reagent_containers_cup)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_beaker);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
             if (!Dm.truthy(state_open) && !Dm.truthy(panel_open) && !Dm.truthy(is_operational))
-                context[SCREENTIP_CONTEXT_LMB] = "Pry Open";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pry_open);
             else if (Dm.truthy(panel_open))
-                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]", Dm.truthy(panel_open) ? "Rotate" : "");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.rotate) : "";
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

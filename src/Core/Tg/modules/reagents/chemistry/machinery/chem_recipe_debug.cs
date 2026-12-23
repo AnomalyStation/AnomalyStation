@@ -121,13 +121,13 @@ public partial class obj_machinery_chem_recipe_debug : obj_machinery
         {
             if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Replace container";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.replace_container);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
         else if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert container";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_container);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

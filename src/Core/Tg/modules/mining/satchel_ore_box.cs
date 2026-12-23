@@ -53,17 +53,17 @@ public partial class obj_structure_ore_box : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (istype(held_item, typeof(obj_item_stack_ore)) || istype(held_item, typeof(obj_item_boulder)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert Item";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_item);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (held_item.atom_storage != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Transfer Contents";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.transfer_contents);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

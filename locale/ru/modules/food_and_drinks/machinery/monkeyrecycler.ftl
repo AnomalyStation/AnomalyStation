@@ -9,4 +9,6 @@ the-machines-display-flashes-that-it-has = На дисплее машины ми
 # BandaStation: code/modules/food_and_drinks/machinery/monkeyrecycler.dm
 the-machine-needs-at-least-1-monkey = Чтобы изготовить кубик обезьяны, машине требуется материал стоимостью не менее 1 обезьяны. В настоящее время у нее есть { $a1 }.
 # machine draft
-the-status-display-reads-producing-cubes = На дисплее статуса написано: производится <b>{ $a1 }</b> кубиков за каждую помещённую обезьяну.
+the-status-display-reads-producing-cubes = На дисплее состояния написано: производится <b>{ $a1 }</b> кубиков за каждую помещённую обезьяну.
+# BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
+saved-to-multitool-buffer = сохранён в буффер мультитула

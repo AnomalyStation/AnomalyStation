@@ -207,3 +207,40 @@ s-locker = шкафчик ({ WORD($a1) })
 it-has-been-id-locked-to = { $a1 } Привязан к ID-карте: { $a2 }.
 # machine draft
 it-has-been-access-locked-to-s = { $a1 } Доступ только по должности: { WORD($a2) }.
+# machine draft
+lock-broken-open = замок взломан
+# machine draft
+access-panel-2 = { $a1 ->
+    [Unlock] Отпереть панель доступа
+   *[Lock] Запереть панель доступа
+ }
+# machine draft
+anchor = Закрепить
+# machine draft
+close = Закрыть
+# machine draft
+deconstruct = Разобрать
+# machine draft
+install-electronics = Установить электронику
+# machine draft
+lock-2 = Запереть
+# machine draft
+open = Открыть
+# machine draft
+remove-electronics = Вынуть электронику
+# machine draft
+unanchor = Открепить
+# machine draft
+unlock-2 = Отпереть
+# machine draft
+unweld = Разварить
+# machine draft
+weld = Заварить
+# machine draft
+install-reader = Установить считыватель
+# machine draft
+remove-reader = Снять считыватель
+# machine draft
+rename = Переименовать
+# machine draft
+change-access = Изменить доступ

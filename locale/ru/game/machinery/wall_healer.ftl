@@ -141,3 +141,17 @@ you-put-s-hand-in-but-it = Вы суёте руку { CASE($a1, "gen") } в { CA
 you-try-to-retrieve-some-gauze-but-3 = Вы пытаетесь достать марлю, но она застревает в окне выдачи.
 # machine draft
 several-instruments-and-syringes-work-on = Несколько инструментов и шприцев трудятся над участком: { WORD($a1) }. Вам становится немного лучше.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+restock = Пополнить
+# machine draft
+heal-self = Вылечить себя
+# machine draft
+get-gauze = Взять марлю

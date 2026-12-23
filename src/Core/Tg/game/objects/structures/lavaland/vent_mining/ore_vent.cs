@@ -160,7 +160,7 @@ public partial class obj_structure_ore_vent : obj_structure
     {
         if (Dm.truthy(is_type_in_list(held_item, scanning_equipment)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Scan vent";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_vent);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;

@@ -15,20 +15,20 @@ obj-item-clothing-shoes-bhop = прыжковые ботинки
     .pre = прыжковых ботинках
     .gender = plural
 # machine draft
-obj-item-clothing-shoes-bhop-rocket = Ракетные ботинки
-    .gen = Ракетных ботинок
-    .dat = Ракетным ботинкам
-    .acc = Ракетные ботинки
-    .ins = Ракетными ботинками
-    .pre = Ракетных ботинках
+obj-item-clothing-shoes-bhop-rocket = ракетные ботинки
+    .gen = ракетных ботинок
+    .dat = ракетным ботинкам
+    .acc = ракетные ботинки
+    .ins = ракетными ботинками
+    .pre = ракетных ботинках
     .gender = plural
 # machine draft
-obj-item-clothing-shoes-bhop-rocket-jet = Реактивные ботинки
-    .gen = Реактивных ботинок
-    .dat = Реактивным ботинкам
-    .acc = Реактивные ботинки
-    .ins = Реактивными ботинками
-    .pre = Реактивных ботинках
+obj-item-clothing-shoes-bhop-rocket-jet = реактивные ботинки
+    .gen = реактивных ботинок
+    .dat = реактивным ботинкам
+    .acc = реактивные ботинки
+    .ins = реактивными ботинками
+    .pre = реактивных ботинках
     .gender = plural
 # machine draft
 obj-item-clothing-shoes-bronze = бронзовые ботинки
@@ -174,12 +174,12 @@ obj-item-clothing-shoes-cowboy-fancy = ботинки «Билтон Рэнгл�
     .pre = ботинках «Билтон Рэнглер»
     .gender = plural
 # machine draft
-obj-item-clothing-shoes-cowboy-lizard = Сапоги из кожи ящерицы
-    .gen = Сапог из кожи ящерицы
-    .dat = Сапогам из кожи ящерицы
-    .acc = Сапоги из кожи ящерицы
-    .ins = Сапогами из кожи ящерицы
-    .pre = Сапогах из кожи ящерицы
+obj-item-clothing-shoes-cowboy-lizard = сапоги из кожи ящерицы
+    .gen = сапог из кожи ящерицы
+    .dat = сапогам из кожи ящерицы
+    .acc = сапоги из кожи ящерицы
+    .ins = сапогами из кожи ящерицы
+    .pre = сапогах из кожи ящерицы
     .gender = plural
 # machine draft
 obj-item-clothing-shoes-cowboy-lizard-masterwork = сапоги из кожи ящера «Обнимает-Стопы»

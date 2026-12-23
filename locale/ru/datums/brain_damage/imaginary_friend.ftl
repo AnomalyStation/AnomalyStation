@@ -30,3 +30,5 @@ text = { $a1 }?
 you-cannot-send-custom-emotes-banned = Вы не можете отправлять свои эмоции (бан).
 # machine draft
 you-have-managed-to-hold-on-as = Вам удалось уцелеть в виде плода воображения нового носителя!
+# machine draft
+text-2 = { $a1 } { $a2 }

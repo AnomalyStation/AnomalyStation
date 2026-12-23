@@ -36,3 +36,4 @@ you-turn-off = You turn off \the { $a1 }.
 turned-on = { $a1 } turned \the { $a2 } on.
 you-turn-on = You turn on \the { $a1 }.
 is-suddenly-occupying-the-same-space-as = \The { $a1 } is suddenly occupying the same space as \the { $a2 }!
+access-controller-shorted = access controller shorted

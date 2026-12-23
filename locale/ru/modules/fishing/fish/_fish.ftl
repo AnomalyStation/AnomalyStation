@@ -140,3 +140,15 @@ dances-around = { CAPITALIZE(CASE($a1, "nom")) } пляшет вокруг!
 you-pet-as-you-hold = Вы гладите { CASE($a1, "acc") }, держа { CASE($a2, "acc") }.
 # machine draft
 starts-rapidly-slapping-self-with-it-loo = { CAPITALIZE(CASE($a1, "nom")) } начинает яростно шлёпать себя { CASE($a3, "ins") }! Похоже на попытку самоубийства!
+# machine draft
+check-pulse = Проверить пульс
+# machine draft
+cut = Разрезать
+# machine draft
+feed = Накормить
+# machine draft
+pet = Погладить
+# machine draft
+scan = Сканировать
+# machine draft
+release = Выпустить

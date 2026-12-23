@@ -38,7 +38,7 @@ public partial class obj_structure_hoop : obj_structure
     // tg: code/modules/basketball/hoop.dm:33
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = "Reset score";
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.reset_score);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

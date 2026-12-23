@@ -237,7 +237,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
     {
         object dot = await base.mouse_drop_dragged(over, user, src_location, over_location, @params);
         if (!Dm.truthy(await start_perching(over)))
-            balloon_alert(user, "not a perching spot!");
+            balloon_alert(user, I18n.T(Tx.not_a_perching_spot));
         return dot;
     }
 
@@ -280,7 +280,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
     {
         if (HAS_TRAIT(this, TRAIT_PARROT_PERCHED))
         {
-            balloon_alert(this, "already perched!");
+            balloon_alert(this, I18n.T(Tx.already_perched));
             return FALSE;
         }
 
@@ -311,7 +311,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
     {
         if (LAZYLEN(target.buckled_mobs) >= Dm.num(target.max_buckled_mobs))
         {
-            balloon_alert(this, "can't perch on them!");
+            balloon_alert(this, I18n.T(Tx.cant_perch_on_them));
             return FALSE;
         }
 
@@ -371,7 +371,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
     {
         if (Dm.num(item_to_pick_up.w_class) > WEIGHT_CLASS_SMALL)
         {
-            balloon_alert(this, "too big to pick up!");
+            balloon_alert(this, I18n.T(Tx.too_big_to_pick_up));
             return FALSE;
         }
 
@@ -406,7 +406,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
     {
         if (get_active_held_item() != null)
         {
-            balloon_alert(this, "already holding something!");
+            balloon_alert(this, I18n.T(Tx.already_holding_something));
             return FALSE;
         }
 
@@ -483,7 +483,7 @@ public partial class mob_living_basic_parrot : mob_living_basic
         gently ??= TRUE;
         if (Dm.num(get_num_held_items()) == 0)
         {
-            balloon_alert(this, "nothing to drop!");
+            balloon_alert(this, I18n.T(Tx.nothing_to_drop));
             return;
         }
 
@@ -492,13 +492,13 @@ public partial class mob_living_basic_parrot : mob_living_basic
 
         if (!Dm.truthy(gently) && get_active_held_item() is obj_item_grenade bomb)
         {
-            balloon_alert(this, "bombs away!"); // you'll likely die too so we can get away with the `!` here
+            balloon_alert(this, I18n.T(Tx.bombs_away)); // you'll likely die too so we can get away with the `!` here
             await bomb.forceMove(drop_location() as atom);
             await bomb.detonate();
             return;
         }
 
-        balloon_alert(this, "dropped item");
+        balloon_alert(this, I18n.T(Tx.dropped_item));
         await drop_all_held_items();
     }
 

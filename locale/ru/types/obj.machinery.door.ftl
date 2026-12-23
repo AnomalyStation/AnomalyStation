@@ -503,12 +503,12 @@ obj-machinery-door-password-voice-sfc = Дверь хранилища с гол�
     .pre = Двери хранилища с голосовой активацией
     .gender = female
 # machine draft
-obj-machinery-door-poddoor = Взрывозащитная дверь
-    .gen = Взрывозащитной двери
-    .dat = Взрывозащитной двери
-    .acc = Взрывозащитную дверь
-    .ins = Взрывозащитной дверью
-    .pre = Взрывозащитной двери
+obj-machinery-door-poddoor = взрывозащитная дверь
+    .gen = взрывозащитной двери
+    .dat = взрывозащитной двери
+    .acc = взрывозащитную дверь
+    .ins = взрывозащитной дверью
+    .pre = взрывозащитной двери
     .gender = female
 # machine draft
 obj-machinery-door-poddoor-atmos_test_room_mainvent_1 = вентиляция испытательной камеры 1
@@ -607,12 +607,12 @@ obj-machinery-door-poddoor-massdriver_trash = Дверь пускового от
     .pre = Двери пускового отсека утилизации
     .gender = female
 # machine draft
-obj-machinery-door-poddoor-shutters = Ставни
-    .gen = Ставен
-    .dat = Ставням
-    .acc = Ставни
-    .ins = Ставнями
-    .pre = Ставнях
+obj-machinery-door-poddoor-shutters = ставни
+    .gen = ставен
+    .dat = ставням
+    .acc = ставни
+    .ins = ставнями
+    .pre = ставнях
     .gender = plural
 # machine draft
 obj-machinery-door-poddoor-shutters-indestructible = усиленные ставни

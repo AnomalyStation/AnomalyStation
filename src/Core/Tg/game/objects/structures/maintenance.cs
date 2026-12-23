@@ -362,12 +362,12 @@ public partial class obj_structure_steam_vent : obj_structure
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(vent_active) ? "Close valve" : "Open valve";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(vent_active) ? I18n.T(Tx.close_valve) : I18n.T(Tx.open_valve);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

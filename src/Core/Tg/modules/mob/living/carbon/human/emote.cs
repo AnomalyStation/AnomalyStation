@@ -117,12 +117,11 @@ public partial class datum_emote_living_carbon_human_wag : datum_emote_living_ca
     // tg: code/modules/mob/living/carbon/human/emote.dm:194
     public override object select_message_type(mob user = null, object msg = null, object intentional = null)
     {
-        object dot = base.select_message_type(user, msg, intentional);
+        // tg joins the message ("wags") or "stops wagging" with the rest; each is a sentence of its own here, for the languages
         obj_item_organ_tail oranges_accessory = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL) as obj_item_organ_tail;
-        if (Dm.truthy(Dm.bitand(oranges_accessory.wag_flags, WAG_WAGGING)))
-            dot = I18n.T(Tx.stops_wagging);
-        dot = Dm.add(dot, I18n.T(Tx.tail, user.p_their()));
-        return dot;
+        return Dm.truthy(Dm.bitand(oranges_accessory.wag_flags, WAG_WAGGING))
+            ? I18n.T(Tx.stops_wagging_tail, user.p_their())
+            : I18n.T(Tx.wags_tail, user.p_their());
     }
 
     // tg: code/modules/mob/living/carbon/human/emote.dm:201
@@ -156,8 +155,8 @@ public partial class datum_emote_living_carbon_human_wing : datum_emote_living_c
     public override object select_message_type(mob user = null, object msg = null, object intentional = null)
     {
         var wings = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS) as obj_item_organ_wings;
-        string emote_verb = Dm.truthy(wings.wings_open) ? I18n.T(Tx.closes) : I18n.T(Tx.opens);
-        return $"{emote_verb} {message}";
+        // tg puts the verb before the message ("their wings."); each is a sentence of its own here, for the languages
+        return Dm.truthy(wings.wings_open) ? I18n.T(Tx.closes_wings, user.p_their()) : I18n.T(Tx.opens_wings, user.p_their());
     }
 
     // tg: code/modules/mob/living/carbon/human/emote.dm:227

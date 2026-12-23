@@ -330,7 +330,7 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
     public override object emag_effects(object user = null)
     {
         medical_mode_flags = Dm.bitand(medical_mode_flags, Dm.bitnot(MEDBOT_DECLARE_CRIT));
-        balloon_alert(user as mob, "reagent synthesis circuits shorted");
+        balloon_alert(user as mob, I18n.T(Tx.reagent_synthesis_circuits_shorted));
         audible_message(span_danger(Dm.text("[] buzzes oddly!", this)));
         flick_overlay_view(mutable_appearance(icon, Dm.text("[]_spark", base_icon_state)), 1 * SECONDS);
         playsound(this, SFX_SPARKS, 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);

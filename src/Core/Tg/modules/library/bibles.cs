@@ -105,7 +105,7 @@ public partial class obj_item_book_bible : obj_item_book
     public override object get_attack_self_context(mob_living user = null)
     {
         if (Dm.truthy(can_set_bible_skin(user)))
-            return "Select bible skin";
+            return I18n.T(Tx.select_bible_skin);
         return null;
     }
 
@@ -437,7 +437,7 @@ public partial class obj_item_book_bible_syndicate : obj_item_book_bible
         Waiting.NoSleep(AddComponent(typeof(datum_component_effect_remover),
             Dm.named("success_feedback", "You disrupt the magic of %THEEFFECT with %THEWEAPON."),
             Dm.named("success_forcesay", "BEGONE FOUL MAGIKS!!"),
-            Dm.named("tip_text", "Clear rune"),
+            Dm.named("tip_text", I18n.T(Tx.clear_rune)),
             Dm.named("effects_we_clear", Dm.list(typeof(obj_effect_rune), typeof(obj_effect_heretic_rune), typeof(obj_effect_cosmic_rune)))));
         return dot;
     }
@@ -471,7 +471,7 @@ public partial class obj_item_book_bible_syndicate : obj_item_book_bible
     public override object get_attack_self_context(mob_living user = null)
     {
         if (Dm.truthy(uses))
-            return "Read";
+            return I18n.T(Tx.read);
         return null;
     }
 

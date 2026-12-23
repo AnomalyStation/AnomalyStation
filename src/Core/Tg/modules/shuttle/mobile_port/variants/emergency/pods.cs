@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_emergency_pods;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class obj_machinery_computer_shuttle_pod : obj_machinery_computer
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         locked = FALSE;
-        balloon_alert(user, "alert level checking disabled");
+        balloon_alert(user, I18n.T(Tx.alert_level_checking_disabled));
         icon_screen = "emagged_general";
         update_appearance();
         return TRUE;

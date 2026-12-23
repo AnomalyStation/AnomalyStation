@@ -22,3 +22,4 @@ open = open
 the-dial-will-not-turn-as-the = The dial will not turn, as the mechanism is destroyed!
 text = { $a1 }!
 the-sounds-from-are-too-fast-and = The sounds from { $a1 } are too fast and blend together.
+reset-lock = Reset lock

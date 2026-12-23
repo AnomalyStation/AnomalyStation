@@ -13,6 +13,8 @@ public struct LocaleArg
     public string Gender;
     /// <summary>True for text that is shown as it is and never looked up: what a player wrote, or text already translated.</summary>
     public bool Raw;
+    /// <summary>True for a player's own text (with <see cref="Raw"/>): the word functions do not look it up either.</summary>
+    public bool Verbatim;
     /// <summary>The entry of the name in the language, when it is known; null: it is found by <see cref="Text"/>. For raw text, the entry that made it, whose forms CASE and GENDER read.</summary>
     public (string Group, string Name)? Entry;
     /// <summary>The values <see cref="Entry"/> was rendered with, when it takes any: its forms take them too.</summary>

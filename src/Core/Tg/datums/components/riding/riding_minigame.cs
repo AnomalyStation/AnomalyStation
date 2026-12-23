@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_riding_riding_minigame;
 
 namespace Anomaly.Core.Tg;
 
@@ -282,7 +283,7 @@ public partial class datum_riding_minigame : datum
             living_host.spin(spintime: 2 * SECONDS, speed: 1);
             Waiting.NoSleep(living_rider.Knockdown(4 * SECONDS));
             Waiting.NoSleep(living_host.unbuckle_mob(living_rider));
-            living_host.balloon_alert(living_rider, "knocks you down!");
+            living_host.balloon_alert(living_rider, I18n.T(Tx.knocks_you_down));
         }
         qdel(this);
     }
@@ -298,7 +299,7 @@ public partial class datum_riding_minigame : datum
             return;
         }
         Waiting.NoSleep(living_host.befriend(living_rider));
-        living_host.balloon_alert(living_rider, "calms down...");
+        living_host.balloon_alert(living_rider, I18n.T(Tx.calms_down));
         qdel(this);
     }
 

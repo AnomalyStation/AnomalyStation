@@ -17,3 +17,4 @@ unable-to-continue-production-missing-ma = Unable to continue production, missin
 busy-printing = busy printing!
 dropping = dropping { $a1 }
 drop-direction-reset = drop direction reset
+reset-drop = Reset Drop

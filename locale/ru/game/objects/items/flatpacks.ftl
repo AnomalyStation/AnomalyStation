@@ -20,3 +20,7 @@ deploys = { CAPITALIZE(CASE($a1, "nom")) } развёртывается!
 from-bottom-to-top-this-cart-contains = Снизу вверх эта тележка содержит:
 # machine draft
 full = полно!
+# machine draft
+load-pack = Загрузить упаковку
+# machine draft
+deploy = Развернуть

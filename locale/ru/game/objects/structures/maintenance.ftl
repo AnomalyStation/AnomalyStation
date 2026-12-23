@@ -53,3 +53,9 @@ vent-on = вент включён
 vent-off = вент выключен
 # machine draft
 must-be-off = должно быть выключено!
+# machine draft
+close-valve = Закрыть клапан
+# machine draft
+deconstruct = Разобрать
+# machine draft
+open-valve = Открыть клапан

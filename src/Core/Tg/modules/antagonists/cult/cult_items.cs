@@ -313,7 +313,7 @@ public partial class obj_item_shuttle_curse : obj_item
                 curse_message = "Something has gone horrendously wrong...";
 
             curse_message += " The shuttle will be delayed by three minutes.";
-            priority_announce(Dm.text("[]", curse_message), "System Failure", Dm.resource("sound/announcer/notice/notice1.ogg"));
+            priority_announce(Dm.text("[]", curse_message), I18n.T(Tx.system_failure), Dm.resource("sound/announcer/notice/notice1.ogg"));
             if (MAX_SHUTTLE_CURSES - totalcurses <= 0)
                 to_chat(user, span_danger(span_big(I18n.T(Tx.you_sense_that_the_emergency_escape_shut))));
             else if (MAX_SHUTTLE_CURSES - totalcurses == 1)

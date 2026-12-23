@@ -60,3 +60,7 @@ text = { $a1 }.
 you-remove-the-straw-and-put-it = Вы вынимаете соломинку и кладёте её сбоку от крутого баллона
 # machine draft
 you-insert-the-straw-readying-it-for = Вы вставляете соломинку, подготавливая её к использованию
+# machine draft
+empty = Опустошить
+# machine draft
+engage-nozzle = Включить насадку

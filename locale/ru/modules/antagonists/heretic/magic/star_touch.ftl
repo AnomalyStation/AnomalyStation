@@ -6,3 +6,5 @@ effortlessly-snaps-fingers-near-igniting = { CAPITALIZE(CASE($a1, "nom")) } не
 no-linked-star-gazer = нет связанного Звездочёта!
 # machine draft
 your-cosmic-tether-to-has-been-broken = Ваша космическая связь с { CASE($a1, "ins") } разорвана!
+# machine draft
+clear-rune = Стереть руну

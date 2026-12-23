@@ -44,7 +44,7 @@ public partial class obj_machinery_plumbing_disposer : obj_machinery_plumbing
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Set transfer rate";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.set_transfer_rate);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

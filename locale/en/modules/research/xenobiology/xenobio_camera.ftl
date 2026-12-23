@@ -29,3 +29,6 @@ shift-click-a-slime-to-pick-it = &bull; Shift-click a slime to pick it up, or th
 ctrl-click-a-slime-to-scan-it = &bull; Ctrl-click a slime to scan it.
 alt-click-a-slime-to-feed-it = &bull; Alt-click a slime to feed it a potion.
 ctrl-click-or-a-dead-monkey-to = &bull; Ctrl-click or a dead monkey to recycle it, or the floor to place a new monkey.
+insert-monkey-cubes = Insert monkey cubes
+load-monkey-cubes = Load monkey cubes
+link-monkey-recycler = Link monkey recycler

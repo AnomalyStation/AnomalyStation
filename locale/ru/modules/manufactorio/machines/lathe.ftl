@@ -10,3 +10,7 @@ sheets-of = { $a1 } { $a1 ->
        *[few] листа
         [many] листов
     } { CASE($a2, "gen") }
+# machine draft
+materials-dumped = материалы выгружены
+# machine draft
+dump-all-contained-materials = Выгрузить все материалы

@@ -348,37 +348,37 @@ public partial class obj_machinery_power_turbine : obj_machinery_power
 
         if (Dm.truthy(panel_open) && istype(held_item, part_path))
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("[] part", installed_part != null ? "Replace" : "Install");
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.part, installed_part != null ? "Replace" : "Install");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = "Rotate";
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.rotate);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
             if (installed_part != null)
-                context[SCREENTIP_CONTEXT_CTRL_RMB] = "Remove part";
+                context[SCREENTIP_CONTEXT_CTRL_RMB] = I18n.T(Tx.remove_part);
             if (Dm.truthy(panel_open))
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
         {
             if (Dm.truthy(panel_open))
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Change cable layer";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.change_cable_layer);
             else
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Link parts";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.link_parts);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;
@@ -875,9 +875,9 @@ public partial class obj_machinery_power_turbine_core_rotor : obj_machinery_powe
         if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
         {
             if (Dm.truthy(panel_open))
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Change cable layer";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.change_cable_layer);
             else
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Link/Log parts";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.link_log_parts);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

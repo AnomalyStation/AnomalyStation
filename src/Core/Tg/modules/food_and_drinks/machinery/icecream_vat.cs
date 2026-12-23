@@ -116,26 +116,26 @@ public partial class obj_machinery_icecream_vat : obj_machinery
         {
             if (is_reagent_container(held_item))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
-                context[SCREENTIP_CONTEXT_RMB] = "Transfer beaker reagents";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_beaker);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.transfer_beaker_reagents);
             }
             else if (held_item is obj_item_food_icecream)
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("Take scoop of [] ice cream", selected_flavour);
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.take_scoop_of_ice_cream, selected_flavour);
             else if (held_item is obj_item_kitchen_spoon || held_item is obj_item_kitchen_spoon_soup_ladle)
-                context[SCREENTIP_CONTEXT_RMB] = "Spill reagent";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.spill_reagent);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         string sw__1 = vat_mode;
         if (sw__1 == VAT_MODE_ICECREAM)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Select flavor";
-            context[SCREENTIP_CONTEXT_RMB] = "Change mode to cones";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.select_flavor);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.change_mode_to_cones);
         }
         else if (sw__1 == VAT_MODE_CONES)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Make cone";
-            context[SCREENTIP_CONTEXT_RMB] = "Change mode to flavors";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.make_cone);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.change_mode_to_flavors);
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }

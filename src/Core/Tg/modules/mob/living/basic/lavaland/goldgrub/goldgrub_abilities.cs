@@ -21,14 +21,14 @@ public partial class datum_action_cooldown_mob_cooldown_spit_ore : datum_action_
         if (is_jaunting(owner))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "currently underground!");
+                owner.balloon_alert(owner, I18n.T(Tx.currently_underground));
             return FALSE;
         }
 
         if (Dm.length(owner.contents) == 0)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "no ores to spit!");
+                owner.balloon_alert(owner, I18n.T(Tx.no_ores_to_spit));
             return FALSE;
         }
         return TRUE;
@@ -58,7 +58,7 @@ public partial class datum_action_cooldown_mob_cooldown_burrow : datum_action_co
         if (!isasteroidturf(location) && !ismineralturf(location))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "available only on mining floor or wall!");
+                owner.balloon_alert(owner, I18n.T(Tx.available_only_on_mining_floor_or_wall));
             return FALSE;
         }
 

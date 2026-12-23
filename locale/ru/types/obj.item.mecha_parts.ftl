@@ -103,20 +103,20 @@ obj-item-mecha_parts-mecha_equipment-air_tank = баллон воздуха эк
     .pre = баллоне воздуха экзокостюма
     .gender = male
 # machine draft
-obj-item-mecha_parts-mecha_equipment-armor-anticcw_armor_booster = Амортизационные пластины экзокостюма
-    .gen = Амортизационных пластин экзокостюма
-    .dat = Амортизационным пластинам экзокостюма
-    .acc = Амортизационные пластины экзокостюма
-    .ins = Амортизационными пластинами экзокостюма
-    .pre = Амортизационных пластинах экзокостюма
+obj-item-mecha_parts-mecha_equipment-armor-anticcw_armor_booster = амортизационные пластины экзокостюма
+    .gen = амортизационных пластин экзокостюма
+    .dat = амортизационным пластинам экзокостюма
+    .acc = амортизационные пластины экзокостюма
+    .ins = амортизационными пластинами экзокостюма
+    .pre = амортизационных пластинах экзокостюма
     .gender = plural
 # machine draft
-obj-item-mecha_parts-mecha_equipment-armor-antiemp_armor_booster = Абляционная изоляция экзокостюма
-    .gen = Абляционной изоляции экзокостюма
-    .dat = Абляционной изоляции экзокостюма
-    .acc = Абляционную изоляцию экзокостюма
-    .ins = Абляционной изоляцией экзокостюма
-    .pre = Абляционной изоляции экзокостюма
+obj-item-mecha_parts-mecha_equipment-armor-antiemp_armor_booster = абляционная изоляция экзокостюма
+    .gen = абляционной изоляции экзокостюма
+    .dat = абляционной изоляции экзокостюма
+    .acc = абляционную изоляцию экзокостюма
+    .ins = абляционной изоляцией экзокостюма
+    .pre = абляционной изоляции экзокостюма
     .gender = female
 # machine draft
 obj-item-mecha_parts-mecha_equipment-armor-antiemp_armor_booster-clandestine = усиленная абляционная изоляция меха
@@ -127,12 +127,12 @@ obj-item-mecha_parts-mecha_equipment-armor-antiemp_armor_booster-clandestine = �
     .pre = усиленной абляционной изоляции меха
     .gender = female
 # machine draft
-obj-item-mecha_parts-mecha_equipment-armor-antiproj_armor_booster = Противоснарядная защита экзокостюма
-    .gen = Противоснарядной защиты экзокостюма
-    .dat = Противоснарядной защите экзокостюма
-    .acc = Противоснарядную защиту экзокостюма
-    .ins = Противоснарядной защитой экзокостюма
-    .pre = Противоснарядной защите экзокостюма
+obj-item-mecha_parts-mecha_equipment-armor-antiproj_armor_booster = противоснарядная защита экзокостюма
+    .gen = противоснарядной защиты экзокостюма
+    .dat = противоснарядной защите экзокостюма
+    .acc = противоснарядную защиту экзокостюма
+    .ins = противоснарядной защитой экзокостюма
+    .pre = противоснарядной защите экзокостюма
     .gender = female
 # machine draft
 obj-item-mecha_parts-mecha_equipment-armor-armor_plate = абстрактная броня
@@ -143,12 +143,12 @@ obj-item-mecha_parts-mecha_equipment-armor-armor_plate = абстрактная 
     .pre = абстрактной броне
     .gender = female
 # machine draft
-obj-item-mecha_parts-mecha_equipment-concealed_weapon_bay = Скрытый оружейный отсек
-    .gen = Скрытого оружейного отсека
-    .dat = Скрытому оружейному отсеку
-    .acc = Скрытый оружейный отсек
-    .ins = Скрытым оружейным отсеком
-    .pre = Скрытом оружейном отсеке
+obj-item-mecha_parts-mecha_equipment-concealed_weapon_bay = скрытый оружейный отсек
+    .gen = скрытого оружейного отсека
+    .dat = скрытому оружейному отсеку
+    .acc = скрытый оружейный отсек
+    .ins = скрытым оружейным отсеком
+    .pre = скрытом оружейном отсеке
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/exosuit_drill.toml
 obj-item-mecha_parts-mecha_equipment-drill = дрель экзокостюма

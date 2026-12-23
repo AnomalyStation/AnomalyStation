@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_amputating_limbs;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class datum_component_amputating_limbs : datum_component
 
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(surgeon, victim)))
         {
-            surgeon.balloon_alert(surgeon, "already busy!");
+            surgeon.balloon_alert(surgeon, I18n.T(Tx.already_busy));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 

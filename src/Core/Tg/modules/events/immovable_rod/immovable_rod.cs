@@ -451,7 +451,7 @@ public partial class datum_round_event_immovable_rod : datum_round_event
     // tg: code/modules/events/immovable_rod/immovable_rod_event.dm:21
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("What the fuck was that?!", "General Alert");
+        priority_announce(I18n.T(Tx.what_the_fuck_was_that), I18n.T(Tx.general_alert));
     }
 
     // tg: code/modules/events/immovable_rod/immovable_rod_event.dm:24

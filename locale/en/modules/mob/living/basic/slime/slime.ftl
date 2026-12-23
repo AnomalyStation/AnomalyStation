@@ -4,3 +4,4 @@ it-is-glowing-alarmingly-with-high-level = It is glowing alarmingly with high le
 it-is-radiating-with-massive-levels-of = It is radiating with massive levels of electrical activity!
 it-seems-too-overcroweded-to-properly-re = It seems too overcroweded to properly reproduce!
 slime = { $a1 } { $a2 } slime ({ $a3 })
+not-tasty = not tasty!

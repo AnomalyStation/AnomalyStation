@@ -33,6 +33,8 @@ public static class I18n
         Number = 2,
         /// <summary>A text that has its own record: a text of the game made by its own key.</summary>
         Nested = 3,
+        /// <summary>What a player wrote, tags included: never looked up, not even where a translation asks for a word (<see cref="Verbatim"/>).</summary>
+        Verbatim = 4,
     }
 
     /// <summary>One argument of a recorded text, as it was when the text was made.</summary>
@@ -83,6 +85,9 @@ public static class I18n
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Record> OfKey = new(ReferenceEqualityComparer.Instance);
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<string, Record> OfKept = new();
 
+    // What OfKept holds for a player's own text.
+    private static readonly Record Own = new(null, Array.Empty<Arg>());
+
     /// <summary>Tells that <paramref name="text"/> is the string every use of <paramref name="key"/> without arguments gets.</summary>
     internal static void NoteKeyText(TextKey key, string text)
     {
@@ -91,7 +96,7 @@ public static class I18n
 
     /// <summary>The record of <paramref name="text"/> as this very string; null for a string of any other origin.</summary>
     public static Record OfString(string text)
-        => string.IsNullOrEmpty(text) ? null : OfKey.TryGetValue(text, out Record record) || OfKept.TryGetValue(text, out record) ? record : null;
+        => string.IsNullOrEmpty(text) ? null : OfKey.TryGetValue(text, out Record record) || (OfKept.TryGetValue(text, out record) && record != Own) ? record : null;
 
     private static Store Of(World world) => world.GetExtension(static _ => new Store());
 
@@ -132,6 +137,36 @@ public static class I18n
     }
 
     /// <summary>
+    /// <paramref name="text"/> as a string known to be what a player wrote: a message that takes it shows it as it is in every
+    /// language, also when it reads the same as a text of the game. The mark is on the string, so a copy made by string work loses it.
+    /// </summary>
+    public static string Verbatim(string text)
+    {
+        if (string.IsNullOrEmpty(text) || !IsRecording(World.CurrentOrNull)) return text;
+        text = new string(text.AsSpan());
+        OfKept.Add(text, Own);
+        return text;
+    }
+
+    /// <summary>Whether <paramref name="text"/> is a string that <see cref="Verbatim"/> gave.</summary>
+    public static bool IsVerbatim(string text) => !string.IsNullOrEmpty(text) && OfKept.TryGetValue(text, out Record record) && record == Own;
+
+    /// <summary>
+    /// <paramref name="text"/> known as the text of <paramref name="key"/> with <paramref name="args"/>, for a text of the types' data
+    /// that code changes before it shows it (an emote's "their" becomes "her").
+    /// </summary>
+    public static string As(string text, TextKey key, params object[] args)
+    {
+        if (string.IsNullOrEmpty(text) || !IsRecording(World.CurrentOrNull)) return text;
+        Store store = Of(World.Current);
+        var record = new Record(key, CaptureAll(store, args));
+        text = new string(text.AsSpan());
+        OfKept.Add(text, record);
+        Put(store, text, record);
+        return text;
+    }
+
+    /// <summary>
     /// A text that has no key: exactly <c>Dm.text(template, args)</c>, and never recorded. Only for text held in data
     /// and passed on, and for code that has not been given keys yet (the locale tool's <c>assign-keys</c> gives them).
     /// </summary>
@@ -146,7 +181,7 @@ public static class I18n
         World world = World.CurrentOrNull;
         if (world == null || string.IsNullOrEmpty(english)) return null;
         Store store = Of(world);
-        if (!store.Recording) return null;
+        if (!store.Recording || IsVerbatim(english)) return null;
         return OfString(english) ?? ByValue(store, english);
     }
 
@@ -158,11 +193,20 @@ public static class I18n
         if (string.IsNullOrEmpty(text)) return;
         if (args == null || args.Length == 0)
         {
-            store.Plain.TryAdd(text, new Record(key, Array.Empty<Arg>()));
+            var plain = new Record(key, Array.Empty<Arg>());
+            store.Plain.TryAdd(text, plain);
+            if (Bare(text) is { } word) store.Plain.TryAdd(word, plain);
             return;
         }
-        Put(store, text, new Record(key, CaptureAll(store, args)));
+        var record = new Record(key, CaptureAll(store, args));
+        Put(store, text, record);
+        if (Bare(text) is { } bare) Put(store, bare, record);
     }
+
+    // A text with white space around it (a line feed at its end), without it: a line's parts are looked up so (LocaleHtml).
+    // Null when there is none.
+    private static string Bare(string text)
+        => (char.IsWhiteSpace(text[0]) || char.IsWhiteSpace(text[^1])) && text.Trim() is { Length: > 0 } bare ? bare : null;
 
     private static Arg[] CaptureAll(Store store, object[] args)
     {
@@ -205,6 +249,8 @@ public static class I18n
                 Record made = Shown(store, atom.name, name);
                 return made != null ? new Arg(ArgKind.Nested, name, gender: atom.gender, nested: made) : new Arg(ArgKind.Name, name, gender: atom.gender);
             }
+            case string s when IsVerbatim(s):
+                return new Arg(ArgKind.Verbatim, s);
             case string s:
             {
                 string shown = DmTextRender.StripMarkers(s);

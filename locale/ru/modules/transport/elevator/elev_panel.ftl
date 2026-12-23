@@ -10,3 +10,5 @@ interrupted = прервано!
 panel-reset = панель сброшена
 # BandaStation: code/game/machinery/barsigns.dm
 access-denied = в доступе отказано!
+# machine draft
+reset-panel = Сбросить панель

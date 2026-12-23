@@ -58,12 +58,12 @@ public partial class obj_machinery_plumbing : obj_machinery
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER) && !Dm.truthy(anchored))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (istype(held_item, typeof(obj_item_plunger)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Flush";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.flush);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -125,7 +125,7 @@ public partial class obj_machinery_plumbing : obj_machinery
 
         if (Dm.truthy(anchored))
         {
-            balloon_alert(user, "unanchor first!");
+            balloon_alert(user, I18n.T(Tx.unanchor_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -146,10 +146,10 @@ public partial class obj_machinery_plumbing : obj_machinery
     // tg: code/modules/plumbing/plumbers/_plumb_machinery.dm:101
     public override async DmTask<object> plunger_act(obj_item_plunger attacking_plunger = null, mob_living user = null, object reinforced = null)
     {
-        user.balloon_alert_to_viewers("furiously plunging...");
+        user.balloon_alert_to_viewers(I18n.T(Tx.furiously_plunging));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return TRUE;
-        user.balloon_alert_to_viewers("finished plunging");
+        user.balloon_alert_to_viewers(I18n.T(Tx.finished_plunging));
         datum_reagents holder = (datum_reagents)reagents;
         await holder.expose(get_turf(this), TOUCH); //splash on the floor
         await holder.clear_reagents();

@@ -40,7 +40,7 @@ public static partial class Codec
         w.WriteCount(args.Length, TextRecords.MaxArgs);
         foreach (TextArg arg in args)
         {
-            if (arg.Kind > TextArgKind.Nested)
+            if (arg.Kind > TextArgKind.Verbatim)
                 throw Bad("a text argument of an unknown kind");
             w.WriteByte((byte)arg.Kind);
             w.WriteString(arg.Text, Limits.MaxServerTextBytes);
@@ -96,7 +96,7 @@ public static partial class Codec
         for (int i = 0; i < args.Length; i++)
         {
             var kind = (TextArgKind)r.ReadByte();
-            if (kind > TextArgKind.Nested)
+            if (kind > TextArgKind.Verbatim)
                 throw Bad("a text argument of an unknown kind");
             string text = r.ReadString(Limits.MaxServerTextBytes);
             float number = kind == TextArgKind.Number ? r.ReadSingle() : 0;

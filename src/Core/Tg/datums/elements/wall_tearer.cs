@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_wall_tearer;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class datum_element_wall_tearer : datum_element
     {
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(tearer, target)) || (do_after_key != null && Dm.truthy(DOING_INTERACTION(tearer, do_after_key))))
         {
-            tearer.balloon_alert(tearer, "busy!");
+            tearer.balloon_alert(tearer, I18n.T(Tx.busy));
             return COMPONENT_HOSTILE_NO_ATTACK;
         }
         float is_valid = validate_target(target, tearer);
@@ -69,10 +70,10 @@ public partial class datum_element_wall_tearer : datum_element
         {
             tearer.visible_message(span_warning(Dm.text("[] begins tearing through []!", tearer, target)));
             playsound(tearer, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, vary: TRUE);
-            target.balloon_alert(tearer, "tearing...");
+            target.balloon_alert(tearer, I18n.T(Tx.tearing));
             if (!Dm.truthy(await do_after(tearer, rip_time, target, interaction_key: do_after_key)))
             {
-                tearer.balloon_alert(tearer, "interrupted!");
+                tearer.balloon_alert(tearer, I18n.T(Tx.interrupted));
                 return;
             }
         }
@@ -99,7 +100,7 @@ public partial class datum_element_wall_tearer : datum_element
         bool reinforced = istype(target, typeof(turf_closed_wall_r_wall));
         if (!Dm.truthy(allow_reinforced) && reinforced)
         {
-            target.balloon_alert(tearer, "it's too strong!");
+            target.balloon_alert(tearer, I18n.T(Tx.its_too_strong));
             return WALL_TEAR_FAIL_CANCEL_CHAIN;
         }
         return WALL_TEAR_ALLOWED;

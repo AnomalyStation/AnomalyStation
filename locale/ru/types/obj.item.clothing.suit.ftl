@@ -55,12 +55,12 @@ obj-item-clothing-suit-armor = броня
     .pre = броне
     .gender = female
 # machine draft
-obj-item-clothing-suit-armor-abductor-vest = Жилет агента
-    .gen = Жилета агента
-    .dat = Жилету агента
-    .acc = Жилет агента
-    .ins = Жилетом агента
-    .pre = Жилете агента
+obj-item-clothing-suit-armor-abductor-vest = жилет агента
+    .gen = жилета агента
+    .dat = жилету агента
+    .acc = жилет агента
+    .ins = жилетом агента
+    .pre = жилете агента
     .gender = male
 # machine draft
 obj-item-clothing-suit-armor-balloon_vest = жилет-воздушный шар
@@ -145,12 +145,12 @@ obj-item-clothing-suit-armor-heavy = тяжёлая броня
     .pre = тяжёлой броне
     .gender = female
 # machine draft
-obj-item-clothing-suit-armor-heavy-adamantine = Адамантиновая броня
-    .gen = Адамантиновой брони
-    .dat = Адамантиновой броне
-    .acc = Адамантиновую броню
-    .ins = Адамантиновой броней
-    .pre = Адамантиновой броне
+obj-item-clothing-suit-armor-heavy-adamantine = адамантиновая броня
+    .gen = адамантиновой брони
+    .dat = адамантиновой броне
+    .acc = адамантиновую броню
+    .ins = адамантиновой броней
+    .pre = адамантиновой броне
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/armored_greatcoat.toml
 obj-item-clothing-suit-armor-hos = бронированная шанель
@@ -507,12 +507,12 @@ obj-item-clothing-suit-armor-vest-det_suit = бронежилет детекти
     .pre = бронежилете детектива
     .gender = male
 # machine draft
-obj-item-clothing-suit-armor-vest-durathread = Жилет из дюранити
-    .gen = Жилета из дюранити
-    .dat = Жилету из дюранити
-    .acc = Жилет из дюранити
-    .ins = Жилетом из дюранити
-    .pre = Жилете из дюранити
+obj-item-clothing-suit-armor-vest-durathread = жилет из дюранити
+    .gen = жилета из дюранити
+    .dat = жилету из дюранити
+    .acc = жилет из дюранити
+    .ins = жилетом из дюранити
+    .pre = жилете из дюранити
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/head_of_personnel's_coat.toml
 obj-item-clothing-suit-armor-vest-hop = пальто главы персонала
@@ -939,12 +939,12 @@ obj-item-clothing-suit-costume-football_armor = футбольная защит�
     .pre = футбольной защитной экипировке
     .gender = female
 # machine draft
-obj-item-clothing-suit-costume-ghost_sheet = Простыня-призрак
-    .gen = Простыни-призрака
-    .dat = Простыне-призраку
-    .acc = Простыню-призрака
-    .ins = Простынёй-призраком
-    .pre = Простыне-призраке
+obj-item-clothing-suit-costume-ghost_sheet = простыня-призрак
+    .gen = простыни-призрака
+    .dat = простыне-призраку
+    .acc = простыню-призрака
+    .ins = простынёй-призраком
+    .pre = простыне-призраке
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/gothic_coat.toml
 obj-item-clothing-suit-costume-gothcoat = готическое пальто
@@ -1315,12 +1315,12 @@ obj-item-clothing-suit-hooded-carp_costume-spaceproof-old = потрёпанны
     .pre = потрёпанном скафандре карпа
     .gender = male
 # machine draft
-obj-item-clothing-suit-hooded-chaplain_hoodie = Худи последователя
-    .gen = Худи последователя
-    .dat = Худи последователя
-    .acc = Худи последователя
-    .ins = Худи последователя
-    .pre = Худи последователя
+obj-item-clothing-suit-hooded-chaplain_hoodie = худи последователя
+    .gen = худи последователя
+    .dat = худи последователя
+    .acc = худи последователя
+    .ins = худи последователя
+    .pre = худи последователя
     .gender = neuter
 # machine draft
 obj-item-clothing-suit-hooded-chaplain_hoodie-divine_archer = пальто божественного лучника
@@ -1355,20 +1355,20 @@ obj-item-clothing-suit-hooded-cloak-drake = броня дрейка
     .pre = броне дрейка
     .gender = female
 # machine draft
-obj-item-clothing-suit-hooded-cloak-godslayer = Броня убийцы богов
-    .gen = Брони убийцы богов
-    .dat = Броне убийцы богов
-    .acc = Броню убийцы богов
-    .ins = Бронёй убийцы богов
-    .pre = Броне убийцы богов
+obj-item-clothing-suit-hooded-cloak-godslayer = броня убийцы богов
+    .gen = брони убийцы богов
+    .dat = броне убийцы богов
+    .acc = броню убийцы богов
+    .ins = бронёй убийцы богов
+    .pre = броне убийцы богов
     .gender = female
 # machine draft
-obj-item-clothing-suit-hooded-cloak-goliath = Плащ голиафа
-    .gen = Плаща голиафа
-    .dat = Плащу голиафа
-    .acc = Плащ голиафа
-    .ins = Плащом голиафа
-    .pre = Плаще голиафа
+obj-item-clothing-suit-hooded-cloak-goliath = плащ голиафа
+    .gen = плаща голиафа
+    .dat = плащу голиафа
+    .acc = плащ голиафа
+    .ins = плащом голиафа
+    .pre = плаще голиафа
     .gender = male
 # machine draft
 obj-item-clothing-suit-hooded-cultrobes = одеяния древнего культиста
@@ -1733,12 +1733,12 @@ obj-item-clothing-suit-hooded-wintercoat-miner = шахтёрское зимне
     .pre = шахтёрском зимнем пальто
     .gender = neuter
 # machine draft
-obj-item-clothing-suit-hooded-wintercoat-pullover = Пуловер
-    .gen = Пуловера
-    .dat = Пуловеру
-    .acc = Пуловер
-    .ins = Пуловером
-    .pre = Пуловере
+obj-item-clothing-suit-hooded-wintercoat-pullover = пуловер
+    .gen = пуловера
+    .dat = пуловеру
+    .acc = пуловер
+    .ins = пуловером
+    .pre = пуловере
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/science_winter_coat.toml
 obj-item-clothing-suit-hooded-wintercoat-science = зимнее пальто учёного
@@ -1781,12 +1781,12 @@ obj-item-clothing-suit-hooded-wintercoat-security = зимняя куртка о
     .pre = зимней куртке охраны
     .gender = female
 # machine draft
-obj-item-clothing-suit-hooded-wintercoat-zipup = Кофта на молнии
-    .gen = Кофты на молнии
-    .dat = Кофте на молнии
-    .acc = Кофту на молнии
-    .ins = Кофтой на молнии
-    .pre = Кофте на молнии
+obj-item-clothing-suit-hooded-wintercoat-zipup = кофта на молнии
+    .gen = кофты на молнии
+    .dat = кофте на молнии
+    .acc = кофту на молнии
+    .ins = кофтой на молнии
+    .pre = кофте на молнии
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/blazer_jacket.toml
 obj-item-clothing-suit-jacket-blazer = пиджак
@@ -2599,12 +2599,12 @@ obj-item-clothing-suit-wizrobe-black = чёрная мантия волшебн�
     .pre = чёрной мантии волшебника
     .gender = female
 # machine draft
-obj-item-clothing-suit-wizrobe-durathread = Мантия из дюранити
-    .gen = Мантии из дюранити
-    .dat = Мантии из дюранити
-    .acc = Мантию из дюранити
-    .ins = Мантией из дюранити
-    .pre = Мантии из дюранити
+obj-item-clothing-suit-wizrobe-durathread = мантия из дюранити
+    .gen = мантии из дюранити
+    .dat = мантии из дюранити
+    .acc = мантию из дюранити
+    .ins = мантией из дюранити
+    .pre = мантии из дюранити
     .gender = female
 # machine draft
 obj-item-clothing-suit-wizrobe-durathread-earth = мантия геомага

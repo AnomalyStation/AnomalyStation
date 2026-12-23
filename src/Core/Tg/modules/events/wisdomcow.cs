@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wisdomcow;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_round_event_wisdomcow : datum_round_event
     // tg: code/modules/events/wisdomcow.dm:25
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("A wise cow has been spotted in the area. Be sure to ask for her advice.", "Nanotrasen Cow Ranching Agency");
+        priority_announce(I18n.T(Tx.a_wise_cow_has_been_spotted_in), I18n.T(Tx.nanotrasen_cow_ranching_agency));
     }
 
     // tg: code/modules/events/wisdomcow.dm:28

@@ -119,12 +119,12 @@ obj-item-stack-license_plates-filled = номерной знак
     .pre = номерном знаке
     .gender = male
 # machine draft
-obj-item-stack-light_w = Армированная стеклянная плитка
-    .gen = Армированной стеклянной плитки
-    .dat = Армированной стеклянной плитке
-    .acc = Армированную стеклянную плитку
-    .ins = Армированной стеклянной плиткой
-    .pre = Армированной стеклянной плитке
+obj-item-stack-light_w = армированная стеклянная плитка
+    .gen = армированной стеклянной плитки
+    .dat = армированной стеклянной плитке
+    .acc = армированную стеклянную плитку
+    .ins = армированной стеклянной плиткой
+    .pre = армированной стеклянной плитке
     .gender = female
 # machine draft
 obj-item-stack-marker_beacon = маркерный маячок
@@ -492,12 +492,12 @@ obj-item-stack-rods-lava = лавостойкий железный прут
     .pre = лавостойком железном пруте
     .gender = male
 # machine draft
-obj-item-stack-rods-shuttle = Стержни каркаса шаттла
-    .gen = Стержней каркаса шаттла
-    .dat = Стержням каркаса шаттла
-    .acc = Стержни каркаса шаттла
-    .ins = Стержнями каркаса шаттла
-    .pre = Стержнях каркаса шаттла
+obj-item-stack-rods-shuttle = стержни каркаса шаттла
+    .gen = стержней каркаса шаттла
+    .dat = стержням каркаса шаттла
+    .acc = стержни каркаса шаттла
+    .ins = стержнями каркаса шаттла
+    .pre = стержнях каркаса шаттла
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/space_cash.toml
 obj-item-stack-spacecash = космоналичка
@@ -580,12 +580,12 @@ obj-item-stack-wall_filling-plastitaniumglass-pod = заполнение окн�
     .pre = заполнении окна капсулы
     .gender = neuter
 # machine draft
-obj-item-stack-wrapping_paper = Подарочная бумага
-    .gen = Подарочной бумаги
-    .dat = Подарочной бумаге
-    .acc = Подарочную бумагу
-    .ins = Подарочной бумагой
-    .pre = Подарочной бумаге
+obj-item-stack-wrapping_paper = подарочная бумага
+    .gen = подарочной бумаги
+    .dat = подарочной бумаге
+    .acc = подарочную бумагу
+    .ins = подарочной бумагой
+    .pre = подарочной бумаге
     .gender = female
 # machine draft
 obj-item-stack-ammonia_crystals--desc = Кристаллизованный аммиак. Кому-то он ценен, но вряд ли вам.

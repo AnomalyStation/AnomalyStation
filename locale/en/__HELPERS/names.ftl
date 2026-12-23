@@ -19,3 +19,4 @@ a-blood-filter = a blood filter
 a-rolling-pin = a rolling pin
 a-rust-scraper = a rust scraper
 something-but-the-gods-didnt-set-this = something... but the gods didn't set this up right (Please report this bug)
+central-command = Central Command

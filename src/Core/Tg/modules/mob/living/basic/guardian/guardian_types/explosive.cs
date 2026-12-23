@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_explosive;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class datum_action_cooldown_mob_cooldown_explosive_booby_trap : d
             Dm.named("explosive_checks", Dm.@new<datum_callback>(this, nameof(validate_target))),
             Dm.named("triggering_signals", boom_signals)
         );
-        target.balloon_alert(owner, "bomb planted");
+        target.balloon_alert(owner, I18n.T(Tx.bomb_planted));
         StartCooldown();
         return TRUE;
     }

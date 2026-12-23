@@ -54,3 +54,7 @@ there-are-no-ritual-sites-on-this = На этой станции нет мест
 this-veil-is-not-weak-enough-here = Завеса здесь недостаточно тонка - эту руну можно начертить только здесь: { $a1 }!
 # machine draft
 this-rune-cannot-be-scribed-here-the = Эту руну нельзя начертить здесь - место для ритуала должно быть оставлено для последнего призыва!
+# machine draft
+higher-dimensional-affairs = { $a1 }: Отдел паранормальных явлений
+# machine draft
+figments-from-an-eldritch-god-are-being = Существа из обрывков потустороннего бога призываются из неведомого измерения: { $a1 }, место — { $a2 }. Сорвите ритуал любой ценой!

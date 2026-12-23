@@ -179,7 +179,7 @@ public partial class obj_item_holosign_creator_atmos : obj_item_holosign_creator
     {
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.truthy(LAZYLEN(signs)))
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("[] clearview", Dm.truthy(clearview) ? "Turn off" : "Temporarily activate");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.clearview, Dm.truthy(clearview) ? "Turn off" : "Temporarily activate");
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

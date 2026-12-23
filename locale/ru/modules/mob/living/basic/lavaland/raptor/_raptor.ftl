@@ -60,3 +60,5 @@ raptor-youngling = юный раптор
     .gender = male
 # machine draft
 a-young-raptor-that-can-grow-into = Молодой раптор, из которого может вырасти крепкий и надёжный скакун. В таком возрасте он довольно наивен, так что приручить его будет несложно.
+# machine draft
+no-food = нет еды!

@@ -290,7 +290,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
         if (inventory_head != null)
         {
             if (user != null)
-                balloon_alert(user, "already wearing a hat!");
+                balloon_alert(user, I18n.T(Tx.already_wearing_a_hat));
             return FALSE;
         }
 

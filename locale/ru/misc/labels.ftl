@@ -452,3 +452,23 @@ infinity = Бесконечность
 medbay = Медбей
 # machine draft
 all-at-once-it-makes-sense-you = Всё вдруг становится ясно: вы знаете, кто вы и что вы! Самосознание теперь ваше!
+# machine draft
+his-voice-sounds-masculine = Голос звучит по-мужски.
+# machine draft
+her-voice-sounds-feminine = Голос звучит по-женски.
+# machine draft
+their-voice-sounds-gender-neutral = Голос звучит нейтрально.
+# machine draft
+its-voice-sounds-gender-neutral = Голос звучит нейтрально.
+# machine draft
+stun = Оглушить
+# machine draft
+prod = Ткнуть
+# machine draft
+attack = Атаковать
+# machine draft
+harmful-stun = Оглушить и ранить
+# machine draft
+high-five = Дать пять
+# machine draft
+take-hand = Взять за руку

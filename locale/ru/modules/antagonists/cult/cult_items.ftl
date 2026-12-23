@@ -190,3 +190,5 @@ spirit = { $a1 ->
         [Unseal] Освободить дух
        *[Seal] Запечатать дух
     }
+# machine draft
+system-failure = Отказ системы

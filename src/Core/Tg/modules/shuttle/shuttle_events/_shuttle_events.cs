@@ -175,8 +175,8 @@ public partial class datum_shuttle_event_turbulence : datum_shuttle_event
     public override object activate()
     {
         object dot = base.activate();
-        minor_announce("Please note, we are entering an area of subspace turbulence. For your own safety, please fasten your belts and remain seated until the vehicle comes to a complete stop.",
-            title: "Emergency Shuttle", alert: TRUE);
+        minor_announce(I18n.T(Tx.please_note_we_are_entering_an_area),
+            title: I18n.T(Tx.emergency_shuttle), alert: TRUE);
         turbulence_cooldown = Dm.world.time + rand(5 * SECONDS, 20 * SECONDS); // Reduced interval after the announcement
         return dot;
     }
@@ -267,10 +267,10 @@ public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape : d
     {
         priority_announce(
             text: I18n.T(Tx.sensors_indicate_that_a_black_holes_grav),
-            title: "The Orion Trail",
+            title: I18n.T(Tx.the_orion_trail),
             sound: Dm.resource("sound/announcer/notice/notice1.ogg"),
             has_important_message: TRUE,
-            sender_override: "Emergency Shuttle",
+            sender_override: I18n.T(Tx.emergency_shuttle),
             color_override: "red");
     }
 

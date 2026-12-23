@@ -1,10 +1,10 @@
 # machine draft
-obj-item-clothing-glasses = Очки
-    .gen = Очков
-    .dat = Очкам
-    .acc = Очки
-    .ins = Очками
-    .pre = Очках
+obj-item-clothing-glasses = очки
+    .gen = очков
+    .dat = очкам
+    .acc = очки
+    .ins = очками
+    .pre = очках
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/blindfold.toml
 obj-item-clothing-glasses-blindfold = повязка на глаза
@@ -87,12 +87,12 @@ obj-item-clothing-glasses-geist_gazers = очки призрачного зре�
     .pre = очках призрачного зрения
     .gender = plural
 # machine draft
-obj-item-clothing-glasses-godeye = Око Бога
-    .gen = Ока Бога
-    .dat = Оку Бога
-    .acc = Око Бога
-    .ins = Оком Бога
-    .pre = Оке Бога
+obj-item-clothing-glasses-godeye = око Бога
+    .gen = ока Бога
+    .dat = оку Бога
+    .acc = око Бога
+    .ins = оком Бога
+    .pre = оке Бога
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/heat_goggles.toml
 obj-item-clothing-glasses-heat = очки от жары
@@ -455,12 +455,12 @@ obj-item-clothing-glasses-regular = очки по рецепту
     .pre = очках по рецепту
     .gender = male
 # machine draft
-obj-item-clothing-glasses-regular-circle = Круглые очки
-    .gen = Круглых очков
-    .dat = Круглым очкам
-    .acc = Круглые очки
-    .ins = Круглыми очками
-    .pre = Круглых очках
+obj-item-clothing-glasses-regular-circle = круглые очки
+    .gen = круглых очков
+    .dat = круглым очкам
+    .acc = круглые очки
+    .ins = круглыми очками
+    .pre = круглых очках
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/prescription_glasses.toml
 obj-item-clothing-glasses-regular-hipster = очки по рецепту

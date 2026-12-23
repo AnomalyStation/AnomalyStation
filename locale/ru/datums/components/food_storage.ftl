@@ -24,3 +24,7 @@ you-slowly-pull-out-of = Вы медленно вытаскиваете { CASE($
 falls-out-of = { CAPITALIZE(CASE($a1, "nom")) } выпадает из { CASE($a2, "gen") }.
 # machine draft
 it-feels-like-theres-something-in = Кажется, что-то есть в { CASE($a1, "pre") }...!
+# machine draft
+remove-embedded-item-if-any = Извлечь застрявший предмет (если есть)
+# machine draft
+embed-item = Засунуть предмет

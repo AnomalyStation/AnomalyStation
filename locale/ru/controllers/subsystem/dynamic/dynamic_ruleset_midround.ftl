@@ -80,3 +80,11 @@ unknown-signal = Неизвестный сигнал
 has-developed-an-obsession-with-someone = У { $a1 } развилась одержимость кем-то!
 # machine draft
 love-can-bloom = Любовь может расцвести
+# machine draft
+anomaly-alert = Обнаружена аномалия
+# machine draft
+high-priority-update = { $a1 }: Высокоприоритетное оповещение
+# machine draft
+attention-crew-it-appears-that-someone-o = Внимание экипажу: похоже, кто-то на вашей станции захватил ваши телекоммуникации и передал неизвестный сигнал.
+# machine draft
+ion-storm-detected-near-the-station-plea = Вблизи станции обнаружен ионный шторм. Проверьте всё оборудование под управлением ИИ на наличие ошибок.

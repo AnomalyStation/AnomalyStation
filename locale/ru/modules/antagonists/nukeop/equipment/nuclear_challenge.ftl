@@ -25,3 +25,9 @@ war-has-already-been-declared = Война уже объявлена!
 you-shouldnt-have-this = У вас не должно быть этого!
 # machine draft
 the-shuttle-has-already-been-moved-you = Шаттл уже отправлен! Вы утратили право объявить войну.
+# machine draft
+a-syndicate-fringe-group-has-declared-th = Маргинальная группировка Синдиката заявила о намерении полностью уничтожить станцию { $a1 } ядерным устройством и бросает экипажу вызов: попробуйте их остановить.
+# machine draft
+declaration-of-war = Объявление войны
+# machine draft
+nuclear-operative-outpost = Аванпост ядерных оперативников

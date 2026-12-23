@@ -32,14 +32,14 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:26 (Initialize's var/static/list/tool_screentips)
     private static DmList tool_screentips => TgState.Current.obj_machinery_atmospherics_components_unary_outlet_injector__tool_screentips ??= Dm.list(
-        Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Log to link later with air sensor"))));
+        Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.log_to_link_later_with_air_sensor)))));
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:36
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
         context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.turn, Dm.truthy(on) ? "off" : "on");
-        context[SCREENTIP_CONTEXT_ALT_LMB] = "Maximize transfer rate";
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.maximize_transfer_rate);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -73,7 +73,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
         if (Dm.truthy(is_operational))
         {
             set_on(Dm.truthy(on) ? FALSE : TRUE);
-            balloon_alert(user, Dm.text("turned []", Dm.truthy(on) ? "on" : "off"));
+            balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
             investigate_log(Dm.text("was turned [] by []", Dm.truthy(on) ? "on" : "off", key_name(user)), INVESTIGATE_ATMOS);
             return CLICK_ACTION_BLOCKING;
         }
@@ -88,7 +88,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
 
         volume_rate = MAX_TRANSFER_RATE;
         investigate_log(Dm.text("was set to [] L/s by []", volume_rate, key_name(user)), INVESTIGATE_ATMOS);
-        balloon_alert(user, Dm.text("volume output set to [] L/s", volume_rate));
+        balloon_alert(user, I18n.T(Tx.volume_output_set_to_l_s, volume_rate));
         update_appearance(UPDATE_ICON);
         return CLICK_ACTION_SUCCESS;
     }

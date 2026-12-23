@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_slime_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,27 +62,27 @@ public partial class datum_action_innate_slime_evolve : datum_action_innate_slim
         if (IS_UNCONSCIOUS_OR_CRIT(owner))
         {
             if (owner.stat == DEAD)
-                owner.balloon_alert(owner, "dead!");
+                owner.balloon_alert(owner, I18n.T(Tx.dead));
             else if (IS_UNCONSCIOUS(owner))
-                owner.balloon_alert(owner, "unconscious!");
+                owner.balloon_alert(owner, I18n.T(Tx.unconscious));
             else
-                owner.balloon_alert(owner, "in critical!");
+                owner.balloon_alert(owner, I18n.T(Tx.in_critical));
             return FALSE;
         }
         mob_living_basic_slime slime_owner = owner as mob_living_basic_slime;
         if (Dm.eq(slime_owner.life_stage, SLIME_LIFE_STAGE_ADULT))
         {
-            slime_owner.balloon_alert(slime_owner, "already adult!");
+            slime_owner.balloon_alert(slime_owner, I18n.T(Tx.already_adult));
             return null;
         }
         if (slime_owner.amount_grown < SLIME_EVOLUTION_THRESHOLD)
         {
-            slime_owner.balloon_alert(slime_owner, "need to grow!");
+            slime_owner.balloon_alert(slime_owner, I18n.T(Tx.need_to_grow));
             return null;
         }
         if (Dm.num(slime_owner.nutrition) < nutrition_cost)
         {
-            slime_owner.balloon_alert(slime_owner, "need food!");
+            slime_owner.balloon_alert(slime_owner, I18n.T(Tx.need_food));
             return null;
         }
         await slime_owner.adjust_nutrition(-nutrition_cost);
@@ -127,26 +128,26 @@ public partial class mob_living_basic_slime
         if (IS_UNCONSCIOUS_OR_CRIT(this))
         {
             if (stat == DEAD)
-                balloon_alert(this, "dead!");
+                balloon_alert(this, I18n.T(Tx.dead));
             else if (IS_UNCONSCIOUS(this))
-                balloon_alert(this, "unconscious!");
+                balloon_alert(this, I18n.T(Tx.unconscious));
             else
-                balloon_alert(this, "in critical!");
+                balloon_alert(this, I18n.T(Tx.in_critical));
             return FALSE;
         }
 
         if (!isopenturf(loc))
-            balloon_alert(this, "not here!");
+            balloon_alert(this, I18n.T(Tx.not_here));
 
         if (!Dm.eq(life_stage, SLIME_LIFE_STAGE_ADULT))
         {
-            balloon_alert(this, "not adult!");
+            balloon_alert(this, I18n.T(Tx.not_adult));
             return null;
         }
 
         if (amount_grown < SLIME_EVOLUTION_THRESHOLD)
         {
-            balloon_alert(this, "need growth!");
+            balloon_alert(this, I18n.T(Tx.need_growth));
             return null;
         }
 
@@ -163,7 +164,7 @@ public partial class mob_living_basic_slime
         overcrowded = Dm.length(friends_list) >= SLIME_OVERCROWD_AMOUNT ? TRUE : FALSE;
         if (Dm.truthy(overcrowded))
         {
-            balloon_alert(this, "overcrowded!");
+            balloon_alert(this, I18n.T(Tx.overcrowded));
             return null;
         }
 

@@ -27,7 +27,7 @@ public partial class obj_structure_safe : obj_structure
 
     // tg: code/game/objects/structures/safe.dm:53 (Initialize's var/static/list/tool_behaviors)
     private static DmList tool_behaviors => TgState.Current.obj_structure_safe__tool_behaviors ??= Dm.list(
-        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Reset lock"))));
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.reset_lock)))));
 
     // tg: code/game/objects/structures/safe.dm:50
     [DmParams("mapload")]

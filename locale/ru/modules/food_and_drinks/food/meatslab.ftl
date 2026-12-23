@@ -10,3 +10,5 @@ raw-cutlet = сырая котлета { CASE($a1, "gen") }
 cutlet = котлета { CASE($a1, "gen") }
 # machine draft
 text = { $a1 } { $a2 }
+# machine draft
+cut = Разрезать

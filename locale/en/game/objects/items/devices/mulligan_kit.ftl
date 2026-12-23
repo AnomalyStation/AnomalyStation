@@ -5,3 +5,6 @@ you-quickly-put-your-new-id-card = You quickly put your new ID card { $a1 }.
 you-drop-your-old-id-card-on = You drop your old ID card on the ground.
 you-stash-your-old-id-card = You stash your old ID card { $a1 }.
 you-quickly-eat-the-leftover-paperwork-l = You quickly eat the leftover paperwork, leaving only the signaller used to announce your arrival on the station.
+cant-pass-as-employee = can't pass as employee!
+records-already-exist = records already exist!
+no-records-found = no records found!

@@ -18,3 +18,12 @@ pick-duct = Выбрать трубу
 place-on-ground-to-create-duct = Положите на пол и примените { $a1 }, чтобы создать трубу.
 # machine draft
 wrench = гаечный ключ
+# machine draft
+stack-full = стопка полна!
+# machine draft
+overlapping-detected = обнаружено наложение: { $a1 ->
+        [duct] трубы
+       *[machine] машины
+    }!
+# machine draft
+destroy-duct = Разрушить трубу

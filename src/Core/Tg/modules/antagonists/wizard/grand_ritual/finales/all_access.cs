@@ -22,7 +22,7 @@ public partial class datum_grand_finale_all_access : datum_grand_finale
                 continue;
             unlock_door(door);
         }
-        priority_announce(I18n.T(Tx.aulie_oxin_fiera), sound: "sound/effects/magic/knock.ogg", sender_override: invoker.real_name, color_override: "purple");
+        priority_announce(I18n.T(Tx.aulie_oxin_fiera), sound: "sound/effects/magic/knock.ogg", sender_override: I18n.Verbatim(invoker.real_name as string), color_override: "purple");
         return DmTask.CompletedTask;
     }
 

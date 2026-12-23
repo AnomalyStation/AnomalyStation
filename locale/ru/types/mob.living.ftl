@@ -289,12 +289,12 @@ mob-living-simple_animal-hostile-ooze-grapes = Шолианский виногр
     .pre = Шолианском винограде
     .gender = male
 # machine draft
-mob-living-split_personality = Расщеплённая личность
-    .gen = Расщеплённой личности
-    .dat = Расщеплённой личности
-    .acc = Расщеплённую личность
-    .ins = Расщеплённой личностью
-    .pre = Расщеплённой личности
+mob-living-split_personality = расщеплённая личность
+    .gen = расщеплённой личности
+    .dat = расщеплённой личности
+    .acc = расщеплённую личность
+    .ins = расщеплённой личностью
+    .pre = расщеплённой личности
     .gender = female
 # machine draft
 mob-living-split_personality-blackout = пьяница в отключке
@@ -305,12 +305,12 @@ mob-living-split_personality-blackout = пьяница в отключке
     .pre = пьянице в отключке
     .gender = female
 # machine draft
-mob-living-split_personality-traitor = Расщеплённая личность
-    .gen = Расщеплённой личности
-    .dat = Расщеплённой личности
-    .acc = Расщеплённую личность
-    .ins = Расщеплённой личностью
-    .pre = Расщеплённой личности
+mob-living-split_personality-traitor = расщеплённая личность
+    .gen = расщеплённой личности
+    .dat = расщеплённой личности
+    .acc = расщеплённую личность
+    .ins = расщеплённой личностью
+    .pre = расщеплённой личности
     .gender = female
 # machine draft
 mob-living-silicon-pai--desc = Обычный излучатель твердосветовой голограммы пИИ.

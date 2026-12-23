@@ -31,3 +31,15 @@ it-should-have-a-handfull-of-stored = Судя по недостающим пр�
 it-should-have-at-least-a-full = Внутри должно быть как минимум целая зарплата в { $a1 }!
 # machine draft
 this-boards-card-reader-component-has-be = Модуль считывателя карт на этой плате вырезан вместе с диском выбора бренда.
+# machine draft
+product-lock-disabled = блокировка товаров отключена
+# machine draft
+deconstruct = Разобрать
+# machine draft
+secure = Закрепить
+# machine draft
+unsecure = Открепить
+# machine draft
+right-machine = Поставить автомат на ножки
+# machine draft
+load-item = Загрузить товар

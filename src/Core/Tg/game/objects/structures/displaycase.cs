@@ -356,22 +356,22 @@ public partial class obj_structure_displaycase_chassis : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_electronics_airlock)) && electronics == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Add electronics";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_electronics);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_stock_parts_card_reader)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Construct Vend-A-Tray";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.construct_vend_a_tray);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_stack_sheet_glass)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Finalize display case";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.finalize_display_case);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

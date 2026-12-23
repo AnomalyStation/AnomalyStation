@@ -6,3 +6,4 @@ could-be-repaired-with-a-welder = \The { $a1 } could be repaired with a welder.
 a-strong-enough-explosion-will-cause-to = A strong enough explosion will cause { $a1 } to expand.
 a-new-crack-has-been-spawned-in = A new crack has been spawned in { $a1 }.
 weakpoint-created = Weakpoint created
+repair-weakpoint = Repair weakpoint

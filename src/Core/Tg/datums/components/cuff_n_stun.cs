@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_cuff_n_stun;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,7 +84,7 @@ public partial class datum_component_stun_n_cuff : datum_component
         mob_living living_parent = (mob_living)parent;
         if (human_target.handcuffed != null)
         {
-            living_parent.balloon_alert(human_target, "already cuffed!");
+            living_parent.balloon_alert(human_target, I18n.T(Tx.already_cuffed));
             return;
         }
 

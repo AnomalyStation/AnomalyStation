@@ -40,3 +40,11 @@ station-bounced-radio = рация
     .ins = рацией
     .pre = рации
     .gender = female
+# machine draft
+install-encryption-key = Установить ключ шифрования
+# machine draft
+remove-encryption-key = Вынуть ключ шифрования
+# machine draft
+screw-in = Прикрутить
+# machine draft
+unscrew = Открутить

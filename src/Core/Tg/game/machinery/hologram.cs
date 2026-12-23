@@ -66,7 +66,7 @@ public partial class obj_machinery_holopad : obj_machinery
 
         DmList hovering_mob_typechecks = TgState.Current.obj_machinery_holopad__hovering_mob_typechecks ??= Dm.list(
             Dm.kv(typeof(mob_living_silicon), Dm.list(
-                Dm.kv(SCREENTIP_CONTEXT_ALT_LMB, "Disconnect all active calls")
+                Dm.kv(SCREENTIP_CONTEXT_ALT_LMB, I18n.T(Tx.disconnect_all_active_calls))
             ))
         ); // var/static/list/hovering_mob_typechecks
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_mob_typechecks), hovering_mob_typechecks));

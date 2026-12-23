@@ -275,10 +275,10 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
             log_shuttle(Dm.text("[] Alive: [], Roundstart: [], Threshold: []", msg, alive, total, threshold));
             emergency_no_recall = TRUE;
             priority_announce(
-                text: "Catastrophic casualties detected: crisis shuttle protocols activated - jamming recall signals across all frequencies.",
-                title: "Emergency Shuttle Dispatched",
+                text: I18n.T(Tx.catastrophic_casualties_detected_crisis),
+                title: I18n.T(Tx.emergency_shuttle_dispatched),
                 sound: ANNOUNCER_SHUTTLECALLED,
-                sender_override: "Emergency Shuttle Uplink Alert",
+                sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                 color_override: "orange");
             if (EMERGENCY_IDLE_OR_RECALLED() || Dm.num(emergency.timeLeft(1)) > emergency_call_time * ALERT_COEFF_AUTOEVAC_CRITICAL)
                 emergency.request(null, set_coefficient: ALERT_COEFF_AUTOEVAC_CRITICAL);
@@ -309,10 +309,10 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         if (Dm.truthy(admin_emergency_no_recall))
         {
             priority_announce(
-                text: Dm.text("Emergency shuttle uplink interference detected, shuttle call disabled while the system reinitializes. Estimated restore in [].", DisplayTimeText(lockout_timer, round_seconds_to: 60)),
-                title: "Uplink Interference",
+                text: I18n.T(Tx.emergency_shuttle_uplink_interference_de, DisplayTimeText(lockout_timer, round_seconds_to: 60)),
+                title: I18n.T(Tx.uplink_interference),
                 sound: Dm.resource("sound/announcer/announcement/announce_dig.ogg"),
-                sender_override: "Emergency Shuttle Uplink Alert",
+                sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                 color_override: "grey");
             _addtimer(Dm.@new<datum_callback>(this, nameof(unblock_recall)), Dm.num(lockout_timer), file: "code/controllers/subsystem/shuttle.dm", line: 297);
             return;
@@ -327,10 +327,10 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         if (Dm.truthy(admin_emergency_no_recall))
         {
             priority_announce(
-                text: "Emergency shuttle uplink services are now back online.",
-                title: "Uplink Restored",
+                text: I18n.T(Tx.emergency_shuttle_uplink_services_are_no),
+                title: I18n.T(Tx.uplink_restored),
                 sound: Dm.resource("sound/announcer/announcement/announce_dig.ogg"),
-                sender_override: "Emergency Shuttle Uplink Alert",
+                sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                 color_override: "green");
             return;
         }
@@ -446,12 +446,12 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
 
         call_reason = trim(html_encode(call_reason));
 
-        string emergency_reason = Dm.text("\n\nNature of emergency:\n[]", call_reason);
+        string emergency_reason = I18n.T(Tx.nature_of_emergency, I18n.Verbatim(html_decode(call_reason)));
 
         emergency.request(
             null,
             signal_origin: signal_origin as area,
-            reason: html_decode(emergency_reason),
+            reason: emergency_reason, // tg decodes it here; the frame has nothing to decode
             red_alert: Dm.num(SSsecurity_level.get_current_level_as_number()) >= SEC_LEVEL_RED ? TRUE : FALSE);
 
         var frequency = SSradio.return_frequency(FREQ_STATUS_DISPLAYS) as datum_radio_frequency;
@@ -704,10 +704,10 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
             emergency.timer = null;
             emergency.sound_played = FALSE;
             priority_announce(
-                text: "Departure has been postponed indefinitely pending conflict resolution.",
-                title: "Hostile Environment Detected",
+                text: I18n.T(Tx.departure_has_been_postponed_indefinitel),
+                title: I18n.T(Tx.hostile_environment_detected),
                 sound: Dm.resource("sound/announcer/notice/notice1.ogg"),
-                sender_override: "Emergency Shuttle Uplink Alert",
+                sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                 color_override: "grey");
         }
         if (!Dm.truthy(emergency_no_escape) && (Dm.eq(emergency.mode, SHUTTLE_STRANDED) || Dm.eq(emergency.mode, SHUTTLE_DOCKED)))
@@ -715,10 +715,10 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
             emergency.mode = SHUTTLE_DOCKED;
             emergency.setTimer(emergency_dock_time);
             priority_announce(
-                text: Dm.text("You have [] to board the emergency shuttle.", DisplayTimeText(emergency_dock_time)),
-                title: "Hostile Environment Resolved",
+                text: I18n.T(Tx.you_have_to_board_the_emergency_shuttle, DisplayTimeText(emergency_dock_time)),
+                title: I18n.T(Tx.hostile_environment_resolved),
                 sound: Dm.resource("sound/announcer/announcement/announce_dig.ogg"),
-                sender_override: "Emergency Shuttle Uplink Alert",
+                sender_override: I18n.T(Tx.emergency_shuttle_uplink_alert),
                 color_override: "green");
         }
     }

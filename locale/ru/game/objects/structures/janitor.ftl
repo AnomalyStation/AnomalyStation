@@ -20,3 +20,50 @@ you-begin-to-dump-the-contents-of = Вы начинаете вываливать
 you-dumped-the-contents-of-s-mop = Вы вываливаете содержимое ведра для швабры { CASE($a1, "gen") } в { CASE($a2, "acc") }.
 # machine draft
 you-dumped-the-contents-of-s-mop-2 = Вы вываливаете содержимое ведра для швабры { CASE($a1, "gen") } на пол.
+# BandaStation: code/datums/components/bayonet_attachable.dm
+already-has = уже имеется { $a1 }!
+# BandaStation: code/datums/components/seclight_attachable.dm
+attached = прикрепление { CASE($a1, "gen") }
+# machine draft
+empty = пусто!
+# machine draft
+placed = { $a1 ->
+        [floor] пол уложен
+       *[wall] стена возведена
+    }
+# BandaStation: code/game/objects/items/devices/vaporizer.dm
+removed = батарея извлечена
+# machine draft
+already-soaked = уже пропитано!
+# machine draft
+doused-mop = швабра смочена
+# machine draft
+cannot-be-inserted = это не вставить!
+# machine draft
+sign-rack-is-full = стойка для знаков заполнена!
+# machine draft
+mop-bucket-is-empty = ведро для швабры пустое!
+# machine draft
+starts-dumping = опорожняет { CASE($a1, "acc") }...
+# machine draft
+started-dumping = опорожнение: { $a1 }...
+# machine draft
+dumped = опорожнено: { $a1 }
+# machine draft
+detached = отсоединено: { $a1 }
+# machine draft
+removed-2 = снято: { $a1 }
+# machine draft
+insert = Вставить { CASE($a1, "acc") }
+# machine draft
+insert-into = Положить { CASE($a1, "acc") } в { CASE($a2, "acc") }
+# machine draft
+remove = Убрать { CASE($a1, "acc") }
+# machine draft
+wet = Намочить { CASE($a1, "acc") }
+# machine draft
+fill-mop-bucket = Наполнить ведро для швабры
+# machine draft
+search-cart = Обыскать тележку
+# machine draft
+dump-s-mop-bucket-on = Вылить ведро из { CASE($a1, "gen") } на { CASE($a2, "acc") }

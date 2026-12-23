@@ -55,3 +55,6 @@ narsie-demands-that-be-sacrificed-before = Nar'Sie demands that { $a1 } be sacri
 the-sacrifice-is-complete-summon-narsie = The sacrifice is complete, summon Nar'Sie! The summoning can only take place in { $a1 }!
 you-can-no-longer-sense-your-targets = You can no longer sense your target's presence.
 you-are-currently-tracking-in = You are currently tracking { $a1 } in { $a2 }
+take = Take { $a1 }
+examine = Examine
+jump-to = Jump To

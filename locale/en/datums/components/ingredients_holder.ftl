@@ -5,3 +5,5 @@ does-not-contain-any-ingredients = does not contain any ingredients
 transferring = transferring...
 doesnt-go-on-that = doesn't go on that!
 too-full = too full!
+add = Add
+text-2 = { $a1 } { $a2 }

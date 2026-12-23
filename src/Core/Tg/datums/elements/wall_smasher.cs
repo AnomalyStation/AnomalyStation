@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_wall_smasher;
 
 namespace Anomaly.Core.Tg;
 
@@ -98,7 +99,7 @@ public partial class datum_element_wall_smasher : datum_element
         if (wall_turf is turf_closed_wall_r_wall && !Dm.eq(strength_flag, ENVIRONMENT_SMASH_RWALLS))
         {
             playsound(wall_turf, Dm.resource("sound/effects/bang.ogg"), 50, vary: TRUE);
-            wall_turf.balloon_alert(puncher, "too tough!");
+            wall_turf.balloon_alert(puncher, I18n.T(Tx.too_tough));
             return COMPONENT_HOSTILE_NO_ATTACK;
         }
 

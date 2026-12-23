@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_anomaly_anomaly_bioscrambler;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,6 +20,6 @@ public partial class datum_round_event_anomaly_anomaly_bioscrambler : datum_roun
     {
         if (impact_area == null)
             impact_area = placer.findValidArea() as area;
-        priority_announce(Dm.text("Biologic limb swapping agent detected on [] []. Wear biosuits or other protective gear to counter the effects.", ANOMALY_ANNOUNCE_MEDIUM_TEXT, impact_area.name), "Anomaly Alert");
+        priority_announce(I18n.T(Tx.biologic_limb_swapping_agent_detected_on, ANOMALY_ANNOUNCE_MEDIUM_TEXT, impact_area.name), I18n.T(Tx.anomaly_alert));
     }
 }

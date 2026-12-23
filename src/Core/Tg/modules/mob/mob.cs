@@ -396,7 +396,7 @@ public partial class atom : datum
         if (Dm.truthy(Dm.bitand(visible_message_flags, WITH_EMPHASIS_MESSAGE)))
             message = apply_message_emphasis(message);
         if (Dm.truthy(Dm.bitand(visible_message_flags, EMOTE_MESSAGE)))
-            message = span_emote(Dm.text("<b>[]</b> []", this, message));
+            message = span_emote(I18n.T(Tx.text_2, this, message));
 
         foreach (mob hearing_mob in Dm.each_cast<mob>(hearers))
         {
@@ -456,7 +456,7 @@ public partial class mob : atom_movable
         if (Dm.truthy(Dm.bitand(visible_message_flags, WITH_EMPHASIS_MESSAGE)))
             self_message = apply_message_emphasis(self_message);
         if (Dm.truthy(Dm.bitand(visible_message_flags, EMOTE_MESSAGE)))
-            self_message = span_emote(Dm.text("<b>[]</b> []", this, self_message)); // May make more sense as "You do x"
+            self_message = span_emote(I18n.T(Tx.text_2, this, self_message)); // May make more sense as "You do x"
 
         if (Dm.truthy(Dm.bitand(visible_message_flags, ALWAYS_SHOW_SELF_MESSAGE)))
         {
@@ -496,7 +496,7 @@ public partial class atom : datum
         if (Dm.truthy(Dm.bitand(audible_message_flags, WITH_EMPHASIS_MESSAGE)))
             message = apply_message_emphasis(message);
         if (Dm.truthy(Dm.bitand(audible_message_flags, EMOTE_MESSAGE)))
-            message = span_emote(Dm.text("<b>[]</b> []", this, message));
+            message = span_emote(I18n.T(Tx.text_2, this, message));
         foreach (mob hearing_mob in Dm.each_cast<mob>(hearers))
         {
             if (hearing_mob?.client == null)
@@ -538,7 +538,7 @@ public partial class mob : atom_movable
         if (Dm.truthy(Dm.bitand(audible_message_flags, WITH_EMPHASIS_MESSAGE)))
             self_message = apply_message_emphasis(self_message);
         if (Dm.truthy(Dm.bitand(audible_message_flags, EMOTE_MESSAGE)))
-            self_message = span_emote(Dm.text("<b>[]</b> []", this, self_message));
+            self_message = span_emote(I18n.T(Tx.text_2, this, self_message));
 
         if (Dm.truthy(Dm.bitand(audible_message_flags, ALWAYS_SHOW_SELF_MESSAGE)))
         {

@@ -1,0 +1,2 @@
+# machine draft
+slice = Нарезать

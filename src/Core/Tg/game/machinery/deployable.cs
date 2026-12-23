@@ -89,7 +89,7 @@ public partial class obj_structure_barricade_wooden : obj_structure_barricade
 {
     // tg: code/game/machinery/deployable.dm:80 (Initialize's var/static/list/tool_behaviors)
     private static DmList tool_behaviors => TgState.Current.obj_structure_barricade_wooden__tool_behaviors ??= Dm.list(
-        Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Deconstruct"))));
+        Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.deconstruct)))));
 
     // tg: code/game/machinery/deployable.dm:77
     public override object Initialize(object mapload = null, params object[] __extra)

@@ -212,7 +212,7 @@ public partial class obj_machinery_vending : obj_machinery
         object dot = NONE;
         if (Dm.truthy(tilted) && held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Right machine";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.right_machine);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -224,19 +224,19 @@ public partial class obj_machinery_vending : obj_machinery
 
         if (Dm.truthy(panel_open) && Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(panel_open) && Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item != null && Dm.truthy(canLoadItem(held_item, user, send_message: FALSE)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Load item";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.load_item);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -367,7 +367,7 @@ public partial class obj_machinery_vending : obj_machinery
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         Dm.combine(ref obj_flags, EMAGGED);
-        balloon_alert(user, "product lock disabled");
+        balloon_alert(user, I18n.T(Tx.product_lock_disabled));
         return TRUE;
     }
 

@@ -380,19 +380,19 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (isidcard(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Change Venue";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.change_venue);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

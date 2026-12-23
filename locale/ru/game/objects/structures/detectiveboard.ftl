@@ -18,3 +18,13 @@ please-choose-case-color = Выберите цвет корпуса
 please-enter-the-new-name-for-the = Введите новое название для кейса
 # machine draft
 removed-from-board = убрано с доски
+# machine draft
+secured = { $a1 ->
+         [un] Откреплено
+        *[other] Закреплено
+    }
+# machine draft
+securing = { $a1 ->
+         [un] Открепление
+        *[other] Закрепление
+    }...

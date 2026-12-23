@@ -37,3 +37,23 @@ you-remove-the-board-from-the-button = Вы снимаете плату с ра�
 there-is-nothing-currently-installed-in = В { CASE($a1, "pre") } сейчас ничего не установлено.
 # machine draft
 there-is-inside-which-could-be-removed = Внутри есть { CASE($a1, "nom") }, можно достать <b>пустой рукой</b>.
+# machine draft
+access-overridden = доступ переопределён
+# machine draft
+install-board = Установить плату
+# machine draft
+remove-board = Вынуть плату
+# machine draft
+remove-device = Извлечь устройство
+# machine draft
+swap-style = Сменить стиль
+# machine draft
+install-device = Установить устройство
+# machine draft
+deconstruct-button = Разобрать кнопку
+# machine draft
+close-button = Закрыть кнопку
+# machine draft
+press-button = Нажать кнопку
+# machine draft
+open-button = Открыть кнопку

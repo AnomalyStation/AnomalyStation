@@ -34,6 +34,9 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/priority_announce.dm:10  #define ANNOUNCEMENT_HEADER(string) (file-local)
     private static string ANNOUNCEMENT_HEADER(object @string) => "<span class='announcement_header'>" + Dm.str(@string) + "</span>";
 
+    // A text or a name that a player wrote, as a part of the line that no client translates, also when it reads as a text of the game does.
+    private static string player_text(object text) => I18n.T(Tx.text, I18n.Verbatim(Dm.str(text)));
+
     // these two are the ones that actually give the striped background
     // tg: code/__HELPERS/priority_announce.dm:13  #define CHAT_ALERT_DEFAULT_SPAN(string) (file-local)
     private static string CHAT_ALERT_DEFAULT_SPAN(object @string) => "<div class='chat_alert_default'>" + Dm.str(@string) + "</div>";
@@ -73,6 +76,7 @@ public static partial class GlobalProcs
         if (!Dm.truthy(text))
             return;
 
+        bool own_text = I18n.IsVerbatim(text as string);
         if (Dm.truthy(encode_title) && Dm.truthy(title) && Dm.num(length(title)) > 0)
             title = Dm.html_encode(title);
         if (Dm.truthy(encode_text))
@@ -81,6 +85,8 @@ public static partial class GlobalProcs
             if (!Dm.truthy(length(text)))
                 return;
         }
+        if (own_text)
+            text = player_text(text);
 
         DmList announcement_strings = Dm.list();
 
@@ -197,11 +203,14 @@ public static partial class GlobalProcs
         if (!Dm.truthy(message))
             return;
 
+        bool own_text = I18n.IsVerbatim(message as string);
         if (Dm.truthy(html_encode))
         {
             title = Dm.html_encode(title);
             message = Dm.html_encode(message);
         }
+        if (own_text)
+            message = player_text(message);
 
         DmList minor_announcement_strings = Dm.list();
         if (title != null && !Dm.eq(title, ""))
@@ -259,7 +268,7 @@ public static partial class GlobalProcs
         if (sender_override == null)
             Dm.append(ref returnable_strings, MAJOR_ANNOUNCEMENT_TITLE(I18n.T(Tx.update, command_name())));
         else
-            Dm.append(ref returnable_strings, MAJOR_ANNOUNCEMENT_TITLE(sender_override));
+            Dm.append(ref returnable_strings, MAJOR_ANNOUNCEMENT_TITLE(I18n.IsVerbatim(sender_override as string) ? player_text(sender_override) : sender_override));
 
         if (Dm.num(length(title)) > 0)
             Dm.append(ref returnable_strings, SUBHEADER_ANNOUNCEMENT_TITLE(title));

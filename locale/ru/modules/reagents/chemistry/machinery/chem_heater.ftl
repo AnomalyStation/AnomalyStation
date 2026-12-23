@@ -15,3 +15,15 @@ its-heating-is-turned = Его нагрев { $a1 ->
 its-panel-is-open-and-can-now = Панель открыта, теперь аппарат можно разобрать <b>ломом</b>.
 # machine draft
 its-panel-can-be-open = Панель можно открыть <b>ломом</b>
+# machine draft
+beaker-added = стакан вставлен
+# machine draft
+deconstruct = Разобрать
+# machine draft
+insert-beaker = Вставить мензурку
+# machine draft
+open-panel = Открыть панель
+# machine draft
+replace-beaker = Заменить мензурку
+# machine draft
+inject = Впрыснуть

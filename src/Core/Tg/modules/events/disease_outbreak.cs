@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_disease_outbreak;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_round_event_disease_outbreak : datum_round_event
             Type fake_virus = pick(virus_candidates) as Type;
             illness_type = Dm.str(Dm.initial(fake_virus, (datum_disease p) => p.name));
         }
-        priority_announce(Dm.text("Confirmed outbreak of level 7 viral biohazard aboard []. All personnel must contain the outbreak.", station_name()), Dm.text("[] Alert", illness_type), ANNOUNCER_OUTBREAK7);
+        priority_announce(I18n.T(Tx.confirmed_outbreak_of_level_7_viral_bioh, station_name()), I18n.T(Tx.alert, illness_type), ANNOUNCER_OUTBREAK7);
 
         // Set status displays to biohazard alert
         send_status_display_biohazard_alert();

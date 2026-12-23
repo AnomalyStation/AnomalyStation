@@ -51,7 +51,7 @@ public partial class datum_round_event_brand_intelligence : datum_round_event
             var prototype = (Type)pick(subtypesof(typeof(obj_machinery_vending)));
             machine_name = Dm.initial(prototype, (obj_machinery_vending p) => p.name);
         }
-        priority_announce(Dm.text("Rampant brand intelligence has been detected aboard []. Please inspect any [] brand vendors for aggressive marketing tactics, and reboot them if necessary.", station_name(), machine_name), "Machine Learning Alert");
+        priority_announce(I18n.T(Tx.rampant_brand_intelligence_has_been_dete, station_name(), machine_name), I18n.T(Tx.machine_learning_alert));
     }
 
     // tg: code/modules/events/brand_intelligence.dm:58

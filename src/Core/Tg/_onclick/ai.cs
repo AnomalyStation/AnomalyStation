@@ -455,7 +455,7 @@ public partial class obj_machinery_holopad : obj_machinery
     {
         if (user != null)
         {
-            balloon_alert(user, "disrupted all active calls");
+            balloon_alert(user, I18n.T(Tx.disrupted_all_active_calls));
             add_hiddenprint(user);
         }
         await hangup_all_calls();

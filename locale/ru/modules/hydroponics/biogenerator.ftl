@@ -23,8 +23,8 @@ you-start-to-weld-to-the-floor = Вы начинаете приваривать 
 cancelled = отменено!
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
 you-weld-to-the-floor = Вы приварили { CASE($a1, "acc") } к полу.
-# BandaStation: code/game/machinery/recharger.dm
-the-status-display-reads = Статус дисплей показывает:
+# machine draft
+the-status-display-reads = Дисплей состояния показывает:
 # machine draft
 productivity-at = {" "}- Производительность <b>{ $a1 }%</b>.
 # machine draft

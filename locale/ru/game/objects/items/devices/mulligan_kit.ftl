@@ -12,3 +12,9 @@ you-drop-your-old-id-card-on = Вы роняете свою старую ID-ка
 you-stash-your-old-id-card = Вы прячете свою старую ID-карту { $a1 }.
 # machine draft
 you-quickly-eat-the-leftover-paperwork-l = Вы быстро съедаете оставшиеся бумаги, оставляя только сигнализатор, использованный для объявления вашего прибытия на станцию.
+# machine draft
+cant-pass-as-employee = за сотрудника не сойти!
+# machine draft
+records-already-exist = записи уже существуют!
+# machine draft
+no-records-found = записей не найдено!

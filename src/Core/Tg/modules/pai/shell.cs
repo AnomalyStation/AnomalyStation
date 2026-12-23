@@ -50,7 +50,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         Dm.remove(ref others, chassis);
         object holochassis = pick(others);
         set_holochassis(holochassis);
-        balloon_alert(this, Dm.text("[] composite engaged", holochassis));
+        balloon_alert(this, I18n.T(Tx.composite_engaged, holochassis));
         await DmTask.CompletedTask;
         return TRUE;
     }
@@ -72,7 +72,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
             return FALSE;
         if (!isturf(loc) && loc != card)
         {
-            balloon_alert(this, "can't do that here");
+            balloon_alert(this, I18n.T(Tx.cant_do_that_here));
             return FALSE;
         }
         return TRUE;
@@ -99,7 +99,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         if (!Dm.truthy(choice))
             return FALSE;
         set_holochassis(choice);
-        balloon_alert(this, Dm.text("[] composite engaged", choice));
+        balloon_alert(this, I18n.T(Tx.composite_engaged, choice));
         update_resting();
         return TRUE;
     }
@@ -162,19 +162,19 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         if (holochassis_health < 0)
         {
-            balloon_alert(this, "emitter repair incomplete");
+            balloon_alert(this, I18n.T(Tx.emitter_repair_incomplete));
             return FALSE;
         }
         if (!Dm.truthy(can_holo) && !Dm.truthy(force))
         {
-            balloon_alert(this, "emitters are disabled");
+            balloon_alert(this, I18n.T(Tx.emitters_are_disabled));
             return FALSE;
         }
         if (Dm.truthy(holoform))
             return await fold_in(force);
         if (!Dm.truthy(holochassis_ready))
         {
-            balloon_alert(this, "emitters recycling...");
+            balloon_alert(this, I18n.T(Tx.emitters_recycling));
             return FALSE;
         }
         holochassis_ready = FALSE;

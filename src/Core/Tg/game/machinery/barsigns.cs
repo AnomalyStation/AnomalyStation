@@ -176,12 +176,12 @@ public partial class obj_machinery_barsign : obj_machinery
             return dot;
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, "access denied!");
+            balloon_alert(user, I18n.T(Tx.access_denied));
             return dot;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(Dm.bitor(NOPOWER, BROKEN), EMPED))))
         {
-            balloon_alert(user, "controls are unresponsive!");
+            balloon_alert(user, I18n.T(Tx.controls_are_unresponsive));
             return dot;
         }
         await pick_sign(user);
@@ -196,12 +196,12 @@ public partial class obj_machinery_barsign : obj_machinery
         panel_open = Dm.truthy(panel_open) ? FALSE : TRUE;
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, "panel opened");
+            balloon_alert(user, I18n.T(Tx.panel_opened));
             set_sign(Dm.@new<datum_barsign_hiddensigns_signoff>());
             return ITEM_INTERACT_SUCCESS;
         }
 
-        balloon_alert(user, "panel closed");
+        balloon_alert(user, I18n.T(Tx.panel_closed));
 
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))) || chosen_sign == null)
             set_sign(Dm.@new<datum_barsign_hiddensigns_signoff>());
@@ -216,7 +216,7 @@ public partial class obj_machinery_barsign : obj_machinery
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, "open the panel first!");
+            balloon_alert(user, I18n.T(Tx.open_the_panel_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -236,12 +236,12 @@ public partial class obj_machinery_barsign : obj_machinery
         {
             if (!Dm.truthy(panel_open))
             {
-                balloon_alert(user, "open the panel first!");
+                balloon_alert(user, I18n.T(Tx.open_the_panel_first));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             change_area_name = TRUE;
-            balloon_alert(user, "sign registered");
+            balloon_alert(user, I18n.T(Tx.sign_registered));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -249,17 +249,17 @@ public partial class obj_machinery_barsign : obj_machinery
         {
             if (Dm.num(atom_integrity) >= max_integrity)
             {
-                balloon_alert(user, "doesn't need repairs!");
+                balloon_alert(user, I18n.T(Tx.doesnt_need_repairs));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await wire.use(2)))
             {
-                balloon_alert(user, "need two cables!");
+                balloon_alert(user, I18n.T(Tx.need_two_cables));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            balloon_alert(user, "repaired");
+            balloon_alert(user, I18n.T(Tx.repaired));
             atom_integrity = max_integrity;
             await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
             update_appearance();
@@ -299,11 +299,11 @@ public partial class obj_machinery_barsign : obj_machinery
         await DmTask.CompletedTask;
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(Dm.bitor(NOPOWER, BROKEN), EMPED))))
         {
-            balloon_alert(user, "controls are unresponsive!");
+            balloon_alert(user, I18n.T(Tx.controls_are_unresponsive));
             return FALSE;
         }
 
-        balloon_alert(user, "illegal barsign loaded");
+        balloon_alert(user, I18n.T(Tx.illegal_barsign_loaded));
         _addtimer(Dm.@new<datum_callback>(this, nameof(finish_emag_act)), 10 * SECONDS, file: "code/game/machinery/barsigns.dm", line: 208);
         return TRUE;
     }
@@ -373,7 +373,7 @@ public partial class obj_item_wallframe_barsign : obj_item_wallframe
 
         if (isopenturf(get_step(support, EAST))) //This takes up 2 tiles so we want to make sure we have two tiles to hang it from.
         {
-            balloon_alert(user, "needs more support!");
+            balloon_alert(user, I18n.T(Tx.needs_more_support));
             return FALSE;
         }
         return dot;

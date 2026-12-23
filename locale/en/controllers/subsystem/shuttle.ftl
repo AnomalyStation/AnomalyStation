@@ -1,2 +1,14 @@
 has-called-the-shuttle-at = {" "}has called the shuttle at { $a1 }.
 has-recalled-the-shuttle-from = {" "}has recalled the shuttle from { $a1 }.
+catastrophic-casualties-detected-crisis = Catastrophic casualties detected: crisis shuttle protocols activated - jamming recall signals across all frequencies.
+emergency-shuttle-dispatched = Emergency Shuttle Dispatched
+emergency-shuttle-uplink-alert = Emergency Shuttle Uplink Alert
+emergency-shuttle-uplink-interference-de = Emergency shuttle uplink interference detected, shuttle call disabled while the system reinitializes. Estimated restore in { $a1 }.
+uplink-interference = Uplink Interference
+emergency-shuttle-uplink-services-are-no = Emergency shuttle uplink services are now back online.
+uplink-restored = Uplink Restored
+nature-of-emergency = {"\u000A"}{"\u000A"}Nature of emergency:{"\u000A"}{ $a1 }
+departure-has-been-postponed-indefinitel = Departure has been postponed indefinitely pending conflict resolution.
+hostile-environment-detected = Hostile Environment Detected
+you-have-to-board-the-emergency-shuttle = You have { $a1 } to board the emergency shuttle.
+hostile-environment-resolved = Hostile Environment Resolved

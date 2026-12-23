@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_unobserved_actor;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,7 +116,7 @@ public partial class datum_component_unobserved_actor : datum_component
         object observed = can_be_seen(source);
         if (Dm.truthy(observed) && message_cooldown <= world.time) // COOLDOWN_FINISHED, inline (rules 11.1)
         {
-            source.balloon_alert(source, "something can see you!");
+            source.balloon_alert(source, I18n.T(Tx.something_can_see_you));
             message_cooldown = world.time + 1 * SECONDS; // COOLDOWN_START
         }
         return observed;

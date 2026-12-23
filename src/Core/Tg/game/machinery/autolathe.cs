@@ -74,7 +74,7 @@ public partial class obj_machinery_autolathe : obj_machinery
     {
         if (Dm.truthy(drop_direction))
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Reset Drop";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.reset_drop);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -83,13 +83,13 @@ public partial class obj_machinery_autolathe : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;

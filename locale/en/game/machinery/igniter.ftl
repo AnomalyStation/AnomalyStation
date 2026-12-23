@@ -13,3 +13,5 @@ disables = { $a1 } disables \the { $a2 }!
 you-disable-the-connection-to = You disable the connection to \the { $a1 }.
 reconnects = { $a1 } reconnects \the { $a2 }!
 you-fix-the-connection-to = You fix the connection to \the { $a1 }.
+connect = Connect { $a1 }
+unweld = Unweld

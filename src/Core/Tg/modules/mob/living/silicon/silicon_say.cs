@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_silicon_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,8 +62,8 @@ public partial class mob_living : mob
                     to_chat(
                         hearing_mob,
                         span_binarysay(Dm.text(
-                            "Robotic Talk, <a href='byond://?src=[];track=[]'>[]</a> <span class='message'>[]</span>",
-                            REF(hearing_mob), html_encode(namepart), span_name(Dm.text("[] ([])", namepart, designation)), messagepart)),
+                            "[] <a href='byond://?src=[];track=[]'>[]</a> <span class='message'>[]</span>",
+                            I18n.T(Tx.robotic_talk), REF(hearing_mob), html_encode(namepart), span_name(Dm.text("[] ([])", namepart, designation)), messagepart)),
                         type: MESSAGE_TYPE_RADIO,
                         avoid_highlighting: (this == hearing_mob) ? TRUE : FALSE);
                 }
@@ -71,8 +72,8 @@ public partial class mob_living : mob
                     to_chat(
                         hearing_mob,
                         span_binarysay(Dm.text(
-                            "Robotic Talk, [] <span class='message'>[]</span>",
-                            span_name(Dm.text("[]", namepart)), messagepart)),
+                            "[] [] <span class='message'>[]</span>",
+                            I18n.T(Tx.robotic_talk), span_name(Dm.text("[]", namepart)), messagepart)),
                         type: MESSAGE_TYPE_RADIO,
                         avoid_highlighting: (this == hearing_mob) ? TRUE : FALSE);
                 }
@@ -96,8 +97,8 @@ public partial class mob_living : mob
                 to_chat(
                     hearing_mob,
                     span_binarysay(Dm.text(
-                        "[] Robotic Talk, [] <span class='message'>[]</span>",
-                        follow_link, span_name(Dm.text("[]", namepart)), messagepart)),
+                        "[] [] [] <span class='message'>[]</span>",
+                        follow_link, I18n.T(Tx.robotic_talk), span_name(Dm.text("[]", namepart)), messagepart)),
                     type: MESSAGE_TYPE_RADIO,
                     avoid_highlighting: (this == hearing_mob) ? TRUE : FALSE);
             }

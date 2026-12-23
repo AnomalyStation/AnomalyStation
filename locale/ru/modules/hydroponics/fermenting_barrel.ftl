@@ -22,3 +22,15 @@ cant-take-from-bag = нельзя достать из сумки!
 cant-take-fruit = нельзя брать плоды!
 # machine draft
 it-is-currently-closed-letting-it-fermen = Сейчас бочка закрыта: в ней могут бродить фрукты, а из крана можно набирать реагенты.
+# machine draft
+anchor = Закрепить
+# machine draft
+close = Закрыть
+# machine draft
+empty-2 = Опустошить
+# machine draft
+open = Открыть
+# machine draft
+unanchor = Открепить
+# machine draft
+add-to-barrel = Добавить в бочку

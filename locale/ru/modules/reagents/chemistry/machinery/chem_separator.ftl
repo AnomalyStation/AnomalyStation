@@ -51,3 +51,19 @@ you-take-out-the-burner-fuel-container = вы достаёте ёмкость с
 the-in-built-condenser-can-facilitate-fa = Встроенный конденсор ускоряет охлаждение, но расходует топливо.
 # machine draft
 for-burner-fuel-plasma-oil-welding-fuel = Топливо для горелки: плазма > нефть > сварочное топливо = кислород > этанол > обезьянья энергия
+# machine draft
+distillation-container-added = ёмкость для дистилляции добавлена.
+# machine draft
+condenser-installed = конденсатор установлен.
+# machine draft
+fuel-container-added = ёмкость для топлива добавлена.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+remove-beaker = Вынуть мензурку
+# machine draft
+remove-fuel = Вынуть топливо
+# machine draft
+off-burner = Выключить горелку
+# machine draft
+installer-cooler = Установить конденсор

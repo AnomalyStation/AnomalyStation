@@ -126,7 +126,7 @@ public partial class obj_effect_weakpoint : obj_effect
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Repair weakpoint";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_weakpoint);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

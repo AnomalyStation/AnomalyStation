@@ -54,3 +54,14 @@ it-is-holding = Оно держит { CASE($a1, "acc") }.
 clacks-together-like-a-crab-click-clack = { CAPITALIZE(CASE($a1, "nom")) } щёлкает { CASE($a3, "ins") }, как краб клешнями. Клик-клак!
 # machine draft
 falls-to-the-ground = { CAPITALIZE(CASE($a1, "nom")) } падает на землю!
+# machine draft
+spoonful = { $a1 ->
+    [Swallow] Проглотить ложку
+   *[Taste] Попробовать с ложки
+ }
+# machine draft
+empty-spoonful = Опорожнить ложку
+# machine draft
+grab-spoonful = Зачерпнуть ложкой
+# machine draft
+give-spoonful = Накормить с ложки

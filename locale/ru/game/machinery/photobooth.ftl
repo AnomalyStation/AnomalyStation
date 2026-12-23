@@ -17,3 +17,5 @@ record-not-found = запись не найдена!
 records-updated = записи обновлены
 # machine draft
 linked-to = привязано к { CASE($a1, "dat") }
+# machine draft
+take-pictures = Сделать снимки

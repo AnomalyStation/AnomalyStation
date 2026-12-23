@@ -46,3 +46,7 @@ slits-your-throat = { CAPITALIZE(CASE($a1, "nom")) } перерезает вам
 s-neck-has-already-been-already-cut = Горло { CASE($a1, "gen") } уже перерезано, сильнее кровотечение не сделать!
 # machine draft
 their-neck-has-already-been-already-cut = Горло уже перерезано, сильнее кровотечение не сделать!
+# machine draft
+combat-mode-butcher-limb = (Боевой режим) Разделать конечность
+# machine draft
+combat-mode-butcher = (Боевой режим) Разделать

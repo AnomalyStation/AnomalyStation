@@ -463,12 +463,12 @@ obj-item-clothing-gloves-fingerless = перчатки без пальцев
     .pre = перчатках без пальцев
     .gender = female
 # machine draft
-obj-item-clothing-gloves-fingerless-punch_mitts = Боксёрские рукавицы
-    .gen = Боксёрских рукавиц
-    .dat = Боксёрским рукавицам
-    .acc = Боксёрские рукавицы
-    .ins = Боксёрскими рукавицами
-    .pre = Боксёрских рукавицах
+obj-item-clothing-gloves-fingerless-punch_mitts = боксёрские рукавицы
+    .gen = боксёрских рукавиц
+    .dat = боксёрским рукавицам
+    .acc = боксёрские рукавицы
+    .ins = боксёрскими рукавицами
+    .pre = боксёрских рукавицах
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/athletic_fishing_gloves.toml
 obj-item-clothing-gloves-fishing = атлетические рыболовные перчатки
@@ -487,12 +487,12 @@ obj-item-clothing-gloves-gauntlets = контузящие рукавицы
     .pre = контузящих рукавицах
     .gender = plural
 # machine draft
-obj-item-clothing-gloves-kaza_ruk-combatglovesplus = Боевые перчатки плюс
-    .gen = Боевых перчаток плюс
-    .dat = Боевым перчаткам плюс
-    .acc = Боевые перчатки плюс
-    .ins = Боевыми перчатками плюс
-    .pre = Боевых перчатках плюс
+obj-item-clothing-gloves-kaza_ruk-combatglovesplus = боевые перчатки плюс
+    .gen = боевых перчаток плюс
+    .dat = боевым перчаткам плюс
+    .acc = боевые перчатки плюс
+    .ins = боевыми перчатками плюс
+    .pre = боевых перчатках плюс
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/kaza_ruk_gloves.toml
 obj-item-clothing-gloves-kaza_ruk-sec = перчатки Каза Рук
@@ -615,12 +615,12 @@ obj-item-clothing-gloves-tackler-football = футбольные перчатк�
     .pre = футбольных перчатках
     .gender = plural
 # machine draft
-obj-item-clothing-gloves-tackler-offbrand = Самодельные захватывающие перчатки
-    .gen = Самодельных захватывающих перчаток
-    .dat = Самодельным захватывающим перчаткам
-    .acc = Самодельные захватывающие перчатки
-    .ins = Самодельными захватывающими перчатками
-    .pre = Самодельных захватывающих перчатках
+obj-item-clothing-gloves-tackler-offbrand = самодельные захватывающие перчатки
+    .gen = самодельных захватывающих перчаток
+    .dat = самодельным захватывающим перчаткам
+    .acc = самодельные захватывающие перчатки
+    .ins = самодельными захватывающими перчатками
+    .pre = самодельных захватывающих перчатках
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/rocket_gloves.toml
 obj-item-clothing-gloves-tackler-rocket = перчатки ракеты

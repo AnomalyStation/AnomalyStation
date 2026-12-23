@@ -10,3 +10,11 @@ cleanbot = Клинбот
     .gender = male
 # machine draft
 a-little-cleaning-robot-he-looks-so = Маленький робот-уборщик, он выглядит таким взволнованным!
+# BandaStation: code/datums/components/bayonet_attachable.dm
+attached = прикрепление
+# machine draft
+safeties-disabled = предохранители отключены
+# machine draft
+attaching-knife = крепим нож...
+# machine draft
+couldnt-attach = не удалось прикрепить!

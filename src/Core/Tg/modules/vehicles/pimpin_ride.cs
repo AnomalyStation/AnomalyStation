@@ -156,51 +156,51 @@ public partial class obj_vehicle_ridden_janicart : obj_vehicle_ridden
         {
             if (occupant_amount() > 0)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Dismount";
-                context[SCREENTIP_CONTEXT_RMB] = "Dismount";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.dismount);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.dismount);
                 if (trash_bag != null)
-                    context[SCREENTIP_CONTEXT_RMB] = "Remove trash bag";
+                    context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_trash_bag);
                 if (is_key(inserted_key) && Dm.truthy(occupants.Find(user)))
-                    context[SCREENTIP_CONTEXT_ALT_LMB] = "Remove key";
+                    context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_key);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (trash_bag != null)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Remove trash bag";
-                context[SCREENTIP_CONTEXT_RMB] = "Remove trash bag";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_trash_bag);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_trash_bag);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
 
         if (held_item is obj_item_storage_bag_trash && trash_bag == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Add trash bag";
-            context[SCREENTIP_CONTEXT_RMB] = "Add trash bag";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_trash_bag);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.add_trash_bag);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_janicart_upgrade && installed_upgrade == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install upgrade";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_upgrade);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_screwdriver && installed_upgrade != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Remove upgrade";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_upgrade);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (is_key(held_item) && !is_key(inserted_key))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert key";
-            context[SCREENTIP_CONTEXT_RMB] = "Insert key";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_key);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.insert_key);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (trash_bag != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert into trash bag";
-            context[SCREENTIP_CONTEXT_RMB] = "Insert into trash bag";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_into_trash_bag);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.insert_into_trash_bag);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

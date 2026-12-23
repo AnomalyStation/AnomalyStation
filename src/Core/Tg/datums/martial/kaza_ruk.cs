@@ -258,13 +258,13 @@ public partial class datum_action_neck_chop : datum_action
         if (source.streak == "neck_chop")
         {
             owner.visible_message(span_danger(I18n.T(Tx.assumes_a_neutral_stance, owner)), I18n.T(Tx.your_next_attack_is_cleared));
-            owner.balloon_alert(owner, "cleared");
+            owner.balloon_alert(owner, I18n.T(Tx.cleared));
             source.streak = "";
         }
         else
         {
             owner.visible_message(span_danger(I18n.T(Tx.assumes_the_neck_chop_stance, owner)), I18n.T(Tx.your_next_attack_will_be_a_neck));
-            owner.balloon_alert(owner, "neck chop");
+            owner.balloon_alert(owner, I18n.T(Tx.neck_chop));
             source.streak = "neck_chop";
         }
         return dot;
@@ -284,13 +284,13 @@ public partial class datum_action_low_sweep : datum_action
         if (source.streak == "low_sweep")
         {
             owner.visible_message(span_danger(I18n.T(Tx.assumes_a_neutral_stance, owner)), I18n.T(Tx.your_next_attack_is_cleared));
-            owner.balloon_alert(owner, "cleared");
+            owner.balloon_alert(owner, I18n.T(Tx.cleared));
             source.streak = "";
         }
         else
         {
             owner.visible_message(span_danger(I18n.T(Tx.assumes_the_low_sweep_stance, owner)), I18n.T(Tx.your_next_attack_will_be_a_low));
-            owner.balloon_alert(owner, "low sweep");
+            owner.balloon_alert(owner, I18n.T(Tx.low_sweep));
             source.streak = "low_sweep";
         }
         return dot;
@@ -310,13 +310,13 @@ public partial class datum_action_lung_punch : datum_action //referred to intern
         if (source.streak == "quick_choke")
         {
             owner.visible_message(span_danger(I18n.T(Tx.assumes_a_neutral_stance, owner)), I18n.T(Tx.your_next_attack_is_cleared));
-            owner.balloon_alert(owner, "cleared");
+            owner.balloon_alert(owner, I18n.T(Tx.cleared));
             source.streak = "";
         }
         else
         {
             owner.visible_message(span_danger(I18n.T(Tx.assumes_the_lung_punch_stance, owner)), I18n.T(Tx.your_next_attack_will_be_a_lung));
-            owner.balloon_alert(owner, "lung punch");
+            owner.balloon_alert(owner, I18n.T(Tx.lung_punch));
             source.streak = "quick_choke"; //internal name for lung punch
         }
         return dot;

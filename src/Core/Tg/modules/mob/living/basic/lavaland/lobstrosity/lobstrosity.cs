@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_lobstrosity_lobstrosity;
 
 namespace Anomaly.Core.Tg;
 
@@ -248,7 +249,7 @@ public partial class datum_pet_command_use_ability_lob_charge : datum_pet_comman
         datum_targeting_strategy targeter = GET_TARGETING_STRATEGY((parent.ai_controller as datum_ai_controller).blackboard[targeting_strategy_key]);
         if (!Dm.truthy(targeter == null ? null : await targeter.is_valid_target(parent, target)))
         {
-            parent.balloon_alert_to_viewers("shakes head!");
+            parent.balloon_alert_to_viewers(I18n.T(Tx.shakes_head));
             return FALSE;
         }
         return await base.set_command_target(parent, target);

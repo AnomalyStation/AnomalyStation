@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_anomaly_anomaly_weather;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_round_event_anomaly_anomaly_weather : datum_round_eve
     {
         if (impact_area == null)
             impact_area = placer.findValidArea() as area;
-        priority_announce(Dm.text("Barometric anomaly detected on [] [].", ANOMALY_ANNOUNCE_HARMFUL_TEXT, impact_area.name), "Anomaly Alert");
+        priority_announce(I18n.T(Tx.barometric_anomaly_detected_on, ANOMALY_ANNOUNCE_HARMFUL_TEXT, impact_area.name), I18n.T(Tx.anomaly_alert));
     }
 
     // tg: code/modules/events/anomaly/anomaly_weather.dm:36
@@ -49,7 +50,7 @@ public partial class datum_round_event_anomaly_anomaly_weather_thundering : datu
     {
         if (impact_area == null)
             impact_area = placer.findValidArea() as area;
-        priority_announce(Dm.text("Severe barometric anomaly detected on [] [].", ANOMALY_ANNOUNCE_DANGEROUS_TEXT, impact_area.name), "Anomaly Alert");
+        priority_announce(I18n.T(Tx.severe_barometric_anomaly_detected_on, ANOMALY_ANNOUNCE_DANGEROUS_TEXT, impact_area.name), I18n.T(Tx.anomaly_alert));
     }
 }
 

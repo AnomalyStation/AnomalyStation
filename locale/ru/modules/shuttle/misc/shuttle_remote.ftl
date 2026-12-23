@@ -36,3 +36,7 @@ engines-recharging = двигатели перезаряжаются!
 home-dock-occupied = домашний причал занят!
 # machine draft
 away-dock-occupied = причал отправления занят!
+# machine draft
+use = Использовать
+# machine draft
+change-shuttle-docks = Сменить стыковочный док шаттла

@@ -153,3 +153,27 @@ hydroponics-tray = гидропонный лоток
     .gender = male
 # machine draft
 a-basin-used-to-grow-plants-in = Ёмкость для выращивания растений.
+# machine draft
+clear-tray = Очистить грядку
+# machine draft
+harvest-plant = Собрать урожай
+# machine draft
+plant-seed = Посадить семя
+# machine draft
+remove-dead-plant = Убрать мёртвое растение
+# machine draft
+remove-weeds = Прополоть
+# machine draft
+scan-tray-stats = Проверить состояние лотка
+# machine draft
+empty-nutrients = Слить удобрения
+# machine draft
+graft-plant = Привить растение
+# machine draft
+remove-plant-gene = Удалить ген растения
+# machine draft
+lock-mutation = Закрепить мутацию
+# machine draft
+compost = В компост
+# machine draft
+activate-auto-grow = Включить автовыращивание

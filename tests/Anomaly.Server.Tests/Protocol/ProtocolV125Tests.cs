@@ -69,6 +69,37 @@ public class ProtocolV125Tests
     }
 
     [Fact]
+    public void AHoverAnswerCarriesTheRecordsOfItsLabels()
+    {
+        ContextHintsMessage Hints() => new() { TargetKind = TargetKind.Entity, Target = 3, Name = "table", EmptyHand = "Flip", HeldUse = "Use", HeldAlt = "Flip",
+            Hints = { new ContextHint(ClickButton.Left, ClickModifiers.None, "Insert crowbar"), new ContextHint(ClickButton.Right, ClickModifiers.None, "what a player wrote") } };
+        ContextHintsMessage hints = Hints();
+        var insert = new TextRecord(7, [new TextArg(TextArgKind.Name, "crowbar", Gender: "neuter")]);
+        hints.LabelRecords = new() { ["Insert crowbar"] = insert, ["Flip"] = new TextRecord(8, []), ["a label that was taken out"] = new TextRecord(9, []) };
+        byte[] bytes = Codec.Encode(hints);
+        Assert.True(Codec.TryDecode(bytes, out ContextHintsMessage back, out ProtocolError error), error.ToString());
+        Assert.Equal(hints.Hints, back.Hints);
+        Assert.Equal(("Flip", "Use", "Flip"), (back.EmptyHand, back.HeldUse, back.HeldAlt));
+        Assert.Equal(new[] { ("Insert crowbar", 7UL), ("Flip", 8UL) }, back.LabelRecords.Select(r => (r.Key, r.Value.Key)));
+        Assert.Equal("crowbar", Assert.Single(back.RecordOf("Insert crowbar").Args).Text);
+        Assert.Null(back.RecordOf("Use"));
+
+        // the size the sender goes by is never under the real one
+        Assert.InRange(1 + hints.LabelRecords.Values.Take(2).Sum(r => 1 + TextRecords.SizeOf(r)), bytes.Length - Codec.Encode(Hints()).Length, TextRecords.MaxLabelRecordsBytes);
+
+        // a record of a label that is not there, or a second one for a label, is refused
+        byte[] plain = Codec.Encode(Hints());
+        int count = plain.Length; // the records follow the tail's labels
+        foreach (byte place in new byte[] { 4, 5 }) // the held alt's label, which is the empty hand's again; past the last
+        {
+            byte[] bad = (byte[])bytes.Clone();
+            bad[^10] = place;
+            Assert.Equal(2, bad[count]);
+            Assert.Equal(place == 4, Codec.TryDecode(bad, out ContextHintsMessage _, out _));
+        }
+    }
+
+    [Fact]
     public void AKeysHashIsTheSameEverywhere()
     {
         // FNV-1a, 64 bits, over the id's UTF-16 units as two bytes each: pinned, since the server and the client must agree

@@ -25,3 +25,5 @@ turns-the-into = { CAPITALIZE(CASE($a1, "nom")) } превращает { CASE($a
 points-at = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } на { CASE($a3, "acc") }!
 # machine draft
 you-just-recently-called-out-for-aid = Вы совсем недавно взывали о помощи. Не стоит раздражать духов!
+# BandaStation: code/datums/elements/wall_tearer.dm
+interrupted = прервано!

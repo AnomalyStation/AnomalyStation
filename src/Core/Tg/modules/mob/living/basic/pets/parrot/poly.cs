@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_parrot_poly;
 
 namespace Anomaly.Core.Tg;
 
@@ -267,7 +268,7 @@ public partial class mob_living_basic_parrot_poly_ghost : mob_living_basic_parro
         }
         if (ishuman(loc))
         {
-            balloon_alert(this, "already possessing!");
+            balloon_alert(this, I18n.T(Tx.already_possessing));
             return FALSE;
         }
         await forceMove(target);

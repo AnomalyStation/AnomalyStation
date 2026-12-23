@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_pet_collar;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class datum_element_wears_collar : datum_element
             return NONE;
         if (Dm.locate<obj_item_clothing_neck_petcollar>(source) != null)
         {
-            user.balloon_alert(source as mob, "already wearing a collar!");
+            user.balloon_alert(source as mob, I18n.T(Tx.already_wearing_a_collar));
             return NONE;
         }
         Waiting.NoSleep(attacking_item.forceMove(source));

@@ -43,7 +43,7 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.truthy(cell_wired) && Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Cut wires";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_wires);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -52,19 +52,19 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
 
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = lid_assembly != null ? "Detach assembly" : "Toggle lid";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = lid_assembly != null ? I18n.T(Tx.detach_assembly) : I18n.T(Tx.toggle_lid);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (lid_assembly == null && istype(held_item, typeof(obj_item_assembly_holder)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Attach assembly";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_assembly);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (attached_cell == null && lid_assembly != null && istype(held_item, typeof(obj_item_stock_parts_power_store_cell)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Attach cell";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_cell);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -603,11 +603,11 @@ public partial class obj_item_reagent_containers_cup_bucket : obj_item_reagent_c
         {
             if (Dm.num(our_reagents.total_volume) < 1)
             {
-                user.balloon_alert(user, "empty!");
+                user.balloon_alert(user, I18n.T(Tx.empty));
                 return ITEM_INTERACT_BLOCKING;
             }
             await our_reagents.trans_to(tool, 5, transferred_by: user);
-            user.balloon_alert(user, Dm.text("doused []", tool));
+            user.balloon_alert(user, I18n.T(Tx.doused, tool));
             playsound(this, Dm.resource("sound/effects/slosh.ogg"), 25, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -673,7 +673,7 @@ public partial class obj_item_reagent_containers_cup_mortar : obj_item_reagent_c
             return CLICK_ACTION_BLOCKING;
         await grinded.forceMove(drop_location() as atom);
         grinded = null;
-        balloon_alert(user, "ejected");
+        balloon_alert(user, I18n.T(Tx.ejected));
         return CLICK_ACTION_SUCCESS;
     }
 

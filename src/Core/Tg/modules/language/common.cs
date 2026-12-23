@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_language_common;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_language_common : datum_language
     // tg: code/modules/language/common.dm:3-18
     public datum_language_common()
     {
-        name = "Galactic Common";
+        name = I18n.T(Tx.galactic_common);
         desc = "The common galactic tongue.";
         key = "0";
         flags = Dm.bitor(LANGUAGE_TONGUELESS_SPEECH, LANGUAGE_HIDE_ICON_IF_UNDERSTOOD);

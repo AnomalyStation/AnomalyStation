@@ -161,3 +161,11 @@ is-squirting-all-of-into-mouth-thats = { $a1 } выдавливает { CASE($a2
     } пытается совершить суицид!
 # BandaStation: code/game/objects/items/stacks/medical.dm
 screws-up-like-an-idiot-and-still = { $a1 } облажался, как идиот, и всё равно умер!
+# machine draft
+heal = Лечить
+# machine draft
+auto-heal = Автолечение
+# machine draft
+manual-heal = Ручное лечение
+# machine draft
+shred-into-cloth = Порвать на ткань

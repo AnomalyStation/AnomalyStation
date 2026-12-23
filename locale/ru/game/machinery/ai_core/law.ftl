@@ -98,3 +98,21 @@ text-2 = { CASE($a1, "nom") } «{ $a2 }»
     .ins = { CASE($a1, "ins") } «{ $a2 }»
     .pre = { CASE($a1, "pre") } «{ $a2 }»
     .gender = { GENDER($a1) }
+# machine draft
+fasten = Закрепить
+# machine draft
+secure = Закрепить
+# machine draft
+unfasten = Открепить
+# machine draft
+unsecure = Открепить
+# machine draft
+weld-modules-in-ui = Приварить модули (в интерфейсе)
+# machine draft
+screw-modules-in-ui = Прикрутить модули (в интерфейсе)
+# machine draft
+repair-modules-in-ui = Починить модули (в интерфейсе)
+# machine draft
+link-core-to-rack = Привязать ядро к стойке
+# machine draft
+insert-module = Вставить модуль

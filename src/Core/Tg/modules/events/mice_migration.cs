@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_mice_migration;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_round_event_mice_migration : datum_round_event
         object location = pick("maintenance tunnels", "maintenance areas",
             "[REDACTED]", "place with all those juicy wires");
 
-        priority_announce(Dm.text("Due to [], [] [] have [] into the [].", cause, plural, name, movement, location), "Migration Alert",
+        priority_announce(I18n.T(Tx.due_to_have_into_the, cause, plural, name, movement, location), I18n.T(Tx.migration_alert),
             Dm.resource("sound/mobs/non-humanoids/mouse/mousesqueek.ogg"));
     }
 

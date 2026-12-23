@@ -1326,3 +1326,13 @@ zandatsus = разрубает по-зандацу
 zap = бьёте разрядом
 # machine draft
 zaps = бьёт разрядом
+# machine draft
+ineffectively = безрезультатно
+# machine draft
+pulverise = крушите
+# machine draft
+pulverises = крушит
+# machine draft
+without-leaving-a-mark = , не оставив и следа!
+# machine draft
+weakening-the-generator-sustaining-it = , ослабляя питающий его генератор!

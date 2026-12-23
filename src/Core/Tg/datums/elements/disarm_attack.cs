@@ -43,7 +43,7 @@ public partial class datum_element_disarm_attack : datum_element
     {
         if (!isliving(target) || !Dm.truthy(can_disarm_attack(source, target as mob_living, user, FALSE)))
             return NONE;
-        context[SCREENTIP_CONTEXT_RMB] = "Shove";
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.shove);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

@@ -32,7 +32,7 @@ public partial class obj_machinery_rnd_server_oldstation : obj_machinery_rnd_ser
 
         if (istype(held_item, typeof(obj_item_research_notes)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Generate research points";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.generate_research_points);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

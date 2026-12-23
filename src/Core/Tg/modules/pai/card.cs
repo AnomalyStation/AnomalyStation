@@ -271,7 +271,7 @@ public partial class obj_item_pai_card : obj_item
         var candidate = SSpai.candidates[ckey] as datum_pai_candidate;
         if (!Dm.truthy(candidate?.check_ready()))
         {
-            balloon_alert(user, "download interrupted");
+            balloon_alert(user, I18n.T(Tx.download_interrupted));
             return FALSE;
         }
         var new_pai = Dm.@new<mob_living_silicon_pai>(this);
@@ -297,17 +297,17 @@ public partial class obj_item_pai_card : obj_item
             return FALSE;
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SILICONS)))
         {
-            balloon_alert(user, "unavailable: NT blacklisted");
+            balloon_alert(user, I18n.T(Tx.unavailable_nt_blacklisted));
             return FALSE;
         }
         if (Dm.truthy(request_spam))
         {
-            balloon_alert(user, "request sent too recently");
+            balloon_alert(user, I18n.T(Tx.request_sent_too_recently));
             return FALSE;
         }
         request_spam = TRUE;
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 20, TRUE);
-        balloon_alert(user, "pAI assistance requested");
+        balloon_alert(user, I18n.T(Tx.pai_assistance_requested));
         var alert_overlay = (mutable_appearance)mutable_appearance(Dm.resource("icons/obj/aicards.dmi"), "pai");
 
         notify_ghosts(

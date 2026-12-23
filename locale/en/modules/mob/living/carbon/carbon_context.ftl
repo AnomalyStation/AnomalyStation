@@ -1,0 +1,10 @@
+offer-item = Offer item
+attack = Attack
+check-injuries = Check injuries
+grab-limb = Grab limb
+shove = Shove
+headpat = Headpat
+pull-tail = Pull tail
+hug = Hug
+shake = Shake
+cpr = CPR

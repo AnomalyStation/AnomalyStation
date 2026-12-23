@@ -381,28 +381,28 @@ obj-effect-mob_spawn-corpse-human-secoff = офицер службы безоп�
     .pre = офицере службы безопасности
     .gender = male
 # machine draft
-obj-effect-mob_spawn-corpse-human-skeleton = Скелет
-    .gen = Скелета
-    .dat = Скелету
-    .acc = Скелета
-    .ins = Скелетом
-    .pre = Скелете
+obj-effect-mob_spawn-corpse-human-skeleton = скелет
+    .gen = скелета
+    .dat = скелету
+    .acc = скелета
+    .ins = скелетом
+    .pre = скелете
     .gender = male
 # machine draft
-obj-effect-mob_spawn-corpse-human-skeleton-cerulean = Лазурный скелет
-    .gen = Лазурного скелета
-    .dat = Лазурному скелету
-    .acc = Лазурный скелет
-    .ins = Лазурным скелетом
-    .pre = Лазурном скелете
+obj-effect-mob_spawn-corpse-human-skeleton-cerulean = лазурный скелет
+    .gen = лазурного скелета
+    .dat = лазурному скелету
+    .acc = лазурный скелет
+    .ins = лазурным скелетом
+    .pre = лазурном скелете
     .gender = male
 # machine draft
-obj-effect-mob_spawn-corpse-human-skeleton-cultist = Скелет-культист
-    .gen = Скелета-культиста
-    .dat = Скелету-культисту
-    .acc = Скелета-культиста
-    .ins = Скелетом-культистом
-    .pre = Скелете-культисте
+obj-effect-mob_spawn-corpse-human-skeleton-cultist = скелет-культист
+    .gen = скелета-культиста
+    .dat = скелету-культисту
+    .acc = скелета-культиста
+    .ins = скелетом-культистом
+    .pre = скелете-культисте
     .gender = male
 # machine draft
 obj-effect-mob_spawn-corpse-human-skeleton-museum_chef = Мёртвый повар кафетерия музея
@@ -509,12 +509,12 @@ obj-effect-mob_spawn-ghost_role-cow = спальная капсула
     .pre = спальной капсуле
     .gender = female
 # machine draft
-obj-effect-mob_spawn-ghost_role-drone = Оболочка дрона
-    .gen = Оболочки дрона
-    .dat = Оболочке дрона
-    .acc = Оболочку дрона
-    .ins = Оболочкой дрона
-    .pre = Оболочке дрона
+obj-effect-mob_spawn-ghost_role-drone = оболочка дрона
+    .gen = оболочки дрона
+    .dat = оболочке дрона
+    .acc = оболочку дрона
+    .ins = оболочкой дрона
+    .pre = оболочке дрона
     .gender = female
 # machine draft
 obj-effect-mob_spawn-ghost_role-drone-derelict = оболочка заброшенного дрона

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_floorloving;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_element_floor_loving : datum_element
         if (isliving(parent))
         {
             mob_living living_parent = parent as mob_living;
-            living_parent.balloon_alert(living_parent, "can't move there!");
+            living_parent.balloon_alert(living_parent, I18n.T(Tx.cant_move_there));
         }
         return null;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_supermatter_surge;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,7 +93,7 @@ public partial class datum_round_event_supermatter_surge : datum_round_event
     public override async DmTask announce__proc(object fake = null)
     {
         object class_to_announce = Dm.truthy(fake) ? pick(1, 2, 3, 4) : surge_class;
-        priority_announce("The Crystal Integrity Monitoring System has detected unusual atmospheric properties in the supermatter chamber, energy output from the supermatter crystal has increased significantly. Engineering intervention is required to stabilize the engine.", Dm.text("Class [] Supermatter Surge Alert", class_to_announce), "sound/machines/engine_alert/engine_alert3.ogg");
+        priority_announce(I18n.T(Tx.the_crystal_integrity_monitoring_system), I18n.T(Tx.class_supermatter_surge_alert, class_to_announce), "sound/machines/engine_alert/engine_alert3.ogg");
     }
 
     // tg: code/modules/events/supermatter_surge.dm:97
@@ -112,7 +113,7 @@ public partial class datum_round_event_supermatter_surge : datum_round_event
         sm_gas.powerloss_inhibition = Dm.initial(sm_gas, (datum_sm_gas p) => p.powerloss_inhibition);
         sm_gas.heat_power_generation = Dm.initial(sm_gas, (datum_sm_gas p) => p.heat_power_generation);
         sm_gas.heat_modifier = Dm.initial(sm_gas, (datum_sm_gas p) => p.heat_modifier);
-        priority_announce("The supermatter surge has dissipated, crystal output readings have normalized.", "Anomaly Cleared");
+        priority_announce(I18n.T(Tx.the_supermatter_surge_has_dissipated_cry), I18n.T(Tx.anomaly_cleared));
         engine = null;
         sm_gas = null;
     }
@@ -124,7 +125,7 @@ public partial class datum_round_event_supermatter_surge_poly : datum_round_even
     // tg: code/modules/events/supermatter_surge.dm:128
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("The Crystal Integrity Monitoring System has detected unusual parrot type resonance in the supermatter chamber, energy output from the supermatter crystal has increased significantly. Engineering intervention is required to stabilize the engine.", "Class P Supermatter Surge Alert", "sound/machines/engine_alert/engine_alert3.ogg");
+        priority_announce(I18n.T(Tx.the_crystal_integrity_monitoring_system_2), I18n.T(Tx.class_p_supermatter_surge_alert), "sound/machines/engine_alert/engine_alert3.ogg");
     }
 }
 

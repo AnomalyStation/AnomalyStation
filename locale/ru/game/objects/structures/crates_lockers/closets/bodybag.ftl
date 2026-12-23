@@ -88,3 +88,9 @@ unwinds-into-threads = { CAPITALIZE(CASE($a1, "nom")) } распадается �
 you-start-wriggling-attempting-to-loosen = Вы начинаете ёрзать, пытаясь ослабить пряжки { CASE($a1, "gen") }... (это займёт около { $a2 }.)
 # machine draft
 you-feel-the-lining-of-tighten-around = Вы чувствуете, как подкладка { CASE($a1, "gen") } стягивается вокруг вас! Скоро выбраться не получится!
+# machine draft
+fold-up = Сложить
+# machine draft
+pin-paper = Прикрепить бумагу
+# machine draft
+scan-contents = Просканировать содержимое

@@ -36,3 +36,17 @@ you-hold-up-up-to-the-camera = Вы подносите { CASE($a1, "acc") } к �
 holds-up-to-your-camera = { CAPITALIZE(CASE($a1, "nom")) } подносит <a href='byond://?_src_=usr;show_paper_note={ $a2 };'>{ CASE($a3, "acc") }</a> к вашей камере...
 # machine draft
 holds-up-to-one-of-your-cameras = { $a1 } подносит <a href='byond://?_src_=usr;{ $a2 };'>{ $a3 }</a> к одной из ваших камер...
+# BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
+welded = приварены
+# machine draft
+welding = { $a1 ->
+        [un] разваривание...
+       *[other] сваривание...
+    }
+# machine draft
+stopped-welding = { $a1 ->
+        [un] разваривание прервано!
+       *[other] сваривание прервано!
+    }
+# machine draft
+unwelded = разварено

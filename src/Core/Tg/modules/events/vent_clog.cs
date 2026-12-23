@@ -54,7 +54,7 @@ public partial class datum_round_event_vent_clog : datum_round_event
     public override async DmTask announce__proc(object fake = null)
     {
         object event_area = Dm.truthy(fake) ? pick(GLOB.teleportlocs) : get_area_name(vent);
-        priority_announce(Dm.text("Minor biological obstruction detected in the ventilation network. Blockage is believed to be in the [].", event_area), "Custodial Notification");
+        priority_announce(I18n.T(Tx.minor_biological_obstruction_detected_in, event_area), I18n.T(Tx.custodial_notification));
     }
 
     // tg: code/modules/events/vent_clog.dm:44
@@ -170,7 +170,7 @@ public partial class datum_round_event_vent_clog : datum_round_event
         clog_vent();
 
         announce_to_ghosts(vent);
-        priority_announce(Dm.text("Lifesign readings have moved to a new location in the ventilation network. New Location: []", prob(50) ? "Unknown." : Dm.text("[].", get_area_name(vent))), "Lifesign Notification");
+        priority_announce(I18n.T(Tx.lifesign_readings_have_moved_to_a_new, prob(50) ? "Unknown." : Dm.text("[].", get_area_name(vent))), I18n.T(Tx.lifesign_notification));
     }
 
     /**
@@ -310,7 +310,7 @@ public partial class datum_round_event_vent_clog_major : datum_round_event_vent_
     public override async DmTask announce__proc(object fake = null)
     {
         object event_area = Dm.truthy(fake) ? pick(GLOB.teleportlocs) : get_area_name(vent);
-        priority_announce(Dm.text("Major biological obstruction detected in the ventilation network. Blockage is believed to be in the [] area.", event_area), "Infestation Alert");
+        priority_announce(I18n.T(Tx.major_biological_obstruction_detected_in, event_area), I18n.T(Tx.infestation_alert));
     }
 }
 
@@ -339,7 +339,7 @@ public partial class datum_round_event_vent_clog_critical : datum_round_event_ve
     public override async DmTask announce__proc(object fake = null)
     {
         object event_area = Dm.truthy(fake) ? pick(GLOB.teleportlocs) : get_area_name(vent);
-        priority_announce(Dm.text("Potentially hazardous lifesigns detected in the [] ventilation network.", event_area), "Security Alert");
+        priority_announce(I18n.T(Tx.potentially_hazardous_lifesigns_detected, event_area), I18n.T(Tx.security_alert));
     }
 
     // tg: code/modules/events/vent_clog.dm:270
@@ -382,7 +382,7 @@ public partial class datum_round_event_vent_clog_strange : datum_round_event_ven
     public override async DmTask announce__proc(object fake = null)
     {
         object event_area = Dm.truthy(fake) ? pick(GLOB.teleportlocs) : get_area_name(vent);
-        priority_announce(Dm.text("Unusual lifesign readings detected in the [] ventilation network.", event_area), "Lifesign Alert", ANNOUNCER_ALIENS);
+        priority_announce(I18n.T(Tx.unusual_lifesign_readings_detected_in_th, event_area), I18n.T(Tx.lifesign_alert), ANNOUNCER_ALIENS);
     }
 
     // tg: code/modules/events/vent_clog.dm:303

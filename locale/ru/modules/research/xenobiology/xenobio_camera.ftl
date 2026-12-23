@@ -67,3 +67,9 @@ needs-to-have-at-least-1-monkey = В { CASE($a1, "pre") } должна хран�
 shift-click-a-slime-to-pick-it = &bull; Shift-клик по слайму, чтобы подобрать его, или по полу, чтобы выпустить всех удерживаемых слаймов.
 # machine draft
 ctrl-click-or-a-dead-monkey-to = &bull; Ctrl-клик по мёртвой обезьяне, чтобы переработать её, или по полу, чтобы разместить новую обезьяну.
+# machine draft
+insert-monkey-cubes = Вставить кубы обезьян
+# machine draft
+load-monkey-cubes = Загрузить кубы обезьян
+# machine draft
+link-monkey-recycler = Привязать переработчик обезьян

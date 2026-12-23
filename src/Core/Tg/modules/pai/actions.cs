@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -109,7 +110,7 @@ public partial class datum_action_innate_pai_messenger : datum_action_innate_pai
         var pai_holder = owner.loc as obj_item_pai_card;
         if (pai_holder?.loc is not obj_item_modular_computer computer_host)
         {
-            owner.balloon_alert(owner, "not in a pda!");
+            owner.balloon_alert(owner, I18n.T(Tx.not_in_a_pda));
             return dot;
         }
         await computer_host.interact(owner);

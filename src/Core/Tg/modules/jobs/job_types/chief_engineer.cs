@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_chief_engineer;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,6 +25,6 @@ public partial class datum_job_chief_engineer : datum_job
     // tg: code/modules/jobs/job_types/chief_engineer.dm:58
     public override object get_captaincy_announcement(mob_living captain = null)
     {
-        return Dm.text("Due to staffing shortages, newly promoted Acting Captain [] on deck!", captain.real_name);
+        return I18n.T(Tx.due_to_staffing_shortages_newly_promoted, captain.real_name);
     }
 }

@@ -22,3 +22,5 @@ not-enough-research-points = Недостаточно очков для иссл
 failed-to-research-node-internal-databas = Не удалось исследовать узел: внутренняя ошибка базы данных!
 # BandaStation: code/modules/modular_computers/file_system/programs/techweb.dm
 successfully-researched = Успешно изучено { $a1 }.
+# BandaStation: code/modules/modular_computers/file_system/programs/techweb.dm
+buffer-linked = буфер связан!

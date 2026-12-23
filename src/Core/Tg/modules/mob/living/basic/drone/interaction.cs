@@ -122,9 +122,9 @@ public partial class mob_living_basic_drone : mob_living_basic
         if (stat == DEAD)
         {
             if (isdrone(user))
-                user.balloon_alert(user, "reactivate instead!");
+                user.balloon_alert(user, I18n.T(Tx.reactivate_instead));
             else
-                user.balloon_alert(user, "can't fix!");
+                user.balloon_alert(user, I18n.T(Tx.cant_fix));
             return FALSE;
         }
         if (health >= maxHealth)

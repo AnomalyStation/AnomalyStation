@@ -106,10 +106,10 @@ public partial class obj_vehicle_ridden_lavaboat_dragon : obj_vehicle_ridden_lav
     // tg: code/modules/vehicles/lavaboat.dm:115
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        balloon_alert(user, "bottling the boat...");
+        balloon_alert(user, I18n.T(Tx.bottling_the_boat));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return CLICK_ACTION_BLOCKING;
-        balloon_alert(user, "bottled the boat!");
+        balloon_alert(user, I18n.T(Tx.bottled_the_boat));
         obj_item_ship_in_a_bottle bottled_ship = Dm.@new<obj_item_ship_in_a_bottle>(user.drop_location());
         await user.put_in_hands(bottled_ship);
         qdel(this);

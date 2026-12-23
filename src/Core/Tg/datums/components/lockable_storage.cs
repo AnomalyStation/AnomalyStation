@@ -92,10 +92,10 @@ public partial class datum_component_lockable_storage : datum_component
         {
             if (Dm.@in(source, user.held_items))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Open storage";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_storage);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_RMB] = "Open storage";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.open_storage);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -103,12 +103,12 @@ public partial class datum_component_lockable_storage : datum_component
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel_2, Dm.truthy(panel_open) ? "Close" : "Open");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Hack panel open";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.hack_panel_open);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -137,7 +137,7 @@ public partial class datum_component_lockable_storage : datum_component
 
         panel_open = Dm.truthy(panel_open) ? FALSE : TRUE;
         tool.play_tool_sound(source);
-        source.balloon_alert(user, Dm.text("panel []", Dm.truthy(panel_open) ? "opened" : "closed"));
+        source.balloon_alert(user, I18n.T(Tx.panel, Dm.truthy(panel_open) ? "opened" : "closed"));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -153,10 +153,10 @@ public partial class datum_component_lockable_storage : datum_component
             return NONE;
         if (!Dm.truthy(panel_open))
         {
-            source.balloon_alert(user, "panel closed!");
+            source.balloon_alert(user, I18n.T(Tx.panel_closed));
             return ITEM_INTERACT_BLOCKING;
         }
-        source.balloon_alert(user, "hacking...");
+        source.balloon_alert(user, I18n.T(Tx.hacking));
         Waiting.Detach(hack_open(source, user, tool)); // INVOKE_ASYNC
         return ITEM_INTERACT_SUCCESS;
     }
@@ -167,7 +167,7 @@ public partial class datum_component_lockable_storage : datum_component
     {
         if (!Dm.truthy(await tool.use_tool((atom)parent, user as mob_living, 40 * SECONDS, volume: 50)))
             return;
-        source.balloon_alert(user, "hacked");
+        source.balloon_alert(user, I18n.T(Tx.hacked));
         set_lock_code(null);
     }
 
@@ -197,7 +197,7 @@ public partial class datum_component_lockable_storage : datum_component
             return FALSE;
 
         source.visible_message(span_warning(Dm.text("Sparks fly from []!", source)), blind_message: span_hear("You hear a faint electrical spark."));
-        source.balloon_alert(user, "lock destroyed");
+        source.balloon_alert(user, I18n.T(Tx.lock_destroyed));
         playsound(source, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         break_lock();
         return ITEM_INTERACT_SUCCESS;

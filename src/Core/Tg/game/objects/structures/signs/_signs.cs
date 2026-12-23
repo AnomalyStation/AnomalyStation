@@ -53,14 +53,14 @@ public partial class obj_structure_sign : obj_structure
         object sw__1 = held_item?.tool_behaviour;
         if (Dm.eq(sw__1, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw__1, TOOL_WRENCH))
         {
             if (!Dm.truthy(buildable_sign))
                 return dot; ///Cannot be unfastened regardless.
-            context[SCREENTIP_CONTEXT_LMB] = "Unfasten";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unfasten);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -219,7 +219,7 @@ public partial class obj_item_sign : obj_item
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.truthy(is_editable) && IS_WRITING_UTENSIL(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Change design";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.change_design);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

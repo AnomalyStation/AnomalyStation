@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_scrubber_overflow;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class datum_round_event_scrubber_overflow : datum_round_event
     // tg: code/modules/events/scrubber_overflow.dm:68
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("The scrubbers network is experiencing a backpressure surge. Some ejection of contents may occur.", Dm.text("[] Engineering Division", command_name()));
+        priority_announce(I18n.T(Tx.the_scrubbers_network_is_experiencing_a), I18n.T(Tx.engineering_division, command_name()));
     }
 
     // tg: code/modules/events/scrubber_overflow.dm:71

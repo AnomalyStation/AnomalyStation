@@ -16,3 +16,17 @@ you-print-a-photograph = Вы печатаете фотографию.
 you-hear-the-soft-click-of-a = Вы слышите тихий щелчок пластиковой детали и успеваете поймать падающий кабель.
 # machine draft
 a-port-on-opens-to-reveal-a-3 = На { CASE($a1, "pre") } открывается порт с кабелем, который тут же падает на пол.
+# machine draft
+image-recorded = изображение записано
+# machine draft
+success = успех
+# machine draft
+cable-retracted = кабель втянут
+# machine draft
+nothing-connected = ничего не подключено
+# machine draft
+overriding = перехватываем управление...
+# machine draft
+failed-retracting = сбой! втягиваем...
+# machine draft
+invalid-image = недопустимое изображение

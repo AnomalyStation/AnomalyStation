@@ -6,3 +6,25 @@ text = { CASE($a1, "nom") } ({ $a2 })
     .ins = { CASE($a1, "ins") } ({ $a2 })
     .pre = { CASE($a1, "pre") } ({ $a2 })
     .gender = { GENDER($a1) }
+# BandaStation: code/game/machinery/barsigns.dm
+access-denied = в доступе отказано!
+# BandaStation: code/game/machinery/barsigns.dm
+open-the-panel-first = нужно открыть панель!
+# machine draft
+panel-closed = панель закрыта
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+repaired = отремонтирован
+# machine draft
+controls-are-unresponsive = управление не отвечает!
+# machine draft
+panel-opened = панель открыта
+# machine draft
+sign-registered = вывеска зарегистрирована
+# machine draft
+doesnt-need-repairs = ремонт не нужен!
+# machine draft
+need-two-cables = нужно два куска кабеля!
+# machine draft
+illegal-barsign-loaded = загружена нелегальная вывеска
+# machine draft
+needs-more-support = нужна дополнительная опора!

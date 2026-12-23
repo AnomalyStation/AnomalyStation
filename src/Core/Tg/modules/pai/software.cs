@@ -77,7 +77,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         // Software related ui actions
         if (Dm.truthy(available_software[action]) && !Dm.truthy(installed_software.Find(action)))
         {
-            balloon_alert(ui.user, "software unavailable!");
+            balloon_alert(ui.user, I18n.T(Tx.software_unavailable));
             return FALSE;
         }
         switch (Dm.str(action))
@@ -100,7 +100,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
                 await door_jack(@params["mode"]);
                 return TRUE;
             case "Encryption Slot":
-                balloon_alert(usr, Dm.text("radio frequencies []", !Dm.truthy(encrypt_mod) ? "enabled" : "disabled"));
+                balloon_alert(usr, I18n.T(Tx.radio_frequencies, !Dm.truthy(encrypt_mod) ? "enabled" : "disabled"));
                 encrypt_mod = !Dm.truthy(encrypt_mod) ? TRUE : FALSE;
                 ((obj_item_radio)radio).subspace_transmission = !Dm.truthy(((obj_item_radio)radio).subspace_transmission) ? TRUE : FALSE;
                 return TRUE;
@@ -229,19 +229,19 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         object holder_or_false = (object)holder ?? FALSE;
         if (holder_or_false != null)
         {
-            balloon_alert(this, "not being carried");
+            balloon_alert(this, I18n.T(Tx.not_being_carried));
             return FALSE;
         }
-        balloon_alert(this, "requesting dna sample");
+        balloon_alert(this, I18n.T(Tx.requesting_dna_sample));
         if (!Dm.eq(await tgui_alert(holder, I18n.T(Tx.is_requesting_a_dna_sample_from_you, this), "Checking DNA", Dm.list("Yes", "No")), "Yes"))
         {
-            balloon_alert(this, "dna sample refused!");
+            balloon_alert(this, I18n.T(Tx.dna_sample_refused));
             return FALSE;
         }
         holder.visible_message(span_notice(I18n.T(Tx.presses_thumb_against, holder, holder.p_their(), this)), span_notice(I18n.T(Tx.you_press_your_thumb_against, this)), span_notice(I18n.T(Tx.makes_a_sharp_clicking_sound_as_it, this, holder)));
         if (!Dm.truthy(holder.has_dna()))
         {
-            balloon_alert(this, "no dna detected!");
+            balloon_alert(this, I18n.T(Tx.no_dna_detected));
             return FALSE;
         }
         to_chat(this, span_bolddanger(I18n.T(Tx.s_ue_string, holder, holder.dna.unique_enzymes)));
@@ -282,7 +282,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
                 mob_living_carbon target = get_holder();
                 if (target == null)
                 {
-                    balloon_alert(this, "not being carried!");
+                    balloon_alert(this, I18n.T(Tx.not_being_carried_2));
                     return FALSE;
                 }
                 healthscan(this, target);
@@ -293,12 +293,12 @@ public partial class mob_living_silicon_pai : mob_living_silicon
                 mob_living resolved_master = find_master();
                 if (resolved_master == null)
                 {
-                    balloon_alert(this, "no master detected!");
+                    balloon_alert(this, I18n.T(Tx.no_master_detected));
                     return FALSE;
                 }
                 if (!Dm.truthy(is_valid_z_level(get_turf(this), get_turf(resolved_master))))
                 {
-                    balloon_alert(this, "master out of range!");
+                    balloon_alert(this, I18n.T(Tx.master_out_of_range));
                     return FALSE;
                 }
                 healthscan(this, resolved_master);

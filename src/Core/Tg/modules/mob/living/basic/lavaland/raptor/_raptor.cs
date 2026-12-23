@@ -200,7 +200,7 @@ public partial class mob_living_basic_raptor : mob_living_basic
             return BASIC_MOB_CONTINUE_ATTACK_CHAIN;
         obj ore_food = Dm.locate<obj_item_stack_ore>(target);
         if (ore_food == null)
-            balloon_alert(this, "no food!");
+            balloon_alert(this, I18n.T(Tx.no_food));
         else
             await UnarmedAttack(ore_food, TRUE, modifiers);
         return BASIC_MOB_END_ATTACK_CHAIN_COOLDOWN;

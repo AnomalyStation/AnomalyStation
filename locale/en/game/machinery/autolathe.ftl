@@ -29,3 +29,6 @@ you-hear-the-chatter-of-a-floppy = You hear the chatter of a floppy drive.
 uploading-design = uploading design...
 interrupted = interrupted!
 the-following-design-couldnt-be-imported = The following design{ $a1 } couldn't be imported: { $a2 }
+reset-drop = Reset Drop
+panel = { $a1 } Panel
+deconstruct = Deconstruct

@@ -43,8 +43,8 @@ public partial class obj_machinery_space_heater : obj_machinery
 
     // tg: code/game/machinery/spaceheater.dm:64 (Initialize's var/static/list/tool_behaviors)
     private static DmList tool_behaviors => TgState.Current.obj_machinery_space_heater__tool_behaviors ??= Dm.list(
-        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Open hatch"))),
-        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Anchor"))));
+        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.open_hatch)))),
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.anchor)))));
 
     // tg: code/game/machinery/spaceheater.dm:52
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -57,7 +57,7 @@ public partial class obj_machinery_space_heater : obj_machinery
 
         Waiting.NoSleep(AddElement(
             typeof(datum_element_contextual_screentip_bare_hands),
-            Dm.named("rmb_text", "Toggle power")));
+            Dm.named("rmb_text", I18n.T(Tx.toggle_power))));
 
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_behaviors));
 

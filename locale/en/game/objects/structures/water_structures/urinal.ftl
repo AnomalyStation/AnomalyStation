@@ -18,3 +18,4 @@ you-hear-metal-and-squishing-noises = You hear metal and squishing noises.
 squishes = { $a1 } squishes { $a2 }!
 you-squish = You squish { $a1 }.
 you-hear-a-squish = <i>You hear a squish.</i>
+removed-urinal = removed urinal

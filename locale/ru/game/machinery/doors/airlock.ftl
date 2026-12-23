@@ -283,3 +283,41 @@ airlock = Шлюз
     .gender = male
 # machine draft
 it-opens-and-closes = Открывается и закрывается.
+# machine draft
+bolt = Закрыть на болты
+# machine draft
+close-2 = Закрыть
+# machine draft
+close-panel = Закрыть панель
+# machine draft
+electrify = Пустить ток
+# machine draft
+open-2 = Открыть
+# machine draft
+open-panel = Открыть панель
+# machine draft
+open-ui = Открыть интерфейс
+# machine draft
+pry-open = Вскрыть
+# machine draft
+remove-electronics = Вынуть электронику
+# machine draft
+repair = Починить
+# machine draft
+set-emergency-access = Включить аварийный доступ
+# machine draft
+unbolt = Открыть болты
+# machine draft
+unelectrify = Отключить ток
+# machine draft
+unset-emergency-access = Выключить аварийный доступ
+# machine draft
+unweld = Разварить
+# machine draft
+weld-shut = Заварить
+# machine draft
+remove-shielding = Снять защиту
+# machine draft
+cut-shielding = Разрезать защиту
+# machine draft
+raise-bolts = Поднять болты

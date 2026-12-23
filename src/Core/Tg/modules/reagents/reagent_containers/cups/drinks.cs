@@ -133,7 +133,7 @@ public partial class obj_item_reagent_containers_cup_glass_coffee : obj_item_rea
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.text("[] Lid", Dm.truthy(lid_open) ? "Add" : "Remove");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.lid, Dm.truthy(lid_open) ? "Add" : "Remove");
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -355,7 +355,7 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.text("[] custom drinks", Dm.truthy(using_custom_drinks) ? "Disable" : "Enable");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.custom_drinks, Dm.truthy(using_custom_drinks) ? "Disable" : "Enable");
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -379,14 +379,14 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
         {
             using_custom_drinks = FALSE;
             disable_custom_drinks();
-            balloon_alert(user, "custom drinks disabled");
+            balloon_alert(user, I18n.T(Tx.custom_drinks_disabled));
             return CLICK_ACTION_BLOCKING;
         }
 
         object new_name = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.drink_name), I18n.T(Tx.set_drink_name), custom_drink_name, 45, FALSE), 64);
         if (!Dm.truthy(new_name))
         {
-            balloon_alert(user, "invalid drink name!");
+            balloon_alert(user, I18n.T(Tx.invalid_drink_name));
             using_custom_drinks = FALSE;
             return CLICK_ACTION_BLOCKING;
         }
@@ -395,7 +395,7 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
         object new_desc = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.drink_description), I18n.T(Tx.set_drink_description), custom_drink_desc, 64, TRUE), 128);
         if (!Dm.truthy(new_desc))
         {
-            balloon_alert(user, "invalid drink description!");
+            balloon_alert(user, I18n.T(Tx.invalid_drink_description));
             using_custom_drinks = FALSE;
             return CLICK_ACTION_BLOCKING;
         }
@@ -406,7 +406,7 @@ public partial class obj_item_reagent_containers_cup_glass_shaker : obj_item_rea
         custom_drink_name = Dm.str(new_name);
         custom_drink_desc = Dm.str(new_desc);
         enable_custom_drinks();
-        balloon_alert(user, "now pouring custom drinks");
+        balloon_alert(user, I18n.T(Tx.now_pouring_custom_drinks));
         return CLICK_ACTION_SUCCESS;
     }
 

@@ -1623,12 +1623,12 @@ atom-movable-screen-minimap_display = миникарта
     .pre = миникарте
     .gender = female
 # machine draft
-atom-movable-screen-minimap_element = Неизвестно
-    .gen = Неизвестного
-    .dat = Неизвестному
-    .acc = Неизвестное
-    .ins = Неизвестным
-    .pre = Неизвестном
+atom-movable-screen-minimap_element = неизвестно
+    .gen = неизвестного
+    .dat = неизвестному
+    .acc = неизвестное
+    .ins = неизвестным
+    .pre = неизвестном
     .gender = neuter
 # machine draft
 atom-movable-screen-minimap_element-label = этикетка
@@ -1757,12 +1757,12 @@ atom-movable-screen-pai-newscaster = новостная станция пИИ
     .pre = новостной станции пИИ
     .gender = female
 # machine draft
-atom-movable-screen-pai-radio = Радио
-    .gen = Радио
-    .dat = Радио
-    .acc = Радио
-    .ins = Радио
-    .pre = Радио
+atom-movable-screen-pai-radio = радио
+    .gen = радио
+    .dat = радио
+    .acc = радио
+    .ins = радио
+    .pre = радио
     .gender = neuter
 # BandaStation
 atom-movable-screen-pai-rest = Отдыхать
@@ -2297,12 +2297,12 @@ atom-movable-screen-robot-module_slot = модуль
     .pre = модуле
     .gender = male
 # machine draft
-atom-movable-screen-robot-radio = Радио
-    .gen = Радио
-    .dat = Радио
-    .acc = Радио
-    .ins = Радио
-    .pre = Радио
+atom-movable-screen-robot-radio = радио
+    .gen = радио
+    .dat = радио
+    .acc = радио
+    .ins = радио
+    .pre = радио
     .gender = neuter
 # BandaStation
 atom-movable-screen-sleep = спать

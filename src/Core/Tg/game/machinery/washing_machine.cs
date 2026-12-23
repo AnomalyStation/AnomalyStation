@@ -405,7 +405,7 @@ public partial class obj_machinery_washing_machine : obj_machinery
                 {
                     if (living.grab_state < GRAB_AGGRESSIVE)
                     {
-                        balloon_alert(living, "grab harder!");
+                        balloon_alert(living, I18n.T(Tx.grab_harder));
                         return dot;
                     }
 

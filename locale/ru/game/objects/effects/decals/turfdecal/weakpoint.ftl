@@ -19,3 +19,5 @@ a-new-crack-has-been-spawned-in = Новая трещина появилась �
 weakpoint-created = Слабое место создано
 # machine draft
 is-fully-sealed-eliminating-the-risk-of = { CAPITALIZE(CASE($a1, "nom")) } полностью герметизируется, и слабое место больше не разрастётся.
+# machine draft
+repair-weakpoint = Заделать слабое место

@@ -11,7 +11,7 @@ s-firmware-appears-to-be-malfunctioning = Прошивка { CASE($a1, "gen") },
 # machine draft
 however-you-can-reset-it-with-while = Однако это можно сбросить <b>мультитулом</b>, пока <b>панель открыта</b>!
 # machine draft
-has-signed-up-as = { $a1 } регистрируется на должность: { $a2 }
+has-signed-up-as = { $a1 } регистрируется на должность: { WORD($a2) }
 # machine draft
 automated-announcement-system = Автоматическая система оповещения
     .gen = Автоматической системы оповещения

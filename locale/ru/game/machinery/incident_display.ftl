@@ -46,3 +46,9 @@ lets-do-better-tomorrow = Сделаем лучше завтра.<br/>
 good-work-nanotrasens-finest = Отличная работа! Лучшие сотрудники Нанотрейзен!<br/>
 # machine draft
 incredible-youre-probably-reading-this-f = Невероятно! Вы, вероятно, читаете это из медбея.<br/>
+# machine draft
+repair-display = Починить дисплей
+# machine draft
+change-to-delam-mode = Переключить в режим расслоения
+# machine draft
+change-to-tram-mode = Переключить в режим трамвая

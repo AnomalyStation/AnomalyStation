@@ -41,7 +41,7 @@ public partial class obj_item_gun_energy_recharge_kinetic_accelerator : obj_item
             // var/static/list/slapcraft_recipe_list (a proc-level static, rules 10.6)
             Waiting.NoSleep(AddElement(typeof(datum_element_slapcrafting), Dm.named("slapcraft_recipes", TgState.Current.obj_item_gun_energy_recharge_kinetic_accelerator__Initialize__slapcraft_recipe_list)));
         }
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", "Detach a modkit")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", I18n.T(Tx.detach_a_modkit))));
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), TgState.Current.obj_item_gun_energy_recharge_kinetic_accelerator__Initialize__tool_behaviors));
         return dot;
     }
@@ -844,7 +844,7 @@ public sealed partial class TgState
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:30  var/static/list/slapcraft_recipe_list
     internal DmList obj_item_gun_energy_recharge_kinetic_accelerator__Initialize__slapcraft_recipe_list = Dm.list(typeof(datum_crafting_recipe_ebow));
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:53  var/static/list/tool_behaviors
-    internal DmList obj_item_gun_energy_recharge_kinetic_accelerator__Initialize__tool_behaviors = Dm.list(Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Eject all modkits"))));
+    internal DmList obj_item_gun_energy_recharge_kinetic_accelerator__Initialize__tool_behaviors = Dm.list(Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.eject_all_modkits)))));
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:597  var/static/list/damage_heal_order
     internal DmList obj_item_borg_upgrade_modkit_lifesteal__damage_heal_order = Dm.list(BRUTE, BURN, OXY);
 }

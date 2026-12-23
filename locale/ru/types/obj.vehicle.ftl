@@ -23,12 +23,12 @@ obj-vehicle-ridden-atv = вездеход
     .pre = вездеходе
     .gender = male
 # machine draft
-obj-vehicle-ridden-bicycle = Велосипед
-    .gen = Велосипеда
-    .dat = Велосипеду
-    .acc = Велосипед
-    .ins = Велосипедом
-    .pre = Велосипеде
+obj-vehicle-ridden-bicycle = велосипед
+    .gen = велосипеда
+    .dat = велосипеду
+    .acc = велосипед
+    .ins = велосипедом
+    .pre = велосипеде
     .gender = male
 # machine draft
 obj-vehicle-ridden-janicart = уборочная тележка (крутая тачка)
@@ -159,28 +159,28 @@ obj-vehicle-ridden-speedbike = Спидбайк
     .pre = Спидбайке
     .gender = male
 # machine draft
-obj-vehicle-ridden-wheelchair = Инвалидное кресло
-    .gen = Инвалидного кресла
-    .dat = Инвалидному креслу
-    .acc = Инвалидное кресло
-    .ins = Инвалидным креслом
-    .pre = Инвалидном кресле
+obj-vehicle-ridden-wheelchair = инвалидное кресло
+    .gen = инвалидного кресла
+    .dat = инвалидному креслу
+    .acc = инвалидное кресло
+    .ins = инвалидным креслом
+    .pre = инвалидном кресле
     .gender = neuter
 # machine draft
-obj-vehicle-ridden-wheelchair-motorized = Моторизованное инвалидное кресло
-    .gen = Моторизованного инвалидного кресла
-    .dat = Моторизованному инвалидному креслу
-    .acc = Моторизованное инвалидное кресло
-    .ins = Моторизованным инвалидным креслом
-    .pre = Моторизованном инвалидном кресле
+obj-vehicle-ridden-wheelchair-motorized = моторизованное инвалидное кресло
+    .gen = моторизованного инвалидного кресла
+    .dat = моторизованному инвалидному креслу
+    .acc = моторизованное инвалидное кресло
+    .ins = моторизованным инвалидным креслом
+    .pre = моторизованном инвалидном кресле
     .gender = neuter
 # machine draft
-obj-vehicle-sealed-car-clowncar = Клоунская машина
-    .gen = Клоунской машины
-    .dat = Клоунской машине
-    .acc = Клоунскую машину
-    .ins = Клоунской машиной
-    .pre = Клоунской машине
+obj-vehicle-sealed-car-clowncar = клоунская машина
+    .gen = клоунской машины
+    .dat = клоунской машине
+    .acc = клоунскую машину
+    .ins = клоунской машиной
+    .pre = клоунской машине
     .gender = female
 # BandaStation
 obj-vehicle-sealed-mecha-clarke = Кларк
@@ -259,12 +259,12 @@ obj-vehicle-sealed-mecha-phazon = Фазон
     .pre = Фазоне
     .gender = male
 # machine draft
-obj-vehicle-sealed-mecha-reticence = Ретисенс
-    .gen = Ретисенса
-    .dat = Ретисенсу
-    .acc = Ретисенса
-    .ins = Ретисенсом
-    .pre = Ретисенсе
+obj-vehicle-sealed-mecha-reticence = ретисенс
+    .gen = ретисенса
+    .dat = ретисенсу
+    .acc = ретисенса
+    .ins = ретисенсом
+    .pre = ретисенсе
     .gender = male
 # machine draft
 obj-vehicle-sealed-mecha-ripley = АПЛУ МК-I «Рипли»

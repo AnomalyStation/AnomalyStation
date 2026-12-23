@@ -14,3 +14,9 @@ boulders = валуны
     .ins = валунами
     .pre = валунах
     .gender = plural
+# machine draft
+deconstruct = Разобрать
+# machine draft
+insert-item = Вставить предмет
+# machine draft
+transfer-contents = Переложить содержимое

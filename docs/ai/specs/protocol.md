@@ -653,7 +653,7 @@ deterministic, independent of the wall clock and replays exactly from `LoopbackO
 | `Action` message | 248 bytes (a dev command's 200 bytes of text is the largest part; version 15 adds a radial pick's 15; a version 16 UiAct's body, at most 194 bytes, fits in the dev command's room); a UiAct takes the click bucket, a UiClose only the overall one; rate 20 per second, burst 10 overall; per kind: click 10 per second burst 5, keybinding 10 per second burst 5, hover 10 per second burst 5 (a hover over its rate is dropped silently), toggles 4 and 4, dev 4 and 4 | codec; the host (the rate) |
 | click and hover targets | an id of at least 1; a turf of x and y 1 to 255, z 1 to 80; an icon pixel 0 to 32 | codec; the host (a turf or id the world does not have, or out of tg's view range of the mob, is dropped and counted) |
 | keybinding codes | 1 to 9 (`KeybindingCode`; 9, `StopPulling`, since version 20) | codec; the host |
-| `ContextHints` message | 24 hints (version 100 also, DV694; 10 before), name 256 bytes, label 64 bytes each, 2131 bytes in all | codec |
+| `ContextHints` message | 24 hints (version 100 also, DV694; 10 before), name 256 bytes, label 64 bytes each, 6228 bytes in all (2131 without version 125's records) | codec |
 | private images | 64 in all and per list | codec, replica |
 | `ScreenEntry.Group` | 0 to 6 (`HudGroup`) | codec, replica |
 | input seq lead | 1200 frames past the last applied | the host (a forged seq is a strike) |
@@ -851,7 +851,7 @@ Ctrl-Shift-LMB; `ScreentipSeam.ContextKeys`), a button of 1 left, 2 right (3 mid
 the held modifiers, and tg's label as plain text (a stray tag is removed, at most `MaxContextLabelBytes`, never null). Private to
 the hovering session: tg's `on_mouse_enter` (once per tick, `SSmouse_entered`) calls `ScreentipSeam.Publish`, the host's sink
 (`ScreentipRouter`, installed when the first player joins) encodes the message into the viewer's session and `SendChat` sends it
-after the tick (the newest 8 are kept for a slow link). Cap `MaxContextHintsMessageBytes` (2131 with the tail).
+after the tick (the newest 8 are kept for a slow link). Cap `MaxContextHintsMessageBytes` (2131 with the tail; 6228 with version 125's records).
 
 Out of reach (DV691, the designer 2026-11-26; still protocol 100, no new field): a message for a world target (an entity, a turf, a ceiling
 cell) with a **zero-length name** (not null) and no hints means "out of reach": the player's mob cannot reach the target by tg's test of a
@@ -3512,8 +3512,8 @@ Tests: `Protocol/ProtocolV100ActionsTests`, `Protocol/CodecTests`, `Client/Play/
 hints, only when one of its fields is set (so a message without them keeps the bytes it had):
 
 ```
-[u8 flags: bit 0 empty-hand label, bit 1 held use label, bit 2 held alt label, bit 3 quick equip goes somewhere, bit 4 move here; bits 5-7 zero, never 0]
-then each label whose bit is set, in bit order: [str(1..64)]
+[u8 flags: bit 0 empty-hand label, bit 1 held use label, bit 2 held alt label, bit 3 quick equip goes somewhere, bit 4 move here, version 125: bit 5 the name's record, bit 6 the labels' records; bit 7 zero, never 0]
+then each label whose bit is set, in bit order: [str(1..64)], then the records (section 129)
 ```
 
 The empty-hand label is tg's left-click screentip label for the target with an empty hand (`HintExtras.EmptyHandLabel`: the target's context asked
@@ -4086,7 +4086,7 @@ into a blob tile, nor walking through it with `PASSBLOB`).
 
 ## 129. Version 125 (D476: game text in the client's language)
 
-`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Four additions, all for localization
+`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Six additions, all for localization
 (`docs/ai/specs/localization.md` 3.4).
 
 The Hello's flags gain bit 3, `Hello.Localized`: the client shows a language other than English when it connects. The server
@@ -4115,7 +4115,7 @@ it, without repeating any text the client already has:
   (`TextKeyTests`) fails if two keys ever share a hash;
 - the arguments. An argument has a kind (`TextArgKind`: `Raw` text with no record, `Name` an atom's bare name with
   its gender, `Number` with its value as a single, `Nested` a text of the game with its own record, at most
-  `TextRecords.MaxDepth` (8) deep) and its English text. A `Name` argument ends with 8 bytes more, `TextArg.Key`: the `TextKey.Hash` of the name's
+  `TextRecords.MaxDepth` (8) deep, `Verbatim` what a player wrote, tags included) and its English text. A `Name` argument ends with 8 bytes more, `TextArg.Key`: the `TextKey.Hash` of the name's
   own key when the atom still has the name its type gives it (the nearest type, itself included, whose generated code
   names it), else 0. It tells types of one English name apart.
 
@@ -4123,19 +4123,31 @@ The server records while a connected client asks (`I18n.SetRecording` on the wor
 makes by a key with that key and its arguments, found again by the text's value, so the code that wraps a text in spans needs no
 change. A line going to a session that asked is walked as HTML (`LocaleHtml.Translate` with a lookup that only observes) and each
 part that is a recorded text becomes a run. A session that did not ask is sent the plain `ServerText`, as before, so an
-English client pays nothing. Only chat lines, `Output` lines, balloon alerts and the name in the answer to a hover carry
-records; replicated names, tooltips and runechat do not. A name that code gave a thing long ago has its record still
+English client pays nothing. Only chat lines, `Output` lines, balloon alerts and the name and labels in the answer to a hover carry
+records; replicated names and tooltips do not. A name that code gave a thing long ago has its record still
 (`I18n.OfString`).
 
-`ContextHintsMessage.NameRecord` is that last one: bit 5 (32) of the message's tail flags (section 100), set only for a session
+`ContextHintsMessage.NameRecord` is the name's: bit 5 (32) of the message's tail flags (section 100), set only for a session
 that asked and a name with a record; the record follows the tail's labels, written as in a run. The sender leaves a record
 out that could take more than `TextRecords.MaxNameRecordBytes` (2,048). The name itself no longer holds the `\proper` and `\improper`
 marks, for any client. A plain name costs 10 bytes an answer.
+
+`ContextHintsMessage.LabelRecords` is the same for the labels: bit 6 (64) of the tail flags, for the same sessions. After the name's record:
+`[count 1..27] { [varuint place] [record] }*`. The place counts the message's labels: the hints in their order, then the empty-hand, held use and
+held alt labels that are set. A label that is there twice has one record; a place past the last label, or a second record for a label, is refused.
+All the label records of a message take at most `TextRecords.MaxLabelRecordsBytes` (2,048), and the sender leaves out what does not fit. The labels
+themselves stay English, since both ends compare them. A label without values costs 10 bytes an answer.
+
+`RunechatMessage` ends with one byte more: 1 when a record of the whole maptext follows, written as in a run, else 0. It is set for a
+session that asked, when the words above the head are the game's (an emote, what a machine says); a player's words never have one.
+
+A chat line's mentions are marked after the line was made, so the server looks a part up with the marks taken out (`ChatMentionMarks.Unmark`)
+and marks the `Verbatim` arguments of what it finds.
 
 The client (`Loc.Html`) renders its language's text of the key with the arguments, a name in the form
 the text asks for (from the entry of the argument's key, else from the entry of a name with that English text), and falls back to whole-text lookup and then to English for a part it has no translation of.
 A `Raw` argument that holds tags (an examine line's list of tags with tooltips) is walked like a line: its parts were visited by the
 walk over the whole line too, so their runs are found by their text. A text that is only marks around its arguments (`[].`)
-needs no entry in the language.
+needs no entry in the language. A `Verbatim` argument is shown as it is: nothing in it is looked up, not even by a function of the translation.
 
-Tests: `Protocol/ProtocolV125Tests`, `Integration/KeyedTextGameplayTests`, `Locale/I18nRecordTests` and `Locale/TextKeyTests` (core).
+Tests: `Protocol/ProtocolV125Tests`, `Protocol/ProtocolV38Tests`, `Integration/KeyedTextGameplayTests`, `Locale/I18nRecordTests` and `Locale/TextKeyTests` (core).

@@ -76,7 +76,7 @@ public partial class datum_component_crate_carrier : datum_component
             atom_movable movable_target = target as atom_movable;
             if (Dm.length(crates_in_hand) >= crate_limit)
             {
-                source.balloon_alert(source, "too many crates!");
+                source.balloon_alert(source, I18n.T(Tx.too_many_crates));
                 return COMPONENT_CANCEL_ATTACK_CHAIN;
             }
 
@@ -84,20 +84,20 @@ public partial class datum_component_crate_carrier : datum_component
             {
                 if (inside_mob.mob_size < MOB_SIZE_HUMAN)
                     continue;
-                source.balloon_alert(source, "crate too heavy!");
+                source.balloon_alert(source, I18n.T(Tx.crate_too_heavy));
                 return COMPONENT_CANCEL_ATTACK_CHAIN;
             }
 
             LAZYADD(ref crates_in_hand, target);
             Waiting.NoSleep(movable_target.forceMove(source));
-            source.balloon_alert(source, "grabbed crate");
+            source.balloon_alert(source, I18n.T(Tx.grabbed_crate));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
         if (isopenturf(target) && Dm.length(crates_in_hand) > 0)
         {
             drop_all_crates(target);
-            source.balloon_alert(source, "dropped crate");
+            source.balloon_alert(source, I18n.T(Tx.dropped_crate));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         return null;

@@ -113,3 +113,29 @@ lost-sight-of = { CAPITALIZE(CASE($a1, "nom")) } потерян{ GENDER($a1) ->
         [neuter] о
         [plural] ы
     } из виду!
+# machine draft
+not-operational = не работает!
+# BandaStation: code/modules/station_goals/meteor_shield.dm
+on-cooldown = на перезарядке!
+# machine draft
+cant-see = не видно!
+# machine draft
+incompatable = несовместимо!
+# machine draft
+unable-to-interface = не подключиться!
+# machine draft
+cant-roll-on-yourself = на себя не опрокинуть!
+# machine draft
+rolling = опрокидывание...
+# machine draft
+not-a-vendor = это не торговый автомат!
+# machine draft
+already-tilted = уже опрокинуто!
+# machine draft
+cannot-be-tilted = это не опрокинуть!
+# machine draft
+inoperable = неработоспособно!
+# machine draft
+falling-over = падает...
+# machine draft
+error-er0rr-r0rro-r41-f0e4 = ОШИБКА 0Ш1БКА $R0RRO$!R41.%%!!(%$^^__+ @#F0E4

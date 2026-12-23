@@ -161,7 +161,7 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Fold up";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.fold_up);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER) || Dm.truthy(held_item.get_sharpness()))
@@ -171,12 +171,12 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
         }
         else if (!Dm.truthy(pinned) && istype(held_item, typeof(obj_item_paper)) && !Dm.truthy(opened))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Pin Paper";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pin_paper);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.truthy(can_scan_through) && istype(held_item, typeof(obj_item_healthanalyzer)) && !Dm.truthy(opened))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Scan Contents";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_contents);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

@@ -19,3 +19,5 @@ the-gas-emanating-from-dissipates = The gas emanating from { $a1 } dissipates.
 fixing-leak = fixing leak...
 interrupted = interrupted!
 leak-repaired = leak repaired
+a-radiation-leak-has-been-detected-in = A radiation leak has been detected in { $a1 }. All crew are to evacuate the affected area. Our { $a2 } report that a machine within is causing it - repair it quickly to stop the leak.
+engineering-division = { $a1 } Engineering Division

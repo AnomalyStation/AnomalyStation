@@ -1,2 +1,2 @@
 # machine draft
-the-status-display-reads-recharge-power = Дисплей статуса показывает: мощность подзарядки <b>{ $a1 }</b>.
+the-status-display-reads-recharge-power = Дисплей состояния показывает: мощность подзарядки <b>{ $a1 }</b>.

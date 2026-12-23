@@ -68,3 +68,5 @@ a-new-life-in-the-colonies-awaits = Отважных искателей прик
 you-could-join-the-legacy-of-hardworking = Вы тоже можете продолжить дело трудолюбивых людей, освоивших такие новые рубежи, как Марс, Адаста и Сент-Манго!
 # machine draft
 to-apply-inquire-at-your-nearest-colonia = Чтобы подать заявку, обратитесь в ближайшее отделение по делам колоний для оценки. Наши адреса — на www.terra.gov/colonial_affairs.
+# machine draft
+it-was-a-ruse = это была уловка!

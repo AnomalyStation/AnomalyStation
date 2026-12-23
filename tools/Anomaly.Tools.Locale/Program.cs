@@ -18,7 +18,7 @@ namespace Anomaly.Tools.Locale;
 ///               --name NAME names the lists, default messages). --keys FILE lists the keys of that file instead, translated or not,
 ///               each with the translation it has now
 /// draft-apply   put the answered lists (--name) into locale/&lt;code&gt;, marked as machine drafts; --replace: also over a translation that is there
-/// words         add the attack verbs and body zones of the types' data that locale/en/misc lacks (after the types are generated anew)
+/// words         add the attack verbs, body zones, job titles, say verbs, radio channels and emote texts of the types' data that locale/en/misc lacks (after the types are generated anew)
 /// pieces        list the messages whose call passes a bare English word as a value, for draft-export --keys (build/locale/pieces.txt);
 ///               --keyed also takes a value that is a short text with a key of its own (build/locale/pieces-keyed.txt)
 /// import-banda   not available until it is rewritten to fill the messages by key (--selftest checks its converter of DM literals)

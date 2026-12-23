@@ -433,22 +433,22 @@ obj-item-reagent_containers-condiment = бутылка приправы
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment--desc = Просто обычная бутылка со специями.
 # machine draft
-obj-item-reagent_containers-condiment-bbqsauce = Соус барбекю
-    .gen = Соуса барбекю
-    .dat = Соусу барбекю
-    .acc = Соус барбекю
-    .ins = Соусом барбекю
-    .pre = Соусе барбекю
+obj-item-reagent_containers-condiment-bbqsauce = соус барбекю
+    .gen = соуса барбекю
+    .dat = соусу барбекю
+    .acc = соус барбекю
+    .ins = соусом барбекю
+    .pre = соусе барбекю
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-bbqsauce--desc = Салфетки в набор не входят.
 # machine draft
-obj-item-reagent_containers-condiment-cherryjelly = Вишнёвое желе
-    .gen = Вишнёвого желе
-    .dat = Вишнёвому желе
-    .acc = Вишнёвое желе
-    .ins = Вишнёвым желе
-    .pre = Вишнёвом желе
+obj-item-reagent_containers-condiment-cherryjelly = вишнёвое желе
+    .gen = вишнёвого желе
+    .dat = вишнёвому желе
+    .acc = вишнёвое желе
+    .ins = вишнёвым желе
+    .pre = вишнёвом желе
     .gender = neuter
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-cherryjelly--desc = Баночка с супер-сладким вишневым желе.
@@ -463,12 +463,12 @@ obj-item-reagent_containers-condiment-chocolate = пакетик шоколад�
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-chocolate--desc = Вам недостаточно сахара, который уже там есть?
 # machine draft
-obj-item-reagent_containers-condiment-coconut_milk = Кокосовое молоко
-    .gen = Кокосового молока
-    .dat = Кокосовому молоку
-    .acc = Кокосовое молоко
-    .ins = Кокосовым молоком
-    .pre = Кокосовом молоке
+obj-item-reagent_containers-condiment-coconut_milk = кокосовое молоко
+    .gen = кокосового молока
+    .dat = кокосовому молоку
+    .acc = кокосовое молоко
+    .ins = кокосовым молоком
+    .pre = кокосовом молоке
     .gender = neuter
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-coconut_milk--desc = Это кокосовое молоко. Потрясно!
@@ -483,12 +483,12 @@ obj-item-reagent_containers-condiment-coldsauce = бутылка холодно�
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-coldsauce--desc = Оставляет язык онемевшим после пробы.
 # machine draft
-obj-item-reagent_containers-condiment-cornmeal = Коробка кукурузной муки
-    .gen = Коробки кукурузной муки
-    .dat = Коробке кукурузной муки
-    .acc = Коробку кукурузной муки
-    .ins = Коробкой кукурузной муки
-    .pre = Коробке кукурузной муки
+obj-item-reagent_containers-condiment-cornmeal = коробка кукурузной муки
+    .gen = коробки кукурузной муки
+    .dat = коробке кукурузной муки
+    .acc = коробку кукурузной муки
+    .ins = коробкой кукурузной муки
+    .pre = коробке кукурузной муки
     .gender = female
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-cornmeal--desc = Крупная коробка с кукурузной мукой. Отличный выбор для приготовления южных блюд.
@@ -503,22 +503,22 @@ obj-item-reagent_containers-condiment-creamer = пакетик сливок дл
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-creamer--desc = Лучше не думать о том, из чего это сделано.
 # machine draft
-obj-item-reagent_containers-condiment-curry_powder = Порошок карри
-    .gen = Порошка карри
-    .dat = Порошку карри
-    .acc = Порошок карри
-    .ins = Порошком карри
-    .pre = Порошке карри
+obj-item-reagent_containers-condiment-curry_powder = порошок карри
+    .gen = порошка карри
+    .dat = порошку карри
+    .acc = порошок карри
+    .ins = порошком карри
+    .pre = порошке карри
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-curry_powder--desc = В нем заключена особая магия, что придает карри вкус карри.
 # machine draft
-obj-item-reagent_containers-condiment-dashi_concentrate = Концентрат даси
-    .gen = Концентрата даси
-    .dat = Концентрату даси
-    .acc = Концентрат даси
-    .ins = Концентратом даси
-    .pre = Концентрате даси
+obj-item-reagent_containers-condiment-dashi_concentrate = концентрат даси
+    .gen = концентрата даси
+    .dat = концентрату даси
+    .acc = концентрат даси
+    .ins = концентратом даси
+    .pre = концентрате даси
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-dashi_concentrate--desc = Бутылка концентрата даси марки Amagi. Варите на медленном огне воду в соотношении 1:8, чтобы получить идеальный бульон даси.
@@ -531,42 +531,42 @@ obj-item-reagent_containers-condiment-donksauce = секретный соус Do
     .pre = секретном соусе Donk Co.
     .gender = male
 # machine draft
-obj-item-reagent_containers-condiment-enzyme = Универсальный фермент
-    .gen = Универсального фермента
-    .dat = Универсальному ферменту
-    .acc = Универсальный фермент
-    .ins = Универсальным ферментом
-    .pre = Универсальном ферменте
+obj-item-reagent_containers-condiment-enzyme = универсальный фермент
+    .gen = универсального фермента
+    .dat = универсальному ферменту
+    .acc = универсальный фермент
+    .ins = универсальным ферментом
+    .pre = универсальном ферменте
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-enzyme--desc = Используется в приготовлении различных блюд.
 # machine draft
-obj-item-reagent_containers-condiment-flour = Мешок муки
-    .gen = Мешка муки
-    .dat = Мешку муки
-    .acc = Мешок муки
-    .ins = Мешком муки
-    .pre = Мешке муки
+obj-item-reagent_containers-condiment-flour = мешок муки
+    .gen = мешка муки
+    .dat = мешку муки
+    .acc = мешок муки
+    .ins = мешком муки
+    .pre = мешке муки
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-flour--desc = Крупная упаковка с мукой. Прекрасный выбор для выпечки!
 # machine draft
-obj-item-reagent_containers-condiment-grounding_solution = Заземляющий раствор
-    .gen = Заземляющего раствора
-    .dat = Заземляющему раствору
-    .acc = Заземляющий раствор
-    .ins = Заземляющим раствором
-    .pre = Заземляющем растворе
+obj-item-reagent_containers-condiment-grounding_solution = заземляющий раствор
+    .gen = заземляющего раствора
+    .dat = заземляющему раствору
+    .acc = заземляющий раствор
+    .ins = заземляющим раствором
+    .pre = заземляющем растворе
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-grounding_solution--desc = Безопасный для пищевых продуктов ионный раствор, предназначенный для нейтрализации загадочного «жидкого электричества», свойственного продуктам Sprout, образуя при контакте безвредную соль.
 # machine draft
-obj-item-reagent_containers-condiment-honey = Мёд
-    .gen = Мёда
-    .dat = Мёду
-    .acc = Мёд
-    .ins = Мёдом
-    .pre = Мёде
+obj-item-reagent_containers-condiment-honey = мёд
+    .gen = мёда
+    .dat = мёду
+    .acc = мёд
+    .ins = мёдом
+    .pre = мёде
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-honey--desc = Баночка приятного и тягучего меда.
@@ -581,12 +581,12 @@ obj-item-reagent_containers-condiment-hotsauce = бутылка острого �
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-hotsauce--desc = Вы можете уже ЧУВСТВОВАТЬ вкус язвы желудка!
 # machine draft
-obj-item-reagent_containers-condiment-ketchup = Кетчуп
-    .gen = Кетчупа
-    .dat = Кетчупу
-    .acc = Кетчуп
-    .ins = Кетчупом
-    .pre = Кетчупе
+obj-item-reagent_containers-condiment-ketchup = кетчуп
+    .gen = кетчупа
+    .dat = кетчупу
+    .acc = кетчуп
+    .ins = кетчупом
+    .pre = кетчупе
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-ketchup--desc = Выжатые томаты, что скрываются в пластиковой бутылке. Смутно напоминают Америку.
@@ -599,12 +599,12 @@ obj-item-reagent_containers-condiment-korta_flour = мешок муки корт
     .pre = мешке муки корта
     .gender = male
 # machine draft
-obj-item-reagent_containers-condiment-mayonnaise = Майонез
-    .gen = Майонеза
-    .dat = Майонезу
-    .acc = Майонез
-    .ins = Майонезом
-    .pre = Майонезе
+obj-item-reagent_containers-condiment-mayonnaise = майонез
+    .gen = майонеза
+    .dat = майонезу
+    .acc = майонез
+    .ins = майонезом
+    .pre = майонезе
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-mayonnaise--desc = Маслянистая приправа из яичного желтка.
@@ -619,12 +619,12 @@ obj-item-reagent_containers-condiment-milk = космическое молоко
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-milk--desc = Это молоко. Белое и питательное божество!
 # machine draft
-obj-item-reagent_containers-condiment-mustard = Горчица
-    .gen = Горчицы
-    .dat = Горчице
-    .acc = Горчицу
-    .ins = Горчицей
-    .pre = Горчице
+obj-item-reagent_containers-condiment-mustard = горчица
+    .gen = горчицы
+    .dat = горчице
+    .acc = горчицу
+    .ins = горчицей
+    .pre = горчице
     .gender = female
 # machine draft
 obj-item-reagent_containers-condiment-olive_oil = качественное масло
@@ -663,12 +663,12 @@ obj-item-reagent_containers-condiment-pack-bbqsauce = пакет барбекю 
     .pre = пакете барбекю соуса
     .gender = male
 # machine draft
-obj-item-reagent_containers-condiment-pack-beef_flavour = Говяжья приправа для космического рамена
-    .gen = Говяжьей приправы для космического рамена
-    .dat = Говяжьей приправе для космического рамена
-    .acc = Говяжью приправу для космического рамена
-    .ins = Говяжьей приправой для космического рамена
-    .pre = Говяжьей приправе для космического рамена
+obj-item-reagent_containers-condiment-pack-beef_flavour = говяжья приправа для космического рамена
+    .gen = говяжьей приправы для космического рамена
+    .dat = говяжьей приправе для космического рамена
+    .acc = говяжью приправу для космического рамена
+    .ins = говяжьей приправой для космического рамена
+    .pre = говяжьей приправе для космического рамена
     .gender = female
 # machine draft
 obj-item-reagent_containers-condiment-pack-creamer = пакетик сливок
@@ -719,12 +719,12 @@ obj-item-reagent_containers-condiment-pack-sugar = пакетик сахара
     .pre = пакетике сахара
     .gender = male
 # machine draft
-obj-item-reagent_containers-condiment-peanut_butter = Арахисовая паста
-    .gen = Арахисовой пасты
-    .dat = Арахисовой пасте
-    .acc = Арахисовую пасту
-    .ins = Арахисовой пастой
-    .pre = Арахисовой пасте
+obj-item-reagent_containers-condiment-peanut_butter = арахисовая паста
+    .gen = арахисовой пасты
+    .dat = арахисовой пасте
+    .acc = арахисовую пасту
+    .ins = арахисовой пастой
+    .pre = арахисовой пасте
     .gender = female
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-peanut_butter--desc = Вкусное, тянущееся арахисовое масло в банке.
@@ -765,12 +765,12 @@ obj-item-reagent_containers-condiment-red_bay = Приправа Ред Бэй
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-red_bay--desc = Прямо с Марса!
 # machine draft
-obj-item-reagent_containers-condiment-rice = Мешок риса
-    .gen = Мешка риса
-    .dat = Мешку риса
-    .acc = Мешок риса
-    .ins = Мешком риса
-    .pre = Мешке риса
+obj-item-reagent_containers-condiment-rice = мешок риса
+    .gen = мешка риса
+    .dat = мешку риса
+    .acc = мешок риса
+    .ins = мешком риса
+    .pre = мешке риса
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-rice--desc = Крупная упаковка с рисом. Идеальна для приготовления блюд!
@@ -785,32 +785,32 @@ obj-item-reagent_containers-condiment-saltshaker = солонка
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-saltshaker--desc = Соль. Скорее всего из космического океана.
 # machine draft
-obj-item-reagent_containers-condiment-soymilk = Соевое молоко
-    .gen = Соевого молока
-    .dat = Соевому молоку
-    .acc = Соевое молоко
-    .ins = Соевым молоком
-    .pre = Соевом молоке
+obj-item-reagent_containers-condiment-soymilk = соевое молоко
+    .gen = соевого молока
+    .dat = соевому молоку
+    .acc = соевое молоко
+    .ins = соевым молоком
+    .pre = соевом молоке
     .gender = neuter
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-soymilk--desc = Соевое молоко. Божество прозрачное, но все еще питательное!
 # machine draft
-obj-item-reagent_containers-condiment-soysauce = Соевый соус
-    .gen = Соевого соуса
-    .dat = Соевому соусу
-    .acc = Соевый соус
-    .ins = Соевым соусом
-    .pre = Соевом соусе
+obj-item-reagent_containers-condiment-soysauce = соевый соус
+    .gen = соевого соуса
+    .dat = соевому соусу
+    .acc = соевый соус
+    .ins = соевым соусом
+    .pre = соевом соусе
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-soysauce--desc = Соленоватый соус на основе сои.
 # machine draft
-obj-item-reagent_containers-condiment-sugar = Мешок сахара
-    .gen = Мешка сахара
-    .dat = Мешку сахара
-    .acc = Мешок сахара
-    .ins = Мешком сахара
-    .pre = Мешке сахара
+obj-item-reagent_containers-condiment-sugar = мешок сахара
+    .gen = мешка сахара
+    .dat = мешку сахара
+    .acc = мешок сахара
+    .ins = мешком сахара
+    .pre = мешке сахара
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-sugar--desc = Сладкий космический сахар!
@@ -825,22 +825,22 @@ obj-item-reagent_containers-condiment-vegetable_oil = кулинарное ма�
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-vegetable_oil--desc = Для особо глубокого фритюра.
 # machine draft
-obj-item-reagent_containers-condiment-vinegar = Уксус
-    .gen = Уксуса
-    .dat = Уксусу
-    .acc = Уксус
-    .ins = Уксусом
-    .pre = Уксусе
+obj-item-reagent_containers-condiment-vinegar = уксус
+    .gen = уксуса
+    .dat = уксусу
+    .acc = уксус
+    .ins = уксусом
+    .pre = уксусе
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-vinegar--desc = Превосходно подходит для чипсов, если вы сегодня хотите побыть космическим англичанином.
 # machine draft
-obj-item-reagent_containers-condiment-worcestershire = Вустерский соус
-    .gen = Вустерского соуса
-    .dat = Вустерскому соусу
-    .acc = Вустерский соус
-    .ins = Вустерским соусом
-    .pre = Вустерском соусе
+obj-item-reagent_containers-condiment-worcestershire = вустерский соус
+    .gen = вустерского соуса
+    .dat = вустерскому соусу
+    .acc = вустерский соус
+    .ins = вустерским соусом
+    .pre = вустерском соусе
     .gender = male
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
 obj-item-reagent_containers-condiment-worcestershire--desc = Ферментированный легендарный соус со Старой Англии. Делает почти всё вкуснее.
@@ -1849,12 +1849,12 @@ obj-item-reagent_containers-cup-bottle-syrup_bottle-liqueur = бутылка с�
     .pre = бутылке сиропа кофейного ликёра
     .gender = female
 # machine draft
-obj-item-reagent_containers-cup-bottle-thermite = Бутылка термита
-    .gen = Бутылки термита
-    .dat = Бутылке термита
-    .acc = Бутылку термита
-    .ins = Бутылкой термита
-    .pre = Бутылке термита
+obj-item-reagent_containers-cup-bottle-thermite = бутылка термита
+    .gen = бутылки термита
+    .dat = бутылке термита
+    .acc = бутылку термита
+    .ins = бутылкой термита
+    .pre = бутылке термита
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/toxin_bottle.toml
 obj-item-reagent_containers-cup-bottle-toxin = бутылка с токсином
@@ -2177,12 +2177,12 @@ obj-item-reagent_containers-cup-glass-bottle-holywater = фляга с свят�
     .pre = фляге с святой водой
     .gender = female
 # machine draft
-obj-item-reagent_containers-cup-glass-bottle-hooch = Бутылка пойла
-    .gen = Бутылки пойла
-    .dat = Бутылке пойла
-    .acc = Бутылку пойла
-    .ins = Бутылкой пойла
-    .pre = Бутылке пойла
+obj-item-reagent_containers-cup-glass-bottle-hooch = бутылка пойла
+    .gen = бутылки пойла
+    .dat = бутылке пойла
+    .acc = бутылку пойла
+    .ins = бутылкой пойла
+    .pre = бутылке пойла
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/milk_cream.toml
 obj-item-reagent_containers-cup-glass-bottle-juice-cream = молочный крем
@@ -2209,12 +2209,12 @@ obj-item-reagent_containers-cup-glass-bottle-juice-eggnog = гоголь-мог�
     .pre = гоголе-моголе
     .gender = male
 # machine draft
-obj-item-reagent_containers-cup-glass-bottle-juice-lemonjuice = Лимонный сок
-    .gen = Лимонного сока
-    .dat = Лимонному соку
-    .acc = Лимонный сок
-    .ins = Лимонным соком
-    .pre = Лимонном соке
+obj-item-reagent_containers-cup-glass-bottle-juice-lemonjuice = лимонный сок
+    .gen = лимонного сока
+    .dat = лимонному соку
+    .acc = лимонный сок
+    .ins = лимонным соком
+    .pre = лимонном соке
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/lime_juice.toml
 obj-item-reagent_containers-cup-glass-bottle-juice-limejuice = лаймовый сок
@@ -2241,20 +2241,20 @@ obj-item-reagent_containers-cup-glass-bottle-juice-orangejuice = апельси�
     .pre = апельсиновом соке
     .gender = male
 # machine draft
-obj-item-reagent_containers-cup-glass-bottle-juice-pineapplejuice = Ананасовый сок
-    .gen = Ананасового сока
-    .dat = Ананасовому соку
-    .acc = Ананасовый сок
-    .ins = Ананасовым соком
-    .pre = Ананасовом соке
+obj-item-reagent_containers-cup-glass-bottle-juice-pineapplejuice = ананасовый сок
+    .gen = ананасового сока
+    .dat = ананасовому соку
+    .acc = ананасовый сок
+    .ins = ананасовым соком
+    .pre = ананасовом соке
     .gender = male
 # machine draft
-obj-item-reagent_containers-cup-glass-bottle-juice-smallcarton = Малая картонная упаковка
-    .gen = Малой картонной упаковки
-    .dat = Малой картонной упаковке
-    .acc = Малую картонную упаковку
-    .ins = Малой картонной упаковкой
-    .pre = Малой картонной упаковке
+obj-item-reagent_containers-cup-glass-bottle-juice-smallcarton = малая картонная упаковка
+    .gen = малой картонной упаковки
+    .dat = малой картонной упаковке
+    .acc = малую картонную упаковку
+    .ins = малой картонной упаковкой
+    .pre = малой картонной упаковке
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/tomato_juice.toml
 obj-item-reagent_containers-cup-glass-bottle-juice-tomatojuice = томатный сок
@@ -2313,12 +2313,12 @@ obj-item-reagent_containers-cup-glass-bottle-molotov = коктейль Моло
     .pre = коктейле Молотова
     .gender = male
 # machine draft
-obj-item-reagent_containers-cup-glass-bottle-moonshine = Кувшин самогона
-    .gen = Кувшина самогона
-    .dat = Кувшину самогона
-    .acc = Кувшин самогона
-    .ins = Кувшином самогона
-    .pre = Кувшине самогона
+obj-item-reagent_containers-cup-glass-bottle-moonshine = кувшин самогона
+    .gen = кувшина самогона
+    .dat = кувшину самогона
+    .acc = кувшин самогона
+    .ins = кувшином самогона
+    .pre = кувшине самогона
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/Solzara_Brewing_Company_Mushi_Kombucha.toml
 obj-item-reagent_containers-cup-glass-bottle-mushi_kombucha = Комбуча Муши от Пивоварни Солзара
@@ -2348,12 +2348,12 @@ obj-item-reagent_containers-cup-glass-bottle-pruno = смесь для прун�
     .pre = смеси для пруно
     .gender = female
 # machine draft
-obj-item-reagent_containers-cup-glass-bottle-ritual_wine = Ритуальное вино
-    .gen = Ритуального вина
-    .dat = Ритуальному вину
-    .acc = Ритуальное вино
-    .ins = Ритуальным вином
-    .pre = Ритуальном вине
+obj-item-reagent_containers-cup-glass-bottle-ritual_wine = ритуальное вино
+    .gen = ритуального вина
+    .dat = ритуальному вину
+    .acc = ритуальное вино
+    .ins = ритуальным вином
+    .pre = ритуальном вине
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/Two-Time_root_beer.toml
 obj-item-reagent_containers-cup-glass-bottle-rootbeer = корневое пиво Ту-Тайм
@@ -2674,12 +2674,12 @@ obj-item-reagent_containers-cup-glass-shaker = шейкер
     .pre = шейкере
     .gender = male
 # machine draft
-obj-item-reagent_containers-cup-glass-sillycup = Бумажный стаканчик
-    .gen = Бумажного стаканчика
-    .dat = Бумажному стаканчику
-    .acc = Бумажный стаканчик
-    .ins = Бумажным стаканчиком
-    .pre = Бумажном стаканчике
+obj-item-reagent_containers-cup-glass-sillycup = бумажный стаканчик
+    .gen = бумажного стаканчика
+    .dat = бумажному стаканчику
+    .acc = бумажный стаканчик
+    .ins = бумажным стаканчиком
+    .pre = бумажном стаканчике
     .gender = male
 # machine draft
 obj-item-reagent_containers-cup-glass-trophy = оловянный кубок
@@ -3181,12 +3181,12 @@ obj-item-reagent_containers-hypospray-medipen-penthrite = автоинъекто
     .pre = автоинъекторе пентрита
     .gender = male
 # machine draft
-obj-item-reagent_containers-hypospray-medipen-pumpup = Техтоннельная накачка
-    .gen = Техтоннельной накачки
-    .dat = Техтоннельной накачке
-    .acc = Техтоннельную накачку
-    .ins = Техтоннельной накачкой
-    .pre = Техтоннельной накачке
+obj-item-reagent_containers-hypospray-medipen-pumpup = техтоннельная накачка
+    .gen = техтоннельной накачки
+    .dat = техтоннельной накачке
+    .acc = техтоннельную накачку
+    .ins = техтоннельной накачкой
+    .pre = техтоннельной накачке
     .gender = female
 # machine draft
 obj-item-reagent_containers-hypospray-medipen-salacid = медипен с салициловой кислотой
@@ -3365,12 +3365,12 @@ obj-item-reagent_containers-spray-chemsprayer-party = хлопушка
     .pre = хлопушке
     .gender = female
 # machine draft
-obj-item-reagent_containers-spray-cleaner = Космический очиститель
-    .gen = Космического очистителя
-    .dat = Космическому очистителю
-    .acc = Космический очиститель
-    .ins = Космическим очистителем
-    .pre = Космическом очистителе
+obj-item-reagent_containers-spray-cleaner = космический очиститель
+    .gen = космического очистителя
+    .dat = космическому очистителю
+    .acc = космический очиститель
+    .ins = космическим очистителем
+    .pre = космическом очистителе
     .gender = male
 # machine draft
 obj-item-reagent_containers-spray-cyborg_drying = спрей-осушитель
@@ -3445,12 +3445,12 @@ obj-item-reagent_containers-spray-pestspray = спрей от вредителе
     .pre = спрее от вредителей
     .gender = male
 # machine draft
-obj-item-reagent_containers-spray-spraytan = Спрей-загар
-    .gen = Спрей-загара
-    .dat = Спрей-загару
-    .acc = Спрей-загар
-    .ins = Спрей-загаром
-    .pre = Спрей-загаре
+obj-item-reagent_containers-spray-spraytan = спрей-загар
+    .gen = спрей-загара
+    .dat = спрей-загару
+    .acc = спрей-загар
+    .ins = спрей-загаром
+    .pre = спрей-загаре
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/suspicious_spray_bottle.toml
 obj-item-reagent_containers-spray-syndicate = подозрительный спрей

@@ -1122,12 +1122,12 @@ obj-item-toy-plush-awakenedplushie = плюшевый пробуждённый
     .pre = плюшевом пробуждённом
     .gender = male
 # machine draft
-obj-item-toy-plush-beeplushie = Плюшевая пчела
-    .gen = Плюшевой пчелы
-    .dat = Плюшевой пчеле
-    .acc = Плюшевую пчелу
-    .ins = Плюшевой пчелой
-    .pre = Плюшевой пчеле
+obj-item-toy-plush-beeplushie = плюшевая пчела
+    .gen = плюшевой пчелы
+    .dat = плюшевой пчеле
+    .acc = плюшевую пчелу
+    .ins = плюшевой пчелой
+    .pre = плюшевой пчеле
     .gender = female
 # machine draft
 obj-item-toy-plush-bubbleplush = плюшевый Бабблгам
@@ -1162,12 +1162,12 @@ obj-item-toy-plush-donkpocket = плюшевый донк-покет
     .pre = плюшевом донк-покете
     .gender = male
 # machine draft
-obj-item-toy-plush-horse = Плюшевая лошадь
-    .gen = Плюшевой лошади
-    .dat = Плюшевой лошади
-    .acc = Плюшевую лошадь
-    .ins = Плюшевой лошадью
-    .pre = Плюшевой лошади
+obj-item-toy-plush-horse = плюшевая лошадь
+    .gen = плюшевой лошади
+    .dat = плюшевой лошади
+    .acc = плюшевую лошадь
+    .ins = плюшевой лошадью
+    .pre = плюшевой лошади
     .gender = female
 # machine draft
 obj-item-toy-plush-human = плюшевый человек
@@ -1193,12 +1193,12 @@ obj-item-toy-plush-lizard_plushie-space = плюшевая космическа�
     .pre = плюшевой космической ящерице
     .gender = female
 # machine draft
-obj-item-toy-plush-monkey = Плюшевая обезьяна
-    .gen = Плюшевой обезьяны
-    .dat = Плюшевой обезьяне
-    .acc = Плюшевую обезьяну
-    .ins = Плюшевой обезьяной
-    .pre = Плюшевой обезьяне
+obj-item-toy-plush-monkey = плюшевая обезьяна
+    .gen = плюшевой обезьяны
+    .dat = плюшевой обезьяне
+    .acc = плюшевую обезьяну
+    .ins = плюшевой обезьяной
+    .pre = плюшевой обезьяне
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/moth_plushie.toml
 obj-item-toy-plush-moth = плюшевая моль
@@ -1257,12 +1257,12 @@ obj-item-toy-plush-rouny = плюшевый бегун
     .pre = плюшевом бегуне
     .gender = male
 # machine draft
-obj-item-toy-plush-shark = Плюшевая акула
-    .gen = Плюшевой акулы
-    .dat = Плюшевой акуле
-    .acc = Плюшевую акулу
-    .ins = Плюшевой акулой
-    .pre = Плюшевой акуле
+obj-item-toy-plush-shark = плюшевая акула
+    .gen = плюшевой акулы
+    .dat = плюшевой акуле
+    .acc = плюшевую акулу
+    .ins = плюшевой акулой
+    .pre = плюшевой акуле
     .gender = female
 # machine draft
 obj-item-toy-plush-slimeplushie = плюшевый слайм
@@ -1281,12 +1281,12 @@ obj-item-toy-plush-snakeplushie = плюшевая змея
     .pre = плюшевой змее
     .gender = female
 # machine draft
-obj-item-toy-plush-unicorn = Плюшевый единорог
-    .gen = Плюшевого единорога
-    .dat = Плюшевому единорогу
-    .acc = Плюшевый единорог
-    .ins = Плюшевым единорогом
-    .pre = Плюшевом единороге
+obj-item-toy-plush-unicorn = плюшевый единорог
+    .gen = плюшевого единорога
+    .dat = плюшевому единорогу
+    .acc = плюшевый единорог
+    .ins = плюшевым единорогом
+    .pre = плюшевом единороге
     .gender = male
 # machine draft
 obj-item-toy-plush-whiny_plushie = плюшевый нытик

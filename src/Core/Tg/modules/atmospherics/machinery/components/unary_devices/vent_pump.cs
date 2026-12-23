@@ -26,8 +26,8 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
 {
     // tg: code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:53 (Initialize's var/static/list/tool_screentips)
     private static DmList tool_screentips => TgState.Current.obj_machinery_atmospherics_components_unary_vent_pump__tool_screentips ??= Dm.list(
-        Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Log to link later with air sensor"))),
-        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Repair"))));
+        Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.log_to_link_later_with_air_sensor)))),
+        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.repair)))));
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:50
     [DmParams("mapload")]

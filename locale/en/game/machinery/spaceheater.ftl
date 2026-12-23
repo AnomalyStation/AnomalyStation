@@ -21,3 +21,6 @@ reagent-conduction-power-j = Reagent conduction power: <b>{ $a1 }/J</b>
 you-add-to-s-water-bath = You add { $a1 } to { $a2 }'s water bath.
 inserts-a-power-cell-into = \The { $a1 } inserts a power cell into \the { $a2 }.
 you-insert-the-power-cell-into = You insert the power cell into \the { $a1 }.
+open-hatch = Open hatch
+anchor = Anchor
+toggle-power = Toggle power

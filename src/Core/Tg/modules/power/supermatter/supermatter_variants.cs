@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter_variants;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_machinery_power_supermatter_crystal_shard : obj_machine
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unanchor" : "Anchor";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unanchor) : I18n.T(Tx.anchor);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -48,7 +49,7 @@ public partial class obj_machinery_power_supermatter_crystal_small : obj_machine
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_gps), "Adamantium Signal"));
-        priority_announce("Anomalous crystal detected onboard. Location is marked on every GPS device.", "Nanotrasen Anomaly Department Announcement");
+        priority_announce(I18n.T(Tx.anomalous_crystal_detected_onboard_locat), I18n.T(Tx.nanotrasen_anomaly_department_announceme));
         return dot;
     }
 }

@@ -71,11 +71,11 @@ public partial class obj_structure_fish_mount : obj_structure
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         await base.screwdriver_act(user, tool);
-        balloon_alert(user, "removing mount...");
+        balloon_alert(user, I18n.T(Tx.removing_mount));
         if (!Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-        balloon_alert_to_viewers("fish mount removed");
+        balloon_alert_to_viewers(I18n.T(Tx.fish_mount_removed));
         await deconstruct();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -117,19 +117,19 @@ public partial class obj_structure_fish_mount : obj_structure
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (mounted_fish != null)
         {
-            balloon_alert(user, "remove other fish first!");
+            balloon_alert(user, I18n.T(Tx.remove_other_fish_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(Dm.bitand(tool.flags_1, HOLOGRAM_1)))
         {
-            balloon_alert(user, "fish not mountable!");
+            balloon_alert(user, I18n.T(Tx.fish_not_mountable));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, "mounting fish...");
+        balloon_alert(user, I18n.T(Tx.mounting_fish));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)) || mounted_fish != null)
             return ITEM_INTERACT_BLOCKING;
         await add_fish((obj_item_fish)tool, catcher: user.name);
-        balloon_alert_to_viewers("fish mounted");
+        balloon_alert_to_viewers(I18n.T(Tx.fish_mounted));
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -201,7 +201,7 @@ public partial class obj_structure_fish_mount : obj_structure
     {
         await base.attack_hand_secondary(user, modifiers);
         if (mounted_fish == null)
-            balloon_alert(user, "no fish mounted!");
+            balloon_alert(user, I18n.T(Tx.no_fish_mounted));
         else
             await remove_fish(user as mob_living);
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
@@ -210,7 +210,7 @@ public partial class obj_structure_fish_mount : obj_structure
     // tg: code/modules/fishing/fish_mount.dm:159
     public virtual async DmTask remove_fish(mob_living user = null)
     {
-        balloon_alert(user, "removing fish...");
+        balloon_alert(user, I18n.T(Tx.removing_fish));
         if (!Dm.truthy(await do_after(user, (Dm.truthy(persistence_loaded_fish) ? 6 : 3) * SECONDS, this)) || mounted_fish == null)
             return;
 
@@ -228,7 +228,7 @@ public partial class obj_structure_fish_mount : obj_structure
         }
         else
             await user.put_in_hands(mounted_fish);
-        balloon_alert_to_viewers("fish removed");
+        balloon_alert_to_viewers(I18n.T(Tx.fish_removed));
     }
 
     // tg: code/modules/fishing/fish_mount.dm:178

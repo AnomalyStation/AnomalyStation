@@ -19,18 +19,18 @@ public partial class obj_machinery_transport : obj_machinery
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(panel_open) ? "close panel" : "open panel";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(panel_open) ? I18n.T(Tx.close_panel) : I18n.T(Tx.open_panel);
 
         if (Dm.truthy(panel_open))
         {
             if (Dm.truthy(malfunctioning) || Dm.truthy(Dm.length(methods_to_fix)))
-                context[SCREENTIP_CONTEXT_LMB] = "repair electronics";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_electronics);
             if (Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR))
-                context[SCREENTIP_CONTEXT_RMB] = "deconstruct";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
-            context[SCREENTIP_CONTEXT_LMB] = "repair frame";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_frame);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

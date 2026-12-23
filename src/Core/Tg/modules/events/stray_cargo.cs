@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_stray_cargo;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_round_event_stray_cargo : datum_round_event
     {
         if (Dm.truthy(fake))
             impact_area = find_event_area() as area;
-        priority_announce(Dm.text("Stray cargo pod detected on long-range scanners. Expected location of impact: [].", impact_area.name), "Collision Alert");
+        priority_announce(I18n.T(Tx.stray_cargo_pod_detected_on_long_range, impact_area.name), I18n.T(Tx.collision_alert));
     }
 
     /**

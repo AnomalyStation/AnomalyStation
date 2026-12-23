@@ -5,3 +5,4 @@ you-dont-have-another-hand-to-cuff = You don't have another hand to cuff { $a1 }
 cuffing-item = cuffing item...
 item-cuffed-to-wrist = item cuffed to wrist
 couldnt-cuff-to-wrist = couldn't cuff to wrist!
+cuff-to-your-wrist = Cuff to your wrist

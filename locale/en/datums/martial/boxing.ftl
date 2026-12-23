@@ -31,3 +31,5 @@ your-hunter-boxing-abilities-are-only-ab = <b><i>Your hunter boxing abilities ar
 knocks-the-absolute-bajeezus-out-of-util = { $a1 } knocks the absolute bajeezus out of { $a2 } utilizing the terrifying { $a3 }{ $a4 }!!!
 you-have-the-absolute-bajeezus-knocked-o = You have the absolute bajeezus knocked out of you by { $a1 }!!!
 you-knock-the-absolute-bajeezus-out-of = You knock the absolute bajeezus out of { $a1 } out with the terrifying { $a2 }{ $a3 }!!!
+no-grabbing-while-boxing = no grabbing while boxing!
+unsportsmanlike-behaviour = unsportsmanlike behaviour!

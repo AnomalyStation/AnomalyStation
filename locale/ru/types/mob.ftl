@@ -51,12 +51,12 @@ mob-eye-imaginary_friend = Воображаемый друг
 # BandaStation: code/datums/brain_damage/imaginary_friend.dm
 mob-eye-imaginary_friend--desc = Замечательный, но ненастоящий друг.
 # machine draft
-mob-eye-imaginary_friend-dream_projection = Проекция сна
-    .gen = Проекции сна
-    .dat = Проекции сна
-    .acc = Проекцию сна
-    .ins = Проекцией сна
-    .pre = Проекции сна
+mob-eye-imaginary_friend-dream_projection = проекция сна
+    .gen = проекции сна
+    .dat = проекции сна
+    .acc = проекцию сна
+    .ins = проекцией сна
+    .pre = проекции сна
     .gender = female
 # machine draft
 mob-eye-imaginary_friend-hivemind = член роя

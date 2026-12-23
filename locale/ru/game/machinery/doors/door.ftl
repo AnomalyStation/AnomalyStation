@@ -23,3 +23,5 @@ closes-on-crushing = { CAPITALIZE(CASE($a1, "nom")) } смыкается на { 
 closes-on-you-and-crushes-you = { CAPITALIZE(CASE($a1, "nom")) } смыкается на вас и давит!
 # machine draft
 in-the-event-of-a-red-alert = При красном коде тревоги требования доступа снимаются автоматически.
+# machine draft
+open-2 = Открыть

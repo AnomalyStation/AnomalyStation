@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_repairbot_repairbot_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,14 +36,14 @@ public partial class datum_action_cooldown_mob_cooldown_bot_build_girder : datum
             return TRUE;
         if (!isopenturf(target) || Dm.truthy(isgroundlessturf(target)))
         {
-            owner.balloon_alert(owner, "cant build here!");
+            owner.balloon_alert(owner, I18n.T(Tx.cant_build_here));
             return TRUE;
         }
         obj_item_stack_rods our_rods = Dm.locate<obj_item_stack_rods>(owner);
         turf turf_target = (turf)target;
         if (Dm.truthy(await turf_target.is_blocked_turf()))
         {
-            owner.balloon_alert(owner, "blocked!");
+            owner.balloon_alert(owner, I18n.T(Tx.blocked));
             return TRUE;
         }
         obj_effect_constructing_effect effect = Dm.@new<obj_effect_constructing_effect>(turf_target, 3 * SECONDS);

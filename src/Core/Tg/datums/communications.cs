@@ -54,16 +54,16 @@ public partial class datum_communciations_controller : datum
             return FALSE;
         if (Dm.truthy(is_silicon))
         {
-            minor_announce(html_decode(input), Dm.text("[] announces:", user.name), players: players);
+            minor_announce(I18n.Verbatim(html_decode(input)), I18n.T(Tx.announces, I18n.Verbatim(user.name)), players: players);
             silicon_message_cooldown = Dm.world.time + COMMUNICATION_COOLDOWN_AI; // COOLDOWN_START, inline
         }
         else
         {
             var message_data = (DmList)user.treat_message(input);
             if (Dm.truthy(syndicate))
-                priority_announce(html_decode(message_data["message"]), null, Dm.resource("sound/announcer/announcement/announce_syndi.ogg"), ANNOUNCEMENT_TYPE_SYNDICATE, has_important_message: TRUE, players: players, color_override: "red");
+                priority_announce(I18n.Verbatim(html_decode(message_data["message"])), null, Dm.resource("sound/announcer/announcement/announce_syndi.ogg"), ANNOUNCEMENT_TYPE_SYNDICATE, has_important_message: TRUE, players: players, color_override: "red");
             else
-                priority_announce(html_decode(message_data["message"]), null, Dm.resource("sound/announcer/announcement/announce.ogg"), ANNOUNCEMENT_TYPE_CAPTAIN, has_important_message: TRUE, players: players);
+                priority_announce(I18n.Verbatim(html_decode(message_data["message"])), null, Dm.resource("sound/announcer/announcement/announce.ogg"), ANNOUNCEMENT_TYPE_CAPTAIN, has_important_message: TRUE, players: players);
             nonsilicon_message_cooldown = Dm.world.time + COMMUNICATION_COOLDOWN;
         }
         // tg: :55
@@ -192,8 +192,8 @@ public partial class datum_communciations_controller : datum
         if (Dm.truthy(greenshift))
         {
             priority_announce(
-                Dm.text("Thanks to the tireless efforts of our security and intelligence divisions, there are currently no credible threats to []. All station construction projects have been authorized. Have a secure shift!", station_name()),
-                "Security Report",
+                I18n.T(Tx.thanks_to_the_tireless_efforts_of_our, station_name()),
+                I18n.T(Tx.security_report),
                 ((datum_centcom_announcer)SSstation.announcer).get_rand_report_sound(),
                 color_override: "green"
             );
@@ -203,8 +203,8 @@ public partial class datum_communciations_controller : datum
             if (Dm.lt(SSsecurity_level.get_current_level_as_number(), SEC_LEVEL_BLUE))
                 SSsecurity_level.set_level(SEC_LEVEL_BLUE, announce: FALSE);
             priority_announce(
-                Dm.text("[]\n\nA summary has been copied and printed to all communications consoles.", SSsecurity_level.current_security_level.elevating_to_announcement),
-                "Security level elevated.",
+                I18n.T(Tx.a_summary_has_been_copied_and_printed, SSsecurity_level.current_security_level.elevating_to_announcement),
+                I18n.T(Tx.security_level_elevated),
                 ANNOUNCER_INTERCEPT,
                 color_override: SSsecurity_level.current_security_level.announcement_color
             );
@@ -212,8 +212,8 @@ public partial class datum_communciations_controller : datum
         else
         {
             priority_announce(
-                "A summary of the station's situation has been copied and printed to all communications consoles.",
-                "Security Report",
+                I18n.T(Tx.a_summary_of_the_stations_situation_has),
+                I18n.T(Tx.security_report),
                 ((datum_centcom_announcer)SSstation.announcer).get_rand_report_sound()
             );
         }

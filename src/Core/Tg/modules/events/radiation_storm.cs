@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_radiation_storm;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_round_event_radiation_storm : datum_round_event
     // tg: code/modules/events/radiation_storm.dm:23
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("High levels of radiation detected near the station. Maintenance is best shielded from radiation.", "Anomaly Alert", ANNOUNCER_RADIATION);
+        priority_announce(I18n.T(Tx.high_levels_of_radiation_detected_near_t), I18n.T(Tx.anomaly_alert), ANNOUNCER_RADIATION);
         //sound not longer matches the text, but an audible warning is probably good
     }
 

@@ -7,12 +7,12 @@ turf-open-misc = кодер/маппер налажал
     .pre = кодер/маппер налажал
     .gender = male
 # machine draft
-turf-open-misc-ashplanet = Пепел
-    .gen = Пепла
-    .dat = Пеплу
-    .acc = Пепел
-    .ins = Пеплом
-    .pre = Пепле
+turf-open-misc-ashplanet = пепел
+    .gen = пепла
+    .dat = пеплу
+    .acc = пепел
+    .ins = пеплом
+    .pre = пепле
     .gender = male
 # machine draft
 turf-open-misc-ashplanet-rocky = каменистая земля
@@ -119,12 +119,12 @@ turf-open-misc-basalt = вулканический пол
     .pre = вулканическом поле
     .gender = male
 # machine draft
-turf-open-misc-beach = Пляж
-    .gen = Пляжа
-    .dat = Пляжу
-    .acc = Пляж
-    .ins = Пляжем
-    .pre = Пляже
+turf-open-misc-beach = пляж
+    .gen = пляжа
+    .dat = пляжу
+    .acc = пляж
+    .ins = пляжем
+    .pre = пляже
     .gender = male
 # machine draft
 turf-open-misc-beach-coast = побережье

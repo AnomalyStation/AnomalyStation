@@ -148,11 +148,11 @@ public partial class obj_machinery_pdapainter : obj_machinery
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Open UI";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_ui);
             if (stored_pda != null)
-                context[SCREENTIP_CONTEXT_RMB] = "Eject PDA";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.eject_pda);
             else if (stored_id_card != null)
-                context[SCREENTIP_CONTEXT_RMB] = "Eject ID";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.eject_id);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -175,7 +175,7 @@ public partial class obj_machinery_pdapainter : obj_machinery
         }
         else if (Dm.eq(sw, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;

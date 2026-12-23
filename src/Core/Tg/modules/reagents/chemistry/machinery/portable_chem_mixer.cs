@@ -186,7 +186,7 @@ public partial class obj_item_storage_portable_chem_mixer : obj_item_storage
     {
         if (!Dm.truthy(atom_storage.locked))
         {
-            balloon_alert(user, "lock it first!");
+            balloon_alert(user, I18n.T(Tx.lock_it_first));
             return null;
         }
 
@@ -334,7 +334,7 @@ public partial class obj_item_storage_portable_chem_mixer : obj_item_storage
     {
         if (!Dm.truthy(atom_storage.locked))
         {
-            balloon_alert(user, "lock first to use alt eject!");
+            balloon_alert(user, I18n.T(Tx.lock_first_to_use_alt_eject));
             return CLICK_ACTION_BLOCKING;
         }
 

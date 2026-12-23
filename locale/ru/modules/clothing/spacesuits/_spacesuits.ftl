@@ -65,3 +65,5 @@ the-thermal-regulator-is-and-the-tempera = Терморегулятор { $a1 ->
         [on] включён
        *[off] выключен
     }, установленная температура — { $a2 } &deg;C ({ $a3 } &deg;F)
+# machine draft
+thermal-regulator-restrictions-overridde = ограничения терморегулятора обойдены

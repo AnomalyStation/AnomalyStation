@@ -116,6 +116,8 @@ public static partial class Codec
             WriteContextTailLabel(ref w, message.HeldAlt);
             if (message.NameRecord != null)
                 WriteRecord(ref w, message.NameRecord, 1);
+            if (HasLabelRecords(message))
+                WriteLabelRecords(ref w, message);
         }
 
         return Finish(ref w, Limits.MaxContextHintsMessageBytes);
@@ -173,6 +175,8 @@ public static partial class Codec
                 result.MoveHere = (tail & ContextTailMoveHere) != 0;
                 if ((tail & ContextTailNameRecord) != 0)
                     result.NameRecord = ReadRecord(ref r, 1);
+                if ((tail & ContextTailLabelRecords) != 0)
+                    ReadLabelRecords(ref r, result);
             }
 
             r.ExpectEnd();
@@ -188,13 +192,57 @@ public static partial class Codec
     }
 
     // Version 100 also (protocol.md section 100, "the hints, improved"): after the hints, only when one is set,
-    // [u8 flags: bit 0 empty-hand label, 1 held item's use label, 2 its alt label, 3 quick equip goes somewhere, 4 move here, version 125: 5 the name's record; bits 6-7 zero, never 0]
-    // then each label whose bit is set, in that order: [str(1..64)], then the record as in a KeyedText.
-    private const byte ContextTailEmptyHand = 1, ContextTailHeldUse = 2, ContextTailHeldAlt = 4, ContextTailEquips = 8, ContextTailMoveHere = 16, ContextTailNameRecord = 32;
-    private const byte ContextTailAll = ContextTailEmptyHand | ContextTailHeldUse | ContextTailHeldAlt | ContextTailEquips | ContextTailMoveHere | ContextTailNameRecord;
+    // [u8 flags: bit 0 empty-hand label, 1 held item's use label, 2 its alt label, 3 quick equip goes somewhere, 4 move here, version 125: 5 the name's record, 6 the labels' records; bit 7 zero, never 0]
+    // then each label whose bit is set, in that order: [str(1..64)], then the name's record as in a KeyedText, then the labels' (WriteLabelRecords).
+    private const byte ContextTailEmptyHand = 1, ContextTailHeldUse = 2, ContextTailHeldAlt = 4, ContextTailEquips = 8, ContextTailMoveHere = 16, ContextTailNameRecord = 32, ContextTailLabelRecords = 64;
+    private const byte ContextTailAll = ContextTailEmptyHand | ContextTailHeldUse | ContextTailHeldAlt | ContextTailEquips | ContextTailMoveHere | ContextTailNameRecord | ContextTailLabelRecords;
 
     private static byte ContextTailFlags(ContextHintsMessage m) => (byte)((m.EmptyHand != null ? ContextTailEmptyHand : 0) | (m.HeldUse != null ? ContextTailHeldUse : 0)
-        | (m.HeldAlt != null ? ContextTailHeldAlt : 0) | (m.HeldEquips ? ContextTailEquips : 0) | (m.MoveHere ? ContextTailMoveHere : 0) | (m.NameRecord != null ? ContextTailNameRecord : 0));
+        | (m.HeldAlt != null ? ContextTailHeldAlt : 0) | (m.HeldEquips ? ContextTailEquips : 0) | (m.MoveHere ? ContextTailMoveHere : 0) | (m.NameRecord != null ? ContextTailNameRecord : 0)
+        | (HasLabelRecords(m) ? ContextTailLabelRecords : 0));
+
+    // The labels a record may stand for, in the order a record names them by: the hints', then those of the tail.
+    private static List<string> ContextLabels(ContextHintsMessage m)
+    {
+        List<string> labels = m.Hints.ConvertAll(h => h.Label);
+        foreach (string label in new[] { m.EmptyHand, m.HeldUse, m.HeldAlt })
+            if (label != null)
+                labels.Add(label);
+        return labels;
+    }
+
+    private static bool HasLabelRecords(ContextHintsMessage m) => m.LabelRecords is { Count: > 0 } && ContextLabels(m).Exists(l => m.RecordOf(l) != null);
+
+    // [count 1..27] { [varuint the label's place in ContextLabels, rising] [the record as in a KeyedText] }*; a label that is there twice is named once
+    private static void WriteLabelRecords(ref WireWriter w, ContextHintsMessage m)
+    {
+        List<string> labels = ContextLabels(m);
+        var places = new List<int>();
+        for (int i = 0; i < labels.Count; i++)
+            if (m.RecordOf(labels[i]) != null && labels.IndexOf(labels[i]) == i)
+                places.Add(i);
+        w.WriteCount(places.Count, Limits.MaxContextHints + 3);
+        foreach (int place in places)
+        {
+            w.WriteVarUInt((ulong)place);
+            WriteRecord(ref w, m.RecordOf(labels[place]), 1);
+        }
+    }
+
+    private static void ReadLabelRecords(ref WireReader r, ContextHintsMessage m)
+    {
+        List<string> labels = ContextLabels(m);
+        int count = r.ReadCount(Limits.MaxContextHints + 3, 10);
+        if (count == 0)
+            throw Bad("a context hints tail with no label records");
+        m.LabelRecords = new Dictionary<string, TextRecord>(count);
+        for (int i = 0; i < count; i++)
+        {
+            ulong place = r.ReadVarUInt();
+            if (place >= (ulong)labels.Count || !m.LabelRecords.TryAdd(labels[(int)place], ReadRecord(ref r, 1)))
+                throw Bad("a label record of no label or of one that has a record");
+        }
+    }
 
     private static void WriteContextTailLabel(ref WireWriter w, string label)
     {

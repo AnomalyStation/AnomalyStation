@@ -18,3 +18,15 @@ culture-tube = Пробирка с культурой { CASE($a1, "gen") }
 a-small-test-tube-containing-culture-in = Небольшая пробирка с культурой { CASE($a1, "gen") } в среде из синтетической крови.
 # machine draft
 vaccine-tube = Пробирка с вакциной { CASE($a1, "gen") }
+# machine draft
+no-beaker = нет стакана!
+# machine draft
+beaker-swapped = стакан заменён
+# machine draft
+beaker-loaded = стакан загружен
+# machine draft
+use-dropper = Использовать пипетку
+# machine draft
+inject-sample = Ввести образец
+# machine draft
+draw-sample = Набрать образец

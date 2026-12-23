@@ -30,3 +30,9 @@ somethings-in-the-way-above = что-то мешает сверху!
 folds = { CAPITALIZE(CASE($a1, "nom")) } складывает { CASE($a2, "acc") }.
 # machine draft
 you-fold = Вы складываете { CASE($a1, "acc") }.
+# machine draft
+climb-down = Спуститься
+# machine draft
+climb-up = Подняться
+# machine draft
+fold-up = Сложить

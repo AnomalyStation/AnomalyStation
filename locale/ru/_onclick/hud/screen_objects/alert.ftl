@@ -118,3 +118,9 @@ the-sacrifice-is-complete-summon-narsie = Жертвоприношение св�
 you-can-no-longer-sense-your-targets = Вы больше не чувствуете присутствия своей цели.
 # machine draft
 you-are-currently-tracking-in = Сейчас вы отслеживаете { CASE($a1, "acc") }. Место: { $a2 }
+# machine draft
+examine = Осмотреть
+# machine draft
+take = Взять { CASE($a1, "acc") }
+# machine draft
+jump-to = Переместиться

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_weather_weather_types_radiation_storm;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class datum_weather_rad_storm : datum_weather
         object dot = base.end();
         if (!Dm.truthy(dot))
             return dot;
-        priority_announce("The radiation threat has passed. Please return to your workplaces.", "Anomaly Alert");
+        priority_announce(I18n.T(Tx.the_radiation_threat_has_passed_please_r), I18n.T(Tx.anomaly_alert));
         status_alarm(FALSE);
         return dot;
     }

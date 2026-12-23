@@ -482,7 +482,7 @@ public partial class datum_job : datum
     // tg: code/modules/jobs/job_types/_job.dm:469
     public virtual object get_captaincy_announcement(mob_living captain = null)
     {
-        return Dm.text("Due to extreme staffing shortages, newly promoted Acting Captain [] on deck!", captain.real_name);
+        return I18n.T(Tx.due_to_extreme_staffing_shortages_newly, captain.real_name);
     }
 
     /// Returns an atom where the mob should spawn in.

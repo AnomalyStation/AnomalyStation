@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_nightshift;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,17 +67,17 @@ public partial class datum_round_event_nightshift : datum_round_event
         if (Dm.truthy(announce))
         {
             if (Dm.truthy(active))
-                send_announcement("Good evening, crew. To reduce power consumption and stimulate the circadian rhythms of some species, all of the lights aboard the station have been dimmed for the night.");
+                send_announcement(I18n.T(Tx.good_evening_crew_to_reduce_power_consum));
             else
-                send_announcement("Good morning, crew. As it is now day time, all of the lights aboard the station have been restored to their former brightness.");
+                send_announcement(I18n.T(Tx.good_morning_crew_as_it_is_now));
         }
 
         if (Dm.truthy(resume))
         {
             if (Dm.truthy(active))
-                send_announcement("Restoring night lighting configuration to normal operation.");
+                send_announcement(I18n.T(Tx.restoring_night_lighting_configuration_t));
             else
-                send_announcement("Disabling night lighting: Station is in a state of emergency.");
+                send_announcement(I18n.T(Tx.disabling_night_lighting_station_is_in_a));
         }
 
         update_machines();
@@ -103,7 +104,7 @@ public partial class datum_round_event_nightshift : datum_round_event
         priority_announce(
             text: message,
             sound: "sound/announcer/notice/notice2.ogg",
-            sender_override: "Automated Lighting System Announcement",
+            sender_override: I18n.T(Tx.automated_lighting_system_announcement),
             color_override: "grey");
     }
 }

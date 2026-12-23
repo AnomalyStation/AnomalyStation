@@ -14,3 +14,7 @@ close-cover-first = close cover first!
 check-cell = check cell!
 contraband-detected = contraband detected!
 clear = clear
+remove-cell = Remove cell
+install-cell = Install cell
+battery-panel = { $a1 } battery panel
+contraband-scan = Contraband Scan

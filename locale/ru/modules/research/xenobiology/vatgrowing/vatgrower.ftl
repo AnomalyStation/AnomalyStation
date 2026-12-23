@@ -37,3 +37,7 @@ added-sample = образец добавлен
 it-seems-to-have-a-sample-in = Похоже, в нём есть образец!
 # machine draft
 resampling-circuit-overloaded = схема передискретизации перегружена
+# machine draft
+add-sample = Добавить образец
+# machine draft
+pour-reagents = Залить реагенты

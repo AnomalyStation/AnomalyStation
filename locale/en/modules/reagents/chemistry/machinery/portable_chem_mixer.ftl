@@ -7,3 +7,5 @@ its-storage-is-locked-use-to-unlock = Its storage is locked, use { $a1 } to unlo
 a-beaker-can-be-inserted-to-dispense = A beaker can be inserted to dispense reagents after it is locked.
 a-beaker-of-u-capacity-is-inserted = A beaker of { $a1 }u capacity is inserted.
 it-can-be-ejected-with = It can be ejected with { $a1 }.
+lock-it-first = lock it first!
+lock-first-to-use-alt-eject = lock first to use alt eject!

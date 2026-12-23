@@ -8,3 +8,5 @@ text = { CASE($a2, "nom") } ({ $a1 })
     .ins = { CASE($a2, "ins") } ({ $a1 })
     .pre = { CASE($a2, "pre") } ({ $a1 })
     .gender = { GENDER($a2) }
+# machine draft
+blob-telepathy = <b>[Телепатия блоба] { $a1 }</b> { $a2 }

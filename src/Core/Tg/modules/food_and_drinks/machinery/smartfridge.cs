@@ -191,36 +191,36 @@ public partial class obj_machinery_smartfridge : obj_machinery
         {
             if (Dm.truthy(welded_down))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Unweld";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unweld);
                 tool_tip_set = TRUE;
             }
             else if (!Dm.truthy(welded_down) && Dm.truthy(anchored) && Dm.truthy(can_be_welded_down))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Weld down";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.weld_down);
                 tool_tip_set = TRUE;
             }
             if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Repair";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.repair);
                 tool_tip_set = TRUE;
             }
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "close" : "open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "close" : "open");
             tool_tip_set = TRUE;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
             if (Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
                 tool_tip_set = TRUE;
             }
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
             tool_tip_set = TRUE;
         }
 
@@ -794,12 +794,12 @@ public partial class obj_machinery_smartfridge_drying_rack : obj_machinery_smart
         float tool_tip_set = FALSE;
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             tool_tip_set = TRUE;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
             tool_tip_set = TRUE;
         }
 

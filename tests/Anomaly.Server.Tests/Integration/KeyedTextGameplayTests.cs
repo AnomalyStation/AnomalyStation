@@ -5,6 +5,7 @@ using Anomaly.Core.Locale;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
+using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 using Atom = Anomaly.Core.Tg.Texts.game_atom_atom_examine;
 using Items = Anomaly.Core.Tg.Texts.game_objects_items;
@@ -335,6 +336,172 @@ public class KeyedTextGameplayTests
         }
         finally { Loc.Set(null); }
     }
+
+    /// <summary>
+    /// The labels of what a click would do, the announcements and a status display's line, shown in Russian with the language's own files; what a
+    /// player wrote in an announcement stays as typed.
+    /// </summary>
+    [Fact]
+    public void Hints_and_announcements_come_with_their_keys()
+    {
+        var config = new ServerConfig { Seed = 19118, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19118, TimeoutSteps = 4000 }, config, strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice"), bob = w.Join("Bob");
+        alice.Session.ShowsAnotherLanguage = () => true;
+        bob.Session.ShowsAnotherLanguage = () => false;
+        var got = new List<ServerText>();
+        alice.Client.ServerTextReceived += got.Add;
+        ContextHintsMessage hover = null, bobs = null;
+        alice.Client.ContextHintsReceived += h => hover = h;
+        bob.Client.ContextHintsReceived += h => bobs = h;
+        w.Run(Second);
+        mob a = In(w, () => (GLOB.directory["alice"] as client).mob), b = In(w, () => (GLOB.directory["bob"] as client).mob);
+        obj_machinery_space_heater heater = In(w, () =>
+        {
+            Anomaly.Core.Kernel.Waiting.NoSleep(a.forceMove(b.loc)); // in reach of the heater
+            return Dm.@new<obj_machinery_space_heater>(b.loc);
+        });
+        w.Run(Second);
+
+        ContextHintsMessage Hovered(RealHeadlessWorld.Player player)
+        {
+            hover = bobs = null;
+            Assert.True(player.Session.Hover(new ClickTarget(TargetKind.Entity, In(w, () => heater.dm_id), 0, 0, 0, 16, 16), w.Now));
+            w.Run(Second);
+            return player == alice ? hover : bobs;
+        }
+        ContextHintsMessage hints = Hovered(alice), english = Hovered(bob);
+        Assert.Contains(english.Hints, h => h.Label == "Toggle power");
+        Assert.Null(english.LabelRecords);
+        Assert.Equal(english.Hints, hints.Hints);
+        Assert.NotNull(hints.RecordOf("Toggle power"));
+
+        ServerText Told(string part, Action tell)
+        {
+            got.Clear();
+            In(w, () => { tell(); return 0; });
+            w.Run(Second);
+            return Assert.Single(got, t => (t.Html ?? "").Contains(part));
+        }
+        ServerText level = Told("reliable information", () => SSsecurity_level.set_level(SEC_LEVEL_BLUE));
+        ServerText start = Told("A summary", () => priority_announce(I18n.T(Anomaly.Core.Tg.Texts.datums_communications.a_summary_has_been_copied_and_printed,
+            SSsecurity_level.current_security_level.elevating_to_announcement), I18n.T(Anomaly.Core.Tg.Texts.datums_communications.security_level_elevated)));
+        ServerText captain = Told("major_announcement_text", () => priority_announce(I18n.Verbatim("Assistant"), type: ANNOUNCEMENT_TYPE_CAPTAIN));
+        ServerText ai = Told("minor_announcement_text", () => minor_announce(I18n.Verbatim("Use & <Read>"), I18n.T(Anomaly.Core.Tg.Texts.datums_communications.announces, I18n.Verbatim("Captain"))));
+        ServerText heating = Told("Heating power", () => to_chat(a, "<div>" + heater.heating_examine() + "</div>"));
+
+        Loc.Set(new LocaleData { Code = "ru" }, new FluentMessages(Russian(), "ru", Loc.EntryOf, Loc.WordOf));
+        try
+        {
+            string Shown(ServerText line) => HtmlText.ToPlain(Loc.Html(line.Html, line.Runs));
+            Assert.Contains(KeyChips.Prompts(hints, KeyBindings.Defaults(), HintMode.All), line => line.Text == "Включить или выключить");
+            Assert.Contains("Внимание! Код повышен до синего:", Shown(level));
+            Assert.Contains("Станция получила достоверную информацию", Shown(level));
+            Assert.Contains("Центральное командование: Сообщение", Shown(start));
+            Assert.Contains("Уровень угрозы повышен.", Shown(start));
+            Assert.Contains("Станция получила достоверную информацию", Shown(start));
+            Assert.Contains("Сводка скопирована и распечатана", Shown(start));
+            Assert.Contains("Оповещение от капитана", Shown(captain));
+            Assert.Contains("Assistant", Shown(captain));
+            Assert.Contains("Captain объявляет:", Shown(ai));
+            Assert.Contains("Use & <Read>", Shown(ai));
+            Assert.Contains("Дисплей состояния показывает:", Shown(heating));
+            Assert.Contains("Мощность нагрева:", Shown(heating));
+            Assert.DoesNotContain("Target", Shown(heating));
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally { Loc.Set(null); }
+    }
+
+    /// <summary>
+    /// What is said, whispered, sent by radio and done as an emote: the frame around the words is the game's and is shown in the client's
+    /// language, the words are the player's and stay as typed, also when the game has a text that reads the same.
+    /// </summary>
+    [Fact]
+    public void Speech_and_emotes_come_with_the_keys_of_their_frame()
+    {
+        var config = new ServerConfig { Seed = 19117, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19117, TimeoutSteps = 4000 }, config, strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice"), bob = w.Join("Bob");
+        alice.Session.ShowsAnotherLanguage = () => true;
+        bob.Session.ShowsAnotherLanguage = () => false;
+        var got = new List<ServerText>();
+        var bobGot = new List<ServerText>();
+        var over = new List<RunechatMessage>();
+        var bobOver = new List<RunechatMessage>();
+        alice.Client.ServerTextReceived += got.Add;
+        bob.Client.ServerTextReceived += bobGot.Add;
+        alice.Client.RunechatReceived += over.Add;
+        bob.Client.RunechatReceived += bobOver.Add;
+        w.Run(Second);
+        mob_living_carbon_human b = null;
+        mob a = null;
+        In(w, () =>
+        {
+            a = (GLOB.directory["alice"] as client).mob;
+            b = (GLOB.directory["bob"] as client).mob as mob_living_carbon_human;
+            b.real_name = b.name = "Will"; // a word the language files may have
+            b.gender = "male";
+            Anomaly.Core.Kernel.Waiting.NoSleep(a.forceMove(b.loc));
+            I18n.T(NoPower);
+            I18n.T(TextKeyOf("misc/jobs/assistant"));
+            return 0;
+        });
+
+        Loc.Set(new LocaleData { Code = "ru" }, new FluentMessages(Russian(), "ru", Loc.EntryOf, Loc.WordOf));
+        try
+        {
+            // the line Alice hears: in English as Bob does, and as her client shows it
+            (string English, string Russian, string Head) Heard(Func<Anomaly.Core.Kernel.DmTask<object>> what)
+            {
+                got.Clear(); bobGot.Clear(); over.Clear(); bobOver.Clear();
+                In(w, () => { Anomaly.Core.Kernel.Waiting.Detach(what()); return 0; });
+                w.Run(Second);
+                ServerText line = Assert.Single(got), plain = Assert.Single(bobGot);
+                Assert.Equal(plain.Html, line.Html);
+                Assert.Null(plain.Runs);
+                Assert.All(bobOver, m => Assert.Null(m.Record));
+                RunechatMessage head = over.FirstOrDefault();
+                return (HtmlText.ToPlain(line.Html), HtmlText.ToPlain(Loc.Html(line.Html, line.Runs)),
+                    head.Maptext == null ? null : HtmlText.ToPlain(head.Record == null ? head.Maptext : Loc.Name(head.Maptext, head.Record)));
+            }
+            async Anomaly.Core.Kernel.DmTask<object> Radio(atom_movable speaker, string words)
+            {
+                var radio = Dm.@new<obj_item_radio>(b.loc);
+                var voice = Dm.@new<atom_movable_virtualspeaker>(null, speaker, radio);
+                object line = await a.compose_message(voice, typeof(datum_language_common), words, FREQ_COMMON, RADIO_CHANNEL_COMMON, null, Dm.list("robot"), Dm.list());
+                to_chat(Dm.list(a, b), line);
+                return null;
+            }
+
+            Assert.Equal(("Will says, \"Assistant\"", "Will говорит: \"Assistant\"", "Assistant"), Heard(() => b.say("Assistant")));
+            Assert.Equal(("Will exclaims, \"No power!\"", "Will восклицает: \"No power!\"", "No power!"), Heard(() => b.say("no power!")));
+            Assert.Equal(("Will whispers, \"No\"", "Will шепчет: \"No\"", "No"), Heard(() => b.whisper("no")));
+            Assert.Equal(("Will asks, \"Alice?\"", "Will спрашивает: \"Alice?\"", "Alice?"), Heard(() => { a.name = "Alice"; return b.say("@Alice?"); }));
+            Assert.Contains("mention", Loc.Html(got[0].Html, got[0].Runs));
+            Assert.Equal(("Will says, \"Hello\"", "Will says: \"Hello\"", "Hello"), Heard(() => b.say("says*hello"))); // a verb the player typed
+            Assert.Equal(("[Common] Will says, \"Assistant\"", "[Общий] Will говорит: \"Assistant\"", null), Heard(() => Radio(b, "Assistant")));
+            // a click on the name answers on the line's channel, whatever language its tag is in
+            var input = new ChatInputModel(_ => { });
+            input.SetRadioPrefixes(new[] { ":m " });
+            input.Mention(new MentionTarget(ChatLog.TypeRadio, "Медицинский", "Will"), 0, 0);
+            Assert.Equal(":m ", input.Prefix);
+            Assert.Equal(("[Common] The Automated Announcement System coldly states, \"Ann has signed up as Assistant\"",
+                "[Общий] Автоматическая система оповещения докладывает: \"Ann регистрируется на должность: Ассистент\"", null), Heard(() =>
+                {
+                    var system = Dm.@new<obj_machinery_announcement_system>(b.loc);
+                    return Radio(system, I18n.T(Anomaly.Core.Tg.Texts.game_machinery_announcement_system.has_signed_up_as, "Ann", "Assistant"));
+                }));
+
+            Assert.Equal(("Will laughs.", "Will смеется.", "смеется."), Heard(() => b.emote("laugh")));
+            Assert.Equal(("Will stretches his arms.", "Will протягивает свои руки.", "протягивает свои руки."), Heard(() => b.emote("stretch")));
+            Assert.Equal(("Will laughs.", "Will laughs.", "laughs."), Heard(() => b.emote("me", EMOTE_VISIBLE, "laughs.", 1))); // typed by the player
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally { Loc.Set(null); }
+    }
+
+    private static TextKey TextKeyOf(string id) => TextKey.All([typeof(Anomaly.Core.Tg.Texts.misc_jobs)])[TextKey.HashOf(id)];
 
     // the Russian files of the checkout
     private static string Russian()

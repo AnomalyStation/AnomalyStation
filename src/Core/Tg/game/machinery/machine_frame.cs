@@ -56,7 +56,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH) && !Dm.truthy(circuit_machine?.needs_anchored))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -65,17 +65,17 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         {
             if (held_item is obj_item_stack_cable_coil)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Wire Frame";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.wire_frame);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Unweld frame";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unweld_frame);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Disassemble frame";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disassemble_frame);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -83,12 +83,12 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Cut wires";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_wires);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (istype(held_item, board_type))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Insert board";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_board);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -96,7 +96,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Pry out components";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pry_out_components);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
@@ -111,7 +111,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
                 }
                 if (!needs_components)
                 {
-                    context[SCREENTIP_CONTEXT_LMB] = "Complete frame";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.complete_frame);
                     return CONTEXTUAL_SCREENTIP_SET;
                 }
             }
@@ -128,7 +128,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
                         stock_part_path = Dm.initial((Type)component, (datum_stock_part p) => p.physical_object_type);
                     if (istype(held_item, stock_part_path))
                     {
-                        context[SCREENTIP_CONTEXT_LMB] = "Insert part";
+                        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_part);
                         return CONTEXTUAL_SCREENTIP_SET;
                     }
                 }

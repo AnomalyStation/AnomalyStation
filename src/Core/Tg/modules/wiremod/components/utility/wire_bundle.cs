@@ -140,7 +140,7 @@ public partial class obj_item_circuit_component_wire_bundle : obj_item_circuit_c
             return dot;
         if (!Dm.truthy(can_access_wires(source)))
             return dot;
-        context[SCREENTIP_CONTEXT_RMB] = "Interact with wires";
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.interact_with_wires);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

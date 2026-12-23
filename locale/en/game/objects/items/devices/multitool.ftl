@@ -9,3 +9,5 @@ no-ai-should-be-currently-looking-at = No AI should be currently looking at you.
 an-ai-is-getting-uncomfortably-close-may = An AI is getting uncomfortably close. Maybe time to drop what youre doing.
 an-ai-is-probably-looking-at-you = An AI is (probably) looking at you. You should probably hide this.
 you-toggle-the-ai-detection-feature-on = You toggle the ai detection feature on { $a1 } { $a2 }.
+recharging = recharging!
+nearby-unseen-spots-shown = nearby unseen spots shown

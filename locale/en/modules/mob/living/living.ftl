@@ -91,3 +91,5 @@ text-3 = , \a { $a1 }
 you-can-also-see-on-the-photo = You can also see { $a1 } on the photo{ $a2 }{ $a3 }
 looking-a-bit-hurt = , looking a bit hurt
 unknown-humanoid = unknown humanoid
+one-of-your-crew-was-captured-by = One of your crew was captured by a rival organisation - we've needed to pay their ransom to bring them back. As is policy we've taken a portion of the station's funds to offset the overall cost.
+nanotrasen-asset-protection = Nanotrasen Asset Protection

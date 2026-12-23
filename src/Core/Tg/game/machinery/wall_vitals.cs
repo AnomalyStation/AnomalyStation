@@ -263,19 +263,19 @@ public partial class obj_machinery_vitals_reader : obj_machinery
         object dot = null;
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Detach";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.detach);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.truthy(is_operational))
         {
             if (connected == null && Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Connect to nearby machine";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.connect_to_nearby_machine);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             if (patient != null)
             {
-                context[SCREENTIP_CONTEXT_SHIFT_LMB] = "Examine vitals";
+                context[SCREENTIP_CONTEXT_SHIFT_LMB] = I18n.T(Tx.examine_vitals);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
         }

@@ -1,5 +1,5 @@
 # machine draft
-the-status-display-reads = Дисплей статуса показывает:<br>
+the-status-display-reads = Дисплей состояния показывает:<br>
 # machine draft
 malfunction-probability-reduced-by = Вероятность неисправности снижена на { $a1 }.
 # machine draft

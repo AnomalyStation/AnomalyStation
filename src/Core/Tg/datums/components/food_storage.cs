@@ -291,13 +291,13 @@ public partial class datum_component_food_storage : datum_component
 
         if (held_item == null || held_item == source)
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = "Remove embedded item (if any)";
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.remove_embedded_item_if_any);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item && held_item.w_class <= WEIGHT_CLASS_SMALL && held_item != source && !IS_EDIBLE(held_item))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Embed item";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.embed_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 

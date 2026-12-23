@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_processor_overload;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_round_event_processor_overload : datum_round_event
         // whether it's, say, a tesla zapping tcomms, or some selective
         // modification of the tcomms bus
         if (prob(80) || Dm.truthy(fake))
-            priority_announce(alert, "Anomaly Alert");
+            priority_announce(alert, I18n.T(Tx.anomaly_alert));
     }
 
     // tg: code/modules/events/processor_overload.dm:31

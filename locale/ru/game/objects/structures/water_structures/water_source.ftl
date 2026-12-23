@@ -51,3 +51,9 @@ you-start-washing = Вы начинаете мыть { CASE($a1, "acc") }...
 washes-using-2 = { CAPITALIZE(CASE($a1, "nom")) } моет { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }.
 # machine draft
 you-wash-using = Вы моете { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
+# machine draft
+scooping-tadpoles = вылавливание головастиков...
+# machine draft
+got-a-tadpole = пойман головастик
+# machine draft
+scoop-tadpoles = Зачерпнуть головастиков

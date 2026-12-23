@@ -18,3 +18,5 @@ you-successfully-extract-s-eyeballs = Вы успешно извлекаете �
 it-has-been-used-up = Предмет израсходован.
 # machine draft
 something-penetrates-your-skull-horribly = Что-то пробивает ваш череп, чудовищно калеча глаза! Твою мать!
+# machine draft
+applying-pressure = нагнетание давления...

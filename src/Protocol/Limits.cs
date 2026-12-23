@@ -254,9 +254,9 @@ public static class Limits
     /// <summary>The byte cap of <see cref="ContextHintsMessage.Name"/>.</summary>
     public const int MaxContextNameBytes = 256;
 
-    /// <summary>The largest <see cref="ContextHintsMessage"/> on the wire (version 100 also: the tail's flags and three labels; version 125: the name's record).</summary>
+    /// <summary>The largest <see cref="ContextHintsMessage"/> on the wire (version 100 also: the tail's flags and three labels; version 125: the name's record and the labels').</summary>
     public const int MaxContextHintsMessageBytes = 1 + 1 + 10 + 1 + 1 + 5 + 3 + MaxContextNameBytes + 1 + MaxContextHints * (1 + 1 + 1 + 2 + MaxContextLabelBytes)
-        + 1 + 3 * (1 + MaxContextLabelBytes) + TextRecords.MaxNameRecordBytes;
+        + 1 + 3 * (1 + MaxContextLabelBytes) + TextRecords.MaxNameRecordBytes + 1 + TextRecords.MaxLabelRecordsBytes;
 
     /// <summary>Private images (<c>client.images</c>, <see cref="ImageEntry"/>) of one session: in all, and in each of the added, changed and removed lists of one private block.</summary>
     public const int MaxPrivateImages = 512; // version 30: 64 before; a T-ray scanner's pulse shows every hidden object within 3 tiles
@@ -569,7 +569,7 @@ public static class Limits
     public const int MaxRunechatLifespan = 600;
 
     /// <summary>Version 38: the largest <see cref="RunechatMessage"/>.</summary>
-    public const int MaxRunechatMessageBytes = 1 + 10 + 3 + MaxRunechatBytes + 3;
+    public const int MaxRunechatMessageBytes = 1 + 10 + 3 + MaxRunechatBytes + 3 + 1 + TextRecords.MaxNameRecordBytes;
 
     /// <summary>Version 63: the most UTF-8 bytes of a <see cref="TtsMessage.Text"/> (a say entry's).</summary>
     public const int MaxTtsTextBytes = MaxSayEntryBytes;

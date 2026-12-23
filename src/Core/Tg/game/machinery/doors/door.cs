@@ -110,7 +110,7 @@ public partial class obj_machinery_door : obj_machinery
 
         if (held_item == null && Dm.truthy(Waiting.NoSleep(Adjacent(user))))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Open";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_2);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

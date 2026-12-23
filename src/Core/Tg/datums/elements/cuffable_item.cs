@@ -55,7 +55,7 @@ public partial class datum_element_cuffable_item : datum_element
         obj_item_restraints_handcuffs cuffs = held_item as obj_item_restraints_handcuffs;
         if (!Dm.truthy(cuffs.used))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Cuff to your wrist";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.cuff_to_your_wrist);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;

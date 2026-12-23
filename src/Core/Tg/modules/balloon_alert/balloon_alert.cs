@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_balloon_alert_balloon_alert;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,7 +81,7 @@ public partial class atom : datum
 
         if (!Dm.truthy(runechat_prefs_check(viewer, EMOTE_MESSAGE)))
         {
-            to_chat(viewer, span_emote(Dm.text("[] []: []", icon2html(this, viewer), name, text)));
+            to_chat(viewer, span_emote(I18n.T(Tx.text, icon2html(this, viewer), name, text)));
             return;
         }
 

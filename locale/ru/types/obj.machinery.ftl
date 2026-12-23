@@ -750,12 +750,12 @@ obj-machinery-cell_charger = зарядник батарей
     .pre = заряднике батарей
     .gender = male
 # machine draft
-obj-machinery-chem_dispenser-abductor = Синтезатор реагентов
-    .gen = Синтезатора реагентов
-    .dat = Синтезатору реагентов
-    .acc = Синтезатор реагентов
-    .ins = Синтезатором реагентов
-    .pre = Синтезаторе реагентов
+obj-machinery-chem_dispenser-abductor = синтезатор реагентов
+    .gen = синтезатора реагентов
+    .dat = синтезатору реагентов
+    .acc = синтезатор реагентов
+    .ins = синтезатором реагентов
+    .pre = синтезаторе реагентов
     .gender = male
 # machine draft
 obj-machinery-chem_dispenser-chem_synthesizer = отладочный химический синтезатор
@@ -980,12 +980,12 @@ obj-machinery-defibrillator_mount-charging = крепление дефибрил
     .pre = креплении дефибриллятора PENLITE
     .gender = neuter
 # machine draft
-obj-machinery-defibrillator_mount-mobile = Мобильное крепление дефибриллятора
-    .gen = Мобильного крепления дефибриллятора
-    .dat = Мобильному креплению дефибриллятора
-    .acc = Мобильное крепление дефибриллятора
-    .ins = Мобильным креплением дефибриллятора
-    .pre = Мобильном креплении дефибриллятора
+obj-machinery-defibrillator_mount-mobile = мобильное крепление дефибриллятора
+    .gen = мобильного крепления дефибриллятора
+    .dat = мобильному креплению дефибриллятора
+    .acc = мобильное крепление дефибриллятора
+    .ins = мобильным креплением дефибриллятора
+    .pre = мобильном креплении дефибриллятора
     .gender = neuter
 # machine draft
 obj-machinery-defibrillator_mount-mobile-immobile = крепление дефибриллятора
@@ -1183,12 +1183,12 @@ obj-machinery-duct = труба для жидкости
     .pre = трубе для жидкости
     .gender = female
 # machine draft
-obj-machinery-ecto_sniffer = Эктоскопический нюхач
-    .gen = Эктоскопического нюхача
-    .dat = Эктоскопическому нюхачу
-    .acc = Эктоскопический нюхач
-    .ins = Эктоскопическим нюхачом
-    .pre = Эктоскопическом нюхаче
+obj-machinery-ecto_sniffer = эктоскопический нюхач
+    .gen = эктоскопического нюхача
+    .dat = эктоскопическому нюхачу
+    .acc = эктоскопический нюхач
+    .ins = эктоскопическим нюхачом
+    .pre = эктоскопическом нюхаче
     .gender = male
 # machine draft
 obj-machinery-elevator_control_panel = панель лифта
@@ -1223,12 +1223,12 @@ obj-machinery-experimental_cloner = экспериментальная капс�
     .pre = экспериментальной капсуле клонирования
     .gender = female
 # machine draft
-obj-machinery-experimental_cloner_scanner = Экспериментальный клон-сканер
-    .gen = Экспериментального клон-сканера
-    .dat = Экспериментальному клон-сканеру
-    .acc = Экспериментальный клон-сканер
-    .ins = Экспериментальным клон-сканером
-    .pre = Экспериментальном клон-сканере
+obj-machinery-experimental_cloner_scanner = экспериментальный клон-сканер
+    .gen = экспериментального клон-сканера
+    .dat = экспериментальному клон-сканеру
+    .acc = экспериментальный клон-сканер
+    .ins = экспериментальным клон-сканером
+    .pre = экспериментальном клон-сканере
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/lipid_extractor.toml
 obj-machinery-fat_sucker = экстрактор липидов
@@ -1501,12 +1501,12 @@ obj-machinery-gulag_item_reclaimer = станция переработки сн�
     .pre = станции переработки снаряжения
     .gender = female
 # machine draft
-obj-machinery-gulag_teleporter = Телепортер трудового лагеря
-    .gen = Телепортера трудового лагеря
-    .dat = Телепортеру трудового лагеря
-    .acc = Телепортер трудового лагеря
-    .ins = Телепортером трудового лагеря
-    .pre = Телепортере трудового лагеря
+obj-machinery-gulag_teleporter = телепортер трудового лагеря
+    .gen = телепортера трудового лагеря
+    .dat = телепортеру трудового лагеря
+    .acc = телепортер трудового лагеря
+    .ins = телепортером трудового лагеря
+    .pre = телепортере трудового лагеря
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/organ_harvester.toml
 obj-machinery-harvester = извлекатель органов
@@ -1822,12 +1822,12 @@ obj-machinery-mass_driver-feeder = масс-драйвер
     .pre = масс-драйвере
     .gender = male
 # machine draft
-obj-machinery-materials_market = Галактический рынок материалов
-    .gen = Галактического рынка материалов
-    .dat = Галактическому рынку материалов
-    .acc = Галактический рынок материалов
-    .ins = Галактическим рынком материалов
-    .pre = Галактическом рынке материалов
+obj-machinery-materials_market = галактический рынок материалов
+    .gen = галактического рынка материалов
+    .dat = галактическому рынку материалов
+    .acc = галактический рынок материалов
+    .ins = галактическим рынком материалов
+    .pre = галактическом рынке материалов
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/mech_bay_power_port.toml
 obj-machinery-mech_bay_recharge_port = зарядный порт мехов
@@ -2108,12 +2108,12 @@ obj-machinery-modular_shield-module-node = модульный узел щита
     .pre = модульном узле щита
     .gender = male
 # machine draft
-obj-machinery-modular_shield-module-node-cable = Модульный кабель щита
-    .gen = Модульного кабеля щита
-    .dat = Модульному кабелю щита
-    .acc = Модульный кабель щита
-    .ins = Модульным кабелем щита
-    .pre = Модульном кабеле щита
+obj-machinery-modular_shield-module-node-cable = модульный кабель щита
+    .gen = модульного кабеля щита
+    .dat = модульному кабелю щита
+    .acc = модульный кабель щита
+    .ins = модульным кабелем щита
+    .pre = модульном кабеле щита
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/modular_shield_relay.toml
 obj-machinery-modular_shield-module-relay = модульное реле щита
@@ -2140,12 +2140,12 @@ obj-machinery-modular_shield_generator = модульный генератор �
     .pre = модульном генераторе щита
     .gender = male
 # machine draft
-obj-machinery-modular_shield_generator-gate = Модульные врата щита
-    .gen = Модульных врат щита
-    .dat = Модульным вратам щита
-    .acc = Модульные врата щита
-    .ins = Модульными вратами щита
-    .pre = Модульных вратах щита
+obj-machinery-modular_shield_generator-gate = модульные врата щита
+    .gen = модульных врат щита
+    .dat = модульным вратам щита
+    .acc = модульные врата щита
+    .ins = модульными вратами щита
+    .pre = модульных вратах щита
     .gender = plural
 # BandaStation: modular_bandastation/translations/public/ru_names/module_duplicator.toml
 obj-machinery-module_duplicator = дубликатор модулей
@@ -2883,12 +2883,12 @@ obj-machinery-portable_atmospherics-scrubber = портативный очист
     .pre = портативном очистителе воздуха
     .gender = male
 # machine draft
-obj-machinery-portable_atmospherics-scrubber-bluespace = Портативный блюспейс-скруббер
-    .gen = Портативного блюспейс-скруббера
-    .dat = Портативному блюспейс-скрубберу
-    .acc = Портативный блюспейс-скруббер
-    .ins = Портативным блюспейс-скруббером
-    .pre = Портативном блюспейс-скруббере
+obj-machinery-portable_atmospherics-scrubber-bluespace = портативный блюспейс-скруббер
+    .gen = портативного блюспейс-скруббера
+    .dat = портативному блюспейс-скрубберу
+    .acc = портативный блюспейс-скруббер
+    .ins = портативным блюспейс-скруббером
+    .pre = портативном блюспейс-скруббере
     .gender = male
 # machine draft
 obj-machinery-portable_atmospherics-scrubber-huge = огромный воздушный скруббер
@@ -3392,12 +3392,12 @@ obj-machinery-sleeper = спальная капсула
     .pre = спальной капсуле
     .gender = female
 # machine draft
-obj-machinery-sleeper-party = Капсула вечеринки
-    .gen = Капсулы вечеринки
-    .dat = Капсуле вечеринки
-    .acc = Капсулу вечеринки
-    .ins = Капсулой вечеринки
-    .pre = Капсуле вечеринки
+obj-machinery-sleeper-party = капсула вечеринки
+    .gen = капсулы вечеринки
+    .dat = капсуле вечеринки
+    .acc = капсулу вечеринки
+    .ins = капсулой вечеринки
+    .pre = капсуле вечеринки
     .gender = female
 # machine draft
 obj-machinery-sleeper-syndie = слипер Синдиката
@@ -3564,12 +3564,12 @@ obj-machinery-space_heater = обогреватель
     .pre = обогревателе
     .gender = male
 # machine draft
-obj-machinery-space_heater-improvised_chem_heater = Самодельный химический нагреватель
-    .gen = Самодельного химического нагревателя
-    .dat = Самодельному химическому нагревателю
-    .acc = Самодельный химический нагреватель
-    .ins = Самодельным химическим нагревателем
-    .pre = Самодельном химическом нагревателе
+obj-machinery-space_heater-improvised_chem_heater = самодельный химический нагреватель
+    .gen = самодельного химического нагревателя
+    .dat = самодельному химическому нагревателю
+    .acc = самодельный химический нагреватель
+    .ins = самодельным химическим нагревателем
+    .pre = самодельном химическом нагревателе
     .gender = male
 # machine draft
 obj-machinery-sparker = установленный воспламенитель
@@ -3678,12 +3678,12 @@ obj-machinery-syndicatebomb-badmin = обычная бомба призыва д
     .pre = обычной бомбе призыва для бадминов
     .gender = female
 # machine draft
-obj-machinery-syndicatebomb-badmin-clown = Клоунская бомба
-    .gen = Клоунской бомбы
-    .dat = Клоунской бомбе
-    .acc = Клоунскую бомбу
-    .ins = Клоунской бомбой
-    .pre = Клоунской бомбе
+obj-machinery-syndicatebomb-badmin-clown = клоунская бомба
+    .gen = клоунской бомбы
+    .dat = клоунской бомбе
+    .acc = клоунскую бомбу
+    .ins = клоунской бомбой
+    .pre = клоунской бомбе
     .gender = female
 # machine draft
 obj-machinery-syndicatebomb-emp = ЭМИ-бомба
@@ -3702,12 +3702,12 @@ obj-machinery-syndicatebomb-empty = бомба
     .pre = бомбе
     .gender = female
 # machine draft
-obj-machinery-syndicatebomb-nukie-empty = Бомба Синдиката
-    .gen = Бомбы Синдиката
-    .dat = Бомбе Синдиката
-    .acc = Бомбу Синдиката
-    .ins = Бомбой Синдиката
-    .pre = Бомбе Синдиката
+obj-machinery-syndicatebomb-nukie-empty = бомба Синдиката
+    .gen = бомбы Синдиката
+    .dat = бомбе Синдиката
+    .acc = бомбу Синдиката
+    .ins = бомбой Синдиката
+    .pre = бомбе Синдиката
     .gender = female
 # machine draft
 obj-machinery-syndicatebomb-self_destruct = устройство самоуничтожения
@@ -4022,12 +4022,12 @@ obj-machinery-wall_healer-free = Станция экстренной перво�
     .pre = Станции экстренной первой помощи DeForest
     .gender = female
 # machine draft
-obj-machinery-washing_machine = Стиральная машина
-    .gen = Стиральной машины
-    .dat = Стиральной машине
-    .acc = Стиральную машину
-    .ins = Стиральной машиной
-    .pre = Стиральной машине
+obj-machinery-washing_machine = стиральная машина
+    .gen = стиральной машины
+    .dat = стиральной машине
+    .acc = стиральную машину
+    .ins = стиральной машиной
+    .pre = стиральной машине
     .gender = female
 # machine draft
 obj-machinery-wish_granter = исполнитель желаний

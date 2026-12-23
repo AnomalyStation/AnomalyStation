@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_loom;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,5 +39,5 @@ public sealed partial class TgState
 {
     // tg: code/game/objects/structures/loom.dm:14  /obj/structure/loom/Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_structure_loom__Initialize__hovering_item_typechecks = Dm.list(
-        Dm.kv(typeof(obj_item_stack_sheet_cotton), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Weave"))));
+        Dm.kv(typeof(obj_item_stack_sheet_cotton), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.weave)))));
 }

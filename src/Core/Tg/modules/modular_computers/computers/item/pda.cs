@@ -197,12 +197,12 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
 
         if (inserted_item is obj_item item)
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Remove []", item);
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.remove, item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (held_item != null && Dm.truthy(is_type_in_list(held_item, contained_item)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("Insert []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 

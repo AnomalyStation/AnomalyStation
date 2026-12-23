@@ -63,7 +63,7 @@ public partial class obj_item_food_canned_chap : obj_item_food_canned
     // tg: code/modules/food_and_drinks/food/packaged.dm:187
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_chapslice), 5, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Cut"));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_chapslice), 5, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.cut)));
     }
 }
 

@@ -85,7 +85,7 @@ public partial class obj_item_rod_of_asclepius : obj_item
                 continue;
             }
 
-            balloon_alert(itemUser, "interrupted!");
+            balloon_alert(itemUser, I18n.T(Tx.interrupted));
             to_chat(itemUser, failText);
             return null;
         }

@@ -8,3 +8,5 @@ you-find-yourself-unable-to-speak = You find yourself unable to speak!
 you-have-been-banned-from-deadchat = You have been banned from deadchat.
 you-cannot-talk-in-deadchat-muted = You cannot talk in deadchat (muted).
 message-not-sent-due-to-slowmode-please = Message not sent due to slowmode. Please wait { $a1 } seconds between messages.{"\u000A"}"{ $a2 }"
+dead = DEAD:
+died-as = (died as { $a1 })

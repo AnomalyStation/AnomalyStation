@@ -63,28 +63,28 @@ obj-structure-fluff-broken_canister_frame = рама сломанного бал
     .pre = раме сломанного баллона
     .gender = female
 # machine draft
-obj-structure-fluff-bus = Шина
-    .gen = Шины
-    .dat = Шине
-    .acc = Шину
-    .ins = Шиной
-    .pre = Шине
+obj-structure-fluff-bus = шина
+    .gen = шины
+    .dat = шине
+    .acc = шину
+    .ins = шиной
+    .pre = шине
     .gender = female
 # machine draft
-obj-structure-fluff-bus-dense = Шина
-    .gen = Шины
-    .dat = Шине
-    .acc = Шину
-    .ins = Шиной
-    .pre = Шине
+obj-structure-fluff-bus-dense = шина
+    .gen = шины
+    .dat = шине
+    .acc = шину
+    .ins = шиной
+    .pre = шине
     .gender = female
 # machine draft
-obj-structure-fluff-bus-passable = Шина
-    .gen = Шины
-    .dat = Шине
-    .acc = Шину
-    .ins = Шиной
-    .pre = Шине
+obj-structure-fluff-bus-passable = шина
+    .gen = шины
+    .dat = шине
+    .acc = шину
+    .ins = шиной
+    .pre = шине
     .gender = female
 # machine draft
 obj-structure-fluff-bus-passable-seat = сиденье
@@ -310,12 +310,12 @@ obj-structure-fluff-iced_abductor = Таинственная глыба льда
     .pre = Таинственной глыбе льда
     .gender = female
 # machine draft
-obj-structure-fluff-meteor = Метеориты
-    .gen = Метеоритов
-    .dat = Метеоритам
-    .acc = Метеориты
-    .ins = Метеоритами
-    .pre = Метеоритах
+obj-structure-fluff-meteor = метеориты
+    .gen = метеоритов
+    .dat = метеоритам
+    .acc = метеориты
+    .ins = метеоритами
+    .pre = метеоритах
     .gender = plural
 # machine draft
 obj-structure-fluff-meteor-large = большой метеор

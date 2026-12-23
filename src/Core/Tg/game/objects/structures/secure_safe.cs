@@ -49,7 +49,7 @@ public partial class obj_item_wallframe_secure_safe : obj_item_wallframe
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         visible_message(span_warning(I18n.T(Tx.sparks_fly_from, this)), blind_message: span_hear(I18n.T(Tx.you_hear_a_faint_electrical_spark)));
-        balloon_alert(user, "lock destroyed");
+        balloon_alert(user, I18n.T(Tx.lock_destroyed));
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         stored_lock_code = null;
         atom_storage.locked = STORAGE_NOT_LOCKED;

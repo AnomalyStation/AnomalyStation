@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_drone_drone_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,6 +81,6 @@ public partial class mob_living_basic_drone : mob_living_basic
         message_mods ??= Dm.list();
         log_sayverb_talk(message, message_mods, tag: "drone chat");
         object message_part = generate_messagepart(message, spans, message_mods);
-        alert_drones(span_drone(Dm.text("Drone Chat: [] []", span_name(Dm.text("[]", name)), span_message(Dm.str(message_part)))), TRUE);
+        alert_drones(span_drone(I18n.T(Tx.drone_chat, span_name(Dm.text("[]", name)), span_message(Dm.str(message_part)))), TRUE);
     }
 }

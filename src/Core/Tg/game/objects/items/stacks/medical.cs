@@ -54,12 +54,12 @@ public partial class obj_item_stack_medical : obj_item_stack
             return NONE;
         if (iscarbon(target))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Auto Heal";
-            context[SCREENTIP_CONTEXT_RMB] = "Manual Heal";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.auto_heal);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.manual_heal);
         }
         else
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Heal";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.heal);
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -672,7 +672,7 @@ public partial class obj_item_stack_medical_wrap_gauze : obj_item_stack_medical_
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER) || Dm.truthy(held_item?.get_sharpness()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Shred into cloth";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.shred_into_cloth);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

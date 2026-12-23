@@ -16,3 +16,6 @@ booby-trap-poster = Booby trap poster
 text = { $a1 } - { $a2 }
 poster = poster - { $a1 }
 a-large-piece-of-space-resistant-printed = A large piece of space-resistant printed paper. { $a1 }
+rip-up-poster = Rip up poster
+clean-up-remnants = Clean up remnants
+take-down-poster = Take down poster

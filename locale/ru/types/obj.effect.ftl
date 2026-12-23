@@ -578,12 +578,12 @@ obj-effect-ctf-flag_reset = ориентир баннера
     .pre = ориентире баннера
     .gender = male
 # machine draft
-obj-effect-dummy-lighting_obj = Освещение
-    .gen = Освещения
-    .dat = Освещению
-    .acc = Освещение
-    .ins = Освещением
-    .pre = Освещении
+obj-effect-dummy-lighting_obj = освещение
+    .gen = освещения
+    .dat = освещению
+    .acc = освещение
+    .ins = освещением
+    .pre = освещении
     .gender = neuter
 # machine draft
 obj-effect-dummy-lighting_obj-moblight = освещение мобов
@@ -994,12 +994,12 @@ obj-effect-immortality_talisman = дыра в реальности
     .pre = дыре в реальности
     .gender = female
 # machine draft
-obj-effect-immovablerod = Неподвижный стержень
-    .gen = Неподвижного стержня
-    .dat = Неподвижному стержню
-    .acc = Неподвижный стержень
-    .ins = Неподвижным стержнем
-    .pre = Неподвижном стержне
+obj-effect-immovablerod = неподвижный стержень
+    .gen = неподвижного стержня
+    .dat = неподвижному стержню
+    .acc = неподвижный стержень
+    .ins = неподвижным стержнем
+    .pre = неподвижном стержне
     .gender = male
 # machine draft
 obj-effect-invisible_wall = невидимая стена
@@ -1090,12 +1090,12 @@ obj-effect-meteor-cluster_fragment = осколок кластерного ме�
     .pre = осколке кластерного метеора
     .gender = male
 # machine draft
-obj-effect-meteor-dark_matteor = Тёмный метеор Матта
-    .gen = Тёмного метеора Матта
-    .dat = Тёмному метеору Матта
-    .acc = Тёмный метеор Матта
-    .ins = Тёмным метеором Матта
-    .pre = Тёмном метеоре Матта
+obj-effect-meteor-dark_matteor = тёмный метеор Матта
+    .gen = тёмного метеора Матта
+    .dat = тёмному метеору Матта
+    .acc = тёмный метеор Матта
+    .ins = тёмным метеором Матта
+    .pre = тёмном метеоре Матта
     .gender = male
 # machine draft
 obj-effect-meteor-dust = космическая пыль
@@ -1146,12 +1146,12 @@ obj-effect-meteor-meaty-changeling = тревожно мясистый мете�
     .pre = тревожно мясистом метеоре
     .gender = male
 # machine draft
-obj-effect-meteor-medium = Метеориты
-    .gen = Метеоритов
-    .dat = Метеоритам
-    .acc = Метеориты
-    .ins = Метеоритами
-    .pre = Метеоритах
+obj-effect-meteor-medium = метеориты
+    .gen = метеоритов
+    .dat = метеоритам
+    .acc = метеориты
+    .ins = метеоритами
+    .pre = метеоритах
     .gender = plural
 # machine draft
 obj-effect-meteor-pumpkin = ТЫКВОКОРОЛЬ
@@ -1345,12 +1345,12 @@ obj-effect-oneway = односторонний эффект
     .pre = одностороннем эффекте
     .gender = male
 # machine draft
-obj-effect-overlay = Наложение
-    .gen = Наложения
-    .dat = Наложению
-    .acc = Наложение
-    .ins = Наложением
-    .pre = Наложении
+obj-effect-overlay = наложение
+    .gen = наложения
+    .dat = наложению
+    .acc = наложение
+    .ins = наложением
+    .pre = наложении
     .gender = neuter
 # machine draft
 obj-effect-overlay-atmos_excited = возбуждённая группа
@@ -1401,20 +1401,20 @@ obj-effect-overlay-sparkles = искры
     .pre = искрах
     .gender = plural
 # machine draft
-obj-effect-overlay-thermite = Термит
-    .gen = Термита
-    .dat = Термиту
-    .acc = Термит
-    .ins = Термитом
-    .pre = Термите
+obj-effect-overlay-thermite = термит
+    .gen = термита
+    .dat = термиту
+    .acc = термит
+    .ins = термитом
+    .pre = термите
     .gender = male
 # machine draft
-obj-effect-overlay-vis-hitsplat = Всплеск урона
-    .gen = Всплеска урона
-    .dat = Всплеску урона
-    .acc = Всплеск урона
-    .ins = Всплеском урона
-    .pre = Всплеске урона
+obj-effect-overlay-vis-hitsplat = всплеск урона
+    .gen = всплеска урона
+    .dat = всплеску урона
+    .acc = всплеск урона
+    .ins = всплеском урона
+    .pre = всплеске урона
     .gender = male
 # BandaStation
 obj-effect-overlay-vis_effect-snail = улитка
@@ -1467,12 +1467,12 @@ obj-effect-particle_effect-fluid-foam-dirty = грязная пена
     .pre = грязной пене
     .gender = female
 # machine draft
-obj-effect-particle_effect-fluid-foam-firefighting = Противопожарная пена
-    .gen = Противопожарной пены
-    .dat = Противопожарной пене
-    .acc = Противопожарную пену
-    .ins = Противопожарной пеной
-    .pre = Противопожарной пене
+obj-effect-particle_effect-fluid-foam-firefighting = противопожарная пена
+    .gen = противопожарной пены
+    .dat = противопожарной пене
+    .acc = противопожарную пену
+    .ins = противопожарной пеной
+    .pre = противопожарной пене
     .gender = female
 # machine draft
 obj-effect-particle_effect-fluid-foam-metal = алюминиевая пена
@@ -1579,20 +1579,20 @@ obj-effect-particle_effect-steam = пар
     .pre = паре
     .gender = male
 # machine draft
-obj-effect-particle_effect-water = Вода
-    .gen = Воды
-    .dat = Воде
-    .acc = Воду
-    .ins = Водой
-    .pre = Воде
+obj-effect-particle_effect-water = вода
+    .gen = воды
+    .dat = воде
+    .acc = воду
+    .ins = водой
+    .pre = воде
     .gender = female
 # machine draft
-obj-effect-particle_effect-water-extinguisher-stomach_acid = Кислота
-    .gen = Кислоты
-    .dat = Кислоте
-    .acc = Кислоту
-    .ins = Кислотой
-    .pre = Кислоте
+obj-effect-particle_effect-water-extinguisher-stomach_acid = кислота
+    .gen = кислоты
+    .dat = кислоте
+    .acc = кислоту
+    .ins = кислотой
+    .pre = кислоте
     .gender = female
 # machine draft
 obj-effect-path_blocker = магический барьер
@@ -1967,20 +1967,20 @@ obj-effect-wisp = дружелюбный огонёк
     .pre = дружелюбном огоньке
     .gender = male
 # machine draft
-obj-effect-wisp_food = Прядь
-    .gen = Пряди
-    .dat = Пряди
-    .acc = Прядь
-    .ins = Прядью
-    .pre = Пряди
+obj-effect-wisp_food = прядь
+    .gen = пряди
+    .dat = пряди
+    .acc = прядь
+    .ins = прядью
+    .pre = пряди
     .gender = female
 # machine draft
-obj-effect-wisp_mobile = Прядь
-    .gen = Пряди
-    .dat = Пряди
-    .acc = Прядь
-    .ins = Прядью
-    .pre = Пряди
+obj-effect-wisp_mobile = прядь
+    .gen = пряди
+    .dat = пряди
+    .acc = прядь
+    .ins = прядью
+    .pre = пряди
     .gender = female
 # machine draft
 obj-effect-wizard_magnetism = магнитная аномалия

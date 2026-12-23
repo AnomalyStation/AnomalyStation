@@ -58,3 +58,23 @@ unanchor-first = нужно открутить!
 closed-panel = панель закрыта
 # machine draft
 opened-panel = панель открыта
+# machine draft
+add-cable = Добавить кабель
+# machine draft
+cut-cable = Перерезать кабель
+# machine draft
+open-panel = Открыть панель
+# machine draft
+dismantle-frame = Разобрать каркас
+# machine draft
+secure-cable = Закрепить кабель
+# machine draft
+add-light = Добавить лампу
+# machine draft
+unscrew-cable = Открутить кабель
+# machine draft
+remove-light = Вынуть лампу
+# machine draft
+unsecure-light = Открепить лампу
+# machine draft
+secure-light = Закрепить лампу

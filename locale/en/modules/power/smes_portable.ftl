@@ -18,3 +18,7 @@ you-fasten-to = You fasten { $a1 } to { $a2 }.
 disconnect-from-first = disconnect from { $a1 } first!
 no-connector = no connector!
 close-connector-panel = close connector panel!
+disconnect = Disconnect
+connect = Connect
+panel = { $a1 } Panel
+deconstruct = Deconstruct

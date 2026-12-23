@@ -282,8 +282,8 @@ public sealed partial class TgState
 {
     // tg: code/modules/research/xenobiology/vatgrowing/vatgrower.dm:28  /obj/machinery/vatgrower/Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_machinery_vatgrower__Initialize__hovering_item_typechecks = Dm.list(
-        Dm.kv(typeof(obj_item_petri_dish), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Add Sample"))),
-        Dm.kv(typeof(obj_item_reagent_containers), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Pour Reagents"))));
+        Dm.kv(typeof(obj_item_petri_dish), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.add_sample)))),
+        Dm.kv(typeof(obj_item_reagent_containers), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.pour_reagents)))));
     // tg: code/modules/research/xenobiology/vatgrowing/vatgrower.dm:134-136  update_overlays' var/static/image/on_overlay, off_overlay,
     // emissive_overlay
     internal object obj_machinery_vatgrower__update_overlays__on_overlay;

@@ -87,7 +87,7 @@ public partial class mob_living_basic_bot_secbot_ed209 : mob_living_basic_bot_se
         await base.emag_act(user, emag_card, __extra);
         icon_state = Dm.text("ed209[]", Dm.bitand(bot_mode_flags, BOT_MODE_ON));
         await set_weapon();
-        balloon_alert(user, "safeties disabled");
+        balloon_alert(user, I18n.T(Tx.safeties_disabled));
         audible_message(span_bolddanger(Dm.text("[] buzzes menacingly!", this)));
         return TRUE;
     }

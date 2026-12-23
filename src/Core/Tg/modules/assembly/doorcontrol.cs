@@ -39,7 +39,7 @@ public partial class obj_item_assembly_control : obj_item_assembly
         object dot = NONE;
         if (istype(held_item, type) && Dm.truthy(copyable))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Copy ID";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.copy_id);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

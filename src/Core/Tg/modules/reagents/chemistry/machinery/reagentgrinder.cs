@@ -68,7 +68,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         {
             if (!QDELETED(beaker) && !Dm.truthy(operating))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Remove beaker";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_beaker);
                 result = CONTEXTUAL_SCREENTIP_SET;
             }
             return result;
@@ -77,9 +77,9 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()) && !Dm.truthy(operating))
         {
             if (QDELETED(beaker))
-                context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_beaker);
             else
-                context[SCREENTIP_CONTEXT_LMB] = "Replace beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.replace_beaker);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -90,7 +90,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
@@ -100,9 +100,9 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         }
 
         if (istype(held_item, typeof(obj_item_storage_bag)))
-            context[SCREENTIP_CONTEXT_LMB] = "Transfer contents";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.transfer_contents);
         else
-            context[SCREENTIP_CONTEXT_LMB] = "Insert item";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_item);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -372,7 +372,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
     {
         if (Dm.truthy(operating))
         {
-            balloon_alert(user, "still operating!");
+            balloon_alert(user, I18n.T(Tx.still_operating));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -390,7 +390,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
     {
         if (Dm.truthy(operating))
         {
-            balloon_alert(user, "still operating!");
+            balloon_alert(user, I18n.T(Tx.still_operating));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -403,7 +403,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
     {
         if (Dm.truthy(operating))
         {
-            balloon_alert(user, "still operating!");
+            balloon_alert(user, I18n.T(Tx.still_operating));
             return ITEM_INTERACT_BLOCKING;
         }
 

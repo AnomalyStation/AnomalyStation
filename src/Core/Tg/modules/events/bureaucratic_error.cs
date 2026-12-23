@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_bureaucratic_error;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_round_event_bureaucratic_error : datum_round_event
     // tg: code/modules/events/bureaucratic_error.dm:12
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("A recent bureaucratic error in the Organic Resources Department may result in personnel shortages in some departments and redundant staffing in others.", "Paperwork Mishap Alert");
+        priority_announce(I18n.T(Tx.a_recent_bureaucratic_error_in_the_organ), I18n.T(Tx.paperwork_mishap_alert));
     }
 
     // tg: code/modules/events/bureaucratic_error.dm:15

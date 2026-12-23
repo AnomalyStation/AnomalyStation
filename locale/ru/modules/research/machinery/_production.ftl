@@ -39,3 +39,5 @@ drop-direction-reset = направление выброса сброшено
 this-fabricator-does-not-have-the-necess = У этого фабрикатора нет нужных ключей для расшифровки этого чертежа.
 # machine draft
 this-fabricator-does-not-have-the-necess-2 = У этого фабрикатора нет нужных систем манипуляции для этого чертежа.
+# machine draft
+reset-drop = Сбросить направление выдачи

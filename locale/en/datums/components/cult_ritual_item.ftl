@@ -23,3 +23,5 @@ the-veil-is-not-weak-enough-here-2 = The veil is not weak enough here.
 there-are-no-ritual-sites-on-this = There are no ritual sites on this station to scribe this rune!
 this-veil-is-not-weak-enough-here = This veil is not weak enough here - it can only be scribed in { $a1 }!
 this-rune-cannot-be-scribed-here-the = This rune cannot be scribed here - the ritual site must be reserved for the final summoning!
+figments-from-an-eldritch-god-are-being = Figments from an eldritch god are being summoned by { $a1 } into { $a2 } from an unknown dimension. Disrupt the ritual at all costs!
+higher-dimensional-affairs = { $a1 } Higher Dimensional Affairs

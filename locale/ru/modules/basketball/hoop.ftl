@@ -14,3 +14,5 @@ bounces-off-of-s-rim = { CAPITALIZE(CASE($a1, "nom")) } отскакивает �
 bounces-off-of-s-backboard = { CAPITALIZE(CASE($a1, "nom")) } отскакивает от щита { CASE($a2, "gen") }!
 # machine draft
 cant-score-own-hoop = нельзя забить в своё кольцо!
+# machine draft
+reset-score = Сбросить счёт

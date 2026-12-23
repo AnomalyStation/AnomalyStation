@@ -12,3 +12,7 @@ cant-rotate-in-that-direction = нельзя повернуть в этом на
 rotation-is-blocked = вращение заблокировано!
 # machine draft
 someone-is-on-it = этим уже кто-то занят!
+# machine draft
+rotate-left = Повернуть налево
+# machine draft
+rotate-right = Повернуть направо

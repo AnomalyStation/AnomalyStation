@@ -22,3 +22,5 @@ s-neck-has-already-been-already-cut = { $a1 }'s neck has already been already cu
 their-neck-has-already-been-already-cut = Their neck has already been already cut, you can't make the bleeding any worse!
 slits-s-throat = { $a1 } slits { $a2 }'s throat!
 slits-your-throat = { $a1 } slits your throat...
+combat-mode-butcher-limb = (Combat Mode) Butcher limb
+combat-mode-butcher = (Combat Mode) Butcher

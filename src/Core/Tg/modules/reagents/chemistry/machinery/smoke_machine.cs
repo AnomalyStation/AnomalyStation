@@ -50,7 +50,7 @@ public partial class obj_machinery_smoke_machine : obj_machinery
 
         if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Inject reagents";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.inject_reagents);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -66,7 +66,7 @@ public partial class obj_machinery_smoke_machine : obj_machinery
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

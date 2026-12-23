@@ -132,16 +132,18 @@ public static class Loc
     }
 
     /// <summary>
-    /// A say entry with its say-mode key as the server knows it: tg's keys are Latin letters after <c>:</c>, <c>.</c>
-    /// or <c>#</c> (<c>:e</c> for the engineering channel), and a player typing in the language's keyboard layout
-    /// presses the same key and gets another letter (<c>:у</c>).
+    /// A say entry with its say-mode key as the server knows it: tg's keys are Latin letters after <c>:</c> or <c>.</c>
+    /// (<c>:e</c> for the engineering channel), and a player typing in the language's keyboard layout presses the same
+    /// key and gets another letter (<c>:у</c>). A <c>#</c> before it whispers and is no key: what follows it is the
+    /// player's words, or a key and then the words.
     /// </summary>
     public static string SayKeys(string entry)
     {
         LocaleData lang = Current;
-        if (lang == null || entry == null || entry.Length < 2 || (entry[0] != ':' && entry[0] != '.' && entry[0] != '#')) return entry;
-        char key = lang.LatinKey(entry[1]);
-        return key == entry[1] ? entry : entry.Substring(0, 1) + key + entry.Substring(2);
+        int at = entry != null && entry.StartsWith('#') ? 1 : 0;
+        if (lang == null || entry == null || entry.Length < at + 2 || (entry[at] != ':' && entry[at] != '.')) return entry;
+        char key = lang.LatinKey(entry[at + 1]);
+        return key == entry[at + 1] ? entry : entry.Substring(0, at + 1) + key + entry.Substring(at + 2);
     }
 
     // The game's keys by the hash the server names them with, read once, when a language other than English is set.
@@ -228,6 +230,22 @@ public static class Loc
         return null;
     }
 
+    /// <summary>A word that code passes into sentences (a radio channel's name), in the language in use; the word itself when there is none.</summary>
+    public static string Word(string english) => WordOf(english) is var (group, name) ? Messages?.Render(group, name, null) ?? english : english;
+
+    /// <summary>
+    /// A text the game shows in capitals, among the keys whose id begins with <paramref name="ids"/> (<c>misc/jobs/</c>, <c>types/area</c>),
+    /// in the language in use and in capitals; the text itself when there is none.
+    /// </summary>
+    public static string Capitals(string english, string ids)
+    {
+        if (Messages is not { } messages || _words == null) return english;
+        foreach (TextKey key in _byText[english].Concat(_words.Where(word => string.Equals(word.Key, english, StringComparison.OrdinalIgnoreCase)).SelectMany(word => word)))
+            if (key.Id.StartsWith(ids, StringComparison.Ordinal) && Entry(key) is var (group, name) && messages.Has(group, name))
+                return messages.Render(group, name, null)?.ToUpperInvariant() ?? english;
+        return english;
+    }
+
     // A text found with no key, by its English. tg capitalizes names and the starts of sentences in code, so a text
     // with a capital that the entry's own English lacks is shown with a capital.
     private static string Whole(string english, Func<TextKey, bool> of = null)
@@ -292,6 +310,7 @@ public static class Loc
             switch (a.Kind)
             {
                 case Anomaly.Protocol.TextArgKind.Raw: args[i] = new LocaleArg(a.Text.Contains('<') ? tagged(a.Text) : a.Text) { Raw = true }; break;
+                case Anomaly.Protocol.TextArgKind.Verbatim: args[i] = new LocaleArg(a.Text) { Raw = true, Verbatim = true }; break;
                 case Anomaly.Protocol.TextArgKind.Number: args[i] = new LocaleArg(a.Text, a.Number); break;
                 case Anomaly.Protocol.TextArgKind.Name: args[i] = Name(messages, a); break;
                 case Anomaly.Protocol.TextArgKind.Nested:

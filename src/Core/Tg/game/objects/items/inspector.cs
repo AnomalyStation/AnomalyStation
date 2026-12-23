@@ -147,19 +147,19 @@ public partial class obj_item_inspector : obj_item
         float update_context = FALSE;
         if (Dm.truthy(cell_cover_open) && Dm.truthy(cell))
         {
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = "Remove cell";
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.remove_cell);
             update_context = TRUE;
         }
 
         if (Dm.truthy(cell_cover_open) && !Dm.truthy(cell) && held_item is obj_item_stock_parts_power_store_cell)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install cell";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_cell);
             update_context = TRUE;
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] battery panel", Dm.truthy(cell_cover_open) ? "close" : "open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.battery_panel, Dm.truthy(cell_cover_open) ? "close" : "open");
             update_context = TRUE;
         }
 
@@ -175,7 +175,7 @@ public partial class obj_item_inspector : obj_item
             return NONE;
         if (isitem(target))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Contraband Scan";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.contraband_scan);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;

@@ -97,12 +97,12 @@ obj-machinery-computer-atmos_control = консоль мониторинга а�
     .pre = консоли мониторинга атмосферы
     .gender = female
 # machine draft
-obj-machinery-computer-atmos_control-air_tank = Управление подачей смешанного воздуха
-    .gen = Управления подачей смешанного воздуха
-    .dat = Управлению подачей смешанного воздуха
-    .acc = Управление подачей смешанного воздуха
-    .ins = Управлением подачей смешанного воздуха
-    .pre = Управлении подачей смешанного воздуха
+obj-machinery-computer-atmos_control-air_tank = управление подачей смешанного воздуха
+    .gen = управления подачей смешанного воздуха
+    .dat = управлению подачей смешанного воздуха
+    .acc = управление подачей смешанного воздуха
+    .ins = управлением подачей смешанного воздуха
+    .pre = управлении подачей смешанного воздуха
     .gender = neuter
 # machine draft
 obj-machinery-computer-atmos_control-antinoblium_tank = Управление подачей антинобелия
@@ -217,12 +217,12 @@ obj-machinery-computer-atmos_control-nitrous_tank = Управление под�
     .pre = Управлении подачей закиси азота
     .gender = neuter
 # machine draft
-obj-machinery-computer-atmos_control-nocontrol-incinerator = Монитор камеры сжигания
-    .gen = Монитора камеры сжигания
-    .dat = Монитору камеры сжигания
-    .acc = Монитор камеры сжигания
-    .ins = Монитором камеры сжигания
-    .pre = Мониторе камеры сжигания
+obj-machinery-computer-atmos_control-nocontrol-incinerator = монитор камеры сжигания
+    .gen = монитора камеры сжигания
+    .dat = монитору камеры сжигания
+    .acc = монитор камеры сжигания
+    .ins = монитором камеры сжигания
+    .pre = мониторе камеры сжигания
     .gender = male
 # machine draft
 obj-machinery-computer-atmos_control-nocontrol-master = мониторинг станционной атмосферы
@@ -233,12 +233,12 @@ obj-machinery-computer-atmos_control-nocontrol-master = мониторинг с�
     .pre = мониторинге станционной атмосферы
     .gender = male
 # machine draft
-obj-machinery-computer-atmos_control-ordnancemix = Управление камерой ордонанса
-    .gen = Управления камерой ордонанса
-    .dat = Управлению камерой ордонанса
-    .acc = Управление камерой ордонанса
-    .ins = Управлением камерой ордонанса
-    .pre = Управлении камерой ордонанса
+obj-machinery-computer-atmos_control-ordnancemix = управление камерой ордонанса
+    .gen = управления камерой ордонанса
+    .dat = управлению камерой ордонанса
+    .acc = управление камерой ордонанса
+    .ins = управлением камерой ордонанса
+    .pre = управлении камерой ордонанса
     .gender = neuter
 # machine draft
 obj-machinery-computer-atmos_control-oxygen_tank = Управление подачей кислорода
@@ -321,12 +321,12 @@ obj-machinery-computer-camera_advanced-abductor = Консоль наблюде�
     .pre = Консоли наблюдения за людьми
     .gender = female
 # machine draft
-obj-machinery-computer-camera_advanced-base_construction = Обычная консоль строительства базы
-    .gen = Обычной консоли строительства базы
-    .dat = Обычной консоли строительства базы
-    .acc = Обычную консоль строительства базы
-    .ins = Обычной консолью строительства базы
-    .pre = Обычной консоли строительства базы
+obj-machinery-computer-camera_advanced-base_construction = обычная консоль строительства базы
+    .gen = обычной консоли строительства базы
+    .dat = обычной консоли строительства базы
+    .acc = обычную консоль строительства базы
+    .ins = обычной консолью строительства базы
+    .pre = обычной консоли строительства базы
     .gender = female
 # machine draft
 obj-machinery-computer-camera_advanced-base_construction-aux = консоль строительства вспомогательной базы
@@ -337,12 +337,12 @@ obj-machinery-computer-camera_advanced-base_construction-aux = консоль с
     .pre = консоли строительства вспомогательной базы
     .gender = female
 # machine draft
-obj-machinery-computer-camera_advanced-base_construction-centcom = Консоль строительства базы ЦентКома
-    .gen = Консоли строительства базы ЦентКома
-    .dat = Консоли строительства базы ЦентКома
-    .acc = Консоль строительства базы ЦентКома
-    .ins = Консолью строительства базы ЦентКома
-    .pre = Консоли строительства базы ЦентКома
+obj-machinery-computer-camera_advanced-base_construction-centcom = консоль строительства базы ЦентКома
+    .gen = консоли строительства базы ЦентКома
+    .dat = консоли строительства базы ЦентКома
+    .acc = консоль строительства базы ЦентКома
+    .ins = консолью строительства базы ЦентКома
+    .pre = консоли строительства базы ЦентКома
     .gender = female
 # machine draft
 obj-machinery-computer-camera_advanced-shuttle_docker = навигационный компьютер
@@ -425,12 +425,12 @@ obj-machinery-computer-camera_advanced-shuttle_docker-syndicate-fighter = нав
     .pre = навигационном компьютере истребителя Синдиката
     .gender = male
 # machine draft
-obj-machinery-computer-camera_advanced-shuttle_docker-syndicate-hunter = Навигационный компьютер шаттла
-    .gen = Навигационного компьютера шаттла
-    .dat = Навигационному компьютеру шаттла
-    .acc = Навигационный компьютер шаттла
-    .ins = Навигационным компьютером шаттла
-    .pre = Навигационном компьютере шаттла
+obj-machinery-computer-camera_advanced-shuttle_docker-syndicate-hunter = навигационный компьютер шаттла
+    .gen = навигационного компьютера шаттла
+    .dat = навигационному компьютеру шаттла
+    .acc = навигационный компьютер шаттла
+    .ins = навигационным компьютером шаттла
+    .pre = навигационном компьютере шаттла
     .gender = male
 # BandaStation: code/modules/antagonists/fugitive/hunters/hunter_gear.dm
 obj-machinery-computer-camera_advanced-shuttle_docker-syndicate-hunter--desc = Используется для определения точного транзитного местоположения, в который следует отправиться.
@@ -533,12 +533,12 @@ obj-machinery-computer-exoscanner_control = консоль управления 
     .pre = консоли управления массивом сканеров
     .gender = female
 # machine draft
-obj-machinery-computer-experimental_cloner = Консоль управления экспериментальным клонером
-    .gen = Консоли управления экспериментальным клонером
-    .dat = Консоли управления экспериментальным клонером
-    .acc = Консоль управления экспериментальным клонером
-    .ins = Консолью управления экспериментальным клонером
-    .pre = Консоли управления экспериментальным клонером
+obj-machinery-computer-experimental_cloner = консоль управления экспериментальным клонером
+    .gen = консоли управления экспериментальным клонером
+    .dat = консоли управления экспериментальным клонером
+    .acc = консоль управления экспериментальным клонером
+    .ins = консолью управления экспериментальным клонером
+    .pre = консоли управления экспериментальным клонером
     .gender = female
 # machine draft
 obj-machinery-computer-gateway_control = Управление шлюзом врат
@@ -573,12 +573,12 @@ obj-machinery-computer-libraryconsole = консоль посетителей б
     .pre = консоли посетителей библиотеки
     .gender = female
 # machine draft
-obj-machinery-computer-libraryconsole-bookmanagement = Консоль управления библиотечным каталогом
-    .gen = Консоли управления библиотечным каталогом
-    .dat = Консоли управления библиотечным каталогом
-    .acc = Консоль управления библиотечным каталогом
-    .ins = Консолью управления библиотечным каталогом
-    .pre = Консоли управления библиотечным каталогом
+obj-machinery-computer-libraryconsole-bookmanagement = консоль управления библиотечным каталогом
+    .gen = консоли управления библиотечным каталогом
+    .dat = консоли управления библиотечным каталогом
+    .acc = консоль управления библиотечным каталогом
+    .ins = консолью управления библиотечным каталогом
+    .pre = консоли управления библиотечным каталогом
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/mech_bay_power_control_console.toml
 obj-machinery-computer-mech_bay_power_console = консоль управления зарядным портом мехов
@@ -671,12 +671,12 @@ obj-machinery-computer-order_console-bitrunning = консоль заказа р
 # BandaStation: code/modules/bitrunning/objects/vendor.dm
 obj-machinery-computer-order_console-bitrunning--desc = НексаКэш(ТМ)! Сомнительно аутентичное снаряжение для цифрового сорвиголовы.
 # machine draft
-obj-machinery-computer-order_console-cook = Консоль заказов продукции
-    .gen = Консоли заказов продукции
-    .dat = Консоли заказов продукции
-    .acc = Консоль заказов продукции
-    .ins = Консолью заказов продукции
-    .pre = Консоли заказов продукции
+obj-machinery-computer-order_console-cook = консоль заказов продукции
+    .gen = консоли заказов продукции
+    .dat = консоли заказов продукции
+    .acc = консоль заказов продукции
+    .ins = консолью заказов продукции
+    .pre = консоли заказов продукции
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/mining_equipment_order_console.toml
 obj-machinery-computer-order_console-mining = консоль заказов шахтёрского оборудования
@@ -1018,12 +1018,12 @@ obj-machinery-computer-security-telescreen-monastery = монитор монас
     .pre = мониторе монастыря
     .gender = male
 # machine draft
-obj-machinery-computer-security-telescreen-moon_outpost-research = Исследовательский монитор
-    .gen = Исследовательского монитора
-    .dat = Исследовательскому монитору
-    .acc = Исследовательский монитор
-    .ins = Исследовательским монитором
-    .pre = Исследовательском мониторе
+obj-machinery-computer-security-telescreen-moon_outpost-research = исследовательский монитор
+    .gen = исследовательского монитора
+    .dat = исследовательскому монитору
+    .acc = исследовательский монитор
+    .ins = исследовательским монитором
+    .pre = исследовательском мониторе
     .gender = male
 # machine draft
 obj-machinery-computer-security-telescreen-moon_outpost-xenobio = монитор ксенобиологии
@@ -1098,12 +1098,12 @@ obj-machinery-computer-security-telescreen-turbine = монитор турбин
     .pre = мониторе турбины
     .gender = male
 # machine draft
-obj-machinery-computer-security-telescreen-underground_outpost-research = Исследовательский монитор
-    .gen = Исследовательского монитора
-    .dat = Исследовательскому монитору
-    .acc = Исследовательский монитор
-    .ins = Исследовательским монитором
-    .pre = Исследовательском мониторе
+obj-machinery-computer-security-telescreen-underground_outpost-research = исследовательский монитор
+    .gen = исследовательского монитора
+    .dat = исследовательскому монитору
+    .acc = исследовательский монитор
+    .ins = исследовательским монитором
+    .pre = исследовательском мониторе
     .gender = male
 # machine draft
 obj-machinery-computer-security-telescreen-vault = монитор хранилища
@@ -1186,12 +1186,12 @@ obj-machinery-computer-shuttle-cyborg_mothership-bridge = Мостиковая �
     .pre = Мостиковой консоли #101011
     .gender = female
 # machine draft
-obj-machinery-computer-shuttle-ferry = Консоль транспортного парома
-    .gen = Консоли транспортного парома
-    .dat = Консоли транспортного парома
-    .acc = Консоль транспортного парома
-    .ins = Консолью транспортного парома
-    .pre = Консоли транспортного парома
+obj-machinery-computer-shuttle-ferry = консоль транспортного парома
+    .gen = консоли транспортного парома
+    .dat = консоли транспортного парома
+    .acc = консоль транспортного парома
+    .ins = консолью транспортного парома
+    .pre = консоли транспортного парома
     .gender = female
 # machine draft
 obj-machinery-computer-shuttle-ferry-request = консоль парома
@@ -1218,12 +1218,12 @@ obj-machinery-computer-shuttle-labor = консоль шаттла трудов�
     .pre = консоли шаттла трудового лагеря
     .gender = female
 # machine draft
-obj-machinery-computer-shuttle-labor-one_way = Консоль шаттла заключённых
-    .gen = Консоли шаттла заключённых
-    .dat = Консоли шаттла заключённых
-    .acc = Консоль шаттла заключённых
-    .ins = Консолью шаттла заключённых
-    .pre = Консоли шаттла заключённых
+obj-machinery-computer-shuttle-labor-one_way = консоль шаттла заключённых
+    .gen = консоли шаттла заключённых
+    .dat = консоли шаттла заключённых
+    .acc = консоль шаттла заключённых
+    .ins = консолью шаттла заключённых
+    .pre = консоли шаттла заключённых
     .gender = female
 # machine draft
 obj-machinery-computer-shuttle-mining = консоль шахтёрского шаттла
@@ -1492,12 +1492,12 @@ obj-machinery-computer-terminal-sulaco-overwatch-main = главная конс�
     .pre = главной консоли наблюдения
     .gender = female
 # machine draft
-obj-machinery-computer-tram_controls = Управление трамваем
-    .gen = Управления трамваем
-    .dat = Управлению трамваем
-    .acc = Управление трамваем
-    .ins = Управлением трамваем
-    .pre = Управлении трамваем
+obj-machinery-computer-tram_controls = управление трамваем
+    .gen = управления трамваем
+    .dat = управлению трамваем
+    .acc = управление трамваем
+    .ins = управлением трамваем
+    .pre = управлении трамваем
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/gas_turbine_control_computer.toml
 obj-machinery-computer-turbine_computer = компьютер управления газовой турбиной

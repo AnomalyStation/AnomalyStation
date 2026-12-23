@@ -117,3 +117,7 @@ unknown-ai = неизвестный ИИ
     .ins = неизвестным ИИ
     .pre = неизвестном ИИ
     .gender = male
+# machine draft
+relayed-speech = Переданная речь:
+# machine draft
+text = ({ WORD($a1) })

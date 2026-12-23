@@ -23,3 +23,11 @@ restaurant-portal = ресторанный портал
 a-robot-only-gate-into-the-wonders = Врата только для роботов, ведущие к чудесам кухни Space Station!
 # machine draft
 used-to-indicate-a-place-to-sit = Отмечает место, где может сидеть робот-турист. Мне стоит быть осторожнее.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+secure = Закрепить
+# machine draft
+unsecure = Открепить
+# machine draft
+change-venue = Сменить заведение

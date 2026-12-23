@@ -745,12 +745,12 @@ obj-item-storage-box-kronkdealer = коробка
     .pre = коробке
     .gender = female
 # machine draft
-obj-item-storage-box-large_dart = Коробка XL-дротиков для дробовика
-    .gen = Коробки XL-дротиков для дробовика
-    .dat = Коробке XL-дротиков для дробовика
-    .acc = Коробку XL-дротиков для дробовика
-    .ins = Коробкой XL-дротиков для дробовика
-    .pre = Коробке XL-дротиков для дробовика
+obj-item-storage-box-large_dart = коробка XL-дротиков для дробовика
+    .gen = коробки XL-дротиков для дробовика
+    .dat = коробке XL-дротиков для дробовика
+    .acc = коробку XL-дротиков для дробовика
+    .ins = коробкой XL-дротиков для дробовика
+    .pre = коробке XL-дротиков для дробовика
     .gender = female
 # machine draft
 obj-item-storage-box-lasertagpins = коробка бойков для лазертага
@@ -954,12 +954,12 @@ obj-item-storage-box-opiumdealer = коробка
     .pre = коробке
     .gender = female
 # machine draft
-obj-item-storage-box-papersack = Бумажный мешок
-    .gen = Бумажного мешка
-    .dat = Бумажному мешку
-    .acc = Бумажный мешок
-    .ins = Бумажным мешком
-    .pre = Бумажном мешке
+obj-item-storage-box-papersack = бумажный мешок
+    .gen = бумажного мешка
+    .dat = бумажному мешку
+    .acc = бумажный мешок
+    .ins = бумажным мешком
+    .pre = бумажном мешке
     .gender = male
 # machine draft
 obj-item-storage-box-party_poppers = коробка хлопушек
@@ -1347,12 +1347,12 @@ obj-item-storage-box-syndie_kit-battle_royale = набор трансляции 
     .pre = наборе трансляции «Королевская схватка»
     .gender = male
 # machine draft
-obj-item-storage-box-syndie_kit-bee_grenades = Коробка гранат «Баззкилл»
-    .gen = Коробки гранат «Баззкилл»
-    .dat = Коробке гранат «Баззкилл»
-    .acc = Коробку гранат «Баззкилл»
-    .ins = Коробкой гранат «Баззкилл»
-    .pre = Коробке гранат «Баззкилл»
+obj-item-storage-box-syndie_kit-bee_grenades = коробка гранат «Баззкилл»
+    .gen = коробки гранат «Баззкилл»
+    .dat = коробке гранат «Баззкилл»
+    .acc = коробку гранат «Баззкилл»
+    .ins = коробкой гранат «Баззкилл»
+    .pre = коробке гранат «Баззкилл»
     .gender = female
 # machine draft
 obj-item-storage-box-syndie_kit-bioterror = коробка биотеррористических шприцев
@@ -1419,12 +1419,12 @@ obj-item-storage-box-syndie_kit-emp = набор ЭМИ
     .pre = наборе ЭМИ
     .gender = male
 # machine draft
-obj-item-storage-box-syndie_kit-forensics_spoofer = Набор подделки криминалистических улик
-    .gen = Набора подделки криминалистических улик
-    .dat = Набору подделки криминалистических улик
-    .acc = Набор подделки криминалистических улик
-    .ins = Набором подделки криминалистических улик
-    .pre = Наборе подделки криминалистических улик
+obj-item-storage-box-syndie_kit-forensics_spoofer = набор подделки криминалистических улик
+    .gen = набора подделки криминалистических улик
+    .dat = набору подделки криминалистических улик
+    .acc = набор подделки криминалистических улик
+    .ins = набором подделки криминалистических улик
+    .pre = наборе подделки криминалистических улик
     .gender = male
 # machine draft
 obj-item-storage-box-syndie_kit-imp_deathrattle = коробка имплантов предсмертного хрипа
@@ -1507,20 +1507,20 @@ obj-item-storage-box-syndie_kit-imp_uplink = коробка имплантов �
     .pre = коробке имплантов аплинка
     .gender = female
 # machine draft
-obj-item-storage-box-syndie_kit-induction_kit = Набор вербовки Синдиката
-    .gen = Набора вербовки Синдиката
-    .dat = Набору вербовки Синдиката
-    .acc = Набор вербовки Синдиката
-    .ins = Набором вербовки Синдиката
-    .pre = Наборе вербовки Синдиката
+obj-item-storage-box-syndie_kit-induction_kit = набор вербовки Синдиката
+    .gen = набора вербовки Синдиката
+    .dat = набору вербовки Синдиката
+    .acc = набор вербовки Синдиката
+    .ins = набором вербовки Синдиката
+    .pre = наборе вербовки Синдиката
     .gender = male
 # machine draft
-obj-item-storage-box-syndie_kit-induction_kit-clown = Цирковой набор вербовки Синдиката
-    .gen = Циркового набора вербовки Синдиката
-    .dat = Цирковому набору вербовки Синдиката
-    .acc = Цирковой набор вербовки Синдиката
-    .ins = Цирковым набором вербовки Синдиката
-    .pre = Цирковом наборе вербовки Синдиката
+obj-item-storage-box-syndie_kit-induction_kit-clown = цирковой набор вербовки Синдиката
+    .gen = циркового набора вербовки Синдиката
+    .dat = цирковому набору вербовки Синдиката
+    .acc = цирковой набор вербовки Синдиката
+    .ins = цирковым набором вербовки Синдиката
+    .pre = цирковом наборе вербовки Синдиката
     .gender = male
 # machine draft
 obj-item-storage-box-syndie_kit-mail_counterfeit = набор подделки почты
@@ -1547,12 +1547,12 @@ obj-item-storage-box-syndie_kit-origami_bundle = набор для оригам�
     .pre = наборе для оригами
     .gender = male
 # machine draft
-obj-item-storage-box-syndie_kit-pinata = Набор «Пиньята» оружейного класса
-    .gen = Набора «Пиньята» оружейного класса
-    .dat = Набору «Пиньята» оружейного класса
-    .acc = Набор «Пиньята» оружейного класса
-    .ins = Набором «Пиньята» оружейного класса
-    .pre = Наборе «Пиньята» оружейного класса
+obj-item-storage-box-syndie_kit-pinata = набор «Пиньята» оружейного класса
+    .gen = набора «Пиньята» оружейного класса
+    .dat = набору «Пиньята» оружейного класса
+    .acc = набор «Пиньята» оружейного класса
+    .ins = набором «Пиньята» оружейного класса
+    .pre = наборе «Пиньята» оружейного класса
     .gender = male
 # machine draft
 obj-item-storage-box-syndie_kit-poster_box = набор плакатов Синдиката

@@ -471,12 +471,12 @@ public partial class obj_item_modular_computer : obj_item
         object forced = Dm.arg(__extra, 0);
         if (!Dm.truthy(enabled) && !Dm.truthy(forced))
         {
-            balloon_alert(user, "turn it on first!");
+            balloon_alert(user, I18n.T(Tx.turn_it_on_first));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, "already emagged!");
+            balloon_alert(user, I18n.T(Tx.already_emagged));
             if (emag_card != null)
                 to_chat(user, span_notice(I18n.T(Tx.you_swipe_with_a_console_window_fills, this, emag_card)));
             return FALSE;
@@ -489,7 +489,7 @@ public partial class obj_item_modular_computer : obj_item
         device_theme = PDA_THEME_SYNDICATE;
         if (user != null)
         {
-            balloon_alert(user, "syndieOS loaded");
+            balloon_alert(user, I18n.T(Tx.syndieos_loaded));
             if (emag_card != null)
                 to_chat(user, span_notice(I18n.T(Tx.you_swipe_with_a_console_window_momentar, this, emag_card)));
         }
@@ -557,42 +557,42 @@ public partial class obj_item_modular_computer : obj_item
 
         if (held_item is obj_item_card_id) // isidcard
         {
-            context[SCREENTIP_CONTEXT_LMB] = stored_id != null ? "Swap ID" : "Insert ID";
+            context[SCREENTIP_CONTEXT_LMB] = stored_id != null ? I18n.T(Tx.swap_id) : I18n.T(Tx.insert_id);
             if (HAS_TRAIT(this, TRAIT_MODPC_TWO_ID_SLOTS))
-                context[SCREENTIP_CONTEXT_RMB] = alt_stored_id != null ? "Swap Secondary ID" : "Insert Secondary ID";
+                context[SCREENTIP_CONTEXT_RMB] = alt_stored_id != null ? I18n.T(Tx.swap_secondary_id) : I18n.T(Tx.insert_secondary_id);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER) && cell != null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Remove Cell";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_cell);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (alt_stored_id != null)
         {
-            context[SCREENTIP_CONTEXT_ALT_RMB] = "Remove Secondary ID";
+            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.remove_secondary_id);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (stored_id != null) // ID get removed first before pAIs
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Remove ID";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_id);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (inserted_pai != null)
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Remove pAI";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_pai);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (inserted_disk is obj_item)
         {
-            context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = "Remove Disk";
+            context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = I18n.T(Tx.remove_disk);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         return Dm.truthy(dot) ? dot : NONE;

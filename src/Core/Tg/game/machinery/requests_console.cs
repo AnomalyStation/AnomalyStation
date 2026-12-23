@@ -287,7 +287,7 @@ public partial class obj_machinery_requests_console : obj_machinery
                 if (usr is mob_living L)
                     message = (L.treat_message(message) as DmList)?["message"];
 
-                minor_announce(message, Dm.text("[] Announcement:", department), html_encode: FALSE, sound_override: Dm.resource("sound/announcer/announcement/announce_dig.ogg"));
+                minor_announce(I18n.Verbatim(Dm.str(message)), I18n.T(Tx.announcement, department), html_encode: FALSE, sound_override: Dm.resource("sound/announcer/announcement/announce_dig.ogg"));
                 GLOB.news_network.submit_article(message, department, NEWSCASTER_STATION_ANNOUNCEMENTS, null);
                 usr.log_talk(message, LOG_SAY, tag: Dm.text("station announcement from []", this));
                 message_admins(Dm.text("[] has made a station announcement from [] at [].", ADMIN_LOOKUPFLW(usr), this, AREACOORD(usr)));

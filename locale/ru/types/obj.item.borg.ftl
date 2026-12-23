@@ -39,12 +39,12 @@ obj-item-borg-apparatus-beaker-service = накопительное устрой
     .pre = накопительном устройстве для напитков
     .gender = neuter
 # machine draft
-obj-item-borg-apparatus-engineering = Инженерный аппарат
-    .gen = Инженерного аппарата
-    .dat = Инженерному аппарату
-    .acc = Инженерный аппарат
-    .ins = Инженерным аппаратом
-    .pre = Инженерном аппарате
+obj-item-borg-apparatus-engineering = инженерный аппарат
+    .gen = инженерного аппарата
+    .dat = инженерному аппарату
+    .acc = инженерный аппарат
+    .ins = инженерным аппаратом
+    .pre = инженерном аппарате
     .gender = male
 # machine draft
 obj-item-borg-apparatus-organ_storage = мешок для органов
@@ -55,12 +55,12 @@ obj-item-borg-apparatus-organ_storage = мешок для органов
     .pre = мешке для органов
     .gender = male
 # machine draft
-obj-item-borg-apparatus-service = Сервисный аппарат
-    .gen = Сервисного аппарата
-    .dat = Сервисному аппарату
-    .acc = Сервисный аппарат
-    .ins = Сервисным аппаратом
-    .pre = Сервисном аппарате
+obj-item-borg-apparatus-service = сервисный аппарат
+    .gen = сервисного аппарата
+    .dat = сервисному аппарату
+    .acc = сервисный аппарат
+    .ins = сервисным аппаратом
+    .pre = сервисном аппарате
     .gender = male
 # machine draft
 obj-item-borg-apparatus-sheet_manipulator = манипулятор материалов
@@ -207,12 +207,12 @@ obj-item-borg-upgrade-broomer = экспериментальная швабра-
     .pre = экспериментальной швабре-толкалке
     .gender = female
 # machine draft
-obj-item-borg-upgrade-bs_syringe = Продвинутый шприц
-    .gen = Продвинутого шприца
-    .dat = Продвинутому шприцу
-    .acc = Продвинутый шприц
-    .ins = Продвинутым шприцем
-    .pre = Продвинутом шприце
+obj-item-borg-upgrade-bs_syringe = продвинутый шприц
+    .gen = продвинутого шприца
+    .dat = продвинутому шприцу
+    .acc = продвинутый шприц
+    .ins = продвинутым шприцем
+    .pre = продвинутом шприце
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/Service_Cyborg_Condiment_Synthesiser.toml
 obj-item-borg-upgrade-condiment_synthesizer = синтезатор приправ сервисного киборга

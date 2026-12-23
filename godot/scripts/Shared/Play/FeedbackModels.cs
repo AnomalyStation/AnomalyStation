@@ -89,7 +89,8 @@ public static class ProgressBars
     {
         string name = bar.HolderName?.Trim();
         if (string.IsNullOrEmpty(name) || (ownEntity != 0 && bar.Holder == ownEntity))
-            return Tx.action.Text;
+            return Loc.T(Tx.action);
+        name = Loc.T(name);
         return char.ToUpperInvariant(name[0]) + name.Substring(1);
     }
 

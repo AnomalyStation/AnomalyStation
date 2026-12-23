@@ -4,3 +4,4 @@ resetting-panel = resetting panel...
 interrupted = interrupted!
 panel-reset = panel reset
 access-denied = access denied!
+reset-panel = Reset Panel

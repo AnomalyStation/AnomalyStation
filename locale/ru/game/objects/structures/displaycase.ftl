@@ -117,3 +117,11 @@ is-for-sale-for = { CAPITALIZE(CASE($a1, "nom")) } продаётся за { $a2
 is-sparking-and-the-hover-field-generato = { CAPITALIZE(CASE($a1, "nom")) } искрит, и генератор поля парения, похоже, перегружен. Используйте мультитул, чтобы починить его.
 # machine draft
 can-be-finalized-using-or-turned-into = { CAPITALIZE(CASE($a1, "acc")) } можно доделать, добавив { $a2 }, или превратить в торговый лоток, добавив { $a3 }.
+# machine draft
+add-electronics = Добавить электронику
+# machine draft
+deconstruct = Разобрать
+# machine draft
+construct-vend-a-tray = Собрать торговый лоток
+# machine draft
+finalize-display-case = Завершить сборку витрины

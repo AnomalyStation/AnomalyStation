@@ -118,7 +118,7 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
             return dot;
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

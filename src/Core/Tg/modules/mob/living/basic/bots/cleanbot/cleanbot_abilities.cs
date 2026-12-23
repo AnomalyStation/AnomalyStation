@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_cleanbot_cleanbot_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_action_cooldown_mob_cooldown_bot : datum_action_coold
         if (Dm.truthy(Dm.bitand(bot_owner.bot_mode_flags, BOT_MODE_ON)))
             return TRUE;
         if (Dm.truthy(feedback))
-            bot_owner.balloon_alert(bot_owner, "power off!");
+            bot_owner.balloon_alert(bot_owner, I18n.T(Tx.power_off));
         return FALSE;
     }
 }

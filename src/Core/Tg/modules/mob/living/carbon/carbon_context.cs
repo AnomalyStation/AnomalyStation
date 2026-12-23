@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_carbon_context;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class mob_living_carbon : mob_living
 
         if (held_item != null)
         {
-            context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = "Offer item";
+            context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = I18n.T(Tx.offer_item);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -29,34 +30,34 @@ public partial class mob_living_carbon : mob_living
         mob_living_carbon_human human_user = (mob_living_carbon_human)user;
 
         if (Dm.truthy(human_user.combat_mode))
-            context[SCREENTIP_CONTEXT_LMB] = "Attack";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attack);
         else if (human_user == this)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Check injuries";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.check_injuries);
 
             if (Dm.truthy((get_bodypart(human_user.zone_selected) as obj_item_bodypart)?.cached_bleed_rate))
-                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Grab limb";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.grab_limb);
         }
 
         if (human_user != this)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Shove";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.shove);
 
             if (!Dm.truthy(human_user.combat_mode))
             {
                 if (Dm.eq(body_position, STANDING_UP))
                 {
                     if (Dm.eq(check_zone(user.zone_selected), BODY_ZONE_HEAD) && Dm.truthy(get_bodypart(BODY_ZONE_HEAD)))
-                        context[SCREENTIP_CONTEXT_LMB] = "Headpat";
+                        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.headpat);
                     else if (user.zone_selected == BODY_ZONE_PRECISE_GROIN && get_organ_by_type(typeof(obj_item_organ_tail)) != null)
-                        context[SCREENTIP_CONTEXT_LMB] = "Pull tail";
+                        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pull_tail);
                     else
-                        context[SCREENTIP_CONTEXT_LMB] = "Hug";
+                        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.hug);
                 }
                 else if (health >= 0 && !HAS_TRAIT(this, TRAIT_FAKEDEATH))
-                    context[SCREENTIP_CONTEXT_LMB] = "Shake";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.shake);
                 else
-                    context[SCREENTIP_CONTEXT_LMB] = "CPR";
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cpr);
             }
         }
 

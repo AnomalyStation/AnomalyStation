@@ -57,9 +57,9 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
     // tg: code/modules/hydroponics/hydroponics.dm:78 (Initialize's var/static/list/hovering_item_typechecks)
     private static DmList hovering_item_typechecks => TgState.Current.obj_machinery_hydroponics__hovering_item_typechecks ??= Dm.list(
-        Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Scan tray stats"))),
-        Dm.kv(typeof(obj_item_cultivator), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Remove weeds"))),
-        Dm.kv(typeof(obj_item_shovel), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Clear tray"))));
+        Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.scan_tray_stats)))),
+        Dm.kv(typeof(obj_item_cultivator), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.remove_weeds)))),
+        Dm.kv(typeof(obj_item_shovel), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.clear_tray)))));
 
     // tg: code/modules/hydroponics/hydroponics.dm:94
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
@@ -71,7 +71,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         {
             if (istype(held_item, typeof(obj_item_seeds)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Plant seed";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.plant_seed);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             return NONE;
@@ -87,13 +87,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
             if (HAS_SILICON_ACCESS(user))
                 return NONE;
 
-            context[SCREENTIP_CONTEXT_RMB] = "Empty nutrients";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.empty_nutrients);
 
             object sw = plant_status;
             if (Dm.eq(sw, HYDROTRAY_PLANT_DEAD))
-                context[SCREENTIP_CONTEXT_LMB] = "Remove dead plant";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_dead_plant);
             else if (Dm.eq(sw, HYDROTRAY_PLANT_HARVESTABLE))
-                context[SCREENTIP_CONTEXT_LMB] = "Harvest plant";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.harvest_plant);
 
             return CONTEXTUAL_SCREENTIP_SET;
         }
@@ -103,13 +103,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
         {
             if (istype(held_item, typeof(obj_item_secateurs)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Graft plant";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.graft_plant);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
 
             if (istype(held_item, typeof(obj_item_storage_bag_plants)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Harvest plant";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.harvest_plant);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -117,7 +117,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         // If the plant's in good health, we can shear it.
         if (istype(held_item, typeof(obj_item_geneshears)) && Dm.num(plant_health) > GENE_SHEAR_MIN_HEALTH)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Remove plant gene";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_plant_gene);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -127,7 +127,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             obj_item_gun_energy_floragun flower_gun = (obj_item_gun_energy_floragun)held_item;
             if (flower_gun.cell.charge >= flower_gun.cell.maxcharge)
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Lock mutation";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.lock_mutation);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -135,7 +135,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         // Edibles can be composted (most of the times).
         if (IS_EDIBLE(held_item) && HAS_TRAIT(held_item, TRAIT_UNCOMPOSTABLE))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Compost";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.compost);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -1631,7 +1631,7 @@ public partial class obj_machinery_hydroponics_constructable : obj_machinery_hyd
     {
         // Constructible trays will always show that you can activate auto-grow with ctrl+click
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = "Activate auto-grow";
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.activate_auto_grow);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_healing_touch;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,7 +91,7 @@ public partial class datum_component_healing_touch : datum_component
 
         if (Dm.truthy(DOING_INTERACTION(healer, interaction_key)))
         {
-            healer.balloon_alert(healer, "busy!");
+            healer.balloon_alert(healer, I18n.T(Tx.busy));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -98,7 +99,7 @@ public partial class datum_component_healing_touch : datum_component
         {
             if (target == healer)
             {
-                healer.balloon_alert(healer, "can't heal yourself!");
+                healer.balloon_alert(healer, I18n.T(Tx.cant_heal_yourself));
                 return COMPONENT_CANCEL_ATTACK_CHAIN;
             }
         }
@@ -106,26 +107,26 @@ public partial class datum_component_healing_touch : datum_component
         {
             if (target != healer)
             {
-                healer.balloon_alert(healer, "can only heal yourself!");
+                healer.balloon_alert(healer, I18n.T(Tx.can_only_heal_yourself));
                 return COMPONENT_CANCEL_ATTACK_CHAIN;
             }
         }
 
         if (Dm.num(living_target.health) >= Dm.num(living_target.maxHealth))
         {
-            target.balloon_alert(healer, "not hurt!");
+            target.balloon_alert(healer, I18n.T(Tx.not_hurt));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
         if (!Dm.truthy(has_healable_damage(living_target)))
         {
-            target.balloon_alert(healer, "can't heal that!");
+            target.balloon_alert(healer, I18n.T(Tx.cant_heal_that));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
         if (living_target.stat == DEAD)
         {
-            target.balloon_alert(healer, "they're dead!");
+            target.balloon_alert(healer, I18n.T(Tx.theyre_dead));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
@@ -168,7 +169,7 @@ public partial class datum_component_healing_touch : datum_component
 
         if (Dm.truthy(heal_time) && !Dm.truthy(await do_after(healer, Dm.num(heal_time), target, interaction_key: interaction_key)))
         {
-            healer.balloon_alert(healer, "interrupted!");
+            healer.balloon_alert(healer, I18n.T(Tx.interrupted));
             return;
         }
 

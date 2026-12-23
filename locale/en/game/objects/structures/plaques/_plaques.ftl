@@ -21,3 +21,6 @@ engraves = { $a1 } engraves { $a2 }.
 you-engrave = You engrave { $a1 }.
 fastens-to = { $a1 } fastens { $a2 } to { $a3 }.
 you-attach-to = You attach { $a1 } to { $a2 }.
+repair = Repair
+unfasten = Unfasten
+engrave = Engrave

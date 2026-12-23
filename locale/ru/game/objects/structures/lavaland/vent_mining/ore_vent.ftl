@@ -46,3 +46,5 @@ you-cant-quite-find-the-weakpoint-of = Вы никак не можете най�
 you-start-striking-with-your-golems-fist = Вы начинаете бить { CASE($a1, "acc") } големским кулаком, пытаясь выколотить валун...
 # machine draft
 creaks-and-groans-as-the-mining-attempt = { CAPITALIZE(CASE($a1, "nom")) } скрипит и стонет: добыча не удалась, и жерло снова закрывается.
+# machine draft
+scan-vent = Просканировать жерло

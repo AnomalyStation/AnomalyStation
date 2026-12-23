@@ -24,7 +24,7 @@ right-click-to-toggle = <b>Щёлкните правой кнопкой</b>, ч�
         *[on] включить
     }.
 # machine draft
-the-status-display-reads-heating-power-a = Дисплей состояния показывает:<br>Мощность нагрева: <b>{ $a1 } при эффективности { $a2 }%.</b><br>Целевая температура: <b>{ $a3 }°C { $a4 }°C - { $a5 }°C]</b>{"\u000A"}
+the-status-display-reads-heating-power-a = Дисплей состояния показывает:<br>Мощность нагрева: <b>{ $a1 }, КПД { $a2 }%.</b><br>Целевая температура: <b>{ $a3 }°C [{ $a4 }°C – { $a5 }°C]</b>{"\u000A"}
 # machine draft
 s-the-hatch-on = { CAPITALIZE(CASE($a1, "nom")) } { $a2 ->
         [open] открывает
@@ -62,3 +62,9 @@ you-add-to-s-water-bath = Вы добавляете { CASE($a1, "acc") } в во
 inserts-a-power-cell-into = { CAPITALIZE(CASE($a1, "nom")) } вставляет элемент питания в { CASE($a2, "acc") }.
 # machine draft
 you-insert-the-power-cell-into = Вы вставляете энергоячейку в { CASE($a1, "acc") }.
+# machine draft
+anchor = Закрепить
+# machine draft
+open-hatch = Открыть люк
+# machine draft
+toggle-power = Включить или выключить

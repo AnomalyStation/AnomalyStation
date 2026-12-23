@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_context;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,20 +29,20 @@ public partial class mob_living_carbon_human : mob_living_carbon
             switch (user.grab_state)
             {
                 case GRAB_PASSIVE:
-                    context[SCREENTIP_CONTEXT_CTRL_LMB] = "Grip";
+                    context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.grip);
                     break;
                 case GRAB_AGGRESSIVE:
-                    context[SCREENTIP_CONTEXT_CTRL_LMB] = "Choke";
+                    context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.choke);
                     break;
                 case GRAB_NECK:
-                    context[SCREENTIP_CONTEXT_CTRL_LMB] = "Strangle";
+                    context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.strangle);
                     break;
                 default:
                     return dot;
             }
         }
         else
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = "Pull";
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.pull);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

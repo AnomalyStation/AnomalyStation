@@ -69,3 +69,5 @@ text = { $a1 ->
     }!
 # machine draft
 the-sounds-from-are-too-fast-and = Звуки { CASE($a1, "gen") } слишком быстрые и сливаются.
+# machine draft
+reset-lock = Сбросить замок

@@ -408,7 +408,7 @@ public partial class obj_item_food_deadmouse : obj_item_food
     {
         if (!Dm.eq(injector.revive_type, SENTIENCE_ORGANIC))
         {
-            balloon_alert(user, "invalid creature!");
+            balloon_alert(user, I18n.T(Tx.invalid_creature));
             return null;
         }
         mob_living_basic_mouse revived_critter = Dm.@new((Type)critter_type, drop_location(), FALSE, body_color) as mob_living_basic_mouse;
@@ -426,18 +426,18 @@ public partial class obj_item_food_deadmouse : obj_item_food
             return NONE;
         if (!isturf(loc))
         {
-            balloon_alert(user, "can't butcher here!");
+            balloon_alert(user, I18n.T(Tx.cant_butcher_here));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, "butchering...");
+        balloon_alert(user, I18n.T(Tx.butchering));
         if (!Dm.truthy(await do_after(user, 0.75f * SECONDS, this)))
         {
-            balloon_alert(user, "interrupted!");
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        loc.balloon_alert(user, "butchered");
+        loc.balloon_alert(user, I18n.T(Tx.butchered));
         Dm.@new<obj_item_food_meat_slab_mouse>(loc);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;

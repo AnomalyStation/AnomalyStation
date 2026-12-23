@@ -70,7 +70,7 @@ public partial class obj_machinery_photobooth : obj_machinery
 
         context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.machine, Dm.truthy(state_open) ? "Close" : "Open");
         if (occupant != null)
-            context[SCREENTIP_CONTEXT_RMB] = "Take Pictures";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.take_pictures);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

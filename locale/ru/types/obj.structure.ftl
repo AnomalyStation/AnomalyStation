@@ -135,12 +135,12 @@ obj-structure-altar-of_gods = алтарь Божеств
 # BandaStation: code/modules/religion/religion_structures.dm
 obj-structure-altar-of_gods--desc = Алтарь, который позволяет главе церкви выбирать секту религиозных учений, а также приносить жертвы, чтобы заслужить благосклонность.
 # machine draft
-obj-structure-aquarium = Аквариум
-    .gen = Аквариума
-    .dat = Аквариуму
-    .acc = Аквариум
-    .ins = Аквариумом
-    .pre = Аквариуме
+obj-structure-aquarium = аквариум
+    .gen = аквариума
+    .dat = аквариуму
+    .acc = аквариум
+    .ins = аквариумом
+    .pre = аквариуме
     .gender = male
 # machine draft
 obj-structure-aquarium-bioelec_gen = генератор биоэлектричества
@@ -647,12 +647,12 @@ obj-structure-bodycontainer-morgue-beeper_off = защищённый морг
     .pre = защищённом морге
     .gender = male
 # machine draft
-obj-structure-bonfire = Костёр
-    .gen = Костра
-    .dat = Костру
-    .acc = Костёр
-    .ins = Костром
-    .pre = Костре
+obj-structure-bonfire = костёр
+    .gen = костра
+    .dat = костру
+    .acc = костёр
+    .ins = костром
+    .pre = костре
     .gender = male
 # machine draft
 obj-structure-bookcase = книжный шкаф
@@ -719,12 +719,12 @@ obj-structure-bookcase-random-religion = книжный шкаф (Религия
     .pre = книжном шкафу (Религия)
     .gender = male
 # machine draft
-obj-structure-bot = Метка бота
-    .gen = Метки бота
-    .dat = Метке бота
-    .acc = Метку бота
-    .ins = Меткой бота
-    .pre = Метке бота
+obj-structure-bot = метка бота
+    .gen = метки бота
+    .dat = метке бота
+    .acc = метку бота
+    .ins = меткой бота
+    .pre = метке бота
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/bouncy_castle.toml
 obj-structure-bouncy_castle = надувной замок
@@ -825,12 +825,12 @@ obj-structure-cannon = пушка
     .pre = пушке
     .gender = female
 # machine draft
-obj-structure-cannon-trash = Мусорная пушка
-    .gen = Мусорной пушки
-    .dat = Мусорной пушке
-    .acc = Мусорную пушку
-    .ins = Мусорной пушкой
-    .pre = Мусорной пушке
+obj-structure-cannon-trash = мусорная пушка
+    .gen = мусорной пушки
+    .dat = мусорной пушке
+    .acc = мусорную пушку
+    .ins = мусорной пушкой
+    .pre = мусорной пушке
     .gender = female
 # machine draft
 obj-structure-carp_rift = карповый разлом
@@ -1945,12 +1945,12 @@ obj-structure-filler = крупная деталь механизма
     .pre = крупной детали механизма
     .gender = female
 # machine draft
-obj-structure-fireaxecabinet = Шкаф с пожарным топором
-    .gen = Шкафа с пожарным топором
-    .dat = Шкафу с пожарным топором
-    .acc = Шкаф с пожарным топором
-    .ins = Шкафом с пожарным топором
-    .pre = Шкафе с пожарным топором
+obj-structure-fireaxecabinet = шкаф с пожарным топором
+    .gen = шкафа с пожарным топором
+    .dat = шкафу с пожарным топором
+    .acc = шкаф с пожарным топором
+    .ins = шкафом с пожарным топором
+    .pre = шкафе с пожарным топором
     .gender = male
 # machine draft
 obj-structure-fireaxecabinet-jawsofrecovery = шкафчик для гидравлических спасательных клещей
@@ -2009,12 +2009,12 @@ obj-structure-fish_mount = рыбье чучело на стене
     .pre = рыбьем чучеле на стене
     .gender = neuter
 # machine draft
-obj-structure-flatpack_cart = Тележка для плоских упаковок
-    .gen = Тележки для плоских упаковок
-    .dat = Тележке для плоских упаковок
-    .acc = Тележку для плоских упаковок
-    .ins = Тележкой для плоских упаковок
-    .pre = Тележке для плоских упаковок
+obj-structure-flatpack_cart = тележка для плоских упаковок
+    .gen = тележки для плоских упаковок
+    .dat = тележке для плоских упаковок
+    .acc = тележку для плоских упаковок
+    .ins = тележкой для плоских упаковок
+    .pre = тележке для плоских упаковок
     .gender = female
 # machine draft
 obj-structure-floodlight_frame = каркас прожектора
@@ -2233,12 +2233,12 @@ obj-structure-guardian_beacon = маяк стража
     .pre = маяке стража
     .gender = male
 # machine draft
-obj-structure-guillotine = Гильотина
-    .gen = Гильотины
-    .dat = Гильотине
-    .acc = Гильотину
-    .ins = Гильотиной
-    .pre = Гильотине
+obj-structure-guillotine = гильотина
+    .gen = гильотины
+    .dat = гильотине
+    .acc = гильотину
+    .ins = гильотиной
+    .pre = гильотине
     .gender = female
 # machine draft
 obj-structure-gulag_beacon = блюспейс-маяк трудового лагеря
@@ -2453,12 +2453,12 @@ obj-structure-holosign-wetsign = знак скользкого пола
     .pre = знаке скользкого пола
     .gender = male
 # machine draft
-obj-structure-hoop = Баскетбольное кольцо
-    .gen = Баскетбольного кольца
-    .dat = Баскетбольному кольцу
-    .acc = Баскетбольное кольцо
-    .ins = Баскетбольным кольцом
-    .pre = Баскетбольном кольце
+obj-structure-hoop = баскетбольное кольцо
+    .gen = баскетбольного кольца
+    .dat = баскетбольному кольцу
+    .acc = баскетбольное кольцо
+    .ins = баскетбольным кольцом
+    .pre = баскетбольном кольце
     .gender = neuter
 # machine draft
 obj-structure-ice_stasis = глыба льда
@@ -2959,12 +2959,12 @@ obj-structure-mining_shuttle_beacon = маяк шахтёрского шаттл
     .pre = маяке шахтёрского шаттла
     .gender = male
 # machine draft
-obj-structure-mirror = Зеркало
-    .gen = Зеркала
-    .dat = Зеркалу
-    .acc = Зеркало
-    .ins = Зеркалом
-    .pre = Зеркале
+obj-structure-mirror = зеркало
+    .gen = зеркала
+    .dat = зеркалу
+    .acc = зеркало
+    .ins = зеркалом
+    .pre = зеркале
     .gender = neuter
 # machine draft
 obj-structure-mirror-magic = волшебное зеркало
@@ -3481,12 +3481,12 @@ obj-structure-projected_forcefield = силовое поле
     .pre = силовом поле
     .gender = neuter
 # machine draft
-obj-structure-punching_bag = Боксёрская груша
-    .gen = Боксёрской груши
-    .dat = Боксёрской груше
-    .acc = Боксёрскую грушу
-    .ins = Боксёрской грушей
-    .pre = Боксёрской груше
+obj-structure-punching_bag = боксёрская груша
+    .gen = боксёрской груши
+    .dat = боксёрской груше
+    .acc = боксёрскую грушу
+    .ins = боксёрской грушей
+    .pre = боксёрской груше
     .gender = female
 # BandaStation: modular_bandastation/translations/public/ru_names/punji_sticks.toml
 obj-structure-punji_sticks = палки пунджи
@@ -3799,12 +3799,12 @@ obj-structure-scanner_gate_shell = врата сканера схем
     .pre = вратах сканера схем
     .gender = plural
 # machine draft
-obj-structure-secure_safe = Защищённый сейф
-    .gen = Защищённого сейфа
-    .dat = Защищённому сейфу
-    .acc = Защищённый сейф
-    .ins = Защищённым сейфом
-    .pre = Защищённом сейфе
+obj-structure-secure_safe = защищённый сейф
+    .gen = защищённого сейфа
+    .dat = защищённому сейфу
+    .acc = защищённый сейф
+    .ins = защищённым сейфом
+    .pre = защищённом сейфе
     .gender = male
 # machine draft
 obj-structure-secure_safe-caps_spare = сейф с запасной ID-картой капитана
@@ -4280,12 +4280,12 @@ obj-structure-signpost = указатель
     .pre = указателе
     .gender = male
 # machine draft
-obj-structure-signpost-salvation = Спасение
-    .gen = Спасения
-    .dat = Спасению
-    .acc = Спасение
-    .ins = Спасением
-    .pre = Спасении
+obj-structure-signpost-salvation = спасение
+    .gen = спасения
+    .dat = спасению
+    .acc = спасение
+    .ins = спасением
+    .pre = спасении
     .gender = neuter
 # machine draft
 obj-structure-signpost-void = указатель на краю вселенной
@@ -4602,12 +4602,12 @@ obj-structure-statue-bananium-clown = статуя клоуна
     .pre = статуе клоуна
     .gender = female
 # machine draft
-obj-structure-statue-bone-rib = Колоссальное ребро
-    .gen = Колоссального ребра
-    .dat = Колоссальному ребру
-    .acc = Колоссальное ребро
-    .ins = Колоссальным ребром
-    .pre = Колоссальном ребре
+obj-structure-statue-bone-rib = колоссальное ребро
+    .gen = колоссального ребра
+    .dat = колоссальному ребру
+    .acc = колоссальное ребро
+    .ins = колоссальным ребром
+    .pre = колоссальном ребре
     .gender = neuter
 # machine draft
 obj-structure-statue-bone-skull = колоссальный череп
@@ -4730,12 +4730,12 @@ obj-structure-statue-gold-rd = статуя директора исследов�
     .pre = статуе директора исследований
     .gender = female
 # machine draft
-obj-structure-statue-goliath = Голиаф
-    .gen = Голиафа
-    .dat = Голиафу
-    .acc = Голиафа
-    .ins = Голиафом
-    .pre = Голиафе
+obj-structure-statue-goliath = голиаф
+    .gen = голиафа
+    .dat = голиафу
+    .acc = голиафа
+    .ins = голиафом
+    .pre = голиафе
     .gender = male
 # BandaStation
 obj-structure-statue-petrified = Статуя
@@ -4844,12 +4844,12 @@ obj-structure-statue-uranium-nuke = статуя ядерного взрывно
     .pre = статуе ядерного взрывного устройства
     .gender = female
 # machine draft
-obj-structure-steam_vent = Паровой клапан
-    .gen = Парового клапана
-    .dat = Паровому клапану
-    .acc = Паровой клапан
-    .ins = Паровым клапаном
-    .pre = Паровом клапане
+obj-structure-steam_vent = паровой клапан
+    .gen = парового клапана
+    .dat = паровому клапану
+    .acc = паровой клапан
+    .ins = паровым клапаном
+    .pre = паровом клапане
     .gender = male
 # machine draft
 obj-structure-steps = ступени
@@ -5258,12 +5258,12 @@ obj-structure-trader_sign = голографическая вывеска маг
     .pre = голографической вывеске магазина
     .gender = female
 # machine draft
-obj-structure-trading_card_summon = Кодер
-    .gen = Кодера
-    .dat = Кодеру
-    .acc = Кодера
-    .ins = Кодером
-    .pre = Кодере
+obj-structure-trading_card_summon = кодер
+    .gen = кодера
+    .dat = кодеру
+    .acc = кодера
+    .ins = кодером
+    .pre = кодере
     .gender = male
 # machine draft
 obj-structure-trading_card_summon-blank = пустая карта
@@ -5680,12 +5680,12 @@ obj-structure-weightmachine-weightlifter = скамья для жима под �
     .pre = скамье для жима под углом
     .gender = female
 # machine draft
-obj-structure-windoor_assembly = Каркас оконной двери
-    .gen = Каркаса оконной двери
-    .dat = Каркасу оконной двери
-    .acc = Каркас оконной двери
-    .ins = Каркасом оконной двери
-    .pre = Каркасе оконной двери
+obj-structure-windoor_assembly = каркас оконной двери
+    .gen = каркаса оконной двери
+    .dat = каркасу оконной двери
+    .acc = каркас оконной двери
+    .ins = каркасом оконной двери
+    .pre = каркасе оконной двери
     .gender = male
 # machine draft
 obj-structure-aggro_gate--desc = Стена из твёрдого света, включающаяся лишь тогда, когда человеку угрожает биоопасность. К сожалению, для безопасности это мало что даёт: вы оказываетесь заперты вместе с этой самой биоопасностью. Практически неразрушима, придётся уклоняться от угрозы (или убить её).

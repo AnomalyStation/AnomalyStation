@@ -56,7 +56,7 @@ public partial class obj_machinery_mineral_stacking_unit_console : obj_machinery
     {
         await DmTask.CompletedTask;
         ((obj_item_multitool)tool).set_buffer(this);
-        balloon_alert(user, "saved to multitool buffer");
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 

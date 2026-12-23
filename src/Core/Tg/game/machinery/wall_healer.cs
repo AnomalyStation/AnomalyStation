@@ -55,23 +55,23 @@ public partial class obj_machinery_wall_healer : obj_machinery
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Heal self";
-            context[SCREENTIP_CONTEXT_RMB] = "Get gauze";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.heal_self);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.get_gauze);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item is obj_item_stack_medical_wrap_gauze)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Restock";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.restock);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(can_crowbar_deconstruct()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;

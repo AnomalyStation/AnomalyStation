@@ -8,3 +8,4 @@ will-this-grow-into-something-useful = Will this grow into something useful?
 raptor-youngling = raptor youngling
 a-young-raptor-that-can-grow-into = A young raptor that can grow into a robust, trusty steed. Rather naive at such an age, it shouldn't be too hard to tame.
 raptor = raptor
+no-food = no food!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_gamemodes_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public static partial class GlobalProcs
     // tg: code/game/gamemodes/events.dm:9
     public static async DmTask power_failure()
     {
-        priority_announce(Dm.text("Abnormal activity detected in []'s powernet. As a precautionary measure, the station's power will be shut off for an indeterminate duration.", station_name()), "Critical Power Failure", ANNOUNCER_POWEROFF);
+        priority_announce(I18n.T(Tx.abnormal_activity_detected_in_s_powernet, station_name()), I18n.T(Tx.critical_power_failure), ANNOUNCER_POWEROFF);
         foreach (obj_machinery_power_smes smes in Dm.each<obj_machinery_power_smes>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_power_smes))))
         {
             if (istype(get_area(smes), typeof(area_station_ai)) || !Dm.truthy(is_station_level(smes.z)))
@@ -70,7 +71,7 @@ public static partial class GlobalProcs
     // tg: code/game/gamemodes/events.dm:47
     public static async DmTask power_restore()
     {
-        priority_announce(Dm.text("Power has been restored to []. We apologize for the inconvenience.", station_name()), "Power Systems Nominal", ANNOUNCER_POWERON);
+        priority_announce(I18n.T(Tx.power_has_been_restored_to_we_apologize, station_name()), I18n.T(Tx.power_systems_nominal), ANNOUNCER_POWERON);
         foreach (obj_machinery_power_apc C in Dm.each<obj_machinery_power_apc>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_power_apc))))
         {
             if (C.cell != null && Dm.truthy(is_station_level(C.z)))
@@ -107,7 +108,7 @@ public static partial class GlobalProcs
     // tg: code/game/gamemodes/events.dm:83
     public static async DmTask power_restore_quick()
     {
-        priority_announce(Dm.text("All SMESs on [] have been recharged. We apologize for the inconvenience.", station_name()), "Power Systems Nominal", ANNOUNCER_POWERON);
+        priority_announce(I18n.T(Tx.all_smess_on_have_been_recharged_we, station_name()), I18n.T(Tx.power_systems_nominal), ANNOUNCER_POWERON);
         await recharge_station_smes();
     }
 

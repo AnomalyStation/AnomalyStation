@@ -96,7 +96,7 @@ public partial class obj_item_melee_touch_attack_mansus_fist : obj_item_melee_to
         object result = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_effect_remover),
             Dm.named("success_feedback", "You remove %THEEFFECT."),
-            Dm.named("tip_text", "Clear rune"),
+            Dm.named("tip_text", I18n.T(Tx.clear_rune)),
             Dm.named("on_clear_callback", Dm.@new<datum_callback>(this, nameof(after_clear_rune))),
             Dm.named("effects_we_clear", Dm.list(typeof(obj_effect_heretic_rune))),
             Dm.named("time_to_remove", 0.4f * SECONDS)));

@@ -517,12 +517,12 @@ public partial class datum_component_trader : datum_component
         var trader = (mob_living)parent;
         if (Dm.truthy(trader.combat_mode))
         {
-            trader.balloon_alert(customer, "in combat!");
+            trader.balloon_alert(customer, I18n.T(Tx.in_combat));
             return false;
         }
         if (Dm.truthy(trader.incapacitated))
         {
-            trader.balloon_alert(customer, "indisposed!");
+            trader.balloon_alert(customer, I18n.T(Tx.indisposed));
             return false;
         }
         return true;

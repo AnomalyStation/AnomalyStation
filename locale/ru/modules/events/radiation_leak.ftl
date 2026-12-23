@@ -49,3 +49,14 @@ fixing-leak = устраняем протечку...
 interrupted = прервано!
 # BandaStation: code/modules/events/radiation_leak.dm
 leak-repaired = протечка исправлена
+# machine draft
+engineering-division = { $a1 }: инженерный отдел
+# machine draft
+a-radiation-leak-has-been-detected-in = Обнаружена утечка радиации в зоне: { $a1 }. Всему экипажу покинуть опасный участок. Наши { $a2 ->
+        [mechanics] механики сообщают
+        [engineers] инженеры сообщают
+        [scientists] учёные сообщают
+        [interns] стажёры сообщают
+        [sensors] датчики показывают
+       *[readings] приборы показывают
+    }, что причиной служит находящийся там механизм. Почините его как можно скорее, чтобы остановить утечку.

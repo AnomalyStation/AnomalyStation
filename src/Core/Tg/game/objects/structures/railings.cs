@@ -19,9 +19,9 @@ public partial class obj_structure_railing : obj_structure
 {
     // tg: code/game/objects/structures/railings.dm:63 (Initialize's var/static/list/tool_behaviors)
     private static DmList tool_behaviors => TgState.Current.obj_structure_railing__tool_behaviors ??= Dm.list(
-        Dm.kv(TOOL_WELDER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Repair"))),
-        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Anchor/Unanchor"))),
-        Dm.kv(TOOL_WIRECUTTER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Deconstruct"))));
+        Dm.kv(TOOL_WELDER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.repair)))),
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.anchor_unanchor)))),
+        Dm.kv(TOOL_WIRECUTTER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.deconstruct)))));
 
     // tg: code/game/objects/structures/railings.dm:52
     public override object Initialize(object mapload = null, params object[] __extra)

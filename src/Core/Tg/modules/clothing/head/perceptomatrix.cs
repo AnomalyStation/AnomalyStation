@@ -125,7 +125,7 @@ public partial class obj_item_clothing_head_helmet_perceptomatrix : obj_item_clo
         obj_item weapon = tool;
         if (!istype(weapon, typeof(obj_item_assembly_signaler_anomaly_hallucination)))
             return NONE;
-        balloon_alert(user, "inserting...");
+        balloon_alert(user, I18n.T(Tx.inserting));
         if (!Dm.truthy(await do_after(user, delay: 3 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
         qdel(weapon);

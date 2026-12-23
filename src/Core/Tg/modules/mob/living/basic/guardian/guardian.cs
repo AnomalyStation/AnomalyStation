@@ -251,7 +251,7 @@ public partial class mob_living_basic_guardian : mob_living_basic
     {
         if (!Dm.truthy(is_deployed()))
         {
-            balloon_alert(this, "not tangible!");
+            balloon_alert(this, I18n.T(Tx.not_tangible));
             return FALSE;
         }
         return await base.melee_attack(target, modifiers, ignore_cooldown);

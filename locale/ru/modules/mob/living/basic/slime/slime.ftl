@@ -178,3 +178,5 @@ slime = { $a1 ->
        *[adult] взрослом
     } слайме ({ $a3 })
     .gender = male
+# machine draft
+not-tasty = невкусно!

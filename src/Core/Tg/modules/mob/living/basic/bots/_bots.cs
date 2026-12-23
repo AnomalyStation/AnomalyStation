@@ -153,7 +153,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         remove_traits(Dm.list(TRAIT_INCAPACITATED, TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED), POWER_LACK_TRAIT);
         Waiting.NoSleep(set_light_on(Dm.truthy(Dm.bitand(bot_mode_flags, BOT_MODE_ON)) ? TRUE : FALSE));
         update_appearance();
-        balloon_alert(this, "turned on");
+        balloon_alert(this, I18n.T(Tx.turned_on));
         diag_hud_set_botstat();
         return TRUE;
     }
@@ -165,7 +165,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         add_traits(on_toggle_traits, POWER_LACK_TRAIT);
         Waiting.NoSleep(set_light_on(Dm.truthy(Dm.bitand(bot_mode_flags, BOT_MODE_ON)) ? TRUE : FALSE));
         await bot_reset(); //Resets an AI's call, should it exist.
-        balloon_alert(this, "turned off");
+        balloon_alert(this, I18n.T(Tx.turned_off));
         update_appearance();
     }
 
@@ -193,7 +193,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         mapload ??= FALSE;
         if (paicard != null)
         {
-            balloon_alert(user as mob, "already sapient!");
+            balloon_alert(user as mob, I18n.T(Tx.already_sapient));
             return;
         }
         can_be_possessed = TRUE;
@@ -310,12 +310,12 @@ public partial class mob_living_basic_bot : mob_living_basic
         if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED))) //First emag application unlocks the bot's interface. Apply a screwdriver to use the emag again.
         {
             bot_access_flags = Dm.bitand(bot_access_flags, Dm.bitnot(BOT_COVER_LOCKED));
-            balloon_alert(user, "cover unlocked");
+            balloon_alert(user, I18n.T(Tx.cover_unlocked));
             return TRUE;
         }
         if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_LOCKED)) || !Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN))) //Bot panel is unlocked by ID or emag, and the panel is screwed open. Ready for emagging.
         {
-            balloon_alert(user, "open maintenance panel first!");
+            balloon_alert(user, I18n.T(Tx.open_maintenance_panel_first));
             return FALSE;
         }
         bot_access_flags = Dm.bitor(bot_access_flags, BOT_COVER_EMAGGED);
@@ -430,17 +430,17 @@ public partial class mob_living_basic_bot : mob_living_basic
     {
         if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED)))
         {
-            balloon_alert(user, "error!");
+            balloon_alert(user, I18n.T(Tx.error));
             return null;
         }
         if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)))
         {
-            balloon_alert(user, "access panel must be closed!");
+            balloon_alert(user, I18n.T(Tx.access_panel_must_be_closed));
             return null;
         }
         if (!Dm.truthy(Waiting.NoSleep(allowed__proc(user))))
         {
-            balloon_alert(user, "no access");
+            balloon_alert(user, I18n.T(Tx.no_access));
             return null;
         }
         bot_access_flags = Dm.bitxor(bot_access_flags, BOT_COVER_LOCKED);
@@ -472,13 +472,13 @@ public partial class mob_living_basic_bot : mob_living_basic
 
         if (Dm.num(health) >= Dm.num(maxHealth))
         {
-            user.balloon_alert(user, "no repairs needed!");
+            user.balloon_alert(user, I18n.T(Tx.no_repairs_needed));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)))
         {
-            user.balloon_alert(user, "maintenance panel closed!");
+            user.balloon_alert(user, I18n.T(Tx.maintenance_panel_closed));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -510,11 +510,11 @@ public partial class mob_living_basic_bot : mob_living_basic
 
         if (Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)))
         {
-            balloon_alert(user, "open the access panel!");
+            balloon_alert(user, I18n.T(Tx.open_the_access_panel));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, "removing pAI...");
+        balloon_alert(user, I18n.T(Tx.removing_pai));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)) || paicard == null)
             return ITEM_INTERACT_BLOCKING;
 
@@ -749,7 +749,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         mob the_user = ui.user;
         if (!Dm.truthy(await allowed__proc(the_user)))
         {
-            balloon_alert(the_user, "access denied!");
+            balloon_alert(the_user, I18n.T(Tx.access_denied));
             return null;
         }
 
@@ -850,27 +850,27 @@ public partial class mob_living_basic_bot : mob_living_basic
     {
         if (paicard != null)
         {
-            balloon_alert(user, "slot occupied!");
+            balloon_alert(user, I18n.T(Tx.slot_occupied));
             return null;
         }
         if (key != null)
         {
-            balloon_alert(user, "personality already present!");
+            balloon_alert(user, I18n.T(Tx.personality_already_present));
             return null;
         }
         if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)))
         {
-            balloon_alert(user, "slot inaccessible!");
+            balloon_alert(user, I18n.T(Tx.slot_inaccessible));
             return null;
         }
         if (!Dm.truthy(Dm.bitand(bot_mode_flags, BOT_MODE_CAN_BE_SAPIENT)))
         {
-            balloon_alert(user, "incompatible firmware!");
+            balloon_alert(user, I18n.T(Tx.incompatible_firmware));
             return null;
         }
         if (card.pai?.mind == null)
         {
-            balloon_alert(user, "pAI is inactive!");
+            balloon_alert(user, I18n.T(Tx.pai_is_inactive));
             return null;
         }
         if (!Dm.truthy(await user.transferItemToLoc(card, this)))

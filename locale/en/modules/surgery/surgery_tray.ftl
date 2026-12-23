@@ -13,3 +13,5 @@ tray-stuck = tray stuck!
 empty = empty!
 you-begin-taking-apart = You begin taking apart { $a1 }.
 has-been-taken-apart = { $a1 } has been taken apart.
+take-a-random-tool = Take a random tool
+take-a-specific-tool = Take a specific tool

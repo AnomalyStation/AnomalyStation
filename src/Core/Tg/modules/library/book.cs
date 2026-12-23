@@ -73,7 +73,7 @@ public partial class obj_item_book : obj_item
     // tg: code/modules/library/book.dm:71
     public virtual object get_attack_self_context(mob_living user = null)
     {
-        return "Read";
+        return I18n.T(Tx.read);
     }
 
     // tg: code/modules/library/book.dm:74

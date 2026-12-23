@@ -16,3 +16,5 @@ there-is-no-ai-loaded-on-this = There is no AI loaded on this terminal.
 its-transmitter-seems-to-be = Its transmitter seems to be <b>{ $a1 }</b>.
 you-could-it-by-with-a-multitool = You could { $a1 } it by { $a2 } with a multitool.
 error-ai-flush-is-in-progress-cannot = ERROR: AI flush is in progress, cannot execute transfer protocol.
+core-saved-to-buffer = core saved to buffer
+transmitters = { $a1 } transmitters

@@ -9,3 +9,6 @@ you-cant-extract-any-seeds-from = You can't extract any seeds from { $a1 }!
 you-take-out-of-the-slot = You take { $a1 } out of the slot.
 falls-onto-the-floor = { $a1 } falls onto the floor.
 you-hear-a-soft-clatter = You hear a soft clatter.
+make-seeds = Make seeds
+make-store-seeds = Make & Store seeds
+store-seeds = Store seeds

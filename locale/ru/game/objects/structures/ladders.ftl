@@ -32,3 +32,7 @@ climbed = { $a1 ->
          [up] подъём окончен
         *[down] спуск окончен
     }
+# machine draft
+climb-down = Спуститься
+# machine draft
+climb-up = Подняться

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed__pointed;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,7 +115,7 @@ public partial class datum_action_cooldown_spell_pointed : datum_action_cooldown
 
         if (owner != null && Dm.num(get_dist(get_turf(owner), get_turf(cast_on))) > cast_range)
         {
-            cast_on.balloon_alert(owner, "too far away!");
+            cast_on.balloon_alert(owner, I18n.T(Tx.too_far_away));
             return Dm.bitor(dot, SPELL_CANCEL_CAST);
         }
         return dot;

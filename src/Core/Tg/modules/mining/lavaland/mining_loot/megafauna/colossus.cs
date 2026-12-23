@@ -66,7 +66,7 @@ public partial class datum_action_item_action_organ_action_colossus : datum_acti
         if (world.time < cords.next_command)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, Dm.text("wait []!", DisplayTimeText(cords.next_command - world.time)));
+                owner.balloon_alert(owner, I18n.T(Tx.wait, DisplayTimeText(cords.next_command - world.time)));
             return FALSE;
         }
         if (isliving(owner))
@@ -75,7 +75,7 @@ public partial class datum_action_item_action_organ_action_colossus : datum_acti
             if (!Dm.truthy(living.can_speak__proc()))
             {
                 if (Dm.truthy(feedback))
-                    owner.balloon_alert(owner, "can't speak!");
+                    owner.balloon_alert(owner, I18n.T(Tx.cant_speak));
                 return FALSE;
             }
         }
@@ -84,11 +84,11 @@ public partial class datum_action_item_action_organ_action_colossus : datum_acti
             if (Dm.truthy(feedback))
             {
                 if (owner.stat == DEAD)
-                    owner.balloon_alert(owner, "dead!");
+                    owner.balloon_alert(owner, I18n.T(Tx.dead));
                 else if (IS_UNCONSCIOUS(owner))
-                    owner.balloon_alert(owner, "unconscious!");
+                    owner.balloon_alert(owner, I18n.T(Tx.unconscious));
                 else
-                    owner.balloon_alert(owner, "in critical!");
+                    owner.balloon_alert(owner, I18n.T(Tx.in_critical));
             }
             return FALSE;
         }
@@ -216,7 +216,7 @@ public partial class obj_machinery_anomalous_crystal : obj_machinery
         icon_state = "anomaly_crystal_charging";
         active = TRUE;
         await set_anchored(TRUE);
-        balloon_alert_to_viewers("charging...");
+        balloon_alert_to_viewers(I18n.T(Tx.charging));
         playsound(this, Dm.resource("sound/effects/magic/disable_tech.ogg"), 50, TRUE);
         await sleep(use_time);
         icon_state = Dm.initial(this, (atom p) => p.icon_state);

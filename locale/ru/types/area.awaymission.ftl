@@ -199,12 +199,12 @@ area-awaymission-inaccessible = недоступная зона дальней �
     .pre = недоступной зоне дальней миссии
     .gender = female
 # machine draft
-area-awaymission-moonoutpost19 = Космос
-    .gen = Космоса
-    .dat = Космосу
-    .acc = Космос
-    .ins = Космосом
-    .pre = Космосе
+area-awaymission-moonoutpost19 = космос
+    .gen = космоса
+    .dat = космосу
+    .acc = космос
+    .ins = космосом
+    .pre = космосе
     .gender = male
 # machine draft
 area-awaymission-moonoutpost19-arrivals = Прибытие MO19
@@ -415,12 +415,12 @@ area-awaymission-research-interior-security = Охрана исследоват�
     .pre = Охране исследователей
     .gender = female
 # machine draft
-area-awaymission-undergroundoutpost45 = Космос
-    .gen = Космоса
-    .dat = Космосу
-    .acc = Космос
-    .ins = Космосом
-    .pre = Космосе
+area-awaymission-undergroundoutpost45 = космос
+    .gen = космоса
+    .dat = космосу
+    .acc = космос
+    .ins = космосом
+    .pre = космосе
     .gender = male
 # machine draft
 area-awaymission-undergroundoutpost45-caves = Пещеры UO45

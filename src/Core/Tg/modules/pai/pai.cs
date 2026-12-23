@@ -306,7 +306,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     public virtual object fix_speech()
     {
         mob_living_silicon pai = this;
-        balloon_alert(pai, "speech modulation corrected");
+        balloon_alert(pai, I18n.T(Tx.speech_modulation_corrected));
         foreach (Type effect in Dm.each_cast<Type>(typesof(typeof(datum_status_effect_speech))))
             pai.remove_status_effect(effect);
         return TRUE;
@@ -337,8 +337,8 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         if (!isliving(attacker))
             return FALSE;
-        balloon_alert(attacker, "directive override complete");
-        balloon_alert(this, "directive override detected");
+        balloon_alert(attacker, I18n.T(Tx.directive_override_complete));
+        balloon_alert(this, I18n.T(Tx.directive_override_detected));
         log_game(Dm.text("[] emagged [], wiping their master DNA and supplemental directive.", key_name(attacker), key_name(this)));
         emagged = TRUE;
         master_ref = WEAKREF(attacker) as datum_weakref;
@@ -357,7 +357,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         await base.on_saboteur(source, disrupt_duration);
         await set_silence_if_lower(disrupt_duration);
-        balloon_alert(this, "muted!");
+        balloon_alert(this, I18n.T(Tx.muted));
         return TRUE;
     }
 
@@ -377,7 +377,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         master_dna = null;
         laws.clear_inherent_laws();
         leash = Waiting.NoSleep(AddComponent(typeof(datum_component_leash), card, HOLOFORM_DEFAULT_RANGE, Dm.named("force_teleport_out_effect", typeof(obj_effect_temp_visual_guardian_phase_out)))) as datum_component_leash;
-        balloon_alert(this, "software rebooted");
+        balloon_alert(this, I18n.T(Tx.software_rebooted));
         return TRUE;
     }
 
@@ -392,13 +392,13 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         if (!iscarbon(user))
         {
-            balloon_alert(user, "incompatible DNA signature");
-            balloon_alert(this, "incompatible DNA signature");
+            balloon_alert(user, I18n.T(Tx.incompatible_dna_signature));
+            balloon_alert(this, I18n.T(Tx.incompatible_dna_signature));
             return FALSE;
         }
         if (Dm.truthy(emagged))
         {
-            balloon_alert(user, "directive system malfunctional");
+            balloon_alert(user, I18n.T(Tx.directive_system_malfunctional));
             return FALSE;
         }
         var master = (mob_living_carbon)user;
@@ -421,7 +421,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         if (master_ref == null)
         {
-            balloon_alert(user, "access denied: no master");
+            balloon_alert(user, I18n.T(Tx.access_denied_no_master));
             return FALSE;
         }
         object new_laws = await tgui_input_text(
@@ -447,7 +447,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     // tg: code/modules/pai/pai.dm:412
     public virtual object toggle_holo()
     {
-        balloon_alert(this, Dm.text("holomatrix []", Dm.truthy(can_holo) ? "disabled" : "enabled"));
+        balloon_alert(this, I18n.T(Tx.holomatrix, Dm.truthy(can_holo) ? "disabled" : "enabled"));
         can_holo = !Dm.truthy(can_holo) ? TRUE : FALSE;
         return TRUE;
     }
@@ -469,7 +469,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
             can_receive = !Dm.truthy(can_receive) ? TRUE : FALSE;
         Waiting.NoSleep(((obj_item_radio)radio).wires.cut(transmit_holder)); //wires.cut toggles cut and uncut states
         transmit_holder = transmitting ? can_transmit : can_receive; //recycling can be fun!
-        balloon_alert(this, Dm.text("[] radio []", transmitting ? "outgoing" : "incoming", Dm.truthy(transmit_holder) ? "enabled" : "disabled"));
+        balloon_alert(this, I18n.T(Tx.radio, transmitting ? "outgoing" : "incoming", Dm.truthy(transmit_holder) ? "enabled" : "disabled"));
         return TRUE;
     }
 
@@ -489,7 +489,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         to_chat(this, span_danger(I18n.T(Tx.byte_by_byte_you_lose_your_sense)));
         to_chat(this, span_userdanger(I18n.T(Tx.your_mental_faculties_leave_you)));
         to_chat(this, span_rose(I18n.T(Tx.oblivion)));
-        balloon_alert(user, "personality wiped");
+        balloon_alert(user, I18n.T(Tx.personality_wiped));
         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
         qdel(this);
         return TRUE;

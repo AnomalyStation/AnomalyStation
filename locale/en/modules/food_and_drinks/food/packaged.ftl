@@ -9,3 +9,4 @@ you-chow-down-on = You chow down on { $a1 }.
 you-hear-sloppy-eating-noises = You hear sloppy eating noises.
 is-inked-by = { $a1 } is inked by { $a2 }!
 youve-been-inked-by = You've been inked by { $a1 }!
+cut = Cut

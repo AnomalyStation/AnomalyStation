@@ -282,11 +282,14 @@ public sealed class ChatInputModel
             return caret;
         if (Value.Length == 0 && !DepartmentUnavailable)
         {
+            // the line shows the channel's name in the client's language
+            string shown = who.Radio;
+            string radio = LabelPrefixes.Keys.Append("Common").FirstOrDefault(name => Loc.Word(name) == shown) ?? shown;
             if (who.Type == ChatLog.TypeOoc)
                 Select(SayChannels.Ooc, null, Pick.None);
-            else if (who.Radio != null && LabelPrefixes.TryGetValue(who.Radio, out string prefix))
+            else if (radio != null && LabelPrefixes.TryGetValue(radio, out string prefix))
                 Select(SayChannels.Say, prefix, Pick.Manual);
-            else if (who.Radio == "Common")
+            else if (radio == "Common")
                 Select(SayChannels.Radio, null, Pick.None);
             else if (who.Radio == null && (Prefix != null || Channel is not (Whisper or Shout)))
                 Select(SayChannels.Say, null, Pick.None);

@@ -1,7 +1,9 @@
 using System.IO;
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Maptext;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Locale;
+using Anomaly.Protocol;
 using Xunit;
 
 namespace Anomaly.Server.Tests.Locale;
@@ -83,6 +85,51 @@ public class ClientLocTests
         {
             Assert.Equal("зк надпись", Loc.T(shown.Shown), ignoreCase: true);
             Assert.Equal("зк метка", Loc.T(label.Shown), ignoreCase: true);
+        });
+    }
+
+    [Fact]
+    public void ALabelOfAnAction_IsShownByItsRecordElseByItsEnglish()
+    {
+        TextKey insert = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_carbon_context.headpat;
+        WithLanguage(folder =>
+        {
+            Write(folder, insert, "Погладить зк");
+            Write(folder, Anomaly.Client.Texts.client_Shared_Play_KeyChips.use, "Применить зк");
+            Write(folder, Anomaly.Client.Texts.client_Shared_Play_LiveHud.drop, "Бросить зк");
+        }, () =>
+        {
+            KeyBindings keys = KeyBindings.Defaults();
+            var hints = new ContextHintsMessage { HeldUse = "Use", HeldAlt = "Zq label", Hints = { new ContextHint(ClickButton.Left, ClickModifiers.None, "Zq label") } };
+            Assert.Equal(["Применить зк", "Zq label", "Бросить зк"], LiveHud.HintLines(keys, hints).Select(line => line.Text));
+            hints.LabelRecords = new() { ["Zq label"] = new TextRecord(insert.Hash, []) };
+            Assert.Equal(["Применить зк", "Погладить зк", "Бросить зк"], LiveHud.HintLines(keys, hints).Select(line => line.Text));
+            foreach (HintMode mode in new[] { HintMode.Classic, HintMode.All })
+                Assert.Equal("Погладить зк", KeyChips.Prompts(hints, keys, mode)[0].Text);
+            RadialEntry entry = RadialModel.Build(hints, 0, false)[0];
+            Assert.Equal(("Zq label", "Погладить зк"), (entry.Label, entry.Text)); // the server is still named the English one
+            Assert.Equal(entry, RadialModel.Build(hints, 0, false)[0]); // an equal answer replaces nothing
+        });
+    }
+
+    [Fact]
+    public void TheTitleAtTheRoundsStart_HasItsJobAndAreaInTheLanguage()
+    {
+        string Title(string typed) => "<span style='font-family: \"Pixellari\"; font-size: 12pt'>" + typed + "</span>";
+        const string Whole = "\n\t\tASSISTANT - ZQ - ASSISTANT\n\t\tASSISTANT\n\t\tBRIDGE\n\t\t2563-12-23\n\t";
+        Assert.Equal(Title(Whole), SpawnTitle.InLanguage(Title(Whole))); // English
+        WithLanguage(folder =>
+        {
+            Write(folder, Anomaly.Core.Tg.Texts.misc_jobs.assistant, "Ассистент зк");
+            Write(folder, Anomaly.Core.Tg.Texts.types_area_station.area_station_command_bridge, "Мостик зк");
+        }, () =>
+        {
+            Assert.Equal(Title("\n\t\tASSISTANT - ZQ - АССИСТЕНТ ЗК\n\t\tASSISTANT\n\t\tМОСТИК ЗК\n\t\t2563-12-23\n\t"), SpawnTitle.InLanguage(Title(Whole)));
+            // while it is typed, a job or an area waits for its whole line
+            Assert.Equal(Title("\n\t\tZQ - "), SpawnTitle.InLanguage(Title("\n\t\tZQ - ASSIST")));
+            Assert.Equal(Title("\n\t\tZQ"), SpawnTitle.InLanguage(Title("\n\t\tZQ")));
+            Assert.Equal(Title("\n\t\tZQ - АССИСТЕНТ ЗК\n\t\tST\n\t\t"), SpawnTitle.InLanguage(Title("\n\t\tZQ - ASSISTANT\n\t\tST\n\t\tBRI")));
+            Assert.Equal(Title("ASSISTANT - ASSISTANT"), SpawnTitle.InLanguage(Title("ASSISTANT - ASSISTANT"))); // another text of that font
         });
     }
 
@@ -205,6 +252,8 @@ public class ClientLocTests
             Write(folder, Anomaly.Core.Tg.Texts.misc_pronouns.he, "зк он\n    .gender = male");
             Write(folder, Anomaly.Core.Tg.Texts.misc_zones.chest, "зк грудь\n    .pre = зк груди");
             Write(folder, Anomaly.Core.Tg.Texts.misc_verbs.slashes, "зк режет");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_verbs.ineffectively, "зк зря");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_verbs.without_leaving_a_mark, ", зк без следа!");
             Write(folder, kicks, "{ GENDER($a1) }: { WORD($a1) } { WORD($a2) }");
             Write(folder, pulses, "{ $a1 }: { CASE($a2, \"pre\") }");
             Write(folder, stop, "зк стой\n    .pre = зк стое");
@@ -212,6 +261,10 @@ public class ClientLocTests
         {
             Assert.Equal("male: Зк он зк режет", Line(kicks, Raw("He"), Raw("slashes")));
             Assert.Equal("chest: зк груди", Line(pulses, Raw("chest"), Raw("chest")));
+            // a phrase the code joined from words is said word by word; one that is an entry as a whole, as that entry
+            Assert.Equal("male: Зк он зк зря зк режет", Line(kicks, Raw("He"), Raw("ineffectively slashes")));
+            Assert.Equal("male: Зк он , зк без следа!", Line(kicks, Raw("He"), Raw(", without leaving a mark!")));
+            Assert.Equal("male: Зк он .", Line(kicks, Raw("He"), Raw(".")));
             // a text with a key of its own gives the forms of that key's entry
             Assert.Equal("chest: зк стое", Line(pulses, Raw("chest"),
                 new(Anomaly.Protocol.TextArgKind.Nested, "Stop!", Nested: new Anomaly.Protocol.TextRecord(stop.Hash, []))));
@@ -295,6 +348,9 @@ public class ClientLocTests
             Assert.Equal(":e hello", Loc.SayKeys(":e hello"));
             Assert.Equal("привет: у", Loc.SayKeys("привет: у"));
             Assert.Equal(":)", Loc.SayKeys(":)"));
+            // a whisper: the first letter after "#" is the player's own, a key may follow the "#"
+            Assert.Equal("#это по секрету", Loc.SayKeys("#это по секрету"));
+            Assert.Equal("#:e тихо", Loc.SayKeys("#:у тихо"));
         }
         finally { Loc.Set(null); }
         Assert.Equal(":у привет", Loc.SayKeys(":у привет"));

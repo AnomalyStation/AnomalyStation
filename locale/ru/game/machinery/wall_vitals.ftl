@@ -36,3 +36,9 @@ vitals-display = монитор жизненных показателей
     .gender = male
 # machine draft
 a-screen-that-displays-the-vitals-of = Экран, показывающий жизненные показатели пациента.
+# machine draft
+detach = Отсоединить
+# machine draft
+connect-to-nearby-machine = Подключиться к ближайшему аппарату
+# machine draft
+examine-vitals = Осмотреть показатели

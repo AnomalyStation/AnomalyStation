@@ -62,9 +62,9 @@ public partial class datum_round_event_radiation_leak : datum_round_event
         else if (the_source_of_our_problems != null)
             location_descriptor = (area)get_area(the_source_of_our_problems);
 
-        priority_announce(Dm.text("A radiation leak has been detected in []. All crew are to evacuate the affected area. Our [] report that a machine within is causing it - repair it quickly to stop the leak.",
+        priority_announce(I18n.T(Tx.a_radiation_leak_has_been_detected_in,
             (object)location_descriptor ?? "an unknown area", pick("mechanics", "engineers", "scientists", "interns", "sensors", "readings")),
-            Dm.text("[] Engineering Division", command_name()));
+            I18n.T(Tx.engineering_division, command_name()));
     }
 
     // tg: code/modules/events/radiation_leak.dm:64

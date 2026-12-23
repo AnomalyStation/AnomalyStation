@@ -17,3 +17,5 @@ off = выключается
 on = включить
 # machine draft
 fades-away = { CAPITALIZE(CASE($a1, "nom")) } исчезает!
+# machine draft
+safeties-disabled = предохранители отключены

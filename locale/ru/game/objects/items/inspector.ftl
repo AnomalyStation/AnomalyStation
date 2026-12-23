@@ -33,3 +33,14 @@ contraband-detected = обнаружена контрабанда!
 clear = прочистить горло
 # machine draft
 is-firmly-in-place-ctrl-click-with = { CAPITALIZE(CASE($a1, "nom")) } прочно сидит на месте. Ctrl-ЛКМ пустой рукой, чтобы извлечь.
+# machine draft
+battery-panel = { $a1 ->
+    [close] Закрыть батарейный отсек
+   *[open] Открыть батарейный отсек
+ }
+# machine draft
+install-cell = Установить батарею
+# machine draft
+remove-cell = Вынуть батарею
+# machine draft
+contraband-scan = Досмотр на контрабанду

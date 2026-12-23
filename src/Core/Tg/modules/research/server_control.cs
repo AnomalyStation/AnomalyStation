@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_server_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_machinery_computer_rdservercontrol : obj_machinery_comp
         if (multitool != null && !QDELETED(multitool.buffer as datum) && multitool.buffer is datum_techweb techweb)
         {
             stored_research = techweb;
-            balloon_alert(user, "techweb connected");
+            balloon_alert(user, I18n.T(Tx.techweb_connected));
         }
         return TRUE;
     }
@@ -45,7 +46,7 @@ public partial class obj_machinery_computer_rdservercontrol : obj_machinery_comp
             return FALSE;
         Dm.combine(ref obj_flags, EMAGGED);
         playsound(this, SFX_SPARKS, 75, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, "console emagged");
+        balloon_alert(user, I18n.T(Tx.console_emagged));
         return TRUE;
     }
 
@@ -106,7 +107,7 @@ public partial class obj_machinery_computer_rdservercontrol : obj_machinery_comp
             return TRUE;
         if (!Dm.truthy(await allowed__proc(usr)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(usr, "access denied!");
+            balloon_alert(usr, I18n.T(Tx.access_denied));
             playsound(this, "sound/machines/click.ogg", 20, TRUE);
             return TRUE;
         }

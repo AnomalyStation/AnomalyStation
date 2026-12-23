@@ -317,7 +317,7 @@ public partial class obj_machinery_shieldgen : obj_machinery
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         locked = FALSE;
         playsound(this, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, "access controller shorted");
+        balloon_alert(user, I18n.T(Tx.access_controller_shorted));
         return TRUE;
     }
 
@@ -639,7 +639,7 @@ public partial class obj_machinery_power_shieldwallgen : obj_machinery_power
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         locked = FALSE;
         playsound(this, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, "access controller shorted");
+        balloon_alert(user, I18n.T(Tx.access_controller_shorted));
         return TRUE;
     }
 

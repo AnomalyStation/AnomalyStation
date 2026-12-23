@@ -377,7 +377,7 @@ public partial class obj_machinery_doomsday_device : obj_machinery
         turf T = get_turf(this);
         if (T == null || !Dm.truthy(is_station_level(T.z)))
         {
-            minor_announce(I18n.T(Tx.doomsday_device_out_of_station_range_abo), "ERROR ER0RR $R0RRO$!R41.%%!!(%$^^__+ @#F0E4", TRUE);
+            minor_announce(I18n.T(Tx.doomsday_device_out_of_station_range_abo), I18n.T(Tx.error_er0rr_r0rro_r41_f0e4), TRUE);
             owner.ShutOffDoomsdayDevice();
             return null;
         }
@@ -395,7 +395,7 @@ public partial class obj_machinery_doomsday_device : obj_machinery
         }
         else if (world.time >= Dm.num(next_announce))
         {
-            minor_announce(I18n.T(Tx.seconds_until_doomsday_device_activation, sec_left), "ERROR ER0RR $R0RRO$!R41.%%!!(%$^^__+ @#F0E4", TRUE);
+            minor_announce(I18n.T(Tx.seconds_until_doomsday_device_activation, sec_left), I18n.T(Tx.error_er0rr_r0rro_r41_f0e4), TRUE);
             next_announce = Dm.num(next_announce) + MalfDefines.DOOMSDAY_ANNOUNCE_INTERVAL;
         }
         return null;
@@ -1163,19 +1163,19 @@ public partial class datum_action_innate_ai_ranged_emag : datum_action_innate_ai
 
         if (!Dm.truthy(ai_clicker.can_see(clicked_on)))
         {
-            clicked_on.balloon_alert(ai_clicker, "can't see!");
+            clicked_on.balloon_alert(ai_clicker, I18n.T(Tx.cant_see));
             return FALSE;
         }
 
         if (clicked_on is obj_machinery clicked_machine && !Dm.truthy(clicked_machine.is_operational))
         {
-            clicked_machine.balloon_alert(ai_clicker, "not operational!");
+            clicked_machine.balloon_alert(ai_clicker, I18n.T(Tx.not_operational));
             return FALSE;
         }
 
         if (!compatable_typepaths.Any(t => t.IsInstanceOfType(clicked_on)))
         {
-            clicked_on.balloon_alert(ai_clicker, "incompatable!");
+            clicked_on.balloon_alert(ai_clicker, I18n.T(Tx.incompatable));
             return FALSE;
         }
 
@@ -1183,20 +1183,20 @@ public partial class datum_action_innate_ai_ranged_emag : datum_action_innate_ai
         {
             if (!Dm.truthy(clicked_airlock.canAIControl(ai_clicker)))
             {
-                clicked_airlock.balloon_alert(ai_clicker, "unable to interface!");
+                clicked_airlock.balloon_alert(ai_clicker, I18n.T(Tx.unable_to_interface));
                 return FALSE;
             }
         }
 
         if (clicked_on is obj_machinery_airalarm alarm && Dm.truthy(alarm.aidisabled))
         {
-            alarm.balloon_alert(ai_clicker, "unable to interface!");
+            alarm.balloon_alert(ai_clicker, I18n.T(Tx.unable_to_interface));
             return FALSE;
         }
 
         if (clicked_on is obj_machinery_power_apc clicked_apc && Dm.truthy(clicked_apc.aidisabled))
         {
-            clicked_apc.balloon_alert(ai_clicker, "unable to interface!");
+            clicked_apc.balloon_alert(ai_clicker, I18n.T(Tx.unable_to_interface));
             return FALSE;
         }
 
@@ -1236,7 +1236,7 @@ public partial class datum_action_innate_ai_ranged_core_tilt : datum_action_inna
     {
         if (!(time_til_next_tilt <= world.time)) // COOLDOWN_FINISHED(src, time_til_next_tilt)
         {
-            clicker.balloon_alert(clicker, "on cooldown!");
+            clicker.balloon_alert(clicker, I18n.T(Tx.on_cooldown));
             return FALSE;
         }
 
@@ -1253,7 +1253,7 @@ public partial class datum_action_innate_ai_ranged_core_tilt : datum_action_inna
 
         if (target == ai_clicker.loc)
         {
-            target.balloon_alert(ai_clicker, "can't roll on yourself!");
+            target.balloon_alert(ai_clicker, I18n.T(Tx.cant_roll_on_yourself));
             return FALSE;
         }
 
@@ -1263,7 +1263,7 @@ public partial class datum_action_innate_ai_ranged_core_tilt : datum_action_inna
         turf temp_target = get_step(ai_clicker, picked_dir); // we can move during the timer so we cant just pass the ref
 
         Dm.@new<obj_effect_temp_visual_telegraphing_vending_machine_tilt>(temp_target, roll_over_time);
-        ai_clicker.balloon_alert_to_viewers("rolling...");
+        ai_clicker.balloon_alert_to_viewers(I18n.T(Tx.rolling));
         _addtimer(Dm.@new<datum_callback>(this, nameof(do_roll_over), ai_clicker, picked_dir), roll_over_time, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 1229);
 
         adjust_uses(-1);
@@ -1343,7 +1343,7 @@ public partial class datum_action_innate_ai_ranged_remote_vendor_tilt : datum_ac
 
         if (clicked_on is not obj_machinery_vending) // isvendor
         {
-            clicked_on.balloon_alert(ai_clicker, "not a vendor!");
+            clicked_on.balloon_alert(ai_clicker, I18n.T(Tx.not_a_vendor));
             return FALSE;
         }
 
@@ -1351,19 +1351,19 @@ public partial class datum_action_innate_ai_ranged_remote_vendor_tilt : datum_ac
 
         if (Dm.truthy(clicked_vendor.tilted))
         {
-            clicked_vendor.balloon_alert(ai_clicker, "already tilted!");
+            clicked_vendor.balloon_alert(ai_clicker, I18n.T(Tx.already_tilted));
             return FALSE;
         }
 
         if (!Dm.truthy(clicked_vendor.tiltable))
         {
-            clicked_vendor.balloon_alert(ai_clicker, "cannot be tilted!");
+            clicked_vendor.balloon_alert(ai_clicker, I18n.T(Tx.cannot_be_tilted));
             return FALSE;
         }
 
         if (!Dm.truthy(clicked_vendor.is_operational))
         {
-            clicked_vendor.balloon_alert(ai_clicker, "inoperable!");
+            clicked_vendor.balloon_alert(ai_clicker, I18n.T(Tx.inoperable));
             return FALSE;
         }
 
@@ -1381,7 +1381,7 @@ public partial class datum_action_innate_ai_ranged_remote_vendor_tilt : datum_ac
 
         Dm.@new<obj_effect_temp_visual_telegraphing_vending_machine_tilt>(target, time_to_tilt);
         clicked_vendor.visible_message(span_warning(I18n.T(Tx.starts_falling_over, clicked_vendor)));
-        clicked_vendor.balloon_alert_to_viewers("falling over...");
+        clicked_vendor.balloon_alert_to_viewers(I18n.T(Tx.falling_over));
         _addtimer(Dm.@new<datum_callback>(this, nameof(do_vendor_tilt), clicked_vendor, target), time_to_tilt, file: "code/modules/antagonists/malf_ai/malf_ai_modules.dm", line: 1342);
 
         adjust_uses(-1);

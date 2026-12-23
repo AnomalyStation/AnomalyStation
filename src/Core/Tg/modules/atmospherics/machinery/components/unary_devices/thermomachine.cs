@@ -42,21 +42,21 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn []", Dm.truthy(on) ? "off" : "on");
-        context[SCREENTIP_CONTEXT_ALT_LMB] = "Cycle temperature";
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.turn, Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.cycle_temperature);
         if (held_item == null)
             return CONTEXTUAL_SCREENTIP_SET;
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Rotate";
-            context[SCREENTIP_CONTEXT_RMB] = Dm.text("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rotate);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Change piping layer";
-            context[SCREENTIP_CONTEXT_RMB] = "Change piping color";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.change_piping_layer);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.change_piping_color);
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }

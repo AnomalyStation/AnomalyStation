@@ -81,41 +81,41 @@ public partial class obj_structure_sink : obj_structure
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Wash hands";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.wash_hands);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (is_reagent_container(held_item))
         {
             if (Dm.truthy(held_item.is_refillable()) && !Dm.truthy(((datum_reagents)held_item.reagents).holder_full()))
-                context[SCREENTIP_CONTEXT_LMB] = "Fill container";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.fill_container);
             if (((datum_reagents)held_item.reagents).total_volume > 0)
-                context[SCREENTIP_CONTEXT_RMB] = "Drain container";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.drain_container);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_mop || (held_item as obj_item_rag)?.blood_level == 0)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Wet mop";
-            context[SCREENTIP_CONTEXT_RMB] = "Wash out mop";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.wet_mop);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.wash_out_mop);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_stock_parts_water_recycler && !Dm.truthy(has_water_reclaimer))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install recycler";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_recycler);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_storage_fancy_pickles_jar)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Clean pickle jar";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.clean_pickle_jar);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (!Dm.truthy((user as mob_living)?.combat_mode) || Dm.truthy(Dm.bitand(held_item.item_flags, NOBLUDGEON)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Clean item";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.clean_item);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -336,7 +336,7 @@ public partial class obj_structure_sink : obj_structure
 
         if (((datum_reagents)tool.reagents).total_volume <= 0)
         {
-            balloon_alert(user, "already empty!");
+            balloon_alert(user, I18n.T(Tx.already_empty));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -405,7 +405,7 @@ public partial class obj_item_wallframe_sinkframe : obj_item_wallframe
     {
         if (held_item is obj_item_stock_parts_water_recycler && result_path == typeof(obj_structure_sink_greyscale))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Install recycler";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_recycler);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -431,7 +431,7 @@ public partial class obj_item_wallframe_sinkframe : obj_item_wallframe
             qdel(tool);
             result_path = typeof(obj_structure_sink_greyscale_filled);
             playsound(this, Dm.resource("sound/machines/click.ogg"), 20, TRUE);
-            balloon_alert(user, "water recycler installed!");
+            balloon_alert(user, I18n.T(Tx.water_recycler_installed));
             return ITEM_INTERACT_SUCCESS;
         }
         await DmTask.CompletedTask;

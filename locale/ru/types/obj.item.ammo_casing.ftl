@@ -73,28 +73,28 @@ obj-item-ammo_casing-a50ae = гильза .50AE
     .pre = гильзе .50AE
     .gender = female
 # machine draft
-obj-item-ammo_casing-arrow = Стрела
-    .gen = Стрелы
-    .dat = Стреле
-    .acc = Стрелу
-    .ins = Стрелой
-    .pre = Стреле
+obj-item-ammo_casing-arrow = стрела
+    .gen = стрелы
+    .dat = стреле
+    .acc = стрелу
+    .ins = стрелой
+    .pre = стреле
     .gender = female
 # machine draft
-obj-item-ammo_casing-arrow-ashen = Пепельная стрела
-    .gen = Пепельной стрелы
-    .dat = Пепельной стреле
-    .acc = Пепельную стрелу
-    .ins = Пепельной стрелой
-    .pre = Пепельной стреле
+obj-item-ammo_casing-arrow-ashen = пепельная стрела
+    .gen = пепельной стрелы
+    .dat = пепельной стреле
+    .acc = пепельную стрелу
+    .ins = пепельной стрелой
+    .pre = пепельной стреле
     .gender = female
 # machine draft
-obj-item-ammo_casing-arrow-holy = Святая стрела
-    .gen = Святой стрелы
-    .dat = Святой стреле
-    .acc = Святую стрелу
-    .ins = Святой стрелой
-    .pre = Святой стреле
+obj-item-ammo_casing-arrow-holy = святая стрела
+    .gen = святой стрелы
+    .dat = святой стреле
+    .acc = святую стрелу
+    .ins = святой стрелой
+    .pre = святой стреле
     .gender = female
 # machine draft
 obj-item-ammo_casing-arrow-holy-blazing = стрела «пылающая звезда»
@@ -105,12 +105,12 @@ obj-item-ammo_casing-arrow-holy-blazing = стрела «пылающая зве
     .pre = стреле «пылающая звезда»
     .gender = female
 # machine draft
-obj-item-ammo_casing-arrow-plastic = Пластиковая стрела
-    .gen = Пластиковой стрелы
-    .dat = Пластиковой стреле
-    .acc = Пластиковую стрелу
-    .ins = Пластиковой стрелой
-    .pre = Пластиковой стреле
+obj-item-ammo_casing-arrow-plastic = пластиковая стрела
+    .gen = пластиковой стрелы
+    .dat = пластиковой стреле
+    .acc = пластиковую стрелу
+    .ins = пластиковой стрелой
+    .pre = пластиковой стреле
     .gender = female
 # machine draft
 obj-item-ammo_casing-arrow-poison = ядовитая стрела
@@ -121,12 +121,12 @@ obj-item-ammo_casing-arrow-poison = ядовитая стрела
     .pre = ядовитой стреле
     .gender = female
 # machine draft
-obj-item-ammo_casing-arrow-sticky = Липкая стрела
-    .gen = Липкой стрелы
-    .dat = Липкой стреле
-    .acc = Липкую стрелу
-    .ins = Липкой стрелой
-    .pre = Липкой стреле
+obj-item-ammo_casing-arrow-sticky = липкая стрела
+    .gen = липкой стрелы
+    .dat = липкой стреле
+    .acc = липкую стрелу
+    .ins = липкой стрелой
+    .pre = липкой стреле
     .gender = female
 # machine draft
 obj-item-ammo_casing-c10mm = гильза 10 мм
@@ -651,12 +651,12 @@ obj-item-ammo_casing-rebar-hydrogen = болт из металлического
     .pre = болте из металлического водорода
     .gender = male
 # machine draft
-obj-item-ammo_casing-rebar-paperball = Бумажный шарик
-    .gen = Бумажного шарика
-    .dat = Бумажному шарику
-    .acc = Бумажный шарик
-    .ins = Бумажным шариком
-    .pre = Бумажном шарике
+obj-item-ammo_casing-rebar-paperball = бумажный шарик
+    .gen = бумажного шарика
+    .dat = бумажному шарику
+    .acc = бумажный шарик
+    .ins = бумажным шариком
+    .pre = бумажном шарике
     .gender = male
 # machine draft
 obj-item-ammo_casing-rebar-supermatter = болт из суперматерии

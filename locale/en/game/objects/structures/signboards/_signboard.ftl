@@ -11,3 +11,7 @@ soft-blocked-word = Soft Blocked Word
 set-text = set text
 cleared-text = cleared text
 locked = locked!
+unsecure = Unsecure
+secure = Secure
+set-displayed-text = Set Displayed Text
+clear-sign = Clear Sign

@@ -9,3 +9,5 @@ climbing = climbing { $a1 }...
 theres-nothing-that-way = there's nothing that way!
 climbs = { $a1 } climbs { $a2 } { $a3 }.
 climbed = climbed { $a1 }
+climb-up = Climb up
+climb-down = Climb down

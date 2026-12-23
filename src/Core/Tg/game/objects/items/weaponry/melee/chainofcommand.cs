@@ -31,7 +31,7 @@ public partial class obj_item_melee_chainofcommand : obj_item_melee
     {
         if (isliving(target))
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Hasten";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.hasten);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;

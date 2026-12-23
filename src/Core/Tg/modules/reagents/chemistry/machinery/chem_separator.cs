@@ -87,17 +87,17 @@ public partial class obj_structure_chem_separator : obj_structure
         {
             if (!QDELETED(distilled_container))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Remove beaker";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_beaker);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             if (!QDELETED(fuel_container))
             {
-                context[SCREENTIP_CONTEXT_RMB] = "Remove fuel";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_fuel);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             if (Dm.truthy(burner_on))
             {
-                context[SCREENTIP_CONTEXT_ALT_LMB] = "Off burner";
+                context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.off_burner);
                 dot = CONTEXTUAL_SCREENTIP_SET;
             }
             return dot;
@@ -105,7 +105,7 @@ public partial class obj_structure_chem_separator : obj_structure
 
         if (!Dm.truthy(condenser_installed) && istype(held_item, typeof(obj_item_assembly_igniter_condenser)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Installer cooler";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.installer_cooler);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -125,7 +125,7 @@ public partial class obj_structure_chem_separator : obj_structure
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -366,7 +366,7 @@ public partial class obj_structure_chem_separator : obj_structure
             distilled_container = tool as obj_item_reagent_containers;
 
             START_PROCESSING(SSobj, this);
-            balloon_alert(user, "distillation container added.");
+            balloon_alert(user, I18n.T(Tx.distillation_container_added));
 
             await ui_interact(user);
             update_appearance(UPDATE_OVERLAYS);
@@ -382,7 +382,7 @@ public partial class obj_structure_chem_separator : obj_structure
             condenser_installed = TRUE;
             await update_static_data_for_all_viewers();
             qdel(tool);
-            balloon_alert(user, "condenser installed.");
+            balloon_alert(user, I18n.T(Tx.condenser_installed));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -444,7 +444,7 @@ public partial class obj_structure_chem_separator : obj_structure
                 return ITEM_INTERACT_BLOCKING;
             }
             fuel_container = tool as obj_item_reagent_containers;
-            balloon_alert(user, "fuel container added.");
+            balloon_alert(user, I18n.T(Tx.fuel_container_added));
 
             await ui_interact(user);
             return ITEM_INTERACT_SUCCESS;

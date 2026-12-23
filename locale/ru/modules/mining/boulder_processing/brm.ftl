@@ -50,3 +50,23 @@ unanchored = откреплено!
 no-boulders-to-collect = нет валунов для сбора!
 # machine draft
 boulder-appears = появляется валун!
+# machine draft
+chor = { $a1 ->
+    [Unan] Открепить
+   *[An] Закрепить
+ }
+# machine draft
+deconstruct = Разобрать
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+    [close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+teleport-single-boulder = Телепортировать один валун
+# machine draft
+toggle-automatic-boulder-retrieval = { $a1 ->
+        [Off] Выключить
+       *[On] Включить
+    } автоматическое извлечение валунов

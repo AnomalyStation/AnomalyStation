@@ -57,8 +57,8 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
 
         DmList multitool_tips = TgState.Current.obj_machinery_spaceship_navigation_beacon__Initialize__multitool_tips ??= Dm.list(
             Dm.kv(TOOL_MULTITOOL, Dm.list(
-                Dm.kv(SCREENTIP_CONTEXT_LMB, "Edit beacon name"),
-                Dm.kv(SCREENTIP_CONTEXT_RMB, "Lock/Unlock beacon"))));
+                Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.edit_beacon_name)),
+                Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.lock_unlock_beacon)))));
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), multitool_tips));
 
         radio = Dm.@new<obj_item_radio>(this);

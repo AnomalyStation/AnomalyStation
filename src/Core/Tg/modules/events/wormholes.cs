@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wormholes;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_round_event_wormholes : datum_round_event
     // tg: code/modules/events/wormholes.dm:37
     public override async DmTask announce__proc(object fake = null)
     {
-        priority_announce("Space-time anomalies detected on the station. There is no additional data.", "Anomaly Alert", ANNOUNCER_SPANOMALIES);
+        priority_announce(I18n.T(Tx.space_time_anomalies_detected_on_the_sta), I18n.T(Tx.anomaly_alert), ANNOUNCER_SPANOMALIES);
     }
 
     // tg: code/modules/events/wormholes.dm:40

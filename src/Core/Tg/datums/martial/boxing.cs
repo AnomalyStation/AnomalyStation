@@ -129,7 +129,7 @@ public partial class datum_martial_art_boxing : datum_martial_art
     {
         if (Dm.truthy(honorable_boxer) && !Dm.truthy(ignore_grab_restriction))
         {
-            attacker.balloon_alert(attacker, "no grabbing while boxing!");
+            attacker.balloon_alert(attacker, I18n.T(Tx.no_grabbing_while_boxing));
             return MARTIAL_ATTACK_FAIL;
         }
         return MARTIAL_ATTACK_INVALID; //UNLESS YOU'RE EVIL
@@ -152,7 +152,7 @@ public partial class datum_martial_art_boxing : datum_martial_art
         {
             if ((Dm.eq(defender.body_position, LYING_DOWN) && Dm.num(defender.get_stamina_loss()) >= 100) || IS_UNCONSCIOUS(defender)) //If they're in stamcrit or unconscious, don't bloody punch them
             {
-                attacker.balloon_alert(attacker, "unsportsmanlike behaviour!");
+                attacker.balloon_alert(attacker, I18n.T(Tx.unsportsmanlike_behaviour));
                 return FALSE;
             }
         }

@@ -239,12 +239,12 @@ obj-effect-temp_visual-dir_setting-speedbike_trail = следы спидбайк
     .pre = следах спидбайка
     .gender = plural
 # machine draft
-obj-effect-temp_visual-dir_setting-wraith = Тень
-    .gen = Тени
-    .dat = Тени
-    .acc = Тень
-    .ins = Тенью
-    .pre = Тени
+obj-effect-temp_visual-dir_setting-wraith = тень
+    .gen = тени
+    .dat = тени
+    .acc = тень
+    .ins = тенью
+    .pre = тени
     .gender = female
 # machine draft
 obj-effect-temp_visual-dragon_swoop = верная смерть
@@ -263,12 +263,12 @@ obj-effect-temp_visual-drakewall = Огненный барьер
     .pre = Огненном барьере
     .gender = male
 # machine draft
-obj-effect-temp_visual-dust_cloud = Пыль
-    .gen = Пыли
-    .dat = Пыли
-    .acc = Пыль
-    .ins = Пылью
-    .pre = Пыли
+obj-effect-temp_visual-dust_cloud = пыль
+    .gen = пыли
+    .dat = пыли
+    .acc = пыль
+    .ins = пылью
+    .pre = пыли
     .gender = female
 # machine draft
 obj-effect-temp_visual-effect_trail = след эффекта
@@ -439,12 +439,12 @@ obj-effect-temp_visual-immortality_pulse = бессмертный импульс
     .pre = бессмертном импульсе
     .gender = male
 # machine draft
-obj-effect-temp_visual-incoming_thing_acid = Кислота
-    .gen = Кислоты
-    .dat = Кислоте
-    .acc = Кислоту
-    .ins = Кислотой
-    .pre = Кислоте
+obj-effect-temp_visual-incoming_thing_acid = кислота
+    .gen = кислоты
+    .dat = кислоте
+    .acc = кислоту
+    .ins = кислотой
+    .pre = кислоте
     .gender = female
 # BandaStation: code/game/objects/items/crab17.dm
 obj-effect-temp_visual-incoming_thing_acid--desc = Уйди с дороги!
@@ -585,12 +585,12 @@ obj-effect-temp_visual-minebot_target = Цель ракеты
     .pre = Цели ракеты
     .gender = female
 # machine draft
-obj-effect-temp_visual-mook_dust = Пыль
-    .gen = Пыли
-    .dat = Пыли
-    .acc = Пыль
-    .ins = Пылью
-    .pre = Пыли
+obj-effect-temp_visual-mook_dust = пыль
+    .gen = пыли
+    .dat = пыли
+    .acc = пыль
+    .ins = пылью
+    .pre = пыли
     .gender = female
 # machine draft
 obj-effect-temp_visual-paper_scatter = разлетающаяся бумага
@@ -681,12 +681,12 @@ obj-effect-temp_visual-security_holosign = охранный голознак
     .pre = охранном голознаке
     .gender = male
 # machine draft
-obj-effect-temp_visual-shadow_telegraph = Тень
-    .gen = Тени
-    .dat = Тени
-    .acc = Тень
-    .ins = Тенью
-    .pre = Тени
+obj-effect-temp_visual-shadow_telegraph = тень
+    .gen = тени
+    .dat = тени
+    .acc = тень
+    .ins = тенью
+    .pre = тени
     .gender = female
 # machine draft
 obj-effect-temp_visual-slippery_ice = скользкая кислота
@@ -761,12 +761,12 @@ obj-effect-temp_visual-teleporting_tornado = торнадо
     .pre = торнадо
     .gender = neuter
 # machine draft
-obj-effect-temp_visual-wizard = Вода
-    .gen = Воды
-    .dat = Воде
-    .acc = Воду
-    .ins = Водой
-    .pre = Воде
+obj-effect-temp_visual-wizard = вода
+    .gen = воды
+    .dat = воде
+    .acc = воду
+    .ins = водой
+    .pre = воде
     .gender = female
 # machine draft
 obj-effect-temp_visual-at_shield--desc = Мерцающее силовое поле, защищающее колосса.

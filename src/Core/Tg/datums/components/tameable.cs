@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_tameable;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_component_tameable : datum_component
             inform_tamer = TRUE;
         }
 
-        source.balloon_alert(attacker, "eats from your hand");
+        source.balloon_alert(attacker, I18n.T(Tx.eats_from_your_hand));
         if (prob(modified_tame_chance)) //note: lack of feedback message is deliberate, keep them guessing unless they're an expert!
             on_tame(source, attacker, food, inform_tamer);
         else
@@ -92,7 +93,7 @@ public partial class datum_component_tameable : datum_component
         {
             Waiting.Detach(((mob_living)source).befriend(tamer));
             if (Dm.truthy(inform_tamer))
-                source.balloon_alert(tamer, "tamed");
+                source.balloon_alert(tamer, I18n.T(Tx.tamed));
         }
 
         if (HAS_TRAIT(tamer, TRAIT_BEAST_EMPATHY))

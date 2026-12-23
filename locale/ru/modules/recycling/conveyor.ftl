@@ -95,3 +95,29 @@ is-set-to-configuration-it-can-be = У { CASE($a1, "gen") } выбрана ко�
 is-set-to-move-seconds-per-belt = У { CASE($a1, "gen") } время перемещения на одну секцию ленты: { $a2 } сек. Изменить его можно <b>мультитулом</b>.
 # machine draft
 use-a-conveyor-switch-assembly-on-this = Перед установкой примените к нему сборку переключателя конвейерной ленты, чтобы подключить к рычагу.
+# machine draft
+detach = Отсоединить
+# machine draft
+view-wires = Осмотреть провода
+# machine draft
+extend-current-conveyor-belt = Продлить конвейерную ленту
+# machine draft
+rotate-conveyor-belt-clockwise = Повернуть конвейерную ленту по часовой стрелке
+# machine draft
+rotate-conveyor-belt-counterclockwise = Повернуть конвейерную ленту против часовой стрелки
+# machine draft
+invert-conveyor-belt = Обратить ход конвейерной ленты
+# machine draft
+flip-conveyor-belt = Перевернуть конвейерную ленту
+# machine draft
+toggle-conveyor-belt-wire-mode = Переключить проводной режим конвейера
+# machine draft
+toggle-forwards = Переключить ход вперёд
+# machine draft
+toggle-backwards = Переключить ход назад
+# machine draft
+set-speed = Задать скорость
+# machine draft
+toggle-oneway = Переключить односторонний режим
+# machine draft
+invert = Обратить

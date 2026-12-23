@@ -4,3 +4,4 @@ notably-if-absolutely-necessary-you-can = Notably, if absolutely necessary, you 
 laws = LAWS:
 not-in-the-sat = not in the sat!
 unpacking = unpacking...
+due-to-a-research-mishap-has-been = Due to a research mishap, { $a1 } has been sent to be your replacement AI at { $a2 }. Please treat them with respect.

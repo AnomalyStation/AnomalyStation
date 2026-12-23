@@ -20,7 +20,7 @@ public partial class datum_grand_finale_armageddon : datum_grand_finale
             "Tremble before my glory!", "Pick a god and pray!", "It's no use!",
             "If the gods wanted you to live, they would not have created me!", "God stays in heaven out of fear of what I have created!",
             "Ruination is come!", "All of creation, bend to my will!");
-        priority_announce(Dm.pick(words), sound: "sound/effects/magic/voidblink.ogg", sender_override: invoker.real_name, color_override: "purple");
+        priority_announce(Dm.pick(words), sound: "sound/effects/magic/voidblink.ogg", sender_override: I18n.Verbatim(invoker.real_name as string), color_override: "purple");
         var location = get_turf(invoker);
         await invoker.gib(DROP_ALL_REMAINS);
         var options = doom_options(SSmapping.is_planetary());

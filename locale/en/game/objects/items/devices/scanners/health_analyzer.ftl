@@ -111,3 +111,6 @@ makes-a-disappointed-buzz-and-pricks-you = { $a1 } makes a disappointed buzz and
 scans-for = { $a1 } scans { $a2 } for { $a3 }.
 you-scan-for = You scan { $a1 } for { $a2 }.
 makes-a-sad-buzz-and-briefly-displays = { $a1 } makes a sad buzz and briefly displays an unhappy face, indicating it can't scan { $a2 }.
+scan-health = Scan health
+scan-wounds = Scan wounds
+scan-chemicals = Scan chemicals

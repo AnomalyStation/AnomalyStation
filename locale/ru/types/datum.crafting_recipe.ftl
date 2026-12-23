@@ -1632,12 +1632,12 @@ datum-crafting_recipe-patronbottle = Бутылка «Патрон»
     .pre = Бутылке «Патрон»
     .gender = female
 # machine draft
-datum-crafting_recipe-ph_booklet = Буклет pH
-    .gen = Буклета pH
-    .dat = Буклету pH
-    .acc = Буклет pH
-    .ins = Буклетом pH
-    .pre = Буклете pH
+datum-crafting_recipe-ph_booklet = буклет pH
+    .gen = буклета pH
+    .dat = буклету pH
+    .acc = буклет pH
+    .ins = буклетом pH
+    .pre = буклете pH
     .gender = male
 # BandaStation: modular_bandastation/translations/public/ru_names/photon_cannon.toml
 datum-crafting_recipe-photoncannon = фотонная пушка

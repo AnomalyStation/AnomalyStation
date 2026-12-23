@@ -34,3 +34,13 @@ market-placement-fee-2 = Рынок: плата за размещение
 seller = { $a1 }Продавец: { $a2 }
 # machine draft
 item-placed-on-the-market = Предмет выставлен на рынок!
+# machine draft
+close = Закрыть
+# machine draft
+insert = Вставить
+# machine draft
+open = Открыть
+# machine draft
+restock = Пополнить
+# machine draft
+place-on-market = Выставить на рынок

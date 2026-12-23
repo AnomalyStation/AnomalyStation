@@ -7,3 +7,5 @@ cannot-find = { $a1 } cannot find <b>{ $a2 }</b>!
 malfunctions-spraying-chemicals-everywhe = { $a1 } malfunctions, spraying chemicals everywhere!
 chem-dispenser = chem dispenser
 creates-and-dispenses-chemicals = Creates and dispenses chemicals.
+already-emagged = already emagged!
+safeties-shorted-out = safeties shorted out

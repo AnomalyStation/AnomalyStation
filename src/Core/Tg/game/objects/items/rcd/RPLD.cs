@@ -246,7 +246,7 @@ public partial class obj_item_construction_plumbing : obj_item_construction
         if (!Dm.truthy(await useResource(cost, user, TRUE)) || !Dm.truthy(is_allowed = await canPlace(destination as turf)))
         {
             if (!Dm.truthy(is_allowed))
-                balloon_alert(user, "tile is blocked!");
+                balloon_alert(user, I18n.T(Tx.tile_is_blocked));
             return FALSE;
         }
         if (!Dm.truthy(await build_delay(user, cost, target: destination)))
@@ -254,7 +254,7 @@ public partial class obj_item_construction_plumbing : obj_item_construction
         if (!Dm.truthy(await useResource(cost, user, TRUE)) || !Dm.truthy(is_allowed = await canPlace(destination as turf)))
         {
             if (!Dm.truthy(is_allowed))
-                balloon_alert(user, "tile is blocked!");
+                balloon_alert(user, I18n.T(Tx.tile_is_blocked));
             return FALSE;
         }
 
@@ -298,7 +298,7 @@ public partial class obj_item_construction_plumbing : obj_item_construction
                 obj_machinery machine_target = (obj_machinery)interacting_with;
                 if (Dm.truthy(machine_target.anchored))
                 {
-                    balloon_alert(user, "unanchor first!");
+                    balloon_alert(user, I18n.T(Tx.unanchor_first));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 if (Dm.truthy(await do_after(user, 2 * SECONDS, target: interacting_with)))
@@ -306,7 +306,7 @@ public partial class obj_item_construction_plumbing : obj_item_construction
                     float design_cost = Dm.num(designs[machine_target.type]);
                     float to_return = min(design_cost, max_matter - matter); // Give back matter was used to create smth
                     if (to_return < design_cost)
-                        balloon_alert(user, "storage full!");
+                        balloon_alert(user, I18n.T(Tx.storage_full));
                     matter += to_return;
                     await machine_target.deconstruct();
                     playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE); //this is just such a great sound effect
@@ -334,7 +334,7 @@ public partial class obj_item_construction_plumbing : obj_item_construction
         {
             current_color = GLOB.pipe_color_name[duct.duct_color] as string;
             current_layer = GLOB.plumbing_layer_names[Dm.text("[]", duct.duct_layer)] as string;
-            balloon_alert(user, Dm.text("using [], layer []", current_color, current_layer));
+            balloon_alert(user, I18n.T(Tx.using_layer, current_color, current_layer));
             return ITEM_INTERACT_SUCCESS;
         }
         return ITEM_INTERACT_BLOCKING;

@@ -92,6 +92,6 @@ public partial class obj_effect_meteor_dark_matteor : obj_effect_meteor
         // when it had been green: the port tests that a level was kept (a tg slip, not-translated.md)
         if (previous_security_level != null && !Dm.eq(SSsecurity_level.get_current_level_as_number(), SEC_LEVEL_DELTA))
             SSsecurity_level.set_level(previous_security_level);
-        priority_announce("Wow. The Dark Matt-eor actually missed your station. Don't forget to thank your Chaplain for his apparent divine intervention.", "Meteor Update");
+        priority_announce(I18n.T(Tx.wow_the_dark_matt_eor_actually_missed), I18n.T(Tx.meteor_update));
     }
 }

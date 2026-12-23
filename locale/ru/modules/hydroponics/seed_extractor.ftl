@@ -20,3 +20,9 @@ you-take-out-of-the-slot = Вы достаёте { CASE($a1, "acc") } из сл�
 falls-onto-the-floor = { CAPITALIZE(CASE($a1, "nom")) } падает на пол.
 # machine draft
 you-hear-a-soft-clatter = Вы слышите тихий стук.
+# machine draft
+make-seeds = Сделать семена
+# machine draft
+make-store-seeds = Сделать и сохранить семена
+# machine draft
+store-seeds = Сохранить семена

@@ -3,8 +3,8 @@ panel = { $a1 ->
         [Close] Закрыть
        *[Open] Открыть
     } панель
-# BandaStation: code/game/machinery/recharger.dm
-the-status-display-reads = Статус дисплей показывает:
+# machine draft
+the-status-display-reads = Дисплей состояния показывает:
 # machine draft
 currently-active = Сейчас { $a1 ->
          [in] не активно
@@ -50,3 +50,11 @@ turned = { $a1 ->
     }
 # BandaStation: code/game/machinery/slotmachine.dm
 no-power = нет энергии!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+lock = Запереть
+# machine draft
+toggle = Переключить
+# machine draft
+unlock = Отпереть

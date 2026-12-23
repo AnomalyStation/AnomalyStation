@@ -200,7 +200,7 @@ public partial class obj_item_card_emagfake : obj_item_card
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         if (user != null)
         {
-            balloon_alert(user, "rigged to blow");
+            balloon_alert(user, I18n.T(Tx.rigged_to_blow));
             log_bomber(user, "rigged to blow", this, "(emagging)");
         }
         return TRUE;

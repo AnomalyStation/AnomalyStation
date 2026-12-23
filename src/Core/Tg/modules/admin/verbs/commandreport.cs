@@ -214,7 +214,7 @@ public partial class datum_command_report_menu : datum
                 else if (command_name == WIZARD_PRESET)
                     chosen_color = "purple";
             }
-            priority_announce(command_report_content, subheader == "" ? null : subheader, report_sound, has_important_message: TRUE, color_override: chosen_color);
+            priority_announce(I18n.Verbatim(Dm.str(command_report_content)), subheader == "" ? null : subheader, report_sound, has_important_message: TRUE, color_override: chosen_color);
         }
 
         if (!Dm.truthy(announce_contents) || Dm.truthy(print_report))

@@ -15,3 +15,4 @@ nothing-happens = Nothing happens.
 failed-to-connect-to-the-port = { $a1 } failed to connect to the port.
 connects = { $a1 } connects { $a2 }.
 you-fasten-to-the-port = You fasten { $a1 } to the port.
+repair = Repair

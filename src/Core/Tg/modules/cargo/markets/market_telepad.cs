@@ -56,24 +56,24 @@ public partial class obj_machinery_ltsrbt : obj_machinery
         {
             if (Dm.truthy(state_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Insert";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             if (Dm.truthy(held_item.get_item_credit_value()) && !Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Restock";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.restock);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             return NONE;
         }
         if (Dm.truthy(state_open))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Close";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.close);
             return CONTEXTUAL_SCREENTIP_SET;
         }
-        context[SCREENTIP_CONTEXT_LMB] = "Open";
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open);
         if (occupant != null && !Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
-            context[SCREENTIP_CONTEXT_RMB] = "Place on market";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.place_on_market);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

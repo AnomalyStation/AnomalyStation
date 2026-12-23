@@ -12,3 +12,15 @@ an-anomalous-crystal-has-been-activated = Аномальный кристалл 
 become-a-lightgeist-warning-you-can-no = Стать Светлячком? (Внимание, вас больше нельзя будет оживить!)
 # machine draft
 lightgeist-deployment = Развёртывание светляков
+# machine draft
+charging = зарядка...
+# BandaStation: code/datums/actions/action.dm
+dead = мёртв!
+# BandaStation: code/datums/actions/action.dm
+in-critical = в критическом состоянии
+# BandaStation: code/datums/actions/action.dm
+unconscious = без сознания!
+# machine draft
+wait = ждать ещё: { $a1 }!
+# machine draft
+cant-speak = не можете говорить!

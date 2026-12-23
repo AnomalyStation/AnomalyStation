@@ -3,3 +3,7 @@ you-can-right-click-a-fluid-duct = You can right click a fluid duct to set the P
 you-set-the-layer-to = You set the layer to { $a1 }.
 plumbing-constructor = Plumbing Constructor
 an-expertly-modified-rcd-outfitted-to-co = An expertly modified RCD outfitted to construct plumbing machinery.
+tile-is-blocked = tile is blocked!
+unanchor-first = unanchor first!
+storage-full = storage full!
+using-layer = using { $a1 }, layer { $a2 }

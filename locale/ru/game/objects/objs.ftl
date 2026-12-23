@@ -1,7 +1,7 @@
 # machine draft
-with = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }{ $a5 }
+with = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") } с помощью { CASE($a4, "gen") }{ WORD($a5) }
 # machine draft
-you-with = Вы { WORD($a1) } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }{ $a4 }
+you-with = Вы { WORD($a1) } { CASE($a2, "acc") } с помощью { CASE($a3, "gen") }{ WORD($a4) }
 # BandaStation: code/game/objects/objs.dm
 renameable = с возможностью переименования
 # BandaStation: code/game/objects/objs.dm

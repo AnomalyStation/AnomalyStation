@@ -17,3 +17,5 @@ exceptional-plump-pie = превосходный пирог из толстош�
     .gender = male
 # machine draft
 microwave-is-taken-by-a-fey-mood = Микроволновку охватило загадочное настроение! Она приготовила превосходный пирог из толстошлемника!
+# machine draft
+slice = Нарезать

@@ -161,20 +161,20 @@ turf-open-space-bluespace = блюспейс-гиперзона
     .pre = блюспейс-гиперзоне
     .gender = female
 # machine draft
-turf-open-space-transit = Гиперпространство
-    .gen = Гиперпространства
-    .dat = Гиперпространству
-    .acc = Гиперпространство
-    .ins = Гиперпространством
-    .pre = Гиперпространстве
+turf-open-space-transit = гиперпространство
+    .gen = гиперпространства
+    .dat = гиперпространству
+    .acc = гиперпространство
+    .ins = гиперпространством
+    .pre = гиперпространстве
     .gender = neuter
 # machine draft
-turf-open-water = Вода
-    .gen = Воды
-    .dat = Воде
-    .acc = Воду
-    .ins = Водой
-    .pre = Воде
+turf-open-water = вода
+    .gen = воды
+    .dat = воде
+    .acc = воду
+    .ins = водой
+    .pre = воде
     .gender = female
 # machine draft
 turf-open-water-deep_beach = глубокая вода
@@ -193,12 +193,12 @@ turf-open-water-deep_beach-lethal = коварная вода
     .pre = коварной воде
     .gender = female
 # machine draft
-turf-open-water-hot_spring = Горячий источник
-    .gen = Горячего источника
-    .dat = Горячему источнику
-    .acc = Горячий источник
-    .ins = Горячим источником
-    .pre = Горячем источнике
+turf-open-water-hot_spring = горячий источник
+    .gen = горячего источника
+    .dat = горячему источнику
+    .acc = горячий источник
+    .ins = горячим источником
+    .pre = горячем источнике
     .gender = male
 # machine draft
 turf-open-water-no_planet_atmos-deep = глубокая вода

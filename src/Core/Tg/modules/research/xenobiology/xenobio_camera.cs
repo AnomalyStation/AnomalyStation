@@ -127,17 +127,17 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
         }
         if (istype(held_item, typeof(obj_item_food_monkeycube)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert monkey cubes";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_monkey_cubes);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_storage_bag)) || istype(held_item, typeof(obj_item_storage_box_monkeycubes)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Load monkey cubes";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.load_monkey_cubes);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_multitool)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Link monkey recycler";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.link_monkey_recycler);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

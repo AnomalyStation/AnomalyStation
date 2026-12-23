@@ -69,3 +69,7 @@ really-cant-seem-to-mount = { $a1 } really can't seem to mount { $a2 }...
 pulls-from-your-grip = \The { $a1 } pulls \the { $a2 } from your grip!
 dry-heaves = { $a1 } dry heaves!
 you-try-to-throw-up-but-theres = You try to throw up, but there's nothing in your stomach!
+remove-your-mask-first = remove your mask first!
+you-dont-have-lungs = you don't have lungs!
+your-lungs-are-too-damaged = your lungs are too damaged!
+you-fail-to-perform-cpr = you fail to perform CPR!

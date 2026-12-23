@@ -89,7 +89,7 @@ public partial class obj_machinery_power_manufacturing_crafter : obj_machinery_p
         if (result == null || result == recipe || !Dm.truthy(await user.can_perform_action(this)))
             return ITEM_INTERACT_FAILURE;
         recipe = result;
-        balloon_alert(user, "set");
+        balloon_alert(user, I18n.T(Tx.set));
         return ITEM_INTERACT_SUCCESS;
     }
 

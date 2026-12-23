@@ -50,10 +50,10 @@ public sealed class FluentMessages
     }
 
     /// <summary>
-    /// True for a group of words that code passes into sentences: pronouns, body zones, attack verbs, job titles. Their entries are
+    /// True for a group of words that code passes into sentences: pronouns, body zones, attack verbs, job titles, say verbs, radio channels. Their entries are
     /// like a name's, and are found by a translation's functions only, never as the translation of a whole text.
     /// </summary>
-    public static bool IsWords(string group) => group is "misc/pronouns" or "misc/zones" or "misc/verbs" or "misc/jobs";
+    public static bool IsWords(string group) => group is "misc/pronouns" or "misc/zones" or "misc/verbs" or "misc/jobs" or "misc/says" or "misc/channels";
 
     /// <summary>
     /// The message <paramref name="name"/> of <paramref name="group"/> with <paramref name="args"/> as <c>$a1</c>,
@@ -158,6 +158,7 @@ public sealed class FluentMessages
         // text's own key. tg capitalizes words in code, so "He" is the word "he" with a capital.
         private ((string Group, string Name)? Entry, bool Capital) Known()
         {
+            if (_arg.Verbatim) return (null, false);
             string english = _arg.English ?? _arg.Text;
             if (_entry != null || !(_arg.Raw || _arg.English != null) || string.IsNullOrEmpty(english)) return (_entry, false);
             if (_lang._wordEntry?.Invoke(english) is { } word) return (word, false);
@@ -173,7 +174,10 @@ public sealed class FluentMessages
         }
 
         public string Gender => Read(Known().Entry, "gender") ?? _arg.Gender ?? "other";
-        public string Word => Form(null, false);
+        // a phrase the code joined from words ("ineffectively" and a verb) has no entry as a whole: it is said word by word
+        public string Word => _arg.Raw && Known().Entry == null && (_arg.English ?? _arg.Text) is { } phrase && phrase.Contains(' ')
+            ? string.Join(' ', Array.ConvertAll(phrase.Split(' '), part => new NameValue(new LocaleArg(part) { Raw = true }, _lang).Word))
+            : Form(null, false);
         // a form is named by its first three letters: "accusative" is .acc
         public string Case(string form) => Form(form.Length < 3 ? null : form.Substring(0, 3).ToLowerInvariant(), true);
         public string AsString() => Read(_entry, null) ?? _arg.Text ?? "";

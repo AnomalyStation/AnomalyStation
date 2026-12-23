@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio_machines_storagebox;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class obj_machinery_power_manufacturing_storagebox : obj_machiner
     // tg: code/modules/manufactorio/machines/storagebox.dm:27
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, "disassembling...");
+        balloon_alert(user, I18n.T(Tx.disassembling));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return ITEM_INTERACT_FAILURE;
         await atom_destruction();
@@ -59,7 +60,7 @@ public partial class obj_machinery_power_manufacturing_storagebox : obj_machiner
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(((mob_living)user).combat_mode))
             return dot;
-        balloon_alert(user, "dumping..");
+        balloon_alert(user, I18n.T(Tx.dumping));
         if (!Dm.truthy(await do_after(user, 1.25f * SECONDS, this)))
             return dot;
         await dump_inventory_contents();

@@ -20,7 +20,7 @@ public partial class obj_item_reagent_containers_chem_pack : obj_item_reagent_co
     {
         if (Dm.truthy(Dm.bitand((reagents as datum_reagents).flags, SEALED_CONTAINER)))
         {
-            balloon_alert(user, "already sealed!");
+            balloon_alert(user, I18n.T(Tx.already_sealed));
             return CLICK_ACTION_BLOCKING;
         }
 
@@ -32,7 +32,7 @@ public partial class obj_item_reagent_containers_chem_pack : obj_item_reagent_co
         }
 
         update_container_flags(Dm.bitor(Dm.bitor(SEALED_CONTAINER, DRAWABLE), INJECTABLE));
-        balloon_alert(user, "sealed");
+        balloon_alert(user, I18n.T(Tx.@sealed));
         return CLICK_ACTION_SUCCESS;
     }
 

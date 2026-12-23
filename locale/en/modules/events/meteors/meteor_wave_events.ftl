@@ -1,0 +1,13 @@
+meteors-have-been-detected-on-collision = Meteors have been detected on collision course with the station.
+meteor-alert = Meteor Alert
+meaty-ores-have-been-detected-on-collisi = Meaty ores have been detected on collision course with the station.
+oh-crap-get-the-mop = Oh crap, get the mop.
+is-passing-through-a-debris-cloud-expect = { $a1 } is passing through a debris cloud, expect minor damage to external fittings and fixtures.
+nanotrasen-superweapons-division-is-test = Nanotrasen Superweapons Division is testing a new prototype { $a1 } { $a2 }, some mild debris is expected.
+a-neighbouring-station-is-throwing-rocks = A neighbouring station is throwing rocks at you. (Perhaps they've grown tired of your messages.)
+s-orbit-is-passing-through-a-cloud = { $a1 }'s orbit is passing through a cloud of remnants from an asteroid mining operation. Minor hull damage is to be expected.
+a-large-meteoroid-on-intercept-course-wi = A large meteoroid on intercept course with { $a1 } has been demolished. Residual debris may impact the station exterior.
+has-hit-a-particularly-rough-patch-of = { $a1 } has hit a particularly rough patch of space. Please mind any turbulence or damage from debris.
+collision-alert = Collision Alert
+our-sensors-have-detected-an-incoming-si = Our { $a1 } sensors have detected an incoming signature approaching { $a2 }. Please brace for impact.
+warning-excessive-tampering-of-meteor-sa = Warning. Excessive tampering of meteor satellites has attracted a dark matt-eor. Signature approaching { $a1 }. Please brace for impact.

@@ -14,3 +14,9 @@ higher-dimensional-affairs = { $a1 }: Отдел паранормальных я
 meteors-have-been-detected-on-collision = Зафиксировано движение астероидов на встречном со станцией курсе.
 # BandaStation: code/modules/events/meteors/dark_matteor_event.dm
 meteor-alert = Метеоры
+# machine draft
+emergency-shuttle-arrival = Прибытие эвакуационного шаттла
+# machine draft
+emergency-shuttle-uplink-alert = Система оповещения эвакуационного шаттла
+# machine draft
+has-docked-with-the-station-you-have = { CAPITALIZE(CASE($a1, "nom")) }: стыковка со станцией завершена. Время на посадку: { $a2 }.

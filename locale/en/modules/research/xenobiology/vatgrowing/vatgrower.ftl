@@ -16,3 +16,5 @@ already-has-a-sample = already has a sample
 added-sample = added sample
 it-seems-to-have-a-sample-in = It seems to have a sample in it!
 resampling-circuit-overloaded = resampling circuit overloaded
+add-sample = Add Sample
+pour-reagents = Pour Reagents

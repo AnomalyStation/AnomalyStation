@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_dough;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_food_dough : obj_item_food
     // tg: code/modules/food_and_drinks/food/dough.dm:17
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_ROLLINGPIN, typeof(obj_item_food_flatdough), 1, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Flatten"), Dm.named("sound_to_play", SFX_ROLLING_PIN_ROLLING));
+        await AddElement(typeof(datum_element_processable), TOOL_ROLLINGPIN, typeof(obj_item_food_flatdough), 1, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.flatten)), Dm.named("sound_to_play", SFX_ROLLING_PIN_ROLLING));
     }
 }
 
@@ -38,7 +39,7 @@ public partial class obj_item_food_flatdough : obj_item_food
     // tg: code/modules/food_and_drinks/food/dough.dm:34
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_doughslice), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_doughslice), 3, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -53,7 +54,7 @@ public partial class obj_item_food_doughslice : obj_item_food
     // tg: code/modules/food_and_drinks/food/dough.dm:65
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_bait_doughball), 5, 3 * SECONDS, Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_bait_doughball), 5, 3 * SECONDS, Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 
@@ -68,7 +69,7 @@ public partial class obj_item_food_cakebatter : obj_item_food
     // tg: code/modules/food_and_drinks/food/dough.dm:96
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_ROLLINGPIN, typeof(obj_item_food_piedough), 1, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Flatten"), Dm.named("sound_to_play", SFX_ROLLING_PIN_ROLLING));
+        await AddElement(typeof(datum_element_processable), TOOL_ROLLINGPIN, typeof(obj_item_food_piedough), 1, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.flatten)), Dm.named("sound_to_play", SFX_ROLLING_PIN_ROLLING));
     }
 }
 
@@ -92,7 +93,7 @@ public partial class obj_item_food_piedough : obj_item_food
     // tg: code/modules/food_and_drinks/food/dough.dm:120
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_rawpastrybase), 6, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_rawpastrybase), 6, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 

@@ -192,7 +192,7 @@ public partial class datum_revolution_handler : datum
             }
         }
 
-        priority_announce(I18n.T(Tx.it_appears_the_mutiny_has_been_quelled), null, null, null, Dm.text("[] Loyalty Monitoring Division", command_name()));
+        priority_announce(I18n.T(Tx.it_appears_the_mutiny_has_been_quelled), null, null, null, I18n.T(Tx.loyalty_monitoring_division, command_name()));
 
         result = STATION_VICTORY;
     }

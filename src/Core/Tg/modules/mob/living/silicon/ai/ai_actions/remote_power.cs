@@ -30,7 +30,7 @@ public partial class datum_action_innate_ai_ranged_power_apc : datum_action_inna
 
         if (clicked_on is not obj_machinery_power_apc) // isapc
         {
-            clicked_on.balloon_alert(ai_clicker, "not an APC!");
+            clicked_on.balloon_alert(ai_clicker, I18n.T(Tx.not_an_apc));
             return FALSE;
         }
 

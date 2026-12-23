@@ -10,3 +10,4 @@ node-unlock-failed-unknown-error = Node unlock failed: Unknown error.
 not-enough-research-points = Not enough research points...
 failed-to-research-node-internal-databas = Failed to research node: Internal database error!
 successfully-researched = Successfully researched { $a1 }.
+buffer-linked = buffer linked!

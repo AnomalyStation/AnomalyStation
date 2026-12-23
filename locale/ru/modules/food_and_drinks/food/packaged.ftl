@@ -20,3 +20,5 @@ is-inked-by = { CAPITALIZE(CASE($a1, "nom")) } пачкается чернила
 youve-been-inked-by = Вас окатил чернилами { CASE($a1, "nom") }!
 # machine draft
 per-200g-serving-contains-8g-sodium-25g = Порция 200 г содержит: 8 г натрия; 25 г жиров, из них 22 г насыщенных; 2 г сахара.
+# machine draft
+cut = Разрезать

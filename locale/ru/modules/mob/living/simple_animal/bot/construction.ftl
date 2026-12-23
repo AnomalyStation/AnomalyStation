@@ -112,3 +112,13 @@ some-kind-of-incomplete-mechanism-it-see = Какой-то незакончен�
 some-kind-of-incomplete-mechanism-the-fl = Какой-то незаконченный механизм. Фонарик добавлен, но не закреплён.
 # machine draft
 some-kind-of-incomplete-mechanism-it-see-2 = Какой-то незаконченный механизм. Похоже, он почти готов, не хватает только голосового модуля.
+# machine draft
+leg-attached = нога присоединена
+# machine draft
+flashlight-added = фонарик добавлен
+# machine draft
+securing-flashlight = крепим фонарик...
+# machine draft
+flashlight-secured = фонарик закреплён
+# machine draft
+assembly-finished = сборка завершена

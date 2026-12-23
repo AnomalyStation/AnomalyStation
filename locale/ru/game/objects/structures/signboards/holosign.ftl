@@ -20,3 +20,11 @@ set-color-to = цвет задан: { $a1 }
 unset-color = цвет не задан
 # machine draft
 lock-broken = замок сломан
+# machine draft
+short-out-locking-mechanisms = Закоротить замки
+# machine draft
+connect-usb-cable = Подключить USB-кабель
+# machine draft
+remove-id-lock = Снять ID-замок
+# machine draft
+lock-to-id = Заблокировать по ID

@@ -25,3 +25,7 @@ assumes-the-low-sweep-stance = { $a1 } assumes the Low Sweep stance!
 your-next-attack-will-be-a-low = <b><i>Your next attack will be a Low Sweep.</i></b>
 assumes-the-lung-punch-stance = { $a1 } assumes the Lung Punch stance!
 your-next-attack-will-be-a-lung = <b><i>Your next attack will be a Lung Punch.</i></b>
+cleared = cleared
+neck-chop = neck chop
+low-sweep = low sweep
+lung-punch = lung punch

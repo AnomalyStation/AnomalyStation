@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_repairbot_repairbot;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,25 +91,25 @@ public partial class mob_living_basic_bot_repairbot : mob_living_basic_bot
             {
                 if (!Dm.truthy(await user.transferItemToLoc(potential_stack, this)))
                 {
-                    user.balloon_alert(user, "stuck to your hand!");
+                    user.balloon_alert(user, I18n.T(Tx.stuck_to_your_hand));
                     return;
                 }
-                balloon_alert(user, "inserted");
+                balloon_alert(user, I18n.T(Tx.inserted));
                 return;
             }
             if (Dm.num(our_sheet.amount) >= Dm.num(our_sheet.max_amount))
             {
-                user?.balloon_alert(user, "full!");
+                user?.balloon_alert(user, I18n.T(Tx.full));
                 return;
             }
             if (!Dm.truthy(our_sheet.can_merge(potential_stack)))
             {
-                user?.balloon_alert(user, "not suitable!");
+                user?.balloon_alert(user, I18n.T(Tx.not_suitable));
                 return;
             }
             atom_movable to_move = await potential_stack.split_stack(Math.Min(Dm.num(our_sheet.max_amount) - Dm.num(our_sheet.amount), Dm.num(potential_stack.amount))) as atom_movable;
             await to_move.forceMove(this);
-            balloon_alert(user, "inserted");
+            balloon_alert(user, I18n.T(Tx.inserted));
             return;
         }
     }
@@ -496,7 +497,7 @@ public partial class obj_item_carried_repairbot : obj_item
         if (our_bot != null)
         {
             await our_bot.forceMove(drop_location() as atom);
-            our_bot.balloon_alert_to_viewers("plops down");
+            our_bot.balloon_alert_to_viewers(I18n.T(Tx.plops_down));
         }
         if (!Dm.truthy(bypass_delete))
             qdel(this);

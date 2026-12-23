@@ -53,3 +53,14 @@ removes-from = { CAPITALIZE(CASE($a1, "nom")) } снимает { CASE($a2, "acc"
 you-remove = Вы убираете { CASE($a1, "acc") }.
 # machine draft
 cant-charge-this = это не зарядить!
+# machine draft
+insert-cell = Вставить батарею
+# machine draft
+panel = { $a1 ->
+    [Close] Закрыть панель
+   *[Open] Открыть панель
+ }
+# machine draft
+remove-cell = Вынуть батарею
+# machine draft
+charge-cell = Зарядить батарею

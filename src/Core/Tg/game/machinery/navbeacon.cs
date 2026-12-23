@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_navbeacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -132,7 +133,7 @@ public partial class obj_machinery_navbeacon : obj_machinery
     {
         if (!Dm.truthy(panel_open) && Dm.truthy(cover_locked))
         {
-            balloon_alert(user, "hatch locked!");
+            balloon_alert(user, I18n.T(Tx.hatch_locked));
             return ITEM_INTERACT_BLOCKING;
         }
         return default_deconstruction_screwdriver(user, tool);
@@ -149,16 +150,16 @@ public partial class obj_machinery_navbeacon : obj_machinery
             return NONE;
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, "panel open!");
+            balloon_alert(user, I18n.T(Tx.panel_open));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, "access denied");
+            balloon_alert(user, I18n.T(Tx.access_denied));
             return ITEM_INTERACT_BLOCKING;
         }
         controls_locked = Dm.num(!Dm.truthy(controls_locked));
-        balloon_alert(user, Dm.text("controls []", Dm.truthy(controls_locked) ? "locked" : "unlocked"));
+        balloon_alert(user, I18n.T(Tx.controls, Dm.truthy(controls_locked) ? "locked" : "unlocked"));
         SStgui.update_uis(this);
         return ITEM_INTERACT_SUCCESS;
     }

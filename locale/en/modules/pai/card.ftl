@@ -4,3 +4,7 @@ flashes-a-message-across-its-screen-new = { $a1 } flashes a message across its s
 vibrates-with-an-alert = { $a1 } vibrates with an alert.
 is-requesting-a-pai-companion-use-the = { $a1 } is requesting a pAI companion! Use the pAI button to submit yourself as one.
 plays-a-cheerful-startup-noise = { $a1 } plays a cheerful startup noise!
+download-interrupted = download interrupted
+unavailable-nt-blacklisted = unavailable: NT blacklisted
+request-sent-too-recently = request sent too recently
+pai-assistance-requested = pAI assistance requested

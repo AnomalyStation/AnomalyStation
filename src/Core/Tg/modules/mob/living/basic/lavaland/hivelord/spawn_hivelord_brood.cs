@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_hivelord_spawn_hivelord_brood;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class datum_action_cooldown_mob_cooldown_hivelord_spawn : datum_a
         if (!Dm.truthy(Dm.length(target_turfs)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "no room!");
+                owner.balloon_alert(owner, I18n.T(Tx.no_room));
             StartCooldown(0.5f * SECONDS);
             return FALSE;
         }

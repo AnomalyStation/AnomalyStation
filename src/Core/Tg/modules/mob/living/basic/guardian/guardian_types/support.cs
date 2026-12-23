@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_guardian_guardian_types_support;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
         turf beacon_loc = owner.loc as turf;
         if (!isfloorturf(beacon_loc))
         {
-            owner.balloon_alert(owner, "no room!");
+            owner.balloon_alert(owner, I18n.T(Tx.no_room));
             return FALSE;
         }
 
@@ -140,7 +141,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
             return FALSE;
         if (beacon == null)
         {
-            source.balloon_alert(source, "no beacon!");
+            source.balloon_alert(source, I18n.T(Tx.no_beacon));
             return FALSE;
         }
         if (isguardian(source))
@@ -148,23 +149,23 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
             mob_living_basic_guardian guardian_mob = (mob_living_basic_guardian)source;
             if (!Dm.truthy(guardian_mob.is_deployed()))
             {
-                source.balloon_alert(source, "manifest yourself!");
+                source.balloon_alert(source, I18n.T(Tx.manifest_yourself));
                 return FALSE;
             }
         }
         if (!Dm.truthy(await source.can_perform_action(target)))
         {
-            target.balloon_alert(source, "too far!");
+            target.balloon_alert(source, I18n.T(Tx.too_far));
             return FALSE;
         }
         if (Dm.truthy(target.anchored))
         {
-            target.balloon_alert(source, "it won't budge!");
+            target.balloon_alert(source, I18n.T(Tx.it_wont_budge));
             return FALSE;
         }
         if ((beacon.z != target.z) && !Dm.@in(target.z, SSmapping.get_connected_levels(beacon.z)))
         {
-            target.balloon_alert(source, "too far from beacon!");
+            target.balloon_alert(source, I18n.T(Tx.too_far_from_beacon));
             return FALSE;
         }
         return TRUE;
@@ -176,7 +177,7 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
     {
         await source.do_attack_animation(target);
         playsound(target, Dm.resource("sound/items/weapons/punch1.ogg"), 50, TRUE, TRUE, frequency: -1);
-        source.balloon_alert(source, "teleporting...");
+        source.balloon_alert(source, I18n.T(Tx.teleporting));
         target.visible_message(
             span_danger(Dm.text("[] starts to glow faintly!", target)),
             span_userdanger("You start to faintly glow, and you feel strangely weightless!"));

@@ -30,3 +30,6 @@ punctured-bible = punctured bible
 a-memento-of-good-luck-or-perhaps = A memento of good luck, or perhaps divine intervention?
 insuls = insuls
 a-mere-copy-of-the-true-insuls = A mere copy of the true insuls.
+select-bible-skin = Select bible skin
+clear-rune = Clear rune
+read = Read

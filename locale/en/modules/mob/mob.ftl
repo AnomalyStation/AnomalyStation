@@ -30,3 +30,4 @@ its-too-dark-in-here-to-read = It's too dark in here to read!
 you-have-no-mind = You have no mind!
 you-have-to-be-in-the-current = {" "}You have to be in the current round at some point to have one.
 text = { $a1 }.
+text-2 = <b>{ $a1 }</b> { $a2 }

@@ -91,3 +91,5 @@ you-put-onto-the-photocopier = Вы кладёте { CASE($a1, "acc") } на к�
 is-shoved-out-of-the-way-by = { CAPITALIZE(CASE($a1, "nom")) } оттолкнут с дороги { CASE($a2, "ins") }!
 # machine draft
 the-ink-level-gauge-on-the-side = Индикатор уровня чернил сбоку показывает { $a1 }%
+# machine draft
+no-images-saved = нет сохранённых изображений!

@@ -12,3 +12,5 @@ as-grasps-you-with-eldritch-forces-your = Когда { CASE($a1, "nom") } хва
 effortlessly-snaps-fingers-near-igniting = { CAPITALIZE(CASE($a1, "nom")) } непринуждённо щёлкает пальцами возле { CASE($a3, "gen") }, поджигая цель потусторонней энергией. Охренеть как круто!
 # machine draft
 covers-face-with-sickly-looking-hand-it = { CAPITALIZE(CASE($a1, "nom")) } закрывает лицо рукой болезненного вида! Похоже на попытку самоубийства!
+# machine draft
+clear-rune = Стереть руну

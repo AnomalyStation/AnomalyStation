@@ -10,3 +10,19 @@ already-has-an-upgrade-installed-use-a = В { CASE($a1, "pre") } уже уста
 you-upgrade-with = Вы улучшаете { CASE($a1, "acc") } с помощью { CASE($a2, "gen") }.
 # machine draft
 you-remove-from = Вы достаёте { CASE($a1, "acc") } из { CASE($a2, "gen") }
+# machine draft
+insert-key = Вставить ключ
+# machine draft
+remove-key = Вынуть ключ
+# machine draft
+dismount = Слезть
+# machine draft
+remove-trash-bag = Снять мусорный мешок
+# machine draft
+add-trash-bag = Прицепить мусорный мешок
+# machine draft
+install-upgrade = Установить улучшение
+# machine draft
+remove-upgrade = Снять улучшение
+# machine draft
+insert-into-trash-bag = Положить в мусорный мешок

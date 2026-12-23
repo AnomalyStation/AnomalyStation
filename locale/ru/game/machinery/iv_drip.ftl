@@ -59,3 +59,18 @@ is-connected = { $a1 ->
 nothing = Ничего
 # machine draft
 the-iv-drip-needle-is-ripped-out = Игла капельницы вырывается из вас, оставляя открытую кровоточащую рану!
+# machine draft
+set-to = { $a1 ->
+    [inject] Режим вливания
+   *[other] Режим забора крови
+ }
+# machine draft
+take-needle-out = Вынуть иглу
+# machine draft
+eject-container = Извлечь ёмкость
+# machine draft
+load-container = Вставить ёмкость
+# machine draft
+set-flow-to-min = Установить минимальный поток
+# machine draft
+set-flow-to-max = Установить максимальный поток

@@ -5,3 +5,5 @@ need-to-unscrew = need to unscrew!
 need-to-unwrench = need to unwrench!
 cant-rotate-in-that-direction = can't rotate in that direction!
 rotation-is-blocked = rotation is blocked!
+rotate-left = Rotate left
+rotate-right = Rotate right

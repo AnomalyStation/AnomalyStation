@@ -24,3 +24,7 @@ you-recharge = You recharge { $a1 }!
 removes-from = { $a1 } removes { $a2 } from { $a3 }!
 you-remove = You remove { $a1 }.
 cant-charge-this = can't charge this!
+remove-cell = Remove Cell
+insert-cell = Insert cell
+charge-cell = Charge cell
+panel = { $a1 } Panel

@@ -87,3 +87,5 @@ light-fixture = светильник
     .gender = male
 # machine draft
 a-lighting-fixture = Осветительный прибор.
+# machine draft
+remove-bulb = Вынуть лампу

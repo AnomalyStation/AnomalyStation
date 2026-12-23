@@ -21,3 +21,5 @@ exceptional-plump-helmet-biscuit = превосходный бисквит из 
     .gender = male
 # machine draft
 microwave-is-taken-by-a-fey-mood = Микроволновку охватило загадочное настроение! Она приготовила превосходный бисквит из толстошлемника!
+# machine draft
+slice = Нарезать

@@ -34,10 +34,10 @@ public partial class obj_machinery_jukebox : obj_machinery
         base.add_context(source, context, held_item, user);
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure);
             return CONTEXTUAL_SCREENTIP_SET;
         }
-        context[SCREENTIP_CONTEXT_RMB] = "Toggle Playing";
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle_playing);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -94,12 +94,12 @@ public partial class obj_machinery_jukebox : obj_machinery
             return await base.ui_status(user, state);
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, "must be anchored!");
+            balloon_alert(user, I18n.T(Tx.must_be_anchored));
             return UI_CLOSE;
         }
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, "access denied!");
+            balloon_alert(user, I18n.T(Tx.access_denied));
             user.playsound_local(this, Dm.resource("sound/machines/compiler/compiler-failure.ogg"), 20, TRUE);
             return UI_CLOSE;
         }
@@ -194,7 +194,7 @@ public partial class obj_machinery_jukebox : obj_machinery
             await activate_music();
             return;
         }
-        balloon_alert(user, Dm.text("on cooldown for []!", DisplayTimeText(jukebox_song_cd - world.time))); // COOLDOWN_TIMELEFT, inline
+        balloon_alert(user, I18n.T(Tx.on_cooldown_for, DisplayTimeText(jukebox_song_cd - world.time))); // COOLDOWN_TIMELEFT, inline
         if (jukebox_error_cd <= world.time) // COOLDOWN_FINISHED(src, jukebox_error_cd)
         {
             playsound(this, Dm.resource("sound/machines/compiler/compiler-failure.ogg"), 25, TRUE);

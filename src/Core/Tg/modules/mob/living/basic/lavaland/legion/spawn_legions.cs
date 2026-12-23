@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_legion_spawn_legions;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_action_cooldown_mob_cooldown_skull_launcher : datum_a
             return dot;
         if (!isturf(owner.loc))
         {
-            owner.balloon_alert(owner, "no room!");
+            owner.balloon_alert(owner, I18n.T(Tx.no_room));
             return FALSE;
         }
         return TRUE;
@@ -47,7 +48,7 @@ public partial class datum_action_cooldown_mob_cooldown_skull_launcher : datum_a
                 target_turf = pick(near_turfs) as turf;
             else if (Dm.truthy(await target_turf.is_blocked_turf(exclude_mobs: TRUE)))
             {
-                owner.balloon_alert(owner, "no room!");
+                owner.balloon_alert(owner, I18n.T(Tx.no_room));
                 StartCooldown(0.5f * SECONDS);
                 return null;
             }

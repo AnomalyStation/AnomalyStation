@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_grapple_gun;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,12 +48,12 @@ public partial class obj_item_grapple_gun : obj_item
 
         if (!Dm.truthy(lavaland_equipment_pressure_check(get_turf(user))) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            user.balloon_alert(user, "gun mechanism won't work here!");
+            user.balloon_alert(user, I18n.T(Tx.gun_mechanism_wont_work_here));
             return ITEM_INTERACT_BLOCKING;
         }
         if (get_dist(user, target) > 9)
         {
-            user.balloon_alert(user, "too far away!");
+            user.balloon_alert(user, I18n.T(Tx.too_far_away));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -90,7 +91,7 @@ public partial class obj_item_grapple_gun : obj_item
         await base.emag_act(user, emag_card, __extra);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, "pressure settings overloaded");
+        balloon_alert(user, I18n.T(Tx.pressure_settings_overloaded));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         return TRUE;
     }

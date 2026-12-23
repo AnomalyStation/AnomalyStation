@@ -168,7 +168,7 @@ public partial class obj_structure_water_source_puddle : obj_structure_water_sou
     {
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null)
-            context[SCREENTIP_CONTEXT_RMB] = "Scoop Tadpoles";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.scoop_tadpoles);
         return dot;
     }
 
@@ -200,11 +200,11 @@ public partial class obj_structure_water_source_puddle : obj_structure_water_sou
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, this)))
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         icon_state = Dm.str(Dm.text("[]-splash", base_icon_state));
-        balloon_alert(user, "scooping tadpoles...");
+        balloon_alert(user, I18n.T(Tx.scooping_tadpoles));
         if (Dm.truthy(await do_after(user, 5 * SECONDS, this)))
         {
             playsound(loc, Dm.resource("sound/effects/slosh.ogg"), 15, TRUE);
-            balloon_alert(user, "got a tadpole");
+            balloon_alert(user, I18n.T(Tx.got_a_tadpole));
             obj_item_fish_tadpole tadpole = await Dm.new_async<obj_item_fish_tadpole>(loc);
             await tadpole.randomize_size_and_weight();
             await user.put_in_hands(tadpole);

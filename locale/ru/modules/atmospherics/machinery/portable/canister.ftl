@@ -37,3 +37,13 @@ a-sticker-on-its-side-says-max = Наклейка на боку гласит: <b
 warning-no-cell-installed-use-a-screwdri = Внимание: батарея не установлена, откройте люк отвёрткой и вставьте её.
 # machine draft
 text = { $a1 }. { $a2 }
+# machine draft
+dismantle = Разобрать
+# machine draft
+insert-cell = Вставить батарею
+# machine draft
+remove-cell = Вынуть батарею
+# machine draft
+repair = Починить
+# machine draft
+remove-tank = Извлечь баллон

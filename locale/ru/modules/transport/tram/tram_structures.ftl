@@ -86,3 +86,13 @@ wedges-into-the-tram-panels-gap-in = { CAPITALIZE(CASE($a1, "nom")) } вклин
 you-wedge-into-the-tram-panels-gap = Вы вклиниваете { CASE($a1, "acc") } в зазор между панелью трама и рамой и начинаете поддевать...
 # machine draft
 the-electronics-panel-is-sparking-occasi = Электронная панель время от времени искрит. Её можно сбросить <b>мультитулом</b>.
+# machine draft
+repair = Починить
+# machine draft
+unscrew-panel = Открутить панель
+# machine draft
+remove-panel = Снять панель
+# machine draft
+disconnect-panel = Отсоединить панель
+# machine draft
+sabotage = Саботировать

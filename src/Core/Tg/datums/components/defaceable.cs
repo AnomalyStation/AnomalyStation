@@ -61,12 +61,12 @@ public partial class datum_component_defaceable : datum_component
         if (HAS_TRAIT(source, TRAIT_DEFACED))
         {
             if (held_item is obj_item_reagent_containers_spray or obj_item_soap or obj_item_rag)
-                context[SCREENTIP_CONTEXT_LMB] = "Clean";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.clean);
         }
         else
         {
             if (held_item is obj_item_pen or obj_item_toy_crayon)
-                context[SCREENTIP_CONTEXT_LMB] = Dm.text("Draw []", Dm.truthy(drawing_of) ? drawing_of : "on");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.draw, Dm.truthy(drawing_of) ? drawing_of : "on");
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }

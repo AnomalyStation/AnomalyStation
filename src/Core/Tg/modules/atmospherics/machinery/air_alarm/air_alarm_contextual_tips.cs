@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_air_alarm_air_alarm_contextual_tips;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,19 +25,19 @@ public partial class obj_machinery_airalarm : obj_machinery
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
         {
             if (Dm.eq(buildstage, AIR_ALARM_BUILD_NO_WIRES))
-                context[SCREENTIP_CONTEXT_LMB] = "Pry out Electronics";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pry_out_electronics);
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER) && Dm.eq(buildstage, AIR_ALARM_BUILD_COMPLETE))
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Expose wires" : "Unexpose wires";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.expose_wires) : I18n.T(Tx.unexpose_wires);
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER))
         {
             if (Dm.truthy(panel_open))
-                context[SCREENTIP_CONTEXT_LMB] = "Manipulate wires";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.manipulate_wires);
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
             if (Dm.eq(buildstage, AIR_ALARM_BUILD_NO_CIRCUIT))
-                context[SCREENTIP_CONTEXT_LMB] = "Detatch Alarm";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.detatch_alarm);
         }
         return CONTEXTUAL_SCREENTIP_SET;
     }

@@ -22,16 +22,16 @@ public partial class obj_machinery_camera : obj_machinery
         {
             if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
                 return ITEM_INTERACT_BLOCKING;
-            user.balloon_alert_to_viewers(Dm.text("[]welding...", camera_construction_state == CAMERA_STATE_WELDED ? "un" : null));
+            user.balloon_alert_to_viewers(I18n.T(Tx.welding, camera_construction_state == CAMERA_STATE_WELDED ? "un" : null));
             audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
             if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             {
-                user.balloon_alert_to_viewers(Dm.text("stopped []welding!", camera_construction_state == CAMERA_STATE_WELDED ? "un" : null));
+                user.balloon_alert_to_viewers(I18n.T(Tx.stopped_welding, camera_construction_state == CAMERA_STATE_WELDED ? "un" : null));
                 return null;
             }
             camera_construction_state = camera_construction_state == CAMERA_STATE_WELDED ? CAMERA_STATE_WRENCHED : CAMERA_STATE_WELDED;
             await set_anchored(camera_construction_state == CAMERA_STATE_WELDED ? TRUE : FALSE);
-            user.balloon_alert_to_viewers(camera_construction_state == CAMERA_STATE_WELDED ? "welded" : "unwelded");
+            user.balloon_alert_to_viewers(camera_construction_state == CAMERA_STATE_WELDED ? I18n.T(Tx.welded) : I18n.T(Tx.unwelded));
             return ITEM_INTERACT_SUCCESS;
         }
         if (camera_construction_state == CAMERA_STATE_FINISHED)

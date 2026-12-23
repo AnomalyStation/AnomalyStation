@@ -11,3 +11,5 @@ fishing-spot-linked = fishing spot linked
 you-can-unlock-further-portal-settings-b = You can unlock further portal settings by completing fish scanning experiments, or by connecting it to other fishing spots with a multitool.
 syndicate-setting-loaded = syndicate setting loaded
 cannot-reach-linked = cannot reach linked!
+link = Link
+unlink-fishing-spots = Unlink fishing spots

@@ -284,7 +284,7 @@ public partial class obj_machinery_duct : obj_machinery
         dot = NONE;
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Destroy duct";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.destroy_duct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -429,7 +429,7 @@ public partial class obj_item_stack_ducts : obj_item_stack
         {
             if (Dm.eq(amount, max_amount))
             {
-                balloon_alert(user, "stack full!");
+                balloon_alert(user, I18n.T(Tx.stack_full));
                 return ITEM_INTERACT_FAILURE;
             }
             qdel(interacting_with);
@@ -450,7 +450,7 @@ public partial class obj_item_stack_ducts : obj_item_stack
             if (overlap != null)
             {
                 if (user != null)
-                    open_turf.balloon_alert(user, Dm.text("overlapping [] detected!", istype(overlap, typeof(obj_machinery_duct)) ? "duct" : "machine"));
+                    open_turf.balloon_alert(user, I18n.T(Tx.overlapping_detected, istype(overlap, typeof(obj_machinery_duct)) ? "duct" : "machine"));
                 return ITEM_INTERACT_FAILURE;
             }
 

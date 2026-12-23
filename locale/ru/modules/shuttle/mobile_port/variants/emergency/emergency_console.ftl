@@ -37,3 +37,29 @@ you-hear-someone-tapping-computer-keys = Вы слышите, как кто-то
 you-reprogram-some-of-s-programming-putt = Вы перепрограммируете часть кода { CASE($a1, "gen") }, отправляя в тайм-аут на { $a2 } сек.
 # machine draft
 security-systems-present-on-console-any = На консоли есть системы безопасности. Любое несанкционированное вмешательство вызовет экстренное оповещение.
+# machine draft
+shuttle-already-about-to-launch = шаттл уже готовится к запуску!
+# machine draft
+emergency-shuttle = Эвакуационный шаттл
+# machine draft
+emergency-shuttle-status = Состояние эвакуационного шаттла
+# machine draft
+authorization-needed-until-shuttle-is-la = Для досрочного запуска шаттла нужно ещё { $a1 } { $a1 ->
+        [one] подтверждение
+        [few] подтверждения
+       *[many] подтверждений
+    }.
+# machine draft
+early-launch-authorization-revoked-autho = Разрешение на досрочный запуск отозвано, нужно ещё { $a1 } { $a1 ->
+        [one] подтверждение
+        [few] подтверждения
+       *[many] подтверждений
+    }.
+# machine draft
+the-emergency-shuttle-will-launch-in-sec = Эвакуационный шаттл стартует через { $a1 } { $a1 ->
+        [one] секунду
+        [few] секунды
+       *[many] секунд
+    }
+# machine draft
+system-error = СИСТЕМНАЯ ОШИБКА:

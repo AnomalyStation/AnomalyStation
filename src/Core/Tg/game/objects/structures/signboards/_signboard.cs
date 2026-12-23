@@ -58,14 +58,14 @@ public partial class obj_structure_signboard : obj_structure
             return null;
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if ((Dm.truthy(edit_by_hand) || held_item is obj_item_pen) && (Dm.truthy(anchored) || Dm.truthy(show_while_unanchored)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Set Displayed Text";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.set_displayed_text);
             if (Dm.truthy(sign_text))
-                context[SCREENTIP_CONTEXT_ALT_RMB] = "Clear Sign";
+                context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.clear_sign);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;

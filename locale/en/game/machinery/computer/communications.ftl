@@ -27,3 +27,4 @@ signal-too-weak = signal too weak!
 attention-crew-sector-monitoring-reports = Attention crew: sector monitoring reports a jump-trace from an unidentified vessel destined for your system. Prepare for probable contact.
 high-priority-update = { $a1 } High-Priority Update
 attention-crew-it-appears-that-someone-o = Attention crew, it appears that someone on your station has hijacked your telecommunications and broadcasted an unknown signal.
+routing-circuits-scrambled = routing circuits scrambled

@@ -106,7 +106,7 @@ public partial class datum_job_ai : datum_job
     {
         await base.announce_job(joining_mob);
         if (Dm.truthy(SSticker.HasRoundStarted()))
-            minor_announce(Dm.text("[] has been downloaded to an empty bluespace-networked AI core at [].", joining_mob, AREACOORD(joining_mob)));
+            minor_announce(I18n.T(Tx.has_been_downloaded_to_an_empty_bluespac, joining_mob, AREACOORD(joining_mob)));
     }
 
     // tg: code/modules/jobs/job_types/ai.dm:90

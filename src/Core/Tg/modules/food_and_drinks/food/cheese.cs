@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_cheese;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class obj_item_food_cheese_wheel : obj_item_food_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:61
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_cheese_wedge), 5, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_cheese_wedge), 5, 3 * SECONDS, Dm.named("table_required", TRUE), Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 
     // tg: code/modules/food_and_drinks/food/cheese.dm:64
@@ -118,7 +119,7 @@ public partial class obj_item_food_cheese_firm_cheese : obj_item_food_cheese
     // tg: code/modules/food_and_drinks/food/cheese.dm:133
     public override async DmTask make_processable()
     {
-        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_cheese_firm_cheese_slice), 3, 3 * SECONDS, Dm.named("screentip_verb", "Slice"), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
+        await AddElement(typeof(datum_element_processable), TOOL_KNIFE, typeof(obj_item_food_cheese_firm_cheese_slice), 3, 3 * SECONDS, Dm.named("screentip_verb", I18n.T(Tx.slice)), Dm.named("sound_to_play", SFX_KNIFE_SLICE));
     }
 }
 

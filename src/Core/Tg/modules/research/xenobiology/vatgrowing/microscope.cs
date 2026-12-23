@@ -181,5 +181,5 @@ public sealed partial class TgState
 {
     // tg: code/modules/research/xenobiology/vatgrowing/microscope.dm:12  /obj/structure/microscope/Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_structure_microscope__Initialize__hovering_item_typechecks = Dm.list(
-        Dm.kv(typeof(obj_item_petri_dish), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Add petri dish"))));
+        Dm.kv(typeof(obj_item_petri_dish), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.add_petri_dish)))));
 }

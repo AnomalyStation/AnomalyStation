@@ -27,3 +27,4 @@ lemon-lime-soda = lemon-lime soda
 mars-favourite-rice-beer-brand-200-years = Mars' favourite rice beer brand, 200 years running.
 mars-most-middling-rice-beer-brand-not = Mars' most middling rice beer brand. Not as popular as Ebisu, but it's comfortable in second place.
 mars-underdog-rice-beer-brand-popular-am = Mars' underdog rice beer brand. Popular amongst the Yakuza, for reasons unknown.
+the-fuse-is-on-fire = the fuse is on fire!

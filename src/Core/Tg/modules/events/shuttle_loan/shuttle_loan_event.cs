@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_shuttle_loan_shuttle_loan_event;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class datum_round_event_shuttle_loan : datum_round_event
         {
             SSshuttle.shuttle_loan = this;
         }
-        priority_announce(Dm.text("Cargo: []", situation.announcement_text), situation.sender);
+        priority_announce(I18n.T(Tx.cargo, situation.announcement_text), situation.sender);
         if (Dm.truthy(fake))
             qdel(situation);
     }
@@ -83,7 +84,7 @@ public partial class datum_round_event_shuttle_loan : datum_round_event
     // tg: code/modules/events/shuttle_loan/shuttle_loan_event.dm:55
     public virtual async DmTask loan_shuttle()
     {
-        priority_announce(situation.thanks_msg, Dm.text("Cargo shuttle commandeered by [].", command_name()));
+        priority_announce(situation.thanks_msg, I18n.T(Tx.cargo_shuttle_commandeered_by, command_name()));
 
         dispatched = TRUE;
         datum_bank_account dep_account = SSeconomy.get_dep_account(ACCOUNT_CAR);

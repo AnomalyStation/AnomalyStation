@@ -11,3 +11,5 @@ an-infinite-amount = an infinite amount
 for-left-in-stock = &bull; { $a1 } { $a2 } for { $a3 } { $a4 }; { $a5 } left in stock
 out-of-stock = (OUT OF STOCK)
 for-left-in-stock-2 = &bull; { $a1 } for { $a2 } { $a3 }; { $a4 } left in stock
+in-combat = in combat!
+indisposed = indisposed!

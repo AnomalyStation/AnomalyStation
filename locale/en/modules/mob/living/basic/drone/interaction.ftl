@@ -28,3 +28,5 @@ error-law-override-detected = ERROR: LAW OVERRIDE DETECTED
 from-now-on-these-are-your-laws = From now on, these are your laws:
 s-display-glows-a-content-blue = { $a1 }'s display glows a content blue!
 from-now-on-these-are-your-laws-2 = <b>From now on, these are your laws:</b>
+reactivate-instead = reactivate instead!
+cant-fix = can't fix!

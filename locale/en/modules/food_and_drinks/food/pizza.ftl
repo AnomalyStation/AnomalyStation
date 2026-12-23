@@ -12,3 +12,4 @@ breaks-off-s-arm = \The { $a1 } breaks off { $a2 }'s arm!
 breaks-off-your-arm = \The { $a1 } breaks off your arm!
 if-you-want-something-crazy-like-pineapp = <font color='red' size='7'>If you want something crazy like pineapple, I'll kill you.</font>
 so-if-you-want-mushroom-shut-up = So, if you want mushroom, shut up.
+flatten = Flatten

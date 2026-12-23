@@ -9,3 +9,7 @@ container-full = container full!
 transferred-unit = transferred { $a1 } unit\s
 put-pump-cap-on = put pump cap on
 removed-pump-cap = removed pump cap
+add-pump-cap = Add Pump Cap
+remove-pump-cap = Remove Pump Cap
+write-label = Write Label
+use-pump = Use Pump

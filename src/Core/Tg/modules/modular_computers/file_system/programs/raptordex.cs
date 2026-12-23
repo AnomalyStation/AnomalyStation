@@ -23,7 +23,7 @@ public partial class datum_computer_file_program_raptordex : datum_computer_file
         // tg's lines 19-58 build the same scan as the RaptorDex (raptor_dex.dm:27-66; DEVIATION DV619: the pictures)
         scan_data = obj_item_raptor_dex.raptor_scan_data(my_raptor);
         playsound(computer, Dm.resource("sound/mobs/non-humanoids/orbie/orbie_send_out.ogg"), 20);
-        my_raptor.balloon_alert(user, "scanned");
+        my_raptor.balloon_alert(user, I18n.T(Tx.scanned));
         return TRUE;
     }
 

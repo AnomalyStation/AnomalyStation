@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_icemoon_ice_demon_ice_demon_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_action_cooldown_mob_cooldown_ice_demon_teleport : dat
     {
         if (isclosedturf(get_turf(target_atom)))
         {
-            owner.balloon_alert(owner, "blocked!");
+            owner.balloon_alert(owner, I18n.T(Tx.blocked));
             return FALSE;
         }
         animate(owner, Dm.named("transform", Dm.matrix().Scale(0.8f)), Dm.named("time", time_delay), Dm.named("easing", SINE_EASING));

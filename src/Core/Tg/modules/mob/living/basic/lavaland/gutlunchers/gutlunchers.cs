@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_gutlunchers_gutlunchers;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class mob_living_basic_mining_gutlunch : mob_living_basic_mining
             return BASIC_MOB_CONTINUE_ATTACK_CHAIN;
         obj ore_food = Dm.locate<obj_item_stack_ore>(target);
         if (ore_food == null)
-            balloon_alert(this, "no food!");
+            balloon_alert(this, I18n.T(Tx.no_food));
         else
             await UnarmedAttack(ore_food, TRUE, modifiers);
         return BASIC_MOB_END_ATTACK_CHAIN_COOLDOWN;

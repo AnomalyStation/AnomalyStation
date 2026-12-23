@@ -8,3 +8,5 @@ stand-in-line-with-wall = stand in line with wall!
 cannot-place-here = cannot place here!
 already-something-here = already something here!
 you-dismantle = You dismantle { $a1 }.
+deconstruct = Deconstruct
+mount = Mount

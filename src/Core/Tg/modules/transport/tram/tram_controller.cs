@@ -689,7 +689,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
     // tg: code/modules/transport/tram/tram_controller.dm:663
     public virtual void announce_malf_event()
     {
-        priority_announce(I18n.T(Tx.our_automated_control_system_has_lost_co), Dm.text("[] Engineering Division", command_name()));
+        priority_announce(I18n.T(Tx.our_automated_control_system_has_lost_co), I18n.T(Tx.engineering_division, command_name()));
     }
 
     // tg: code/modules/transport/tram/tram_controller.dm:666
@@ -830,7 +830,7 @@ public partial class datum_transport_controller_linear_tram : datum_transport_co
         destination_platform = null; // tg assigns the nav beacon to its platform-typed var: the push has no platform to stop at
         log_transport(Dm.text("TC: [] collided at ([], [], []) towards [] ([], [], []) Dir [] Dist [].", specific_transport_id, nav_beacon.x, nav_beacon.y, nav_beacon.z, push_destination, push_destination.x, push_destination.y, push_destination.z, travel_direction, travel_remaining));
         // Don't bother processing crossing signals, where this tram's going there are no signals
-        priority_announce(I18n.T(Tx.in_a_turn_of_rather_peculiar_events, GLOB.station_name), "Braking News");
+        priority_announce(I18n.T(Tx.in_a_turn_of_rather_peculiar_events, GLOB.station_name), I18n.T(Tx.braking_news));
         set_active(TRUE);
         set_status_code(CONTROLS_LOCKED, TRUE);
         dispatch_transport(destination_platform: push_destination);
@@ -897,27 +897,27 @@ public partial class obj_machinery_transport_tram_controller : obj_machinery_tra
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER) && Dm.truthy(has_cover))
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(panel_open) ? "close panel" : "open panel";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(panel_open) ? I18n.T(Tx.close_panel) : I18n.T(Tx.open_panel);
 
         if (held_item == null && Dm.truthy(has_cover))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(cover_open) ? "access controls" : "open cabinet";
-            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(cover_open) ? "close cabinet" : "toggle lock";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(cover_open) ? I18n.T(Tx.access_controls) : I18n.T(Tx.open_cabinet);
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(cover_open) ? I18n.T(Tx.close_cabinet) : I18n.T(Tx.toggle_lock);
         }
 
         if (Dm.truthy(panel_open))
         {
             if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
-                context[SCREENTIP_CONTEXT_RMB] = "unscrew cabinet";
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.unscrew_cabinet);
             if (Dm.truthy(malfunctioning) || Dm.truthy(Dm.length(methods_to_fix)))
-                context[SCREENTIP_CONTEXT_LMB] = "repair electronics";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_electronics);
         }
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
-            context[SCREENTIP_CONTEXT_LMB] = "repair frame";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.repair_frame);
 
         if (istype(held_item, typeof(obj_item_card_emag)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            context[SCREENTIP_CONTEXT_LMB] = "emag controller";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.emag_controller);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

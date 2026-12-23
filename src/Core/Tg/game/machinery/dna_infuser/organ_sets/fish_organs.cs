@@ -249,7 +249,7 @@ public partial class obj_item_organ_tail_fish : obj_item_organ_tail
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_fish)));
         float time_to_fillet = fillet_amount * 0.5f * SECONDS;
-        Waiting.NoSleep(AddElement(typeof(datum_element_processable), TOOL_KNIFE, fillet_type, fillet_amount, time_to_fillet, Dm.named("screentip_verb", "Cut"))); // gaps H2
+        Waiting.NoSleep(AddElement(typeof(datum_element_processable), TOOL_KNIFE, fillet_type, fillet_amount, time_to_fillet, Dm.named("screentip_verb", I18n.T(Tx.cut)))); // gaps H2
         return dot;
     }
 

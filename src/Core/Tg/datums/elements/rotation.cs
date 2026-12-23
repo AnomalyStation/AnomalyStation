@@ -187,12 +187,12 @@ public partial class datum_element_simple_rotation : datum_element
 
         if (Dm.truthy(Waiting.NoSleep(can_be_rotated(user, source as obj, ROTATION_CLOCKWISE, silent: TRUE))))
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Rotate left";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.rotate_left);
             rotation_screentip = TRUE;
         }
         if (Dm.truthy(Waiting.NoSleep(can_be_rotated(user, source as obj, ROTATION_COUNTERCLOCKWISE, silent: TRUE))))
         {
-            context[SCREENTIP_CONTEXT_ALT_RMB] = "Rotate right";
+            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.rotate_right);
             rotation_screentip = TRUE;
         }
 

@@ -10,3 +10,6 @@ its-too-late-to-declare-hostilities-your = It's too late to declare hostilities.
 the-shuttle-has-already-been-moved-you = The shuttle has already been moved! You have forfeit the right to declare war.
 war-has-already-been-declared = War has already been declared!
 you-shouldnt-have-this = You shouldn't have this!
+a-syndicate-fringe-group-has-declared-th = A syndicate fringe group has declared their intent to utterly destroy { $a1 } with a nuclear device, and dares the crew to try and stop them.
+declaration-of-war = Declaration of War
+nuclear-operative-outpost = Nuclear Operative Outpost

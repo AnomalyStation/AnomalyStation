@@ -8,3 +8,7 @@ swapped = swapped
 rejected = rejected!
 this-id-card-does-not-appear-to = This ID card does not appear to be compatible with the ID Painter.
 the-trim-you-selected-could-not-be = The trim you selected could not be added to \the { $a1 }. You will need a rarer ID card to imprint that trim data.
+open-ui = Open UI
+eject-pda = Eject PDA
+eject-id = Eject ID
+repair = Repair

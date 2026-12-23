@@ -37,7 +37,7 @@ public partial class datum_element_processable : datum_element
         object amount_created = Dm.arg(__extra, 2) ?? 3;
         object time_to_process = Dm.arg(__extra, 3) ?? 2 * SECONDS;
         object table_required = Dm.arg(__extra, 4) ?? FALSE;
-        object screentip_verb = Dm.arg(__extra, 5) ?? "Process";
+        object screentip_verb = Dm.arg(__extra, 5) ?? I18n.T(Tx.process);
         object sound_to_play = Dm.arg(__extra, 6);
         object dot = await base.Attach(target, __extra);
         if (!isatom(target))
@@ -154,7 +154,7 @@ public partial class datum_element_processable : datum_element
         if (!Dm.eq(held_item.tool_behaviour, tool_behaviour))
             return NONE;
 
-        context[SCREENTIP_CONTEXT_LMB] = Dm.text("[] into []", screentip_verb, Dm.initial(result_atom_type, (atom a) => a.name));
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.into, screentip_verb, Dm.initial(result_atom_type, (atom a) => a.name));
 
         return CONTEXTUAL_SCREENTIP_SET;
     }

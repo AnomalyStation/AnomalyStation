@@ -135,12 +135,12 @@ obj-machinery-power-manufacturing-sorter = сортировочный маршр
     .pre = сортировочном маршрутизаторе конвейера
     .gender = male
 # machine draft
-obj-machinery-power-manufacturing-storagebox = Производственное складское устройство
-    .gen = Производственного складского устройства
-    .dat = Производственному складскому устройству
-    .acc = Производственное складское устройство
-    .ins = Производственным складским устройством
-    .pre = Производственном складском устройстве
+obj-machinery-power-manufacturing-storagebox = производственное складское устройство
+    .gen = производственного складского устройства
+    .dat = производственному складскому устройству
+    .acc = производственное складское устройство
+    .ins = производственным складским устройством
+    .pre = производственном складском устройстве
     .gender = neuter
 # BandaStation: modular_bandastation/translations/public/ru_names/manufacturing_crate_unloader.toml
 obj-machinery-power-manufacturing-unloader = производственный разгрузчик ящиков
@@ -215,12 +215,12 @@ obj-machinery-power-rtg-old_station = старый радиоизотопный 
     .pre = старом радиоизотопном термоэлектрическом генераторе
     .gender = male
 # machine draft
-obj-machinery-power-shieldwallgen = Генератор щитовой стены
-    .gen = Генератора щитовой стены
-    .dat = Генератору щитовой стены
-    .acc = Генератор щитовой стены
-    .ins = Генератором щитовой стены
-    .pre = Генераторе щитовой стены
+obj-machinery-power-shieldwallgen = генератор щитовой стены
+    .gen = генератора щитовой стены
+    .dat = генератору щитовой стены
+    .acc = генератор щитовой стены
+    .ins = генератором щитовой стены
+    .pre = генераторе щитовой стены
     .gender = male
 # machine draft
 obj-machinery-power-shieldwallgen-xenobiologyaccess = генератор щитовой стены ксенобиологии

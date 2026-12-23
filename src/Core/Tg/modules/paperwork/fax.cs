@@ -677,10 +677,10 @@ public partial class obj_machinery_fax : obj_machinery
         {
             if (!Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Open interface";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_interface);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_LMB] = "Manipulate wires";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.manipulate_wires);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -689,43 +689,43 @@ public partial class obj_machinery_fax : obj_machinery
         {
             if (Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Close maintenance panel";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.close_maintenance_panel);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_LMB] = "Open maintenance panel";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.open_maintenance_panel);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw, TOOL_WRENCH))
         {
             if (Dm.truthy(anchored))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Unsecure";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.unsecure);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_LMB] = "Secure";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.secure);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw, TOOL_MULTITOOL))
         {
             if (Dm.truthy(panel_open))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Pulse wires";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pulse_wires);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_LMB] = "Rename in network";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rename_in_network);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw, TOOL_WIRECUTTER))
         {
             if (!Dm.truthy(panel_open))
                 return dot;
-            context[SCREENTIP_CONTEXT_LMB] = "Manipulate wires";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.manipulate_wires);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(jammed) && Dm.truthy(is_type_in_list(held_item, Dm.list(typeof(obj_item_reagent_containers_spray), typeof(obj_item_soap), typeof(obj_item_rag)))))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Clean output tray";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.clean_output_tray);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -733,7 +733,7 @@ public partial class obj_machinery_fax : obj_machinery
         {
             if (istype(held_item, typeof(obj_item_card_emag)))
             {
-                context[SCREENTIP_CONTEXT_LMB] = "Remove network safeties";
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_network_safeties);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             return dot;
@@ -741,7 +741,7 @@ public partial class obj_machinery_fax : obj_machinery
 
         if (Dm.truthy(is_allowed_type(held_item)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert into fax machine";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_into_fax_machine);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

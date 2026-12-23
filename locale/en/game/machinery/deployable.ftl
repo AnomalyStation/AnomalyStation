@@ -6,3 +6,4 @@ deconstructing-barricade = deconstructing barricade...
 barricade-deconstructed = barricade deconstructed
 alt-click-to-toggle-modes = Alt-click to toggle modes.
 is-now-in-mode = { $a1 } is now in { $a2 } mode.
+deconstruct = Deconstruct

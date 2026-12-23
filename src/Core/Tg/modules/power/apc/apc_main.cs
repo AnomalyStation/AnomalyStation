@@ -971,10 +971,10 @@ public sealed partial class TgState
 {
     internal DmList obj_machinery_power_apc__Initialize__hovering_mob_typechecks = Dm.list(
         Dm.kv(typeof(mob_living_silicon), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_CTRL_LMB, "Toggle power"),
-            Dm.kv(SCREENTIP_CONTEXT_ALT_LMB, "Toggle equipment power"),
-            Dm.kv(SCREENTIP_CONTEXT_SHIFT_LMB, "Toggle lighting power"),
-            Dm.kv(SCREENTIP_CONTEXT_CTRL_SHIFT_LMB, "Toggle environment power")
+            Dm.kv(SCREENTIP_CONTEXT_CTRL_LMB, I18n.T(Tx.toggle_power)),
+            Dm.kv(SCREENTIP_CONTEXT_ALT_LMB, I18n.T(Tx.toggle_equipment_power)),
+            Dm.kv(SCREENTIP_CONTEXT_SHIFT_LMB, I18n.T(Tx.toggle_lighting_power)),
+            Dm.kv(SCREENTIP_CONTEXT_CTRL_SHIFT_LMB, I18n.T(Tx.toggle_environment_power))
         ))
     );
 }

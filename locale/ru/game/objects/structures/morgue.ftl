@@ -47,3 +47,9 @@ you-hear-a-roar-as-the-crematorium = Вы слышите рёв, когда кр
 thats-not-connected-to-anything = Это ни к чему не подключено!
 # machine draft
 stuffs-into = { CAPITALIZE(CASE($a1, "nom")) } запихивает { CASE($a2, "acc") } в { CASE($a3, "acc") }.
+# machine draft
+open-close = Открыть или закрыть
+# machine draft
+disable-beeper = Отключить звуковой сигнал
+# machine draft
+enable-beeper = Включить звуковой сигнал

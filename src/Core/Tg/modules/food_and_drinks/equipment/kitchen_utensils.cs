@@ -198,13 +198,13 @@ public partial class obj_item_kitchen_spoon : obj_item_kitchen
     {
         if (Dm.truthy(target.is_open_container()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Empty spoonful";
-            context[SCREENTIP_CONTEXT_RMB] = "Grab spoonful";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.empty_spoonful);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.grab_spoonful);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (isliving(target))
         {
-            context[SCREENTIP_CONTEXT_LMB] = target == user ? Dm.text("[] spoonful", spoon_sip_size >= ((datum_reagents)reagents).maximum_volume ? "Swallow" : "Taste") : "Give spoonful";
+            context[SCREENTIP_CONTEXT_LMB] = target == user ? I18n.T(Tx.spoonful, spoon_sip_size >= ((datum_reagents)reagents).maximum_volume ? "Swallow" : "Taste") : I18n.T(Tx.give_spoonful);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;

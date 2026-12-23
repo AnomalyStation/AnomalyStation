@@ -45,12 +45,12 @@ public partial class obj_machinery_rnd_destructive_analyzer : obj_machinery_rnd
         float screentip_set = FALSE;
         if (loaded_item != null)
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = "Remove Item";
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_item);
             screentip_set = TRUE;
         }
         else if (held_item != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Insert Item";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_item);
             screentip_set = TRUE;
         }
 
@@ -172,7 +172,7 @@ public partial class obj_machinery_rnd_destructive_analyzer : obj_machinery_rnd
         {
             if (Dm.truthy(busy))
             {
-                balloon_alert(user, "already busy!");
+                balloon_alert(user, I18n.T(Tx.already_busy));
                 return TRUE;
             }
             if (loaded_item != null)

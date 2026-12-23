@@ -232,3 +232,9 @@ alcohol-content-critical = <span class='alert ml-1'>Содержание алк�
 subject-contains-no-reagents-in-their-st = <span class='notice ml-1'>В кровотоке пациента нет реагентов.</span><br>
 # machine draft
 warning-physical-trauma-detected-in = <span class='alert ml-1'><b>Внимание: обнаружены физические травмы: { $a2 }</b>
+# machine draft
+scan-health = Проверить здоровье
+# machine draft
+scan-wounds = Проверить раны
+# machine draft
+scan-chemicals = Проверить химикаты

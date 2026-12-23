@@ -8,3 +8,5 @@ it-can-be-loose = It can be { $a1 } loose.
 it-needs-to-be-in-place-to = It needs to be { $a1 } in place to work.
 you-transfer-units-of-the-solution-to = You transfer { $a1 } units of the solution to { $a2 }.
 turn-off-first = turn off first!
+inject-reagents = Inject reagents
+deconstruct = Deconstruct

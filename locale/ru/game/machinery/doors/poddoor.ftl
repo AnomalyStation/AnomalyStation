@@ -47,3 +47,17 @@ the-maintenance-panel-is-opened-and-the = Техническая панель о
 the-electronics-are-missing-and-there-ar = <i>Электроника</i> отсутствует, а наружу торчат <b>провода</b>.
 # machine draft
 the-wires-have-been-removed-and-its = <i>Провода</i> убраны, и дверь можно <b>разрезать на части</b>.
+# machine draft
+add-electronics = Добавить электронику
+# machine draft
+disassemble = Разобрать
+# machine draft
+open-panel = Открыть панель
+# machine draft
+remove-electronics = Вынуть электронику
+# machine draft
+remove-wires = Вынуть провода
+# machine draft
+wire-assembly = Подключить проводку
+# machine draft
+calibrate-id = Настроить ID

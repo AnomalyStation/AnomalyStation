@@ -24,3 +24,7 @@ pda = КПК
     .ins = КПК
     .pre = КПК
     .gender = male
+# machine draft
+insert = Вставить { CASE($a1, "acc") }
+# machine draft
+remove = Убрать { CASE($a1, "acc") }

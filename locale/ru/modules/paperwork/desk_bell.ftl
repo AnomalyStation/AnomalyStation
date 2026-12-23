@@ -8,3 +8,19 @@ attach-bell-to-wheelchair = Прикрепите звонок к инвалид�
 already-has-a-bell = уже есть колокольчик!
 # machine draft
 attaching-bell = крепление колокольчика...
+# BandaStation: code/modules/modular_computers/computers/item/computer.dm
+disassembled = разобрано
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+repaired = отремонтирован
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+repairing = ремонтируем...
+# machine draft
+taking-apart = разбираем...
+# machine draft
+annoy = Надоедать
+# machine draft
+disassemble = Разобрать
+# machine draft
+ring = Позвонить
+# machine draft
+fix = Починить

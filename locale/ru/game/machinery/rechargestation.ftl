@@ -1,5 +1,5 @@
 # machine draft
-the-status-display-reads-recharging = Дисплей статуса показывает: Перезарядка: <b>{ $a1 }</b>.
+the-status-display-reads-recharging = Дисплей состояния показывает: Перезарядка: <b>{ $a1 }</b>.
 # machine draft
 the-ore-silo-link-indicator-is-lit = Индикатор связи с рудным хранилищем горит, пополнение киборгов можно переключить <b>правым кликом</b> по { CASE($a1, "dat") }.
 # machine draft

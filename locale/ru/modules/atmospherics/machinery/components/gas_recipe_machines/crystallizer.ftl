@@ -89,3 +89,5 @@ text = { CASE($a2, "nom") } (качество: { $a1 ->
        *[other] о боже, за что
     })
     .gender = { GENDER($a2) }
+# machine draft
+rotate = Повернуть

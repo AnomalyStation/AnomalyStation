@@ -4,3 +4,5 @@ you-could-use-a-or-a-to = Здесь можно выкопать лунку дл
 digging = копание...
 # machine draft
 dug-hole = вырыта яма
+# machine draft
+dig-fishing-hole = Прорубить лунку

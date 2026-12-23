@@ -202,7 +202,7 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
     {
         if (weapon != null)
             weapon.force = Dm.initial(weapon, (obj_item p) => p.force);
-        balloon_alert(user as mob, "safeties disabled");
+        balloon_alert(user as mob, I18n.T(Tx.safeties_disabled));
         audible_message(span_danger(Dm.text("[] buzzes oddly!", this)));
         return null;
     }
@@ -299,7 +299,7 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
     // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:267
     public virtual async DmTask attach_knife(mob_living user = null, obj_item used_item = null)
     {
-        balloon_alert(user, "attaching knife...");
+        balloon_alert(user, I18n.T(Tx.attaching_knife));
         if (!Dm.truthy(await do_after(user, 2.5f * SECONDS, target: this)))
             return;
         await deputize(used_item, user);
@@ -310,10 +310,10 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
     {
         if (!Dm.truthy(in_range(this, user)) || !Dm.truthy(await user.transferItemToLoc(knife, this)))
         {
-            balloon_alert(user, "couldn't attach!");
+            balloon_alert(user, I18n.T(Tx.couldnt_attach));
             return FALSE;
         }
-        balloon_alert(user, "attached");
+        balloon_alert(user, I18n.T(Tx.attached));
         if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_EMAGGED)))
             weapon.force = Dm.num(weapon.force) * 0.5f;
         await AddElement(typeof(datum_element_connect_loc), TgState.Current.mob_living_basic_bot_cleanbot__loc_connections ??= Dm.list(Dm.kv(COMSIG_ATOM_ENTERED, nameof(on_entered))));

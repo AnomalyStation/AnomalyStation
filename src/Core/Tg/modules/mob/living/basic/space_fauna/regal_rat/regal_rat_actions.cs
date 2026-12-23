@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_regal_rat_regal_rat_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_action_cooldown_mob_cooldown_domain : datum_action_co
         if (Dm.truthy(Dm.bitand(owner.movement_type, VENTCRAWLING)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "can't use while ventcrawling!");
+                owner.balloon_alert(owner, I18n.T(Tx.cant_use_while_ventcrawling));
             return FALSE;
         }
         return dot;
@@ -125,7 +126,7 @@ public partial class datum_action_cooldown_mob_cooldown_riot : datum_action_cool
         if (Dm.truthy(Dm.bitand(owner.movement_type, VENTCRAWLING)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, "can't use while ventcrawling!");
+                owner.balloon_alert(owner, I18n.T(Tx.cant_use_while_ventcrawling));
             return FALSE;
         }
         return dot;

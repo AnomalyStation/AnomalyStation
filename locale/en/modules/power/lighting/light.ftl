@@ -28,3 +28,4 @@ disabled = disabled
 enabled = enabled
 light-fixture = light fixture
 a-lighting-fixture = A lighting fixture.
+remove-bulb = Remove bulb

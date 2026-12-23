@@ -40,7 +40,7 @@ public partial class obj_item_beacon : obj_item
     {
         if (held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = "Toggle beacon";
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.toggle_beacon);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

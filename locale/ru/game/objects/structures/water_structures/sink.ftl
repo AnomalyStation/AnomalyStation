@@ -84,3 +84,23 @@ you-remove-the-water-reclaimer-from = Вы снимаете рекуперато
 it-has-a-installed = Установлен <b>рециркулятор воды</b>.
 # machine draft
 it-can-be-fitted-with-a = Сюда можно установить <b>рециркулятор воды</b>.
+# machine draft
+already-empty = уже пусто!
+# machine draft
+water-recycler-installed = установлен рециркулятор воды!
+# machine draft
+wash-hands = Вымыть руки
+# machine draft
+fill-container = Наполнить ёмкость
+# machine draft
+drain-container = Слить из ёмкости
+# machine draft
+wet-mop = Намочить швабру
+# machine draft
+wash-out-mop = Прополоскать швабру
+# machine draft
+install-recycler = Установить переработчик
+# machine draft
+clean-pickle-jar = Помыть банку из-под огурцов
+# machine draft
+clean-item = Помыть предмет

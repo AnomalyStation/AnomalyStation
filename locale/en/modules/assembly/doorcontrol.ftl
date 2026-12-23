@@ -9,3 +9,4 @@ id-changed = id changed
 interact-with-a-blast-door-or-shutter = Interact with a blast door or shutter to generate a new ID
 set-controller-id = Set Controller ID
 you-now-must-interact-with-a-pod = You now must interact with a pod door to generate a unique ID.
+copy-id = Copy ID

@@ -81,7 +81,7 @@ public partial class obj_machinery_light : obj_machinery
         Waiting.NoSleep(set_light(l_dir: REVERSE_DIR(dir)));
         RegisterSignal(this, COMSIG_LIGHT_EATER_ACT, nameof(on_light_eater));
         Waiting.NoSleep(AddElement(typeof(datum_element_atmos_sensitive), mapload));
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", "Remove bulb")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", I18n.T(Tx.remove_bulb))));
         if (Dm.truthy(mapload))
             Waiting.NoSleep(find_and_mount_on_atom(mark_for_late_init: TRUE));
         return dot;

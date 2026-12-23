@@ -28,8 +28,8 @@ public partial class obj_machinery_air_sensor : obj_machinery
     // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:30 (Initialize's var/static/list/multitool_tips)
     private static DmList multitool_tips => TgState.Current.obj_machinery_air_sensor__multitool_tips ??= Dm.list(
         Dm.kv(TOOL_MULTITOOL, Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, "Link logged injectors/vents"),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, "Reset all I/O ports"))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.link_logged_injectors_vents)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.reset_all_i_o_ports)))));
 
     // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:27
     [DmParams("mapload")]
@@ -243,13 +243,13 @@ public partial class obj_item_air_sensor : obj_item
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unwrench" : "Wrench";
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? I18n.T(Tx.unwrench) : I18n.T(Tx.wrench);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER) && !Dm.truthy(anchored))
         {
-            context[SCREENTIP_CONTEXT_LMB] = "Dismantle";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.dismantle);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

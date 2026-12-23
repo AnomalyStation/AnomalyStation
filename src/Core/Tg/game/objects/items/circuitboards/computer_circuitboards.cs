@@ -291,11 +291,11 @@ public partial class obj_item_circuitboard_computer_rdconsole : obj_item_circuit
         object dot = await base.multitool_act(user, tool);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, "board mode is broken!");
+            balloon_alert(user, I18n.T(Tx.board_mode_is_broken));
             return dot;
         }
         silence_announcements = Dm.truthy(silence_announcements) ? FALSE : TRUE;
-        balloon_alert(user, Dm.text("announcements []", Dm.truthy(silence_announcements) ? "enabled" : "disabled"));
+        balloon_alert(user, I18n.T(Tx.announcements, Dm.truthy(silence_announcements) ? "enabled" : "disabled"));
         return dot;
     }
 
@@ -326,11 +326,11 @@ public partial class obj_item_circuitboard_computer_rdconsole : obj_item_circuit
             return NONE;
         if (!Dm.truthy(check_access(tool)))
         {
-            balloon_alert(user, "no access!");
+            balloon_alert(user, I18n.T(Tx.no_access));
             return ITEM_INTERACT_BLOCKING;
         }
         locked = Dm.truthy(locked) ? FALSE : TRUE;
-        balloon_alert(user, Dm.truthy(locked) ? "locked" : "unlocked");
+        balloon_alert(user, Dm.truthy(locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked));
         user.visible_message(
             span_notice(I18n.T(Tx.unlock_with, user, user.p_s(), this, tool)),
             span_notice(I18n.T(Tx.you_unlock_with, this, tool)),

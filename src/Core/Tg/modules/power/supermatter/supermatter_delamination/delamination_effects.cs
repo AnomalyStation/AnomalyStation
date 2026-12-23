@@ -292,7 +292,7 @@ public partial class datum_sm_delam : datum
         if (Dm.eq(SSshuttle.emergency.mode, SHUTTLE_ESCAPE))
         {
             // special message for hijacks
-            string shuttle_msg = Dm.text("Navigation protocol set to []. Reorienting bluespace vessel to exit vector. ETA 15 seconds.",
+            string shuttle_msg = I18n.T(Tx.navigation_protocol_set_to_reorienting_b,
                 Dm.truthy(SSshuttle.emergency.is_hijacked()) ? "[ERROR]" : "backup route");
             // garble the special message
             if (Dm.truthy(SSshuttle.emergency.is_hijacked()))

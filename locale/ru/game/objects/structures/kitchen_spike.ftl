@@ -40,3 +40,9 @@ you-hear-a-wet-squishing-noise = Вы слышите влажное хлюпан
 you-fail-to-free-yourself = Вам не удаётся освободиться!
 # machine draft
 you-could-attach-iron-rods-to-it = К нему можно прикрепить железные стержни (<b>{ $a1 }</b> шт.), чтобы сделать <b>мясной крюк</b>.
+# machine draft
+deconstruct = Разобрать
+# machine draft
+bolt-down-frame = Прикрутить каркас
+# machine draft
+remove-spikes = Убрать шипы

@@ -491,8 +491,8 @@ public partial class datum_dynamic_ruleset_midround_from_living_traitor : datum_
     public override async DmTask false_alarm()
     {
         priority_announce(
-            "Attention crew, it appears that someone on your station has hijacked your telecommunications and broadcasted an unknown signal.",
-            Dm.text("[] High-Priority Update", command_name())
+            I18n.T(Tx.attention_crew_it_appears_that_someone_o),
+            I18n.T(Tx.high_priority_update, command_name())
         );
     }
 }
@@ -527,7 +527,7 @@ public partial class datum_dynamic_ruleset_midround_from_living_malf_ai : datum_
         await candidate.add_antag_datum(typeof(datum_antagonist_malf_ai));
         if (!prob(33) || !isAI(candidate.current))
             return;
-        priority_announce("Ion storm detected near the station. Please check all AI-controlled equipment for errors.", "Anomaly Alert", ANNOUNCER_IONSTORM);
+        priority_announce(I18n.T(Tx.ion_storm_detected_near_the_station_plea), I18n.T(Tx.anomaly_alert), ANNOUNCER_IONSTORM);
         mob_living_silicon new_malf_ai = (mob_living_silicon)candidate.current;
         obj_machinery_ai_law_rack_base rack = new_malf_ai.get_law_rack() as obj_machinery_ai_law_rack_base;
         if (rack != null)

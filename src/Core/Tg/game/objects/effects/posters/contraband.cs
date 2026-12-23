@@ -178,7 +178,7 @@ public partial class obj_structure_sign_poster_contraband_fake_bombable : obj_st
         if (QDELETED(this) || !isturf(loc))
             return;
         turf our_wall = get_turf_pixel(this) as turf;
-        our_wall.balloon_alert_to_viewers("it was a ruse!");
+        our_wall.balloon_alert_to_viewers(I18n.T(Tx.it_was_a_ruse));
         await roll_and_drop(loc);
         playsound(loc, Dm.resource("sound/items/handling/paper_drop.ogg"), 50, TRUE);
     }

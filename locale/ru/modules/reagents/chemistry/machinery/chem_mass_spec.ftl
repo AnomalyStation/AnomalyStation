@@ -36,3 +36,19 @@ you-add-to-slot = Вы помещаете { CASE($a1, "acc") } в { $a2 ->
         [output] выходной
        *[input] входной
     } слот.
+# machine draft
+still-processing = ещё обрабатывает!
+# machine draft
+deconstruct = Разобрать
+# machine draft
+eject-input-beaker = Вынуть входную мензурку
+# machine draft
+eject-output-beaker = Вынуть выходную мензурку
+# machine draft
+insert-input-beaker = Вставить входную мензурку
+# machine draft
+replace-input-beaker = Заменить входную мензурку
+# machine draft
+insert-output-beaker = Вставить выходную мензурку
+# machine draft
+replace-output-beaker = Заменить выходную мензурку

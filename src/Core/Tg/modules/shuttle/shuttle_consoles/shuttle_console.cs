@@ -292,7 +292,7 @@ public partial class obj_machinery_computer_shuttle : obj_machinery_computer
             return FALSE;
         req_access = Dm.list();
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, "id checking system fried");
+        balloon_alert(user, I18n.T(Tx.id_checking_system_fried));
         return TRUE;
     }
 

@@ -42,3 +42,7 @@ access-protocols-successfully-updated = Access protocols successfully updated.
 console-will-automatically-link-on-shutt = Console will automatically link on shuttle completion.
 no-shuttle-available-for-linking = No shuttle available for linking.
 cannot-link-to-this-kind-of-shuttle = Cannot link to this kind of shuttle!
+announcements = announcements { $a1 }
+no-access = no access!
+locked = locked
+unlocked = unlocked

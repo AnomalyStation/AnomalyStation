@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_snails_snail;
 
 namespace Anomaly.Core.Tg;
 
@@ -108,13 +109,13 @@ public partial class obj_item_mob_holder_snail : obj_item_mob_holder
         object dot = ITEM_INTERACT_BLOCKING;
         if (held_mob.stat == DEAD)
         {
-            user.balloon_alert(user, "it's dead!");
+            user.balloon_alert(user, I18n.T(Tx.its_dead));
             return dot;
         }
 
         if (Dm.locate_type(GetType(), interacting_with) != null)
         {
-            user.balloon_alert(user, "already has snail!");
+            user.balloon_alert(user, I18n.T(Tx.already_has_snail));
             return dot;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_conjure__conjure;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_action_cooldown_spell_conjure : datum_action_cooldown
         object dot = await base.cast(cast_on);
         if (Dm.truthy(create_summon_timer) && !Dm.truthy(await do_after(owner, Dm.num(create_summon_timer), cast_on.loc)))
         {
-            owner?.balloon_alert(owner, "need to stay still!");
+            owner?.balloon_alert(owner, I18n.T(Tx.need_to_stay_still));
             return dot;
         }
         DmList to_summon_in = Dm.list();

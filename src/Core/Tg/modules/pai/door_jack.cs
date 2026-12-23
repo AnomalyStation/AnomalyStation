@@ -135,7 +135,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     // tg: code/modules/pai/door_jack.dm:91
     public virtual object retract_cable()
     {
-        balloon_alert(this, "cable retracted");
+        balloon_alert(this, I18n.T(Tx.cable_retracted));
         QDEL_NULL(ref hacking_cable);
         return TRUE;
     }
@@ -155,22 +155,22 @@ public partial class mob_living_silicon_pai : mob_living_silicon
             return FALSE;
         if (hacking_cable.hacking_machine == null)
         {
-            balloon_alert(this, "nothing connected");
+            balloon_alert(this, I18n.T(Tx.nothing_connected));
             return FALSE;
         }
         playsound(this, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 50, TRUE);
-        balloon_alert(this, "overriding...");
+        balloon_alert(this, I18n.T(Tx.overriding));
         // Now begin hacking
         if (!Dm.truthy(await do_after(this, 15 * SECONDS, hacking_cable.hacking_machine, timed_action_flags: NONE)))
         {
-            balloon_alert(this, "failed! retracting...");
+            balloon_alert(this, I18n.T(Tx.failed_retracting));
             QDEL_NULL(ref hacking_cable);
             return FALSE;
         }
         if (hacking_cable?.hacking_machine == null)
             return FALSE;
         var door = (obj_machinery_door)hacking_cable.hacking_machine;
-        balloon_alert(this, "success");
+        balloon_alert(this, I18n.T(Tx.success));
         await door.open();
         QDEL_NULL(ref hacking_cable);
         return TRUE;
@@ -217,7 +217,7 @@ public partial class obj_item_camera_siliconcam_pai_camera : obj_item_camera_sil
         picture.picture_name = I18n.T(Tx.image_taken_by, number, loc.name);
         stored[picture] = TRUE;
         playsound(this, SFX_POLAROID, 75, TRUE, -3);
-        balloon_alert(user, "image recorded");
+        balloon_alert(user, I18n.T(Tx.image_recorded));
         await DmTask.CompletedTask;
     }
 
@@ -236,7 +236,7 @@ public partial class obj_item_camera_siliconcam_pai_camera : obj_item_camera_sil
         var selection = await selectpicture(user) as datum_picture;
         if (selection == null)
         {
-            balloon_alert(user, "invalid image");
+            balloon_alert(user, I18n.T(Tx.invalid_image));
             return FALSE;
         }
         await printpicture(user, selection);

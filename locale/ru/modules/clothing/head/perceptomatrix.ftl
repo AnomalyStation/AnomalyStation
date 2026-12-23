@@ -12,3 +12,5 @@ you-feel-psychic-energies-reflecting-off = Вы чувствуете, как п�
 deflects-the-energy = { $a1 } отражает пси-энергию!
 # BandaStation: code/modules/clothing/head/perceptomatrix.dm
 your-brain-feels-like-its-on-fire = Ваш мозг будто в огне!
+# machine draft
+inserting = вставляем...
