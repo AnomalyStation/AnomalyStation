@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.31.0-pre-alpha] - 2026-12-23
+
+### Protocol
+
+- Network protocol 124: clients and servers older than 1.31.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Welding mends robotic limbs, doors crush mechs, mechs open windoors for their crew, zombie bites infect, and crystal grenades throw shrapnel.
