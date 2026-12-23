@@ -214,8 +214,9 @@ public class WindowAxeGameplayTests
         Assert.True(In(w, () => QDELETED(window)), "one wielded hit destroys the window");
         Assert.DoesNotContain(replica.Entities, e => e.Id == window.dm_id);
         Assert.NotEmpty(Plays(Shatter, brokeAt));
-        Assert.Equal(2, Count<obj_item_shard>(w, HoleX, HoleY));
-        Assert.True(Count<obj_item_stack_rods>(w, HoleX, HoleY) >= 1);
+        // (the grille is solid, so what falls on its tile leaves it for a free one next to it, the room's side too: DV1030)
+        Assert.Equal(2, Count<obj_item_shard>(w, HoleX + 1, HoleY));
+        Assert.True(Count<obj_item_stack_rods>(w, HoleX + 1, HoleY) >= 1);
         Assert.False(In(w, () => QDELETED(grille)), "the grille stays");
 
         // ---- 3. The room vents through the grille.

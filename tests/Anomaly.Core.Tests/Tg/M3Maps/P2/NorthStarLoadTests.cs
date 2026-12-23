@@ -54,7 +54,7 @@ public class NorthStarLoadTests
             Assert.Empty(log.Runtimes);
             Assert.Equal("NorthStar", SSmapping.current_map.map_name);
             Assert.Equal(4, ((DmList)SSmapping.levels_by_trait(ZTRAIT_STATION)).len);
-            Assert.Equal(new[] { "arrival", "backup", "cargo", "colony_drop", "emergency", "ferry", "laborcamp", "mining", "mining_common", "pod", "pod_2", "pod_3" }, docked.Keys.OrderBy(k => k, StringComparer.Ordinal));
+            Assert.Equal(new[] { "arrival", "backup", "cargo", "colony_drop", "emergency", "ferry", "laborcamp", "mining", "mining_common", "pod", "pod_2", "pod_3", "whiteship" }, docked.Keys.OrderBy(k => k, StringComparer.Ordinal));
             Assert.Equal("arrival_stationary", docked["arrival"]);
             Assert.Equal("mining_home", docked["mining"]);
             Assert.Equal("commonmining_home", docked["mining_common"]);

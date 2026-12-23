@@ -113,12 +113,12 @@ public class MachineFrameGameplayTests
         var frame = Assert.Single(On<obj_structure_frame_machine>(w, ux, uy, z));
         Assert.Equal(FRAME_STATE_WIRED, In(w, () => Dm.num(frame.state)));
         Assert.Equal("box_1", StateOf(replica, frame));
-        var board = Assert.Single(On<obj_item_circuitboard_machine_suit_storage_unit>(w, ux, uy, z));
+        var board = Assert.Single(MetaServer.Around<obj_item_circuitboard_machine_suit_storage_unit>(w, ux, uy, z));
         var parts = new List<obj_item> { board };
-        parts.Add(Assert.Single(On<obj_item_stock_parts_capacitor>(w, ux, uy, z)));
-        parts.Add(On<obj_item_electronics_airlock>(w, ux, uy, z).First());
-        parts.Add(On<obj_item_stack_sheet_glass>(w, ux, uy, z).First());
-        parts.Add(On<obj_item_stack_cable_coil>(w, ux, uy, z).First());
+        parts.Add(Assert.Single(MetaServer.Around<obj_item_stock_parts_capacitor>(w, ux, uy, z)));
+        parts.Add(MetaServer.Around<obj_item_electronics_airlock>(w, ux, uy, z).First());
+        parts.Add(MetaServer.Around<obj_item_stack_sheet_glass>(w, ux, uy, z).First());
+        parts.Add(MetaServer.Around<obj_item_stack_cable_coil>(w, ux, uy, z).First());
         Assert.Equal(2f, In(w, () => Dm.num(((obj_item_stack)parts[3]).amount)));
         Assert.Equal(5f, In(w, () => Dm.num(((obj_item_stack)parts[4]).amount)));
 

@@ -45,6 +45,21 @@ internal static class MetaServer
         }
     }
 
+    /// <summary>
+    /// The things of a type on a machine's tile and the eight around it: what a machine makes or drops leaves its solid tile for a free one
+    /// next to it a tick later (DV1030), and it may still lie on the machine's own.
+    /// </summary>
+    internal static List<T> Around<T>(Anomaly.Server.Tests.Integration.RealHeadlessWorld w, int x, int y, int z)
+    {
+        using (w.World.Enter())
+            return (from dx in Enumerable.Range(-1, 3)
+                    from dy in Enumerable.Range(-1, 3)
+                    let tile = Anomaly.Core.Tg.Builtins.locate(x + dx, y + dy, z) as Anomaly.Core.Tg.turf
+                    where tile != null
+                    from thing in Anomaly.Core.DmShim.Dm.each_cast<Anomaly.Core.Tg.atom>(tile.contents).OfType<T>()
+                    select thing).ToList();
+    }
+
     internal static void ClearAuxBase(Anomaly.Core.Kernel.World world)
     {
         using (world.Enter())

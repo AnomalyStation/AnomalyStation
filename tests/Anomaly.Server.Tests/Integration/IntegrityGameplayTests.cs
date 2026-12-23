@@ -127,9 +127,10 @@ public class IntegrityGameplayTests
 
         // The debris (window.dm:357): two shards, the glass debris and a reinforced window's rods (by the hole or blown west of
         // it); the grille stays.
-        Assert.Equal(2, Count<obj_item_shard>(w, HoleX, HoleY));
+        // (the grille is solid, so what falls on its tile leaves it for a free one next to it, the room's side too: DV1030)
+        Assert.Equal(2, Count<obj_item_shard>(w, HoleX + 1, HoleY));
         Assert.Equal(1, Count<obj_effect_decal_cleanable_glass>(w, HoleX, HoleY));
-        Assert.Equal(1, Count<obj_item_stack_rods>(w, HoleX, HoleY));
+        Assert.Equal(1, Count<obj_item_stack_rods>(w, HoleX + 1, HoleY));
         Assert.NotNull(Find<obj_structure_grille>(w, HoleX, HoleY));
 
         // The room vents into space through the grille; the client sees the air streaming west to the hole.
@@ -166,7 +167,7 @@ public class IntegrityGameplayTests
         {
             foreach (ReplicaEntity e in replica.Entities)
             {
-                if (!In(w, () => w.World.Objects.TryGet(e.Id, out object o) && o is obj_effect_particle_effect_sparks))
+                if (!In(w, () => w.World.Objects.TryGet(e.Id, out object o) && o is obj_effect_particle_effect_sparks spark && Builtins.get_dist(spark, me) <= 3)) // others may spark elsewhere on the station
                     continue;
                 seen.Add(e.Id);
                 if (!e.FlickAppearance.IsNone && replica.TryGetAppearance(e.FlickAppearance, out AppearanceEntry look) && replica.ResolveString(look.IconState) == "sparks")

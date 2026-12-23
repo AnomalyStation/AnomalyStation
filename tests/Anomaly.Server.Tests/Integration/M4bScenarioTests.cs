@@ -125,12 +125,12 @@ public class M4bScenarioTests
     }
 
     private static List<string> ScreenStates(ReplicaWorld replica) => replica.Screen.Values
-        .SelectMany(e => CrewOutfitTests.Icons(replica, e.Appearance)).Select(i => i.State).Where(s => s != null).Distinct().ToList();
+        .SelectMany(e => CrewOutfitTests.Icons(replica, e.Appearance, emissives: false)).Select(i => i.State).Where(s => s != null).Distinct().ToList();
 
     private static List<string> States(ReplicaWorld replica, atom a)
     {
         ReplicaEntity seen = replica.Entities.Single(e => e.Id == a.dm_id);
-        return CrewOutfitTests.Icons(replica, seen.State.Appearance).Select(i => i.State).ToList();
+        return CrewOutfitTests.Icons(replica, seen.State.Appearance, emissives: false).Select(i => i.State).ToList();
     }
 
     private static int SeenHotspots(RealHeadlessWorld w, ReplicaWorld replica)

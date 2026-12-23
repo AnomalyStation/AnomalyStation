@@ -89,7 +89,7 @@ public class CircuitGameplayTests(ITestOutputHelper output)
         UiNode recipe = ByKey(ui, "recipe:/datum/design/component/math/toggle");
         ByKey(recipe, "print").OnClick();
         w.Run(Second);
-        Assert.Contains(In(w, () => Dm.each<atom>(get_turf(printer)).ToList()), a => a is obj_item_circuit_component_compare_toggle);
+        Assert.Single(MetaServer.Around<obj_item_circuit_component_compare_toggle>(w, (int)printer.x, (int)printer.y, (int)printer.z));
 
         // A circuit with a cell goes into a compact remote in Bob's hands, linked to the printer.
         var remote = In(w, () => Dm.@new<obj_item_compact_remote>(bobMob.loc));

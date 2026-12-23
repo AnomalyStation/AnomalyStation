@@ -142,20 +142,20 @@ public class ComputerFrameGameplayTests(ITestOutputHelper output)
         Assert.True(Click(w, p, frame));
         Assert.Equal("3", StateOf(replica, frame));
         Assert.True(Heard("sound/items/tools/crowbar"), "the crowbar is heard");
-        var glass = Assert.Single(On<obj_item_stack_sheet_glass>(w, cx, cy, z));
+        var glass = Assert.Single(MetaServer.Around<obj_item_stack_sheet_glass>(w, cx, cy, z));
         Give(w, me, "/obj/item/wirecutters");
         heard.Clear();
         Assert.True(Click(w, p, frame));
         Assert.Equal("2", StateOf(replica, frame));
         Assert.True(Heard("sound/items/tools/wirecutter"), "the wirecutter is heard");
-        var cable = Assert.Single(On<obj_item_stack_cable_coil>(w, cx, cy, z));
+        var cable = Assert.Single(MetaServer.Around<obj_item_stack_cable_coil>(w, cx, cy, z));
         Give(w, me, "/obj/item/screwdriver");
         Assert.True(Click(w, p, frame));
         Assert.Equal("1", StateOf(replica, frame));
         Give(w, me, "/obj/item/crowbar");
         Assert.True(Click(w, p, frame));
         Assert.Equal("0", StateOf(replica, frame));
-        Assert.Contains(board, On<obj_item_circuitboard>(w, cx, cy, z));
+        Assert.Contains(board, MetaServer.Around<obj_item_circuitboard>(w, cx, cy, z));
 
         // ---- 3. Up: the board by hand, the screwdriver, the cable, the glass, the screwdriver
         Hold(w, me, board);

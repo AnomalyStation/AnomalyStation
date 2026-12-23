@@ -46,7 +46,7 @@ public class AnomalyMetaTests : IClassFixture<MetaWorldFixture>
         using (_meta.World.Enter())
         {
             var refineries = Dm.each<obj_machinery_research_anomaly_refinery>().ToList();
-            var raw = Dm.each<obj_item_raw_anomaly_core>().ToList();
+            var raw = Dm.each<obj_item_raw_anomaly_core>().Where(c => get_turf(c) is turf t && Dm.truthy(is_station_level(t.z))).ToList(); // the ruins off the station bring their own
             var gizmos = Dm.each<obj_machinery_gizmo>().ToList();
             var sniffers = Dm.each<obj_machinery_ecto_sniffer>().ToList();
             var pads = Dm.each<obj_machinery_mechpad>().ToList();

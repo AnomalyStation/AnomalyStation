@@ -115,6 +115,7 @@ public class MetaChecksTests : IClassFixture<MetaWorldFixture>
                     if (expected.Any(p => p.StartsWith("/obj/machinery/power/apc", StringComparison.Ordinal)) && !expected.Contains("/obj/machinery/power/terminal"))
                         expected.Add("/obj/machinery/power/terminal");
                     movablesFound += found.Count;
+                    LeaveOutMovedItems(dmm, t, expected, found);
                     string problem = CellProblem(expected, found, NearTransient(dmm, x, y));
                     if (problem != null)
                         wrong.Add($"({x},{y}) movables [{string.Join(", ", found)}], tg's map has [{string.Join(", ", expected)}]: {problem}");
@@ -123,6 +124,31 @@ public class MetaChecksTests : IClassFixture<MetaWorldFixture>
         }
         _output.WriteLine($"movables: {movablesFound} found, {movablesExpected} in tg's map file; {wrong.Count} differences");
         Assert.True(wrong.Count == 0, string.Join("\n", wrong.Take(25)));
+    }
+
+    // DV1030: an item the map puts on a solid thing's tile is moved to a free tile next to it once the map's atoms are made: it is no difference
+    // on the tile it left when a tile around holds it, nor on the one it came to when a solid thing's tile around lacks it.
+    private static void LeaveOutMovedItems(TgDmm dmm, turf t, List<string> expected, List<string> found)
+    {
+        static bool Item(string path) => path.StartsWith("/obj/item/", StringComparison.Ordinal);
+        static List<string> On(turf at) => at.contents.Items().Cast<atom_movable>().Select(m => DmTypes.PathOf(m.GetType())).ToList();
+        static bool Solid(turf at) => at.contents.Items().Cast<atom_movable>().Any(m => m is not mob && Dm.truthy(m.density));
+        static int Count(List<string> paths, string path) => paths.Count(p => p == path);
+        var around = new List<turf>();
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                if ((dx, dy) != (0, 0) && locate(t.x + dx, t.y + dy, 1) is turf near)
+                    around.Add(near);
+        List<string> Model(turf at) => dmm.At((int)at.x, (int)at.y, 1);
+        if (Solid(t))
+        {
+            foreach (string path in expected.Where(Item).Distinct().ToList())
+                for (int gone = Count(expected, path) - Count(found, path); gone > 0 && around.Any(near => Count(On(near), path) > Count(Model(near), path)); gone--)
+                    expected.Remove(path);
+        }
+        foreach (string path in found.Where(Item).Distinct().ToList())
+            for (int extra = Count(found, path) - Count(expected, path); extra > 0 && around.Any(near => Solid(near) && Count(Model(near), path) > Count(On(near), path)); extra--)
+                found.RemoveAt(found.LastIndexOf(path));
     }
 
     /// <summary>

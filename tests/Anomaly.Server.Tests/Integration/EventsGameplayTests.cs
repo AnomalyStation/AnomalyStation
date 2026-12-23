@@ -73,6 +73,8 @@ public class EventsGameplayTests
         {
             // a vent is not dense: she stands on its tile, whatever walls the random vent has around it
             turf front = get_turf(vent);
+            foreach (var table in Dm.each<obj_structure_table>(front.contents).ToList())
+                qdel(table); // the random vent may lie under a glass table, which would break under her and knock her down
             Waiting.NoSleep(me.forceMove(front));
             var plunger = Dm.@new<obj_item_plunger>(front);
             Waiting.NoSleep(me.put_in_active_hand(plunger));

@@ -96,7 +96,8 @@ public class LibraryMetaTests : IClassFixture<MetaWorldFixture>
         using (_meta.World.Enter())
         {
             Assert.True(QDELETED(paper));
-            var bound = Dm.each<obj_item_book>(binder.loc).Where(b => b.GetType() == typeof(obj_item_book)).ToList();
+            // the binder's output leaves its solid tile for a free one next to it (DV1030)
+            var bound = Dm.each<obj_item_book>(Dm.world).Where(b => get_dist(b, binder) <= 1).Where(b => b.GetType() == typeof(obj_item_book)).ToList();
             Assert.Contains(bound, b => Dm.eq(b.book_data.author, "A Curator"));
         }
         Step(100);

@@ -293,8 +293,9 @@ public class ChatWindowGameplayTests(ITestOutputHelper output)
         bobLog.ChangePage(bobLog.Pages[4]);
         Assert.True(Shows(bobLog, "brb"));
 
-        // Pray -> Say: the cycle wraps and a said line is heard again.
+        // Pray -> Command -> Say: the cycle wraps and a said line is heard again.
         Cycle(SayChannels.Pray);
+        Cycle(ChatInputModel.Command);
         Cycle(SayChannels.Say);
         Send("Anyone there");
         bobLog.ChangePage(bobLog.Pages[1]);

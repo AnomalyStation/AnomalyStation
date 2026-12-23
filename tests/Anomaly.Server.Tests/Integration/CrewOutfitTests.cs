@@ -1,4 +1,5 @@
 using System.IO;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
@@ -18,17 +19,18 @@ public class CrewOutfitTests
 {
     private static readonly bool HaveClone = TgStrings.Locate(AppContext.BaseDirectory, Directory.GetCurrentDirectory()) != null;
 
-    // Every icon text in an appearance and its overlays and underlays (nested), as the client's compositor walks them.
-    internal static List<(string Icon, string State, float Layer)> Icons(ReplicaWorld replica, TableRef reference, int depth = 0)
+    // Every icon text in an appearance and its overlays and underlays (nested), as the client's compositor walks them;
+    // without <emissives>, the emissive copies, which only mark what glows or covers a glow, are left out.
+    internal static List<(string Icon, string State, float Layer)> Icons(ReplicaWorld replica, TableRef reference, int depth = 0, bool emissives = true)
     {
         var found = new List<(string, string, float)>();
-        if (depth > 8 || !replica.TryGetAppearance(reference, out AppearanceEntry entry))
+        if (depth > 8 || !replica.TryGetAppearance(reference, out AppearanceEntry entry) || !emissives && FloorLayers.IsEmissive(entry.Plane))
             return found;
         found.Add((replica.ResolveResource(entry.Icon) ?? replica.ResolveString(entry.Icon), replica.ResolveString(entry.IconState), entry.Layer));
         foreach (TableRef overlay in entry.Overlays)
-            found.AddRange(Icons(replica, overlay, depth + 1));
+            found.AddRange(Icons(replica, overlay, depth + 1, emissives));
         foreach (TableRef underlay in entry.Underlays)
-            found.AddRange(Icons(replica, underlay, depth + 1));
+            found.AddRange(Icons(replica, underlay, depth + 1, emissives));
         return found;
     }
 

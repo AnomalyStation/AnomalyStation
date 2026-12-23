@@ -58,10 +58,10 @@ public class M4cScenarioTests
         => In(w, () => Dm.each_cast<atom>(((turf)locate(x, y, z)).contents).OfType<T>().FirstOrDefault());
 
     private static List<string> States(ReplicaWorld replica, long id)
-        => CrewOutfitTests.Icons(replica, replica.Entities.Single(e => e.Id == id).State.Appearance).Select(i => i.State).ToList();
+        => CrewOutfitTests.Icons(replica, replica.Entities.Single(e => e.Id == id).State.Appearance, emissives: false).Select(i => i.State).ToList();
 
     private static List<string> ScreenStates(ReplicaWorld replica, long id)
-        => CrewOutfitTests.Icons(replica, replica.Screen.Values.Single(e => e.Id == id).Appearance).Select(i => i.State).ToList();
+        => CrewOutfitTests.Icons(replica, replica.Screen.Values.Single(e => e.Id == id).Appearance, emissives: false).Select(i => i.State).ToList();
 
     private static string State(ReplicaWorld replica, atom a)
         => replica.Entities.Single(e => e.Id == a.dm_id).State.Appearance is { } ap ? CrewOutfitTests.Icons(replica, ap).FirstOrDefault().State : null;

@@ -83,13 +83,14 @@ public class FabricatorGameplayTests(ITestOutputHelper output)
         ui = Shown(w, windows, bob, "Fabricator");
         recipe = ui.Walk().Single(n => n.Key == "recipe:/datum/design/basic_matter_bin");
         UiNode twice = recipe.Walk().Single(n => n.Key == "max");
+        int binsBefore = MetaServer.Around<obj_item_stock_parts_matter_bin>(w, (int)lathe.x, (int)lathe.y, (int)lathe.z).Count;
         twice.OnCommit("2");
         for (int i = 0; i < Second && !In(w, () => Dm.truthy(lathe.busy)); i++)
             w.Run(1);
         Assert.Equal("protolathe_n", In(w, () => lathe.icon_state));
         w.Run(3 * Second);
         Assert.Equal("protolathe", In(w, () => lathe.icon_state));
-        Assert.Equal(2, In(w, () => Dm.each<obj_item_stock_parts_matter_bin>(get_turf(lathe)).Count()));
+        Assert.Equal(binsBefore + 2, MetaServer.Around<obj_item_stock_parts_matter_bin>(w, (int)lathe.x, (int)lathe.y, (int)lathe.z).Count);
 
         // Meta's autolathe: its iron in, a crowbar out.
         var autolathe = In(w, () => Dm.each<obj_machinery_autolathe>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_autolathe))).First());
@@ -104,13 +105,14 @@ public class FabricatorGameplayTests(ITestOutputHelper output)
         recipe = ui.Walk().Single(n => n.Key == "recipe:/datum/design/crowbar");
         UiNode print = recipe.Walk().Single(n => n.Key == "print");
         Assert.False(print.Disabled);
+        int crowbarsBefore = MetaServer.Around<obj_item_crowbar>(w, (int)autolathe.x, (int)autolathe.y, (int)autolathe.z).Count;
         print.OnClick();
         for (int i = 0; i < Second && !In(w, () => Dm.truthy(autolathe.busy)); i++)
             w.Run(1);
         Assert.Equal("autolathe_n", In(w, () => autolathe.icon_state));
         w.Run(3 * Second);
         Assert.Equal("autolathe", In(w, () => autolathe.icon_state));
-        Assert.Contains(In(w, () => Dm.each<atom>(get_turf(autolathe)).ToList()), a => a.GetType() == typeof(obj_item_crowbar));
+        Assert.Equal(crowbarsBefore + 1, MetaServer.Around<obj_item_crowbar>(w, (int)autolathe.x, (int)autolathe.y, (int)autolathe.z).Count);
 
         Assert.True(bootRuntimes == w.World.RuntimeErrorCount, string.Join("\n----\n", runtimes));
     }

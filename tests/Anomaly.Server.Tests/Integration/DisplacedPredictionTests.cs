@@ -99,6 +99,7 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
         var me = (mob_living_carbon_human)w.MobOf(p);
         int z = In(w, () => (int)me.z);
         // the Auxiliary Airlock: its floor (39,118-119) with gravity, space south of it; the outer door taken away
+        In(w, () => { SSair.can_fire = Dm.FALSE; return 0; }); // no wind out of the opened airlock: it would drag the one at rest back to the edge
         In(w, () => { qdel(Dm.locate<obj_machinery_door_airlock>(((turf)locate(39, 118, z)).contents)); return 0; });
         Assert.False(In(w, () => Dm.truthy(me.has_gravity((turf)locate(39, 117, z)))));
         ZeroGPredictionTests.SuitUp(w, p, me, out _, out long toggle, out _);

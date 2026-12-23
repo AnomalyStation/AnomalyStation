@@ -175,7 +175,7 @@ public class PointVerbHudGameplayTests(ITestOutputHelper output)
         w.Run(4);
         Assert.Null(In(w, () => aliceMob.pulling));
 
-        // 4. the rest button: Alice lies down, the sleep button shows; the sleep button asks, Yes: asleep
+        // 4. the rest button: Alice lies down, the sleep button shows; a double click on it: asleep
         long rest = In(w, () => ((datum)aliceMob.hud_used.screen_objects[HUD_MOB_REST]).dm_id);
         long sleepButton = In(w, () => ((datum)aliceMob.hud_used.screen_objects[HUD_MOB_SLEEP]).dm_id);
         Assert.Equal(INVISIBILITY_ABSTRACT, In(w, () => ((atom)aliceMob.hud_used.screen_objects[HUD_MOB_SLEEP]).invisibility));
@@ -184,9 +184,11 @@ public class PointVerbHudGameplayTests(ITestOutputHelper output)
         Assert.True(In(w, () => Dm.truthy(aliceMob.resting)));
         Assert.Equal("act_rest_on", In(w, () => ((atom)aliceMob.hud_used.screen_objects[HUD_MOB_REST]).icon_state));
         Assert.Equal(0, In(w, () => ((atom)aliceMob.hud_used.screen_objects[HUD_MOB_SLEEP]).invisibility));
+        // a click only flashes the button, a double click sleeps (screen_objects.dm:624-641); the alert is for those who turned double clicks off
         Assert.True(alice.Session.Click(Screen(sleepButton), ClickButton.Left, ClickModifiers.None));
-        w.Run(Second / 2);
-        Choose(alice, "Yes");
+        w.Run(2);
+        Assert.False(In(w, () => Dm.truthy(aliceMob.IsSleeping())));
+        alice.Session.DblClick(Screen(sleepButton), ClickButton.Left, ClickModifiers.None);
         w.Run(Second / 2);
         Assert.True(In(w, () => Dm.truthy(aliceMob.IsSleeping())), "asleep by the button");
         Do(w, () => Waiting.NoSleep(aliceMob.SetSleeping(0)));

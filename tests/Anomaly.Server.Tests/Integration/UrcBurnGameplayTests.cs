@@ -202,7 +202,7 @@ public class UrcBurnGameplayTests
         obj_item_reagent_containers_cup_glass_drinkingglass glass;
         using (c.World.World.Enter())
         {
-            glass = Dm.@new<obj_item_reagent_containers_cup_glass_drinkingglass>(locate(X, Y - 1, 1));
+            glass = Dm.@new<obj_item_reagent_containers_cup_glass_drinkingglass>(locate(X, Y, 1));
             Waiting.NoSleep(Holder(glass).add_reagent(typeof(datum_reagent_consumable_ethanol_vodka), 15));
             Waiting.NoSleep(Holder(glass).add_reagent(typeof(datum_reagent_water), 15));
         }

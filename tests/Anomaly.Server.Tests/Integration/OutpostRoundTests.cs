@@ -570,7 +570,7 @@ public class OutpostRoundTests(ITestOutputHelper output)
         Assert.Contains(texts, t => t.Contains("emergency shuttle has been called", StringComparison.OrdinalIgnoreCase));
 
         // ---- it docks at the station's own dock, its two doors at the corridor's airlocks, under a roof of its own; the crew walk aboard
-        RunUntil(w, () => Dm.eq(SSshuttle.emergency.mode, SHUTTLE_DOCKED), 60 * Second, "the shuttle docks");
+        RunUntil(w, () => Dm.eq(SSshuttle.emergency.mode, SHUTTLE_DOCKED), 70 * Second, "the shuttle docks"); // a minute's flight, and the subsystem that looks at its timer
         In(w, () =>
         {
             Assert.Same(SSshuttle.getDock("emergency_home"), SSshuttle.emergency.get_docked());

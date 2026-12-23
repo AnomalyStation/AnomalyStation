@@ -41,7 +41,7 @@ public class SpaceSuitGameplayTests
     private static List<string> States(ReplicaWorld replica, atom a)
     {
         ReplicaEntity seen = replica.Entities.Single(e => e.Id == a.dm_id);
-        return CrewOutfitTests.Icons(replica, seen.State.Appearance).Select(i => i.State).ToList();
+        return CrewOutfitTests.Icons(replica, seen.State.Appearance, emissives: false).Select(i => i.State).ToList();
     }
 
     private static T Give<T>(RealHeadlessWorld w, mob_living_carbon_human me, string path) where T : obj_item

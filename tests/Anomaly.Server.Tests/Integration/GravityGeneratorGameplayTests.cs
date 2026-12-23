@@ -132,6 +132,9 @@ public class GravityGeneratorGameplayTests(ITestOutputHelper output)
         Assert.Equal(0f, In(w, () => gen.breaker));
         Assert.Equal(2f, In(w, () => Dm.num(gen.charging_state)));
         w.Run(5 * Second);
+        // SStgui sends the window its data about once a second: up to that long after the charge changed the window shows the old one
+        for (int i = 0; i < Second && replica.UiWindows[window.Window].Merged.Num("charge_count") != In(w, () => gen.charge_count); i++)
+            w.Run(1);
         float charge = In(w, () => gen.charge_count);
         output.WriteLine($"after about 5.5 s of discharge: {charge}");
         Assert.InRange(charge, 90f, 98f);

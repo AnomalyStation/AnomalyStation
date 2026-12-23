@@ -157,7 +157,7 @@ public class CraftingGameplayTests
         float rodsLeft = In(w, () => Dm.num(rods.amount));
         Assert.True(p.Session.Click(new ClickTarget(TargetKind.Entity, rods.dm_id, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
         w.Run(5 * Second);
-        var spears = On<obj_item_spear>(w, TableX - 1, TableY - 1, z);
+        var spears = MetaServer.Around<obj_item_spear>(w, TableX - 1, TableY - 1, z);
         _output.WriteLine($"spears: {spears.Count}; rods {rodsLeft} -> {In(w, () => Dm.num(rods.amount))}");
         Assert.Single(spears);
         Assert.True(In(w, () => GlobalProcs.QDELETED(shard)), "the shard went into the spear");

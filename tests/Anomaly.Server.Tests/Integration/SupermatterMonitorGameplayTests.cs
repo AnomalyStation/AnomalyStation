@@ -1,5 +1,6 @@
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
@@ -82,7 +83,7 @@ public class SupermatterMonitorGameplayTests(ITestOutputHelper output)
             return shown;
         foreach (TableRef o in look.Overlays)
         {
-            if (replica.TryGetAppearance(o, out AppearanceEntry overlay))
+            if (replica.TryGetAppearance(o, out AppearanceEntry overlay) && !FloorLayers.IsEmissive(overlay.Plane)) // the glow's copies aside
                 shown.Add(replica.ResolveString(overlay.IconState));
         }
         return shown;

@@ -303,13 +303,15 @@ public class CryoGameplayTests(ITestOutputHelper output)
         Assert.True(alice.Session.Click(On(cell), ClickButton.Left, ClickModifiers.Alt));
         w.Run(5);
         Assert.True(In(w, () => Dm.truthy(cell.state_open)));
+        Do(w, () => cell.autoeject = 0f); // she is healthy: the cell would put her out again at its next process
         Do(w, () => Waiting.NoSleep(aliceMob.forceMove(locate(81, 110, 1))));
         w.Run(5);
         Assert.False(In(w, () => Dm.truthy(aliceMob.incapacitated)));
         Assert.True(alice.Session.Drop(new DragRelease(On(aliceMob), On(cell), ClickButton.Left, ClickModifiers.None, 4)));
         w.Run(Second);
         Assert.NotSame(cell, In(w, () => aliceMob.loc)); // still shoving
-        w.Run(2 * Second);
+        for (int t = 0; t < 2 * Second && In(w, () => aliceMob.loc != cell); t++)
+            w.Run(1);
         Assert.Same(cell, In(w, () => aliceMob.loc));
         Assert.True(In(w, () => Dm.truthy(cell.on)));
 

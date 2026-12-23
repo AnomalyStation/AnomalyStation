@@ -96,6 +96,8 @@ public class MetaPictureTests
         // icons/obj/mining_zones/spawners.dmi 'terrarium', mining_roles.dm:146): it is drawn whenever the boot draws place the
         // seed vault ruin on Lavaland (they did after fishing's sources joined the boot).
         "/obj/effect/mob_spawn/ghost_role/human/seed_vault ",
+        // the same for the hermit's cryostasis sleeper ('cryostasis_sleeper' of the same file, in the hermit ruin)
+        "/obj/effect/mob_spawn/ghost_role/human/hermit ",
     };
 
     // tg's own gap: /obj/effect/spawner/random/trash/crushed_can picks "space_up", "lemon_lime" and "space beer" (trash.dm:391-392),
@@ -113,6 +115,8 @@ public class MetaPictureTests
         "/obj/effect/countdown/supermatter: no state ''", "/obj/effect/countdown/nuclearbomb: no state ''",
         "/obj/effect/countdown/syndicatebomb: no state ''",
         "/obj/machinery/atmospherics/components/unary: no state ''",
+        // the port's own thing: the deployed ladder is a 3D model (models.json "stepladder"), the folded one's sprites are in godot/assets/sprites
+        "/obj/structure/stepladder: no state 'stepladder'",
     };
 
     // The port's own gaps of inert types (D112), each with its milestone: a falsewall is inert (construction and the hidden

@@ -131,7 +131,7 @@ public class GeneticsGameplayTests(ITestOutputHelper output)
         UiNode print = slot.Walk().First(n => n.Key == "print:ue" && n.Kind == UiKind.Button);
         print.OnClick();
         w.Run(Second);
-        var injector = In(w, () => Dm.locate<obj_item_dnainjector_timed>(console.loc));
+        var injector = MetaServer.Around<obj_item_dnainjector_timed>(w, (int)console.x, (int)console.y, (int)console.z).SingleOrDefault();
         Assert.NotNull(injector);
         Assert.Equal(In(w, () => Dm.str(them.real_name)), In(w, () => Dm.str(injector.stored_dna.real_name)));
         output.WriteLine("runtimes: " + w.World.RuntimeErrorCount);

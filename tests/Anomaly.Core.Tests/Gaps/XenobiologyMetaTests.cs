@@ -33,6 +33,10 @@ public class XenobiologyMetaTests : IClassFixture<MetaWorldFixture>
             _meta.World.Step();
     }
 
+    // The station's one thing of a type: CentCom and the ruins off the station bring their own.
+    private static T OnStation<T>() where T : atom
+        => Dm.each<T>().Single(a => get_turf(a) is turf t && Dm.truthy(is_station_level(t.z)));
+
     [MetaFact]
     public void Metas_lab_consoles_vat_and_microscope_work()
     {
@@ -42,19 +46,19 @@ public class XenobiologyMetaTests : IClassFixture<MetaWorldFixture>
         using (_meta.World.Enter())
         {
             var consoles = Dm.each<obj_machinery_computer_camera_advanced_xenobio>().ToList();
-            var recycler = Dm.each<obj_machinery_monkey_recycler>().Single();
+            var recycler = OnStation<obj_machinery_monkey_recycler>();
             _output.WriteLine($"Meta's lab: {consoles.Count} consoles in {string.Join(", ", consoles.Select(c => Dm.str((get_area(c) as area).name)))}, recycler in {Dm.str((get_area(recycler) as area).name)}");
             Assert.Equal(2, consoles.Count);
             Assert.All(consoles, c => Assert.False(InertSeam.IsInert(c)));
             Assert.Contains(consoles, c => ReferenceEquals(c.connected_recycler_ref?.resolve(), recycler));
 
-            vat = Dm.each<obj_machinery_vatgrower>().Single();
-            var microscope = Dm.each<obj_structure_microscope>().Single();
-            var fridge = Dm.each<obj_machinery_smartfridge_extract_preloaded>().Single();
+            vat = OnStation<obj_machinery_vatgrower>();
+            var microscope = OnStation<obj_structure_microscope>();
+            var fridge = OnStation<obj_machinery_smartfridge_extract_preloaded>();
             Assert.False(InertSeam.IsInert(vat));
             Assert.False(InertSeam.IsInert(microscope));
             Assert.False(InertSeam.IsInert(fridge));
-            Assert.False(InertSeam.IsInert(Dm.each<obj_item_biopsy_tool>().Single()));
+            Assert.False(InertSeam.IsInert(OnStation<obj_item_biopsy_tool>()));
             var dishes = Dm.each<obj_item_storage_box_petridish>().SelectMany(b => Dm.each<obj_item_petri_dish>(b.contents)).ToList();
             Assert.True(dishes.Count >= 2, "the boxes hold their dishes: " + dishes.Count);
             Assert.All(dishes, d => Assert.False(InertSeam.IsInert(d)));
